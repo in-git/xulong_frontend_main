@@ -12,7 +12,9 @@
       </div>
       <div class="flex gap-2">
         <a-button size="mini" @click="close">{{ tc["取消"] }}</a-button>
-        <a-button size="mini" type="primary" @click="save">{{ tc["保存"] }}</a-button>
+        <a-button size="mini" type="primary" :loading="loading" @click="save">{{
+          tc["保存"]
+        }}</a-button>
       </div>
     </div>
   </div>
@@ -30,6 +32,7 @@ import { resetForm, showBoard, themForm } from "../../data/form";
 import { componentList } from "../data/data";
 
 const t = translate("模板模块");
+const loading = ref(false);
 const tc = translate("公共模块");
 const visible = ref(false);
 const themeCategoryList = ref();
@@ -40,20 +43,26 @@ const close = async () => {
   showBoard.value = false;
 };
 const save = async () => {
-  if (themForm.value.category instanceof Array) {
-    themForm.value.category = themForm.value.category.join(",");
-  }
+  loading.value = true;
+  try {
+    if (themForm.value.category instanceof Array) {
+      themForm.value.category = themForm.value.category.join(",");
+    }
 
-  const data = {
-    ...themForm.value,
-    image: componentList.value
-  };
-  if (!themForm.value.themeId) {
-    await createTheme(data);
-  } else {
-    await updateTheme(data);
+    const data = {
+      ...themForm.value,
+      image: componentList.value
+    };
+    if (!themForm.value.themeId) {
+      await createTheme(data);
+    } else {
+      await updateTheme(data);
+    }
+    await close();
+    loading.value = false;
+  } catch (error) {
+    loading.value = false;
   }
-  await close();
 };
 
 const selectPic = (item: Library[]) => {

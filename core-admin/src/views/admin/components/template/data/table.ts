@@ -1,9 +1,10 @@
-import { IQuery, TableConfig } from "@/types/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 
 export const table = ref<TableConfig<any>>({
   rowKey: "",
   data: [],
-  loading: false
+  loading: false,
+  keys: []
 });
 
 // 查询参数

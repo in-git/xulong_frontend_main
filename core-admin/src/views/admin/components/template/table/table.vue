@@ -41,10 +41,9 @@
 </template>
 
 <script setup lang="ts">
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
-// import { keys, query, table } from "../data/table";
-import { IQuery, TableConfig } from "@/types/http/IAxios";
 import TableHead from "./TableHead.vue";
 const props = defineProps<{
   query: IQuery;

@@ -59,7 +59,7 @@ export class BaseShape implements IShapeProps {
       minHeight: -Infinity,
       maxWidth: Infinity,
       maxHeight: Infinity,
-      parent: false,
+      parent: true,
       grid: [1, 1, 90],
       draggable: true,
       rotatable: true,

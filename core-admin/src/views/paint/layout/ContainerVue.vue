@@ -43,6 +43,7 @@ import {
 import { shapeContextmenu } from "@/data/shapes/contextmenu";
 import { IStage } from "@/interface/shape/IStage";
 import { BaseShape } from "@/types/BaseShape";
+import { safeJsonParse } from "@/utils/file";
 import ContentVue from "@/views/paint/modules/container/ContentVue.vue";
 import { useMagicKeys } from "@vueuse/core";
 import { useRoute } from "vue-router";
@@ -122,11 +123,12 @@ const loadData = (stage: IStage) => {
 
     return v;
   });
+
+  stageConfig.value.id = id;
   currentStage.value.id = id;
   currentStage.value.lcd = lcd;
   stageConfig.value.lcd = lcd;
   stageConfig.value.name = stage.name;
-  stageConfig.value.id = id;
 
   setChildCenter();
 };
@@ -147,9 +149,9 @@ const loadTemplate = async () => {
       const { data } = await getTemplate(id);
       templateInfo = data;
     }
-    const { templateData, templateName } = templateInfo;
+    const { templateData } = templateInfo;
 
-    const { stage } = JSON.parse(templateData);
+    const { stage } = safeJsonParse(templateData);
     loadData(stage);
   } else {
     // /* 加载本地模板 */
@@ -170,7 +172,6 @@ onMounted(async () => {
   window.oncontextmenu = (e) => {
     e.preventDefault();
   };
-
   await loadResolution();
   loadTemplate();
 });
@@ -190,7 +191,7 @@ const onDrop = (e: DragEvent) => {
     reader.onload = (event) => {
       if (!event.target) return;
       const content = event.target.result as string;
-      const templateFile = JSON.parse(content);
+      const templateFile = safeJsonParse(content);
       if (!templateFile.stage) {
         console.error("JSON文件格式不正确");
         return;
@@ -201,8 +202,6 @@ const onDrop = (e: DragEvent) => {
   } catch (error) {
     console.log(error);
   }
-
-  const { files } = e.dataTransfer;
 };
 onUnmounted(() => {
   window.oncontextmenu = null;

@@ -28,6 +28,7 @@
         data-shape
         :style="componentStyle(item)"
         @dblclick="setVideo"
+        class="h-full"
       >
         <!-- 视频 -->
         <div

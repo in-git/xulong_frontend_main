@@ -1,10 +1,10 @@
-import { defineConfig } from "vite";
-import { resolve } from "path";
-import AutoImport from "unplugin-auto-import/vite";
-import Components from "unplugin-vue-components/vite";
 import vue from "@vitejs/plugin-vue";
 import { codeInspectorPlugin } from "code-inspector-plugin";
+import { resolve } from "path";
 import UnoCss from "unocss/vite";
+import AutoImport from "unplugin-auto-import/vite";
+import Components from "unplugin-vue-components/vite";
+import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [
@@ -84,9 +84,9 @@ export default defineConfig({
   },
   server: {
     open: true,
-    fs: {
-      strict: true
-    },
+    // fs: {
+    //   strict: true
+    // },
     port: 9999
   },
   /* 切换分支时，会导致浏览器找不到Vite相关文件，需要排除 */

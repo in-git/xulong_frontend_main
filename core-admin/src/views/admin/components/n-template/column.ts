@@ -10,7 +10,7 @@ const columns: TableColumnData[] = [
     title: "状态",
     dataIndex: "status",
     width: 100,
-    render: (data) => (data.record.cellData === "0" ? "启用" : "停用")
+    render: (data: any) => (data.record.cellData === "0" ? "启用" : "停用")
   },
   {
     title: "父级ID",
