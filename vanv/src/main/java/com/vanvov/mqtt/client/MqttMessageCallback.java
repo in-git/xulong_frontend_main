@@ -1,0 +1,63 @@
+package com.vanvov.mqtt.client;
+
+import cn.hutool.json.JSONObject;
+import cn.hutool.json.JSONUtil;
+import com.vanvov.mqtt.service.MqttMessageHandler;
+import com.vanvov.mqtt.service.MqttMessageHandlerFactory;
+import lombok.extern.slf4j.Slf4j;
+import org.eclipse.paho.client.mqttv3.IMqttDeliveryToken;
+import org.eclipse.paho.client.mqttv3.MqttCallbackExtended;
+import org.eclipse.paho.client.mqttv3.MqttMessage;
+import org.springframework.stereotype.Component;
+
+import java.util.concurrent.TimeUnit;
+
+/**
+ * @description: mqtt消息回调
+ * @author: Mao
+ * @create: 2021-10-09 15:57
+ */
+@Slf4j
+@Component
+public class MqttMessageCallback implements MqttCallbackExtended {
+
+    private MqttService mqttService;
+
+    @Override
+    public void connectComplete(boolean reconnect, String serverURI) {
+        if (reconnect) {
+            log.error("mqtt重连成功，准备重新订阅");
+            mqttService.subscribe();
+        }
+    }
+
+    @Override
+    public void connectionLost(Throwable cause) {
+        //会自动重连
+        log.error("mqtt连接丢失", cause);
+    }
+
+    @Override
+    public void messageArrived(String topic, MqttMessage message) throws Exception {
+        String msg = new String(message.getPayload());
+        log.info("topic:{}; message:{}", topic, msg);
+        JSONObject jo = JSONUtil.parseObj(msg);
+        MqttMessageHandler handler = MqttMessageHandlerFactory.getHandler(jo.getStr("action"));
+        if (handler != null) {
+            try {
+                handler.process(jo);
+            } catch (Exception e) {
+                log.error("mqtt业务错误", e);
+            }
+        }
+    }
+
+    @Override
+    public void deliveryComplete(IMqttDeliveryToken token) {
+        //发送成功就ok
+    }
+
+    public void setService(MqttService mqttService) {
+        this.mqttService = mqttService;
+    }
+}

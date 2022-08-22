@@ -1,0 +1,41 @@
+package ${packageName}.service.impl;
+
+    #if($table.crud || $table.sub)
+import com.vanvov.common.utils.PageUtils;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.vanvov.common.core.page.TableDataInfo;
+#end
+import org.springframework.stereotype.Service;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import ${packageName}.bo.${ClassName}QueryBo;
+import ${packageName}.domain.${ClassName};
+import ${packageName}.mapper.${ClassName}Mapper;
+import ${packageName}.vo.${ClassName}Vo;
+import ${packageName}.service.I${ClassName}Service;
+
+import java.util.List;
+
+/**
+ * ${functionName}Service业务层处理
+ *
+ * @author ${author}
+ * @date ${datetime}
+ */
+@Service
+public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${ClassName}> implements I${ClassName}Service {
+
+#if($table.crud || $table.sub)
+    @Override
+    public TableDataInfo<${ClassName}Vo> queryPageList(${ClassName}QueryBo bo) {
+        Page<${ClassName}Vo> result = this.baseMapper.listPage(PageUtils.buildPage(), bo);
+        return PageUtils.buildDataInfo(result);
+    }
+#end
+
+    @Override
+    public List<${ClassName}Vo> queryList(${ClassName}QueryBo bo) {
+        Page<${ClassName}Vo> result = this.baseMapper.listPage(PageUtils.buildExcelPage(), bo);
+        return result.getRecords();
+    }
+
+}

@@ -1,0 +1,79 @@
+package com.vanvov.quartz.task;
+
+import cn.hutool.core.date.DateTime;
+import cn.hutool.core.date.DateUnit;
+import cn.hutool.core.date.DateUtil;
+import com.vanvov.common.constant.TopicConstants;
+import com.vanvov.modules.sendqueue.domain.EptSendQueue;
+import com.vanvov.modules.sendqueue.enums.QueueStatus;
+import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
+import com.vanvov.mqtt.client.MqttService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.Date;
+import java.util.Optional;
+
+/**
+ * @description: 下发队列
+ * @author: Mao
+ * @create: 2021-10-12 15:19
+ */
+@Component("sendQueueTask")
+public class SendQueueTask {
+
+    @Autowired
+    private IEptSendQueueService sendQueueService;
+
+    @Autowired
+    private MqttService mqttService;
+
+    /**
+     * 先查看是否有在更新中的数据<br/>
+     * 如果有，且timeout为0，终止<br/>
+     * 如果有，且更新时间超过timeout，更新此条为超时，进行下一条的发送<br/>
+     * 如果没有，直接进行下一条的发送
+     * @param timeout
+     */
+    public void send(Integer timeout, Integer times) {
+        EptSendQueue one = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal()).one();
+        if (one != null) {
+            if (timeout == 0) {
+                return;
+            }
+            long overtime = DateUtil.between(one.getSendTime(), DateTime.now(), DateUnit.MINUTE);
+            if (overtime > timeout * times) {
+                one.setStatus(QueueStatus.OVERDUE.getVal());
+                sendQueueService.updateById(one);
+            } else {
+                int nowtimes = Optional.ofNullable(one.getRetryTimes()).orElse(0);
+                if (overtime / timeout == nowtimes + 1) { //设3分钟2轮，则4分钟的时候触发了重发一次
+                    one.setRetryTimes(nowtimes + 1);
+                    sendQueueService.updateById(one);
+                    mqttService.send(TopicConstants.PRICE_TAG_UPDATE, one.getSendJson());
+                }
+                return;
+            }
+        }
+        // 进行下一条发送，找创建时间最旧且为待更新的
+        EptSendQueue sendQueue = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.TODO.getVal())
+                .orderByAsc(EptSendQueue::getQueueId).last(" limit 1 ").one();
+        if (sendQueue != null) {
+            String sendJson = sendQueue.getSendJson();
+            mqttService.send(TopicConstants.PRICE_TAG_UPDATE, sendJson);
+            sendQueue.setSendTime(new Date());
+            sendQueue.setStatus(QueueStatus.UPDATING.getVal());
+            sendQueueService.updateById(sendQueue);
+        }
+    }
+
+    /**
+     * 超过多少小时就已过期
+     * @param hours
+     */
+    public void overdue(Integer hours) {
+        DateTime safe = DateUtil.offsetHour(DateTime.now(), -1 * hours);
+        sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.OVERDUE.getVal())
+                .eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal()).lt(EptSendQueue::getSendTime, safe).update();
+    }
+}

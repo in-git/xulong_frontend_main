@@ -1,0 +1,35 @@
+package ${packageName}.service;
+
+import ${packageName}.domain.${ClassName};
+import ${packageName}.vo.${ClassName}Vo;
+import ${packageName}.bo.${ClassName}QueryBo;
+import ${packageName}.bo.${ClassName}AddBo;
+import ${packageName}.bo.${ClassName}EditBo;
+import com.vanvov.common.core.page.IServicePlus;
+#if($table.crud || $table.sub)
+import com.vanvov.common.core.page.TableDataInfo;
+#end
+
+import java.util.Collection;
+import java.util.List;
+
+/**
+ * ${functionName}Service接口
+ *
+ * @author ${author}
+ * @date ${datetime}
+ */
+public interface I${ClassName}Service extends IServicePlus<${ClassName}> {
+
+#if($table.crud || $table.sub)
+    /**
+     * 查询列表
+     */
+    TableDataInfo<${ClassName}Vo> queryPageList(${ClassName}QueryBo bo);
+#end
+    /**
+     * 查询列表
+     */
+    List<${ClassName}Vo> queryList(${ClassName}QueryBo bo);
+
+}

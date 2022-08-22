@@ -1,0 +1,85 @@
+package com.vanvov.mqtt.client;
+
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
+import org.eclipse.paho.client.mqttv3.*;
+import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import javax.annotation.PostConstruct;
+
+/**
+ * @description: mqtt服务
+ * @author: Mao
+ * @create: 2021-10-09 15:53
+ */
+@Slf4j
+@Component
+public class MqttService {
+
+    @Autowired
+    private MqttProperties properties;
+
+    @Autowired
+    private MqttMessageCallback callBack;
+
+    private MqttClient client = null;
+
+    public boolean send(String topic, String payload) {
+        MqttMessage message = new MqttMessage(payload.getBytes());
+        message.setQos(2);
+        try {
+            client.publish(topic, message);
+            return true;
+        } catch (MqttException e) {
+            log.error("mqtt发送消息失败", e);
+        }
+        return false;
+    }
+
+    public void subscribe() {
+        if (client != null && client.isConnected()) {
+            try {
+                client.subscribe(properties.getTopic().split(","));
+                log.error("mqtt订阅成功");
+            } catch (MqttException e) {
+                log.error("mqtt订阅失败",e);
+            }
+        } else {
+            log.error("mqtt订阅失败，客户端未连接");
+        }
+    }
+
+    public void init() {
+        MemoryPersistence persistence = new MemoryPersistence();
+        try {
+            client = new MqttClient(properties.getUrl(), properties.getClientId(), persistence);
+            // MQTT 连接选项
+            MqttConnectOptions connOpts = this.getOptions();
+            // 设置回调
+            callBack.setService(this);
+            client.setCallback(callBack);
+            // 建立连接
+            client.connect(connOpts);
+            log.info("mqtt连接:{}", properties.getUrl());
+            //订阅
+            client.subscribe(properties.getTopic().split(","));
+        } catch (MqttException me) {
+            log.error("mqtt连接失败:{}", me);
+        }
+    }
+
+    private MqttConnectOptions getOptions() {
+        MqttConnectOptions connOpts = new MqttConnectOptions();
+        connOpts.setUserName(properties.getUsername());
+        if (StringUtils.isNotBlank(properties.getPassword()))
+            connOpts.setPassword(properties.getPassword().toCharArray());
+        // 保留会话
+        connOpts.setConnectionTimeout(10);
+        connOpts.setKeepAliveInterval(20);
+        connOpts.setCleanSession(true);
+        connOpts.setAutomaticReconnect(true);
+        return connOpts;
+    }
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.modules.template.mapper.EptTemplateMapper">
+
+    <resultMap type="com.vanvov.modules.template.domain.EptTemplate" id="EptTemplateResult">
+        <result property="templateId" column="template_id"/>
+        <result property="templateCode" column="template_code"/>
+        <result property="autoNum" column="auto_num"/>
+        <result property="templateName" column="template_name"/>
+        <result property="templateResolution" column="template_resolution"/>
+        <result property="templateColor" column="template_color"/>
+        <result property="templateStatus" column="template_status"/>
+        <result property="templateData" column="template_data"/>
+        <result property="preview" column="preview"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectEptTemplateVo">
+        p.template_id,p.template_code,p.template_name,p.template_resolution,p.template_color,
+        p.template_status,p.create_by,p.create_time,p.update_by,p.update_time
+    </sql>
+
+    <select id="listPage" resultType="com.vanvov.modules.template.vo.EptTemplateVo">
+        select 
+        	<include refid="selectEptTemplateVo"/>,
+        	(select count(*) from ept_price_tag t where t.template_id = p.template_id) as use_num 
+        from ept_template p
+        <where>
+            <if test="qb.templateName != null  and qb.templateName != ''"> 
+            	and (p.template_name like concat('%', #{qb.templateName}, '%') or p.template_code like concat('%', #{qb.templateName}, '%'))
+            </if>
+            <if test="qb.templateResolution != null  and qb.templateResolution != ''"> and p.template_resolution = #{qb.templateResolution}</if>
+            <if test="qb.templateColor != null  and qb.templateColor != ''"> and p.template_color = #{qb.templateColor}</if>
+            <if test="qb.templateStatus != null  and qb.templateStatus != ''"> and p.template_status = #{qb.templateStatus}</if>
+        </where>
+    </select>
+
+</mapper>

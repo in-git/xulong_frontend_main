@@ -1,0 +1,21 @@
+package ${packageName}.mapper;
+
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.vanvov.common.constant.Constants;
+import ${packageName}.bo.${ClassName}QueryBo;
+import ${packageName}.domain.${ClassName};
+import com.vanvov.common.core.page.BaseMapperPlus;
+import ${packageName}.vo.${ClassName}Vo;
+import org.apache.ibatis.annotations.Param;
+
+/**
+ * ${functionName}Mapper接口
+ *
+ * @author ${author}
+ * @date ${datetime}
+ */
+public interface ${ClassName}Mapper extends BaseMapperPlus<${ClassName}> {
+
+    Page<${ClassName}Vo> listPage(Page<${ClassName}Vo> page, @Param(Constants.QB) ${ClassName}QueryBo bo);
+
+}

@@ -1,0 +1,74 @@
+package com.vanvov.modules.priceTag.vo;
+
+import com.vanvov.common.annotation.Excel;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import java.util.Date;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+
+/**
+ * 价签管理视图对象 mall_package
+ *
+ * @author vanv
+ * @date 2021-10-12
+ */
+@Data
+@ApiModel("价签管理视图对象")
+public class EptPriceTagVo {
+	private static final long serialVersionUID = 1L;
+
+	/** 价签Id */
+	@ApiModelProperty("价签Id")
+	private Long tagId;
+
+	/** 价签code */
+	@Excel(name = "价签code")
+	@ApiModelProperty("价签code")
+	private String tagCode;
+	/** 商品Id */
+	@ApiModelProperty("商品Id")
+	private Long goodsId;
+	/** 商品名称 */
+	@Excel(name = "商品名称")
+	@ApiModelProperty("商品名称")
+	private String goodsName;
+	/** 模板Id */
+	@ApiModelProperty("模板Id")
+	private Long templateId;
+	/** 模板名称 */
+	@Excel(name = "模板名称")
+	@ApiModelProperty("模板名称")
+	private String templateName;
+	/** MAC地址 */
+	@Excel(name = "MAC地址")
+	@ApiModelProperty("MAC地址")
+	private String mac;
+	/** 价签分辨率 */
+	@Excel(name = "价签分辨率")
+	@ApiModelProperty("价签分辨率")
+	private String tagResolution;
+	/** 价签颜色 */
+	@Excel(name = "价签颜色")
+	@ApiModelProperty("价签颜色")
+	private String tagColor;
+	/** 绑定时间 */
+	@Excel(name = "绑定时间" , width = 30, dateFormat = "yyyy-MM-dd")
+	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+	@ApiModelProperty("绑定时间")
+	private Date bindingTime;
+	/** 最近更新时间 */
+	@Excel(name = "最近更新时间" , width = 30, dateFormat = "yyyy-MM-dd")
+	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+	@ApiModelProperty("最近更新时间")
+	private Date lastUpdateTime;
+	/** 价签状态（0在线 1离线） */
+	@Excel(name = "价签状态" , readConverterExp = "0=在线,1=离线")
+	@ApiModelProperty("价签状态（0在线 1离线）")
+	private String status;
+	/**价签图片（base64）*/
+	@ApiModelProperty("价签图片（base64）")
+    private String tagPhoto;
+
+}
