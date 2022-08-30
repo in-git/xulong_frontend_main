@@ -1,11 +1,27 @@
 <template>
-  <div>1</div>
+  <div class="core flex">
+    <pannel></pannel>
+    <Main></Main>
+    <config></config>
+  </div>
 </template>
 
 <script>
-import "in-less"
-export default {};
+import "in-less";
+import "font-awesome/css/font-awesome.min.css";
+import pannel from "../service-components/pannel.vue";
+import Main from "../service-components/main.vue";
+import Config from "../service-components/config.vue";
+export default {
+  components: { pannel, Main, Config },
+};
 </script>
 
 <style lang="scss" scoped>
+.core {
+  font-size: 12px;
+  color: #333;
+  height: calc(100vh - 96px);
+  overflow: hidden;
+}
 </style>
