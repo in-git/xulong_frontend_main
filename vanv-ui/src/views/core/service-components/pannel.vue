@@ -4,12 +4,12 @@
       图形模板
     </div>
     <ul class="dropdown pt-4">
-      <li v-for="(v, k) in list" :key="k">
+      <li v-for="(v, k) in list" :key="k" class="mb-2" @click="active = k">
         <div
           class="title flex justify-between py-1 px-2 align-center"
           :class="{ active: active == k }"
         >
-          <div>
+          <div class="pl-4">
             <i class="fa text-white fa-asterisk"></i>
             <span class="ml-2" v-text="v.title"></span>
           </div>
@@ -29,8 +29,8 @@
           下拉内容区域 
           ***********
           -->
-        <div v-show="active == k">
-          <ul class="static-image px-4 py-5 flex">
+        <div v-show="active == k" class="overflow-hidden">
+          <ul class="static-image px-4 py-5 flex swing-in-top-fwd">
             <li class="flex flex-col text-center" v-for="n in 3" :key="n">
               <div class="image-container">
                 <img
@@ -70,7 +70,7 @@ export default {
 <style lang="scss" scoped>
 $nav-height: 50px;
 .core-pannel {
-  width: 200px;
+  min-width: 200px;
   background-color: white;
   border-radius: 5px;
 }
