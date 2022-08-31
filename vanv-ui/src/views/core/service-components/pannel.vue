@@ -30,17 +30,21 @@
           ***********
           -->
         <div v-show="active == k" class="overflow-hidden">
-          <ul class="static-image px-4 py-5 flex swing-in-top-fwd">
-            <li class="flex flex-col text-center" v-for="n in 3" :key="n">
-              <div class="image-container">
+          <ul class="static-image gr-4 px-4 py-5 flex swing-in-top-fwd">
+            <li
+              class="flex flex-col text-center flex-s"
+              v-for="(item, k) in v.imageList"
+              :key="k"
+            >
+              <div class="image-container text-center flex flex-s">
                 <img
                   class="cursor-drag"
-                  src="../image/rect.svg"
+                  :src="item.src"
                   alt="rect"
                   draggable="false"
                 />
               </div>
-              <div>矩形</div>
+              <div v-text="item.desc"></div>
             </li>
           </ul>
         </div>
@@ -50,6 +54,7 @@
 </template>
 
 <script>
+import svgList from "../data/svg";
 export default {
   data() {
     return {
@@ -57,9 +62,11 @@ export default {
       list: [
         {
           title: "静态模板",
+          imageList: svgList /* svg列表 */,
         },
         {
-          title: "静态模板",
+          title: "动态模板",
+          imageList: [],
         },
       ],
     };
@@ -70,12 +77,15 @@ export default {
 <style lang="scss" scoped>
 $nav-height: 50px;
 .core-pannel {
-  min-width: 200px;
+  min-width: 250px;
   background-color: white;
   border-radius: 5px;
 }
 .static-image {
-  justify-content: space-between;
+  flex-wrap: wrap;
+  li {
+    width: 25%;
+  }
   .image-container {
     width: 36px;
     height: 36px;

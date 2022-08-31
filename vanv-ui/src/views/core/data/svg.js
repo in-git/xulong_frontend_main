@@ -1,3 +1,4 @@
+import baseConfig from "./base";
 export default [
   /* 矩形 */
   {
