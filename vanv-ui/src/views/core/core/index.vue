@@ -8,13 +8,16 @@
 
 <script>
 import "font-awesome/css/font-awesome.min.css";
-import "@/assets/styles/anime.css"
-import "./theme.css"
+import "@/assets/styles/anime.css";
+import "./theme.css";
 import pannel from "../service-components/pannel.vue";
 import Main from "../service-components/main.vue";
 import Config from "../service-components/config.vue";
 export default {
   components: { pannel, Main, Config },
+  mounted() {
+    this.$store.commit("app/CLOSE_SIDEBAR");
+  },
 };
 </script>
 
@@ -22,9 +25,13 @@ export default {
 .core {
   font-size: 12px;
   color: #333;
-  height: calc(100vh - 96px);
+  height: 100vh ;
   overflow: hidden;
   background-color: #f8f8f8;
   user-select: none;
+  position: fixed;
+  top: 0;
+  width: calc(100vw - 50px);
+  left: 50px;
 }
 </style>

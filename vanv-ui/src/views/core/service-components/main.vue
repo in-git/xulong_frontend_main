@@ -64,6 +64,7 @@ $nav-height: 50px;
 .core-main {
   display: flex;
   flex-direction: column;
+  height: 100%;
   ._main_nav_ {
     height: $nav-height;
     line-height: $nav-height;
@@ -71,7 +72,7 @@ $nav-height: 50px;
     min-width: 1130px;
   }
   .main-board {
-    height: calc(100% - 50px);
+    height: 100%;
   }
 }
 .text-light {
