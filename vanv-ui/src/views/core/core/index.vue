@@ -1,5 +1,5 @@
 <template>
-  <div class="core flex gx-1">
+  <div class="core flex px-2">
     <pannel></pannel>
     <Main></Main>
     <config></config>
@@ -11,7 +11,6 @@ import "font-awesome/css/font-awesome.min.css";
 import pannel from "../service-components/pannel.vue";
 import Main from "../service-components/main.vue";
 import Config from "../service-components/config.vue";
-import "animate.css";
 export default {
   components: { pannel, Main, Config },
 };

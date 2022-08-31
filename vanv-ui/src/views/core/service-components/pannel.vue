@@ -3,15 +3,15 @@
     <div class="_pannel_nav_ text-bold text-14 text-center bg-white">
       图形模板
     </div>
-    <ul class="dropdown gt-2">
-      <li v-for="(v, k) in list" :key="k" class="gb-3">
+    <ul class="dropdown pt-4">
+      <li v-for="(v, k) in list" :key="k">
         <div
-          class="title gx-2 flex justify-between py-5 align-center"
+          class="title flex justify-between py-1 px-2 align-center"
           :class="{ active: active == k }"
         >
           <div>
             <i class="fa text-white fa-asterisk"></i>
-            <span class="ml-8" v-text="v.title"></span>
+            <span class="ml-2" v-text="v.title"></span>
           </div>
           <div>
             <el-button
@@ -30,7 +30,7 @@
           ***********
           -->
         <div v-show="active == k">
-          <ul class="static-image gx-2 gt-2 flex">
+          <ul class="static-image px-4 py-5 flex">
             <li class="flex flex-col text-center" v-for="n in 3" :key="n">
               <div class="image-container">
                 <img

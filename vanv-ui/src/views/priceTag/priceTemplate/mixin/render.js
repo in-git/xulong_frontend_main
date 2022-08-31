@@ -1,9 +1,9 @@
-import html2canvas from "html2canvas";
+// import html2canvas from "html2canvas";
 import JsBarcode from "jsbarcode";
 import { mapGetters } from "vuex";
 import storeMixin from "./store.mixin";
 import { setStageConfig } from "./store.utils";
-import QRCode from "qrcodejs2";
+// import QRCode from "qrcodejs2";
 import { downloadFile } from './dom';
 import Axios from 'axios';
 import { getBmpImage } from '@/api/priceTag/priceTag';

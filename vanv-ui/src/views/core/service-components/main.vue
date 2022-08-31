@@ -1,6 +1,6 @@
 <template>
   <div class="core-main flex-1">
-    <div class="_main_nav_ gx-2">主菜单</div>
+    <div class="_main_nav_ mx-2 px-2 bg-white">主菜单</div>
   </div>
 </template>
 
@@ -14,6 +14,8 @@ $nav-height: 50px;
   ._main_nav_ {
     height: $nav-height;
     line-height: $nav-height;
+    background: #fff;
+    min-width: 1130px;
   }
 }
 </style>

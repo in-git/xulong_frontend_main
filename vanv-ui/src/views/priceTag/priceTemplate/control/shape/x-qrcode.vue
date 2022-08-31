@@ -73,7 +73,7 @@ import vTitle from "../../component/v-title.vue";
 import { mapGetters } from "vuex";
 import { setShapeInfo } from "../../mixin/store.utils";
 import { colorList } from "../../basedata/baseconfig";
-import QRCode from "qrcodejs2";
+// import QRCode from "qrcodejs2";
 import VItem from "../../component/v-item.vue";
 export default {
   components: { vTitle, VItem },

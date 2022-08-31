@@ -15,7 +15,7 @@ import { listTemplate, getTemplate } from "@/api/template/template";
 import ImageUpload from "@/components/ImageUpload";
 import { getGoods } from "@/api/goods/goods";
 import { getToken } from "@/utils/auth";
-import VueQr from 'vue-qr/src/packages/vue-qr.vue'
+// import VueQr from 'vue-qr/src/packages/vue-qr.vue'
 import render from '../priceTemplate/mixin/render';
 
 export default {

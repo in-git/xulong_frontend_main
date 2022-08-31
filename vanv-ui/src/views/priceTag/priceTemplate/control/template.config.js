@@ -1,7 +1,6 @@
 import ColorPicker from "../component/color-picker.vue";
 import vBtn from "../component/v-btn.vue";
 import { mapGetters } from "vuex";
-import html2canvas from "html2canvas";
 import renderMixins, { renderGenerateImage } from "../mixin/render";
 import {
     clearTemplateJSON,
