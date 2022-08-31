@@ -1,5 +1,5 @@
 <template>
-  <div class="core flex">
+  <div class="core flex gx-1">
     <pannel></pannel>
     <Main></Main>
     <config></config>
@@ -7,11 +7,11 @@
 </template>
 
 <script>
-import "in-less";
 import "font-awesome/css/font-awesome.min.css";
 import pannel from "../service-components/pannel.vue";
 import Main from "../service-components/main.vue";
 import Config from "../service-components/config.vue";
+import "animate.css";
 export default {
   components: { pannel, Main, Config },
 };
@@ -23,5 +23,6 @@ export default {
   color: #333;
   height: calc(100vh - 96px);
   overflow: hidden;
+  background-color: #f8f8f8;
 }
 </style>

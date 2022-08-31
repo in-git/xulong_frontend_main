@@ -1,6 +1,8 @@
 <template>
   <div class="core-pannel">
-    <div class="_pannel_nav_ text-bold text-14 text-center">图形模板</div>
+    <div class="_pannel_nav_ text-bold text-14 text-center bg-white">
+      图形模板
+    </div>
     <ul class="dropdown gt-2">
       <li v-for="(v, k) in list" :key="k" class="gb-3">
         <div
@@ -21,10 +23,16 @@
             ></el-button>
           </div>
         </div>
-        <div v-if="active == k">
+
+        <!-- 
+          ***********
+          下拉内容区域 
+          ***********
+          -->
+        <div v-show="active == k">
           <ul class="static-image gx-2 gt-2 flex">
             <li class="flex flex-col text-center" v-for="n in 3" :key="n">
-              <div>
+              <div class="image-container">
                 <img
                   class="cursor-drag"
                   src="../image/rect.svg"
@@ -63,9 +71,15 @@ export default {
 $nav-height: 50px;
 .core-pannel {
   width: 200px;
+  background-color: white;
+  border-radius: 5px;
 }
 .static-image {
   justify-content: space-between;
+  .image-container {
+    width: 36px;
+    height: 36px;
+  }
 }
 ._pannel_nav_ {
   height: $nav-height;
