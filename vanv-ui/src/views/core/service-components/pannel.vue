@@ -1,6 +1,6 @@
 <template>
   <div class="core-pannel">
-    <div class="_pannel_nav_ text-bold text-14 text-center bg-white">
+    <div class="_pannel_nav_ text-bold text-12 text-center bg-white">
       图形模板
     </div>
     <ul class="dropdown pt-4">

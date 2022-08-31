@@ -9,6 +9,7 @@
 <script>
 import "font-awesome/css/font-awesome.min.css";
 import "@/assets/styles/anime.css"
+import "../style/core.scss"
 import pannel from "../service-components/pannel.vue";
 import Main from "../service-components/main.vue";
 import Config from "../service-components/config.vue";

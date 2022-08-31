@@ -15,18 +15,5 @@ const getters = {
   defaultRoutes: state => state.permission.defaultRoutes,
   sidebarRouters: state => state.permission.sidebarRouters,
 
-  // 模板
-  activeObject: state => state.template.activeObject,
-  activeId: state => state.template.activeId,
-  stageConfig: state => state.template.stageConfig,
-  rect: state => state.template.rect,
-  text: state => state.template.text,
-  templateJSON: state => state.template.templateJSON,
-  active: state => state.template.active,
-  resolution: state => state.template.resolution,
-  tagColor: state => state.template.tagColor,
-  multipleSelect: state => state.template.multipleSelect,//多选
-  rotateCanvas: state => state.template.rotateCanvas,//旋转画布
-  advancedConfig: state => state.template.advancedConfig,
 }
 export default getters
