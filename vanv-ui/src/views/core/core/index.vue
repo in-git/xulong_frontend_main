@@ -17,6 +17,18 @@ export default {
   components: { pannel, Main, Config },
   mounted() {
     this.$store.commit("app/CLOSE_SIDEBAR");
+    window.addEventListener("wheel", this.cancelEvent, {
+      passive: false,
+    });
+  },
+  methods: {
+    cancelEvent(event) {
+      event.preventDefault();
+    },
+  },
+  destroyed() {
+    console.log("run");
+    window.removeEventListener("wheel", this.cancelEvent);
   },
 };
 </script>
@@ -25,7 +37,7 @@ export default {
 .core {
   font-size: 12px;
   color: #333;
-  height: 100vh ;
+  height: 100vh;
   overflow: hidden;
   background-color: #f8f8f8;
   user-select: none;

@@ -6,7 +6,7 @@
     <ul class="dropdown pt-4">
       <li v-for="(v, k) in list" :key="k" class="mb-2" @click="active = k" >
         <div
-          class="title flex justify-between py-1 px-2 align-center"
+          class="title flex justify-between px-2 align-center"
           :class="{ active: active == k }"
         >
           <div class="pl-4">

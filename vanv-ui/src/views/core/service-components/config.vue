@@ -1,12 +1,13 @@
 <template>
   <div class="core-config">
-    <div class="_config_nav_ px-4 flex justify-between">
+    <div class="_config_nav_ flex justify-between">
       <div
         v-for="(v, k) in navList"
         :key="k"
         v-text="v"
-        class="text-nowrap cursor-pointer"
+        class="text-nowrap cursor-pointer flex-1 text-center g-1"
         :class="{ active: k == active }"
+        @click="active = k"
       ></div>
     </div>
   </div>
@@ -39,5 +40,4 @@ $nav-height: 50px;
     border-bottom: 2px solid var(--primary) !important;
   }
 }
-
 </style>
