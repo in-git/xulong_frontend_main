@@ -1,3 +1,4 @@
+import {uuid} from "in-func"
 export default {
   /* 锁定 */
   lock: false,
@@ -16,7 +17,7 @@ export default {
   grid: [1, 1],
   minHeight: 14,
   minWidth: 20,
-  id: new Date().getTime() + "",
+  id: uuid(),
   /* 是否显示 */
   show: true,
   /* 放大 */

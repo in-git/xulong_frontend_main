@@ -1,33 +1,5 @@
 import baseConfig from "./base";
 export default [
-  /* 矩形 */
-  {
-    src: require("../image/rect.svg"),
-    text: "矩形",
-    show: true,
-    config: {
-      ...baseConfig,
-      width: 30,
-      height: 30,
-      /* 非常重要，作为唯一ID */
-      class: "rect",
-      /* 是否允许编辑 */
-      editable: false,
-      desc: "矩形",
-      text: "",
-      bgcolor: "white",
-      textColor: "black",
-      // 对齐的类
-      alignClass: "",
-      id: "",
-      borderWidth: 1,
-      borderStyle: "solid",
-      borderColor: "black",
-      borderRadius: 0,
-      minWidth: 1,
-      minHeight: 1,
-    },
-  },
   {
     src: require("../image/line.svg"),
     text: "直线",
@@ -43,6 +15,7 @@ export default [
       minHeight: 2,
       minWidth: 40,
       maxHeight: 10,
+      shortcutKey: "E",
     },
   },
   /* 星形 */
@@ -55,7 +28,7 @@ export default [
       width: 40,
       height: 40,
       class: "star",
-      desc: "线",
+      desc: "星形",
       bgcolor: "black",
       minHeight: 40,
       minWidth: 40,
@@ -64,6 +37,7 @@ export default [
       stroke: "#000",
       fill: "#fff",
       /* svg专有属性-end */
+      shortcutKey: "R",
     },
   },
   /* 圆形 */
@@ -85,6 +59,8 @@ export default [
       minHeight: 40,
       minWidth: 40,
       lockAspectRatio: true,
+      shortcutKey: "" /* 快捷键 */,
+      shortcutKey: "A",
     },
   },
   /* 心形 */
@@ -106,6 +82,7 @@ export default [
       minHeight: 40,
       minWidth: 40,
       lockAspectRatio: true,
+      shortcutKey: "S" /* 快捷键 */,
     },
   },
   /* 三角形 */
@@ -128,6 +105,7 @@ export default [
       minHeight: 40,
       minWidth: 40,
       lockAspectRatio: true,
+      shortcutKey: "D" /* 快捷键 */,
     },
   },
 ];

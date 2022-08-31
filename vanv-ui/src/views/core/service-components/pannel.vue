@@ -4,13 +4,13 @@
       图形模板
     </div>
     <ul class="dropdown pt-4">
-      <li v-for="(v, k) in list" :key="k" class="mb-2" @click="active = k">
+      <li v-for="(v, k) in list" :key="k" class="mb-2" @click="active = k" >
         <div
           class="title flex justify-between py-1 px-2 align-center"
           :class="{ active: active == k }"
         >
           <div class="pl-4">
-            <i class="fa text-white fa-asterisk"></i>
+            <i :class="v.icon"></i>
             <span class="ml-2" v-text="v.title"></span>
           </div>
           <div>
@@ -33,18 +33,26 @@
           <ul class="static-image gr-4 px-4 py-5 flex swing-in-top-fwd">
             <li
               class="flex flex-col text-center flex-s"
-              v-for="(item, k) in v.imageList"
-              :key="k"
+              v-for="item in v.imageList"
+              :key="item.id"
+              draggable="true"
             >
-              <div class="image-container text-center flex flex-s">
-                <img
+              <div class="image-container text-center flex cursor-grab flex-s">
+                <el-tooltip
+                  class="item"
+                  effect="dark"
+                  :content="item.config.desc"
+                  placement="top"
+                >
+                  <img
                   class="cursor-drag"
                   :src="item.src"
                   alt="rect"
                   draggable="false"
                 />
+                </el-tooltip>
+              
               </div>
-              <div v-text="item.desc"></div>
             </li>
           </ul>
         </div>
@@ -54,7 +62,12 @@
 </template>
 
 <script>
+/* SVG图形 */
 import svgList from "../data/svg";
+/* 静态图形 */
+import staticImage from "../data/static";
+/* 动态图形 */
+import dynamicImage from "../data/dynamic"
 export default {
   data() {
     return {
@@ -62,15 +75,23 @@ export default {
       list: [
         {
           title: "静态模板",
-          imageList: svgList /* svg列表 */,
+          icon:"el-icon-menu",
+          imageList: [...staticImage, ...svgList],
         },
         {
           title: "动态模板",
+          icon:"el-icon-c-scale-to-original",
+          imageList: [...dynamicImage],
+        },
+        {
+          title: "文本属性",
+          icon:"el-icon-film",
           imageList: [],
         },
       ],
     };
   },
+  methods: {},
 };
 </script>
 
@@ -80,6 +101,8 @@ $nav-height: 50px;
   min-width: 250px;
   background-color: white;
   border-radius: 5px;
+  width: 250px;
+  user-select: none;
 }
 .static-image {
   flex-wrap: wrap;
@@ -114,5 +137,9 @@ ul.dropdown {
       color: white;
     }
   }
+}
+.el-divider__text {
+  font-size: 12px;
+  color: #999;
 }
 </style>
