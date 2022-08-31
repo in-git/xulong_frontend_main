@@ -4,7 +4,7 @@
       <div>
         <el-dropdown>
           <span class="text-12 text-primary">
-            <span>下拉菜单</span>
+            <span>模拟数据</span>
             <i class="el-icon-arrow-down el-icon--right"></i>
           </span>
           <el-dropdown-menu slot="dropdown">
@@ -15,8 +15,23 @@
           </el-dropdown-menu>
         </el-dropdown>
       </div>
-      <div><i class="el-icon-set-up text-blue"></i> 旭龙模板制作中心</div>
-      <div class="action"></div>
+      <div class="flex flex-s">
+        <i class="el-icon-set-up text-gray text-14 mr-1">
+          </i> 旭龙模板制作中心
+      </div>
+      <div class="action text-light">
+        <ul class="flex">
+          <li class="mr-2" v-for="(v, k) in actionList" :key="k">
+            <el-button type="text">
+              <span v-text="v.text" class="text-12 text-gray"></span>
+              <i :class="v.icon" class="text-gray"></i>
+            </el-button>
+          </li>
+          <li>
+            <el-button type="primary" size="mini">预览</el-button>
+          </li>
+        </ul>
+      </div>
     </div>
     <div class="main-board"></div>
     <board-tools />
@@ -27,6 +42,20 @@
 import boardTools from "./board-tools.vue";
 export default {
   components: { boardTools },
+  data() {
+    return {
+      actionList: [
+        {
+          text: "导出模板",
+          icon: "el-icon-download",
+        },
+        {
+          text: "导出图片",
+          icon: "el-icon-picture",
+        },
+      ],
+    };
+  },
 };
 </script>
 
@@ -44,5 +73,8 @@ $nav-height: 50px;
   .main-board {
     height: calc(100% - 50px);
   }
+}
+.text-light {
+  font-weight: normal;
 }
 </style>
