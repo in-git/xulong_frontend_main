@@ -3,7 +3,7 @@ const state = {
   stage: {
     w: 640,
     h: 384,
-    parent: true,
+    parent: false,
     resizable: false,
     draggable: false,
     x: 0,

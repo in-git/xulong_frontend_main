@@ -27,11 +27,12 @@ export default {
   methods: {
     wheelEvent(event) {
       event.preventDefault();
-      if (event.deltaY > 0) {
-        setStage.call(this, { scale: (this.stage.scale -= 0.1) });
-      } else {
-        console.log(this.stage);
-        setStage.call(this, { scale: (this.stage.scale += 0.1) });
+      if (event.ctrlKey) {
+        if (event.deltaY > 0 && this.stage.scale > 0.6) {
+          setStage.call(this, { scale: (this.stage.scale -= 0.1) });
+        } else if (this.stage.scale < 3) {
+          setStage.call(this, { scale: (this.stage.scale += 0.1) });
+        }
       }
     },
   },

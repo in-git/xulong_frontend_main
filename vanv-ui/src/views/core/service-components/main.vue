@@ -42,27 +42,29 @@
       class="main-board relative"
       ref="stage"
       :class="[{ 'cursor-grab': comStage.draggable }]"
+      :style="comStageStyle"
     >
-      <div :style="comStageStyle" class="w-100 h-100">
-        <!-- 图形列表 -->
-        <vue-draggable-resizable
-          :parent="comStage.parent"
-          :w="comStage.w"
-          :h="comStage.h"
-          className="template-class"
-          :resizable="comStage.resizable"
-          :x="comStage.x"
-          :y="comStage.y"
-          :draggable="comStage.draggable"
-          :scale="4"
-        >
-          <!-- 宽高 -->
-          <div class="absolute config-width">{{ comStage.w }}px</div>
-          <div class="absolute config-height flex align-center">
-            <span>{{ comStage.h }}px</span>
-          </div>
-        </vue-draggable-resizable>
-      </div>
+      <!-- 图形列表 -->
+      <vue-draggable-resizable
+        :parent="comStage.parent"
+        :w="comStage.w"
+        :h="comStage.h"
+        className="template-class"
+        :resizable="comStage.resizable"
+        :x="comStage.x"
+        :y="comStage.y"
+        :draggable="comStage.draggable"
+        :scale-ratio="comStage.scale"
+        :scale="4"
+        :snap="true"
+        :snap-tolerance="5"
+      >
+        <!-- 宽高 -->
+        <div class="absolute config-width">{{ comStage.w }}px</div>
+        <div class="absolute config-height flex align-center">
+          <span>{{ comStage.h }}px</span>
+        </div>
+      </vue-draggable-resizable>
     </div>
     <board-tools />
   </div>
