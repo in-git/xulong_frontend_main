@@ -42,36 +42,40 @@
       class="main-board relative"
       ref="stage"
       :class="[{ 'cursor-grab': comStage.draggable }]"
-      :style="comStageStyle"
+      @dblclick.stop="resetStage"
     >
-      <!-- 图形列表 -->
-      <vue-draggable-resizable
-        :parent="comStage.parent"
-        :w="comStage.w"
-        :h="comStage.h"
-        className="template-class"
-        :resizable="comStage.resizable"
-        :x="comStage.x"
-        :y="comStage.y"
-        :draggable="comStage.draggable"
-        :scale-ratio="comStage.scale"
-        :scale="4"
-        :snap="true"
-        :snap-tolerance="5"
-      >
-        <!-- 宽高 -->
-        <div class="absolute config-width">{{ comStage.w }}px</div>
-        <div class="absolute config-height flex align-center">
-          <span>{{ comStage.h }}px</span>
-        </div>
-        <div
-          class="absolute config-scale"
-          :style="comSubScale"
-          v-show="showScale"
+      <div class="w-100 h-100" :style="comStageStyle">
+        <!-- 图形列表 -->
+        <vue-draggable-resizable
+          :parent="stage.parent"
+          :w="stage.w"
+          :h="stage.h"
+          className="stage-class"
+          :resizable="stage.resizable"
+          :x="stage.x"
+          :y="stage.y"
+          :draggable="stage.draggable"
+          :scale-ratio="stage.scale"
+          :scale="4"
+          :snap="true"
+          :snap-tolerance="5"
+          :prevent-deactivation="false"
+          @onDrag="stageDrag"
         >
-          {{ (parseFloat(comStage.scale) * 100).toFixed(0) }}%
-        </div>
-      </vue-draggable-resizable>
+          <!-- 宽高 -->
+          <div class="absolute config-width">{{ comStage.w }}px</div>
+          <div class="absolute config-height flex align-center">
+            <span>{{ comStage.h }}px</span>
+          </div>
+          <div
+            class="absolute config-scale"
+            :style="comSubScale"
+            v-show="showScale"
+          >
+            {{ (parseFloat(comStage.scale) * 100).toFixed(0) }}%
+          </div>
+        </vue-draggable-resizable>
+      </div>
     </div>
     <board-tools />
   </div>
@@ -82,6 +86,7 @@ import boardTools from "./board-tools.vue";
 import VueDraggableResizable from "./vue-draggable-resizable.vue";
 import "../service-components/vue-draggable-resizable.css";
 import { mapGetters } from "vuex";
+import { resetStage, setStage } from "../mixin/store";
 export default {
   components: { boardTools, VueDraggableResizable },
   data() {
@@ -118,6 +123,15 @@ export default {
       return {
         transform: `scale(#{this.scale})`,
       };
+    },
+    /* 重置画布 */
+    resetStage() {
+      console.log("run");
+      resetStage.call(this);
+    },
+    /* 主画布被拖拽 */
+    stageDrag(x, y) {
+      setStage.call(this, { x, y });
     },
   },
   watch: {
@@ -173,12 +187,7 @@ $nav-height: 50px;
 
 .stage-class {
   border: 1px solid var(--primary);
-  width: 100%;
-  height: 100%;
-}
-.template-class {
-  border: 1px solid var(--primary);
-  background-color: white;
+  margin: 0 !important;
 }
 .config-scale {
   left: calc(50% - 20px);

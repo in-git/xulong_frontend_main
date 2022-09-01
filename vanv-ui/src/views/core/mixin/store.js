@@ -8,3 +8,7 @@ export const zoom = function (number) {
   console.log(number > 3, number < 0.6);
   this.$store.commit("template/setStage", { scale: number });
 };
+
+export const resetStage = function () {
+  this.$store.commit("template/resetStage");
+};

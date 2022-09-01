@@ -26,6 +26,11 @@ const mutations = {
       kv,
     });
   },
+  resetStage(state) {
+    state.stage.x = 0;
+    state.stage.y = 0;
+    state.stage.scale = 1;
+  },
 };
 
 const actions = {};
