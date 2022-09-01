@@ -15,6 +15,13 @@ const state = {
     ph: 0,
   },
   templateList: [],
+  /* 右键菜单 */
+  contextmenu: {
+    x: 100,
+    y: 100,
+    show: false,
+    list: [],
+  },
 };
 /* 设置属性 */
 function setAttr(state, { keyName, kv }) {
@@ -36,8 +43,18 @@ const mutations = {
     let { pw, ph, w, h } = state.stage;
     state.stage.x = pw / 2 - w / 2;
     state.stage.y = ph / 2 - h / 2;
-    console.log(state.stage.y,pw,ph);
+    console.log(state.stage.y, pw, ph);
     state.stage.scale = 1;
+  },
+  showContextmenu(state,kv) {
+    setAttr(state, {
+      keyName: "contextmenu",
+      kv,
+    });
+    
+  },
+  hideContextmenu(stage) {
+    stage.contextmenu.show = false;
   },
 };
 

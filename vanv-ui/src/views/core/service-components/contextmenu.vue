@@ -1,0 +1,57 @@
+<template>
+  <drag
+    :x="contextmenu.x"
+    :y="contextmenu.y"
+    :style="comStyle"
+    v-if="list.length > 0 && contextmenu.show"
+  >
+    <ul class="_contextmenu_ border-2 bg-white py-2">
+      <li
+        v-for="(item, key) in list"
+        :key="key"
+        class="p-2 px-4"
+        @click="item.action"
+      >
+        <i class="mr-4 text-16" :class="item.icon"></i>
+        <span v-text="item.text"></span>
+      </li>
+    </ul>
+  </drag>
+</template>
+
+<script>
+import { mapGetters } from "vuex";
+import drag from "../components/drag.vue";
+export default {
+  components: { drag },
+  props: {
+    list: {
+      type: Array,
+      default: () => [],
+    },
+  },
+  computed: {
+    ...mapGetters(["contextmenu"]),
+    comStyle() {
+      return {
+        width: "160px",
+      };
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+._contextmenu_ {
+  border: 1px solid #eee;
+  background-color: white;
+  color: #999;
+
+  li {
+    cursor: pointer;
+    &:hover {
+      background-color: #eee;
+    }
+  }
+}
+</style>

@@ -19,5 +19,7 @@ const getters = {
   stage: (state) => state.template.stage,
   /* 所有配置 */
   templateList: (state) => state.template.templateList,
+  /* 右键菜单 */
+  contextmenu: (state) => state.template.contextmenu,
 };
 export default getters;

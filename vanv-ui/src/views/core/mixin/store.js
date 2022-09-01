@@ -12,3 +12,15 @@ export const zoom = function (number) {
 export const resetStage = function () {
   this.$store.commit("template/resetStage");
 };
+
+export const showContextmenu = function (x, y, list) {
+  this.$store.commit("template/showContextmenu", {
+    show: true,
+    x,
+    y,
+    list,
+  });
+};
+export const hideContextmenu = function () {
+  this.$store.commit("template/hideContextmenu");
+};

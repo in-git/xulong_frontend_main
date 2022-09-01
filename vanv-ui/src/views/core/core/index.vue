@@ -3,6 +3,7 @@
     <pannel></pannel>
     <Main></Main>
     <config></config>
+    <contextmenu :list="contextmenu.list"></contextmenu>
   </div>
 </template>
 
@@ -15,9 +16,10 @@ import Main from "../service-components/main.vue";
 import Config from "../service-components/config.vue";
 import { setStage, zoom } from "../mixin/store";
 import { mapGetters } from "vuex";
+import Contextmenu from "../service-components/contextmenu.vue";
 
 export default {
-  components: { pannel, Main, Config },
+  components: { pannel, Main, Config, Contextmenu },
   mounted() {
     this.$store.commit("app/CLOSE_SIDEBAR");
     window.addEventListener("wheel", this.wheelEvent, {
@@ -40,7 +42,7 @@ export default {
     window.removeEventListener("wheel", this.wheelEvent);
   },
   computed: {
-    ...mapGetters(["stage"]),
+    ...mapGetters(["stage","contextmenu"]),
     keyMap() {
       return {
         space: {

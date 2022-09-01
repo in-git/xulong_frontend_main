@@ -40,13 +40,16 @@
     <!-- 主画板 -->
     <div
       class="main-board relative"
-      :class="[{ 'cursor-grab': comStage.draggable }]"
+      :class="[{ 'cursor-grab': stage.draggable }]"
       @dblclick.stop="resetStage"
+      @contextmenu.prevent.stop="stageContenxtmenu"
+      @mousedown="stageMousedown"
     >
       <div ref="stage" class="w-100 h-100" :style="comStageStyle">
         <!-- 图形列表 -->
         <vue-draggable-resizable
           :parent="stage.parent"
+          @contextmenu.stop.prevent="contextmenu"
           :w="stage.w"
           :h="stage.h"
           className="stage-class"
@@ -61,22 +64,21 @@
           :prevent-deactivation="false"
           :onDrag="stageDrag"
         >
-
-        <div>
-          {{stage}}
-        </div>
+          <div>
+            {{ stage }}
+          </div>
           <!-- 属性配置区域 -->
           <!-- 宽高 -->
-          <div class="absolute config-width">{{ comStage.w }}px</div>
+          <div class="absolute config-width">{{ stage.w }}px</div>
           <div class="absolute config-height flex align-center">
-            <span>{{ comStage.h }}px</span>
+            <span>{{ stage.h }}px</span>
           </div>
           <div
             class="absolute config-scale"
             :style="comSubScale"
             v-show="showScale"
           >
-            {{ (parseFloat(comStage.scale) * 100).toFixed(0) }}%
+            {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
           </div>
           <!-- 属性配置区域 -->
         </vue-draggable-resizable>
@@ -91,7 +93,12 @@ import boardTools from "./board-tools.vue";
 import VueDraggableResizable from "./vue-draggable-resizable.vue";
 import "../service-components/vue-draggable-resizable.css";
 import { mapGetters } from "vuex";
-import { resetStage, setStage } from "../mixin/store";
+import {
+  hideContextmenu,
+  resetStage,
+  setStage,
+  showContextmenu,
+} from "../mixin/store";
 export default {
   components: { boardTools, VueDraggableResizable },
   data() {
@@ -108,6 +115,17 @@ export default {
       ],
       templateList: [],
       showScale: false,
+      contextmenuList: [
+        {
+          text: "复原面板",
+          icon: "el-icon-star-off",
+          action: () => {
+            console.log("click");
+            resetStage.call(this)
+            hideContextmenu.call(this)
+          },
+        },
+      ],
     };
   },
   mounted() {
@@ -118,9 +136,7 @@ export default {
   },
   computed: {
     ...mapGetters(["stage"]),
-    comStage() {
-      return this.stage;
-    },
+    /* 主画布样式,用于缩放 */
     comStageStyle() {
       return {
         transform: `scale(${this.stage.scale})`,
@@ -153,6 +169,24 @@ export default {
         ph: h,
       });
     },
+    /* 主画布右键菜单 */
+    stageContenxtmenu(event) {
+      console.log("stageContenxtmenu");
+      showContextmenu.call(this, event.x, event.y, this.contextmenuList);
+    },
+    /*  */
+    contextmenuAction(item) {
+      item.action.call(this);
+      // hideContextmenu.call(this);
+    },
+    stageMousedown() {
+      hideContextmenu.call(this);
+    },
+
+    /*  */
+    contextmenu(){
+      console.log("run");
+    }
   },
   watch: {
     "stage.scale"() {
