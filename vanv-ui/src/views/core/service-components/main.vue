@@ -38,55 +38,31 @@
     </div>
 
     <!-- 主画板 -->
-    <div class="main-board relative">
-      <vue-draggable-resizable
-        :parent="comStage.parent"
-        :w="comStage.w"
-        :h="comStage.h"
-        className="parent-class"
-        :resizable="comStage.resizable"
-        :x="comStage.x"
-        :y="comStage.y"
-      >
+    <div
+      class="main-board relative"
+      ref="stage"
+      :class="[{ 'cursor-grab': comStage.draggable }]"
+    >
+      <div :style="comStageStyle" class="w-100 h-100">
         <!-- 图形列表 -->
         <vue-draggable-resizable
-          :scale-ratio="stage.scale"
-          :handles="v.handles"
-          :w="v.width"
-          :h="v.height"
-          :draggable="v.draggable"
-          :parent="true"
-          :snap="true"
-          :snap-tolerance="5"
-          v-for="(v, k) in templateList"
-          :key="k"
-          :class="[
-            'draggable-resizable',
-            { active: v.active },
-            `class-${v.class}`,
-          ]"
-          :x="v.x"
-          :y="v.y"
-          ref="items"
-          :grid="v.grid"
-          :min-height="v.minHeight"
-          :min-width="v.minWidth"
-          :lockAspectRatio="v.lockAspectRatio"
-          :prevent-deactivation="false"
-          v-show="v.show"
-          :data-key="k"
-          :z="v.z"
-          :id="v.id"
-          :maxHeight="v.maxHeight"
-          :maxWidth="v.maxWidth"
-          :scale="v.scale"
-        ></vue-draggable-resizable>
-
-        <div class="absolute config-width">{{ comStage.w }}px</div>
-        <div class="absolute config-height flex align-center">
-          <span>{{ comStage.h }}px</span>
-        </div>
-      </vue-draggable-resizable>
+          :parent="comStage.parent"
+          :w="comStage.w"
+          :h="comStage.h"
+          className="template-class"
+          :resizable="comStage.resizable"
+          :x="comStage.x"
+          :y="comStage.y"
+          :draggable="comStage.draggable"
+          :scale="4"
+        >
+          <!-- 宽高 -->
+          <div class="absolute config-width">{{ comStage.w }}px</div>
+          <div class="absolute config-height flex align-center">
+            <span>{{ comStage.h }}px</span>
+          </div>
+        </vue-draggable-resizable>
+      </div>
     </div>
     <board-tools />
   </div>
@@ -114,22 +90,15 @@ export default {
       templateList: [],
     };
   },
-  mounted() {
-    console.log(this.stage);
-  },
+  mounted() {},
   computed: {
     ...mapGetters(["stage"]),
     comStage() {
-      var { w, h, parent, resizable, x, y } = this.stage;
-      x = (1000 - w) / 2;
-      y = (window.innerHeight - h - 150) / 2;
+      return this.stage;
+    },
+    comStageStyle() {
       return {
-        w,
-        h,
-        parent,
-        resizable,
-        x,
-        y,
+        transform: `scale(${this.stage.scale})`,
       };
     },
   },
@@ -158,12 +127,14 @@ $nav-height: 50px;
 .core-main {
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   height: 100%;
   ._main_nav_ {
     height: $nav-height;
     line-height: $nav-height;
     background: #fff;
-    min-width: 1000px;
+    min-width: 800px;
+    z-index: 10;
   }
   .main-board {
     height: calc(100% - 50px);
@@ -173,9 +144,13 @@ $nav-height: 50px;
   font-weight: normal;
 }
 
-.parent-class {
+.stage-class {
   border: 1px solid var(--primary);
-  border-radius: 5px;
-  background-color: #fff;
+  width: 100%;
+  height: 100%;
+}
+.template-class {
+  border: 1px solid var(--primary);
+  background-color: white;
 }
 </style>

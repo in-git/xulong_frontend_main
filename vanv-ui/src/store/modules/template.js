@@ -1,19 +1,32 @@
 const state = {
+  /* 模板 */
   stage: {
-    /* 放大缩小界面 */
-    scale: 1,
     w: 640,
     h: 384,
     parent: true,
-    /* 默认禁止调整大小 */
     resizable: false,
+    draggable: false,
     x: 0,
     y: 0,
+    scale: 1,
   },
   templateList: [],
 };
-
-const mutations = {};
+/* 设置属性 */
+function setAttr(state, { keyName, kv }) {
+  for (const key in kv) {
+    state[keyName][key] = kv[key];
+  }
+}
+const mutations = {
+  // map:{w:12}
+  setStage(state, kv) {
+    setAttr(state, {
+      keyName: "stage",
+      kv,
+    });
+  },
+};
 
 const actions = {};
 

@@ -50,7 +50,7 @@ export default {
           icon: "el-icon-refresh-left",
           desc: "撤销",
           color: "gray",
-          disabled: false,
+          disabled: true,
         },
         {
           icon: "el-icon-refresh-right",

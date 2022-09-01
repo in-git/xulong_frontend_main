@@ -1,5 +1,5 @@
 <template>
-  <div class="core flex px-2">
+  <div class="core flex px-2" v-hotkey="keyMap">
     <pannel></pannel>
     <Main></Main>
     <config></config>
@@ -13,22 +13,46 @@ import "./theme.css";
 import pannel from "../service-components/pannel.vue";
 import Main from "../service-components/main.vue";
 import Config from "../service-components/config.vue";
+import { setStage } from "../mixin/store";
+import { mapGetters } from "vuex";
+
 export default {
   components: { pannel, Main, Config },
   mounted() {
     this.$store.commit("app/CLOSE_SIDEBAR");
-    window.addEventListener("wheel", this.cancelEvent, {
+    window.addEventListener("wheel", this.wheelEvent, {
       passive: false,
     });
   },
   methods: {
-    cancelEvent(event) {
+    wheelEvent(event) {
       event.preventDefault();
+      if (event.deltaY > 0) {
+        setStage.call(this, { scale: (this.stage.scale -= 0.1) });
+      } else {
+        console.log(this.stage);
+        setStage.call(this, { scale: (this.stage.scale += 0.1) });
+      }
     },
   },
   destroyed() {
-    console.log("run");
-    window.removeEventListener("wheel", this.cancelEvent);
+    window.removeEventListener("wheel", this.wheelEvent);
+  },
+  computed: {
+    ...mapGetters(["stage"]),
+    keyMap() {
+      return {
+        space: {
+          keydown: () => {
+            console.log("space");
+            setStage.call(this, { draggable: true });
+          },
+          keyup: () => {
+            setStage.call(this, { draggable: false });
+          },
+        },
+      };
+    },
   },
 };
 </script>

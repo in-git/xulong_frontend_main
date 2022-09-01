@@ -26,7 +26,6 @@ import {
   handleTree,
 } from "@/utils/ruoyi";
 
-
 import Pagination from "@/components/Pagination";
 // 自定义表格工具扩展
 import RightToolbar from "@/components/RightToolbar";
@@ -64,6 +63,9 @@ Vue.component("RightToolbar", RightToolbar);
 
 Vue.use(permission);
 import "in-less";
+import VueHotkey from "v-hotkey";
+
+Vue.use(VueHotkey);
 /**
  * If you don't want to use mock-server
  * you want to use MockJs for mock api

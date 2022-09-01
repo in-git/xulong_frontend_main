@@ -8,14 +8,15 @@
       [classNameDraggable]: draggable,
       [classNameResizable]: resizable
     }, className]"
-    @mousedown="elementDown"
+    @mousedown="elementMouseDown"
     @touchstart="elementTouchDown"
+    @contextmenu="onContextMenu"
   >
     <div
       v-for="handle in actualHandles"
       :key="handle"
       :class="[classNameHandle, classNameHandle + '-' + handle]"
-      :style="{display: enabled ? 'block' : 'none'}"
+      :style="handleStyle(handle)"
       @mousedown.stop.prevent="handleDown(handle, $event)"
       @touchstart.stop.prevent="handleTouchDown(handle, $event)"
     >
@@ -26,7 +27,9 @@
 </template>
 
 <script>
-import { matchesSelectorToParentElements, addEvent, removeEvent } from './utils/dom'
+import { matchesSelectorToParentElements, getComputedSize, addEvent, removeEvent } from './utils/dom'
+import { computeWidth, computeHeight, restrictToBounds, snapToGrid } from './utils/fns'
+
 const events = {
   mouse: {
     start: 'mousedown',
@@ -39,6 +42,7 @@ const events = {
     stop: 'touchend'
   }
 }
+
 // 禁止用户选取
 const userSelectNone = {
   userSelect: 'none',
@@ -53,7 +57,9 @@ const userSelectAuto = {
   WebkitUserSelect: 'auto',
   MsUserSelect: 'auto'
 }
+
 let eventsFor = events.mouse
+
 export default {
   replace: true,
   name: 'vue-draggable-resizable',
@@ -116,14 +122,24 @@ export default {
       default: false
     },
     w: {
-      type: Number,
+      type: [Number, String],
       default: 200,
-      validator: (val) => val > 0
+      validator: (val) => {
+        if (typeof val === 'number') {
+          return val > 0
+        }
+        return val === 'auto'
+      }
     },
     h: {
-      type: Number,
+      type: [Number, String],
       default: 200,
-      validator: (val) => val > 0
+      validator: (val) => {
+        if (typeof val === 'number') {
+          return val > 0
+        }
+        return val === 'auto'
+      }
     },
     minWidth: {
       type: Number,
@@ -147,13 +163,11 @@ export default {
     },
     x: {
       type: Number,
-      default: 0,
-      validator: (val) => typeof val === 'number'
+      default: 0
     },
     y: {
       type: Number,
-      default: 0,
-      validator: (val) => typeof val === 'number'
+      default: 0
     },
     z: {
       type: [String, Number],
@@ -165,6 +179,7 @@ export default {
       default: () => ['tl', 'tm', 'tr', 'mr', 'br', 'bm', 'bl', 'ml'],
       validator: (val) => {
         const s = new Set(['tl', 'tm', 'tr', 'mr', 'br', 'bm', 'bl', 'ml'])
+
         return new Set(val.filter(h => s.has(h))).size === val.length
       }
     },
@@ -191,11 +206,19 @@ export default {
     },
     onDragStart: {
       type: Function,
-      default: null
+      default: () => true
+    },
+    onDrag: {
+      type: Function,
+      default: () => true
     },
     onResizeStart: {
       type: Function,
-      default: null
+      default: () => true
+    },
+    onResize: {
+      type: Function,
+      default: () => true
     },
     // 冲突检测
     isConflictCheck: {
@@ -218,27 +241,42 @@ export default {
       type: Number,
       default: 1,
       validator: (val) => typeof val === 'number'
+    },
+    // handle是否缩放
+    handleInfo: {
+      type: Object,
+      default: () => {
+        return {
+          size: 8,
+          offset: -5,
+          switch: true
+        }
+      }
     }
   },
+
   data: function () {
     return {
-      rawWidth: this.w,
-      rawHeight: this.h,
-      rawLeft: this.x,
-      rawTop: this.y,
-      rawRight: null,
-      rawBottom: null,
       left: this.x,
       top: this.y,
       right: null,
       bottom: null,
-      aspectFactor: this.w / this.h,
+
+      width: null,
+      height: null,
+      widthTouched: false,
+      heightTouched: false,
+      aspectFactor: null,
+
       parentWidth: null,
       parentHeight: null,
+
       minW: this.minWidth,
       minH: this.minHeight,
+
       maxW: this.maxWidth,
       maxH: this.maxHeight,
+
       handle: null,
       enabled: this.active,
       resizing: false,
@@ -246,23 +284,38 @@ export default {
       zIndex: this.z
     }
   },
+
   created: function () {
     // eslint-disable-next-line 无效的prop：minWidth不能大于maxWidth
     if (this.maxWidth && this.minWidth > this.maxWidth) console.warn('[Vdr warn]: Invalid prop: minWidth cannot be greater than maxWidth')
     // eslint-disable-next-line 无效prop：minHeight不能大于maxHeight'
     if (this.maxWidth && this.minHeight > this.maxHeight) console.warn('[Vdr warn]: Invalid prop: minHeight cannot be greater than maxHeight')
+
     this.resetBoundsAndMouseState()
   },
   mounted: function () {
     if (!this.enableNativeDrag) {
       this.$el.ondragstart = () => false
     }
-    [this.parentWidth, this.parentHeight] = this.getParentSize()
-    this.rawRight = this.parentWidth - this.rawWidth - this.rawLeft
-    this.rawBottom = this.parentHeight - this.rawHeight - this.rawTop
+
+    const [parentWidth, parentHeight] = this.getParentSize()
+
+    this.parentWidth = parentWidth
+    this.parentHeight = parentHeight
+    const [width, height] = getComputedSize(this.$el)
+    this.aspectFactor = (this.w !== 'auto' ? this.w : width) / (this.h !== 'auto' ? this.h : height)
+    this.width = this.w !== 'auto' ? this.w : width
+    this.height = this.h !== 'auto' ? this.h : height
+    this.right = this.parentWidth - this.width - this.left
+    this.bottom = this.parentHeight - this.height - this.top
+
     this.settingAttribute()
-    addEvent(document.documentElement, 'mousedown', this.deselect)
-    addEvent(document.documentElement, 'touchend touchcancel', this.deselect)
+
+    // 优化：取消选中的行为优先绑定在父节点上
+    const parentElement = this.$el.parentNode
+    addEvent(parentElement || document.documentElement, 'mousedown', this.deselect)
+    addEvent(parentElement || document.documentElement, 'touchend touchcancel', this.deselect)
+
     addEvent(window, 'resize', this.checkParentSize)
   },
   beforeDestroy: function () {
@@ -272,12 +325,19 @@ export default {
     removeEvent(document.documentElement, 'touchmove', this.move)
     removeEvent(document.documentElement, 'mouseup', this.handleUp)
     removeEvent(document.documentElement, 'touchend touchcancel', this.deselect)
+
     removeEvent(window, 'resize', this.checkParentSize)
   },
+
   methods: {
+    // 右键菜单
+    onContextMenu (e) {
+      this.$emit('contextmenu', e)
+    },
     // 重置边界和鼠标状态
     resetBoundsAndMouseState () {
       this.mouseClickPosition = { mouseX: 0, mouseY: 0, x: 0, y: 0, w: 0, h: 0 }
+
       this.bounds = {
         minLeft: null,
         maxLeft: null,
@@ -293,10 +353,10 @@ export default {
     checkParentSize () {
       if (this.parent) {
         const [newParentWidth, newParentHeight] = this.getParentSize()
-        const deltaX = this.parentWidth - newParentWidth
-        const deltaY = this.parentHeight - newParentHeight
-        this.rawRight -= deltaX
-        this.rawBottom -= deltaY
+        // 修复父元素改变大小后，组件resizing时活动异常
+        this.right = newParentWidth - this.width - this.left
+        this.bottom = newParentHeight - this.height - this.top
+
         this.parentWidth = newParentWidth
         this.parentHeight = newParentHeight
       }
@@ -317,43 +377,66 @@ export default {
         }
         return [parentNode.offsetWidth, parentNode.offsetHeight]
       }
+
       return [null, null]
     },
     // 元素触摸按下
     elementTouchDown (e) {
       eventsFor = events.touch
+
+      this.elementDown(e)
+    },
+    elementMouseDown (e) {
+      eventsFor = events.mouse
       this.elementDown(e)
     },
     // 元素按下
     elementDown (e) {
+      if (e instanceof MouseEvent && e.which !== 1) {
+        return
+      }
+
       const target = e.target || e.srcElement
+
       if (this.$el.contains(target)) {
-        if (this.onDragStart && this.onDragStart(e) === false) {
+        if (this.onDragStart(e) === false) {
           return
         }
+
         if (
           (this.dragHandle && !matchesSelectorToParentElements(target, this.dragHandle, this.$el)) ||
           (this.dragCancel && matchesSelectorToParentElements(target, this.dragCancel, this.$el))
         ) {
+          this.dragging = false
+
           return
         }
+
         if (!this.enabled) {
           this.enabled = true
+
           this.$emit('activated')
           this.$emit('update:active', true)
         }
+
         if (this.draggable) {
           this.dragging = true
         }
+
         this.mouseClickPosition.mouseX = e.touches ? e.touches[0].pageX : e.pageX
         this.mouseClickPosition.mouseY = e.touches ? e.touches[0].pageY : e.pageY
+
         this.mouseClickPosition.left = this.left
         this.mouseClickPosition.right = this.right
         this.mouseClickPosition.top = this.top
         this.mouseClickPosition.bottom = this.bottom
+        this.mouseClickPosition.w = this.width
+        this.mouseClickPosition.h = this.height
+
         if (this.parent) {
           this.bounds = this.calcDragLimits()
         }
+
         addEvent(document.documentElement, eventsFor.move, this.move)
         addEvent(document.documentElement, eventsFor.stop, this.handleUp)
       }
@@ -361,13 +444,13 @@ export default {
     // 计算移动范围
     calcDragLimits () {
       return {
-        minLeft: (this.parentWidth + this.left) % this.grid[0],
+        minLeft: this.left % this.grid[0],
         maxLeft: Math.floor((this.parentWidth - this.width - this.left) / this.grid[0]) * this.grid[0] + this.left,
-        minRight: (this.parentWidth + this.right) % this.grid[0],
+        minRight: this.right % this.grid[0],
         maxRight: Math.floor((this.parentWidth - this.width - this.right) / this.grid[0]) * this.grid[0] + this.right,
-        minTop: (this.parentHeight + this.top) % this.grid[1],
+        minTop: this.top % this.grid[1],
         maxTop: Math.floor((this.parentHeight - this.height - this.top) / this.grid[1]) * this.grid[1] + this.top,
-        minBottom: (this.parentHeight + this.bottom) % this.grid[1],
+        minBottom: this.bottom % this.grid[1],
         maxBottom: Math.floor((this.parentHeight - this.height - this.bottom) / this.grid[1]) * this.grid[1] + this.bottom
       }
     },
@@ -375,27 +458,38 @@ export default {
     deselect (e) {
       const target = e.target || e.srcElement
       const regex = new RegExp(this.className + '-([trmbl]{2})', '')
+
       if (!this.$el.contains(target) && !regex.test(target.className)) {
         if (this.enabled && !this.preventDeactivation) {
           this.enabled = false
+
           this.$emit('deactivated')
           this.$emit('update:active', false)
         }
-        removeEvent(document.documentElement, eventsFor.move, this.handleMove)
+
+        removeEvent(document.documentElement, eventsFor.move, this.handleResize)
       }
+
       this.resetBoundsAndMouseState()
     },
     // 控制柄触摸按下
     handleTouchDown (handle, e) {
       eventsFor = events.touch
+
       this.handleDown(handle, e)
     },
     // 控制柄按下
     handleDown (handle, e) {
-      if (this.onResizeStart && this.onResizeStart(handle, e) === false) {
+      if (e instanceof MouseEvent && e.which !== 1) {
         return
       }
+
+      if (this.onResizeStart(handle, e) === false) {
+        return
+      }
+
       if (e.stopPropagation) e.stopPropagation()
+
       // Here we avoid a dangerous recursion by faking
       // corner handles as middle handles
       if (this.lockAspectRatio && !handle.includes('m')) {
@@ -403,15 +497,21 @@ export default {
       } else {
         this.handle = handle
       }
+
       this.resizing = true
+
       this.mouseClickPosition.mouseX = e.touches ? e.touches[0].pageX : e.pageX
       this.mouseClickPosition.mouseY = e.touches ? e.touches[0].pageY : e.pageY
       this.mouseClickPosition.left = this.left
       this.mouseClickPosition.right = this.right
       this.mouseClickPosition.top = this.top
       this.mouseClickPosition.bottom = this.bottom
+      this.mouseClickPosition.w = this.width
+      this.mouseClickPosition.h = this.height
+
       this.bounds = this.calcResizeLimits()
-      addEvent(document.documentElement, eventsFor.move, this.handleMove)
+
+      addEvent(document.documentElement, eventsFor.move, this.handleResize)
       addEvent(document.documentElement, eventsFor.stop, this.handleUp)
     },
     // 计算调整大小范围
@@ -420,6 +520,7 @@ export default {
       let minH = this.minH
       let maxW = this.maxW
       let maxH = this.maxH
+
       const aspectFactor = this.aspectFactor
       const [gridX, gridY] = this.grid
       const width = this.width
@@ -428,12 +529,14 @@ export default {
       const top = this.top
       const right = this.right
       const bottom = this.bottom
+
       if (this.lockAspectRatio) {
         if (minW / minH > aspectFactor) {
           minH = minW / aspectFactor
         } else {
           minW = aspectFactor * minH
         }
+
         if (maxW && maxH) {
           maxW = Math.min(maxW, aspectFactor * maxH)
           maxH = Math.min(maxH, maxW / aspectFactor)
@@ -443,8 +546,10 @@ export default {
           maxW = aspectFactor * maxH
         }
       }
+
       maxW = maxW - (maxW % gridX)
       maxH = maxH - (maxH % gridY)
+
       const limits = {
         minLeft: null,
         maxLeft: null,
@@ -455,23 +560,27 @@ export default {
         minBottom: null,
         maxBottom: null
       }
+
       if (this.parent) {
-        limits.minLeft = (this.parentWidth + left) % gridX
+        limits.minLeft = left % gridX
         limits.maxLeft = left + Math.floor((width - minW) / gridX) * gridX
-        limits.minTop = (this.parentHeight + top) % gridY
+        limits.minTop = top % gridY
         limits.maxTop = top + Math.floor((height - minH) / gridY) * gridY
-        limits.minRight = (this.parentWidth + right) % gridX
+        limits.minRight = right % gridX
         limits.maxRight = right + Math.floor((width - minW) / gridX) * gridX
-        limits.minBottom = (this.parentHeight + bottom) % gridY
+        limits.minBottom = bottom % gridY
         limits.maxBottom = bottom + Math.floor((height - minH) / gridY) * gridY
+
         if (maxW) {
           limits.minLeft = Math.max(limits.minLeft, this.parentWidth - right - maxW)
           limits.minRight = Math.max(limits.minRight, this.parentWidth - left - maxW)
         }
+
         if (maxH) {
           limits.minTop = Math.max(limits.minTop, this.parentHeight - bottom - maxH)
           limits.minBottom = Math.max(limits.minBottom, this.parentHeight - top - maxH)
         }
+
         if (this.lockAspectRatio) {
           limits.minLeft = Math.max(limits.minLeft, left - top * aspectFactor)
           limits.minTop = Math.max(limits.minTop, top - left / aspectFactor)
@@ -487,14 +596,17 @@ export default {
         limits.maxRight = right + Math.floor((width - minW) / gridX) * gridX
         limits.minBottom = null
         limits.maxBottom = bottom + Math.floor((height - minH) / gridY) * gridY
+
         if (maxW) {
           limits.minLeft = -(right + maxW)
           limits.minRight = -(left + maxW)
         }
+
         if (maxH) {
           limits.minTop = -(bottom + maxH)
           limits.minBottom = -(top + maxH)
         }
+
         if (this.lockAspectRatio && (maxW && maxH)) {
           limits.minLeft = Math.min(limits.minLeft, -(right + maxW))
           limits.minTop = Math.min(limits.minTop, -(maxH + bottom))
@@ -502,61 +614,176 @@ export default {
           limits.minBottom = Math.min(limits.minBottom, -top - maxH)
         }
       }
+
       return limits
     },
     // 移动
     move (e) {
       if (this.resizing) {
-        this.handleMove(e)
+        this.handleResize(e)
       } else if (this.dragging) {
-        this.elementMove(e)
+        this.handleDrag(e)
       }
     },
     // 元素移动
-    elementMove (e) {
+    async handleDrag  (e) {
       const axis = this.axis
       const grid = this.grid
+      const bounds = this.bounds
       const mouseClickPosition = this.mouseClickPosition
+
       const tmpDeltaX = axis && axis !== 'y' ? mouseClickPosition.mouseX - (e.touches ? e.touches[0].pageX : e.pageX) : 0
       const tmpDeltaY = axis && axis !== 'x' ? mouseClickPosition.mouseY - (e.touches ? e.touches[0].pageY : e.pageY) : 0
-      const [deltaX, deltaY] = this.snapToGrid(this.grid, tmpDeltaX, tmpDeltaY)
-      this.rawTop = mouseClickPosition.top - deltaY
-      this.rawBottom = mouseClickPosition.bottom + deltaY
-      this.rawLeft = mouseClickPosition.left - deltaX
-      this.rawRight = mouseClickPosition.right + deltaX
-      this.snapCheck()
+
+      const [deltaX, deltaY] = snapToGrid(grid, tmpDeltaX, tmpDeltaY, this.scaleRatio)
+
+      const left = restrictToBounds(mouseClickPosition.left - deltaX, bounds.minLeft, bounds.maxLeft)
+      const top = restrictToBounds(mouseClickPosition.top - deltaY, bounds.minTop, bounds.maxTop)
+      if (this.onDrag(left, top) === false) {
+        return
+      }
+      const right = restrictToBounds(mouseClickPosition.right + deltaX, bounds.minRight, bounds.maxRight)
+      const bottom = restrictToBounds(mouseClickPosition.bottom + deltaY, bounds.minBottom, bounds.maxBottom)
+      this.left = left
+      this.top = top
+      this.right = right
+      this.bottom = bottom
+
+      await this.snapCheck()
       this.$emit('dragging', this.left, this.top)
     },
+    moveHorizontally (val) {
+      const [deltaX, _] = snapToGrid(this.grid, val, this.top, this.scale)
+      const left = restrictToBounds(deltaX, this.bounds.minLeft, this.bounds.maxLeft)
+      this.left = left
+      this.right = this.parentWidth - this.width - left
+    },
+    moveVertically (val) {
+      const [_, deltaY] = snapToGrid(this.grid, this.left, val, this.scale)
+      const top = restrictToBounds(deltaY, this.bounds.minTop, this.bounds.maxTop)
+      this.top = top
+      this.bottom = this.parentHeight - this.height - top
+    },
     // 控制柄移动
-    handleMove (e) {
-      const handle = this.handle
+    handleResize (e) {
+      let left = this.left
+      let top = this.top
+      let right = this.right
+      let bottom = this.bottom
+
       const mouseClickPosition = this.mouseClickPosition
+      const lockAspectRatio = this.lockAspectRatio
+      const aspectFactor = this.aspectFactor
+
       const tmpDeltaX = mouseClickPosition.mouseX - (e.touches ? e.touches[0].pageX : e.pageX)
       const tmpDeltaY = mouseClickPosition.mouseY - (e.touches ? e.touches[0].pageY : e.pageY)
-      const [deltaX, deltaY] = this.snapToGrid(this.grid, tmpDeltaX, tmpDeltaY)
-      if (handle.includes('b')) {
-        this.rawBottom = mouseClickPosition.bottom + deltaY
-      } else if (handle.includes('t')) {
-        this.rawTop = mouseClickPosition.top - deltaY
+
+      if (!this.widthTouched && tmpDeltaX) {
+        this.widthTouched = true
       }
-      if (handle.includes('r')) {
-        this.rawRight = mouseClickPosition.right + deltaX
-      } else if (handle.includes('l')) {
-        this.rawLeft = mouseClickPosition.left - deltaX
+      if (!this.heightTouched && tmpDeltaY) {
+        this.heightTouched = true
       }
+      const [deltaX, deltaY] = snapToGrid(this.grid, tmpDeltaX, tmpDeltaY, this.scaleRatio)
+
+      if (this.handle.includes('b')) {
+        bottom = restrictToBounds(
+          mouseClickPosition.bottom + deltaY,
+          this.bounds.minBottom,
+          this.bounds.maxBottom
+        )
+        if (this.lockAspectRatio && this.resizingOnY) {
+          right = this.right - (this.bottom - bottom) * aspectFactor
+        }
+      } else if (this.handle.includes('t')) {
+        top = restrictToBounds(
+          mouseClickPosition.top - deltaY,
+          this.bounds.minTop,
+          this.bounds.maxTop
+        )
+        if (this.lockAspectRatio && this.resizingOnY) {
+          left = this.left - (this.top - top) * aspectFactor
+        }
+      }
+
+      if (this.handle.includes('r')) {
+        right = restrictToBounds(
+          mouseClickPosition.right + deltaX,
+          this.bounds.minRight,
+          this.bounds.maxRight
+        )
+        if (this.lockAspectRatio && this.resizingOnX) {
+          bottom = this.bottom - (this.right - right) / aspectFactor
+        }
+      } else if (this.handle.includes('l')) {
+        left = restrictToBounds(
+          mouseClickPosition.left - deltaX,
+          this.bounds.minLeft,
+          this.bounds.maxLeft
+        )
+        if (this.lockAspectRatio && this.resizingOnX) {
+          top = this.top - (this.left - left) / aspectFactor
+        }
+      }
+
+      const width = computeWidth(this.parentWidth, left, right)
+      const height = computeHeight(this.parentHeight, top, bottom)
+      if (this.onResize(this.handle, left, top, width, height) === false) {
+        return
+      }
+      this.left = left
+      this.top = top
+      this.right = right
+      this.bottom = bottom
+      this.width = width
+      this.height = height
       this.$emit('resizing', this.left, this.top, this.width, this.height)
+    },
+    changeWidth (val) {
+      const [newWidth, _] = snapToGrid(this.grid, val, 0, this.scale)
+      let right = restrictToBounds(
+        (this.parentWidth - newWidth - this.left),
+        this.bounds.minRight,
+        this.bounds.maxRight
+      )
+      let bottom = this.bottom
+      if (this.lockAspectRatio) {
+        bottom = this.bottom - (this.right - right) / this.aspectFactor
+      }
+      const width = computeWidth(this.parentWidth, this.left, right)
+      const height = computeHeight(this.parentHeight, this.top, bottom)
+      this.right = right
+      this.bottom = bottom
+      this.width = width
+      this.height = height
+    },
+    changeHeight (val) {
+      const [_, newHeight] = snapToGrid(this.grid, 0, val, this.scale)
+      let bottom = restrictToBounds(
+        (this.parentHeight - newHeight - this.top),
+        this.bounds.minBottom,
+        this.bounds.maxBottom
+      )
+      let right = this.right
+      if (this.lockAspectRatio) {
+        right = this.right - (this.bottom - bottom) * this.aspectFactor
+      }
+      const width = computeWidth(this.parentWidth, this.left, right)
+      const height = computeHeight(this.parentHeight, this.top, bottom)
+      this.right = right
+      this.bottom = bottom
+      this.width = width
+      this.height = height
     },
     // 从控制柄松开
     async handleUp (e) {
       this.handle = null
-      this.rawTop = this.top
-      this.rawBottom = this.bottom
-      this.rawLeft = this.left
-      this.rawRight = this.right
+
       // 初始化辅助线数据
       const temArr = new Array(3).fill({ display: false, position: '', origin: '', lineLength: '' })
       const refLine = { vLine: [], hLine: [] }
       for (let i in refLine) { refLine[i] = JSON.parse(JSON.stringify(temArr)) }
+
       if (this.resizing) {
         this.resizing = false
         await this.conflictCheck()
@@ -570,37 +797,32 @@ export default {
         this.$emit('dragstop', this.left, this.top)
       }
       this.resetBoundsAndMouseState()
-      removeEvent(document.documentElement, eventsFor.move, this.handleMove)
-    },
-    // 对齐网格
-    snapToGrid (grid, pendingX, pendingY) {
-      const x = Math.round(pendingX / grid[0]) * grid[0]
-      const y = Math.round(pendingY / grid[1]) * grid[1]
-      // return [x, y]
-      return [Math.floor(x / this.scaleRatio), Math.floor(y / this.scaleRatio)]
+      removeEvent(document.documentElement, eventsFor.move, this.handleResize)
     },
     // 新增方法 ↓↓↓
     // 设置属性
     settingAttribute () {
       // 设置冲突检测
-      this.isConflictCheck ? this.$el.setAttribute('data-is-check', 'true') : this.$el.setAttribute('data-is-check', 'false')
+      this.$el.setAttribute('data-is-check', `${this.isConflictCheck}`)
       // 设置对齐元素
-      this.snap ? this.$el.setAttribute('data-is-snap', 'true') : this.$el.setAttribute('data-is-snap', 'false')
+      this.$el.setAttribute('data-is-snap', `${this.snap}`)
     },
     // 冲突检测
     conflictCheck () {
-      const top = this.rawTop
-      const left = this.rawLeft
+      const top = this.top
+      const left = this.left
       const width = this.width
       const height = this.height
+
       if (this.isConflictCheck) {
         const nodes = this.$el.parentNode.childNodes // 获取当前父节点下所有子节点
         for (let item of nodes) {
           if (item.className !== undefined && !item.className.includes(this.classNameActive) && item.getAttribute('data-is-check') !== null && item.getAttribute('data-is-check') !== 'false') {
             const tw = item.offsetWidth
             const th = item.offsetHeight
-            const tl = item.offsetLeft
-            const tt = item.offsetTop
+            // 正则获取left与right
+            let [tl, tt] = this.formatTransformVal(item.style.transform)
+
             // 左上角与右下角重叠
             const tfAndBr = (top >= tt && left >= tl && tt + th > top && tl + tw > left) || (top <= tt && left < tl && top + height > tt && left + width > tl)
             // 右上角与左下角重叠
@@ -613,12 +835,16 @@ export default {
             const lAndR = (left >= tl && top >= tt && left < tl + tw && top < tt + th) || (top > tt && left <= tl && left + width > tl && top < tt + th)
             // 左边与右边重叠（高度不一样）
             const rAndL = (top <= tt && left >= tl && top + height > tt && left < tl + tw) || (top >= tt && left <= tl && top < tt + th && left + width > tl)
+
             // 如果冲突，就将回退到移动前的位置
             if (tfAndBr || brAndTf || bAndT || tAndB || lAndR || rAndL) {
-              this.rawTop = this.mouseClickPosition.top
-              this.rawLeft = this.mouseClickPosition.left
-              this.rawRight = this.mouseClickPosition.right
-              this.rawBottom = this.mouseClickPosition.bottom
+              this.top = this.mouseClickPosition.top
+              this.left = this.mouseClickPosition.left
+              this.right = this.mouseClickPosition.right
+              this.bottom = this.mouseClickPosition.bottom
+              this.width = this.mouseClickPosition.w
+              this.height = this.mouseClickPosition.h
+              this.$emit('resizing', this.left, this.top, this.width, this.height)
             }
           }
         }
@@ -629,16 +855,19 @@ export default {
       let width = this.width
       let height = this.height
       if (this.snap) {
-        let activeLeft = this.rawLeft
-        let activeRight = this.rawLeft + width
-        let activeTop = this.rawTop
-        let activeBottom = this.rawTop + height
+        let activeLeft = this.left
+        let activeRight = this.left + width
+        let activeTop = this.top
+        let activeBottom = this.top + height
+
         // 初始化辅助线数据
         const temArr = new Array(3).fill({ display: false, position: '', origin: '', lineLength: '' })
         const refLine = { vLine: [], hLine: [] }
         for (let i in refLine) { refLine[i] = JSON.parse(JSON.stringify(temArr)) }
+
         // 获取当前父节点下所有子节点
         const nodes = this.$el.parentNode.childNodes
+
         let tem = {
           value: { x: [[], [], []], y: [[], [], []] },
           display: [],
@@ -657,89 +886,96 @@ export default {
           if (item.className !== undefined && !item.className.includes(this.classNameActive) && item.getAttribute('data-is-snap') !== null && item.getAttribute('data-is-snap') !== 'false') {
             const w = item.offsetWidth
             const h = item.offsetHeight
-            const l = item.offsetLeft // 对齐目标的left
+            const [l, t] = this.formatTransformVal(item.style.transform)
             const r = l + w // 对齐目标right
-            const t = item.offsetTop// 对齐目标的top
             const b = t + h // 对齐目标的bottom
+
             const hc = Math.abs((activeTop + height / 2) - (t + h / 2)) <= this.snapTolerance // 水平中线
             const vc = Math.abs((activeLeft + width / 2) - (l + w / 2)) <= this.snapTolerance // 垂直中线
+
             const ts = Math.abs(t - activeBottom) <= this.snapTolerance // 从上到下
             const TS = Math.abs(b - activeBottom) <= this.snapTolerance // 从上到下
             const bs = Math.abs(t - activeTop) <= this.snapTolerance // 从下到上
             const BS = Math.abs(b - activeTop) <= this.snapTolerance // 从下到上
+
             const ls = Math.abs(l - activeRight) <= this.snapTolerance // 外左
             const LS = Math.abs(r - activeRight) <= this.snapTolerance // 外左
             const rs = Math.abs(l - activeLeft) <= this.snapTolerance // 外右
             const RS = Math.abs(r - activeLeft) <= this.snapTolerance // 外右
+
             tem['display'] = [ts, TS, bs, BS, hc, hc, ls, LS, rs, RS, vc, vc]
             tem['position'] = [t, b, t, b, t + h / 2, t + h / 2, l, r, l, r, l + w / 2, l + w / 2]
+
+            // fix：中线自动对齐，元素可能超过父元素边界的问题
             if (ts) {
               if (bln) {
-                this.rawTop = t - height
-                this.rawBottom = this.parentHeight - this.rawTop - height
+                this.top = Math.max(t - height, this.bounds.minTop)
+                this.bottom = this.parentHeight - this.top - height
               }
               tem.value.y[0].push(l, r, activeLeft, activeRight)
             }
             if (bs) {
               if (bln) {
-                this.rawTop = t
-                this.rawBottom = this.parentHeight - this.rawTop - height
+                this.top = t
+                this.bottom = this.parentHeight - this.top - height
               }
               tem.value.y[0].push(l, r, activeLeft, activeRight)
             }
             if (TS) {
               if (bln) {
-                this.rawTop = b - height
-                this.rawBottom = this.parentHeight - this.rawTop - height
+                this.top = Math.max(b - height, this.bounds.minTop)
+                this.bottom = this.parentHeight - this.top - height
               }
               tem.value.y[1].push(l, r, activeLeft, activeRight)
             }
             if (BS) {
               if (bln) {
-                this.rawTop = b
-                this.rawBottom = this.parentHeight - this.rawTop - height
+                this.top = b
+                this.bottom = this.parentHeight - this.top - height
               }
               tem.value.y[1].push(l, r, activeLeft, activeRight)
             }
+
             if (ls) {
               if (bln) {
-                this.rawLeft = l - width
-                this.rawRight = this.parentWidth - this.rawLeft - width
+                this.left = Math.max(l - width, this.bounds.minLeft)
+                this.right = this.parentWidth - this.left - width
               }
               tem.value.x[0].push(t, b, activeTop, activeBottom)
             }
             if (rs) {
               if (bln) {
-                this.rawLeft = l
-                this.rawRight = this.parentWidth - this.rawLeft - width
+                this.left = l
+                this.right = this.parentWidth - this.left - width
               }
               tem.value.x[0].push(t, b, activeTop, activeBottom)
             }
             if (LS) {
               if (bln) {
-                this.rawLeft = r - width
-                this.rawRight = this.parentWidth - this.rawLeft - width
+                this.left = Math.max(r - width, this.bounds.minLeft)
+                this.right = this.parentWidth - this.left - width
               }
               tem.value.x[1].push(t, b, activeTop, activeBottom)
             }
             if (RS) {
               if (bln) {
-                this.rawLeft = r
-                this.rawRight = this.parentWidth - this.rawLeft - width
+                this.left = r
+                this.right = this.parentWidth - this.left - width
               }
               tem.value.x[1].push(t, b, activeTop, activeBottom)
             }
+
             if (hc) {
               if (bln) {
-                this.rawTop = t + h / 2 - height / 2
-                this.rawBottom = this.parentHeight - this.rawTop - height
+                this.top = Math.max(t + h / 2 - height / 2, this.bounds.minTop)
+                this.bottom = this.parentHeight - this.top - height
               }
               tem.value.y[2].push(l, r, activeLeft, activeRight)
             }
             if (vc) {
               if (bln) {
-                this.rawLeft = l + w / 2 - width / 2
-                this.rawRight = this.parentWidth - this.rawLeft - width
+                this.left = Math.max(l + w / 2 - width / 2, this.bounds.minLeft)
+                this.right = this.parentWidth - this.left - width
               }
               tem.value.x[2].push(t, b, activeTop, activeBottom)
             }
@@ -797,16 +1033,74 @@ export default {
       }
       const bln = AllLength === 1
       return { groupWidth, groupHeight, groupLeft, groupTop, bln }
+    },
+    // 正则获取left与top
+    formatTransformVal (string) {
+      let [left, top] = string.replace(/[^0-9\-,]/g, '').split(',')
+      if (top === undefined) top = 0
+      return [+left, +top]
     }
   },
   computed: {
+    handleStyle () {
+      return (stick) => {
+        if (!this.handleInfo.switch) return { display: this.enabled ? 'block' : 'none' }
+
+        const size = (this.handleInfo.size / this.scaleRatio).toFixed(2)
+        const offset = (this.handleInfo.offset / this.scaleRatio).toFixed(2)
+        const center = (size / 2).toFixed(2)
+
+        const styleMap = {
+          tl: {
+            top: `${offset}px`,
+            left: `${offset}px`
+          },
+          tm: {
+            top: `${offset}px`,
+            left: `calc(50% - ${center}px)`
+          },
+          tr: {
+            top: `${offset}px`,
+            right: `${offset}px`
+          },
+          mr: {
+            top: `calc(50% - ${center}px)`,
+            right: `${offset}px`
+          },
+          br: {
+            bottom: `${offset}px`,
+            right: `${offset}px`
+          },
+          bm: {
+            bottom: `${offset}px`,
+            right: `calc(50% - ${center}px)`
+          },
+          bl: {
+            bottom: `${offset}px`,
+            left: `${offset}px`
+          },
+          ml: {
+            top: `calc(50% - ${center}px)`,
+            left: `${offset}px`
+          }
+        }
+        const stickStyle = {
+          width: `${size}px`,
+          height: `${size}px`,
+          top: styleMap[stick].top,
+          left: styleMap[stick].left,
+          right: styleMap[stick].right,
+          bottom: styleMap[stick].bottom
+        }
+        stickStyle.display = this.enabled ? 'block' : 'none'
+        return stickStyle
+      }
+    },
     style () {
       return {
-        position: 'absolute',
-        top: this.top + 'px',
-        left: this.left + 'px',
-        width: this.width + 'px',
-        height: this.height + 'px',
+        transform: `translate(${this.left}px, ${this.top}px)`,
+        width: this.computedWidth,
+        height: this.computedHeight,
         zIndex: this.zIndex,
         ...(this.dragging && this.disableUserSelect ? userSelectNone : userSelectAuto)
       }
@@ -814,13 +1108,24 @@ export default {
     // 控制柄显示与否
     actualHandles () {
       if (!this.resizable) return []
+
       return this.handles
     },
-    width () {
-      return this.parentWidth - this.left - this.right
+    computedWidth () {
+      if (this.w === 'auto') {
+        if (!this.widthTouched) {
+          return 'auto'
+        }
+      }
+      return this.width + 'px'
     },
-    height () {
-      return this.parentHeight - this.top - this.bottom
+    computedHeight () {
+      if (this.h === 'auto') {
+        if (!this.heightTouched) {
+          return 'auto'
+        }
+      }
+      return this.height + 'px'
     },
     resizingOnX () {
       return (Boolean(this.handle) && (this.handle.includes('l') || this.handle.includes('r')))
@@ -832,9 +1137,11 @@ export default {
       return (Boolean(this.handle) && ['tl', 'tr', 'br', 'bl'].includes(this.handle))
     }
   },
+
   watch: {
     active (val) {
       this.enabled = val
+
       if (val) {
         this.$emit('activated')
       } else {
@@ -846,95 +1153,27 @@ export default {
         this.zIndex = val
       }
     },
-    rawLeft (newLeft) {
-      const bounds = this.bounds
-      const aspectFactor = this.aspectFactor
-      const lockAspectRatio = this.lockAspectRatio
-      const left = this.left
-      const top = this.top
-      if (bounds.minLeft !== null && newLeft < bounds.minLeft) {
-        newLeft = bounds.minLeft
-      } else if (bounds.maxLeft !== null && bounds.maxLeft < newLeft) {
-        newLeft = bounds.maxLeft
-      }
-      if (lockAspectRatio && this.resizingOnX) {
-        this.rawTop = top - (left - newLeft) / aspectFactor
-      }
-      this.left = newLeft
-    },
-    rawRight (newRight) {
-      const bounds = this.bounds
-      const aspectFactor = this.aspectFactor
-      const lockAspectRatio = this.lockAspectRatio
-      const right = this.right
-      const bottom = this.bottom
-      if (bounds.minRight !== null && newRight < bounds.minRight) {
-        newRight = bounds.minRight
-      } else if (bounds.maxRight !== null && bounds.maxRight < newRight) {
-        newRight = bounds.maxRight
-      }
-      if (lockAspectRatio && this.resizingOnX) {
-        this.rawBottom = bottom - (right - newRight) / aspectFactor
-      }
-      this.right = newRight
-    },
-    rawTop (newTop) {
-      const bounds = this.bounds
-      const aspectFactor = this.aspectFactor
-      const lockAspectRatio = this.lockAspectRatio
-      const left = this.left
-      const top = this.top
-      if (bounds.minTop !== null && newTop < bounds.minTop) {
-        newTop = bounds.minTop
-      } else if (bounds.maxTop !== null && bounds.maxTop < newTop) {
-        newTop = bounds.maxTop
-      }
-      if (lockAspectRatio && this.resizingOnY) {
-        this.rawLeft = left - (top - newTop) * aspectFactor
-      }
-      this.top = newTop
-    },
-    rawBottom (newBottom) {
-      const bounds = this.bounds
-      const aspectFactor = this.aspectFactor
-      const lockAspectRatio = this.lockAspectRatio
-      const right = this.right
-      const bottom = this.bottom
-      if (bounds.minBottom !== null && newBottom < bounds.minBottom) {
-        newBottom = bounds.minBottom
-      } else if (bounds.maxBottom !== null && bounds.maxBottom < newBottom) {
-        newBottom = bounds.maxBottom
-      }
-      if (lockAspectRatio && this.resizingOnY) {
-        this.rawRight = right - (bottom - newBottom) * aspectFactor
-      }
-      this.bottom = newBottom
-    },
-    x () {
+    x (val) {
       if (this.resizing || this.dragging) {
         return
       }
+
       if (this.parent) {
         this.bounds = this.calcDragLimits()
       }
-      const delta = this.x - this.left
-      if (delta % this.grid[0] === 0) {
-        this.rawLeft = this.x
-        this.rawRight = this.right - delta
-      }
+
+      this.moveHorizontally(val)
     },
-    y () {
+    y (val) {
       if (this.resizing || this.dragging) {
         return
       }
+
       if (this.parent) {
         this.bounds = this.calcDragLimits()
       }
-      const delta = this.y - this.top
-      if (delta % this.grid[1] === 0) {
-        this.rawTop = this.y
-        this.rawBottom = this.bottom - delta
-      }
+
+      this.moveVertically(val)
     },
     lockAspectRatio (val) {
       if (val) {
@@ -959,29 +1198,27 @@ export default {
     maxHeight (val) {
       this.maxH = val
     },
-    w () {
+    w (val) {
       if (this.resizing || this.dragging) {
         return
       }
+
       if (this.parent) {
         this.bounds = this.calcResizeLimits()
       }
-      const delta = this.width - this.w
-      if (delta % this.grid[0] === 0) {
-        this.rawRight = this.right + delta
-      }
+
+      this.changeWidth(val)
     },
-    h () {
+    h (val) {
       if (this.resizing || this.dragging) {
         return
       }
+
       if (this.parent) {
         this.bounds = this.calcResizeLimits()
       }
-      const delta = this.height - this.h
-      if (delta % this.grid[1] === 0) {
-        this.rawBottom = this.bottom + delta
-      }
+
+      this.changeHeight(val)
     }
   }
 }
