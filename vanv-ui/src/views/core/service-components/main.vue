@@ -45,11 +45,18 @@
       @contextmenu.prevent.stop="stageContenxtmenu"
       @mousedown="stageMousedown"
     >
-      <div ref="stage" class="w-100 h-100" :style="comStageStyle">
+      <div
+        ref="stage"
+        class="w-100 h-100 z-10"
+        :style="comStageStyle"
+        @drop="stageDrop"
+        @dragover.prevent="() => false"
+      >
         <!-- 图形列表 -->
         <vue-draggable-resizable
+          @dragover="cancelEvent"
           :parent="stage.parent"
-          @contextmenu.stop.prevent="contextmenu"
+          @contextmenu.stop.prevent="() => false"
           :w="stage.w"
           :h="stage.h"
           className="stage-class"
@@ -99,6 +106,7 @@ import {
   setStage,
   showContextmenu,
 } from "../mixin/store";
+let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   components: { boardTools, VueDraggableResizable },
   data() {
@@ -121,8 +129,8 @@ export default {
           icon: "el-icon-star-off",
           action: () => {
             console.log("click");
-            resetStage.call(this)
-            hideContextmenu.call(this)
+            resetStage.call(this);
+            hideContextmenu.call(this);
           },
         },
       ],
@@ -147,7 +155,7 @@ export default {
     /* 子元素缩放 */
     comSubScale() {
       return {
-        transform: `scale(#{this.scale})`,
+        transform: `scale(${this.scale})`,
       };
     },
     /* 重置画布 */
@@ -163,7 +171,6 @@ export default {
       const stage = this.$refs.stage;
       let w = stage.offsetWidth;
       let h = stage.offsetHeight;
-      console.log(w / 2, h);
       setStage.call(this, {
         pw: w,
         ph: h,
@@ -171,7 +178,6 @@ export default {
     },
     /* 主画布右键菜单 */
     stageContenxtmenu(event) {
-      console.log("stageContenxtmenu");
       showContextmenu.call(this, event.x, event.y, this.contextmenuList);
     },
     /*  */
@@ -182,17 +188,21 @@ export default {
     stageMousedown() {
       hideContextmenu.call(this);
     },
-
     /*  */
-    contextmenu(){
-      console.log("run");
-    }
+    cancelEvent(event) {
+      event.preventDefault();
+    },
+    stageDrop(event) {
+      const shape = event.dataTransfer.getData("shape");
+      console.log(shape);
+    },
   },
   watch: {
     "stage.scale"() {
       this.showScale = true;
-      clearTimeout(timeout);
-      let timeout = setTimeout(() => {
+
+      if (!!timeout) clearTimeout(timeout);
+      timeout = setTimeout(() => {
         this.showScale = false;
       }, 1000);
     },
@@ -243,6 +253,7 @@ $nav-height: 50px;
   border: 1px solid var(--primary);
   margin: 0 !important;
   background-color: white;
+  z-index: 100;
 }
 .config-scale {
   left: calc(50% - 20px);
@@ -253,5 +264,8 @@ $nav-height: 50px;
   line-height: 30px;
   text-align: center;
   border-radius: 5px;
+}
+.z-10 {
+  z-index: -10;
 }
 </style>

@@ -4,10 +4,11 @@
       图形模板
     </div>
     <ul class="dropdown pt-4">
-      <li v-for="(v, k) in list" :key="k" class="mb-2" @click="active = k" >
+      <li v-for="(v, k) in list" :key="k" class="mb-2">
         <div
           class="title flex justify-between px-2 align-center"
           :class="{ active: active == k }"
+          @click="active = k"
         >
           <div class="pl-4">
             <i :class="v.icon"></i>
@@ -36,6 +37,8 @@
               v-for="item in v.imageList"
               :key="item.id"
               draggable="true"
+              @click="selectItem(v, k)"
+              @dragstart="dragstart(item)"
             >
               <div class="image-container text-center flex cursor-grab flex-s">
                 <el-tooltip
@@ -45,13 +48,12 @@
                   placement="top"
                 >
                   <img
-                  class="cursor-drag"
-                  :src="item.src"
-                  alt="rect"
-                  draggable="false"
-                />
+                    class="cursor-drag"
+                    :src="item.src"
+                    alt="rect"
+                    draggable="false"
+                  />
                 </el-tooltip>
-              
               </div>
             </li>
           </ul>
@@ -67,7 +69,7 @@ import svgList from "../data/svg";
 /* 静态图形 */
 import staticImage from "../data/static";
 /* 动态图形 */
-import dynamicImage from "../data/dynamic"
+import dynamicImage from "../data/dynamic";
 export default {
   data() {
     return {
@@ -75,23 +77,31 @@ export default {
       list: [
         {
           title: "静态模板",
-          icon:"el-icon-menu",
+          icon: "el-icon-menu",
           imageList: [...staticImage, ...svgList],
         },
         {
           title: "动态模板",
-          icon:"el-icon-c-scale-to-original",
+          icon: "el-icon-c-scale-to-original",
           imageList: [...dynamicImage],
         },
         {
           title: "文本属性",
-          icon:"el-icon-film",
+          icon: "el-icon-film",
           imageList: [],
         },
       ],
     };
   },
-  methods: {},
+  methods: {
+    selectItem(v, k) {
+      // const event = window.event;
+      // event.dataTransfer.setData("shape", JSON.stringify(v));
+    },
+    dragstart(v) {
+      event.dataTransfer.setData("shape", JSON.stringify(v));
+    },
+  },
 };
 </script>
 
