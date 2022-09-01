@@ -9,6 +9,7 @@ vanv:
   # 实例演示开关
   demoEnabled: true
   # 文件路径,使用jvm系统变量,兼容windows和linux;
+  # （微信）morphy：无须事先创建，（若不存在）代码会自动创建（对于Win平台，会从运行时的驱动器的根开始创建）
   profile: /home/soft/springboot/epts/uploadPath
   # 获取ip地址开关
   addressEnabled: true
@@ -16,7 +17,7 @@ vanv:
 captcha:
   # 验证码开关
   enabled: false
-  # 验证码类型 math 数组计算 char 字符验证
+  # 验证码类型：math-数字计算；char-字符验证
   type: math
   # line 线段干扰 circle 圆圈干扰 shear 扭曲干扰
   category: circle
@@ -27,7 +28,7 @@ captcha:
 
 # 开发环境配置
 server:
-  # 服务器的HTTP端口，默认为8080
+  # 服务器的HTTP端口，默认为9020
   port: @server.port@
   servlet:
     # 应用的访问路径
@@ -78,6 +79,7 @@ spring:
       max-file-size: 10MB
       # 设置总上传的文件大小
       max-request-size: 20MB
+      # （微信）morphy：无须事先创建，（若不存在）代码会自动创建（对于Win平台，会从运行时的驱动器的根开始创建）
       location: /home/soft/springboot/epts/uploadPath
   # 服务模块
   devtools:

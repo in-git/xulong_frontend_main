@@ -2,7 +2,7 @@
 gen:
   # 作者
   author: vanv
-  # 默认生成包路径 system 需改成自己的模块名称 如 system monitor tool
+  # 默认生成包路径（test需改成自己的模块名称，如：system、monitor、tool）
   packageName: com.vanvov.modules.test
   # 自动去除表前缀，默认是false
   autoRemovePre: false
