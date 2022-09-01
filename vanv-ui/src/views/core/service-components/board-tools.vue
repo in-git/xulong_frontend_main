@@ -18,6 +18,7 @@
         :key="k"
         class="cursor-pointer flex flex-s"
         :class="[{ disabled: item.disabled }]"
+        @click="item.action"
       >
         <div class="image-container">
           <el-tooltip
@@ -35,11 +36,13 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex";
+import { setStage, zoom } from "../mixin/store";
 export default {
   data() {
     return {
       dragCavnas: {
-        desc: "拖拽画布",
+        desc: "拖拽画布[长按空格拖拽]",
         src: require("../image/hand.svg"),
         active: require("../image/hand-active.svg"),
         unActive: require("../image/hand.svg"),
@@ -51,39 +54,65 @@ export default {
           desc: "撤销",
           color: "gray",
           disabled: true,
+          action: function () {},
         },
         {
           icon: "el-icon-refresh-right",
           desc: "反撤销",
           color: "gray",
           disabled: true,
-        },
-        {
-          icon: "el-icon-zoom-out",
-          desc: "放大",
-          color: "gray",
-          disabled: false,
+          action: function () {},
         },
         {
           icon: "el-icon-zoom-in",
+          desc: "放大",
+          color: "gray",
+          disabled: false,
+          action: () => {
+            zoom.call(this, this.stage.scale + 0.1);
+          },
+        },
+        {
+          icon: "el-icon-zoom-out",
           desc: "缩小",
           color: "gray",
           disabled: false,
+          action: () => {
+            zoom.call(this, this.stage.scale - 0.1);
+          },
         },
         {
           icon: "el-icon-delete",
           desc: "删除",
           color: "red",
           disabled: false,
+          action: function () {},
+        },
+        {
+          icon: "el-icon-s-tools",
+          desc: "设置",
+          color: "blue",
+          disabled: false,
+          action: function () {},
         },
       ],
     };
   },
+  computed: {
+    ...mapGetters(["stage"]),
+  },
   methods: {
     /* 允许拖拽canvas */
     dragCanvas() {
-      this.canDrag = !this.canDrag;
-      this.dragCavnas.src = this.canDrag
+      setStage.call(this, { draggable: !this.stage.draggable });
+      this.dragCavnas.src = this.stage.draggable
+        ? this.dragCavnas.active
+        : this.dragCavnas.unActive;
+    },
+  },
+  watch: {
+    "stage.draggable"(value) {
+      this.dragCavnas.src = value
         ? this.dragCavnas.active
         : this.dragCavnas.unActive;
     },

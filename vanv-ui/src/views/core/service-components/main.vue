@@ -64,6 +64,13 @@
         <div class="absolute config-height flex align-center">
           <span>{{ comStage.h }}px</span>
         </div>
+        <div
+          class="absolute config-scale"
+          :style="comSubScale"
+          v-show="showScale"
+        >
+          {{ (parseFloat(comStage.scale) * 100).toFixed(0) }}%
+        </div>
       </vue-draggable-resizable>
     </div>
     <board-tools />
@@ -90,6 +97,7 @@ export default {
         },
       ],
       templateList: [],
+      showScale: false,
     };
   },
   mounted() {},
@@ -102,6 +110,23 @@ export default {
       return {
         transform: `scale(${this.stage.scale})`,
       };
+    },
+  },
+  methods: {
+    /* 子元素缩放 */
+    comSubScale() {
+      return {
+        transform: `scale(#{this.scale})`,
+      };
+    },
+  },
+  watch: {
+    "stage.scale"() {
+      this.showScale = true;
+      clearTimeout(timeout);
+      let timeout = setTimeout(() => {
+        this.showScale = false;
+      }, 1000);
     },
   },
 };
@@ -154,5 +179,15 @@ $nav-height: 50px;
 .template-class {
   border: 1px solid var(--primary);
   background-color: white;
+}
+.config-scale {
+  left: calc(50% - 20px);
+  top: calc(50% - 15px);
+  background-color: #000;
+  color: #fff;
+  width: 40px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 5px;
 }
 </style>

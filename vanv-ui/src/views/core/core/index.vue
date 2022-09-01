@@ -13,7 +13,7 @@ import "./theme.css";
 import pannel from "../service-components/pannel.vue";
 import Main from "../service-components/main.vue";
 import Config from "../service-components/config.vue";
-import { setStage } from "../mixin/store";
+import { setStage, zoom } from "../mixin/store";
 import { mapGetters } from "vuex";
 
 export default {
@@ -28,10 +28,10 @@ export default {
     wheelEvent(event) {
       event.preventDefault();
       if (event.ctrlKey) {
-        if (event.deltaY > 0 && this.stage.scale > 0.6) {
-          setStage.call(this, { scale: (this.stage.scale -= 0.1) });
-        } else if (this.stage.scale < 3) {
-          setStage.call(this, { scale: (this.stage.scale += 0.1) });
+        if (event.deltaY > 0) {
+          zoom.call(this, this.stage.scale - 0.1);
+        } else {
+          zoom.call(this, this.stage.scale + 0.1);
         }
       }
     },
@@ -45,12 +45,14 @@ export default {
       return {
         space: {
           keydown: () => {
-            console.log("space");
             setStage.call(this, { draggable: true });
           },
           keyup: () => {
             setStage.call(this, { draggable: false });
           },
+        },
+        esc: () => {
+          setStage.call(this, { draggable: false });
         },
       };
     },
