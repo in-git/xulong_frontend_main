@@ -40,11 +40,10 @@
     <!-- 主画板 -->
     <div
       class="main-board relative"
-      ref="stage"
       :class="[{ 'cursor-grab': comStage.draggable }]"
       @dblclick.stop="resetStage"
     >
-      <div class="w-100 h-100" :style="comStageStyle">
+      <div ref="stage" class="w-100 h-100" :style="comStageStyle">
         <!-- 图形列表 -->
         <vue-draggable-resizable
           :parent="stage.parent"
@@ -56,12 +55,17 @@
           :y="stage.y"
           :draggable="stage.draggable"
           :scale-ratio="stage.scale"
-          :scale="4"
+          :scale="stage.scale"
           :snap="true"
           :snap-tolerance="5"
           :prevent-deactivation="false"
-          @onDrag="stageDrag"
+          :onDrag="stageDrag"
         >
+
+        <div>
+          {{stage}}
+        </div>
+          <!-- 属性配置区域 -->
           <!-- 宽高 -->
           <div class="absolute config-width">{{ comStage.w }}px</div>
           <div class="absolute config-height flex align-center">
@@ -74,6 +78,7 @@
           >
             {{ (parseFloat(comStage.scale) * 100).toFixed(0) }}%
           </div>
+          <!-- 属性配置区域 -->
         </vue-draggable-resizable>
       </div>
     </div>
@@ -105,7 +110,12 @@ export default {
       showScale: false,
     };
   },
-  mounted() {},
+  mounted() {
+    this.$nextTick(() => {
+      this.setParentInfo();
+      resetStage.call(this);
+    });
+  },
   computed: {
     ...mapGetters(["stage"]),
     comStage() {
@@ -126,12 +136,22 @@ export default {
     },
     /* 重置画布 */
     resetStage() {
-      console.log("run");
       resetStage.call(this);
     },
     /* 主画布被拖拽 */
     stageDrag(x, y) {
       setStage.call(this, { x, y });
+    },
+    /* 设置父元素宽高 */
+    setParentInfo() {
+      const stage = this.$refs.stage;
+      let w = stage.offsetWidth;
+      let h = stage.offsetHeight;
+      console.log(w / 2, h);
+      setStage.call(this, {
+        pw: w,
+        ph: h,
+      });
     },
   },
   watch: {
@@ -188,6 +208,7 @@ $nav-height: 50px;
 .stage-class {
   border: 1px solid var(--primary);
   margin: 0 !important;
+  background-color: white;
 }
 .config-scale {
   left: calc(50% - 20px);

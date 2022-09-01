@@ -1,6 +1,6 @@
 /* 设置整体画布 */
-export const setStage = function (valueMap) {
-  this.$store.commit("template/setStage", valueMap);
+export const setStage = function (value) {
+  this.$store.commit("template/setStage", value);
 };
 
 export const zoom = function (number) {

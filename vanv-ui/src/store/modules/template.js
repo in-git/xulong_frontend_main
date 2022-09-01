@@ -9,6 +9,10 @@ const state = {
     x: 0,
     y: 0,
     scale: 1,
+    /* 父元素宽度 */
+    pw: 0,
+    /* 父元素高度 */
+    ph: 0,
   },
   templateList: [],
 };
@@ -17,6 +21,7 @@ function setAttr(state, { keyName, kv }) {
   for (const key in kv) {
     state[keyName][key] = kv[key];
   }
+  console.log(state.stage);
 }
 const mutations = {
   // map:{w:12}
@@ -26,9 +31,12 @@ const mutations = {
       kv,
     });
   },
+  /* 重置画布 */
   resetStage(state) {
-    state.stage.x = 0;
-    state.stage.y = 0;
+    let { pw, ph, w, h } = state.stage;
+    state.stage.x = pw / 2 - w / 2;
+    state.stage.y = ph / 2 - h / 2;
+    console.log(state.stage.y,pw,ph);
     state.stage.scale = 1;
   },
 };
