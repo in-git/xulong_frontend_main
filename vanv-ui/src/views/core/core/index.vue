@@ -3,6 +3,7 @@
     <pannel></pannel>
     <Main></Main>
     <config></config>
+    <contextmenu :list="contextmenu.list"></contextmenu>
   </div>
 </template>
 
@@ -13,11 +14,12 @@ import "./theme.css";
 import pannel from "../service-components/pannel.vue";
 import Main from "../service-components/main.vue";
 import Config from "../service-components/config.vue";
-import { setStage } from "../mixin/store";
+import { setStage, zoom } from "../mixin/store";
 import { mapGetters } from "vuex";
+import Contextmenu from "../service-components/contextmenu.vue";
 
 export default {
-  components: { pannel, Main, Config },
+  components: { pannel, Main, Config, Contextmenu },
   mounted() {
     this.$store.commit("app/CLOSE_SIDEBAR");
     window.addEventListener("wheel", this.wheelEvent, {
@@ -27,11 +29,12 @@ export default {
   methods: {
     wheelEvent(event) {
       event.preventDefault();
-      if (event.deltaY > 0) {
-        setStage.call(this, { scale: (this.stage.scale -= 0.1) });
-      } else {
-        console.log(this.stage);
-        setStage.call(this, { scale: (this.stage.scale += 0.1) });
+      if (event.ctrlKey) {
+        if (event.deltaY > 0) {
+          zoom.call(this, this.stage.scale - 0.1);
+        } else {
+          zoom.call(this, this.stage.scale + 0.1);
+        }
       }
     },
   },
@@ -39,17 +42,19 @@ export default {
     window.removeEventListener("wheel", this.wheelEvent);
   },
   computed: {
-    ...mapGetters(["stage"]),
+    ...mapGetters(["stage","contextmenu"]),
     keyMap() {
       return {
         space: {
           keydown: () => {
-            console.log("space");
             setStage.call(this, { draggable: true });
           },
           keyup: () => {
             setStage.call(this, { draggable: false });
           },
+        },
+        esc: () => {
+          setStage.call(this, { draggable: false });
         },
       };
     },

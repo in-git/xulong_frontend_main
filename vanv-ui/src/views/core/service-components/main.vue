@@ -40,27 +40,47 @@
     <!-- 主画板 -->
     <div
       class="main-board relative"
-      ref="stage"
-      :class="[{ 'cursor-grab': comStage.draggable }]"
+      :class="[{ 'cursor-grab': stage.draggable }]"
+      @dblclick.stop="resetStage"
+      @contextmenu.prevent.stop="stageContenxtmenu"
+      @mousedown="stageMousedown"
     >
-      <div :style="comStageStyle" class="w-100 h-100">
+      <div ref="stage" class="w-100 h-100" :style="comStageStyle">
         <!-- 图形列表 -->
         <vue-draggable-resizable
-          :parent="comStage.parent"
-          :w="comStage.w"
-          :h="comStage.h"
-          className="template-class"
-          :resizable="comStage.resizable"
-          :x="comStage.x"
-          :y="comStage.y"
-          :draggable="comStage.draggable"
-          :scale="4"
+          :parent="stage.parent"
+          @contextmenu.stop.prevent="contextmenu"
+          :w="stage.w"
+          :h="stage.h"
+          className="stage-class"
+          :resizable="stage.resizable"
+          :x="stage.x"
+          :y="stage.y"
+          :draggable="stage.draggable"
+          :scale-ratio="stage.scale"
+          :scale="stage.scale"
+          :snap="true"
+          :snap-tolerance="5"
+          :prevent-deactivation="false"
+          :onDrag="stageDrag"
         >
-          <!-- 宽高 -->
-          <div class="absolute config-width">{{ comStage.w }}px</div>
-          <div class="absolute config-height flex align-center">
-            <span>{{ comStage.h }}px</span>
+          <div>
+            {{ stage }}
           </div>
+          <!-- 属性配置区域 -->
+          <!-- 宽高 -->
+          <div class="absolute config-width">{{ stage.w }}px</div>
+          <div class="absolute config-height flex align-center">
+            <span>{{ stage.h }}px</span>
+          </div>
+          <div
+            class="absolute config-scale"
+            :style="comSubScale"
+            v-show="showScale"
+          >
+            {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
+          </div>
+          <!-- 属性配置区域 -->
         </vue-draggable-resizable>
       </div>
     </div>
@@ -73,6 +93,12 @@ import boardTools from "./board-tools.vue";
 import VueDraggableResizable from "./vue-draggable-resizable.vue";
 import "../service-components/vue-draggable-resizable.css";
 import { mapGetters } from "vuex";
+import {
+  hideContextmenu,
+  resetStage,
+  setStage,
+  showContextmenu,
+} from "../mixin/store";
 export default {
   components: { boardTools, VueDraggableResizable },
   data() {
@@ -88,18 +114,87 @@ export default {
         },
       ],
       templateList: [],
+      showScale: false,
+      contextmenuList: [
+        {
+          text: "复原面板",
+          icon: "el-icon-star-off",
+          action: () => {
+            console.log("click");
+            resetStage.call(this)
+            hideContextmenu.call(this)
+          },
+        },
+      ],
     };
   },
-  mounted() {},
+  mounted() {
+    this.$nextTick(() => {
+      this.setParentInfo();
+      resetStage.call(this);
+    });
+  },
   computed: {
     ...mapGetters(["stage"]),
-    comStage() {
-      return this.stage;
-    },
+    /* 主画布样式,用于缩放 */
     comStageStyle() {
       return {
         transform: `scale(${this.stage.scale})`,
       };
+    },
+  },
+  methods: {
+    /* 子元素缩放 */
+    comSubScale() {
+      return {
+        transform: `scale(#{this.scale})`,
+      };
+    },
+    /* 重置画布 */
+    resetStage() {
+      resetStage.call(this);
+    },
+    /* 主画布被拖拽 */
+    stageDrag(x, y) {
+      setStage.call(this, { x, y });
+    },
+    /* 设置父元素宽高 */
+    setParentInfo() {
+      const stage = this.$refs.stage;
+      let w = stage.offsetWidth;
+      let h = stage.offsetHeight;
+      console.log(w / 2, h);
+      setStage.call(this, {
+        pw: w,
+        ph: h,
+      });
+    },
+    /* 主画布右键菜单 */
+    stageContenxtmenu(event) {
+      console.log("stageContenxtmenu");
+      showContextmenu.call(this, event.x, event.y, this.contextmenuList);
+    },
+    /*  */
+    contextmenuAction(item) {
+      item.action.call(this);
+      // hideContextmenu.call(this);
+    },
+    stageMousedown() {
+      hideContextmenu.call(this);
+    },
+
+    /*  */
+    contextmenu(){
+      console.log("run");
+    }
+  },
+  watch: {
+    "stage.scale"() {
+      this.showScale = true;
+      clearTimeout(timeout);
+      let timeout = setTimeout(() => {
+        this.showScale = false;
+      }, 1000);
     },
   },
 };
@@ -146,11 +241,17 @@ $nav-height: 50px;
 
 .stage-class {
   border: 1px solid var(--primary);
-  width: 100%;
-  height: 100%;
-}
-.template-class {
-  border: 1px solid var(--primary);
+  margin: 0 !important;
   background-color: white;
+}
+.config-scale {
+  left: calc(50% - 20px);
+  top: calc(50% - 15px);
+  background-color: #000;
+  color: #fff;
+  width: 40px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 5px;
 }
 </style>
