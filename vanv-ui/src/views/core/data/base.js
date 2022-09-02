@@ -6,11 +6,11 @@ export default {
   w: 40,
   h: 40,
   /* 是否被激活 */
-  active: false,
+  active: true,
   // 是否禁止拖拽
   draggable: true,
   // 是否禁止改变大小
-  resizable: false,
+  resizable: true,
   // zIndex
   z: 0,
   handles: ["tl", "tm", "tr", "mr", "br", "bm", "bl", "ml"],
@@ -23,5 +23,12 @@ export default {
   show: true,
   /* 放大 */
   scale: [1, 1],
-  parent: false,
+  parent: true,
+  /* 吸附距离 */
+  snapTolerance: 5,
+  snap: true,
+
+  /* 子元素 */
+  children: [],
+  isConflictCheck: false,
 };

@@ -42,6 +42,7 @@
       class="main-board relative"
       :class="[{ 'cursor-grab': stage.draggable }]"
       @contextmenu.prevent.stop="stageContenxtmenu"
+      @mousedown="stageMousedown"
     >
       <div
         ref="stage"
@@ -72,15 +73,25 @@
             height: stage.h + 'px',
           }"
         >
+          <!-- 子列表 -->
           <vue-draggable-resizable
             v-for="(item, k) in templateList"
             :key="k"
-            :parent="true"
+            :parent="item.parent"
             :w="item.w"
             :h="item.h"
             :scaleRatio="stage.scale"
+            :draggable="item.draggable && !stage.draggable"
+            className="subitem-class"
+            classNameActive="subitem-active"
+            :x="item.x"
+            :y="item.y"
+            :resizable="item.resizable"
+            @refLineParams="getRefLineParams"
+            :snap="item.snap"
+            :snap-tolerance="item.snapTolerance"
           >
-            {{ item.id }}---------{{ stage.scale }}
+            <div v-if="item.class === 'rect'" :class="item.class">矩形显示</div>
           </vue-draggable-resizable>
           <!-- 属性配置区域 -->
           <!-- 宽高 -->
@@ -95,6 +106,30 @@
           >
             {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
           </div>
+          <!-- 辅助线 -->
+          <span
+            class="ref-line v-line"
+            v-for="item in vLine"
+            v-show="item.display"
+            :key="item.top"
+            :style="{
+              left: item.position,
+              top: item.origin,
+              height: item.lineLength,
+            }"
+          />
+          <span
+            class="ref-line h-line"
+            v-for="item in hLine"
+            v-show="item.display"
+            :key="item.top"
+            :style="{
+              top: item.position,
+              left: item.origin,
+              width: item.lineLength,
+            }"
+          />
+          <!-- 辅助线--end -->
           <!-- 属性配置区域 -->
         </vue-draggable-resizable>
       </div>
@@ -144,6 +179,8 @@ export default {
           },
         },
       ],
+      vLine: [],
+      hLine: [],
     };
   },
   mounted() {
@@ -162,6 +199,11 @@ export default {
     },
   },
   methods: {
+    getRefLineParams(params) {
+      const { vLine, hLine } = params;
+      this.vLine = vLine;
+      this.hLine = hLine;
+    },
     /* 子元素缩放 */
     comSubScale() {
       return {
@@ -265,11 +307,11 @@ $nav-height: 50px;
 }
 
 .stage-class {
-  border: 1px solid var(--primary);
-  margin: 0 !important;
+  border: 1px solid #999;
   background-color: white;
   z-index: 100;
-  scale: 1000px;
+  width: 100%;
+  height: 100%;
 }
 .config-scale {
   left: calc(50% - 20px);
@@ -283,5 +325,17 @@ $nav-height: 50px;
 }
 .stage-container {
   transform-style: preserve-3d;
+}
+.subitem-active {
+  border: 1px solid var(--primary) !important;
+}
+
+.subitem-class {
+  position: absolute;
+  border: 1px solid transparent;
+  .rect {
+    width: 100%;
+    height: 100%;
+  }
 }
 </style>
