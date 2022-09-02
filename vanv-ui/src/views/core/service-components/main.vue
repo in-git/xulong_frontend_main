@@ -91,11 +91,12 @@
             :axis="item.axis"
             :lockAspectRatio="item.lockAspectRatio"
             :resizable="item.resizable"
-            @refLineParams="getRefLineParams"
             :snap="item.snap"
             :snap-tolerance="item.snapTolerance"
             :disableUserSelect="item.disableUserSelect"
             :prevent-deactivation="item.preventDeactivation"
+            @refLineParams="getRefLineParams"
+            @resizing="onResizing"
           >
             <div v-if="item.class === 'rect'" :class="item.class">矩形显示</div>
           </vue-draggable-resizable>
@@ -205,6 +206,9 @@ export default {
     },
   },
   methods: {
+    onResizing(x, y) {
+      console.log(x, y);
+    },
     getRefLineParams(params) {
       const { vLine, hLine } = params;
       this.vLine = vLine;
@@ -281,7 +285,7 @@ $nav-height: 50px;
   bottom: -30px;
   width: 100%;
   left: 0;
-  color: #999;
+  color: #666;
   text-align: center;
 }
 .config-height {
@@ -315,7 +319,7 @@ $nav-height: 50px;
 }
 
 .stage-class {
-  border: 1px solid #999;
+  border: 1px solid #ddd;
   background-color: white;
   z-index: 100;
   width: 100%;

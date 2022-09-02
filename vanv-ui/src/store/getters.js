@@ -21,6 +21,8 @@ const getters = {
   templateList: (state) => state.template.templateList,
   /* 右键菜单 */
   contextmenu: (state) => state.template.contextmenu,
+  /* 激活的ID */
+  id: (state) => state.template.id,
 
   /* 撤销反撤销 */
   status: (state) => state.redo.status,

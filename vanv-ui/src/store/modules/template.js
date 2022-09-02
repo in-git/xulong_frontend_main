@@ -13,7 +13,6 @@ const state = {
     /* 父元素宽度 */
     pw: 0,
     ph: 0,
-
     /* 用于拖拽的坐标 */
     px: 0,
     py: 0,
@@ -26,6 +25,7 @@ const state = {
     show: false,
     list: [],
   },
+  id: "",
 };
 /* 设置属性 */
 function setAttr(state, { keyName, kv }) {
@@ -68,6 +68,21 @@ const mutations = {
     state.templateList = state.templateList.filter((item) => {
       return item.id !== shape.id;
     });
+  },
+
+  /* 子项配置 */
+  setById(state, id, config) {
+    state.templateList = state.templateList.filter((item) => {
+      if (item.id === id) {
+        for (const key in config) {
+          item[key] = config[key];
+        }
+      }
+      return item;
+    });
+  },
+  setId(state, id) {
+    state.id = id;
   },
 };
 
