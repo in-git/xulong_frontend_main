@@ -12,8 +12,10 @@
         class="p-2 px-4"
         @click="item.action"
       >
-        <i class="mr-4 text-16" :class="item.icon"></i>
-        <span v-text="item.text"></span>
+        <div>
+          <i class="mr-4 text-16" :class="item.icon"></i>
+          <span v-text="item.text"></span>
+        </div>
       </li>
     </ul>
   </drag>
@@ -44,13 +46,15 @@ export default {
 <style lang="scss" scoped>
 ._contextmenu_ {
   border: 1px solid #eee;
-  background-color: white;
+  background-color: #333;
   color: #999;
 
   li {
     cursor: pointer;
+
     &:hover {
-      background-color: #eee;
+      background-color: #666;
+      color: #eee;
     }
   }
 }
