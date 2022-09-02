@@ -87,6 +87,7 @@
             :x="item.x"
             :y="item.y"
             :grid="item.grid"
+            :z="item.z"
             :axis="item.axis"
             :lockAspectRatio="item.lockAspectRatio"
             :resizable="item.resizable"
