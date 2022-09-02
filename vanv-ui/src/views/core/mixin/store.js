@@ -1,4 +1,4 @@
-import redo from '../mixin/redo.undo';
+import undoRedoManager from "../mixin/redo.undo";
 /* 设置整体画布 */
 export const setStage = function (value) {
   this.$store.commit("template/setStage", value);
@@ -27,9 +27,22 @@ export const hideContextmenu = function () {
 };
 /* 添加值 */
 export const add = function (shape) {
-  redo.execute(
-    () => this.$store.commit("template/addShape"),
-    () => this.$store.commit("template/removeShape"),
+  undoRedoManager.execute(
+    () => this.$store.commit("template/addShape", shape),
+    () => this.$store.commit("template/remove", shape),
     shape
   );
 };
+
+export const setRedo = function () {
+  undoRedoManager.redo();
+  setStatus.call(this);
+};
+export const setUndo = function () {
+  undoRedoManager.undo();
+  setStatus.call(this);
+};
+export function setStatus() {
+  this.$store.commit("redo/setUndo", undoRedoManager.canUndo);
+  this.$store.commit("redo/setRedo", undoRedoManager.canRedo);
+}

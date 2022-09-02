@@ -37,7 +37,7 @@
 
 <script>
 import { mapGetters } from "vuex";
-import { setStage, zoom } from "../mixin/store";
+import { setRedo, setStage, setUndo, zoom } from "../mixin/store";
 export default {
   data() {
     return {
@@ -54,14 +54,18 @@ export default {
           desc: "撤销",
           color: "gray",
           disabled: true,
-          action: function () {},
+          action: () => {
+            setUndo.call(this);
+          },
         },
         {
           icon: "el-icon-refresh-right",
           desc: "反撤销",
           color: "gray",
           disabled: true,
-          action: function () {},
+          action: () => {
+            setRedo.call(this);
+          },
         },
         {
           icon: "el-icon-zoom-in",
@@ -99,7 +103,7 @@ export default {
     };
   },
   computed: {
-    ...mapGetters(["stage"]),
+    ...mapGetters(["stage", "status"]),
   },
   methods: {
     /* 允许拖拽canvas */
@@ -115,6 +119,15 @@ export default {
       this.dragCavnas.src = value
         ? this.dragCavnas.active
         : this.dragCavnas.unActive;
+    },
+    "status.redo": {
+      handler(status) {
+        this.list[1].disabled = !status;
+      },
+      deep: true,
+    },
+    "status.undo"(status) {
+      this.list[0].disabled = !status;
     },
   },
 };

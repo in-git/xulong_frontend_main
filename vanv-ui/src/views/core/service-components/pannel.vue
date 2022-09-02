@@ -70,6 +70,7 @@ import svgList from "../data/svg";
 import staticImage from "../data/static";
 /* 动态图形 */
 import dynamicImage from "../data/dynamic";
+import { uuid } from "in-func";
 export default {
   data() {
     return {
@@ -99,6 +100,7 @@ export default {
       // event.dataTransfer.setData("shape", JSON.stringify(v));
     },
     dragstart(v) {
+      v.config.id = uuid();
       event.dataTransfer.setData("shape", JSON.stringify(v));
     },
   },

@@ -17,7 +17,6 @@ import Config from "../service-components/config.vue";
 import { setStage, zoom } from "../mixin/store";
 import { mapGetters } from "vuex";
 import Contextmenu from "../service-components/contextmenu.vue";
-import { addEvent } from '../service-components/utils/dom';
 
 export default {
   components: { pannel, Main, Config, Contextmenu },

@@ -1,13 +1,14 @@
-import Vue from 'vue'
-import Vuex from 'vuex'
-import app from './modules/app'
-import user from './modules/user'
-import tagsView from './modules/tagsView'
-import permission from './modules/permission'
-import settings from './modules/settings'
-import getters from './getters'
-import template from "./modules/template"
-Vue.use(Vuex)
+import Vue from "vue";
+import Vuex from "vuex";
+import app from "./modules/app";
+import user from "./modules/user";
+import tagsView from "./modules/tagsView";
+import permission from "./modules/permission";
+import settings from "./modules/settings";
+import getters from "./getters";
+import template from "./modules/template";
+import redo from "./modules/redo";
+Vue.use(Vuex);
 
 const store = new Vuex.Store({
   modules: {
@@ -16,9 +17,10 @@ const store = new Vuex.Store({
     tagsView,
     permission,
     settings,
-    template
+    template,
+    redo,
   },
-  getters
-})
+  getters,
+});
 
-export default store
+export default store;

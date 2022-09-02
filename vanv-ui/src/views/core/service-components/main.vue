@@ -62,16 +62,26 @@
           :x="stage.x"
           :y="stage.y"
           :draggable="stage.draggable"
-          :scale-ratio="stage.scale"
-          :scale="stage.scale"
+          :scale-ratio="stage.perspective"
           :snap="true"
           :snap-tolerance="5"
           :prevent-deactivation="false"
           :onDrag="stageDrag"
+          :style="{
+            width: stage.w + 'px',
+            height: stage.h + 'px',
+          }"
         >
-          <div>
-            {{ stage }}
-          </div>
+          <vue-draggable-resizable
+            v-for="(item, k) in templateList"
+            :key="k"
+            :parent="true"
+            :w="item.w"
+            :h="item.h"
+            :scaleRatio="stage.perspective"
+          >
+            {{ item.id }}---------{{ stage.perspective }}
+          </vue-draggable-resizable>
           <!-- 属性配置区域 -->
           <!-- 宽高 -->
           <div class="absolute config-width">{{ stage.w }}px</div>
@@ -103,9 +113,10 @@ import {
   hideContextmenu,
   resetStage,
   setStage,
+  setStatus,
   showContextmenu,
 } from "../mixin/store";
-import undoRedoManager from '../mixin/redo.undo';
+
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   components: { boardTools, VueDraggableResizable },
@@ -121,8 +132,8 @@ export default {
           icon: "el-icon-picture",
         },
       ],
-      templateList: [],
       showScale: false,
+      /* 菜单列表 */
       contextmenuList: [
         {
           text: "复原面板",
@@ -142,13 +153,13 @@ export default {
     });
   },
   computed: {
-    ...mapGetters(["stage"]),
+    ...mapGetters(["stage", "templateList"]),
     /* 主画布样式,用于缩放 */
     comStageStyle() {
       return {
-        transform: `perspective(1000px) translateZ(${
-          this.stage.perspective * 100
-        }px)`,
+        transform: `
+        perspective(1000px)
+        translateZ(${this.stage.perspective * 100}px)`,
       };
     },
   },
@@ -196,8 +207,7 @@ export default {
     stageDrop(event) {
       var shape = event.dataTransfer.getData("shape");
       shape = JSON.parse(shape);
-      add.call(this, shape);
-      console.log(undoRedoManager.status);
+      add.call(this, shape.config);
     },
   },
   watch: {
@@ -207,6 +217,11 @@ export default {
       timeout = setTimeout(() => {
         this.showScale = false;
       }, 1000);
+    },
+    templateList() {
+      if (this.templateList.length > 0) {
+        setStatus.call(this);
+      }
     },
   },
 };
@@ -256,7 +271,6 @@ $nav-height: 50px;
   margin: 0 !important;
   background-color: white;
   z-index: 100;
-  position: absolute;
   perspective: 1000px;
 }
 .config-scale {
