@@ -86,10 +86,15 @@
             classNameActive="subitem-active"
             :x="item.x"
             :y="item.y"
+            :grid="item.grid"
+            :axis="item.axis"
+            :lockAspectRatio="item.lockAspectRatio"
             :resizable="item.resizable"
             @refLineParams="getRefLineParams"
             :snap="item.snap"
             :snap-tolerance="item.snapTolerance"
+            :disableUserSelect="item.disableUserSelect"
+            :prevent-deactivation="item.preventDeactivation"
           >
             <div v-if="item.class === 'rect'" :class="item.class">矩形显示</div>
           </vue-draggable-resizable>

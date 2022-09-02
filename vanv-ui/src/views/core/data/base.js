@@ -1,4 +1,6 @@
 export default {
+  disableUserSelect: true,
+  preventDeactivation: false,
   /* 锁定 */
   lock: false,
   x: 0,
@@ -21,8 +23,6 @@ export default {
   id: "",
   /* 是否显示 */
   show: true,
-  /* 放大 */
-  scale: [1, 1],
   parent: true,
   /* 吸附距离 */
   snapTolerance: 5,
@@ -31,4 +31,6 @@ export default {
   /* 子元素 */
   children: [],
   isConflictCheck: false,
+  axis: "both",
+  lockAspectRatio: false,
 };
