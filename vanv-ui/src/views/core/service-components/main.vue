@@ -97,6 +97,7 @@
             :prevent-deactivation="item.preventDeactivation"
             @refLineParams="getRefLineParams"
             @resizing="onResizing"
+            @activated="onActivated(item)"
           >
             <div v-if="item.class === 'rect'" :class="item.class">矩形显示</div>
           </vue-draggable-resizable>
@@ -206,6 +207,9 @@ export default {
     },
   },
   methods: {
+    onActivated(config){
+      console.log(config);
+    },
     onResizing(x, y) {
       console.log(x, y);
     },
@@ -324,6 +328,7 @@ $nav-height: 50px;
   z-index: 100;
   width: 100%;
   height: 100%;
+  user-select: none;
 }
 .config-scale {
   left: calc(50% - 20px);

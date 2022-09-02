@@ -4,7 +4,7 @@
       图形模板
     </div>
     <ul class="dropdown pt-4">
-      <li v-for="(v, k) in comList" :key="k" class="mb-2">
+      <li v-for="(v, k) in comList" :key="k" class="mb-2" draggable="false">
         <div
           class="title flex justify-between px-2 align-center"
           :class="{ active: active == k }"
