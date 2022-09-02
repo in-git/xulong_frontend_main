@@ -1,11 +1,9 @@
-import baseConfig from "./base";
 export default [
   {
     src: require("../image/rect.svg"),
     text: "矩形",
     show: true,
     config: {
-      ...baseConfig,
       width: 30,
       height: 30,
       /* 非常重要，作为唯一ID */
@@ -32,8 +30,6 @@ export default [
     show: true,
     text: "文字",
     config: {
-      /* 基础配置,重复则覆盖这些属性 */
-      ...baseConfig,
       width: "普通文字".length * 16,
       height: 20,
       class: "text",

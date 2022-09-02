@@ -250,9 +250,11 @@ export default {
     cancelEvent(event) {
       event.preventDefault();
     },
+    /* 图形被放下 */
     stageDrop(event) {
       var shape = event.dataTransfer.getData("shape");
       shape = JSON.parse(shape);
+      console.log(shape);
       add.call(this, shape.config);
     },
   },

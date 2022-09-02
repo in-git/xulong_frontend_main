@@ -4,7 +4,7 @@
       图形模板
     </div>
     <ul class="dropdown pt-4">
-      <li v-for="(v, k) in list" :key="k" class="mb-2">
+      <li v-for="(v, k) in comList" :key="k" class="mb-2">
         <div
           class="title flex justify-between px-2 align-center"
           :class="{ active: active == k }"
@@ -71,6 +71,8 @@ import staticImage from "../data/static";
 /* 动态图形 */
 import dynamicImage from "../data/dynamic";
 import { uuid } from "in-func";
+import { mapGetters } from "vuex";
+
 export default {
   data() {
     return {
@@ -102,6 +104,20 @@ export default {
     dragstart(v) {
       v.config.id = uuid();
       event.dataTransfer.setData("shape", JSON.stringify(v));
+    },
+  },
+  computed: {
+    ...mapGetters(["config"]),
+    comList() {
+      let res = this.list.filter((item) => {
+        item.imageList = item.imageList.filter((el) => {
+          el.config = Object.assign(el.config, this.config);
+          return el
+        });
+        return item;
+      });
+      console.log(res);
+      return res;
     },
   },
 };

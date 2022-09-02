@@ -22,8 +22,9 @@ const getters = {
   /* 右键菜单 */
   contextmenu: (state) => state.template.contextmenu,
 
-
   /* 撤销反撤销 */
   status: (state) => state.redo.status,
+  /* 全局配置 */
+  config: (state) => state.config.config,
 };
 export default getters;

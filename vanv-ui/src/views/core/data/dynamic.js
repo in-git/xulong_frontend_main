@@ -1,4 +1,3 @@
-import baseConfig from "./base";
 export default [
   /* 图片 */
   {
@@ -6,7 +5,6 @@ export default [
     text: "图片",
     show: true,
     config: {
-      ...baseConfig,
       width: 50,
       height: 50,
       class: "image",
@@ -29,7 +27,6 @@ export default [
     text: "二维码",
     show: true,
     config: {
-      ...baseConfig,
       width: 50,
       height: 50,
       class: "qrcode",
@@ -53,7 +50,6 @@ export default [
     text: "条形码",
     show: true,
     config: {
-      ...baseConfig,
       width: 120,
       height: 40,
       class: "barcode",

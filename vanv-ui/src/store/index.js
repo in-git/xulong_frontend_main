@@ -8,6 +8,8 @@ import settings from "./modules/settings";
 import getters from "./getters";
 import template from "./modules/template";
 import redo from "./modules/redo";
+import persistedState from "vuex-persistedstate";
+import config from "./modules/config";
 Vue.use(Vuex);
 
 const store = new Vuex.Store({
@@ -19,8 +21,17 @@ const store = new Vuex.Store({
     settings,
     template,
     redo,
+    config,
   },
   getters,
+  plugins: [
+    persistedState({
+      storage: window.localStorage,
+      reducer(val) {
+        return val.config.config;
+      },
+    }),
+  ],
 });
 
 export default store;
