@@ -73,7 +73,7 @@ export default {
           color: "gray",
           disabled: false,
           action: () => {
-            zoom.call(this, this.stage.perspective + 0.1);
+            zoom.call(this, this.stage.scale + 0.1);
           },
         },
         {
@@ -82,7 +82,7 @@ export default {
           color: "gray",
           disabled: false,
           action: () => {
-            zoom.call(this, this.stage.perspective - 0.1);
+            zoom.call(this, this.stage.scale - 0.1);
           },
         },
         {

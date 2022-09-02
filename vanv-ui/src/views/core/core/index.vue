@@ -31,9 +31,9 @@ export default {
       event.preventDefault();
       if (event.ctrlKey) {
         if (event.deltaY > 0) {
-          zoom.call(this, this.stage.perspective - .8);
+          zoom.call(this, this.stage.scale - .1);
         } else {
-          zoom.call(this, this.stage.perspective + .8);
+          zoom.call(this, this.stage.scale + .1);
         }
       }
     },

@@ -62,7 +62,7 @@
           :x="stage.x"
           :y="stage.y"
           :draggable="stage.draggable"
-          :scale-ratio="stage.perspective"
+          :scale-ratio="stage.scale"
           :snap="true"
           :snap-tolerance="5"
           :prevent-deactivation="false"
@@ -78,9 +78,9 @@
             :parent="true"
             :w="item.w"
             :h="item.h"
-            :scaleRatio="stage.perspective"
+            :scaleRatio="stage.scale"
           >
-            {{ item.id }}---------{{ stage.perspective }}
+            {{ item.id }}---------{{ stage.scale }}
           </vue-draggable-resizable>
           <!-- 属性配置区域 -->
           <!-- 宽高 -->
@@ -93,7 +93,7 @@
             :style="comSubScale"
             v-show="showScale"
           >
-            {{ (parseFloat(stage.perspective) * 100).toFixed(0) }}%
+            {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
           </div>
           <!-- 属性配置区域 -->
         </vue-draggable-resizable>
@@ -157,9 +157,7 @@ export default {
     /* 主画布样式,用于缩放 */
     comStageStyle() {
       return {
-        transform: `
-        perspective(1000px)
-        translateZ(${this.stage.perspective * 100}px)`,
+        transform: `scale(${this.stage.scale})`,
       };
     },
   },
@@ -211,7 +209,7 @@ export default {
     },
   },
   watch: {
-    "stage.perspective"() {
+    "stage.scale"() {
       this.showScale = true;
       if (!!timeout) clearTimeout(timeout);
       timeout = setTimeout(() => {
@@ -271,7 +269,7 @@ $nav-height: 50px;
   margin: 0 !important;
   background-color: white;
   z-index: 100;
-  perspective: 1000px;
+  scale: 1000px;
 }
 .config-scale {
   left: calc(50% - 20px);
@@ -285,6 +283,5 @@ $nav-height: 50px;
 }
 .stage-container {
   transform-style: preserve-3d;
-  perspective: 200px;
 }
 </style>

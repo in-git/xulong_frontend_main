@@ -9,7 +9,7 @@ const state = {
     canDrag: false,
     x: 0,
     y: 0,
-    perspective: 1,
+    scale: 1,
     /* 父元素宽度 */
     pw: 0,
     ph: 0,
@@ -46,7 +46,7 @@ const mutations = {
     let { pw, ph, w, h } = state.stage;
     state.stage.x = pw / 2 - w / 2;
     state.stage.y = ph / 2 - h / 2;
-    state.stage.perspective = 1;
+    state.stage.scale = 1;
   },
   /* 显示菜单 */
   showContextmenu(state, kv) {

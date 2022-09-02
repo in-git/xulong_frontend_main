@@ -5,8 +5,8 @@ export const setStage = function (value) {
 };
 /* 放大缩小 */
 export const zoom = function (number) {
-  if (number > 8 || number < -3) return;
-  this.$store.commit("template/setStage", { perspective: number });
+  if (number > 3 || number < .6) return;
+  this.$store.commit("template/setStage", { scale: number });
 };
 /* 重置 */
 export const resetStage = function () {
