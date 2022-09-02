@@ -1,18 +1,18 @@
+import redo from '../mixin/redo.undo';
 /* 设置整体画布 */
 export const setStage = function (value) {
   this.$store.commit("template/setStage", value);
 };
-
+/* 放大缩小 */
 export const zoom = function (number) {
-  if (number > 3 || number < 0.6) return;
-  console.log(number > 3, number < 0.6);
-  this.$store.commit("template/setStage", { scale: number });
+  if (number > 8 || number < -3) return;
+  this.$store.commit("template/setStage", { perspective: number });
 };
-
+/* 重置 */
 export const resetStage = function () {
   this.$store.commit("template/resetStage");
 };
-
+/* 显示菜单 */
 export const showContextmenu = function (x, y, list) {
   this.$store.commit("template/showContextmenu", {
     show: true,
@@ -21,6 +21,15 @@ export const showContextmenu = function (x, y, list) {
     list,
   });
 };
+/* 隐藏菜单 */
 export const hideContextmenu = function () {
   this.$store.commit("template/hideContextmenu");
+};
+/* 添加值 */
+export const add = function (shape) {
+  redo.execute(
+    () => this.$store.commit("template/addShape"),
+    () => this.$store.commit("template/removeShape"),
+    shape
+  );
 };

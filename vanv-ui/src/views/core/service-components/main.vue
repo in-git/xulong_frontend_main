@@ -41,16 +41,14 @@
     <div
       class="main-board relative"
       :class="[{ 'cursor-grab': stage.draggable }]"
-      @dblclick.stop="resetStage"
       @contextmenu.prevent.stop="stageContenxtmenu"
-      @mousedown="stageMousedown"
     >
       <div
         ref="stage"
-        class="w-100 h-100 z-10"
-        :style="comStageStyle"
+        class="w-100 h-100 stage-container"
         @drop="stageDrop"
         @dragover.prevent="() => false"
+        :style="comStageStyle"
       >
         <!-- 图形列表 -->
         <vue-draggable-resizable
@@ -85,7 +83,7 @@
             :style="comSubScale"
             v-show="showScale"
           >
-            {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
+            {{ (parseFloat(stage.perspective) * 100).toFixed(0) }}%
           </div>
           <!-- 属性配置区域 -->
         </vue-draggable-resizable>
@@ -101,11 +99,13 @@ import VueDraggableResizable from "./vue-draggable-resizable.vue";
 import "../service-components/vue-draggable-resizable.css";
 import { mapGetters } from "vuex";
 import {
+  add,
   hideContextmenu,
   resetStage,
   setStage,
   showContextmenu,
 } from "../mixin/store";
+import undoRedoManager from '../mixin/redo.undo';
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   components: { boardTools, VueDraggableResizable },
@@ -128,7 +128,6 @@ export default {
           text: "复原面板",
           icon: "el-icon-star-off",
           action: () => {
-            console.log("click");
             resetStage.call(this);
             hideContextmenu.call(this);
           },
@@ -147,7 +146,9 @@ export default {
     /* 主画布样式,用于缩放 */
     comStageStyle() {
       return {
-        transform: `scale(${this.stage.scale})`,
+        transform: `perspective(1000px) translateZ(${
+          this.stage.perspective * 100
+        }px)`,
       };
     },
   },
@@ -193,14 +194,15 @@ export default {
       event.preventDefault();
     },
     stageDrop(event) {
-      const shape = event.dataTransfer.getData("shape");
-      console.log(shape);
+      var shape = event.dataTransfer.getData("shape");
+      shape = JSON.parse(shape);
+      add.call(this, shape);
+      console.log(undoRedoManager.status);
     },
   },
   watch: {
-    "stage.scale"() {
+    "stage.perspective"() {
       this.showScale = true;
-
       if (!!timeout) clearTimeout(timeout);
       timeout = setTimeout(() => {
         this.showScale = false;
@@ -254,6 +256,8 @@ $nav-height: 50px;
   margin: 0 !important;
   background-color: white;
   z-index: 100;
+  position: absolute;
+  perspective: 1000px;
 }
 .config-scale {
   left: calc(50% - 20px);
@@ -265,7 +269,8 @@ $nav-height: 50px;
   text-align: center;
   border-radius: 5px;
 }
-.z-10 {
-  z-index: -10;
+.stage-container {
+  transform-style: preserve-3d;
+  perspective: 200px;
 }
 </style>

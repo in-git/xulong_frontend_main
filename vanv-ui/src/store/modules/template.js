@@ -6,13 +6,17 @@ const state = {
     parent: false,
     resizable: false,
     draggable: false,
+    canDrag: false,
     x: 0,
     y: 0,
-    scale: 1,
+    perspective: 1,
     /* 父元素宽度 */
     pw: 0,
-    /* 父元素高度 */
     ph: 0,
+
+    /* 用于拖拽的坐标 */
+    px: 0,
+    py: 0,
   },
   templateList: [],
   /* 右键菜单 */
@@ -42,18 +46,28 @@ const mutations = {
     let { pw, ph, w, h } = state.stage;
     state.stage.x = pw / 2 - w / 2;
     state.stage.y = ph / 2 - h / 2;
-    console.log(state.stage.y, pw, ph);
-    state.stage.scale = 1;
+    state.stage.perspective = 1;
   },
-  showContextmenu(state,kv) {
+  /* 显示菜单 */
+  showContextmenu(state, kv) {
     setAttr(state, {
       keyName: "contextmenu",
       kv,
     });
-    
   },
+  /* 隐藏菜单 */
   hideContextmenu(stage) {
     stage.contextmenu.show = false;
+  },
+  /* 添加数据 */
+  addShape(state, shape) {
+    state.templateList.push(shape);
+  },
+  /* 删除数据 */
+  remove(state, shape) {
+    state.templateList = state.templateList.filter((item) => {
+      return item.id !== shape.id;
+    });
   },
 };
 

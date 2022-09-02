@@ -17,6 +17,7 @@ import Config from "../service-components/config.vue";
 import { setStage, zoom } from "../mixin/store";
 import { mapGetters } from "vuex";
 import Contextmenu from "../service-components/contextmenu.vue";
+import { addEvent } from '../service-components/utils/dom';
 
 export default {
   components: { pannel, Main, Config, Contextmenu },
@@ -31,9 +32,9 @@ export default {
       event.preventDefault();
       if (event.ctrlKey) {
         if (event.deltaY > 0) {
-          zoom.call(this, this.stage.scale - 0.1);
+          zoom.call(this, this.stage.perspective - .8);
         } else {
-          zoom.call(this, this.stage.scale + 0.1);
+          zoom.call(this, this.stage.perspective + .8);
         }
       }
     },
@@ -42,7 +43,7 @@ export default {
     window.removeEventListener("wheel", this.wheelEvent);
   },
   computed: {
-    ...mapGetters(["stage","contextmenu"]),
+    ...mapGetters(["stage", "contextmenu"]),
     keyMap() {
       return {
         space: {
