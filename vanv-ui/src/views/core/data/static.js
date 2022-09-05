@@ -4,8 +4,8 @@ export default [
     text: "矩形",
     show: true,
     config: {
-      width: 30,
-      height: 30,
+      w: 30,
+      h: 30,
       /* 非常重要，作为唯一ID */
       class: "rect",
       /* 是否允许编辑 */
@@ -30,8 +30,8 @@ export default [
     show: true,
     text: "文字",
     config: {
-      width: "普通文字".length * 16,
-      height: 20,
+      w: "普通文字".length * 16,
+      h: 20,
       class: "text",
       desc: "文字",
       /* 默认字体 */

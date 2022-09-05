@@ -98,8 +98,22 @@
             @refLineParams="getRefLineParams"
             @resizing="onResizing"
             @activated="onActivated(item)"
+            @deactivated="onDeactivated"
+            @resizestop="onResizestop"
+            @onResizeStart="onResizeStart"
           >
+            <!-- 显示单个属性的宽高 -->
             <div v-if="item.class === 'rect'" :class="item.class">矩形显示</div>
+            <!-- 单个图形宽高配置 -->
+            <div class="absolute shape-width" v-if="id === item.id && !!active">
+              {{ item.w }}
+            </div>
+            <div
+              class="absolute shape-height"
+              v-if="id === item.id && !!active"
+            >
+              {{ item.h }}
+            </div>
           </vue-draggable-resizable>
           <!-- 属性配置区域 -->
           <!-- 宽高 -->
@@ -107,6 +121,8 @@
           <div class="absolute config-height flex align-center">
             <span>{{ stage.h }}px</span>
           </div>
+
+          <!-- 显示画布比例 -->
           <div
             class="absolute config-scale"
             :style="comSubScale"
@@ -138,6 +154,7 @@
             }"
           />
           <!-- 辅助线--end -->
+
           <!-- 属性配置区域 -->
         </vue-draggable-resizable>
       </div>
@@ -154,7 +171,10 @@ import { mapGetters } from "vuex";
 import {
   add,
   hideContextmenu,
+  redoAttr,
   resetStage,
+  setActive,
+  setId,
   setStage,
   setStatus,
   showContextmenu,
@@ -198,20 +218,33 @@ export default {
     });
   },
   computed: {
-    ...mapGetters(["stage", "templateList"]),
+    ...mapGetters(["stage", "templateList", "active", "id"]),
     /* 主画布样式,用于缩放 */
     comStageStyle() {
       return {
-        transform: `scale(${this.stage.scale})`,
+        transform: `scale(${this.stage.scale}) perspective(1px)`,
       };
     },
   },
   methods: {
-    onActivated(config){
-      console.log(config);
+    onActivated(config) {
+      setId.call(this, config.id);
+      console.log(config, "configconfigconfig");
+      setActive.call(this, config);
     },
-    onResizing(x, y) {
-      console.log(x, y);
+    onResizestop(x, y, w, h) {
+      redoAttr.call(this, { w, h });
+    },
+    onResizeStart(x, y, w, h) {
+      redoAttr.call(this, { w, h });
+    },
+    onDeactivated() {
+      /* 清空配置 */
+      setActive.call(this, null);
+      setId.call(this, "");
+    },
+    onResizing(x, y, w, h) {
+      // console.log(x, y, w, h);
     },
     getRefLineParams(params) {
       const { vLine, hLine } = params;
@@ -354,5 +387,30 @@ $nav-height: 50px;
     width: 100%;
     height: 100%;
   }
+}
+%shape-wh {
+  background-color: var(--primary);
+  text-align: center;
+  color: white;
+  zoom: 0.8;
+  border-radius: 5px;
+  letter-spacing: 3px;
+}
+.shape-width {
+  @extend %shape-wh;
+  $hh: 15px;
+  bottom: -$hh - 5px;
+  min-width: 30px;
+  line-height: $hh;
+  height: $hh;
+  left: calc(50% - 15px);
+}
+.shape-height {
+  @extend %shape-wh;
+  writing-mode: vertical-rl;
+  right: -20px;
+  padding: 5px 0;
+  height: 25px;
+  top: calc(50% - 12px);
 }
 </style>

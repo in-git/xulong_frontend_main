@@ -26,6 +26,7 @@ const state = {
     list: [],
   },
   id: "",
+  active: null,
 };
 /* 设置属性 */
 function setAttr(state, { keyName, kv }) {
@@ -81,8 +82,32 @@ const mutations = {
       return item;
     });
   },
+  /* 设置ID */
   setId(state, id) {
     state.id = id;
+  },
+  /* 设置当前激活的属性 */
+  setActive(state, config) {
+    if (!state.active ) {
+      state.active = {};
+    }
+    for (const key in config) {
+      state.active[key] = config[key];
+    }
+    // console.log(state.active);
+  },
+  setShapeConfig(state, config) {
+    state.templateList = state.templateList.filter((item) => {
+      if (item.id == state.id) {
+        for (const key in config) {
+          item[key] = config[key];
+          // state.active[key] = config[key];
+          console.log(state.active);
+        }
+      }
+      return item;
+    });
+    console.log(state.templateList);
   },
 };
 

@@ -103,6 +103,7 @@ export default {
     },
     dragstart(v) {
       v.config.id = uuid();
+      console.log(v);
       event.dataTransfer.setData("shape", JSON.stringify(v));
     },
   },
@@ -116,7 +117,6 @@ export default {
         });
         return item;
       });
-      console.log(res);
       return res;
     },
   },

@@ -5,7 +5,7 @@ export const setStage = function (value) {
 };
 /* 放大缩小 */
 export const zoom = function (number) {
-  if (number > 3 || number < .6) return;
+  if (number > 3 || number < 0.6) return;
   this.$store.commit("template/setStage", { scale: number });
 };
 /* 重置 */
@@ -38,11 +38,35 @@ export const setRedo = function () {
   undoRedoManager.redo();
   setStatus.call(this);
 };
+
 export const setUndo = function () {
   undoRedoManager.undo();
   setStatus.call(this);
 };
+
 export function setStatus() {
   this.$store.commit("redo/setUndo", undoRedoManager.canUndo);
   this.$store.commit("redo/setRedo", undoRedoManager.canRedo);
 }
+
+/* 设置激活的ID */
+export const setId = function (id) {
+  this.$store.commit("template/setId", id);
+};
+
+/* 设置激活的属性 */
+export const setActive = function (config) {
+  this.$store.commit("template/setActive", config);
+};
+/* 撤销属性改变 */
+export const redoAttr = function (config) {
+  undoRedoManager.execute(
+    () => {
+      this.$store.commit("template/setShapeConfig", config);
+    },
+    () => {
+      this.$store.commit("template/setShapeConfig", config);
+    },
+    config
+  );
+};

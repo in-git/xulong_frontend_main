@@ -23,7 +23,7 @@ const getters = {
   contextmenu: (state) => state.template.contextmenu,
   /* 激活的ID */
   id: (state) => state.template.id,
-
+  active: (state) => state.template.active,
   /* 撤销反撤销 */
   status: (state) => state.redo.status,
   /* 全局配置 */

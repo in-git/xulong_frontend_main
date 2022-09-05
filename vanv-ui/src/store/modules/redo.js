@@ -11,6 +11,7 @@ const mutations = {
   setRedo(state, value) {
     state.status.redo = value;
   },
+  
 };
 
 const actions = {};
