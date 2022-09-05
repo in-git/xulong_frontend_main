@@ -75,8 +75,9 @@
         >
           <!-- 子列表 -->
           <vue-draggable-resizable
-            v-for="(item, k) in templateList"
-            :key="k"
+            v-for="(item, key) in templateList"
+            :key="key"
+            :id="item.id"
             :parent="item.parent"
             :w="item.w"
             :h="item.h"
@@ -95,12 +96,15 @@
             :snap-tolerance="item.snapTolerance"
             :disableUserSelect="item.disableUserSelect"
             :prevent-deactivation="item.preventDeactivation"
+            :onResizeStart="onResizeStart"
+            :onDrag="onDrag"
+            :onDragStart="onDragStart"
             @refLineParams="getRefLineParams"
             @resizing="onResizing"
             @activated="onActivated(item)"
             @deactivated="onDeactivated"
             @resizestop="onResizestop"
-            @onResizeStart="onResizeStart"
+            @dragstop="onDragStop"
           >
             <!-- 显示单个属性的宽高 -->
             <div v-if="item.class === 'rect'" :class="item.class">矩形显示</div>
@@ -175,10 +179,12 @@ import {
   resetStage,
   setActive,
   setId,
+  setShapeConfig,
   setStage,
   setStatus,
   showContextmenu,
 } from "../mixin/store";
+import undoRedoManager from "../mixin/redo.undo";
 
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
@@ -227,22 +233,43 @@ export default {
     },
   },
   methods: {
+    /* 拖拽相关 */
+    onDrag(x, y) {
+      setShapeConfig.call(this, { x, y });
+    },
+    /* 在开始拖拽之前 */
+    onDragStart() {
+      var { x, y } = this.active;
+      console.log("start");
+      redoAttr.call(this, { x, y });
+    },
+
+    onDragStop(x, y) {
+      redoAttr.call(this, { x, y });
+    },
+
+    /* 调整大小相关 */
     onActivated(config) {
       setId.call(this, config.id);
-      console.log(config, "configconfigconfig");
       setActive.call(this, config);
     },
+    /* 在拖拽开始之前,需要先记录撤销前的一些状态 */
+    onResizeStart() {
+      let { w, h } = this.active;
+      console.log("1");
+      redoAttr.call(this, { w, h });
+    },
     onResizestop(x, y, w, h) {
+      console.log("2");
       redoAttr.call(this, { w, h });
     },
-    onResizeStart(x, y, w, h) {
-      redoAttr.call(this, { w, h });
-    },
+
+    /* 失去状态清空配置 */
     onDeactivated() {
-      /* 清空配置 */
       setActive.call(this, null);
       setId.call(this, "");
     },
+    /* 持续拖动 */
     onResizing(x, y, w, h) {
       // console.log(x, y, w, h);
     },
@@ -295,8 +322,11 @@ export default {
     stageDrop(event) {
       var shape = event.dataTransfer.getData("shape");
       shape = JSON.parse(shape);
-      console.log(shape);
-      add.call(this, shape.config);
+      var { config } = shape;
+      add.call(this, config); /* *撤销* */
+      setActive.call(this, config);
+      setId.call(this, config.id);
+      console.log("0");
     },
   },
   watch: {
@@ -394,13 +424,13 @@ $nav-height: 50px;
   color: white;
   zoom: 0.8;
   border-radius: 5px;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
 }
 .shape-width {
   @extend %shape-wh;
   $hh: 15px;
   bottom: -$hh - 5px;
-  min-width: 30px;
+  min-width: 35px;
   line-height: $hh;
   height: $hh;
   left: calc(50% - 15px);
@@ -410,7 +440,7 @@ $nav-height: 50px;
   writing-mode: vertical-rl;
   right: -20px;
   padding: 5px 0;
-  height: 25px;
+  min-height: 25px;
   top: calc(50% - 12px);
 }
 </style>

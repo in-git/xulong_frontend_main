@@ -25,11 +25,13 @@ const actionTracker = {
       this.list.shift();
       this.index--;
     }
+
     return action.execute(action.value);
   },
   undo() {
     const action = this.list[this.index];
     this.index--;
+    console.log(action);
     return action.undo(action.value);
   },
   redo() {

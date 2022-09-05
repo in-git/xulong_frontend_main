@@ -88,26 +88,23 @@ const mutations = {
   },
   /* 设置当前激活的属性 */
   setActive(state, config) {
-    if (!state.active ) {
+    if (!state.active) {
       state.active = {};
     }
     for (const key in config) {
       state.active[key] = config[key];
     }
-    // console.log(state.active);
   },
+  /* 根据当前ID设置图形的属性 */
   setShapeConfig(state, config) {
     state.templateList = state.templateList.filter((item) => {
       if (item.id == state.id) {
         for (const key in config) {
           item[key] = config[key];
-          // state.active[key] = config[key];
-          console.log(state.active);
         }
       }
       return item;
     });
-    console.log(state.templateList);
   },
 };
 

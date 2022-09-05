@@ -14,7 +14,7 @@ import "./theme.css";
 import pannel from "../service-components/pannel.vue";
 import Main from "../service-components/main.vue";
 import Config from "../service-components/config.vue";
-import { setStage, zoom } from "../mixin/store";
+import { setShapeConfig, setStage, zoom } from "../mixin/store";
 import { mapGetters } from "vuex";
 import Contextmenu from "../service-components/contextmenu.vue";
 
@@ -25,24 +25,30 @@ export default {
     window.addEventListener("wheel", this.wheelEvent, {
       passive: false,
     });
+    window.addEventListener("keyup", this.mouseup);
   },
   methods: {
     wheelEvent(event) {
       event.preventDefault();
       if (event.ctrlKey) {
         if (event.deltaY > 0) {
-          zoom.call(this, this.stage.scale - .1);
+          zoom.call(this, this.stage.scale - 0.1);
         } else {
-          zoom.call(this, this.stage.scale + .1);
+          zoom.call(this, this.stage.scale + 0.1);
         }
       }
+    },
+    mouseup() {
+      setShapeConfig.call(this, {
+        axis: "both",
+      });
     },
   },
   destroyed() {
     window.removeEventListener("wheel", this.wheelEvent);
   },
   computed: {
-    ...mapGetters(["stage", "contextmenu"]),
+    ...mapGetters(["stage", "contextmenu", "active"]),
     keyMap() {
       return {
         space: {
@@ -55,6 +61,23 @@ export default {
         },
         esc: () => {
           setStage.call(this, { draggable: false });
+        },
+        shift: {
+          keydown: () => {
+            console.log("keydown");
+            let { x } = this.active;
+            setShapeConfig.call(this, {
+              axis: "x",
+               x
+            });
+          },
+        },
+        alt: {
+          keydown: () => {
+            setShapeConfig.call(this, {
+              axis: "y",
+            });
+          },
         },
       };
     },

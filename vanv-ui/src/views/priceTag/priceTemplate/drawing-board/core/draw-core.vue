@@ -5,7 +5,6 @@
       :class="{ rotate }"
       :style="comStageConfig"
       @drop="drop"
-      @mouseup="cancelDefault"
       @dragover="cancelDefault"
       id="html2canvas"
       ref="canvas"
