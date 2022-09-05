@@ -40,7 +40,6 @@ export default {
       }
     },
     reset() {
-      console.log("up");
       setShapeConfig.call(this, {
         axis: "both",
       });

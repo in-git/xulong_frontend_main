@@ -20,6 +20,7 @@ const actionTracker = {
   add(action) {
     this.list.splice(this.index + 1);
     this.list.push(action);
+    // console.log(this.list);
     this.index++;
     if (this.index >= ACTIONS_TO_KEEP) {
       this.list.shift();
@@ -31,6 +32,7 @@ const actionTracker = {
   undo() {
     const action = this.list[this.index];
     this.index--;
+    // console.log(action.value);
     return action.undo(action.value);
   },
   redo() {

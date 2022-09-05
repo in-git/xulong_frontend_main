@@ -274,7 +274,6 @@ export default {
     },
     /* 持续拖动 */
     onResizing(x, y, w, h) {
-      // console.log(x, y, w, h);
       this.active.w = w;
       this.active.h = h;
       setShapeConfig.call(this, this.active);

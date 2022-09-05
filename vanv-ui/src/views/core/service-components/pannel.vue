@@ -103,7 +103,6 @@ export default {
     },
     dragstart(v) {
       v.config.id = uuid();
-      console.log(v);
       event.dataTransfer.setData("shape", JSON.stringify(v));
     },
   },
@@ -113,7 +112,7 @@ export default {
       let res = this.list.filter((item) => {
         item.imageList = item.imageList.filter((el) => {
           el.config = Object.assign(el.config, this.config);
-          return el
+          return el;
         });
         return item;
       });
