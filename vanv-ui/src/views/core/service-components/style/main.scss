@@ -1,0 +1,115 @@
+$nav-height: 50px;
+
+.config-width {
+  bottom: -30px;
+  width: 100%;
+  left: 0;
+  color: #666;
+  text-align: center;
+}
+
+.config-height {
+  right: -30px;
+  height: 100%;
+  color: #999;
+  top: 0;
+  text-align: center;
+
+  span {
+    writing-mode: vertical-rl;
+  }
+}
+
+.core-main {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+
+  ._main_nav_ {
+    height: $nav-height;
+    line-height: $nav-height;
+    background: #fff;
+    min-width: 800px;
+    z-index: 10;
+  }
+
+  .main-board {
+    height: calc(100% - 50px);
+  }
+}
+
+.text-light {
+  font-weight: normal;
+}
+
+.stage-class {
+  border: 1px solid #ddd;
+  background-color: white;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.config-scale {
+  left: calc(50% - 20px);
+  top: calc(50% - 15px);
+  background-color: #000;
+  color: #fff;
+  width: 40px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 5px;
+}
+
+.stage-container {
+  transform-style: preserve-3d;
+}
+
+.subitem-active {
+  border: 1px solid var(--primary) !important;
+}
+
+.subitem-class {
+  position: absolute;
+  border: 1px solid black;/* !避免失焦造成大小改变 */
+
+  .rect {
+    width: 100%;
+    height: 100%;
+  }
+
+  .rect-border {
+    border: 1px solid black;
+  }
+
+}
+
+%shape-wh {
+  background-color: var(--primary);
+  text-align: center;
+  color: white;
+  zoom: 0.8;
+  border-radius: 5px;
+  letter-spacing: 2px;
+}
+
+.shape-width {
+  @extend %shape-wh;
+  $hh: 15px;
+  bottom: -$hh - 5px;
+  min-width: 35px;
+  line-height: $hh;
+  height: $hh;
+  left: calc(50% - 15px);
+}
+
+.shape-height {
+  @extend %shape-wh;
+  writing-mode: vertical-rl;
+  right: -20px;
+  padding: 5px 0;
+  min-height: 25px;
+  top: calc(50% - 12px);
+}

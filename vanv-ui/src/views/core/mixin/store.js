@@ -53,6 +53,7 @@ export function setStatus() {
 
 /* 设置激活的ID */
 export const setId = function (id) {
+  console.log(id);
   this.$store.commit("template/setId", id);
 };
 

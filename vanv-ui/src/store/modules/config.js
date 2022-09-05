@@ -1,6 +1,6 @@
 const state = {
   config: {
-    disableUserSelect: true,
+    disableUserSelect: false,
     preventDeactivation: false,
     /* 锁定 */
     lock: false,

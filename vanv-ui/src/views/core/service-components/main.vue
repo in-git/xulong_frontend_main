@@ -75,9 +75,8 @@
         >
           <!-- 子列表 -->
           <vue-draggable-resizable
-            v-for="(item, key) in templateList"
-            :key="key"
-            :id="item.id"
+            v-for="item in templateList"
+            :key="item.id"
             :parent="item.parent"
             :w="item.w"
             :h="item.h"
@@ -108,13 +107,22 @@
           >
             <!-- 显示单个属性的宽高 -->
             <div
+              :id="item.id"
               v-if="item.class === 'rect'"
-              :style="{ borderColor: item.id !== id ? 'black' : 'transparent' }"
-              :class="item.class"
-              @dblclick="rectChangeText"
-            >
-              矩形显示{{ item.id === id }}
-            </div>
+              :class="[item.class, 'flex', item.rectClass]"
+              @dblclick="rectChangeText(item)"
+              :contenteditable="item.editable"
+              @blur="rectComfirm(item)"
+              @keydown.ctrl.enter.stop.prevent="rectComfirm(item)"
+              @keyup.stop="() => false"
+              v-text="item.text"
+            ></div>
+
+            <!-- 
+              ******
+                end 
+              ******
+            -->
             <!-- 单个图形宽高配置 -->
             <div class="absolute shape-width" v-if="!!active && id === item.id">
               {{ item.w }}
@@ -177,7 +185,7 @@
 <script>
 import boardTools from "./board-tools.vue";
 import VueDraggableResizable from "./vue-draggable-resizable.vue";
-import "../service-components/vue-draggable-resizable.css";
+import "../service-components/style/vue-draggable-resizable.css";
 import { mapGetters } from "vuex";
 import subitemMixin from "./mixins/subitems.mixin";
 import stageMixin from "./mixins/stage.mixin";
@@ -191,6 +199,7 @@ import {
   setShapeConfig,
   setStatus,
 } from "../mixin/store";
+import undoRedoManager from "../mixin/redo.undo";
 
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
@@ -209,7 +218,7 @@ export default {
         },
       ],
       showScale: false,
-     
+
       vLine: [],
       hLine: [],
     };
@@ -236,9 +245,7 @@ export default {
     },
     /* 在开始拖拽之前 */
     onDragStart() {
-      var { x, y } = this.active;
-      console.log("start");
-      redoAttr.call(this, { x, y });
+      // redoAttr.call(this, { x, y });
     },
 
     onDragStop(x, y) {
@@ -249,28 +256,28 @@ export default {
     onActivated(config) {
       setId.call(this, config.id);
       setActive.call(this, config);
+      var { x, y, w, h } = this.active;
+      redoAttr.call(this, { x, y, w, h });
     },
     /* 在拖拽开始之前,需要先记录撤销前的一些状态 */
     onResizeStart() {
-      let { w, h } = this.active;
-      console.log("1");
-      redoAttr.call(this, { w, h });
+      redoAttr.call(this, this.active);
     },
     onResizestop(x, y, w, h) {
-      console.log("2");
-      redoAttr.call(this, { w, h });
+      redoAttr.call(this, { x, y, w, h });
     },
 
     /* 失去状态清空配置 */
     onDeactivated() {
       setActive.call(this, null);
       setId.call(this, "");
-      console.log(this.id);
     },
     /* 持续拖动 */
     onResizing(x, y, w, h) {
       // console.log(x, y, w, h);
-      setShapeConfig.call(this, { w, h });
+      this.active.w = w;
+      this.active.h = h;
+      setShapeConfig.call(this, this.active);
     },
     getRefLineParams(params) {
       const { vLine, hLine } = params;
@@ -302,7 +309,6 @@ export default {
       shape = JSON.parse(shape);
       var { config } = shape;
       var { w, h } = config;
-      console.log(event.offsetX);
       shape.config.x = event.offsetX - w / 2;
       shape.config.y = event.offsetY - h / 2;
       shape.config.active = true;
@@ -329,102 +335,5 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-$nav-height: 50px;
-.config-width {
-  bottom: -30px;
-  width: 100%;
-  left: 0;
-  color: #666;
-  text-align: center;
-}
-.config-height {
-  right: -30px;
-  height: 100%;
-  color: #999;
-  top: 0;
-  text-align: center;
-  span {
-    writing-mode: vertical-rl;
-  }
-}
-.core-main {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  height: 100%;
-  ._main_nav_ {
-    height: $nav-height;
-    line-height: $nav-height;
-    background: #fff;
-    min-width: 800px;
-    z-index: 10;
-  }
-  .main-board {
-    height: calc(100% - 50px);
-  }
-}
-.text-light {
-  font-weight: normal;
-}
-
-.stage-class {
-  border: 1px solid #ddd;
-  background-color: white;
-  z-index: 100;
-  width: 100%;
-  height: 100%;
-  user-select: none;
-}
-.config-scale {
-  left: calc(50% - 20px);
-  top: calc(50% - 15px);
-  background-color: #000;
-  color: #fff;
-  width: 40px;
-  line-height: 30px;
-  text-align: center;
-  border-radius: 5px;
-}
-.stage-container {
-  transform-style: preserve-3d;
-}
-.subitem-active {
-  border: 1px solid var(--primary) !important;
-}
-
-.subitem-class {
-  position: absolute;
-  border: 1px solid transparent;
-  .rect {
-    width: 100%;
-    height: 100%;
-    border: 1px solid;
-    border-color: transparent;
-  }
-}
-%shape-wh {
-  background-color: var(--primary);
-  text-align: center;
-  color: white;
-  zoom: 0.8;
-  border-radius: 5px;
-  letter-spacing: 2px;
-}
-.shape-width {
-  @extend %shape-wh;
-  $hh: 15px;
-  bottom: -$hh - 5px;
-  min-width: 35px;
-  line-height: $hh;
-  height: $hh;
-  left: calc(50% - 15px);
-}
-.shape-height {
-  @extend %shape-wh;
-  writing-mode: vertical-rl;
-  right: -20px;
-  padding: 5px 0;
-  min-height: 25px;
-  top: calc(50% - 12px);
-}
+@import "./style/main";
 </style>

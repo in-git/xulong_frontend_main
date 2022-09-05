@@ -23,6 +23,10 @@ export default [
       minWidth: 1,
       minHeight: 1,
       shortcutKey: "Q" /* 快捷键 */,
+      /* 文字 */
+      text: "",
+      /* 矩形相关的类 */
+      rectClass: "",
     },
   },
   {
