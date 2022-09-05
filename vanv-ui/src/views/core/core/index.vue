@@ -47,7 +47,6 @@ export default {
   },
   destroyed() {
     window.removeEventListener("wheel", this.wheelEvent);
-    window.removeEventListener("mouseup", this.mouseup);
   },
   computed: {
     ...mapGetters(["stage", "contextmenu", "active"]),
@@ -66,11 +65,8 @@ export default {
         },
         shift: {
           keydown: () => {
-            console.log("keydown");
-            let { x } = this.active;
             setShapeConfig.call(this, {
               axis: "x",
-              x,
             });
           },
         },
