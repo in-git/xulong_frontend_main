@@ -25,7 +25,8 @@ export default {
     window.addEventListener("wheel", this.wheelEvent, {
       passive: false,
     });
-    window.addEventListener("keyup", this.mouseup);
+    window.addEventListener("keyup", this.reset);
+    window.addEventListener("blur", this.reset);
   },
   methods: {
     wheelEvent(event) {
@@ -38,7 +39,8 @@ export default {
         }
       }
     },
-    mouseup() {
+    reset() {
+      console.log("up");
       setShapeConfig.call(this, {
         axis: "both",
       });
@@ -46,6 +48,7 @@ export default {
   },
   destroyed() {
     window.removeEventListener("wheel", this.wheelEvent);
+    window.removeEventListener("mouseup", this.mouseup);
   },
   computed: {
     ...mapGetters(["stage", "contextmenu", "active"]),
@@ -68,7 +71,7 @@ export default {
             let { x } = this.active;
             setShapeConfig.call(this, {
               axis: "x",
-               x
+              x,
             });
           },
         },

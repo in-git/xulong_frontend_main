@@ -107,9 +107,16 @@
             @dragstop="onDragStop"
           >
             <!-- 显示单个属性的宽高 -->
-            <div v-if="item.class === 'rect'" :class="item.class">矩形显示</div>
+            <div
+              v-if="item.class === 'rect'"
+              :style="{ borderColor: item.id !== id ? 'black' : 'transparent' }"
+              :class="item.class"
+              @dblclick="rectChangeText"
+            >
+              矩形显示{{ item.id === id }}
+            </div>
             <!-- 单个图形宽高配置 -->
-            <div class="absolute shape-width" v-if="id === item.id && !!active">
+            <div class="absolute shape-width" v-if="!!active && id === item.id">
               {{ item.w }}
             </div>
             <div
@@ -172,6 +179,8 @@ import boardTools from "./board-tools.vue";
 import VueDraggableResizable from "./vue-draggable-resizable.vue";
 import "../service-components/vue-draggable-resizable.css";
 import { mapGetters } from "vuex";
+import subitemMixin from "./mixins/subitems.mixin";
+import stageMixin from "./mixins/stage.mixin";
 import {
   add,
   hideContextmenu,
@@ -180,14 +189,12 @@ import {
   setActive,
   setId,
   setShapeConfig,
-  setStage,
   setStatus,
-  showContextmenu,
 } from "../mixin/store";
-import undoRedoManager from "../mixin/redo.undo";
 
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
+  mixins: [subitemMixin, stageMixin],
   components: { boardTools, VueDraggableResizable },
   data() {
     return {
@@ -202,17 +209,7 @@ export default {
         },
       ],
       showScale: false,
-      /* 菜单列表 */
-      contextmenuList: [
-        {
-          text: "复原面板",
-          icon: "el-icon-star-off",
-          action: () => {
-            resetStage.call(this);
-            hideContextmenu.call(this);
-          },
-        },
-      ],
+     
       vLine: [],
       hLine: [],
     };
@@ -268,10 +265,12 @@ export default {
     onDeactivated() {
       setActive.call(this, null);
       setId.call(this, "");
+      console.log(this.id);
     },
     /* 持续拖动 */
     onResizing(x, y, w, h) {
       // console.log(x, y, w, h);
+      setShapeConfig.call(this, { w, h });
     },
     getRefLineParams(params) {
       const { vLine, hLine } = params;
@@ -284,28 +283,7 @@ export default {
         transform: `scale(${this.scale})`,
       };
     },
-    /* 重置画布 */
-    resetStage() {
-      resetStage.call(this);
-    },
-    /* 主画布被拖拽 */
-    stageDrag(x, y) {
-      setStage.call(this, { x, y });
-    },
-    /* 设置父元素宽高 */
-    setParentInfo() {
-      const stage = this.$refs.stage;
-      let w = stage.offsetWidth;
-      let h = stage.offsetHeight;
-      setStage.call(this, {
-        pw: w,
-        ph: h,
-      });
-    },
-    /* 主画布右键菜单 */
-    stageContenxtmenu(event) {
-      showContextmenu.call(this, event.x, event.y, this.contextmenuList);
-    },
+
     /*  */
     contextmenuAction(item) {
       item.action.call(this);
@@ -323,10 +301,14 @@ export default {
       var shape = event.dataTransfer.getData("shape");
       shape = JSON.parse(shape);
       var { config } = shape;
+      var { w, h } = config;
+      console.log(event.offsetX);
+      shape.config.x = event.offsetX - w / 2;
+      shape.config.y = event.offsetY - h / 2;
+      shape.config.active = true;
       add.call(this, config); /* *撤销* */
       setActive.call(this, config);
       setId.call(this, config.id);
-      console.log("0");
     },
   },
   watch: {
@@ -416,6 +398,8 @@ $nav-height: 50px;
   .rect {
     width: 100%;
     height: 100%;
+    border: 1px solid;
+    border-color: transparent;
   }
 }
 %shape-wh {

@@ -70,4 +70,4 @@ export const redoAttr = function (config) {
 };
 export const setShapeConfig = function (config) {
   this.$store.commit("template/setShapeConfig", config);
-};
+}
