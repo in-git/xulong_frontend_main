@@ -70,4 +70,25 @@ export const redoAttr = function (config) {
 };
 export const setShapeConfig = function (config) {
   this.$store.commit("template/setShapeConfig", config);
-}
+};
+/* 清空画布 */
+export const clearStage = function (list) {
+  this.$alert("将会清空画布", "警告", {
+    confirmButtonText: "确定",
+    type: "warning",
+  }).then(() => {
+    undoRedoManager.execute(
+      () => {
+        this.$store.commit("template/clearStage", []);
+      },
+      () => {
+        this.$store.commit("template/setTemplateList", list);
+      },
+      list
+    );
+    this.$message({
+      type: "success",
+      message: `清除成功`,
+    });
+  });
+};

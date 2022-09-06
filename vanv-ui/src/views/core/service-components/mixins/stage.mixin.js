@@ -1,5 +1,6 @@
 import { mapGetters } from "vuex";
 import {
+  clearStage,
   hideContextmenu,
   resetStage,
   setStage,
@@ -21,12 +22,11 @@ export default {
           },
         },
         {
-          text: "在画布外允许失焦",
-          icon: "el-icon-files",
+          text: "清空画布",
+          icon: "el-icon-delete",
           action: () => {
-            setStage.call(this, {
-              preventDeactivation: !this.stage.preventDeactivation,
-            });
+            hideContextmenu.call(this);
+            clearStage.call(this, this.templateList);
           },
         },
       ],
@@ -54,6 +54,7 @@ export default {
     },
     stageMousedown(event) {
       var target = event.target;
+      if (event.buttons !== 1) return;
       if (!!target.closest(".subitem-class") || this.stage.draggable) {
         console.log("不允许选中");
         return;

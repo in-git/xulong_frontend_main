@@ -118,13 +118,19 @@ const mutations = {
       return item;
     });
   },
+  /* 清空画布 */
+  clearStage(state, value = []) {
+    state.templateList = value;
+  },
+  setTemplateList(state, list) {
+    list.forEach((item) => {
+      state.templateList.push(item);
+    });
+  },
 };
-
-const actions = {};
 
 export default {
   namespaced: true,
   state,
   mutations,
-  actions,
 };
