@@ -1,5 +1,12 @@
 $nav-height: 50px;
 
+.selector {
+  position: fixed;
+  border: 1px solid var(--primary);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
 .config-width {
   bottom: -30px;
   width: 100%;
@@ -73,7 +80,8 @@ $nav-height: 50px;
 
 .subitem-class {
   position: absolute;
-  border: 1px solid black;/* !避免失焦造成大小改变 */
+  border: 1px solid black;
+  /* !避免失焦造成大小改变 */
 
   .rect {
     width: 100%;

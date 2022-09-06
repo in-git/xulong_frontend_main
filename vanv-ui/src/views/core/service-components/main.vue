@@ -31,7 +31,7 @@
             </el-button>
           </li>
           <li>
-            <el-button type="primary" size="mini">预览</el-button>
+            <el-button type="primary" size="mini" @click="save">预览</el-button>
           </li>
         </ul>
       </div>
@@ -66,7 +66,7 @@
           :scale-ratio="stage.scale"
           :snap="true"
           :snap-tolerance="5"
-          :prevent-deactivation="false"
+          :prevent-deactivation="stage.preventDeactivation"
           :onDrag="stageDrag"
           :style="{
             width: stage.w + 'px',
@@ -173,11 +173,13 @@
             }"
           />
           <!-- 辅助线--end -->
-
-          <!-- 属性配置区域 -->
         </vue-draggable-resizable>
       </div>
     </div>
+      <!-- 框选 -->
+        <div class="selector" :style="comSelector" v-show="selector.show">
+          1
+        </div>
     <board-tools />
   </div>
 </template>
@@ -191,7 +193,6 @@ import subitemMixin from "./mixins/subitems.mixin";
 import stageMixin from "./mixins/stage.mixin";
 import {
   add,
-  hideContextmenu,
   redoAttr,
   resetStage,
   setActive,
@@ -199,7 +200,6 @@ import {
   setShapeConfig,
   setStatus,
 } from "../mixin/store";
-import undoRedoManager from "../mixin/redo.undo";
 
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
@@ -230,6 +230,7 @@ export default {
     });
   },
   computed: {
+  
     ...mapGetters(["stage", "templateList", "active", "id"]),
     /* 主画布样式,用于缩放 */
     comStageStyle() {
@@ -237,8 +238,21 @@ export default {
         transform: `scale(${this.stage.scale}) perspective(1px)`,
       };
     },
+    /* 框选 */
+    comSelector() {
+      var { x, y, w, h } = this.selector;
+      return {
+        left: x + "px",
+        top: y + "px",
+        height: h + "px",
+        width: w + "px",
+      };
+    },
   },
   methods: {
+      save(){
+      console.log(this.templateList);
+    },
     /* 拖拽相关 */
     onDrag(x, y) {
       setShapeConfig.call(this, { x, y });
@@ -295,9 +309,7 @@ export default {
       item.action.call(this);
       // hideContextmenu.call(this);
     },
-    stageMousedown() {
-      hideContextmenu.call(this);
-    },
+
     /*  */
     cancelEvent(event) {
       event.preventDefault();

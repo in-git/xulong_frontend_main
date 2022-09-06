@@ -7,6 +7,7 @@ const state = {
     resizable: false,
     draggable: false,
     canDrag: false,
+    preventDeactivation:false,
     x: 0,
     y: 0,
     scale: 1,

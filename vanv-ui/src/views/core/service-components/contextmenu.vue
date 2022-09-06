@@ -31,12 +31,16 @@ export default {
       type: Array,
       default: () => [],
     },
+    width: {
+      type: [String, Number],
+      default: () => 180,
+    },
   },
   computed: {
     ...mapGetters(["contextmenu"]),
     comStyle() {
       return {
-        width: "160px",
+        width: this.width + "px",
       };
     },
   },

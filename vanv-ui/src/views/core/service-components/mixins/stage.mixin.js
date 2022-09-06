@@ -1,4 +1,10 @@
-import { hideContextmenu, resetStage, setStage, showContextmenu } from "../../mixin/store";
+import { mapGetters } from "vuex";
+import {
+  hideContextmenu,
+  resetStage,
+  setStage,
+  showContextmenu,
+} from "../../mixin/store";
 
 /* 主画布的相关操作 */
 export default {
@@ -14,7 +20,27 @@ export default {
             hideContextmenu.call(this);
           },
         },
+        {
+          text: "在画布外允许失焦",
+          icon: "el-icon-files",
+          action: () => {
+            setStage.call(this, {
+              preventDeactivation: !this.stage.preventDeactivation,
+            });
+          },
+        },
       ],
+
+      selector: {
+        w: 0,
+        h: 0,
+        x: 0,
+        y: 0,
+        show: false,
+        /* 记录点击前的坐标 */
+        bx: 0,
+        by: 0,
+      },
     };
   },
   methods: {
@@ -25,6 +51,37 @@ export default {
     /* 主画布被拖拽 */
     stageDrag(x, y) {
       setStage.call(this, { x, y });
+    },
+    stageMousedown(event) {
+      var target = event.target;
+      if (!!target.closest(".subitem-class") || this.stage.draggable) {
+        console.log("不允许选中");
+        return;
+      } else {
+        this.selector.bx = this.selector.x = event.x;
+        this.selector.by = this.selector.y = event.y;
+        this.selector.show = true;
+        hideContextmenu.call(this);
+        window.addEventListener("mousemove", this.stageMousemove);
+        window.addEventListener("mouseup", this.stageMouseup);
+      }
+    },
+    stageMousemove(evt) {
+      var { bx, by, show } = this.selector;
+      var mx = evt.x - bx;
+      var my = evt.y - by;
+      if (show && (mx > 5 || my > 5)) {
+        this.selector.w = mx;
+        this.selector.h = my;
+      }
+    },
+    stageMouseup(event) {
+      this.selector.show = false;
+      this.selector.w = 0;
+      this.selector.h = 0;
+      this.selector.bx = 0;
+      this.selector.by = 0;
+      event.preventDefault();
     },
     /* 设置父元素宽高 */
     setParentInfo() {
@@ -40,5 +97,8 @@ export default {
     stageContenxtmenu(event) {
       showContextmenu.call(this, event.x, event.y, this.contextmenuList);
     },
+  },
+  computed: {
+    ...mapGetters(["stage"]),
   },
 };

@@ -41,6 +41,10 @@ const actionTracker = {
   get getList() {
     return this.list;
   },
+  pop() {
+    this.list.pop();
+    this.index--;
+  },
 };
 
 const undoRedoManager = {
@@ -62,6 +66,9 @@ const undoRedoManager = {
   },
   getList: () => {
     return actionTracker.getList;
+  },
+  pop: () => {
+    return actionTracker.pop();
   },
 };
 
