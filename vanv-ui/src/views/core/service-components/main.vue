@@ -72,6 +72,7 @@
             width: stage.w + 'px',
             height: stage.h + 'px',
           }"
+          @resizing="stageResizing"
         >
           <!-- 子列表 -->
           <vue-draggable-resizable
@@ -196,6 +197,7 @@ import {
   setActive,
   setId,
   setShapeConfig,
+  setStage,
   setStatus,
 } from "../mixin/store";
 
@@ -247,6 +249,10 @@ export default {
     },
   },
   methods: {
+    stageResizing(x, y) {
+      console.log(x, y);
+      setStage.call(this, { x, y });
+    },
     save() {},
     /* 拖拽相关 */
     onDrag(x, y) {

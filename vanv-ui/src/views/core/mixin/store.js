@@ -35,13 +35,13 @@ export const add = function (shape) {
 };
 
 export const setRedo = function () {
-  undoRedoManager.redo();
+  // undoRedoManager.redo();
   undoRedoManager.redo();
   setStatus.call(this);
 };
 
 export const setUndo = function () {
-  undoRedoManager.undo();
+  // undoRedoManager.undo();
   undoRedoManager.undo();
   setStatus.call(this);
 };
@@ -63,8 +63,12 @@ export const setActive = function (config) {
 /* 撤销属性改变 */
 export const redoAttr = function (config) {
   undoRedoManager.execute(
-    setShapeConfig.bind(this, config),
-    setShapeConfig.bind(this),
+    () => {
+      this.$store.commit("template/setShapeConfig", config);
+    },
+    () => {
+      this.$store.commit("template/setShapeConfig", config);
+    },
     config
   );
 };
@@ -82,6 +86,7 @@ export const clearStage = function (list) {
         this.$store.commit("template/clearStage", []);
       },
       () => {
+        console.log("撤销", list);
         this.$store.commit("template/setTemplateList", list);
       },
       list

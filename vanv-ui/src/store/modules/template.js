@@ -119,13 +119,12 @@ const mutations = {
     });
   },
   /* 清空画布 */
-  clearStage(state, value = []) {
-    state.templateList = value;
+  clearStage(state) {
+    state.templateList = [];
   },
   setTemplateList(state, list) {
-    list.forEach((item) => {
-      state.templateList.push(item);
-    });
+    console.log(list,"lit---");
+    state.templateList = list;
   },
 };
 

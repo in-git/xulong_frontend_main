@@ -29,8 +29,18 @@ export default {
             clearStage.call(this, this.templateList);
           },
         },
+        {
+          text: "手动调节画布大小",
+          icon: "el-icon-d-caret",
+          action: () => {
+            hideContextmenu.call(this);
+            setStage.call(this,{
+              resizable: true,
+            });
+          },
+        },
       ],
-
+      /* 框选参数 */
       selector: {
         w: 0,
         h: 0,
@@ -52,11 +62,15 @@ export default {
     stageDrag(x, y) {
       setStage.call(this, { x, y });
     },
+    /* 画布鼠标放下 */
     stageMousedown(event) {
       var target = event.target;
-      if (event.buttons !== 1) return;
-      if (!!target.closest(".subitem-class") || this.stage.draggable) {
-        console.log("不允许选中");
+      // 该区域不允许选中,在拖动画布的时候也不允许框选
+      if (
+        !!target.closest(".subitem-class") ||
+        this.stage.draggable ||
+        event.buttons !== 1
+      ) {
         return;
       } else {
         this.selector.bx = this.selector.x = event.x;
@@ -67,6 +81,7 @@ export default {
         window.addEventListener("mouseup", this.stageMouseup);
       }
     },
+    /* 画布鼠标移动 */
     stageMousemove(evt) {
       var { bx, by, show } = this.selector;
       var mx = evt.x - bx;
@@ -76,6 +91,7 @@ export default {
         this.selector.h = my;
       }
     },
+    /* 画布鼠标抬起 */
     stageMouseup(event) {
       this.selector.show = false;
       this.selector.w = 0;

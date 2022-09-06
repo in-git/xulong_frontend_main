@@ -109,6 +109,7 @@ export default {
       v.config.y = y;
       v.config.id = uuid();
       add.call(this, JSON.parse(JSON.stringify(v.config)));
+      
     },
     dragstart(v) {
       v.config.id = uuid();
