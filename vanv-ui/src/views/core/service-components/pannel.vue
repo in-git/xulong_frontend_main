@@ -37,7 +37,7 @@
               v-for="item in v.imageList"
               :key="item.id"
               draggable="true"
-              @click="selectItem(v, k)"
+              @click="selectItem(item, k)"
               @dragstart="dragstart(item)"
             >
               <div class="image-container text-center flex cursor-grab flex-s">
@@ -72,6 +72,7 @@ import staticImage from "../data/static";
 import dynamicImage from "../data/dynamic";
 import { uuid } from "in-func";
 import { mapGetters } from "vuex";
+import { add } from "../mixin/store";
 
 export default {
   data() {
@@ -97,9 +98,17 @@ export default {
     };
   },
   methods: {
-    selectItem(v, k) {
+    selectItem(v) {
       // const event = window.event;
       // event.dataTransfer.setData("shape", JSON.stringify(v));
+      var { w: sw, h: sh } = this.stage;
+      var { w, h } = v.config;
+      let x = sw / 2 - w / 2;
+      let y = sh / 2 - h / 2;
+      v.config.x = x;
+      v.config.y = y;
+      v.config.id = uuid();
+      add.call(this, JSON.parse(JSON.stringify(v.config)));
     },
     dragstart(v) {
       v.config.id = uuid();
@@ -107,7 +116,7 @@ export default {
     },
   },
   computed: {
-    ...mapGetters(["config"]),
+    ...mapGetters(["config", "stage"]),
     comList() {
       let res = this.list.filter((item) => {
         item.imageList = item.imageList.filter((el) => {
