@@ -146,20 +146,20 @@ export default {
     },
     w: {
       type: [Number, String],
-      default: 200,
+      default: 40,
       validator: (val) => {
         if (typeof val === "number") {
-          return val > 0;
+          return val >= 0;
         }
         return val === "auto";
       },
     },
     h: {
       type: [Number, String],
-      default: 200,
+      default: 40,
       validator: (val) => {
         if (typeof val === "number") {
-          return val > 0;
+          return val >= 0;
         }
         return val === "auto";
       },

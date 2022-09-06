@@ -1,17 +1,28 @@
 const state = {
-  /* 模板 */
+  /* 模板样式配置 */
   stage: {
+    /* 画布宽度 */
     w: 640,
+    /* 画布高度 */
     h: 384,
+    /* 是否允许超出父级元素? */
     parent: false,
+    /* 可调整大小? */
     resizable: false,
+    /* 可拖拽? */
     draggable: false,
+    /* 双重锁定拖拽? */
     canDrag: false,
-    preventDeactivation:false,
+    /* 在画布外失焦? */
+    preventDeactivation: false,
+    /* 以下均为前端交互数据 */
+    /* 画布x轴 */
     x: 0,
+    /* 画布y轴 */
     y: 0,
+    /* 画布放大倍数 */
     scale: 1,
-    /* 父元素宽度 */
+    /* 父元素宽高 */
     pw: 0,
     ph: 0,
     /* 用于拖拽的坐标 */

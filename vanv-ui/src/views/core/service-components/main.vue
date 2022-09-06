@@ -125,13 +125,13 @@
             -->
             <!-- 单个图形宽高配置 -->
             <div class="absolute shape-width" v-if="!!active && id === item.id">
-              {{ item.w }}
+              {{ parseFloat(item.w) }}
             </div>
             <div
               class="absolute shape-height"
               v-if="id === item.id && !!active"
             >
-              {{ item.h }}
+              {{ parseFloat(item.h).toFixed(0) }}
             </div>
           </vue-draggable-resizable>
           <!-- 属性配置区域 -->
@@ -176,10 +176,8 @@
         </vue-draggable-resizable>
       </div>
     </div>
-      <!-- 框选 -->
-        <div class="selector" :style="comSelector" v-show="selector.show">
-          1
-        </div>
+    <!-- 框选 -->
+    <div class="selector" :style="comSelector" v-show="selector.show">1</div>
     <board-tools />
   </div>
 </template>
@@ -230,7 +228,6 @@ export default {
     });
   },
   computed: {
-  
     ...mapGetters(["stage", "templateList", "active", "id"]),
     /* 主画布样式,用于缩放 */
     comStageStyle() {
@@ -250,9 +247,7 @@ export default {
     },
   },
   methods: {
-      save(){
-      console.log(this.templateList);
-    },
+    save() {},
     /* 拖拽相关 */
     onDrag(x, y) {
       setShapeConfig.call(this, { x, y });
@@ -263,7 +258,10 @@ export default {
     },
 
     onDragStop(x, y) {
+      this.active.x = x;
+      this.active.y = y;
       redoAttr.call(this, { x, y });
+      setActive.call(this, this.active);
     },
 
     /* 调整大小相关 */
@@ -288,9 +286,9 @@ export default {
     },
     /* 持续拖动 */
     onResizing(x, y, w, h) {
-      this.active.w = w;
-      this.active.h = h;
-      setShapeConfig.call(this, this.active);
+      // this.active.w = w;
+      // this.active.h = h;
+      setShapeConfig.call(this, { w, h });
     },
     getRefLineParams(params) {
       const { vLine, hLine } = params;

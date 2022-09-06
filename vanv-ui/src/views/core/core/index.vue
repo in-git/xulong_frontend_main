@@ -14,12 +14,13 @@ import "./theme.css";
 import pannel from "../service-components/pannel.vue";
 import Main from "../service-components/main.vue";
 import Config from "../service-components/config.vue";
-import { setShapeConfig, setStage, zoom } from "../mixin/store";
+import { setShapeConfig, zoom } from "../mixin/store";
 import { mapGetters } from "vuex";
 import Contextmenu from "../service-components/contextmenu.vue";
-
+import keyMapMixin from "./keymap";
 export default {
   components: { pannel, Main, Config, Contextmenu },
+  mixins: [keyMapMixin],
   mounted() {
     this.$store.commit("app/CLOSE_SIDEBAR");
     window.addEventListener("wheel", this.wheelEvent, {
@@ -41,6 +42,7 @@ export default {
     },
     reset() {
       setShapeConfig.call(this, {
+        lockAspectRatio: false,
         axis: "both",
       });
     },
@@ -49,36 +51,7 @@ export default {
     window.removeEventListener("wheel", this.wheelEvent);
   },
   computed: {
-    ...mapGetters(["stage", "contextmenu", "active"]),
-    keyMap() {
-      return {
-        space: {
-          keydown: () => {
-            setStage.call(this, { draggable: true });
-          },
-          keyup: () => {
-            setStage.call(this, { draggable: false });
-          },
-        },
-        esc: () => {
-          setStage.call(this, { draggable: false });
-        },
-        shift: {
-          keydown: () => {
-            setShapeConfig.call(this, {
-              axis: "x",
-            });
-          },
-        },
-        alt: {
-          keydown: () => {
-            setShapeConfig.call(this, {
-              axis: "y",
-            });
-          },
-        },
-      };
-    },
+    ...mapGetters(["stage", "contextmenu", "active","templateList"]),
   },
 };
 </script>
