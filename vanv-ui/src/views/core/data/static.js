@@ -3,28 +3,41 @@ export default [
     src: require("../image/rect.svg"),
     text: "矩形",
     show: true,
+    /* config下面的属性会上传到后端 */
+    /* 私有属性,与公共属性冲突时,使用当前属性 */
     config: {
+      /* 宽度 */
       w: 30,
+      /* 高度 */
       h: 30,
-      /* 非常重要，作为唯一ID */
+      /* 类名,用于区分矩形和其他图形 */
       class: "rect",
       /* 是否允许编辑 */
       editable: false,
+      /* 描述信息 */
       desc: "矩形",
+      /* 矩形里面的文本 */
       text: "",
+      /* 背景颜色 */
       bgcolor: "white",
+      /* 文本颜色 */
       textColor: "black",
-      // 对齐的类
+      // 对齐的类,九宫格
       alignClass: "",
+      /* 边框宽度 */
       borderWidth: 1,
+      /* 边框样式 */
       borderStyle: "solid",
+      /* 边框颜色 */
       borderColor: "black",
+      /* 边框圆角 */
       borderRadius: 0,
+      /* 最小宽度 */
       minWidth: 1,
+      /* 最小高度 */
       minHeight: 1,
-      shortcutKey: "Q" /* 快捷键 */,
-      /* 文字 */
-      text: "",
+      /* 快捷键 */
+      shortcutKey: "Q",
       /* 矩形相关的类 */
       rectClass: "",
     },
@@ -34,14 +47,19 @@ export default [
     show: true,
     text: "文字",
     config: {
-      w: "普通文字".length * 16,
-      h: 20,
+      /* 宽度 */
+      w: 30,
+      /* 高度 */
+      h: 30,
+      /* 类名,用于区分文字和其他图形 */
       class: "text",
+      /* 描述信息 */
       desc: "文字",
       /* 默认字体 */
       text: "普通文字",
       /* 最小拉伸高度 */
       textColor: "black",
+      /* 背景颜色 */
       bgcolor: "bg-white",
       /* flex 对齐属性 */
       alignClass: "justify-content-center",
@@ -49,11 +67,16 @@ export default [
       fontSize: 12,
       /* 字体 */
       fontFamily: "普通文字",
+      /* 字体粗细 */
       bold: "thin",
+      /* 是否允许编辑 */
       editable: false,
+      /* 是否禁止换行 */
       wrap: "nowrap",
+      /* 装饰线样式 */
       decoration: "none",
-      shortcutKey: "W" /* 快捷键 */,
+      /* 快捷键 */
+      shortcutKey: "W",
     },
   },
 ];
