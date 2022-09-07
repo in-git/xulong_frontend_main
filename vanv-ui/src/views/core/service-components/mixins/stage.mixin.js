@@ -15,7 +15,8 @@ export default {
       contextmenuList: [
         {
           text: "复原面板位置",
-          icon: "el-icon-star-off",
+          icon: "el-icon-refresh-left",
+          isChecked: false,
           action: () => {
             resetStage.call(this);
             hideContextmenu.call(this);
@@ -24,7 +25,8 @@ export default {
         {
           text: "手动调整画布尺寸",
           icon: "el-icon-star-off",
-          action: () => {
+          isChecked: false,
+          action: (that) => {
             setStage.call(this, {
               resizable: true,
               active: true,
@@ -33,19 +35,9 @@ export default {
           },
         },
         {
-          text: "允许/禁止画布拖拽溢出",
-          icon: "el-icon-star-off",
-          action: () => {
-            var flag = this.stage.parent
-            setStage.call(this, {
-              parent: !flag,
-            });
-            hideContextmenu.call(this);
-          },
-        },
-        {
           text: "清空画布",
           icon: "el-icon-delete",
+          isChecked: false,
           action: () => {
             hideContextmenu.call(this);
             clearStage.call(this, this.templateList);

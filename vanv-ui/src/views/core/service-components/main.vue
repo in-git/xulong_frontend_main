@@ -54,10 +54,8 @@
         <!-- 图形列表 -->
         <vue-draggable-resizable
           @dragover="cancelEvent"
-          :parent="stage.parent"
           :w="stage.w"
           :h="stage.h"
-          className="stage-class"
           :resizable="stage.resizable"
           :x="stage.x"
           :y="stage.y"

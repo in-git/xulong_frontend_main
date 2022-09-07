@@ -9,12 +9,15 @@
       <li
         v-for="(item, key) in list"
         :key="key"
-        class="p-2 px-4"
-        @click="item.action"
+        class="p-2 px-4 flex justify-between align-center"
+        @click="item.action(item)"
       >
         <div>
           <i class="mr-4 text-16" :class="item.icon"></i>
           <span v-text="item.text"></span>
+        </div>
+        <div v-if="item.isChecked">
+          <i class="el-icon-check"></i>
         </div>
       </li>
     </ul>
