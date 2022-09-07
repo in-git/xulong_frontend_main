@@ -47,8 +47,8 @@ function setAttr(state, { keyName, kv }) {
   }
 }
 const mutations = {
-  // map:{w:12}
   setStage(state, kv) {
+    console.log(state.stage);
     setAttr(state, {
       keyName: "stage",
       kv,
@@ -122,9 +122,16 @@ const mutations = {
   clearStage(state) {
     state.templateList = [];
   },
+  /* 设置模板 */
   setTemplateList(state, list) {
-    console.log(list,"lit---");
     state.templateList = list;
+  },
+  /* 删除当前激活的图形 */
+  deleteCurrentShape(state) {
+    if (!state.active) return;
+    state.templateList = state.templateList.filter((item) => {
+      return item.id !== state.active.id;
+    });
   },
 };
 

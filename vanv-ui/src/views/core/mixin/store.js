@@ -80,22 +80,30 @@ export const clearStage = function (list) {
   this.$alert("将会清空画布", "警告", {
     confirmButtonText: "确定",
     type: "warning",
-  }).then(() => {
-    undoRedoManager.execute(
-      () => {
-        this.$store.commit("template/clearStage", []);
-      },
-      () => {
-        console.log("撤销", list);
-        this.$store.commit("template/setTemplateList", list);
-      },
-      list
-    );
-    this.$message({
-      type: "success",
-      message: `清除成功`,
-    });
-  }).catch(err=>{
-    
   })
+    .then(() => {
+      undoRedoManager.execute(
+        () => {
+          this.$store.commit("template/clearStage", []);
+        },
+        () => {
+          console.log("撤销", list);
+          this.$store.commit("template/setTemplateList", list);
+        },
+        list
+      );
+      this.$message({
+        type: "success",
+        message: `清除成功`,
+      });
+    })
+    .catch((err) => {});
+};
+/* 删除激活的图形 */
+export const deleteCurrentShape = function () {
+  undoRedoManager.execute(
+    () => this.$store.commit("template/deleteCurrentShape"),
+    () => this.$store.commit("template/addShape", this.active),
+    this.active
+  );
 };

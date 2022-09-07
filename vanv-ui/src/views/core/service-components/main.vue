@@ -43,6 +43,7 @@
       :class="[{ 'cursor-grab': stage.draggable }]"
       @contextmenu.prevent.stop="stageContenxtmenu"
       @mousedown="stageMousedown"
+        
     >
       <div
         ref="stage"
@@ -50,6 +51,7 @@
         @drop="stageDrop"
         @dragover.prevent="() => false"
         :style="comStageStyle"
+    
       >
         <!-- 图形列表 -->
         <vue-draggable-resizable
@@ -68,73 +70,75 @@
           :snap-tolerance="5"
           :prevent-deactivation="stage.preventDeactivation"
           :onDrag="stageDrag"
-          :style="{
-            width: stage.w + 'px',
-            height: stage.h + 'px',
-          }"
           @resizing="stageResizing"
+          @deactivated="stageDeactivated"
         >
-          <!-- 子列表 -->
-          <vue-draggable-resizable
-            v-for="item in templateList"
-            :key="item.id"
-            :parent="item.parent"
-            :w="item.w"
-            :h="item.h"
-            :scaleRatio="stage.scale"
-            :draggable="item.draggable && !stage.draggable"
-            className="subitem-class"
-            classNameActive="subitem-active"
-            :x="item.x"
-            :y="item.y"
-            :grid="item.grid"
-            :z="item.z"
-            :axis="item.axis"
-            :lockAspectRatio="item.lockAspectRatio"
-            :resizable="item.resizable"
-            :snap="item.snap"
-            :snap-tolerance="item.snapTolerance"
-            :disableUserSelect="item.disableUserSelect"
-            :prevent-deactivation="item.preventDeactivation"
-            :onResizeStart="onResizeStart"
-            :onDrag="onDrag"
-            :onDragStart="onDragStart"
-            @refLineParams="getRefLineParams"
-            @resizing="onResizing"
-            @activated="onActivated(item)"
-            @deactivated="onDeactivated"
-            @resizestop="onResizestop"
-            @dragstop="onDragStop"
-          >
-            <!-- 显示单个属性的宽高 -->
-            <div
-              :id="item.id"
-              v-if="item.class === 'rect'"
-              :class="[item.class, 'flex', item.rectClass]"
-              @dblclick="rectChangeText(item)"
-              :contenteditable="item.editable"
-              @blur="rectComfirm(item)"
-              @keydown.ctrl.enter.stop.prevent="rectComfirm(item)"
-              @keyup.stop="() => false"
-              v-text="item.text"
-            ></div>
+          <div :style="comParentStyle" class="absolute" :key="stage.w">
+            <!-- 子列表 -->
+            <vue-draggable-resizable
+              v-for="item in templateList"
+              :key="item.id"
+              :parent="item.parent"
+              :w="item.w"
+              :h="item.h"
+              :scaleRatio="stage.scale"
+              :draggable="item.draggable && !stage.draggable"
+              className="subitem-class"
+              classNameActive="subitem-active"
+              :x="item.x"
+              :y="item.y"
+              :grid="item.grid"
+              :z="item.z"
+              :axis="item.axis"
+              :lockAspectRatio="item.lockAspectRatio"
+              :resizable="item.resizable"
+              :snap="item.snap"
+              :snap-tolerance="item.snapTolerance"
+              :disableUserSelect="item.disableUserSelect"
+              :prevent-deactivation="item.preventDeactivation"
+              :onResizeStart="onResizeStart"
+              :onDrag="onDrag"
+              :onDragStart="onDragStart"
+              @refLineParams="getRefLineParams"
+              @resizing="onResizing"
+              @activated="onActivated(item)"
+              @deactivated="onDeactivated"
+              @resizestop="onResizestop"
+              @dragstop="onDragStop"
+            >
+              <!-- 显示单个属性的宽高 -->
+              <div
+                :id="item.id"
+                v-if="item.class === 'rect'"
+                :class="[item.class, 'flex', item.rectClass]"
+                @dblclick="rectChangeText(item)"
+                :contenteditable="item.editable"
+                @blur="rectComfirm(item)"
+                @keydown.ctrl.enter.stop.prevent="rectComfirm(item)"
+                @keyup.stop="() => false"
+                v-text="item.text"
+              ></div>
 
-            <!-- 
+              <!-- 
               ******
                 end 
               ******
             -->
-            <!-- 单个图形宽高配置 -->
-            <div class="absolute shape-width" v-if="!!active && id === item.id">
-              {{ parseFloat(item.w) }}
-            </div>
-            <div
-              class="absolute shape-height"
-              v-if="id === item.id && !!active"
-            >
-              {{ parseFloat(item.h).toFixed(0) }}
-            </div>
-          </vue-draggable-resizable>
+              <!-- 单个图形宽高配置 -->
+              <div
+                class="absolute shape-width"
+                v-if="!!active && id === item.id"
+              >
+                {{ parseFloat(item.w) }}
+              </div>
+              <div
+                class="absolute shape-height"
+                v-if="id === item.id && !!active"
+              >
+                {{ parseFloat(item.h).toFixed(0) }}
+              </div>
+            </vue-draggable-resizable>
+          </div>
           <!-- 属性配置区域 -->
           <!-- 宽高 -->
           <div class="absolute config-width">{{ stage.w }}px</div>
@@ -247,11 +251,16 @@ export default {
         width: w + "px",
       };
     },
+    comParentStyle() {
+      return {
+        width: this.stage.w + "px",
+        height: this.stage.h + "px",
+      };
+    },
   },
   methods: {
-    stageResizing(x, y) {
-      console.log(x, y);
-      setStage.call(this, { x, y });
+    stageResizing(x,y,w, h) {
+      setStage.call(this, { w, h });
     },
     save() {},
     /* 拖拽相关 */

@@ -22,6 +22,17 @@ export default {
           },
         },
         {
+          text: "手动调整画布尺寸",
+          icon: "el-icon-star-off",
+          action: () => {
+            setStage.call(this, {
+              resizable: true,
+              active:true
+            });
+            hideContextmenu.call(this);
+          },
+        },
+        {
           text: "清空画布",
           icon: "el-icon-delete",
           action: () => {
@@ -29,7 +40,6 @@ export default {
             clearStage.call(this, this.templateList);
           },
         },
-       
       ],
       /* 框选参数 */
       selector: {
@@ -45,6 +55,12 @@ export default {
     };
   },
   methods: {
+    /* 失焦禁止调整大小 */
+    stageDeactivated() {
+      setStage.call(this, {
+        resizable: false,
+      });
+    },
     /* 重置画布 */
     resetStage() {
       resetStage.call(this);

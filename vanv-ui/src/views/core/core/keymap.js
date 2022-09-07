@@ -1,4 +1,4 @@
-import { setStage, setShapeConfig, add } from "../mixin/store";
+import { setStage, setShapeConfig, add, deleteCurrentShape } from "../mixin/store";
 import { uuid } from "in-func";
 export default {
   computed: {
@@ -54,6 +54,9 @@ export default {
           console.log(this.active);
           add.call(this,JSON.parse( JSON.stringify(this.active)));
         },
+        "delete":()=>{
+          deleteCurrentShape.call(this)
+        }
       };
     },
   },
