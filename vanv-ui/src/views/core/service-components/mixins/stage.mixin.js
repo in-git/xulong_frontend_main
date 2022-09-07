@@ -50,6 +50,14 @@ export default {
         bx: 0,
         by: 0,
       },
+      /* 分组 */
+      group: {
+        w: 0,
+        h: 0,
+        x: 0,
+        y: 0,
+        show: false,
+      },
     };
   },
   methods: {
@@ -92,8 +100,8 @@ export default {
       var mx = evt.x - bx;
       var my = evt.y - by;
       if (show) {
+        /* 框选显示逻辑 */
         if (mx < 0) {
-          console.log(bx, evt.x);
           this.selector.x = evt.x;
           this.selector.w = Math.abs(mx);
         } else {
@@ -107,6 +115,12 @@ export default {
           this.selector.y = by;
           this.selector.h = Math.abs(my);
         }
+        /* 框选判断逻辑 */
+        this.templateList.forEach((node) => {
+          console.log(node);
+          var { x: r1 } = node;
+          var { x: r2 } = this.selector;
+        });
       }
     },
     /* 画布鼠标抬起 */

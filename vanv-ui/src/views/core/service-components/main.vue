@@ -144,11 +144,22 @@
       </div>
     </div>
     <!-- 框选 -->
-    <div class="selector" :style="comSelector" v-show="selector.show">1</div>
+    <div class="selector" :style="comSelector" v-show="selector.show"></div>
     <!-- 显示画布比例 -->
     <div class="absolute config-scale" :style="comSubScale" v-show="showScale">
       {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
     </div>
+    <!-- 框选 -->
+    <vue-draggable-resizable
+      :parent="true"
+      :resizable="false"
+      :active="false"
+      :x="group.x"
+      :y="group.y"
+      :w="group.w"
+      :h="group.h"
+      v-if="group.show"
+    ></vue-draggable-resizable>
     <board-tools />
   </div>
 </template>
