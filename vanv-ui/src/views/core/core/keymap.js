@@ -1,5 +1,6 @@
-import { setStage, setShapeConfig, add, deleteCurrentShape, togglePreview } from "../mixin/store";
+import { setStage, setShapeConfig, add, deleteCurrentShape,  } from "../mixin/store";
 import { uuid } from "in-func";
+import { togglePreview } from "../mixin/addon.store";
 export default {
   computed: {
     keyMap() {

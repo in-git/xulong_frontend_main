@@ -14,6 +14,8 @@ const state = {
     show: false,
     list: [],
   },
+  /* 关闭弹出的组件 */
+  panel: false,
 };
 /* 设置属性 */
 function setAttr(state, { keyName, kv }) {
@@ -44,6 +46,12 @@ const mutations = {
   /* 隐藏菜单 */
   hideContextmenu(stage) {
     stage.contextmenu.show = false;
+  },
+  showPanel(state) {
+    state.panel = true;
+  },
+  closePanel(state) {
+    state.panel = false;
   },
 };
 

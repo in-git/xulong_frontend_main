@@ -12,12 +12,12 @@
 import "font-awesome/css/font-awesome.min.css";
 import "@/assets/styles/anime.css";
 import "./theme.css";
-import pannel from "../service-components/pannel.vue";
+import pannel from "../service-components/panel.vue";
 import Main from "../service-components/main.vue";
 import Config from "../service-components/config.vue";
 import { setShapeConfig, zoom } from "../mixin/store";
 import { mapGetters } from "vuex";
-import Contextmenu from "../service-components/contextmenu.vue";
+import Contextmenu from "../components/contextmenu.vue";
 import keyMapMixin from "./keymap";
 import Preview from "../service-components/preview.vue";
 export default {

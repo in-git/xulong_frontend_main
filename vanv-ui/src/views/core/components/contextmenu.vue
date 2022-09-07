@@ -26,7 +26,7 @@
 
 <script>
 import { mapGetters } from "vuex";
-import drag from "../components/drag.vue";
+import drag from "./drag.vue";
 export default {
   components: { drag },
   props: {

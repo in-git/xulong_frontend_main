@@ -1,41 +1,6 @@
 <template>
   <div class="core-main flex-1 relative mx-2">
-    <div class="_main_nav_ px-2 bg-white text-bold flex justify-between">
-      <div class="flex flex-s">
-        <i class="el-icon-set-up text-gray text-18 mr-1"> </i>
-        <span class="text-14">旭龙模板制作中心</span>
-      </div>
-
-      <div class="action text-light">
-        <ul class="flex">
-          <li class="flex flex-s mr-8">
-            <img src="../image/app.svg" alt="app" width="30" />
-          </li>
-          <li class="mr-2">
-            <div>
-              <el-dropdown>
-                <span class="text-12 text-primary">
-                  <span>模拟数据</span>
-                  <i class="el-icon-arrow-down el-icon--right"></i>
-                </span>
-                <el-dropdown-menu slot="dropdown">
-                  <el-dropdown-item>模拟数据类型1</el-dropdown-item>
-                </el-dropdown-menu>
-              </el-dropdown>
-            </div>
-          </li>
-          <li class="mr-2" v-for="(v, k) in actionList" :key="k">
-            <el-button type="text">
-              <span v-text="v.text" class="text-12 text-gray"></span>
-              <i :class="v.icon" class="text-gray"></i>
-            </el-button>
-          </li>
-          <li>
-            <el-button type="primary" size="mini" @click="save">预览</el-button>
-          </li>
-        </ul>
-      </div>
-    </div>
+    <man-nav></man-nav>
 
     <!-- 主画板 -->
     <div
@@ -56,6 +21,7 @@
           @dragover="cancelEvent"
           :w="stage.w"
           :h="stage.h"
+          className="stage-class absolute"
           :resizable="stage.resizable"
           :x="stage.x"
           :y="stage.y"
@@ -203,22 +169,17 @@ import {
   setShapeConfig,
   setStage,
   setStatus,
-  showContextmenu,
-  togglePreview,
 } from "../mixin/store";
+import ManNav from "./man-nav.vue";
+import { togglePreview } from '../mixin/addon.store';
 
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
-  components: { boardTools, VueDraggableResizable },
+  components: { boardTools, VueDraggableResizable, ManNav },
   data() {
     return {
-      actionList: [
-        {
-          text: "导出模板",
-          icon: "el-icon-download",
-        },
-      ],
+    
       showScale: false,
 
       vLine: [],
@@ -261,9 +222,7 @@ export default {
     stageResizing(x, y, w, h) {
       setStage.call(this, { w, h });
     },
-    save() {
-      togglePreview.call(this);
-    },
+ 
     /* 拖拽相关 */
     onDrag(x, y) {
       setShapeConfig.call(this, { x, y });

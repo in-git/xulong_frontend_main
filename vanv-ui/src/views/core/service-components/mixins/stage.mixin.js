@@ -1,10 +1,9 @@
 import { mapGetters } from "vuex";
+import { hideContextmenu,showContextmenu } from "../../mixin/addon.store";
 import {
   clearStage,
-  hideContextmenu,
   resetStage,
   setStage,
-  showContextmenu,
 } from "../../mixin/store";
 
 /* 主画布的相关操作 */

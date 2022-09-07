@@ -12,19 +12,8 @@ export const zoom = function (number) {
 export const resetStage = function () {
   this.$store.commit("template/resetStage");
 };
-/* 显示菜单 */
-export const showContextmenu = function (x, y, list) {
-  this.$store.commit("templateAddon/showContextmenu", {
-    show: true,
-    x,
-    y,
-    list,
-  });
-};
-/* 隐藏菜单 */
-export const hideContextmenu = function () {
-  this.$store.commit("templateAddon/hideContextmenu");
-};
+
+
 /* 添加值 */
 export const add = function (shape) {
   undoRedoManager.execute(
@@ -35,13 +24,11 @@ export const add = function (shape) {
 };
 
 export const setRedo = function () {
-  // undoRedoManager.redo();
   undoRedoManager.redo();
   setStatus.call(this);
 };
 
 export const setUndo = function () {
-  // undoRedoManager.undo();
   undoRedoManager.undo();
   setStatus.call(this);
 };
@@ -111,7 +98,4 @@ export const deleteCurrentShape = function () {
 /* 根据ID设置值 */
 export const setById = function (id, config) {
   this.$store.commit("template/setById", { id, config });
-};
-export const togglePreview = function () {
-  this.$store.commit("templateAddon/togglePreview");
 };

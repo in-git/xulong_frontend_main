@@ -34,6 +34,7 @@ const getters = {
   status: (state) => state.templateAddon.status,
   /* 右键菜单 */
   contextmenu: (state) => state.templateAddon.contextmenu,
+  panel: (state) => state.templateAddon.panel,
   /* end */
 };
 export default getters;

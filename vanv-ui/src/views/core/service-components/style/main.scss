@@ -33,13 +33,6 @@ $nav-height: 50px;
   overflow: hidden;
   height: 100%;
 
-  ._main_nav_ {
-    height: $nav-height;
-    line-height: $nav-height;
-    background: #fff;
-    min-width: 800px;
-    z-index: 10;
-  }
 
   .main-board {
     height: calc(100% - 50px);
