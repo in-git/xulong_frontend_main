@@ -38,13 +38,13 @@
     <!-- 导出模板 -->
     <drag v-if="exportPanel.show" :x="exportPanel.x" :y="exportPanel.y">
       <div class="export-panel">
-        <div class="title text-gray">导出参数</div>
+        <div class="title text-gray">导出内容</div>
         <div
           class="flex justify-between"
           v-for="(item, key) in exportList"
           :key="key"
         >
-          <div v-text="item.text">导出全部内容</div>
+          <div v-text="item.text"></div>
           <div>
             <el-button
               type="plain"
@@ -78,7 +78,7 @@ export default {
       },
       exportList: [
         {
-          text: "导出全部内容",
+          text: "导出全部参数",
           actions: () => {
             const data = {
               templateList: this.templateList,
@@ -96,6 +96,10 @@ export default {
         {
           text: "仅导出图形参数",
           actions: () => {
+            if(this.templateList.length ===0){
+              this.$message.info("没有检测到画布中有图形,请添加后在导出")
+              return
+            }
             this.exportFile("template.json", JSON.stringify(this.templateList));
           },
         },

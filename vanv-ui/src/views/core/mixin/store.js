@@ -64,6 +64,10 @@ export const setShapeConfig = function (config) {
 };
 /* 清空画布 */
 export const clearStage = function (list) {
+  if(this.templateList.length===0){
+    this.$message.info("画布中没有内容,不需要清空")
+    return
+  }
   this.$alert("将会清空画布", "警告", {
     confirmButtonText: "确定",
     type: "warning",

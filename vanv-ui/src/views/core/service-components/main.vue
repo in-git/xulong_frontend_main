@@ -171,15 +171,13 @@ import {
   setStatus,
 } from "../mixin/store";
 import ManNav from "./man-nav.vue";
-import { togglePreview } from '../mixin/addon.store';
-
+import { isImage } from "../mixin/utils";
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
   components: { boardTools, VueDraggableResizable, ManNav },
   data() {
     return {
-    
       showScale: false,
 
       vLine: [],
@@ -222,7 +220,7 @@ export default {
     stageResizing(x, y, w, h) {
       setStage.call(this, { w, h });
     },
- 
+
     /* 拖拽相关 */
     onDrag(x, y) {
       setShapeConfig.call(this, { x, y });
@@ -261,8 +259,6 @@ export default {
     },
     /* 持续拖动 */
     onResizing(x, y, w, h) {
-      // this.active.w = w;
-      // this.active.h = h;
       setShapeConfig.call(this, { w, h });
     },
     getRefLineParams(params) {
@@ -278,27 +274,54 @@ export default {
     },
 
     /*  */
-    contextmenuAction(item) {
-      item.action.call(this);
-      // hideContextmenu.call(this);
-    },
-
-    /*  */
     cancelEvent(event) {
       event.preventDefault();
     },
     /* 图形被放下 */
     stageDrop(event) {
-      var shape = event.dataTransfer.getData("shape");
-      shape = JSON.parse(shape);
-      var { config } = shape;
-      var { w, h } = config;
-      shape.config.x = event.offsetX - w / 2;
-      shape.config.y = event.offsetY - h / 2;
-      shape.config.active = true;
-      add.call(this, config); /* *撤销* */
-      setActive.call(this, config);
-      setId.call(this, config.id);
+      event.preventDefault();
+      console.log(event.dataTransfer.files);
+      var files = event.dataTransfer.files;
+      if (files.length > 1) {
+        this.$message.warning("暂时不支持多文件上传,仅保留第一个");
+        return;
+      }
+      if (files.length > 0) {
+        var file = files[0];
+        const name = file.name;
+        var isJson = /.json/.test(name);
+        console.log(isImage(name));
+        var reader = new FileReader(); //新建一个FileReader
+        reader.readAsText(file, "UTF-8"); //读取文件
+        reader.onload = function (evt) {
+          //读取完文件之后会回来这里 这是个异步
+          var content = evt.target.result; // 读取文件内容
+          /* 处理JSON */
+          if (isJson) {
+            var json = JSON.parse(content);
+            /* 是图形数组 */
+            if(json instanceof Array){
+
+            }
+            return;
+          }
+          if (isImage(name)) {
+            console.log("是图片");
+          }
+        };
+      } else {
+        /* 是拖拽左侧的图形 */
+        var shape = event.dataTransfer.getData("shape");
+        shape = JSON.parse(shape);
+        var { config } = shape;
+        var { w, h } = config;
+        shape.config.x = event.offsetX - w / 2;
+        shape.config.y = event.offsetY - h / 2;
+        shape.config.active = true;
+        add.call(this, config); /* *撤销* */
+        setActive.call(this, config);
+        setId.call(this, config.id);
+      }
     },
   },
   watch: {

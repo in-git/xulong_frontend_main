@@ -105,7 +105,7 @@ export default {
     };
   },
   computed: {
-    ...mapGetters(["stage", "status"]),
+    ...mapGetters(["stage", "status","templateList"]),
   },
   methods: {
     /* 允许拖拽canvas */
