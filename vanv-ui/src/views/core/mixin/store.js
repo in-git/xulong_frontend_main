@@ -101,7 +101,7 @@ export const clearStage = function (list) {
 };
 /* 删除激活的图形 */
 export const deleteCurrentShape = function () {
-  setActive.call(this,null)
+  setActive.call(this, null);
   undoRedoManager.execute(
     () => this.$store.commit("template/deleteCurrentShape"),
     () => this.$store.commit("template/addShape", this.active),
@@ -110,6 +110,9 @@ export const deleteCurrentShape = function () {
 };
 /* 根据ID设置值 */
 export const setById = function (id, config) {
-  console.log(id,config);
-  this.$store.commit("template/setById", {id, config});
+  console.log(id, config);
+  this.$store.commit("template/setById", { id, config });
+};
+export const togglePreview = function () {
+  this.$store.commit("template/togglePreview");
 };

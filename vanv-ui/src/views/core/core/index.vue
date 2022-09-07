@@ -4,7 +4,7 @@
     <Main></Main>
     <config></config>
     <contextmenu :list="contextmenu.list"></contextmenu>
-    <preview></preview>
+    <preview v-show="preview.show"></preview>
   </div>
 </template>
 
@@ -21,7 +21,7 @@ import Contextmenu from "../service-components/contextmenu.vue";
 import keyMapMixin from "./keymap";
 import Preview from "../service-components/preview.vue";
 export default {
-  components: { pannel, Main, Config, Contextmenu,Preview },
+  components: { pannel, Main, Config, Contextmenu, Preview },
   mixins: [keyMapMixin],
   mounted() {
     this.$store.commit("app/CLOSE_SIDEBAR");
@@ -53,7 +53,13 @@ export default {
     window.removeEventListener("wheel", this.wheelEvent);
   },
   computed: {
-    ...mapGetters(["stage", "contextmenu", "active", "templateList"]),
+    ...mapGetters([
+      "stage",
+      "contextmenu",
+      "active",
+      "templateList",
+      "preview",
+    ]),
   },
 };
 </script>

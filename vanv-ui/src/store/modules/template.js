@@ -39,6 +39,9 @@ const state = {
   },
   id: "",
   active: null,
+  preview: {
+    show: false,
+  },
 };
 /* 设置属性 */
 function setAttr(state, { keyName, kv }) {
@@ -94,7 +97,7 @@ const mutations = {
       return item;
     });
   },
- 
+
   /* 设置ID */
   setId(state, id) {
     state.id = id;
@@ -134,6 +137,9 @@ const mutations = {
       return item.id !== state.active.id;
     });
   },
+  togglePreview(state){
+    state.preview = !state.preview
+  }
 };
 
 export default {

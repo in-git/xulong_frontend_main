@@ -28,5 +28,7 @@ const getters = {
   status: (state) => state.redo.status,
   /* 全局配置 */
   config: (state) => state.config.config,
+  /* 预览界面 */
+  preview: (state) => state.template.preview,
 };
 export default getters;

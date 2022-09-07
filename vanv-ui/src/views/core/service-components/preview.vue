@@ -1,7 +1,12 @@
 <template>
   <div class="absolute preview-mask">
     <div class="inner flex flex-col justify-between">
-      <div class="text-16 text-bold text-primary">预览图片</div>
+      <div class="flex justify-between align-center">
+        <div class="text-16 text-bold text-primary">预览图片</div>
+        <div>
+          <el-button type="text"><i class="el-icon-close"></i></el-button>
+        </div>
+      </div>
       <ul class="flex justify-between info-list">
         <li>
           <span class="text-nowrap text-gray">模板名称</span>
