@@ -84,7 +84,7 @@ const mutations = {
   },
 
   /* 子项配置 */
-  setById(state, id, config) {
+  setById(state, { id, config }) {
     state.templateList = state.templateList.filter((item) => {
       if (item.id === id) {
         for (const key in config) {
@@ -94,6 +94,7 @@ const mutations = {
       return item;
     });
   },
+ 
   /* 设置ID */
   setId(state, id) {
     state.id = id;

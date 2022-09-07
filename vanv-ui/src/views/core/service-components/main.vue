@@ -43,7 +43,6 @@
       :class="[{ 'cursor-grab': stage.draggable }]"
       @contextmenu.prevent.stop="stageContenxtmenu"
       @mousedown="stageMousedown"
-        
     >
       <div
         ref="stage"
@@ -51,13 +50,11 @@
         @drop="stageDrop"
         @dragover.prevent="() => false"
         :style="comStageStyle"
-    
       >
         <!-- 图形列表 -->
         <vue-draggable-resizable
           @dragover="cancelEvent"
           :parent="stage.parent"
-          @contextmenu.stop.prevent="() => false"
           :w="stage.w"
           :h="stage.h"
           className="stage-class"
@@ -85,6 +82,7 @@
               :draggable="item.draggable && !stage.draggable"
               className="subitem-class"
               classNameActive="subitem-active"
+              @contextmenu.stop.prevent="onContextmenu(item)"
               :x="item.x"
               :y="item.y"
               :grid="item.grid"
@@ -137,6 +135,13 @@
               >
                 {{ parseFloat(item.h).toFixed(0) }}
               </div>
+              <!-- 锁定 -->
+              <div
+                class="lock absolute top-0 right-0"
+                v-if="!item.draggable && !item.resizable"
+              >
+                <i class="el-icon-lock"></i>
+              </div>
             </vue-draggable-resizable>
           </div>
           <!-- 属性配置区域 -->
@@ -177,6 +182,7 @@
               width: item.lineLength,
             }"
           />
+
           <!-- 辅助线--end -->
         </vue-draggable-resizable>
       </div>
@@ -203,6 +209,7 @@ import {
   setShapeConfig,
   setStage,
   setStatus,
+  showContextmenu,
 } from "../mixin/store";
 
 let timeout; /* 全局变量用于清除百分比显示 */
@@ -259,7 +266,8 @@ export default {
     },
   },
   methods: {
-    stageResizing(x,y,w, h) {
+    /* 主画布拖拽 */
+    stageResizing(x, y, w, h) {
       setStage.call(this, { w, h });
     },
     save() {},

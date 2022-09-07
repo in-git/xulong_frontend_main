@@ -4,6 +4,7 @@ export default {
   computed: {
     keyMap() {
       return {
+        /* 按下空格拖拽 */
         space: {
           keydown: () => {
             setStage.call(this, { draggable: true });
@@ -13,9 +14,11 @@ export default {
             setStage.call(this, { draggable: false });
           },
         },
+        /* ESC取消 */
         esc: () => {
           setStage.call(this, { draggable: false });
         },
+        /* SHIFT键锁定横轴竖轴 */
         shift: {
           keydown: () => {
             setShapeConfig.call(this, {
@@ -39,13 +42,15 @@ export default {
             });
           },
         },
+
         alt: {
           keydown: () => {
-            setShapeConfig.call(this, {
-              axis: "y",
-            });
+            // setShapeConfig.call(this, {
+            //   axis: "y",
+            // });
           },
         },
+        /* 复制 */
         "ctrl+c": () => {
           this.active.id = uuid();
           this.active.x += 5;
@@ -54,6 +59,7 @@ export default {
           console.log(this.active);
           add.call(this,JSON.parse( JSON.stringify(this.active)));
         },
+        /* 删除 */
         "delete":()=>{
           deleteCurrentShape.call(this)
         }

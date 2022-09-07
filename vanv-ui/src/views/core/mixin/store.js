@@ -107,3 +107,8 @@ export const deleteCurrentShape = function () {
     this.active
   );
 };
+/* 根据ID设置值 */
+export const setById = function (id, config) {
+  console.log(id,config);
+  this.$store.commit("template/setById", {id, config});
+};
