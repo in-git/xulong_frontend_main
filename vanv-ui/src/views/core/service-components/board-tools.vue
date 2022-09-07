@@ -37,7 +37,7 @@
 
 <script>
 import { mapGetters } from "vuex";
-import { setRedo, setStage, setUndo, zoom } from "../mixin/store";
+import { clearStage, setRedo, setStage, setUndo, zoom } from "../mixin/store";
 export default {
   data() {
     return {
@@ -87,10 +87,12 @@ export default {
         },
         {
           icon: "el-icon-delete",
-          desc: "删除",
+          desc: "清空画布",
           color: "red",
           disabled: false,
-          action: function () {},
+          action:  ()=> {
+            clearStage.call(this);
+          },
         },
         {
           icon: "el-icon-s-tools",

@@ -101,6 +101,7 @@ export const clearStage = function (list) {
 };
 /* 删除激活的图形 */
 export const deleteCurrentShape = function () {
+  setActive.call(this,null)
   undoRedoManager.execute(
     () => this.$store.commit("template/deleteCurrentShape"),
     () => this.$store.commit("template/addShape", this.active),
