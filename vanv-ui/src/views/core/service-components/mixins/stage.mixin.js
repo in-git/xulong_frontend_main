@@ -27,7 +27,18 @@ export default {
           action: () => {
             setStage.call(this, {
               resizable: true,
-              active:true
+              active: true,
+            });
+            hideContextmenu.call(this);
+          },
+        },
+        {
+          text: "允许/禁止画布拖拽溢出",
+          icon: "el-icon-star-off",
+          action: () => {
+            var flag = this.stage.parent
+            setStage.call(this, {
+              parent: !flag,
             });
             hideContextmenu.call(this);
           },

@@ -151,14 +151,6 @@
             <span>{{ stage.h }}px</span>
           </div>
 
-          <!-- 显示画布比例 -->
-          <div
-            class="absolute config-scale"
-            :style="comSubScale"
-            v-show="showScale"
-          >
-            {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
-          </div>
           <!-- 辅助线 -->
           <span
             class="ref-line v-line"
@@ -189,6 +181,10 @@
     </div>
     <!-- 框选 -->
     <div class="selector" :style="comSelector" v-show="selector.show">1</div>
+    <!-- 显示画布比例 -->
+    <div class="absolute config-scale" :style="comSubScale" v-show="showScale">
+      {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
+    </div>
     <board-tools />
   </div>
 </template>
@@ -268,7 +264,7 @@ export default {
       setStage.call(this, { w, h });
     },
     save() {
-      togglePreview.call(this)
+      togglePreview.call(this);
     },
     /* 拖拽相关 */
     onDrag(x, y) {

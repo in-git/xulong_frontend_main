@@ -10,7 +10,6 @@ export default {
             setStage.call(this, { draggable: true });
           },
           keyup: () => {
-            console.log("up");
             setStage.call(this, { draggable: false });
           },
         },
@@ -29,7 +28,6 @@ export default {
         },
         "shift+a": {
           keydown: () => {
-            console.log("down");
             setShapeConfig.call(this, {
               axis: "x",
             });
@@ -37,7 +35,6 @@ export default {
         },
         "shift+s": {
           keydown: () => {
-            console.log("down");
             setShapeConfig.call(this, {
               axis: "y",
             });

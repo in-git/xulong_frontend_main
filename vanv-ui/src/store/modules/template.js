@@ -42,6 +42,7 @@ function setAttr(state, { keyName, kv }) {
   for (const key in kv) {
     state[keyName][key] = kv[key];
   }
+console.log(  state.stage);
 }
 const mutations = {
   setStage(state, kv) {

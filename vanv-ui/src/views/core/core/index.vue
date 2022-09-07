@@ -3,7 +3,7 @@
     <pannel></pannel>
     <Main></Main>
     <config></config>
-    <contextmenu :list="contextmenu.list"></contextmenu>
+    <contextmenu :list="contextmenu.list" :width="240"></contextmenu>
     <preview v-show="preview.show"></preview>
   </div>
 </template>

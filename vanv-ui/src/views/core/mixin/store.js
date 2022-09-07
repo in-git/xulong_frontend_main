@@ -113,5 +113,5 @@ export const setById = function (id, config) {
   this.$store.commit("template/setById", { id, config });
 };
 export const togglePreview = function () {
-  this.$store.commit("template/togglePreview");
+  this.$store.commit("templateAddon/togglePreview");
 };
