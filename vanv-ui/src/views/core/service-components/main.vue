@@ -249,6 +249,7 @@ export default {
       redoAttr.call(this, this.active);
     },
     onResizestop(x, y, w, h) {
+      setActive.call(this, { x, y, w, h });
       redoAttr.call(this, { x, y, w, h });
     },
 
@@ -300,8 +301,7 @@ export default {
           if (isJson) {
             var json = JSON.parse(content);
             /* 是图形数组 */
-            if(json instanceof Array){
-
+            if (json instanceof Array) {
             }
             return;
           }

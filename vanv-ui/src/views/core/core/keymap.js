@@ -5,6 +5,7 @@ import {
   deleteCurrentShape,
   setRedo,
   setUndo,
+  setActive,
 } from "../mixin/store";
 import { uuid } from "in-func";
 import { togglePreview } from "../mixin/addon.store";
@@ -58,13 +59,7 @@ export default {
         },
         /* 复制 */
         "ctrl+c": () => {
-          this.active.id = uuid();
-          this.active.x += 5;
-          this.active.y += 5;
-          this.active.active = false;
-          this.active.parent = true;
-          console.log(this.active);
-          add.call(this, JSON.parse(JSON.stringify(this.active)));
+          copyShape.call(this);
         },
         /* 删除 */
         delete: () => {
@@ -77,6 +72,15 @@ export default {
         "ctrl+shift+z": () => {
           setRedo.call(this);
         },
+        "ctrl+x": () => {
+          setActive.call(this, this.active);
+          console.log(this.active);
+          deleteCurrentShape.call(this);
+        },
+        "ctrl+v": () => {
+          copyShape.call(this);
+        },
+        /* 箭头移动 */
         left: () => {
           if (this.active) {
             if (this.active.x - 1 < 0) return;
@@ -113,3 +117,11 @@ export default {
     },
   },
 };
+function copyShape() {
+  this.active.id = uuid();
+  this.active.x += 5;
+  this.active.y += 5;
+  this.active.active = false;
+  this.active.parent = true;
+  add.call(this, JSON.parse(JSON.stringify(this.active)));
+}
