@@ -66,6 +66,7 @@
 <script>
 import { mapGetters } from "vuex";
 import drag from "../components/drag.vue";
+import { togglePreview } from '../mixin/addon.store';
 export default {
   components: { drag },
   data() {

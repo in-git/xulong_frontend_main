@@ -1,4 +1,11 @@
-import { setStage, setShapeConfig, add, deleteCurrentShape,  } from "../mixin/store";
+import {
+  setStage,
+  setShapeConfig,
+  add,
+  deleteCurrentShape,
+  setRedo,
+  setUndo,
+} from "../mixin/store";
 import { uuid } from "in-func";
 import { togglePreview } from "../mixin/addon.store";
 export default {
@@ -17,7 +24,7 @@ export default {
         /* ESC取消 */
         esc: () => {
           setStage.call(this, { draggable: false });
-          togglePreview.call(this)
+          togglePreview.call(this);
         },
         /* SHIFT键锁定横轴竖轴 */
         shift: {
@@ -56,12 +63,46 @@ export default {
           this.active.y += 5;
           this.active.active = false;
           console.log(this.active);
-          add.call(this,JSON.parse( JSON.stringify(this.active)));
+          add.call(this, JSON.parse(JSON.stringify(this.active)));
         },
         /* 删除 */
-        "delete":()=>{
-          deleteCurrentShape.call(this)
-        }
+        delete: () => {
+          deleteCurrentShape.call(this);
+        },
+        "ctrl+z": () => {
+          setUndo.call(this);
+        },
+        "ctrl+shift+z": () => {
+          setRedo.call(this);
+        },
+        left: () => {
+          if (this.active) {
+            setShapeConfig.call(this, {
+              x: --this.active.x,
+            });
+          }
+        },
+        right: () => {
+          if (this.active) {
+            setShapeConfig.call(this, {
+              x: ++this.active.x,
+            });
+          }
+        },
+        up: () => {
+          if (this.active) {
+            setShapeConfig.call(this, {
+              y: --this.active.y,
+            });
+          }
+        },
+        down: () => {
+          if (this.active) {
+            setShapeConfig.call(this, {
+              y: ++this.active.y,
+            });
+          }
+        },
       };
     },
   },

@@ -1,10 +1,9 @@
+import { showContextmenu,hideContextmenu } from "../../mixin/addon.store";
 import {
   deleteCurrentShape,
-  hideContextmenu,
   setActive,
   setById,
   setShapeConfig,
-  showContextmenu,
 } from "../../mixin/store";
 
 /* 子组件的行为 */

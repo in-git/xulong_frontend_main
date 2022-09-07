@@ -46,7 +46,7 @@
 </template>
 
 <script>
-import { togglePreview } from "../mixin/store";
+import { togglePreview } from '../mixin/addon.store';
 export default {
   data() {
     return {
