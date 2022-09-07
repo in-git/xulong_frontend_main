@@ -29,16 +29,7 @@ export default {
             clearStage.call(this, this.templateList);
           },
         },
-        {
-          text: "手动调节画布大小",
-          icon: "el-icon-d-caret",
-          action: () => {
-            hideContextmenu.call(this);
-            setStage.call(this,{
-              resizable: true,
-            });
-          },
-        },
+       
       ],
       /* 框选参数 */
       selector: {

@@ -95,5 +95,7 @@ export const clearStage = function (list) {
       type: "success",
       message: `清除成功`,
     });
-  });
+  }).catch(err=>{
+    
+  })
 };
