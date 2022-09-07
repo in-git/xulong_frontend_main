@@ -1,10 +1,6 @@
 import { mapGetters } from "vuex";
-import { hideContextmenu,showContextmenu } from "../../mixin/addon.store";
-import {
-  clearStage,
-  resetStage,
-  setStage,
-} from "../../mixin/store";
+import { hideContextmenu, showContextmenu } from "../../mixin/addon.store";
+import { clearStage, resetStage, setStage } from "../../mixin/store";
 
 /* 主画布的相关操作 */
 export default {
@@ -95,9 +91,22 @@ export default {
       var { bx, by, show } = this.selector;
       var mx = evt.x - bx;
       var my = evt.y - by;
-      if (show && (mx > 5 || my > 5)) {
-        this.selector.w = mx;
-        this.selector.h = my;
+      if (show) {
+        if (mx < 0) {
+          console.log(bx, evt.x);
+          this.selector.x = evt.x;
+          this.selector.w = Math.abs(mx);
+        } else {
+          this.selector.x = bx;
+          this.selector.w = mx;
+        }
+        if (my < 0) {
+          this.selector.y = evt.y;
+          this.selector.h = Math.abs(my);
+        } else {
+          this.selector.y = by;
+          this.selector.h = Math.abs(my);
+        }
       }
     },
     /* 画布鼠标抬起 */
