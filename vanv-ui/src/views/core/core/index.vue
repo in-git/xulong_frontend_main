@@ -30,8 +30,12 @@ export default {
     });
     window.addEventListener("keyup", this.reset);
     window.addEventListener("blur", this.reset);
+    window.addEventListener("mouseup", this.mouseup);
   },
   methods: {
+    mouseup(event) {
+      this.$store.commit("templateAddon/setMouseup",event);
+    },
     wheelEvent(event) {
       event.preventDefault();
       if (event.ctrlKey) {
@@ -49,8 +53,12 @@ export default {
       });
     },
   },
+  /* 销毁组件移除事件 */
   destroyed() {
     window.removeEventListener("wheel", this.wheelEvent);
+    window.removeEventListener("keyup", this.reset);
+    window.removeEventListener("blur", this.reset);
+    window.removeEventListener("mouseup", this.mouseup);
   },
   computed: {
     ...mapGetters([

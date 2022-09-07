@@ -24,7 +24,7 @@
           </div>
         </li>
         <li class="mr-4">
-          <el-button type="text" @click="showExport">
+          <el-button type="text" @click.stop.prevent="showExport" class="py-0">
             <span class="text-12 text-gray"> 导出模板</span>
             <i class="text-gray el-icon-download"></i>
           </el-button>
@@ -34,8 +34,31 @@
         </li>
       </ul>
     </div>
-    <drag v-if="panel" :x="exportPanel.x" :y="exportPanel.y">
-      <div>导出模板</div>
+
+    <!-- 导出模板 -->
+    <drag v-if="exportPanel.show" :x="exportPanel.x" :y="exportPanel.y">
+      <div class="export-panel">
+        <div class="title text-gray">导出参数</div>
+        <div
+          class="flex justify-between"
+          v-for="(item, key) in exportList"
+          :key="key"
+        >
+          <div v-text="item.text">导出全部内容</div>
+          <div>
+            <el-button
+              type="plain"
+              size="mini"
+              @click="
+                item.actions();
+                closePanel();
+              "
+            >
+              导出
+            </el-button>
+          </div>
+        </div>
+      </div>
     </drag>
   </div>
 </template>
@@ -51,21 +74,71 @@ export default {
       exportPanel: {
         x: 0,
         y: 0,
+        show: false,
       },
+      exportList: [
+        {
+          text: "导出全部内容",
+          actions: () => {
+            const data = {
+              templateList: this.templateList,
+              stage: this.stage,
+            };
+            this.exportFile("all.json", JSON.stringify(data));
+          },
+        },
+        {
+          text: "仅导出画布参数",
+          actions: () => {
+            this.exportFile("stage.json", JSON.stringify(this.stage));
+          },
+        },
+        {
+          text: "仅导出图形参数",
+          actions: () => {
+            this.exportFile("template.json", JSON.stringify(this.templateList));
+          },
+        },
+      ],
     };
   },
   methods: {
+    /* 导出文件 */
+    exportFile(fileName, content) {
+      const urlObject = window.URL || window.webkitURL || window;
+
+      const link = document.createElement("a");
+      link.href = urlObject.createObjectURL(new Blob([content]));
+      link.download = fileName;
+      link.click();
+    },
     showExport(event) {
       var { x, y } = event;
-      this.exportPanel.x = x;
-      this.exportPanel.y = y;
+      this.closePanel();
+      this.exportPanel.x = x - 160;
+      this.exportPanel.y = y + 30;
     },
-       save() {
+    /* 预览 */
+    save() {
       togglePreview.call(this);
+    },
+    closePanel() {
+      this.exportPanel.show = !this.exportPanel.show;
     },
   },
   computed: {
-    ...mapGetters(["panel"]),
+    ...mapGetters(["mouseupCount", "templateList", "stage"]),
+  },
+  watch: {
+    mouseupCount(event) {
+      this.$nextTick(() => {
+        var exportPanel = document.querySelector(".export-panel");
+        if (!exportPanel) return;
+        if (!exportPanel.contains(event.target)) {
+          this.closePanel();
+        }
+      });
+    },
   },
 };
 </script>
@@ -78,5 +151,13 @@ $nav-height: 50px;
   background: #fff;
   min-width: 800px;
   z-index: 10;
+}
+.export-panel {
+  box-shadow: 0 0 5px #bbb;
+  width: 260px;
+  border-radius: 5px;
+  padding: 0 20px;
+  background-color: white;
+  height: fit-content;
 }
 </style>

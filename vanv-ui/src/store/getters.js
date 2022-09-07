@@ -34,7 +34,8 @@ const getters = {
   status: (state) => state.templateAddon.status,
   /* 右键菜单 */
   contextmenu: (state) => state.templateAddon.contextmenu,
-  panel: (state) => state.templateAddon.panel,
+  /* 鼠标弹起事件,用于关闭弹窗 */
+  mouseupCount: (state) => state.templateAddon.mouseupCount,
   /* end */
 };
 export default getters;
