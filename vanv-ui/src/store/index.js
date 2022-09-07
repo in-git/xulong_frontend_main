@@ -7,7 +7,7 @@ import permission from "./modules/permission";
 import settings from "./modules/settings";
 import getters from "./getters";
 import template from "./modules/template";
-import redo from "./modules/redo";
+import templateAddon from "./modules/templateAddon";
 import persistedState from "vuex-persistedstate";
 import config from "./modules/config";
 Vue.use(Vuex);
@@ -20,7 +20,7 @@ const store = new Vuex.Store({
     permission,
     settings,
     template,
-    redo,
+    templateAddon,
     config,
   },
   getters,

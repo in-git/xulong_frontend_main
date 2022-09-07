@@ -210,6 +210,7 @@ import {
   setStage,
   setStatus,
   showContextmenu,
+  togglePreview,
 } from "../mixin/store";
 
 let timeout; /* 全局变量用于清除百分比显示 */
@@ -222,10 +223,6 @@ export default {
         {
           text: "导出模板",
           icon: "el-icon-download",
-        },
-        {
-          text: "导出图片",
-          icon: "el-icon-picture",
         },
       ],
       showScale: false,
@@ -270,7 +267,9 @@ export default {
     stageResizing(x, y, w, h) {
       setStage.call(this, { w, h });
     },
-    save() {},
+    save() {
+      togglePreview.call(this)
+    },
     /* 拖拽相关 */
     onDrag(x, y) {
       setShapeConfig.call(this, { x, y });

@@ -28,20 +28,14 @@ const state = {
     /* 用于拖拽的坐标 */
     px: 0,
     py: 0,
+    /* 关键字,用于辨别导入文件 */
+    keyword: "template",
   },
   templateList: [],
-  /* 右键菜单 */
-  contextmenu: {
-    x: 100,
-    y: 100,
-    show: false,
-    list: [],
-  },
+
   id: "",
   active: null,
-  preview: {
-    show: false,
-  },
+  
 };
 /* 设置属性 */
 function setAttr(state, { keyName, kv }) {
@@ -51,7 +45,6 @@ function setAttr(state, { keyName, kv }) {
 }
 const mutations = {
   setStage(state, kv) {
-    console.log(state.stage);
     setAttr(state, {
       keyName: "stage",
       kv,
@@ -64,17 +57,7 @@ const mutations = {
     state.stage.y = ph / 2 - h / 2;
     state.stage.scale = 1;
   },
-  /* 显示菜单 */
-  showContextmenu(state, kv) {
-    setAttr(state, {
-      keyName: "contextmenu",
-      kv,
-    });
-  },
-  /* 隐藏菜单 */
-  hideContextmenu(stage) {
-    stage.contextmenu.show = false;
-  },
+
   /* 添加数据 */
   addShape(state, shape) {
     state.templateList.push(shape);
@@ -137,9 +120,7 @@ const mutations = {
       return item.id !== state.active.id;
     });
   },
-  togglePreview(state){
-    state.preview = !state.preview
-  }
+
 };
 
 export default {

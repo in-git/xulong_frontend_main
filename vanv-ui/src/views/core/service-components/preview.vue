@@ -3,8 +3,9 @@
     <div class="inner flex flex-col justify-between">
       <div class="flex justify-between align-center">
         <div class="text-16 text-bold text-primary">预览图片</div>
+        <!-- 关闭 -->
         <div>
-          <el-button type="text"><i class="el-icon-close"></i></el-button>
+          <el-button type="text" @click="closeThisPage"><i class="el-icon-close"></i></el-button>
         </div>
       </div>
       <ul class="flex justify-between info-list">
@@ -17,7 +18,9 @@
           <span>{{ item.value }}</span>
         </li>
       </ul>
+      <!-- 图片 -->
       <div class="image-container"></div>
+      <!-- 操作 -->
       <div class="flex justify-right">
         <div class="mr-4">
           <el-dropdown>
@@ -33,7 +36,7 @@
             </el-dropdown-menu>
           </el-dropdown>
         </div>
-        <el-button type="primary" size="mini">
+        <el-button type="primary" @click="closeThisPage" size="mini">
           <i class="el-icon-files"></i>
           <span>保存</span>
         </el-button>
@@ -43,6 +46,7 @@
 </template>
 
 <script>
+import { togglePreview } from "../mixin/store";
 export default {
   data() {
     return {
@@ -57,6 +61,11 @@ export default {
         },
       ],
     };
+  },
+  methods: {
+    closeThisPage() {
+      togglePreview.call(this);
+    },
   },
 };
 </script>

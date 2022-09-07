@@ -1,4 +1,4 @@
-import { setStage, setShapeConfig, add, deleteCurrentShape } from "../mixin/store";
+import { setStage, setShapeConfig, add, deleteCurrentShape, togglePreview } from "../mixin/store";
 import { uuid } from "in-func";
 export default {
   computed: {
@@ -17,6 +17,7 @@ export default {
         /* ESC取消 */
         esc: () => {
           setStage.call(this, { draggable: false });
+          togglePreview.call(this)
         },
         /* SHIFT键锁定横轴竖轴 */
         shift: {

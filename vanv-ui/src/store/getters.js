@@ -19,16 +19,21 @@ const getters = {
   stage: (state) => state.template.stage,
   /* 所有配置 */
   templateList: (state) => state.template.templateList,
-  /* 右键菜单 */
-  contextmenu: (state) => state.template.contextmenu,
+
   /* 激活的ID */
   id: (state) => state.template.id,
   active: (state) => state.template.active,
-  /* 撤销反撤销 */
-  status: (state) => state.redo.status,
+
   /* 全局配置 */
   config: (state) => state.config.config,
+  /* end */
+  /* 模板附加操作 */
   /* 预览界面 */
-  preview: (state) => state.template.preview,
+  preview: (state) => state.templateAddon.preview,
+  /* 撤销反撤销 */
+  status: (state) => state.templateAddon.status,
+  /* 右键菜单 */
+  contextmenu: (state) => state.templateAddon.contextmenu,
+  /* end */
 };
 export default getters;
