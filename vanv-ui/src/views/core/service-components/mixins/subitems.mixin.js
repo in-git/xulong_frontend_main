@@ -1,4 +1,4 @@
-import { showContextmenu,hideContextmenu } from "../../mixin/addon.store";
+import { showContextmenu, hideContextmenu } from "../../mixin/addon.store";
 import {
   deleteCurrentShape,
   setActive,
@@ -30,9 +30,31 @@ export default {
           text: "删除",
           icon: "el-icon-delete",
           action: () => {
-            var item = this.getItemById();
-            setActive.call(this, item);
             deleteCurrentShape.call(this);
+            hideContextmenu.call(this);
+          },
+        },
+        {
+          text: "允许/禁止拖出父容器",
+          icon: "el-icon-full-screen",
+          isChecked: false,
+          action: () => {
+            var item = this.getItemById();
+            setById.call(this, this.itemId, {
+              parent: !item.parent,
+            });
+            hideContextmenu.call(this);
+          },
+        },
+        {
+          text: "关闭/开启吸附",
+          icon: "el-icon-crop",
+          isChecked: false,
+          action: () => {
+            var item = this.getItemById();
+            setById.call(this, this.itemId, {
+              snap: !item.snap,
+            });
             hideContextmenu.call(this);
           },
         },
@@ -44,13 +66,16 @@ export default {
   methods: {
     getItemById() {
       return this.templateList.find((item) => {
-        item.id === this.itemId;
-        return item;
+        if (item.id === this.itemId) {
+          return item;
+        }
       });
     },
     onContextmenu(item) {
       var { x, y } = event;
       this.itemId = item.id;
+      console.log(item.id);
+      setActive.call(this, item);
       showContextmenu.call(this, x, y, this.subItemContextmenuList);
     },
     /* 矩形改变文字内容 */

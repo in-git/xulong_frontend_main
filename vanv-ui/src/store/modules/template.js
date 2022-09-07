@@ -35,7 +35,6 @@ const state = {
 
   id: "",
   active: null,
-  
 };
 /* 设置属性 */
 function setAttr(state, { keyName, kv }) {
@@ -120,7 +119,6 @@ const mutations = {
       return item.id !== state.active.id;
     });
   },
-
 };
 
 export default {

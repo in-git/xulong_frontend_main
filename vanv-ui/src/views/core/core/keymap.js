@@ -62,6 +62,7 @@ export default {
           this.active.x += 5;
           this.active.y += 5;
           this.active.active = false;
+          this.active.parent = true;
           console.log(this.active);
           add.call(this, JSON.parse(JSON.stringify(this.active)));
         },
@@ -69,6 +70,7 @@ export default {
         delete: () => {
           deleteCurrentShape.call(this);
         },
+        /* 撤销 */
         "ctrl+z": () => {
           setUndo.call(this);
         },
@@ -77,13 +79,17 @@ export default {
         },
         left: () => {
           if (this.active) {
+            if (this.active.x - 1 < 0) return;
             setShapeConfig.call(this, {
               x: --this.active.x,
             });
           }
         },
         right: () => {
+          var { w: maxWidth } = this.stage;
+
           if (this.active) {
+            if (this.active.x + 1 > maxWidth) return;
             setShapeConfig.call(this, {
               x: ++this.active.x,
             });
