@@ -4,10 +4,9 @@
 
 <script>
 export default {
-
-}
+  name: "shape-rect",
+};
 </script>
 
 <style>
-
 </style>

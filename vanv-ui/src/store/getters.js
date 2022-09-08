@@ -37,6 +37,8 @@ const getters = {
   contextmenu: (state) => state.templateAddon.contextmenu,
   /* 鼠标弹起事件,用于关闭弹窗 */
   mouseupEvent: (state) => state.templateAddon.mouseupEvent,
+  /* 配置页面类型 */
+  configPageType: (state) => state.templateAddon.configPageType,
 
   /* end */
 };

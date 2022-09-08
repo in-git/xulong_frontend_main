@@ -6,20 +6,40 @@
         :key="k"
         v-text="v"
         class="text-nowrap cursor-pointer flex-1 text-center g-1"
-        :class="{ active: k == active }"
-        @click="active = k"
+        :class="{ active: k == configPageType }"
+        @click="setPage(k)"
       ></div>
+    </div>
+    <!--  -->
+    <div class="px-2 pt-6">
+      <div v-if="configPageType == 0">模板配置</div>
+      <div v-else-if="configPageType == 1">
+        <config-container></config-container>
+      </div>
+      <div v-else>图层配置</div>
     </div>
   </div>
 </template>
 
 <script>
+import { mapGetters } from "vuex";
+import { setPageType } from "../mixin/addon.store";
+import configContainer from "./config-container.vue";
 export default {
+  components: { configContainer },
   data() {
     return {
       navList: ["图形模板", "属性配置", "图层属性"],
       active: 0,
     };
+  },
+  computed: {
+    ...mapGetters(["configPageType"]),
+  },
+  methods: {
+    setPage(type) {
+      setPageType.call(this, type);
+    },
   },
 };
 </script>

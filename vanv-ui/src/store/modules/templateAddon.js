@@ -16,6 +16,8 @@ const state = {
   },
   /* 关闭弹出的组件 */
   mouseupEvent: null,
+  /* 配置页面类型 */
+  configPageType: 1,
 };
 /* 设置属性 */
 function setAttr(state, { keyName, kv }) {
@@ -54,6 +56,10 @@ const mutations = {
   /* 是否显示预览界面 */
   isShowPreview(state, flag = false) {
     state.preview.show = flag;
+  },
+  /* 设置配置页面类型,切换模板,属性,图层 */
+  setPageType(state, type) {
+    state.configPageType = type;
   },
 };
 

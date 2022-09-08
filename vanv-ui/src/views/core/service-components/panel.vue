@@ -72,7 +72,7 @@ import staticImage from "../data/static";
 import dynamicImage from "../data/dynamic";
 import { uuid } from "in-func";
 import { mapGetters } from "vuex";
-import { add } from "../mixin/store";
+import { add, setActive, setId } from "../mixin/store";
 
 export default {
   data() {
@@ -108,8 +108,10 @@ export default {
       v.config.x = x;
       v.config.y = y;
       v.config.id = uuid();
-      add.call(this, JSON.parse(JSON.stringify(v.config)));
-      
+      var config = JSON.parse(JSON.stringify(v.config));
+      // setActive.call(this, config);
+      // setId.call(this, config.id);
+      add.call(this, config);
     },
     dragstart(v) {
       v.config.id = uuid();

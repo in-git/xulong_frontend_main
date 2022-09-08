@@ -38,7 +38,7 @@
     <!-- 导出模板 -->
     <drag v-if="exportPanel.show" :x="exportPanel.x" :y="exportPanel.y">
       <div class="export-panel">
-        <div class="title text-gray">导出内容</div>
+        <div class="text-gray">导出内容</div>
         <div
           class="flex justify-between"
           v-for="(item, key) in exportList"
@@ -66,7 +66,7 @@
 <script>
 import { mapGetters } from "vuex";
 import drag from "../components/drag.vue";
-import { togglePreview } from '../mixin/addon.store';
+import { togglePreview } from "../mixin/addon.store";
 export default {
   components: { drag },
   data() {
@@ -97,9 +97,9 @@ export default {
         {
           text: "仅导出图形参数",
           actions: () => {
-            if(this.templateList.length ===0){
-              this.$message.info("没有检测到画布中有图形,请添加后在导出")
-              return
+            if (this.templateList.length === 0) {
+              this.$message.info("没有检测到画布中有图形,请添加后在导出");
+              return;
             }
             this.exportFile("template.json", JSON.stringify(this.templateList));
           },

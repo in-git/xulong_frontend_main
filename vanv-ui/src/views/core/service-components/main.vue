@@ -334,8 +334,8 @@ export default {
         shape.config.y = event.offsetY - h / 2;
         shape.config.active = true;
         add.call(this, config); /* *撤销* */
-        setActive.call(this, config);
-        setId.call(this, config.id);
+        // setActive.call(this, config);
+        // setId.call(this, config.id);
       }
     },
   },

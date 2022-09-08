@@ -18,3 +18,6 @@ export const showContextmenu = function (x, y, list) {
 export const isShowPreview = function (flag) {
   this.$store.commit("templateAddon/isShowPreview", flag);
 };
+export const setPageType = function (type) {
+  this.$store.commit("templateAddon/setPageType", type);
+};

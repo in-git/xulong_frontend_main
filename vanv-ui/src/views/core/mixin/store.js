@@ -15,6 +15,8 @@ export const resetStage = function () {
 
 /* 添加值 */
 export const add = function (shape) {
+  setActive.call(this, shape);
+  setId.call(this, shape.id);
   undoRedoManager.execute(
     () => this.$store.commit("template/addShape", shape),
     () => this.$store.commit("template/remove", shape),
@@ -112,4 +114,10 @@ export const resetSelectedGroup = function () {
 };
 export const setSelectedGroup = function (config) {
   this.$store.commit("template/setSelectedGroup", config);
+};
+/* 根据ID获取信息 */
+export const getById = function (id) {
+  return this.templateList.find((item) => {
+    if (item.id === id) return item;
+  });
 };
