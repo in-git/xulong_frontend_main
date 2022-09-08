@@ -1,11 +1,7 @@
 import elixir from "highlight.js/lib/languages/elixir";
 import { mapGetters } from "vuex";
-import {
-  hideContextmenu,
-  setSelectedList,
-  showContextmenu,
-} from "../../mixin/addon.store";
-import { clearStage, resetStage, setStage } from "../../mixin/store";
+import { hideContextmenu, showContextmenu } from "../../mixin/addon.store";
+import { clearStage, resetStage, setById, setStage } from "../../mixin/store";
 
 /* 主画布的相关操作 */
 export default {
@@ -77,6 +73,29 @@ export default {
     /* 重置画布 */
     resetStage() {
       resetStage.call(this);
+    },
+    selectDrag(x, y) {
+      var mx = this.group.x - x;
+      var my = this.group.y - y;
+      console.log(mx);
+      Array.from(this.selectedList).filter((id) => {
+        var { x: bx, y: by } = this.templateList.find((item) => {
+          if (item.id === id) {
+            return item;
+          }
+        });
+
+        // if (mx < 0) {
+        //   bx -=  Math.abs(mx);
+        //   console.log(bx);
+        // }else{
+        //   bx = bx + mx;
+        // }
+        // console.log(mx);
+        setById.call(this, id, { x: bx - mx, y: by - my });
+      });
+      this.group.x = x;
+      this.group.y = y;
     },
     /* 主画布被拖拽 */
     stageDrag(x, y) {

@@ -38,15 +38,14 @@
             <!-- 子列表 -->
             <vue-draggable-resizable
               v-for="item in templateList"
+              className="subitem-class"
+              classNameActive="subitem-active"
               :key="item.id"
               :parent="item.parent"
               :w="item.w"
               :h="item.h"
               :scaleRatio="stage.scale"
               :draggable="item.draggable && !stage.draggable"
-              className="subitem-class"
-              classNameActive="subitem-active"
-              @contextmenu.stop.prevent="onContextmenu(item)"
               :x="item.x"
               :y="item.y"
               :grid="item.grid"
@@ -67,6 +66,7 @@
               @deactivated="onDeactivated"
               @resizestop="onResizestop"
               @dragstop="onDragStop"
+              @contextmenu.stop.prevent="onContextmenu(item)"
             >
               <!-- 显示单个属性的宽高 -->
               <div
@@ -140,7 +140,8 @@
           />
           <!-- 框选后的盒子 -->
           <vue-draggable-resizable
-            :parent="false"
+            className="selected-rect"
+            :parent="true"
             :resizable="false"
             :active="false"
             :x="group.x"
@@ -148,7 +149,7 @@
             :w="group.w"
             :h="group.h"
             v-if="group.show"
-            class="selected-rect"
+            :onDrag="selectDrag"
           ></vue-draggable-resizable>
 
           <!-- 辅助线--end -->
