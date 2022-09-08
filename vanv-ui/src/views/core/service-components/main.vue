@@ -163,6 +163,7 @@
       {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
     </div>
     <board-tools />
+    <help></help>
   </div>
 </template>
 
@@ -185,10 +186,11 @@ import {
 } from "../mixin/store";
 import ManNav from "./man-nav.vue";
 import { isImage } from "../mixin/utils";
+import Help from './help.vue';
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
-  components: { boardTools, VueDraggableResizable, ManNav },
+  components: { boardTools, VueDraggableResizable, ManNav, Help },
   data() {
     return {
       showScale: false,
