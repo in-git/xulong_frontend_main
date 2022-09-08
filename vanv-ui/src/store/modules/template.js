@@ -47,16 +47,16 @@ const state = {
   },
 };
 /* 设置属性 */
-function setAttr(state, { keyName, kv }) {
-  for (const key in kv) {
-    state[keyName][key] = kv[key];
+function setAttr(state, { keyName, config }) {
+  for (const key in config) {
+    state[keyName][key] = config[key];
   }
 }
 const mutations = {
-  setStage(state, kv) {
+  setStage(state, config) {
     setAttr(state, {
       keyName: "stage",
-      kv,
+      config,
     });
   },
   /* 重置画布 */
@@ -137,14 +137,17 @@ const mutations = {
           if (id === item.id) return item;
         })
       ) {
-        console.log("return");
         return item;
       }
     });
   },
   /* 设置框选 */
   setSelectedGroup(state, config) {
-    state.selectedGroup = config;
+    setAttr(state, {
+      keyName: "selectedGroup",
+      config,
+    });
+    // state.selectedGroup = config;
   },
   setSelectedGroupList(state, list) {
     state.selectedGroup.list = list;

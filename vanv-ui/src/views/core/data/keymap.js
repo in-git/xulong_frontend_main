@@ -7,9 +7,11 @@ import {
   setUndo,
   setActive,
   deleteSelectedShapes,
+  setSelectedGroup,
+  resetSelectedGroup,
 } from "../mixin/store";
 import { uuid } from "in-func";
-import { isShowPreview} from "../mixin/addon.store";
+import { isShowPreview } from "../mixin/addon.store";
 
 export function keyMap() {
   return {
@@ -27,7 +29,7 @@ export function keyMap() {
       keydown: () => {},
       keyup: () => {
         setStage.call(this, { draggable: false });
-        isShowPreview.call(this)
+        isShowPreview.call(this);
       },
       desc: "长按取消各种弹窗",
       keys: ["esc"],
@@ -104,11 +106,14 @@ export function keyMap() {
       keydown: () => {
         if (this.selectedGroup.list.length > 0) {
           deleteSelectedShapes.call(this);
+          setSelectedGroup.call(this, {
+            show: false,
+          });
         } else {
           /* 删除单个激活的图形 */
-          if (!this.active) return;
           deleteCurrentShape.call(this);
         }
+        resetSelectedGroup.call(this)
       },
       desc: "删除选中的图案",
       keys: ["delete"],

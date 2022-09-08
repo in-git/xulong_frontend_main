@@ -112,6 +112,7 @@ export const deleteSelectedShapes = function () {
 export const resetSelectedGroup = function () {
   this.$store.commit("template/resetSelectedGroup");
 };
+/* 设置框选参数 */
 export const setSelectedGroup = function (config) {
   this.$store.commit("template/setSelectedGroup", config);
 };

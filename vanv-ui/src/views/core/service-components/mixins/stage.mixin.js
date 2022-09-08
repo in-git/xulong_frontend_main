@@ -6,6 +6,7 @@ import {
   setById,
   setStage,
   setSelectedGroup,
+  setActive,
 } from "../../mixin/store";
 
 /* 主画布的相关操作 */
@@ -79,10 +80,10 @@ export default {
     resetStage() {
       resetStage.call(this);
     },
+    /* 选择框拖拽 */
     selectDrag(x, y) {
       var mx = this.group.x - x;
       var my = this.group.y - y;
-      console.log(mx);
       Array.from(this.group.list).filter((id) => {
         var { x: bx, y: by } = this.templateList.find((item) => {
           if (item.id === id) {
@@ -217,6 +218,7 @@ export default {
       // console.log(this.group);
       this.group.show = true;
       this.group.list = Array.from(this.group.list);
+      setActive.call(this,null);
       event.preventDefault();
       setSelectedGroup.call(this, this.group);
     },

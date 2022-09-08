@@ -148,7 +148,7 @@
             :y="group.y"
             :w="group.w"
             :h="group.h"
-            v-if="group.show"
+            v-if="selectedGroup.show"
             :onDrag="selectDrag"
           ></vue-draggable-resizable>
 
@@ -186,7 +186,7 @@ import {
 } from "../mixin/store";
 import ManNav from "./man-nav.vue";
 import { isImage } from "../mixin/utils";
-import Help from './help.vue';
+import Help from "./help.vue";
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
@@ -206,7 +206,7 @@ export default {
     });
   },
   computed: {
-    ...mapGetters(["stage", "templateList", "active", "id"]),
+    ...mapGetters(["stage", "templateList", "active", "id", "selectedGroup"]),
     /* 主画布样式,用于缩放 */
     comStageStyle() {
       return {
@@ -251,7 +251,11 @@ export default {
       redoAttr.call(this, { x, y });
       setActive.call(this, this.active);
     },
-
+    /* 失去状态清空配置 */
+    onDeactivated() {
+      setActive.call(this, null);
+      setId.call(this, "");
+    },
     /* 调整大小相关 */
     onActivated(config) {
       setId.call(this, config.id);
@@ -268,11 +272,6 @@ export default {
       redoAttr.call(this, { x, y, w, h });
     },
 
-    /* 失去状态清空配置 */
-    onDeactivated() {
-      setActive.call(this, null);
-      setId.call(this, "");
-    },
     /* 持续拖动 */
     onResizing(x, y, w, h) {
       setShapeConfig.call(this, { w, h });
