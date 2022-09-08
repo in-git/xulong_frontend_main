@@ -14,3 +14,7 @@ export const showContextmenu = function (x, y, list) {
     list,
   });
 };
+/* 框选中的元素ID列表 */
+export const setSelectedList = function(idList){
+  this.$store.commit("templateAddon/setSelectedList",idList)
+}

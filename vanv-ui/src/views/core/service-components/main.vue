@@ -138,6 +138,18 @@
               width: item.lineLength,
             }"
           />
+          <!-- 框选后的盒子 -->
+          <vue-draggable-resizable
+            :parent="false"
+            :resizable="false"
+            :active="false"
+            :x="group.x"
+            :y="group.y"
+            :w="group.w"
+            :h="group.h"
+            v-if="group.show"
+            class="selected-rect"
+          ></vue-draggable-resizable>
 
           <!-- 辅助线--end -->
         </vue-draggable-resizable>
@@ -149,17 +161,6 @@
     <div class="absolute config-scale" :style="comSubScale" v-show="showScale">
       {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
     </div>
-    <!-- 框选 -->
-    <vue-draggable-resizable
-      :parent="true"
-      :resizable="false"
-      :active="false"
-      :x="group.x"
-      :y="group.y"
-      :w="group.w"
-      :h="group.h"
-      v-if="group.show"
-    ></vue-draggable-resizable>
     <board-tools />
   </div>
 </template>

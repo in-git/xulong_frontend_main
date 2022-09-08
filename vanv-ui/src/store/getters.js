@@ -35,7 +35,8 @@ const getters = {
   /* 右键菜单 */
   contextmenu: (state) => state.templateAddon.contextmenu,
   /* 鼠标弹起事件,用于关闭弹窗 */
-  mouseupCount: (state) => state.templateAddon.mouseupCount,
+  mouseupEvent: (state) => state.templateAddon.mouseupEvent,
+  selectedList: (state) => state.templateAddon.selectedList,
   /* end */
 };
 export default getters;

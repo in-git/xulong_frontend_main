@@ -132,10 +132,10 @@ export default {
     },
   },
   computed: {
-    ...mapGetters(["mouseupCount", "templateList", "stage"]),
+    ...mapGetters(["mouseupEvent", "templateList", "stage"]),
   },
   watch: {
-    mouseupCount(event) {
+    mouseupEvent(event) {
       this.$nextTick(() => {
         var exportPanel = document.querySelector(".export-panel");
         if (!exportPanel) return;

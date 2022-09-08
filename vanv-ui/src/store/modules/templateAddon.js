@@ -15,7 +15,9 @@ const state = {
     list: [],
   },
   /* 关闭弹出的组件 */
-  mouseupCount: null,
+  mouseupEvent: null,
+  /* 框选中的数组 */
+  selectedList: [],
 };
 /* 设置属性 */
 function setAttr(state, { keyName, kv }) {
@@ -47,8 +49,13 @@ const mutations = {
   hideContextmenu(state) {
     state.contextmenu.show = false;
   },
+  /* 设置鼠标抬起的事件 */
   setMouseup(state, event) {
-    state.mouseupCount = event;
+    state.mouseupEvent = event;
+  },
+  /*  */
+  setSelectedList(state, idList) {
+    state.selectedList = idList;
   },
 };
 
