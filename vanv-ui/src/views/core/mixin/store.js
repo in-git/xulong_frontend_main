@@ -13,7 +13,6 @@ export const resetStage = function () {
   this.$store.commit("template/resetStage");
 };
 
-
 /* 添加值 */
 export const add = function (shape) {
   undoRedoManager.execute(
@@ -64,9 +63,9 @@ export const setShapeConfig = function (config) {
 };
 /* 清空画布 */
 export const clearStage = function (list) {
-  if(this.templateList.length===0){
-    this.$message.info("画布中没有内容,不需要清空")
-    return
+  if (this.templateList.length === 0) {
+    this.$message.info("画布中没有内容,不需要清空");
+    return;
   }
   this.$alert("将会清空画布", "警告", {
     confirmButtonText: "确定",
@@ -102,4 +101,15 @@ export const deleteCurrentShape = function () {
 /* 根据ID设置值 */
 export const setById = function (id, config) {
   this.$store.commit("template/setById", { id, config });
+};
+/* 删除框选的图形 */
+export const deleteSelectedShapes = function () {
+  this.$store.commit("template/deleteSelectedShapes");
+};
+/* 清空框选组 */
+export const resetSelectedGroup = function () {
+  this.$store.commit("template/resetSelectedGroup");
+};
+export const setSelectedGroup = function (config) {
+  this.$store.commit("template/setSelectedGroup", config);
 };

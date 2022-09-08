@@ -23,7 +23,8 @@ const getters = {
   /* 激活的ID */
   id: (state) => state.template.id,
   active: (state) => state.template.active,
-
+  /* 框选 */
+  selectedGroup: (state) => state.template.selectedGroup,
   /* 全局配置 */
   config: (state) => state.config.config,
   /* end */
@@ -36,7 +37,7 @@ const getters = {
   contextmenu: (state) => state.templateAddon.contextmenu,
   /* 鼠标弹起事件,用于关闭弹窗 */
   mouseupEvent: (state) => state.templateAddon.mouseupEvent,
-  selectedList: (state) => state.templateAddon.selectedList,
+
   /* end */
 };
 export default getters;

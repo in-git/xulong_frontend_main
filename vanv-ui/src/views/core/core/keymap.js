@@ -6,6 +6,7 @@ import {
   setRedo,
   setUndo,
   setActive,
+  deleteSelectedShapes, 
 } from "../mixin/store";
 import { uuid } from "in-func";
 import { togglePreview } from "../mixin/addon.store";
@@ -63,7 +64,15 @@ export default {
         },
         /* 删除 */
         delete: () => {
-          deleteCurrentShape.call(this);
+          /* 删除框选中的图形 */
+
+          if (this.selectedGroup.list.length > 0) {
+            deleteSelectedShapes.call(this)
+          } else {
+            /* 删除单个激活的图形 */
+            if (!this.active) return;
+            deleteCurrentShape.call(this);
+          }
         },
         /* 撤销 */
         "ctrl+z": () => {

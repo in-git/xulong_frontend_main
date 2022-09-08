@@ -16,8 +16,7 @@ const state = {
   },
   /* 关闭弹出的组件 */
   mouseupEvent: null,
-  /* 框选中的数组 */
-  selectedList: [],
+
 };
 /* 设置属性 */
 function setAttr(state, { keyName, kv }) {
@@ -53,10 +52,7 @@ const mutations = {
   setMouseup(state, event) {
     state.mouseupEvent = event;
   },
-  /*  */
-  setSelectedList(state, idList) {
-    state.selectedList = idList;
-  },
+
 };
 
 export default {

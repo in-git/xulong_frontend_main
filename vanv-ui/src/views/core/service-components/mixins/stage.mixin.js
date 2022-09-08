@@ -1,7 +1,12 @@
-import elixir from "highlight.js/lib/languages/elixir";
 import { mapGetters } from "vuex";
 import { hideContextmenu, showContextmenu } from "../../mixin/addon.store";
-import { clearStage, resetStage, setById, setStage } from "../../mixin/store";
+import {
+  clearStage,
+  resetStage,
+  setById,
+  setStage,
+  setSelectedGroup,
+} from "../../mixin/store";
 
 /* 主画布的相关操作 */
 export default {
@@ -22,7 +27,7 @@ export default {
           text: "手动调整画布尺寸",
           icon: "el-icon-star-off",
           isChecked: false,
-          action: (that) => {
+          action: () => {
             setStage.call(this, {
               resizable: true,
               active: true,
@@ -58,9 +63,9 @@ export default {
         x: 0,
         y: 0,
         show: false,
+        /* 选中的元素列表 */
+        list: new Set(),
       },
-      /* 选中的元素列表 */
-      selectedList: new Set(),
     };
   },
   methods: {
@@ -78,20 +83,12 @@ export default {
       var mx = this.group.x - x;
       var my = this.group.y - y;
       console.log(mx);
-      Array.from(this.selectedList).filter((id) => {
+      Array.from(this.group.list).filter((id) => {
         var { x: bx, y: by } = this.templateList.find((item) => {
           if (item.id === id) {
             return item;
           }
         });
-
-        // if (mx < 0) {
-        //   bx -=  Math.abs(mx);
-        //   console.log(bx);
-        // }else{
-        //   bx = bx + mx;
-        // }
-        // console.log(mx);
         setById.call(this, id, { x: bx - mx, y: by - my });
       });
       this.group.x = x;
@@ -116,7 +113,7 @@ export default {
         this.group.show = false;
         this.group.w = 0;
         this.group.h = 0;
-        this.selectedList = new Set();
+        this.group.list = new Set();
 
         this.selector.bx = this.selector.x = event.x;
         this.selector.by = this.selector.y = event.y;
@@ -155,7 +152,7 @@ export default {
           var dom = document.getElementById(node.id);
           var { x: x2, y: y2, bottom: b2 } = dom.getBoundingClientRect();
           if (x1 < x2 && r1 > x2 && y1 < b2 && b1 > b2) {
-            this.selectedList.add(node.id);
+            this.group.list.add(node.id);
           }
         });
       }
@@ -168,18 +165,16 @@ export default {
       this.selector.bx = 0;
       this.selector.by = 0;
       var list = [];
-      if (this.selectedList.length <= 1) return;
-      Array.from(this.selectedList).filter((id) => {
+      if (this.group.list.length <= 1) return;
+      Array.from(this.group.list).filter((id) => {
         this.templateList.filter((el) => {
           if (el.id === id) {
-            // var dom = document.getElementById(id);
             list.push({
               x: el.x,
               y: el.y,
               bottom: el.y + el.h,
               right: el.x + el.w,
             });
-            // list.push(dom.getBoundingClientRect());
           }
         });
       });
@@ -212,7 +207,6 @@ export default {
       );
 
       this.group.x = Math.min(...parmas.l) - 5;
-      // this.group.x = Math.min(...parmas.l);
       this.group.y = Math.min(...parmas.t) - 5;
       var gw = Math.max(...parmas.r) - this.group.x;
       var gh = Math.max(...parmas.b) - this.group.y;
@@ -222,9 +216,9 @@ export default {
       this.group.h = gh + 5;
       // console.log(this.group);
       this.group.show = true;
-      console.log(this.group);
-      // setSelectedList.call(this, Array.from(this.selectedList));
+      this.group.list = Array.from(this.group.list);
       event.preventDefault();
+      setSelectedGroup.call(this, this.group);
     },
     /* 设置父元素宽高 */
     setParentInfo() {

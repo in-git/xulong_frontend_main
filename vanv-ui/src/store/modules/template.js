@@ -34,7 +34,17 @@ const state = {
   templateList: [],
 
   id: "",
+  /* 激活图形的参数 */
   active: null,
+  /* 框选中的数组 */
+  selectedGroup: {
+    list: [],
+    w: 0,
+    h: 0,
+    x: 0,
+    y: 0,
+    show: false,
+  },
 };
 /* 设置属性 */
 function setAttr(state, { keyName, kv }) {
@@ -118,6 +128,34 @@ const mutations = {
     state.templateList = state.templateList.filter((item) => {
       return item.id !== state.active.id;
     });
+  },
+  /* 删除框选的图片 */
+  deleteSelectedShapes(state) {
+    state.templateList = state.templateList.filter((item) => {
+      if (
+        !state.selectedGroup.list.find((id) => {
+          if (id === item.id) return item;
+        })
+      ) {
+        console.log("return");
+        return item;
+      }
+    });
+  },
+  /* 设置框选 */
+  setSelectedGroup(state, config) {
+    state.selectedGroup = config;
+  },
+  setSelectedGroupList(state, list) {
+    state.selectedGroup.list = list;
+  },
+  resetSelectedGroup(state) {
+    state.selectedGroup.list = [];
+    state.selectedGroup.w = 0;
+    state.selectedGroup.h = 0;
+    state.selectedGroup.x = 0;
+    state.selectedGroup.y = 0;
+    state.selectedGroup.show = false;
   },
 };
 

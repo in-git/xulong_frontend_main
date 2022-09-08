@@ -20,6 +20,7 @@ import { mapGetters } from "vuex";
 import Contextmenu from "../components/contextmenu.vue";
 import keyMapMixin from "./keymap";
 import Preview from "../service-components/preview.vue";
+
 export default {
   components: { pannel, Main, Config, Contextmenu, Preview },
   mixins: [keyMapMixin],
@@ -34,7 +35,7 @@ export default {
   },
   methods: {
     mouseup(event) {
-      this.$store.commit("templateAddon/setMouseup",event);
+      this.$store.commit("templateAddon/setMouseup", event);
     },
     wheelEvent(event) {
       event.preventDefault();
@@ -67,6 +68,7 @@ export default {
       "active",
       "templateList",
       "preview",
+      "selectedGroup"
     ]),
   },
 };
