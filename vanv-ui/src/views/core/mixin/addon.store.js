@@ -14,3 +14,7 @@ export const showContextmenu = function (x, y, list) {
     list,
   });
 };
+/* 是否显示预览界面 */
+export const isShowPreview = function (flag) {
+  this.$store.commit("templateAddon/isShowPreview", flag);
+};

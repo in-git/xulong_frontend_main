@@ -16,7 +16,6 @@ const state = {
   },
   /* 关闭弹出的组件 */
   mouseupEvent: null,
-
 };
 /* 设置属性 */
 function setAttr(state, { keyName, kv }) {
@@ -52,7 +51,10 @@ const mutations = {
   setMouseup(state, event) {
     state.mouseupEvent = event;
   },
-
+  /* 是否显示预览界面 */
+  isShowPreview(state, flag = false) {
+    state.preview.show = flag;
+  },
 };
 
 export default {

@@ -18,7 +18,7 @@ import Config from "../service-components/config.vue";
 import { setShapeConfig, zoom } from "../mixin/store";
 import { mapGetters } from "vuex";
 import Contextmenu from "../components/contextmenu.vue";
-import keyMapMixin from "./keymap";
+import keyMapMixin from "../data/keymap";
 import Preview from "../service-components/preview.vue";
 
 export default {
