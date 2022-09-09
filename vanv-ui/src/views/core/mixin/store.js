@@ -5,7 +5,7 @@ export const setStage = function (value) {
 };
 /* 放大缩小 */
 export const zoom = function (number) {
-  if (number > 3 || number < 0.6) return;
+  if (number > 4.1 || number < 0.6) return;
   this.$store.commit("template/setStage", { scale: number });
 };
 /* 重置 */

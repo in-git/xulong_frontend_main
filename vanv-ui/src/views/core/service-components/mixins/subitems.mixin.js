@@ -74,7 +74,6 @@ export default {
     onContextmenu(item) {
       var { x, y } = event;
       this.itemId = item.id;
-      console.log(item.id);
       setActive.call(this, item);
       showContextmenu.call(this, x, y, this.subItemContextmenuList);
     },
@@ -107,9 +106,10 @@ export default {
       };
     },
     textStyle(item) {
-      console.log( item.bold ? "bold" : "thin");
       return {
         fontWeight: item.bold ? 400 : 700,
+        textDecoration: item.decoration,
+        fontStyle:item.fontStyle?'italic':'normal'
       };
     },
   },

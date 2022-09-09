@@ -70,16 +70,19 @@ export default [
       /* 字体 */
       fontFamily: "普通文字",
       /* 字体粗细 */
-      bold: false,
+      bold: true,
       /* 是否允许编辑 */
       editable: false,
       /* 是否禁止换行 */
       wrap: "nowrap",
       /* 装饰线样式 */
-      decoration: "none",
+      decoration: null,
       /* 快捷键 */
       shortcutKey: "W",
+      /* 是否有外边框 */
       hasBorder: false,
+      /* 字体倾斜 */
+      fontStyle: null,
     },
   },
 ];
