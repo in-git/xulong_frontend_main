@@ -29,7 +29,7 @@
 </template>
 
 <script>
-import { colorList } from "../data/color";
+import { colorList } from "../data/common";
 export default {
   /* 当前选中的颜色 */
   props: {

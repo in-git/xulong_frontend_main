@@ -93,10 +93,17 @@ export default {
       item.draggable = true;
       item.editable = false;
     },
+    /* 矩形样式 */
     rectStyle(item) {
       return {
         backgroundColor: item.bgcolor,
       };
     },
+    /*  */
+    borderStyle(item){
+      return{
+        border:""
+      }
+    }
   },
 };

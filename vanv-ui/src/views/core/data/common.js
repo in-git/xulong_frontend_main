@@ -20,10 +20,28 @@ export const colorList = [
     display: "transparent",
   },
 ];
-
 /* 通过value 来获取一个颜色的对象 */
-export function getObjectByValue(value) {
+export function getColorItemByValue(value) {
   return colorList.find((item) => {
+    if (item.value == value) {
+      return item;
+    }
+  });
+}
+/* ******* 边框  ******* */
+/* 是否具有边框 */
+export const swithBorderList = [
+  {
+    text: "是",
+    value: true,
+  },
+  {
+    text: "否",
+    value: false,
+  },
+];
+export function getBorderStateByValue(value) {
+  return swithBorderList.find((item) => {
     if (item.value == value) {
       return item;
     }

@@ -11,7 +11,7 @@
       ></div>
     </div>
     <!--  -->
-    <div class="px-2 pt-6">
+    <div class="px-8 pt-6">
       <div v-show="configPageType == 0">模板配置</div>
       <div v-show="configPageType == 1">
         <config-container></config-container>
@@ -47,8 +47,9 @@ export default {
 <style lang="scss" scoped>
 $nav-height: 50px;
 .core-config {
-  width: 300px;
-  min-width: 300px;
+  $ww: 350px;
+  width: $ww;
+  min-width: $ww;
   background-color: white;
 }
 ._config_nav_ {

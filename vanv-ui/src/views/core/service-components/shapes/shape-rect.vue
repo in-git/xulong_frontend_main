@@ -4,6 +4,12 @@
     <config-panel title="背景颜色">
       <color-picker :color.sync="bgcolor" :active="bgcolor"></color-picker>
     </config-panel>
+    <config-panel title="是否有边框">
+      <slider-switch
+        :list="swithBorderList"
+        :active.sync="hasBorder"
+      ></slider-switch>
+    </config-panel>
   </div>
 </template>
 
@@ -11,7 +17,12 @@
 import { mapGetters } from "vuex";
 import ColorPicker from "../../components/color-picker.vue";
 import ConfigPanel from "../../components/config-panel.vue";
-import { getObjectByValue } from "../../data/color";
+import SliderSwitch from "../../components/slider-switch.vue";
+import {
+  getBorderStateByValue,
+  getColorItemByValue,
+  swithBorderList,
+} from "../../data/common";
 import { setById } from "../../mixin/store";
 
 export default {
@@ -22,20 +33,29 @@ export default {
   components: {
     ColorPicker,
     ConfigPanel,
+    SliderSwitch,
   },
   data() {
     return {
       bgcolor: "",
+      hasBorder: {},
+      swithBorderList,
     };
   },
   mounted() {
-    this.bgcolor = getObjectByValue(this.active.bgcolor);
+    this.bgcolor = getColorItemByValue(this.active.bgcolor);
+    this.hasBorder = getBorderStateByValue(this.active.hasBorder);
   },
   watch: {
     bgcolor(value) {
-      console.log(value);
       setById.call(this, this.id, {
         bgcolor: value.value,
+      });
+    },
+    hasBorder(value) {
+      console.log(value, "change");
+      setById.call(this, this.id, {
+        hasBorder: value.value,
       });
     },
   },
