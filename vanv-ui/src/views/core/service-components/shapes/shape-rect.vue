@@ -10,6 +10,9 @@
         :active.sync="hasBorder"
       ></slider-switch>
     </config-panel>
+    <config-panel title="文字位置" :align="'top'">
+      <flex-position></flex-position>
+    </config-panel>
   </div>
 </template>
 
@@ -17,6 +20,7 @@
 import { mapGetters } from "vuex";
 import ColorPicker from "../../components/color-picker.vue";
 import ConfigPanel from "../../components/config-panel.vue";
+import FlexPosition from "../../components/flex-position.vue";
 import SliderSwitch from "../../components/slider-switch.vue";
 import {
   getBorderStateByValue,
@@ -34,6 +38,7 @@ export default {
     ColorPicker,
     ConfigPanel,
     SliderSwitch,
+    FlexPosition,
   },
   data() {
     return {
