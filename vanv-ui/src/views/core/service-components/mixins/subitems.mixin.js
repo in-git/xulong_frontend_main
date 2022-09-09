@@ -97,14 +97,20 @@ export default {
     rectStyle(item) {
       return {
         backgroundColor: item.bgcolor,
-        color:item.textColor
+        color: item.textColor,
       };
     },
     /*  */
-    borderStyle(item){
-      return{
-        border:""
-      }
-    }
+    borderStyle(item) {
+      return {
+        border: "",
+      };
+    },
+    textStyle(item) {
+      console.log( item.bold ? "bold" : "thin");
+      return {
+        fontWeight: item.bold ? 400 : 700,
+      };
+    },
   },
 };

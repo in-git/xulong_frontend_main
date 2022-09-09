@@ -83,7 +83,7 @@
               ></div>
 
               <!-- 字体 -->
-              <div :id="item.id" v-if="item.class === 'text'" class="text">
+              <div :id="item.id" v-if="item.class === 'text'" class="text" :style="textStyle(item)">
                 {{ item.text }}{{ item.h }}
               </div>
               <!-- 
@@ -255,13 +255,12 @@ export default {
       this.active.x = x;
       this.active.y = y;
       redoAttr.call(this, { x, y });
-      // setActive.call(this, this.active);
+      setActive.call(this, this.active);
     },
     /* 失去状态清空配置 */
     onDeactivated() {
       setId.call(this, "");
       resetSelectedGroup.call(this);
-      console.log(this.active);
     },
     /* 调整大小相关 */
     onActivated(config) {
