@@ -12,7 +12,7 @@
         <img :src="v.img" width="24px" alt="img" />
       </li>
     </ul>
-
+    {{ id }}
     <config-panel title="字体大小" align="bottom">
       <el-select v-model="fontSize" placeholder="请选择">
         <el-option
@@ -46,6 +46,7 @@ export default {
             bold.call(this);
             item.active = !item.active;
           },
+          keyword: "bold",
         },
         {
           img: require("../../image/font/u.svg"),
@@ -87,6 +88,7 @@ export default {
             item.active = !item.active;
             setFontStyle.call(this);
           },
+          keyword: "fontStyle",
         },
       ],
       fontSize: 12,
@@ -103,6 +105,19 @@ export default {
         label: 11 + item + "px",
       });
     });
+  },
+  watch: {
+    id: {
+      handler(id) {
+        console.log("run");
+        var item = getById.call(this, id);
+        for (const key in this.fontStyle) {
+          var index = this.fontStyle[key].keyword;
+          this.fontStyle[key].active = item[index];
+        }
+      },
+      immediate: true,
+    },
   },
 };
 </script>

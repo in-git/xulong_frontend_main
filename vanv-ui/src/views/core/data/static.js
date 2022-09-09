@@ -70,7 +70,7 @@ export default [
       /* 字体 */
       fontFamily: "普通文字",
       /* 字体粗细 */
-      bold: true,
+      bold: false,
       /* 是否允许编辑 */
       editable: false,
       /* 是否禁止换行 */

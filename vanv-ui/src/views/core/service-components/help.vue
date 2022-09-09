@@ -1,7 +1,12 @@
 <template>
   <div>
     <div class="_help_ absolute cursor-pointer">
-      <img src="../image/help.svg" draggable="false" alt="help" @click="show = !show" />
+      <img
+        src="../image/help.svg"
+        draggable="false"
+        alt="help"
+        @click="show = !show"
+      />
     </div>
 
     <div class="help-info absolute" v-if="show">
@@ -9,7 +14,12 @@
         class="close cursor-pointer flex justify-right"
         @click="show = !show"
       >
-        <img src="../image/close.svg" draggable="false" alt="close" width="20px" />
+        <img
+          src="../image/close.svg"
+          draggable="false"
+          alt="close"
+          width="20px"
+        />
       </div>
 
       <div class="flex justify-between">
@@ -25,13 +35,14 @@
                 ></div>
               </div>
               <div
-                class="desc flex-1 text-center text-nowrap"
+                class="desc flex-1 text-left text-nowrap"
                 v-text="v.desc"
               ></div>
             </div>
           </li>
         </ul>
       </div>
+
       <div class="flex justify-right py-2">
         <div>下一页</div>
       </div>
@@ -65,7 +76,6 @@ export default {
           desc: map[key]["desc"],
         });
       }
-      console.log(list);
       return list;
     },
   },
@@ -90,8 +100,8 @@ export default {
   .key {
     border: 1px solid #fff;
     line-height: 25px;
-    padding: 0 10px;
-    width: 50px;
+    padding: 0 5px;
+    width: 40px;
     text-align: center;
     border-radius: 5px;
   }
