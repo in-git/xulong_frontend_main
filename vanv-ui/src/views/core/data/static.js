@@ -50,9 +50,9 @@ export default [
     text: "文字",
     config: {
       /* 宽度 */
-      w: 30,
+      w: 64,
       /* 高度 */
-      h: 30,
+      h: 16,
       /* 类名,用于区分文字和其他图形 */
       class: "text",
       /* 描述信息 */
@@ -79,6 +79,7 @@ export default [
       decoration: "none",
       /* 快捷键 */
       shortcutKey: "W",
+      hasBorder: false,
     },
   },
 ];

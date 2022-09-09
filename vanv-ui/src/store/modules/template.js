@@ -125,9 +125,9 @@ const mutations = {
   },
   /* 删除当前激活的图形 */
   deleteCurrentShape(state) {
-    if (!state.active) return;
+    if (!state.id) return;
     state.templateList = state.templateList.filter((item) => {
-      return item.id !== state.active.id;
+      return item.id !== state.id;
     });
   },
   /* 删除框选的图片 */

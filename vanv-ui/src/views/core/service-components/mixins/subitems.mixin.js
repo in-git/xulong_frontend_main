@@ -97,6 +97,7 @@ export default {
     rectStyle(item) {
       return {
         backgroundColor: item.bgcolor,
+        color:item.textColor
       };
     },
     /*  */

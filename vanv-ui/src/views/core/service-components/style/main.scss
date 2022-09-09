@@ -81,6 +81,7 @@ $nav-height: 50px;
 
 .subitem-class {
   position: absolute;
+  border: 1px solid transparent;
 
   /* !避免失焦造成大小改变 */
   .rect {

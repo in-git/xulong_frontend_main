@@ -3,7 +3,7 @@
     <li
       v-for="(item, k) in list"
       :key="k"
-      class="py-2 cursor-pointer"
+      class="cursor-pointer"
       :class="{ active: active.value === item.value }"
       @click="change(item)"
     >
@@ -36,6 +36,7 @@ li {
   text-align: center;
   border-top: 1px solid #eee;
   border-bottom: 1px solid #eee;
+  padding: 6px 0;
   &:first-child {
     border-top-left-radius: 10px;
     border-left: 1px solid #eee;

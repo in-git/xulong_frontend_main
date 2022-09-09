@@ -72,7 +72,7 @@ import staticImage from "../data/static";
 import dynamicImage from "../data/dynamic";
 import { uuid } from "in-func";
 import { mapGetters } from "vuex";
-import { add, setActive, setId } from "../mixin/store";
+import { add } from "../mixin/store";
 
 export default {
   data() {
@@ -103,6 +103,7 @@ export default {
       // event.dataTransfer.setData("shape", JSON.stringify(v));
       var { w: sw, h: sh } = this.stage;
       var { w, h } = v.config;
+      console.log(v.config, "config");
       let x = sw / 2 - w / 2;
       let y = sh / 2 - h / 2;
       v.config.x = x;

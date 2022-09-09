@@ -37,10 +37,10 @@
           <div :style="comParentStyle" class="absolute" :key="stage.w">
             <!-- 子列表 -->
             <vue-draggable-resizable
-              v-for="item in templateList"
+              v-for="(item, key) in templateList"
               :className="`subitem-class ${item.hasBorder ? 'has-border' : ''}`"
               classNameActive="subitem-active"
-              :key="item.id"
+              :key="key"
               :parent="item.parent"
               :w="item.w"
               :h="item.h"
@@ -68,6 +68,7 @@
               @dragstop="onDragStop"
               @contextmenu.stop.prevent="onContextmenu(item)"
             >
+              <!-- 矩形 -->
               <div
                 :id="item.id"
                 v-if="item.class === 'rect'"
@@ -81,6 +82,10 @@
                 :style="rectStyle(item)"
               ></div>
 
+              <!-- 字体 -->
+              <div :id="item.id" v-if="item.class === 'text'" class="text">
+                {{ item.text }}{{ item.h }}
+              </div>
               <!-- 
               ******
                 end 
@@ -177,6 +182,7 @@ import stageMixin from "./mixins/stage.mixin";
 import {
   add,
   redoAttr,
+  resetSelectedGroup,
   resetStage,
   setActive,
   setId,
@@ -249,12 +255,13 @@ export default {
       this.active.x = x;
       this.active.y = y;
       redoAttr.call(this, { x, y });
-      setActive.call(this, this.active);
+      // setActive.call(this, this.active);
     },
     /* 失去状态清空配置 */
     onDeactivated() {
-      setActive.call(this, null);
       setId.call(this, "");
+      resetSelectedGroup.call(this);
+      console.log(this.active);
     },
     /* 调整大小相关 */
     onActivated(config) {

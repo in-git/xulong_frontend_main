@@ -83,6 +83,7 @@ li {
   height: $li-ww;
   border-radius: 50%;
   background-color: #fff;
+  transform: scale(.9);
 }
 ._flex_position_ {
   background-color: #eee;
@@ -97,7 +98,7 @@ ul {
   column-gap: calc((120px - 25px * 3) / 3);
 }
 .active {
-  transform: scale(1.1);
+  transform: scale(1.01);
   background-color: var(--primary);
 }
 </style>

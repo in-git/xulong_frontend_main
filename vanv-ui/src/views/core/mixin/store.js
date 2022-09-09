@@ -26,10 +26,12 @@ export const add = function (shape) {
 
 export const setRedo = function () {
   undoRedoManager.redo();
+  undoRedoManager.redo();
   setStatus.call(this);
 };
 
 export const setUndo = function () {
+  undoRedoManager.undo();
   undoRedoManager.undo();
   setStatus.call(this);
 };
