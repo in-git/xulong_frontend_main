@@ -93,5 +93,10 @@ export default {
       item.draggable = true;
       item.editable = false;
     },
+    rectStyle(item) {
+      return {
+        backgroundColor: item.bgcolor,
+      };
+    },
   },
 };

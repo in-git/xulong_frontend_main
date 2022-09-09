@@ -16,7 +16,10 @@
           <div
             :class="{ active: active.value == item.value }"
             :style="{
-              backgroundColor: '#4ecdc4',
+              backgroundColor:
+                item.value === 'white' || item.value === 'transparent'
+                  ? '#2b2d42'
+                  : 'white',
             }"
           ></div>
         </li>
@@ -57,7 +60,7 @@ export default {
     height: 20px;
     width: 20px;
     &:hover {
-      filter: brightness(120%);
+      filter: brightness(150%);
     }
   }
 }

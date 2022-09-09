@@ -68,7 +68,6 @@
               @dragstop="onDragStop"
               @contextmenu.stop.prevent="onContextmenu(item)"
             >
-              <!-- 显示单个属性的宽高 -->
               <div
                 :id="item.id"
                 v-if="item.class === 'rect'"
@@ -79,6 +78,7 @@
                 @keydown.ctrl.enter.stop.prevent="rectComfirm(item)"
                 @keyup.stop="() => false"
                 v-text="item.text"
+                :style="rectStyle(item)"
               ></div>
 
               <!-- 

@@ -1,9 +1,24 @@
 <template>
-  <div></div>
+  <div class="flex py-4 align-center flex-wrap">
+    <div v-text="title" :class="[!inline ? 'w-100 pb-2' : 'flex-1']"></div>
+    <div class="flex-2">
+      <slot></slot>
+    </div>
+  </div>
 </template>
 
 <script>
-export default {};
+export default {
+  props: {
+    title: {
+      type: String,
+    },
+    inline: {
+      type: Boolean,
+      default: () => true,
+    },
+  },
+};
 </script>
 
 <style lang="scss" scoped>

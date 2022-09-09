@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="_help_ absolute cursor-pointer">
-      <img src="../image/help.svg" alt="help" @click="show = !show" />
+      <img src="../image/help.svg" draggable="false" alt="help" @click="show = !show" />
     </div>
 
     <div class="help-info absolute" v-if="show">
@@ -9,7 +9,7 @@
         class="close cursor-pointer flex justify-right"
         @click="show = !show"
       >
-        <img src="../image/close.svg" alt="close" width="20px" />
+        <img src="../image/close.svg" draggable="false" alt="close" width="20px" />
       </div>
 
       <div class="flex justify-between">

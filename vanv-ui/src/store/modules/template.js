@@ -85,6 +85,7 @@ const mutations = {
         for (const key in config) {
           item[key] = config[key];
         }
+        console.log(item);
       }
       return item;
     });

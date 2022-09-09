@@ -19,7 +19,7 @@ export default [
       /* 矩形里面的文本 */
       text: "",
       /* 背景颜色 */
-      bgcolor: "white",
+      bgcolor: "transparent",
       /* 文本颜色 */
       textColor: "black",
       // 对齐的类,九宫格
