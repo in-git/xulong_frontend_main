@@ -38,7 +38,7 @@
             <!-- 子列表 -->
             <vue-draggable-resizable
               v-for="item in templateList"
-              className="subitem-class"
+              :className="`subitem-class ${item.hasBorder ? 'has-border' : ''}`"
               classNameActive="subitem-active"
               :key="item.id"
               :parent="item.parent"

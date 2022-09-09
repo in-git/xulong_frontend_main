@@ -12,11 +12,11 @@
     </div>
     <!--  -->
     <div class="px-2 pt-6">
-      <div v-if="configPageType == 0">模板配置</div>
-      <div v-else-if="configPageType == 1">
+      <div v-show="configPageType == 0">模板配置</div>
+      <div v-show="configPageType == 1">
         <config-container></config-container>
       </div>
-      <div v-else>图层配置</div>
+      <div v-show="configPageType == 2">图层配置</div>
     </div>
   </div>
 </template>

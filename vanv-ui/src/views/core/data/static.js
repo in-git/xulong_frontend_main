@@ -40,6 +40,8 @@ export default [
       shortcutKey: "Q",
       /* 矩形相关的类 */
       rectClass: "",
+      /* 是否拥有边框 */
+      hasBorder: true,
     },
   },
   {

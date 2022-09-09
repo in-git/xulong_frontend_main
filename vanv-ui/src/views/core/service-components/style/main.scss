@@ -1,7 +1,7 @@
 $nav-height: 50px;
 
 
-.selected-rect{
+.selected-rect {
   border: 1px solid #51a7f89c;
   background-color: #51a7f810;
 }
@@ -81,9 +81,8 @@ $nav-height: 50px;
 
 .subitem-class {
   position: absolute;
-  border: 1px solid black;
-  /* !避免失焦造成大小改变 */
 
+  /* !避免失焦造成大小改变 */
   .rect {
     width: 100%;
     height: 100%;
@@ -93,6 +92,10 @@ $nav-height: 50px;
     border: 1px solid black;
   }
 
+}
+
+.has-border {
+  border: 1px solid black;
 }
 
 %shape-wh {
