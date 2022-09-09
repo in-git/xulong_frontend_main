@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- 核心组件 -->
-    <component :is="component" v-if="!!active"></component>
+    <component :is="component" v-if="!!id"></component>
     <!-- 没有组件的状态 -->
     <div v-else class="text-center">
       <img src="../image/empty.svg" class="w-60" alt="" />
