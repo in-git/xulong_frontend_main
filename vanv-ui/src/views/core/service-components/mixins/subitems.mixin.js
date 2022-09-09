@@ -109,7 +109,9 @@ export default {
       return {
         fontWeight: !item.bold ? 400 : 700,
         textDecoration: item.decoration,
-        fontStyle:item.fontStyle?'italic':'normal'
+        fontStyle:item.fontStyle?'italic':'normal',
+        fontSize:item.fontSize+'px',
+        color:item.textColor
       };
     },
   },
