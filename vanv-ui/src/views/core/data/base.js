@@ -26,11 +26,15 @@ export default {
   parent: true,
   /* 吸附距离 */
   snapTolerance: 5,
+  /* 吸附 */
   snap: true,
-
   /* 子元素 */
   children: [],
+  /* 冲突检测 */
   isConflictCheck: false,
   axis: "both",
+  /* 锁定缩放 */
   lockAspectRatio: false,
+  /* 是否具有边框 */
+  hasBorder: false,
 };

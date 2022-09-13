@@ -43,10 +43,10 @@ export default {
   },
   watch: {
     id(id) {
-      if(id===""){
-        console.log("被清空了");
+      if (id === "") {
+        console.log("被清空了", this.id);
       }
-      if(!id)return
+      if (!id) return;
       var shape = getById.call(this, id);
       for (const key in pages) {
         if (key.split("-")[1] == shape.class) {

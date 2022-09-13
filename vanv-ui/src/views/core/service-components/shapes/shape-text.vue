@@ -138,7 +138,6 @@ export default {
       setById.call(this, this.id, {
         textColor: color.value,
       });
-      setActive.call(this,this.active)
     },
   },
 };

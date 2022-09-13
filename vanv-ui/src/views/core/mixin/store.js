@@ -86,6 +86,7 @@ export const clearStage = function (list) {
         },
         list
       );
+      setId.call(this, null);
       this.$message({
         type: "success",
         message: `清除成功`,
@@ -101,6 +102,7 @@ export const deleteCurrentShape = function () {
     () => this.$store.commit("template/addShape", this.active),
     this.active
   );
+  setId.call(this, null);
 };
 /* 根据ID设置值 */
 export const setById = function (id, config) {

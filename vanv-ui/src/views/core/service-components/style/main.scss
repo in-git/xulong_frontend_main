@@ -94,7 +94,9 @@ $nav-height: 50px;
   }
 
 }
-
+.no-border{
+  border: 1px dashed #eee;
+}
 .has-border {
   border: 1px solid black;
 }

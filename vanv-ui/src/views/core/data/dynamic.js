@@ -1,4 +1,3 @@
-
 export default [
   {
     src: require("../image/image.svg"),
@@ -28,6 +27,8 @@ export default [
       minHeight: 50,
       /* 快捷键 */
       shortcutKey: "",
+      /* 是否具有边框 */
+      hasBorder: false,
     },
   },
   /* 二维码 */
@@ -50,6 +51,8 @@ export default [
       /* 锁定缩放大小 */
       lockAspectRatio: true,
       shortcutKey: "" /* 快捷键 */,
+      /* 是否具有边框 */
+      hasBorder: false,
       /* 二维码相关配置 */
       qrConfig: {
         text: "",
@@ -82,6 +85,8 @@ export default [
       /* 最小宽度 */
       minWidth: 80,
       shortcutKey: "" /* 快捷键 */,
+      /* 是否具有边框 */
+      hasBorder: false,
       /* 条形码相关配置 */
       barcodeConfig: {
         bgcolor: "white",
