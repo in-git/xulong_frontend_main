@@ -27,6 +27,9 @@
     <config-panel title="字体颜色">
       <color-picker :color.sync="textColor" :active="textColor"></color-picker>
     </config-panel>
+    <config-panel title="文本对齐" align="top">
+      <flex-position></flex-position>
+    </config-panel>
   </div>
 </template>
 
@@ -34,10 +37,11 @@
 import { mapGetters } from "vuex";
 import ColorPicker from "../../components/color-picker.vue";
 import configPanel from "../../components/config-panel.vue";
+import FlexPosition from "../../components/flex-position.vue";
 import { bold, setDecoration, setFontStyle } from "../../mixin/font.store";
-import { getById, setById } from "../../mixin/store";
+import { getById, setActive, setById } from "../../mixin/store";
 export default {
-  components: { configPanel, ColorPicker },
+  components: { configPanel, ColorPicker, FlexPosition },
   data() {
     return {
       /* 激活字体样式选择 */
@@ -134,6 +138,7 @@ export default {
       setById.call(this, this.id, {
         textColor: color.value,
       });
+      setActive.call(this,this.active)
     },
   },
 };

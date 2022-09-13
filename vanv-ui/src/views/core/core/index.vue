@@ -15,7 +15,7 @@ import "./theme.css";
 import pannel from "../service-components/panel.vue";
 import Main from "../service-components/main.vue";
 import Config from "../service-components/config.vue";
-import { setShapeConfig, zoom } from "../mixin/store";
+import { setShapeConfig,  } from "../mixin/store";
 import { mapGetters } from "vuex";
 import Contextmenu from "../components/contextmenu.vue";
 import keyMapMixin from "../data/keymap";
@@ -26,9 +26,9 @@ export default {
   mixins: [keyMapMixin],
   mounted() {
     this.$store.commit("app/CLOSE_SIDEBAR");
-    window.addEventListener("wheel", this.wheelEvent, {
-      passive: false,
-    });
+    // window.addEventListener("wheel", this.wheelEvent, {
+    //   passive: false,
+    // });
     window.addEventListener("keyup", this.reset);
     window.addEventListener("blur", this.reset);
     window.addEventListener("mouseup", this.mouseup);
@@ -37,16 +37,16 @@ export default {
     mouseup(event) {
       this.$store.commit("templateAddon/setMouseup", event);
     },
-    wheelEvent(event) {
-      event.preventDefault();
-      if (event.ctrlKey) {
-        if (event.deltaY > 0) {
-          zoom.call(this, this.stage.scale - 0.1);
-        } else {
-          zoom.call(this, this.stage.scale + 0.1);
-        }
-      }
-    },
+    // wheelEvent(event) {
+    //   event.preventDefault();
+    //   if (event.ctrlKey) {
+    //     if (event.deltaY > 0) {
+    //       zoom.call(this, this.stage.scale - 0.1);
+    //     } else {
+    //       zoom.call(this, this.stage.scale + 0.1);
+    //     }
+    //   }
+    // },
     reset() {
       setShapeConfig.call(this, {
         lockAspectRatio: false,
@@ -56,7 +56,7 @@ export default {
   },
   /* 销毁组件移除事件 */
   destroyed() {
-    window.removeEventListener("wheel", this.wheelEvent);
+    // window.removeEventListener("wheel", this.wheelEvent);
     window.removeEventListener("keyup", this.reset);
     window.removeEventListener("blur", this.reset);
     window.removeEventListener("mouseup", this.mouseup);

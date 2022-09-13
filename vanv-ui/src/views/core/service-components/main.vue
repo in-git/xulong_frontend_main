@@ -83,7 +83,12 @@
               ></div>
 
               <!-- 字体 -->
-              <div :id="item.id" v-if="item.class === 'text'" class="text" :style="textStyle(item)">
+              <div
+                :id="item.id"
+                v-if="item.class === 'text'"
+                class="text"
+                :style="textStyle(item)"
+              >
                 {{ item.text }}{{ item.h }}
               </div>
               <!-- 
@@ -189,6 +194,7 @@ import {
   setShapeConfig,
   setStage,
   setStatus,
+  zoom,
 } from "../mixin/store";
 import ManNav from "./man-nav.vue";
 import { isImage } from "../mixin/utils";
@@ -200,7 +206,6 @@ export default {
   data() {
     return {
       showScale: false,
-
       vLine: [],
       hLine: [],
     };
@@ -209,6 +214,11 @@ export default {
     this.$nextTick(() => {
       this.setParentInfo();
       resetStage.call(this);
+
+      var mainBoard = document.querySelector(".main-board");
+      mainBoard.addEventListener("wheel", this.wheelEvent, {
+        passive: false,
+      });
     });
   },
   computed: {
@@ -237,6 +247,16 @@ export default {
     },
   },
   methods: {
+    wheelEvent(event) {
+      event.preventDefault();
+      if (event.ctrlKey) {
+        if (event.deltaY > 0) {
+          zoom.call(this, this.stage.scale - 0.1);
+        } else {
+          zoom.call(this, this.stage.scale + 0.1);
+        }
+      }
+    },
     /* 主画布拖拽 */
     stageResizing(x, y, w, h) {
       setStage.call(this, { w, h });
@@ -357,6 +377,9 @@ export default {
         setStatus.call(this);
       }
     },
+  },
+  destroyed() {
+    window.removeEventListener("wheel", this.wheelEvent);
   },
 };
 </script>

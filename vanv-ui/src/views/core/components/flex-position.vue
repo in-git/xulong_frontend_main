@@ -1,11 +1,12 @@
 <template>
   <div class="_flex_position_ flex justify-center">
-    <ul class="flex flex-wrap p-1 flex-s cursor-pointer">
+    <ul class="flex flex-wrap p-1 flex-s">
       <li
         v-for="(item, k) in list"
         :key="k"
         :class="{ active: item.value === active.value }"
         @click="change(item)"
+        class="cursor-pointer"
       >
         <el-tooltip
           class="item"
@@ -13,7 +14,7 @@
           :content="item.desc"
           placement="top-end"
         >
-        <div class="w-100 h-100"></div>
+          <div class="w-100 h-100"></div>
         </el-tooltip>
       </li>
     </ul>
@@ -83,7 +84,7 @@ li {
   height: $li-ww;
   border-radius: 50%;
   background-color: #fff;
-  transform: scale(.9);
+  transform: scale(0.9);
 }
 ._flex_position_ {
   background-color: #eee;
@@ -100,5 +101,18 @@ ul {
 .active {
   transform: scale(1.01);
   background-color: var(--primary);
+
+  &::before {
+    $ww: 50%;
+    content: "";
+    position: absolute;
+    width: $ww;
+    height: $ww;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    background-color: white;
+    left: calc(25%);
+    top: calc(25%);
+  }
 }
 </style>

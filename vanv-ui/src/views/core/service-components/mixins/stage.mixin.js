@@ -70,6 +70,7 @@ export default {
     };
   },
   methods: {
+    
     /* 失焦禁止调整大小 */
     stageDeactivated() {
       setStage.call(this, {
@@ -209,14 +210,14 @@ export default {
         }
       );
 
-      this.group.x = Math.min(...parmas.l) - 5;
-      this.group.y = Math.min(...parmas.t) - 5;
+      this.group.x = Math.min(...parmas.l) ;
+      this.group.y = Math.min(...parmas.t);
       var gw = Math.max(...parmas.r) - this.group.x;
       var gh = Math.max(...parmas.b) - this.group.y;
 
       if (gw < 5 || gh < 5) return;
-      this.group.w = gw + 5;
-      this.group.h = gh + 5;
+      this.group.w = gw ;
+      this.group.h = gh ;
       // console.log(this.group);
       this.group.show = true;
       this.group.list = Array.from(this.group.list);
