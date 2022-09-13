@@ -37,12 +37,12 @@
           <div :style="comParentStyle" class="absolute" :key="stage.w">
             <!-- 子列表 -->
             <vue-draggable-resizable
-              v-for="(item, key) in templateList"
+              v-for="item in templateList"
               :className="`subitem-class ${
                 item.hasBorder ? 'has-border' : 'no-border'
               }`"
               classNameActive="subitem-active"
-              :key="key"
+              :key="item.z"
               :parent="item.parent"
               :w="item.w"
               :h="item.h"
@@ -80,9 +80,11 @@
                 @blur="rectComfirm(item)"
                 @keydown.ctrl.enter.stop.prevent="rectComfirm(item)"
                 @keyup.stop="() => false"
-                v-text="item.text"
                 :style="rectStyle(item)"
-              ></div>
+              >
+                <!-- {{ item.text }} -->
+                {{ item.z }}
+              </div>
 
               <!-- 字体 -->
               <div
@@ -117,6 +119,20 @@
               </div>
             </vue-draggable-resizable>
           </div>
+
+          <!-- 框选后的盒子 -->
+          <vue-draggable-resizable
+            className="selected-rect"
+            :parent="true"
+            :resizable="false"
+            :active="false"
+            :x="group.x"
+            :y="group.y"
+            :w="group.w"
+            :h="group.h"
+            v-if="selectedGroup.show"
+            :onDrag="selectDrag"
+          ></vue-draggable-resizable>
           <!-- 属性配置区域 -->
           <!-- 宽高 -->
           <div class="absolute config-width">{{ stage.w }}px</div>
@@ -147,19 +163,6 @@
               width: item.lineLength,
             }"
           />
-          <!-- 框选后的盒子 -->
-          <vue-draggable-resizable
-            className="selected-rect"
-            :parent="true"
-            :resizable="false"
-            :active="false"
-            :x="group.x"
-            :y="group.y"
-            :w="group.w"
-            :h="group.h"
-            v-if="selectedGroup.show"
-            :onDrag="selectDrag"
-          ></vue-draggable-resizable>
 
           <!-- 辅助线--end -->
         </vue-draggable-resizable>
@@ -284,7 +287,6 @@ export default {
     /* 调整大小相关 */
     onActivated(config) {
       if (config.lock == false) {
-        console.log("true");
         setId.call(this, config.id);
       }
 

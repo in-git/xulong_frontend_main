@@ -138,3 +138,7 @@ export const getById = function (id) {
     if (item.id === id) return item;
   });
 };
+/* 设置模板列表 */
+export const setTemplateList = function (list) {
+  this.$store.commit("template/setTemplateList", list);
+};

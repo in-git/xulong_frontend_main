@@ -70,7 +70,6 @@ export default {
     };
   },
   methods: {
-    
     /* 失焦禁止调整大小 */
     stageDeactivated() {
       setStage.call(this, {
@@ -169,8 +168,12 @@ export default {
       this.selector.bx = 0;
       this.selector.by = 0;
       var list = [];
-      if (this.group.list.length <= 1) return;
-      Array.from(this.group.list).filter((id) => {
+      var groupList = Array.from(this.group.list);
+      if (this.group.list.size <= 1) {
+        this.group.show = false;
+        return;
+      }
+      groupList.filter((id) => {
         this.templateList.filter((el) => {
           if (el.id === id) {
             list.push({
@@ -210,18 +213,18 @@ export default {
         }
       );
 
-      this.group.x = Math.min(...parmas.l) ;
+      this.group.x = Math.min(...parmas.l);
       this.group.y = Math.min(...parmas.t);
       var gw = Math.max(...parmas.r) - this.group.x;
       var gh = Math.max(...parmas.b) - this.group.y;
 
       if (gw < 5 || gh < 5) return;
-      this.group.w = gw ;
-      this.group.h = gh ;
+      this.group.w = gw;
+      this.group.h = gh;
       // console.log(this.group);
       this.group.show = true;
       this.group.list = Array.from(this.group.list);
-      setActive.call(this,null);
+      setActive.call(this, null);
       event.preventDefault();
       setSelectedGroup.call(this, this.group);
     },
