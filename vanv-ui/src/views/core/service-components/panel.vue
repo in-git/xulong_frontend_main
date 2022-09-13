@@ -120,7 +120,7 @@ export default {
     },
   },
   computed: {
-    ...mapGetters(["config", "stage"]),
+    ...mapGetters(["config", "stage","templateList"]),
     comList() {
       let res = this.list.filter((item) => {
         item.imageList = item.imageList.filter((el) => {

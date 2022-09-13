@@ -38,7 +38,9 @@
             <!-- 子列表 -->
             <vue-draggable-resizable
               v-for="(item, key) in templateList"
-              :className="`subitem-class ${item.hasBorder ? 'has-border' : 'no-border'}`"
+              :className="`subitem-class ${
+                item.hasBorder ? 'has-border' : 'no-border'
+              }`"
               classNameActive="subitem-active"
               :key="key"
               :parent="item.parent"
@@ -358,6 +360,7 @@ export default {
         shape.config.x = event.offsetX - w / 2;
         shape.config.y = event.offsetY - h / 2;
         shape.config.active = true;
+
         add.call(this, config); /* *撤销* */
         // setActive.call(this, config);
         // setId.call(this, config.id);

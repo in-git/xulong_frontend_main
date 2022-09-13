@@ -3,9 +3,10 @@
     <!-- 核心组件 -->
     <component :is="component" v-if="!!id"></component>
     <!-- 没有组件的状态 -->
-    <div v-else class="text-center">
-      <img src="../image/empty.svg" class="w-60" alt="" />
-      <div class="text-gray text-bold mt-4">没有选择图形</div>
+    <div v-else>
+      <!-- <img src="../image/empty.svg" class="w-60" alt="" />
+      <div class="text-gray text-bold mt-4">没有选择图形</div> -->
+      <empty></empty>
     </div>
   </div>
 </template>
@@ -14,6 +15,7 @@
 import path from "path";
 import { mapGetters } from "vuex";
 import { getById } from "../mixin/store";
+import Empty from "../components/empty.vue";
 const files = require.context("./shapes", true, /\.vue$/);
 const pages = {};
 const names = [];
@@ -31,6 +33,8 @@ files.keys().forEach((key) => {
 export default {
   components: {
     ...pages,
+
+    Empty,
   },
   data() {
     return {

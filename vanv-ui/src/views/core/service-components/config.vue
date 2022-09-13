@@ -16,7 +16,9 @@
       <div v-show="configPageType == 1">
         <config-container></config-container>
       </div>
-      <div v-show="configPageType == 2">图层配置</div>
+      <div v-show="configPageType == 2">
+        <shape-layer></shape-layer>
+      </div>
     </div>
   </div>
 </template>
@@ -25,8 +27,9 @@
 import { mapGetters } from "vuex";
 import { setPageType } from "../mixin/addon.store";
 import configContainer from "./config-container.vue";
+import ShapeLayer from './shape-layer.vue';
 export default {
-  components: { configContainer },
+  components: { configContainer, ShapeLayer },
   data() {
     return {
       navList: ["图形模板", "属性配置", "图层属性"],

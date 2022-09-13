@@ -35,7 +35,7 @@
                 ></div>
               </div>
               <div
-                class="desc flex-1 text-left text-nowrap"
+                class="desc flex-2 text-left text-nowrap"
                 v-text="v.desc"
               ></div>
             </div>
