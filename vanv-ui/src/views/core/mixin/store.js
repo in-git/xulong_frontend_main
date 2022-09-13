@@ -13,17 +13,19 @@ export const resetStage = function () {
   this.$store.commit("template/resetStage");
 };
 
+export const getMaxZIndex = function () {
+  var zArr = this.templateList.reduce((acc, item) => {
+    acc.push(item.z);
+    return acc;
+  }, []);
+  return Math.max(...zArr);
+};
 /* 添加值 */
 export const add = function (shape) {
   if (this.templateList.length === 0) {
     shape.z = 1;
   } else {
-    var zArr = this.templateList.reduce((acc, item) => {
-      acc.push(item.z);
-      return acc;
-    }, []);
-    var maxZ = Math.max(...zArr);
-    shape.z = maxZ + 1;
+    shape.z = getMaxZIndex.call(this) + 1;
   }
   setActive.call(this, shape);
   setId.call(this, shape.id);

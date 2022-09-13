@@ -20,8 +20,7 @@ export default {
             var item = this.getItemById();
             if (!item) return;
             setById.call(this, this.itemId, {
-              resizable: !item.resizable,
-              draggable: !item.draggable,
+              lock:!item.lock
             });
             hideContextmenu.call(this);
           },

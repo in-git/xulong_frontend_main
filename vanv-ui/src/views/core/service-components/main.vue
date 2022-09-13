@@ -47,14 +47,14 @@
               :w="item.w"
               :h="item.h"
               :scaleRatio="stage.scale"
-              :draggable="item.draggable && !stage.draggable"
+              :draggable="item.draggable && !stage.draggable && !item.lock"
+              :resizable="item.resizable && !item.lock"
               :x="item.x"
               :y="item.y"
               :grid="item.grid"
               :z="item.z"
               :axis="item.axis"
               :lockAspectRatio="item.lockAspectRatio"
-              :resizable="item.resizable"
               :snap="item.snap"
               :snap-tolerance="item.snapTolerance"
               :disableUserSelect="item.disableUserSelect"
@@ -112,10 +112,7 @@
                 {{ parseFloat(item.h).toFixed(0) }}
               </div>
               <!-- 锁定 -->
-              <div
-                class="lock absolute top-0 right-0"
-                v-if="!item.draggable && !item.resizable"
-              >
+              <div class="lock absolute top-0 right-0" v-if="item.lock">
                 <i class="el-icon-lock"></i>
               </div>
             </vue-draggable-resizable>
@@ -286,7 +283,11 @@ export default {
     },
     /* 调整大小相关 */
     onActivated(config) {
-      setId.call(this, config.id);
+      if (config.lock == false) {
+        console.log("true");
+        setId.call(this, config.id);
+      }
+
       setActive.call(this, config);
       var { x, y, w, h } = this.active;
       redoAttr.call(this, { x, y, w, h });
