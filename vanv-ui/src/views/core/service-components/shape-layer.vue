@@ -11,8 +11,8 @@
           class="px-4 py-2 mb-2 flex justify-between align-center"
           @mouseenter="mouseenter(item)"
           @mouseleave="mouseleave"
-          v-for="item in comTemplateList"
-          :key="item.id"
+          v-for="(item,k) in comTemplateList"
+          :key="k"
           :id="`id-${item.id}`"
         >
           <div>{{ item.desc }} {{ item.z }}--{{ maxIndex }}</div>

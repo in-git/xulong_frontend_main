@@ -58,7 +58,8 @@ export default {
       "active",
       "templateList",
       "preview",
-      "selectedGroup"
+      "selectedGroup",
+      "id"
     ]),
   },
 };

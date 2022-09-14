@@ -33,11 +33,12 @@ import {
   swithBorderList,
 } from "../../data/common";
 import { setById } from "../../mixin/store";
+import { getById } from "../../mixin/store.utils";
 
 export default {
   name: "shape-rect",
   computed: {
-    ...mapGetters(["active", "id"]),
+    ...mapGetters(["active", "id","templateList"]),
   },
   components: {
     ColorPicker,
@@ -54,22 +55,23 @@ export default {
     };
   },
   mounted() {
-    this.bgcolor = getColorItemByValue(this.active.bgcolor);
-    this.hasBorder = getBorderStateByValue(this.active.hasBorder);
+    var currentObject = getById.call(this, this.id);
+    this.bgcolor = getColorItemByValue(currentObject.bgcolor);
+    this.hasBorder = getBorderStateByValue(currentObject.hasBorder);
   },
   watch: {
     bgcolor(value) {
-      var color='black'
-      if(value.value === 'black'||value.value === 'red'){
-        color='white'
+      var color = "black";
+      if (value.value === "black" || value.value === "red") {
+        color = "white";
       }
       setById.call(this, this.id, {
         bgcolor: value.value,
-        textColor:color
+        textColor: color,
       });
     },
     hasBorder(value) {
-      console.log("change",value);
+      console.log("change", value);
       setById.call(this, this.id, {
         hasBorder: value.value,
       });

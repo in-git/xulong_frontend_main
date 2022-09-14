@@ -308,10 +308,10 @@ export default {
     },
 
     onDragStop(x, y) {
-      this.active.x = x;
-      this.active.y = y;
+      // this.active.x = x;
+      // this.active.y = y;
       redoAttr.call(this, { x, y });
-      setActive.call(this, this.active);
+      // setActive.call(this, this.active);
     },
     /* 失去状态清空配置 */
     onDeactivated() {
@@ -352,8 +352,8 @@ export default {
         }
       }
 
-      setActive.call(this, config);
-      var { x, y, w, h } = this.active;
+      // setActive.call(this, config);
+      var { x, y, w, h } = config;
       redoAttr.call(this, { x, y, w, h });
     },
     /* 在拖拽开始之前,需要先记录撤销前的一些状态 */
@@ -361,7 +361,7 @@ export default {
       // redoAttr.call(this, this.active);
     },
     onResizestop(x, y, w, h) {
-      setActive.call(this, { x, y, w, h });
+      // setActive.call(this, { x, y, w, h });
       redoAttr.call(this, { x, y, w, h });
     },
 
