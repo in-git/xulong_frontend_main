@@ -14,8 +14,8 @@
 <script>
 import path from "path";
 import { mapGetters } from "vuex";
-import { getById } from "../mixin/store";
 import Empty from "../components/empty.vue";
+import { getById } from '../mixin/store.utils';
 const files = require.context("./shapes", true, /\.vue$/);
 const pages = {};
 const names = [];

@@ -70,9 +70,9 @@ const mutations = {
   /* 添加数据 */
   addShape(state, shape) {
     state.templateList.unshift(shape);
-    state.templateList = state.templateList.sort((a, b) => {
-      return b.z - a.z;
-    });
+    // state.templateList = state.templateList.sort((a, b) => {
+    //   return b.z - a.z;
+    // });
   },
   /* 删除数据 */
   remove(state, shape) {

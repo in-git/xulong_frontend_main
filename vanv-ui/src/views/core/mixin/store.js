@@ -1,4 +1,5 @@
 import undoRedoManager from "../mixin/redo.undo";
+
 /* 设置整体画布 */
 export const setStage = function (value) {
   this.$store.commit("template/setStage", value);
@@ -13,13 +14,7 @@ export const resetStage = function () {
   this.$store.commit("template/resetStage");
 };
 
-export const getMaxZIndex = function () {
-  var zArr = this.templateList.reduce((acc, item) => {
-    acc.push(item.z);
-    return acc;
-  }, []);
-  return Math.max(...zArr);
-};
+
 /* 添加值 */
 export const add = function (shape) {
   if (this.templateList.length === 0) {
@@ -132,13 +127,9 @@ export const resetSelectedGroup = function () {
 export const setSelectedGroup = function (config) {
   this.$store.commit("template/setSelectedGroup", config);
 };
-/* 根据ID获取信息 */
-export const getById = function (id) {
-  return this.templateList.find((item) => {
-    if (item.id === id) return item;
-  });
-};
+
 /* 设置模板列表 */
 export const setTemplateList = function (list) {
   this.$store.commit("template/setTemplateList", list);
 };
+

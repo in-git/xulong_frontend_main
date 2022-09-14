@@ -39,7 +39,8 @@ import ColorPicker from "../../components/color-picker.vue";
 import configPanel from "../../components/config-panel.vue";
 import FlexPosition from "../../components/flex-position.vue";
 import { bold, setDecoration, setFontStyle } from "../../mixin/font.store";
-import { getById, setActive, setById } from "../../mixin/store";
+import { setActive, setById } from "../../mixin/store";
+import { getById } from '../../mixin/store.utils';
 export default {
   components: { configPanel, ColorPicker, FlexPosition },
   data() {

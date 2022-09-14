@@ -76,14 +76,24 @@
                 v-if="item.class === 'rect'"
                 :class="[item.class, 'flex', item.rectClass]"
                 @dblclick="rectChangeText(item)"
-                :contenteditable="item.editable"
-                @blur="rectComfirm(item)"
                 @keydown.ctrl.enter.stop.prevent="rectComfirm(item)"
                 @keyup.stop="() => false"
                 :style="rectStyle(item)"
               >
                 <!-- {{ item.text }} -->
-                {{ item.z }}
+
+                <div
+                  v-text="item.text"
+                  v-if="!item.editable"
+                  class="w-100 h-100"
+                ></div>
+                <textarea
+                  v-else
+                  class="w-100 h-100"
+                  @blur="rectComfirm(item)"
+                  v-model="item.text"
+                >
+                </textarea>
               </div>
 
               <!-- 字体 -->
@@ -132,6 +142,7 @@
             :h="group.h"
             v-if="selectedGroup.show"
             :onDrag="selectDrag"
+            :z="100"
           ></vue-draggable-resizable>
           <!-- 属性配置区域 -->
           <!-- 宽高 -->
@@ -188,6 +199,8 @@ import subitemMixin from "./mixins/subitems.mixin";
 import stageMixin from "./mixins/stage.mixin";
 import {
   add,
+  getById,
+  getCollide,
   redoAttr,
   resetSelectedGroup,
   resetStage,
@@ -199,7 +212,7 @@ import {
   zoom,
 } from "../mixin/store";
 import ManNav from "./man-nav.vue";
-import { isImage } from "../mixin/utils";
+import { collide, isImage } from "../mixin/utils";
 import Help from "./help.vue";
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
@@ -284,19 +297,19 @@ export default {
       setId.call(this, "");
       resetSelectedGroup.call(this);
     },
-    /* 调整大小相关 */
+    /* 激活 */
     onActivated(config) {
       if (config.lock == false) {
         setId.call(this, config.id);
       }
-
+  
       setActive.call(this, config);
       var { x, y, w, h } = this.active;
       redoAttr.call(this, { x, y, w, h });
     },
     /* 在拖拽开始之前,需要先记录撤销前的一些状态 */
     onResizeStart() {
-      redoAttr.call(this, this.active);
+      // redoAttr.call(this, this.active);
     },
     onResizestop(x, y, w, h) {
       setActive.call(this, { x, y, w, h });

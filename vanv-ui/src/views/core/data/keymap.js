@@ -64,23 +64,28 @@ export function keyMap() {
     /* 复制 */
     "ctrl+c": {
       keydown: () => {
-        copyShape.call(this);
+        if (this.active.editable && !this.active.editable) {
+          copyShape.call(this);
+        }
       },
       desc: "复制并粘贴图形",
       keys: ["ctrl", "c"],
     },
     "ctrl+x": {
       keydown: () => {
-        setActive.call(this, this.active);
-        console.log(this.active);
-        deleteCurrentShape.call(this);
+        if (this.active.editable && !this.active.editable) {
+          setActive.call(this, this.active);
+          deleteCurrentShape.call(this);
+        }
       },
       desc: "剪切当前图形",
       keys: ["ctrl", "x"],
     },
     "ctrl+v": {
       keydown: () => {
-        copyShape.call(this);
+        if (this.active.editable && !this.active.editable) {
+          copyShape.call(this);
+        }
       },
       desc: "粘贴图形",
       keys: ["ctrl", "v"],
@@ -113,7 +118,7 @@ export function keyMap() {
           /* 删除单个激活的图形 */
           deleteCurrentShape.call(this);
         }
-        resetSelectedGroup.call(this)
+        resetSelectedGroup.call(this);
       },
       desc: "删除选中的图案",
       keys: ["delete"],

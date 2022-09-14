@@ -1,4 +1,5 @@
-import { getById,  setById } from "./store";
+import { setById } from "./store";
+import { getById } from "./store.utils";
 
 export function bold() {
   if (this.active.class === "text") {
