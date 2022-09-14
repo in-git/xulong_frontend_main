@@ -12,7 +12,12 @@
     </config-panel>
     <br />
     <!-- 文本配置 -->
-    <config-collapse title="文本配置" class="mt-5">
+    <config-collapse
+      title="文本配置"
+      class="mt-5"
+      :active="showPanel"
+      @toggle="showPanel = !showPanel"
+    >
       <config-panel title="文字位置" :align="'top'">
         <flex-position />
       </config-panel>
@@ -38,7 +43,7 @@ import { getById } from "../../mixin/store.utils";
 export default {
   name: "shape-rect",
   computed: {
-    ...mapGetters(["active", "id","templateList"]),
+    ...mapGetters(["active", "id", "templateList"]),
   },
   components: {
     ColorPicker,
@@ -52,6 +57,7 @@ export default {
       bgcolor: "",
       hasBorder: {},
       swithBorderList,
+      showPanel: false,
     };
   },
   mounted() {

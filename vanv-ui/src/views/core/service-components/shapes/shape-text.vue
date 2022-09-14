@@ -1,10 +1,10 @@
 <template>
   <div>
-    <div class="text-bold">基础配置</div>
+    <div class="text-bold">装饰配置</div>
     <ul class="flex justify-between font-style mt-4 py-2 px-4">
       <li
         class="flex align-center cursor-pointer"
-        v-for="(v, k) in fontStyle"
+        v-for="(v, k) in fontStyleList"
         :key="k"
         @click="v.actions(v)"
         :class="{ active: v.active }"
@@ -12,33 +12,45 @@
         <img :src="v.img" width="24px" alt="img" />
       </li>
     </ul>
-    <config-panel title="字体大小" align="bottom">
-      <el-select v-model="fontSize" placeholder="请选择">
-        <el-option
-          v-for="item in fontSzieList"
-          :key="item.value"
-          :label="item.label"
-          :value="item.value"
-        >
-        </el-option>
-      </el-select>
-    </config-panel>
-
-    <config-panel title="字体" align="bottom">
-      <el-select v-model="fontFamily" placeholder="请选择">
-        <el-option
-          v-for="item in fontFamilyList"
-          :key="item.value"
-          :label="item.label"
-          :value="item.value"
-        >
-        </el-option>
-      </el-select>
-    </config-panel>
-
-    <config-panel title="字体颜色">
-      <color-picker :color.sync="textColor" :active="textColor"></color-picker>
-    </config-panel>
+    <el-divider></el-divider>
+    <config-collapse
+      :title="'字体配置'"
+      :active="isConfigShow"
+      @toggle="isConfigShow = !isConfigShow"
+    >
+      <config-panel title="字体大小" align="bottom">
+        <el-select v-model="fontSize" placeholder="请选择">
+          <el-option
+            v-for="item in fontSzieList"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
+          >
+          </el-option>
+        </el-select>
+      </config-panel>
+      <config-panel title="字体" align="bottom">
+        <el-select v-model="fontFamily" placeholder="请选择">
+          <el-option
+            v-for="item in fontFamilyList"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
+          >
+          </el-option>
+        </el-select>
+      </config-panel>
+      <config-panel title="字体颜色">
+        <color-picker
+          :color.sync="textColor"
+          :active="textColor"
+        ></color-picker>
+      </config-panel>
+      <config-panel title="背景颜色">
+        <color-picker :color.sync="bgcolor" :active="bgcolor"></color-picker>
+      </config-panel>
+    </config-collapse>
+    <el-divider></el-divider>
     <config-panel title="文本对齐" align="top">
       <flex-position></flex-position>
     </config-panel>
@@ -48,17 +60,18 @@
 <script>
 import { mapGetters } from "vuex";
 import ColorPicker from "../../components/color-picker.vue";
+import ConfigCollapse from "../../components/config-collapse.vue";
 import configPanel from "../../components/config-panel.vue";
 import FlexPosition from "../../components/flex-position.vue";
 import { bold, setDecoration, setFontStyle } from "../../mixin/font.store";
 import { setActive, setById } from "../../mixin/store";
 import { getById } from "../../mixin/store.utils";
 export default {
-  components: { configPanel, ColorPicker, FlexPosition },
+  components: { configPanel, ColorPicker, FlexPosition, ConfigCollapse },
   data() {
     return {
       /* 激活字体样式选择 */
-      fontStyle: [
+      fontStyleList: [
         {
           img: require("../../image/font/b.svg"),
           desc: "加粗",
@@ -81,7 +94,7 @@ export default {
             } else if (item.decoration === "underline") {
               setDecoration.call(this, null);
             }
-            this.fontStyle[2].active = false;
+            this.fontStyleList[2].active = false;
           },
         },
         {
@@ -96,7 +109,7 @@ export default {
             } else if (item.decoration === "line-through ") {
               setDecoration.call(this, null);
             }
-            this.fontStyle[1].active = false;
+            this.fontStyleList[1].active = false;
           },
         },
         {
@@ -107,16 +120,18 @@ export default {
             item.active = !item.active;
             setFontStyle.call(this);
           },
-          keyword: "fontStyle",
+          keyword: "fontStyleList",
         },
       ],
       fontSize: 12,
       fontSzieList: [],
       textColor: "black",
+      bgcolor: "white",
+      isConfigShow: true,
       fontFamilyList: [
         {
-          value: "默认字体",
-          label: "",
+          value: "",
+          label: "默认字体",
         },
         {
           value: "zfull",
@@ -136,15 +151,24 @@ export default {
         label: 11 + item + "px",
       });
     });
+
+    var item = getById.call(this, this.id);
+    if (typeof item === "object") {
+      for (const key in this.$data) {
+        if (Object.hasOwnProperty.call(item, key)) {
+          this[key] = item[key];
+        }
+      }
+    }
   },
   watch: {
     /* 初始化时,将所有值重置回去 */
     id: {
       handler(id) {
         var item = getById.call(this, id);
-        for (const key in this.fontStyle) {
-          var index = this.fontStyle[key].keyword;
-          this.fontStyle[key].active = item[index];
+        for (const key in this.fontStyleList) {
+          var index = this.fontStyleList[key].keyword;
+          this.fontStyleList[key].active = item[index];
         }
         this.fontSize = item.fontSize;
       },
@@ -181,6 +205,7 @@ ul {
 li {
   border-radius: 3px;
   min-width: 24px;
+  min-height: 24px;
 }
 li.active {
   background-color: #999;
