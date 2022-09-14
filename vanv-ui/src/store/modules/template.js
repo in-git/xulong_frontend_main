@@ -30,6 +30,10 @@ const state = {
     py: 0,
     /* 关键字,用于辨别导入文件 */
     keyword: "template",
+    /* 设备颜色 */
+    deviceColor: "",
+    /* 设备尺寸 */
+    deviceSize: "",
   },
   templateList: [],
 
@@ -102,7 +106,7 @@ const mutations = {
     if (!state.active) {
       state.active = {};
     }
-    state.active=config
+    state.active = config;
   },
   /* 根据当前ID设置图形的属性 */
   setShapeConfig(state, config) {

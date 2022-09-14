@@ -24,6 +24,18 @@
       </el-select>
     </config-panel>
 
+    <config-panel title="字体" align="bottom">
+      <el-select v-model="fontSize" placeholder="请选择">
+        <el-option
+          v-for="item in fontFamilyList"
+          :key="item.value"
+          :label="item.label"
+          :value="item.value"
+        >
+        </el-option>
+      </el-select>
+    </config-panel>
+
     <config-panel title="字体颜色">
       <color-picker :color.sync="textColor" :active="textColor"></color-picker>
     </config-panel>
@@ -40,7 +52,7 @@ import configPanel from "../../components/config-panel.vue";
 import FlexPosition from "../../components/flex-position.vue";
 import { bold, setDecoration, setFontStyle } from "../../mixin/font.store";
 import { setActive, setById } from "../../mixin/store";
-import { getById } from '../../mixin/store.utils';
+import { getById } from "../../mixin/store.utils";
 export default {
   components: { configPanel, ColorPicker, FlexPosition },
   data() {
@@ -101,6 +113,13 @@ export default {
       fontSize: 12,
       fontSzieList: [],
       textColor: "black",
+      fontFamilyList: [
+        {
+          value: "ZFULL",
+          label: "ZFULL",
+        },
+      ],
+      fontFamily: "",
     };
   },
   computed: {
