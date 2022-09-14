@@ -37,16 +37,6 @@ export default {
     mouseup(event) {
       this.$store.commit("templateAddon/setMouseup", event);
     },
-    // wheelEvent(event) {
-    //   event.preventDefault();
-    //   if (event.ctrlKey) {
-    //     if (event.deltaY > 0) {
-    //       zoom.call(this, this.stage.scale - 0.1);
-    //     } else {
-    //       zoom.call(this, this.stage.scale + 0.1);
-    //     }
-    //   }
-    // },
     reset() {
       setShapeConfig.call(this, {
         lockAspectRatio: false,
@@ -86,5 +76,6 @@ export default {
   top: 0;
   width: calc(100vw - 50px);
   left: 50px;
+  z-index: 1000;
 }
 </style>

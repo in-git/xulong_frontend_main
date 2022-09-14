@@ -69,7 +69,7 @@
               @resizestop="onResizestop"
               @dragstop="onDragStop"
               @contextmenu.stop.prevent="onContextmenu(item)"
-              :class="[!!active && active.id === item.id ? 'item-active' : '']"
+              :class="[{ 'item-active': light }]"
             >
               <!-- 矩形 -->
               <div
@@ -239,18 +239,20 @@ export default {
       showScale: false,
       vLine: [],
       hLine: [],
+      light: false,
     };
   },
   mounted() {
     this.$nextTick(() => {
       this.setParentInfo();
       resetStage.call(this);
-
       var mainBoard = document.querySelector(".main-board");
       mainBoard.addEventListener("wheel", this.wheelEvent, {
         passive: false,
       });
     });
+
+    this.$bus.$on("isLight", this.setLight);
   },
   computed: {
     ...mapGetters(["stage", "templateList", "active", "id", "selectedGroup"]),
@@ -278,6 +280,9 @@ export default {
     },
   },
   methods: {
+    setLight(flag) {
+      this.light = flag;
+    },
     wheelEvent(event) {
       event.preventDefault();
       if (event.ctrlKey) {
@@ -442,6 +447,7 @@ export default {
     },
   },
   destroyed() {
+    this.$bus.$off("isLight", this.setLight);
     window.removeEventListener("wheel", this.wheelEvent);
   },
 };

@@ -29,7 +29,9 @@ export const getMaxIndexItem = function () {
 export const getMinIndexItem = function () {
   return getIndexItem.call(this)[this.templateList.length - 1];
 };
-
+export const getMinIndex = function () {
+  return getMinIndexItem.call(this).z;
+};
 /* 获取图层对象的数组 */
 function getIndexItem() {
   return this.templateList
