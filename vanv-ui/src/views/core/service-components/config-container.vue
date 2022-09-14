@@ -1,0 +1,67 @@
+<template>
+  <div>
+    <!-- 核心组件 -->
+    <component :is="component" v-if="!!id"></component>
+    <!-- 没有组件的状态 -->
+    <div v-else>
+      <!-- <img src="../image/empty.svg" class="w-60" alt="" />
+      <div class="text-gray text-bold mt-4">没有选择图形</div> -->
+      <empty></empty>
+    </div>
+  </div>
+</template>
+
+<script>
+import path from "path";
+import { mapGetters } from "vuex";
+import Empty from "../components/empty.vue";
+import { getById } from '../mixin/store.utils';
+const files = require.context("./shapes", true, /\.vue$/);
+const pages = {};
+const names = [];
+// 组件导入
+files.keys().forEach((key) => {
+  const name = path.basename(key, ".vue");
+  names.push(name);
+  /**
+   * path.basename获取vue文件名，也可以用正则表达式匹配
+   * key.replace(/^\.\/(.*)\.\w+$/, '$1')
+   **/
+  pages[name] = files(key).default || files(key);
+});
+
+export default {
+  components: {
+    ...pages,
+
+    Empty,
+  },
+  data() {
+    return {
+      component: null,
+    };
+  },
+  mounted() {},
+  computed: {
+    ...mapGetters(["active", "id", "templateList"]),
+  },
+  watch: {
+    id(id) {
+      if (id === "") {
+        console.log("被清空了", this.id);
+      }
+      if (!id) return;
+      var shape = getById.call(this, id);
+      for (const key in pages) {
+        if (key.split("-")[1] == shape.class) {
+          this.component = pages[key];
+        }
+      }
+      // console.log(value.class);
+    },
+  },
+};
+</script>
+
+<style>
+</style>

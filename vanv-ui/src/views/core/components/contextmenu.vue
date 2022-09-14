@@ -9,11 +9,16 @@
       <li
         v-for="(item, key) in list"
         :key="key"
-        class="p-2 px-4"
-        @click="item.action"
+        class="p-2 px-4 flex justify-between align-center"
+        @click="item.action(item)"
       >
-        <i class="mr-4 text-16" :class="item.icon"></i>
-        <span v-text="item.text"></span>
+        <div>
+          <i class="mr-4 text-16" :class="item.icon"></i>
+          <span v-text="item.text"></span>
+        </div>
+        <div v-if="item.isChecked">
+          <i class="el-icon-check"></i>
+        </div>
       </li>
     </ul>
   </drag>
@@ -21,7 +26,7 @@
 
 <script>
 import { mapGetters } from "vuex";
-import drag from "../components/drag.vue";
+import drag from "./drag.vue";
 export default {
   components: { drag },
   props: {
@@ -29,12 +34,16 @@ export default {
       type: Array,
       default: () => [],
     },
+    width: {
+      type: [String, Number],
+      default: () => 180,
+    },
   },
   computed: {
     ...mapGetters(["contextmenu"]),
     comStyle() {
       return {
-        width: "160px",
+        width: this.width + "px",
       };
     },
   },
@@ -44,13 +53,15 @@ export default {
 <style lang="scss" scoped>
 ._contextmenu_ {
   border: 1px solid #eee;
-  background-color: white;
+  background-color: #333;
   color: #999;
 
   li {
     cursor: pointer;
+
     &:hover {
-      background-color: #eee;
+      background-color: #666;
+      color: #eee;
     }
   }
 }

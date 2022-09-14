@@ -1,14 +1,12 @@
-import baseConfig from "./base";
 export default [
   {
     src: require("../image/line.svg"),
     text: "直线",
     show: true,
     config: {
-      ...baseConfig,
       handles: ["mr", "ml"],
-      width: 40,
-      height: 2,
+      w: 40,
+      h: 2,
       class: "line",
       desc: "线",
       bgcolor: "black",
@@ -24,9 +22,8 @@ export default [
     text: "星形",
     show: true,
     config: {
-      ...baseConfig,
-      width: 40,
-      height: 40,
+      w: 40,
+      h: 40,
       class: "star",
       desc: "星形",
       bgcolor: "black",
@@ -46,13 +43,12 @@ export default [
     text: "圆形",
     show: true,
     config: {
-      ...baseConfig,
       /* svg专有属性 */
       stroke: "black",
       fill: "white",
       /* svg专有属性-end */
-      width: 40,
-      height: 40,
+      w: 40,
+      h: 40,
       class: "circle",
       desc: "圆形",
       bgcolor: "black",
@@ -69,13 +65,12 @@ export default [
     text: "心形",
     show: true,
     config: {
-      ...baseConfig,
       /* svg专有属性 */
       stroke: "black",
       fill: "#fff",
       /* svg专有属性-end */
-      width: 40,
-      height: 40,
+      w: 40,
+      h: 40,
       class: "heart",
       desc: "心形",
       bgcolor: "black",
@@ -88,17 +83,15 @@ export default [
   /* 三角形 */
   {
     src: require("../image/triangle.svg"),
-
     text: "三角形",
     show: true,
     config: {
-      ...baseConfig,
       /* svg专有属性 */
       stroke: "black",
       fill: "#fff",
       /* svg专有属性-end */
-      width: 40,
-      height: 40,
+      w: 40,
+      h: 40,
       class: "triangle",
       desc: "三角形",
       bgcolor: "black",

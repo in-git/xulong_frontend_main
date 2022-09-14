@@ -1,41 +1,66 @@
 const state = {
-  /* 模板 */
+  /* 模板样式配置 */
   stage: {
+    /* 画布宽度 */
     w: 640,
+    /* 画布高度 */
     h: 384,
+    /* 是否允许超出父级元素? */
     parent: false,
+    /* 可调整大小? */
     resizable: false,
+    /* 可拖拽? */
     draggable: false,
+    /* 双重锁定拖拽? */
+    canDrag: false,
+    /* 在画布外失焦? */
+    preventDeactivation: false,
+    /* 以下均为前端交互数据 */
+    /* 画布x轴 */
     x: 0,
+    /* 画布y轴 */
     y: 0,
+    /* 画布放大倍数 */
     scale: 1,
-    /* 父元素宽度 */
+    /* 父元素宽高 */
     pw: 0,
-    /* 父元素高度 */
     ph: 0,
+    /* 用于拖拽的坐标 */
+    px: 0,
+    py: 0,
+    /* 关键字,用于辨别导入文件 */
+    keyword: "template",
+    /* 设备颜色 */
+    deviceColor: "",
+    /* 设备尺寸 */
+    deviceSize: "",
   },
   templateList: [],
-  /* 右键菜单 */
-  contextmenu: {
-    x: 100,
-    y: 100,
-    show: false,
+
+  id: "",
+  /* 激活图形的参数 */
+  active: undefined,
+  /* 框选中的数组 */
+  selectedGroup: {
     list: [],
+    w: 0,
+    h: 0,
+    x: 0,
+    y: 0,
+    show: false,
   },
 };
 /* 设置属性 */
-function setAttr(state, { keyName, kv }) {
-  for (const key in kv) {
-    state[keyName][key] = kv[key];
+function setAttr(state, { keyName, config }) {
+  for (const key in config) {
+    state[keyName][key] = config[key];
   }
-  console.log(state.stage);
 }
 const mutations = {
-  // map:{w:12}
-  setStage(state, kv) {
+  setStage(state, config) {
     setAttr(state, {
       keyName: "stage",
-      kv,
+      config,
     });
   },
   /* 重置画布 */
@@ -43,26 +68,107 @@ const mutations = {
     let { pw, ph, w, h } = state.stage;
     state.stage.x = pw / 2 - w / 2;
     state.stage.y = ph / 2 - h / 2;
-    console.log(state.stage.y, pw, ph);
     state.stage.scale = 1;
   },
-  showContextmenu(state,kv) {
-    setAttr(state, {
-      keyName: "contextmenu",
-      kv,
-    });
-    
+
+  /* 添加数据 */
+  addShape(state, shape) {
+    state.templateList.unshift(shape);
+    // state.templateList = state.templateList.sort((a, b) => {
+    //   return b.z - a.z;
+    // });
   },
-  hideContextmenu(stage) {
-    stage.contextmenu.show = false;
+  /* 删除数据 */
+  remove(state, shape) {
+    state.templateList = state.templateList.filter((item) => {
+      return item.id !== shape.id;
+    });
+  },
+
+  /* 子项配置 */
+  setById(state, { id, config }) {
+    state.templateList = state.templateList.filter((item) => {
+      if (item.id === id) {
+        for (const key in config) {
+          item[key] = config[key];
+        }
+      }
+      return item;
+    });
+  },
+
+  /* 设置ID */
+  setId(state, id) {
+    state.id = id;
+  },
+  /* 设置当前激活的属性 */
+  setActive(state, config) {
+    if (!state.active) {
+      state.active = {};
+    }
+    state.active = config;
+  },
+  /* 根据当前ID设置图形的属性 */
+  setShapeConfig(state, config) {
+    state.templateList = state.templateList.filter((item) => {
+      if (item.id == state.id) {
+        for (const key in config) {
+          item[key] = config[key];
+        }
+      }
+      return item;
+    });
+  },
+  /* 清空画布 */
+  clearStage(state) {
+    state.templateList = [];
+  },
+  /* 设置模板 */
+  setTemplateList(state, list) {
+    state.templateList = list;
+  },
+  /* 删除当前激活的图形 */
+  deleteCurrentShape(state) {
+    if (!state.id) return;
+    state.templateList = state.templateList.filter((item) => {
+      return item.id !== state.id;
+    });
+  },
+  /* 删除框选的图片 */
+  deleteSelectedShapes(state) {
+    state.templateList = state.templateList.filter((item) => {
+      if (
+        !state.selectedGroup.list.find((id) => {
+          if (id === item.id) return item;
+        })
+      ) {
+        return item;
+      }
+    });
+  },
+  /* 设置框选 */
+  setSelectedGroup(state, config) {
+    setAttr(state, {
+      keyName: "selectedGroup",
+      config,
+    });
+    // state.selectedGroup = config;
+  },
+  setSelectedGroupList(state, list) {
+    state.selectedGroup.list = list;
+  },
+  resetSelectedGroup(state) {
+    state.selectedGroup.list = [];
+    state.selectedGroup.w = 0;
+    state.selectedGroup.h = 0;
+    state.selectedGroup.x = 0;
+    state.selectedGroup.y = 0;
+    state.selectedGroup.show = false;
   },
 };
-
-const actions = {};
 
 export default {
   namespaced: true,
   state,
   mutations,
-  actions,
 };

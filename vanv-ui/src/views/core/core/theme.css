@@ -1,3 +1,8 @@
 :root {
     --primary: rgb(64, 158, 255);
 }
+
+@font-face {
+    font-family: zfull;
+    src: url("../assets/font/zfull.ttf");
+}

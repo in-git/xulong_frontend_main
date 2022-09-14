@@ -19,7 +19,27 @@ const getters = {
   stage: (state) => state.template.stage,
   /* 所有配置 */
   templateList: (state) => state.template.templateList,
+
+  /* 激活的ID */
+  id: (state) => state.template.id,
+  active: (state) => state.template.active,
+  /* 框选 */
+  selectedGroup: (state) => state.template.selectedGroup,
+  /* 全局配置 */
+  config: (state) => state.config.config,
+  /* end */
+  /* 模板附加操作 */
+  /* 预览界面 */
+  preview: (state) => state.templateAddon.preview,
+  /* 撤销反撤销 */
+  status: (state) => state.templateAddon.status,
   /* 右键菜单 */
-  contextmenu: (state) => state.template.contextmenu,
+  contextmenu: (state) => state.templateAddon.contextmenu,
+  /* 鼠标弹起事件,用于关闭弹窗 */
+  mouseupEvent: (state) => state.templateAddon.mouseupEvent,
+  /* 配置页面类型 */
+  configPageType: (state) => state.templateAddon.configPageType,
+
+  /* end */
 };
 export default getters;

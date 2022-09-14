@@ -6,20 +6,43 @@
         :key="k"
         v-text="v"
         class="text-nowrap cursor-pointer flex-1 text-center g-1"
-        :class="{ active: k == active }"
-        @click="active = k"
+        :class="{ active: k == configPageType }"
+        @click="setPage(k)"
       ></div>
+    </div>
+    <!--  -->
+    <div class="px-8 pt-6">
+      <div v-show="configPageType == 0">模板配置</div>
+      <div v-show="configPageType == 1">
+        <config-container></config-container>
+      </div>
+      <div v-show="configPageType == 2">
+        <shape-layer></shape-layer>
+      </div>
     </div>
   </div>
 </template>
 
 <script>
+import { mapGetters } from "vuex";
+import { setPageType } from "../mixin/addon.store";
+import configContainer from "./config-container.vue";
+import ShapeLayer from './shape-layer.vue';
 export default {
+  components: { configContainer, ShapeLayer },
   data() {
     return {
       navList: ["图形模板", "属性配置", "图层属性"],
       active: 0,
     };
+  },
+  computed: {
+    ...mapGetters(["configPageType"]),
+  },
+  methods: {
+    setPage(type) {
+      setPageType.call(this, type);
+    },
   },
 };
 </script>
@@ -27,8 +50,9 @@ export default {
 <style lang="scss" scoped>
 $nav-height: 50px;
 .core-config {
-  width: 300px;
-  min-width: 300px;
+  $ww: 350px;
+  width: $ww;
+  min-width: $ww;
   background-color: white;
 }
 ._config_nav_ {

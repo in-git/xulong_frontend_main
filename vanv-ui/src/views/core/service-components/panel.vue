@@ -4,10 +4,10 @@
       图形模板
     </div>
     <ul class="dropdown pt-4">
-      <li v-for="(v, k) in list" :key="k" class="mb-2" @click="active = k" >
+      <li v-for="(v, k) in comList" :key="k" class="mb-2" draggable="false">
         <div
           class="title flex justify-between px-2 align-center"
-          :class="{ active: active == k }"
+          @click="active = k"
         >
           <div class="pl-4">
             <i :class="v.icon"></i>
@@ -15,10 +15,10 @@
           </div>
           <div>
             <el-button
-              :icon="active !== k ? 'el-icon-plus' : 'el-icon-minus'"
+              :icon="!v.show? 'el-icon-plus' : 'el-icon-minus'"
               type="text"
               circle
-              @click="active = k"
+              @click="v.show=!v.show"
               act
             ></el-button>
           </div>
@@ -29,13 +29,15 @@
           下拉内容区域 
           ***********
           -->
-        <div v-show="active == k" class="overflow-hidden">
+        <div v-show="v.show" class="overflow-hidden">
           <ul class="static-image gr-4 px-4 py-5 flex swing-in-top-fwd">
             <li
               class="flex flex-col text-center flex-s"
               v-for="item in v.imageList"
               :key="item.id"
               draggable="true"
+              @click="selectItem(item, k)"
+              @dragstart="dragstart(item)"
             >
               <div class="image-container text-center flex cursor-grab flex-s">
                 <el-tooltip
@@ -45,13 +47,12 @@
                   placement="top"
                 >
                   <img
-                  class="cursor-drag"
-                  :src="item.src"
-                  alt="rect"
-                  draggable="false"
-                />
+                    class="cursor-drag"
+                    :src="item.src"
+                    alt="rect"
+                    draggable="false"
+                  />
                 </el-tooltip>
-              
               </div>
             </li>
           </ul>
@@ -67,7 +68,11 @@ import svgList from "../data/svg";
 /* 静态图形 */
 import staticImage from "../data/static";
 /* 动态图形 */
-import dynamicImage from "../data/dynamic"
+import dynamicImage from "../data/dynamic";
+import { uuid } from "in-func";
+import { mapGetters } from "vuex";
+import { add } from "../mixin/store";
+
 export default {
   data() {
     return {
@@ -75,23 +80,60 @@ export default {
       list: [
         {
           title: "静态模板",
-          icon:"el-icon-menu",
+          icon: "el-icon-menu",
           imageList: [...staticImage, ...svgList],
+          show: true,
         },
         {
           title: "动态模板",
-          icon:"el-icon-c-scale-to-original",
+          icon: "el-icon-c-scale-to-original",
           imageList: [...dynamicImage],
+          show: true,
         },
         {
           title: "文本属性",
-          icon:"el-icon-film",
+          icon: "el-icon-film",
           imageList: [],
+          show: true,
         },
       ],
     };
   },
-  methods: {},
+  methods: {
+    selectItem(v) {
+      // const event = window.event;
+      // event.dataTransfer.setData("shape", JSON.stringify(v));
+      var { w: sw, h: sh } = this.stage;
+      var { w, h } = v.config;
+      console.log(v.config, "config");
+      let x = sw / 2 - w / 2;
+      let y = sh / 2 - h / 2;
+      v.config.x = x;
+      v.config.y = y;
+      v.config.id = uuid();
+      var config = JSON.parse(JSON.stringify(v.config));
+      // setActive.call(this, config);
+      // setId.call(this, config.id);
+      add.call(this, config);
+    },
+    dragstart(v) {
+      v.config.id = uuid();
+      event.dataTransfer.setData("shape", JSON.stringify(v));
+    },
+  },
+  computed: {
+    ...mapGetters(["config", "stage", "templateList"]),
+    comList() {
+      let res = this.list.filter((item) => {
+        item.imageList = item.imageList.filter((el) => {
+          el.config = Object.assign(el.config, this.config);
+          return el;
+        });
+        return item;
+      });
+      return res;
+    },
+  },
 };
 </script>
 

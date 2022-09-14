@@ -3,7 +3,8 @@
     <pannel></pannel>
     <Main></Main>
     <config></config>
-    <contextmenu :list="contextmenu.list"></contextmenu>
+    <contextmenu :list="contextmenu.list" :width="240"></contextmenu>
+    <preview v-show="preview.show"></preview>
   </div>
 </template>
 
@@ -11,53 +12,54 @@
 import "font-awesome/css/font-awesome.min.css";
 import "@/assets/styles/anime.css";
 import "./theme.css";
-import pannel from "../service-components/pannel.vue";
+import pannel from "../service-components/panel.vue";
 import Main from "../service-components/main.vue";
 import Config from "../service-components/config.vue";
-import { setStage, zoom } from "../mixin/store";
+import { setShapeConfig,  } from "../mixin/store";
 import { mapGetters } from "vuex";
-import Contextmenu from "../service-components/contextmenu.vue";
+import Contextmenu from "../components/contextmenu.vue";
+import keyMapMixin from "../data/keymap";
+import Preview from "../service-components/preview.vue";
 
 export default {
-  components: { pannel, Main, Config, Contextmenu },
+  components: { pannel, Main, Config, Contextmenu, Preview },
+  mixins: [keyMapMixin],
   mounted() {
     this.$store.commit("app/CLOSE_SIDEBAR");
-    window.addEventListener("wheel", this.wheelEvent, {
-      passive: false,
-    });
+    // window.addEventListener("wheel", this.wheelEvent, {
+    //   passive: false,
+    // });
+    window.addEventListener("keyup", this.reset);
+    window.addEventListener("blur", this.reset);
+    window.addEventListener("mouseup", this.mouseup);
   },
   methods: {
-    wheelEvent(event) {
-      event.preventDefault();
-      if (event.ctrlKey) {
-        if (event.deltaY > 0) {
-          zoom.call(this, this.stage.scale - 0.1);
-        } else {
-          zoom.call(this, this.stage.scale + 0.1);
-        }
-      }
+    mouseup(event) {
+      this.$store.commit("templateAddon/setMouseup", event);
+    },
+    reset() {
+      setShapeConfig.call(this, {
+        lockAspectRatio: false,
+        axis: "both",
+      });
     },
   },
+  /* 销毁组件移除事件 */
   destroyed() {
-    window.removeEventListener("wheel", this.wheelEvent);
+    // window.removeEventListener("wheel", this.wheelEvent);
+    window.removeEventListener("keyup", this.reset);
+    window.removeEventListener("blur", this.reset);
+    window.removeEventListener("mouseup", this.mouseup);
   },
   computed: {
-    ...mapGetters(["stage","contextmenu"]),
-    keyMap() {
-      return {
-        space: {
-          keydown: () => {
-            setStage.call(this, { draggable: true });
-          },
-          keyup: () => {
-            setStage.call(this, { draggable: false });
-          },
-        },
-        esc: () => {
-          setStage.call(this, { draggable: false });
-        },
-      };
-    },
+    ...mapGetters([
+      "stage",
+      "contextmenu",
+      "active",
+      "templateList",
+      "preview",
+      "selectedGroup"
+    ]),
   },
 };
 </script>
@@ -74,5 +76,6 @@ export default {
   top: 0;
   width: calc(100vw - 50px);
   left: 50px;
+  z-index: 1000;
 }
 </style>

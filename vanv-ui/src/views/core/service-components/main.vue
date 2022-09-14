@@ -1,257 +1,458 @@
 <template>
   <div class="core-main flex-1 relative mx-2">
-    <div class="_main_nav_ px-2 bg-white text-bold flex justify-between">
-      <div class="flex flex-s">
-        <i class="el-icon-set-up text-gray text-18 mr-1"> </i>
-        <span class="text-14">旭龙模板制作中心</span>
-      </div>
-
-      <div class="action text-light">
-        <ul class="flex">
-          <li class="flex flex-s mr-8">
-            <img src="../image/app.svg" alt="app" width="30" />
-          </li>
-          <li class="mr-2">
-            <div>
-              <el-dropdown>
-                <span class="text-12 text-primary">
-                  <span>模拟数据</span>
-                  <i class="el-icon-arrow-down el-icon--right"></i>
-                </span>
-                <el-dropdown-menu slot="dropdown">
-                  <el-dropdown-item>模拟数据类型1</el-dropdown-item>
-                </el-dropdown-menu>
-              </el-dropdown>
-            </div>
-          </li>
-          <li class="mr-2" v-for="(v, k) in actionList" :key="k">
-            <el-button type="text">
-              <span v-text="v.text" class="text-12 text-gray"></span>
-              <i :class="v.icon" class="text-gray"></i>
-            </el-button>
-          </li>
-          <li>
-            <el-button type="primary" size="mini">预览</el-button>
-          </li>
-        </ul>
-      </div>
-    </div>
+    <man-nav></man-nav>
 
     <!-- 主画板 -->
     <div
       class="main-board relative"
       :class="[{ 'cursor-grab': stage.draggable }]"
-      @dblclick.stop="resetStage"
       @contextmenu.prevent.stop="stageContenxtmenu"
       @mousedown="stageMousedown"
     >
-      <div ref="stage" class="w-100 h-100" :style="comStageStyle">
+      <div
+        ref="stage"
+        class="w-100 h-100 stage-container"
+        @drop="stageDrop"
+        @dragover.prevent="() => false"
+        :style="comStageStyle"
+      >
         <!-- 图形列表 -->
         <vue-draggable-resizable
-          :parent="stage.parent"
-          @contextmenu.stop.prevent="contextmenu"
+          @dragover="cancelEvent"
           :w="stage.w"
           :h="stage.h"
-          className="stage-class"
+          className="stage-class absolute"
           :resizable="stage.resizable"
           :x="stage.x"
           :y="stage.y"
           :draggable="stage.draggable"
           :scale-ratio="stage.scale"
-          :scale="stage.scale"
           :snap="true"
           :snap-tolerance="5"
-          :prevent-deactivation="false"
+          :prevent-deactivation="stage.preventDeactivation"
           :onDrag="stageDrag"
+          @resizing="stageResizing"
+          @deactivated="stageDeactivated"
         >
-          <div>
-            {{ stage }}
+          <div :style="comParentStyle" class="absolute" :key="stage.w">
+            <!-- 子列表 -->
+            <vue-draggable-resizable
+              v-for="(item, key) in templateList"
+              :className="`subitem-class ${
+                item.hasBorder ? 'has-border' : 'no-border'
+              }`"
+              classNameActive="subitem-active"
+              :key="key"
+              :parent="item.parent"
+              :w="item.w"
+              :h="item.h"
+              :scaleRatio="stage.scale"
+              :draggable="item.draggable && !stage.draggable && !item.lock"
+              :resizable="item.resizable && !item.lock"
+              :x="item.x"
+              :y="item.y"
+              :grid="item.grid"
+              :z="item.z"
+              :axis="item.axis"
+              :lockAspectRatio="item.lockAspectRatio"
+              :snap="item.snap"
+              :snap-tolerance="item.snapTolerance"
+              :disableUserSelect="item.disableUserSelect"
+              :prevent-deactivation="item.preventDeactivation"
+              :onResizeStart="onResizeStart"
+              :onDrag="onDrag"
+              :onDragStart="onDragStart"
+              @refLineParams="getRefLineParams"
+              @resizing="onResizing"
+              @activated="onActivated(item)"
+              @deactivated="onDeactivated"
+              @resizestop="onResizestop"
+              @dragstop="onDragStop"
+              @contextmenu.stop.prevent="onContextmenu(item)"
+              :class="[{ 'item-active': light }]"
+            >
+              <!-- 矩形 -->
+              <div
+                :id="item.id"
+                v-if="item.class === 'rect'"
+                :class="[item.class, 'flex', item.rectClass]"
+                @dblclick="changeTextMode(item)"
+                @keydown.ctrl.enter.stop.prevent="textComfirm(item)"
+                @keyup.stop="() => false"
+                :style="rectStyle(item)"
+              >
+                <!-- {{ item.text }} -->
+
+                <div
+                  v-text="item.text"
+                  v-if="!item.editable"
+                  class="w-100 h-100"
+                ></div>
+                <textarea
+                  v-else
+                  class="w-100 h-100"
+                  @blur="textComfirm(item)"
+                  v-model="item.text"
+                >
+                </textarea>
+              </div>
+
+              <!-- 字体 -->
+              <div
+                :id="item.id"
+                v-if="item.class === 'text'"
+                class="text w-100 h-100"
+                :style="textStyle(item)"
+                @keyup.stop="() => false"
+                @dblclick="changeTextMode(item)"
+                @keydown.ctrl.enter.stop.prevent="textComfirm(item)"
+              >
+                <div
+                  v-text="item.text"
+                  v-if="!item.editable"
+                  class="w-100 h-100"
+                ></div>
+                <textarea
+                  v-else
+                  class="w-100 h-100"
+                  @blur="textComfirm(item)"
+                  v-model="item.text"
+                  :style="{ height: item.h + 'px' }"
+                >
+                </textarea>
+              </div>
+              <!-- 
+              ******
+                end 
+              ******
+            -->
+              <!-- 单个图形宽高配置 -->
+              <div
+                class="absolute shape-width"
+                v-if="!!active && id === item.id"
+              >
+                {{ parseFloat(item.w) }}
+              </div>
+              <div
+                class="absolute shape-height"
+                v-if="id === item.id && !!active"
+              >
+                {{ parseFloat(item.h).toFixed(0) }}
+              </div>
+              <!-- 锁定 -->
+              <div class="lock absolute top-0 right-0" v-if="item.lock">
+                <i class="el-icon-lock"></i>
+              </div>
+            </vue-draggable-resizable>
           </div>
+
+          <!-- 框选后的盒子 -->
+          <vue-draggable-resizable
+            className="selected-rect"
+            :parent="true"
+            :resizable="false"
+            :active="false"
+            :x="group.x"
+            :y="group.y"
+            :w="group.w"
+            :h="group.h"
+            v-if="selectedGroup.show"
+            :onDrag="selectDrag"
+            :scaleRatio="stage.scale"
+            :z="1000"
+          ></vue-draggable-resizable>
           <!-- 属性配置区域 -->
           <!-- 宽高 -->
           <div class="absolute config-width">{{ stage.w }}px</div>
           <div class="absolute config-height flex align-center">
             <span>{{ stage.h }}px</span>
           </div>
-          <div
-            class="absolute config-scale"
-            :style="comSubScale"
-            v-show="showScale"
-          >
-            {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
-          </div>
-          <!-- 属性配置区域 -->
+
+          <!-- 辅助线 -->
+          <span
+            class="ref-line v-line"
+            v-for="item in vLine"
+            v-show="item.display"
+            :key="item.top"
+            :style="{
+              left: item.position,
+              top: item.origin,
+              height: item.lineLength,
+            }"
+          />
+          <span
+            class="ref-line h-line"
+            v-for="item in hLine"
+            v-show="item.display"
+            :key="item.top"
+            :style="{
+              top: item.position,
+              left: item.origin,
+              width: item.lineLength,
+            }"
+          />
+
+          <!-- 辅助线--end -->
         </vue-draggable-resizable>
       </div>
     </div>
+    <!-- 框选 -->
+    <div class="selector" :style="comSelector" v-show="selector.show"></div>
+    <!-- 显示画布比例 -->
+    <div class="absolute config-scale" :style="comSubScale" v-show="showScale">
+      {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
+    </div>
     <board-tools />
+    <help></help>
   </div>
 </template>
 
 <script>
 import boardTools from "./board-tools.vue";
 import VueDraggableResizable from "./vue-draggable-resizable.vue";
-import "../service-components/vue-draggable-resizable.css";
+import "../service-components/style/vue-draggable-resizable.css";
 import { mapGetters } from "vuex";
+import subitemMixin from "./mixins/subitems.mixin";
+import stageMixin from "./mixins/stage.mixin";
 import {
-  hideContextmenu,
+  add,
+  redoAttr,
+  resetSelectedGroup,
   resetStage,
+  setActive,
+  setId,
+  setShapeConfig,
   setStage,
-  showContextmenu,
+  setStatus,
+  zoom,
 } from "../mixin/store";
+import ManNav from "./man-nav.vue";
+import { isImage } from "../mixin/utils";
+import Help from "./help.vue";
+import { getCollide, getById } from "../mixin/store.utils";
+let timeout; /* 全局变量用于清除百分比显示 */
 export default {
-  components: { boardTools, VueDraggableResizable },
+  mixins: [subitemMixin, stageMixin],
+  components: { boardTools, VueDraggableResizable, ManNav, Help },
   data() {
     return {
-      actionList: [
-        {
-          text: "导出模板",
-          icon: "el-icon-download",
-        },
-        {
-          text: "导出图片",
-          icon: "el-icon-picture",
-        },
-      ],
-      templateList: [],
       showScale: false,
-      contextmenuList: [
-        {
-          text: "复原面板",
-          icon: "el-icon-star-off",
-          action: () => {
-            console.log("click");
-            resetStage.call(this)
-            hideContextmenu.call(this)
-          },
-        },
-      ],
+      vLine: [],
+      hLine: [],
+      light: false,
     };
   },
   mounted() {
     this.$nextTick(() => {
       this.setParentInfo();
       resetStage.call(this);
+      var mainBoard = document.querySelector(".main-board");
+      mainBoard.addEventListener("wheel", this.wheelEvent, {
+        passive: false,
+      });
     });
+
+    this.$bus.$on("isLight", this.setLight);
   },
   computed: {
-    ...mapGetters(["stage"]),
+    ...mapGetters(["stage", "templateList", "active", "id", "selectedGroup"]),
     /* 主画布样式,用于缩放 */
     comStageStyle() {
       return {
-        transform: `scale(${this.stage.scale})`,
+        transform: `scale(${this.stage.scale}) perspective(1px)`,
+      };
+    },
+    /* 框选 */
+    comSelector() {
+      var { x, y, w, h } = this.selector;
+      return {
+        left: x + "px",
+        top: y + "px",
+        height: h + "px",
+        width: w + "px",
+      };
+    },
+    comParentStyle() {
+      return {
+        width: this.stage.w + "px",
+        height: this.stage.h + "px",
       };
     },
   },
   methods: {
+    setLight(flag) {
+      this.light = flag;
+    },
+    wheelEvent(event) {
+      event.preventDefault();
+      if (event.ctrlKey) {
+        if (event.deltaY > 0) {
+          zoom.call(this, this.stage.scale - 0.1);
+        } else {
+          zoom.call(this, this.stage.scale + 0.1);
+        }
+      }
+    },
+    /* 主画布拖拽 */
+    stageResizing(x, y, w, h) {
+      setStage.call(this, { w, h });
+    },
+
+    /* 拖拽相关 */
+    onDrag(x, y) {
+      setShapeConfig.call(this, { x, y });
+    },
+    /* 在开始拖拽之前 */
+    onDragStart() {
+      // redoAttr.call(this, { x, y });
+    },
+
+    onDragStop(x, y) {
+      this.active.x = x;
+      this.active.y = y;
+      redoAttr.call(this, { x, y });
+      setActive.call(this, this.active);
+    },
+    /* 失去状态清空配置 */
+    onDeactivated() {
+      setId.call(this, "");
+      // setActive.call(this, null);
+      resetSelectedGroup.call(this);
+    },
+    /* 激活 */
+    onActivated(config) {
+      if (config.lock == false) {
+        setId.call(this, config.id);
+      }
+      let list = getCollide.call(this, config.id);
+      if (list.length !== 0) {
+        var maxZ = Math.max(
+          ...list
+            .reduce((acc, item) => {
+              acc.push(item.z);
+              return acc;
+            }, [])
+            .sort((a, b) => b.z - a.z)
+        );
+        getById;
+        var current = getById.call(this, config.id);
+
+        if (config.z !== maxZ) {
+          let currentz = current.z;
+          this.templateList.find((item) => {
+            if (item.z === maxZ) {
+              item.z = 0;
+              current.z = maxZ;
+              item.z = currentz;
+              return item;
+            }
+          });
+
+          // current.z = maxZ;
+        }
+      }
+
+      setActive.call(this, config);
+      var { x, y, w, h } = this.active;
+      redoAttr.call(this, { x, y, w, h });
+    },
+    /* 在拖拽开始之前,需要先记录撤销前的一些状态 */
+    onResizeStart() {
+      // redoAttr.call(this, this.active);
+    },
+    onResizestop(x, y, w, h) {
+      setActive.call(this, { x, y, w, h });
+      redoAttr.call(this, { x, y, w, h });
+    },
+
+    /* 持续拖动 */
+    onResizing(x, y, w, h) {
+      setShapeConfig.call(this, { w, h });
+    },
+    getRefLineParams(params) {
+      const { vLine, hLine } = params;
+      this.vLine = vLine;
+      this.hLine = hLine;
+    },
     /* 子元素缩放 */
     comSubScale() {
       return {
-        transform: `scale(#{this.scale})`,
+        transform: `scale(${this.scale})`,
       };
-    },
-    /* 重置画布 */
-    resetStage() {
-      resetStage.call(this);
-    },
-    /* 主画布被拖拽 */
-    stageDrag(x, y) {
-      setStage.call(this, { x, y });
-    },
-    /* 设置父元素宽高 */
-    setParentInfo() {
-      const stage = this.$refs.stage;
-      let w = stage.offsetWidth;
-      let h = stage.offsetHeight;
-      console.log(w / 2, h);
-      setStage.call(this, {
-        pw: w,
-        ph: h,
-      });
-    },
-    /* 主画布右键菜单 */
-    stageContenxtmenu(event) {
-      console.log("stageContenxtmenu");
-      showContextmenu.call(this, event.x, event.y, this.contextmenuList);
-    },
-    /*  */
-    contextmenuAction(item) {
-      item.action.call(this);
-      // hideContextmenu.call(this);
-    },
-    stageMousedown() {
-      hideContextmenu.call(this);
     },
 
     /*  */
-    contextmenu(){
-      console.log("run");
-    }
+    cancelEvent(event) {
+      event.preventDefault();
+    },
+    /* 图形被放下 */
+    stageDrop(event) {
+      event.preventDefault();
+      console.log(event.dataTransfer.files);
+      var files = event.dataTransfer.files;
+      if (files.length > 1) {
+        this.$message.warning("暂时不支持多文件上传,仅保留第一个");
+        return;
+      }
+      if (files.length > 0) {
+        var file = files[0];
+        const name = file.name;
+        var isJson = /.json/.test(name);
+        console.log(isImage(name));
+        var reader = new FileReader(); //新建一个FileReader
+        reader.readAsText(file, "UTF-8"); //读取文件
+        reader.onload = function (evt) {
+          //读取完文件之后会回来这里 这是个异步
+          var content = evt.target.result; // 读取文件内容
+          /* 处理JSON */
+          if (isJson) {
+            var json = JSON.parse(content);
+            /* 是图形数组 */
+            if (json instanceof Array) {
+            }
+            return;
+          }
+          if (isImage(name)) {
+            console.log("是图片");
+          }
+        };
+      } else {
+        /* 是拖拽左侧的图形 */
+        var shape = event.dataTransfer.getData("shape");
+        shape = JSON.parse(shape);
+        var { config } = shape;
+        var { w, h } = config;
+        shape.config.x = event.offsetX - w / 2;
+        shape.config.y = event.offsetY - h / 2;
+        shape.config.active = true;
+
+        add.call(this, config); /* *撤销* */
+        // setActive.call(this, config);
+        // setId.call(this, config.id);
+      }
+    },
   },
   watch: {
     "stage.scale"() {
       this.showScale = true;
-      clearTimeout(timeout);
-      let timeout = setTimeout(() => {
+      if (!!timeout) clearTimeout(timeout);
+      timeout = setTimeout(() => {
         this.showScale = false;
       }, 1000);
     },
+    templateList() {
+      if (this.templateList.length > 0) {
+        setStatus.call(this);
+      }
+    },
+  },
+  destroyed() {
+    this.$bus.$off("isLight", this.setLight);
+    window.removeEventListener("wheel", this.wheelEvent);
   },
 };
 </script>
 
 <style lang="scss" scoped>
-$nav-height: 50px;
-.config-width {
-  bottom: -30px;
-  width: 100%;
-  left: 0;
-  color: #999;
-  text-align: center;
-}
-.config-height {
-  right: -30px;
-  height: 100%;
-  color: #999;
-  top: 0;
-  text-align: center;
-  span {
-    writing-mode: vertical-rl;
-  }
-}
-.core-main {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  height: 100%;
-  ._main_nav_ {
-    height: $nav-height;
-    line-height: $nav-height;
-    background: #fff;
-    min-width: 800px;
-    z-index: 10;
-  }
-  .main-board {
-    height: calc(100% - 50px);
-  }
-}
-.text-light {
-  font-weight: normal;
-}
-
-.stage-class {
-  border: 1px solid var(--primary);
-  margin: 0 !important;
-  background-color: white;
-}
-.config-scale {
-  left: calc(50% - 20px);
-  top: calc(50% - 15px);
-  background-color: #000;
-  color: #fff;
-  width: 40px;
-  line-height: 30px;
-  text-align: center;
-  border-radius: 5px;
-}
+@import "./style/main";
 </style>

@@ -1,0 +1,168 @@
+<template>
+  <div class="_main_nav_ px-2 bg-white text-bold flex justify-between">
+    <div class="flex flex-s">
+      <i class="el-icon-set-up text-gray text-18 mr-1"> </i>
+      <span class="text-14">旭龙模板制作中心</span>
+    </div>
+
+    <div class="action text-light">
+      <ul class="flex">
+        <li class="flex flex-s mr-8">
+          <img src="../image/app.svg" alt="app" width="30" />
+        </li>
+        <li class="mr-4">
+          <div>
+            <el-dropdown>
+              <div class="text-12 text-primary cursor-pointer">
+                <span>模拟数据</span>
+                <i class="el-icon-arrow-down el-icon--right"></i>
+              </div>
+              <el-dropdown-menu slot="dropdown">
+                <el-dropdown-item>模拟数据类型1</el-dropdown-item>
+              </el-dropdown-menu>
+            </el-dropdown>
+          </div>
+        </li>
+        <li class="mr-4">
+          <el-button type="text" @click.stop.prevent="showExport" class="py-0">
+            <span class="text-12 text-gray"> 导出模板</span>
+            <i class="text-gray el-icon-download"></i>
+          </el-button>
+        </li>
+        <li>
+          <el-button type="primary" size="mini" @click="save">预览</el-button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 导出模板 -->
+    <drag v-if="exportPanel.show" :x="exportPanel.x" :y="exportPanel.y">
+      <div class="export-panel">
+        <div class="text-gray">导出内容</div>
+        <div
+          class="flex justify-between"
+          v-for="(item, key) in exportList"
+          :key="key"
+        >
+          <div v-text="item.text"></div>
+          <div>
+            <el-button
+              type="plain"
+              size="mini"
+              @click="
+                item.actions();
+                closePanel();
+              "
+            >
+              导出
+            </el-button>
+          </div>
+        </div>
+      </div>
+    </drag>
+  </div>
+</template>
+
+<script>
+import { mapGetters } from "vuex";
+import drag from "../components/drag.vue";
+import { togglePreview } from "../mixin/addon.store";
+export default {
+  components: { drag },
+  data() {
+    return {
+      /* 导出模板 */
+      exportPanel: {
+        x: 0,
+        y: 0,
+        show: false,
+      },
+      exportList: [
+        {
+          text: "导出全部参数",
+          actions: () => {
+            const data = {
+              templateList: this.templateList,
+              stage: this.stage,
+            };
+            this.exportFile("all.json", JSON.stringify(data));
+          },
+        },
+        {
+          text: "仅导出画布参数",
+          actions: () => {
+            this.exportFile("stage.json", JSON.stringify(this.stage));
+          },
+        },
+        {
+          text: "仅导出图形参数",
+          actions: () => {
+            if (this.templateList.length === 0) {
+              this.$message.info("没有检测到画布中有图形,请添加后在导出");
+              return;
+            }
+            this.exportFile("template.json", JSON.stringify(this.templateList));
+          },
+        },
+      ],
+    };
+  },
+  methods: {
+    /* 导出文件 */
+    exportFile(fileName, content) {
+      const urlObject = window.URL || window.webkitURL || window;
+
+      const link = document.createElement("a");
+      link.href = urlObject.createObjectURL(new Blob([content]));
+      link.download = fileName;
+      link.click();
+    },
+    showExport(event) {
+      var { x, y } = event;
+      this.closePanel();
+      this.exportPanel.x = x - 160;
+      this.exportPanel.y = y + 30;
+    },
+    /* 预览 */
+    save() {
+      togglePreview.call(this);
+    },
+    closePanel() {
+      this.exportPanel.show = !this.exportPanel.show;
+    },
+  },
+  computed: {
+    ...mapGetters(["mouseupEvent", "templateList", "stage"]),
+  },
+  watch: {
+    mouseupEvent(event) {
+      this.$nextTick(() => {
+        var exportPanel = document.querySelector(".export-panel");
+        if (!exportPanel) return;
+        if (!exportPanel.contains(event.target)) {
+          this.closePanel();
+        }
+      });
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+$nav-height: 50px;
+._main_nav_ {
+  height: $nav-height;
+  line-height: $nav-height;
+  background: #fff;
+  min-width: 800px;
+  z-index: 10;
+}
+.export-panel {
+  box-shadow: 0 0 5px #bbb;
+  width: 260px;
+  border-radius: 5px;
+  padding: 0 20px;
+  background-color: white;
+  height: fit-content;
+}
+</style>

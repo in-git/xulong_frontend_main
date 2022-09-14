@@ -25,6 +25,7 @@ const actionTracker = {
       this.list.shift();
       this.index--;
     }
+
     return action.execute(action.value);
   },
   undo() {
@@ -36,6 +37,13 @@ const actionTracker = {
     const action = this.list[this.index + 1];
     this.index++;
     return action.execute(action.value);
+  },
+  get getList() {
+    return this.list;
+  },
+  pop() {
+    this.list.pop();
+    this.index--;
   },
 };
 
@@ -55,6 +63,12 @@ const undoRedoManager = {
   },
   redo: () => {
     if (status.canRedo) return actionTracker.redo();
+  },
+  getList: () => {
+    return actionTracker.getList;
+  },
+  pop: () => {
+    return actionTracker.pop();
   },
 };
 

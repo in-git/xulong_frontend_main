@@ -1,0 +1,150 @@
+$nav-height: 50px;
+
+
+.selected-rect {
+  outline: 1px solid #51a7f89c;
+  background-color: #51a7f810;
+}
+
+.selector {
+  position: fixed;
+  outline: 1px solid var(--primary);
+  border-radius: 2px;
+  pointer-events: none;
+  background-color: #188fff10;
+}
+
+.config-width {
+  bottom: -30px;
+  width: 100%;
+  left: 0;
+  color: #666;
+  text-align: center;
+}
+
+.config-height {
+  right: -30px;
+  height: 100%;
+  color: #999;
+  top: 0;
+  text-align: center;
+
+  span {
+    writing-mode: vertical-rl;
+  }
+}
+
+.core-main {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+
+
+  .main-board {
+    height: calc(100% - 50px);
+  }
+}
+
+.text-light {
+  font-weight: normal;
+}
+
+.stage-class {
+  border: 1px solid #ddd;
+  background-color: white;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.config-scale {
+  left: calc(50% - 20px);
+  bottom: 140px;
+  background-color: #000;
+  color: #fff;
+  width: 40px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 5px;
+}
+
+.stage-container {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.subitem-active {
+  border: 1px solid var(--primary) !important;
+}
+
+.subitem-class {
+  position: absolute;
+  border: 1px solid transparent;
+
+  /* !避免失焦造成大小改变 */
+  .rect {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+textarea {
+  resize: none;
+  min-height: 0 !important;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.no-border {
+  border: 1px dashed #eee;
+}
+
+.has-border {
+  border: 1px solid black;
+}
+
+%shape-wh {
+  background-color: var(--primary);
+  text-align: center;
+  color: white;
+  zoom: 0.8;
+  border-radius: 5px;
+  letter-spacing: 2px;
+}
+
+.shape-width {
+  @extend %shape-wh;
+  $hh: 15px;
+  bottom: -$hh - 5px;
+  min-width: 35px;
+  line-height: $hh;
+  height: $hh;
+  left: calc(50% - 15px);
+}
+
+.shape-height {
+  @extend %shape-wh;
+  writing-mode: vertical-rl;
+  right: -20px;
+  padding: 5px 0;
+  min-height: 25px;
+  top: calc(50% - 12px);
+}
+
+.lock {
+  top: 0;
+  right: 0;
+}
+
+/* 当被选中激活 */
+.item-active {
+  background-color: #51a7f825;
+}

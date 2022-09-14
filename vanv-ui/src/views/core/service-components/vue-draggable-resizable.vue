@@ -129,16 +129,16 @@ export default {
       type: Boolean,
       default: true,
     },
-    scale: {
-      type: [Number, Array],
-      default: 1,
-      validator: (val) => {
-        if (typeof val === "number") {
-          return val > 0;
-        }
-        return val.length === 2 && val[0] > 0 && val[1] > 0;
-      },
-    },
+    // scale: {
+    //   type: [Number, Array],
+    //   default: 1,
+    //   validator: (val) => {
+    //     if (typeof val === "number") {
+    //       return val > 0;
+    //     }
+    //     return val.length === 2 && val[0] > 0 && val[1] > 0;
+    //   },
+    // },
     // 锁定宽高比
     lockAspectRatio: {
       type: Boolean,
@@ -146,20 +146,20 @@ export default {
     },
     w: {
       type: [Number, String],
-      default: 200,
+      default: 40,
       validator: (val) => {
         if (typeof val === "number") {
-          return val > 0;
+          return val >= 0;
         }
         return val === "auto";
       },
     },
     h: {
       type: [Number, String],
-      default: 200,
+      default: 40,
       validator: (val) => {
         if (typeof val === "number") {
-          return val > 0;
+          return val >= 0;
         }
         return val === "auto";
       },
