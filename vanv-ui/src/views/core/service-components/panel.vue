@@ -7,7 +7,6 @@
       <li v-for="(v, k) in comList" :key="k" class="mb-2" draggable="false">
         <div
           class="title flex justify-between px-2 align-center"
-          :class="{ active: active == k }"
           @click="active = k"
         >
           <div class="pl-4">
@@ -16,10 +15,10 @@
           </div>
           <div>
             <el-button
-              :icon="active !== k ? 'el-icon-plus' : 'el-icon-minus'"
+              :icon="!v.show? 'el-icon-plus' : 'el-icon-minus'"
               type="text"
               circle
-              @click="active = k"
+              @click="v.show=!v.show"
               act
             ></el-button>
           </div>
@@ -30,7 +29,7 @@
           下拉内容区域 
           ***********
           -->
-        <div v-show="active == k" class="overflow-hidden">
+        <div v-show="v.show" class="overflow-hidden">
           <ul class="static-image gr-4 px-4 py-5 flex swing-in-top-fwd">
             <li
               class="flex flex-col text-center flex-s"
@@ -83,16 +82,19 @@ export default {
           title: "静态模板",
           icon: "el-icon-menu",
           imageList: [...staticImage, ...svgList],
+          show: true,
         },
         {
           title: "动态模板",
           icon: "el-icon-c-scale-to-original",
           imageList: [...dynamicImage],
+          show: true,
         },
         {
           title: "文本属性",
           icon: "el-icon-film",
           imageList: [],
+          show: true,
         },
       ],
     };
@@ -120,7 +122,7 @@ export default {
     },
   },
   computed: {
-    ...mapGetters(["config", "stage","templateList"]),
+    ...mapGetters(["config", "stage", "templateList"]),
     comList() {
       let res = this.list.filter((item) => {
         item.imageList = item.imageList.filter((el) => {

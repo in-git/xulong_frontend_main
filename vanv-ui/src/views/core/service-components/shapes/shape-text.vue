@@ -25,7 +25,7 @@
     </config-panel>
 
     <config-panel title="字体" align="bottom">
-      <el-select v-model="fontSize" placeholder="请选择">
+      <el-select v-model="fontFamily" placeholder="请选择">
         <el-option
           v-for="item in fontFamilyList"
           :key="item.value"
@@ -115,11 +115,15 @@ export default {
       textColor: "black",
       fontFamilyList: [
         {
-          value: "ZFULL",
-          label: "ZFULL",
+          value: "默认字体",
+          label: "",
+        },
+        {
+          value: "zfull",
+          label: "zfull",
         },
       ],
-      fontFamily: "",
+      fontFamily: "默认字体",
     };
   },
   computed: {
@@ -155,6 +159,11 @@ export default {
     textColor(color) {
       setById.call(this, this.id, {
         textColor: color.value,
+      });
+    },
+    fontFamily(fontFamily) {
+      setById.call(this, this.id, {
+        fontFamily: fontFamily,
       });
     },
   },

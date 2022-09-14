@@ -111,7 +111,8 @@ export default {
         textDecoration: item.decoration,
         fontStyle:item.fontStyle?'italic':'normal',
         fontSize:item.fontSize+'px',
-        color:item.textColor
+        color:item.textColor,
+        fontFamily:item.fontFamily
       };
     },
   },
