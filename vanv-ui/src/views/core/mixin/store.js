@@ -1,4 +1,5 @@
 import undoRedoManager from "../mixin/redo.undo";
+import { getMaxZIndex } from "./store.utils";
 
 /* 设置整体画布 */
 export const setStage = function (value) {
@@ -13,7 +14,6 @@ export const zoom = function (number) {
 export const resetStage = function () {
   this.$store.commit("template/resetStage");
 };
-
 
 /* 添加值 */
 export const add = function (shape) {
@@ -132,4 +132,3 @@ export const setSelectedGroup = function (config) {
 export const setTemplateList = function (list) {
   this.$store.commit("template/setTemplateList", list);
 };
-

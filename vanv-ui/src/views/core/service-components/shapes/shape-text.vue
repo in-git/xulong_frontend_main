@@ -64,7 +64,6 @@ export default {
           actions: (item) => {
             item.active = !item.active;
             var item = getById.call(this, this.id);
-            console.log(item.decoration);
             if (item.decoration === "line-through" || !item.decoration) {
               setDecoration.call(this, "underline");
             } else if (item.decoration === "underline") {
@@ -80,7 +79,6 @@ export default {
           actions: (item) => {
             item.active = !item.active;
             var item = getById.call(this, this.id);
-            console.log(item.decoration);
             if (item.decoration === "underline" || !item.decoration) {
               setDecoration.call(this, "line-through ");
             } else if (item.decoration === "line-through ") {
@@ -109,7 +107,7 @@ export default {
     ...mapGetters(["active", "id", "templateList"]),
   },
   mounted() {
-    Array.from({ length: 12 }, (v, i) => i + 1).forEach((item) => {
+    Array.from({ length: 21 }, (v, i) => i + 1).forEach((item) => {
       this.fontSzieList.push({
         value: 11 + item,
         label: 11 + item + "px",

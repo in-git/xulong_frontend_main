@@ -37,12 +37,12 @@
           <div :style="comParentStyle" class="absolute" :key="stage.w">
             <!-- 子列表 -->
             <vue-draggable-resizable
-              v-for="item in templateList"
+              v-for="(item, key) in templateList"
               :className="`subitem-class ${
                 item.hasBorder ? 'has-border' : 'no-border'
               }`"
               classNameActive="subitem-active"
-              :key="item.z"
+              :key="key"
               :parent="item.parent"
               :w="item.w"
               :h="item.h"
@@ -142,7 +142,7 @@
             :h="group.h"
             v-if="selectedGroup.show"
             :onDrag="selectDrag"
-            :z="100"
+            :scaleRatio="stage.scale"
           ></vue-draggable-resizable>
           <!-- 属性配置区域 -->
           <!-- 宽高 -->
@@ -199,8 +199,6 @@ import subitemMixin from "./mixins/subitems.mixin";
 import stageMixin from "./mixins/stage.mixin";
 import {
   add,
-  getById,
-  getCollide,
   redoAttr,
   resetSelectedGroup,
   resetStage,
@@ -212,8 +210,9 @@ import {
   zoom,
 } from "../mixin/store";
 import ManNav from "./man-nav.vue";
-import { collide, isImage } from "../mixin/utils";
+import { isImage } from "../mixin/utils";
 import Help from "./help.vue";
+import { getCollide, getById } from "../mixin/store.utils";
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
@@ -302,7 +301,34 @@ export default {
       if (config.lock == false) {
         setId.call(this, config.id);
       }
-  
+      let list = getCollide.call(this, config.id);
+      if (list.length !== 0) {
+        var maxZ = Math.max(
+          ...list
+            .reduce((acc, item) => {
+              acc.push(item.z);
+              return acc;
+            }, [])
+            .sort((a, b) => b.z - a.z)
+        );
+        getById;
+        var current = getById.call(this, config.id);
+
+        if (config.z !== maxZ) {
+          let currentz = current.z;
+          this.templateList.find((item) => {
+            if (item.z === maxZ) {
+              item.z = 0;
+              current.z = maxZ;
+              item.z = currentz;
+              return item;
+            }
+          });
+
+          // current.z = maxZ;
+        }
+      }
+
       setActive.call(this, config);
       var { x, y, w, h } = this.active;
       redoAttr.call(this, { x, y, w, h });

@@ -7,6 +7,7 @@ import {
   setStage,
   setSelectedGroup,
   setActive,
+  resetSelectedGroup,
 } from "../../mixin/store";
 
 /* 主画布的相关操作 */
@@ -116,7 +117,7 @@ export default {
         this.group.w = 0;
         this.group.h = 0;
         this.group.list = new Set();
-
+        resetSelectedGroup.call(this);
         /* 拖拽的框 */
         this.selector.bx = this.selector.x = event.x;
         this.selector.by = this.selector.y = event.y;
