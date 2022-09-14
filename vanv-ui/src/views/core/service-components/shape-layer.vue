@@ -9,10 +9,10 @@
       >
         <li
           class="px-4 py-2 mb-2 flex justify-between align-center"
-          @mouseover="mouseover(item)"
+          @mouseenter="mouseenter(item)"
           @mouseleave="mouseleave"
-          v-for="item in comTemplateList"
-          :key="item.id"
+          v-for="(item,key) in comTemplateList"
+          :key="key"
         >
           <div>{{ item.desc }} {{ item.z }}</div>
           <div>
@@ -72,12 +72,13 @@ export default {
       item.z = maxIndex + 1;
       console.log(item);
     },
-    mouseover(item) {
+    mouseenter(item) {
+      console.log("enter",item.id);
       setActive.call(this, item);
       // setId.call(this, item.id);
     },
     mouseleave() {
-      clearActive.call(this)
+      setActive.call(this, { id: null });
     },
   },
 };

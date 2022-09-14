@@ -69,6 +69,7 @@
               @resizestop="onResizestop"
               @dragstop="onDragStop"
               @contextmenu.stop.prevent="onContextmenu(item)"
+              :class="[!!active && active.id === item.id ? 'item-active' : '']"
             >
               <!-- 矩形 -->
               <div
@@ -310,6 +311,7 @@ export default {
     /* 失去状态清空配置 */
     onDeactivated() {
       setId.call(this, "");
+      // setActive.call(this, null);
       resetSelectedGroup.call(this);
     },
     /* 激活 */

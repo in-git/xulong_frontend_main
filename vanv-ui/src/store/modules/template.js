@@ -35,7 +35,7 @@ const state = {
 
   id: "",
   /* 激活图形的参数 */
-  active: null,
+  active: undefined,
   /* 框选中的数组 */
   selectedGroup: {
     list: [],
@@ -102,9 +102,7 @@ const mutations = {
     if (!state.active) {
       state.active = {};
     }
-    for (const key in config) {
-      state.active[key] = config[key];
-    }
+    state.active=config
   },
   /* 根据当前ID设置图形的属性 */
   setShapeConfig(state, config) {

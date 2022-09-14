@@ -64,28 +64,22 @@ export function keyMap() {
     /* 复制 */
     "ctrl+c": {
       keydown: () => {
-        if (this.active.editable && !this.active.editable) {
-          copyShape.call(this);
-        }
+        copyShape.call(this);
       },
       desc: "复制并粘贴图形",
       keys: ["ctrl", "c"],
     },
     "ctrl+x": {
       keydown: () => {
-        if (this.active.editable && !this.active.editable) {
-          setActive.call(this, this.active);
-          deleteCurrentShape.call(this);
-        }
+        setActive.call(this, this.active);
+        deleteCurrentShape.call(this);
       },
       desc: "剪切当前图形",
       keys: ["ctrl", "x"],
     },
     "ctrl+v": {
       keydown: () => {
-        if (this.active.editable && !this.active.editable) {
-          copyShape.call(this);
-        }
+        copyShape.call(this);
       },
       desc: "粘贴图形",
       keys: ["ctrl", "v"],
