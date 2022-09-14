@@ -75,8 +75,8 @@
                 :id="item.id"
                 v-if="item.class === 'rect'"
                 :class="[item.class, 'flex', item.rectClass]"
-                @dblclick="rectChangeText(item)"
-                @keydown.ctrl.enter.stop.prevent="rectComfirm(item)"
+                @dblclick="changeTextMode(item)"
+                @keydown.ctrl.enter.stop.prevent="textComfirm(item)"
                 @keyup.stop="() => false"
                 :style="rectStyle(item)"
               >
@@ -90,7 +90,7 @@
                 <textarea
                   v-else
                   class="w-100 h-100"
-                  @blur="rectComfirm(item)"
+                  @blur="textComfirm(item)"
                   v-model="item.text"
                 >
                 </textarea>
@@ -100,10 +100,25 @@
               <div
                 :id="item.id"
                 v-if="item.class === 'text'"
-                class="text"
+                class="text w-100 h-100"
                 :style="textStyle(item)"
+                @keyup.stop="() => false"
+                @dblclick="changeTextMode(item)"
+                @keydown.ctrl.enter.stop.prevent="textComfirm(item)"
               >
-                {{ item.text }}{{ item.h }}
+                <div
+                  v-text="item.text"
+                  v-if="!item.editable"
+                  class="w-100 h-100"
+                ></div>
+                <textarea
+                  v-else
+                  class="w-100 h-100"
+                  @blur="textComfirm(item)"
+                  v-model="item.text"
+                  :style="{ height: item.h + 'px' }"
+                >
+                </textarea>
               </div>
               <!-- 
               ******

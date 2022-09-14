@@ -77,7 +77,8 @@ export default {
       showContextmenu.call(this, x, y, this.subItemContextmenuList);
     },
     /* 矩形改变文字内容 */
-    rectChangeText(item) {
+    changeTextMode(item) {
+      console.log("run");
       let dom = document.getElementById(item.id);
       setShapeConfig.call(this, {
         draggable: false,
@@ -87,7 +88,7 @@ export default {
         text: dom.textContent,
       });
     },
-    rectComfirm(item) {
+    textComfirm(item) {
       item.draggable = true;
       item.editable = false;
     },
