@@ -11,7 +11,7 @@
           class="px-4 py-2 mb-2 flex justify-between align-center"
           @mouseenter="mouseenter(item)"
           @mouseleave="mouseleave"
-          v-for="(item,k) in comTemplateList"
+          v-for="(item, k) in comTemplateList"
           :key="k"
           :id="`id-${item.id}`"
         >
@@ -72,14 +72,13 @@ export default {
     },
     end({ item }) {
       var endId = item.id;
-      console.log(endId);
     },
     up(item) {
       var maxIndex = getMaxZIndex.call(this);
       item.z = maxIndex + 1;
     },
     mouseenter(item) {
-      this.$bus.$emit("isLight", true);
+      this.$bus.$emit("activeId", item.id);
       // setId.call(this, item.id);
     },
     down(item) {
@@ -87,7 +86,7 @@ export default {
       console.log(minIndex);
     },
     mouseleave() {
-      this.$bus.$emit("isLight", false);
+      this.$bus.$emit("activeId", null);
       // setId.call(this,null)
     },
   },
