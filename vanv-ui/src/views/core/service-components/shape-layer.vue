@@ -1,26 +1,36 @@
 <template>
   <div>
     <ul v-if="templateList.length > 0">
-      <li
-        class="px-4 py-3 mb-2 flex justify-between align-center"
-        v-for="(item,key) in templateList"
-        :key="key"
+      <draggable
+        v-model="comTemplateList"
+        group="people"
+        @start="drag = true"
+        @end="drag = false"
       >
-        <div>{{ item.desc }} {{ item.z }}</div>
-        <div>
-          <el-button type="text" size="mini">
-            <i class="el-icon-sort-down"></i
-          ></el-button>
-          <el-button
-            type="text"
-            size="mini"
-            @click="up(item)"
-            :disabled="templateList.length === item.z"
-          >
-            <i class="el-icon-sort-up"></i
-          ></el-button>
-        </div>
-      </li>
+        <li
+          class="px-4 py-2 mb-2 flex justify-between align-center"
+          @mouseover="mouseover(item)"
+          @mouseleave="mouseleave"
+          v-for="item in comTemplateList"
+          :key="item.id"
+        >
+          <div>{{ item.desc }} {{ item.z }}</div>
+          <div>
+            <el-button type="text" size="mini">
+              <i class="el-icon-sort-down"></i>
+            </el-button>
+            <el-button
+              type="text"
+              size="mini"
+              @click="up(item)"
+              :disabled="item.z === maxIndex"
+            >
+              <!-- :disabled="templateList.length === item.z" -->
+              <i class="el-icon-sort-up"> </i>
+            </el-button>
+          </div>
+        </li>
+      </draggable>
     </ul>
     <empty v-else />
   </div>
@@ -29,42 +39,45 @@
 <script>
 import { mapGetters } from "vuex";
 import empty from "../components/empty.vue";
-import { collide } from "../mixin/utils";
-
+import { clearActive, setActive, setId, setTemplateList } from "../mixin/store";
+import { getMaxZIndex } from "../mixin/store.utils";
+import draggable from "vuedraggable";
 export default {
-  components: { empty },
+  components: { empty, draggable },
   computed: {
     ...mapGetters(["templateList"]),
+    comTemplateList: {
+      get() {
+        return this.templateList;
+      },
+      set(value) {
+        setTemplateList.call(this, value);
+      },
+    },
   },
   data() {
-    return {};
+    return {
+      maxIndex: 1,
+    };
+  },
+  mounted() {
+    let maxIndex = getMaxZIndex.call(this);
+    this.maxIndex = !maxIndex ? 1 : maxIndex;
+    console.log(this.maxIndex);
   },
   methods: {
     up(item) {
-      let arr = [],
-        temp;
-      this.templateList.forEach((node) => {
-        if (node === item) {
-          return;
-        } else {
-          var isCollide = collide(node, item);
-          if (isCollide) {
-            arr.push(node);
-          }
-        }
-      });
-      arr = arr.sort((a, b) => {
-        return b.z - a.z;
-      });
-      var target = arr.find((obj) => {
-        if (obj.z > item.z) {
-          return obj;
-        }
-      });
-      if (!target) return;
-      temp = target.z;
-      target.z = item.z;
-      item.z = temp;
+      var maxIndex = getMaxZIndex.call(this);
+      console.log(maxIndex);
+      item.z = maxIndex + 1;
+      console.log(item);
+    },
+    mouseover(item) {
+      setActive.call(this, item);
+      // setId.call(this, item.id);
+    },
+    mouseleave() {
+      clearActive.call(this)
     },
   },
 };

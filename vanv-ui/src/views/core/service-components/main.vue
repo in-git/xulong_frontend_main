@@ -158,6 +158,7 @@
             v-if="selectedGroup.show"
             :onDrag="selectDrag"
             :scaleRatio="stage.scale"
+            :z="1000"
           ></vue-draggable-resizable>
           <!-- 属性配置区域 -->
           <!-- 宽高 -->

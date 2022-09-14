@@ -89,8 +89,9 @@ $nav-height: 50px;
     height: 100%;
   }
 
- 
+
 }
+
 textarea {
   resize: none;
   min-height: 0 !important;
@@ -98,10 +99,12 @@ textarea {
   border: none;
   outline: none;
   padding: 0;
-  &::-webkit-scrollbar{
+
+  &::-webkit-scrollbar {
     display: none;
   }
 }
+
 .no-border {
   border: 1px dashed #eee;
 }
@@ -141,4 +144,9 @@ textarea {
 .lock {
   top: 0;
   right: 0;
+}
+
+/* 当被选中激活 */
+.item-active {
+  background-color: #51a7f825;
 }

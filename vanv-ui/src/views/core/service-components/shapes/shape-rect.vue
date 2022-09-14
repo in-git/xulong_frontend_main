@@ -69,7 +69,7 @@ export default {
       });
     },
     hasBorder(value) {
-      console.log(value, "change");
+      console.log("change",value);
       setById.call(this, this.id, {
         hasBorder: value.value,
       });

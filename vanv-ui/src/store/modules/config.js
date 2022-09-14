@@ -21,7 +21,7 @@ const state = {
     draggable: true,
     // 是否禁止改变大小
     resizable: true,
-    // zIndex
+    // 图层顺序
     z: 0,
     /* 控制手柄显示 */
     handles: ["tl", "tm", "tr", "mr", "br", "bm", "bl", "ml"],
