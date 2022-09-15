@@ -30,8 +30,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-._slider_switch_{
-  $hh:15px;
+._slider_switch_ {
+  $hh: 15px;
   height: $hh;
   line-height: $hh;
 }
@@ -43,13 +43,13 @@ li {
   border-bottom: 1px solid #eee;
   padding: 6px 0;
   &:first-child {
-    border-top-left-radius: 10px;
+    border-top-left-radius: 5px;
     border-left: 1px solid #eee;
-    border-bottom-left-radius: 10px;
+    border-bottom-left-radius: 5px;
   }
   &:last-child {
-    border-top-right-radius: 10px;
-    border-bottom-right-radius: 10px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
     border-right: 1px solid #eee;
   }
 }

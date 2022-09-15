@@ -33,6 +33,5 @@ export default {
 <style lang="scss" scoped>
 .config-panel{
   min-height: 50px;
-  line-height: 50px;
 }
 </style>

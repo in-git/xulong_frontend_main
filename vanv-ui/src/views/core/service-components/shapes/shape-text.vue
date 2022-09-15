@@ -1,26 +1,15 @@
 <template>
   <div>
-    <div class="text-bold">装饰配置</div>
-    <ul class="flex justify-between font-style mt-4 py-2 px-4">
-      <li
-        class="flex align-center cursor-pointer"
-        v-for="(v, k) in fontStyleList"
-        :key="k"
-        @click="v.actions(v)"
-        :class="{ active: v.active }"
-      >
-        <img :src="v.img" width="24px" alt="img" />
-      </li>
-    </ul>
-    <el-divider></el-divider>
-
     <!-- 折叠面板 -->
     <config-collapse
       :title="'字体配置'"
       :active="collapse.baseConfig"
       @toggle="collapse.baseConfig = !collapse.baseConfig"
     >
-      <config-panel title="字体大小" align="bottom">
+      <config-panel title="字体大小" align="center">
+        <el-input v-model="text" />
+      </config-panel>
+      <config-panel title="字体大小" align="center">
         <el-select v-model="fontSize" placeholder="请选择">
           <el-option
             v-for="item in fontSzieList"
@@ -31,7 +20,7 @@
           </el-option>
         </el-select>
       </config-panel>
-      <config-panel title="字体" align="bottom">
+      <config-panel title="字体" align="center">
         <el-select v-model="fontFamily" placeholder="请选择">
           <el-option
             v-for="item in fontFamilyList"
@@ -51,7 +40,22 @@
       <config-panel title="背景颜色">
         <color-picker :color.sync="bgcolor" :active="bgcolor"></color-picker>
       </config-panel>
+
+      <config-panel title="字体装饰" align="center">
+        <ul class="flex justify-between font-style py-1 px-4">
+          <li
+            class="flex align-center cursor-pointer justify-center"
+            v-for="(v, k) in fontStyleList"
+            :key="k"
+            @click="v.actions(v)"
+            :class="{ active: v.active }"
+          >
+            <img :src="v.img" width="18" alt="img" />
+          </li>
+        </ul>
+      </config-panel>
     </config-collapse>
+
     <el-divider></el-divider>
 
     <!-- 文本对齐 -->
@@ -68,12 +72,14 @@
       </config-panel>
 
       <config-panel title="自动宽高">
-        <slider-switch
+        <!-- <slider-switch
           :list="autoWH.list"
           :active.sync="autoWH.value"
-        ></slider-switch>
+        ></slider-switch> -->
+        <el-button class="w-100" size="mini" @click="verify">校准</el-button>
       </config-panel>
-      <config-panel title="文本对齐" align="top" v-if="!autoWH.value">
+
+      <config-panel title="文本对齐" align="top" class="mt-2">
         <flex-position></flex-position>
       </config-panel>
     </config-collapse>
@@ -101,6 +107,7 @@ export default {
   },
   data() {
     return {
+      text: "",
       /* 激活字体样式选择 */
       fontStyleList: [
         {
@@ -205,24 +212,26 @@ export default {
   },
   methods: {
     /* 获取文本宽高 */
-    getTextWH(item) {
-      if (!this.autoWH.run) return;
-      const canvas = document.getElementById("canvas");
-      var context = canvas.getContext("2d");
-      context.font = item.fontSize + " " + item.fontFamily;
+    verify() {
+      var item = getById.call(this, this.id);
       var div = document.createElement("div");
       div.style.fontFamily = item.fontFamily;
       div.style.display = "inlne";
       div.style.fontSize = item.fontSize + "px";
       div.style.opacity = 0;
       div.style.position = "fixed";
-      // div.style.top="0px"
-      // div.style.left="50%"
-      // div.style.zIndex = 1000
       div.innerText = item.text;
+      div.width = item.w+'px';
+      div.height = item.text+'px';
+      div.style.whiteSpace = item.wrap ? "initial" : "nowrap";
       document.body.append(div);
       var { width: w, height: h } = div.getBoundingClientRect();
-      setById.call(this, this.id, {
+      console.log(w, h);
+      // setById.call(this, this.id, {
+      //   w,
+      //   h,
+      // });
+      this.setAttr({
         w,
         h,
       });
@@ -250,8 +259,9 @@ export default {
         this.fontSize = item.fontSize;
         this.bgcolor = item.bgcolor;
         this.textColor = item.textColor;
-
-        this.getTextWH(item);
+        this.text = item.text;
+        this.wrap.value = item.wrap;
+        this.verify()
       },
       immediate: true,
     },
@@ -285,6 +295,11 @@ export default {
       console.log(value);
       this.setAttr({
         wrap: value,
+      });
+    },
+    text(text) {
+      this.setAttr({
+        text,
       });
     },
   },

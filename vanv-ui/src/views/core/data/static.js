@@ -58,7 +58,7 @@ export default [
       /* 描述信息 */
       desc: "文字",
       /* 默认字体 */
-      text: "文本字sadasdasd体",
+      text: "普通文本",
       /* 最小拉伸高度 */
       textColor: "black",
       /* 背景颜色 */
