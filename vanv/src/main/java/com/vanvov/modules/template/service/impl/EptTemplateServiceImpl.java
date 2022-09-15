@@ -1,28 +1,36 @@
 package com.vanvov.modules.template.service.impl;
 
-    import com.vanvov.common.utils.PageUtils;
+import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.StrUtil;
+import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.Constants;
 import com.vanvov.common.core.page.TableDataInfo;
-
+import com.vanvov.common.utils.DateUtils;
+import com.vanvov.common.utils.PageUtils;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.modules.template.bo.EptTemplateEditBo;
+import com.vanvov.modules.template.bo.EptTemplateQueryBo;
+import com.vanvov.modules.template.domain.EmbeddedRegion;
+import com.vanvov.modules.template.domain.EptTemplate;
+import com.vanvov.modules.template.enums.TemplateStatus;
+import com.vanvov.modules.template.mapper.EptTemplateMapper;
+import com.vanvov.modules.template.service.IEptTemplateService;
+import com.vanvov.modules.template.vo.EptTemplateVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.vanvov.modules.priceTag.service.IEptPriceTagService;
-import com.vanvov.modules.template.bo.EptTemplateEditBo;
-import com.vanvov.modules.template.bo.EptTemplateQueryBo;
-import com.vanvov.modules.template.domain.EptTemplate;
-import com.vanvov.modules.template.enums.TemplateStatus;
-import com.vanvov.modules.template.mapper.EptTemplateMapper;
-import com.vanvov.modules.template.vo.EptTemplateVo;
-
-import cn.hutool.core.bean.BeanUtil;
-import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.util.StrUtil;
-
-import com.vanvov.modules.template.service.IEptTemplateService;
-
+import javax.imageio.ImageIO;
+import java.awt.*;
+import java.awt.font.TextAttribute;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.text.AttributedString;
 import java.util.List;
 
 /**
@@ -33,6 +41,9 @@ import java.util.List;
  */
 @Service
 public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTemplate> implements IEptTemplateService {
+
+	private static final String PREVIEW_IMAGE_FORMAT = "jpg";
+	private static final int TEXT_FONTSIZE_DEFAULT = 12;
 
 	@Autowired
 	private IEptPriceTagService iEptPriceTagService;
@@ -76,4 +87,218 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 		return this.updateById(update);
 	}
 
+	/**
+	 * @author zsj
+	 * @DateTime 2022年9月13日 上午09:44:26
+	 * @serverComment
+	 *			预览模板（展示图片）
+	 * @param jsonTplMetaData 前端传来的（新绘）模板的元数据信息（宽度、高度等）
+	 * @return String
+	 *          图片的url字符串（返给前端）
+	 */
+	@Override
+	public String previewTemplate(JSONObject jsonTplMetaData) throws IOException, NoSuchFieldException, IllegalAccessException {
+		String[] strArrayPrepared = this.preparePreview(PREVIEW_IMAGE_FORMAT);
+
+		if (strArrayPrepared == null) {
+			return "";
+		}
+
+		//JSONObject.parseObject(jsonTplMetaData.getString("stage"))会报错-实参的结果是由=号分割的LinkedHashMap结构！
+		JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
+
+		int iTplWidth = jsonStage.getIntValue("w");
+		int iTplHeight = jsonStage.getIntValue("h");
+
+		// （内嵌的）框型的起始点坐标
+		int iX, iY;
+
+		Color colorBorder, colorText, colorShapeBG;
+		Font fontForText;
+		String strFontFamily, strFontSize;
+		int iFontSize;
+		FontMetrics fontMetrics;
+
+		// 1.处理（底图）模板的描绘......
+
+		// 新建画布（底图）
+		BufferedImage image = new BufferedImage(iTplWidth, iTplHeight, BufferedImage.TYPE_INT_BGR);
+
+		Graphics2D g2D = image.createGraphics(); //创建画笔
+
+		// 为模板画（白色）背景色（默认黑色）
+		g2D.setColor(Color.WHITE);
+		g2D.fillRect(0, 0, iTplWidth, iTplHeight);
+
+		// 2.处理内嵌图形/文本等的描绘......
+
+		//List<EmbeddedRegion> templateList = JSONObject.parseArray(jsonTplMetaData.getJSONArray("templateList").toJSONString(), EmbeddedRegion.class);
+		List<EmbeddedRegion> templateList = jsonTplMetaData.getJSONArray("templateList").toJavaList(EmbeddedRegion.class);
+		templateList.sort(new RegionComparator());
+
+		//=====对于每个内嵌图形逐一处理...=====
+
+		String strShapeType, strBorderColor, strText, strTextColor, strBgColor;
+		int iShapeWidth, iShaperHeight, iBorderWidth/*, iBorderRadius*/;
+		boolean bHasBorder;
+
+		for (EmbeddedRegion regionLocal : templateList) {
+			strShapeType = regionLocal.getShapeClass(); //jsonImgData.getString("class");
+			iShapeWidth = regionLocal.getWidth(); //jsonImgData.getIntValue("width");
+			iShaperHeight = regionLocal.getHeight(); //"height"
+
+			bHasBorder = regionLocal.isHasBorder();
+			strBorderColor = regionLocal.getBorderColor(); //"borderColor"
+			iBorderWidth = regionLocal.getBorderWidth(); //"borderWidth"
+			//iBorderRadius = regionLocal.getBorderRadius(); //备用
+			strText = regionLocal.getText(); //text"
+			strTextColor = regionLocal.getTextColor(); //"textColor"
+			strBgColor = regionLocal.getBgColor(); //"bgcolor"
+
+
+			strFontFamily = regionLocal.getFontFamily(); //字体名称（例如zfull，表示Zfull-GB）
+			strFontSize = regionLocal.getFontSize(); //字体大小（例如，18px）
+
+			if (StrUtil.isNotEmpty(strFontSize)) {
+				iFontSize = Integer.parseInt(strFontSize.substring(0, strFontSize.length() - 2)); //18px -> 18
+			} else {
+				iFontSize = TEXT_FONTSIZE_DEFAULT; //没有提供，则设置为默认值
+			}
+
+			colorShapeBG = (Color) Color.class.getField(strBgColor).get(null); //框型背景色
+			colorBorder = (Color) Color.class.getField(strBorderColor).get(null); //框型边缘色
+			colorText = (Color) Color.class.getField(strTextColor).get(null); //文本前景色
+
+			// 2.1处理内嵌框型的描绘...
+
+			iX = regionLocal.getOffsetX();
+			iY = regionLocal.getOffsetY();
+
+			if (bHasBorder) {
+				g2D.setColor(colorBorder);
+				g2D.setStroke(new BasicStroke(iBorderWidth)); //框型的边缘粗度
+			}
+
+			switch (strShapeType) {
+				case "rect": //矩形
+					// 绘制框型的外观（边线）
+					g2D.drawRect(iX, iY, iShapeWidth, iShaperHeight);
+
+					// 为此框型填充底色（默认白色）
+					g2D.setColor(colorShapeBG);
+					g2D.fillRect(iX + 1, iY + 1, iShapeWidth - 1, iShaperHeight - 1); //偏移1是因为左上角两条边线显示不出
+					break;
+				case "oval": //椭圆（圆形为其特例，即width=height时的椭圆）
+					// ...
+					g2D.drawOval(iX, iY, iShapeWidth, iShaperHeight);
+
+					// ...
+					g2D.setColor(colorShapeBG);
+					g2D.fillOval(iX, iY, iShapeWidth, iShaperHeight);
+					break;
+				case "arc": //弧形
+					// ...
+					g2D.drawArc(iX, iY, iShapeWidth, iShaperHeight, 30, 60); //测试数据（待接收传参）
+
+					// ...
+					g2D.setColor(colorShapeBG);
+					g2D.fillArc(iX, iY, iShapeWidth, iShaperHeight, 30, 60); //...
+					break;
+				case "roundRect": //圆角矩形
+					// ...
+					g2D.drawRoundRect(iX, iY, iShapeWidth, iShaperHeight, 40, 80); //...
+
+					// ...
+					g2D.setColor(colorShapeBG);
+					g2D.fillRoundRect(iX, iY, iShapeWidth, iShaperHeight, 40, 80); //...
+					break;
+				case "polyGon": //多边形
+					// 以六边形为例
+					Polygon polygon = new Polygon(new int[]{10, 180, 90, 110, 130, 50}, new int[]{15, 55, 95, 115, 135, 180}, 6); //...
+					// ...
+					g2D.drawPolygon(polygon);
+
+					// ...
+					g2D.setColor(colorShapeBG);
+					g2D.fillPolygon(polygon);
+					break;
+				default:
+					break;
+			}
+
+			// 2.2处理内嵌文本的描绘...
+
+			if (StrUtil.isNotEmpty(strText)) {
+				if (strFontFamily.toLowerCase().equals("zfull")) {
+					fontForText = new Font("Zfull-GB", Font.PLAIN, iFontSize);
+				} else {
+					fontForText = new Font(strFontFamily, Font.PLAIN, iFontSize);
+				}
+
+				AttributedString attrString = new AttributedString(strText);
+				attrString.addAttribute(TextAttribute.FONT, fontForText);
+				attrString.addAttribute(TextAttribute.FOREGROUND, colorText);
+
+				// 其他可能用到的属性（待接收传参）...例如：
+				//attrString.addAttribute(TextAttribute.STRIKETHROUGH, TextAttribute.STRIKETHROUGH_ON);
+				//attrString.addAttribute(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+
+				fontMetrics = g2D.getFontMetrics(fontForText);
+				///int iTextWidth = fontMetrics.stringWidth(strText);
+				int iFontHeight = fontMetrics.getHeight();
+
+				/// 使文本位置居中（或者接收传参）...
+				//int iTextWidthTrimed = (iShapeWidth - iTextWidth) / 2;
+				//int iTextHeightTrimed = (iShaperHeight - iFontHeight) / 2;
+				//g2D.drawString(attrString.getIterator(), iX + iTextWidthTrimed, iY + iTextHeightTrimed);
+
+				// 使文本从内嵌框型的左上角开始绘制（或者接收实参值）...
+				g2D.drawString(attrString.getIterator(), iX, iY + Math.round(0.8 * iFontHeight)); //纵向调整（使得文本落于框型内）
+			}
+		}
+
+		g2D.dispose(); //释放画笔资源
+
+		ImageIO.write(image, PREVIEW_IMAGE_FORMAT, new File(strArrayPrepared[0]));
+
+		return strArrayPrepared[1];
+	}
+
+	/**
+	 * @author zsj
+	 * @DateTime 2022年9月15日 下午14:06:27
+	 * @serverComment
+	 *			辅助方法
+	 * @param strImgFileFormat 预览图片的格式
+	 * @return String[]
+	 *          0：输出图片时文件全路径；1：待返回前端的图片的url
+	 */
+	private String[] preparePreview(String strImgFileFormat) {
+		String[] strArrayReturn = new String[2];
+
+		// 以下，假设application.yml中的vanv.profile的配置为：/home/soft/springboot/epts/uploadPath
+		String strNewPathFile = DateUtils.datePath() + "/" + IdUtil.fastUUID() + "." + strImgFileFormat; //例如：2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
+		String strUploadFullPath = VanvConfig.getUploadPath(); //亦即：/home/soft/springboot/epts/uploadPath/upload
+		String strFileFullPath = strUploadFullPath + "/" + strNewPathFile; //亦即：/home/soft/springboot/epts/uploadPath/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
+
+		int iLastUploadPathIndex = VanvConfig.getProfile().length() + 1; //亦即："/home/soft/springboot/epts/uploadPath/u".length()
+		String strLastUploadPathName = StrUtil.subSuf(strUploadFullPath, iLastUploadPathIndex); //亦即：upload
+		String strFileNameRet = Constants.RESOURCE_PREFIX + "/" + strLastUploadPathName + "/" + strNewPathFile; //亦即：/profile/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
+
+		File fileOutput = new File(strFileFullPath);
+
+		// 确保待写出文件所在的各级目录（缺少的就创建）
+		if (!fileOutput.exists()) {
+			if (!fileOutput.getParentFile().exists()) {
+				if (!fileOutput.getParentFile().mkdirs()) {
+					return null;
+				}
+			}
+		}
+
+		strArrayReturn[0] = strFileFullPath;
+		strArrayReturn[1] = strFileNameRet;
+
+		return strArrayReturn;
+	}
 }

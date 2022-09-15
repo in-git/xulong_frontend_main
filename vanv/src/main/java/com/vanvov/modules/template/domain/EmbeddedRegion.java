@@ -18,7 +18,8 @@ import java.io.Serializable;
 @Setter
 @EqualsAndHashCode(of={"id"})
 public class EmbeddedRegion implements Serializable {
-    private static final long serialVersionUID = -8395489140545226524L;
+    private static final long serialVersionUID = 8200570246736477611L;
+
     private String id;
 
     @JSONField(name = "class")
@@ -33,6 +34,9 @@ public class EmbeddedRegion implements Serializable {
     private int offsetY;
     @JSONField(name = "bgcolor")
     private String bgColor;
+
+    private String fontFamily;
+    private String fontSize;
 
     private boolean hasBorder;
     private int borderWidth;
