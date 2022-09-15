@@ -54,6 +54,8 @@
               :grid="item.grid"
               :z="item.z"
               :axis="item.axis"
+              :minHeight="item.minHeight"
+              :minWidth="item.minWidth"
               :lockAspectRatio="item.lockAspectRatio"
               :snap="item.snap"
               :snap-tolerance="item.snapTolerance"
@@ -123,8 +125,30 @@
                 </textarea>
               </div>
 
-              <div v-if="item.class === 'image'" :id="item.id">
-                <div>图片</div>
+              <div
+                v-if="item.class === 'image'"
+                class="image w-100 h-100"
+                :id="item.id"
+              >
+                <div
+                  v-if="item.src.length == 0"
+                  class="w-100 h-100 flex-s flex"
+                >
+                  <div>
+                    <div class="flex align-center justify-center">
+                      <el-button type="text" size="mini">点击</el-button>
+                      或
+                      <div>
+                        <el-button type="text" size="mini" disabled
+                          >拖拽</el-button
+                        >
+                      </div>
+                    </div>
+                    <div class="mt-4">图片到这里上传</div>
+                  </div>
+                </div>
+
+                <canvas :id="item.id" v-else></canvas>
               </div>
               <!-- 
               ******
@@ -318,34 +342,6 @@ export default {
       if (config.lock == false) {
         setId.call(this, config.id);
       }
-      // let list = getCollide.call(this, config.id);
-      // if (list.length !== 0) {
-      //   var maxZ = Math.max(
-      //     ...list
-      //       .reduce((acc, item) => {
-      //         acc.push(item.z);
-      //         return acc;
-      //       }, [])
-      //       .sort((a, b) => b.z - a.z)
-      //   );
-      //   getById;
-      //   var current = getById.call(this, config.id);
-
-      //   if (config.z !== maxZ) {
-      //     let currentz = current.z;
-      //     this.templateList.find((item) => {
-      //       if (item.z === maxZ) {
-      //         item.z = 0;
-      //         current.z = maxZ;
-      //         item.z = currentz;
-      //         return item;
-      //       }
-      //     });
-
-      //     // current.z = maxZ;
-      //   }
-      // }
-
       var { x, y, w, h } = config;
       redoAttr.call(this, { x, y, w, h });
     },

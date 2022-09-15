@@ -15,10 +15,10 @@
           </div>
           <div>
             <el-button
-              :icon="!v.show? 'el-icon-plus' : 'el-icon-minus'"
+              :icon="!v.show ? 'el-icon-plus' : 'el-icon-minus'"
               type="text"
               circle
-              @click="v.show=!v.show"
+              @click="v.show = !v.show"
               act
             ></el-button>
           </div>
@@ -124,7 +124,9 @@ export default {
     comList() {
       let res = this.list.filter((item) => {
         item.imageList = item.imageList.filter((el) => {
-          el.config = Object.assign(el.config, this.config);
+          // el.config = Object.assign(el.config, this.config);
+          el.config = {...this.config , ...el.config, };
+          console.log(el.config);
           return el;
         });
         return item;
