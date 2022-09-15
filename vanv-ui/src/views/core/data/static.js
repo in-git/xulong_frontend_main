@@ -93,9 +93,9 @@ export default [
     /* 私有属性,与公共属性冲突时,使用当前属性 */
     config: {
       /* 宽度 */
-      w: 50,
+      w: 150,
       /* 高度 */
-      h: 50,
+      h: 150,
       /* 类名,用于区分图片和其他图形 */
       class: "image",
       src: "",
@@ -108,9 +108,9 @@ export default [
       /* 模式类型，local：本地， goodsImage：用户上传的商品*/
       modeType: ["local", "goodsImage"],
       /* 最小宽度 */
-      minWidth: 50,
+      minWidth: 100,
       /* 最小高度 */
-      minHeight: 50,
+      minHeight: 100,
       /* 快捷键 */
       shortcutKey: "",
       /* 是否具有边框 */
