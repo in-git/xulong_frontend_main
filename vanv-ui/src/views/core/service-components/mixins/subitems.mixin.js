@@ -98,7 +98,7 @@ export default {
       };
     },
     /*  */
-    borderStyle(item) {
+    borderStyle() {
       return {
         border: "",
       };

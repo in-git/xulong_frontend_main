@@ -62,7 +62,7 @@ export default [
       /* 最小拉伸高度 */
       textColor: "black",
       /* 背景颜色 */
-      bgcolor: "bg-white",
+      bgcolor: "white",
       /* flex 对齐属性 */
       alignClass: "justify-content-center",
       /* 字体大小 */

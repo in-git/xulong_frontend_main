@@ -13,10 +13,12 @@
       </li>
     </ul>
     <el-divider></el-divider>
+
+    <!-- 折叠面板 -->
     <config-collapse
       :title="'字体配置'"
-      :active="isConfigShow"
-      @toggle="isConfigShow = !isConfigShow"
+      :active="collapse.isConfigShow"
+      @toggle="collapse.isConfigShow = !collapse.isConfigShow"
     >
       <config-panel title="字体大小" align="bottom">
         <el-select v-model="fontSize" placeholder="请选择">
@@ -76,16 +78,17 @@ export default {
           img: require("../../image/font/b.svg"),
           desc: "加粗",
           active: false,
+          keyword: "bold",
           actions: (item) => {
             bold.call(this);
             item.active = !item.active;
           },
-          keyword: "bold",
         },
         {
           img: require("../../image/font/u.svg"),
           desc: "下划线",
           active: false,
+          keyword: "decoration",
           actions: (item) => {
             item.active = !item.active;
             var item = getById.call(this, this.id);
@@ -101,6 +104,7 @@ export default {
           img: require("../../image/font/s.svg"),
           desc: "删除线",
           active: false,
+          keyword: "decoration",
           actions: (item) => {
             item.active = !item.active;
             var item = getById.call(this, this.id);
@@ -116,18 +120,27 @@ export default {
           img: require("../../image/font/i.svg"),
           desc: "倾斜",
           active: false,
+          keyword: "fontStyle",
           actions: (item) => {
             item.active = !item.active;
             setFontStyle.call(this);
           },
-          keyword: "fontStyleList",
         },
       ],
       fontSize: 12,
       fontSzieList: [],
       textColor: "black",
       bgcolor: "white",
-      isConfigShow: true,
+      collapse:{
+        isConfigShow: true,
+      },
+      
+      /* 自动计算宽高 */
+      autoWH: {
+        w: 0,
+        h: 0,
+        run: true,
+      },
       fontFamilyList: [
         {
           value: "",
@@ -157,12 +170,19 @@ export default {
     id: {
       handler(id) {
         var item = getById.call(this, id);
-        for (const key in this.fontStyleList) {
-          var index = this.fontStyleList[key].keyword;
-          this.fontStyleList[key].active = item[index];
+
+        /* 解决装饰线 */
+        if (item.decoration == "line-through") {
+          this.fontStyleList[2].active = true;
+        } else if (item.decoration === "underline") {
+          this.fontStyleList[1].active = true;
         }
+        this.fontStyleList[0].active = item.bold;
+        this.fontStyleList[3].active = item.fontStyle;
+
         this.fontSize = item.fontSize;
         this.bgcolor = item.bgcolor;
+        this.textColor = item.textColor;
       },
       immediate: true,
     },

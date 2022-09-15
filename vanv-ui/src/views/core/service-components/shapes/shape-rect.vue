@@ -14,7 +14,6 @@
     <!-- 文本配置 -->
     <config-collapse
       title="文本配置"
-      class="mt-5"
       :active="showPanel"
       @toggle="showPanel = !showPanel"
     >

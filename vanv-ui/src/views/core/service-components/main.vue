@@ -127,16 +127,10 @@
               ******
             -->
               <!-- 单个图形宽高配置 -->
-              <div
-                class="absolute shape-width"
-                v-if="id === item.id"
-              >
+              <div class="absolute shape-width" v-if="id === item.id">
                 {{ parseFloat(item.w) }}
               </div>
-              <div
-                class="absolute shape-height"
-                v-if="id === item.id"
-              >
+              <div class="absolute shape-height" v-if="id === item.id">
                 {{ parseFloat(item.h).toFixed(0) }}
               </div>
               <!-- 锁定 -->
@@ -284,12 +278,10 @@ export default {
     },
     wheelEvent(event) {
       event.preventDefault();
-      if (event.ctrlKey) {
-        if (event.deltaY > 0) {
-          zoom.call(this, this.stage.scale - 0.1);
-        } else {
-          zoom.call(this, this.stage.scale + 0.1);
-        }
+      if (event.deltaY > 0) {
+        zoom.call(this, this.stage.scale - 0.1);
+      } else {
+        zoom.call(this, this.stage.scale + 0.1);
       }
     },
     /* 主画布拖拽 */
