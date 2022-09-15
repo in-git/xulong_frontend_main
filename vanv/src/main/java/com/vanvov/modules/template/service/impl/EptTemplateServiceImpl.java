@@ -94,7 +94,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 	 *			预览模板（展示图片）
 	 * @param jsonTplMetaData 前端传来的（新绘）模板的元数据信息（宽度、高度等）
 	 * @return String
-	 *          图片的url字符串（返给前端）
+	 *          预览图片的url（返给前端显示出来）
 	 */
 	@Override
 	public String previewTemplate(JSONObject jsonTplMetaData) throws IOException, NoSuchFieldException, IllegalAccessException {
