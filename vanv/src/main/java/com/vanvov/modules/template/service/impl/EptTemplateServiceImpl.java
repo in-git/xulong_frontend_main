@@ -160,7 +160,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 			strFontSize = regionLocal.getFontSize(); //字体大小（例如，18px）
 
 			if (StrUtil.isNotEmpty(strFontSize)) {
-				iFontSize = Integer.parseInt(strFontSize.substring(0, strFontSize.length() - 2)); //18px -> 18
+				iFontSize = Integer.parseInt(strFontSize); //18px -> 18；现在直接传18了（不排除以后继续附加px）
 			} else {
 				iFontSize = TEXT_FONTSIZE_DEFAULT; //没有提供，则设置为默认值
 			}
