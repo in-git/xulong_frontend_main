@@ -64,7 +64,7 @@ import ConfigCollapse from "../../components/config-collapse.vue";
 import configPanel from "../../components/config-panel.vue";
 import FlexPosition from "../../components/flex-position.vue";
 import { bold, setDecoration, setFontStyle } from "../../mixin/font.store";
-import { setActive, setById } from "../../mixin/store";
+import { setById } from "../../mixin/store";
 import { getById } from "../../mixin/store.utils";
 export default {
   components: { configPanel, ColorPicker, FlexPosition, ConfigCollapse },

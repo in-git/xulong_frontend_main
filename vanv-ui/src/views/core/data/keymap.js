@@ -72,7 +72,6 @@ export function keyMap() {
     },
     "ctrl+x": {
       keydown: () => {
-        // setActive.call(this, this.active);
         deleteCurrentShape.call(this);
       },
       desc: "剪切当前图形",
