@@ -67,7 +67,7 @@
 import { previewTpl } from "@/api/template/template";
 import { mapGetters } from "vuex";
 import drag from "../components/drag.vue";
-import { togglePreview } from "../mixin/addon.store";
+import { setPreview, togglePreview } from "../mixin/addon.store";
 export default {
   components: { drag },
   data() {
@@ -130,12 +130,12 @@ export default {
         templateList: this.templateList,
         stage: this.stage,
       };
-      previewTpl({
-        jsonTplMetaData:data
-      }).then((res) => {
-        console.log(res);
+      previewTpl(data).then((res) => {
+        setPreview.call(this, {
+          src: res.data,
+        });
+        togglePreview.call(this);
       });
-      togglePreview.call(this);
     },
     closePanel() {
       this.exportPanel.show = !this.exportPanel.show;

@@ -1,6 +1,6 @@
 <template>
   <div class="_collapse_">
-    <div class="_title_ flex justify-between p-2 align-center" @click="toggle">
+    <div class="_title_ flex justify-between p-2 px-4 align-center" @click="toggle">
       <div v-text="title"></div>
       <div v-if="showIcon">
         <el-button
@@ -48,6 +48,7 @@ export default {
     line-height: 40px;
     background-color: #eee;
     border-radius: 5px;
+    // color: wheat;
   }
 }
 
