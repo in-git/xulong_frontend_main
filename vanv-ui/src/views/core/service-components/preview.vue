@@ -19,7 +19,9 @@
         </li>
       </ul>
       <!-- 图片 -->
-      <div class="image-container"></div>
+      <div class="image-container">
+        <img :src="preview.src" alt="">
+      </div>
       <!-- 操作 -->
       <div class="flex justify-right">
         <div class="mr-4">
@@ -46,6 +48,7 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex';
 import { togglePreview } from '../mixin/addon.store';
 export default {
   data() {
@@ -67,6 +70,9 @@ export default {
       togglePreview.call(this);
     },
   },
+  computed:{
+    ...mapGetters(["preview"])
+  }
 };
 </script>
 

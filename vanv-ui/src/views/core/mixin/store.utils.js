@@ -29,6 +29,8 @@ export const getMaxIndexItem = function () {
 export const getMinIndexItem = function () {
   return getIndexItem.call(this)[this.templateList.length - 1];
 };
+
+/* 获取最小图层 */
 export const getMinIndex = function () {
   return getMinIndexItem.call(this).z;
 };

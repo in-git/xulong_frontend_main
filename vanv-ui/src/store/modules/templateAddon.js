@@ -6,6 +6,7 @@ const state = {
   /* 预览界面显示 */
   preview: {
     show: false,
+    src: "",
   },
   /* 右键菜单 */
   contextmenu: {
@@ -54,8 +55,9 @@ const mutations = {
     state.mouseupEvent = event;
   },
   /* 是否显示预览界面 */
-  isShowPreview(state, flag = false) {
-    state.preview.show = flag;
+  setPreview(state, config) {
+    state.preview.show = config.show;
+    state.preview.src = config.src;
   },
   /* 设置配置页面类型,切换模板,属性,图层 */
   setPageType(state, type) {

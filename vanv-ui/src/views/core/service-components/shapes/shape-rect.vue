@@ -31,11 +31,7 @@ import ConfigCollapse from "../../components/config-collapse.vue";
 import ConfigPanel from "../../components/config-panel.vue";
 import FlexPosition from "../../components/flex-position.vue";
 import SliderSwitch from "../../components/slider-switch.vue";
-import {
-  getBorderStateByValue,
-  getColorItemByValue,
-  booleanList,
-} from "../../data/common";
+import { getBorderStateByValue, booleanList } from "../../data/common";
 import { setById } from "../../mixin/store";
 import { getById } from "../../mixin/store.utils";
 
@@ -54,7 +50,7 @@ export default {
   data() {
     return {
       bgcolor: "",
-      hasBorder: {},
+      hasBorder: undefined,
       booleanList,
       showPanel: false,
     };
@@ -62,7 +58,7 @@ export default {
   mounted() {
     var currentObject = getById.call(this, this.id);
     this.bgcolor = currentObject.bgcolor;
-    this.hasBorder = getBorderStateByValue(currentObject.hasBorder);
+    this.hasBorder = currentObject.hasBorder;
   },
   watch: {
     bgcolor(value) {
@@ -77,7 +73,7 @@ export default {
     },
     hasBorder(value) {
       setById.call(this, this.id, {
-        hasBorder: value.value,
+        hasBorder: value,
       });
     },
   },

@@ -15,8 +15,9 @@ export const showContextmenu = function (x, y, list) {
   });
 };
 /* 是否显示预览界面 */
-export const isShowPreview = function (flag) {
-  this.$store.commit("templateAddon/isShowPreview", flag);
+export const setPreview = function (config) {
+  // config={show,src}
+  this.$store.commit("templateAddon/setPreview", config);
 };
 export const setPageType = function (type) {
   this.$store.commit("templateAddon/setPageType", type);
