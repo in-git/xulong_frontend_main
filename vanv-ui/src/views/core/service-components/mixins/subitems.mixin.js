@@ -1,8 +1,8 @@
 import { showContextmenu, hideContextmenu } from "../../mixin/addon.store";
 import {
   deleteCurrentShape,
-  setActive,
   setById,
+  setId,
   setShapeConfig,
 } from "../../mixin/store";
 
@@ -20,7 +20,7 @@ export default {
             var item = this.getItemById();
             if (!item) return;
             setById.call(this, this.itemId, {
-              lock:!item.lock
+              lock: !item.lock,
             });
             hideContextmenu.call(this);
           },
@@ -73,19 +73,17 @@ export default {
     onContextmenu(item) {
       var { x, y } = event;
       this.itemId = item.id;
-      setActive.call(this, item);
+      setId.call(this, item.id);
       showContextmenu.call(this, x, y, this.subItemContextmenuList);
     },
     /* 矩形改变文字内容 */
     changeTextMode(item) {
-      console.log("run");
-      let dom = document.getElementById(item.id);
       setShapeConfig.call(this, {
         draggable: false,
         editable: true,
         x: item.x,
         y: item.y,
-        text: dom.textContent,
+        text: item.text,
       });
     },
     textComfirm(item) {
@@ -100,7 +98,7 @@ export default {
       };
     },
     /*  */
-    borderStyle(item) {
+    borderStyle() {
       return {
         border: "",
       };
@@ -109,10 +107,12 @@ export default {
       return {
         fontWeight: !item.bold ? 400 : 700,
         textDecoration: item.decoration,
-        fontStyle:item.fontStyle?'italic':'normal',
-        fontSize:item.fontSize+'px',
-        color:item.textColor,
-        fontFamily:item.fontFamily
+        fontStyle: item.fontStyle ? "italic" : "normal",
+        fontSize: item.fontSize + "px",
+        color: item.textColor,
+        fontFamily: item.fontFamily,
+        backgroundColor: item.bgcolor,
+        whiteSpace: item.wrap ? "initial" : "nowrap",
       };
     },
   },

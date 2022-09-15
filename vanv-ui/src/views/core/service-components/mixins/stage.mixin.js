@@ -6,7 +6,6 @@ import {
   setById,
   setStage,
   setSelectedGroup,
-  setActive,
   resetSelectedGroup,
 } from "../../mixin/store";
 
@@ -225,7 +224,6 @@ export default {
       // console.log(this.group);
       this.group.show = true;
       this.group.list = Array.from(this.group.list);
-      setActive.call(this, null);
       event.preventDefault();
       setSelectedGroup.call(this, this.group);
     },

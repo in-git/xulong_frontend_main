@@ -50,7 +50,7 @@ export default [
     text: "文字",
     config: {
       /* 宽度 */
-      w: 64,
+      w: 40,
       /* 高度 */
       h: 16,
       /* 类名,用于区分文字和其他图形 */
@@ -58,23 +58,23 @@ export default [
       /* 描述信息 */
       desc: "文字",
       /* 默认字体 */
-      text: "普通文字",
+      text: "普通文本",
       /* 最小拉伸高度 */
       textColor: "black",
       /* 背景颜色 */
-      bgcolor: "bg-white",
+      bgcolor: "white",
       /* flex 对齐属性 */
       alignClass: "justify-content-center",
       /* 字体大小 */
       fontSize: 12,
       /* 字体 */
-      fontFamily: "普通文字",
+      fontFamily: "",
       /* 字体粗细 */
       bold: false,
       /* 是否允许编辑 */
       editable: false,
       /* 是否禁止换行 */
-      wrap: "nowrap",
+      wrap: false,
       /* 装饰线样式 */
       decoration: null,
       /* 快捷键 */
@@ -83,6 +83,106 @@ export default [
       hasBorder: false,
       /* 字体倾斜 */
       fontStyle: null,
+    },
+  },
+  {
+    src: require("../image/image-static.svg"),
+    text: "图片",
+    show: true,
+    /* config下面的属性会上传到后端 */
+    /* 私有属性,与公共属性冲突时,使用当前属性 */
+    config: {
+      /* 宽度 */
+      w: 50,
+      /* 高度 */
+      h: 50,
+      /* 类名,用于区分图片和其他图形 */
+      class: "image",
+      src: "",
+      /* 描述信息 */
+      desc: "图片",
+      /* 模式 */
+      mode: "local",
+      /* 商品图片地址 */
+      goodsImageSrc: "",
+      /* 模式类型，local：本地， goodsImage：用户上传的商品*/
+      modeType: ["local", "goodsImage"],
+      /* 最小宽度 */
+      minWidth: 50,
+      /* 最小高度 */
+      minHeight: 50,
+      /* 快捷键 */
+      shortcutKey: "",
+      /* 是否具有边框 */
+      hasBorder: false,
+    },
+  },
+  /* 二维码 */
+  {
+    src: require("../image/qrcode-stactic.svg"),
+    text: "二维码",
+    show: true,
+    /* config下面的属性会上传到后端 */
+    /* 图片私有属性,与公共属性冲突时,使用当前属性 */
+    config: {
+      /* 宽度 */
+      w: 50,
+      /* 高度 */
+      h: 50,
+      /* 类名,用于区分二维码和其他图形 */
+      class: "qrcode",
+      desc: "二维码",
+      /* 二维码图片 */
+      src: require("../image/qrcode.svg"),
+      /* 锁定缩放大小 */
+      lockAspectRatio: true,
+      shortcutKey: "" /* 快捷键 */,
+      /* 是否具有边框 */
+      hasBorder: false,
+      /* 二维码相关配置 */
+      qrConfig: {
+        text: "",
+        size: 50,
+        background: "#ffffff",
+        foreground: "#000000",
+        margin: 0,
+        errorCorrectionLevel: "H",
+      },
+    },
+  },
+  /* 条形码 */
+  {
+    src: require("../image/barcode-static.svg"),
+    text: "条形码",
+    show: true,
+    config: {
+      /* 宽度 */
+      w: 120,
+      /* 高度 */
+      h: 40,
+      /* 类名,用于区分条形码和其他图形 */
+      class: "barcode",
+      /* 描述信息 */
+      desc: "条形码",
+      /* base64图片 */
+      src: require("../image/barcode.svg"),
+      /* 最小高度 */
+      minHeight: 40,
+      /* 最小宽度 */
+      minWidth: 80,
+      shortcutKey: "" /* 快捷键 */,
+      /* 是否具有边框 */
+      hasBorder: false,
+      /* 条形码相关配置 */
+      barcodeConfig: {
+        bgcolor: "white",
+        showText: false,
+        bartext: "",
+        lineColor: "black",
+        w: 2,
+        h: 40,
+        maring: 0,
+      },
     },
   },
 ];

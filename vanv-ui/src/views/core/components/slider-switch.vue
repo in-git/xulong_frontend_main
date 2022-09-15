@@ -4,7 +4,7 @@
       v-for="(item, k) in list"
       :key="k"
       class="cursor-pointer"
-      :class="{ active: active.value === item.value }"
+      :class="{ active: active === item.value }"
       @click="change(item)"
     >
       <div v-text="item.text" class="px-4 flex flex-s"></div>
@@ -23,13 +23,18 @@ export default {
   },
   methods: {
     change(item) {
-      this.$emit("update:active", item);
+      this.$emit("update:active", item.value);
     },
   },
 };
 </script>
 
 <style lang="scss" scoped>
+._slider_switch_ {
+  $hh: 15px;
+  height: $hh;
+  line-height: $hh;
+}
 $primary: #409eff;
 li {
   flex: 1;
@@ -38,13 +43,13 @@ li {
   border-bottom: 1px solid #eee;
   padding: 6px 0;
   &:first-child {
-    border-top-left-radius: 10px;
+    border-top-left-radius: 5px;
     border-left: 1px solid #eee;
-    border-bottom-left-radius: 10px;
+    border-bottom-left-radius: 5px;
   }
   &:last-child {
-    border-top-right-radius: 10px;
-    border-bottom-right-radius: 10px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
     border-right: 1px solid #eee;
   }
 }

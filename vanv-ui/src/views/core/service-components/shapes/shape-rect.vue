@@ -6,13 +6,17 @@
     </config-panel>
     <config-panel title="是否有边框">
       <slider-switch
-        :list="swithBorderList"
+        :list="booleanList"
         :active.sync="hasBorder"
       ></slider-switch>
     </config-panel>
     <br />
     <!-- 文本配置 -->
-    <config-collapse title="文本配置" class="mt-5">
+    <config-collapse
+      title="文本配置"
+      :active="showPanel"
+      @toggle="showPanel = !showPanel"
+    >
       <config-panel title="文字位置" :align="'top'">
         <flex-position />
       </config-panel>
@@ -30,14 +34,15 @@ import SliderSwitch from "../../components/slider-switch.vue";
 import {
   getBorderStateByValue,
   getColorItemByValue,
-  swithBorderList,
+  booleanList,
 } from "../../data/common";
 import { setById } from "../../mixin/store";
+import { getById } from "../../mixin/store.utils";
 
 export default {
   name: "shape-rect",
   computed: {
-    ...mapGetters(["active", "id"]),
+    ...mapGetters(["active", "id", "templateList"]),
   },
   components: {
     ColorPicker,
@@ -50,26 +55,27 @@ export default {
     return {
       bgcolor: "",
       hasBorder: {},
-      swithBorderList,
+      booleanList,
+      showPanel: false,
     };
   },
   mounted() {
-    this.bgcolor = getColorItemByValue(this.active.bgcolor);
-    this.hasBorder = getBorderStateByValue(this.active.hasBorder);
+    var currentObject = getById.call(this, this.id);
+    this.bgcolor = currentObject.bgcolor;
+    this.hasBorder = getBorderStateByValue(currentObject.hasBorder);
   },
   watch: {
     bgcolor(value) {
-      var color='black'
-      if(value.value === 'black'||value.value === 'red'){
-        color='white'
+      var color = "black";
+      if (value === "black" || value === "red") {
+        color = "white";
       }
       setById.call(this, this.id, {
-        bgcolor: value.value,
-        textColor:color
+        bgcolor: value,
+        textColor: color,
       });
     },
     hasBorder(value) {
-      console.log("change",value);
       setById.call(this, this.id, {
         hasBorder: value.value,
       });

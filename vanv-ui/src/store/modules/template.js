@@ -34,12 +34,14 @@ const state = {
     deviceColor: "",
     /* 设备尺寸 */
     deviceSize: "",
+    /* 画布超出裁剪类型 */
+    overflow: false,
   },
   templateList: [],
 
   id: "",
   /* 激活图形的参数 */
-  active: undefined,
+  // active: undefined,
   /* 框选中的数组 */
   selectedGroup: {
     list: [],
@@ -100,13 +102,6 @@ const mutations = {
   /* 设置ID */
   setId(state, id) {
     state.id = id;
-  },
-  /* 设置当前激活的属性 */
-  setActive(state, config) {
-    if (!state.active) {
-      state.active = {};
-    }
-    state.active = config;
   },
   /* 根据当前ID设置图形的属性 */
   setShapeConfig(state, config) {

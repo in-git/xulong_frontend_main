@@ -81,7 +81,7 @@ export default {
         {
           title: "静态模板",
           icon: "el-icon-menu",
-          imageList: [...staticImage, ...svgList],
+          imageList: [...staticImage],
           show: true,
         },
         {
@@ -112,8 +112,6 @@ export default {
       v.config.y = y;
       v.config.id = uuid();
       var config = JSON.parse(JSON.stringify(v.config));
-      // setActive.call(this, config);
-      // setId.call(this, config.id);
       add.call(this, config);
     },
     dragstart(v) {

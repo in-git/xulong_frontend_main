@@ -69,7 +69,7 @@
               @resizestop="onResizestop"
               @dragstop="onDragStop"
               @contextmenu.stop.prevent="onContextmenu(item)"
-              :class="[{ 'item-active': light }]"
+              :class="[{ 'item-active': activeId == item.id }]"
             >
               <!-- 矩形 -->
               <div
@@ -86,7 +86,7 @@
                 <div
                   v-text="item.text"
                   v-if="!item.editable"
-                  class="w-100 h-100"
+                  class="w-100 h-100 text"
                 ></div>
                 <textarea
                   v-else
@@ -111,6 +111,7 @@
                   v-text="item.text"
                   v-if="!item.editable"
                   class="w-100 h-100"
+                  :style="{ 'white-space': item.wrap ? 'initial' : 'nowrap' }"
                 ></div>
                 <textarea
                   v-else
@@ -121,22 +122,20 @@
                 >
                 </textarea>
               </div>
+
+              <div v-if="item.class === 'image'" :id="item.id">
+                <div>图片</div>
+              </div>
               <!-- 
               ******
                 end 
               ******
             -->
               <!-- 单个图形宽高配置 -->
-              <div
-                class="absolute shape-width"
-                v-if="!!active && id === item.id"
-              >
-                {{ parseFloat(item.w) }}
+              <div class="absolute shape-width" v-if="id === item.id">
+                {{ parseFloat(item.w).toFixed(0) }}
               </div>
-              <div
-                class="absolute shape-height"
-                v-if="id === item.id && !!active"
-              >
+              <div class="absolute shape-height" v-if="id === item.id">
                 {{ parseFloat(item.h).toFixed(0) }}
               </div>
               <!-- 锁定 -->
@@ -219,7 +218,6 @@ import {
   redoAttr,
   resetSelectedGroup,
   resetStage,
-  setActive,
   setId,
   setShapeConfig,
   setStage,
@@ -239,7 +237,7 @@ export default {
       showScale: false,
       vLine: [],
       hLine: [],
-      light: false,
+      activeId: false,
     };
   },
   mounted() {
@@ -252,7 +250,7 @@ export default {
       });
     });
 
-    this.$bus.$on("isLight", this.setLight);
+    this.$bus.$on("activeId", this.setActiveId);
   },
   computed: {
     ...mapGetters(["stage", "templateList", "active", "id", "selectedGroup"]),
@@ -280,17 +278,15 @@ export default {
     },
   },
   methods: {
-    setLight(flag) {
-      this.light = flag;
+    setActiveId(id) {
+      this.activeId = id;
     },
     wheelEvent(event) {
       event.preventDefault();
-      if (event.ctrlKey) {
-        if (event.deltaY > 0) {
-          zoom.call(this, this.stage.scale - 0.1);
-        } else {
-          zoom.call(this, this.stage.scale + 0.1);
-        }
+      if (event.deltaY > 0) {
+        zoom.call(this, this.stage.scale - 0.1);
+      } else {
+        zoom.call(this, this.stage.scale + 0.1);
       }
     },
     /* 主画布拖拽 */
@@ -308,15 +304,13 @@ export default {
     },
 
     onDragStop(x, y) {
-      this.active.x = x;
-      this.active.y = y;
+      // this.active.x = x;
+      // this.active.y = y;
       redoAttr.call(this, { x, y });
-      setActive.call(this, this.active);
     },
     /* 失去状态清空配置 */
     onDeactivated() {
       setId.call(this, "");
-      // setActive.call(this, null);
       resetSelectedGroup.call(this);
     },
     /* 激活 */
@@ -324,36 +318,35 @@ export default {
       if (config.lock == false) {
         setId.call(this, config.id);
       }
-      let list = getCollide.call(this, config.id);
-      if (list.length !== 0) {
-        var maxZ = Math.max(
-          ...list
-            .reduce((acc, item) => {
-              acc.push(item.z);
-              return acc;
-            }, [])
-            .sort((a, b) => b.z - a.z)
-        );
-        getById;
-        var current = getById.call(this, config.id);
+      // let list = getCollide.call(this, config.id);
+      // if (list.length !== 0) {
+      //   var maxZ = Math.max(
+      //     ...list
+      //       .reduce((acc, item) => {
+      //         acc.push(item.z);
+      //         return acc;
+      //       }, [])
+      //       .sort((a, b) => b.z - a.z)
+      //   );
+      //   getById;
+      //   var current = getById.call(this, config.id);
 
-        if (config.z !== maxZ) {
-          let currentz = current.z;
-          this.templateList.find((item) => {
-            if (item.z === maxZ) {
-              item.z = 0;
-              current.z = maxZ;
-              item.z = currentz;
-              return item;
-            }
-          });
+      //   if (config.z !== maxZ) {
+      //     let currentz = current.z;
+      //     this.templateList.find((item) => {
+      //       if (item.z === maxZ) {
+      //         item.z = 0;
+      //         current.z = maxZ;
+      //         item.z = currentz;
+      //         return item;
+      //       }
+      //     });
 
-          // current.z = maxZ;
-        }
-      }
+      //     // current.z = maxZ;
+      //   }
+      // }
 
-      setActive.call(this, config);
-      var { x, y, w, h } = this.active;
+      var { x, y, w, h } = config;
       redoAttr.call(this, { x, y, w, h });
     },
     /* 在拖拽开始之前,需要先记录撤销前的一些状态 */
@@ -361,7 +354,6 @@ export default {
       // redoAttr.call(this, this.active);
     },
     onResizestop(x, y, w, h) {
-      setActive.call(this, { x, y, w, h });
       redoAttr.call(this, { x, y, w, h });
     },
 
@@ -427,8 +419,6 @@ export default {
         shape.config.active = true;
 
         add.call(this, config); /* *撤销* */
-        // setActive.call(this, config);
-        // setId.call(this, config.id);
       }
     },
   },
@@ -447,7 +437,7 @@ export default {
     },
   },
   destroyed() {
-    this.$bus.$off("isLight", this.setLight);
+    this.$bus.$off("isLight", this.setActiveId);
     window.removeEventListener("wheel", this.wheelEvent);
   },
 };

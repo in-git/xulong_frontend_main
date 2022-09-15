@@ -1,5 +1,5 @@
 import undoRedoManager from "../mixin/redo.undo";
-import { getMaxZIndex } from "./store.utils";
+import { getById, getMaxZIndex } from "./store.utils";
 
 /* 设置整体画布 */
 export const setStage = function (value) {
@@ -7,7 +7,7 @@ export const setStage = function (value) {
 };
 /* 放大缩小 */
 export const zoom = function (number) {
-  if (number > 4.1 || number < 0.6) return;
+  if (number > 1000 || number < 0.6) return;
   this.$store.commit("template/setStage", { scale: number });
 };
 /* 重置 */
@@ -22,7 +22,6 @@ export const add = function (shape) {
   } else {
     shape.z = getMaxZIndex.call(this) + 1;
   }
-  setActive.call(this, shape);
   setId.call(this, shape.id);
   undoRedoManager.execute(
     () => this.$store.commit("template/addShape", shape),
@@ -53,10 +52,6 @@ export const setId = function (id) {
   this.$store.commit("template/setId", id);
 };
 
-/* 设置激活的属性 */
-export const setActive = function (config) {
-  this.$store.commit("template/setActive", config);
-};
 /* 撤销属性改变 */
 export const redoAttr = function (config) {
   undoRedoManager.execute(
@@ -103,11 +98,11 @@ export const clearStage = function (list) {
 };
 /* 删除激活的图形 */
 export const deleteCurrentShape = function () {
-  setActive.call(this, null);
+  var item = getById.call(this, this.id);
   undoRedoManager.execute(
     () => this.$store.commit("template/deleteCurrentShape"),
-    () => this.$store.commit("template/addShape", this.active),
-    this.active
+    () => this.$store.commit("template/addShape", item),
+    item
   );
   setId.call(this, null);
 };

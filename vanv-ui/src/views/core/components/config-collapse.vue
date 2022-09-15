@@ -1,14 +1,12 @@
 <template>
   <div class="_collapse_">
-    <div class="_title_ flex justify-between px-2 align-center"  @click="active = !active">
+    <div class="_title_ flex justify-between p-2 align-center" @click="toggle">
       <div v-text="title"></div>
-      <div>
+      <div v-if="showIcon">
         <el-button
           :icon="!active ? 'el-icon-plus' : 'el-icon-minus'"
           type="text"
           circle
-         
-          act
         ></el-button>
       </div>
     </div>
@@ -23,11 +21,22 @@
 export default {
   props: {
     title: { type: String },
+    /* 开关 */
+    active: {
+      type: Boolean,
+      default: () => false,
+    },
+    /* 是否允许关闭 */
+    showIcon: {
+      type: Boolean,
+      default: () => true,
+    },
   },
-  data() {
-    return {
-      active: false,
-    };
+  methods: {
+    toggle() {
+      console.log("run");
+      this.$emit("toggle");
+    },
   },
 };
 </script>
@@ -35,6 +44,8 @@ export default {
 <style lang="scss" scoped>
 ._collapse_ {
   ._title_ {
+    height: 40px;
+    line-height: 40px;
     background-color: #eee;
     border-radius: 5px;
   }

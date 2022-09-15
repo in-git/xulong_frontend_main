@@ -14,7 +14,7 @@
           @click="selectColor(item)"
         >
           <div
-            :class="{ active: active.value == item.value }"
+            :class="{ active: active == item.value }"
             :style="{
               backgroundColor:
                 item.value === 'white' || item.value === 'transparent'
@@ -35,7 +35,6 @@ export default {
   props: {
     active: {},
   },
-
   data() {
     return {
       list: colorList,
@@ -45,7 +44,7 @@ export default {
     /* 点击选择颜色  */
     selectColor(item) {
       // 父组件调用  :color.sync="color"
-      this.$emit("update:color", item);
+      this.$emit("update:color", item.value);
     },
   },
 };

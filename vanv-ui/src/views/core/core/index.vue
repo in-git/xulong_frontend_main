@@ -5,6 +5,7 @@
     <config></config>
     <contextmenu :list="contextmenu.list" :width="240"></contextmenu>
     <preview v-show="preview.show"></preview>
+    <canvas id="canvas" hidden></canvas>
   </div>
 </template>
 
@@ -58,7 +59,8 @@ export default {
       "active",
       "templateList",
       "preview",
-      "selectedGroup"
+      "selectedGroup",
+      "id"
     ]),
   },
 };

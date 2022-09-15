@@ -5,13 +5,13 @@ import {
   deleteCurrentShape,
   setRedo,
   setUndo,
-  setActive,
   deleteSelectedShapes,
   setSelectedGroup,
   resetSelectedGroup,
 } from "../mixin/store";
 import { uuid } from "in-func";
 import { isShowPreview } from "../mixin/addon.store";
+import { getById } from "../mixin/store.utils";
 
 export function keyMap() {
   return {
@@ -71,7 +71,6 @@ export function keyMap() {
     },
     "ctrl+x": {
       keydown: () => {
-        setActive.call(this, this.active);
         deleteCurrentShape.call(this);
       },
       desc: "剪切当前图形",
@@ -120,48 +119,28 @@ export function keyMap() {
     /* 箭头移动 */
     left: {
       keydown: () => {
-        if (this.active) {
-          if (this.active.x - 1 < 0) return;
-          setShapeConfig.call(this, {
-            x: --this.active.x,
-          });
-        }
+        move.call(this, "x", -1);
       },
       desc: "图形左移",
       keys: ["←"],
     },
     right: {
       keydown: () => {
-        var { w: maxWidth } = this.stage;
-
-        if (this.active) {
-          if (this.active.x + 1 > maxWidth) return;
-          setShapeConfig.call(this, {
-            x: ++this.active.x,
-          });
-        }
+        move.call(this, "x", 1);
       },
       desc: "图形右移",
       keys: ["→"],
     },
     up: {
       keydown: () => {
-        if (this.active) {
-          setShapeConfig.call(this, {
-            y: --this.active.y,
-          });
-        }
+        move.call(this, "y", -1);
       },
       desc: "图形上移",
       keys: ["↑"],
     },
     down: {
       keydown: () => {
-        if (this.active) {
-          setShapeConfig.call(this, {
-            y: ++this.active.y,
-          });
-        }
+        move.call(this, "y", 1);
       },
       desc: "图形下移",
       keys: ["↓"],
@@ -176,10 +155,22 @@ export default {
   },
 };
 function copyShape() {
-  this.active.id = uuid();
-  this.active.x += 5;
-  this.active.y += 5;
-  this.active.active = false;
-  this.active.parent = true;
-  add.call(this, JSON.parse(JSON.stringify(this.active)));
+  if (!this.id) return;
+  var item = getById.call(this, this.id);
+  item.id = uuid();
+  item.x += 5;
+  item.y += 5;
+  item.active = false;
+  item.parent = true;
+  add.call(this, JSON.parse(JSON.stringify(item)));
+}
+
+/* 根据方向[direction]移动 [step] */
+function move(direction, step) {
+  if (this.id) {
+    var item = getById.call(this, this.id);
+    setShapeConfig.call(this, {
+      [direction]: item[direction] + step,
+    });
+  }
 }
