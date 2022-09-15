@@ -30,6 +30,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+._slider_switch_{
+  $hh:15px;
+  height: $hh;
+  line-height: $hh;
+}
 $primary: #409eff;
 li {
   flex: 1;

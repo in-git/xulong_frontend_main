@@ -34,6 +34,8 @@ const state = {
     deviceColor: "",
     /* 设备尺寸 */
     deviceSize: "",
+    /* 画布超出裁剪类型 */
+    overflow: false,
   },
   templateList: [],
 

@@ -2,7 +2,7 @@ export const colorList = [
   {
     text: "红",
     value: "red",
-    display: "#f72585",
+    display: "red",
   },
   {
     text: "黑",

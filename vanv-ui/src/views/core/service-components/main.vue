@@ -86,7 +86,7 @@
                 <div
                   v-text="item.text"
                   v-if="!item.editable"
-                  class="w-100 h-100"
+                  class="w-100 h-100 text"
                 ></div>
                 <textarea
                   v-else
@@ -129,13 +129,13 @@
               <!-- 单个图形宽高配置 -->
               <div
                 class="absolute shape-width"
-                v-if="!!active && id === item.id"
+                v-if="id === item.id"
               >
                 {{ parseFloat(item.w) }}
               </div>
               <div
                 class="absolute shape-height"
-                v-if="id === item.id && !!active"
+                v-if="id === item.id"
               >
                 {{ parseFloat(item.h).toFixed(0) }}
               </div>
@@ -321,33 +321,33 @@ export default {
       if (config.lock == false) {
         setId.call(this, config.id);
       }
-      let list = getCollide.call(this, config.id);
-      if (list.length !== 0) {
-        var maxZ = Math.max(
-          ...list
-            .reduce((acc, item) => {
-              acc.push(item.z);
-              return acc;
-            }, [])
-            .sort((a, b) => b.z - a.z)
-        );
-        getById;
-        var current = getById.call(this, config.id);
+      // let list = getCollide.call(this, config.id);
+      // if (list.length !== 0) {
+      //   var maxZ = Math.max(
+      //     ...list
+      //       .reduce((acc, item) => {
+      //         acc.push(item.z);
+      //         return acc;
+      //       }, [])
+      //       .sort((a, b) => b.z - a.z)
+      //   );
+      //   getById;
+      //   var current = getById.call(this, config.id);
 
-        if (config.z !== maxZ) {
-          let currentz = current.z;
-          this.templateList.find((item) => {
-            if (item.z === maxZ) {
-              item.z = 0;
-              current.z = maxZ;
-              item.z = currentz;
-              return item;
-            }
-          });
+      //   if (config.z !== maxZ) {
+      //     let currentz = current.z;
+      //     this.templateList.find((item) => {
+      //       if (item.z === maxZ) {
+      //         item.z = 0;
+      //         current.z = maxZ;
+      //         item.z = currentz;
+      //         return item;
+      //       }
+      //     });
 
-          // current.z = maxZ;
-        }
-      }
+      //     // current.z = maxZ;
+      //   }
+      // }
 
       var { x, y, w, h } = config;
       redoAttr.call(this, { x, y, w, h });

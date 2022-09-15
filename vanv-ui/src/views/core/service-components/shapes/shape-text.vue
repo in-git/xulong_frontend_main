@@ -151,15 +151,6 @@ export default {
         label: 11 + item + "px",
       });
     });
-
-    var item = getById.call(this, this.id);
-    if (typeof item === "object") {
-      for (const key in this.$data) {
-        if (Object.hasOwnProperty.call(item, key)) {
-          this[key] = item[key];
-        }
-      }
-    }
   },
   watch: {
     /* 初始化时,将所有值重置回去 */
@@ -171,23 +162,34 @@ export default {
           this.fontStyleList[key].active = item[index];
         }
         this.fontSize = item.fontSize;
+        this.bgcolor = item.bgcolor;
       },
       immediate: true,
     },
     fontSize(fontSize) {
       setById.call(this, this.id, {
-        fontSize: fontSize,
+        fontSize,
       });
     },
     /* 文字颜色 */
     textColor(color) {
       setById.call(this, this.id, {
-        textColor: color.value,
+        textColor: color,
       });
     },
     fontFamily(fontFamily) {
       setById.call(this, this.id, {
-        fontFamily: fontFamily,
+        fontFamily,
+      });
+    },
+    bgcolor(color) {
+      let textColor = "";
+      if (color === "black") {
+        textColor = "white";
+      }
+      setById.call(this, this.id, {
+        bgcolor: color,
+        textColor,
       });
     },
   },

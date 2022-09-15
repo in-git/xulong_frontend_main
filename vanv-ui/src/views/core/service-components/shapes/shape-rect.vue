@@ -62,22 +62,21 @@ export default {
   },
   mounted() {
     var currentObject = getById.call(this, this.id);
-    this.bgcolor = getColorItemByValue(currentObject.bgcolor);
+    this.bgcolor = currentObject.bgcolor;
     this.hasBorder = getBorderStateByValue(currentObject.hasBorder);
   },
   watch: {
     bgcolor(value) {
       var color = "black";
-      if (value.value === "black" || value.value === "red") {
+      if (value === "black" || value === "red") {
         color = "white";
       }
       setById.call(this, this.id, {
-        bgcolor: value.value,
+        bgcolor: value,
         textColor: color,
       });
     },
     hasBorder(value) {
-      console.log("change", value);
       setById.call(this, this.id, {
         hasBorder: value.value,
       });

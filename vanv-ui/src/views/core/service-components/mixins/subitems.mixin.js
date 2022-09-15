@@ -78,14 +78,12 @@ export default {
     },
     /* 矩形改变文字内容 */
     changeTextMode(item) {
-      console.log("run");
-      let dom = document.getElementById(item.id);
       setShapeConfig.call(this, {
         draggable: false,
         editable: true,
         x: item.x,
         y: item.y,
-        text: dom.textContent,
+        text: item.text,
       });
     },
     textComfirm(item) {
@@ -112,7 +110,8 @@ export default {
         fontStyle:item.fontStyle?'italic':'normal',
         fontSize:item.fontSize+'px',
         color:item.textColor,
-        fontFamily:item.fontFamily
+        fontFamily:item.fontFamily,
+        backgroundColor:item.bgcolor
       };
     },
   },

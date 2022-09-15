@@ -1,5 +1,5 @@
 <template>
-  <div class="flex pt-2 flex-wrap" :class="[`align-${align}`]">
+  <div class="flex pt-2 flex-wrap config-panel" :class="[`align-${align}`]">
     <div
       v-text="title"
       :class="[!inline ? 'w-100 pb-2' : 'flex-1', 'text-gray']"
@@ -31,4 +31,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.config-panel{
+  min-height: 50px;
+  line-height: 50px;
+}
 </style>
