@@ -64,6 +64,7 @@
 </template>
 
 <script>
+import { previewTpl } from "@/api/template/template";
 import { mapGetters } from "vuex";
 import drag from "../components/drag.vue";
 import { togglePreview } from "../mixin/addon.store";
@@ -125,6 +126,15 @@ export default {
     },
     /* 预览 */
     save() {
+      const data = {
+        templateList: this.templateList,
+        stage: this.stage,
+      };
+      previewTpl({
+        jsonTplMetaData:data
+      }).then((res) => {
+        console.log(res);
+      });
       togglePreview.call(this);
     },
     closePanel() {

@@ -1,53 +1,61 @@
-import request from '@/utils/request'
+import request from "@/utils/request";
 
 // 查询模板管理列表
 export function listTemplate(query) {
   return request({
-    url: '/template/template/list',
-    method: 'get',
-    params: query
-  })
+    url: "/template/template/list",
+    method: "get",
+    params: query,
+  });
+}
+// 查询模板管理列表
+export function previewTpl(data) {
+  return request({
+    url: "/template/template/previewTpl",
+    method: "post",
+    data,
+  });
 }
 
 // 查询模板管理详细
 export function getTemplate(id) {
   return request({
-    url: '/template/template/' + id,
-    method: 'get'
-  })
+    url: "/template/template/" + id,
+    method: "get",
+  });
 }
 
 // 新增模板管理
 export function addTemplate(data) {
   return request({
-    url: '/template/template',
-    method: 'post',
-    data: data
-  })
+    url: "/template/template",
+    method: "post",
+    data: data,
+  });
 }
 
 // 修改模板管理
 export function updateTemplate(data) {
   return request({
-    url: '/template/template',
-    method: 'put',
-    data: data
-  })
+    url: "/template/template",
+    method: "put",
+    data: data,
+  });
 }
 
 // 删除模板管理
 export function delTemplate(id) {
   return request({
-    url: '/template/template/' + id,
-    method: 'delete'
-  })
+    url: "/template/template/" + id,
+    method: "delete",
+  });
 }
 
 // 导出模板管理
 export function exportTemplate(query) {
   return request({
-    url: '/template/template/export',
-    method: 'get',
-    params: query
-  })
+    url: "/template/template/export",
+    method: "get",
+    params: query,
+  });
 }
