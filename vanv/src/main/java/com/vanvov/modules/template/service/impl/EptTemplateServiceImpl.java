@@ -113,11 +113,11 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 		// （内嵌的）框型的起始点坐标
 		int iX, iY;
 
-		Color colorBorder, colorText, colorShapeBG;
+		Color colorShapeBG, colorBorder = null, colorText;
 		Font fontForText;
-		String strFontFamily, strFontSize;
-		int iFontSize;
-		FontMetrics fontMetrics;
+        FontMetrics fontMetrics;
+        String strFontFamily, strFontSize;
+        int iFontSize;
 
 		// 1.处理（底图）模板的描绘......
 
@@ -155,7 +155,6 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 			strTextColor = regionLocal.getTextColor(); //"textColor"
 			strBgColor = regionLocal.getBgColor(); //"bgcolor"
 
-
 			strFontFamily = regionLocal.getFontFamily(); //字体名称（例如zfull，表示Zfull-GB）
 			strFontSize = regionLocal.getFontSize(); //字体大小（例如，18px）
 
@@ -166,7 +165,11 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 			}
 
 			colorShapeBG = (Color) Color.class.getField(strBgColor).get(null); //框型背景色
-			colorBorder = (Color) Color.class.getField(strBorderColor).get(null); //框型边缘色
+
+            if (StrUtil.isNotEmpty(strBorderColor)) {
+                colorBorder = (Color) Color.class.getField(strBorderColor).get(null); //框型边缘色
+            }
+
 			colorText = (Color) Color.class.getField(strTextColor).get(null); //文本前景色
 
 			// 2.1处理内嵌框型的描绘...
@@ -175,7 +178,10 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 			iY = regionLocal.getOffsetY();
 
 			if (bHasBorder) {
-				g2D.setColor(colorBorder);
+			    if (colorBorder != null) {
+                    g2D.setColor(colorBorder);
+                }
+
 				g2D.setStroke(new BasicStroke(iBorderWidth)); //框型的边缘粗度
 			}
 
