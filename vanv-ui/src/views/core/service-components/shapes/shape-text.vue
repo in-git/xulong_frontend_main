@@ -17,8 +17,8 @@
     <!-- 折叠面板 -->
     <config-collapse
       :title="'字体配置'"
-      :active="collapse.isConfigShow"
-      @toggle="collapse.isConfigShow = !collapse.isConfigShow"
+      :active="collapse.baseConfig"
+      @toggle="collapse.baseConfig = !collapse.baseConfig"
     >
       <config-panel title="字体大小" align="bottom">
         <el-select v-model="fontSize" placeholder="请选择">
@@ -53,9 +53,30 @@
       </config-panel>
     </config-collapse>
     <el-divider></el-divider>
-    <config-panel title="文本对齐" align="top">
-      <flex-position></flex-position>
-    </config-panel>
+
+    <!-- 文本对齐 -->
+    <config-collapse
+      :title="'字体对齐'"
+      :active="collapse.position"
+      @toggle="collapse.position = !collapse.position"
+    >
+      <config-panel title="自动换行">
+        <slider-switch
+          :list="wrap.list"
+          :active.sync="wrap.value"
+        ></slider-switch>
+      </config-panel>
+
+      <config-panel title="自动宽高">
+        <slider-switch
+          :list="autoWH.list"
+          :active.sync="autoWH.value"
+        ></slider-switch>
+      </config-panel>
+      <config-panel title="文本对齐" align="top" v-if="!autoWH.value">
+        <flex-position></flex-position>
+      </config-panel>
+    </config-collapse>
   </div>
 </template>
 
@@ -65,11 +86,19 @@ import ColorPicker from "../../components/color-picker.vue";
 import ConfigCollapse from "../../components/config-collapse.vue";
 import configPanel from "../../components/config-panel.vue";
 import FlexPosition from "../../components/flex-position.vue";
+import SliderSwitch from "../../components/slider-switch.vue";
+import { booleanList } from "../../data/common";
 import { bold, setDecoration, setFontStyle } from "../../mixin/font.store";
 import { setById } from "../../mixin/store";
 import { getById } from "../../mixin/store.utils";
 export default {
-  components: { configPanel, ColorPicker, FlexPosition, ConfigCollapse },
+  components: {
+    configPanel,
+    ColorPicker,
+    FlexPosition,
+    ConfigCollapse,
+    SliderSwitch,
+  },
   data() {
     return {
       /* 激活字体样式选择 */
@@ -131,15 +160,24 @@ export default {
       fontSzieList: [],
       textColor: "black",
       bgcolor: "white",
-      collapse:{
-        isConfigShow: true,
+
+      wrap: {
+        value: true,
+        list: booleanList,
       },
-      
+
+      collapse: {
+        baseConfig: true,
+        position: false,
+      },
+
       /* 自动计算宽高 */
       autoWH: {
         w: 0,
         h: 0,
         run: true,
+        value: true,
+        list: booleanList,
       },
       fontFamilyList: [
         {
@@ -151,7 +189,7 @@ export default {
           label: "zfull",
         },
       ],
-      fontFamily: "默认字体",
+      fontFamily: "",
     };
   },
   computed: {
@@ -164,6 +202,35 @@ export default {
         label: 11 + item + "px",
       });
     });
+  },
+  methods: {
+    /* 获取文本宽高 */
+    getTextWH(item) {
+      if (!this.autoWH.run) return;
+      const canvas = document.getElementById("canvas");
+      var context = canvas.getContext("2d");
+      context.font = item.fontSize + " " + item.fontFamily;
+      var div = document.createElement("div");
+      div.style.fontFamily = item.fontFamily;
+      div.style.display = "inlne";
+      div.style.fontSize = item.fontSize + "px";
+      div.style.opacity = 0;
+      div.style.position = "fixed";
+      // div.style.top="0px"
+      // div.style.left="50%"
+      // div.style.zIndex = 1000
+      div.innerText = item.text;
+      document.body.append(div);
+      var { width: w, height: h } = div.getBoundingClientRect();
+      setById.call(this, this.id, {
+        w,
+        h,
+      });
+      document.body.removeChild(div);
+    },
+    setAttr(config) {
+      setById.call(this, this.id, config);
+    },
   },
   watch: {
     /* 初始化时,将所有值重置回去 */
@@ -183,22 +250,24 @@ export default {
         this.fontSize = item.fontSize;
         this.bgcolor = item.bgcolor;
         this.textColor = item.textColor;
+
+        this.getTextWH(item);
       },
       immediate: true,
     },
     fontSize(fontSize) {
-      setById.call(this, this.id, {
+      this.setAttr({
         fontSize,
       });
     },
     /* 文字颜色 */
     textColor(color) {
-      setById.call(this, this.id, {
+      this.setAttr({
         textColor: color,
       });
     },
     fontFamily(fontFamily) {
-      setById.call(this, this.id, {
+      this.setAttr({
         fontFamily,
       });
     },
@@ -207,9 +276,15 @@ export default {
       if (color === "black") {
         textColor = "white";
       }
-      setById.call(this, this.id, {
+      this.setAttr({
         bgcolor: color,
         textColor,
+      });
+    },
+    "wrap.value"(value) {
+      console.log(value);
+      this.setAttr({
+        wrap: value,
       });
     },
   },

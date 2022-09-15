@@ -30,7 +30,7 @@ export function getColorItemByValue(value) {
 }
 /* ******* 边框  ******* */
 /* 是否具有边框 */
-export const swithBorderList = [
+export const booleanList = [
   {
     text: "是",
     value: true,
@@ -41,7 +41,7 @@ export const swithBorderList = [
   },
 ];
 export function getBorderStateByValue(value) {
-  return swithBorderList.find((item) => {
+  return booleanList.find((item) => {
     if (item.value == value) {
       return item;
     }

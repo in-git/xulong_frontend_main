@@ -4,7 +4,7 @@
       v-for="(item, k) in list"
       :key="k"
       class="cursor-pointer"
-      :class="{ active: active.value === item.value }"
+      :class="{ active: active === item.value }"
       @click="change(item)"
     >
       <div v-text="item.text" class="px-4 flex flex-s"></div>
@@ -23,7 +23,7 @@ export default {
   },
   methods: {
     change(item) {
-      this.$emit("update:active", item);
+      this.$emit("update:active", item.value);
     },
   },
 };

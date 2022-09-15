@@ -6,7 +6,7 @@
     </config-panel>
     <config-panel title="是否有边框">
       <slider-switch
-        :list="swithBorderList"
+        :list="booleanList"
         :active.sync="hasBorder"
       ></slider-switch>
     </config-panel>
@@ -34,7 +34,7 @@ import SliderSwitch from "../../components/slider-switch.vue";
 import {
   getBorderStateByValue,
   getColorItemByValue,
-  swithBorderList,
+  booleanList,
 } from "../../data/common";
 import { setById } from "../../mixin/store";
 import { getById } from "../../mixin/store.utils";
@@ -55,7 +55,7 @@ export default {
     return {
       bgcolor: "",
       hasBorder: {},
-      swithBorderList,
+      booleanList,
       showPanel: false,
     };
   },

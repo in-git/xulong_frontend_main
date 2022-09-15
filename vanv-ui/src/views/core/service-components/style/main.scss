@@ -89,9 +89,9 @@ $nav-height: 50px;
     height: 100%;
   }
 
-  .text{
-    white-space: wrap;
-    word-wrap: break-word;
+  .text {
+    // white-space: nowrap;
+    word-wrap: normal;
   }
 }
 

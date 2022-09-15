@@ -111,6 +111,7 @@
                   v-text="item.text"
                   v-if="!item.editable"
                   class="w-100 h-100"
+                  :style="{ 'white-space': item.wrap ? 'initial' : 'nowrap' }"
                 ></div>
                 <textarea
                   v-else
@@ -128,7 +129,7 @@
             -->
               <!-- 单个图形宽高配置 -->
               <div class="absolute shape-width" v-if="id === item.id">
-                {{ parseFloat(item.w) }}
+                {{ parseFloat(item.w).toFixed(0) }}
               </div>
               <div class="absolute shape-height" v-if="id === item.id">
                 {{ parseFloat(item.h).toFixed(0) }}

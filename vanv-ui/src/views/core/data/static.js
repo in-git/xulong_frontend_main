@@ -50,7 +50,7 @@ export default [
     text: "文字",
     config: {
       /* 宽度 */
-      w: 64,
+      w: 40,
       /* 高度 */
       h: 16,
       /* 类名,用于区分文字和其他图形 */
@@ -58,7 +58,7 @@ export default [
       /* 描述信息 */
       desc: "文字",
       /* 默认字体 */
-      text: "普通文字",
+      text: "文本字sadasdasd体",
       /* 最小拉伸高度 */
       textColor: "black",
       /* 背景颜色 */
@@ -68,13 +68,13 @@ export default [
       /* 字体大小 */
       fontSize: 12,
       /* 字体 */
-      fontFamily: "普通文字",
+      fontFamily: "",
       /* 字体粗细 */
       bold: false,
       /* 是否允许编辑 */
       editable: false,
       /* 是否禁止换行 */
-      wrap: "nowrap",
+      wrap: false,
       /* 装饰线样式 */
       decoration: null,
       /* 快捷键 */
