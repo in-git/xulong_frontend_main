@@ -39,7 +39,7 @@
 <script>
 import { mapGetters } from "vuex";
 import empty from "../components/empty.vue";
-import { clearActive, setActive, setId, setTemplateList } from "../mixin/store";
+import { clearActive, setId, setTemplateList } from "../mixin/store";
 import { getMaxZIndex, getMinIndex } from "../mixin/store.utils";
 import draggable from "vuedraggable";
 export default {

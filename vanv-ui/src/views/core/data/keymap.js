@@ -5,7 +5,6 @@ import {
   deleteCurrentShape,
   setRedo,
   setUndo,
-  setActive,
   deleteSelectedShapes,
   setSelectedGroup,
   resetSelectedGroup,

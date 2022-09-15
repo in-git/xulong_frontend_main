@@ -112,8 +112,6 @@ export default {
       v.config.y = y;
       v.config.id = uuid();
       var config = JSON.parse(JSON.stringify(v.config));
-      // setActive.call(this, config);
-      // setId.call(this, config.id);
       add.call(this, config);
     },
     dragstart(v) {

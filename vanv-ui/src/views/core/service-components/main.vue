@@ -219,7 +219,6 @@ import {
   redoAttr,
   resetSelectedGroup,
   resetStage,
-  setActive,
   setId,
   setShapeConfig,
   setStage,
@@ -311,12 +310,10 @@ export default {
       // this.active.x = x;
       // this.active.y = y;
       redoAttr.call(this, { x, y });
-      // setActive.call(this, this.active);
     },
     /* 失去状态清空配置 */
     onDeactivated() {
       setId.call(this, "");
-      // setActive.call(this, null);
       resetSelectedGroup.call(this);
     },
     /* 激活 */
@@ -352,7 +349,6 @@ export default {
         }
       }
 
-      // setActive.call(this, config);
       var { x, y, w, h } = config;
       redoAttr.call(this, { x, y, w, h });
     },
@@ -361,7 +357,6 @@ export default {
       // redoAttr.call(this, this.active);
     },
     onResizestop(x, y, w, h) {
-      // setActive.call(this, { x, y, w, h });
       redoAttr.call(this, { x, y, w, h });
     },
 
@@ -427,8 +422,6 @@ export default {
         shape.config.active = true;
 
         add.call(this, config); /* *撤销* */
-        // setActive.call(this, config);
-        // setId.call(this, config.id);
       }
     },
   },

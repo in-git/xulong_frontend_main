@@ -1,8 +1,8 @@
 import { showContextmenu, hideContextmenu } from "../../mixin/addon.store";
 import {
   deleteCurrentShape,
-  setActive,
   setById,
+  setId,
   setShapeConfig,
 } from "../../mixin/store";
 
@@ -73,7 +73,7 @@ export default {
     onContextmenu(item) {
       var { x, y } = event;
       this.itemId = item.id;
-      setActive.call(this, item);
+      setId.call(this,item.id)
       showContextmenu.call(this, x, y, this.subItemContextmenuList);
     },
     /* 矩形改变文字内容 */
