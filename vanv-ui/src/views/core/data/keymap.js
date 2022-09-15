@@ -10,7 +10,7 @@ import {
   resetSelectedGroup,
 } from "../mixin/store";
 import { uuid } from "in-func";
-import { setPreview } from "../mixin/addon.store";
+import { setPreview, togglePreview } from "../mixin/addon.store";
 import { getById } from "../mixin/store.utils";
 
 export function keyMap() {
@@ -29,7 +29,7 @@ export function keyMap() {
       keydown: () => {},
       keyup: () => {
         setStage.call(this, { draggable: false });
-        setPreview.call(this);
+        togglePreview.call(this)
       },
       desc: "长按取消各种弹窗",
       keys: ["esc"],

@@ -101,12 +101,14 @@ export default [
       src: "",
       /* 描述信息 */
       desc: "图片",
-      /* 模式 */
-      mode: "local",
+      /* 
+       模式 
+       true:处理完成后,显示canvas
+       false:初始状态
+      */
+      mode: false,
       /* 商品图片地址 */
       goodsImageSrc: "",
-      /* 模式类型，local：本地， goodsImage：用户上传的商品*/
-      modeType: ["local", "goodsImage"],
       /* 最小宽度 */
       minWidth: 100,
       /* 最小高度 */

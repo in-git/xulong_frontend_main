@@ -130,25 +130,25 @@
                 class="image w-100 h-100"
                 :id="item.id"
               >
-                <div
-                  v-if="item.src.length == 0"
-                  class="w-100 h-100 flex-s flex"
-                >
+                <div v-show="!item.mode" class="w-100 h-100 flex-s flex">
                   <div>
                     <div class="flex align-center justify-center">
-                      <el-button type="text" size="mini">点击</el-button>
+                      <el-button type="text" size="mini" @click="uploadFile"
+                        >点击</el-button
+                      >
                       或
                       <div>
-                        <el-button type="text" size="mini" disabled
-                          >拖拽</el-button
-                        >
+                        <el-button type="text" size="mini" disabled>
+                          拖拽
+                        </el-button>
                       </div>
                     </div>
                     <div class="mt-4">图片到这里上传</div>
+                    {{ item.mode }}
                   </div>
                 </div>
 
-                <canvas :id="item.id" v-else></canvas>
+                <canvas :id="'canvas' + item.id" v-show="item.mode"></canvas>
               </div>
               <!-- 
               ******
@@ -227,6 +227,8 @@
     </div>
     <board-tools />
     <help></help>
+    <!-- 文件上传 -->
+    <input type="file" ref="staticImage" hidden />
   </div>
 </template>
 
@@ -249,9 +251,10 @@ import {
   zoom,
 } from "../mixin/store";
 import ManNav from "./man-nav.vue";
-import { isImage } from "../mixin/utils";
+import { checkImgType, fileToBase64, isImage } from "../mixin/utils";
 import Help from "./help.vue";
-import { getCollide, getById } from "../mixin/store.utils";
+import { getById } from "../mixin/store.utils";
+import { fabric } from "fabric";
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
@@ -302,9 +305,63 @@ export default {
     },
   },
   methods: {
+    uploadFile() {
+      const staticImage = this.$refs.staticImage;
+      staticImage.click();
+
+      staticImage.onchange = () => {
+        var files = staticImage.files;
+        if (files.length > 1) {
+          this.$message.warning("目前仅支持处理单个图片");
+          return;
+        } else if (files.length === 1) {
+          var file = files[0];
+
+          /* 使用fabric处理 */
+          var { id, w, h } = getById.call(this, this.id);
+          var item = getById.call(this, this.id);
+
+          fileToBase64(file).then((imageBase64) => {
+            this.$nextTick(() => {
+              item.mode = true;
+              const canvas = new fabric.Canvas("canvas" + id, {
+                width: w,
+                height: h,
+                selection: false,
+              });
+              console.log(imageBase64);
+              new fabric.Image.fromURL(
+                imageBase64,
+                (image) => {
+                  console.log("加载完成", image);
+                  image.width = w;
+                  image.height = h;
+                  canvas.add(image);
+                },
+                {
+                  top: 0,
+                  left: 0,
+                  // scaleX: imgScale,
+                  // scaleY: imgScale,
+                }
+              );
+              canvas.renderAll();
+            });
+          });
+
+          if (checkImgType(file.name)) {
+          } else {
+            this.$message.warning("上传的不是图片");
+            return;
+          }
+        }
+      };
+    },
+    /* emit,鼠标移动到图层上高亮 */
     setActiveId(id) {
       this.activeId = id;
     },
+    /* 鼠标滚轮放大缩小 */
     wheelEvent(event) {
       event.preventDefault();
       if (event.deltaY > 0) {

@@ -43,6 +43,7 @@
     "core-js": "3.8.1",
     "echarts": "^4.9.0",
     "element-ui": "2.15.0",
+    "fabric": "^5.2.4",
     "file-saver": "2.0.4",
     "font-awesome": "^4.7.0",
     "fuse.js": "6.4.3",

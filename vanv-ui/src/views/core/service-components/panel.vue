@@ -64,7 +64,7 @@
 
 <script>
 /* SVG图形 */
-import svgList from "../data/svg";
+// import svgList from "../data/svg";
 /* 静态图形 */
 import staticImage from "../data/static";
 /* 动态图形 */
@@ -101,11 +101,8 @@ export default {
   },
   methods: {
     selectItem(v) {
-      // const event = window.event;
-      // event.dataTransfer.setData("shape", JSON.stringify(v));
       var { w: sw, h: sh } = this.stage;
       var { w, h } = v.config;
-      console.log(v.config, "config");
       let x = sw / 2 - w / 2;
       let y = sh / 2 - h / 2;
       v.config.x = x;
@@ -124,9 +121,7 @@ export default {
     comList() {
       let res = this.list.filter((item) => {
         item.imageList = item.imageList.filter((el) => {
-          // el.config = Object.assign(el.config, this.config);
-          el.config = {...this.config , ...el.config, };
-          console.log(el.config);
+          el.config = Object.assign(el.config, this.config);
           return el;
         });
         return item;

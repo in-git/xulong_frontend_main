@@ -6,7 +6,7 @@
       :active="collapse.baseConfig"
       @toggle="collapse.baseConfig = !collapse.baseConfig"
     >
-      <config-panel title="字体大小" align="center">
+      <config-panel title="文字内容" align="center">
         <el-input v-model="text" />
       </config-panel>
       <config-panel title="字体大小" align="center">
@@ -221,8 +221,8 @@ export default {
       div.style.opacity = 0;
       div.style.position = "fixed";
       div.innerText = item.text;
-      div.width = item.w+'px';
-      div.height = item.text+'px';
+      div.width = item.w + "px";
+      div.height = item.text + "px";
       div.style.whiteSpace = item.wrap ? "initial" : "nowrap";
       document.body.append(div);
       var { width: w, height: h } = div.getBoundingClientRect();
@@ -246,7 +246,8 @@ export default {
     id: {
       handler(id) {
         var item = getById.call(this, id);
-
+        if (item.class !== "text") return;
+        console.log("run", item.class);
         /* 解决装饰线 */
         if (item.decoration == "line-through") {
           this.fontStyleList[2].active = true;
@@ -261,7 +262,7 @@ export default {
         this.textColor = item.textColor;
         this.text = item.text;
         this.wrap.value = item.wrap;
-        this.verify()
+        this.verify();
       },
       immediate: true,
     },

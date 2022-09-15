@@ -55,9 +55,8 @@ const mutations = {
     state.mouseupEvent = event;
   },
   /* 是否显示预览界面 */
-  setPreview(state, config) {
-    state.preview.show = config.show;
-    state.preview.src = config.src;
+  setPreview(state, src) {
+    state.preview.src = src;
   },
   /* 设置配置页面类型,切换模板,属性,图层 */
   setPageType(state, type) {

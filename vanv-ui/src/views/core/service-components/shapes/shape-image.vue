@@ -1,6 +1,6 @@
 <template>
   <div>
-    
+    图形配置
   </div>
 </template>
 
