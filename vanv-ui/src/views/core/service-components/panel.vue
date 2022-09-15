@@ -81,7 +81,7 @@ export default {
         {
           title: "静态模板",
           icon: "el-icon-menu",
-          imageList: [...staticImage, ...svgList],
+          imageList: [...staticImage],
           show: true,
         },
         {

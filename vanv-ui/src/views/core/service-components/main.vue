@@ -122,6 +122,10 @@
                 >
                 </textarea>
               </div>
+
+              <div v-if="item.class === 'image'" :id="item.id">
+                <div>图片</div>
+              </div>
               <!-- 
               ******
                 end 
