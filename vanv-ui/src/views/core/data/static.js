@@ -23,7 +23,7 @@ export default [
       /* 文本颜色 */
       textColor: "black",
       // 对齐的类,九宫格
-      alignClass: "",
+      textPosition: "",
       /* 边框宽度 */
       borderWidth: 1,
       /* 边框样式 */
@@ -64,7 +64,7 @@ export default [
       /* 背景颜色 */
       bgcolor: "white",
       /* flex 对齐属性 */
-      alignClass: "justify-content-center",
+      textPosition: "flex-q",
       /* 字体大小 */
       fontSize: 12,
       /* 字体 */

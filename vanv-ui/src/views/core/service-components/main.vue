@@ -78,10 +78,10 @@
                 :id="item.id"
                 v-if="item.class === 'rect'"
                 :class="[item.class, 'flex', item.rectClass]"
+                :style="rectStyle(item)"
                 @dblclick="changeTextMode(item)"
                 @keydown.ctrl.enter.stop.prevent="textComfirm(item)"
                 @keyup.stop="() => false"
-                :style="rectStyle(item)"
               >
                 <!-- {{ item.text }} -->
 
@@ -112,6 +112,7 @@
                 <div
                   v-text="item.text"
                   v-if="!item.editable"
+                  :class="[item.textPosition]"
                   class="w-100 h-100"
                   :style="{ 'white-space': item.wrap ? 'initial' : 'nowrap' }"
                 ></div>
@@ -124,13 +125,16 @@
                 >
                 </textarea>
               </div>
-
+              <!-- 图片 -->
               <div
                 v-if="item.class === 'image'"
                 class="image w-100 h-100"
                 :id="item.id"
               >
-                <div v-show="!item.mode" class="w-100 h-100 flex-s flex">
+                <div
+                  v-if="item.src.length === 0"
+                  class="w-100 h-100 flex-s flex"
+                >
                   <div>
                     <div class="flex align-center justify-center">
                       <el-button type="text" size="mini" @click="uploadFile"
@@ -144,11 +148,15 @@
                       </div>
                     </div>
                     <div class="mt-4">图片到这里上传</div>
-                    {{ item.mode }}
                   </div>
                 </div>
 
-                <canvas :id="'canvas' + item.id" v-show="item.mode"></canvas>
+                <img
+                  v-else
+                  :id="'canvas' + item.id"
+                  :src="item.src"
+                  class="w-100 h-100"
+                />
               </div>
               <!-- 
               ******
@@ -251,10 +259,9 @@ import {
   zoom,
 } from "../mixin/store";
 import ManNav from "./man-nav.vue";
-import { checkImgType, fileToBase64, isImage } from "../mixin/utils";
+import { checkImgType, fileToBase64 } from "../mixin/utils";
 import Help from "./help.vue";
 import { getById } from "../mixin/store.utils";
-import { fabric } from "fabric";
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
@@ -316,39 +323,10 @@ export default {
           return;
         } else if (files.length === 1) {
           var file = files[0];
-
-          /* 使用fabric处理 */
-          var { id, w, h } = getById.call(this, this.id);
           var item = getById.call(this, this.id);
-
           fileToBase64(file).then((imageBase64) => {
-            this.$nextTick(() => {
-              item.mode = true;
-              const canvas = new fabric.Canvas("canvas" + id, {
-                width: w,
-                height: h,
-                selection: false,
-              });
-              console.log(imageBase64);
-              new fabric.Image.fromURL(
-                imageBase64,
-                (image) => {
-                  console.log("加载完成", image);
-                  image.width = w;
-                  image.height = h;
-                  canvas.add(image);
-                },
-                {
-                  top: 0,
-                  left: 0,
-                  // scaleX: imgScale,
-                  // scaleY: imgScale,
-                }
-              );
-              canvas.renderAll();
-            });
+            item.src = imageBase64;
           });
-
           if (checkImgType(file.name)) {
           } else {
             this.$message.warning("上传的不是图片");
@@ -433,7 +411,6 @@ export default {
     /* 图形被放下 */
     stageDrop(event) {
       event.preventDefault();
-      console.log(event.dataTransfer.files);
       var files = event.dataTransfer.files;
       if (files.length > 1) {
         this.$message.warning("暂时不支持多文件上传,仅保留第一个");
@@ -443,24 +420,30 @@ export default {
         var file = files[0];
         const name = file.name;
         var isJson = /.json/.test(name);
-        console.log(isImage(name));
-        var reader = new FileReader(); //新建一个FileReader
-        reader.readAsText(file, "UTF-8"); //读取文件
-        reader.onload = function (evt) {
-          //读取完文件之后会回来这里 这是个异步
-          var content = evt.target.result; // 读取文件内容
-          /* 处理JSON */
-          if (isJson) {
+
+        if (checkImgType(name)) {
+          fileToBase64(file).then((base64) => {
+            if (this.id) {
+              const currentObject = getById.call(this, this.id);
+              if (currentObject.class === "image") {
+                currentObject.src = base64;
+              }
+            }
+          });
+        } else if (isJson) {
+          var reader = new FileReader(); //新建一个FileReader
+          reader.readAsText(file, "UTF-8"); //读取文件
+          reader.onload = (evt) => {
+            //读取完文件之后会回来这里 这是个异步
+            var content = evt.target.result; // 读取文件内容
+            /* 处理JSON */
             var json = JSON.parse(content);
             /* 是图形数组 */
             if (json instanceof Array) {
             }
             return;
-          }
-          if (isImage(name)) {
-            console.log("是图片");
-          }
-        };
+          };
+        }
       } else {
         /* 是拖拽左侧的图形 */
         var shape = event.dataTransfer.getData("shape");

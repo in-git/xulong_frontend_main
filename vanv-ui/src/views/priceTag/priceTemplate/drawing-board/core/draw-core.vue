@@ -68,7 +68,7 @@
           class="text h-100 w-100"
           v-if="v.class === 'text'"
           :data-type="v.class"
-          :class="[v.textColor, v.bgcolor, v.alignClass]"
+          :class="[v.textColor, v.bgcolor, v.textPosition]"
           :style="textStyle(v)"
         >
           {{ v.text }}

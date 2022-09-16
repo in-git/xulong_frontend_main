@@ -72,15 +72,14 @@
       </config-panel>
 
       <config-panel title="自动宽高">
-        <!-- <slider-switch
-          :list="autoWH.list"
-          :active.sync="autoWH.value"
-        ></slider-switch> -->
         <el-button class="w-100" size="mini" @click="verify">校准</el-button>
       </config-panel>
 
       <config-panel title="文本对齐" align="top" class="mt-2">
-        <flex-position></flex-position>
+        <flex-position
+          :position.sync="position"
+          :active="textPosition"
+        ></flex-position>
       </config-panel>
     </config-collapse>
   </div>
@@ -186,6 +185,7 @@ export default {
         value: true,
         list: booleanList,
       },
+      /* 字体列表 */
       fontFamilyList: [
         {
           value: "",
@@ -196,7 +196,11 @@ export default {
           label: "zfull",
         },
       ],
+      /* 字体 */
       fontFamily: "",
+      /* 位置 */
+      position: "",
+      textPosition: "flex-q",
     };
   },
   computed: {
@@ -226,11 +230,6 @@ export default {
       div.style.whiteSpace = item.wrap ? "initial" : "nowrap";
       document.body.append(div);
       var { width: w, height: h } = div.getBoundingClientRect();
-      console.log(w, h);
-      // setById.call(this, this.id, {
-      //   w,
-      //   h,
-      // });
       this.setAttr({
         w,
         h,
@@ -246,8 +245,6 @@ export default {
     id: {
       handler(id) {
         var item = getById.call(this, id);
-        if (item.class !== "text") return;
-        console.log("run", item.class);
         /* 解决装饰线 */
         if (item.decoration == "line-through") {
           this.fontStyleList[2].active = true;
@@ -303,6 +300,14 @@ export default {
         text,
       });
     },
+    /* 字体位置 */
+    position(position){
+      console.log(position);
+      this.textPosition=position
+      this.setAttr({
+        textPosition:position
+      })
+    }
   },
 };
 </script>

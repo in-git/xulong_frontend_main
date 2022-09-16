@@ -46,7 +46,7 @@ export const textConfig = {
         textColor: "black",
         bgcolor: "bg-white",
         /* flex 对齐属性 */
-        alignClass: "justify-content-center",
+        textPosition: "justify-content-center",
         /* 字体大小 */
         fontSize: 12,
         /* 字体 */
@@ -83,7 +83,7 @@ export const staticShape = [
             bgcolor: "white",
             textColor: "black",
             // 对齐的类
-            alignClass: "",
+            textPosition: "",
             id: "",
             borderWidth: 1,
             borderStyle: "solid",
