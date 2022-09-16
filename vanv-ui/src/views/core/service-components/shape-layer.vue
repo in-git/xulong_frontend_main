@@ -5,11 +5,11 @@
         class="px-4 py-2 mb-2 flex justify-between align-center"
         @mouseenter="mouseenter(item)"
         @mouseleave="mouseleave(item)"
-        v-for="(item, k) in comTemplateList"
-        :key="k"
+        v-for="item in comTemplateList"
+        :key="item.z"
         :id="`id-${item.id}`"
       >
-        <div>{{ item.desc }} {{ item.z }}--{{ maxIndex }}</div>
+        <div>{{ item.desc }} {{ item.z }}</div>
         <div>
           <el-button type="text" size="mini" @click="deleteItem(item)">
             <i class="el-icon-delete"></i>
@@ -18,7 +18,7 @@
             type="text"
             size="mini"
             @click="down(item)"
-            :disabled="item.z === minIndex"
+            :disabled="!isCollide(item)"
           >
             <i class="el-icon-sort-down"></i>
           </el-button>
@@ -26,7 +26,7 @@
             type="text"
             size="mini"
             @click="up(item)"
-            :disabled="item.z === maxIndex"
+            :disabled="!isCollide(item)"
           >
             <i class="el-icon-sort-up"> </i>
           </el-button>
@@ -40,53 +40,60 @@
 <script>
 import { mapGetters } from "vuex";
 import empty from "../components/empty.vue";
-import { setTemplateList } from "../mixin/store";
-import { getMaxZIndex, getMinIndex } from "../mixin/store.utils";
+import { deleteById, setTemplateList } from "../mixin/store";
+import { findItemBydIndex, getCollide, swapIndex } from "../mixin/store.utils";
+import { collide, swap } from "../mixin/utils";
 export default {
   components: { empty },
   computed: {
     ...mapGetters(["templateList"]),
-    comTemplateList: {
-      get() {
-        return this.templateList.sort((a, b) => {
-          return b.z - a.z;
-        });
-      },
-      set(value) {
-        setTemplateList.call(this, value);
-      },
+    comTemplateList() {
+      return this.templateList.sort((a, b) => {
+        return b.z - a.z;
+      });
     },
   },
   data() {
-    return {
-      maxIndex: -1,
-      startId: null,
-      minIndex: -1,
-    };
+    return {};
   },
-  mounted() {
-    this.maxIndex = getMaxZIndex.call(this);
-    this.minIndex = getMinIndex.call(this);
-  },
+  mounted() {},
   methods: {
+    isCollide(item) {
+      let res = false;
+      this.templateList.find((node) => {
+        if (node == item) return;
+        if (collide(item, node)) {
+          res = true;
+          return;
+        }
+      });
+      return res;
+    },
     deleteItem(item) {
-      
+      deleteById.call(this, item.id);
     },
     up(item) {
-      var maxIndex = getMaxZIndex.call(this);
-      item.z = maxIndex + 1;
-      this.maxIndex = getMaxZIndex.call(this);
+      var list = getCollide.call(this, item);
+      var maxIndex = Math.max(...list);
+      swapIndex.call(this, item.z, maxIndex);
+      var target = findItemBydIndex.call(this, maxIndex);
+      console.log(target,item);
+      if(!target)return
+      let temp = item.z;
+      item.z = target.z;
+      target.z = temp;
+      console.log(item.z);
     },
+
     mouseenter(item) {
       item.isActive = true;
-      // setId.call(this, item.id);
     },
     down(item) {
-      this.minIndex = item.z = getMinIndex.call(this);
+      var list = getCollide.call(this, item);
+      swapIndex.call(this, item.z, Math.min(...list));
     },
     mouseleave(item) {
       item.isActive = false;
-      // setId.call(this,null)
     },
   },
   watch: {},
