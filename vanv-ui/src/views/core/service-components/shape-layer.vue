@@ -4,7 +4,7 @@
       <li
         class="px-4 py-2 mb-2 flex justify-between align-center"
         @mouseenter="mouseenter(item)"
-        @mouseleave="mouseleave"
+        @mouseleave="mouseleave(item)"
         v-for="(item, k) in comTemplateList"
         :key="k"
         :id="`id-${item.id}`"
@@ -70,15 +70,15 @@ export default {
       item.z = maxIndex + 1;
     },
     mouseenter(item) {
-      this.$bus.$emit("activeId", item.id);
+      item.isActive = true;
       // setId.call(this, item.id);
     },
     down(item) {
       var minIndex = getMinIndex.call(this);
       console.log(minIndex);
     },
-    mouseleave() {
-      this.$bus.$emit("activeId", null);
+    mouseleave(item) {
+ item.isActive = false
       // setId.call(this,null)
     },
   },

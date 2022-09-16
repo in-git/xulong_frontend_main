@@ -71,7 +71,6 @@
               @resizestop="onResizestop"
               @dragstop="onDragStop"
               @contextmenu.stop.prevent="onContextmenu(item)"
-              :class="[{ 'item-active': activeId == item.id }]"
             >
               <!-- 矩形 -->
               <div
@@ -169,6 +168,18 @@
               <div class="lock absolute top-0 right-0" v-if="item.lock">
                 <i class="el-icon-lock"></i>
               </div>
+
+              <!-- 激活 -->
+              <div
+                :class="[{ 'item-active': item.isActive }, 'fixed']"
+                :style="{
+                  width: item.w + 'px',
+                  height: item.h + 'px',
+                  left: 0+ 'px',
+                  top: 0 + 'px',
+                  zIndex:item.z+10
+                }"
+              ></div>
             </vue-draggable-resizable>
           </div>
 
@@ -278,8 +289,6 @@ export default {
         passive: false,
       });
     });
-
-    this.$bus.$on("activeId", this.setActiveId);
   },
   computed: {
     ...mapGetters(["stage", "templateList", "active", "id", "selectedGroup"]),
@@ -330,10 +339,6 @@ export default {
         }
       };
     },
-    /* emit,鼠标移动到图层上高亮 */
-    setActiveId(id) {
-      this.activeId = id;
-    },
     /* 鼠标滚轮放大缩小 */
     wheelEvent(event) {
       event.preventDefault();
@@ -358,8 +363,6 @@ export default {
     },
 
     onDragStop(x, y) {
-      // this.active.x = x;
-      // this.active.y = y;
       redoAttr.call(this, { x, y });
     },
     /* 失去状态清空配置 */
@@ -468,7 +471,6 @@ export default {
     },
   },
   destroyed() {
-    this.$bus.$off("isLight", this.setActiveId);
     window.removeEventListener("wheel", this.wheelEvent);
   },
 };

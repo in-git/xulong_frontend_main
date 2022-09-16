@@ -206,7 +206,7 @@ export default {
     ...mapGetters(["active", "id", "templateList"]),
   },
   mounted() {
-    Array.from({ length: 21 }, (v, i) => i + 1).forEach((item) => {
+    Array.from({ length: 100 }, (v, i) => i + 1).forEach((item) => {
       this.fontSzieList.push({
         value: 11 + item,
         label: 11 + item + "px",

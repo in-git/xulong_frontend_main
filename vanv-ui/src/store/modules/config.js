@@ -49,6 +49,8 @@ const state = {
     axis: "both",
     /* 等比缩放 */
     lockAspectRatio: false,
+    /* 图形高亮 */
+    isActive: false,
   },
 };
 
