@@ -88,6 +88,7 @@
                   v-text="item.text"
                   v-if="!item.editable"
                   class="w-100 h-100 text"
+                  :class="[{ 'item-active': item.isActive }, 'fixed']"
                 ></div>
                 <textarea
                   v-else
@@ -111,7 +112,11 @@
                 <div
                   v-text="item.text"
                   v-if="!item.editable"
-                  :class="[item.textPosition]"
+                  :class="[
+                    item.textPosition,
+                    { 'item-active': item.isActive },
+                    'fixed',
+                  ]"
                   class="w-100 h-100"
                   :style="{ 'white-space': item.wrap ? 'initial' : 'nowrap' }"
                 ></div>
@@ -133,6 +138,7 @@
                 <div
                   v-if="item.src.length === 0"
                   class="w-100 h-100 flex-s flex"
+                  :class="[{ 'item-active': item.isActive }, 'fixed']"
                 >
                   <div>
                     <div class="flex align-center justify-center">
@@ -168,18 +174,6 @@
               <div class="lock absolute top-0 right-0" v-if="item.lock">
                 <i class="el-icon-lock"></i>
               </div>
-
-              <!-- 激活 -->
-              <div
-                :class="[{ 'item-active': item.isActive }, 'fixed']"
-                :style="{
-                  width: item.w + 'px',
-                  height: item.h + 'px',
-                  left: 0+ 'px',
-                  top: 0 + 'px',
-                  zIndex:item.z+10
-                }"
-              ></div>
             </vue-draggable-resizable>
           </div>
 
@@ -330,6 +324,7 @@ export default {
           var item = getById.call(this, this.id);
           fileToBase64(file).then((imageBase64) => {
             item.src = imageBase64;
+            this.$bus.$emit("upload");
           });
           if (checkImgType(file.name)) {
           } else {
@@ -425,6 +420,7 @@ export default {
               const currentObject = getById.call(this, this.id);
               if (currentObject.class === "image") {
                 currentObject.src = base64;
+                this.$bus.$emit("upload");
               }
             }
           });
@@ -451,7 +447,6 @@ export default {
         shape.config.x = event.offsetX - w / 2;
         shape.config.y = event.offsetY - h / 2;
         shape.config.active = true;
-
         add.call(this, config); /* *撤销* */
       }
     },

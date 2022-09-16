@@ -11,7 +11,15 @@
       >
         <div>{{ item.desc }} {{ item.z }}--{{ maxIndex }}</div>
         <div>
-          <el-button type="text" size="mini" @click="down(item)">
+          <el-button type="text" size="mini" @click="deleteItem(item)">
+            <i class="el-icon-delete"></i>
+          </el-button>
+          <el-button
+            type="text"
+            size="mini"
+            @click="down(item)"
+            :disabled="item.z === minIndex"
+          >
             <i class="el-icon-sort-down"></i>
           </el-button>
           <el-button
@@ -40,7 +48,9 @@ export default {
     ...mapGetters(["templateList"]),
     comTemplateList: {
       get() {
-        return this.templateList;
+        return this.templateList.sort((a, b) => {
+          return b.z - a.z;
+        });
       },
       set(value) {
         setTemplateList.call(this, value);
@@ -49,39 +59,37 @@ export default {
   },
   data() {
     return {
-      maxIndex: 1,
+      maxIndex: -1,
       startId: null,
+      minIndex: -1,
     };
   },
   mounted() {
-    let maxIndex = getMaxZIndex.call(this);
-    this.maxIndex = !maxIndex ? 1 : maxIndex;
-    console.log(this.maxIndex);
+    this.maxIndex = getMaxZIndex.call(this);
+    this.minIndex = getMinIndex.call(this);
   },
   methods: {
-    start({ item }) {
-      this.startId = item.id;
-    },
-    end({ item }) {
-      var endId = item.id;
+    deleteItem(item) {
+      
     },
     up(item) {
       var maxIndex = getMaxZIndex.call(this);
       item.z = maxIndex + 1;
+      this.maxIndex = getMaxZIndex.call(this);
     },
     mouseenter(item) {
       item.isActive = true;
       // setId.call(this, item.id);
     },
     down(item) {
-      var minIndex = getMinIndex.call(this);
-      console.log(minIndex);
+      this.minIndex = item.z = getMinIndex.call(this);
     },
     mouseleave(item) {
- item.isActive = false
+      item.isActive = false;
       // setId.call(this,null)
     },
   },
+  watch: {},
 };
 </script>
 

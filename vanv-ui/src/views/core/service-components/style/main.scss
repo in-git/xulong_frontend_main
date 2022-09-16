@@ -154,7 +154,7 @@ textarea {
 /* 当被选中激活 */
 .item-active {
   background-color: #51a7f825;
-  border: 1px dashed var(--primary);
+  pointer-events: none;
 }
 
 .image {
