@@ -151,12 +151,7 @@
                   </div>
                 </div>
 
-                <img
-                  v-else
-                  :id="'canvas' + item.id"
-                  :src="item.src"
-                  class="w-100 h-100"
-                />
+                <img v-else :src="item.src" class="w-100 h-100" />
               </div>
               <!-- 
               ******

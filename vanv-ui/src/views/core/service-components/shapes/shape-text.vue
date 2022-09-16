@@ -78,7 +78,7 @@
       <config-panel title="文本对齐" align="top" class="mt-2">
         <flex-position
           :position.sync="position"
-          :active="textPosition"
+          :active="position"
         ></flex-position>
       </config-panel>
     </config-collapse>
@@ -200,7 +200,6 @@ export default {
       fontFamily: "",
       /* 位置 */
       position: "",
-      textPosition: "flex-q",
     };
   },
   computed: {
@@ -246,6 +245,7 @@ export default {
       handler(id) {
         var item = getById.call(this, id);
         /* 解决装饰线 */
+        if(item.class !== "text")return
         if (item.decoration == "line-through") {
           this.fontStyleList[2].active = true;
         } else if (item.decoration === "underline") {
@@ -259,6 +259,7 @@ export default {
         this.textColor = item.textColor;
         this.text = item.text;
         this.wrap.value = item.wrap;
+        this.position = item.textPosition;
         this.verify();
       },
       immediate: true,
@@ -296,18 +297,14 @@ export default {
       });
     },
     text(text) {
-      this.setAttr({
-        text,
-      });
+      this.setAttr({ text });
     },
     /* 字体位置 */
-    position(position){
-      console.log(position);
-      this.textPosition=position
+    position(position) {
       this.setAttr({
-        textPosition:position
-      })
-    }
+        textPosition: position,
+      });
+    },
   },
 };
 </script>
