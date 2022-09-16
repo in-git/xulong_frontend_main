@@ -158,6 +158,44 @@
 
                 <img v-else :src="item.src" class="w-100 h-100" />
               </div>
+              <!-- 动态图形 -->
+              <div
+                v-if="item.class === 'dimage'"
+                :id="item.id"
+                :class="[
+                  { 'item-active': item.isActive },
+                  'fixed',
+                  'dynamic-shape',
+                  'w-100 h-100 flex flex-s',
+                ]"
+              >
+                动态商品图片
+              </div>
+              <div
+                v-if="item.class === 'dqrcode'"
+                :id="item.id"
+                :class="[
+                  { 'item-active': item.isActive },
+                  'fixed',
+                  'dynamic-shape',
+                  'w-100 h-100 flex flex-s',
+                ]"
+              >
+                动态二维码图片
+              </div>
+
+              <div
+                v-if="item.class === 'dbarcode'"
+                :id="item.id"
+                :class="[
+                  { 'item-active': item.isActive },
+                  'fixed',
+                  'dynamic-shape',
+                  'w-100 h-100 flex flex-s',
+                ]"
+              >
+                动态条形码图片
+              </div>
               <!-- 
               ******
                 end 

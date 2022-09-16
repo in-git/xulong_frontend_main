@@ -56,11 +56,10 @@ export default {
   data() {
     return {};
   },
-  mounted() {},
   methods: {
     isCollide(item) {
       let res = false;
-      this.templateList.find((node) => {
+      this.templateList.filter((node) => {
         if (node == item) return;
         if (collide(item, node)) {
           res = true;
