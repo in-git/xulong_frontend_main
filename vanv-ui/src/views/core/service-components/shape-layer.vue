@@ -48,9 +48,7 @@ export default {
   computed: {
     ...mapGetters(["templateList"]),
     comTemplateList() {
-      return this.templateList.sort((a, b) => {
-        return b.z - a.z;
-      });
+      return this.templateList;
     },
   },
   data() {
@@ -76,8 +74,8 @@ export default {
       var maxIndex = Math.max(...list);
       swapIndex.call(this, item.z, maxIndex);
       var target = findItemBydIndex.call(this, maxIndex);
-      console.log(target,item);
-      if(!target)return
+      console.log(target, item);
+      if (!target) return;
       let temp = item.z;
       item.z = target.z;
       target.z = temp;
@@ -103,5 +101,13 @@ export default {
 li {
   background-color: #f8f8f8;
   border-radius: 5px;
+}
+ul {
+  height: 100%;
+  overflow-y: scroll;
+  max-height: 870px;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 </style>

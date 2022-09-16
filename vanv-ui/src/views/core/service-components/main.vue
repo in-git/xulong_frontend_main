@@ -13,7 +13,7 @@
         ref="stage"
         class="w-100 h-100 stage-container"
         @drop="stageDrop"
-        @dragover.prevent="() => false"
+        @dragover.prevent="stageDragover"
         :style="comStageStyle"
       >
         <!-- 图形列表 -->
@@ -33,6 +33,7 @@
           :onDrag="stageDrag"
           @resizing="stageResizing"
           @deactivated="stageDeactivated"
+          :class="{ 'drag-mode': dragMode }"
         >
           <div :style="comParentStyle" class="absolute" :key="stage.w">
             <!-- 子列表 -->
@@ -333,10 +334,13 @@ export default {
   components: { boardTools, VueDraggableResizable, ManNav, Help },
   data() {
     return {
+      /* 显示缩放百分比 */
       showScale: false,
       vLine: [],
       hLine: [],
       activeId: false,
+      /*  */
+      dragMode: false,
     };
   },
   mounted() {
@@ -469,6 +473,7 @@ export default {
     /* 图形被放下 */
     stageDrop(event) {
       event.preventDefault();
+      this.dragMode = false;
       var files = event.dataTransfer.files;
       if (files.length > 1) {
         this.$message.warning("暂时不支持多文件上传,仅保留第一个");

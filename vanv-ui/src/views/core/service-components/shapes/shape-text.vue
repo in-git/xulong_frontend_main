@@ -184,14 +184,6 @@ export default {
         position: false,
       },
 
-      /* 自动计算宽高 */
-      autoWH: {
-        w: 0,
-        h: 0,
-        run: true,
-        value: true,
-        list: booleanList,
-      },
       /* 字体列表 */
       fontFamilyList: [
         {
@@ -288,7 +280,6 @@ export default {
         this.position = item.textPosition;
         this.bgcolor = item.bgcolor;
         this.textColor = item.textColor;
-        this.verify();
       },
       immediate: true,
     },
@@ -319,7 +310,6 @@ export default {
       });
     },
     "wrap.value"(value) {
-      console.log(value);
       this.setAttr({
         wrap: value,
       });
