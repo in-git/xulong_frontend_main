@@ -72,6 +72,7 @@
               @dragstop="onDragStop"
               @contextmenu.stop.prevent="onContextmenu(item)"
             >
+              <!-- 静态图形 -->
               <!-- 矩形 -->
               <div
                 :id="item.id"
@@ -82,8 +83,6 @@
                 @keydown.ctrl.enter.stop.prevent="textComfirm(item)"
                 @keyup.stop="() => false"
               >
-                <!-- {{ item.text }} -->
-
                 <div
                   v-text="item.text"
                   v-if="!item.editable"
@@ -158,6 +157,33 @@
 
                 <img v-else :src="item.src" class="w-100 h-100" />
               </div>
+
+              <!-- 二维码图片 -->
+              <div
+                v-if="item.class === 'qrcode'"
+                :id="item.id"
+                :class="[
+                  { 'item-active': item.isActive },
+                  'fixed',
+                  'dynamic-shape',
+                  'w-100 h-100 flex flex-s',
+                ]"
+              >
+                二维码图片
+              </div>
+              <!-- 条形码图片 -->
+              <div
+                v-if="item.class === 'barcode'"
+                :id="item.id"
+                :class="[
+                  { 'item-active': item.isActive },
+                  'fixed',
+                  'dynamic-shape',
+                  'w-100 h-100 flex flex-s',
+                ]"
+              >
+                条形码图片
+              </div>
               <!-- 动态图形 -->
               <div
                 v-if="item.class === 'dimage'"
@@ -171,6 +197,7 @@
               >
                 动态商品图片
               </div>
+              <!-- 动态二维码图片 -->
               <div
                 v-if="item.class === 'dqrcode'"
                 :id="item.id"
@@ -183,7 +210,7 @@
               >
                 动态二维码图片
               </div>
-
+              <!-- 动态条形码图片 -->
               <div
                 v-if="item.class === 'dbarcode'"
                 :id="item.id"
