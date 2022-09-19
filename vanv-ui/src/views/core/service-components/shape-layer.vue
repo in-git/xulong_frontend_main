@@ -4,6 +4,7 @@
       <li
         class="px-4 mb-2 flex justify-between align-center cursor-pointer"
         @mouseenter="mouseenter(item)"
+        @mouseleave="mouseleave(item)"
         @click="comfirm(item)"
         v-for="item in comTemplateList"
         :key="item.z"
@@ -14,7 +15,7 @@
         <div v-if="item.id === id">
           <!-- 锁定 -->
           <el-button type="text" size="mini" @click="lock(item)">
-            <i class="el-icon-lock"></i>
+            <i :class="[item.lock?'el-icon-lock':'el-icon-unlock']"></i>
           </el-button>
           <!-- 删除 -->
           <el-button type="text" size="mini" @click="deleteItem(item)">
