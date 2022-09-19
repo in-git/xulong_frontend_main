@@ -2,23 +2,31 @@
   <div>
     <ul v-if="templateList.length > 0">
       <li
-        class="px-4 py-2 mb-2 flex justify-between align-center"
+        class="px-4 mb-2 flex justify-between align-center cursor-pointer"
         @mouseenter="mouseenter(item)"
-        @mouseleave="mouseleave(item)"
+        @click="comfirm(item)"
         v-for="item in comTemplateList"
         :key="item.z"
         :id="`id-${item.id}`"
+        :class="{ active: item.id === id }"
       >
         <div>{{ item.desc }} {{ item.z }}</div>
-        <div>
-          <el-button type="text" size="mini" @click="deleteItem(item)">
-            <i class="el-icon-delete"></i>
+        <div v-if="item.id === id">
+          <!-- 锁定 -->
+          <el-button type="text" size="mini" @click="lock(item)">
+            <i class="el-icon-lock"></i>
           </el-button>
+          <!-- 删除 -->
+          <el-button type="text" size="mini" @click="deleteItem(item)">
+            <i class="el-icon-delete text-red"></i>
+          </el-button>
+          <!-- 置顶 -->
           <el-button
             type="text"
             size="mini"
             @click="down(item)"
             :disabled="!isCollide(item)"
+            v-if="isCollide(item)"
           >
             <i class="el-icon-sort-down"></i>
           </el-button>
@@ -27,6 +35,7 @@
             size="mini"
             @click="up(item)"
             :disabled="!isCollide(item)"
+            v-if="isCollide(item)"
           >
             <i class="el-icon-sort-up"> </i>
           </el-button>
@@ -38,15 +47,16 @@
 </template>
 
 <script>
+import { setId } from "@/views/priceTag/priceTemplate/mixin/store.utils";
 import { mapGetters } from "vuex";
 import empty from "../components/empty.vue";
-import { deleteById, setTemplateList } from "../mixin/store";
+import { deleteById } from "../mixin/store";
 import { findItemBydIndex, getCollide, swapIndex } from "../mixin/store.utils";
-import { collide, swap } from "../mixin/utils";
+import { collide } from "../mixin/utils";
 export default {
   components: { empty },
   computed: {
-    ...mapGetters(["templateList"]),
+    ...mapGetters(["templateList", "id"]),
     comTemplateList() {
       return this.templateList;
     },
@@ -79,15 +89,20 @@ export default {
       let temp = item.z;
       item.z = target.z;
       target.z = temp;
-      console.log(item.z);
     },
 
     mouseenter(item) {
       item.isActive = true;
     },
+    lock(item) {
+      item.lock = !item.lock;
+    },
     down(item) {
       var list = getCollide.call(this, item);
       swapIndex.call(this, item.z, Math.min(...list));
+    },
+    comfirm(item) {
+      setId.call(this, item.id);
     },
     mouseleave(item) {
       item.isActive = false;
@@ -101,6 +116,11 @@ export default {
 li {
   background-color: #f8f8f8;
   border-radius: 5px;
+  height: 40px;
+  line-height: 40px;
+}
+li.active {
+  background-color: #40a0ff3a;
 }
 ul {
   height: 100%;
