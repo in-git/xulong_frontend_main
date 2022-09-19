@@ -4,7 +4,7 @@
       v-for="(item, k) in list"
       :key="k"
       class="cursor-pointer"
-      :class="{ active: active === item.value }"
+      :class="[{ active: active === item.value, mini }]"
       @click="change(item)"
     >
       <div v-text="item.text" class="px-4 flex flex-s"></div>
@@ -20,6 +20,9 @@ export default {
       type: Array,
       default: () => [],
     },
+    mini: {
+      type: Boolean,
+    },
   },
   methods: {
     change(item) {
@@ -32,8 +35,8 @@ export default {
 <style lang="scss" scoped>
 ._slider_switch_ {
   $hh: 15px;
-  height: $hh;
-  line-height: $hh;
+  // height: $hh;
+  // line-height: $hh;
 }
 $primary: #409eff;
 li {
@@ -56,5 +59,8 @@ li {
 .active {
   background-color: $primary;
   color: white;
+}
+.mini {
+  padding: 3px 0px;
 }
 </style>

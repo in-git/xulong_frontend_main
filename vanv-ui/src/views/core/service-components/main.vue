@@ -81,7 +81,6 @@
                 :class="[item.class, 'flex', item.rectClass]"
                 :style="rectStyle(item)"
                 @dblclick="changeTextMode(item)"
-                @keydown.ctrl.enter.stop.prevent="textComfirm(item)"
                 @keyup.stop="() => false"
               >
                 <div
@@ -107,7 +106,6 @@
                 :style="textStyle(item)"
                 @keyup.stop="() => false"
                 @dblclick="changeTextMode(item)"
-                @keydown.ctrl.enter.stop.prevent="textComfirm(item)"
               >
                 <div
                   v-text="item.text"
@@ -170,7 +168,7 @@
                   'w-100 h-100 flex flex-s',
                 ]"
               >
-                二维码图片
+                二维码图片{{item.lockAspectRatio}}
               </div>
               <!-- 条形码图片 -->
               <div

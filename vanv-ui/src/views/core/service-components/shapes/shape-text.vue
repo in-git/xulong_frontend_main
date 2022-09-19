@@ -5,6 +5,7 @@
       :title="'字体配置'"
       :active="collapse.baseConfig"
       @toggle="collapse.baseConfig = !collapse.baseConfig"
+      class="mb-4"
     >
       <config-panel title="文字内容" align="center">
         <el-input v-model="text" />
@@ -56,7 +57,6 @@
       </config-panel>
     </config-collapse>
 
-    <el-divider></el-divider>
 
     <!-- 文本对齐 -->
     <config-collapse

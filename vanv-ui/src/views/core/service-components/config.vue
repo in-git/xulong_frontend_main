@@ -12,7 +12,7 @@
     </div>
     <!--  -->
     <div class="py-6 px-4">
-      <div v-show="configPageType == 0">模板配置</div>
+      <div v-show="configPageType == 0">模板属性</div>
       <div v-show="configPageType == 1">
         <config-container></config-container>
       </div>
@@ -32,7 +32,7 @@ export default {
   components: { configContainer, ShapeLayer },
   data() {
     return {
-      navList: ["图形模板", "属性配置", "图层属性"],
+      navList: ["模板属性", "属性配置", "图层配置"],
       active: 0,
     };
   },

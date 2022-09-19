@@ -1,21 +1,28 @@
 <template>
   <div>
-    <div class="text-bold">基础配置</div>
-    <config-panel title="背景颜色">
-      <color-picker :color.sync="bgcolor" :active="bgcolor"></color-picker>
-    </config-panel>
-    <config-panel title="是否有边框">
-      <slider-switch
-        :list="booleanList"
-        :active.sync="hasBorder"
-      ></slider-switch>
-    </config-panel>
-    <br />
+    <config-collapse
+      title="专有配置"
+      :active="panel.base"
+      @toggle="panel.base = !panel.base"
+      class="mb-4"
+    >
+      <config-panel title="背景颜色">
+        <color-picker :color.sync="bgcolor" :active="bgcolor"></color-picker>
+      </config-panel>
+
+      <config-panel title="是否有边框">
+        <slider-switch
+          :list="booleanList"
+          :active.sync="hasBorder"
+        ></slider-switch>
+      </config-panel>
+    </config-collapse>
+
     <!-- 文本配置 -->
     <config-collapse
       title="文本配置"
-      :active="showPanel"
-      @toggle="showPanel = !showPanel"
+      :active="panel.text"
+      @toggle="panel.text = !panel.text"
     >
       <config-panel title="文字位置" :align="'top'">
         <flex-position :position.sync="position" :active="position" />
@@ -57,7 +64,11 @@ export default {
       /* 显示下拉 */
       showPanel: false,
       /* 文本位置 */
-      position:""
+      position: "",
+      panel: {
+        base: true,
+        text: false,
+      },
     };
   },
   mounted() {

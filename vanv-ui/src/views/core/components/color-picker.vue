@@ -52,7 +52,7 @@ export default {
 
 <style lang="scss" scoped>
 ._color_picker_ {
-  background-color: #eee;
+  background-color: #f8f8f8;
   border-radius: 5px;
   li {
     border-radius: 50%;

@@ -1,28 +1,34 @@
 <template>
   <div class="flex _input_text_ align-center">
     <label class="text-nowrap text-gray text-center" v-text="title"></label>
-    <input
-      type="text"
-      @input="$emit('input', $event.target.value)"
-      :value="value"
-    />
+    <input type="text" @input="change" :value="value" :disabled="disabled" />
   </div>
 </template>
 
 <script>
+import { setById } from "../mixin/store";
 export default {
   props: {
     title: {
       type: String,
     },
     value: [String, Number],
+    disabled: {
+      type: Boolean,
+    },
+    attr: {
+      type: String,
+    },
+    id: {},
   },
   data() {
     return {};
   },
   methods: {
     change(value) {
-      this.$emit("update:value", value.data);
+      setById.call(this, this.id, {
+        [this.attr]: parseInt(value.target.value),
+      });
     },
   },
 };
@@ -40,6 +46,7 @@ input {
   text-align: center;
   caret-color: #666;
   color: #666;
+  padding: 0;
 }
 label {
   width: 40px;
