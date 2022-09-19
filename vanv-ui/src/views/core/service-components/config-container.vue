@@ -1,7 +1,10 @@
 <template>
   <div>
-    <!-- 核心组件 -->
-    <component :is="component" v-if="!!id"></component>
+    <div v-if="!!id">
+      <!-- 核心组件 -->
+      <component :is="component"></component>
+      <position class="mt-4"></position>
+    </div>
     <!-- 没有组件的状态 -->
     <div v-else>
       <!-- <img src="../image/empty.svg" class="w-60" alt="" />
@@ -15,7 +18,8 @@
 import path from "path";
 import { mapGetters } from "vuex";
 import Empty from "../components/empty.vue";
-import { getById } from '../mixin/store.utils';
+import { getById } from "../mixin/store.utils";
+import Position from "./position.vue";
 const files = require.context("./shapes", true, /\.vue$/);
 const pages = {};
 const names = [];
@@ -35,6 +39,7 @@ export default {
     ...pages,
 
     Empty,
+    Position,
   },
   data() {
     return {
