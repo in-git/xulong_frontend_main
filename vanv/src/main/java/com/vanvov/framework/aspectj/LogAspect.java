@@ -69,7 +69,7 @@ public class LogAspect
         String strData = jsonObject.getString("data");
 
         if (strData.contains("data:image/")) {
-            jsonObject.put("data", strData.substring(0, 1900)); //要为{"code":200,"msg":"...",...}预留一些长度
+            jsonObject.put("data", strData.substring(0, Math.min(1900, strData.length()))); //要为{"code":200,"msg":"...",...}预留一些长度
         }
         //end
 
