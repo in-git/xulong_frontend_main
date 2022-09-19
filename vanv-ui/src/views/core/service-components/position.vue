@@ -43,43 +43,13 @@
       </position-slot>
 
       <base-container>
-        <div class="flex justify-between">
-          <div>
+        <div class="flex justify-between flex-wrap">
+          <div v-for="(v, k) in configList" :key="k" class="flex-1 flex">
             <div class="text-gray flex align-center">
               <div class="mr-2">
-                <span>拖拽</span>
+                <span v-text="v.text">拖拽</span>
               </div>
-              <el-checkbox v-model="baseConfig.draggable"></el-checkbox>
-            </div>
-          </div>
-          <div>
-            <div class="text-gray flex align-center">
-              <div class="mr-2">
-                <span>调整</span>
-              </div>
-
-              <el-checkbox v-model="baseConfig.resizable"></el-checkbox>
-            </div>
-          </div>
-          <div>
-            <div class="text-gray flex align-center">
-              <div class="mr-2">
-                <span>吸附</span>
-              </div>
-              <el-checkbox v-model="baseConfig.snap"></el-checkbox>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-4 flex">
-          <div>
-            <div class="text-gray flex align-center">
-              <div>
-                <div class="mr-2">
-                  <span>锁定</span>
-                </div>
-              </div>
-              <el-checkbox v-model="baseConfig.lockAspectRatio"></el-checkbox>
+              <el-checkbox v-model="v.value" @change="set(v)"></el-checkbox>
             </div>
           </div>
         </div>
@@ -131,14 +101,29 @@ export default {
         attr: "y",
         value: "",
       },
+      configList: [
+        {
+          value: true,
+          key: "draggable",
+          text: "拖拽",
+        },
+        {
+          value: true,
+          key: "resizable",
+          text: "大小",
+        },
+        {
+          value: true,
+          key: "snap",
+          text: "吸附",
+        },
+        {
+          value: true,
+          key: "lock",
+          text: "锁定",
+        },
+      ],
       booleanList,
-
-      baseConfig: {
-        draggable: true,
-        resizable: true,
-        snap: true,
-        lockAspectRatio: false,
-      },
     };
   },
   computed: {
@@ -156,11 +141,20 @@ export default {
     },
   },
   methods: {
+    set(item) {
+      var { key, value } = item;
+      setById.call(this, this.id, {
+        [key]: value,
+      });
+    },
     setAttr() {
       var item = getById.call(this, this.id);
       ["x", "y", "w", "h"].forEach((attr) => {
         this[attr].value = parseInt(item[attr]);
       });
+      for (const key in this.configList) {
+        this.configList[key].value = item[this.configList[key].key];
+      }
     },
     initBaseConfig() {
       var item = getById.call(this, this.id);
