@@ -75,10 +75,7 @@ const mutations = {
 
   /* 添加数据 */
   addShape(state, shape) {
-    state.templateList.unshift(shape);
-    // state.templateList = state.templateList.sort((a, b) => {
-    //   return b.z - a.z;
-    // });
+    state.templateList.push(shape);
   },
   /* 删除数据 */
   remove(state, shape) {
@@ -152,6 +149,7 @@ const mutations = {
   setSelectedGroupList(state, list) {
     state.selectedGroup.list = list;
   },
+  /* 重置框选 */
   resetSelectedGroup(state) {
     state.selectedGroup.list = [];
     state.selectedGroup.w = 0;
@@ -159,6 +157,12 @@ const mutations = {
     state.selectedGroup.x = 0;
     state.selectedGroup.y = 0;
     state.selectedGroup.show = false;
+  },
+  deleteById(state, id) {
+    state.templateList = state.templateList.filter((item) => {
+      return item.id !== id;
+    });
+    state.id = null;
   },
 };
 

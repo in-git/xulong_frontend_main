@@ -4,21 +4,29 @@
       <li
         class="px-4 py-2 mb-2 flex justify-between align-center"
         @mouseenter="mouseenter(item)"
-        @mouseleave="mouseleave"
-        v-for="(item, k) in comTemplateList"
-        :key="k"
+        @mouseleave="mouseleave(item)"
+        v-for="item in comTemplateList"
+        :key="item.z"
         :id="`id-${item.id}`"
       >
-        <div>{{ item.desc }} {{ item.z }}--{{ maxIndex }}</div>
+        <div>{{ item.desc }} {{ item.z }}</div>
         <div>
-          <el-button type="text" size="mini" @click="down(item)">
+          <el-button type="text" size="mini" @click="deleteItem(item)">
+            <i class="el-icon-delete"></i>
+          </el-button>
+          <el-button
+            type="text"
+            size="mini"
+            @click="down(item)"
+            :disabled="!isCollide(item)"
+          >
             <i class="el-icon-sort-down"></i>
           </el-button>
           <el-button
             type="text"
             size="mini"
             @click="up(item)"
-            :disabled="item.z === maxIndex"
+            :disabled="!isCollide(item)"
           >
             <i class="el-icon-sort-up"> </i>
           </el-button>
@@ -32,56 +40,60 @@
 <script>
 import { mapGetters } from "vuex";
 import empty from "../components/empty.vue";
-import { setTemplateList } from "../mixin/store";
-import { getMaxZIndex, getMinIndex } from "../mixin/store.utils";
+import { deleteById, setTemplateList } from "../mixin/store";
+import { findItemBydIndex, getCollide, swapIndex } from "../mixin/store.utils";
+import { collide, swap } from "../mixin/utils";
 export default {
   components: { empty },
   computed: {
     ...mapGetters(["templateList"]),
-    comTemplateList: {
-      get() {
-        return this.templateList;
-      },
-      set(value) {
-        setTemplateList.call(this, value);
-      },
+    comTemplateList() {
+      return this.templateList;
     },
   },
   data() {
-    return {
-      maxIndex: 1,
-      startId: null,
-    };
-  },
-  mounted() {
-    let maxIndex = getMaxZIndex.call(this);
-    this.maxIndex = !maxIndex ? 1 : maxIndex;
-    console.log(this.maxIndex);
+    return {};
   },
   methods: {
-    start({ item }) {
-      this.startId = item.id;
+    isCollide(item) {
+      let res = false;
+      this.templateList.filter((node) => {
+        if (node == item) return;
+        if (collide(item, node)) {
+          res = true;
+          return;
+        }
+      });
+      return res;
     },
-    end({ item }) {
-      var endId = item.id;
+    deleteItem(item) {
+      deleteById.call(this, item.id);
     },
     up(item) {
-      var maxIndex = getMaxZIndex.call(this);
-      item.z = maxIndex + 1;
+      var list = getCollide.call(this, item);
+      var maxIndex = Math.max(...list);
+      swapIndex.call(this, item.z, maxIndex);
+      var target = findItemBydIndex.call(this, maxIndex);
+      console.log(target, item);
+      if (!target) return;
+      let temp = item.z;
+      item.z = target.z;
+      target.z = temp;
+      console.log(item.z);
     },
+
     mouseenter(item) {
-      this.$bus.$emit("activeId", item.id);
-      // setId.call(this, item.id);
+      item.isActive = true;
     },
     down(item) {
-      var minIndex = getMinIndex.call(this);
-      console.log(minIndex);
+      var list = getCollide.call(this, item);
+      swapIndex.call(this, item.z, Math.min(...list));
     },
-    mouseleave() {
-      this.$bus.$emit("activeId", null);
-      // setId.call(this,null)
+    mouseleave(item) {
+      item.isActive = false;
     },
   },
+  watch: {},
 };
 </script>
 
@@ -89,5 +101,13 @@ export default {
 li {
   background-color: #f8f8f8;
   border-radius: 5px;
+}
+ul {
+  height: 100%;
+  overflow-y: scroll;
+  max-height: 870px;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 </style>

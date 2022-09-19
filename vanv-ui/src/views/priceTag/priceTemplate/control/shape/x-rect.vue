@@ -125,7 +125,7 @@ export default {
     /* 对齐 */
     align(config) {
       setShapeInfo.call(this, {
-        alignClass: config.class,
+        textPosition: config.class,
       });
     },
     "borderConfig.borderColor"(config) {

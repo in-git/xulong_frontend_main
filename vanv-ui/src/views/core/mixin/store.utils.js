@@ -2,46 +2,44 @@
 import { collide } from "./utils";
 /* 获取与与ID相交的所有图形 */
 
-export const getCollide = function (id) {
-  let list = [];
-  var current = getById.call(this, id);
-  this.templateList.forEach((node) => {
-    if (node === current) return;
-    if (collide(current, node)) {
-      list.push(node);
-    }
-  });
-  return list;
-};
 /* 获取最大图层值 */
-export const getMaxZIndex = function () {
-  let res = getMaxIndexItem.call(this);
-  if (!res) return null;
-  return res.z;
-};
-/* 获取最大图层值对的对象 */
-export const getMaxIndexItem = function () {
-  var res = getIndexItem.call(this);
-  if (!res) return null;
-  return res[0];
-};
-/* 获取最小图层对象 */
-export const getMinIndexItem = function () {
-  return getIndexItem.call(this)[this.templateList.length - 1];
-};
-
-/* 获取最小图层 */
-export const getMinIndex = function () {
-  return getMinIndexItem.call(this).z;
-};
-/* 获取图层对象的数组 */
-function getIndexItem() {
-  return this.templateList
-    .reduce((acc, item) => {
-      acc.push(item);
+export const getMaxIndex = function () {
+  return Math.max(
+   ... this.templateList.reduce((acc, node) => {
+      acc.push(node.z);
       return acc;
     }, [])
-    .sort((a, b) => b.z - a.z);
+  );
+};
+
+export const swapIndex = function (index1, index2) {
+  if (!index1 || !index2) return;
+  var item1 = findItemBydIndex.call(this, index1); //1
+  var item2 = findItemBydIndex.call(this, index2); //9
+  item1.z = item1.z + item2.z;
+  item2.z = item1.z - item2.z;
+  item1.z = item1.z - item2.z;
+};
+
+export const findItemBydIndex = function (index) {
+  return this.templateList.find((item) => {
+    if (item.z === index) {
+      return item;
+    }
+  });
+};
+/* 获取图层对象的数组 */
+export function getCollide(item) {
+  let list = [];
+  this.templateList.filter((node) => {
+    if (node === item) return;
+    if (collide(node, item)) {
+      list.push(node.z);
+    }
+  }, []);
+  return list.sort((a, b) => {
+    return a - b;
+  });
 }
 /* 根据ID获取信息 */
 export const getById = function (id) {

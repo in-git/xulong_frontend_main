@@ -5,7 +5,7 @@
     <config></config>
     <contextmenu :list="contextmenu.list" :width="240"></contextmenu>
     <preview v-show="preview.show"></preview>
-    <!-- <canvas id="canvas" hidden></canvas> -->
+    <div id="canvas" hidden></div>
   </div>
 </template>
 
@@ -16,7 +16,7 @@ import "./theme.css";
 import pannel from "../service-components/panel.vue";
 import Main from "../service-components/main.vue";
 import Config from "../service-components/config.vue";
-import { setShapeConfig,  } from "../mixin/store";
+import { setShapeConfig } from "../mixin/store";
 import { mapGetters } from "vuex";
 import Contextmenu from "../components/contextmenu.vue";
 import keyMapMixin from "../data/keymap";
@@ -27,9 +27,6 @@ export default {
   mixins: [keyMapMixin],
   mounted() {
     this.$store.commit("app/CLOSE_SIDEBAR");
-    // window.addEventListener("wheel", this.wheelEvent, {
-    //   passive: false,
-    // });
     window.addEventListener("keyup", this.reset);
     window.addEventListener("blur", this.reset);
     window.addEventListener("mouseup", this.mouseup);
@@ -47,7 +44,6 @@ export default {
   },
   /* 销毁组件移除事件 */
   destroyed() {
-    // window.removeEventListener("wheel", this.wheelEvent);
     window.removeEventListener("keyup", this.reset);
     window.removeEventListener("blur", this.reset);
     window.removeEventListener("mouseup", this.mouseup);
@@ -60,7 +56,7 @@ export default {
       "templateList",
       "preview",
       "selectedGroup",
-      "id"
+      "id",
     ]),
   },
 };
@@ -79,5 +75,12 @@ export default {
   width: calc(100vw - 50px);
   left: 50px;
   z-index: 1000;
+}
+#canvas {
+  left: 50%;
+  top: 0;
+  z-index: 1000000 !important;
+  border: 1px solid #000;
+  position: fixed;
 }
 </style>

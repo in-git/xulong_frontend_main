@@ -237,7 +237,7 @@ export default {
     },
     /* 对齐 */
     "textConfig.align"(config) {
-      setShapeInfo.call(this, "alignClass", config.class);
+      setShapeInfo.call(this, "textPosition", config.class);
     },
     "textConfig.fontSize"(value) {
       setShapeInfo.call(this, "fontSize", value);

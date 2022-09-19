@@ -76,9 +76,9 @@ function drawRect(opt: rectType) {
 /* 画字 */
 function drawText(opt: textType) {
     const path = process.cwd() + "/src/font/"
-    var { text, fontSize, fontFamily, ctx, textColor, alignClass } = opt;
+    var { text, fontSize, fontFamily, ctx, textColor, textPosition } = opt;
     /* 文字居中 */
-    var { x, y } = textAlign[alignType[alignClass]](opt)
+    var { x, y } = textAlign[alignType[textPosition]](opt)
     /* 使用字体 */
     registerFont(path + fontFamily + ".ttf", { family: fontFamily })
     ctx.font = fontSize + "px" + " " + fontFamily;

@@ -18,7 +18,7 @@
       @toggle="showPanel = !showPanel"
     >
       <config-panel title="文字位置" :align="'top'">
-        <flex-position />
+        <flex-position :position.sync="position" :active="position" />
       </config-panel>
     </config-collapse>
   </div>
@@ -31,7 +31,7 @@ import ConfigCollapse from "../../components/config-collapse.vue";
 import ConfigPanel from "../../components/config-panel.vue";
 import FlexPosition from "../../components/flex-position.vue";
 import SliderSwitch from "../../components/slider-switch.vue";
-import { getBorderStateByValue, booleanList } from "../../data/common";
+import { booleanList } from "../../data/common";
 import { setById } from "../../mixin/store";
 import { getById } from "../../mixin/store.utils";
 
@@ -49,10 +49,15 @@ export default {
   },
   data() {
     return {
+      /* 背景颜色 */
       bgcolor: "",
+      /* 是否有边框 */
       hasBorder: undefined,
       booleanList,
+      /* 显示下拉 */
       showPanel: false,
+      /* 文本位置 */
+      position:""
     };
   },
   mounted() {

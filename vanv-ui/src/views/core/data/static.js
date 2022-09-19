@@ -23,7 +23,7 @@ export default [
       /* 文本颜色 */
       textColor: "black",
       // 对齐的类,九宫格
-      alignClass: "",
+      textPosition: "",
       /* 边框宽度 */
       borderWidth: 1,
       /* 边框样式 */
@@ -64,7 +64,7 @@ export default [
       /* 背景颜色 */
       bgcolor: "white",
       /* flex 对齐属性 */
-      alignClass: "justify-content-center",
+      textPosition: "flex-q",
       /* 字体大小 */
       fontSize: 12,
       /* 字体 */
@@ -101,12 +101,14 @@ export default [
       src: "",
       /* 描述信息 */
       desc: "图片",
-      /* 模式 */
-      mode: "local",
+      /* 
+       模式 
+       true:处理完成后,显示canvas
+       false:初始状态
+      */
+      mode: false,
       /* 商品图片地址 */
       goodsImageSrc: "",
-      /* 模式类型，local：本地， goodsImage：用户上传的商品*/
-      modeType: ["local", "goodsImage"],
       /* 最小宽度 */
       minWidth: 100,
       /* 最小高度 */
@@ -126,9 +128,9 @@ export default [
     /* 图片私有属性,与公共属性冲突时,使用当前属性 */
     config: {
       /* 宽度 */
-      w: 50,
+      w: 100,
       /* 高度 */
-      h: 50,
+      h: 100,
       /* 类名,用于区分二维码和其他图形 */
       class: "qrcode",
       desc: "二维码",

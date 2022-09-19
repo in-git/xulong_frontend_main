@@ -131,9 +131,7 @@ export default {
         stage: this.stage,
       };
       previewTpl(data).then((res) => {
-        setPreview.call(this, {
-          src: res.data,
-        });
+        setPreview.call(this, res.data);
         togglePreview.call(this);
       });
     },

@@ -18,7 +18,7 @@ export type textType = {
     height: number,
     [key: string]: any,
     ctx: any,
-    alignClass: string,
+    textPosition: string,
 }
 export type rectType = {
     x: number,

@@ -70,6 +70,10 @@ export default {
     };
   },
   methods: {
+    stageDragover(event) {
+      event.preventDefault();
+      this.dragMode = true;
+    },
     /* 失焦禁止调整大小 */
     stageDeactivated() {
       setStage.call(this, {

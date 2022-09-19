@@ -4,7 +4,7 @@
       <li
         v-for="(item, k) in list"
         :key="k"
-        :class="{ active: item.value === active.value }"
+        :class="{ active: item.value === active }"
         @click="change(item)"
         class="cursor-pointer"
       >
@@ -25,15 +25,17 @@
 export default {
   methods: {
     change(item) {
-      this.active = item;
+      this.$emit("update:position", item.value);
+    },
+  },
+  props: {
+    active: {
+      type: String,
+      default: () => "flex-q",
     },
   },
   data() {
     return {
-      active: {
-        desc: "",
-        value: "flex-q",
-      },
       list: [
         {
           desc: "上左",

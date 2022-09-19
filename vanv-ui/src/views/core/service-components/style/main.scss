@@ -1,9 +1,23 @@
 $nav-height: 50px;
 
+/* 拖拽模式 */
+.drag-mode {
+  &::before {
+    content: "";
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    position: absolute;
+  }
+}
 
 .selected-rect {
   outline: 1px solid #51a7f89c;
   background-color: #51a7f810;
+  z-index: 1000 !important;
+  position: absolute;
 }
 
 .selector {
@@ -93,6 +107,10 @@ $nav-height: 50px;
     // white-space: nowrap;
     word-wrap: break-word;
   }
+
+  .dynamic-shape {
+    background-color: #eee;
+  }
 }
 
 textarea {
@@ -152,8 +170,9 @@ textarea {
 /* 当被选中激活 */
 .item-active {
   background-color: #51a7f825;
+  pointer-events: none;
 }
 
 .image {
-  background-color: rgb(248,248,248);
+  background-color: rgb(248, 248, 248);
 }

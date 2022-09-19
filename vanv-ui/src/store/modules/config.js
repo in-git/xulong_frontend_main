@@ -27,10 +27,10 @@ const state = {
     handles: ["tl", "tm", "tr", "mr", "br", "bm", "bl", "ml"],
     /* 拖拽偏移 */
     grid: [1, 1],
-    // /* 最小高度 */
-    // minHeight: 0,
-    // /* 最小宽度 */
-    // minWidth: 0,
+    /* 最小高度 */
+    minHeight: 0,
+    /* 最小宽度 */
+    minWidth: 0,
     /* 唯一ID */
     id: "",
     /* 是否显示 */
@@ -49,6 +49,8 @@ const state = {
     axis: "both",
     /* 等比缩放 */
     lockAspectRatio: false,
+    /* 图形高亮 */
+    isActive: false,
   },
 };
 

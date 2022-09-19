@@ -1,5 +1,5 @@
 import undoRedoManager from "../mixin/redo.undo";
-import { getById, getMaxZIndex } from "./store.utils";
+import { getById, getMaxIndex } from "./store.utils";
 
 /* 设置整体画布 */
 export const setStage = function (value) {
@@ -20,7 +20,7 @@ export const add = function (shape) {
   if (this.templateList.length === 0) {
     shape.z = 1;
   } else {
-    shape.z = getMaxZIndex.call(this) + 1;
+    shape.z = getMaxIndex.call(this) + 1;
   }
   setId.call(this, shape.id);
   undoRedoManager.execute(
@@ -126,4 +126,9 @@ export const setSelectedGroup = function (config) {
 /* 设置模板列表 */
 export const setTemplateList = function (list) {
   this.$store.commit("template/setTemplateList", list);
+};
+
+/* 根据ID删除值 */
+export const deleteById = function (id) {
+  this.$store.commit("template/deleteById", id);
 };

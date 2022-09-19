@@ -7,11 +7,11 @@ export default [
     /* 私有属性,与公共属性冲突时,使用当前属性 */
     config: {
       /* 宽度 */
-      w: 50,
+      w: 100,
       /* 高度 */
-      h: 50,
+      h: 100,
       /* 类名,用于区分图片和其他图形 */
-      class: "image",
+      class: "dimage",
       src: "",
       /* 描述信息 */
       desc: "图片",
@@ -40,11 +40,11 @@ export default [
     /* 图片私有属性,与公共属性冲突时,使用当前属性 */
     config: {
       /* 宽度 */
-      w: 50,
+      w: 100,
       /* 高度 */
-      h: 50,
+      h: 100,
       /* 类名,用于区分二维码和其他图形 */
-      class: "qrcode",
+      class: "dqrcode",
       desc: "二维码",
       /* 二维码图片 */
       src: require("../image/qrcode.svg"),
@@ -75,7 +75,7 @@ export default [
       /* 高度 */
       h: 40,
       /* 类名,用于区分条形码和其他图形 */
-      class: "barcode",
+      class: "dbarcode",
       /* 描述信息 */
       desc: "条形码",
       /* base64图片 */

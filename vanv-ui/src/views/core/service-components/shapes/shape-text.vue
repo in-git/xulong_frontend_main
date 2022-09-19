@@ -6,7 +6,7 @@
       :active="collapse.baseConfig"
       @toggle="collapse.baseConfig = !collapse.baseConfig"
     >
-      <config-panel title="字体大小" align="center">
+      <config-panel title="文字内容" align="center">
         <el-input v-model="text" />
       </config-panel>
       <config-panel title="字体大小" align="center">
@@ -72,17 +72,23 @@
       </config-panel>
 
       <config-panel title="自动宽高">
-        <!-- <slider-switch
-          :list="autoWH.list"
-          :active.sync="autoWH.value"
-        ></slider-switch> -->
         <el-button class="w-100" size="mini" @click="verify">校准</el-button>
       </config-panel>
 
       <config-panel title="文本对齐" align="top" class="mt-2">
-        <flex-position></flex-position>
+        <flex-position
+          :position.sync="position"
+          :active="position"
+        ></flex-position>
       </config-panel>
     </config-collapse>
+    <!-- 测量文本的宽高 -->
+    <div
+      :style="comMeasureConfigStyle"
+      class="measure-text"
+      ref="measureText"
+      v-text="measureConfig.text"
+    ></div>
   </div>
 </template>
 
@@ -172,20 +178,13 @@ export default {
         value: true,
         list: booleanList,
       },
-
+      /* 折叠面板 */
       collapse: {
         baseConfig: true,
         position: false,
       },
 
-      /* 自动计算宽高 */
-      autoWH: {
-        w: 0,
-        h: 0,
-        run: true,
-        value: true,
-        list: booleanList,
-      },
+      /* 字体列表 */
       fontFamilyList: [
         {
           value: "",
@@ -196,14 +195,35 @@ export default {
           label: "zfull",
         },
       ],
+      /* 字体 */
       fontFamily: "",
+      /* 位置 */
+      position: "",
+
+      /*  */
+      measureConfig: {
+        fontSize: 12,
+        text: "",
+        width: 0,
+        fontFamily: "",
+        whiteSpace: false,
+      },
     };
   },
   computed: {
     ...mapGetters(["active", "id", "templateList"]),
+    comMeasureConfigStyle() {
+      var { fontSize, fontFamily, width, whiteSpace } = this.measureConfig;
+      return {
+        fontSize: fontSize + "px",
+        fontFamily,
+        width: width + "px",
+        whiteSpace: whiteSpace ? "initial" : "nowrap",
+      };
+    },
   },
   mounted() {
-    Array.from({ length: 21 }, (v, i) => i + 1).forEach((item) => {
+    Array.from({ length: 100 }, (v, i) => i + 1).forEach((item) => {
       this.fontSzieList.push({
         value: 11 + item,
         label: 11 + item + "px",
@@ -213,29 +233,26 @@ export default {
   methods: {
     /* 获取文本宽高 */
     verify() {
-      var item = getById.call(this, this.id);
-      var div = document.createElement("div");
-      div.style.fontFamily = item.fontFamily;
-      div.style.display = "inlne";
-      div.style.fontSize = item.fontSize + "px";
-      div.style.opacity = 0;
-      div.style.position = "fixed";
-      div.innerText = item.text;
-      div.width = item.w+'px';
-      div.height = item.text+'px';
-      div.style.whiteSpace = item.wrap ? "initial" : "nowrap";
-      document.body.append(div);
-      var { width: w, height: h } = div.getBoundingClientRect();
-      console.log(w, h);
-      // setById.call(this, this.id, {
-      //   w,
-      //   h,
-      // });
-      this.setAttr({
-        w,
-        h,
+      this.$nextTick(() => {
+        var item = getById.call(this, this.id);
+        this.fontFamily = this.measureConfig.fontFamily = item.fontFamily;
+        this.measureConfig.fontSize = item.fontSize + "px";
+
+        this.measureConfig.text = item.text;
+        this.measureConfig.width = item.w + "px";
+        this.measureConfig.whiteSpace = item.wrap ? "initial" : "nowrap";
+
+
+        var measureText = this.$refs.measureText;
+        this.fontSize = item.fontSize;
+        this.text = item.text;
+        this.wrap.value = item.wrap ? "initial" : "nowrap";
+        var { width: w, height: h } = measureText.getBoundingClientRect();
+        this.setAttr({
+          w,
+          h,
+        });
       });
-      document.body.removeChild(div);
     },
     setAttr(config) {
       setById.call(this, this.id, config);
@@ -246,7 +263,6 @@ export default {
     id: {
       handler(id) {
         var item = getById.call(this, id);
-
         /* 解决装饰线 */
         if (item.decoration == "line-through") {
           this.fontStyleList[2].active = true;
@@ -256,12 +272,14 @@ export default {
         this.fontStyleList[0].active = item.bold;
         this.fontStyleList[3].active = item.fontStyle;
 
-        this.fontSize = item.fontSize;
+        this.measureConfig.fontSize = this.fontSize = item.fontSize;
+        this.measureConfig.text = this.text = item.text;
+        this.measureConfig.whiteSpace = this.wrap.value = item.wrap;
+        this.measureConfig.width = item.width;
+
+        this.position = item.textPosition;
         this.bgcolor = item.bgcolor;
         this.textColor = item.textColor;
-        this.text = item.text;
-        this.wrap.value = item.wrap;
-        this.verify()
       },
       immediate: true,
     },
@@ -292,14 +310,17 @@ export default {
       });
     },
     "wrap.value"(value) {
-      console.log(value);
       this.setAttr({
         wrap: value,
       });
     },
     text(text) {
+      this.setAttr({ text });
+    },
+    /* 字体位置 */
+    position(position) {
       this.setAttr({
-        text,
+        textPosition: position,
       });
     },
   },
@@ -322,7 +343,13 @@ li {
 li.active {
   background-color: #999;
 }
-
+.measure-text {
+  display: inline;
+  position: fixed;
+  opacity: 0;
+  // background-color: black;
+  // top: 0;z-index: 10000;
+}
 ::v-deep .el-input input {
   border-top: none !important;
   border-left: none;

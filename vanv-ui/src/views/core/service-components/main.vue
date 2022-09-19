@@ -13,7 +13,7 @@
         ref="stage"
         class="w-100 h-100 stage-container"
         @drop="stageDrop"
-        @dragover.prevent="() => false"
+        @dragover.prevent="stageDragover"
         :style="comStageStyle"
       >
         <!-- 图形列表 -->
@@ -33,6 +33,7 @@
           :onDrag="stageDrag"
           @resizing="stageResizing"
           @deactivated="stageDeactivated"
+          :class="{ 'drag-mode': dragMode }"
         >
           <div :style="comParentStyle" class="absolute" :key="stage.w">
             <!-- 子列表 -->
@@ -71,24 +72,23 @@
               @resizestop="onResizestop"
               @dragstop="onDragStop"
               @contextmenu.stop.prevent="onContextmenu(item)"
-              :class="[{ 'item-active': activeId == item.id }]"
             >
+              <!-- 静态图形 -->
               <!-- 矩形 -->
               <div
                 :id="item.id"
                 v-if="item.class === 'rect'"
                 :class="[item.class, 'flex', item.rectClass]"
+                :style="rectStyle(item)"
                 @dblclick="changeTextMode(item)"
                 @keydown.ctrl.enter.stop.prevent="textComfirm(item)"
                 @keyup.stop="() => false"
-                :style="rectStyle(item)"
               >
-                <!-- {{ item.text }} -->
-
                 <div
                   v-text="item.text"
                   v-if="!item.editable"
                   class="w-100 h-100 text"
+                  :class="[{ 'item-active': item.isActive }, 'fixed']"
                 ></div>
                 <textarea
                   v-else
@@ -112,6 +112,11 @@
                 <div
                   v-text="item.text"
                   v-if="!item.editable"
+                  :class="[
+                    item.textPosition,
+                    { 'item-active': item.isActive },
+                    'fixed',
+                  ]"
                   class="w-100 h-100"
                   :style="{ 'white-space': item.wrap ? 'initial' : 'nowrap' }"
                 ></div>
@@ -124,31 +129,100 @@
                 >
                 </textarea>
               </div>
-
+              <!-- 图片 -->
               <div
                 v-if="item.class === 'image'"
                 class="image w-100 h-100"
                 :id="item.id"
               >
                 <div
-                  v-if="item.src.length == 0"
+                  v-if="item.src.length === 0"
                   class="w-100 h-100 flex-s flex"
+                  :class="[{ 'item-active': item.isActive }, 'fixed']"
                 >
                   <div>
                     <div class="flex align-center justify-center">
-                      <el-button type="text" size="mini">点击</el-button>
+                      <el-button type="text" size="mini" @click="uploadFile"
+                        >点击</el-button
+                      >
                       或
                       <div>
-                        <el-button type="text" size="mini" disabled
-                          >拖拽</el-button
-                        >
+                        <el-button type="text" size="mini" disabled>
+                          拖拽
+                        </el-button>
                       </div>
                     </div>
                     <div class="mt-4">图片到这里上传</div>
                   </div>
                 </div>
 
-                <canvas :id="item.id" v-else></canvas>
+                <img v-else :src="item.src" class="w-100 h-100" />
+              </div>
+
+              <!-- 二维码图片 -->
+              <div
+                v-if="item.class === 'qrcode'"
+                :id="item.id"
+                :class="[
+                  { 'item-active': item.isActive },
+                  'fixed',
+                  'dynamic-shape',
+                  'w-100 h-100 flex flex-s',
+                ]"
+              >
+                二维码图片
+              </div>
+              <!-- 条形码图片 -->
+              <div
+                v-if="item.class === 'barcode'"
+                :id="item.id"
+                :class="[
+                  { 'item-active': item.isActive },
+                  'fixed',
+                  'dynamic-shape',
+                  'w-100 h-100 flex flex-s',
+                ]"
+              >
+                条形码图片
+              </div>
+              <!-- 动态图形 -->
+              <div
+                v-if="item.class === 'dimage'"
+                :id="item.id"
+                :class="[
+                  { 'item-active': item.isActive },
+                  'fixed',
+                  'dynamic-shape',
+                  'w-100 h-100 flex flex-s',
+                ]"
+              >
+                动态商品图片
+              </div>
+              <!-- 动态二维码图片 -->
+              <div
+                v-if="item.class === 'dqrcode'"
+                :id="item.id"
+                :class="[
+                  { 'item-active': item.isActive },
+                  'fixed',
+                  'dynamic-shape',
+                  'w-100 h-100 flex flex-s',
+                ]"
+              >
+                动态二维码图片
+              </div>
+              <!-- 动态条形码图片 -->
+              <div
+                v-if="item.class === 'dbarcode'"
+                :id="item.id"
+                :class="[
+                  { 'item-active': item.isActive },
+                  'fixed',
+                  'dynamic-shape',
+                  'w-100 h-100 flex flex-s',
+                ]"
+              >
+                动态条形码图片
               </div>
               <!-- 
               ******
@@ -227,6 +301,8 @@
     </div>
     <board-tools />
     <help></help>
+    <!-- 文件上传 -->
+    <input type="file" ref="staticImage" hidden />
   </div>
 </template>
 
@@ -249,19 +325,22 @@ import {
   zoom,
 } from "../mixin/store";
 import ManNav from "./man-nav.vue";
-import { isImage } from "../mixin/utils";
+import { checkImgType, fileToBase64 } from "../mixin/utils";
 import Help from "./help.vue";
-import { getCollide, getById } from "../mixin/store.utils";
+import { getById } from "../mixin/store.utils";
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
   components: { boardTools, VueDraggableResizable, ManNav, Help },
   data() {
     return {
+      /* 显示缩放百分比 */
       showScale: false,
       vLine: [],
       hLine: [],
       activeId: false,
+      /*  */
+      dragMode: false,
     };
   },
   mounted() {
@@ -273,8 +352,6 @@ export default {
         passive: false,
       });
     });
-
-    this.$bus.$on("activeId", this.setActiveId);
   },
   computed: {
     ...mapGetters(["stage", "templateList", "active", "id", "selectedGroup"]),
@@ -302,9 +379,31 @@ export default {
     },
   },
   methods: {
-    setActiveId(id) {
-      this.activeId = id;
+    uploadFile() {
+      const staticImage = this.$refs.staticImage;
+      staticImage.click();
+
+      staticImage.onchange = () => {
+        var files = staticImage.files;
+        if (files.length > 1) {
+          this.$message.warning("目前仅支持处理单个图片");
+          return;
+        } else if (files.length === 1) {
+          var file = files[0];
+          var item = getById.call(this, this.id);
+          fileToBase64(file).then((imageBase64) => {
+            item.src = imageBase64;
+            this.$bus.$emit("upload");
+          });
+          if (checkImgType(file.name)) {
+          } else {
+            this.$message.warning("上传的不是图片");
+            return;
+          }
+        }
+      };
     },
+    /* 鼠标滚轮放大缩小 */
     wheelEvent(event) {
       event.preventDefault();
       if (event.deltaY > 0) {
@@ -328,8 +427,6 @@ export default {
     },
 
     onDragStop(x, y) {
-      // this.active.x = x;
-      // this.active.y = y;
       redoAttr.call(this, { x, y });
     },
     /* 失去状态清空配置 */
@@ -376,7 +473,7 @@ export default {
     /* 图形被放下 */
     stageDrop(event) {
       event.preventDefault();
-      console.log(event.dataTransfer.files);
+      this.dragMode = false;
       var files = event.dataTransfer.files;
       if (files.length > 1) {
         this.$message.warning("暂时不支持多文件上传,仅保留第一个");
@@ -386,24 +483,31 @@ export default {
         var file = files[0];
         const name = file.name;
         var isJson = /.json/.test(name);
-        console.log(isImage(name));
-        var reader = new FileReader(); //新建一个FileReader
-        reader.readAsText(file, "UTF-8"); //读取文件
-        reader.onload = function (evt) {
-          //读取完文件之后会回来这里 这是个异步
-          var content = evt.target.result; // 读取文件内容
-          /* 处理JSON */
-          if (isJson) {
+
+        if (checkImgType(name)) {
+          fileToBase64(file).then((base64) => {
+            if (this.id) {
+              const currentObject = getById.call(this, this.id);
+              if (currentObject.class === "image") {
+                currentObject.src = base64;
+                this.$bus.$emit("upload");
+              }
+            }
+          });
+        } else if (isJson) {
+          var reader = new FileReader(); //新建一个FileReader
+          reader.readAsText(file, "UTF-8"); //读取文件
+          reader.onload = (evt) => {
+            //读取完文件之后会回来这里 这是个异步
+            var content = evt.target.result; // 读取文件内容
+            /* 处理JSON */
             var json = JSON.parse(content);
             /* 是图形数组 */
             if (json instanceof Array) {
             }
             return;
-          }
-          if (isImage(name)) {
-            console.log("是图片");
-          }
-        };
+          };
+        }
       } else {
         /* 是拖拽左侧的图形 */
         var shape = event.dataTransfer.getData("shape");
@@ -413,7 +517,6 @@ export default {
         shape.config.x = event.offsetX - w / 2;
         shape.config.y = event.offsetY - h / 2;
         shape.config.active = true;
-
         add.call(this, config); /* *撤销* */
       }
     },
@@ -433,7 +536,6 @@ export default {
     },
   },
   destroyed() {
-    this.$bus.$off("isLight", this.setActiveId);
     window.removeEventListener("wheel", this.wheelEvent);
   },
 };

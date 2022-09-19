@@ -1,21 +1,3 @@
-export const isImage = function (str) {
-  console.log(str);
-  return (
-    [
-      "png",
-      "jpg",
-      "jpeg",
-      "bmp",
-      "gif",
-      "webp",
-      "psd",
-      "svg",
-      "tiff",
-    ].findIndex((item) => {
-      return item.includes(str.split(".")[1]);
-    }) > -1
-  );
-};
 /* 矩形相交检测 */
 export const collide = function (rect1, rect2) {
   var maxX, maxY, minX, minY;
@@ -35,4 +17,23 @@ export const collide = function (rect1, rect2) {
   } else {
     return false;
   }
+};
+/* 判断是否为图片 */
+export const checkImgType = function (fileName) {
+  if (!/\.(jpg|jpeg|png|GIF|JPG|PNG|jfif)$/.test(fileName)) {
+    return false;
+  } else {
+    return true;
+  }
+};
+
+/* 文件转base64 */
+export const fileToBase64 = function (file) {
+  let reader = new FileReader();
+  return new Promise((res) => {
+    reader.readAsDataURL(file);
+    reader.onload = function (e) {
+      res(e.target.result);
+    };
+  });
 };
