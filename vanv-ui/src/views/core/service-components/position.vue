@@ -43,8 +43,8 @@
       </position-slot>
 
       <base-container>
-        <div class="flex justify-between flex-wrap">
-          <div v-for="(v, k) in configList" :key="k" class="flex-1 flex">
+        <div class="flex justify-between ">
+          <div v-for="(v, k) in configList" :key="k" class="flex">
             <div class="text-gray flex align-center">
               <div class="mr-2">
                 <span v-text="v.text">拖拽</span>
@@ -105,20 +105,15 @@ export default {
         {
           value: true,
           key: "draggable",
-          text: "拖拽",
-        },
-        {
-          value: true,
-          key: "resizable",
-          text: "大小",
+          text: "允许拖拽",
         },
         {
           value: true,
           key: "snap",
-          text: "吸附",
+          text: "允许吸附",
         },
         {
-          value: true,
+          value: false,
           key: "lock",
           text: "锁定",
         },
