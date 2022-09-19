@@ -3,6 +3,7 @@ package com.vanvov.framework.aspectj;
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.enums.BusinessStatus;
@@ -60,7 +61,22 @@ public class LogAspect
     @AfterReturning(pointcut = "logPointCut()", returning = "jsonResult")
     public void doAfterReturning(JoinPoint joinPoint, Object jsonResult)
     {
-        handleLog(joinPoint, null, jsonResult);
+        // 解决写日志超长（>2000字符时）的异常（表sys_oper_log的字段json_result类型为varchar(2000)；by zsj on Sep 19, 2022 Mon）
+        //begin
+        String strJsonResult = JSON.toJSONString(jsonResult); //结果如：{"code":200,"data":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAgA......UAf/2Q==","msg":"Succeed"}
+        JSONObject jsonObject = JSONObject.parseObject(strJsonResult);
+
+        String strData = jsonObject.getString("data");
+
+        if (strData.contains("data:image/")) {
+            jsonObject.put("data", strData.substring(0, 1900)); //要为{"code":200,"msg":"...",...}预留一些长度
+        }
+        //end
+
+        //begin
+        //handleLog(joinPoint, null, jsonResult); //原写法
+        handleLog(joinPoint, null, jsonObject);
+        //end
     }
 
     /**
