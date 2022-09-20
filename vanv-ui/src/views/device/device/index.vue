@@ -37,67 +37,68 @@
     </base-container>
 
     <!--分割线 -->
-    <el-divider class="my-2"></el-divider>
+    <el-divider class="my-1"></el-divider>
 
     <!-- 卡片列表 -->
 
     <base-container>
       <div class="card-list">
         <ul>
-          <li class="p-4 relative" v-for="(v, k) in devicedList" :key="k">
+          <li class="px-4 py-2 relative" v-for="(v, k) in devicedList" :key="k">
             <div class="flex justify-between">
-              <img src="@/assets/images/sign-light.svg" alt="sign" width="42" />
+              <div class="text-center">
+                <img
+                  src="@/assets/images/sign-light.svg"
+                  alt="sign"
+                  width="42"
+                />
+                <div class="text-gray text-8">680x380</div>
+              </div>
               <el-checkbox v-model="v.checked"></el-checkbox>
             </div>
             <!--  -->
             <div class="mt-3 flex justify-between align-center">
               <div>
-                <span class="text-gray mr-2">ID</span>
-                <span>123456</span>
+                <span class="text-gray text-desc">ID</span>
               </div>
-              <div class="edit">
-                <el-button type="text" size="mini">
-                  <i class="el-icon-edit text-gray"></i>
-                </el-button>
+              <div class="flex-1">
+                <el-tag size="mini" type="info">123456789</el-tag>
               </div>
             </div>
             <!-- 状态 -->
-            <div class="mt-2 flex justify-between align-center">
-              <el-tag type="success" size="mini">在线</el-tag>
-
+            <div class="mt-3 flex justify-between align-center">
               <div>
-                <el-button type="text" size="mini">
-                  <i class="el-icon-download text-gray"></i>
-                </el-button>
-                <el-button type="text" size="mini">
-                  <i class="el-icon-upload2 text-gray"></i>
-                </el-button>
+                <span class="text-gray text-desc">状态</span>
+              </div>
+              <div class="flex-1">
+                <el-tag type="success" size="mini">在线</el-tag>
               </div>
             </div>
 
             <!-- 电量 -->
             <div class="mt-3">
-              <div class="flex align-center">
-                <img
-                  src="@/assets/images/battery.svg"
-                  alt="battery"
-                  class="mr-2"
-                />
-                <div class="progress">
+              <div class="flex align-center justify-between">
+                <span class="text-desc text-gray">电量</span>
+                <div class="progress flex-1">
                   <div class="percent"></div>
                 </div>
-                <span class="text-8 text-gray ml-2">100%</span>
               </div>
             </div>
 
             <!-- 操作 -->
-            <div class="action flex justify-between mt-4 px-4">
-              <div>
+            <div class="action flex justify-between mt-4 px-2">
+              <div class="flex">
                 <el-button type="text" size="mini">
                   <i class="el-icon-info text-16"></i>
                 </el-button>
                 <el-button type="text" size="mini">
                   <i class="el-icon-magic-stick text-warning text-16"></i>
+                </el-button>
+                <el-button type="text" size="mini">
+                  <i class="el-icon-download text-16 text-gray"></i>
+                </el-button>
+                <el-button type="text" size="mini">
+                  <i class="el-icon-upload2 text-16 text-gray"></i>
                 </el-button>
               </div>
               <el-button type="text" size="mini">
@@ -131,9 +132,10 @@ export default {
 </script>
 <style lang="scss" scoped>
 .card-list {
+  user-select: none;
   li {
     width: 150px;
-    height: 200px;
+    height: 210px;
     border: 1px solid #eee;
     border-radius: 5px;
   }
@@ -165,10 +167,14 @@ div.progress {
   }
 }
 .action {
-  background-color: #eee;
+  background-color: #f8f8f8;
   position: absolute;
   width: 100%;
   bottom: 0;
   left: 0;
+}
+.text-desc {
+  width: 35px;
+  display: inline-block;
 }
 </style>
