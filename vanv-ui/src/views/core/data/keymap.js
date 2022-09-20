@@ -37,6 +37,7 @@ export function keyMap() {
     },
     shift: {
       keydown: () => {
+        console.log(this.id);
         setById.call(this, this.id, {
           lockAspectRatio: true,
         });

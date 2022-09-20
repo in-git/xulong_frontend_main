@@ -168,7 +168,7 @@
                   'w-100 h-100 flex flex-s',
                 ]"
               >
-                二维码图片{{ item.lockAspectRatio }}
+                二维码图片
               </div>
               <!-- 条形码图片 -->
               <div
