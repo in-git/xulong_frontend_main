@@ -15,7 +15,7 @@
         <div v-if="item.id === id">
           <!-- 锁定 -->
           <el-button type="text" size="mini" @click="lock(item)">
-            <i :class="[item.lock?'el-icon-lock':'el-icon-unlock']"></i>
+            <i :class="[item.lock ? 'el-icon-lock' : 'el-icon-unlock']"></i>
           </el-button>
           <!-- 删除 -->
           <el-button type="text" size="mini" @click="deleteItem(item)">
@@ -66,6 +66,7 @@ export default {
     return {};
   },
   methods: {
+    /* 碰撞检测 */
     isCollide(item) {
       let res = false;
       this.templateList.filter((node) => {
@@ -80,6 +81,7 @@ export default {
     deleteItem(item) {
       deleteById.call(this, item.id);
     },
+    /* 向上移动 */
     up(item) {
       var list = getCollide.call(this, item);
       var maxIndex = Math.max(...list);
@@ -91,7 +93,7 @@ export default {
       item.z = target.z;
       target.z = temp;
     },
-
+    /* 鼠标移入激活 */
     mouseenter(item) {
       item.isActive = true;
     },
@@ -102,6 +104,7 @@ export default {
       var list = getCollide.call(this, item);
       swapIndex.call(this, item.z, Math.min(...list));
     },
+    /* 鼠标点击锁定某个列表 */
     comfirm(item) {
       setId.call(this, item.id);
     },
@@ -115,10 +118,11 @@ export default {
 
 <style lang="scss" scoped>
 li {
+  $hh: 30px;
   background-color: #f8f8f8;
   border-radius: 5px;
-  height: 40px;
-  line-height: 40px;
+  height: $hh;
+  line-height: $hh;
 }
 li.active {
   background-color: #40a0ff3a;

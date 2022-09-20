@@ -1,0 +1,195 @@
+<template>
+  <div>
+    <config-panel :title="'模板名称'">
+      <el-input v-model="comStageName" placeholder="输入模板名称"></el-input>
+    </config-panel>
+
+    <config-panel :title="'选择模板尺寸'" :align="'top'" class="mt-4">
+      <ul>
+        <li
+          class="text-center mb-4 cursor-pointer"
+          v-for="(v, k) in comStageList"
+          :key="k"
+          :class="{ active: k === active }"
+          @click="selectItem(v, k)"
+        >
+          <div class="flex-2">{{ v.w }} x {{ v.h }}</div>
+        </li>
+      </ul>
+
+      <!-- 配置 -->
+      <div class="flex justify-between align-center">
+        <el-checkbox v-model="custom.mode">
+          <span class="text-12 text-gray">自定义尺寸</span>
+        </el-checkbox>
+        <el-button size="mini" type="text" @click="more">
+          <span v-if="count === 3">更多</span>
+          <span v-else @click="count = 3">收起</span>
+        </el-button>
+      </div>
+
+      <div class="flex custom mt-2" v-if="custom.mode">
+        <div class="flex align-center">
+          <span class="text-gray">宽</span
+          ><el-input v-model="custom.w"></el-input>
+        </div>
+        <div class="flex align-center">
+          <span class="text-gray">高</span
+          ><el-input v-model="custom.h"></el-input>
+        </div>
+      </div>
+    </config-panel>
+
+    <config-panel title="适配颜色" :inline="true">
+      <div class="flex justify-right">
+        <slider-switch
+          :list="deviceColorList"
+          :active.sync="deviceColor"
+        ></slider-switch>
+      </div>
+    </config-panel>
+  </div>
+</template>
+
+<script>
+import { mapGetters } from "vuex";
+import BaseContainer from "../components/base-container.vue";
+import ConfigPanel from "../components/config-panel.vue";
+import SliderSwitch from "../components/slider-switch.vue";
+import { setStage } from "../mixin/store";
+
+export default {
+  data() {
+    return {
+      /* 自定义尺寸 */
+      custom: {
+        mode: false,
+        w: 0,
+        h: 0,
+      },
+      active: 0,
+      stageList: [
+        {
+          /* 宽高 */
+          w: 640,
+          h: 384,
+
+          /* 默认缩放比例 */
+          scale: 1,
+          /* 模板名字 */
+          name: "",
+          /* 价签设备支持显示的颜色 */
+          deviceColor: "danger",
+        },
+        {
+          w: 250,
+          h: 122,
+          scale: 2,
+          name: "",
+          deviceColor: "danger",
+        },
+        {
+          w: 400,
+          h: 300,
+          scale: 1,
+          name: "",
+          deviceColor: "danger",
+        },
+        {
+          w: 296,
+          h: 128,
+          scale: 1.5,
+          name: "",
+          deviceColor: "danger",
+        },
+      ],
+      /* 价签支持显示的颜色,值是颜色首字母缩写 */
+      deviceColorList: [
+        {
+          text: "黑白红",
+          value: "bwh",
+        },
+        {
+          text: "黑白",
+          value: "bw",
+        },
+        {
+          text: "黑白黄",
+          value: "bwy",
+        },
+      ],
+      deviceColor: "bwh",
+      /* 点击更多展示所有尺寸 */
+      count: 3,
+    };
+  },
+  methods: {
+    /* 选择列表 */
+    selectItem(v, k) {
+      this.active = k;
+      for (const key in v) {
+        setStage.call(this, {
+          [key]: v[key],
+        });
+      }
+    },
+    /* 显示更多 */
+    more() {
+      this.count = this.stageList.length;
+    },
+  },
+  components: {
+    ConfigPanel,
+    BaseContainer,
+    SliderSwitch,
+  },
+  computed: {
+    ...mapGetters(["stage"]),
+    comStageList() {
+      return this.stageList.slice(0, this.count);
+    },
+    comStageName: {
+      get() {
+        return this.stage.name;
+      },
+      set(value) {
+        setStage.call(this, {
+          name: value,
+        });
+      },
+    },
+  },
+};
+</script>
+<style lang="scss" scoped>
+li {
+  $hh: 25px;
+  height: $hh;
+  line-height: $hh;
+  border-radius: 5px;
+  background-color: #eee;
+  color: #777;
+}
+.active {
+  background-color: var(--primary);
+  color: #fff;
+}
+.custom ::v-deep .el-input input {
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none;
+  border-radius: 0px;
+  text-align: center;
+  color: #777 !important;
+  line-height: 25px;
+  height: 25px;
+}
+::v-deep .el-input input {
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none;
+  border-radius: 0px;
+  text-align: center;
+  color: #777 !important;
+}
+</style>

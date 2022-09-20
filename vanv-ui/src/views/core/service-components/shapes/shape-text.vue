@@ -43,7 +43,7 @@
       </config-panel>
 
       <config-panel title="字体装饰" align="center">
-        <ul class="flex justify-between font-style py-1 px-4">
+        <ul class="flex justify-between font-style px-4">
           <li
             class="flex align-center cursor-pointer justify-center"
             v-for="(v, k) in fontStyleList"
@@ -356,5 +356,7 @@ li.active {
   border-right: none;
   border-radius: 0px;
   text-align: center;
+  color: #666;
+  font-size: 12px;
 }
 </style>

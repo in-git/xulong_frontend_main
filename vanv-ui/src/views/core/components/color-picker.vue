@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="_color_picker_ py-2">
+    <div class="_color_picker_ py-1">
       <ul class="flex justify-between px-4">
         <li
           v-for="item in list"
@@ -54,6 +54,7 @@ export default {
 ._color_picker_ {
   background-color: #f8f8f8;
   border-radius: 5px;
+  
   li {
     border-radius: 50%;
     height: 20px;

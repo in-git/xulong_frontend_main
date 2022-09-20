@@ -17,8 +17,8 @@ const state = {
   },
   /* 关闭弹出的组件 */
   mouseupEvent: null,
-  /* 配置页面类型 */
-  configPageType: 1,
+  /* 右侧配置展示 */
+  configPageType: 0,
 };
 /* 设置属性 */
 function setAttr(state, { keyName, kv }) {
