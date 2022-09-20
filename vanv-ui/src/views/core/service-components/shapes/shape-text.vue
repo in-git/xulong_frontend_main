@@ -7,8 +7,8 @@
       @toggle="collapse.baseConfig = !collapse.baseConfig"
       class="mb-4"
     >
-      <config-panel title="文字内容" align="center">
-        <el-input v-model="text" />
+      <config-panel title="文字内容" align="top">
+        <el-input v-model="text" type="textarea" resize="none" />
       </config-panel>
       <config-panel title="字体大小" align="center">
         <el-select v-model="fontSize" placeholder="请选择">
@@ -56,7 +56,6 @@
         </ul>
       </config-panel>
     </config-collapse>
-
 
     <!-- 文本对齐 -->
     <config-collapse
@@ -242,7 +241,6 @@ export default {
         this.measureConfig.width = item.w + "px";
         this.measureConfig.whiteSpace = item.wrap ? "initial" : "nowrap";
 
-
         var measureText = this.$refs.measureText;
         this.fontSize = item.fontSize;
         this.text = item.text;
@@ -274,9 +272,11 @@ export default {
 
         this.measureConfig.fontSize = this.fontSize = item.fontSize;
         this.measureConfig.text = this.text = item.text;
-        this.measureConfig.whiteSpace = this.wrap.value = item.wrap;
+        this.measureConfig.whiteSpace = item.wrap;
         this.measureConfig.width = item.width;
 
+        this.wrap.value = item.wrap ==="nowrap";
+        console.log(item.wrap);
         this.position = item.textPosition;
         this.bgcolor = item.bgcolor;
         this.textColor = item.textColor;

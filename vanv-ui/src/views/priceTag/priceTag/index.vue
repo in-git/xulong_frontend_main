@@ -519,18 +519,6 @@
         <el-button @click="upload.open = false">取 消</el-button>
       </div>
     </el-dialog>
-
-    <div class="draw-core">
-      <draw-core
-        :templateJSON="jsonWidthData"
-        :stageConfig="stageConfig"
-        v-show="true"
-      ></draw-core>
-    </div>
-    <!-- 生成二维码 -->
-    <img id="renderQrcode" ref="qrCodeUrl" hidden />
-    <!-- 条形码 -->
-    <img draggable="false" id="renderBarcode" hidden />
   </div>
 </template>
 

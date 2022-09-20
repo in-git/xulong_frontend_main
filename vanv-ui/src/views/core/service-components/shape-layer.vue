@@ -17,10 +17,7 @@
           <el-button type="text" size="mini" @click="lock(item)">
             <i :class="[item.lock ? 'el-icon-lock' : 'el-icon-unlock']"></i>
           </el-button>
-          <!-- 删除 -->
-          <el-button type="text" size="mini" @click="deleteItem(item)">
-            <i class="el-icon-delete text-red"></i>
-          </el-button>
+
           <!-- 置顶 -->
           <el-button
             type="text"
@@ -39,6 +36,11 @@
             v-if="isCollide(item)"
           >
             <i class="el-icon-sort-up"> </i>
+          </el-button>
+
+          <!-- 删除 -->
+          <el-button type="text" size="mini" @click="deleteItem(item)">
+            <i class="el-icon-delete text-red"></i>
           </el-button>
         </div>
       </li>
@@ -125,7 +127,11 @@ li {
   line-height: $hh;
 }
 li.active {
-  background-color: #40a0ff3a;
+  background-color: var(--primary);
+  color: white;
+  i {
+    color: white;
+  }
 }
 ul {
   height: 100%;

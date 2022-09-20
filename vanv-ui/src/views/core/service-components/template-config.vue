@@ -19,28 +19,28 @@
 
       <!-- 配置 -->
       <div class="flex justify-between align-center">
-        <el-checkbox v-model="custom.mode">
+        <el-checkbox v-model="custom.mode" @change="changeMode">
           <span class="text-12 text-gray">自定义尺寸</span>
         </el-checkbox>
-        <el-button size="mini" type="text" @click="more">
-          <span v-if="count === 3">更多</span>
-          <span v-else @click="count = 3">收起</span>
+        <el-button size="mini" type="text">
+          <span v-if="count === 3" @click="more">更多</span>
+          <span v-else @click="reset">收起</span>
         </el-button>
       </div>
 
       <div class="flex custom mt-2" v-if="custom.mode">
         <div class="flex align-center">
-          <span class="text-gray">宽</span
-          ><el-input v-model="custom.w"></el-input>
+          <span class="text-gray">宽 </span>
+          <el-input max="3000" v-model.number="custom.w"></el-input>
         </div>
         <div class="flex align-center">
-          <span class="text-gray">高</span
-          ><el-input v-model="custom.h"></el-input>
+          <span class="text-gray">高</span>
+          <el-input max="3000" v-model.number="custom.h"></el-input>
         </div>
       </div>
     </config-panel>
 
-    <config-panel title="适配颜色" :inline="true">
+    <config-panel title="适配价签颜色" :inline="true">
       <div class="flex justify-right">
         <slider-switch
           :list="deviceColorList"
@@ -137,17 +137,25 @@ export default {
     more() {
       this.count = this.stageList.length;
     },
+    /* 收起 */
+    reset() {
+      this.count = 3;
+    },
+    changeMode() {
+      var { w, h } = this.stageList[this.active];
+      this.custom.w = w;
+      this.custom.h = h;
+    },
   },
-  components: {
-    ConfigPanel,
-    BaseContainer,
-    SliderSwitch,
-  },
+
   computed: {
     ...mapGetters(["stage"]),
+
+    /* 展开/收起功能 */
     comStageList() {
       return this.stageList.slice(0, this.count);
     },
+    /* 模板名字 */
     comStageName: {
       get() {
         return this.stage.name;
@@ -158,6 +166,11 @@ export default {
         });
       },
     },
+  },
+  components: {
+    ConfigPanel,
+    BaseContainer,
+    SliderSwitch,
   },
 };
 </script>
