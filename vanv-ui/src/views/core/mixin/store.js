@@ -83,7 +83,6 @@ export const clearStage = function (list) {
           this.$store.commit("template/clearStage", []);
         },
         () => {
-          console.log("撤销", list);
           this.$store.commit("template/setTemplateList", list);
         },
         list

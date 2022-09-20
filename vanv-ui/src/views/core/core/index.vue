@@ -5,7 +5,6 @@
     <config></config>
     <contextmenu :list="contextmenu.list" :width="240"></contextmenu>
     <preview v-show="preview.show"></preview>
-    <canvas id="canvas" hidden></canvas>
   </div>
 </template>
 
@@ -37,6 +36,10 @@ export default {
       this.$store.commit("templateAddon/setMouseup", event);
     },
     reset() {
+      var item = getById.call(this, this.id);
+      if (item.class === "qrcode") {
+        return;
+      }
       if (!this.id) return;
       setShapeConfig.call(this, {
         lockAspectRatio: false,

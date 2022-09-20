@@ -8,6 +8,7 @@ import {
   deleteSelectedShapes,
   setSelectedGroup,
   resetSelectedGroup,
+  setById,
 } from "../mixin/store";
 import { uuid } from "in-func";
 import { setPreview, togglePreview } from "../mixin/addon.store";
@@ -36,11 +37,11 @@ export function keyMap() {
     },
     shift: {
       keydown: () => {
-        setShapeConfig.call(this, {
+        setById.call(this, this.id, {
           lockAspectRatio: true,
         });
       },
-      keyup(){
+      keyup() {
         console.log("uuup");
       },
       desc: "长按等比缩放图形",

@@ -168,7 +168,7 @@
                   'w-100 h-100 flex flex-s',
                 ]"
               >
-                二维码图片{{item.lockAspectRatio}}
+                二维码图片{{ item.lockAspectRatio }}
               </div>
               <!-- 条形码图片 -->
               <div
@@ -434,7 +434,7 @@ export default {
     },
     /* 激活 */
     onActivated(config) {
-      if (config.lock == false) {
+      if (!config.lock) {
         setId.call(this, config.id);
       }
       var { x, y, w, h } = config;

@@ -13,7 +13,10 @@
           :class="{ active: k === active }"
           @click="selectItem(v, k)"
         >
-          <div class="flex-2">{{ v.w }} x {{ v.h }}</div>
+          <div class="flex-2">
+            <span class="text-">{{ v.w }} x {{ v.h }}</span>
+            <span>[{{ v.inch }}]寸</span>
+          </div>
         </li>
       </ul>
 
@@ -70,36 +73,35 @@ export default {
       active: 0,
       stageList: [
         {
-          /* 宽高 */
-          w: 640,
-          h: 384,
-
-          /* 默认缩放比例 */
-          scale: 1,
-          /* 模板名字 */
-          name: "",
-          /* 价签设备支持显示的颜色 */
-          deviceColor: "danger",
-        },
-        {
-          w: 250,
-          h: 122,
-          scale: 2,
-          name: "",
-          deviceColor: "danger",
-        },
-        {
-          w: 400,
-          h: 300,
-          scale: 1,
-          name: "",
-          deviceColor: "danger",
-        },
-        {
-          w: 296,
-          h: 128,
+          w: 800,
+          h: 480,
           scale: 1.5,
           name: "",
+          inch: "7.5",
+          deviceColor: "danger",
+        },
+        {
+          w: 960,
+          h: 640,
+          scale: 1,
+          name: "",
+          inch: "10.2",
+          deviceColor: "danger",
+        },
+        {
+          w: 200,
+          h: 200,
+          scale: 1.5,
+          name: "",
+          inch: "1.54",
+          deviceColor: "danger",
+        },
+        {
+          w: 255,
+          h: 122,
+          scale: 1.5,
+          name: "",
+          inch: "2.13",
           deviceColor: "danger",
         },
       ],
@@ -147,7 +149,6 @@ export default {
       this.custom.h = h;
     },
   },
-
   computed: {
     ...mapGetters(["stage"]),
 
