@@ -1,7 +1,7 @@
 <template>
   <div class="device text-12 p-2">
     <base-container>
-      <div class="text-bold text-24">价签管理</div>
+      <div class="text-bold text-24">价签设备管理</div>
 
       <div class="flex mt-4 justify-between">
         <div>
@@ -44,7 +44,13 @@
     <base-container>
       <div class="card-list">
         <ul>
-          <li class="px-4 py-2 relative" v-for="(v, k) in devicedList" :key="k">
+          <li
+            class="px-4 py-2 relative"
+            v-for="(v, k) in devicedList"
+            :key="k"
+            :class="[{ active: v.checked }]"
+            @click.stop="selectDevice(v)"
+          >
             <div class="flex justify-between">
               <div class="text-center">
                 <img
@@ -128,9 +134,15 @@ export default {
       ],
     };
   },
+  methods:{
+    selectDevice(item){
+      item.checked=!item.checked
+    }
+  }
 };
 </script>
 <style lang="scss" scoped>
+$green: #13ce66;
 .card-list {
   user-select: none;
   li {
@@ -138,6 +150,9 @@ export default {
     height: 210px;
     border: 1px solid #eee;
     border-radius: 5px;
+  }
+  li.active {
+    border: 1px solid $green;
   }
 }
 .edit {
@@ -155,7 +170,7 @@ div.dot {
 div.progress {
   width: 60px;
   background-color: white;
-  border: 1px solid #13ce66;
+  border: 1px solid $green;
   border-radius: 5px;
   height: 10px;
   padding: 1px;
@@ -163,7 +178,7 @@ div.progress {
     width: 100%;
     height: 100%;
     border-radius: 5px;
-    background-color: #13ce66;
+    background-color: $green;
   }
 }
 .action {
@@ -172,9 +187,13 @@ div.progress {
   width: 100%;
   bottom: 0;
   left: 0;
+  border-radius: 5px;
 }
 .text-desc {
   width: 35px;
   display: inline-block;
+}
+.device {
+  height: 100%;
 }
 </style>
