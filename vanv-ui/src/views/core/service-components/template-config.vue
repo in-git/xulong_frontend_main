@@ -26,7 +26,7 @@
           <span class="text-12 text-gray">自定义尺寸</span>
         </el-checkbox>
         <el-button size="mini" type="text">
-          <span v-if="count === 3" @click="more">更多</span>
+          <span v-if="count == 5" @click="more">更多</span>
           <span v-else @click="reset">收起</span>
         </el-button>
       </div>
@@ -104,6 +104,22 @@ export default {
           inch: "2.13",
           deviceColor: "danger",
         },
+        {
+          w: 255,
+          h: 122,
+          scale: 1.5,
+          name: "",
+          inch: "2.13",
+          deviceColor: "danger",
+        },
+        {
+          w: 255,
+          h: 122,
+          scale: 1.5,
+          name: "",
+          inch: "2.13",
+          deviceColor: "danger",
+        },
       ],
       /* 价签支持显示的颜色,值是颜色首字母缩写 */
       deviceColorList: [
@@ -122,7 +138,7 @@ export default {
       ],
       deviceColor: "bwh",
       /* 点击更多展示所有尺寸 */
-      count: 3,
+      count: 5,
     };
   },
   methods: {
@@ -141,7 +157,7 @@ export default {
     },
     /* 收起 */
     reset() {
-      this.count = 3;
+      this.count = 5;
     },
     changeMode() {
       var { w, h } = this.stageList[this.active];

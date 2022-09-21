@@ -29,7 +29,7 @@
           下拉内容区域 
           ***********
           -->
-        <div v-show="v.show" class="overflow-hidden">
+        <div v-show="v.show">
           <ul class="static-image gr-4 px-4 py-5 flex swing-in-top-fwd">
             <li
               class="flex flex-col text-center flex-s"
@@ -57,19 +57,17 @@
                   />
                 </el-tooltip>
               </div>
-              <div
-                class="image-container text-center flex cursor-grab flex-s"
-                v-else
-              >
+              <div class="text-center cursor-grab w-100" v-else>
                 <el-tooltip
                   class="item"
                   effect="dark"
-                  :content="item.config.fieldName"
+                  :content="item.config.desc"
                   placement="top"
                 >
-                  {{ item.config.fieldName }}
+                  <div class="text-nowrap w-100 text-tag">
+                    {{ sliceName(item) }}
+                  </div>
                 </el-tooltip>
-                {{ item.config.fieldName }}
               </div>
             </li>
           </ul>
@@ -88,7 +86,6 @@ import { uuid } from "in-func";
 import { mapGetters } from "vuex";
 import { add } from "../mixin/store";
 import { listField } from "@/api/goods/field";
-import { deepClone } from '@/utils';
 
 export default {
   data() {
@@ -124,6 +121,9 @@ export default {
     };
   },
   methods: {
+    sliceName(item, start, end) {
+      return item.config.fieldName.slice(start, end);
+    },
     selectItem(v) {
       var { w: sw, h: sh } = this.stage;
       var { w, h } = v.config;
@@ -142,19 +142,61 @@ export default {
     /* 查询字段信息 */
     listField() {
       listField(this.queryParams).then((res) => {
-        dtext.config = Object.assign(dtext.config, this.config);
         for (const key in res.rows) {
+          let dx = {
+            src: require("../image/text.svg"),
+            show: true,
+            text: "文字",
+            config: {
+              /* 宽度 */
+              w: 70,
+              /* 高度 */
+              h: 16,
+              /* 类名,用于区分文字和其他图形 */
+              class: "dtext",
+              /* 描述信息 */
+              desc: "文字",
+              /* 默认字体 */
+              text: "普通文本",
+              /* 最小拉伸高度 */
+              textColor: "black",
+              /* 背景颜色 */
+              bgcolor: "white",
+              /* flex 对齐属性 */
+              textPosition: "flex-q",
+              /* 字体大小 */
+              fontSize: 12,
+              /* 字体 */
+              fontFamily: "",
+              /* 字体粗细 */
+              bold: false,
+              /* 是否允许编辑 */
+              editable: false,
+              /* 是否禁止换行 */
+              wrap: false,
+              /* 装饰线样式 */
+              decoration: null,
+              /* 快捷键 */
+              shortcutKey: "W",
+              /* 是否有外边框 */
+              hasBorder: false,
+              /* 字体倾斜 */
+              fontStyle: null,
+              fieldCode: "",
+              fieldId: "",
+              fieldName: "",
+              remark: "",
+
+              ...this.config,
+            },
+          };
           for (const k of ["fieldCode", "fieldId", "fieldName", "remark"]) {
-            dtext.config[k] = res.rows[key][k];
+            dx.config[k] = res.rows[key][k];
             if (k === "fieldName") {
-              dtext.config.desc = res.rows[key]["fieldName"];
+              dx.config.desc = res.rows[key]["fieldName"];
             }
           }
-          // for (const k of ["fieldCode", "fieldId", "fieldName", "remark"]) {
-          //   console.log(dtext.config[k]);
-          // }
-          console.log(dtext.config.fieldName);
-          this.list[2].imageList.push(dtext);
+          this.list[2].imageList.push(dx);
         }
       });
     },
@@ -162,7 +204,6 @@ export default {
   computed: {
     ...mapGetters(["config", "stage", "templateList"]),
     comList() {
-          console.log("run1");
       let res = this.list.filter((item) => {
         item.imageList = item.imageList.filter((el) => {
           el.config = Object.assign(el.config, this.config);
@@ -187,15 +228,17 @@ $nav-height: 50px;
   border-radius: 5px;
   width: 250px;
   user-select: none;
+  overflow-y: scroll;
+  height: 100%;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 .static-image {
   flex-wrap: wrap;
+  justify-content: space-between;
   li {
-    width: 25%;
-  }
-  .image-container {
-    width: 36px;
-    height: 36px;
+    width: 45%;
   }
 }
 ._pannel_nav_ {
@@ -225,5 +268,15 @@ ul.dropdown {
 .el-divider__text {
   font-size: 12px;
   color: #999;
+}
+.field-name {
+  color: rgba(153, 153, 153, 0.288);
+}
+.text-tag {
+  background-color: #f8f8f8;
+  width: 100%;
+  line-height: 25px;
+  height: 25px;
+  border-radius: 5px;
 }
 </style>

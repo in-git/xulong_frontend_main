@@ -235,7 +235,7 @@
               >
                 <span>{{</span>
                 <span>
-                  {{ item.fieldId }}
+                  {{ item.fieldName }}
                 </span>
                 <span>}}</span>
               </div>
