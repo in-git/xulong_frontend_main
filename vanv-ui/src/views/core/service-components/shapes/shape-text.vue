@@ -358,5 +358,7 @@ li.active {
   text-align: center;
   color: #666;
   font-size: 12px;
+  height: 30px;
+  line-height: 30px;
 }
 </style>

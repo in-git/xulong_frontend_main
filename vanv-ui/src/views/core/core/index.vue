@@ -37,7 +37,7 @@ export default {
     },
     reset() {
       var item = getById.call(this, this.id);
-      if (item.class === "qrcode") {
+      if (!!item&&item.class === "qrcode") {
         return;
       }
       if (!this.id) return;
@@ -80,12 +80,5 @@ export default {
   width: calc(100vw - 50px);
   left: 50px;
   z-index: 1000;
-}
-#canvas {
-  left: 50%;
-  top: 0;
-  z-index: 1000000 !important;
-  border: 1px solid #000;
-  position: fixed;
 }
 </style>

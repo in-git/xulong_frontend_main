@@ -41,7 +41,7 @@
 
     <!-- 卡片列表 -->
 
-    <base-container>
+    <base-container class="p-2">
       <div class="card-list">
         <ul v-if="devicedList.length > 0">
           <li
@@ -49,10 +49,10 @@
             v-for="(v, k) in devicedList"
             :key="k"
             :class="[{ active: v.checked }]"
+            @contextmenu="contextmenu(v)"
           >
             <div class="flex justify-between tag-photo">
               <div class="text-center flex-1">
-               
                 <div class="text-gray text-8 tag-size">680x380</div>
               </div>
               <div class="flex justify-right">
@@ -131,6 +131,33 @@
         </div>
       </div>
     </base-container>
+    <!-- 下一页/上一页 -->
+    <base-container>
+      <div class="flex justify-center">
+        <div class="mr-2">
+          <el-button
+            type="success"
+            size="mini"
+            :disabled="queryParams.pageNum === 1"
+            @click="prePage"
+          >
+            <i class="el-icon-arrow-left"></i>
+            <span>上一页</span>
+          </el-button>
+        </div>
+        <div class="ml-2">
+          <el-button
+            type="success"
+            size="mini"
+            :disabled="queryParams.pageNum === queryParams.totalPage"
+            @click="nextPage"
+          >
+            <span>下一页</span>
+            <i class="el-icon-arrow-right"></i>
+          </el-button>
+        </div>
+      </div>
+    </base-container>
   </div>
 </template>
 
@@ -151,18 +178,53 @@ export default {
   data() {
     return {
       keyword: "",
+      /* 设备列表,核心 */
       devicedList: [],
+      /* 查询参数 */
+      queryParams: {
+        pageNum: 1,
+        pageSize: 30,
+        status: undefined,
+        totalPage: 0,
+      },
     };
   },
   methods: {
+    /* 上一页 */
+    prePage() {
+      var { pageNum } = this.queryParams;
+      if (pageNum > 0) {
+        this.queryParams.pageNum--;
+        this.listPriceTag();
+      }
+    },
+    /* 下一页 */
+    nextPage() {
+      console.log("下一页");
+      var { pageNum, totalPage } = this.queryParams;
+      if (pageNum < totalPage) {
+        this.queryParams.pageNum++;
+        this.listPriceTag();
+      }
+    },
+    /* 选择某一个列表元素 */
     selectDevice(item) {
       item.checked = !item.checked;
     },
+    /* 查询列表信息 */
     listPriceTag() {
-      listPriceTag().then((res) => {
-        console.log(res.rows);
+      listPriceTag(this.queryParams).then((res) => {
+        this.devicedList = [];
         this.devicedList = res.rows;
+        this.queryParams.totalPage = Math.ceil(
+          res.total / this.queryParams.pageSize
+        );
       });
+    },
+    /* 鼠标右键 */
+    contextmenu(item) {
+      this.selectDevice(item);
+      window.event.preventDefault();
     },
   },
 };
@@ -174,7 +236,7 @@ $green: #13ce66;
   ul {
     $gap: 40px;
     column-gap: $gap;
-    row-gap: $gap;
+    row-gap: $gap / 2;
     display: grid;
     grid-template-columns: repeat(auto-fit, 140px);
     place-items: center;
@@ -245,7 +307,7 @@ div.progress {
   background-color: #f8f8f8;
   min-height: 50px;
   position: relative;
-  .tag-size{
+  .tag-size {
     position: absolute;
     bottom: 5px;
     left: 5px;

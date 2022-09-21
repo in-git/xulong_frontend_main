@@ -17,7 +17,7 @@
             :class="{ active: active == item.value }"
             :style="{
               backgroundColor:
-                item.value === 'white' || item.value === 'transparent'
+                item.display === 'white' || item.display === 'transparent'
                   ? '#2b2d42'
                   : 'white',
             }"
@@ -52,9 +52,9 @@ export default {
 
 <style lang="scss" scoped>
 ._color_picker_ {
-  background-color: #f8f8f8;
+  background-color: #4d4d4d17;
   border-radius: 5px;
-  
+
   li {
     border-radius: 50%;
     height: 20px;
