@@ -43,46 +43,59 @@
 
     <base-container>
       <div class="card-list">
-        <ul>
+        <ul v-if="devicedList.length > 0">
           <li
-            class="px-4 py-2 relative"
+            class="p-2 relative flex-1"
             v-for="(v, k) in devicedList"
             :key="k"
             :class="[{ active: v.checked }]"
-            @click.stop="selectDevice(v)"
           >
-            <div class="flex justify-between">
-              <div class="text-center">
-                <img
-                  src="@/assets/images/sign-light.svg"
-                  alt="sign"
-                  width="42"
-                />
-                <div class="text-gray text-8">680x380</div>
+            <div class="flex justify-between tag-photo">
+              <div class="text-center flex-1">
+               
+                <div class="text-gray text-8 tag-size">680x380</div>
               </div>
-              <el-checkbox v-model="v.checked"></el-checkbox>
+              <div class="flex justify-right">
+                <el-checkbox v-model="v.checked"></el-checkbox>
+              </div>
             </div>
             <!--  -->
-            <div class="mt-3 flex justify-between align-center">
+            <div class="mt-2 flex justify-between align-center">
               <div>
                 <span class="text-gray text-desc">ID</span>
               </div>
               <div class="flex-1">
-                <el-tag size="mini" type="info">123456789</el-tag>
+                <el-tag size="mini" type="info" class="text-center tag-id">
+                  <x-text :text="v.tagId" :w="85"></x-text>
+                </el-tag>
               </div>
             </div>
             <!-- 状态 -->
-            <div class="mt-3 flex justify-between align-center">
+            <div class="mt-2 flex justify-between align-center">
               <div>
-                <span class="text-gray text-desc">状态</span>
+                <span class="text-gray text-desc">商品</span>
               </div>
-              <div class="flex-1">
-                <el-tag type="success" size="mini">在线</el-tag>
+              <div
+                class="flex-1 text-center text-bold"
+                v-text="v.goodsName"
+              ></div>
+            </div>
+            <!-- 模板 -->
+            <div class="mt-2 flex justify-between align-center">
+              <div>
+                <span class="text-gray text-desc">模板</span>
+              </div>
+              <div class="flex-1 text-center mini-button">
+                <el-button type="text" size="small" class="">
+                  <span class="text-gray flex">
+                    <span>天地壹号</span>
+                    <i class="el-icon-d-arrow-right"></i>
+                  </span>
+                </el-button>
               </div>
             </div>
-
             <!-- 电量 -->
-            <div class="mt-3">
+            <div class="mt-2">
               <div class="flex align-center justify-between">
                 <span class="text-desc text-gray">电量</span>
                 <div class="progress flex-1">
@@ -113,6 +126,9 @@
             </div>
           </li>
         </ul>
+        <div v-else class="w-50 m-auto">
+          <empty :desc="'暂时没有商品'"></empty>
+        </div>
       </div>
     </base-container>
   </div>
@@ -120,34 +136,54 @@
 
 <script>
 import BaseContainer from "@/views/core/components/base-container.vue";
+import { listPriceTag } from "@/api/priceTag/priceTag";
+import Empty from "@/views/core/components/empty.vue";
+import XText from "@/views/core/components/x-text.vue";
 export default {
+  mounted() {
+    this.listPriceTag();
+  },
   components: {
     BaseContainer,
+    Empty,
+    XText,
   },
   data() {
     return {
       keyword: "",
-      devicedList: [
-        {
-          checked: false,
-        },
-      ],
+      devicedList: [],
     };
   },
-  methods:{
-    selectDevice(item){
-      item.checked=!item.checked
-    }
-  }
+  methods: {
+    selectDevice(item) {
+      item.checked = !item.checked;
+    },
+    listPriceTag() {
+      listPriceTag().then((res) => {
+        console.log(res.rows);
+        this.devicedList = res.rows;
+      });
+    },
+  },
 };
 </script>
 <style lang="scss" scoped>
 $green: #13ce66;
 .card-list {
   user-select: none;
+  ul {
+    $gap: 40px;
+    column-gap: $gap;
+    row-gap: $gap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 140px);
+    place-items: center;
+    justify-content: center;
+  }
   li {
     width: 150px;
-    height: 210px;
+    height: 200px;
+    max-width: 150px;
     border: 1px solid #eee;
     border-radius: 5px;
   }
@@ -195,5 +231,24 @@ div.progress {
 }
 .device {
   height: 100%;
+}
+.text-gray {
+  color: #999;
+}
+.mini-button ::v-deep button {
+  padding: 0;
+}
+.m-auto {
+  margin: auto;
+}
+.tag-photo {
+  background-color: #f8f8f8;
+  min-height: 50px;
+  position: relative;
+  .tag-size{
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+  }
 }
 </style>
