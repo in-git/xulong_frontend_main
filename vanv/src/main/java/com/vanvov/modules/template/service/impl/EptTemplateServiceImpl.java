@@ -300,39 +300,45 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
 		int iScale = barsArray.size();
 
-		//int iScale = (int)barsArray.stream().map(x -> JSONObject.parseObject(x.toString()).getJSONObject("barcodeConfig").getBooleanValue("showText") == true).count();
-		int iScaleRevised = 0;
+		int iScaleValid = 0; //去掉接收的数据中showText为false的不予处理的条形码的个数
 
 		JSONObject parsedObjTemp, barCodeConfigTemp;
 
 		for (int i = 0; i < iScale; i++) {
-			//parsedObjTemp = JSONObject.parseObject(barsArray.get(i).toString());
-			parsedObjTemp = (JSONObject)(barsArray.get(i));
-			barCodeConfigTemp = parsedObjTemp.getJSONObject("barcodeConfig");
-
-			if (barCodeConfigTemp.getBooleanValue("showText")) {
-				iScaleRevised++;
-			}
-		}
-
-		String[] codeValue = new String[iScaleRevised];
-		int[] codeStartX = new int[iScaleRevised], codeStartY = new int[iScaleRevised];
-		int[] barWidth = new int[iScaleRevised], barHeight = new int[iScaleRevised];
-		String[] barFGColor = new String[iScaleRevised];
-		String[] barBGColor = new String[iScaleRevised];
-
-		for (int i = 0; i < iScaleRevised; i++) {
-			//parsedObjTemp = JSONObject.parseObject(barsArray.get(i).toString());
+			//parsedObjTemp = JSONObject.parseObject(barsArray.get(i).toString()); //barsArray.get(i).toString()会把冒号变成等号（导致非法JSON格式异常），下同
 			parsedObjTemp = (JSONObject)JSONObject.toJSON(barsArray.get(i));
 			barCodeConfigTemp = parsedObjTemp.getJSONObject("barcodeConfig");
 
-			codeValue[i] = barCodeConfigTemp.getString("bartext");
-			codeStartX[i] = parsedObjTemp.getIntValue("x");
-			codeStartY[i] = parsedObjTemp.getIntValue("y");
-			barWidth[i] = barCodeConfigTemp.getIntValue("w");
-			barHeight[i] = barCodeConfigTemp.getIntValue("h");
-			barFGColor[i] = barCodeConfigTemp.getString("lineColor");
-			barBGColor[i] = barCodeConfigTemp.getString("bgcolor");
+			if (barCodeConfigTemp.getBooleanValue("showText")) {
+				iScaleValid++;
+			}
+		}
+
+		String[] codeValue = new String[iScaleValid];
+		int[] codeStartX = new int[iScaleValid], codeStartY = new int[iScaleValid];
+		int[] barWidth = new int[iScaleValid], barHeight = new int[iScaleValid];
+		String[] barFGColor = new String[iScaleValid];
+		String[] barBGColor = new String[iScaleValid];
+
+		int iIndex = 0, iIndexValid = 0;
+
+		while (iIndexValid < iScaleValid) {
+			parsedObjTemp = (JSONObject)JSONObject.toJSON(barsArray.get(iIndex));
+			barCodeConfigTemp = parsedObjTemp.getJSONObject("barcodeConfig");
+
+			if (barCodeConfigTemp.getBooleanValue("showText")) {
+				codeValue[iIndexValid] = barCodeConfigTemp.getString("bartext");
+				codeStartX[iIndexValid] = parsedObjTemp.getIntValue("x");
+				codeStartY[iIndexValid] = parsedObjTemp.getIntValue("y");
+				barWidth[iIndexValid] = barCodeConfigTemp.getIntValue("w");
+				barHeight[iIndexValid] = barCodeConfigTemp.getIntValue("h");
+				barFGColor[iIndexValid] = barCodeConfigTemp.getString("lineColor");
+				barBGColor[iIndexValid] = barCodeConfigTemp.getString("bgcolor");
+
+				iIndexValid++;
+			}
+
+			iIndex++;
 		}
 
 		ImageBackendingUtils.getBarCodesFilePath(iPicWidth, iPicHeight, codeValue, codeStartX, codeStartY, barWidth, barHeight, barFGColor, barBGColor, strArrayPrepared[0]);
