@@ -157,13 +157,13 @@ export default {
               /* 描述信息 */
               desc: "文字",
               /* 默认字体 */
-              text: "普通文本",
+              text: "",
               /* 最小拉伸高度 */
               textColor: "black",
               /* 背景颜色 */
               bgcolor: "white",
               /* flex 对齐属性 */
-              textPosition: "flex-q",
+              textPosition: "flex-s",
               /* 字体大小 */
               fontSize: 12,
               /* 字体 */
@@ -182,6 +182,8 @@ export default {
               hasBorder: false,
               /* 字体倾斜 */
               fontStyle: null,
+              /* 字体倾斜 */
+              fontStyle: null,
               fieldCode: "",
               fieldId: "",
               fieldName: "",
@@ -194,6 +196,7 @@ export default {
             dx.config[k] = res.rows[key][k];
             if (k === "fieldName") {
               dx.config.desc = res.rows[key]["fieldName"];
+              dx.config.text = `{{${res.rows[key]["fieldName"]}}}`;
             }
           }
           this.list[2].imageList.push(dx);

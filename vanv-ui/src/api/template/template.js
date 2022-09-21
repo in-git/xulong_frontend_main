@@ -16,6 +16,14 @@ export function previewTpl(data) {
     data,
   });
 }
+// 生成二维码
+export function previewBarCode(data) {
+  return request({
+    url: "/template/template/previewBarCode",
+    method: "post",
+    data,
+  });
+}
 
 // 查询模板管理详细
 export function getTemplate(id) {

@@ -275,11 +275,12 @@ export default {
         this.measureConfig.whiteSpace = item.wrap;
         this.measureConfig.width = item.width;
 
-        this.wrap.value = item.wrap ==="nowrap";
-        console.log(item.wrap);
+        this.wrap.value = item.wrap === "nowrap";
         this.position = item.textPosition;
         this.bgcolor = item.bgcolor;
         this.textColor = item.textColor;
+        console.log(item.text);
+        this.text = item.text;
       },
       immediate: true,
     },

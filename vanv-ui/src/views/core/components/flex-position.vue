@@ -31,7 +31,7 @@ export default {
   props: {
     active: {
       type: String,
-      default: () => "flex-q",
+      default: () => "flex-s",
     },
   },
   data() {
