@@ -49,7 +49,7 @@
             v-for="(v, k) in devicedList"
             :key="k"
             :class="[{ active: v.checked }]"
-            @contextmenu="contextmenu(v)"
+            @contextmenu="itemContextmenu(v)"
           >
             <div class="flex justify-between tag-photo">
               <div class="text-center flex-1">
@@ -66,7 +66,15 @@
               </div>
               <div class="flex-1">
                 <el-tag size="mini" type="info" class="text-center tag-id">
-                  <x-text :text="v.tagId" :w="85"></x-text>
+                  <el-tooltip
+                    class="item"
+                    effect="dark"
+                    :content="v.tagId"
+                    placement="top-start"
+                  >
+                    <x-text :text="v.tagId" :w="85"></x-text>
+                  </el-tooltip>
+                 
                 </el-tag>
               </div>
             </div>
@@ -132,32 +140,47 @@
       </div>
     </base-container>
     <!-- 下一页/上一页 -->
-    <base-container>
-      <div class="flex justify-center">
-        <div class="mr-2">
+    <div class="pages" v-show="queryParams.totalPage != 0">
+      <div class="flex align-center">
+        <div>
           <el-button
             type="success"
             size="mini"
             :disabled="queryParams.pageNum === 1"
             @click="prePage"
+            circle
           >
             <i class="el-icon-arrow-left"></i>
-            <span>上一页</span>
           </el-button>
         </div>
-        <div class="ml-2">
+        <div class="mx-4 text-gray">
+          共{{ queryParams.pageNum }}/{{ queryParams.totalPage }}页
+        </div>
+        <div>
           <el-button
             type="success"
             size="mini"
+            circle
             :disabled="queryParams.pageNum === queryParams.totalPage"
             @click="nextPage"
           >
-            <span>下一页</span>
             <i class="el-icon-arrow-right"></i>
           </el-button>
         </div>
       </div>
-    </base-container>
+    </div>
+
+    <!-- 菜单 -->
+    <drag :x="menu.x" :y="menu.y" v-show="menu.show">
+      <div class="menu px-3 py-2">
+        <ul>
+          <li class="flex px-3 py-2 cursor-pointer">
+            <i class="el-icon-delete"></i>
+            <div class="text">删除</div>
+          </li>
+        </ul>
+      </div>
+    </drag>
   </div>
 </template>
 
@@ -166,6 +189,7 @@ import BaseContainer from "@/views/core/components/base-container.vue";
 import { listPriceTag } from "@/api/priceTag/priceTag";
 import Empty from "@/views/core/components/empty.vue";
 import XText from "@/views/core/components/x-text.vue";
+import Drag from "@/views/core/components/drag.vue";
 export default {
   mounted() {
     this.listPriceTag();
@@ -174,6 +198,7 @@ export default {
     BaseContainer,
     Empty,
     XText,
+    Drag,
   },
   data() {
     return {
@@ -183,9 +208,15 @@ export default {
       /* 查询参数 */
       queryParams: {
         pageNum: 1,
-        pageSize: 30,
+        pageSize: 60,
         status: undefined,
         totalPage: 0,
+      },
+      /* 鼠标右键 */
+      menu: {
+        x: 0,
+        y: 0,
+        show: true,
       },
     };
   },
@@ -200,7 +231,6 @@ export default {
     },
     /* 下一页 */
     nextPage() {
-      console.log("下一页");
       var { pageNum, totalPage } = this.queryParams;
       if (pageNum < totalPage) {
         this.queryParams.pageNum++;
@@ -222,15 +252,43 @@ export default {
       });
     },
     /* 鼠标右键 */
-    contextmenu(item) {
+    itemContextmenu(item) {
       this.selectDevice(item);
+      const { x, y } = window.event;
       window.event.preventDefault();
+      this.menu.x = x;
+      this.menu.y = y;
     },
   },
 };
 </script>
 <style lang="scss" scoped>
 $green: #13ce66;
+.menu {
+  box-shadow: 0 0 5px rgba(128, 128, 128, 0.329);
+  background-color: #f8f8f8;
+  border-radius: 5px;
+  li {
+    min-width: 150px;
+    background-color: white;
+    border-radius: 5px;
+  }
+  .text {
+    flex: 1;
+    text-align: center;
+  }
+}
+/* 分页 */
+.pages {
+  position: fixed;
+  left: 50%;
+  bottom: 5px;
+}
+.tag-preview {
+  position: absolute;
+  left: 0;
+  top: 0%;
+}
 .card-list {
   user-select: none;
   ul {
@@ -248,9 +306,21 @@ $green: #13ce66;
     max-width: 150px;
     border: 1px solid #eee;
     border-radius: 5px;
+    position: relative;
   }
   li.active {
     border: 1px solid $green;
+    &::before{
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      pointer-events: none;
+      background-color: #13ce6713;
+    }
   }
 }
 .edit {
@@ -306,6 +376,7 @@ div.progress {
 .tag-photo {
   background-color: #f8f8f8;
   min-height: 50px;
+  border-radius: 5px;
   position: relative;
   .tag-size {
     position: absolute;

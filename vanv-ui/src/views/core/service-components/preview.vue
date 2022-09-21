@@ -130,7 +130,6 @@ export default {
     text-align: center;
     display: flex;
     padding: 0 16px;
-
     justify-content: space-between;
   }
 }
@@ -144,5 +143,9 @@ export default {
   font-size: 12px;
   height: 30px;
   line-height: 30px;
+  width: 80px;
+}
+.text-gray {
+  color: gray;
 }
 </style>

@@ -222,6 +222,23 @@
               >
                 动态条形码图片
               </div>
+
+              <!-- 动态文字 -->
+              <div
+                v-if="item.class === 'dtext'"
+                :id="item.id"
+                :class="[
+                  { 'item-active': item.isActive },
+                  'fixed',
+                  'w-100 h-100 flex flex-s',
+                ]"
+              >
+                <span>{{</span>
+                <span>
+                  {{ item.fieldId }}
+                </span>
+                <span>}}</span>
+              </div>
               <!-- 
               ******
                 end 

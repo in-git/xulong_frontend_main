@@ -39,7 +39,10 @@
               @click="selectItem(item, k)"
               @dragstart="dragstart(item)"
             >
-              <div class="image-container text-center flex cursor-grab flex-s">
+              <div
+                class="image-container text-center flex cursor-grab flex-s"
+                v-if="item.config.class !== 'dtext'"
+              >
                 <el-tooltip
                   class="item"
                   effect="dark"
@@ -54,6 +57,20 @@
                   />
                 </el-tooltip>
               </div>
+              <div
+                class="image-container text-center flex cursor-grab flex-s"
+                v-else
+              >
+                <el-tooltip
+                  class="item"
+                  effect="dark"
+                  :content="item.config.fieldName"
+                  placement="top"
+                >
+                  {{ item.config.fieldName }}
+                </el-tooltip>
+                {{ item.config.fieldName }}
+              </div>
             </li>
           </ul>
         </div>
@@ -63,15 +80,15 @@
 </template>
 
 <script>
-/* SVG图形 */
-// import svgList from "../data/svg";
 /* 静态图形 */
 import staticImage from "../data/static";
 /* 动态图形 */
-import dynamicImage from "../data/dynamic";
+import dynamicImage, { dtext } from "../data/dynamic";
 import { uuid } from "in-func";
 import { mapGetters } from "vuex";
 import { add } from "../mixin/store";
+import { listField } from "@/api/goods/field";
+import { deepClone } from '@/utils';
 
 export default {
   data() {
@@ -97,6 +114,13 @@ export default {
           show: true,
         },
       ],
+      /* 查询参数 */
+      queryParams: {
+        pageNum: 1,
+        pageSize: 60,
+        status: undefined,
+        totalPage: 0,
+      },
     };
   },
   methods: {
@@ -115,10 +139,30 @@ export default {
       v.config.id = uuid();
       event.dataTransfer.setData("shape", JSON.stringify(v));
     },
+    /* 查询字段信息 */
+    listField() {
+      listField(this.queryParams).then((res) => {
+        dtext.config = Object.assign(dtext.config, this.config);
+        for (const key in res.rows) {
+          for (const k of ["fieldCode", "fieldId", "fieldName", "remark"]) {
+            dtext.config[k] = res.rows[key][k];
+            if (k === "fieldName") {
+              dtext.config.desc = res.rows[key]["fieldName"];
+            }
+          }
+          // for (const k of ["fieldCode", "fieldId", "fieldName", "remark"]) {
+          //   console.log(dtext.config[k]);
+          // }
+          console.log(dtext.config.fieldName);
+          this.list[2].imageList.push(dtext);
+        }
+      });
+    },
   },
   computed: {
     ...mapGetters(["config", "stage", "templateList"]),
     comList() {
+          console.log("run1");
       let res = this.list.filter((item) => {
         item.imageList = item.imageList.filter((el) => {
           el.config = Object.assign(el.config, this.config);
@@ -128,6 +172,9 @@ export default {
       });
       return res;
     },
+  },
+  mounted() {
+    this.listField(this.queryParams);
   },
 };
 </script>
