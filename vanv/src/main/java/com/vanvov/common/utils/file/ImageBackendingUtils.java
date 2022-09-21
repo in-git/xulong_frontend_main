@@ -1,0 +1,263 @@
+package com.vanvov.common.utils.file;
+
+import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.StrUtil;
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.EncodeHintType;
+import com.google.zxing.Writer;
+import com.google.zxing.WriterException;
+import com.google.zxing.client.j2se.MatrixToImageConfig;
+import com.google.zxing.client.j2se.MatrixToImageWriter;
+import com.google.zxing.common.BitMatrix;
+import com.google.zxing.oned.Code128Writer;
+import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.Constants;
+import com.vanvov.common.utils.DateUtils;
+
+import javax.imageio.ImageIO;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * @description 前端图片处理后端化工具类
+ * @author zsj
+ * @date Sep 21, 2022 Wed 9:42
+ * @remark 包括模板预览、条形码、二维码等
+ */
+
+public class ImageBackendingUtils {
+    /**
+     * 存放条形码参数
+     */
+    private static final Map<EncodeHintType, Object> hints = new HashMap<>();
+
+    static {
+        hints.put(EncodeHintType.CHARACTER_SET, "utf-8");
+    }
+
+    /**
+     * @datetime 2022年9月15日 下午14:06:27
+     * @comment 提取为公共方法on Sep 21, 2022 Wed 9:46
+     * @param strImgFileFormat 预览图片的格式
+     * @return String[]
+     *          0：输出图片时文件全路径；1：待返回前端的图片的url
+     */
+    public static String[] preparePreview(String strImgFileFormat) {
+        String[] strArrayReturn = new String[2];
+
+        // 以下，假设application.yml中的vanv.profile的配置为：/home/soft/springboot/epts/uploadPath
+        String strNewPathFile = DateUtils.datePath() + "/" + IdUtil.fastUUID() + "." + strImgFileFormat; //例如：2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
+        String strUploadFullPath = VanvConfig.getUploadPath(); //亦即：/home/soft/springboot/epts/uploadPath/upload
+        String strFileFullPath = strUploadFullPath + "/" + strNewPathFile; //亦即：/home/soft/springboot/epts/uploadPath/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
+
+        int iLastUploadPathIndex = VanvConfig.getProfile().length() + 1; //亦即："/home/soft/springboot/epts/uploadPath/u".length()
+        String strLastUploadPathName = StrUtil.subSuf(strUploadFullPath, iLastUploadPathIndex); //亦即：upload
+        String strFileNameRet = Constants.RESOURCE_PREFIX + "/" + strLastUploadPathName + "/" + strNewPathFile; //亦即：/profile/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
+
+        File fileOutput = new File(strFileFullPath);
+
+        // 确保待写出文件所在的各级目录（缺少的就创建）
+        if (!fileOutput.exists()) {
+            if (!fileOutput.getParentFile().exists()) {
+                if (!fileOutput.getParentFile().mkdirs()) {
+                    return null;
+                }
+            }
+        }
+
+        strArrayReturn[0] = strFileFullPath;
+        strArrayReturn[1] = strFileNameRet;
+
+        return strArrayReturn;
+    }
+
+    /**
+     * 设置背景为白色（工具方法）
+     *
+     * @param g2d Graphics2D提供对几何形状、坐标转换、颜色管理和文本布局更为复杂的控制
+     */
+    private static void setColorWhite(Graphics2D g2d, int width, int height) {
+        g2d.setColor(Color.WHITE);
+
+        // 填充整个屏幕
+        g2d.fillRect(0, 0, width, height);
+
+        // 恢复笔刷默认颜色设置
+        g2d.setColor(Color.BLACK);
+    }
+
+    /**
+     * 设置背景为指定颜色（工具方法）
+     *
+     * @param g2d 画笔对象
+     * @param width 区域宽度度
+     * @param height 区域高度
+     * @param bgColor 背景色（字符串）
+     */
+    private static void setColor(Graphics2D g2d, int width, int height, String bgColor) throws NoSuchFieldException, IllegalAccessException {
+        Field field = Color.class.getField(bgColor);
+        Color colorToFill = (Color) field.get(null);
+
+        g2d.setColor(colorToFill);
+
+        // 填充整个屏幕
+        g2d.fillRect(0, 0, width, height);
+
+        // 恢复笔刷默认颜色设置
+        g2d.setColor(Color.BLACK);
+    }
+
+    /**
+     * 设置Graphics2D属性（抗锯齿）
+     *
+     * @param g2d Graphics2D提供对几何形状、坐标转换、颜色管理和文本布局更为复杂的控制
+     */
+    private static void setGraphics2D(Graphics2D g2d) {
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2d.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_DEFAULT);
+
+        Stroke s = new BasicStroke(1, BasicStroke.CAP_ROUND, BasicStroke.JOIN_MITER);
+        g2d.setStroke(s);
+    }
+
+    /**
+     * 获取条形码图片对象（数组版本）
+     *
+     * @param codeValue     条形码内容
+     * @param barWidth      宽度
+     * @param barHeight     高度
+     * @param barFGRGBValue 条形码前景色
+     * @param barBGRGBValue 条形码背景色
+     * @return BufferedImage 条形码的图片对象
+     * @remark 为了切合实际业务需要而编写（Sep 21, 2022 Wed 11:03）
+     */
+    private static BufferedImage[] genBarCodeImages(String[] codeValue, int[] barWidth, int[] barHeight, int[] barFGRGBValue, int[] barBGRGBValue) {
+        int iScale = codeValue.length;
+
+        BufferedImage[] bufImgArrayRet = new BufferedImage[iScale];
+
+        Writer writer = new Code128Writer();
+
+        // 编码内容, 编码类型, 宽度, 高度, 设置参数
+        BitMatrix bitMatrix;
+        // 指定条形码前景色、背景色
+        MatrixToImageConfig imageConfig;
+
+        try {
+            for (int i = 0; i < iScale; i++) {
+                bitMatrix = writer.encode(codeValue[i], BarcodeFormat.CODE_128, barWidth[i], barHeight[i], hints); //codeValue[i]内容为空白则报错
+                // 指定条形码前景色、背景色
+                imageConfig = new MatrixToImageConfig(barFGRGBValue[i], barBGRGBValue[i]);
+
+                bufImgArrayRet[i] = MatrixToImageWriter.toBufferedImage(bitMatrix, imageConfig);
+            }
+        } catch (WriterException e) {
+            throw new RuntimeException("条形码内容写入失败");
+        }
+
+        return bufImgArrayRet;
+    }
+
+    /**
+     * 获取含条形码的整张图（数组版本）
+     *
+     * @param picWidth 整张图宽度
+     * @param picHeight 整张图高度
+     * @param codeImage 条形码图片
+     * @param codeStartX 条形码起始位置（横轴）
+     * @param codeStartY 条形码起始位置（纵轴）
+     * @param bottomStr 底部文字
+     * @param saveToPath 整体图片（很条形码）保存路径
+     * @return 条形码图片对象
+     * @remark @remark 为了切合实际业务需要而编写（Sep 21, 2022 Wed 11:15）
+     */
+    private static void genBasicBarCodes(int picWidth, int picHeight, BufferedImage[] codeImage, int[] codeStartX, int[] codeStartY, String[] bottomStr, String saveToPath) throws IOException {
+        int fontSize = 12;
+
+        // 文字与条形码之间的间隔
+        int wordAndCodeSpacing = 3;
+
+        // 定义字体、字型、字号
+        Font font = new Font("微软雅黑", Font.PLAIN, fontSize);
+
+        BufferedImage picImage = new BufferedImage(picWidth, picHeight, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g2d = picImage.createGraphics();
+
+        // 抗锯齿
+        setGraphics2D(g2d);
+
+        // 设置背景色为白色
+        setColorWhite(g2d, picImage.getWidth(), picImage.getHeight());
+
+        // 设置字体、字型、字号
+        g2d.setFont(font);
+
+        for (int i = 0; i < codeImage.length; i++) {
+            // 取得二维码的尺寸
+            int barImageWidth = codeImage[i].getWidth();
+            int barImageHeight = codeImage[i].getHeight();
+
+            // 画条形码到新的面板
+            g2d.drawImage(codeImage[i], codeStartX[i], codeStartY[i], barImageWidth, barImageHeight, null);
+
+            // 文字长度
+            int strWidth = g2d.getFontMetrics().stringWidth(bottomStr[i]);
+
+            // 文字X轴开始坐标，这里是居中
+            int strStartX = codeStartX[i] + (codeImage[i].getWidth() - strWidth) / 2;
+
+            // 文字Y轴开始坐标
+            int strStartY = codeStartY[i] + barImageHeight + fontSize + wordAndCodeSpacing;
+
+            // 绘画底端条形码文字
+            g2d.drawString(bottomStr[i], strStartX, strStartY);
+        }
+
+        g2d.dispose();
+
+        ImageIO.write(picImage, saveToPath.substring(saveToPath.lastIndexOf(".") + 1), new File(saveToPath));
+    }
+
+    /**
+     * 获取条形码（对外调用；数组版本）
+     *
+     * @param picWidth     整合图片的宽度
+     * @param picHeight    整合图片的高度
+     * @param codeValue    条形码内容
+     * @param codeStartX   条形码起始位置（横轴）
+     * @param codeStartY   条形码起始位置（纵轴）
+     * @param barWidth     条形码宽度
+     * @param barHeight    条形码高度
+     * @param barFGColor   条形码本身前景色
+     * @param barBGColor   条形码本身背景色
+     * @param saveToPath   条形码最终保存路径
+     * @remark 为了切合实际业务需要而编写（Sep 21, 2022 Wed 11:03）
+     */
+    public static void getBarCodesFilePath(int picWidth, int picHeight, String[] codeValue, int[] codeStartX, int[] codeStartY, int[] barWidth, int[] barHeight, String[] barFGColor, String[] barBGColor, String saveToPath) throws IllegalAccessException, NoSuchFieldException, IOException {
+        int iScale = codeValue.length;
+
+        int[] iColorBarFGArray = new int[iScale];
+        int[] iColorBarBGArray = new int[iScale];
+
+        for (int i = 0; i < iScale; i++) {
+            Field fieldFGColor = Color.class.getField(barFGColor[i]);
+            Color colorBarFG = (Color) fieldFGColor.get(null);
+
+            iColorBarFGArray[i] = colorBarFG.getRGB();
+        }
+
+        for (int i = 0; i < iScale; i++) {
+            Field fieldBGColor = Color.class.getField(barBGColor[i]);
+            Color colorBarBG = (Color) fieldBGColor.get(null);
+
+            iColorBarBGArray[i] = colorBarBG.getRGB();
+        }
+
+        genBasicBarCodes(picWidth, picHeight, genBarCodeImages(codeValue, barWidth, barHeight, iColorBarFGArray, iColorBarBGArray), codeStartX, codeStartY, codeValue, saveToPath);
+    }
+}
