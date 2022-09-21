@@ -58,4 +58,15 @@ public interface IEptTemplateService extends IServicePlus<EptTemplate> {
      *          图片的url字符串（返给前端）
      */
     String previewTemplate(JSONObject jsonTplMetaData) throws IOException, NoSuchFieldException, IllegalAccessException;
+
+    /**
+     * @author zsj
+     * @DateTime 2022年9月21日 上午10:08:06
+     * @serverComment
+     *			产生、预览条形码（展示图片）
+     * @param jsonBarCodeMetaData 前端传来的（新绘）条形码的元数据信息（文本、宽度、高度，前景色/背景色等）
+     * @return String
+     *          图片的url字符串（返给前端）
+     */
+    String previewBarCode(JSONObject jsonBarCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException;
 }

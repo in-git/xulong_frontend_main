@@ -1,16 +1,14 @@
 package com.vanvov.modules.template.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
-import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
+import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.core.page.TableDataInfo;
-import com.vanvov.common.utils.DateUtils;
 import com.vanvov.common.utils.PageUtils;
+import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.template.bo.EptTemplateEditBo;
 import com.vanvov.modules.template.bo.EptTemplateQueryBo;
@@ -98,7 +96,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 	 */
 	@Override
 	public String previewTemplate(JSONObject jsonTplMetaData) throws IOException, NoSuchFieldException, IllegalAccessException {
-		String[] strArrayPrepared = this.preparePreview(PREVIEW_IMAGE_FORMAT);
+		String[] strArrayPrepared = ImageBackendingUtils.preparePreview(PREVIEW_IMAGE_FORMAT);
 
 		if (strArrayPrepared == null) {
 			return "";
@@ -123,7 +121,6 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
 		// 新建画布（底图）
 		BufferedImage image = new BufferedImage(iTplWidth, iTplHeight, BufferedImage.TYPE_INT_BGR);
-
 		Graphics2D g2D = image.createGraphics(); //创建画笔
 
 		// 为模板画（白色）背景色（默认黑色）
@@ -159,7 +156,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 			strFontSize = regionLocal.getFontSize(); //字体大小（例如，18px）
 
 			if (StrUtil.isNotEmpty(strFontSize)) {
-				iFontSize = Integer.parseInt(strFontSize); //18px -> 18；现在直接传18了（不排除以后继续附加px）
+				iFontSize = Integer.parseInt(strFontSize); //现传字面数字了（原实现："18px"->"18"->18；不排除以后继续附加px）
 			} else {
 				iFontSize = TEXT_FONTSIZE_DEFAULT; //没有提供，则设置为默认值
 			}
@@ -250,15 +247,15 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 				//attrString.addAttribute(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
 
 				fontMetrics = g2D.getFontMetrics(fontForText);
-				///int iTextWidth = fontMetrics.stringWidth(strText);
+				//int iTextWidth = fontMetrics.stringWidth(strText);
 				int iFontHeight = fontMetrics.getHeight();
 
-				/// 使文本位置居中（或者接收传参）...
+				// 使文本位置居中（或者接收传参）...
 				//int iTextWidthTrimed = (iShapeWidth - iTextWidth) / 2;
 				//int iTextHeightTrimed = (iShaperHeight - iFontHeight) / 2;
 				//g2D.drawString(attrString.getIterator(), iX + iTextWidthTrimed, iY + iTextHeightTrimed);
 
-				// 使文本从内嵌框型的左上角开始绘制（或者接收实参值）...
+				// 使文本从内嵌框型的左上角开始绘制（或者接收传参）...
 				g2D.drawString(attrString.getIterator(), iX, iY + Math.round(0.8 * iFontHeight)); //纵向调整（使得文本落于框型内）
 			}
 		}
@@ -267,44 +264,79 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
 		ImageIO.write(image, PREVIEW_IMAGE_FORMAT, new File(strArrayPrepared[0]));
 
+		///ByteArrayOutputStream byteArrayOS = new ByteArrayOutputStream();
+
+		///ImageIO.write(image, PREVIEW_IMAGE_FORMAT, byteArrayOS);
+		///byte[] bytes = byteArrayOS.toByteArray();
+
+		///return String.format("data:image/jpeg;base64,%s", Base64.getEncoder().encodeToString(bytes).trim());
+
 		return strArrayPrepared[1];
 	}
 
 	/**
 	 * @author zsj
-	 * @DateTime 2022年9月15日 下午14:06:27
+	 * @DateTime 2022年9月21日 上午10:12:08
 	 * @serverComment
-	 *			辅助方法
-	 * @param strImgFileFormat 预览图片的格式
-	 * @return String[]
-	 *          0：输出图片时文件全路径；1：待返回前端的图片的url
+	 *			产生、预览条形码（展示图片）
+	 * @param jsonBarCodeMetaData 前端传来的（新绘）条形码的元数据信息（文本、宽度、高度，前景色/背景色等）
+	 * @return String
+	 *          图片的url字符串（返给前端）
 	 */
-	private String[] preparePreview(String strImgFileFormat) {
-		String[] strArrayReturn = new String[2];
+	@Override
+	public String previewBarCode(JSONObject jsonBarCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
+		String[] strArrayPrepared = ImageBackendingUtils.preparePreview(PREVIEW_IMAGE_FORMAT);
 
-		// 以下，假设application.yml中的vanv.profile的配置为：/home/soft/springboot/epts/uploadPath
-		String strNewPathFile = DateUtils.datePath() + "/" + IdUtil.fastUUID() + "." + strImgFileFormat; //例如：2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
-		String strUploadFullPath = VanvConfig.getUploadPath(); //亦即：/home/soft/springboot/epts/uploadPath/upload
-		String strFileFullPath = strUploadFullPath + "/" + strNewPathFile; //亦即：/home/soft/springboot/epts/uploadPath/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
+		if (strArrayPrepared == null) {
+			return "";
+		}
 
-		int iLastUploadPathIndex = VanvConfig.getProfile().length() + 1; //亦即："/home/soft/springboot/epts/uploadPath/u".length()
-		String strLastUploadPathName = StrUtil.subSuf(strUploadFullPath, iLastUploadPathIndex); //亦即：upload
-		String strFileNameRet = Constants.RESOURCE_PREFIX + "/" + strLastUploadPathName + "/" + strNewPathFile; //亦即：/profile/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
+		JSONObject jsonStage = jsonBarCodeMetaData.getJSONObject("stage");
 
-		File fileOutput = new File(strFileFullPath);
+		int iPicWidth = jsonStage.getIntValue("w");
+		int iPicHeight = jsonStage.getIntValue("h");
 
-		// 确保待写出文件所在的各级目录（缺少的就创建）
-		if (!fileOutput.exists()) {
-			if (!fileOutput.getParentFile().exists()) {
-				if (!fileOutput.getParentFile().mkdirs()) {
-					return null;
-				}
+		JSONArray barsArray = jsonBarCodeMetaData.getJSONArray("templateList");
+
+		int iScale = barsArray.size();
+
+		//int iScale = (int)barsArray.stream().map(x -> JSONObject.parseObject(x.toString()).getJSONObject("barcodeConfig").getBooleanValue("showText") == true).count();
+		int iScaleRevised = 0;
+
+		JSONObject parsedObjTemp, barCodeConfigTemp;
+
+		for (int i = 0; i < iScale; i++) {
+			//parsedObjTemp = JSONObject.parseObject(barsArray.get(i).toString());
+			parsedObjTemp = (JSONObject)JSONObject.toJSON(barsArray.get(i));
+			barCodeConfigTemp = parsedObjTemp.getJSONObject("barcodeConfig");
+
+			if (barCodeConfigTemp.getBooleanValue("showText")) {
+				iScaleRevised++;
 			}
 		}
 
-		strArrayReturn[0] = strFileFullPath;
-		strArrayReturn[1] = strFileNameRet;
+		String[] codeValue = new String[iScaleRevised];
+		int[] codeStartX = new int[iScaleRevised], codeStartY = new int[iScaleRevised];
+		int[] barWidth = new int[iScaleRevised], barHeight = new int[iScaleRevised];
+		String[] barFGColor = new String[iScaleRevised];
+		String[] barBGColor = new String[iScaleRevised];
 
-		return strArrayReturn;
+		for (int i = 0; i < iScaleRevised; i++) {
+			//parsedObjTemp = JSONObject.parseObject(barsArray.get(i).toString());
+			parsedObjTemp = (JSONObject)JSONObject.toJSON(barsArray.get(i));
+			barCodeConfigTemp = parsedObjTemp.getJSONObject("barcodeConfig");
+
+			codeValue[i] = barCodeConfigTemp.getString("bartext");
+			codeStartX[i] = parsedObjTemp.getIntValue("x");
+			codeStartY[i] = parsedObjTemp.getIntValue("y");
+			barWidth[i] = barCodeConfigTemp.getIntValue("w");
+			barHeight[i] = barCodeConfigTemp.getIntValue("h");
+			barFGColor[i] = barCodeConfigTemp.getString("lineColor");
+			barBGColor[i] = barCodeConfigTemp.getString("bgcolor");
+		}
+
+		ImageBackendingUtils.getBarCodesFilePath(iPicWidth, iPicHeight, codeValue, codeStartX, codeStartY, barWidth, barHeight, barFGColor, barBGColor, strArrayPrepared[0]);
+
+		return strArrayPrepared[1];
 	}
 }

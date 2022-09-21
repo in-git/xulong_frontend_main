@@ -140,10 +140,30 @@ public class EptTemplateController extends BaseController {
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @Log(title = "模板管理" , businessType = BusinessType.INSERT)
     @PostMapping("/previewTpl")
-    public AjaxResult<String> preview(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
+    public AjaxResult<String> previewTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
         String strApplicationContext = serverConfig.getUrl(); //返回诸如：http://localhost:9020/epts-api
         String strImageLoc = iEptTemplateService.previewTemplate(jsonTplMetaData); //如：/profile/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
+        //String strBase64ForImage = iEptTemplateService.previewTemplate(jsonTplMetaData);
 
         return AjaxResult.success("Succeed", strApplicationContext + strImageLoc);
+        //return AjaxResult.success("Succeed", strBase64ForImage); //结果如：{"code":200,"data":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAgA......UAf/2Q==","msg":"Succeed"}
+    }
+
+    /**
+     * @author zsj
+     * @DateTime 2022年9月21日 下午15:18:39
+     * 条形码预览
+     */
+    @ApiOperation("条形码预览")
+    @PreAuthorize("@ss.hasPermi('template:template:add')")
+    @Log(title = "模板管理" , businessType = BusinessType.INSERT)
+    @PostMapping("/previewBarCode")
+    public AjaxResult<String> previewBarCode(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonBarCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
+        String strApplicationContext = serverConfig.getUrl(); //返回诸如：http://localhost:9020/epts-api
+        String strImageLoc = iEptTemplateService.previewBarCode(jsonBarCodeMetaData); //如：/profile/upload/2022/09/21/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
+        //String strBase64ForImage = iEptTemplateService.previewTemplate(jsonBarCodeMetaData);
+
+        return AjaxResult.success("Succeed", strApplicationContext + strImageLoc);
+        //return AjaxResult.success("Succeed", strBase64ForImage); //结果如：{"code":200,"data":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAgA......UAf/2Q==","msg":"Succeed"}
     }
 }

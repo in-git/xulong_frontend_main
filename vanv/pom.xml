@@ -31,6 +31,7 @@
         <feign.version>2.2.6.RELEASE</feign.version>
         <feign-okhttp.version>11.0</feign-okhttp.version>
         <mqtt.version>1.2.2</mqtt.version>
+        <zxing.version>3.5.0</zxing.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -281,6 +282,18 @@
             <artifactId>org.eclipse.paho.client.mqttv3</artifactId>
             <version>${mqtt.version}</version>
         </dependency>
+
+        <!--by zsj on Sep 21, 2022 Wed 09:52-->
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>core</artifactId>
+            <version>${zxing.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>javase</artifactId>
+            <version>${zxing.version}</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -362,7 +375,8 @@
             <properties>
                 <!-- 环境标识，需要与配置文件的名称相对应 -->
                 <profiles.active>dev</profiles.active>
-                <logging.level>debug</logging.level>
+                <!--原为（控制台信息量太大）：debug-->
+                <logging.level>info</logging.level>
                 <server.port>9020</server.port>
             </properties>
             <activation>
