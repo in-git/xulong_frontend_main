@@ -2,14 +2,23 @@
   <div>
     <config-collapse
       @toggle="active = !active"
-      title="位置信息"
+      title="基础配置"
       :active="active"
     >
       <!-- 宽高 -->
-
       <position-slot>
-        <input-text title="宽" v-model="w"></input-text>
-        <input-text title="高" v-model="h"></input-text>
+        <input-text
+          :title="w.title"
+          v-model="w.value"
+          :attr="w.attr"
+          :id="id"
+        ></input-text>
+        <input-text
+          :title="h.title"
+          v-model="h.value"
+          :attr="h.attr"
+          :id="id"
+        ></input-text>
 
         <template v-slot:plugin>
           <el-button type="text" size="mini">
@@ -19,28 +28,97 @@
       </position-slot>
 
       <position-slot>
-        <input-text title="x" v-model="x"></input-text>
-        <input-text title="y" v-model="y"></input-text>
+        <input-text
+          :title="x.title"
+          v-model="x.value"
+          :attr="x.attr"
+          :id="id"
+        ></input-text>
+        <input-text
+          :title="y.title"
+          v-model="y.value"
+          :attr="y.attr"
+          :id="id"
+        ></input-text>
       </position-slot>
+
+      <base-container>
+        <div class="flex justify-between ">
+          <div v-for="(v, k) in configList" :key="k" class="flex">
+            <div class="text-gray flex align-center">
+              <div class="mr-2">
+                <span v-text="v.text">拖拽</span>
+              </div>
+              <el-checkbox v-model="v.value" @change="set(v)"></el-checkbox>
+            </div>
+          </div>
+        </div>
+      </base-container>
     </config-collapse>
   </div>
 </template>
 
 <script>
 import { mapGetters } from "vuex";
+import BaseContainer from "../components/base-container.vue";
 import configCollapse from "../components/config-collapse.vue";
+import ConfigPanel from "../components/config-panel.vue";
 import InputText from "../components/input-text.vue";
 import PositionSlot from "../components/position-slot.vue";
+import SliderSwitch from "../components/slider-switch.vue";
+import { booleanList } from "../data/common";
+import { setById } from "../mixin/store";
 import { getById } from "../mixin/store.utils";
 export default {
-  components: { configCollapse, InputText, PositionSlot },
+  components: {
+    configCollapse,
+    InputText,
+    PositionSlot,
+    ConfigPanel,
+    SliderSwitch,
+    BaseContainer,
+  },
   data() {
     return {
       active: true,
-      w: 0,
-      h: 0,
-      x: 0,
-      y: 0,
+      w: {
+        title: "宽",
+        attr: "w",
+        value: "",
+      },
+      h: {
+        title: "高",
+        attr: "h",
+        value: "",
+      },
+      x: {
+        title: "x",
+        attr: "x",
+        value: "",
+      },
+      y: {
+        title: "y",
+        attr: "y",
+        value: "",
+      },
+      configList: [
+        {
+          value: true,
+          key: "draggable",
+          text: "允许拖拽",
+        },
+        {
+          value: true,
+          key: "snap",
+          text: "允许吸附",
+        },
+        {
+          value: false,
+          key: "lock",
+          text: "锁定",
+        },
+      ],
+      booleanList,
     };
   },
   computed: {
@@ -48,16 +126,47 @@ export default {
   },
   watch: {
     id: {
-      handler(id) {},
+      handler() {
+        this.setAttr();
+      },
       immediate: true,
+    },
+    templateList() {
+      this.setAttr();
+    },
+  },
+  methods: {
+    set(item) {
+      var { key, value } = item;
+      setById.call(this, this.id, {
+        [key]: value,
+      });
+    },
+    setAttr() {
+      var item = getById.call(this, this.id);
+      ["x", "y", "w", "h"].forEach((attr) => {
+        this[attr].value = parseInt(item[attr]);
+      });
+      for (const key in this.configList) {
+        this.configList[key].value = item[this.configList[key].key];
+      }
+    },
+    initBaseConfig() {
+      var item = getById.call(this, this.id);
+      for (const key in this.baseConfig) {
+        this.baseConfig[key] = item[key];
+      }
+    },
+    setBaseConfig() {
+      for (const key in this.baseConfig) {
+        setById.call(this, this.id, {
+          key: this.baseConfig[key],
+        });
+      }
     },
   },
   mounted() {
-    var item = getById.call(this, this.id);
-    console.log(item.x);
-    ["x", "y", "w", "h"].forEach((attr) => {
-      this[attr] = item[attr];
-    });
+    this.initBaseConfig();
   },
 };
 </script>

@@ -5,22 +5,32 @@
         <div class="text-16 text-bold text-primary">预览图片</div>
         <!-- 关闭 -->
         <div>
-          <el-button type="text" @click="closeThisPage"><i class="el-icon-close"></i></el-button>
+          <el-button type="text" @click="closeThisPage"
+            ><i class="el-icon-close"></i
+          ></el-button>
         </div>
       </div>
       <ul class="flex justify-between info-list">
         <li>
           <span class="text-nowrap text-gray">模板名称</span>
-          <input type="text" placeholder="模板名称" />
+          <el-input type="text" placeholder="模板名称" v-model="stage.name" />
         </li>
-        <li v-for="(item, n) in infoList" :key="n">
-          <span class="text-gray">{{ item.text }}</span>
-          <span>{{ item.value }}</span>
+        <li>
+          <span class="text-nowrap text-gray">模板尺寸</span>
+          <span>{{ stage.w }}x{{ stage.h }}</span>
+        </li>
+        <li>
+          <span class="text-nowrap text-gray">模板颜色</span>
+          <span>{{ stage.color }}</span>
         </li>
       </ul>
       <!-- 图片 -->
-      <div class="image-container">
-        <img :src="preview.src" alt="">
+      <div class="image-container flex flex-s">
+        <img
+          :src="preview.src"
+          alt="preview"
+          :style="{ transform: `scale(${this.stage.scale})` }"
+        />
       </div>
       <!-- 操作 -->
       <div class="flex justify-right">
@@ -48,15 +58,15 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex';
-import { togglePreview } from '../mixin/addon.store';
+import { mapGetters } from "vuex";
+import { togglePreview } from "../mixin/addon.store";
 export default {
   data() {
     return {
       infoList: [
         {
           text: "模板尺寸",
-          value: "400*200",
+          value: "",
         },
         {
           text: "模板颜色",
@@ -70,9 +80,14 @@ export default {
       togglePreview.call(this);
     },
   },
-  computed:{
-    ...mapGetters(["preview"])
-  }
+  computed: {
+    ...mapGetters(["preview", "stage"]),
+  },
+  filters: {
+    value(value) {
+      return value;
+    },
+  },
 };
 </script>
 
@@ -85,20 +100,20 @@ export default {
   background-color: #9999994f;
   z-index: 10;
   .inner {
-    width: 900px;
-    height: 650px;
+    width: 80vw;
+    height: 900px;
     background-color: #f5f6f7;
-    left: calc(50% - 450px);
-    top: calc(50% - 300px);
+    left: calc(50% - 40vw);
+    top: calc(50% - 450px);
     position: absolute;
-    padding: 20px 100px;
+    padding: 20px 60px;
     padding-top: 30px;
     border-radius: 5px;
+    min-width: 1200px;
   }
   .image-container {
-    min-width: 640px;
-    height: 400px;
-    background-color: white;
+    min-width: 940px;
+    height: 600px;
   }
 }
 .text-primary {
@@ -108,19 +123,29 @@ export default {
   min-width: 640px;
   li {
     background-color: white;
-    width: 180px;
+    width: 200px;
     height: 40px;
     line-height: 40px;
     border-radius: 5px;
     text-align: center;
     display: flex;
-    justify-content: space-around;
+    padding: 0 16px;
+    justify-content: space-between;
   }
-  input {
-    border: none;
-    border-bottom: 1px solid #aaa;
-    text-align: center;
-    width: 80px;
-  }
+}
+::v-deep .el-input input {
+  border-top: none !important;
+  border-left: none;
+  border-right: none;
+  border-radius: 0px;
+  text-align: center;
+  color: #666;
+  font-size: 12px;
+  height: 30px;
+  line-height: 30px;
+  width: 80px;
+}
+.text-gray {
+  color: gray;
 }
 </style>

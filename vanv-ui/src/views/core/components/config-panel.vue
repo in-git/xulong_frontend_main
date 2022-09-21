@@ -2,7 +2,12 @@
   <div class="flex pt-2 flex-wrap config-panel" :class="[`align-${align}`]">
     <div
       v-text="title"
-      :class="[!inline ? 'w-100 pb-2' : 'flex-1', 'text-gray','text-center']"
+      class="_config_panel_title_"
+      :class="[
+        !inline ? 'w-100 pb-2' : 'flex-1',
+        'text-gray',
+        'text-left px-2',
+      ]"
     ></div>
     <div class="flex-2">
       <slot></slot>
@@ -31,7 +36,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.config-panel{
+.config-panel {
   min-height: 50px;
+}
+._config_panel_title_ {
+  line-height: 25px;
+  height: 25px;
 }
 </style>

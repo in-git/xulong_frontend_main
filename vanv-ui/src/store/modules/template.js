@@ -1,10 +1,14 @@
 const state = {
   /* 模板样式配置 */
   stage: {
+    /* 模板名称 */
+    name: "",
     /* 画布宽度 */
     w: 640,
     /* 画布高度 */
     h: 384,
+    /* 设备颜色 */
+    deviceColor: "",
     /* 是否允许超出父级元素? */
     parent: false,
     /* 可调整大小? */
@@ -30,10 +34,7 @@ const state = {
     py: 0,
     /* 关键字,用于辨别导入文件 */
     keyword: "template",
-    /* 设备颜色 */
-    deviceColor: "",
-    /* 设备尺寸 */
-    deviceSize: "",
+
     /* 画布超出裁剪类型 */
     overflow: false,
   },

@@ -81,7 +81,6 @@
                 :class="[item.class, 'flex', item.rectClass]"
                 :style="rectStyle(item)"
                 @dblclick="changeTextMode(item)"
-                @keydown.ctrl.enter.stop.prevent="textComfirm(item)"
                 @keyup.stop="() => false"
               >
                 <div
@@ -107,7 +106,6 @@
                 :style="textStyle(item)"
                 @keyup.stop="() => false"
                 @dblclick="changeTextMode(item)"
-                @keydown.ctrl.enter.stop.prevent="textComfirm(item)"
               >
                 <div
                   v-text="item.text"
@@ -223,6 +221,23 @@
                 ]"
               >
                 动态条形码图片
+              </div>
+
+              <!-- 动态文字 -->
+              <div
+                v-if="item.class === 'dtext'"
+                :id="item.id"
+                :class="[
+                  { 'item-active': item.isActive },
+                  'fixed',
+                  'w-100 h-100 flex flex-s',
+                ]"
+              >
+                <span>{{</span>
+                <span>
+                  {{ item.fieldId }}
+                </span>
+                <span>}}</span>
               </div>
               <!-- 
               ******
@@ -436,7 +451,7 @@ export default {
     },
     /* 激活 */
     onActivated(config) {
-      if (config.lock == false) {
+      if (!config.lock) {
         setId.call(this, config.id);
       }
       var { x, y, w, h } = config;

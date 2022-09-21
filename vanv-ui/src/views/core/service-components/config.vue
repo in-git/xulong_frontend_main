@@ -12,7 +12,9 @@
     </div>
     <!--  -->
     <div class="py-6 px-4">
-      <div v-show="configPageType == 0">模板配置</div>
+      <div v-show="configPageType == 0">
+        <template-config></template-config>
+      </div>
       <div v-show="configPageType == 1">
         <config-container></config-container>
       </div>
@@ -27,12 +29,13 @@
 import { mapGetters } from "vuex";
 import { setPageType } from "../mixin/addon.store";
 import configContainer from "./config-container.vue";
-import ShapeLayer from './shape-layer.vue';
+import templateConfig from "./template-config.vue";
+import ShapeLayer from "./shape-layer.vue";
 export default {
-  components: { configContainer, ShapeLayer },
+  components: { configContainer, ShapeLayer, templateConfig },
   data() {
     return {
-      navList: ["图形模板", "属性配置", "图层属性"],
+      navList: ["模板属性", "属性配置", "图层配置"],
       active: 0,
     };
   },

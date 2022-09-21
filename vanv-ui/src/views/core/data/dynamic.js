@@ -100,3 +100,48 @@ export default [
     },
   },
 ];
+export const dtext = {
+  src: require("../image/text.svg"),
+  show: true,
+  text: "文字",
+  config: {
+    /* 宽度 */
+    w: 70,
+    /* 高度 */
+    h: 16,
+    /* 类名,用于区分文字和其他图形 */
+    class: "dtext",
+    /* 描述信息 */
+    desc: "文字",
+    /* 默认字体 */
+    text: "普通文本",
+    /* 最小拉伸高度 */
+    textColor: "black",
+    /* 背景颜色 */
+    bgcolor: "white",
+    /* flex 对齐属性 */
+    textPosition: "flex-q",
+    /* 字体大小 */
+    fontSize: 12,
+    /* 字体 */
+    fontFamily: "",
+    /* 字体粗细 */
+    bold: false,
+    /* 是否允许编辑 */
+    editable: false,
+    /* 是否禁止换行 */
+    wrap: false,
+    /* 装饰线样式 */
+    decoration: null,
+    /* 快捷键 */
+    shortcutKey: "W",
+    /* 是否有外边框 */
+    hasBorder: false,
+    /* 字体倾斜 */
+    fontStyle: null,
+    fieldCode: "",
+    fieldId: "",
+    fieldName: "",
+    remark: "",
+  },
+};

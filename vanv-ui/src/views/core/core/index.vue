@@ -5,7 +5,6 @@
     <config></config>
     <contextmenu :list="contextmenu.list" :width="240"></contextmenu>
     <preview v-show="preview.show"></preview>
-    <div id="canvas" hidden></div>
   </div>
 </template>
 
@@ -21,6 +20,7 @@ import { mapGetters } from "vuex";
 import Contextmenu from "../components/contextmenu.vue";
 import keyMapMixin from "../data/keymap";
 import Preview from "../service-components/preview.vue";
+import { getById } from "../mixin/store.utils";
 
 export default {
   components: { pannel, Main, Config, Contextmenu, Preview },
@@ -36,6 +36,11 @@ export default {
       this.$store.commit("templateAddon/setMouseup", event);
     },
     reset() {
+      var item = getById.call(this, this.id);
+      if (!!item&&item.class === "qrcode") {
+        return;
+      }
+      if (!this.id) return;
       setShapeConfig.call(this, {
         lockAspectRatio: false,
         axis: "both",
@@ -75,12 +80,5 @@ export default {
   width: calc(100vw - 50px);
   left: 50px;
   z-index: 1000;
-}
-#canvas {
-  left: 50%;
-  top: 0;
-  z-index: 1000000 !important;
-  border: 1px solid #000;
-  position: fixed;
 }
 </style>

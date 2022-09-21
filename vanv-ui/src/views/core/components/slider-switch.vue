@@ -1,13 +1,13 @@
 <template>
-  <ul class="flex _slider_switch_ align-center">
+  <ul class="flex _slider_switch_ align-center w-100">
     <li
       v-for="(item, k) in list"
       :key="k"
-      class="cursor-pointer"
-      :class="{ active: active === item.value }"
+      class="cursor-pointer text-nowrap"
+      :class="[{ active: active === item.value, mini }]"
       @click="change(item)"
     >
-      <div v-text="item.text" class="px-4 flex flex-s"></div>
+      <div v-text="item.text" class="flex flex-s"></div>
     </li>
   </ul>
 </template>
@@ -15,10 +15,22 @@
 <script>
 export default {
   props: {
+    /* 激活的颜色 */
     active: {},
+    /* 
+    列表 
+    {
+      text:"文本",
+      value:"值类型"
+    }
+    */
     list: {
       type: Array,
       default: () => [],
+    },
+    /* 是否mini模式 */
+    mini: {
+      type: Boolean,
     },
   },
   methods: {
@@ -32,16 +44,17 @@ export default {
 <style lang="scss" scoped>
 ._slider_switch_ {
   $hh: 15px;
-  height: $hh;
-  line-height: $hh;
+  // height: $hh;
+  // line-height: $hh;
 }
 $primary: #409eff;
 li {
   flex: 1;
+  height: 25px;
+  line-height: 25px;
   text-align: center;
   border-top: 1px solid #eee;
   border-bottom: 1px solid #eee;
-  padding: 6px 0;
   &:first-child {
     border-top-left-radius: 5px;
     border-left: 1px solid #eee;
@@ -56,5 +69,9 @@ li {
 .active {
   background-color: $primary;
   color: white;
+}
+.mini {
+  padding: 3px 0px;
+  width: fit-content;
 }
 </style>

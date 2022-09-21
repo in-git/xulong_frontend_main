@@ -147,22 +147,22 @@ export default {
     w: {
       type: [Number, String],
       default: 40,
-      validator: (val) => {
-        if (typeof val === "number") {
-          return val >= 0;
-        }
-        return val === "auto";
-      },
+      // validator: (val) => {
+      //   if (typeof val === "number") {
+      //     return val >= 0;
+      //   }
+      //   return val === "auto";
+      // },
     },
     h: {
       type: [Number, String],
       default: 40,
-      validator: (val) => {
-        if (typeof val === "number") {
-          return val >= 0;
-        }
-        return val === "auto";
-      },
+      // validator: (val) => {
+      //   if (typeof val === "number") {
+      //     return val >= 0;
+      //   }
+      //   return val === "auto";
+      // },
     },
     minWidth: {
       type: Number,

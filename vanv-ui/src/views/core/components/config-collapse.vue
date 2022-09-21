@@ -44,8 +44,9 @@ export default {
 <style lang="scss" scoped>
 ._collapse_ {
   ._title_ {
-    height: 40px;
-    line-height: 40px;
+    $hh:35px;
+    height: $hh;
+    line-height: $hh;
     background-color: #eee;
     border-radius: 5px;
     // color: wheat;
