@@ -307,7 +307,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
 		for (int i = 0; i < iScale; i++) {
 			//parsedObjTemp = JSONObject.parseObject(barsArray.get(i).toString());
-			parsedObjTemp = (JSONObject)JSONObject.toJSON(barsArray.get(i));
+			parsedObjTemp = (JSONObject)(barsArray.get(i));
 			barCodeConfigTemp = parsedObjTemp.getJSONObject("barcodeConfig");
 
 			if (barCodeConfigTemp.getBooleanValue("showText")) {
