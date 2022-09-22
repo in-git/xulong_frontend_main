@@ -1,5 +1,5 @@
 <template>
-  <div class="device text-12 p-2">
+  <div class="device text-12 p-2" v-hotkey="keymap">
     <base-container>
       <div class="text-bold text-24">价签设备管理</div>
 
@@ -85,7 +85,7 @@
 
     <!-- 菜单 -->
     <drag :x="menu.x" :y="menu.y" v-show="menu.show">
-      <div class="menu p-3">
+      <div class="menu p-2">
         <ul>
           <li class="flex px-3 py-2 cursor-pointer">
             <i class="el-icon-delete"></i>
@@ -129,7 +129,7 @@ export default {
       menu: {
         x: 0,
         y: 0,
-        show: true,
+        show: false,
       },
     };
   },
@@ -175,6 +175,44 @@ export default {
       window.event.preventDefault();
       this.menu.x = x;
       this.menu.y = y;
+      this.menu.show = true;
+    },
+    /* 全选所有 */
+    selectAll() {
+      this.devicedList.forEach((item) => {
+        item.checked = true;
+      });
+    },
+    /* 反选所有 */
+    unSelectAll() {
+      this.devicedList.forEach((item) => {
+        item.checked = false;
+      });
+    },
+    /* 删除选中的元素 */
+    deleteCheckedItems() {
+      this.devicedList.forEach((item) => {
+        if (item.checked) {
+          console.log("删除", item.tagId);
+        }
+      });
+    },
+  },
+  computed: {
+    /*  */
+    keymap() {
+      return {
+        delete: () => {
+          console.log("delete");
+          this.deleteCheckedItems();
+        },
+        "ctrl+a": () => {
+          this.selectAll();
+        },
+        ESC: () => {
+          this.unSelectAll();
+        },
+      };
     },
   },
 };
@@ -189,7 +227,7 @@ $primary: #1890ff;
   li {
     min-width: 150px;
     border-radius: 5px;
-    &:hover{
+    &:hover {
       background-color: #eeeeeed3;
     }
   }
@@ -218,7 +256,7 @@ $primary: #1890ff;
     display: grid;
     grid-template-columns: repeat(auto-fit, 240px);
     place-items: center;
-    justify-content: center;
+    justify-content: space-between;
   }
   li {
     width: 240px;
