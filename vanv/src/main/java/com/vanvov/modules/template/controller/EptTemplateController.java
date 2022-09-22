@@ -3,6 +3,7 @@ package com.vanvov.modules.template.controller;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
+import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
@@ -179,7 +180,27 @@ public class EptTemplateController extends BaseController {
     @PostMapping("/previewBarCode")
     public AjaxResult<String> previewBarCode(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonBarCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
         String strApplicationContext = serverConfig.getUrl(); //...
-        String strImageLoc = iEptTemplateService.previewBarCode(jsonBarCodeMetaData); //...
+        String strImageLoc = iEptTemplateService.previewBarCode(jsonBarCodeMetaData); //生成预览条形码
+
+        if (StringUtils.isEmpty(strImageLoc)) {
+            strApplicationContext = "";
+        }
+
+        return AjaxResult.success("Succeed", strApplicationContext + strImageLoc);
+    }
+
+    /**
+     * @author zsj
+     * @DateTime 2022年9月22日 下午14:23:31
+     * （单一）二维码预览
+     */
+    @ApiOperation("（单一）二维码预览")
+    @PreAuthorize("@ss.hasPermi('template:template:add')")
+    @Log(title = "模板管理" , businessType = BusinessType.INSERT)
+    @PostMapping("/previewQrCode")
+    public AjaxResult<String> previewQrCode(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonQrCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException {
+        String strApplicationContext = serverConfig.getUrl(); //...
+        String strImageLoc = iEptTemplateService.previewQrCode(jsonQrCodeMetaData); //生成预览二维码
 
         if (StringUtils.isEmpty(strImageLoc)) {
             strApplicationContext = "";

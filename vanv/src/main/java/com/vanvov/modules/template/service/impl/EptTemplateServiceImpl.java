@@ -6,6 +6,7 @@ import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.google.zxing.WriterException;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.utils.PageUtils;
 import com.vanvov.common.utils.file.ImageBackendingUtils;
@@ -40,8 +41,11 @@ import java.util.List;
 @Service
 public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTemplate> implements IEptTemplateService {
 
-	private static final String PREVIEW_IMAGE_FORMAT = "jpg";
+	private static final String PREVIEW_IMAGE_FORMAT = "png";
 	private static final int TEXT_FONTSIZE_DEFAULT = 12;
+
+	private static final int DEFAULT_QR_CODE_WIDTH = 200;
+	private static final int DEFAULT_QR_CODE_HEIGHT = 200;
 
 	@Autowired
 	private IEptPriceTagService iEptPriceTagService;
@@ -378,4 +382,30 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
 		return strArrayPrepared[1];
 	}
+
+    /**
+     * @author zsj
+     * @DateTime 2022年9月22日 下午13:01:43
+     * @serverComment
+     *			产生、预览（单一）二维码（展示图片）
+     * @param jsonQrCodeMetaData 前端传来的（新绘）二维码的元数据信息（文本、宽度、高度，前景色/背景色等）
+     * @return String
+     *          图片的url字符串（返给前端）
+     */
+    @Override
+    public String previewQrCode(JSONObject jsonQrCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException {
+        String[] strArrayPrepared = ImageBackendingUtils.preparePreview(PREVIEW_IMAGE_FORMAT);
+
+        if (strArrayPrepared == null) {
+            return "";
+        }
+
+        String strContent = jsonQrCodeMetaData.getString("text");
+        String strFGColor = jsonQrCodeMetaData.getString("foreground");
+        String strBGColor = jsonQrCodeMetaData.getString("background");
+
+        ImageBackendingUtils.getQrCodeFilePath(strContent, DEFAULT_QR_CODE_WIDTH, DEFAULT_QR_CODE_HEIGHT, strFGColor, strBGColor, strArrayPrepared[0]);
+
+        return strArrayPrepared[1];
+    }
 }

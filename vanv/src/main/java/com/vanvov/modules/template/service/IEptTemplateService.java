@@ -1,6 +1,7 @@
 package com.vanvov.modules.template.service;
 
 import com.alibaba.fastjson.JSONObject;
+import com.google.zxing.WriterException;
 import com.vanvov.common.core.page.IServicePlus;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.modules.template.bo.EptTemplateEditBo;
@@ -80,4 +81,15 @@ public interface IEptTemplateService extends IServicePlus<EptTemplate> {
      *          图片的url字符串（返给前端）
      */
     String previewBarCode(JSONObject jsonBarCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException;
+
+    /**
+     * @author zsj
+     * @DateTime 2022年9月22日 下午12:06:35
+     * @serverComment
+     *			产生、预览（单一）二维码（展示图片）
+     * @param jsonQrCodeMetaData 前端传来的（新绘）二维码的元数据信息（文本、宽度、高度，前景色/背景色等）
+     * @return String
+     *          图片的url字符串（返给前端）
+     */
+    String previewQrCode(JSONObject jsonQrCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException;
 }

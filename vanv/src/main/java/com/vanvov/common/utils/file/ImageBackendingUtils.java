@@ -10,6 +10,8 @@ import com.google.zxing.client.j2se.MatrixToImageConfig;
 import com.google.zxing.client.j2se.MatrixToImageWriter;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.oned.Code128Writer;
+import com.google.zxing.qrcode.QRCodeWriter;
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.utils.DateUtils;
@@ -45,6 +47,8 @@ public class ImageBackendingUtils {
      * 条形码缺省的边白宽度
      */
     private static final int DEFAULT_BAR_CODE_MARGIN = 10;
+
+    private static final int DEFAULT_QR_CODE_MARGIN = 2;
 
     static {
         hints.put(EncodeHintType.CHARACTER_SET, "utf-8");
@@ -404,5 +408,71 @@ public class ImageBackendingUtils {
         Color colorBarBG = (Color) fieldBGColor.get(null);
 
         genBasicBarCode(genBarCodeImage(codeValue, barWidth, barHeight, colorBarFG.getRGB(), colorBarBG.getRGB()), codeValue, saveToPath);
+    }
+
+    /**
+     * BitMatrix转BufferedImage
+     *
+     * @param content           二维码内容
+     * @param width             二维码宽度
+     * @param height            二维码高度
+     * @param qrFGColor         二维码前景色
+     * @param qrBGColor         二维码背景色
+     * @return BufferedImage    二维码的图片对象
+     * @throws WriterException  写出的异常
+     * @remark 此方法改编自：https://blog.csdn.net/qq_27292113/article/details/109101878
+     */
+    private static BufferedImage genQrCodeBufferImage(String content, int width, int height, int qrFGColor, int qrBGColor) throws WriterException{
+        QRCodeWriter qrCodeWriter = new QRCodeWriter();
+
+        // 定义二维码参数
+        Map<EncodeHintType, Object> hints = new HashMap<>();
+        // 设置编码
+        hints.put(EncodeHintType.CHARACTER_SET, "UTF-8");
+        // 设置容错等级
+        hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.H);
+        // 设置边距，默认为5
+        hints.put(EncodeHintType.MARGIN, 2);
+        BitMatrix bitMatrix = qrCodeWriter.encode(content, BarcodeFormat.QR_CODE, width, height, hints);
+
+        // 指定二维码的前景色、背景色
+        MatrixToImageConfig matrixToImgCfg = new MatrixToImageConfig(qrFGColor, qrBGColor);
+
+        return MatrixToImageWriter.toBufferedImage(bitMatrix, matrixToImgCfg);
+    }
+
+    /**
+     * 获取二维码的BufferedImage并写入指定位置
+     *
+     * @param content       二维码内容
+     * @param qrCodeWidth   二维码宽度
+     * @param qrCodeHeight  二维码高度
+     * @param qrFGColor     二维码前景色
+     * @param qrBGColor     二维码背景色
+     * @param filePath      二维码输出文件路径
+     * @throws WriterException, NoSuchFieldException, IllegalAccessException, IOException
+     *  抛出的异常列表
+     * @remark 根据业务需求编写
+     */
+    public static void getQrCodeFilePath(String content, int qrCodeWidth, int qrCodeHeight, String qrFGColor, String qrBGColor, String filePath) throws WriterException, NoSuchFieldException, IllegalAccessException, IOException {
+        Field fieldFGColor = Color.class.getField(qrFGColor);
+        Color colorQrFG = (Color) fieldFGColor.get(null);
+
+        Field fieldBGColor = Color.class.getField(qrBGColor);
+        Color colorQrBG = (Color) fieldBGColor.get(null);
+
+        // 建立底图
+        BufferedImage bufImgBack = new BufferedImage(qrCodeWidth + DEFAULT_QR_CODE_MARGIN * 2, qrCodeHeight + DEFAULT_QR_CODE_MARGIN * 2 - 2, BufferedImage.TYPE_INT_BGR);
+        Graphics2D g2D = bufImgBack.createGraphics();
+
+        // 生成二维码图片对象
+        BufferedImage bufImgQRCode = genQrCodeBufferImage(content, qrCodeWidth, qrCodeHeight, colorQrFG.getRGB(), colorQrBG.getRGB());
+        // 绘制出二维码
+        g2D.drawImage(bufImgQRCode, DEFAULT_QR_CODE_MARGIN, DEFAULT_QR_CODE_MARGIN - 1, qrCodeWidth, qrCodeHeight, null); //起点坐标偏移附加尺寸（宽度/高度）的一半
+
+        g2D.dispose();
+
+        // 生成指定位置的图片
+        ImageIO.write(bufImgBack, filePath.substring(filePath.lastIndexOf(".") + 1), new File(filePath));
     }
 }
