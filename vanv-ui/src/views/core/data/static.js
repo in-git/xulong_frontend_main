@@ -44,6 +44,7 @@ export default [
       hasBorder: true,
     },
   },
+  /* 文字 */
   {
     src: require("../image/text.svg"),
     show: true,
@@ -64,7 +65,7 @@ export default [
       /* 背景颜色 */
       bgcolor: "white",
       /* flex 对齐属性 */
-      textPosition: "flex-q",
+      textPosition: "flex-s",
       /* 字体大小 */
       fontSize: 12,
       /* 字体 */
@@ -85,6 +86,7 @@ export default [
       fontStyle: null,
     },
   },
+  /* 图片 */
   {
     src: require("../image/image-static.svg"),
     text: "图片",
@@ -93,9 +95,9 @@ export default [
     /* 私有属性,与公共属性冲突时,使用当前属性 */
     config: {
       /* 宽度 */
-      w: 150,
+      w: 100,
       /* 高度 */
-      h: 150,
+      h: 100,
       /* 类名,用于区分图片和其他图形 */
       class: "image",
       src: "",

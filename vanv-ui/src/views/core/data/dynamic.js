@@ -120,7 +120,7 @@ export const dtext = {
     /* 背景颜色 */
     bgcolor: "white",
     /* flex 对齐属性 */
-    textPosition: "flex-q",
+    textPosition: "flex-s",
     /* 字体大小 */
     fontSize: 12,
     /* 字体 */

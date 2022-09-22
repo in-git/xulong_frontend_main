@@ -26,10 +26,12 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex";
 import ColorPicker from "../../components/color-picker.vue";
 import ConfigCollapse from "../../components/config-collapse.vue";
 import ConfigPanel from "../../components/config-panel.vue";
 import empty from "../../components/empty.vue";
+import { previewBarCode } from "@/api/template/template";
 export default {
   components: { empty, ConfigCollapse, ConfigPanel, ColorPicker },
   data() {
@@ -43,6 +45,28 @@ export default {
         text: "",
       },
     };
+  },
+  computed: {
+    ...mapGetters(["id"]),
+  },
+  watch: {
+    id: {
+      handler() {
+        const params = {
+          bgcolor: "white",
+          showText: true,
+          bartext: "abcdefgHIJKLMN",
+          lineColor: "black",
+          w: 2,
+          h: 40,
+          maring: 0,
+        };
+        previewBarCode(params).then((res) => {
+          console.log(res);
+        });
+      },
+      immediate: true,
+    },
   },
 };
 </script>

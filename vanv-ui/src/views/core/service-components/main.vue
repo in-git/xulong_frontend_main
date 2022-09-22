@@ -127,6 +127,7 @@
                 >
                 </textarea>
               </div>
+
               <!-- 图片 -->
               <div
                 v-if="item.class === 'image'"
@@ -222,22 +223,34 @@
               >
                 动态条形码图片
               </div>
-
               <!-- 动态文字 -->
               <div
-                v-if="item.class === 'dtext'"
                 :id="item.id"
-                :class="[
-                  { 'item-active': item.isActive },
-                  'fixed',
-                  'w-100 h-100 flex flex-s',
-                ]"
+                v-if="item.class === 'dtext'"
+                class="text w-100 h-100"
+                :style="textStyle(item)"
+                @keyup.stop="() => false"
+                @dblclick="changeTextMode(item)"
               >
-                <span>{{</span>
-                <span>
-                  {{ item.fieldName }}
-                </span>
-                <span>}}</span>
+                <div
+                  v-text="item.text"
+                  v-if="!item.editable"
+                  :class="[
+                    item.textPosition,
+                    { 'item-active': item.isActive },
+                    'fixed',
+                  ]"
+                  class="w-100 h-100"
+                  :style="{ 'white-space': item.wrap ? 'initial' : 'nowrap' }"
+                ></div>
+                <textarea
+                  v-else
+                  class="w-100 h-100"
+                  @blur="textComfirm(item)"
+                  v-model="item.text"
+                  :style="{ height: item.h + 'px' }"
+                >
+                </textarea>
               </div>
               <!-- 
               ******

@@ -43,7 +43,7 @@
       </position-slot>
 
       <base-container>
-        <div class="flex justify-between ">
+        <div class="flex justify-between">
           <div v-for="(v, k) in configList" :key="k" class="flex">
             <div class="text-gray flex align-center">
               <div class="mr-2">
@@ -144,6 +144,7 @@ export default {
     },
     setAttr() {
       var item = getById.call(this, this.id);
+      if (!item) return;
       ["x", "y", "w", "h"].forEach((attr) => {
         this[attr].value = parseInt(item[attr]);
       });

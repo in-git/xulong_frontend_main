@@ -11,7 +11,7 @@ import {
   setById,
 } from "../mixin/store";
 import { uuid } from "in-func";
-import { setPreview, togglePreview } from "../mixin/addon.store";
+import { togglePreview } from "../mixin/addon.store";
 import { getById } from "../mixin/store.utils";
 
 export function keyMap() {

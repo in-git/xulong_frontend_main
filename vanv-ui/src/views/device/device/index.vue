@@ -1,5 +1,5 @@
 <template>
-  <div class="device text-12 p-2">
+  <div class="device text-12 p-2" v-hotkey="keymap">
     <base-container>
       <div class="text-bold text-24">价签设备管理</div>
 
@@ -8,13 +8,6 @@
           <el-button type="primary" size="mini">
             <i class="el-icon-plus"></i>
             <span>添加价签</span>
-          </el-button>
-          <el-button type="success" size="mini" disabled>
-            <span>批量上线</span>
-          </el-button>
-          <el-button type="warning" size="mini" disabled>
-            <i class="el-icon-warning-outline"></i>
-            <span>批量下线</span>
           </el-button>
         </div>
 
@@ -31,7 +24,7 @@
             class="mr-2"
             placeholder="根据价签ID进行搜索"
           ></el-input>
-          <el-button type="success" size="mini">搜索</el-button>
+          <el-button type="primary" size="mini">搜索</el-button>
         </div>
       </div>
     </base-container>
@@ -50,87 +43,37 @@
             :key="k"
             :class="[{ active: v.checked }]"
             @contextmenu="itemContextmenu(v)"
+            @click="selectDevice(v)"
           >
             <div class="flex justify-between tag-photo">
               <div class="text-center flex-1">
                 <div class="text-gray text-8 tag-size">680x380</div>
               </div>
-              <div class="flex justify-right">
-                <el-checkbox v-model="v.checked"></el-checkbox>
-              </div>
             </div>
-            <!--  -->
-            <div class="mt-2 flex justify-between align-center">
-              <div>
-                <span class="text-gray text-desc">ID</span>
-              </div>
-              <div class="flex-1">
-                <el-tag size="mini" type="info" class="text-center tag-id">
-                  <el-tooltip
-                    class="item"
-                    effect="dark"
-                    :content="v.tagId"
-                    placement="top-start"
-                  >
-                    <x-text :text="v.tagId" :w="85"></x-text>
-                  </el-tooltip>
-                 
+            <!-- 商品名 -->
+            <div class="mt-2 flex align-center">
+              <div class="text-bold text-14 mr-2">{{ v.goodsName }}</div>
+              <div class="flex">
+                <el-tag size="mini" type="info" class="flex align-center">
+                  <span class="online mr-1"></span>
+                  <span class="text-8">在线</span>
                 </el-tag>
               </div>
             </div>
-            <!-- 状态 -->
-            <div class="mt-2 flex justify-between align-center">
-              <div>
-                <span class="text-gray text-desc">商品</span>
+            <!-- 底部信息 -->
+            <div class="mt-3 flex align-center">
+              <x-text :text="v.tagId" class="text-gray" :w="60"></x-text>
+              <el-divider direction="vertical"></el-divider>
+              <div class="flex align-bottom text-gray">
+                <img
+                  src="../../../assets/images/battery.svg"
+                  alt="battery"
+                  class="mr-1"
+                />
+                <span>60%</span>
               </div>
-              <div
-                class="flex-1 text-center text-bold"
-                v-text="v.goodsName"
-              ></div>
-            </div>
-            <!-- 模板 -->
-            <div class="mt-2 flex justify-between align-center">
-              <div>
-                <span class="text-gray text-desc">模板</span>
-              </div>
-              <div class="flex-1 text-center mini-button">
-                <el-button type="text" size="small" class="">
-                  <span class="text-gray flex">
-                    <span>天地壹号</span>
-                    <i class="el-icon-d-arrow-right"></i>
-                  </span>
-                </el-button>
-              </div>
-            </div>
-            <!-- 电量 -->
-            <div class="mt-2">
-              <div class="flex align-center justify-between">
-                <span class="text-desc text-gray">电量</span>
-                <div class="progress flex-1">
-                  <div class="percent"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 操作 -->
-            <div class="action flex justify-between mt-4 px-2">
-              <div class="flex">
-                <el-button type="text" size="mini">
-                  <i class="el-icon-info text-16"></i>
-                </el-button>
-                <el-button type="text" size="mini">
-                  <i class="el-icon-magic-stick text-warning text-16"></i>
-                </el-button>
-                <el-button type="text" size="mini">
-                  <i class="el-icon-download text-16 text-gray"></i>
-                </el-button>
-                <el-button type="text" size="mini">
-                  <i class="el-icon-upload2 text-16 text-gray"></i>
-                </el-button>
-              </div>
-              <el-button type="text" size="mini">
-                <i class="el-icon-more text-gray text-14"></i>
-              </el-button>
+              <el-divider direction="vertical"></el-divider>
+              <div>模板名称</div>
             </div>
           </li>
         </ul>
@@ -139,40 +82,10 @@
         </div>
       </div>
     </base-container>
-    <!-- 下一页/上一页 -->
-    <div class="pages" v-show="queryParams.totalPage != 0">
-      <div class="flex align-center">
-        <div>
-          <el-button
-            type="success"
-            size="mini"
-            :disabled="queryParams.pageNum === 1"
-            @click="prePage"
-            circle
-          >
-            <i class="el-icon-arrow-left"></i>
-          </el-button>
-        </div>
-        <div class="mx-4 text-gray">
-          共{{ queryParams.pageNum }}/{{ queryParams.totalPage }}页
-        </div>
-        <div>
-          <el-button
-            type="success"
-            size="mini"
-            circle
-            :disabled="queryParams.pageNum === queryParams.totalPage"
-            @click="nextPage"
-          >
-            <i class="el-icon-arrow-right"></i>
-          </el-button>
-        </div>
-      </div>
-    </div>
 
     <!-- 菜单 -->
     <drag :x="menu.x" :y="menu.y" v-show="menu.show">
-      <div class="menu px-3 py-2">
+      <div class="menu p-2">
         <ul>
           <li class="flex px-3 py-2 cursor-pointer">
             <i class="el-icon-delete"></i>
@@ -216,7 +129,7 @@ export default {
       menu: {
         x: 0,
         y: 0,
-        show: true,
+        show: false,
       },
     };
   },
@@ -245,7 +158,11 @@ export default {
     listPriceTag() {
       listPriceTag(this.queryParams).then((res) => {
         this.devicedList = [];
-        this.devicedList = res.rows;
+        for (let index = 0; index < res.rows.length; index++) {
+          res.rows[index].checked = false;
+          this.devicedList.push(res.rows[index]);
+        }
+        // this.devicedList = res.rows;
         this.queryParams.totalPage = Math.ceil(
           res.total / this.queryParams.pageSize
         );
@@ -258,20 +175,61 @@ export default {
       window.event.preventDefault();
       this.menu.x = x;
       this.menu.y = y;
+      this.menu.show = true;
+    },
+    /* 全选所有 */
+    selectAll() {
+      this.devicedList.forEach((item) => {
+        item.checked = true;
+      });
+    },
+    /* 反选所有 */
+    unSelectAll() {
+      this.devicedList.forEach((item) => {
+        item.checked = false;
+      });
+    },
+    /* 删除选中的元素 */
+    deleteCheckedItems() {
+      this.devicedList.forEach((item) => {
+        if (item.checked) {
+          console.log("删除", item.tagId);
+        }
+      });
+    },
+  },
+  computed: {
+    /*  */
+    keymap() {
+      return {
+        delete: () => {
+          console.log("delete");
+          this.deleteCheckedItems();
+        },
+        "ctrl+a": () => {
+          this.selectAll();
+        },
+        ESC: () => {
+          this.unSelectAll();
+        },
+      };
     },
   },
 };
 </script>
 <style lang="scss" scoped>
 $green: #13ce66;
+$primary: #1890ff;
 .menu {
-  box-shadow: 0 0 5px rgba(128, 128, 128, 0.329);
-  background-color: #f8f8f8;
+  box-shadow: 0 0 5px #38383854;
+  background-color: #fff;
   border-radius: 5px;
   li {
     min-width: 150px;
-    background-color: white;
     border-radius: 5px;
+    &:hover {
+      background-color: #eeeeeed3;
+    }
   }
   .text {
     flex: 1;
@@ -296,31 +254,19 @@ $green: #13ce66;
     column-gap: $gap;
     row-gap: $gap / 2;
     display: grid;
-    grid-template-columns: repeat(auto-fit, 140px);
+    grid-template-columns: repeat(auto-fit, 240px);
     place-items: center;
-    justify-content: center;
+    justify-content: space-between;
   }
   li {
-    width: 150px;
-    height: 200px;
-    max-width: 150px;
+    width: 240px;
+    height: 170px;
     border: 1px solid #eee;
     border-radius: 5px;
     position: relative;
   }
   li.active {
-    border: 1px solid $green;
-    &::before{
-      content: "";
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      z-index: 100;
-      pointer-events: none;
-      background-color: #13ce6713;
-    }
+    border: 1px solid $primary;
   }
 }
 .edit {
@@ -349,14 +295,6 @@ div.progress {
     background-color: $green;
   }
 }
-.action {
-  background-color: #f8f8f8;
-  position: absolute;
-  width: 100%;
-  bottom: 0;
-  left: 0;
-  border-radius: 5px;
-}
 .text-desc {
   width: 35px;
   display: inline-block;
@@ -375,7 +313,7 @@ div.progress {
 }
 .tag-photo {
   background-color: #f8f8f8;
-  min-height: 50px;
+  min-height: 90px;
   border-radius: 5px;
   position: relative;
   .tag-size {
@@ -383,5 +321,22 @@ div.progress {
     bottom: 5px;
     left: 5px;
   }
+}
+
+%status {
+  $wh: 8px;
+  width: $wh;
+  height: $wh;
+  border-radius: 50%;
+  display: inline-block;
+}
+.online {
+  @extend %status;
+  background-color: $green;
+}
+
+.offline {
+  @extend %status;
+  background-color: gray;
 }
 </style>
