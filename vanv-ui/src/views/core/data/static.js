@@ -143,14 +143,17 @@ export default [
       shortcutKey: "" /* 快捷键 */,
       /* 是否具有边框 */
       hasBorder: false,
+      /* 生成的预览图 */
+      preview: "",
       /* 二维码相关配置 */
       qrConfig: {
-        text: "",
-        size: 50,
-        background: "#ffffff",
-        foreground: "#000000",
-        margin: 0,
-        errorCorrectionLevel: "H",
+        bgcolor: "red",
+        showText: true,
+        bartext: "ABC123abc",
+        lineColor: "black",
+        w: 20,
+        h: 40,
+        maring: 0,
       },
     },
   },
@@ -190,4 +193,3 @@ export default [
     },
   },
 ];
-

@@ -9,6 +9,10 @@
       <config-panel title="文本">
         <el-input v-model="config.text" placeholder="输入条形码文本"></el-input>
       </config-panel>
+      <config-panel title="显示文字">
+        <slider-switch :list="booleanList" :active.sync="config.showText">
+        </slider-switch>
+      </config-panel>
       <config-panel title="背景颜色">
         <color-picker
           :color.sync="config.bgcolor"
@@ -31,42 +35,74 @@ import ColorPicker from "../../components/color-picker.vue";
 import ConfigCollapse from "../../components/config-collapse.vue";
 import ConfigPanel from "../../components/config-panel.vue";
 import empty from "../../components/empty.vue";
-import { previewBarCode } from "@/api/template/template";
+import { previewBarCodes } from "@/api/template/template";
+import { setById } from "../../mixin/store";
+import SliderSwitch from "../../components/slider-switch.vue";
+import { booleanList } from "../../data/common";
+import { getById } from "../../mixin/store.utils";
 export default {
-  components: { empty, ConfigCollapse, ConfigPanel, ColorPicker },
+  components: { empty, ConfigCollapse, ConfigPanel, ColorPicker, SliderSwitch },
   data() {
     return {
       panel: {
         exclusive: true,
       },
       config: {
-        bgcolor: "",
-        lineColor: "",
-        text: "",
+        bgcolor: "red",
+        showText: true,
+        bartext: "text",
+        lineColor: "black",
+        w: 20,
+        h: 40,
+        maring: 0,
       },
+      booleanList,
     };
   },
   computed: {
-    ...mapGetters(["id"]),
+    ...mapGetters(["id", "templateList"]),
   },
   watch: {
     id: {
-      handler() {
-        const params = {
-          bgcolor: "white",
-          showText: true,
-          bartext: "abcdefgHIJKLMN",
-          lineColor: "black",
-          w: 2,
-          h: 40,
-          maring: 0,
-        };
-        previewBarCode(params).then((res) => {
-          console.log(res);
-        });
-      },
+      handler() {},
       immediate: true,
     },
+    config: {
+      handler() {
+        this.preview();
+      },
+      deep: true,
+      immediate: false,
+    },
+  },
+  methods: {
+    preview() {
+      previewBarCodes(this.config).then((res) => {
+        const img = new Image();
+        img.src = res.data;
+        console.log("send", res);
+        this.clear();
+        img.onload = () => {
+          console.log(res);
+          setById.call(this, this.id, {
+            preview: res.data,
+            w: img.width,
+            h: img.height,
+          });
+        };
+      });
+    },
+    clear() {
+      setById.call(this, this.id, {
+        src: "",
+      });
+    },
+  },
+  mounted() {
+    const item = getById.call(this, this.id);
+    for (const key in this.config) {
+      this.config[key] = item.barcodeConfig[key];
+    }
   },
 };
 </script>

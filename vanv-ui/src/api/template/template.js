@@ -17,7 +17,7 @@ export function previewTpl(data) {
   });
 }
 // 生成二维码
-export function previewBarCode(data) {
+export function previewBarCodes(data) {
   return request({
     url: "/template/template/previewBarCode",
     method: "post",
