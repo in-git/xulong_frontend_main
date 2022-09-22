@@ -416,6 +416,7 @@ export default {
     },
   },
   methods: {
+    /* 上传文件 */
     uploadFile() {
       const staticImage = this.$refs.staticImage;
       staticImage.click();
