@@ -326,13 +326,14 @@ public class ImageBackendingUtils {
     /**
      * 生成包含（单一）条形码的整张图（画布采用默认底色-白色）
      *
-     * @param codeImage 条形码图片
-     * @param bottomStr 底部文字
-     * @param saveToPath 整体图片（很条形码）保存路径
+     * @param codeImage     条形码图片
+     * @param bottomStr     底部文字
+     * @param showText      是否在条形码底端显示其对应信息
+     * @param saveToPath    整体图片（很条形码）保存路径
      * @return 条形码图片对象
      * @remark 整理于Sep 22, 2022 Thu 8:26
      */
-    private static void genBasicBarCode(BufferedImage codeImage, String bottomStr, String saveToPath) throws NoSuchFieldException, IllegalAccessException, IOException {
+    private static void genBasicBarCode(BufferedImage codeImage, String bottomStr, boolean showText, String saveToPath) throws NoSuchFieldException, IllegalAccessException, IOException {
         // 取得二维码的尺寸
         int barImageWidth = codeImage.getWidth();
         int barImageHeight = codeImage.getHeight();
@@ -346,7 +347,11 @@ public class ImageBackendingUtils {
         Font font = new Font("微软雅黑", Font.PLAIN, fontSize);
 
         int bottomImgWidth = barImageWidth + 2;
-        int bottomImgHeight = barImageHeight + 2 * fontSize; //文字最终居于条形码下边缘与底图下边缘的中间位置
+        int bottomImgHeight = barImageHeight + 8;
+
+        if (showText) {
+            bottomImgHeight = barImageHeight + 2 * fontSize; //文字最终居于条形码下边缘与底图下边缘的中间位置
+        }
 
         // 底图尺寸设置为二维码的尺寸带偏移值
         BufferedImage picImage = new BufferedImage(bottomImgWidth, bottomImgHeight, BufferedImage.TYPE_INT_RGB);
@@ -366,23 +371,25 @@ public class ImageBackendingUtils {
         // 画条形码到新的面板
         g2d.drawImage(codeImage, codeStartX, codeStartY, barImageWidth, barImageHeight, null);
 
-        // 设置字体、字型、字号
-        g2d.setFont(font);
+        if (showText) {
+            // 文字与条形码之间的间隔
+            int wordAndCodeSpacing = 3;
 
-        // 文字与条形码之间的间隔
-        int wordAndCodeSpacing = 3;
+            // 文字长度
+            int strWidth = g2d.getFontMetrics().stringWidth(bottomStr);
 
-        // 文字长度
-        int strWidth = g2d.getFontMetrics().stringWidth(bottomStr);
+            // 文字X轴开始坐标，这里是居中
+            int strStartX = codeStartX + (codeImage.getWidth() - strWidth) / 2;
 
-        // 文字X轴开始坐标，这里是居中
-        int strStartX = codeStartX + (codeImage.getWidth() - strWidth) / 2;
+            // 文字Y轴开始坐标
+            int strStartY = codeStartY + barImageHeight + fontSize + wordAndCodeSpacing;
 
-        // 文字Y轴开始坐标
-        int strStartY = codeStartY + barImageHeight + fontSize + wordAndCodeSpacing;
+            // 设置字体、字型、字号
+            g2d.setFont(font);
 
-        // 绘画底端条形码文字
-        g2d.drawString(bottomStr, strStartX, strStartY);
+            // 绘画底端条形码文字
+            g2d.drawString(bottomStr, strStartX, strStartY);
+        }
 
         g2d.dispose();
 
@@ -392,22 +399,23 @@ public class ImageBackendingUtils {
     /**
      * 生成（单一）条形码（对外调用）
      *
-     * @param codeValue    条形码内容
-     * @param barWidth     条形码宽度
-     * @param barHeight    条形码高度
-     * @param barFGColor   条形码本身前景色
-     * @param barBGColor   条形码本身背景色
-     * @param saveToPath   条形码最终保存路径
+     * @param codeValue     条形码内容
+     * @param barWidth      条形码宽度
+     * @param barHeight     条形码高度
+     * @param barFGColor    条形码本身前景色
+     * @param barBGColor    条形码本身背景色
+     * @param showText      是否在条形码底端显示其对应信息
+     * @param saveToPath    条形码最终保存路径
      * @remark 整理于Sep 22, 2022 Thu 8:28
      */
-    public static void getBarCodeFilePath(String codeValue, int barWidth, int barHeight, String barFGColor, String barBGColor, String saveToPath) throws IllegalAccessException, NoSuchFieldException, IOException {
+    public static void getBarCodeFilePath(String codeValue, int barWidth, int barHeight, String barFGColor, String barBGColor, boolean showText, String saveToPath) throws IllegalAccessException, NoSuchFieldException, IOException {
         Field fieldFGColor = Color.class.getField(barFGColor);
         Color colorBarFG = (Color) fieldFGColor.get(null);
 
         Field fieldBGColor = Color.class.getField(barBGColor);
         Color colorBarBG = (Color) fieldBGColor.get(null);
 
-        genBasicBarCode(genBarCodeImage(codeValue, barWidth, barHeight, colorBarFG.getRGB(), colorBarBG.getRGB()), codeValue, saveToPath);
+        genBasicBarCode(genBarCodeImage(codeValue, barWidth, barHeight, colorBarFG.getRGB(), colorBarBG.getRGB()), codeValue, showText, saveToPath);
     }
 
     /**

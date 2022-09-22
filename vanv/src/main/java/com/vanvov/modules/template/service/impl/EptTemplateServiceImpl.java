@@ -367,9 +367,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 			return "";
 		}
 
-		if (!jsonBarCodeMetaData.getBooleanValue("showText")) {
-			return "";
-		}
+		boolean bShowTextAtBottom = jsonBarCodeMetaData.getBooleanValue("showText");
 
 		int barWidth = jsonBarCodeMetaData.getIntValue("w");
 		int barHeight = jsonBarCodeMetaData.getIntValue("h");
@@ -378,7 +376,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 		String barFGColor = jsonBarCodeMetaData.getString("lineColor");
 		String barBGColor = jsonBarCodeMetaData.getString("bgcolor");
 
-		ImageBackendingUtils.getBarCodeFilePath(codeValue, barWidth, barHeight, barFGColor, barBGColor, strArrayPrepared[0]);
+		ImageBackendingUtils.getBarCodeFilePath(codeValue, barWidth, barHeight, barFGColor, barBGColor, bShowTextAtBottom, strArrayPrepared[0]);
 
 		return strArrayPrepared[1];
 	}
