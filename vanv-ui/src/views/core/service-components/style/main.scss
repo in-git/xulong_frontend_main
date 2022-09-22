@@ -111,6 +111,18 @@ $nav-height: 50px;
   .dynamic-shape {
     background-color: #eee;
   }
+
+  .barcode,
+  .qrcode {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -o-crisp-edges;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
 }
 
 textarea {

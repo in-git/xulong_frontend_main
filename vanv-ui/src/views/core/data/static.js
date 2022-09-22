@@ -147,13 +147,12 @@ export default [
       preview: "",
       /* 二维码相关配置 */
       qrConfig: {
-        bgcolor: "red",
-        showText: true,
-        bartext: "ABC123abc",
-        lineColor: "black",
-        w: 20,
-        h: 40,
-        maring: 0,
+        text: "www.google.com.cn",
+        size: 100,
+        background: "white",
+        foreground: "black",
+        margin: 0,
+        errorCorrectionLevel: "H",
       },
     },
   },
@@ -180,15 +179,15 @@ export default [
       shortcutKey: "" /* 快捷键 */,
       /* 是否具有边框 */
       hasBorder: false,
+      preivew: "",
       /* 条形码相关配置 */
       barcodeConfig: {
         bgcolor: "white",
         showText: false,
-        bartext: "",
+        bartext: "text",
         lineColor: "black",
-        w: 2,
+        w: 20,
         h: 40,
-        maring: 0,
       },
     },
   },

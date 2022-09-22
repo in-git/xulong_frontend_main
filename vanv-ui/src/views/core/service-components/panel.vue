@@ -81,7 +81,7 @@
 /* 静态图形 */
 import staticImage from "../data/static";
 /* 动态图形 */
-import dynamicImage, { dtext } from "../data/dynamic";
+import dynamicImage from "../data/dynamic";
 import { uuid } from "in-func";
 import { mapGetters } from "vuex";
 import { add } from "../mixin/store";
@@ -142,7 +142,8 @@ export default {
     /* 查询字段信息 */
     listField() {
       listField(this.queryParams).then((res) => {
-        for (const key in res.rows) {
+        var data = res.rows;
+        for (const key in data) {
           let dx = {
             src: require("../image/text.svg"),
             show: true,
@@ -193,10 +194,10 @@ export default {
             },
           };
           for (const k of ["fieldCode", "fieldId", "fieldName", "remark"]) {
-            dx.config[k] = res.rows[key][k];
+            dx.config[k] = data[key][k];
             if (k === "fieldName") {
-              dx.config.desc = res.rows[key]["fieldName"];
-              dx.config.text = `{{${res.rows[key]["fieldName"]}}}`;
+              dx.config.desc = data[key]["fieldName"];
+              dx.config.text = `{{${data[key]["fieldName"]}}}`;
             }
           }
           this.list[2].imageList.push(dx);

@@ -11,14 +11,14 @@
       </config-panel>
       <config-panel title="背景颜色">
         <color-picker
-          :color.sync="config.bgcolor"
-          :active="config.bgcolor"
+          :color.sync="config.background"
+          :active="config.background"
         ></color-picker>
       </config-panel>
       <config-panel title="线条颜色">
         <color-picker
-          :color.sync="config.lineColor"
-          :active="config.lineColor"
+          :color.sync="config.foreground"
+          :active="config.foreground"
         ></color-picker>
       </config-panel>
     </config-collapse>
@@ -26,24 +26,74 @@
 </template>
 
 <script>
+import { previewQrCode } from "@/api/template/template";
+import { mapGetters } from "vuex";
 import ColorPicker from "../../components/color-picker.vue";
 import ConfigCollapse from "../../components/config-collapse.vue";
 import ConfigPanel from "../../components/config-panel.vue";
 import empty from "../../components/empty.vue";
+import { setById } from "../../mixin/store";
+import { getById } from "../../mixin/store.utils";
+
 export default {
   components: { empty, ConfigCollapse, ConfigPanel, ColorPicker },
-  data(){
-    return{
-      config:{
-        text:"",
-        bgcolor:"",
-        lineColor:"",
+  data() {
+    return {
+      config: {
+        text: "",
+        size: 40,
+        background: "",
+        foreground: "",
+        margin: 0,
+        errorCorrectionLevel: "H",
       },
-      panel:{
-        exclusive:true
-      }
-    }
-  }
+      panel: {
+        exclusive: true,
+      },
+    };
+  },
+  watch: {
+    id: {
+      handler() {
+        const item = getById.call(this, this.id);
+        console.log(item);
+        for (const key in this.config) {
+          this.config[key] = item.qrConfig[key];
+        }
+        setById.call(this, this.id, {
+          lockAspectRatio: true,
+          qrConfig: {
+            ...this.config,
+          },
+        });
+        this.previewQrCode();
+      },
+      immediate: true,
+    },
+    templateList(value) {
+      this.size = value.w;
+    },
+    "config.background"() {
+      this.previewQrCode();
+    },
+    "config.foreground"() {
+      this.previewQrCode();
+    },
+  },
+  computed: {
+    ...mapGetters(["id", "templateList"]),
+  },
+  methods: {
+    previewQrCode() {
+      console.log(this.config);
+      previewQrCode(this.config).then((res) => {
+        console.log(res);
+        setById.call(this, this.id, {
+          preview: res.data,
+        });
+      });
+    },
+  },
 };
 </script>
 <style lang="scss" scoped>

@@ -16,10 +16,18 @@ export function previewTpl(data) {
     data,
   });
 }
-// 生成二维码
-export function previewBarCodes(data) {
+// 生成条形码
+export function previewBarCode(data) {
   return request({
     url: "/template/template/previewBarCode",
+    method: "post",
+    data,
+  });
+}
+// 生成二维码
+export function previewQrCode(data) {
+  return request({
+    url: "/template/template/previewQrCode",
     method: "post",
     data,
   });

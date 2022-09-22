@@ -165,26 +165,32 @@
                 :class="[
                   { 'item-active': item.isActive },
                   'fixed',
-                  'dynamic-shape',
-                  'w-100 h-100 flex flex-s',
+                  'w-100 h-100 flex flex-s qrcode',
                 ]"
               >
-                二维码图片
+                <div v-if="item.preivew">二维码</div>
+                <div
+                  v-else
+                  :style="{ backgroundImage: `URL(${item.preview})` }"
+                  class="w-100 h-100 qrcode"
+                >
+                  <!-- <img :src="item.preview" alt="preivew" class="w-100" /> -->
+                </div>
               </div>
               <!-- 条形码图片 -->
               <div
                 v-if="item.class === 'barcode'"
                 :id="item.id"
+                :style="{ backgroundImage: `URL(${item.preview})` }"
                 :class="[
                   { 'item-active': item.isActive },
                   'fixed',
-                  'dynamic-shape',
-                  'w-100 h-100 flex flex-s',
+                  'w-100 h-100 flex flex-s barcode',
                 ]"
               >
                 <div v-if="item.preivew">条形码图片</div>
                 <div v-else>
-                  <img :src="item.preview" alt="">
+                  <!-- <img :src="item.preview" alt="" /> -->
                 </div>
               </div>
               <!-- 动态图形 -->
@@ -389,7 +395,7 @@ export default {
     /* 主画布样式,用于缩放 */
     comStageStyle() {
       return {
-        transform: `scale(${this.stage.scale}) perspective(1px)`,
+        transform: `scale(${this.stage.scale})`,
       };
     },
     /* 框选 */
