@@ -44,6 +44,7 @@
             :class="[{ active: v.checked }]"
             @contextmenu="itemContextmenu(v)"
             @click="selectDevice(v)"
+            @dblclick="openBindView(v)"
           >
             <div class="flex justify-between tag-photo">
               <div class="text-center flex-1">
@@ -53,7 +54,7 @@
             <!-- 商品名 -->
             <div class="mt-2 flex align-center">
               <div class="text-bold text-14 mr-2">
-                <i class="el-icon-s-goods"></i>
+                <i class="el-icon-s-goods text-blue"></i>
                 {{ v.goodsName }}
               </div>
               <div class="flex">
@@ -99,21 +100,28 @@
     </drag>
 
     <!-- 绑定 -->
-    <div class="banding">
+    <div class="banding" @click="closeBindingView()" v-if="banding.show">
       <div class="inner flex flex-col">
         <div class="flex justify-between nav py-4 px-4 align-center">
           <div class="text-16 text-bold">
             <i class="el-icon-aim mr-2"></i>
             <span>绑定商品</span>
           </div>
-          <div class="flex">
+          <div class="flex align-center">
             <div>
               <span class="px-4">已绑定商品</span>
-              <span class="banding-tag px-6 py-1">香蕉</span>
+              <span
+                class="banding-tag px-6 py-1"
+                v-text="banding.data.goodsName"
+              ></span>
             </div>
-            <div>
+            <div class="flex align-center">
               <span class="px-4">价签ID</span>
-              <span class="banding-tag px-6 py-1">12313</span>
+              <x-text
+                :text="banding.data.tagId"
+                class="banding-tag px-6 py-1"
+                :w="100"
+              ></x-text>
             </div>
             <div>
               <span class="px-4">分辨率</span>
@@ -199,6 +207,12 @@ export default {
         y: 0,
         show: false,
       },
+      /* 绑定界面 */
+      banding: {
+        show: false,
+        /* 双击赋予数据 */
+        data: null,
+      },
     };
   },
   methods: {
@@ -264,6 +278,14 @@ export default {
           console.log("删除", item.tagId);
         }
       });
+    },
+    /*  关闭绑定页面*/
+    closeBindingView() {
+      this.banding.show = false;
+    },
+    openBindView(item) {
+      this.banding.show = true;
+      this.banding.data = item;
     },
   },
   computed: {

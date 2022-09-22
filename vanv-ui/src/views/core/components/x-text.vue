@@ -26,8 +26,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-._text_{
-    overflow: hidden;
-    text-overflow: ellipsis;
+._text_ {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
 }
 </style>
