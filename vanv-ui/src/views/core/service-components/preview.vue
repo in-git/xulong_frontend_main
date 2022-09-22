@@ -23,6 +23,11 @@
           <span class="text-nowrap text-gray">模板颜色</span>
           <span>{{ stage.color }}</span>
         </li>
+        <li>
+          <span class="text-nowrap text-gray">已绑定价签个数</span>
+          <span></span>
+          <span>{{ stage.deviceList.length }}</span>
+        </li>
       </ul>
       <!-- 图片 -->
       <div class="image-container flex flex-s flex-1 mt-4">

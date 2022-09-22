@@ -365,7 +365,6 @@ $primary: #1890ff;
     background-color: white;
     display: flex;
     align-items: center;
-    padding: 0 16px;
   }
 }
 .menu {
