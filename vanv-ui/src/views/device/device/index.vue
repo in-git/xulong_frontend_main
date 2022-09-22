@@ -52,7 +52,10 @@
             </div>
             <!-- 商品名 -->
             <div class="mt-2 flex align-center">
-              <div class="text-bold text-14 mr-2">{{ v.goodsName }}</div>
+              <div class="text-bold text-14 mr-2">
+                <i class="el-icon-s-goods"></i>
+                {{ v.goodsName }}
+              </div>
               <div class="flex">
                 <el-tag size="mini" type="info" class="flex align-center">
                   <span class="online mr-1"></span>
@@ -61,7 +64,7 @@
               </div>
             </div>
             <!-- 底部信息 -->
-            <div class="mt-3 flex align-center">
+            <div class="mt-3 flex align-center justify-between">
               <x-text :text="v.tagId" class="text-gray" :w="60"></x-text>
               <el-divider direction="vertical"></el-divider>
               <div class="flex align-bottom text-gray">
@@ -94,6 +97,71 @@
         </ul>
       </div>
     </drag>
+
+    <!-- 绑定 -->
+    <div class="banding">
+      <div class="inner flex flex-col">
+        <div class="flex justify-between nav py-4 px-4 align-center">
+          <div class="text-16 text-bold">
+            <i class="el-icon-aim mr-2"></i>
+            <span>绑定商品</span>
+          </div>
+          <div class="flex">
+            <div>
+              <span class="px-4">已绑定商品</span>
+              <span class="banding-tag px-6 py-1">香蕉</span>
+            </div>
+            <div>
+              <span class="px-4">价签ID</span>
+              <span class="banding-tag px-6 py-1">12313</span>
+            </div>
+            <div>
+              <span class="px-4">分辨率</span>
+              <span class="banding-tag px-6 py-1">26*45</span>
+            </div>
+            <div>
+              <span class="px-4">颜色</span>
+              <span class="banding-tag px-6 py-1">黑白</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 flex banding-view">
+          <div class="flex-2 p-4 bg-white">
+            <div class="text-bold">模板列表</div>
+            <ul class="template-list">
+              <li class="template-item"></li>
+              <li class="template-item"></li>
+            </ul>
+          </div>
+          <div class="flex-5 p-4 bg-white flex flex-col">
+            <div class="flex-1 preview">
+              <!-- <img src="" alt=""> -->
+              <div class="empty flex flex-s flex-col h-100">
+                <img src="@/assets/images/empty-cat.svg" alt="empty-cat" />
+                <div class="my-4">目前没有绑定商品</div>
+                <el-button type="primary" class="px-4" size="mini"
+                  >立即绑定</el-button
+                >
+              </div>
+            </div>
+            <div class="banding-action flex justify-right">
+              <el-button type="text" size="mini" icon="el-icon-goods"
+                >更换绑定商品</el-button
+              >
+              <el-button
+                type="primary"
+                circle
+                size="mini"
+                icon="el-icon-edit"
+              ></el-button>
+
+              <el-button type="primary" size="mini">保存</el-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -220,6 +288,64 @@ export default {
 <style lang="scss" scoped>
 $green: #13ce66;
 $primary: #1890ff;
+.banding {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  padding: 20px;
+  background-color: #5f5f5f9c;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  .banding-view {
+    column-gap: 16px;
+    margin-top: 16px;
+    .preview {
+      border: 1px solid #eee;
+    }
+  }
+  .template-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 20px;
+    margin-top: 16px;
+  }
+  .template-item {
+    min-height: 100px;
+    background-color: #f5f5f5;
+    border-radius: 5px;
+  }
+  .nav {
+    background-color: white;
+  }
+  .banding-tag {
+    background-color: #188fffb7;
+    border: 1px solid $primary;
+    color: white;
+    border-radius: 2px;
+  }
+  .bg-white {
+    background-color: white;
+  }
+  .inner {
+    background-color: #f5f5f5;
+    position: absolute;
+    width: 80vw;
+    height: 80vh;
+    left: 10vw;
+    top: 10vh;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .banding-action {
+    flex-basis: 40px;
+    margin-top: 16px;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+  }
+}
 .menu {
   box-shadow: 0 0 5px #38383854;
   background-color: #fff;

@@ -182,7 +182,10 @@
                   'w-100 h-100 flex flex-s',
                 ]"
               >
-                条形码图片
+                <div v-if="item.preivew">条形码图片</div>
+                <div v-else>
+                  <img :src="item.preview" alt="">
+                </div>
               </div>
               <!-- 动态图形 -->
               <div

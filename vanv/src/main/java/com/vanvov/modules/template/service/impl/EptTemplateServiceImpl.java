@@ -296,7 +296,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 		}
 
 		JSONObject jsonStage = jsonBarCodesMetaData.getJSONObject("stage");
-
+		System.out.println(jsonStage+"jsonStage");
 		int iPicWidth = jsonStage.getIntValue("w");
 		int iPicHeight = jsonStage.getIntValue("h");
 
