@@ -279,24 +279,24 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 	 * @DateTime 2022年9月21日 上午10:12:08
 	 * @serverComment
 	 *			产生、预览条形码（展示图片）
-	 * @param jsonBarCodeMetaData 前端传来的（新绘）条形码的元数据信息（文本、宽度、高度，前景色/背景色等）
+	 * @param jsonBarCodesMetaData 前端传来的（新绘）条形码的元数据信息（文本、宽度、高度，前景色/背景色等）
 	 * @return String
 	 *          图片的url字符串（返给前端）
 	 */
 	@Override
-	public String previewBarCode(JSONObject jsonBarCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
+	public String previewBarCodes(JSONObject jsonBarCodesMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
 		String[] strArrayPrepared = ImageBackendingUtils.preparePreview(PREVIEW_IMAGE_FORMAT);
 
 		if (strArrayPrepared == null) {
 			return "";
 		}
 
-		JSONObject jsonStage = jsonBarCodeMetaData.getJSONObject("stage");
+		JSONObject jsonStage = jsonBarCodesMetaData.getJSONObject("stage");
 
 		int iPicWidth = jsonStage.getIntValue("w");
 		int iPicHeight = jsonStage.getIntValue("h");
 
-		JSONArray barsArray = jsonBarCodeMetaData.getJSONArray("templateList");
+		JSONArray barsArray = jsonBarCodesMetaData.getJSONArray("templateList");
 
 		int iScale = barsArray.size();
 
@@ -342,6 +342,39 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 		}
 
 		ImageBackendingUtils.getBarCodesFilePath(iPicWidth, iPicHeight, codeValue, codeStartX, codeStartY, barWidth, barHeight, barFGColor, barBGColor, strArrayPrepared[0]);
+
+		return strArrayPrepared[1];
+	}
+
+	/**
+	 * @author zsj
+	 * @DateTime 2022年9月22日 上午8:45:58
+	 * @serverComment
+	 *			产生、预览（单一）条形码（展示图片）
+	 * @param jsonBarCodeMetaData 前端传来的（新绘）条形码的元数据信息（文本、宽度、高度，前景色/背景色等）
+	 * @return String
+	 *          图片的url字符串（返给前端）
+	 */
+	@Override
+	public String previewBarCode(JSONObject jsonBarCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
+		String[] strArrayPrepared = ImageBackendingUtils.preparePreview(PREVIEW_IMAGE_FORMAT);
+
+		if (strArrayPrepared == null) {
+			return "";
+		}
+
+		if (!jsonBarCodeMetaData.getBooleanValue("showText")) {
+			return "";
+		}
+
+		int barWidth = jsonBarCodeMetaData.getIntValue("w");
+		int barHeight = jsonBarCodeMetaData.getIntValue("h");
+
+		String codeValue = jsonBarCodeMetaData.getString("bartext");
+		String barFGColor = jsonBarCodeMetaData.getString("lineColor");
+		String barBGColor = jsonBarCodeMetaData.getString("bgcolor");
+
+		ImageBackendingUtils.getBarCodeFilePath(codeValue, barWidth, barHeight, barFGColor, barBGColor, strArrayPrepared[0]);
 
 		return strArrayPrepared[1];
 	}

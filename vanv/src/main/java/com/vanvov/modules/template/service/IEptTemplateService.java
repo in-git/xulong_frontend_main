@@ -63,7 +63,18 @@ public interface IEptTemplateService extends IServicePlus<EptTemplate> {
      * @author zsj
      * @DateTime 2022年9月21日 上午10:08:06
      * @serverComment
-     *			产生、预览条形码（展示图片）
+     *			产生、预览（多个）条形码（展示图片）
+     * @param jsonBarCodesMetaData 前端传来的（新绘）条形码的元数据信息（文本、宽度、高度，前景色/背景色等）
+     * @return String
+     *          图片的url字符串（返给前端）
+     */
+    String previewBarCodes(JSONObject jsonBarCodesMetaData) throws IllegalAccessException, NoSuchFieldException, IOException;
+
+    /**
+     * @author zsj
+     * @DateTime 2022年9月22日 上午8:43:46
+     * @serverComment
+     *			产生、预览（单一）条形码（展示图片）
      * @param jsonBarCodeMetaData 前端传来的（新绘）条形码的元数据信息（文本、宽度、高度，前景色/背景色等）
      * @return String
      *          图片的url字符串（返给前端）

@@ -36,6 +36,16 @@ public class ImageBackendingUtils {
      */
     private static final Map<EncodeHintType, Object> hints = new HashMap<>();
 
+    /**
+     * 画布缺省的（背景）颜色
+     */
+    private static final Color DEFAULT_CANVAS_COLOR = Color.WHITE;
+
+    /**
+     * 条形码缺省的边白宽度
+     */
+    private static final int DEFAULT_BAR_CODE_MARGIN = 10;
+
     static {
         hints.put(EncodeHintType.CHARACTER_SET, "utf-8");
     }
@@ -104,6 +114,24 @@ public class ImageBackendingUtils {
         Color colorToFill = (Color) field.get(null);
 
         g2d.setColor(colorToFill);
+
+        // 填充整个屏幕
+        g2d.fillRect(0, 0, width, height);
+
+        // 恢复笔刷默认颜色设置
+        g2d.setColor(Color.BLACK);
+    }
+
+    /**
+     * 设置背景为指定颜色（工具方法）
+     *
+     * @param g2d 画笔对象
+     * @param width 区域宽度度
+     * @param height 区域高度
+     * @param bgColor 背景色（字符串）
+     */
+    private static void setColor(Graphics2D g2d, int width, int height, Color bgColor) throws NoSuchFieldException, IllegalAccessException {
+        g2d.setColor(bgColor);
 
         // 填充整个屏幕
         g2d.fillRect(0, 0, width, height);
@@ -259,5 +287,122 @@ public class ImageBackendingUtils {
         }
 
         genBasicBarCodes(picWidth, picHeight, genBarCodeImages(codeValue, barWidth, barHeight, iColorBarFGArray, iColorBarBGArray), codeStartX, codeStartY, codeValue, saveToPath);
+    }
+
+    /**
+     * 获取（单一）条形码图片对象
+     *
+     * @param codeValue     条形码内容
+     * @param barWidth      宽度
+     * @param barHeight     高度
+     * @param barFGRGBValue 条形码前景色
+     * @param barBGRGBValue 条形码背景色
+     * @return BufferedImage 条形码的图片对象
+     * @remark 整理于Sep 22, 2022 Thu 8:24
+     */
+    private static BufferedImage genBarCodeImage(String codeValue, int barWidth, int barHeight, int barFGRGBValue, int barBGRGBValue) {
+        Writer writer = new Code128Writer();
+
+        // 编码内容, 编码类型, 宽度, 高度, 设置参数
+        BitMatrix bitMatrix;
+
+        try {
+            hints.put(EncodeHintType.MARGIN, DEFAULT_BAR_CODE_MARGIN);
+            bitMatrix = writer.encode(codeValue, BarcodeFormat.CODE_128, barWidth, barHeight, hints);
+        } catch (WriterException e) {
+            throw new RuntimeException("条形码内容写入失败");
+        }
+
+        // 指定条形码前景色、背景色
+        MatrixToImageConfig imageConfig = new MatrixToImageConfig(barFGRGBValue, barBGRGBValue);
+
+        return MatrixToImageWriter.toBufferedImage(bitMatrix, imageConfig);
+    }
+
+    /**
+     * 生成包含（单一）条形码的整张图（画布采用默认底色-白色）
+     *
+     * @param codeImage 条形码图片
+     * @param bottomStr 底部文字
+     * @param saveToPath 整体图片（很条形码）保存路径
+     * @return 条形码图片对象
+     * @remark 整理于Sep 22, 2022 Thu 8:26
+     */
+    private static void genBasicBarCode(BufferedImage codeImage, String bottomStr, String saveToPath) throws NoSuchFieldException, IllegalAccessException, IOException {
+        // 取得二维码的尺寸
+        int barImageWidth = codeImage.getWidth();
+        int barImageHeight = codeImage.getHeight();
+
+        // 条形码相对其容器（底图）的偏移量
+        int codeOffsetX = 0, codeOffsetY = 3;
+
+        int fontSize = 12;
+
+        // 定义字体、字型、字号
+        Font font = new Font("微软雅黑", Font.PLAIN, fontSize);
+
+        int bottomImgWidth = barImageWidth + 2;
+        int bottomImgHeight = barImageHeight + 2 * fontSize; //文字最终居于条形码下边缘与底图下边缘的中间位置
+
+        // 底图尺寸设置为二维码的尺寸带偏移值
+        BufferedImage picImage = new BufferedImage(bottomImgWidth, bottomImgHeight, BufferedImage.TYPE_INT_RGB);
+
+        Graphics2D g2d = picImage.createGraphics();
+
+        // 抗锯齿
+        setGraphics2D(g2d);
+
+        // 设置背景色
+        setColor(g2d, bottomImgWidth, bottomImgHeight, DEFAULT_CANVAS_COLOR);
+
+        // 条形码默认居中显示
+        int codeStartX = (bottomImgWidth - barImageWidth) / 2 + codeOffsetX;
+        int codeStartY = codeOffsetY + 1;
+
+        // 画条形码到新的面板
+        g2d.drawImage(codeImage, codeStartX, codeStartY, barImageWidth, barImageHeight, null);
+
+        // 设置字体、字型、字号
+        g2d.setFont(font);
+
+        // 文字与条形码之间的间隔
+        int wordAndCodeSpacing = 3;
+
+        // 文字长度
+        int strWidth = g2d.getFontMetrics().stringWidth(bottomStr);
+
+        // 文字X轴开始坐标，这里是居中
+        int strStartX = codeStartX + (codeImage.getWidth() - strWidth) / 2;
+
+        // 文字Y轴开始坐标
+        int strStartY = codeStartY + barImageHeight + fontSize + wordAndCodeSpacing;
+
+        // 绘画底端条形码文字
+        g2d.drawString(bottomStr, strStartX, strStartY);
+
+        g2d.dispose();
+
+        ImageIO.write(picImage, saveToPath.substring(saveToPath.lastIndexOf(".") + 1), new File(saveToPath));
+    }
+
+    /**
+     * 生成（单一）条形码（对外调用）
+     *
+     * @param codeValue    条形码内容
+     * @param barWidth     条形码宽度
+     * @param barHeight    条形码高度
+     * @param barFGColor   条形码本身前景色
+     * @param barBGColor   条形码本身背景色
+     * @param saveToPath   条形码最终保存路径
+     * @remark 整理于Sep 22, 2022 Thu 8:28
+     */
+    public static void getBarCodeFilePath(String codeValue, int barWidth, int barHeight, String barFGColor, String barBGColor, String saveToPath) throws IllegalAccessException, NoSuchFieldException, IOException {
+        Field fieldFGColor = Color.class.getField(barFGColor);
+        Color colorBarFG = (Color) fieldFGColor.get(null);
+
+        Field fieldBGColor = Color.class.getField(barBGColor);
+        Color colorBarBG = (Color) fieldBGColor.get(null);
+
+        genBasicBarCode(genBarCodeImage(codeValue, barWidth, barHeight, colorBarFG.getRGB(), colorBarBG.getRGB()), codeValue, saveToPath);
     }
 }
