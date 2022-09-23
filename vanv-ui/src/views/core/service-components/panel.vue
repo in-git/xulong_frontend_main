@@ -123,6 +123,7 @@ import { uuid } from "in-func";
 import { mapGetters } from "vuex";
 import { add } from "../mixin/store";
 import { listField } from "@/api/goods/field";
+import { deepClone } from "@/utils";
 
 export default {
   data() {
@@ -276,7 +277,7 @@ export default {
     comList() {
       let res = this.list.filter((item) => {
         item.imageList = item.imageList.filter((el) => {
-          el.config = Object.assign(el.config, this.config);
+          el.config = Object.assign(el.config, deepClone(this.config));
           return el;
         });
         return item;

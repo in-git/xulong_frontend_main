@@ -11,7 +11,7 @@
       ></div>
     </div>
     <!--  -->
-    <div class="py-6">
+    <div class="py-4">
       <div v-show="configPageType == 0">
         <template-config></template-config>
       </div>

@@ -141,10 +141,10 @@
                 >
                   <div>
                     <div class="flex align-center justify-center">
-                      <el-button type="text" size="mini" @click="uploadFile"
-                        >点击</el-button
-                      >
-                      或
+                      <el-button type="text" size="mini" @click="uploadFile">
+                        点击
+                      </el-button>
+                      <span>或</span>
                       <div>
                         <el-button type="text" size="mini" disabled>
                           拖拽
@@ -334,10 +334,12 @@
     <div
       class="selector"
       :style="comSelector"
-      v-show="selector.show && Math.abs(selector.w) > 5 && Math.abs(selector.h) > 5"
+      v-show="
+        selector.show && Math.abs(selector.w) > 5 && Math.abs(selector.h) > 5
+      "
     ></div>
     <!-- 显示画布比例 -->
-    <div class="absolute config-scale" :style="comSubScale" v-show="showScale">
+    <div class="absolute config-scale" v-show="showScale">
       {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
     </div>
     <board-tools />
@@ -367,7 +369,7 @@ import {
   zoom,
 } from "../mixin/store";
 import ManNav from "./man-nav.vue";
-import { checkImgType, fileToBase64 } from "../mixin/utils";
+import { checkImgType, fileToBase64, floatAdd, floatSub } from "../mixin/utils";
 import Help from "./help.vue";
 import { getById } from "../mixin/store.utils";
 import { setPageType } from "../mixin/addon.store";
@@ -401,7 +403,7 @@ export default {
     /* 主画布样式,用于缩放 */
     comStageStyle() {
       return {
-        transform: `scale(${this.stage.scale})`,
+        transform: `scale(${this.stage.scale}) perspective(1px)`,
       };
     },
     /* 框选 */
@@ -450,10 +452,11 @@ export default {
     /* 鼠标滚轮放大缩小 */
     wheelEvent(event) {
       event.preventDefault();
+      var res = floatSub(this.stage.scale, 0.1);
       if (event.deltaY > 0) {
-        zoom.call(this, this.stage.scale - 0.1);
+        zoom.call(this, res);
       } else {
-        zoom.call(this, this.stage.scale + 0.1);
+        zoom.call(this, floatAdd(this.stage.scale, 0.1));
       }
     },
     /* 主画布拖拽 */
@@ -552,7 +555,6 @@ export default {
               json.hasOwnProperty("stage") ||
               json.hasOwnProperty("templateList")
             ) {
-              console.log("处理全部参数");
               setStage.call(this, json.stage);
               setTemplateList.call(this, json.templateList);
             }
@@ -581,6 +583,7 @@ export default {
     },
   },
   watch: {
+    /* 清理弹出提示信息 */
     "stage.scale"() {
       this.showScale = true;
       if (!!timeout) clearTimeout(timeout);
@@ -588,6 +591,7 @@ export default {
         this.showScale = false;
       }, 1000);
     },
+    /* 设置撤销反撤销的状态 */
     templateList() {
       if (this.templateList.length > 0) {
         setStatus.call(this);
