@@ -1,5 +1,5 @@
 <template>
-  <div class="core flex px-2" v-hotkey="keyMap">
+  <div class="core flex px-4" v-hotkey="keyMap">
     <pannel></pannel>
     <Main></Main>
     <config></config>

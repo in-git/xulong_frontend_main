@@ -16,7 +16,6 @@
             <i class="el-icon-refresh-right"></i>
           </el-button>
         </el-tooltip>
-
         <!-- 打开侧边栏 -->
         <el-tooltip
           class="item"
@@ -27,10 +26,9 @@
           <el-button
             size="mini"
             circle
-            type="text"
+            icon="el-icon-s-unfold"
             @click="$store.dispatch('app/toggleSideBar')"
           >
-            <i class="el-icon-more"></i>
           </el-button>
         </el-tooltip>
       </div>

@@ -38,9 +38,15 @@ export default defineConfig({
     // 侧边栏配置
     sidebar: [
       {
-        text: "文档",
+        text: "起始页",
         items: [
           { text: "起始页", link: "/start" },
+        ],
+      },
+      {
+        text: "快捷键",
+        items: [
+          { text: "快捷键", link: "/hotkey" },
         ],
       },
     ],
@@ -62,5 +68,6 @@ export default defineConfig({
       message: "Released under the MIT License.",
       copyright: "Copyright ©",
     },
+    
   },
 });

@@ -1,17 +1,25 @@
 <template>
   <div>
-    <a href="">新系统</a>
-    <a href="">旧系统</a>
-    <a href="">UI界面预览</a>
+    <div>
+      <a href="http://192.168.0.11/epts/" target="_blank">新系统</a>
+    </div>
+    <div>
+      <a href="http://192.168.0.31/epts" target="_blank">旧系统</a>
+    </div>
+    <div>
+      <a
+        target="_blank"
+        href="https://www.figma.com/file/yzStaCxbsCZAeq2uI9EGrT/xulong?node-id=0%3A1"
+      >
+        UI界面预览
+      </a>
+    </div>
   </div>
 </template>
 
 <script>
 export default {
   methods: {
-    run() {
-      alert("vue 组件");
-    },
   },
 };
 </script>
