@@ -70,7 +70,7 @@ export default {
 
 <style lang="scss" scoped>
 .core {
-  cursor: url("../image/cursor.svg"),move;
+  cursor: url("../../../assets/images/cursor.svg"),move;
   font-size: 12px;
   color: #333;
   height: 100vh;

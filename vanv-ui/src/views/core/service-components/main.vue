@@ -330,11 +330,11 @@
         </vue-draggable-resizable>
       </div>
     </div>
-    <!-- 框选 -->
+    <!-- 框选 ,仅当拖出一定距离才显示-->
     <div
       class="selector"
       :style="comSelector"
-      v-show="selector.show && selector.w > 5 && selector.h > 5"
+      v-show="selector.show && Math.abs(selector.w) > 5 && Math.abs(selector.h) > 5"
     ></div>
     <!-- 显示画布比例 -->
     <div class="absolute config-scale" :style="comSubScale" v-show="showScale">
