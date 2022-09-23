@@ -18,6 +18,7 @@ import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.enums.TemplateStatus;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.modules.template.service.IEptTemplateService;
+import com.vanvov.modules.template.vo.DictionaryVo;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -66,10 +67,13 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 	public boolean saveTemplate(EptTemplate bean) {
 		// TODO Auto-generated method stub
 		bean.setTemplateStatus(TemplateStatus.DRAWN.getVal());
+
 		if(StrUtil.isBlank(bean.getTemplateData()) || StrUtil.equals(bean.getTemplateData(), "{}")) {
 			bean.setTemplateStatus(TemplateStatus.NOT.getVal());
 		}
+
 		this.save(bean);
+
 		EptTemplate temp = this.baseMapper.selectById(bean.getTemplateId());
 		String tempCode = "MB" + StrUtil.fillBefore(String.valueOf(temp.getAutoNum()), '0', 4);
 		return this.lambdaUpdate().set(EptTemplate::getTemplateCode, tempCode).eq(EptTemplate::getTemplateId, bean.getTemplateId()).update();
@@ -406,4 +410,28 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
         return strArrayPrepared[1];
     }
+
+	/**
+	 * @author zsj
+	 * @DateTime 2022年9月23日 上午11:58:53
+	 * @serverComment
+	 *			取字典值
+	 * @param jsonTplMetaData 前端传来的json信息
+	 * @return String[]
+	 *          对应的字典值数组，0：分辨率的标识值；1：颜色的标识值
+	 */
+	@Override
+	public String[] getDictValueByTypeLabel(JSONObject jsonTplMetaData) {
+		String[] strArrayRet = new String[2];
+
+		JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
+
+		DictionaryVo dictVoByMapping;
+		dictVoByMapping = this.baseMapper.getDictVoByMapping("tag_resolution", new String[]{jsonStage.getString("w"), jsonStage.getString("h")}, false);
+		strArrayRet[0] = dictVoByMapping.getDictValue();
+		dictVoByMapping = this.baseMapper.getDictVoByMapping("tag_color", new String[]{jsonStage.getString("deviceColor")}, false);
+		strArrayRet[1] = dictVoByMapping.getDictValue();
+
+		return strArrayRet;
+	}
 }

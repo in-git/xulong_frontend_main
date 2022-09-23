@@ -92,4 +92,15 @@ public interface IEptTemplateService extends IServicePlus<EptTemplate> {
      *          图片的url字符串（返给前端）
      */
     String previewQrCode(JSONObject jsonQrCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException;
+
+    /**
+     * @author zsj
+     * @DateTime 2022年9月23日 上午11:56:35
+     * @serverComment
+     *			取字典值
+     * @param jsonTplMetaData 前端传来的json信息
+     * @return String[]
+     *          对应的字典值数组，0：分辨率的标识值；1：颜色的标识值
+     */
+    String[] getDictValueByTypeLabel(JSONObject jsonTplMetaData);
 }

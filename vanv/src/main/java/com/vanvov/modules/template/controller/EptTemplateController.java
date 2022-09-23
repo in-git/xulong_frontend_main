@@ -22,6 +22,7 @@ import com.vanvov.modules.template.vo.EptTemplateVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -207,5 +208,62 @@ public class EptTemplateController extends BaseController {
         }
 
         return AjaxResult.success("Succeed", strApplicationContext + strImageLoc);
+    }
+
+    /**
+     * @author zsj
+     * @DateTime 2022年9月23日 下午12:02:16
+     * 保存模板（按照新格式）
+     */
+    @ApiOperation("新增模板管理")
+    @PreAuthorize("@ss.hasPermi('template:template:add')")
+    @Log(title = "模板管理", businessType = BusinessType.INSERT)
+    @PostMapping("/addTpl")
+    public AjaxResult<Void> addTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) {
+        JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
+
+        long lngTplId = Long.parseLong(RandomStringUtils.randomNumeric(19));
+        String strTplName = jsonStage.getString("name");
+        String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
+        String strScale = jsonStage.getString("scale");
+
+        EptTemplate tplAdding = new EptTemplate();
+        tplAdding.setTemplateId(lngTplId);
+        tplAdding.setTemplateName(strTplName);
+        tplAdding.setTemplateResolution(dictArrayMapping[0]);
+        tplAdding.setTemplateColor(dictArrayMapping[1]);
+        tplAdding.setScale(strScale);
+        tplAdding.setTemplateData(jsonTplMetaData.toJSONString());
+
+        return toAjax(iEptTemplateService.saveTemplate(tplAdding));
+    }
+
+    /**
+     * @author zsj
+     * @DateTime 2022年9月23日 下午16:58:46
+     * 保存模板（按照新格式）
+     */
+    @ApiOperation("修改模板管理")
+    @PreAuthorize("@ss.hasPermi('template:template:edit')")
+    @Log(title = "模板管理", businessType = BusinessType.INSERT)
+    @PostMapping("/editTpl")
+    public AjaxResult<Void> editTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) {
+        JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
+
+        long lngTplId = Long.parseLong(jsonStage.getString("id"));
+
+        String strTplName = jsonStage.getString("name");
+        String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
+        String strScale = jsonStage.getString("scale");
+
+        EptTemplateEditBo tplEditing = new EptTemplateEditBo();
+        tplEditing.setTemplateId(lngTplId);
+        tplEditing.setTemplateName(strTplName);
+        tplEditing.setTemplateResolution(dictArrayMapping[0]);
+        tplEditing.setTemplateColor(dictArrayMapping[1]);
+        tplEditing.setScale(strScale);
+        tplEditing.setTemplateData(jsonTplMetaData.toJSONString());
+
+        return toAjax(iEptTemplateService.updateTemplate(tplEditing));
     }
 }

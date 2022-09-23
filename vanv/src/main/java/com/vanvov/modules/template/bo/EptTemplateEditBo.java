@@ -1,16 +1,14 @@
 package com.vanvov.modules.template.bo;
 
-import java.util.Date;
-import java.util.List;
-
-import javax.validation.constraints.NotBlank;
-
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.vanvov.modules.template.vo.TagPhotoVo;
-
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+
+import javax.validation.constraints.NotBlank;
+import java.util.Date;
+import java.util.List;
 
 /**
  * 模板管理编辑对象 ept_template
@@ -69,4 +67,8 @@ public class EptTemplateEditBo {
     private Date updateTime;
     //价签图片数组
     private List<TagPhotoVo> tagPhotos;
+
+    /** 缩放比例（By zsj on Sep 23，2022 Fri 16:53） */
+    @ApiModelProperty("缩放比例")
+    private String scale;
 }

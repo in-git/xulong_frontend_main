@@ -1,11 +1,13 @@
 package com.vanvov.modules.template.domain;
 
-import com.baomidou.mybatisplus.annotation.*;
-
-import io.swagger.annotations.ApiModelProperty;
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
+
 import java.io.Serializable;
 import java.util.Date;
 
@@ -68,4 +70,6 @@ private static final long serialVersionUID=1L;
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date updateTime;
 
+    /** 缩放比例（By zsj on Sep 23，2022 Fri 16:53） */
+    private String scale;
 }

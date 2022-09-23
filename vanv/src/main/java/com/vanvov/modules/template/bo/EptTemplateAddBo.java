@@ -1,15 +1,12 @@
 package com.vanvov.modules.template.bo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
-import java.util.Date;
-import javax.validation.constraints.*;
 
-
+import javax.validation.constraints.NotBlank;
 import java.util.Date;
-import com.fasterxml.jackson.annotation.JsonFormat;
 
 /**
  * 模板管理添加对象 ept_template
@@ -56,4 +53,8 @@ public class EptTemplateAddBo {
     @ApiModelProperty("更新时间")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date updateTime;
+
+    /** 缩放比例（By zsj on Sep 23，2022 Fri 16:53） */
+    @ApiModelProperty("缩放比例")
+    private String scale;
 }
