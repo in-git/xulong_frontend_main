@@ -366,7 +366,7 @@ import ManNav from "./man-nav.vue";
 import { checkImgType, fileToBase64 } from "../mixin/utils";
 import Help from "./help.vue";
 import { getById } from "../mixin/store.utils";
-import { setPageType } from '../mixin/addon.store';
+import { setPageType } from "../mixin/addon.store";
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
@@ -476,12 +476,11 @@ export default {
     },
     /* 激活 */
     onActivated(config) {
-      if (!config.lock) {
-        setId.call(this, config.id);
-      }
+      if (config.lock) return;
+      setPageType.call(this, 1);
+      setId.call(this, config.id);
       var { x, y, w, h } = config;
       redoAttr.call(this, { x, y, w, h });
-      setPageType.call(this,1)
     },
     /* 在拖拽开始之前,需要先记录撤销前的一些状态 */
     onResizeStart() {
