@@ -270,10 +270,13 @@ export default {
         this.fontStyleList[0].active = item.bold;
         this.fontStyleList[3].active = item.fontStyle;
 
-        this.measureConfig.fontSize = this.fontSize = item.fontSize;
+        /* 测量文字 */
+        this.measureConfig.fontSize = item.fontSize;
         this.measureConfig.text = this.text = item.text;
         this.measureConfig.whiteSpace = item.wrap;
         this.measureConfig.width = item.width;
+
+        this.fontSize = item.fontSize;
 
         this.wrap.value = item.wrap === "nowrap";
         this.position = item.textPosition;

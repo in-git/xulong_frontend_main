@@ -32,7 +32,7 @@
       <!-- 图片 -->
       <div class="image-container flex flex-s flex-1 mt-4">
         <div>
-          <img :src="preview.src" alt="preview" width="600" />
+          <img :src="preview.src" alt="preview" width="400" />
         </div>
       </div>
       <!-- 操作 -->

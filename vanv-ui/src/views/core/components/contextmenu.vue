@@ -5,7 +5,7 @@
     :style="comStyle"
     v-if="list.length > 0 && contextmenu.show"
   >
-    <ul class="_contextmenu_ border-2 bg-white py-2">
+    <ul class="_contextmenu_ border-1 bg-white py-2">
       <li
         v-for="(item, key) in list"
         :key="key"
@@ -13,7 +13,7 @@
         @click="item.action(item)"
       >
         <div>
-          <i class="mr-4 text-16" :class="item.icon"></i>
+          <!-- <i class="mr-4 text-16" :class="item.icon"></i> -->
           <span v-text="item.text"></span>
         </div>
         <div v-if="item.isChecked">
@@ -36,14 +36,14 @@ export default {
     },
     width: {
       type: [String, Number],
-      default: () => 180,
+      default: () => 130,
     },
   },
   computed: {
     ...mapGetters(["contextmenu"]),
     comStyle() {
       return {
-        width: this.width + "px",
+        // width: this.width + "px",
       };
     },
   },
@@ -54,13 +54,14 @@ export default {
 ._contextmenu_ {
   border: 1px solid #eee;
   background-color: #333;
-  color: #999;
+  width: 150px;
+  color: #ddd;
 
   li {
     cursor: pointer;
 
     &:hover {
-      background-color: #666;
+      background-color: #409eff;
       color: #eee;
     }
   }

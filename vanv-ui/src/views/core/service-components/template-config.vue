@@ -59,7 +59,7 @@ import { mapGetters } from "vuex";
 import BaseContainer from "../components/base-container.vue";
 import ConfigPanel from "../components/config-panel.vue";
 import SliderSwitch from "../components/slider-switch.vue";
-import { setStage } from "../mixin/store";
+import { resetStage, setStage } from "../mixin/store";
 
 export default {
   data() {
@@ -149,6 +149,7 @@ export default {
         setStage.call(this, {
           [key]: v[key],
         });
+        resetStage.call(this);
       }
     },
     /* 显示更多 */

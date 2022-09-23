@@ -1,5 +1,5 @@
 import { mapGetters } from "vuex";
-import { hideContextmenu, showContextmenu } from "../../mixin/addon.store";
+import { hideContextmenu, setPageType, showContextmenu } from "../../mixin/addon.store";
 import {
   clearStage,
   resetStage,
@@ -113,8 +113,11 @@ export default {
         this.stage.draggable ||
         event.buttons !== 1
       ) {
+      
         return;
       } else {
+        console.log("run");
+        setPageType.call(this,0)
         /* 框选组 */
         this.group.show = false;
         this.group.w = 0;
@@ -243,6 +246,7 @@ export default {
     },
     /* 主画布右键菜单 */
     stageContenxtmenu(event) {
+      setPageType.call(this,2)
       showContextmenu.call(this, event.x, event.y, this.contextmenuList);
     },
   },

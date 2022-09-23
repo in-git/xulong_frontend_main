@@ -37,6 +37,8 @@ export const fileToBase64 = function (file) {
     };
   });
 };
+
+/* 获取设备DPI */
 export function getDpi() {
   for (var i = 56; i < 2000; i++) {
       if (matchMedia("(max-resolution: " + i + "dpi)").matches === true) {

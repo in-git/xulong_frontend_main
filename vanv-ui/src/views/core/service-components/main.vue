@@ -359,12 +359,14 @@ import {
   setShapeConfig,
   setStage,
   setStatus,
+  setTemplateList,
   zoom,
 } from "../mixin/store";
 import ManNav from "./man-nav.vue";
 import { checkImgType, fileToBase64 } from "../mixin/utils";
 import Help from "./help.vue";
 import { getById } from "../mixin/store.utils";
+import { setPageType } from '../mixin/addon.store';
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
@@ -416,7 +418,7 @@ export default {
     },
   },
   methods: {
-    /* 上传文件 */
+    /* 点击上传文件 */
     uploadFile() {
       const staticImage = this.$refs.staticImage;
       staticImage.click();
@@ -479,6 +481,7 @@ export default {
       }
       var { x, y, w, h } = config;
       redoAttr.call(this, { x, y, w, h });
+      setPageType.call(this,1)
     },
     /* 在拖拽开始之前,需要先记录撤销前的一些状态 */
     onResizeStart() {
@@ -541,7 +544,22 @@ export default {
             /* 处理JSON */
             var json = JSON.parse(content);
             /* 是图形数组 */
-            if (json instanceof Array) {
+            /* 处理全部参数 */
+            if (
+              json.hasOwnProperty("stage") ||
+              json.hasOwnProperty("templateList")
+            ) {
+              console.log("处理全部参数");
+              setStage.call(this, json.stage);
+              setTemplateList.call(this, json.templateList);
+            }
+            /* 仅处理画布参数 */
+            if (json.hasOwnProperty("stage")) {
+              setStage.call(this, json.stage);
+            }
+            /* 仅仅处理图形参数 */
+            if (json.hasOwnProperty("templateList")) {
+              setTemplateList.call(this, json.templateList);
             }
             return;
           };

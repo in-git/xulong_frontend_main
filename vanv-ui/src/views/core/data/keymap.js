@@ -155,6 +155,11 @@ export function keyMap() {
         openPreview.call(this)
       },
     },
+    "ctrl+a": {
+      keydown: () => {
+        
+      },
+    },
   };
 }
 export default {
