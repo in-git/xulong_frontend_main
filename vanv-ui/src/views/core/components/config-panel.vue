@@ -1,12 +1,12 @@
 <template>
-  <div class="flex pt-2 flex-wrap config-panel" :class="[`align-${align}`]">
+  <div class="flex pt-2 px-4 flex-wrap config-panel" :class="[`align-${align}`]">
     <div
       v-text="title"
       class="_config_panel_title_"
       :class="[
         !inline ? 'w-100 pb-2' : 'flex-1',
         'text-gray',
-        'text-left px-2',
+        'text-left',
       ]"
     ></div>
     <div class="flex-2">

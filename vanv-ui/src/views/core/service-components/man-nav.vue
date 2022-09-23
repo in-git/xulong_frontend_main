@@ -30,7 +30,16 @@
           </el-button>
         </li>
         <li>
-          <el-button type="primary" size="mini" @click="save">预览</el-button>
+          <el-tooltip
+            class="item"
+            effect="dark"
+            content="ctrl+s"
+            placement="bottom-center"
+          >
+            <el-button type="primary" size="mini" @click="createImage">
+              预览
+            </el-button>
+          </el-tooltip>
         </li>
       </ul>
     </div>
@@ -67,7 +76,7 @@
 import { previewTpl } from "@/api/template/template";
 import { mapGetters } from "vuex";
 import drag from "../components/drag.vue";
-import { setPreview, togglePreview } from "../mixin/addon.store";
+import { openPreview, setPreview, togglePreview } from "../mixin/addon.store";
 export default {
   components: { drag },
   data() {
@@ -125,22 +134,30 @@ export default {
       this.exportPanel.y = y + 30;
     },
     /* 预览 */
-    save() {
+    createImage() {
       const data = {
         templateList: this.templateList,
         stage: this.stage,
       };
-      previewTpl(data).then((res) => {
-        setPreview.call(this, res.data);
-        togglePreview.call(this);
-      });
+      previewTpl(data)
+        .then((res) => {
+          setPreview.call(this, res.data);
+          // togglePreview.call(this);
+          openPreview.call(this);
+        })
+        .catch((err) => {
+          console.log("发生了错误");
+        });
+    },
+    openPreview() {
+      this.openPreview.call(this);
     },
     closePanel() {
       this.exportPanel.show = !this.exportPanel.show;
     },
   },
   computed: {
-    ...mapGetters(["mouseupEvent", "templateList", "stage"]),
+    ...mapGetters(["mouseupEvent", "templateList", "stage", "preview"]),
   },
   watch: {
     mouseupEvent(event) {
@@ -151,6 +168,12 @@ export default {
           this.closePanel();
         }
       });
+    },
+    "preview.show"(value) {
+      if (value) {
+        this.createImage();
+      }
+      //
     },
   },
 };

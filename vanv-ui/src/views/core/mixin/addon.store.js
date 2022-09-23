@@ -16,8 +16,15 @@ export const showContextmenu = function (x, y, list) {
 };
 /* 是否显示预览界面 */
 export const setPreview = function (src) {
-  // config={show,src}
   this.$store.commit("templateAddon/setPreview", src);
+};
+/* 打开预览界面 */
+export const openPreview = function () {
+  this.$store.commit("templateAddon/openPreview");
+};
+/* 关闭预览界面 */
+export const closePreview = function () {
+  this.$store.commit("templateAddon/closePreview");
 };
 export const setPageType = function (type) {
   this.$store.commit("templateAddon/setPageType", type);

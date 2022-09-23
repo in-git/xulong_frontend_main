@@ -57,17 +57,14 @@ export default {
 
   li {
     border-radius: 50%;
-    height: 20px;
-    width: 20px;
-    &:hover {
-      filter: brightness(150%);
-    }
+    height: 16px;
+    width: 16px;
   }
 }
 div.active {
   border-radius: 50%;
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
 }
 .mask {

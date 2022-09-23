@@ -1,5 +1,9 @@
 import { mapGetters } from "vuex";
-import { hideContextmenu, showContextmenu } from "../../mixin/addon.store";
+import {
+  hideContextmenu,
+  setPageType,
+  showContextmenu,
+} from "../../mixin/addon.store";
 import {
   clearStage,
   resetStage,
@@ -7,7 +11,10 @@ import {
   setStage,
   setSelectedGroup,
   resetSelectedGroup,
+  setId,
 } from "../../mixin/store";
+import { getById } from "../../mixin/store.utils";
+import { collide } from "../../mixin/utils";
 
 /* 主画布的相关操作 */
 export default {
@@ -115,6 +122,7 @@ export default {
       ) {
         return;
       } else {
+        setPageType.call(this, 0);
         /* 框选组 */
         this.group.show = false;
         this.group.w = 0;
@@ -153,12 +161,15 @@ export default {
         }
         /* 框选判断逻辑 */
         this.templateList.forEach((node) => {
-          var { x: x1, y: y1, w: w1, h: h1 } = this.selector;
-          var r1 = w1 + x1; /* 框选右边 */
-          var b1 = y1 + h1; /* 框选底部 */
           var dom = document.getElementById(node.id);
-          var { x: x2, y: y2, bottom: b2 } = dom.getBoundingClientRect();
-          if (x1 < x2 && r1 > x2 && y1 < b2 && b1 > b2) {
+          var info = dom.getBoundingClientRect();
+          var rect1 = {
+            w: info.width,
+            h: info.height,
+            y: info.y,
+            x: info.x,
+          };
+          if (collide(rect1, this.selector)) {
             this.group.list.add(node.id);
           }
         });
@@ -173,8 +184,13 @@ export default {
       this.selector.by = 0;
       var list = [];
       var groupList = Array.from(this.group.list);
-      if (this.group.list.size <= 1) {
+
+      /* 当只选中一个时 */
+      if (this.group.list.size == 1) {
         this.group.show = false;
+        var id = Array.from(this.group.list)[0];
+        setId.call(this, id);
+        setPageType.call(this,1)
         return;
       }
       groupList.filter((id) => {
@@ -243,6 +259,7 @@ export default {
     },
     /* 主画布右键菜单 */
     stageContenxtmenu(event) {
+      setPageType.call(this, 2);
       showContextmenu.call(this, event.x, event.y, this.contextmenuList);
     },
   },

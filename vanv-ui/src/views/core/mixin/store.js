@@ -1,4 +1,5 @@
 import undoRedoManager from "../mixin/redo.undo";
+import { setPageType } from "./addon.store";
 import { getById, getMaxIndex } from "./store.utils";
 
 /* 设置整体画布 */
@@ -28,6 +29,7 @@ export const add = function (shape) {
     () => this.$store.commit("template/remove", shape),
     shape
   );
+  setPageType.call(this,1)
 };
 
 export const setRedo = function () {

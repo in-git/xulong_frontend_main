@@ -3,6 +3,7 @@
     <pannel></pannel>
     <Main></Main>
     <config></config>
+    <!-- 菜单 -->
     <contextmenu :list="contextmenu.list" :width="240"></contextmenu>
     <preview v-show="preview.show"></preview>
   </div>
@@ -37,7 +38,7 @@ export default {
     },
     reset() {
       var item = getById.call(this, this.id);
-      if (!!item&&item.class === "qrcode") {
+      if (!!item && item.class === "qrcode") {
         return;
       }
       if (!this.id) return;
@@ -69,6 +70,7 @@ export default {
 
 <style lang="scss" scoped>
 .core {
+  cursor: url("../../../assets/images/cursor.svg"), move;
   font-size: 12px;
   color: #333;
   height: 100vh;
@@ -80,5 +82,7 @@ export default {
   width: calc(100vw - 50px);
   left: 50px;
   z-index: 1000;
+  user-select: none;
 }
+
 </style>

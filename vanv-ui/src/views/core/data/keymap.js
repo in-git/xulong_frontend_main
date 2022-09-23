@@ -11,7 +11,7 @@ import {
   setById,
 } from "../mixin/store";
 import { uuid } from "in-func";
-import { togglePreview } from "../mixin/addon.store";
+import { closePreview, openPreview, togglePreview } from "../mixin/addon.store";
 import { getById } from "../mixin/store.utils";
 
 export function keyMap() {
@@ -30,7 +30,7 @@ export function keyMap() {
       keydown: () => {},
       keyup: () => {
         setStage.call(this, { draggable: false });
-        togglePreview.call(this);
+        closePreview.call(this);
       },
       desc: "长按取消各种弹窗",
       keys: ["esc"],
@@ -149,6 +149,16 @@ export function keyMap() {
       },
       desc: "图形下移",
       keys: ["↓"],
+    },
+    "ctrl+s": {
+      keydown: () => {
+        openPreview.call(this)
+      },
+    },
+    "ctrl+a": {
+      keydown: () => {
+        
+      },
     },
   };
 }

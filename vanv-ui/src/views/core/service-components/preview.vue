@@ -5,12 +5,12 @@
         <div class="text-16 text-bold text-primary">预览图片</div>
         <!-- 关闭 -->
         <div>
-          <el-button type="text" @click="closeThisPage"
-            ><i class="el-icon-close"></i
-          ></el-button>
+          <el-button type="text" @click="closeThisPage">
+            <i class="el-icon-close"></i>
+          </el-button>
         </div>
       </div>
-      <ul class="flex justify-between info-list">
+      <ul class="flex justify-between info-list mt-4">
         <li>
           <span class="text-nowrap text-gray">模板名称</span>
           <el-input type="text" placeholder="模板名称" v-model="stage.name" />
@@ -23,17 +23,20 @@
           <span class="text-nowrap text-gray">模板颜色</span>
           <span>{{ stage.color }}</span>
         </li>
+        <li>
+          <span class="text-nowrap text-gray">已绑定价签个数</span>
+          <span></span>
+          <span>{{ stage.deviceList.length }}</span>
+        </li>
       </ul>
       <!-- 图片 -->
-      <div class="image-container flex flex-s">
-        <img
-          :src="preview.src"
-          alt="preview"
-          :style="{ transform: `scale(${this.stage.scale})` }"
-        />
+      <div class="image-container flex flex-s flex-1 mt-4">
+        <div>
+          <img :src="preview.src" alt="preview" width="400" />
+        </div>
       </div>
       <!-- 操作 -->
-      <div class="flex justify-right">
+      <div class="flex justify-right mt-4">
         <div class="mr-4">
           <el-dropdown>
             <span class="el-dropdown-link">
@@ -98,13 +101,14 @@ export default {
   width: 100%;
   height: 100%;
   background-color: #9999994f;
+  backdrop-filter: blur(1px);
   z-index: 10;
   .inner {
-    width: 80vw;
-    height: 900px;
-    background-color: #f5f6f7;
-    left: calc(50% - 40vw);
-    top: calc(50% - 450px);
+    width: 50vw;
+    height: 700px;
+    background-color: #f5f5f5;
+    left: calc(50% - 30vw);
+    top: calc(50% - 350px);
     position: absolute;
     padding: 20px 60px;
     padding-top: 30px;
@@ -114,6 +118,7 @@ export default {
   .image-container {
     min-width: 940px;
     height: 600px;
+    border: 1px solid #eee;
   }
 }
 .text-primary {

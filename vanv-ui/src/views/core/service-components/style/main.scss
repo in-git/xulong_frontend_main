@@ -23,7 +23,6 @@ $nav-height: 50px;
 .selector {
   position: fixed;
   outline: 1px solid var(--primary);
-  border-radius: 2px;
   pointer-events: none;
   background-color: #188fff10;
 }
@@ -71,6 +70,7 @@ $nav-height: 50px;
   width: 100%;
   height: 100%;
   user-select: none;
+  transform: perspective(1px);
 }
 
 .config-scale {
@@ -110,6 +110,18 @@ $nav-height: 50px;
 
   .dynamic-shape {
     background-color: #eee;
+  }
+
+  .barcode,
+  .qrcode {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -o-crisp-edges;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
   }
 }
 
@@ -171,6 +183,7 @@ textarea {
 .item-active {
   background-color: #51a7f825;
   pointer-events: none;
+  outline: 1px solid #409eff;
 }
 
 .image {

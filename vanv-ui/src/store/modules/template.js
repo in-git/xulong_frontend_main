@@ -37,6 +37,9 @@ const state = {
 
     /* 画布超出裁剪类型 */
     overflow: false,
+
+    /* 已绑定的价签列表 */
+    deviceList: [],
   },
   templateList: [],
 

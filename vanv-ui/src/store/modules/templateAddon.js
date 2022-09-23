@@ -39,6 +39,12 @@ const mutations = {
   togglePreview(state) {
     state.preview.show = !state.preview.show;
   },
+  closePreview(state) {
+    state.preview.show = false;
+  },
+  openPreview(state) {
+    state.preview.show = true;
+  },
   /* 显示菜单 */
   showContextmenu(state, kv) {
     setAttr(state, {

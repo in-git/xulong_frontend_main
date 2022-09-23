@@ -1,13 +1,51 @@
 <template>
   <div class="core-pannel">
-    <div class="_pannel_nav_ text-bold text-12 text-center bg-white">
-      图形模板
+    <div
+      class="_pannel_nav_ text-bold text-12 flex justify-between bg-white px-4"
+    >
+      <div>图形模板</div>
+      <div>
+        <!-- 将画板复位 -->
+        <el-tooltip
+          class="item"
+          effect="dark"
+          content="将画板复位"
+          placement="top-start"
+        >
+          <el-button size="mini" circle type="text">
+            <i class="el-icon-refresh-right"></i>
+          </el-button>
+        </el-tooltip>
+
+        <!-- 打开侧边栏 -->
+        <el-tooltip
+          class="item"
+          effect="dark"
+          content="打开侧边栏"
+          placement="top-center"
+        >
+          <el-button
+            size="mini"
+            circle
+            type="text"
+            @click="$store.dispatch('app/toggleSideBar')"
+          >
+            <i class="el-icon-more"></i>
+          </el-button>
+        </el-tooltip>
+      </div>
     </div>
     <ul class="dropdown pt-4">
-      <li v-for="(v, k) in comList" :key="k" class="mb-2" draggable="false">
+      <li
+        v-for="(v, k) in comList"
+        :key="k"
+        class="mb-2 drag-item"
+        draggable="false"
+        ref="panel"
+      >
         <div
-          class="title flex justify-between px-2 align-center"
-          @click="active = k"
+          class="title flex justify-between px-2 align-center cursor-move"
+          v-drag
         >
           <div class="pl-4">
             <i :class="v.icon"></i>
@@ -19,7 +57,6 @@
               type="text"
               circle
               @click="v.show = !v.show"
-              act
             ></el-button>
           </div>
         </div>
@@ -65,7 +102,7 @@
                   placement="top"
                 >
                   <div class="text-nowrap w-100 text-tag">
-                    {{ sliceName(item) }}
+                    {{ item.config.fieldName }}
                   </div>
                 </el-tooltip>
               </div>
@@ -81,16 +118,16 @@
 /* 静态图形 */
 import staticImage from "../data/static";
 /* 动态图形 */
-import dynamicImage, { dtext } from "../data/dynamic";
+import dynamicImage from "../data/dynamic";
 import { uuid } from "in-func";
 import { mapGetters } from "vuex";
 import { add } from "../mixin/store";
 import { listField } from "@/api/goods/field";
+import { deepClone } from "@/utils";
 
 export default {
   data() {
     return {
-      active: 0,
       list: [
         {
           title: "静态模板",
@@ -121,9 +158,7 @@ export default {
     };
   },
   methods: {
-    sliceName(item, start, end) {
-      return item.config.fieldName.slice(start, end);
-    },
+    /* 单击选择某一项 */
     selectItem(v) {
       var { w: sw, h: sh } = this.stage;
       var { w, h } = v.config;
@@ -135,6 +170,7 @@ export default {
       var config = JSON.parse(JSON.stringify(v.config));
       add.call(this, config);
     },
+    /* 拖动开始 */
     dragstart(v) {
       v.config.id = uuid();
       event.dataTransfer.setData("shape", JSON.stringify(v));
@@ -142,7 +178,8 @@ export default {
     /* 查询字段信息 */
     listField() {
       listField(this.queryParams).then((res) => {
-        for (const key in res.rows) {
+        var data = res.rows;
+        for (const key in data) {
           let dx = {
             src: require("../image/text.svg"),
             show: true,
@@ -193,10 +230,10 @@ export default {
             },
           };
           for (const k of ["fieldCode", "fieldId", "fieldName", "remark"]) {
-            dx.config[k] = res.rows[key][k];
+            dx.config[k] = data[key][k];
             if (k === "fieldName") {
-              dx.config.desc = res.rows[key]["fieldName"];
-              dx.config.text = `{{${res.rows[key]["fieldName"]}}}`;
+              dx.config.desc = data[key]["fieldName"];
+              dx.config.text = `{{${data[key]["fieldName"]}}}`;
             }
           }
           this.list[2].imageList.push(dx);
@@ -204,12 +241,43 @@ export default {
       });
     },
   },
+  /* 自定义指令,用于拖拽模板列表 */
+  directives: {
+    drag: {
+      inserted(el) {
+        var parent = el.parentNode;
+        el.onmousedown = function (ev) {
+          // 获取鼠标按下时的偏移量（鼠标位置 - 元素位置）
+          const disX = ev.offsetX;
+          const disY = ev.offsetY;
+
+          document.onmousemove = function (ev) {
+            // 获取鼠标实时移动时，元素的位置（鼠标实时位置 - 偏移量）
+            const l = ev.x - disX;
+            const t = ev.y - disY;
+            if (l > 100) {
+              parent.style.position = "fixed";
+            }
+            // 实时设置元素位置
+            // el.style.transform = `translate(${l}px,${t}px)`;
+            parent.style.left = l + "px";
+            parent.style.top = t + "px";
+          };
+          document.onmouseup = function () {
+            // 鼠标抬起时，销毁移动事件和鼠标抬起事件
+            document.onmousemove = null;
+            document.onmouseup = null;
+          };
+        };
+      },
+    },
+  },
   computed: {
     ...mapGetters(["config", "stage", "templateList"]),
     comList() {
       let res = this.list.filter((item) => {
         item.imageList = item.imageList.filter((el) => {
-          el.config = Object.assign(el.config, this.config);
+          el.config = Object.assign(el.config, deepClone(this.config));
           return el;
         });
         return item;
@@ -237,9 +305,14 @@ $nav-height: 50px;
     display: none;
   }
 }
+.drag-item {
+  z-index: 1000;
+  width: 250px;
+}
 .static-image {
   flex-wrap: wrap;
   justify-content: space-between;
+  background-color: white;
   li {
     width: 45%;
   }
@@ -254,18 +327,7 @@ ul.dropdown {
     $hh: 30px;
     line-height: $hh;
     background-color: #eee;
-    border-radius: 5px;
     margin-bottom: 0;
-  }
-  .active {
-    background-color: #409eff;
-    color: #fff;
-    ::v-deep .el-icon-minus {
-      color: white;
-    }
-    ::v-deep .el-icon-plus {
-      color: white;
-    }
   }
 }
 .el-divider__text {

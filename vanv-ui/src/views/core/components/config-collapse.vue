@@ -1,7 +1,7 @@
 <template>
   <div class="_collapse_">
     <div
-      class="_title_ flex justify-between p-2 px-4 align-center"
+      class="_title_ flex justify-between px-4 align-center"
       @click="toggle"
     >
       <div>
@@ -16,7 +16,7 @@
         ></el-button>
       </div>
     </div>
-    <div v-if="active" class="mt-2 px-1">
+    <div v-if="active" class="mt-2">
       <!-- 内容区域 -->
       <slot></slot>
     </div>
@@ -56,8 +56,9 @@ export default {
     $hh: 35px;
     height: $hh;
     line-height: $hh;
-    background-color: #eee;
-    border-radius: 5px;
+    background-color: #f8f8f8;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
     // color: wheat;
   }
 }

@@ -141,10 +141,10 @@
                 >
                   <div>
                     <div class="flex align-center justify-center">
-                      <el-button type="text" size="mini" @click="uploadFile"
-                        >点击</el-button
-                      >
-                      或
+                      <el-button type="text" size="mini" @click="uploadFile">
+                        点击
+                      </el-button>
+                      <span>或</span>
                       <div>
                         <el-button type="text" size="mini" disabled>
                           拖拽
@@ -165,26 +165,32 @@
                 :class="[
                   { 'item-active': item.isActive },
                   'fixed',
-                  'dynamic-shape',
-                  'w-100 h-100 flex flex-s',
+                  'w-100 h-100 flex flex-s qrcode',
                 ]"
               >
-                二维码图片
+                <div v-if="item.preivew">二维码</div>
+                <div
+                  v-else
+                  :style="{ backgroundImage: `URL(${item.preview})` }"
+                  class="w-100 h-100 qrcode"
+                >
+                  <!-- <img :src="item.preview" alt="preivew" class="w-100" /> -->
+                </div>
               </div>
               <!-- 条形码图片 -->
               <div
                 v-if="item.class === 'barcode'"
                 :id="item.id"
+                :style="{ backgroundImage: `URL(${item.preview})` }"
                 :class="[
                   { 'item-active': item.isActive },
                   'fixed',
-                  'dynamic-shape',
-                  'w-100 h-100 flex flex-s',
+                  'w-100 h-100 flex flex-s barcode',
                 ]"
               >
                 <div v-if="item.preivew">条形码图片</div>
                 <div v-else>
-                  <img :src="item.preview" alt="">
+                  <!-- <img :src="item.preview" alt="" /> -->
                 </div>
               </div>
               <!-- 动态图形 -->
@@ -324,10 +330,16 @@
         </vue-draggable-resizable>
       </div>
     </div>
-    <!-- 框选 -->
-    <div class="selector" :style="comSelector" v-show="selector.show"></div>
+    <!-- 框选 ,仅当拖出一定距离才显示-->
+    <div
+      class="selector"
+      :style="comSelector"
+      v-show="
+        selector.show && Math.abs(selector.w) > 5 && Math.abs(selector.h) > 5
+      "
+    ></div>
     <!-- 显示画布比例 -->
-    <div class="absolute config-scale" :style="comSubScale" v-show="showScale">
+    <div class="absolute config-scale" v-show="showScale">
       {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
     </div>
     <board-tools />
@@ -353,12 +365,14 @@ import {
   setShapeConfig,
   setStage,
   setStatus,
+  setTemplateList,
   zoom,
 } from "../mixin/store";
 import ManNav from "./man-nav.vue";
-import { checkImgType, fileToBase64 } from "../mixin/utils";
+import { checkImgType, fileToBase64, floatAdd, floatSub } from "../mixin/utils";
 import Help from "./help.vue";
 import { getById } from "../mixin/store.utils";
+import { setPageType } from "../mixin/addon.store";
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
@@ -410,6 +424,7 @@ export default {
     },
   },
   methods: {
+    /* 点击上传文件 */
     uploadFile() {
       const staticImage = this.$refs.staticImage;
       staticImage.click();
@@ -437,10 +452,11 @@ export default {
     /* 鼠标滚轮放大缩小 */
     wheelEvent(event) {
       event.preventDefault();
+      var res = floatSub(this.stage.scale, 0.1);
       if (event.deltaY > 0) {
-        zoom.call(this, this.stage.scale - 0.1);
+        zoom.call(this, res);
       } else {
-        zoom.call(this, this.stage.scale + 0.1);
+        zoom.call(this, floatAdd(this.stage.scale, 0.1));
       }
     },
     /* 主画布拖拽 */
@@ -467,9 +483,9 @@ export default {
     },
     /* 激活 */
     onActivated(config) {
-      if (!config.lock) {
-        setId.call(this, config.id);
-      }
+      if (config.lock) return;
+      setPageType.call(this, 1);
+      setId.call(this, config.id);
       var { x, y, w, h } = config;
       redoAttr.call(this, { x, y, w, h });
     },
@@ -534,7 +550,21 @@ export default {
             /* 处理JSON */
             var json = JSON.parse(content);
             /* 是图形数组 */
-            if (json instanceof Array) {
+            /* 处理全部参数 */
+            if (
+              json.hasOwnProperty("stage") ||
+              json.hasOwnProperty("templateList")
+            ) {
+              setStage.call(this, json.stage);
+              setTemplateList.call(this, json.templateList);
+            }
+            /* 仅处理画布参数 */
+            if (json.hasOwnProperty("stage")) {
+              setStage.call(this, json.stage);
+            }
+            /* 仅仅处理图形参数 */
+            if (json.hasOwnProperty("templateList")) {
+              setTemplateList.call(this, json.templateList);
             }
             return;
           };
@@ -553,6 +583,7 @@ export default {
     },
   },
   watch: {
+    /* 清理弹出提示信息 */
     "stage.scale"() {
       this.showScale = true;
       if (!!timeout) clearTimeout(timeout);
@@ -560,6 +591,7 @@ export default {
         this.showScale = false;
       }, 1000);
     },
+    /* 设置撤销反撤销的状态 */
     templateList() {
       if (this.templateList.length > 0) {
         setStatus.call(this);
