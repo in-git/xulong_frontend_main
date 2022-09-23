@@ -34,12 +34,12 @@ const state = {
     py: 0,
     /* 关键字,用于辨别导入文件 */
     keyword: "template",
-
     /* 画布超出裁剪类型 */
     overflow: false,
-
     /* 已绑定的价签列表 */
     deviceList: [],
+    /* 描述尺寸信息 */
+    size: "",
   },
   templateList: [],
 
