@@ -1,5 +1,5 @@
 <template>
-  <div class="flex position-config">
+  <div class="flex position-config px-4">
     <div class="flex-2 flex">
       <slot></slot>
     </div>

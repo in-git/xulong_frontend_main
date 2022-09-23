@@ -50,5 +50,6 @@ input {
 }
 label {
   width: 40px;
+  font-weight: 100;
 }
 </style>

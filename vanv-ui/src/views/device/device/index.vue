@@ -397,16 +397,16 @@ $primary: #1890ff;
 .card-list {
   user-select: none;
   ul {
-    $gap: 40px;
+    $gap: 20px;
     column-gap: $gap;
     row-gap: $gap / 2;
     display: grid;
-    grid-template-columns: repeat(auto-fit, 240px);
+    grid-template-columns: repeat(auto-fill, 230px);
     place-items: center;
     justify-content: space-between;
   }
   li {
-    width: 240px;
+    width: 230px;
     height: 170px;
     border: 1px solid #eee;
     border-radius: 5px;

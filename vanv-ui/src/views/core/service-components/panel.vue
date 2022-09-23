@@ -4,11 +4,14 @@
       图形模板
     </div>
     <ul class="dropdown pt-4">
-      <li v-for="(v, k) in comList" :key="k" class="mb-2" draggable="false">
-        <div
-          class="title flex justify-between px-2 align-center"
-          @click="active = k"
-        >
+      <li
+        v-for="(v, k) in comList"
+        :key="k"
+        class="mb-2 drag-item"
+        draggable="false"
+        v-drag
+      >
+        <div class="title flex justify-between px-2 align-center cursor-move">
           <div class="pl-4">
             <i :class="v.icon"></i>
             <span class="ml-2" v-text="v.title"></span>
@@ -19,7 +22,6 @@
               type="text"
               circle
               @click="v.show = !v.show"
-              act
             ></el-button>
           </div>
         </div>
@@ -90,7 +92,6 @@ import { listField } from "@/api/goods/field";
 export default {
   data() {
     return {
-      active: 0,
       list: [
         {
           title: "静态模板",
@@ -205,6 +206,36 @@ export default {
       });
     },
   },
+  directives: {
+    /* 自定义指令,用于拖拽模板列表 */
+    drag: {
+      inserted(el) {
+        el.onmousedown = function (ev) {
+          // 获取鼠标按下时的偏移量（鼠标位置 - 元素位置）
+          const disX =  ev.offsetX;
+          const disY =  ev.offsetY;
+
+          document.onmousemove = function (ev) {
+            // 获取鼠标实时移动时，元素的位置（鼠标实时位置 - 偏移量）
+            const l = ev.x-disX;
+            const t = ev.y-disY;
+            if (l > 100) {
+              el.style.position = "fixed";
+            }
+            // 实时设置元素位置
+            // el.style.transform = `translate(${l}px,${t}px)`;
+            el.style.left = l + 'px';
+            el.style.top = t + 'px';
+          };
+          document.onmouseup = function () {
+            // 鼠标抬起时，销毁移动事件和鼠标抬起事件
+            document.onmousemove = null;
+            document.onmouseup = null;
+          };
+        };
+      },
+    },
+  },
   computed: {
     ...mapGetters(["config", "stage", "templateList"]),
     comList() {
@@ -238,9 +269,14 @@ $nav-height: 50px;
     display: none;
   }
 }
+.drag-item {
+  z-index: 1000;
+  width: 250px;
+}
 .static-image {
   flex-wrap: wrap;
   justify-content: space-between;
+  background-color: white;
   li {
     width: 45%;
   }
@@ -255,19 +291,19 @@ ul.dropdown {
     $hh: 30px;
     line-height: $hh;
     background-color: #eee;
-    border-radius: 5px;
     margin-bottom: 0;
   }
-  .active {
-    background-color: #409eff;
-    color: #fff;
-    ::v-deep .el-icon-minus {
-      color: white;
-    }
-    ::v-deep .el-icon-plus {
-      color: white;
-    }
-  }
+
+  // .active {
+  //   background-color: #409eff;
+  //   color: #fff;
+  //   ::v-deep .el-icon-minus {
+  //     color: white;
+  //   }
+  //   ::v-deep .el-icon-plus {
+  //     color: white;
+  //   }
+  // }
 }
 .el-divider__text {
   font-size: 12px;

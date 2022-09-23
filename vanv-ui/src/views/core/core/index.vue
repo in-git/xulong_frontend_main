@@ -80,5 +80,6 @@ export default {
   width: calc(100vw - 50px);
   left: 50px;
   z-index: 1000;
+  user-select: none;
 }
 </style>
