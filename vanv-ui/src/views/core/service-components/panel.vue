@@ -1,7 +1,39 @@
 <template>
   <div class="core-pannel">
-    <div class="_pannel_nav_ text-bold text-12 text-center bg-white">
-      图形模板
+    <div
+      class="_pannel_nav_ text-bold text-12 flex justify-between bg-white px-4"
+    >
+      <div>图形模板</div>
+      <div>
+        <!-- 将画板复位 -->
+        <el-tooltip
+          class="item"
+          effect="dark"
+          content="将画板复位"
+          placement="top-start"
+        >
+          <el-button size="mini" circle type="text">
+            <i class="el-icon-refresh-right"></i>
+          </el-button>
+        </el-tooltip>
+
+        <!-- 打开侧边栏 -->
+        <el-tooltip
+          class="item"
+          effect="dark"
+          content="打开侧边栏"
+          placement="top-center"
+        >
+          <el-button
+            size="mini"
+            circle
+            type="text"
+            @click="$store.dispatch('app/toggleSideBar')"
+          >
+            <i class="el-icon-more"></i>
+          </el-button>
+        </el-tooltip>
+      </div>
     </div>
     <ul class="dropdown pt-4">
       <li
@@ -9,6 +41,7 @@
         :key="k"
         class="mb-2 drag-item"
         draggable="false"
+        ref="panel"
       >
         <div
           class="title flex justify-between px-2 align-center cursor-move"
@@ -69,7 +102,7 @@
                   placement="top"
                 >
                   <div class="text-nowrap w-100 text-tag">
-                    {{ sliceName(item) }}
+                    {{ item.config.fieldName }}
                   </div>
                 </el-tooltip>
               </div>
@@ -124,9 +157,7 @@ export default {
     };
   },
   methods: {
-    sliceName(item, start, end) {
-      return item.config.fieldName.slice(start, end);
-    },
+    /* 单击选择某一项 */
     selectItem(v) {
       var { w: sw, h: sh } = this.stage;
       var { w, h } = v.config;
@@ -138,6 +169,7 @@ export default {
       var config = JSON.parse(JSON.stringify(v.config));
       add.call(this, config);
     },
+    /* 拖动开始 */
     dragstart(v) {
       v.config.id = uuid();
       event.dataTransfer.setData("shape", JSON.stringify(v));
@@ -208,11 +240,11 @@ export default {
       });
     },
   },
+  /* 自定义指令,用于拖拽模板列表 */
   directives: {
-    /* 自定义指令,用于拖拽模板列表 */
     drag: {
       inserted(el) {
-        var parent = el.parentNode
+        var parent = el.parentNode;
         el.onmousedown = function (ev) {
           // 获取鼠标按下时的偏移量（鼠标位置 - 元素位置）
           const disX = ev.offsetX;
