@@ -1,15 +1,14 @@
 package com.vanvov.modules.template.vo;
 
-import java.util.Date;
-import java.util.List;
-
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.vanvov.common.annotation.Excel;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
-
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+
+import java.util.Date;
+import java.util.List;
 
 
 /**
@@ -82,4 +81,8 @@ public class EptTemplateVo {
 	//商品信息
 	private List<EptGoodsVo> goodsVos;
 
+	/** 缩放比例（By zsj on Sep 23，2022 Fri 16:53） */
+	@Excel(name = "缩放比例")
+	@ApiModelProperty("缩放比例")
+	private String scale;
 }

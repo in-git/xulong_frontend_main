@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper
-PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vanvov.modules.template.mapper.EptTemplateMapper">
 
     <resultMap type="com.vanvov.modules.template.domain.EptTemplate" id="EptTemplateResult">
@@ -26,18 +26,64 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </sql>
 
     <select id="listPage" resultType="com.vanvov.modules.template.vo.EptTemplateVo">
-        select 
-        	<include refid="selectEptTemplateVo"/>,
-        	(select count(*) from ept_price_tag t where t.template_id = p.template_id) as use_num 
+        select
+        <include refid="selectEptTemplateVo"/>,
+        (select count(*) from ept_price_tag t where t.template_id = p.template_id) as use_num
         from ept_template p
         <where>
-            <if test="qb.templateName != null  and qb.templateName != ''"> 
-            	and (p.template_name like concat('%', #{qb.templateName}, '%') or p.template_code like concat('%', #{qb.templateName}, '%'))
+            <if test="qb.templateName != null  and qb.templateName != ''">
+                and (p.template_name like concat('%', #{qb.templateName}, '%') or p.template_code like concat('%',
+                #{qb.templateName}, '%'))
             </if>
-            <if test="qb.templateResolution != null  and qb.templateResolution != ''"> and p.template_resolution = #{qb.templateResolution}</if>
-            <if test="qb.templateColor != null  and qb.templateColor != ''"> and p.template_color = #{qb.templateColor}</if>
-            <if test="qb.templateStatus != null  and qb.templateStatus != ''"> and p.template_status = #{qb.templateStatus}</if>
+            <if test="qb.templateResolution != null  and qb.templateResolution != ''">and p.template_resolution =
+                #{qb.templateResolution}
+            </if>
+            <if test="qb.templateColor != null  and qb.templateColor != ''">and p.template_color = #{qb.templateColor}
+            </if>
+            <if test="qb.templateStatus != null  and qb.templateStatus != ''">and p.template_status =
+                #{qb.templateStatus}
+            </if>
         </where>
     </select>
 
+    <!--以下：By zsj on Sep 23，2022 Fri-->
+
+    <select id="getDictValueByTypeLabel" resultType="String">
+        select dict_value from sys_dict_data
+        <where>
+            dict_type = #{dictType}
+            <if test="array !=null and array.length >0 ">
+                <foreach collection="array" open=" and locate(" close="" item="label" separator=" and locate(">
+                    #{label}, dict_label) > 0
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+    <resultMap type="com.vanvov.modules.template.vo.DictionaryVo" id="DictionaryResult">
+        <result property="dictValue" column="dict_value"/>
+        <result property="dictLabel" column="dict_label"/>
+    </resultMap>
+
+    <select id="getDictVoByMapping" resultMap="DictionaryResult">
+        select dict_value, dict_label from sys_dict_data
+        <where>
+            dict_type = #{dictType}
+            <choose>
+                <when test="isGetLabelByValue">
+                    and dict_value = #{array.[0]}
+                </when>
+                <otherwise>
+                    <if test="dictType == 'tag_resolution'.toString() and array !=null and array.length >0 ">
+                        <foreach collection="array" open=" and locate(" close="" item="label" separator=" and locate(">
+                            #{label}, dict_label) > 0
+                        </foreach>
+                    </if>
+                    <if test="dictType != 'tag_resolution'.toString() and array !=null and array.length >0 ">
+                            and dict_label = #{array.[0]}
+                    </if>
+                </otherwise>
+            </choose>
+        </where>
+    </select>
 </mapper>

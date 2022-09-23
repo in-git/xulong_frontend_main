@@ -347,7 +347,7 @@ public class ImageBackendingUtils {
         Font font = new Font("微软雅黑", Font.PLAIN, fontSize);
 
         int bottomImgWidth = barImageWidth + 2;
-        int bottomImgHeight = barImageHeight + 8;
+        int bottomImgHeight = barImageHeight + 8; //8可看作是经验值
 
         if (showText) {
             bottomImgHeight = barImageHeight + 2 * fontSize; //文字最终居于条形码下边缘与底图下边缘的中间位置

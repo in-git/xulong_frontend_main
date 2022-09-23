@@ -5,6 +5,7 @@ import com.vanvov.common.constant.Constants;
 import com.vanvov.modules.template.bo.EptTemplateQueryBo;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.common.core.page.BaseMapperPlus;
+import com.vanvov.modules.template.vo.DictionaryVo;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 import org.apache.ibatis.annotations.Param;
 
@@ -18,4 +19,26 @@ public interface EptTemplateMapper extends BaseMapperPlus<EptTemplate> {
 
     Page<EptTemplateVo> listPage(Page<EptTemplateVo> page, @Param(Constants.QB) EptTemplateQueryBo bo);
 
+    /**
+     * 根据类型标签获取类型值
+     *
+     * @author zsj
+     * @param dictType 字典类型
+     * @param labels   标签之值（数组）
+     * @return 对应的字典值
+     * @remark Sep 23, 2022 Fri 11:41
+     */
+    String getDictValueByTypeLabel(@Param("dictType") String dictType, @Param("array") String[] labels);
+
+    /**
+     * 根据类型标签获取类型值
+     *
+     * @author zsj
+     * @param dictType 字典类型
+     * @param values   标签之值（数组）
+     * @param getLabelByValue 是否是根据字典值返回标签信息
+     * @return 字典对象
+     * @remark Sep 23, 2022 Fri 14:01
+     */
+    DictionaryVo getDictVoByMapping(@Param("dictType") String dictType, @Param("array") String[] values, @Param("isGetLabelByValue") boolean getLabelByValue);
 }
