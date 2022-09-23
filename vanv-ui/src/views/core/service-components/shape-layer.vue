@@ -122,7 +122,6 @@ export default {
 li {
   $hh: 30px;
   background-color: #f8f8f8;
-  border-radius: 5px;
   height: $hh;
   line-height: $hh;
 }

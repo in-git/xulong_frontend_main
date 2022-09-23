@@ -116,7 +116,6 @@ export default {
       
         return;
       } else {
-        console.log("run");
         setPageType.call(this,0)
         /* 框选组 */
         this.group.show = false;

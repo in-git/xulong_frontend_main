@@ -38,7 +38,7 @@ export default {
     },
     reset() {
       var item = getById.call(this, this.id);
-      if (!!item&&item.class === "qrcode") {
+      if (!!item && item.class === "qrcode") {
         return;
       }
       if (!this.id) return;
@@ -70,6 +70,7 @@ export default {
 
 <style lang="scss" scoped>
 .core {
+  cursor: url("../image/cursor.svg"),move;
   font-size: 12px;
   color: #333;
   height: 100vh;

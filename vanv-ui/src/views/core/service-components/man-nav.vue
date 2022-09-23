@@ -30,9 +30,16 @@
           </el-button>
         </li>
         <li>
-          <el-button type="primary" size="mini" @click="createImage"
-            >预览</el-button
+          <el-tooltip
+            class="item"
+            effect="dark"
+            content="ctrl+s"
+            placement="bottom-center"
           >
+            <el-button type="primary" size="mini" @click="createImage">
+              预览
+            </el-button>
+          </el-tooltip>
         </li>
       </ul>
     </div>
@@ -132,13 +139,15 @@ export default {
         templateList: this.templateList,
         stage: this.stage,
       };
-      previewTpl(data).then((res) => {
-        setPreview.call(this, res.data);
-        // togglePreview.call(this);
-        openPreview.call(this)
-      }).catch(err=>{
-        console.log("发生了错误");
-      })
+      previewTpl(data)
+        .then((res) => {
+          setPreview.call(this, res.data);
+          // togglePreview.call(this);
+          openPreview.call(this);
+        })
+        .catch((err) => {
+          console.log("发生了错误");
+        });
     },
     openPreview() {
       this.openPreview.call(this);

@@ -101,11 +101,12 @@ export default {
   width: 100%;
   height: 100%;
   background-color: #9999994f;
+  backdrop-filter: blur(1px);
   z-index: 10;
   .inner {
     width: 50vw;
     height: 700px;
-    background-color: #f5f6f7;
+    background-color: #f5f5f5;
     left: calc(50% - 30vw);
     top: calc(50% - 350px);
     position: absolute;

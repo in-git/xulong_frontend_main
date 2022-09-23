@@ -331,7 +331,11 @@
       </div>
     </div>
     <!-- 框选 -->
-    <div class="selector" :style="comSelector" v-show="selector.show"></div>
+    <div
+      class="selector"
+      :style="comSelector"
+      v-show="selector.show && selector.w > 5 && selector.h > 5"
+    ></div>
     <!-- 显示画布比例 -->
     <div class="absolute config-scale" :style="comSubScale" v-show="showScale">
       {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
