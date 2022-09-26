@@ -74,12 +74,12 @@
                     and dict_value = #{array.[0]}
                 </when>
                 <otherwise>
-                    <if test="dictType == 'tag_resolution'.toString() and array !=null and array.length >0 ">
+                    <if test="dictType == 'tag_resolution'.toString() and array !=null and array.length > 0">
                         <foreach collection="array" open=" and locate(" close="" item="label" separator=" and locate(">
                             #{label}, dict_label) > 0
                         </foreach>
                     </if>
-                    <if test="dictType != 'tag_resolution'.toString() and array !=null and array.length >0 ">
+                    <if test="dictType != 'tag_resolution'.toString() and array !=null and array.length > 0">
                             and dict_label = #{array.[0]}
                     </if>
                 </otherwise>

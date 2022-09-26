@@ -222,10 +222,21 @@ public class EptTemplateController extends BaseController {
     public AjaxResult<Void> addTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) {
         JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
 
-        long lngTplId = Long.parseLong(RandomStringUtils.randomNumeric(19));
+        String str19Digits = RandomStringUtils.randomNumeric(19);
+
+        // java的long型整数的最大值为9223372036854775807，下面产生的19位随机数有可能大于这个数
+        while (str19Digits.compareTo(String.valueOf(Long.MAX_VALUE)) >= 0) {
+            str19Digits = RandomStringUtils.randomNumeric(19);
+        }
+
+        long lngTplId = Long.parseLong(str19Digits);
         String strTplName = jsonStage.getString("name");
-        String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
         String strScale = jsonStage.getString("scale");
+        String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
+
+        if (dictArrayMapping == null) {
+            return toAjax(false);
+        }
 
         EptTemplate tplAdding = new EptTemplate();
         tplAdding.setTemplateId(lngTplId);
@@ -253,8 +264,12 @@ public class EptTemplateController extends BaseController {
         long lngTplId = Long.parseLong(jsonStage.getString("id"));
 
         String strTplName = jsonStage.getString("name");
-        String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
         String strScale = jsonStage.getString("scale");
+        String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
+
+        if (dictArrayMapping == null) {
+            return toAjax(false);
+        }
 
         EptTemplateEditBo tplEditing = new EptTemplateEditBo();
         tplEditing.setTemplateId(lngTplId);

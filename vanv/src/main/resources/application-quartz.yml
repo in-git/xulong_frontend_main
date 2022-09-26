@@ -3,7 +3,8 @@ spring:
   quartz:
     scheduler-name: vanvScheduler
     startup-delay: 1s
-    overwrite-existing-jobs: true
+    # 加快启动速度（原：true）
+    overwrite-existing-jobs: false
     auto-startup: true
     job-store-type: jdbc
     properties:

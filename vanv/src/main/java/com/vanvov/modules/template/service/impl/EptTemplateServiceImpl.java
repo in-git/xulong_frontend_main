@@ -169,6 +169,9 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 				iFontSize = TEXT_FONTSIZE_DEFAULT; //没有提供，则设置为默认值
 			}
 
+			//if (strBgColor.equals("transparent")) {
+				//colorShapeBG = Color.TRANSLUCENT; //= 整数
+			//}
 			colorShapeBG = (Color) Color.class.getField(strBgColor).get(null); //框型背景色
 
             if (StrUtil.isNotEmpty(strBorderColor)) {
@@ -428,8 +431,19 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
 		DictionaryVo dictVoByMapping;
 		dictVoByMapping = this.baseMapper.getDictVoByMapping("tag_resolution", new String[]{jsonStage.getString("w"), jsonStage.getString("h")}, false);
+
+		if (dictVoByMapping == null) {
+			return null;
+		}
+
 		strArrayRet[0] = dictVoByMapping.getDictValue();
+
 		dictVoByMapping = this.baseMapper.getDictVoByMapping("tag_color", new String[]{jsonStage.getString("deviceColor")}, false);
+
+		if (dictVoByMapping == null) {
+			return null;
+		}
+
 		strArrayRet[1] = dictVoByMapping.getDictValue();
 
 		return strArrayRet;
