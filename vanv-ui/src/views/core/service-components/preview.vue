@@ -51,7 +51,7 @@
             </el-dropdown-menu>
           </el-dropdown>
         </div>
-        <el-button type="primary" @click="closeThisPage" size="mini">
+        <el-button type="primary" @click="addTp" size="mini">
           <i class="el-icon-files"></i>
           <span>保存</span>
         </el-button>
@@ -61,8 +61,10 @@
 </template>
 
 <script>
+import { addTpl, editTpl } from "@/api/template/template";
 import { mapGetters } from "vuex";
 import { togglePreview } from "../mixin/addon.store";
+import { setStage } from '../mixin/store';
 export default {
   data() {
     return {
@@ -82,9 +84,28 @@ export default {
     closeThisPage() {
       togglePreview.call(this);
     },
+    editTpl() {
+      var data = {
+        templateList: this.templateList,
+        stage: this.stage,
+      };
+      editTpl(data).then((res) => {
+        console.log(res);
+      });
+    },
+    addTp(){
+       var data = {
+        templateList: this.templateList,
+        stage: this.stage,
+      };
+      addTpl(data).then(res=>{
+        console.log(res);
+      })
+    }
   },
   computed: {
-    ...mapGetters(["preview", "stage"]),
+    ...mapGetters(["preview", "stage","templateList"]),
+  
   },
   filters: {
     value(value) {

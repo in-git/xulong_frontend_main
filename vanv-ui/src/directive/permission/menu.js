@@ -1,7 +1,6 @@
 /* 针对全局菜单做的一些处理 */
 export default {
   inserted(el, binding, vnode) {
-    console.log("runsss", vnode);
     window.addEventListener("mousedown", mousedown.bind(this, el, vnode));
   },
   unbind() {

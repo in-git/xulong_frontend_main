@@ -52,17 +52,20 @@
               </div>
             </div>
             <!-- 商品名 -->
-            <div class="mt-2 flex align-center">
-              <div class="text-bold text-14 mr-2">
-                <i class="el-icon-s-goods text-blue"></i>
-                {{ v.goodsName }}
-              </div>
+            <div class="mt-2 flex justify-between align-center">
               <div class="flex">
-                <el-tag size="mini" type="info" class="flex align-center">
-                  <span class="online mr-1"></span>
-                  <span class="text-8">在线</span>
-                </el-tag>
+                <div class="text-bold text-14 mr-2 flex align-center">
+                  <span class="mr-2">
+                    <i class="el-icon-s-goods text-blue"></i>
+                    {{ v.goodsName }}
+                  </span>
+                  <el-tag size="mini" type="info" class="flex align-center">
+                    <span class="online mr-1"></span>
+                    <span class="text-8">在线</span>
+                  </el-tag>
+                </div>
               </div>
+              <div>模板名称</div>
             </div>
             <!-- 底部信息 -->
             <div class="mt-3 flex align-center justify-between">
@@ -77,7 +80,11 @@
                 <span>60%</span>
               </div>
               <el-divider direction="vertical"></el-divider>
-              <div>模板名称</div>
+              <div>
+                <el-button type="text" size="mini" @click.stop="itemContextmenu(v)">
+                  <i class="el-icon-d-arrow-right"></i>
+                </el-button>
+              </div>
             </div>
           </li>
         </ul>
@@ -86,18 +93,6 @@
         </div>
       </div>
     </base-container>
-
-    <!-- 菜单 -->
-    <drag :x="menu.x" :y="menu.y" v-show="menu.show" v-close>
-      <div class="menu p-2">
-        <ul>
-          <li class="flex px-3 py-2 cursor-pointer">
-            <i class="el-icon-delete"></i>
-            <div class="text">删除</div>
-          </li>
-        </ul>
-      </div>
-    </drag>
 
     <!-- 绑定 -->
     <div class="banding" @click="closeBindingView()" v-if="banding.show">
@@ -159,9 +154,9 @@
               </div>
             </div>
             <div class="banding-action flex justify-right">
-              <el-button type="text" size="mini" icon="el-icon-goods"
-                >更换绑定商品</el-button
-              >
+              <el-button type="text" size="mini" icon="el-icon-goods">
+                更换绑定商品
+              </el-button>
               <el-button
                 type="primary"
                 circle
@@ -175,6 +170,22 @@
         </div>
       </div>
     </div>
+
+    <!-- 菜单 -->
+    <drag :x="menu.x" :y="menu.y" v-show="menu.show" v-close>
+      <div class="menu p-2">
+        <ul>
+          <li
+            class="flex px-3 py-2 cursor-pointer"
+            v-for="(v, k) in menu.list"
+            :key="k"
+            @click="menuAction(v)"
+          >
+            <div class="text">删除</div>
+          </li>
+        </ul>
+      </div>
+    </drag>
   </div>
 </template>
 
@@ -211,6 +222,14 @@ export default {
         x: 0,
         y: 0,
         show: false,
+        list: [
+          {
+            text: "删除",
+            action: () => {
+              this.deleteCheckedItems();
+            },
+          },
+        ],
       },
       /* 绑定界面 */
       banding: {
@@ -237,6 +256,11 @@ export default {
         this.listPriceTag();
       }
     },
+    /* 菜单的一些操作 */
+    menuAction(item) {
+      this.menu.show = false;
+      item.action();
+    },
     /* 选择某一个列表元素 */
     selectDevice(item) {
       item.checked = true;
@@ -261,7 +285,8 @@ export default {
     },
     /* 鼠标右键 */
     itemContextmenu(item) {
-      this.selectDevice(item);
+      this.unSelectAll();
+      item.checked = true;
       const { x, y } = window.event;
       window.event.preventDefault();
       this.menu.x = x;
@@ -319,6 +344,7 @@ export default {
 <style lang="scss" scoped>
 $green: #13ce66;
 $primary: #1890ff;
+/* 绑定界面 */
 .banding {
   position: fixed;
   width: 100vw;
@@ -366,6 +392,7 @@ $primary: #1890ff;
   .bg-white {
     background-color: white;
   }
+  /* 内部结构 */
   .inner {
     background-color: #f5f5f5;
     position: absolute;
@@ -385,15 +412,18 @@ $primary: #1890ff;
     align-items: center;
   }
 }
+/* 菜单 */
 .menu {
   box-shadow: 0 0 5px #38383854;
-  background-color: #fff;
-  border-radius: 5px;
+  background-color: black;
+  border-radius: 2px;
+  user-select: none;
+  color: white;
   li {
     min-width: 150px;
     border-radius: 5px;
     &:hover {
-      background-color: #eeeeeed3;
+      background-color: $primary;
     }
   }
   .text {
@@ -425,7 +455,6 @@ $primary: #1890ff;
   }
   li {
     width: 230px;
-    height: 170px;
     border: 1px solid #eee;
     border-radius: 5px;
     position: relative;

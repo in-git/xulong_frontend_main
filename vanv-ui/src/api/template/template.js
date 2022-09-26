@@ -8,6 +8,7 @@ export function listTemplate(query) {
     params: query,
   });
 }
+
 // 查询模板管理列表
 export function previewTpl(data) {
   return request({
@@ -41,10 +42,19 @@ export function getTemplate(id) {
   });
 }
 
-// 新增模板管理
-export function addTemplate(data) {
+/* 保存模板 */
+export function editTpl(data) {
   return request({
     url: "/template/template",
+    method: "post",
+    data,
+  });
+}
+
+// 新增模板管理
+export function addTpl(data) {
+  return request({
+    url: "/template/template/addTpl",
     method: "post",
     data: data,
   });

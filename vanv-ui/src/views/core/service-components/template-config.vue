@@ -190,6 +190,17 @@ export default {
     BaseContainer,
     SliderSwitch,
   },
+  watch: {
+    deviceColor: {
+      handler(deviceColor) {
+        console.log(deviceColor);
+        setStage.call(this, {
+          deviceColor,
+        });
+      },
+      immediate: true,
+    },
+  },
 };
 </script>
 <style lang="scss" scoped>
