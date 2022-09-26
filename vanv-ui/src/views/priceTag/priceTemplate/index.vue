@@ -47,6 +47,5 @@ export default {
 }
 </style>
 <style>
-@import "../../../assets/styles/bootstrap.min.css";
 @import "../../../assets/styles/shape.scss";
 </style>

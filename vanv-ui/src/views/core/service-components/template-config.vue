@@ -125,18 +125,18 @@ export default {
       deviceColorList: [
         {
           text: "黑白红",
-          value: "bwh",
+          value: "黑白红",
         },
         {
           text: "黑白",
-          value: "bw",
+          value: "黑白",
         },
         {
           text: "黑白黄",
-          value: "bwy",
+          value: "黑白黄",
         },
       ],
-      deviceColor: "bwh",
+      deviceColor: "黑白红",
       /* 点击更多展示所有尺寸 */
       count: 5,
     };

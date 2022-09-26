@@ -64,9 +64,6 @@ export default {
       return this.templateList;
     },
   },
-  data() {
-    return {};
-  },
   methods: {
     /* 碰撞检测 */
     isCollide(item) {
