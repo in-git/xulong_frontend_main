@@ -11,7 +11,7 @@ export default [
       /* 高度 */
       h: 100,
       /* 类名,用于区分图片和其他图形 */
-      class: "dimage",
+      class: "d-image",
       src: "",
       /* 描述信息 */
       desc: "图片",
@@ -44,7 +44,7 @@ export default [
       /* 高度 */
       h: 100,
       /* 类名,用于区分二维码和其他图形 */
-      class: "dqrcode",
+      class: "d-qrcode",
       desc: "二维码",
       /* 二维码图片 */
       src: require("../image/qrcode.svg"),
@@ -75,7 +75,7 @@ export default [
       /* 高度 */
       h: 40,
       /* 类名,用于区分条形码和其他图形 */
-      class: "dbarcode",
+      class: "d-barcode",
       /* 描述信息 */
       desc: "条形码",
       /* base64图片 */
@@ -110,7 +110,7 @@ export const dtext = {
     /* 高度 */
     h: 16,
     /* 类名,用于区分文字和其他图形 */
-    class: "dtext",
+    class: "d-text",
     /* 描述信息 */
     desc: "文字",
     /* 默认字体 */

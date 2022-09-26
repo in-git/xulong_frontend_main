@@ -37,7 +37,6 @@ files.keys().forEach((key) => {
 export default {
   components: {
     ...pages,
-
     Empty,
     Position,
   },
@@ -55,11 +54,13 @@ export default {
       if (!id) return;
       var shape = getById.call(this, id);
       for (const key in pages) {
-        if (key.split("-")[1] == shape.class) {
+        var index = key.split("shape-").includes(shape.class);
+         console.log(index, key.split("shape-"),shape.class);
+        if (index > 0) {
+         
           this.component = pages[key];
         }
       }
-      // console.log(value.class);
     },
   },
 };

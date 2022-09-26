@@ -80,7 +80,11 @@
               </div>
               <el-divider direction="vertical"></el-divider>
               <div>
-                <el-button type="text" size="mini" @click.stop="itemContextmenu(v)">
+                <el-button
+                  type="text"
+                  size="mini"
+                  @click.stop="itemContextmenu(v)"
+                >
                   <i class="el-icon-d-arrow-right"></i>
                 </el-button>
               </div>
@@ -94,7 +98,7 @@
     </base-container>
 
     <!-- 绑定 -->
-    <div class="banding" @click="closeBindingView()" v-if="banding.show">
+    <div class="banding" v-if="banding.show">
       <div class="inner flex flex-col">
         <div class="flex justify-between nav py-4 px-4 align-center">
           <div class="text-16 text-bold">
@@ -163,7 +167,9 @@
                 icon="el-icon-edit"
               ></el-button>
 
-              <el-button type="primary" size="mini">保存</el-button>
+              <el-button type="primary" size="mini" @click="closeBindingView"
+                >保存</el-button
+              >
             </div>
           </div>
         </div>
@@ -172,15 +178,15 @@
 
     <!-- 菜单 -->
     <drag :x="menu.x" :y="menu.y" v-show="menu.show" v-close>
-      <div class="menu p-2">
+      <div class="menu py-2">
         <ul>
           <li
-            class="flex px-3 py-2 cursor-pointer"
+            class="flex px-3 mb-1 py-2 cursor-pointer"
             v-for="(v, k) in menu.list"
             :key="k"
             @click="menuAction(v)"
           >
-            <div class="text">删除</div>
+            <div class="text" v-text="v.text"></div>
           </li>
         </ul>
       </div>
@@ -222,6 +228,17 @@ export default {
         y: 0,
         show: false,
         list: [
+          /* 打开绑定 */
+          {
+            text: "更多",
+            action: () => {
+              var item = this.devicedList.find((item) => {
+                if (item.checked) return item;
+              });
+              this.openBindView(item);
+            },
+          },
+          /* 删除某项 */
           {
             text: "删除",
             action: () => {
@@ -258,7 +275,7 @@ export default {
     /* 菜单的一些操作 */
     menuAction(item) {
       this.menu.show = false;
-      item.action();
+      item.action(item);
     },
     /* 选择某一个列表元素 */
     selectDevice(item) {
@@ -420,7 +437,10 @@ $primary: #1890ff;
   color: white;
   li {
     min-width: 150px;
-    border-radius: 5px;
+    border-radius: 2px;
+    &:last-child {
+      margin-bottom: 0 !important;
+    }
     &:hover {
       background-color: $primary;
     }

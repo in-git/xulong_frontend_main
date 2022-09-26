@@ -39,7 +39,7 @@ const state = {
     /* 已绑定的价签列表 */
     deviceList: [],
     /* 描述尺寸信息 */
-    size: "",
+    desc: "",
   },
   templateList: [],
 
