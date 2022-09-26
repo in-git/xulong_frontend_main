@@ -527,7 +527,6 @@ import data from "./data";
 export default data;
 </script>
 <style scoped>
-@import url("../../../assets/styles/bootstrap.min.css");
 </style>
 
 <style scoped lang="scss">

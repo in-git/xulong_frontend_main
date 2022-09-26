@@ -127,11 +127,11 @@ $nav-height: 50px;
 
 textarea {
   resize: none;
-  min-height: 0 !important;
   background-color: transparent;
   border: none;
   outline: none;
   padding: 0;
+  color: inherit;
 
   &::-webkit-scrollbar {
     display: none;

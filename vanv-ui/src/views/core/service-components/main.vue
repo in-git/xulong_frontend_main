@@ -94,6 +94,7 @@
                   class="w-100 h-100"
                   @blur="textComfirm(item)"
                   v-model="item.text"
+                  :style="{ color: item.color }"
                 >
                 </textarea>
               </div>
@@ -123,7 +124,7 @@
                   class="w-100 h-100"
                   @blur="textComfirm(item)"
                   v-model="item.text"
-                  :style="{ height: item.h + 'px' }"
+                  :style="{ height: item.h + 'px', color: item.color }"
                 >
                 </textarea>
               </div>

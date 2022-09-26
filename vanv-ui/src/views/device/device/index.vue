@@ -33,7 +33,6 @@
     <el-divider class="my-1"></el-divider>
 
     <!-- 卡片列表 -->
-
     <base-container class="p-2">
       <div class="card-list">
         <ul v-if="devicedList.length > 0">
