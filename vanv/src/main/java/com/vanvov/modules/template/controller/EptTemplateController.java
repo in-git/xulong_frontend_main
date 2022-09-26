@@ -230,8 +230,10 @@ public class EptTemplateController extends BaseController {
         }
 
         long lngTplId = Long.parseLong(str19Digits);
+
         String strTplName = jsonStage.getString("name");
         String strScale = jsonStage.getString("scale");
+
         String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
 
         if (dictArrayMapping == null) {
@@ -265,6 +267,7 @@ public class EptTemplateController extends BaseController {
 
         String strTplName = jsonStage.getString("name");
         String strScale = jsonStage.getString("scale");
+
         String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
 
         if (dictArrayMapping == null) {

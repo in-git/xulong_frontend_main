@@ -2,6 +2,7 @@ package com.vanvov.modules.template.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;
+import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -119,7 +120,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 		// （内嵌的）框型的起始点坐标
 		int iX, iY;
 
-		Color colorShapeBG, colorBorder = null, colorText;
+		Color colorShapeBG = null, colorBorder = null, colorText;
 		Font fontForText;
         FontMetrics fontMetrics;
         String strFontFamily, strFontSize;
@@ -156,7 +157,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 			strBorderColor = regionLocal.getBorderColor(); //"borderColor"
 			iBorderWidth = regionLocal.getBorderWidth(); //"borderWidth"
 			//iBorderRadius = regionLocal.getBorderRadius(); //备用
-			strText = regionLocal.getText(); //text"
+			strText = regionLocal.getText(); //"text"
 			strTextColor = regionLocal.getTextColor(); //"textColor"
 			strBgColor = regionLocal.getBgColor(); //"bgcolor"
 
@@ -169,10 +170,13 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 				iFontSize = TEXT_FONTSIZE_DEFAULT; //没有提供，则设置为默认值
 			}
 
-			//if (strBgColor.equals("transparent")) {
-				//colorShapeBG = Color.TRANSLUCENT; //= 整数
-			//}
-			colorShapeBG = (Color) Color.class.getField(strBgColor).get(null); //框型背景色
+			if (StrUtil.isNotEmpty(strBgColor)) {
+				if (strBgColor.equals("transparent")) {
+					colorShapeBG = Color.WHITE; //框型背景色
+				} else {
+					colorShapeBG = (Color) Color.class.getField(strBgColor).get(null); //...
+				}
+			}
 
             if (StrUtil.isNotEmpty(strBorderColor)) {
                 colorBorder = (Color) Color.class.getField(strBorderColor).get(null); //框型边缘色
@@ -200,6 +204,9 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
 					// 为此框型填充底色（默认白色）
 					g2D.setColor(colorShapeBG);
+					if (strBgColor.equals("transparent")) {
+						g2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0));
+					}
 					g2D.fillRect(iX + 1, iY + 1, iShapeWidth - 1, iShaperHeight - 1); //偏移1是因为左上角两条边线显示不出
 					break;
 				case "oval": //椭圆（圆形为其特例，即width=height时的椭圆）
@@ -374,14 +381,18 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 			return "";
 		}
 
-		boolean bShowTextAtBottom = jsonBarCodeMetaData.getBooleanValue("showText");
+		Object tplListFirst = jsonBarCodeMetaData.getJSONArray("templateList").get(0);
+		JSONObject jsonObj = (JSONObject)JSON.toJSON(tplListFirst);
+		JSONObject barcodeConfig = jsonObj.getJSONObject("barcodeConfig");
 
-		int barWidth = jsonBarCodeMetaData.getIntValue("w");
-		int barHeight = jsonBarCodeMetaData.getIntValue("h");
+		boolean bShowTextAtBottom = barcodeConfig.getBooleanValue("showText");
 
-		String codeValue = jsonBarCodeMetaData.getString("bartext");
-		String barFGColor = jsonBarCodeMetaData.getString("lineColor");
-		String barBGColor = jsonBarCodeMetaData.getString("bgcolor");
+		int barWidth = barcodeConfig.getIntValue("w");
+		int barHeight = barcodeConfig.getIntValue("h");
+
+		String codeValue = barcodeConfig.getString("bartext");
+		String barFGColor = barcodeConfig.getString("lineColor");
+		String barBGColor = barcodeConfig.getString("bgcolor");
 
 		ImageBackendingUtils.getBarCodeFilePath(codeValue, barWidth, barHeight, barFGColor, barBGColor, bShowTextAtBottom, strArrayPrepared[0]);
 
@@ -405,9 +416,13 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             return "";
         }
 
-        String strContent = jsonQrCodeMetaData.getString("text");
-        String strFGColor = jsonQrCodeMetaData.getString("foreground");
-        String strBGColor = jsonQrCodeMetaData.getString("background");
+		Object tplListFirst = jsonQrCodeMetaData.getJSONArray("templateList").get(0);
+		JSONObject jsonObj = (JSONObject)JSON.toJSON(tplListFirst);
+		JSONObject qrConfig = jsonObj.getJSONObject("qrConfig");
+
+		String strContent = qrConfig.getString("text");
+        String strFGColor = qrConfig.getString("textColor");
+        String strBGColor = qrConfig.getString("bgcolor");
 
         ImageBackendingUtils.getQrCodeFilePath(strContent, DEFAULT_QR_CODE_WIDTH, DEFAULT_QR_CODE_HEIGHT, strFGColor, strBGColor, strArrayPrepared[0]);
 
@@ -440,7 +455,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
 		dictVoByMapping = this.baseMapper.getDictVoByMapping("tag_color", new String[]{jsonStage.getString("deviceColor")}, false);
 
-		if (dictVoByMapping == null) {
+		if (dictVoByMapping == null) { //数据表的template_color是必填项，且没有默认值，所以只得返回null（外层调用方退出持久化操作）
 			return null;
 		}
 
