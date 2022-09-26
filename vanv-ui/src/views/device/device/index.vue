@@ -43,7 +43,7 @@
             :key="k"
             :class="[{ active: v.checked }]"
             @contextmenu="itemContextmenu(v)"
-            @click="selectDevice(v)"
+            @click="toggleChecked(v)"
             @dblclick="openBindView(v)"
           >
             <div class="flex justify-between tag-photo">
@@ -88,7 +88,7 @@
     </base-container>
 
     <!-- 菜单 -->
-    <drag :x="menu.x" :y="menu.y" v-show="menu.show">
+    <drag :x="menu.x" :y="menu.y" v-show="menu.show" v-close>
       <div class="menu p-2">
         <ul>
           <li class="flex px-3 py-2 cursor-pointer">
@@ -120,7 +120,7 @@
               <x-text
                 :text="banding.data.tagId"
                 class="banding-tag px-6 py-1"
-                :w="100"
+                :w="140"
               ></x-text>
             </div>
             <div>
@@ -138,8 +138,13 @@
           <div class="flex-2 p-4 bg-white">
             <div class="text-bold">模板列表</div>
             <ul class="template-list">
-              <li class="template-item"></li>
-              <li class="template-item"></li>
+              <li
+                class="template-item mb-4 relative"
+                v-for="(v, k) in 4"
+                :key="k"
+              >
+                <div class="template-name px-2 text-gray">模板名字</div>
+              </li>
             </ul>
           </div>
           <div class="flex-5 p-4 bg-white flex flex-col">
@@ -234,6 +239,10 @@ export default {
     },
     /* 选择某一个列表元素 */
     selectDevice(item) {
+      item.checked = true;
+    },
+    /* 选择&反选 */
+    toggleChecked(item) {
       item.checked = !item.checked;
     },
     /* 查询列表信息 */
@@ -325,6 +334,14 @@ $primary: #1890ff;
     .preview {
       border: 1px solid #eee;
     }
+    .template-name {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      line-height: 25px;
+      background: linear-gradient(top, #f5f5f5, #8080803b);
+    }
   }
   .template-list {
     display: grid;
@@ -358,6 +375,7 @@ $primary: #1890ff;
     top: 10vh;
     border-radius: 5px;
     overflow: hidden;
+    min-width: 1200px;
   }
   .banding-action {
     flex-basis: 40px;
