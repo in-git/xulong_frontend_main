@@ -55,9 +55,7 @@ export default {
       var shape = getById.call(this, id);
       for (const key in pages) {
         var index = key.split("shape-").includes(shape.class);
-         console.log(index, key.split("shape-"),shape.class);
         if (index > 0) {
-         
           this.component = pages[key];
         }
       }

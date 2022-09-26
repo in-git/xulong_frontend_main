@@ -40,10 +40,10 @@ export default {
   data() {
     return {
       config: {
-        text: "",
-        size: 40,
-        background: "",
-        foreground: "",
+        text: "www.google.com.cn",
+        size: 100,
+        bgcolor: "white",
+        textColor: "black",
         margin: 0,
         errorCorrectionLevel: "H",
       },
@@ -73,12 +73,13 @@ export default {
     templateList(value) {
       this.size = value.w;
     },
-    "config.background"() {
+    "config.bgcolor"() {
       this.previewQrCode();
     },
-    "config.foreground"() {
+    "config.textColor"() {
       this.previewQrCode();
     },
+    
   },
   computed: {
     ...mapGetters(["id", "templateList"]),
