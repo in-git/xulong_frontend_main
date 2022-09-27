@@ -58,7 +58,7 @@ public interface IEptTemplateService extends IServicePlus<EptTemplate> {
      * @return String
      *          图片的url字符串（返给前端）
      */
-    String previewTemplate(JSONObject jsonTplMetaData) throws IOException, NoSuchFieldException, IllegalAccessException;
+    String previewTemplate(JSONObject jsonTplMetaData) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException;
 
     /**
      * @author zsj

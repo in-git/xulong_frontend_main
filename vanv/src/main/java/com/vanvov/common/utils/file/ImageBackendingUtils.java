@@ -2,6 +2,7 @@ package com.vanvov.common.utils.file;
 
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
+import com.alibaba.fastjson.JSONObject;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.EncodeHintType;
 import com.google.zxing.Writer;
@@ -15,13 +16,16 @@ import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.utils.DateUtils;
+import com.vanvov.modules.template.domain.EmbeddedRegion;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
+import java.awt.font.TextAttribute;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
+import java.text.AttributedString;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -48,7 +52,12 @@ public class ImageBackendingUtils {
      */
     private static final int DEFAULT_BAR_CODE_MARGIN = 10;
 
+    /**
+     * 二维码缺省的边白宽度
+     */
     private static final int DEFAULT_QR_CODE_MARGIN = 2;
+
+    private static final int TEXT_FONTSIZE_DEFAULT = 12;
 
     static {
         hints.put(EncodeHintType.CHARACTER_SET, "utf-8");
@@ -294,7 +303,7 @@ public class ImageBackendingUtils {
     }
 
     /**
-     * 获取（单一）条形码图片对象
+     * 获取（单一）条形码的图片对象（辅助方法）
      *
      * @param codeValue     条形码内容
      * @param barWidth      宽度
@@ -324,13 +333,12 @@ public class ImageBackendingUtils {
     }
 
     /**
-     * 生成包含（单一）条形码的整张图（画布采用默认底色-白色）
+     * 生成包含（单一）条形码的整张图（画布采用默认底色-白色）[辅助方法]
      *
      * @param codeImage     条形码图片
      * @param bottomStr     底部文字
      * @param showText      是否在条形码底端显示其对应信息
      * @param saveToPath    整体图片（很条形码）保存路径
-     * @return 条形码图片对象
      * @remark 整理于Sep 22, 2022 Thu 8:26
      */
     private static void genBasicBarCode(BufferedImage codeImage, String bottomStr, boolean showText, String saveToPath) throws NoSuchFieldException, IllegalAccessException, IOException {
@@ -394,6 +402,78 @@ public class ImageBackendingUtils {
         g2d.dispose();
 
         ImageIO.write(picImage, saveToPath.substring(saveToPath.lastIndexOf(".") + 1), new File(saveToPath));
+    }
+
+    /**
+     * 生成包含（单一）条形码的整张图（画布采用默认底色-白色）[辅助方法]
+     *
+     * @param codeImage     条形码图片
+     * @param bottomStr     底部文字
+     * @param showText      是否在条形码底端显示其对应信息
+     * @return 条形码图片对象
+     * @remark 整理于Sep 27, 2022 Tue 9:15
+     */
+    private static BufferedImage genBasicBarCode(BufferedImage codeImage, int outerWith, int outerHeight, boolean showText, String bottomStr) throws NoSuchFieldException, IllegalAccessException, IOException {
+        // 取得二维码的尺寸
+        int barImageWidth = codeImage.getWidth();
+        int barImageHeight = codeImage.getHeight();
+
+        // 条形码相对其容器（底图）的偏移量
+        int codeOffsetX = 0, codeOffsetY = 3;
+
+        int fontSize = 12;
+
+        // 定义字体、字型、字号
+        Font font = new Font("微软雅黑", Font.PLAIN, fontSize);
+
+        int bottomImgWidth = outerWith + 2;
+        int bottomImgHeight = outerHeight + 8; //8可看作是经验值
+
+        if (showText) {
+            bottomImgHeight = barImageHeight + 2 * fontSize; //文字最终居于条形码下边缘与底图下边缘的中间位置
+        }
+
+        // 底图尺寸设置为二维码的尺寸带偏移值
+        BufferedImage picImage = new BufferedImage(outerWith, outerHeight, BufferedImage.TYPE_INT_RGB);
+
+        Graphics2D g2d = picImage.createGraphics();
+
+        // 抗锯齿
+        setGraphics2D(g2d);
+
+        // 设置背景色
+        setColor(g2d, bottomImgWidth, bottomImgHeight, DEFAULT_CANVAS_COLOR);
+
+        // 条形码默认居中显示
+        int codeStartX = (bottomImgWidth - barImageWidth) / 2 + codeOffsetX;
+        int codeStartY = codeOffsetY + 1;
+
+        // 画条形码到新的面板
+        g2d.drawImage(codeImage, codeStartX, codeStartY, barImageWidth, barImageHeight, null);
+
+        if (showText) {
+            // 文字与条形码之间的间隔
+            int wordAndCodeSpacing = 3;
+
+            // 文字长度
+            int strWidth = g2d.getFontMetrics().stringWidth(bottomStr);
+
+            // 文字X轴开始坐标，这里是居中
+            int strStartX = codeStartX + (barImageWidth - strWidth) / 2;
+
+            // 文字Y轴开始坐标
+            int strStartY = codeStartY + barImageHeight + fontSize + wordAndCodeSpacing;
+
+            // 设置字体、字型、字号
+            g2d.setFont(font);
+
+            // 绘画底端条形码文字
+            g2d.drawString(bottomStr, strStartX, strStartY);
+        }
+
+        g2d.dispose();
+
+        return picImage;
     }
 
     /**
@@ -482,5 +562,226 @@ public class ImageBackendingUtils {
 
         // 生成指定位置的图片
         ImageIO.write(bufImgBack, filePath.substring(filePath.lastIndexOf(".") + 1), new File(filePath));
+    }
+
+    /**
+     * 绘制形状
+     * @param bufImage 画布对象
+     * @param region 形状对象
+     * @return 经在其绘制形状的（最新）画布对象
+     * @remark Sep 27, 2022 Tue 8:30
+     */
+    public static BufferedImage shapeDraw(BufferedImage bufImage, EmbeddedRegion region) throws NoSuchFieldException, IllegalAccessException {
+        // （内嵌的）框型的起始点坐标
+        int iX = region.getOffsetX(), iY = region.getOffsetY();
+
+        String strShapeType, strBorderColor, strText, strTextColor, strBgColor;
+        int iShapeWidth, iShapeHeight, iBorderWidth;
+        boolean bHasBorder;
+
+        Color colorShapeBG = null, colorBorder = null, colorText;
+        Font fontForText;
+        FontMetrics fontMetrics;
+        String strFontFamily, strFontSize;
+        int iFontSize;
+
+        strShapeType = region.getShapeClass(); //jsonImgData.getString("class");
+
+        iShapeWidth = region.getWidth();
+        iShapeHeight = region.getHeight();
+
+        bHasBorder = region.isHasBorder();
+        strBorderColor = region.getBorderColor();
+        iBorderWidth = region.getBorderWidth();
+        strText = region.getText(); //"text"
+        strTextColor = region.getTextColor();
+        strBgColor = region.getBgColor();
+
+        strFontFamily = region.getFontFamily(); //字体名称（例如zfull，表示Zfull-GB）
+        strFontSize = region.getFontSize(); //字体大小（例如，18px）
+
+        if (StrUtil.isNotEmpty(strFontSize)) {
+            iFontSize = Integer.parseInt(strFontSize);
+        } else {
+            iFontSize = TEXT_FONTSIZE_DEFAULT; //没有提供，则设置为默认值
+        }
+
+        // 设置框型背景色
+        if (StrUtil.isNotEmpty(strBgColor)) {
+            if (strBgColor.equals("transparent")) {
+                colorShapeBG = Color.WHITE;
+            } else {
+                colorShapeBG = (Color) Color.class.getField(strBgColor).get(null);
+            }
+        }
+
+        if (StrUtil.isNotEmpty(strBorderColor)) {
+            colorBorder = (Color) Color.class.getField(strBorderColor).get(null); //框型边缘色
+        }
+
+        colorText = (Color) Color.class.getField(strTextColor).get(null); //文本前景色
+
+        Graphics2D g2D = (Graphics2D) bufImage.getGraphics(); //获取画笔
+
+        if (bHasBorder) {
+            if (colorBorder != null) {
+                g2D.setColor(colorBorder);
+            }
+
+            g2D.setStroke(new BasicStroke(iBorderWidth)); //框型的边缘粗度
+        }
+
+        switch (strShapeType) {
+            case "rect": //矩形
+                // 绘制框型的外观（边线）
+                g2D.drawRect(iX, iY, iShapeWidth, iShapeHeight);
+
+                // 为此框型填充底色（默认白色）
+                g2D.setColor(colorShapeBG);
+                if (strBgColor.equals("transparent")) {
+                    g2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0));
+                }
+                g2D.fillRect(iX + 1, iY + 1, iShapeWidth - 1, iShapeHeight - 1); //偏移1是因为左上角两条边线显示不出
+                break;
+            case "oval": //椭圆（圆形为其特例，即width=height时的椭圆）
+                // ...
+                g2D.drawOval(iX, iY, iShapeWidth, iShapeHeight);
+
+                // ...
+                g2D.setColor(colorShapeBG);
+                g2D.fillOval(iX, iY, iShapeWidth, iShapeHeight);
+                break;
+            case "arc": //弧形
+                // ...
+                g2D.drawArc(iX, iY, iShapeWidth, iShapeHeight, 30, 60); //测试数据（待接收传参）
+
+                // ...
+                g2D.setColor(colorShapeBG);
+                g2D.fillArc(iX, iY, iShapeWidth, iShapeHeight, 30, 60); //...
+                break;
+            case "roundRect": //圆角矩形
+                // ...
+                g2D.drawRoundRect(iX, iY, iShapeWidth, iShapeHeight, 40, 80); //...
+
+                // ...
+                g2D.setColor(colorShapeBG);
+                g2D.fillRoundRect(iX, iY, iShapeWidth, iShapeHeight, 40, 80); //...
+                break;
+            case "polyGon": //多边形
+                // 以六边形为例
+                Polygon polygon = new Polygon(new int[]{10, 180, 90, 110, 130, 50}, new int[]{15, 55, 95, 115, 135, 180}, 6); //...
+                // ...
+                g2D.drawPolygon(polygon);
+
+                // ...
+                g2D.setColor(colorShapeBG);
+                g2D.fillPolygon(polygon);
+                break;
+            default:
+                break;
+        }
+
+        // 处理形状里面的文本...
+
+        if (StrUtil.isNotEmpty(strText)) {
+            if (strFontFamily.toLowerCase().equals("zfull")) {
+                fontForText = new Font("Zfull-GB", Font.PLAIN, iFontSize);
+            } else {
+                fontForText = new Font(strFontFamily, Font.PLAIN, iFontSize);
+            }
+
+            AttributedString attrString = new AttributedString(strText);
+            attrString.addAttribute(TextAttribute.FONT, fontForText);
+            attrString.addAttribute(TextAttribute.FOREGROUND, colorText);
+
+            fontMetrics = g2D.getFontMetrics(fontForText);
+            int iFontHeight = fontMetrics.getHeight();
+
+            // 使文本从内嵌框型的左上角开始绘制（或者接收传参）...
+            g2D.drawString(attrString.getIterator(), iX, iY + Math.round(0.8 * iFontHeight)); //纵向调整（使得文本落于框型内）
+        }
+
+        g2D.dispose(); //释放画笔资源
+
+        return bufImage;
+    }
+
+    /**
+     * 绘制条形码
+     *
+     * @param bufImage 画布对象
+     * @param region 内嵌区域对象（条形码）
+     * @return 经在其绘制条形码的（最新）画布对象
+     * @remark Sep 27, 2022 Tue 8:56
+     */
+    public static BufferedImage barcodeDraw(BufferedImage bufImage, EmbeddedRegion region) throws NoSuchFieldException, IllegalAccessException, IOException {
+        JSONObject jsonBarCodeMetaData = region.getJsonBarcode();
+
+        boolean bShowText = jsonBarCodeMetaData.getBooleanValue("showText");
+
+        int barWidth = jsonBarCodeMetaData.getIntValue("w");
+        int barHeight = jsonBarCodeMetaData.getIntValue("h");
+
+        String codeValue = jsonBarCodeMetaData.getString("bartext");
+        String barFGColor = jsonBarCodeMetaData.getString("lineColor");
+        String barBGColor = jsonBarCodeMetaData.getString("bgcolor");
+
+        Field fieldFGColor = Color.class.getField(barFGColor);
+        Color colorBarFG = (Color) fieldFGColor.get(null);
+
+        Field fieldBGColor = Color.class.getField(barBGColor);
+        Color colorBarBG = (Color) fieldBGColor.get(null);
+
+        // 绘制条形码（仅本身）...
+
+        BufferedImage biBarcodeSingle = genBarCodeImage(codeValue, barWidth, barHeight, colorBarFG.getRGB(), colorBarBG.getRGB());
+
+        // 绘制条形码（含外围）...
+
+        BufferedImage biBarcodeWhole = genBasicBarCode(biBarcodeSingle, region.getWidth(), region.getHeight(), bShowText, codeValue);
+
+        // 贴上条形码（整体地）...
+
+        Graphics2D g2d = (Graphics2D) bufImage.getGraphics();
+        g2d.drawImage(biBarcodeWhole, region.getOffsetX(), region.getOffsetY(), null);
+
+        g2d.dispose();
+
+        return bufImage;
+    }
+
+    /**
+     * 绘制二维码
+     *
+     * @param bufImage 画布对象
+     * @param region 内嵌区域对象（二维码）
+     * @return 经在其绘制二维码的（最新）画布对象
+     * @throws NoSuchFieldException
+     * @throws IllegalAccessException
+     * @throws IOException
+     * @remark Sep 27, 2022 Tue 9:57
+     */
+    public static BufferedImage qrcodeDraw(BufferedImage bufImage, EmbeddedRegion region) throws NoSuchFieldException, IllegalAccessException, WriterException {
+        JSONObject jsonQrCodeMetaData = region.getJsonQrcode();
+
+        String strContent = jsonQrCodeMetaData.getString("text");
+        String strFGColor = jsonQrCodeMetaData.getString("textColor");
+        String strBGColor = jsonQrCodeMetaData.getString("bgcolor");
+
+        Field fieldFGColor = Color.class.getField(strFGColor);
+        Color colorQrFG = (Color) fieldFGColor.get(null);
+
+        Field fieldBGColor = Color.class.getField(strBGColor);
+        Color colorQrBG = (Color) fieldBGColor.get(null);
+
+        // 生成二维码图片对象
+        BufferedImage bufImgQRCode = genQrCodeBufferImage(strContent, region.getWidth(), region.getHeight(), colorQrFG.getRGB(), colorQrBG.getRGB());
+        // 在外围画布绘制出二维码
+        Graphics2D g2d = (Graphics2D) bufImage.getGraphics();
+        g2d.drawImage(bufImgQRCode, region.getOffsetX(), region.getOffsetY(), region.getWidth(), region.getHeight(), null);
+
+        g2d.dispose();
+
+        return bufImage;
     }
 }

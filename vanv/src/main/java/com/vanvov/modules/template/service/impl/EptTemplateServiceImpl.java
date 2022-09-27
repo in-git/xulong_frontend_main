@@ -27,11 +27,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
-import java.awt.font.TextAttribute;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.text.AttributedString;
 import java.util.List;
 
 /**
@@ -94,9 +92,207 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 		return this.updateById(update);
 	}
 
+//	/**
+//	 * @author zsj
+//	 * @DateTime 2022年9月13日 上午09:44:26
+//	 * @serverComment
+//	 *			预览模板（展示图片）
+//	 * @param jsonTplMetaData 前端传来的（新绘）模板的元数据信息（宽度、高度等）
+//	 * @return String
+//	 *          预览图片的url（返给前端显示出来）
+//	 */
+//	@Override
+//	public String previewTemplate(JSONObject jsonTplMetaData) throws IOException, NoSuchFieldException, IllegalAccessException {
+//		String[] strArrayPrepared = ImageBackendingUtils.preparePreview(PREVIEW_IMAGE_FORMAT);
+//
+//		if (strArrayPrepared == null) {
+//			return "";
+//		}
+//
+//		//JSONObject.parseObject(jsonTplMetaData.getString("stage"))会报错-实参的结果是由=号分割的LinkedHashMap结构！
+//		JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
+//
+//		int iTplWidth = jsonStage.getIntValue("w");
+//		int iTplHeight = jsonStage.getIntValue("h");
+//
+//		// （内嵌的）框型的起始点坐标
+//		int iX, iY;
+//
+//		Color colorShapeBG = null, colorBorder = null, colorText;
+//		Font fontForText;
+//        FontMetrics fontMetrics;
+//        String strFontFamily, strFontSize;
+//        int iFontSize;
+//
+//		// 1.处理（底图）模板的描绘......
+//
+//		// 新建画布（底图）
+//		BufferedImage image = new BufferedImage(iTplWidth, iTplHeight, BufferedImage.TYPE_INT_BGR);
+//		Graphics2D g2D = image.createGraphics(); //创建画笔
+//
+//		// 为模板画（白色）背景色（默认黑色）
+//		g2D.setColor(Color.WHITE);
+//		g2D.fillRect(0, 0, iTplWidth, iTplHeight);
+//
+//		// 2.处理内嵌图形/文本等的描绘......
+//
+//		//List<EmbeddedRegion> templateList = JSONObject.parseArray(jsonTplMetaData.getJSONArray("templateList").toJSONString(), EmbeddedRegion.class);
+//		List<EmbeddedRegion> templateList = jsonTplMetaData.getJSONArray("templateList").toJavaList(EmbeddedRegion.class);
+//		templateList.sort(new RegionComparator());
+//
+//		//=====对于每个内嵌图形逐一处理...=====
+//
+//		String strShapeType, strBorderColor, strText, strTextColor, strBgColor;
+//		int iShapeWidth, iShapeHeight, iBorderWidth/*, iBorderRadius*/;
+//		boolean bHasBorder;
+//
+//		for (EmbeddedRegion regionLocal : templateList) {
+//			strShapeType = regionLocal.getShapeClass(); //jsonImgData.getString("class");
+//			iShapeWidth = regionLocal.getWidth(); //jsonImgData.getIntValue("width");
+//			iShapeHeight = regionLocal.getHeight(); //"height"
+//
+//			bHasBorder = regionLocal.isHasBorder();
+//			strBorderColor = regionLocal.getBorderColor(); //"borderColor"
+//			iBorderWidth = regionLocal.getBorderWidth(); //"borderWidth"
+//			//iBorderRadius = regionLocal.getBorderRadius(); //备用
+//			strText = regionLocal.getText(); //"text"
+//			strTextColor = regionLocal.getTextColor(); //"textColor"
+//			strBgColor = regionLocal.getBgColor(); //"bgcolor"
+//
+//			strFontFamily = regionLocal.getFontFamily(); //字体名称（例如zfull，表示Zfull-GB）
+//			strFontSize = regionLocal.getFontSize(); //字体大小（例如，18px）
+//
+//			if (StrUtil.isNotEmpty(strFontSize)) {
+//				iFontSize = Integer.parseInt(strFontSize); //现传字面数字了（原实现："18px"->"18"->18；不排除以后继续附加px）
+//			} else {
+//				iFontSize = TEXT_FONTSIZE_DEFAULT; //没有提供，则设置为默认值
+//			}
+//
+//			if (StrUtil.isNotEmpty(strBgColor)) {
+//				if (strBgColor.equals("transparent")) {
+//					colorShapeBG = Color.WHITE; //框型背景色
+//				} else {
+//					colorShapeBG = (Color) Color.class.getField(strBgColor).get(null); //...
+//				}
+//			}
+//
+//            if (StrUtil.isNotEmpty(strBorderColor)) {
+//                colorBorder = (Color) Color.class.getField(strBorderColor).get(null); //框型边缘色
+//            }
+//
+//			colorText = (Color) Color.class.getField(strTextColor).get(null); //文本前景色
+//
+//			// 2.1处理内嵌框型的描绘...
+//
+//			iX = regionLocal.getOffsetX();
+//			iY = regionLocal.getOffsetY();
+//
+//			if (bHasBorder) {
+//			    if (colorBorder != null) {
+//                    g2D.setColor(colorBorder);
+//                }
+//
+//				g2D.setStroke(new BasicStroke(iBorderWidth)); //框型的边缘粗度
+//			}
+//
+//			switch (strShapeType) {
+//				case "rect": //矩形
+//					// 绘制框型的外观（边线）
+//					g2D.drawRect(iX, iY, iShapeWidth, iShapeHeight);
+//
+//					// 为此框型填充底色（默认白色）
+//					g2D.setColor(colorShapeBG);
+//					if (strBgColor.equals("transparent")) {
+//						g2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0));
+//					}
+//					g2D.fillRect(iX + 1, iY + 1, iShapeWidth - 1, iShapeHeight - 1); //偏移1是因为左上角两条边线显示不出
+//					break;
+//				case "oval": //椭圆（圆形为其特例，即width=height时的椭圆）
+//					// ...
+//					g2D.drawOval(iX, iY, iShapeWidth, iShapeHeight);
+//
+//					// ...
+//					g2D.setColor(colorShapeBG);
+//					g2D.fillOval(iX, iY, iShapeWidth, iShapeHeight);
+//					break;
+//				case "arc": //弧形
+//					// ...
+//					g2D.drawArc(iX, iY, iShapeWidth, iShapeHeight, 30, 60); //测试数据（待接收传参）
+//
+//					// ...
+//					g2D.setColor(colorShapeBG);
+//					g2D.fillArc(iX, iY, iShapeWidth, iShapeHeight, 30, 60); //...
+//					break;
+//				case "roundRect": //圆角矩形
+//					// ...
+//					g2D.drawRoundRect(iX, iY, iShapeWidth, iShapeHeight, 40, 80); //...
+//
+//					// ...
+//					g2D.setColor(colorShapeBG);
+//					g2D.fillRoundRect(iX, iY, iShapeWidth, iShapeHeight, 40, 80); //...
+//					break;
+//				case "polyGon": //多边形
+//					// 以六边形为例
+//					Polygon polygon = new Polygon(new int[]{10, 180, 90, 110, 130, 50}, new int[]{15, 55, 95, 115, 135, 180}, 6); //...
+//					// ...
+//					g2D.drawPolygon(polygon);
+//
+//					// ...
+//					g2D.setColor(colorShapeBG);
+//					g2D.fillPolygon(polygon);
+//					break;
+//				default:
+//					break;
+//			}
+//
+//			// 2.2处理内嵌文本的描绘...
+//
+//			if (StrUtil.isNotEmpty(strText)) {
+//				if (strFontFamily.toLowerCase().equals("zfull")) {
+//					fontForText = new Font("Zfull-GB", Font.PLAIN, iFontSize);
+//				} else {
+//					fontForText = new Font(strFontFamily, Font.PLAIN, iFontSize);
+//				}
+//
+//				AttributedString attrString = new AttributedString(strText);
+//				attrString.addAttribute(TextAttribute.FONT, fontForText);
+//				attrString.addAttribute(TextAttribute.FOREGROUND, colorText);
+//
+//				// 其他可能用到的属性（待接收传参）...例如：
+//				//attrString.addAttribute(TextAttribute.STRIKETHROUGH, TextAttribute.STRIKETHROUGH_ON);
+//				//attrString.addAttribute(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+//
+//				fontMetrics = g2D.getFontMetrics(fontForText);
+//				//int iTextWidth = fontMetrics.stringWidth(strText);
+//				int iFontHeight = fontMetrics.getHeight();
+//
+//				// 使文本位置居中（或者接收传参）...
+//				//int iTextWidthTrimed = (iShapeWidth - iTextWidth) / 2;
+//				//int iTextHeightTrimed = (iShapeHeight - iFontHeight) / 2;
+//				//g2D.drawString(attrString.getIterator(), iX + iTextWidthTrimed, iY + iTextHeightTrimed);
+//
+//				// 使文本从内嵌框型的左上角开始绘制（或者接收传参）...
+//				g2D.drawString(attrString.getIterator(), iX, iY + Math.round(0.8 * iFontHeight)); //纵向调整（使得文本落于框型内）
+//			}
+//		}
+//
+//		g2D.dispose(); //释放画笔资源
+//
+//		ImageIO.write(image, PREVIEW_IMAGE_FORMAT, new File(strArrayPrepared[0]));
+//
+//		///ByteArrayOutputStream byteArrayOS = new ByteArrayOutputStream();
+//
+//		///ImageIO.write(image, PREVIEW_IMAGE_FORMAT, byteArrayOS);
+//		///byte[] bytes = byteArrayOS.toByteArray();
+//
+//		///return String.format("data:image/jpeg;base64,%s", Base64.getEncoder().encodeToString(bytes).trim());
+//
+//		return strArrayPrepared[1];
+//	}
+//
 	/**
 	 * @author zsj
-	 * @DateTime 2022年9月13日 上午09:44:26
+	 * @DateTime 2022年9月27日 上午10:12:58
 	 * @serverComment
 	 *			预览模板（展示图片）
 	 * @param jsonTplMetaData 前端传来的（新绘）模板的元数据信息（宽度、高度等）
@@ -104,27 +300,17 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 	 *          预览图片的url（返给前端显示出来）
 	 */
 	@Override
-	public String previewTemplate(JSONObject jsonTplMetaData) throws IOException, NoSuchFieldException, IllegalAccessException {
+	public String previewTemplate(JSONObject jsonTplMetaData) throws NoSuchFieldException, IllegalAccessException, IOException, WriterException {
 		String[] strArrayPrepared = ImageBackendingUtils.preparePreview(PREVIEW_IMAGE_FORMAT);
 
 		if (strArrayPrepared == null) {
 			return "";
 		}
 
-		//JSONObject.parseObject(jsonTplMetaData.getString("stage"))会报错-实参的结果是由=号分割的LinkedHashMap结构！
 		JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
 
 		int iTplWidth = jsonStage.getIntValue("w");
 		int iTplHeight = jsonStage.getIntValue("h");
-
-		// （内嵌的）框型的起始点坐标
-		int iX, iY;
-
-		Color colorShapeBG = null, colorBorder = null, colorText;
-		Font fontForText;
-        FontMetrics fontMetrics;
-        String strFontFamily, strFontSize;
-        int iFontSize;
 
 		// 1.处理（底图）模板的描绘......
 
@@ -136,158 +322,36 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 		g2D.setColor(Color.WHITE);
 		g2D.fillRect(0, 0, iTplWidth, iTplHeight);
 
-		// 2.处理内嵌图形/文本等的描绘......
+		// 2.处理内嵌图形（文本）、条形码、二维码等的描绘......
 
-		//List<EmbeddedRegion> templateList = JSONObject.parseArray(jsonTplMetaData.getJSONArray("templateList").toJSONString(), EmbeddedRegion.class);
+		String strShapeType; //形状类别
+
 		List<EmbeddedRegion> templateList = jsonTplMetaData.getJSONArray("templateList").toJavaList(EmbeddedRegion.class);
 		templateList.sort(new RegionComparator());
 
 		//=====对于每个内嵌图形逐一处理...=====
 
-		String strShapeType, strBorderColor, strText, strTextColor, strBgColor;
-		int iShapeWidth, iShaperHeight, iBorderWidth/*, iBorderRadius*/;
-		boolean bHasBorder;
-
 		for (EmbeddedRegion regionLocal : templateList) {
-			strShapeType = regionLocal.getShapeClass(); //jsonImgData.getString("class");
-			iShapeWidth = regionLocal.getWidth(); //jsonImgData.getIntValue("width");
-			iShaperHeight = regionLocal.getHeight(); //"height"
+			strShapeType = regionLocal.getShapeClass().toLowerCase(); //jsonImgData.getString("class");
 
-			bHasBorder = regionLocal.isHasBorder();
-			strBorderColor = regionLocal.getBorderColor(); //"borderColor"
-			iBorderWidth = regionLocal.getBorderWidth(); //"borderWidth"
-			//iBorderRadius = regionLocal.getBorderRadius(); //备用
-			strText = regionLocal.getText(); //"text"
-			strTextColor = regionLocal.getTextColor(); //"textColor"
-			strBgColor = regionLocal.getBgColor(); //"bgcolor"
-
-			strFontFamily = regionLocal.getFontFamily(); //字体名称（例如zfull，表示Zfull-GB）
-			strFontSize = regionLocal.getFontSize(); //字体大小（例如，18px）
-
-			if (StrUtil.isNotEmpty(strFontSize)) {
-				iFontSize = Integer.parseInt(strFontSize); //现传字面数字了（原实现："18px"->"18"->18；不排除以后继续附加px）
-			} else {
-				iFontSize = TEXT_FONTSIZE_DEFAULT; //没有提供，则设置为默认值
+			if (!strShapeType.contains("barcode") && !strShapeType.contains("qrcode")) {
+				image = ImageBackendingUtils.shapeDraw(image, regionLocal);
+				continue;
 			}
 
-			if (StrUtil.isNotEmpty(strBgColor)) {
-				if (strBgColor.equals("transparent")) {
-					colorShapeBG = Color.WHITE; //框型背景色
-				} else {
-					colorShapeBG = (Color) Color.class.getField(strBgColor).get(null); //...
-				}
+			if (strShapeType.equals("barcode")) {
+				image = ImageBackendingUtils.barcodeDraw(image, regionLocal);
+				continue;
 			}
 
-            if (StrUtil.isNotEmpty(strBorderColor)) {
-                colorBorder = (Color) Color.class.getField(strBorderColor).get(null); //框型边缘色
-            }
-
-			colorText = (Color) Color.class.getField(strTextColor).get(null); //文本前景色
-
-			// 2.1处理内嵌框型的描绘...
-
-			iX = regionLocal.getOffsetX();
-			iY = regionLocal.getOffsetY();
-
-			if (bHasBorder) {
-			    if (colorBorder != null) {
-                    g2D.setColor(colorBorder);
-                }
-
-				g2D.setStroke(new BasicStroke(iBorderWidth)); //框型的边缘粗度
-			}
-
-			switch (strShapeType) {
-				case "rect": //矩形
-					// 绘制框型的外观（边线）
-					g2D.drawRect(iX, iY, iShapeWidth, iShaperHeight);
-
-					// 为此框型填充底色（默认白色）
-					g2D.setColor(colorShapeBG);
-					if (strBgColor.equals("transparent")) {
-						g2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0));
-					}
-					g2D.fillRect(iX + 1, iY + 1, iShapeWidth - 1, iShaperHeight - 1); //偏移1是因为左上角两条边线显示不出
-					break;
-				case "oval": //椭圆（圆形为其特例，即width=height时的椭圆）
-					// ...
-					g2D.drawOval(iX, iY, iShapeWidth, iShaperHeight);
-
-					// ...
-					g2D.setColor(colorShapeBG);
-					g2D.fillOval(iX, iY, iShapeWidth, iShaperHeight);
-					break;
-				case "arc": //弧形
-					// ...
-					g2D.drawArc(iX, iY, iShapeWidth, iShaperHeight, 30, 60); //测试数据（待接收传参）
-
-					// ...
-					g2D.setColor(colorShapeBG);
-					g2D.fillArc(iX, iY, iShapeWidth, iShaperHeight, 30, 60); //...
-					break;
-				case "roundRect": //圆角矩形
-					// ...
-					g2D.drawRoundRect(iX, iY, iShapeWidth, iShaperHeight, 40, 80); //...
-
-					// ...
-					g2D.setColor(colorShapeBG);
-					g2D.fillRoundRect(iX, iY, iShapeWidth, iShaperHeight, 40, 80); //...
-					break;
-				case "polyGon": //多边形
-					// 以六边形为例
-					Polygon polygon = new Polygon(new int[]{10, 180, 90, 110, 130, 50}, new int[]{15, 55, 95, 115, 135, 180}, 6); //...
-					// ...
-					g2D.drawPolygon(polygon);
-
-					// ...
-					g2D.setColor(colorShapeBG);
-					g2D.fillPolygon(polygon);
-					break;
-				default:
-					break;
-			}
-
-			// 2.2处理内嵌文本的描绘...
-
-			if (StrUtil.isNotEmpty(strText)) {
-				if (strFontFamily.toLowerCase().equals("zfull")) {
-					fontForText = new Font("Zfull-GB", Font.PLAIN, iFontSize);
-				} else {
-					fontForText = new Font(strFontFamily, Font.PLAIN, iFontSize);
-				}
-
-				AttributedString attrString = new AttributedString(strText);
-				attrString.addAttribute(TextAttribute.FONT, fontForText);
-				attrString.addAttribute(TextAttribute.FOREGROUND, colorText);
-
-				// 其他可能用到的属性（待接收传参）...例如：
-				//attrString.addAttribute(TextAttribute.STRIKETHROUGH, TextAttribute.STRIKETHROUGH_ON);
-				//attrString.addAttribute(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
-
-				fontMetrics = g2D.getFontMetrics(fontForText);
-				//int iTextWidth = fontMetrics.stringWidth(strText);
-				int iFontHeight = fontMetrics.getHeight();
-
-				// 使文本位置居中（或者接收传参）...
-				//int iTextWidthTrimed = (iShapeWidth - iTextWidth) / 2;
-				//int iTextHeightTrimed = (iShaperHeight - iFontHeight) / 2;
-				//g2D.drawString(attrString.getIterator(), iX + iTextWidthTrimed, iY + iTextHeightTrimed);
-
-				// 使文本从内嵌框型的左上角开始绘制（或者接收传参）...
-				g2D.drawString(attrString.getIterator(), iX, iY + Math.round(0.8 * iFontHeight)); //纵向调整（使得文本落于框型内）
+			if (strShapeType.equals("qrcode")) {
+				image = ImageBackendingUtils.qrcodeDraw(image, regionLocal);
 			}
 		}
 
 		g2D.dispose(); //释放画笔资源
 
 		ImageIO.write(image, PREVIEW_IMAGE_FORMAT, new File(strArrayPrepared[0]));
-
-		///ByteArrayOutputStream byteArrayOS = new ByteArrayOutputStream();
-
-		///ImageIO.write(image, PREVIEW_IMAGE_FORMAT, byteArrayOS);
-		///byte[] bytes = byteArrayOS.toByteArray();
-
-		///return String.format("data:image/jpeg;base64,%s", Base64.getEncoder().encodeToString(bytes).trim());
 
 		return strArrayPrepared[1];
 	}
@@ -421,8 +485,8 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 		JSONObject qrConfig = jsonObj.getJSONObject("qrConfig");
 
 		String strContent = qrConfig.getString("text");
-        String strFGColor = qrConfig.getString("textColor");
-        String strBGColor = qrConfig.getString("bgcolor");
+        String strFGColor = qrConfig.getString("foreground");
+        String strBGColor = qrConfig.getString("background");
 
         ImageBackendingUtils.getQrCodeFilePath(strContent, DEFAULT_QR_CODE_WIDTH, DEFAULT_QR_CODE_HEIGHT, strFGColor, strBGColor, strArrayPrepared[0]);
 

@@ -1,5 +1,6 @@
 package com.vanvov.modules.template.domain;
 
+import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.annotation.JSONField;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -18,7 +19,7 @@ import java.io.Serializable;
 @Setter
 @EqualsAndHashCode(of={"id"})
 public class EmbeddedRegion implements Serializable {
-    private static final long serialVersionUID = 8200570246736477611L;
+    private static final long serialVersionUID = 1145674320954174844L;
 
     private String id;
 
@@ -41,11 +42,17 @@ public class EmbeddedRegion implements Serializable {
     private boolean hasBorder;
     private int borderWidth;
     private String borderColor;
-    private int borderRadius;
+    private int borderRadius; //圆角的弧度
 
     private String text;
     private String textColor;
 
     @JSONField(name = "z")
     private int zOrder; //图层顺序（数字越大，越在上层）
+
+    @JSONField(name = "barcodeConfig")
+    private JSONObject jsonBarcode;
+
+    @JSONField(name = "qrConfig")
+    private JSONObject jsonQrcode;
 }
