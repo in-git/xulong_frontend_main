@@ -17,6 +17,7 @@ export function previewTpl(data) {
     data,
   });
 }
+
 // 生成条形码
 export function previewBarCode(data) {
   return request({
@@ -25,6 +26,7 @@ export function previewBarCode(data) {
     data,
   });
 }
+
 // 生成二维码
 export function previewQrCode(data) {
   return request({

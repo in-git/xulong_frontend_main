@@ -189,9 +189,10 @@
             <div class="text-bold">模板列表</div>
             <ul class="template-list" v-loading="template.list.length === 0">
               <li
-                class="template-item mb-4 relative"
+                class="template-item mb-4 relative cursor-pointer"
                 v-for="(v, k) in template.list"
                 :key="k"
+                @click="selectTemplate(v,k)"
               >
                 <div
                   class="template-name px-2 text-gray"
@@ -204,9 +205,10 @@
           <!-- 预览模式 ,-->
           <div class="flex-5 p-4 bg-white flex flex-col">
             <div class="flex-1 preview">
+              <!-- 未绑定状态 -->
               <div
                 class="empty flex flex-s flex-col h-100"
-                v-if="!showGoodsTable"
+                v-if="modeOfView == 'unbinding'"
               >
                 <img src="@/assets/images/empty-cat.svg" alt="empty-cat" />
                 <div class="my-4">目前没有绑定商品</div>
@@ -221,7 +223,7 @@
               </div>
 
               <!-- 商品列表 -->
-              <div v-else>
+              <div v-if="modeOfView == 'goods-table'">
                 <ul>
                   <el-table :data="goodsList" style="width: 100%">
                     <el-table-column
@@ -247,6 +249,16 @@
                     </el-table-column>
                   </el-table>
                 </ul>
+              </div>
+
+              <!-- 显示预览图 -->
+              <div class="preview-image" v-if="modeOfView == 'preview-image'">
+                <img src="" alt="" />
+              </div>
+
+              <!-- 点击选择模板 -->
+              <div class="has-binded flex-s text-gray" v-if="modeOfView == 'binding'">
+                选择模板进行预览
               </div>
             </div>
 
@@ -292,455 +304,11 @@
 </template>
 
 <script>
-import BaseContainer from "@/views/core/components/base-container.vue";
-import { delPriceTag, listPriceTag } from "@/api/priceTag/priceTag";
-import Empty from "@/views/core/components/empty.vue";
-import XText from "@/views/core/components/x-text.vue";
-import Drag from "@/views/core/components/drag.vue";
-import { listTemplate } from "@/api/template/template";
-import { listGoods } from "@/api/goods/goods";
+import data from "./device";
 export default {
-  mounted() {
-    this.listPriceTag();
-  },
-  components: {
-    BaseContainer,
-    Empty,
-    XText,
-    Drag,
-  },
-  data() {
-    return {
-      keyword: "",
-      /* 设备列表,核心 */
-      devicedList: [],
-      /* 查询参数 */
-      queryParams: {
-        pageNum: 1,
-        pageSize: 60,
-        status: undefined,
-        totalPage: 0,
-      },
-      /* 鼠标右键 */
-      menu: {
-        x: 0,
-        y: 0,
-        show: false,
-        list: [
-          /* 打开绑定 */
-          {
-            text: "更多",
-            action: () => {
-              var item = this.devicedList.find((item) => {
-                if (item.checked) return item;
-              });
-              this.openBindView(item);
-            },
-          },
-          /* 删除某项 */
-          {
-            text: "删除",
-            action: () => {
-              this.deleteCheckedItems();
-            },
-          },
-        ],
-      },
-      /* 绑定界面 */
-      banding: {
-        show: false,
-        /* 双击赋予数据 */
-        data: null,
-      },
-      /* 模板相关配置 */
-      template: {
-        loading: true,
-        list: [],
-      },
-      /* 商品数据列表 */
-      goodsList: [],
-      /* 显示商品列表 */
-      showGoodsTable: false,
-      /* 已经选好的商品 */
-      selectedGoods: "",
-    };
-  },
-  methods: {
-    /* 选择商品,绑定商品 */
-    selectGoods(row, index) {
-      this.selectedGoods = row;
-      this.showGoodsTable = false;
-    },
-    /* 上线 */
-    online() {},
-    /* 上一页 */
-    prePage() {
-      var { pageNum } = this.queryParams;
-      if (pageNum > 0) {
-        this.queryParams.pageNum--;
-        this.listPriceTag();
-      }
-    },
-    /* 下一页 */
-    nextPage() {
-      var { pageNum, totalPage } = this.queryParams;
-      if (pageNum < totalPage) {
-        this.queryParams.pageNum++;
-        this.listPriceTag();
-      }
-    },
-    /* 菜单的一些操作 */
-    menuAction(item) {
-      this.menu.show = false;
-      item.action(item);
-    },
-    /* 选择某一个列表元素 */
-    selectDevice(item) {
-      item.checked = true;
-    },
-    /* 获取已经选中的元素 */
-    getChecked() {
-      return this.devicedList.filter((item) => {
-        if (item.checked) {
-          return item;
-        }
-      });
-    },
-    /* 查询商品列表 */
-    listGoods() {
-      this.showGoodsTable = true;
-      listGoods().then((res) => {
-        console.log(res.rows);
-        this.goodsList = res.rows;
-      });
-    },
-    /* 选择&反选 */
-    toggleChecked(item) {
-      item.checked = !item.checked;
-    },
-    /* 查询列表信息 */
-    listPriceTag() {
-      listPriceTag(this.queryParams).then((res) => {
-        this.devicedList = [];
-        for (let index = 0; index < res.rows.length; index++) {
-          res.rows[index].checked = false;
-          this.devicedList.push(res.rows[index]);
-        }
-        // this.devicedList = res.rows;
-        this.queryParams.totalPage = Math.ceil(
-          res.total / this.queryParams.pageSize
-        );
-      });
-    },
-    /* 获取所有模板 */
-    getTemplate() {
-      listTemplate().then((res) => {
-        this.template.list = res.rows;
-      });
-    },
-    /* 鼠标右键 */
-    itemContextmenu(item) {
-      console.log(item);
-      this.unSelectAll();
-      item.checked = true;
-      const { x, y } = window.event;
-      window.event.preventDefault();
-      this.menu.x = x;
-      this.menu.y = y;
-      this.menu.show = true;
-    },
-    /* 全选所有 */
-    selectAll() {
-      this.devicedList.forEach((item) => {
-        item.checked = true;
-      });
-    },
-    /* 反选所有 */
-    unSelectAll() {
-      this.devicedList.forEach((item) => {
-        item.checked = false;
-      });
-    },
-    /* 删除选中的元素 */
-    deleteCheckedItems() {
-      var checkedList = this.getChecked();
-      this.$confirm(`将永久删除选中的${checkedList.length}项内容?`, "提示", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning",
-      })
-        .then(() => {
-          let count = 0;
-          checkedList.forEach((item) => {
-            delPriceTag(item.tagId).then((res) => {
-              if (res.code === 200) {
-                count++;
-              }
-            });
-            if (checkedList.length === count) {
-              this.$message({
-                type: "success",
-                message: `成功删除${count}`,
-              });
-            }
-          });
-
-          this.listPriceTag();
-        })
-        .catch(() => {
-          this.$message({
-            type: "info",
-            message: "已取消删除",
-          });
-        });
-    },
-    /*  关闭绑定页面*/
-    closeBindingView() {
-      this.banding.show = false;
-      this.template.list = [];
-    },
-    /*  */
-    openBindView(item) {
-      this.getTemplate();
-      this.banding.show = true;
-      this.banding.data = item;
-    },
-  },
-  computed: {
-    /*  */
-    keymap() {
-      return {
-        delete: () => {
-          this.deleteCheckedItems();
-        },
-        "ctrl+a": () => {
-          this.selectAll();
-        },
-        ESC: () => {
-          this.unSelectAll();
-        },
-      };
-    },
-  },
+  mixins: [data],
 };
 </script>
 <style lang="scss" scoped>
-$green: #13ce66;
-$primary: #1890ff;
-.banch-actions {
-  $w: 600px;
-  bottom: 0;
-  width: $w;
-  left: calc(50% - 300px);
-  border-top-right-radius: 10px;
-  border-top-left-radius: 10px;
-  background-color: white;
-  box-shadow: 0 0 10px rgba(128, 128, 128, 0.411);
-}
-/* 绑定界面 */
-.banding {
-  position: fixed;
-  width: 100vw;
-  height: 100vh;
-  padding: 20px;
-  background-color: #5f5f5f9c;
-  top: 0;
-  left: 0;
-  z-index: 10000;
-  .banding-view {
-    column-gap: 16px;
-    margin-top: 16px;
-    .preview {
-      border: 1px solid #eee;
-    }
-    .template-name {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      line-height: 25px;
-      background: linear-gradient(top, #f5f5f5, #8080803b);
-    }
-  }
-  .template-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: 20px;
-    margin-top: 16px;
-    min-height: 580px;
-  }
-  .template-item {
-    min-height: 100px;
-    background-color: #f5f5f5;
-    border-radius: 5px;
-  }
-  .nav {
-    background-color: white;
-  }
-  .banding-tag {
-    background-color: #188fffb7;
-    border: 1px solid $primary;
-    color: white;
-    border-radius: 2px;
-  }
-  .bg-white {
-    background-color: white;
-  }
-  /* 内部结构 */
-  .inner {
-    background-color: #f5f5f5;
-    position: absolute;
-    width: 80vw;
-    height: 80vh;
-    left: 10vw;
-    top: 10vh;
-    border-radius: 5px;
-    overflow: hidden;
-    min-width: 1200px;
-  }
-  .banding-action {
-    flex-basis: 40px;
-    margin-top: 16px;
-    background-color: white;
-    display: flex;
-    align-items: center;
-  }
-}
-/* 菜单 */
-.menu {
-  box-shadow: 0 0 5px #38383854;
-  background-color: black;
-  border-radius: 2px;
-  user-select: none;
-  color: white;
-  line-height: 25px;
-  li {
-    min-width: 150px;
-    border-radius: 2px;
-    &:last-child {
-      margin-bottom: 0 !important;
-    }
-    &:hover {
-      background-color: $primary;
-    }
-  }
-  .text {
-    flex: 1;
-    text-align: center;
-  }
-}
-/* 分页 */
-.pages {
-  position: fixed;
-  left: 50%;
-  bottom: 5px;
-}
-.tag-preview {
-  position: absolute;
-  left: 0;
-  top: 0%;
-}
-.card-list {
-  user-select: none;
-  ul {
-    $gap: 20px;
-    column-gap: $gap;
-    row-gap: $gap / 2;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, 230px);
-    place-items: center;
-    justify-content: space-between;
-  }
-  li {
-    width: 230px;
-    border: 1px solid #eee;
-    border-radius: 2px;
-    position: relative;
-    min-height: 180px;
-  }
-  li.active {
-    border: 1px solid $primary;
-  }
-}
-.edit {
-  button {
-    padding: 0;
-  }
-}
-
-div.dot {
-  $wh: 4px;
-  width: $wh;
-  height: $wh;
-  border-radius: 50%;
-}
-div.progress {
-  width: 60px;
-  background-color: white;
-  border: 1px solid $green;
-  border-radius: 5px;
-  height: 10px;
-  padding: 1px;
-  div.percent {
-    width: 100%;
-    height: 100%;
-    border-radius: 5px;
-    background-color: $green;
-  }
-}
-.text-desc {
-  width: 35px;
-  display: inline-block;
-}
-.device {
-  height: 100%;
-}
-.text-gray {
-  color: #999;
-}
-.mini-button ::v-deep button {
-  padding: 0;
-}
-.m-auto {
-  margin: auto;
-}
-.tag-photo {
-  background-color: #f8f8f8;
-  min-height: 90px;
-  border-radius: 5px;
-  position: relative;
-  .tag-size {
-    position: absolute;
-    bottom: 5px;
-    left: 5px;
-  }
-}
-
-%status {
-  $wh: 8px;
-  width: $wh;
-  height: $wh;
-  border-radius: 50%;
-  display: inline-block;
-}
-.online {
-  @extend %status;
-  background-color: $green;
-}
-
-.offline {
-  @extend %status;
-  background-color: gray;
-}
-
-.goods-name {
-  width: 64px;
-  text-align: center;
-}
-::v-deep table {
-  table-layout: fixed !important;
-  .cell {
-    white-space: nowrap;
-  }
-}
+@import "./index";
 </style>
