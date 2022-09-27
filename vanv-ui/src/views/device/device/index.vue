@@ -10,7 +10,16 @@
             <span>添加价签</span>
           </el-button>
         </div>
-
+        <div v-if="getChecked().length > 1" class="flex align-center">
+          <div class="text-gray mr-4 text-10">
+            共选中 <span class="text-blue">{{ getChecked().length }}</span> 项
+          </div>
+          <el-button plain type="info" size="mini">批量上线</el-button>
+          <el-button plain type="info" size="mini">批量下线</el-button>
+          <el-button plain type="info" size="mini">批量解绑商品</el-button>
+          <el-button plain type="info" size="mini">批量解绑模板</el-button>
+          <el-button plain type="danger" size="mini">批量删除</el-button>
+        </div>
         <div class="flex align-center">
           <div class="text-nowrap mr-4 text-gray">
             <el-button type="text" size="mini">
@@ -90,20 +99,28 @@
               <el-divider direction="vertical"></el-divider>
               <!-- 在线状态 -->
               <div class="flex align-center flex-col" v-if="v.status === 1">
-                <div>
-                  <span class="online mr-1"></span>
-                  <span class="text-8 text-green">在线</span>
-                </div>
+                <el-tooltip content="下线该价签" placement="top">
+                  <div>
+                    <span class="offline mr-1"></span>
+                    <span class="text-8 text-gray">在线</span>
+                  </div>
+                </el-tooltip>
               </div>
 
               <!-- 离线状态 -->
 
               <!-- 在线状态 -->
-              <div class="flex align-center flex-col" v-else>
-                <div>
-                  <span class="offline mr-1"></span>
-                  <span class="text-8 text-gray">离线</span>
-                </div>
+              <div
+                class="flex align-center flex-col cursor-pointer"
+                v-else
+                @click.stop="online"
+              >
+                <el-tooltip content="上线该价签" placement="top">
+                  <div>
+                    <span class="offline mr-1"></span>
+                    <span class="text-8 text-gray">离线</span>
+                  </div>
+                </el-tooltip>
               </div>
               <el-divider direction="vertical"></el-divider>
               <div>
@@ -118,8 +135,11 @@
             </div>
           </li>
         </ul>
-        <div v-else class="w-50 m-auto">
-          <empty :desc="'暂时没有商品'"></empty>
+        <div v-else class="w-50 m-auto text-center">
+          <empty :desc="'暂时没有发现价签'"></empty>
+          <el-button type="primary" size="mini" class="mt-4">
+            <span>添加一个</span>
+          </el-button>
         </div>
       </div>
     </base-container>
@@ -283,6 +303,8 @@ export default {
     };
   },
   methods: {
+    /* 上线 */
+    online() {},
     /* 上一页 */
     prePage() {
       var { pageNum } = this.queryParams;
@@ -307,6 +329,14 @@ export default {
     /* 选择某一个列表元素 */
     selectDevice(item) {
       item.checked = true;
+    },
+    /* 获取已经选中的元素 */
+    getChecked() {
+      return this.devicedList.filter((item) => {
+        if (item.checked) {
+          return item;
+        }
+      });
     },
     /* 选择&反选 */
     toggleChecked(item) {
@@ -351,30 +381,36 @@ export default {
     },
     /* 删除选中的元素 */
     deleteCheckedItems() {
-      this.devicedList.forEach((item) => {
-        if (item.checked) {
-          this.$confirm("此操作将永久删除该项, 是否继续?", "提示", {
-            confirmButtonText: "确定",
-            cancelButtonText: "取消",
-            type: "warning",
-          })
-            .then(() => {
-              delPriceTag(item.tagId).then((res) => {
-                this.$message({
-                  type: "success",
-                  message: "删除成功!",
-                });
-                this.listPriceTag();
-              });
-            })
-            .catch(() => {
-              this.$message({
-                type: "info",
-                message: "已取消删除",
-              });
+      var checkedList = this.getChecked();
+      this.$confirm(`将永久删除选中的${checkedList.length}项内容?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          let count = 0;
+          checkedList.forEach((item) => {
+            delPriceTag(item.tagId).then((res) => {
+              if (res.code === 200) {
+                count++;
+              }
             });
-        }
-      });
+            if (checkedList.length === count) {
+              this.$message({
+                type: "success",
+                message: `成功删除${count}`,
+              });
+            }
+          });
+
+          this.listPriceTag();
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消删除",
+          });
+        });
     },
     /*  关闭绑定页面*/
     closeBindingView() {
@@ -407,6 +443,16 @@ export default {
 <style lang="scss" scoped>
 $green: #13ce66;
 $primary: #1890ff;
+.banch-actions {
+  $w: 600px;
+  bottom: 0;
+  width: $w;
+  left: calc(50% - 300px);
+  border-top-right-radius: 10px;
+  border-top-left-radius: 10px;
+  background-color: white;
+  box-shadow: 0 0 10px rgba(128, 128, 128, 0.411);
+}
 /* 绑定界面 */
 .banding {
   position: fixed;
@@ -523,8 +569,9 @@ $primary: #1890ff;
   li {
     width: 230px;
     border: 1px solid #eee;
-    border-radius: 5px;
+    border-radius: 2px;
     position: relative;
+    min-height: 180px;
   }
   li.active {
     border: 1px solid $primary;

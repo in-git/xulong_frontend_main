@@ -35,11 +35,11 @@ import ColorPicker from "../../components/color-picker.vue";
 import ConfigCollapse from "../../components/config-collapse.vue";
 import ConfigPanel from "../../components/config-panel.vue";
 import empty from "../../components/empty.vue";
-import { previewBarCode } from "@/api/template/template";
 import { setById } from "../../mixin/store";
 import SliderSwitch from "../../components/slider-switch.vue";
 import { booleanList } from "../../data/common";
 import { getById } from "../../mixin/store.utils";
+import { createBarcode } from "@/api/tool/image";
 export default {
   components: { empty, ConfigCollapse, ConfigPanel, ColorPicker, SliderSwitch },
   data() {
@@ -69,18 +69,18 @@ export default {
         for (const key in this.config) {
           this.config[key] = item.barcodeConfig[key];
         }
-        
+
         this.preview();
       },
       immediate: true,
     },
     config: {
       handler() {
-        setById.call(this,this.id,{
-          barcodeConfig:{
-            ...this.config
-          }
-        })
+        setById.call(this, this.id, {
+          barcodeConfig: {
+            ...this.config,
+          },
+        });
         this.preview();
       },
       deep: true,
@@ -89,13 +89,12 @@ export default {
   },
   methods: {
     preview() {
-      previewBarCode(this.config).then((res) => {
+      createBarcode(this.config).then((res) => {
         const img = new Image();
         img.src = res.data;
         console.log("send", res);
         this.clear();
         img.onload = () => {
-          console.log(res);
           setById.call(this, this.id, {
             preview: res.data,
             w: img.width,

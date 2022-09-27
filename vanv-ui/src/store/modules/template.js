@@ -2,7 +2,7 @@ const state = {
   /* 模板样式配置 */
   stage: {
     /* 模板名称 */
-    name: "",
+    name: "模板" + new Date().getSeconds(),
     /* 画布宽度 */
     w: 640,
     /* 画布高度 */

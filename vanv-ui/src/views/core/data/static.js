@@ -149,8 +149,8 @@ export default [
       qrConfig: {
         text: "www.google.com.cn",
         size: 100,
-        background: "white",
-        foreground: "black",
+        bgcolor: "white",
+        textColor: "black",
         margin: 0,
         errorCorrectionLevel: "H",
       },

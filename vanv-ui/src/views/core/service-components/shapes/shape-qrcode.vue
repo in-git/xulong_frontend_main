@@ -26,7 +26,7 @@
 </template>
 
 <script>
-import { previewQrCode } from "@/api/template/template";
+import { createQrcode } from "@/api/tool/image";
 import { mapGetters } from "vuex";
 import ColorPicker from "../../components/color-picker.vue";
 import ConfigCollapse from "../../components/config-collapse.vue";
@@ -65,7 +65,7 @@ export default {
             ...this.config,
           },
         });
-        this.previewQrCode();
+        this.createQrcode();
       },
       immediate: true,
     },
@@ -73,21 +73,18 @@ export default {
       this.size = value.w;
     },
     "config.bgcolor"() {
-      this.previewQrCode();
+      this.createQrcode();
     },
     "config.textColor"() {
-      this.previewQrCode();
+      this.createQrcode();
     },
-    
   },
   computed: {
     ...mapGetters(["id", "templateList"]),
   },
   methods: {
-    previewQrCode() {
-      console.log(this.config);
-      previewQrCode(this.config).then((res) => {
-        console.log(res);
+    createQrcode() {
+      createQrcode(this.config).then((res) => {
         setById.call(this, this.id, {
           preview: res.data,
         });

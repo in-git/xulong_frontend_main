@@ -92,19 +92,24 @@ export default {
         console.log(res);
       });
     },
-    addTp(){
-       var data = {
+    addTp() {
+      var data = {
         templateList: this.templateList,
         stage: this.stage,
       };
-      addTpl(data).then(res=>{
+      addTpl(data).then((res) => {
         console.log(res);
-      })
-    }
+        if (res.code === 200) {
+          this.closeThisPage();
+           this.$message.success("添加成功")
+        }else{
+          this.$message.error("保存出错")
+        }
+      });
+    },
   },
   computed: {
-    ...mapGetters(["preview", "stage","templateList"]),
-  
+    ...mapGetters(["preview", "stage", "templateList"]),
   },
   filters: {
     value(value) {
