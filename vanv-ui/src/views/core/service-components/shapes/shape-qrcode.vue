@@ -26,7 +26,6 @@
 </template>
 
 <script>
-import { createQrcode } from "@/api/tool/image";
 import { mapGetters } from "vuex";
 import ColorPicker from "../../components/color-picker.vue";
 import ConfigCollapse from "../../components/config-collapse.vue";
@@ -34,6 +33,7 @@ import ConfigPanel from "../../components/config-panel.vue";
 import empty from "../../components/empty.vue";
 import { setById } from "../../mixin/store";
 import { getById } from "../../mixin/store.utils";
+import { previewQrCode } from "@/api/template/template";
 
 export default {
   components: { empty, ConfigCollapse, ConfigPanel, ColorPicker },
@@ -41,9 +41,9 @@ export default {
     return {
       config: {
         text: "www.google.com.cn",
-        size: 100,
-        bgcolor: "white",
-        textColor: "black",
+        size: 50,
+        background: "white",
+        foreground: "blue",
         margin: 0,
         errorCorrectionLevel: "H",
       },
@@ -65,7 +65,7 @@ export default {
             ...this.config,
           },
         });
-        this.createQrcode();
+        this.previewQrCode();
       },
       immediate: true,
     },
@@ -73,18 +73,18 @@ export default {
       this.size = value.w;
     },
     "config.bgcolor"() {
-      this.createQrcode();
+      this.previewQrCode();
     },
     "config.textColor"() {
-      this.createQrcode();
+      this.previewQrCode();
     },
   },
   computed: {
     ...mapGetters(["id", "templateList"]),
   },
   methods: {
-    createQrcode() {
-      createQrcode(this.config).then((res) => {
+    previewQrCode() {
+      previewQrCode(this.config).then((res) => {
         setById.call(this, this.id, {
           preview: res.data,
         });

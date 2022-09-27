@@ -153,12 +153,17 @@
             <span>绑定商品</span>
           </div>
           <div class="flex align-center">
-            <div>
+            <div class="flex align-center">
               <span class="px-4">已绑定商品</span>
               <span
                 class="banding-tag px-6 py-1"
+                v-if="banding.data.goodsName"
                 v-text="banding.data.goodsName"
               ></span>
+              <div v-else class="text-gray flex align-center">
+                <span class="text-gray mr-2">暂未绑定</span>
+                <el-button type="text" icon="el-icon-plus"></el-button>
+              </div>
             </div>
             <div class="flex align-center">
               <span class="px-4">价签ID</span>
@@ -178,31 +183,74 @@
             </div>
           </div>
         </div>
-
+        <!-- 绑定模块 -->
         <div class="flex-1 flex banding-view">
           <div class="flex-2 p-4 bg-white">
             <div class="text-bold">模板列表</div>
-            <ul class="template-list">
+            <ul class="template-list" v-loading="template.list.length === 0">
               <li
                 class="template-item mb-4 relative"
-                v-for="(v, k) in 4"
+                v-for="(v, k) in template.list"
                 :key="k"
               >
-                <div class="template-name px-2 text-gray">模板名字</div>
+                <div
+                  class="template-name px-2 text-gray"
+                  v-text="v.templateName"
+                ></div>
               </li>
             </ul>
           </div>
+          <!-- 绑定商品模式-->
+          <!-- 预览模式 ,-->
           <div class="flex-5 p-4 bg-white flex flex-col">
             <div class="flex-1 preview">
-              <!-- <img src="" alt=""> -->
-              <div class="empty flex flex-s flex-col h-100">
+              <div
+                class="empty flex flex-s flex-col h-100"
+                v-if="!showGoodsTable"
+              >
                 <img src="@/assets/images/empty-cat.svg" alt="empty-cat" />
                 <div class="my-4">目前没有绑定商品</div>
-                <el-button type="primary" class="px-4" size="mini">
+                <el-button
+                  type="primary"
+                  class="px-4"
+                  size="mini"
+                  @click="listGoods"
+                >
                   立即绑定
                 </el-button>
               </div>
+
+              <!-- 商品列表 -->
+              <div v-else>
+                <ul>
+                  <el-table :data="goodsList" style="width: 100%">
+                    <el-table-column
+                      prop="goodsName"
+                      label="商品名字"
+                      width="180"
+                    >
+                    </el-table-column>
+                    <el-table-column prop="salePrice" label="售价" width="180">
+                    </el-table-column>
+                    <el-table-column prop="createTime" label="创建时间">
+                    </el-table-column>
+                    <el-table-column prop="memberPrice" label="会员价">
+                    </el-table-column>
+                    <el-table-column label="操作">
+                      <template slot-scope="scope">
+                        <el-button
+                          size="mini"
+                          @click="selectGoods(scope.row, scope.$index)"
+                          >选择商品
+                        </el-button>
+                      </template>
+                    </el-table-column>
+                  </el-table>
+                </ul>
+              </div>
             </div>
+
+            <!-- 绑定 -->
             <div class="banding-action flex justify-right">
               <el-button type="text" size="mini" icon="el-icon-goods">
                 更换绑定商品
@@ -220,6 +268,8 @@
             </div>
           </div>
         </div>
+
+        <!-- end -->
       </div>
     </div>
 
@@ -247,6 +297,8 @@ import { delPriceTag, listPriceTag } from "@/api/priceTag/priceTag";
 import Empty from "@/views/core/components/empty.vue";
 import XText from "@/views/core/components/x-text.vue";
 import Drag from "@/views/core/components/drag.vue";
+import { listTemplate } from "@/api/template/template";
+import { listGoods } from "@/api/goods/goods";
 export default {
   mounted() {
     this.listPriceTag();
@@ -300,9 +352,25 @@ export default {
         /* 双击赋予数据 */
         data: null,
       },
+      /* 模板相关配置 */
+      template: {
+        loading: true,
+        list: [],
+      },
+      /* 商品数据列表 */
+      goodsList: [],
+      /* 显示商品列表 */
+      showGoodsTable: false,
+      /* 已经选好的商品 */
+      selectedGoods: "",
     };
   },
   methods: {
+    /* 选择商品,绑定商品 */
+    selectGoods(row, index) {
+      this.selectedGoods = row;
+      this.showGoodsTable = false;
+    },
     /* 上线 */
     online() {},
     /* 上一页 */
@@ -338,6 +406,14 @@ export default {
         }
       });
     },
+    /* 查询商品列表 */
+    listGoods() {
+      this.showGoodsTable = true;
+      listGoods().then((res) => {
+        console.log(res.rows);
+        this.goodsList = res.rows;
+      });
+    },
     /* 选择&反选 */
     toggleChecked(item) {
       item.checked = !item.checked;
@@ -354,6 +430,12 @@ export default {
         this.queryParams.totalPage = Math.ceil(
           res.total / this.queryParams.pageSize
         );
+      });
+    },
+    /* 获取所有模板 */
+    getTemplate() {
+      listTemplate().then((res) => {
+        this.template.list = res.rows;
       });
     },
     /* 鼠标右键 */
@@ -415,8 +497,11 @@ export default {
     /*  关闭绑定页面*/
     closeBindingView() {
       this.banding.show = false;
+      this.template.list = [];
     },
+    /*  */
     openBindView(item) {
+      this.getTemplate();
       this.banding.show = true;
       this.banding.data = item;
     },
@@ -426,7 +511,6 @@ export default {
     keymap() {
       return {
         delete: () => {
-          console.log("delete");
           this.deleteCheckedItems();
         },
         "ctrl+a": () => {
@@ -483,6 +567,7 @@ $primary: #1890ff;
     grid-template-columns: repeat(2, 1fr);
     column-gap: 20px;
     margin-top: 16px;
+    min-height: 580px;
   }
   .template-item {
     min-height: 100px;
@@ -651,5 +736,11 @@ div.progress {
 .goods-name {
   width: 64px;
   text-align: center;
+}
+::v-deep table {
+  table-layout: fixed !important;
+  .cell {
+    white-space: nowrap;
+  }
 }
 </style>
