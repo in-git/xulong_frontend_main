@@ -54,17 +54,26 @@
             <div class="mt-2 flex justify-between align-center">
               <div class="flex">
                 <div class="text-bold text-14 mr-2 flex align-center">
-                  <span class="mr-2">
-                    <i class="el-icon-s-goods text-blue"></i>
-                    {{ v.goodsName }}
-                  </span>
-                  <el-tag size="mini" type="info" class="flex align-center">
-                    <span class="online mr-1"></span>
-                    <span class="text-8">在线</span>
-                  </el-tag>
+                  <div class="mr-2 goods-name text-nowrap">
+                    <i class="el-icon-s-goods text-blue mr-2"></i>
+                    <span v-if="v.goodsName" class="text-nowrap">{{
+                      v.goodsName
+                    }}</span>
+                    <span v-else class="text-red">未绑定</span>
+                  </div>
                 </div>
               </div>
-              <div>模板名称</div>
+              <div v-if="v.templateId" class="binding-tag flex flex-s">
+                <x-text :text="v.templateName" :w="40"></x-text>
+              </div>
+              <div v-else>
+                <el-button
+                  type="text"
+                  size="mini"
+                  @click.stop.prevent="() => false"
+                  >绑定模板
+                </el-button>
+              </div>
             </div>
             <!-- 底部信息 -->
             <div class="mt-3 flex align-center justify-between">
@@ -77,6 +86,24 @@
                   class="mr-1"
                 />
                 <span>60%</span>
+              </div>
+              <el-divider direction="vertical"></el-divider>
+              <!-- 在线状态 -->
+              <div class="flex align-center flex-col" v-if="v.status === 1">
+                <div>
+                  <span class="online mr-1"></span>
+                  <span class="text-8 text-green">在线</span>
+                </div>
+              </div>
+
+              <!-- 离线状态 -->
+
+              <!-- 在线状态 -->
+              <div class="flex align-center flex-col" v-else>
+                <div>
+                  <span class="offline mr-1"></span>
+                  <span class="text-8 text-gray">离线</span>
+                </div>
               </div>
               <el-divider direction="vertical"></el-divider>
               <div>
@@ -151,9 +178,9 @@
               <div class="empty flex flex-s flex-col h-100">
                 <img src="@/assets/images/empty-cat.svg" alt="empty-cat" />
                 <div class="my-4">目前没有绑定商品</div>
-                <el-button type="primary" class="px-4" size="mini"
-                  >立即绑定</el-button
-                >
+                <el-button type="primary" class="px-4" size="mini">
+                  立即绑定
+                </el-button>
               </div>
             </div>
             <div class="banding-action flex justify-right">
@@ -167,9 +194,9 @@
                 icon="el-icon-edit"
               ></el-button>
 
-              <el-button type="primary" size="mini" @click="closeBindingView"
-                >保存</el-button
-              >
+              <el-button type="primary" size="mini" @click="closeBindingView">
+                保存
+              </el-button>
             </div>
           </div>
         </div>
@@ -181,7 +208,7 @@
       <div class="menu py-2">
         <ul>
           <li
-            class="flex px-3 mb-1 py-2 cursor-pointer"
+            class="flex px-3 mb-1 cursor-pointer"
             v-for="(v, k) in menu.list"
             :key="k"
             @click="menuAction(v)"
@@ -196,7 +223,7 @@
 
 <script>
 import BaseContainer from "@/views/core/components/base-container.vue";
-import { listPriceTag } from "@/api/priceTag/priceTag";
+import { delPriceTag, listPriceTag } from "@/api/priceTag/priceTag";
 import Empty from "@/views/core/components/empty.vue";
 import XText from "@/views/core/components/x-text.vue";
 import Drag from "@/views/core/components/drag.vue";
@@ -301,6 +328,7 @@ export default {
     },
     /* 鼠标右键 */
     itemContextmenu(item) {
+      console.log(item);
       this.unSelectAll();
       item.checked = true;
       const { x, y } = window.event;
@@ -325,7 +353,26 @@ export default {
     deleteCheckedItems() {
       this.devicedList.forEach((item) => {
         if (item.checked) {
-          console.log("删除", item.tagId);
+          this.$confirm("此操作将永久删除该项, 是否继续?", "提示", {
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            type: "warning",
+          })
+            .then(() => {
+              delPriceTag(item.tagId).then((res) => {
+                this.$message({
+                  type: "success",
+                  message: "删除成功!",
+                });
+                this.listPriceTag();
+              });
+            })
+            .catch(() => {
+              this.$message({
+                type: "info",
+                message: "已取消删除",
+              });
+            });
         }
       });
     },
@@ -435,6 +482,7 @@ $primary: #1890ff;
   border-radius: 2px;
   user-select: none;
   color: white;
+  line-height: 25px;
   li {
     min-width: 150px;
     border-radius: 2px;
@@ -551,5 +599,10 @@ div.progress {
 .offline {
   @extend %status;
   background-color: gray;
+}
+
+.goods-name {
+  width: 64px;
+  text-align: center;
 }
 </style>

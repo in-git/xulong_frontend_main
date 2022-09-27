@@ -1,6 +1,7 @@
 import { mapGetters } from "vuex";
 import {
   hideContextmenu,
+  openPreview,
   setPageType,
   showContextmenu,
 } from "../../mixin/addon.store";
@@ -13,7 +14,6 @@ import {
   resetSelectedGroup,
   setId,
 } from "../../mixin/store";
-import { getById } from "../../mixin/store.utils";
 import { collide } from "../../mixin/utils";
 
 /* 主画布的相关操作 */
@@ -50,6 +50,16 @@ export default {
           action: () => {
             hideContextmenu.call(this);
             clearStage.call(this, this.templateList);
+          },
+        },
+        /* 预览 */
+        {
+          text: "预览画布",
+          icon: "el-icon-eye",
+          isChecked: false,
+          action: () => {
+            openPreview.call(this)
+            hideContextmenu.call(this);
           },
         },
       ],

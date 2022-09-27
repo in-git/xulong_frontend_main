@@ -56,7 +56,6 @@ export default {
     id: {
       handler() {
         const item = getById.call(this, this.id);
-        console.log(item);
         for (const key in this.config) {
           this.config[key] = item.qrConfig[key];
         }

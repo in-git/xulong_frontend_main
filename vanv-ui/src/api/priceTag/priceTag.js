@@ -37,6 +37,7 @@ export function updatePriceTag(data) {
 
 // 删除价签管理
 export function delPriceTag(tagId) {
+  console.log(tagId);
   return request({
     url: '/priceTag/priceTag/' + tagId,
     method: 'delete'

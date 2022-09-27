@@ -30,5 +30,6 @@ export default {
   overflow: hidden;
   text-overflow: ellipsis;
   display: inline-block;
+  white-space: nowrap;
 }
 </style>

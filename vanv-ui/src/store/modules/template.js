@@ -76,7 +76,12 @@ const mutations = {
     state.stage.y = ph / 2 - h / 2;
     state.stage.scale = 1;
   },
-
+  /* 画布居中 */
+  stageToCenter(state) {
+    let { pw, ph, w, h } = state.stage;
+    state.stage.x = pw / 2 - w / 2;
+    state.stage.y = ph / 2 - h / 2;
+  },
   /* 添加数据 */
   addShape(state, shape) {
     state.templateList.push(shape);
