@@ -40,7 +40,7 @@ module.exports = {
         // target: `http://wewills.net:50011/epts-api`,
 
         // target: `http://192.168.0.31:9020/epts-api`,
-        target: `http://lcoalhost:9020/epts-api`,
+        target: `http://localhost:9020/epts-api`,
         changeOrigin: true,
         pathRewrite: {
           ["^" + process.env.VUE_APP_BASE_API]: "",
