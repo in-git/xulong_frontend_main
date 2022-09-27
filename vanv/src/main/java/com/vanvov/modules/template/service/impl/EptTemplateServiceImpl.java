@@ -476,8 +476,8 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         }
 
 		String strContent = jsonQrCodeMetaData.getString("text");
-        String strFGColor = jsonQrCodeMetaData.getString("foreground");
-        String strBGColor = jsonQrCodeMetaData.getString("background");
+        String strFGColor = jsonQrCodeMetaData.getString("textColor");
+        String strBGColor = jsonQrCodeMetaData.getString("bgcolor");
 
         ImageBackendingUtils.getQrCodeFilePath(strContent, DEFAULT_QR_CODE_WIDTH, DEFAULT_QR_CODE_HEIGHT, strFGColor, strBGColor, strArrayPrepared[0]);
 
