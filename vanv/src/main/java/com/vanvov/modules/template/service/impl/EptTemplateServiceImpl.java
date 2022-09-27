@@ -2,7 +2,6 @@ package com.vanvov.modules.template.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;
-import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -445,20 +444,16 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 			return "";
 		}
 
-		Object tplListFirst = jsonBarCodeMetaData.getJSONArray("templateList").get(0);
-		JSONObject jsonObj = (JSONObject)JSON.toJSON(tplListFirst);
-		JSONObject barcodeConfig = jsonObj.getJSONObject("barcodeConfig");
+		boolean bShowText = jsonBarCodeMetaData.getBooleanValue("showText");
 
-		boolean bShowTextAtBottom = barcodeConfig.getBooleanValue("showText");
+		int barWidth = jsonBarCodeMetaData.getIntValue("w");
+		int barHeight = jsonBarCodeMetaData.getIntValue("h");
 
-		int barWidth = barcodeConfig.getIntValue("w");
-		int barHeight = barcodeConfig.getIntValue("h");
+		String codeValue = jsonBarCodeMetaData.getString("bartext");
+		String barFGColor = jsonBarCodeMetaData.getString("lineColor");
+		String barBGColor = jsonBarCodeMetaData.getString("bgcolor");
 
-		String codeValue = barcodeConfig.getString("bartext");
-		String barFGColor = barcodeConfig.getString("lineColor");
-		String barBGColor = barcodeConfig.getString("bgcolor");
-
-		ImageBackendingUtils.getBarCodeFilePath(codeValue, barWidth, barHeight, barFGColor, barBGColor, bShowTextAtBottom, strArrayPrepared[0]);
+		ImageBackendingUtils.getBarCodeFilePath(codeValue, barWidth, barHeight, barFGColor, barBGColor, bShowText, strArrayPrepared[0]);
 
 		return strArrayPrepared[1];
 	}
@@ -480,13 +475,9 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             return "";
         }
 
-		Object tplListFirst = jsonQrCodeMetaData.getJSONArray("templateList").get(0);
-		JSONObject jsonObj = (JSONObject)JSON.toJSON(tplListFirst);
-		JSONObject qrConfig = jsonObj.getJSONObject("qrConfig");
-
-		String strContent = qrConfig.getString("text");
-        String strFGColor = qrConfig.getString("foreground");
-        String strBGColor = qrConfig.getString("background");
+		String strContent = jsonQrCodeMetaData.getString("text");
+        String strFGColor = jsonQrCodeMetaData.getString("foreground");
+        String strBGColor = jsonQrCodeMetaData.getString("background");
 
         ImageBackendingUtils.getQrCodeFilePath(strContent, DEFAULT_QR_CODE_WIDTH, DEFAULT_QR_CODE_HEIGHT, strFGColor, strBGColor, strArrayPrepared[0]);
 

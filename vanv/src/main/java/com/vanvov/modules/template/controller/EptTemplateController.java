@@ -3,18 +3,12 @@ package com.vanvov.modules.template.controller;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
-import com.google.zxing.BarcodeFormat;
-import com.google.zxing.EncodeHintType;
 import com.google.zxing.WriterException;
-import com.google.zxing.client.j2se.MatrixToImageWriter;
-import com.google.zxing.oned.Code128Writer;
-import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
-import com.vanvov.common.utils.file.ImageUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
@@ -25,7 +19,6 @@ import com.vanvov.modules.template.bo.EptTemplateQueryBo;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
-import com.vanvov.common.utils.qrcode.QRCodeUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -38,10 +31,8 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
@@ -189,34 +180,6 @@ public class EptTemplateController extends BaseController {
         return AjaxResult.success("Succeed", strApplicationContext + strImageLoc);
         //return AjaxResult.success("Succeed", strBase64ForImage); //结果如：{"code":200,"data":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAgA......UAf/2Q==","msg":"Succeed"}
     }
-    //创建二维码
-
-    /**
-     * @param text 创建二维码
-     * @return
-     */
-    @ApiOperation("创建二维码")
-    @PostMapping("/createQrcode")
-    public AjaxResult<String> createQrcode(@RequestParam("text") String text) {
-        return AjaxResult.success("Succeed", QRCodeUtil.getBase64QRCode(text));
-    }
-
-    /**
-     * @param bartext 条形码文字
-     * @return
-     */
-    @ApiOperation("创建条形码")
-    @PostMapping("/createBarcode")
-    public AjaxResult<String> createBarcode(@RequestParam("bartext") String bartext) {
-        HashMap<EncodeHintType, Object> m = new HashMap<>();//条形码的参数
-        m.put(EncodeHintType.CHARACTER_SET, "utf-8");//设置编码
-        m.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.H);//条形码的容错率,从小到大是L,M,Q,H,条形码的容错率越高越容易扫描
-        m.put(EncodeHintType.MARGIN, 0);//条形码的边框宽度
-        BufferedImage i = MatrixToImageWriter.toBufferedImage(new Code128Writer().encode(bartext, BarcodeFormat.CODE_128, 100, 20, m));
-
-        return AjaxResult.success("Succeed", ImageUtils.BufferedImageToBase64(i));
-    }
-
 
     /**
      * @author zsj
