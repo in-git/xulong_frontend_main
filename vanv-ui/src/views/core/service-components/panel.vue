@@ -76,7 +76,7 @@
             >
               <div
                 class="image-container text-center flex cursor-grab flex-s"
-                v-if="item.config.class !== 'dtext'"
+                v-if="item.config.class !== 'd-text'"
               >
                 <el-tooltip
                   class="item"
@@ -188,7 +188,7 @@ export default {
               /* 高度 */
               h: 16,
               /* 类名,用于区分文字和其他图形 */
-              class: "dtext",
+              class: "d-text",
               /* 描述信息 */
               desc: "文字",
               /* 默认字体 */

@@ -59,7 +59,7 @@ import { mapGetters } from "vuex";
 import BaseContainer from "../components/base-container.vue";
 import ConfigPanel from "../components/config-panel.vue";
 import SliderSwitch from "../components/slider-switch.vue";
-import { resetStage, setStage } from "../mixin/store";
+import { resetStage, setStage, stageToCenter } from "../mixin/store";
 
 export default {
   data() {
@@ -75,7 +75,7 @@ export default {
         {
           w: 800,
           h: 480,
-          scale: 1.5,
+          scale: 1,
           name: "",
           inch: "7.5",
           deviceColor: "danger",
@@ -149,7 +149,7 @@ export default {
         setStage.call(this, {
           [key]: v[key],
         });
-        resetStage.call(this);
+        stageToCenter.call(this);
       }
     },
     /* 显示更多 */

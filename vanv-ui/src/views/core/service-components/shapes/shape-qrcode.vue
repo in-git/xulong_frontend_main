@@ -26,7 +26,7 @@
 </template>
 
 <script>
-import { previewQrCode } from "@/api/template/template";
+import { createQrcode } from "@/api/tool/image";
 import { mapGetters } from "vuex";
 import ColorPicker from "../../components/color-picker.vue";
 import ConfigCollapse from "../../components/config-collapse.vue";
@@ -40,10 +40,10 @@ export default {
   data() {
     return {
       config: {
-        text: "",
-        size: 40,
-        background: "",
-        foreground: "",
+        text: "www.google.com.cn",
+        size: 100,
+        bgcolor: "white",
+        textColor: "black",
         margin: 0,
         errorCorrectionLevel: "H",
       },
@@ -56,7 +56,6 @@ export default {
     id: {
       handler() {
         const item = getById.call(this, this.id);
-        console.log(item);
         for (const key in this.config) {
           this.config[key] = item.qrConfig[key];
         }
@@ -66,28 +65,26 @@ export default {
             ...this.config,
           },
         });
-        this.previewQrCode();
+        this.createQrcode();
       },
       immediate: true,
     },
     templateList(value) {
       this.size = value.w;
     },
-    "config.background"() {
-      this.previewQrCode();
+    "config.bgcolor"() {
+      this.createQrcode();
     },
-    "config.foreground"() {
-      this.previewQrCode();
+    "config.textColor"() {
+      this.createQrcode();
     },
   },
   computed: {
     ...mapGetters(["id", "templateList"]),
   },
   methods: {
-    previewQrCode() {
-      console.log(this.config);
-      previewQrCode(this.config).then((res) => {
-        console.log(res);
+    createQrcode() {
+      createQrcode(this.config).then((res) => {
         setById.call(this, this.id, {
           preview: res.data,
         });

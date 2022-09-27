@@ -196,7 +196,7 @@
               </div>
               <!-- 动态图形 -->
               <div
-                v-if="item.class === 'dimage'"
+                v-if="item.class === 'd-image'"
                 :id="item.id"
                 :class="[
                   { 'item-active': item.isActive },
@@ -209,7 +209,7 @@
               </div>
               <!-- 动态二维码图片 -->
               <div
-                v-if="item.class === 'dqrcode'"
+                v-if="item.class === 'd-qrcode'"
                 :id="item.id"
                 :class="[
                   { 'item-active': item.isActive },
@@ -222,7 +222,7 @@
               </div>
               <!-- 动态条形码图片 -->
               <div
-                v-if="item.class === 'dbarcode'"
+                v-if="item.class === 'd-barcode'"
                 :id="item.id"
                 :class="[
                   { 'item-active': item.isActive },
@@ -236,7 +236,7 @@
               <!-- 动态文字 -->
               <div
                 :id="item.id"
-                v-if="item.class === 'dtext'"
+                v-if="item.class === 'd-text'"
                 class="text w-100 h-100"
                 :style="textStyle(item)"
                 @keyup.stop="() => false"

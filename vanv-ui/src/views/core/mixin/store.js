@@ -15,6 +15,10 @@ export const zoom = function (number) {
 export const resetStage = function () {
   this.$store.commit("template/resetStage");
 };
+/* 重置 */
+export const stageToCenter = function () {
+  this.$store.commit("template/stageToCenter");
+};
 
 /* 添加值 */
 export const add = function (shape) {

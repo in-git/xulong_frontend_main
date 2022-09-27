@@ -66,7 +66,7 @@
           plain
           icon="el-icon-plus"
           size="mini"
-          @click="$router.push('/price-template/price-template')"
+          @click="$router.push('/core')"
           v-hasPermi="['template:template:add']"
         >新增</el-button>
       </el-col>
@@ -314,7 +314,7 @@ export default {
     updateTemplateData(scope) {
       const templateId = scope.templateId || this.ids;
       this.$router.push({
-        path: "/price-template/price-template",
+        path: "/core",
         query: { templateId },
       });
     },
