@@ -76,7 +76,6 @@ public class EptPriceTagVo {
 	 * 价签图片地址（By zsj on Sep 28，2022 Wed 10:31）
 	 */
 	@ApiModelProperty("价签图片地址")
-	//@TableField(value = "imgSrc")
 	private String imgSrc;
 
 	/**

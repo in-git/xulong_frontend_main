@@ -1,5 +1,6 @@
 package com.vanvov.modules.priceTag.bo;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -70,6 +71,7 @@ public class EptPriceTagEditBo {
      * 价签图片地址（By zsj on Sep 28，2022 Wed 10:30）
      */
     @ApiModelProperty("价签图片地址")
+    @TableField(value = "imgSrc")
     private String imgSrc;
 
     /**

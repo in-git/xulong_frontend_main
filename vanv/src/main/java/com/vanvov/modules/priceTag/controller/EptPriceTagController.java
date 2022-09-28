@@ -222,7 +222,12 @@ public class EptPriceTagController extends BaseController {
         Long templateId = update.getTemplateId();
 
         EptTemplate tplBinded = iEptTemplateService.getById(templateId);
-        update.setImgSrc(tplBinded.getImgSrc());
+
+        if (tplBinded != null) {
+            update.setImgSrc(tplBinded.getImgSrc());
+        } else {
+            return toAjax(false);
+        }
 
         return toAjax(iEptPriceTagService.updateById(update));
     }
