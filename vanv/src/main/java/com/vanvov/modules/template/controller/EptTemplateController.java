@@ -155,7 +155,7 @@ public class EptTemplateController extends BaseController {
     @Log(title = "模板管理", businessType = BusinessType.INSERT)
     @PostMapping("/previewTpl")
     public AjaxResult<String> previewTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException {
-        String strApplicationContext = serverConfig.getUrl(); //返回诸如：http://localhost:9020/epts-api
+        String strApplicationContext = serverConfig.getUrlInIP(); //getUrl()返回诸如：http://localhost:9020/epts-api
         String strImageLoc = iEptTemplateService.previewTemplate(jsonTplMetaData); //如：/profile/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
         //String strBase64ForImage = iEptTemplateService.previewTemplate(jsonTplMetaData);
 
@@ -173,12 +173,12 @@ public class EptTemplateController extends BaseController {
     @Log(title = "模板管理", businessType = BusinessType.INSERT)
     @PostMapping("/previewBarCodes")
     public AjaxResult<String> previewBarCodes(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonBarCodesMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
-        String strApplicationContext = serverConfig.getUrl(); //返回诸如：http://localhost:9020/epts-api
-        String strImageLoc = iEptTemplateService.previewBarCodes(jsonBarCodesMetaData); //如：/profile/upload/2022/09/21/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
+        String strApplicationContext = serverConfig.getUrlInIP(); //...
+        String strImageLoc = iEptTemplateService.previewBarCodes(jsonBarCodesMetaData); //...
         //String strBase64ForImage = iEptTemplateService.previewBarCode(jsonBarCodesMetaData);
 
         return AjaxResult.success("Succeed", strApplicationContext + strImageLoc);
-        //return AjaxResult.success("Succeed", strBase64ForImage); //结果如：{"code":200,"data":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAgA......UAf/2Q==","msg":"Succeed"}
+        //return AjaxResult.success("Succeed", strBase64ForImage); //...
     }
 
     /**
@@ -191,7 +191,7 @@ public class EptTemplateController extends BaseController {
     @Log(title = "模板管理", businessType = BusinessType.INSERT)
     @PostMapping("/previewBarCode")
     public AjaxResult<String> previewBarCode(@NotEmpty(message = "条形码定义数据不能为空") @RequestBody JSONObject jsonBarCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
-        String strApplicationContext = serverConfig.getUrl(); //...
+        String strApplicationContext = serverConfig.getUrlInIP(); //...
         String strImageLoc = iEptTemplateService.previewBarCode(jsonBarCodeMetaData); //生成预览条形码
 
         if (StringUtils.isEmpty(strImageLoc)) {
@@ -211,7 +211,7 @@ public class EptTemplateController extends BaseController {
     @Log(title = "模板管理", businessType = BusinessType.INSERT)
     @PostMapping("/previewQrCode")
     public AjaxResult<String> previewQrCode(@NotEmpty(message = "二维码定义数据不能为空") @RequestBody JSONObject jsonQrCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException {
-        String strApplicationContext = serverConfig.getUrl(); //...
+        String strApplicationContext = serverConfig.getUrlInIP(); //...
         String strImageLoc = iEptTemplateService.previewQrCode(jsonQrCodeMetaData); //生成预览二维码
 
         if (StringUtils.isEmpty(strImageLoc)) {
