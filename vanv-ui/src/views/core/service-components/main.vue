@@ -169,7 +169,7 @@
                   'w-100 h-100 flex flex-s qrcode',
                 ]"
               >
-                <div v-if="item.preivew">二维码</div>
+                <div v-if="item.preivew"></div>
                 <div
                   v-else
                   :style="{ backgroundImage: `URL(${item.preview})` }"
@@ -344,7 +344,7 @@
       {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
     </div>
     <board-tools />
-    <help></help>
+    <x-help :bottom="50" :right="400" :link="'http://192.168.0.31:9099/start.html'"></x-help>
     <!-- 文件上传 -->
     <input type="file" ref="staticImage" hidden />
   </div>
@@ -371,13 +371,13 @@ import {
 } from "../mixin/store";
 import ManNav from "./man-nav.vue";
 import { checkImgType, fileToBase64, floatAdd, floatSub } from "../mixin/utils";
-import Help from "./help.vue";
 import { getById } from "../mixin/store.utils";
 import { setPageType } from "../mixin/addon.store";
+import XHelp from "@/views/components/x-help.vue";
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
-  components: { boardTools, VueDraggableResizable, ManNav, Help },
+  components: { boardTools, VueDraggableResizable, ManNav, XHelp },
   data() {
     return {
       /* 显示缩放百分比 */

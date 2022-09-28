@@ -33,10 +33,10 @@
           <el-tooltip
             class="item"
             effect="dark"
-            content="ctrl+s"
-            placement="bottom-center"
+            content="快捷键ctrl+s"
+            placement="bottom-start"
           >
-            <el-button type="primary" size="mini" @click="createImage">
+            <el-button type="danger"  size="mini" @click="createImage">
               预览
             </el-button>
           </el-tooltip>

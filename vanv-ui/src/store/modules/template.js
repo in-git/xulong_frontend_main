@@ -40,6 +40,8 @@ const state = {
     deviceList: [],
     /* 描述尺寸信息 */
     desc: "",
+    /* 预览图 */
+    imgSrc: "",
   },
   templateList: [],
 

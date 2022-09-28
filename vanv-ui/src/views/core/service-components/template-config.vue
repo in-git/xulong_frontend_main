@@ -19,28 +19,6 @@
           </div>
         </li>
       </ul>
-
-      <!-- 配置 -->
-      <div class="flex justify-between align-center">
-        <el-checkbox v-model="custom.mode" @change="changeMode">
-          <span class="text-12 text-gray">自定义尺寸</span>
-        </el-checkbox>
-        <el-button size="mini" type="text">
-          <span v-if="count == 5" @click="more">更多</span>
-          <span v-else @click="reset">收起</span>
-        </el-button>
-      </div>
-
-      <div class="flex custom mt-2" v-if="custom.mode">
-        <div class="flex align-center">
-          <span class="text-gray">宽 </span>
-          <el-input max="3000" v-model.number="custom.w"></el-input>
-        </div>
-        <div class="flex align-center">
-          <span class="text-gray">高</span>
-          <el-input max="3000" v-model.number="custom.h"></el-input>
-        </div>
-      </div>
     </config-panel>
 
     <config-panel title="适配价签颜色" :inline="true">
@@ -59,17 +37,11 @@ import { mapGetters } from "vuex";
 import BaseContainer from "../components/base-container.vue";
 import ConfigPanel from "../components/config-panel.vue";
 import SliderSwitch from "../components/slider-switch.vue";
-import { resetStage, setStage, stageToCenter } from "../mixin/store";
+import {  setStage, stageToCenter } from "../mixin/store";
 
 export default {
   data() {
     return {
-      /* 自定义尺寸 */
-      custom: {
-        mode: false,
-        w: 0,
-        h: 0,
-      },
       active: 0,
       stageList: [
         {
@@ -104,22 +76,6 @@ export default {
           inch: "2.13",
           deviceColor: "danger",
         },
-        {
-          w: 255,
-          h: 122,
-          scale: 1.5,
-          name: "",
-          inch: "2.13",
-          deviceColor: "danger",
-        },
-        {
-          w: 255,
-          h: 122,
-          scale: 1.5,
-          name: "",
-          inch: "2.13",
-          deviceColor: "danger",
-        },
       ],
       /* 价签支持显示的颜色,值是颜色首字母缩写 */
       deviceColorList: [
@@ -137,8 +93,6 @@ export default {
         },
       ],
       deviceColor: "黑白红",
-      /* 点击更多展示所有尺寸 */
-      count: 5,
     };
   },
   methods: {
@@ -152,26 +106,13 @@ export default {
         stageToCenter.call(this);
       }
     },
-    /* 显示更多 */
-    more() {
-      this.count = this.stageList.length;
-    },
-    /* 收起 */
-    reset() {
-      this.count = 5;
-    },
-    changeMode() {
-      var { w, h } = this.stageList[this.active];
-      this.custom.w = w;
-      this.custom.h = h;
-    },
   },
   computed: {
     ...mapGetters(["stage"]),
 
     /* 展开/收起功能 */
     comStageList() {
-      return this.stageList.slice(0, this.count);
+      return this.stageList;
     },
     /* 模板名字 */
     comStageName: {
@@ -215,16 +156,6 @@ li {
 .active {
   background-color: var(--primary);
   color: #fff;
-}
-.custom ::v-deep .el-input input {
-  border-top: none !important;
-  border-left: none !important;
-  border-right: none;
-  border-radius: 0px;
-  text-align: center;
-  color: #777 !important;
-  line-height: 25px;
-  height: 25px;
 }
 ::v-deep .el-input input {
   border-top: none !important;

@@ -148,9 +148,9 @@ export default [
       /* 二维码相关配置 */
       qrConfig: {
         text: "www.google.com.cn",
-        size: 50,
-        background: "white",
-        foreground: "black",
+        size: 100,
+        bgcolor: "white",
+        textColor: "black",
         margin: 0,
         errorCorrectionLevel: "H",
       },
