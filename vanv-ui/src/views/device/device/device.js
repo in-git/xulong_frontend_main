@@ -66,6 +66,7 @@ export default {
       template: {
         loading: true,
         list: [],
+        active: -1,
       },
       /* 商品数据列表 */
       goodsList: [],
@@ -73,24 +74,80 @@ export default {
          unbinding:未绑定状态
          goods-table:商品列表模式
          preview-image:预览图形模式
+         binded:已绑定
       */
       modeOfView: "",
       /* 已经选好的商品 */
       selectedGoods: "",
+      filter: {
+        show: false,
+        /* 筛选列表 */
+        list: [
+          {
+            text: "显示所有",
+            action: () => {
+              console.log("显示所有");
+            },
+          },
+          {
+            text: "未绑定商品",
+            action: () => {},
+          },
+          {
+            text: "已绑定商品",
+            action: () => {},
+          },
+          {
+            text: "在线价签",
+            action: () => {},
+          },
+          {
+            text: "离线价签",
+            action: () => {},
+          },
+        ],
+        /* 设置激活项 */
+        active: 0,
+        /* 按尺寸筛选列表 */
+        sizeList: [],
+      },
     };
   },
   methods: {
-    selectTemplate(v,k){
-      console.log(v);
+    /* 执行筛选的条件 */
+    execFilterAction(v, k) {
+      this.filter.active = k;
+      v.action();
+    },
+    /* 预览图模式 */
+    showPreviewImage() {
+      this.modeOfView = "preview-image";
+    },
+    /* 未绑定状态 */
+    showUnbind() {
+      this.modeOfView = "unbinding";
+    },
+    /* 未绑定状态 */
+    showBind() {
+      this.modeOfView = "binding";
+    },
+    /* 显示商品列表 */
+    showGoodsTable() {
+      this.listGoods();
+      this.modeOfView = "goods-table";
+    },
+    /* 选择模板列表的某一项 */
+    selectTemplate(v, k) {
+      this.template.active = k;
     },
     /* 选择商品,绑定商品 */
     selectGoods(row) {
       this.selectedGoods = row;
-      this.modeOfView = "preview-image";
       this.banding.data.goodsId = row.goodsId;
       updatePriceTag(this.banding.data).then((res) => {
-        console.log(res);
-        this.$message.success("绑定商品成功");
+        if (res.code === 200) {
+          this.showBind();
+        }
       });
     },
     /* 上线 */
@@ -130,8 +187,8 @@ export default {
     },
     /* 查询商品列表 */
     listGoods() {
-      this.modeOfView = "goods-table";
       listGoods().then((res) => {
+        this.goodsList = [];
         this.goodsList = res.rows;
       });
     },
@@ -156,6 +213,8 @@ export default {
     /* 获取所有模板 */
     getTemplate() {
       listTemplate().then((res) => {
+        this.template.list = [];
+        this.template.active = -1;
         this.template.list = res.rows;
       });
     },
@@ -220,11 +279,15 @@ export default {
       this.banding.show = false;
       this.template.list = [];
     },
+    closeFilter() {
+      this.filter.show = false;
+    },
     /*  */
     openBindView(item) {
       this.getTemplate();
       this.banding.show = true;
-      this.banding.data = item;
+      this.$set(this.banding, "data", item);
+      // this.banding.data = item;
       /* 当未绑定商品信息 */
       if (!this.banding.data.goodsId) {
         this.modeOfView = "unbinding";
@@ -246,6 +309,8 @@ export default {
         },
         ESC: () => {
           this.unSelectAll();
+          this.closeBindingView();
+          this.closeFilter();
         },
       };
     },

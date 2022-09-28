@@ -1,5 +1,6 @@
 $green: #13ce66;
 $primary: #1890ff;
+
 .banch-actions {
   $w: 600px;
   bottom: 0;
@@ -10,6 +11,7 @@ $primary: #1890ff;
   background-color: white;
   box-shadow: 0 0 10px rgba(128, 128, 128, 0.411);
 }
+
 /* 绑定界面 */
 .banding {
   position: fixed;
@@ -20,45 +22,59 @@ $primary: #1890ff;
   top: 0;
   left: 0;
   z-index: 10000;
+
   .banding-view {
     column-gap: 16px;
     margin-top: 16px;
+
     .preview {
       border: 1px solid #eee;
     }
+
     .template-name {
       position: absolute;
       bottom: 0;
       left: 0;
       width: 100%;
       line-height: 25px;
-      background: linear-gradient(top, #f5f5f5, #8080803b);
+      background: linear-gradient(to bottom, #f5f5f5, #8080803b);
     }
   }
+
   .template-list {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    column-gap: 20px;
+    column-gap: 16px;
     margin-top: 16px;
     min-height: 580px;
+
+    li {
+      min-height: 100px;
+      background-color: #f5f5f5;
+      border-radius: 2px;
+    }
+
+    li.active {
+      outline: 1px solid #188fffb7;
+    }
   }
-  .template-item {
-    min-height: 100px;
-    background-color: #f5f5f5;
-    border-radius: 5px;
-  }
+
+
   .nav {
     background-color: white;
   }
+
   .banding-tag {
     background-color: #188fffb7;
     border: 1px solid $primary;
     color: white;
     border-radius: 2px;
   }
+
   .bg-white {
     background-color: white;
   }
+
   /* 内部结构 */
   .inner {
     background-color: #f5f5f5;
@@ -71,6 +87,7 @@ $primary: #1890ff;
     overflow: hidden;
     min-width: 1200px;
   }
+
   .banding-action {
     flex-basis: 40px;
     margin-top: 16px;
@@ -79,6 +96,7 @@ $primary: #1890ff;
     align-items: center;
   }
 }
+
 /* 菜单 */
 .menu {
   box-shadow: 0 0 5px #38383854;
@@ -87,34 +105,42 @@ $primary: #1890ff;
   user-select: none;
   color: white;
   line-height: 25px;
+
   li {
     min-width: 150px;
     border-radius: 2px;
+
     &:last-child {
       margin-bottom: 0 !important;
     }
+
     &:hover {
       background-color: $primary;
     }
   }
+
   .text {
     flex: 1;
     text-align: center;
   }
 }
+
 /* 分页 */
 .pages {
   position: fixed;
   left: 50%;
   bottom: 5px;
 }
+
 .tag-preview {
   position: absolute;
   left: 0;
   top: 0%;
 }
+
 .card-list {
   user-select: none;
+
   ul {
     $gap: 20px;
     column-gap: $gap;
@@ -124,6 +150,7 @@ $primary: #1890ff;
     place-items: center;
     justify-content: space-between;
   }
+
   li {
     width: 230px;
     border: 1px solid #eee;
@@ -131,10 +158,12 @@ $primary: #1890ff;
     position: relative;
     min-height: 180px;
   }
+
   li.active {
     border: 1px solid $primary;
   }
 }
+
 .edit {
   button {
     padding: 0;
@@ -147,6 +176,7 @@ div.dot {
   height: $wh;
   border-radius: 50%;
 }
+
 div.progress {
   width: 60px;
   background-color: white;
@@ -154,6 +184,7 @@ div.progress {
   border-radius: 5px;
   height: 10px;
   padding: 1px;
+
   div.percent {
     width: 100%;
     height: 100%;
@@ -161,27 +192,34 @@ div.progress {
     background-color: $green;
   }
 }
+
 .text-desc {
   width: 35px;
   display: inline-block;
 }
+
 .device {
   height: 100%;
 }
+
 .text-gray {
   color: #999;
 }
+
 .mini-button ::v-deep button {
   padding: 0;
 }
+
 .m-auto {
   margin: auto;
 }
+
 .tag-photo {
   background-color: #f8f8f8;
   min-height: 90px;
   border-radius: 5px;
   position: relative;
+
   .tag-size {
     position: absolute;
     bottom: 5px;
@@ -196,6 +234,7 @@ div.progress {
   border-radius: 50%;
   display: inline-block;
 }
+
 .online {
   @extend %status;
   background-color: $green;
@@ -210,18 +249,53 @@ div.progress {
   width: 64px;
   text-align: center;
 }
+
 ::v-deep table {
   table-layout: fixed !important;
+
   .cell {
     white-space: nowrap;
   }
 }
+
 .preview-image {
   height: 100%;
-  box-shadow: 0 0 5px #80808067;
+  box-shadow: 0 0 5px #80808025;
   border-radius: 2px;
 }
+
 .has-binded {
   height: 100%;
+}
 
+
+.filter {
+  --hh: 280px;
+  bottom: calc(-36px - var(--hh));
+  background-color: white;
+  width: 350px;
+  box-shadow: 0 0 5px #8080806e;
+  left: -175px;
+  height: var(--hh);
+  border-radius: 2px;
+
+  %hh {
+    $hh:30px;
+    line-height: $hh;
+    height: $hh;
+  }
+
+  .f-title {
+    @extend %hh;
+    color: #333
+  }
+
+  li {
+    @extend %hh;
+  }
+  li.active{
+    background-color: $primary;
+    color: white;
+    border-radius: 2px;
+  }
 }

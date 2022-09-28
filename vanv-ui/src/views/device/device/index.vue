@@ -21,11 +21,38 @@
           <el-button plain type="danger" size="mini">批量删除</el-button>
         </div>
         <div class="flex align-center">
-          <div class="text-nowrap mr-4 text-gray">
-            <el-button type="text" size="mini">
+          <div class="text-nowrap mr-4 text-gray relative">
+            <el-button
+              type="text"
+              size="mini"
+              @click="filter.show = !filter.show"
+            >
               <span class="text-gray mr-1">筛选</span>
               <i class="el-icon-sort"></i>
             </el-button>
+
+            <div class="filter absolute p-4" v-if="filter.show">
+              <!--  -->
+              <div class="f-title">按绑定状态筛选</div>
+              <ul>
+                <li
+                  class="cursor-pointer px-4 flex justify-between"
+                  v-for="(v, k) in filter.list"
+                  :key="k"
+                  :class="{ active: filter.active === k }"
+                  @click="execFilterAction(v, k)"
+                >
+                  <span v-text="v.text"></span>
+                  <i></i>
+                </li>
+              </ul>
+              <div class="f-title">价签尺寸筛选</div>
+              <ul>
+                <li>
+                  <el-tag type="info">200*215</el-tag>
+                </li>
+              </ul>
+            </div>
           </div>
           <el-input
             v-model="keyword"
@@ -189,10 +216,11 @@
             <div class="text-bold">模板列表</div>
             <ul class="template-list" v-loading="template.list.length === 0">
               <li
-                class="template-item mb-4 relative cursor-pointer"
+                class="mb-4 relative cursor-pointer"
                 v-for="(v, k) in template.list"
                 :key="k"
-                @click="selectTemplate(v,k)"
+                @click="selectTemplate(v, k)"
+                :class="{ active: template.active === k }"
               >
                 <div
                   class="template-name px-2 text-gray"
@@ -216,7 +244,7 @@
                   type="primary"
                   class="px-4"
                   size="mini"
-                  @click="listGoods"
+                  @click="showGoodsTable"
                 >
                   立即绑定
                 </el-button>
@@ -257,14 +285,22 @@
               </div>
 
               <!-- 点击选择模板 -->
-              <div class="has-binded flex-s text-gray" v-if="modeOfView == 'binding'">
+              <div
+                class="has-binded flex-s text-gray"
+                v-if="modeOfView == 'binding'"
+              >
                 选择模板进行预览
               </div>
             </div>
 
             <!-- 绑定 -->
             <div class="banding-action flex justify-right">
-              <el-button type="text" size="mini" icon="el-icon-goods">
+              <el-button
+                type="text"
+                size="mini"
+                icon="el-icon-goods"
+                @click="showGoodsTable"
+              >
                 更换绑定商品
               </el-button>
               <el-button
@@ -300,12 +336,16 @@
         </ul>
       </div>
     </drag>
+    <!-- 帮助 -->
+    <x-help :tips="'本页帮助'"></x-help>
   </div>
 </template>
 
 <script>
+import xHelp from "@/views/components/x-help.vue";
 import data from "./device";
 export default {
+  components: { xHelp },
   mixins: [data],
 };
 </script>
