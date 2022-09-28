@@ -179,6 +179,7 @@ export default [
       shortcutKey: "" /* 快捷键 */,
       /* 是否具有边框 */
       hasBorder: false,
+      /* 预览图 */
       preivew: "",
       /* 条形码相关配置 */
       barcodeConfig: {

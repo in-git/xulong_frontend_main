@@ -59,12 +59,15 @@ export default {
         for (const key in this.config) {
           this.config[key] = item.qrConfig[key];
         }
-        setById.call(this, this.id, {
-          lockAspectRatio: true,
-          qrConfig: {
-            ...this.config,
-          },
-        });
+        if (!item.preview) {
+          setById.call(this, this.id, {
+            lockAspectRatio: true,
+            qrConfig: {
+              ...this.config,
+            },
+          });
+        }
+
         this.previewQrCode();
       },
       immediate: true,

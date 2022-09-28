@@ -57,16 +57,19 @@ export default {
         ],
       },
       /* 绑定界面 */
-      banding: {
+      binding: {
         show: false,
         /* 双击赋予数据 */
         data: null,
+        /* 预览图 */
+        preview: "",
       },
       /* 模板相关配置 */
       template: {
         loading: true,
         list: [],
-        active: -1,
+        /* 当前选中的模板ID ,也用于激活模板列表 */
+        templateId: "",
       },
       /* 商品数据列表 */
       goodsList: [],
@@ -129,7 +132,7 @@ export default {
       this.modeOfView = "unbinding";
     },
     /* 未绑定状态 */
-    showBind() {
+    showBinding() {
       this.modeOfView = "binding";
     },
     /* 显示商品列表 */
@@ -139,18 +142,20 @@ export default {
     },
     /* 选择模板列表的某一项 */
     selectTemplate(v, k) {
-      this.template.active = k;
+      this.showPreviewImage();
+      this.template.templateId = v.templateId;
+      this.binding.preview = v.imgSrc;
     },
     /* 选择商品,绑定商品 */
     selectGoods(row) {
       this.selectedGoods = row;
-      this.banding.data.goodsId = row.goodsId;
-      updatePriceTag(this.banding.data).then((res) => {
+      this.binding.data.goodsId = row.goodsId;
+      updatePriceTag(this.binding.data).then((res) => {
         if (res.code === 200) {
-          this.showBind();
+          this.showBinding();
           this.listPriceTag();
-          if (this.banding.data) {
-            this.banding.data.goodsName = row.goodsName;
+          if (this.binding.data) {
+            this.binding.data.goodsName = row.goodsName;
           }
         }
       });
@@ -216,7 +221,7 @@ export default {
       });
     },
     /* 获取所有模板 */
-    getTemplate() {
+    listTemplate() {
       listTemplate().then((res) => {
         this.template.list = [];
         this.template.active = -1;
@@ -245,7 +250,14 @@ export default {
         item.checked = false;
       });
     },
-    invertSelection() {},
+    /* 切换选择状态 */
+    invertSelection() {
+      if (this.isSelectAll) {
+        this.selectAll();
+      } else {
+        this.unSelectAll();
+      }
+    },
     /* 删除选中的元素 */
     deleteCheckedItems() {
       var checkedList = this.getChecked();
@@ -269,7 +281,6 @@ export default {
               });
             }
           });
-
           this.listPriceTag();
         })
         .catch(() => {
@@ -281,24 +292,40 @@ export default {
     },
     /*  关闭绑定页面*/
     closeBindingView() {
-      this.banding.show = false;
+      this.binding.show = false;
       this.template.list = [];
     },
     closeFilter() {
       this.filter.show = false;
     },
-    /*  */
+    /* item:点击的价签 */
     openBindView(item) {
-      this.getTemplate();
-      this.banding.show = true;
-      this.banding.data = item;
+      this.listTemplate();
+      this.binding.data = item;
+      this.binding.show = true;
       /* 当未绑定商品信息 */
-      if (!this.banding.data.goodsId) {
-        this.modeOfView = "unbinding";
+      if (!this.binding.data.goodsId) {
+        this.showUnbind();
+      } else if (!item.templateId) {
+        /* 未绑定模板 */
+        this.showBinding();
+      } else if (item.imgSrc) {
+        /* 已经绑定模板 */
+        this.binding.preview = item.imgSrc;
+        this.showPreviewImage();
       } else {
-        /* 已经绑定商品信息 */
-        this.modeOfView = "binding";
+        this.binding.preview = null;
       }
+    },
+    /* 修改价签 */
+    updatePriceTag() {
+      this.binding.data.templateId = this.template.templateId;
+      updatePriceTag(this.binding.data).then((res) => {
+        if (res.code === 200) {
+          this.closeBindingView();
+          this.$message.success("成功绑定");
+        }
+      });
     },
   },
   computed: {
@@ -309,7 +336,8 @@ export default {
           this.deleteCheckedItems();
         },
         "ctrl+a": () => {
-          this.selectAll();
+          this.isSelectAll = !this.isSelectAll;
+          this.invertSelection();
         },
         ESC: () => {
           this.unSelectAll();
