@@ -57,4 +57,8 @@ public class EptTemplateAddBo {
     /** 缩放比例（By zsj on Sep 23，2022 Fri 16:53） */
     @ApiModelProperty("缩放比例")
     private String scale;
+
+    /** 模板图片地址（By zsj on Sep 28，2022 Wed 9:56） */
+    @ApiModelProperty("模板图片地址")
+    private String imgSrc;
 }

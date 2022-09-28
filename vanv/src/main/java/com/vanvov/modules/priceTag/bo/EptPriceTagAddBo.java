@@ -1,15 +1,12 @@
 package com.vanvov.modules.priceTag.bo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
-import java.util.Date;
-import javax.validation.constraints.*;
 
-
+import javax.validation.constraints.NotBlank;
 import java.util.Date;
-import com.fasterxml.jackson.annotation.JsonFormat;
 
 /**
  * 价签管理添加对象 ept_price_tag
@@ -50,4 +47,22 @@ public class EptPriceTagAddBo {
     /** 备注 */
     @ApiModelProperty("备注")
     private String remark;
+
+    /**
+     * 价签图片地址（By zsj on Sep 28，2022 Wed 10:28）
+     */
+    @ApiModelProperty("价签图片地址")
+    private String imgSrc;
+
+    /**
+     * 剩余电量（By zsj on Sep 28，2022 Wed 10:28）
+     */
+    @ApiModelProperty("剩余电量")
+    private float soc;
+
+    /**
+     * 摄氏温度（By zsj on Sep 28，2022 Wed 10:29）
+     */
+    @ApiModelProperty("摄氏温度")
+    private float centigrade;
 }

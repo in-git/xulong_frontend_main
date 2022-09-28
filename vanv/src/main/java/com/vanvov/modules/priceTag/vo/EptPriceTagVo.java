@@ -1,11 +1,12 @@
 package com.vanvov.modules.priceTag.vo;
 
-import com.vanvov.common.annotation.Excel;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import java.util.Date;
+import com.vanvov.common.annotation.Excel;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+
+import java.util.Date;
 
 
 /**
@@ -71,4 +72,22 @@ public class EptPriceTagVo {
 	@ApiModelProperty("价签图片（base64）")
     private String tagPhoto;
 
+	/**
+	 * 价签图片地址（By zsj on Sep 28，2022 Wed 10:31）
+	 */
+	@ApiModelProperty("价签图片地址")
+	//@TableField(value = "imgSrc")
+	private String imgSrc;
+
+	/**
+	 * 剩余电量（By zsj on Sep 28，2022 Wed 10:31）
+	 */
+	@ApiModelProperty("剩余电量")
+	private float soc;
+
+	/**
+	 * 摄氏温度（By zsj on Sep 28，2022 Wed 10:31）
+	 */
+	@ApiModelProperty("摄氏温度")
+	private float centigrade;
 }

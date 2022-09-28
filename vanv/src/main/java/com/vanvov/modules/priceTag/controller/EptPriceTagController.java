@@ -21,6 +21,8 @@ import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagImportVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
+import com.vanvov.modules.template.domain.EptTemplate;
+import com.vanvov.modules.template.service.IEptTemplateService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -53,8 +55,8 @@ public class EptPriceTagController extends BaseController {
     private final IEptPriceTagService iEptPriceTagService;
     private final TokenService tokenService;
     private final IEptGoodsService iEptGoodsService;
-    
-    
+    private final IEptTemplateService iEptTemplateService;
+
     /**
      * 查询价签管理列表
      */
@@ -201,10 +203,27 @@ public class EptPriceTagController extends BaseController {
         return toAjax(iEptPriceTagService.updateById(update));
     }
 
-
     @PostMapping("/base64ToBmp")
     @ApiOperation("base64转bmp")
     public BufferedImage base64ToBmp(String base64) {
         return ImgUtil.copyImage(ImgUtil.toImage(base64), BufferedImage.TYPE_BYTE_BINARY);
+    }
+
+    /**
+     * 价签模板（商品）绑定
+     */
+    @ApiOperation("价签模板（商品）绑定")
+    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
+    @Log(title = "价签模板（商品）绑定" , businessType = BusinessType.UPDATE)
+    @PutMapping("/tagTplBind")
+    public AjaxResult<Void> tagTemplateBind(@Validated @RequestBody EptPriceTagEditBo bo) {
+        EptPriceTag update = BeanUtil.toBean(bo, EptPriceTag.class);
+
+        Long templateId = update.getTemplateId();
+
+        EptTemplate tplBinded = iEptTemplateService.getById(templateId);
+        update.setImgSrc(tplBinded.getImgSrc());
+
+        return toAjax(iEptPriceTagService.updateById(update));
     }
 }

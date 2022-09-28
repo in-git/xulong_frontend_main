@@ -1,13 +1,12 @@
 package com.vanvov.modules.priceTag.domain;
 
-import java.io.Serializable;
-import java.util.Date;
-
 import com.baomidou.mybatisplus.annotation.*;
-
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
+
+import java.io.Serializable;
+import java.util.Date;
 
 /**
  * 价签管理对象 ept_price_tag
@@ -22,7 +21,6 @@ import lombok.experimental.Accessors;
 public class EptPriceTag implements Serializable {
 
 private static final long serialVersionUID=1L;
-
 
     /** 价签Id */
     @TableId(value = "tag_id")
@@ -86,4 +84,21 @@ private static final long serialVersionUID=1L;
     /** 备注 */
     private String remark;
 
+    /**
+     * 价签图片地址（By zsj on Sep 28，2022 Wed 10:17）
+     */
+    @TableField(value = "imgSrc") //通常情况下，默认的映射规则会导致：Unknown column 'img_src' in 'field list'
+    private String imgSrc;
+
+    /**
+     * 剩余电量（By zsj on Sep 28，2022 Wed 10:18）
+     */
+    @TableField(numericScale = "2")
+    private float soc;
+
+    /**
+     * 摄氏温度（By zsj on Sep 28，2022 Wed 10:26）
+     */
+    @TableField(numericScale = "2")
+    private float centigrade;
 }

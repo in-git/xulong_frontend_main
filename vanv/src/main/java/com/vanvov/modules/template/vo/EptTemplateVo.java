@@ -78,11 +78,16 @@ public class EptTemplateVo {
 	@ApiModelProperty("更新时间")
 	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date updateTime;
-	//商品信息
+	// 商品信息（列表）
 	private List<EptGoodsVo> goodsVos;
 
 	/** 缩放比例（By zsj on Sep 23，2022 Fri 16:53） */
 	@Excel(name = "缩放比例")
 	@ApiModelProperty("缩放比例")
 	private String scale;
+
+	/** 模板图片地址（By zsj on Sep 28，2022 Wed 9:55） */
+	@Excel(name = "模板图片地址")
+	@ApiModelProperty("模板图片地址")
+	private String imgSrc;
 }

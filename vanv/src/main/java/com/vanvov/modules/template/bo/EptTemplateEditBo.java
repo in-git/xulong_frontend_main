@@ -20,7 +20,6 @@ import java.util.List;
 @ApiModel("模板管理编辑对象")
 public class EptTemplateEditBo {
 
-
     /** 主键 */
     @ApiModelProperty("主键")
     private Long templateId;
@@ -71,4 +70,8 @@ public class EptTemplateEditBo {
     /** 缩放比例（By zsj on Sep 23，2022 Fri 16:53） */
     @ApiModelProperty("缩放比例")
     private String scale;
+
+    /** 模板图片地址（By zsj on Sep 28，2022 Wed 9:57） */
+    @ApiModelProperty("模板图片地址")
+    private String imgSrc;
 }

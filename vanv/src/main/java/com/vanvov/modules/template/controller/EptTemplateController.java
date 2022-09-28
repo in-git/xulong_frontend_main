@@ -184,13 +184,13 @@ public class EptTemplateController extends BaseController {
     /**
      * @author zsj
      * @DateTime 2022年9月22日 上午8:57:49
-     * （单一）条形码预览
+     * 拖拽，生成、预览条形码
      */
-    @ApiOperation("（单一）条形码预览")
+    @ApiOperation("拖拽，生成、预览条形码")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @Log(title = "模板管理", businessType = BusinessType.INSERT)
     @PostMapping("/previewBarCode")
-    public AjaxResult<String> previewBarCode(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonBarCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
+    public AjaxResult<String> previewBarCode(@NotEmpty(message = "条形码定义数据不能为空") @RequestBody JSONObject jsonBarCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
         String strApplicationContext = serverConfig.getUrl(); //...
         String strImageLoc = iEptTemplateService.previewBarCode(jsonBarCodeMetaData); //生成预览条形码
 
@@ -204,13 +204,13 @@ public class EptTemplateController extends BaseController {
     /**
      * @author zsj
      * @DateTime 2022年9月22日 下午14:23:31
-     * （单一）二维码预览
+     * 拖拽，生成、预览二维码
      */
-    @ApiOperation("（单一）二维码预览")
+    @ApiOperation("拖拽，生成、预览二维码")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @Log(title = "模板管理", businessType = BusinessType.INSERT)
     @PostMapping("/previewQrCode")
-    public AjaxResult<String> previewQrCode(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonQrCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException {
+    public AjaxResult<String> previewQrCode(@NotEmpty(message = "二维码定义数据不能为空") @RequestBody JSONObject jsonQrCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException {
         String strApplicationContext = serverConfig.getUrl(); //...
         String strImageLoc = iEptTemplateService.previewQrCode(jsonQrCodeMetaData); //生成预览二维码
 
@@ -244,6 +244,7 @@ public class EptTemplateController extends BaseController {
 
         String strTplName = jsonStage.getString("name");
         String strScale = jsonStage.getString("scale");
+        String strImgSrc = jsonStage.getString("imgSrc");
 
         String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
 
@@ -257,6 +258,7 @@ public class EptTemplateController extends BaseController {
         tplAdding.setTemplateResolution(dictArrayMapping[0]);
         tplAdding.setTemplateColor(dictArrayMapping[1]);
         tplAdding.setScale(strScale);
+        tplAdding.setImgSrc(strImgSrc);
         tplAdding.setTemplateData(jsonTplMetaData.toJSONString());
 
         return toAjax(iEptTemplateService.saveTemplate(tplAdding));
@@ -278,6 +280,7 @@ public class EptTemplateController extends BaseController {
 
         String strTplName = jsonStage.getString("name");
         String strScale = jsonStage.getString("scale");
+        String strImgSrc = jsonStage.getString("imgSrc");
 
         String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
 
@@ -285,14 +288,20 @@ public class EptTemplateController extends BaseController {
             return toAjax(false);
         }
 
-        EptTemplateEditBo tplEditing = new EptTemplateEditBo();
-        tplEditing.setTemplateId(lngTplId);
-        tplEditing.setTemplateName(strTplName);
-        tplEditing.setTemplateResolution(dictArrayMapping[0]);
-        tplEditing.setTemplateColor(dictArrayMapping[1]);
-        tplEditing.setScale(strScale);
-        tplEditing.setTemplateData(jsonTplMetaData.toJSONString());
+        EptTemplateEditBo tplEditBo = new EptTemplateEditBo(); //或者（待验证）...
+        //EptTemplate tplToBeEdited = iEptTemplateService.getById(lngTplId);
+        //EptTemplateEditBo tplEditBo = BeanUtil.toBean(tplToBeEdited, EptTemplateEditBo.class);
 
-        return toAjax(iEptTemplateService.updateTemplate(tplEditing));
+        tplEditBo.setTemplateId(lngTplId);
+        tplEditBo.setTemplateName(strTplName);
+        tplEditBo.setTemplateResolution(dictArrayMapping[0]);
+        tplEditBo.setTemplateColor(dictArrayMapping[1]);
+        tplEditBo.setScale(strScale);
+        tplEditBo.setImgSrc(strImgSrc);
+        tplEditBo.setTemplateData(jsonTplMetaData.toJSONString());
+
+        return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //此方法要求EptTemplateEditBo类型，或者（待验证）...
+        //return toAjax(iEptTemplateService.updateById(tplToBeEdited));
+        //return toAjax(iEptTemplateService.saveOrUpdate(tplToBeEdited));
     }
 }
