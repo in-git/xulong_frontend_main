@@ -109,13 +109,20 @@
             @click="toggleChecked(v)"
             @dblclick="openBindView(v)"
           >
+            <!-- 首页显示的图片 -->
             <div
               class="flex justify-between tag-photo"
               :style="{ backgroundImage: `url(${v.imgSrc})` }"
+              v-if="v.imgSrc"
             >
               <div class="text-center flex-1">
                 <div class="text-gray text-8 tag-size">680x380</div>
               </div>
+            </div>
+
+            <!-- 没有图片显示的状态 -->
+            <div class="flex justify-between tag-photo flex-s" v-else>
+              <div class="text-gray text-8">没有相关图片显示</div>
             </div>
             <!-- 商品名 -->
             <div class="mt-2 flex justify-between align-center">
@@ -131,7 +138,16 @@
                 </div>
               </div>
               <div v-if="v.templateId" class="binding-tag flex flex-s">
-                <x-text :text="v.templateName" :w="40"></x-text>
+                <el-tooltip
+                  class="item"
+                  effect="dark"
+                  :content="'点击编辑模板:'+v.templateName"
+                  placement="top-start"
+                >
+                  <el-button size="mini" type="text">
+                    <x-text :text="v.templateName" :w="60"></x-text>
+                  </el-button>
+                </el-tooltip>
               </div>
               <div v-else class="text-gray">未绑定</div>
             </div>

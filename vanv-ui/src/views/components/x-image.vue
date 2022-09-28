@@ -1,7 +1,7 @@
 <template>
-  <div class="flex flex-col">
+  <div class="flex flex-col relative">
     <img
-      :src="src"
+      :src="comSrc"
       alt="image"
       :width="w"
       @error="onError"
@@ -31,6 +31,7 @@ export default {
     src: {
       type: String,
     },
+    /* 加载错误 */
     error: {
       type: Boolean,
       default: () => true,
@@ -38,6 +39,7 @@ export default {
   },
   data() {
     return {
+      /* 错误/正确加载的状态切换 */
       status: true,
     };
   },
@@ -45,14 +47,18 @@ export default {
     load() {
       this.status = true;
     },
+    /* 图片加载出错 */
     onError() {
-      console.log("error");
       this.status = false;
     },
   },
   computed: {
-    comStyle() {
-      return {};
+    comSrc() {
+      if (!this.src) {
+        this.onError();
+        return undefined;
+      }
+      return this.src;
     },
   },
   watch: {
