@@ -1,5 +1,6 @@
 package com.vanvov.modules.template.bo;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -60,5 +61,6 @@ public class EptTemplateAddBo {
 
     /** 模板图片地址（By zsj on Sep 28，2022 Wed 9:56） */
     @ApiModelProperty("模板图片地址")
+    @TableField(value = "imgSrc")
     private String imgSrc;
 }

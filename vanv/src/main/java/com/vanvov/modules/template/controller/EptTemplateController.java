@@ -288,20 +288,21 @@ public class EptTemplateController extends BaseController {
             return toAjax(false);
         }
 
-        EptTemplateEditBo tplEditBo = new EptTemplateEditBo(); //或者（待验证）...
-        //EptTemplate tplToBeEdited = iEptTemplateService.getById(lngTplId);
+        //EptTemplateEditBo tplEditBo = new EptTemplateEditBo(); //或者...
+        EptTemplate tplToBeEdited = iEptTemplateService.getById(lngTplId); ///
         //EptTemplateEditBo tplEditBo = BeanUtil.toBean(tplToBeEdited, EptTemplateEditBo.class);
 
-        tplEditBo.setTemplateId(lngTplId);
-        tplEditBo.setTemplateName(strTplName);
-        tplEditBo.setTemplateResolution(dictArrayMapping[0]);
-        tplEditBo.setTemplateColor(dictArrayMapping[1]);
-        tplEditBo.setScale(strScale);
-        tplEditBo.setImgSrc(strImgSrc);
-        tplEditBo.setTemplateData(jsonTplMetaData.toJSONString());
+        //EptTemplate tplToBeEdited = new EptTemplate();
+        ///tplToBeEdited.setTemplateId(lngTplId);
+        tplToBeEdited.setTemplateName(strTplName);
+        tplToBeEdited.setTemplateResolution(dictArrayMapping[0]);
+        tplToBeEdited.setTemplateColor(dictArrayMapping[1]);
+        tplToBeEdited.setScale(strScale);
+        tplToBeEdited.setImgSrc(strImgSrc);
+        tplToBeEdited.setTemplateData(jsonTplMetaData.toJSONString());
 
-        return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //此方法要求EptTemplateEditBo类型，或者（待验证）...
-        //return toAjax(iEptTemplateService.updateById(tplToBeEdited));
-        //return toAjax(iEptTemplateService.saveOrUpdate(tplToBeEdited));
+        //return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //此方法要求EptTemplateEditBo类型（不能覆盖/清掉imgSrc字段），或者...
+        return toAjax(iEptTemplateService.updateById(tplToBeEdited)); //...（）...
+        //return toAjax(iEptTemplateService.saveOrUpdate(tplToBeEdited)); //...（）...
     }
 }
