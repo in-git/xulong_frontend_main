@@ -7,7 +7,7 @@
       class="mb-4"
     >
       <config-panel title="文本">
-        <el-input v-model="config.text" placeholder="输入条形码文本"></el-input>
+        <el-input v-model="config.bartext" placeholder="输入条形码文本"></el-input>
       </config-panel>
       <config-panel title="显示文字">
         <slider-switch :list="booleanList" :active.sync="config.showText">
@@ -39,7 +39,7 @@ import { setById } from "../../mixin/store";
 import SliderSwitch from "../../components/slider-switch.vue";
 import { booleanList } from "../../data/common";
 import { getById } from "../../mixin/store.utils";
-import { createBarcode } from "@/api/tool/image";
+import { previewBarCode } from '@/api/template/template';
 export default {
   components: { empty, ConfigCollapse, ConfigPanel, ColorPicker, SliderSwitch },
   data() {
@@ -89,7 +89,7 @@ export default {
   },
   methods: {
     preview() {
-      createBarcode(this.config).then((res) => {
+      previewBarCode(this.config).then((res) => {
         const img = new Image();
         img.src = res.data;
         console.log("send", res);
