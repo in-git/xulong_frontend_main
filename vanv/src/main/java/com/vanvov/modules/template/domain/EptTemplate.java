@@ -102,5 +102,6 @@ public class EptTemplate implements Serializable {
     /**
      * 模板图片地址（By zsj on Sep 28，2022 Wed 9:55）
      */
+    @TableField(value = "imgSrc")
     private String imgSrc;
 }

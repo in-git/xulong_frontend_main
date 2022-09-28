@@ -18,11 +18,12 @@
         <result property="createTime" column="create_time"/>
         <result property="updateBy" column="update_by"/>
         <result property="updateTime" column="update_time"/>
+        <result property="imgSrc" column="imgSrc"/>
     </resultMap>
 
     <sql id="selectEptTemplateVo">
         p.template_id,p.template_code,p.template_name,p.template_resolution,p.template_color,
-        p.template_status,p.create_by,p.create_time,p.update_by,p.update_time
+        p.template_status,p.create_by,p.create_time,p.update_by,p.update_time,p.imgSrc
     </sql>
 
     <select id="listPage" resultType="com.vanvov.modules.template.vo.EptTemplateVo">
