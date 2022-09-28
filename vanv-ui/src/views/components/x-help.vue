@@ -1,5 +1,5 @@
 <template>
-  <div class="x_help fixed">
+  <div class="x_help fixed ">
     <el-tooltip
       effect="dark"
       :content="tips"

@@ -4,11 +4,19 @@
       <div class="text-bold text-24">价签设备管理</div>
 
       <div class="flex mt-4 justify-between">
-        <div>
+        <div class="flex align-center">
           <el-button type="primary" size="mini">
             <i class="el-icon-plus"></i>
             <span>添加价签</span>
           </el-button>
+          <div class="ml-4 flex align-center">
+            <span>全选</span>
+            <el-switch
+              class="ml-2"
+              v-model="isSelectAll"
+              @change="selectAll"
+            ></el-switch>
+          </div>
         </div>
         <div v-if="getChecked().length > 1" class="flex align-center">
           <div class="text-gray mr-4 text-10">
@@ -33,23 +41,31 @@
 
             <div class="filter absolute p-4" v-if="filter.show">
               <!--  -->
-              <div class="f-title">按绑定状态筛选</div>
+              <div class="f-title flex justify-between align-center">
+                <div>按绑定状态筛选</div>
+                <div @click="closeFilter" class="cursor-pointer">
+                  <i class="el-icon-circle-close text-16 text-gray"></i>
+                </div>
+              </div>
               <ul>
                 <li
-                  class="cursor-pointer px-4 flex justify-between"
+                  class="cursor-pointer px-4 flex justify-between align-center"
                   v-for="(v, k) in filter.list"
                   :key="k"
                   :class="{ active: filter.active === k }"
                   @click="execFilterAction(v, k)"
                 >
                   <span v-text="v.text"></span>
-                  <i></i>
+                  <i
+                    class="el-icon-check text-white"
+                    v-if="filter.active === k"
+                  ></i>
                 </li>
               </ul>
               <div class="f-title">价签尺寸筛选</div>
               <ul>
                 <li>
-                  <el-tag type="info">200*215</el-tag>
+                  <el-tag type="info" size="mini">200*215</el-tag>
                 </li>
               </ul>
             </div>
@@ -102,14 +118,7 @@
               <div v-if="v.templateId" class="binding-tag flex flex-s">
                 <x-text :text="v.templateName" :w="40"></x-text>
               </div>
-              <div v-else>
-                <el-button
-                  type="text"
-                  size="mini"
-                  @click.stop.prevent="() => false"
-                  >绑定模板
-                </el-button>
-              </div>
+              <div v-else class="text-gray">未绑定</div>
             </div>
             <!-- 底部信息 -->
             <div class="mt-3 flex align-center justify-between">

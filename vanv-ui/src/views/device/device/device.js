@@ -111,6 +111,7 @@ export default {
         /* 按尺寸筛选列表 */
         sizeList: [],
       },
+      isSelectAll: false,
     };
   },
   methods: {
@@ -147,6 +148,10 @@ export default {
       updatePriceTag(this.banding.data).then((res) => {
         if (res.code === 200) {
           this.showBind();
+          this.listPriceTag();
+          if (this.banding.data) {
+            this.banding.data.goodsName = row.goodsName;
+          }
         }
       });
     },
@@ -220,7 +225,6 @@ export default {
     },
     /* 鼠标右键 */
     itemContextmenu(item) {
-      console.log(item);
       this.unSelectAll();
       item.checked = true;
       const { x, y } = window.event;
@@ -241,6 +245,7 @@ export default {
         item.checked = false;
       });
     },
+    invertSelection() {},
     /* 删除选中的元素 */
     deleteCheckedItems() {
       var checkedList = this.getChecked();
@@ -286,8 +291,7 @@ export default {
     openBindView(item) {
       this.getTemplate();
       this.banding.show = true;
-      this.$set(this.banding, "data", item);
-      // this.banding.data = item;
+      this.banding.data = item;
       /* 当未绑定商品信息 */
       if (!this.banding.data.goodsId) {
         this.modeOfView = "unbinding";
