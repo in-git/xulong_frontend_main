@@ -303,19 +303,20 @@ export default {
       this.listTemplate();
       this.binding.data = item;
       this.binding.show = true;
+      this.binding.preview = "";
+      console.log(this.binding.preview);
       /* 当未绑定商品信息 */
       if (!this.binding.data.goodsId) {
         this.showUnbind();
       } else if (!item.templateId) {
         /* 未绑定模板 */
         this.showBinding();
-      } else if (item.imgSrc) {
+      } else if (!!item.imgSrc) {
         /* 已经绑定模板 */
+
         this.binding.preview = item.imgSrc;
-        this.showPreviewImage();
-      } else {
-        this.binding.preview = null;
       }
+      this.showPreviewImage();
     },
     /* 修改价签 */
     updatePriceTag() {
