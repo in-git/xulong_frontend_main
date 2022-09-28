@@ -41,9 +41,9 @@ export default {
     return {
       config: {
         text: "www.google.com.cn",
-        size: 50,
-        background: "white",
-        foreground: "blue",
+        size: 100,
+        bgcolor: "white",
+        textColor: "black",
         margin: 0,
         errorCorrectionLevel: "H",
       },

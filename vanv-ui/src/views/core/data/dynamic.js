@@ -50,15 +50,16 @@ export default [
       src: require("../image/qrcode.svg"),
       /* 锁定缩放大小 */
       lockAspectRatio: true,
-      shortcutKey: "" /* 快捷键 */,
+      /* 快捷键 */
+      shortcutKey: "",
       /* 是否具有边框 */
       hasBorder: false,
       /* 二维码相关配置 */
       qrConfig: {
-        text: "",
-        size: 50,
-        background: "#ffffff",
-        foreground: "#000000",
+        text: "www.google.com.cn",
+        size: 100,
+        bgcolor: "white",
+        textColor: "black",
         margin: 0,
         errorCorrectionLevel: "H",
       },

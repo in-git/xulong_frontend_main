@@ -25,8 +25,8 @@
         </li>
         <li>
           <span class="text-nowrap text-gray">已绑定价签个数</span>
-          <span></span>
-          <span>{{ stage.deviceList.length }}</span>
+          <span v-if=" stage.deviceList.length >0">{{ stage.deviceList.length }}</span>
+          <span v-else>未绑定</span>
         </li>
       </ul>
       <!-- 图片 -->
@@ -64,6 +64,7 @@
 import { addTpl, editTpl } from "@/api/template/template";
 import { mapGetters } from "vuex";
 import { togglePreview } from "../mixin/addon.store";
+import { setStage } from "../mixin/store";
 export default {
   data() {
     return {
@@ -93,19 +94,23 @@ export default {
       });
     },
     addTp() {
+      setStage.call(this, {
+        imgSrc: this.preview.src,
+      });
       var data = {
         templateList: this.templateList,
         stage: this.stage,
       };
-      addTpl(data).then((res) => {
-        console.log(res);
-        if (res.code === 200) {
-          this.closeThisPage();
-           this.$message.success("添加成功")
-        }else{
-          this.$message.error("保存出错")
-        }
-      });
+      addTpl(data)
+        .then((res) => {
+          if (res.code === 200) {
+            this.closeThisPage();
+            this.$message.success("添加成功");
+          }
+        })
+        .catch((err) => {
+          this.$message.error("保存出错");
+        });
     },
   },
   computed: {
