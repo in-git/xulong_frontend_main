@@ -5,18 +5,30 @@
 
       <div class="flex mt-4 justify-between">
         <div class="flex align-center">
-          <el-button type="primary" size="mini">
+          <el-button
+            type="primary"
+            size="mini"
+            @click="$router.push('/price-template/priceTag')"
+          >
             <i class="el-icon-plus"></i>
             <span>添加价签</span>
           </el-button>
-          <div class="ml-4 flex align-center">
-            <span>全选</span>
-            <el-switch
-              class="ml-2"
-              v-model="isSelectAll"
-              @change="selectAll"
-            ></el-switch>
-          </div>
+          <el-tooltip
+            effect="dark"
+            content="快捷键ctrl+a"
+            placement="top-start"
+          >
+            <div class="ml-4 flex align-center">
+              <span v-if="isSelectAll">全选</span>
+              <span v-else>反选</span>
+
+              <el-switch
+                class="ml-2"
+                v-model="isSelectAll"
+                @change="invertSelection"
+              ></el-switch>
+            </div>
+          </el-tooltip>
         </div>
         <div v-if="getChecked().length > 1" class="flex align-center">
           <div class="text-gray mr-4 text-10">
@@ -97,7 +109,10 @@
             @click="toggleChecked(v)"
             @dblclick="openBindView(v)"
           >
-            <div class="flex justify-between tag-photo">
+            <div
+              class="flex justify-between tag-photo"
+              :style="{ backgroundImage: `url(${v.imgSrc})` }"
+            >
               <div class="text-center flex-1">
                 <div class="text-gray text-8 tag-size">680x380</div>
               </div>
@@ -181,7 +196,7 @@
     </base-container>
 
     <!-- 绑定 -->
-    <div class="banding" v-if="banding.show">
+    <div class="binding" v-if="binding.show">
       <div class="inner flex flex-col">
         <div class="flex justify-between nav py-4 px-4 align-center">
           <div class="text-16 text-bold">
@@ -192,9 +207,9 @@
             <div class="flex align-center">
               <span class="px-4">已绑定商品</span>
               <span
-                class="banding-tag px-6 py-1"
-                v-if="banding.data.goodsName"
-                v-text="banding.data.goodsName"
+                class="binding-tag px-6 py-1"
+                v-if="binding.data.goodsName"
+                v-text="binding.data.goodsName"
               ></span>
               <div v-else class="text-gray flex align-center">
                 <span class="text-gray mr-2">暂未绑定</span>
@@ -204,23 +219,33 @@
             <div class="flex align-center">
               <span class="px-4">价签ID</span>
               <x-text
-                :text="banding.data.tagId"
-                class="banding-tag px-6 py-1"
+                :text="binding.data.tagId"
+                class="binding-tag px-6 py-1"
                 :w="140"
               ></x-text>
             </div>
             <div>
               <span class="px-4">分辨率</span>
-              <span class="banding-tag px-6 py-1">26*45</span>
+              <span class="binding-tag px-6 py-1">26*45</span>
             </div>
             <div>
               <span class="px-4">颜色</span>
-              <span class="banding-tag px-6 py-1">黑白</span>
+              <span class="binding-tag px-6 py-1">黑白</span>
+            </div>
+
+            <div class="ml-8">
+              <el-button
+                circle
+                size="mini"
+                plain
+                icon="el-icon-close"
+                @click="closeBindingView"
+              ></el-button>
             </div>
           </div>
         </div>
         <!-- 绑定模块 -->
-        <div class="flex-1 flex banding-view">
+        <div class="flex-1 flex binding-view">
           <div class="flex-2 p-4 bg-white">
             <div class="text-bold">模板列表</div>
             <ul class="template-list" v-loading="template.list.length === 0">
@@ -229,7 +254,8 @@
                 v-for="(v, k) in template.list"
                 :key="k"
                 @click="selectTemplate(v, k)"
-                :class="{ active: template.active === k }"
+                :class="{ active: v.templateId === template.templateId }"
+                :style="{ backgroundImage: `url('${v.imgSrc}')` }"
               >
                 <div
                   class="template-name px-2 text-gray"
@@ -289,8 +315,15 @@
               </div>
 
               <!-- 显示预览图 -->
-              <div class="preview-image" v-if="modeOfView == 'preview-image'">
-                <img src="" alt="" />
+              <div
+                class="preview-image flex flex-s"
+                v-if="modeOfView == 'preview-image'"
+              >
+                <x-image
+                  :src="binding.preview"
+                  :w="200"
+                  :key="binding.preview"
+                ></x-image>
               </div>
 
               <!-- 点击选择模板 -->
@@ -303,7 +336,7 @@
             </div>
 
             <!-- 绑定 -->
-            <div class="banding-action flex justify-right">
+            <div class="binding-action flex justify-right">
               <el-button
                 type="text"
                 size="mini"
@@ -319,7 +352,7 @@
                 icon="el-icon-edit"
               ></el-button>
 
-              <el-button type="primary" size="mini" @click="closeBindingView">
+              <el-button type="primary" size="mini" @click="updatePriceTag">
                 保存
               </el-button>
             </div>
@@ -353,8 +386,9 @@
 <script>
 import xHelp from "@/views/components/x-help.vue";
 import data from "./device";
+import XImage from "@/views/components/x-image.vue";
 export default {
-  components: { xHelp },
+  components: { xHelp, XImage },
   mixins: [data],
 };
 </script>
