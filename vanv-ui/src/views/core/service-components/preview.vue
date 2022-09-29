@@ -25,7 +25,9 @@
         </li>
         <li>
           <span class="text-nowrap text-gray">已绑定价签个数</span>
-          <span v-if=" stage.deviceList.length >0">{{ stage.deviceList.length }}</span>
+          <span v-if="stage.deviceList.length > 0">{{
+            stage.deviceList.length
+          }}</span>
           <span v-else>未绑定</span>
         </li>
       </ul>
@@ -51,9 +53,13 @@
             </el-dropdown-menu>
           </el-dropdown>
         </div>
-        <el-button type="primary" @click="addTp" size="mini">
+        <el-button type="primary" @click="addTp" size="mini" v-if="!stage.mode">
           <i class="el-icon-files"></i>
           <span>保存</span>
+        </el-button>
+        <el-button type="primary" @click="editTpl" size="mini" v-else>
+          <i class="el-icon-files"></i>
+          <span>批量更新</span>
         </el-button>
       </div>
     </div>
@@ -81,9 +87,11 @@ export default {
     };
   },
   methods: {
+    /* 关闭这个页面 */
     closeThisPage() {
       togglePreview.call(this);
     },
+    /* 编辑模板 */
     editTpl() {
       var data = {
         templateList: this.templateList,
@@ -93,6 +101,7 @@ export default {
         console.log(res);
       });
     },
+    /* 添加模板 */
     addTp() {
       setStage.call(this, {
         imgSrc: this.preview.src,

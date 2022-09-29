@@ -42,6 +42,12 @@ const state = {
     desc: "",
     /* 预览图 */
     imgSrc: "",
+    /* 
+      更新模式|新增模式 
+      更新:true
+      新增:false
+    */
+    mode: false,
   },
   templateList: [],
 
