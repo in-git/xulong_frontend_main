@@ -75,18 +75,21 @@ public class EptPriceTagVo {
 	/**
 	 * 价签图片地址（By zsj on Sep 28，2022 Wed 10:31）
 	 */
+	@Excel(name = "价签图片地址")
 	@ApiModelProperty("价签图片地址")
 	private String imgSrc;
 
 	/**
 	 * 剩余电量（By zsj on Sep 28，2022 Wed 10:31）
 	 */
+	@Excel(name = "剩余电量")
 	@ApiModelProperty("剩余电量")
 	private float soc;
 
 	/**
 	 * 摄氏温度（By zsj on Sep 28，2022 Wed 10:31）
 	 */
+	@Excel(name = "摄氏温度")
 	@ApiModelProperty("摄氏温度")
 	private float centigrade;
 }

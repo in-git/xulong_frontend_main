@@ -302,7 +302,7 @@ public class EptTemplateController extends BaseController {
         tplToBeEdited.setTemplateData(jsonTplMetaData.toJSONString());
 
         //return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //此方法要求EptTemplateEditBo类型，或者...
-        return toAjax(iEptTemplateService.updateById(tplToBeEdited)); //...（）...
-        //return toAjax(iEptTemplateService.saveOrUpdate(tplToBeEdited)); //...（）...
+        return toAjax(iEptTemplateService.updateById(tplToBeEdited));
+        //return toAjax(iEptTemplateService.saveOrUpdate(tplToBeEdited));
     }
 }
