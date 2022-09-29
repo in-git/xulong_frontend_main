@@ -87,7 +87,7 @@ private static final long serialVersionUID=1L;
     /**
      * 价签图片地址（By zsj on Sep 28，2022 Wed 10:17）
      */
-    @TableField(value = "imgSrc") //通常情况下，默认的映射规则会导致：Unknown column 'img_src' in 'field list'
+    @TableField(value = "imgSrc", fill = FieldFill.INSERT_UPDATE) //通常情况下，默认的映射规则会导致：Unknown column 'img_src' in 'field list'
     private String imgSrc;
 
     /**

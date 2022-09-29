@@ -210,25 +210,26 @@ public class EptPriceTagController extends BaseController {
     }
 
     /**
+     * @author zsj
      * 价签模板（商品）绑定
+     * @DateTime 2022年9月28日
+     * @remark 临时性地，价签的图片（地址）暂时采用模板的图片（地址）
      */
     @ApiOperation("价签模板（商品）绑定")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @Log(title = "价签模板（商品）绑定" , businessType = BusinessType.UPDATE)
     @PutMapping("/tagTplBind")
     public AjaxResult<Void> tagTemplateBind(@Validated @RequestBody EptPriceTagEditBo bo) {
-        EptPriceTag update = BeanUtil.toBean(bo, EptPriceTag.class);
-
-        Long templateId = update.getTemplateId();
+        Long templateId = bo.getTemplateId();
 
         EptTemplate tplBinded = iEptTemplateService.getById(templateId);
 
         if (tplBinded != null) {
-            update.setImgSrc(tplBinded.getImgSrc());
+            bo.setImgSrc(tplBinded.getImgSrc());
         } else {
             return toAjax(false);
         }
 
-        return toAjax(iEptPriceTagService.updateById(update));
+        return toAjax(iEptPriceTagService.updatePriceTag(bo));
     }
 }
