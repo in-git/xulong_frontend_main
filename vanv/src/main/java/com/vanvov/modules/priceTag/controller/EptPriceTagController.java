@@ -120,6 +120,18 @@ public class EptPriceTagController extends BaseController {
     @Log(title = "价签管理", businessType = BusinessType.UPDATE)
     @PutMapping()
     public AjaxResult<Void> edit(@Validated @RequestBody EptPriceTagEditBo bo) {
+        // Enhanced by zsj on Sep 29，2022 Thu, begin...
+        Long templateId = bo.getTemplateId();
+
+        EptTemplate tplBinded = iEptTemplateService.getById(templateId);
+
+        if (tplBinded != null) {
+            bo.setImgSrc(tplBinded.getImgSrc());
+        } else {
+            return toAjax(false);
+        }
+        // Enhanced by zsj on Sep 29，2022 Thu, end
+
         return toAjax(iEptPriceTagService.updatePriceTag(bo));
     }
 
@@ -213,7 +225,7 @@ public class EptPriceTagController extends BaseController {
      * @author zsj
      * 价签模板（商品）绑定
      * @DateTime 2022年9月28日
-     * @remark 临时性地，价签的图片（地址）暂时采用模板的图片（地址）
+     * @remark 临时测试用途：价签的图片（地址）暂时采用模板的图片（地址）
      */
     @ApiOperation("价签模板（商品）绑定")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
