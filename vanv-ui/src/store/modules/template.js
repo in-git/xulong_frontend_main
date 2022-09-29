@@ -4,9 +4,9 @@ const state = {
     /* 模板名称 */
     name: "模板" + new Date().getSeconds(),
     /* 画布宽度 */
-    w: 640,
+    w: 960,
     /* 画布高度 */
-    h: 384,
+    h: 640,
     /* 设备颜色 */
     deviceColor: "",
     /* 是否允许超出父级元素? */

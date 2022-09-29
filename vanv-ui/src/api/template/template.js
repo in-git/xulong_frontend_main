@@ -13,7 +13,7 @@ export function listTemplate(query) {
 export function editTpl(data) {
   return request({
     url: "/template/template/editTpl",
-    method: "post",
+    method: "push",
     data,
   });
 }
