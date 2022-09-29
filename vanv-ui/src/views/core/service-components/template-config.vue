@@ -33,11 +33,12 @@
 </template>
 
 <script>
+import { getTemplate } from "@/api/template/template";
 import { mapGetters } from "vuex";
 import BaseContainer from "../components/base-container.vue";
 import ConfigPanel from "../components/config-panel.vue";
 import SliderSwitch from "../components/slider-switch.vue";
-import {  setStage, stageToCenter } from "../mixin/store";
+import { setStage, setTemplateList, stageToCenter } from "../mixin/store";
 
 export default {
   data() {
@@ -93,6 +94,7 @@ export default {
         },
       ],
       deviceColor: "黑白红",
+      mode: false,
     };
   },
   methods: {
@@ -102,6 +104,7 @@ export default {
       for (const key in v) {
         setStage.call(this, {
           [key]: v[key],
+          name: this.stage.name,
         });
         stageToCenter.call(this);
       }
@@ -109,7 +112,6 @@ export default {
   },
   computed: {
     ...mapGetters(["stage"]),
-
     /* 展开/收起功能 */
     comStageList() {
       return this.stageList;
@@ -132,15 +134,33 @@ export default {
     SliderSwitch,
   },
   watch: {
+    /* 改变设备颜色 */
     deviceColor: {
       handler(deviceColor) {
-        console.log(deviceColor);
         setStage.call(this, {
           deviceColor,
         });
       },
       immediate: true,
     },
+  },
+  mounted() {
+    /* 判断是更新|新增 */
+    var templateId = this.$route.query.id;
+    if (!templateId) {
+      this.stage.mode = true;
+      setStage.call(this, this.stage);
+      return;
+    }
+    getTemplate(templateId).then((res) => {
+      var data = res.data.templateData;
+      var { stage, templateList } = JSON.parse(data);
+      /* 将模式改成更新模式 */
+      stage.mode = true;
+      setStage.call(this, stage);
+      stageToCenter.call(this);
+      setTemplateList.call(this, templateList);
+    });
   },
 };
 </script>

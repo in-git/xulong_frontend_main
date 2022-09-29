@@ -185,10 +185,6 @@ export default {
         });
         this.getListTemplate();
     },
-    async mounted() {
-        await this.$store.dispatch("template/tagResolution");
-        await this.$store.dispatch("template/tagColor");
-    },
     methods: {
         goto() {
             this.$router.push({

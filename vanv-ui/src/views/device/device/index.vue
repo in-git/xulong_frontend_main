@@ -144,7 +144,7 @@
                   :content="'点击编辑模板:'+v.templateName"
                   placement="top-start"
                 >
-                  <el-button size="mini" type="text">
+                  <el-button size="mini" type="text" @click="editTemplate(v)">
                     <x-text :text="v.templateName" :w="60"></x-text>
                   </el-button>
                 </el-tooltip>

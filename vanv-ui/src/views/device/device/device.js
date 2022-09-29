@@ -118,6 +118,15 @@ export default {
     };
   },
   methods: {
+    /* 前往编辑模板 */
+    editTemplate(item) {
+      this.$router.push({
+        path: "/core",
+        query: {
+          id:item.templateId
+        },
+      });
+    },
     /* 执行筛选的条件 */
     execFilterAction(v, k) {
       this.filter.active = k;
@@ -304,7 +313,6 @@ export default {
       this.binding.data = item;
       this.binding.show = true;
       this.binding.preview = "";
-      console.log(this.binding.preview);
       /* 当未绑定商品信息 */
       if (!this.binding.data.goodsId) {
         this.showUnbind();
