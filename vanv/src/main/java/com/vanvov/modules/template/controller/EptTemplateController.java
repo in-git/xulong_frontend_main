@@ -271,7 +271,7 @@ public class EptTemplateController extends BaseController {
      */
     @ApiOperation("修改模板管理（TEMP）")
     @PreAuthorize("@ss.hasPermi('template:template:edit')")
-    @Log(title = "模板管理", businessType = BusinessType.INSERT)
+    @Log(title = "模板管理", businessType = BusinessType.UPDATE)
     @PutMapping("/editTpl")
     public AjaxResult<Void> editTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) {
         JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
@@ -304,6 +304,6 @@ public class EptTemplateController extends BaseController {
         //return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //此方法要求EptTemplateEditBo类型，或者...
         //return toAjax(iEptTemplateService.updateById(tplToBeEdited));
         //return toAjax(iEptTemplateService.saveOrUpdate(tplToBeEdited));
-        return toAjax(iEptTemplateService.updateTemplate(tplEditBo));
+        return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //与edit()保持一致
     }
 }
