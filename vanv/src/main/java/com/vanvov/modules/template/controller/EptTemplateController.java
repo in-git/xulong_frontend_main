@@ -269,10 +269,10 @@ public class EptTemplateController extends BaseController {
      * @DateTime 2022年9月23日 下午16:58:46
      * 保存模板（按照新格式）
      */
-    @ApiOperation("修改模板管理")
+    @ApiOperation("修改模板管理（TEMP）")
     @PreAuthorize("@ss.hasPermi('template:template:edit')")
     @Log(title = "模板管理", businessType = BusinessType.INSERT)
-    @PostMapping("/editTpl")
+    @PutMapping("/editTpl")
     public AjaxResult<Void> editTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) {
         JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
 
@@ -290,19 +290,20 @@ public class EptTemplateController extends BaseController {
 
         //EptTemplateEditBo tplEditBo = new EptTemplateEditBo(); //或者...
         EptTemplate tplToBeEdited = iEptTemplateService.getById(lngTplId); ///
-        //EptTemplateEditBo tplEditBo = BeanUtil.toBean(tplToBeEdited, EptTemplateEditBo.class);
+        EptTemplateEditBo tplEditBo = BeanUtil.toBean(tplToBeEdited, EptTemplateEditBo.class);
 
         //EptTemplate tplToBeEdited = new EptTemplate();
         ///tplToBeEdited.setTemplateId(lngTplId);
-        tplToBeEdited.setTemplateName(strTplName);
-        tplToBeEdited.setTemplateResolution(dictArrayMapping[0]);
-        tplToBeEdited.setTemplateColor(dictArrayMapping[1]);
-        tplToBeEdited.setScale(strScale);
-        tplToBeEdited.setImgSrc(strImgSrc);
-        tplToBeEdited.setTemplateData(jsonTplMetaData.toJSONString());
+        tplEditBo.setTemplateName(strTplName);
+        tplEditBo.setTemplateResolution(dictArrayMapping[0]);
+        tplEditBo.setTemplateColor(dictArrayMapping[1]);
+        tplEditBo.setScale(strScale);
+        tplEditBo.setImgSrc(strImgSrc);
+        tplEditBo.setTemplateData(jsonTplMetaData.toJSONString());
 
         //return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //此方法要求EptTemplateEditBo类型，或者...
-        return toAjax(iEptTemplateService.updateById(tplToBeEdited));
+        //return toAjax(iEptTemplateService.updateById(tplToBeEdited));
         //return toAjax(iEptTemplateService.saveOrUpdate(tplToBeEdited));
+        return toAjax(iEptTemplateService.updateTemplate(tplEditBo));
     }
 }
