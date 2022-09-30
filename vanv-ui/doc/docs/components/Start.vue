@@ -11,7 +11,15 @@
         target="_blank"
         href="https://www.figma.com/file/yzStaCxbsCZAeq2uI9EGrT/xulong?node-id=0%3A1"
       >
-        UI界面预览
+        电脑 UI界面预览
+      </a>
+    </div>
+    <div>
+      <a
+        target="_blank"
+        href="https://www.figma.com/file/BGAeEe0mvKhGYiNFi8PfJu/%E6%97%AD%E9%BE%99APP?node-id=0%3A1"
+      >
+        移动端UI界面预览
       </a>
     </div>
   </div>
@@ -19,8 +27,7 @@
 
 <script>
 export default {
-  methods: {
-  },
+  methods: {},
 };
 </script>
 

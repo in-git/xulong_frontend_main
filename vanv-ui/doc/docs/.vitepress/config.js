@@ -33,7 +33,6 @@ export default defineConfig({
       //     },
       //   ],
       // },
-      { text: "URL", link: "http://localhost:3000/" },
     ],
     // 侧边栏配置
     sidebar: [

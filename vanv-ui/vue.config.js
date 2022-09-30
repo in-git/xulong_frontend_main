@@ -8,7 +8,7 @@ function resolve(dir) {
 
 const name = defaultSettings.title || "后台管理系统"; // 标题
 
-const port = process.env.port || process.env.npm_config_port || 80; // 端口
+const port = process.env.port || process.env.npm_config_port || 9999; // 端口
 
 // vue.config.js 配置说明
 //官方vue.config.js 参考文档 https://cli.vuejs.org/zh/config/#css-loaderoptions
@@ -40,7 +40,7 @@ module.exports = {
         // target: `http://wewills.net:50011/epts-api`,
 
         // target: `http://192.168.0.31:9020/epts-api`,
-        target: `http://localhost:9020/epts-api`,
+        target: `http://localhost:9030/epts-api`,
         changeOrigin: true,
         pathRewrite: {
           ["^" + process.env.VUE_APP_BASE_API]: "",
@@ -60,7 +60,7 @@ module.exports = {
   chainWebpack(config) {
     // 去去除console.log()
     if (process.env.NODE_ENV === "production") {
-      config.optimization.minimizer[0].options.terserOptions.compress.drop_console = true;
+      // config.optimization.minimizer[0].options.terserOptions.compress.drop_console = true;
     }
     config.plugins.delete("preload"); // TODO: need test
     config.plugins.delete("prefetch"); // TODO: need test
