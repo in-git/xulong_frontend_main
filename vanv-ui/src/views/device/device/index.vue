@@ -141,11 +141,18 @@
                 <el-tooltip
                   class="item"
                   effect="dark"
-                  :content="'点击编辑模板:'+v.templateName"
+                  :content="'点击编辑模板:' + v.templateName"
                   placement="top-start"
                 >
                   <el-button size="mini" type="text" @click="editTemplate(v)">
-                    <x-text :text="v.templateName" :w="60"></x-text>
+                    <x-text
+                      :text="v.templateName"
+                      v-if="!!v.templateName&&!!v.templateId"
+                      :w="60"
+                    ></x-text>
+                    <span v-else class="text-red" @click.stop="() => false"
+                      >模板已删除</span
+                    >
                   </el-button>
                 </el-tooltip>
               </div>
@@ -369,7 +376,7 @@
               ></el-button>
 
               <el-button type="primary" size="mini" @click="updatePriceTag">
-                保存
+                保存&下发
               </el-button>
             </div>
           </div>

@@ -15,7 +15,7 @@
         >
           <div class="flex-2">
             <span class="text-">{{ v.w }} x {{ v.h }}</span>
-            <span>[{{ v.inch }}]寸</span>
+            <span>[{{ v.desc }}]寸</span>
           </div>
         </li>
       </ul>
@@ -50,7 +50,15 @@ export default {
           h: 480,
           scale: 1,
           name: "",
-          inch: "7.5",
+          desc: "7.5",
+          deviceColor: "danger",
+        },
+        {
+          w: 296,
+          h: 128,
+          scale: 1,
+          name: "",
+          desc: "2.9",
           deviceColor: "danger",
         },
         {
@@ -58,7 +66,7 @@ export default {
           h: 640,
           scale: 1,
           name: "",
-          inch: "10.2",
+          desc: "10.2",
           deviceColor: "danger",
         },
         {
@@ -66,7 +74,7 @@ export default {
           h: 200,
           scale: 1.5,
           name: "",
-          inch: "1.54",
+          desc: "1.54",
           deviceColor: "danger",
         },
         {
@@ -74,7 +82,7 @@ export default {
           h: 122,
           scale: 1.5,
           name: "",
-          inch: "2.13",
+          desc: "2.13",
           deviceColor: "danger",
         },
       ],
@@ -148,11 +156,14 @@ export default {
     /* 判断是更新|新增 */
     var templateId = this.$route.query.id;
     if (!templateId) {
-      this.stage.mode = true;
+      this.stage.mode = false;
       setStage.call(this, this.stage);
       return;
     }
     getTemplate(templateId).then((res) => {
+      if (!res.data) {
+        this.$message.warning("模板数据不存在");
+      }
       var data = res.data.templateData;
       var { stage, templateList } = JSON.parse(data);
       /* 将模式改成更新模式 */
