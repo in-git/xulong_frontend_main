@@ -133,7 +133,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             // 上传并返回新文件名称
             String fileName;
 			try {
-                String host = "http://169.254.109.254:9020/epts-api";
+                String host = "http://http://192.168.0.31:9030/epts-api"; //169.254.109.254:9020
 				fileName = FileUploadUtils.uploadBase64(filePath, bo.getTagPhoto(), host);
 
                 System.out.println(serverConfig.getUrl());
