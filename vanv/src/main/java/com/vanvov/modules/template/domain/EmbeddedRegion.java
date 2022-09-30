@@ -50,6 +50,8 @@ public class EmbeddedRegion implements Serializable {
     @JSONField(name = "z")
     private int zOrder; //图层顺序（数字越大，越在上层）
 
+    private String fieldCode; //动态文本（商品各信息属性）[Sep 30，2022 Fri 15:50]
+
     @JSONField(name = "barcodeConfig")
     private JSONObject jsonBarcode;
 

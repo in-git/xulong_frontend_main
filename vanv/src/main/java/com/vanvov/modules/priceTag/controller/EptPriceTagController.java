@@ -10,6 +10,7 @@ import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
@@ -36,6 +37,7 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -119,18 +121,21 @@ public class EptPriceTagController extends BaseController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:edit')")
     @Log(title = "价签管理", businessType = BusinessType.UPDATE)
     @PutMapping()
-    public AjaxResult<Void> edit(@Validated @RequestBody EptPriceTagEditBo bo) {
-        // Enhanced by zsj on Sep 29，2022 Thu, begin...
+    public AjaxResult<Void> edit(@Validated @RequestBody EptPriceTagEditBo bo) throws MalformedURLException {
+        // Enhanced by zsj on Sep 29/30，2022 Thu/Fri, begin...
         Long templateId = bo.getTemplateId();
+        String strImageInBase64; //Sep 30
 
         EptTemplate tplBinded = iEptTemplateService.getById(templateId);
 
         if (tplBinded != null) {
             bo.setImgSrc(tplBinded.getImgSrc());
+            strImageInBase64 = ImageBackendingUtils.getBase64OfImageURL(tplBinded.getImgSrc()); //Sep 30
+            bo.setTagPhoto(strImageInBase64); //Sep 30
         } else {
             return toAjax(false);
         }
-        // Enhanced by zsj on Sep 29，2022 Thu, end
+        // Enhanced by zsj on Sep 29/30，2022 Thu/Fri, end
 
         return toAjax(iEptPriceTagService.updatePriceTag(bo));
     }

@@ -1,5 +1,6 @@
 package com.vanvov.common.utils.file;
 
+import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
@@ -17,6 +18,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.utils.DateUtils;
 import com.vanvov.modules.template.domain.EmbeddedRegion;
+import org.apache.commons.lang3.StringUtils;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -25,6 +27,8 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.text.AttributedString;
 import java.util.HashMap;
 import java.util.Map;
@@ -56,6 +60,8 @@ public class ImageBackendingUtils {
      * 二维码缺省的边白宽度
      */
     private static final int DEFAULT_QR_CODE_MARGIN = 2;
+
+    private static final String TEXT_FONTFAMILY_DEFAULT = "微软雅黑";
 
     private static final int TEXT_FONTSIZE_DEFAULT = 12;
 
@@ -707,6 +713,66 @@ public class ImageBackendingUtils {
     }
 
     /**
+     * 绘制文本
+     *
+     * @param bufImage 画布对象
+     * @param region   内嵌区域对象（文本）
+     * @return
+     * @datetime Sep 30，2022 Fri 15:49
+     */
+    public static BufferedImage textDraw(BufferedImage bufImage, EmbeddedRegion region) throws NoSuchFieldException, IllegalAccessException {
+        // 文本的起始点坐标
+        int iX = region.getOffsetX(), iY = region.getOffsetY();
+
+        String strText, strTextColor, strBgColor;
+
+        Color colorText, colorBG;
+        Font fontForText;
+        String strFontFamily, strFontSize;
+        int iFontSize;
+
+        strText = region.getText();
+        strTextColor = region.getTextColor();
+        strBgColor = region.getBgColor();
+
+        strFontFamily = region.getFontFamily();
+        strFontSize = region.getFontSize();
+
+        if (StrUtil.isNotEmpty(strFontSize)) {
+            iFontSize = Integer.parseInt(strFontSize);
+        } else {
+            iFontSize = TEXT_FONTSIZE_DEFAULT;
+        }
+
+        if (StringUtils.isEmpty(strFontFamily)) {
+            fontForText = new Font(TEXT_FONTFAMILY_DEFAULT, Font.PLAIN, iFontSize);
+        } else {
+            if (strFontFamily.toLowerCase().equals("zfull")) {
+                fontForText = new Font("Zfull-GB", Font.PLAIN, iFontSize);
+            } else {
+                fontForText = new Font(strFontFamily, Font.PLAIN, iFontSize);
+            }
+        }
+
+        colorText = (Color) Color.class.getField(strTextColor).get(null); //文本前景色
+        colorBG = (Color) Color.class.getField(strBgColor).get(null); //文本背景色
+
+        Graphics2D g2D = (Graphics2D) bufImage.getGraphics(); //获取画笔
+
+        AttributedString attrString = new AttributedString(strText);
+        attrString.addAttribute(TextAttribute.FONT, fontForText);
+        attrString.addAttribute(TextAttribute.FOREGROUND, colorText);
+        attrString.addAttribute(TextAttribute.BACKGROUND, colorBG);
+
+        // 使文本从内嵌框型的左上角开始绘制（或者接收传参）...
+        g2D.drawString(attrString.getIterator(), iX, iY);
+
+        g2D.dispose();
+
+        return bufImage;
+    }
+
+    /**
      * 绘制条形码
      *
      * @param bufImage 画布对象
@@ -783,5 +849,91 @@ public class ImageBackendingUtils {
         g2d.dispose();
 
         return bufImage;
+    }
+
+    /**
+     * 对（三色彩）图片拆分像素点（例如，黑白红->黑白+红白；黑白黄->黑白+黄白）
+     *
+     * @param bufImage 源图片对象
+     * @return 拆分后的图片对象（数组）
+     * 0：图片对象1（含黑、白两色）；1：图片对象2（含彩、白两色）
+     * @datetime Sep 30，2022 Fri 13:50
+     * @remark 自动感知到（除了黑、白色之外的）第三种颜色（彩色）
+     *  对内辅助方法，对于png图片比较有效
+     */
+    private static BufferedImage[] extractImagePixels(BufferedImage bufImage) {
+        BufferedImage[] bufImagesRet = new BufferedImage[2];
+
+        BufferedImage copiedImage = ImgUtil.copyImage(bufImage, BufferedImage.TYPE_INT_ARGB);
+
+        Color clOfPixel; //每个像素的颜色
+        Color clOther = null; //除黑白色外的其他（第三种）颜色
+
+        for (int y = bufImage.getMinY(); y < bufImage.getHeight(); y++) {
+            for (int x = bufImage.getMinX(); x < bufImage.getWidth(); x++) {
+                clOfPixel = ImgUtil.getColor(bufImage.getRGB(x, y));
+
+                // 将不是黑色又不是白色的其他颜色（即第三种颜色-彩色），设置为白色（初始色）
+                if (!clOfPixel.equals(Color.BLACK) && !clOfPixel.equals(Color.WHITE)) {
+                    bufImage.setRGB(x, y, Color.WHITE.getRGB());
+                    clOther = clOfPixel; //得知图片中的第三种颜色
+                }
+            }
+        }
+
+        for (int y = copiedImage.getMinY(); y < copiedImage.getHeight(); y++) {
+            for (int x = copiedImage.getMinX(); x < copiedImage.getWidth(); x++) {
+                clOfPixel = ImgUtil.getColor(copiedImage.getRGB(x, y));
+
+                // 将不是（第三种）彩色又不是白色的其他颜色（即黑色），设置为白色（初始色）
+                if (!clOfPixel.equals(clOther) && !clOfPixel.equals(Color.WHITE)) {
+                    copiedImage.setRGB(x, y, Color.WHITE.getRGB());
+                }
+            }
+        }
+
+        bufImagesRet[0] = bufImage;
+        bufImagesRet[1] = copiedImage;
+
+        return bufImagesRet;
+    }
+
+    /**
+     * 返回源图片已拆分为（2个）像素点对象的Base64字符串
+     *
+     * @param bufImage 源图片对象
+     * @return 经拆解的两个图片的Base64字符串（拼接）
+     * @datetime Sep 30，2022 Fri 13:52
+     * @remark 若需输出非Data URI格式的Base64串，则调ImgUtil.toBase64()方法
+     *  对外服务方法
+     */
+    public static String[] getBase64OfExtractedBufImg(BufferedImage bufImage) {
+        String[] strArrayRet = new String[2];
+
+        BufferedImage[] bufImages = extractImagePixels(bufImage);
+
+        strArrayRet[0] = ImgUtil.toBase64DataUri(bufImages[0], "png");
+        strArrayRet[1] = ImgUtil.toBase64DataUri(bufImages[1], "png");
+
+        return strArrayRet;
+    }
+
+    /**
+     * 获得指定url的图片的（2个）拆分图片对象的Base64字符串（拼接）
+     *
+     * @param imageURL 来源图片的url地址
+     * @return 拼接起来的Base64字符串（以#分割）
+     * @datetime Sep 30，2022 Fri 14:01
+     */
+    public static String getBase64OfImageURL(String imageURL) throws MalformedURLException {
+        String strBase64Ret;
+
+        BufferedImage image = ImgUtil.read(new URL(imageURL));
+
+        String[] strArrayBase64 = getBase64OfExtractedBufImg(image);
+
+        strBase64Ret = strArrayBase64[0] + "#" + strArrayBase64[1];
+
+        return strBase64Ret;
     }
 }
