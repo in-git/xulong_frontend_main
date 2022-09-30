@@ -10,7 +10,7 @@ import {
   resetSelectedGroup,
   setById,
 } from "../mixin/store";
-import { uuid } from "in-func";
+import { uuid } from "../mixin/utils";
 import { closePreview, openPreview, togglePreview } from "../mixin/addon.store";
 import { getById } from "../mixin/store.utils";
 

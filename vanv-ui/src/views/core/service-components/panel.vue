@@ -117,7 +117,7 @@
 import staticImage from "../data/static";
 /* 动态图形 */
 import dynamicImage from "../data/dynamic";
-import { uuid } from "in-func";
+import { uuid } from "../mixin/utils";
 import { mapGetters } from "vuex";
 import { add } from "../mixin/store";
 import { listField } from "@/api/goods/field";
