@@ -40,6 +40,11 @@ import { login } from "../../http/test.js"
 					password:this.password,
 				}).then(res=>{
 					console.log(res);
+					if(res.code===200){
+						uni.navigateTo({
+							url: '/pages/home/home'
+						});
+					}
 				})
 			},
 		}

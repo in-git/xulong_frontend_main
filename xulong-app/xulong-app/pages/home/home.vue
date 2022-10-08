@@ -25,11 +25,9 @@
 		</view>
 
 		<view class="card-list">
-			<view class="card" v-for="(item,index) in 6">
-				<img src="../../static/goods.svg" alt="">
-				<view>
-					商品管理
-				</view>
+			<view class="card" v-for="(item,index) in navList">
+				<img :src="item.src">
+				<view v-text="item.text"></view>
 			</view>
 		</view>
 	</view>
@@ -44,7 +42,32 @@
 	export default {
 		data() {
 			return {
-
+				// 导航列表
+				navList: [{
+						text: "商品管理",
+						src: "../../static/goods.svg"
+					},
+					{
+						text: "价签管理",
+						src: "../../static/goods.svg"
+					},
+					{
+						text: "基站管理",
+						src: "../../static/goods.svg"
+					},
+					{
+						text: "商品管理",
+						src: "../../static/goods.svg"
+					},
+					{
+						text: "下发列表",
+						src: "../../static/goods.svg"
+					},
+					{
+						text: "现场盘库",
+						src: "../../static/goods.svg"
+					},
+				]
 			}
 		},
 		methods: {
@@ -64,8 +87,9 @@
 	.card-list {
 		display: flex;
 		flex-wrap: wrap;
-column-gap: 20rpx;
-row-gap: 20rpx;
+		column-gap: 20rpx;
+		row-gap: 40rpx;
+
 		.card {
 			text-align: center;
 			width: 25%;
