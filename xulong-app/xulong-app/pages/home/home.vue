@@ -47,13 +47,10 @@
 						text: "商品管理",
 						src: "../../static/goods.svg"
 					},
-					{
-						text: "价签管理",
-						src: "../../static/goods.svg"
-					},
+					
 					{
 						text: "基站管理",
-						src: "../../static/goods.svg"
+						src: "../../static/station.svg"
 					},
 					{
 						text: "商品管理",
@@ -61,11 +58,15 @@
 					},
 					{
 						text: "下发列表",
-						src: "../../static/goods.svg"
+						src: "../../static/rocket.svg"
 					},
 					{
 						text: "现场盘库",
-						src: "../../static/goods.svg"
+						src: "../../static/house.svg"
+					},
+					{
+						text: "价签管理",
+						src: "../../static/device1.svg"
 					},
 				]
 			}
