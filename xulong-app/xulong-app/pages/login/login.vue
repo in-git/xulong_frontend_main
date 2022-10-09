@@ -25,7 +25,9 @@
 </template>
 
 <script>
-import { login } from "../../http/test.js"
+	import {
+		login
+	} from "../../http/api.js"
 	export default {
 		data() {
 			return {
@@ -35,17 +37,31 @@ import { login } from "../../http/test.js"
 		},
 		methods: {
 			login() {
-				login({
-					username:this.username,
-					password:this.password,
-				}).then(res=>{
-					console.log(res);
-					if(res.code===200){
-						uni.navigateTo({
-							url: '/pages/home/home'
-						});
-					}
-				})
+					uni.setStorageSync('token', "")
+					uni.getStorage({
+						key:"token"
+					}).then(res=>{
+						console.log(res);
+						login({
+							username: this.username,
+							password: this.password,
+						}).then(res => {
+							uni.setStorageSync('token', res.data.token);
+							
+							uni.redirectTo({
+								url: '/pages/home/home'
+							});
+						}).catch(err=>{
+							console.log(err);
+						uni.showToast({
+						    title: "登陆失败",
+						    //将值设置为 success 或者直接不用写icon这个参数
+						    icon: 'error',
+						    //显示持续时间为 2秒
+						    duration: 2000
+						})
+					})
+					})
 			},
 		}
 	}
@@ -58,7 +74,7 @@ import { login } from "../../http/test.js"
 		height: 100vh;
 		overflow: hidden;
 		box-sizing: border-box;
-		font-size: 12rpx;
+		font-size: 16rpx;
 	}
 
 	.title {
@@ -72,17 +88,17 @@ import { login } from "../../http/test.js"
 		margin-top: 60rpx;
 		color: #666;
 		text-align: center;
-
+		font-size: 16rpx;
 	}
 
 	.input {
 		input {
 			background-color: white;
-			font-size: 12rpx;
+			font-size: 24rpx;
 			line-height: 72rpx;
 			height: 72rpx;
 			margin-top: 40rpx;
-			padding: 0 20px;
+			padding: 6rpx 24px;
 		}
 
 	}
@@ -93,9 +109,9 @@ import { login } from "../../http/test.js"
 		background-color: #00A3E4;
 		color: white;
 		border-radius: 5rpx;
-		padding: 15rpx 0;
+		padding: 24rpx;
 		cursor: pointer;
-		font-size: 12rpx;
+		font-size: 24rpx;
 	}
 
 	.setting {

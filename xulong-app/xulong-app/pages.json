@@ -27,6 +27,15 @@
             }
             
         }
+        ,{
+            "path" : "pages/device-list/device-list",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+            
+        }
     ],
 	"globalStyle": {
 		"navigationBarTextStyle": "black",

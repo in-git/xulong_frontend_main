@@ -47,6 +47,8 @@
 			color: red;
 			height: 60vh;
 			background-image: url("../../static/view.svg");
+			background-repeat: no-repeat;
+			background-size: cover;
 		}
 
 		.down {
@@ -66,7 +68,7 @@
 	.desc{
 		color: #999;
 		margin-top: 60rpx;
-		font-size: 12rpx;
+		font-size: 24rpx;
 	}
 	.enter{
 		margin-top: 150rpx;
@@ -74,8 +76,8 @@
 		background-color: #00A3E4;
 		color: white;
 		border-radius: 5rpx;
-		padding: 15rpx 0;
 		cursor: pointer;
-		font-size: 12rpx;
+		font-size: 24rpx;
+		padding: 24rpx;
 	}
 </style>

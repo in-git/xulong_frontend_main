@@ -51,13 +51,6 @@ class Request {
 					}
 				} else {
 					if (response.statusCode == 200) {
-						console.log(response);
-						const token = uni.getStorageSync('token');
-						if (!token) {
-							uni.setStorageSync('token', response.data.data.token);
-						}
-
-
 						if (this.interceptor.response && typeof this.interceptor.response ===
 							'function') {
 							let resInterceptors = this.interceptor.response(response.data);
@@ -109,13 +102,14 @@ class Request {
 	}
 
 	constructor() {
-		const token = uni.getStorageSync('token');
+		var token = uni.getStorageSync('token');
 		if (!token) {
-			console.log("没有token,需要跳转到登陆页面");
+			uni.navigateTo({
+				url: "/pages/login/login"
+			})
 		}
-		console.log(token);
 		this.config = {
-			baseUrl: 'http://localhost:9020/epts-api', // 请求的根域名
+			baseUrl: 'http://192.168.0.44:9020/epts-api', // 请求的根域名
 			// 默认的请求头
 			header: {
 				Authorization: token
@@ -132,7 +126,6 @@ class Request {
 			originalData: false, // 是否在拦截器中返回服务端的原始数据，见文档说明
 			loadingMask: true, // 展示loading的时候，是否给一个透明的蒙层，防止触摸穿透
 		}
-
 		// 拦截器
 		this.interceptor = {
 			// 请求前的拦截
@@ -140,43 +133,38 @@ class Request {
 			// 请求后的拦截
 			response: null
 		}
-
 		// get请求
-		this.get = (url, data = {}, header = {}) => {
+		this.get = (url, data = {}) => {
 			return this.request({
 				method: 'GET',
 				url,
-				header,
-				data
+				data,
 			})
 		}
 
 		// post请求
-		this.post = (url, data = {}, header = {}) => {
+		this.post = (url, data = {}) => {
 			return this.request({
 				url,
 				method: 'POST',
-				header,
 				data
 			})
 		}
 
 		// put请求，不支持支付宝小程序(HX2.6.15)
-		this.put = (url, data = {}, header = {}) => {
+		this.put = (url, data = {}) => {
 			return this.request({
 				url,
 				method: 'PUT',
-				header,
 				data
 			})
 		}
 
 		// delete请求，不支持支付宝和头条小程序(HX2.6.15)
-		this.delete = (url, data = {}, header = {}) => {
+		this.delete = (url, data = {}) => {
 			return this.request({
 				url,
 				method: 'DELETE',
-				header,
 				data
 			})
 		}

@@ -1,6 +1,5 @@
 <template>
-	<view class="x-device">
-		<x-nav title="价签管理"></x-nav>
+	<x-container title="价签列表">
 		<view class="card">
 			<image src="../../static/pic.svg" mode="aspectFill"></image>
 			<view class="info">
@@ -19,15 +18,26 @@
 				<view>
 					50%电量
 				</view>
+				<x-line></x-line>
 				<view>
 					48度
 				</view>
+				<x-line></x-line>
 				<view>
 					在线
 				</view>
 			</view>
 		</view>
-	</view>
+
+		<view class="title-tips">
+			操作
+		</view>
+
+		<view>
+
+		</view>
+	</x-container>
+
 </template>
 
 <script>
@@ -44,6 +54,12 @@
 </script>
 
 <style scoped lang="scss">
+	.title-tips {
+		color: gray;
+		font-size: 24rpx;
+		margin: 20rpx 0;
+	}
+
 	.x-device {
 		background-color: #f5f5f5;
 		padding: 0 48rpx;
@@ -83,8 +99,9 @@
 			padding: 0 40rpx;
 			display: flex;
 			justify-content: space-between;
+			align-items: center;
 			font-size: 24rpx;
-			margin: 20rpx 0;
+			margin: 40rpx 0;
 			color: gray;
 		}
 	}
