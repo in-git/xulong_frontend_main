@@ -25,7 +25,7 @@
 		</view>
 
 		<view class="card-list">
-			<view class="card" v-for="(item,index) in navList">
+			<view class="card" v-for="(item,index) in navList" @click="goto(item.router)">
 				<img :src="item.src">
 				<view v-text="item.text"></view>
 			</view>
@@ -34,7 +34,6 @@
 </template>
 
 <script>
-	import xNav from '../../components/x-nav/x-nav.vue'
 	import {
 		getInfo
 	} from '../../http/test'
@@ -45,28 +44,34 @@
 				// 导航列表
 				navList: [{
 						text: "商品管理",
-						src: "../../static/goods.svg"
+						src: "../../static/goods.svg",
+						router:"/pages/goods/goods"
 					},
 					
 					{
 						text: "基站管理",
-						src: "../../static/station.svg"
+						src: "../../static/station.svg",
+						router:""
 					},
 					{
 						text: "商品管理",
-						src: "../../static/goods.svg"
+						src: "../../static/goods.svg",
+						router:""
 					},
 					{
 						text: "下发列表",
-						src: "../../static/rocket.svg"
+						src: "../../static/rocket.svg",
+						router:""
 					},
 					{
 						text: "现场盘库",
-						src: "../../static/house.svg"
+						src: "../../static/house.svg",
+						router:""
 					},
 					{
 						text: "价签管理",
-						src: "../../static/device1.svg"
+						src: "../../static/device1.svg",
+						router:""
 					},
 				]
 			}
@@ -76,11 +81,13 @@
 				getInfo().then(res => {
 					console.log(res);
 				})
+			},
+			goto(url){
+				uni.navigateTo({
+					url
+				})
 			}
 		},
-		components: {
-			xNav
-		}
 	}
 </script>
 

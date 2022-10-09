@@ -1,6 +1,12 @@
 <template>
-	<view class="title">
-		{{title}}
+	<view class="x-nav">
+		<view @click="goHome">
+			<img src="../../static/home.svg" alt="" width="24">
+		</view>
+		<view>
+			{{title}}
+		</view>
+		<view></view>
 	</view>
 </template>
 
@@ -12,14 +18,28 @@
 				type:String
 			}
 		},
+		methods:{
+			goHome(){
+				uni.navigateTo({
+					url:"/pages/home/home"
+				})
+			}
+		}
 	}
 </script>
 
 <style lang="scss" scoped>
-.title{
+.x-nav{
 	padding-top: 40rpx;
 	text-align: center;
 	font-weight: bold;
 	font-size: 36rpx;
+	display: flex;
+	justify-content: space-between;
+	align-content: center;
+	position: sticky;
+	top: 0;
+	background-color: #f5f5f5;
+	z-index: 100;
 }
 </style>
