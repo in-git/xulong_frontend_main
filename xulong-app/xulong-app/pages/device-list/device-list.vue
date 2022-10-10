@@ -31,7 +31,6 @@
 				</select>
 			</view>
 
-
 		</view>
 
 		<view class="action-title">
@@ -39,27 +38,44 @@
 				价签列表
 			</view>
 			<view @click="scan">
-				扫描价签
+				<image src="../../static/scan.svg" mode="aspectFill"></image>
 			</view>
 		</view>
 
 
 
 		<view class="card-list">
-			<view class="card">
+			<view class="card" v-for="(item,k) in list" :key="k" @click="selectItem(item)">
+				<image mode=""></image>
+				<view class="actions">
 
+				</view>
+				<view class="card-info">
+					<view v-text="item.goodsName"></view>
+					<view v-text="item.tagId" class="tag-id"></view>
+				</view>
 			</view>
+
 		</view>
 	</x-container>
 </template>
 
 
 <script>
+	import {
+		listPriceTag
+	} from '../../http/api';
 	export default {
 		data() {
 			return {
-
+				list: []
 			}
+		},
+		onLoad() {
+			listPriceTag().then(res => {
+				console.log(res);
+				this.list = res.rows
+			})
 		},
 		methods: {
 			scan() {
@@ -68,9 +84,15 @@
 					success: (res) => {
 						this.msg = res.result
 						uni.showToast({
-							title:res.toString()
+							title: res.toString()
 						})
 					},
+				})
+			},
+			selectItem(item) {
+				uni.$emit("device", item)
+				uni.navigateTo({
+					url: "/pages/device/device?id="+item.tagId
 				})
 			}
 		}
@@ -85,6 +107,13 @@
 	.action-title {
 		display: flex;
 		justify-content: space-between;
+		margin-bottom: 10rpx;
+		color: #666;
+
+		image {
+			width: 42rpx;
+			height: 32rpx;
+		}
 	}
 
 	.condition {
@@ -102,9 +131,38 @@
 			font-size: 24rpx;
 			background-color: #f5F5F5;
 		}
+	}
 
-		.title {
-			color: #666;
+	.card-list {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: 20rpx;
+		row-gap: 20rpx;
+
+		.card {
+
+			height: 250rpx;
+			border: #eee solid 2rpx;
+
+			image {
+				background-color: #eee;
+				width: 100%;
+				height: 200rpx;
+			}
+
+			.card-info {
+				display: flex;
+				justify-content: space-between;
+				padding: 0 20rpx;
+			}
+		}
+	}
+
+	.card {
+		.tag-id{
+			max-width: 100rpx;
+			overflow: hidden;
+			text-overflow: ellipsis;
 		}
 	}
 </style>

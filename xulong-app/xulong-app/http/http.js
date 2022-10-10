@@ -55,6 +55,7 @@ class Request {
 							'function') {
 							let resInterceptors = this.interceptor.response(response.data);
 							if (resInterceptors !== false) {
+								
 								resolve(resInterceptors);
 							} else {
 								reject(response.data);
@@ -134,11 +135,10 @@ class Request {
 			response: null
 		}
 		// get请求
-		this.get = (url, data = {}) => {
+		this.get = (url, data="" ) => {
 			return this.request({
 				method: 'GET',
-				url,
-				data,
+				url:url+data
 			})
 		}
 

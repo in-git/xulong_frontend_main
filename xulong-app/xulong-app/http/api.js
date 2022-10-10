@@ -1,8 +1,19 @@
-	import Request from "./http.js"
-	export const login=function(data){
-		return Request.post("login",data)
+import Request from "./http.js"
+	export const login = function(data) {
+		return Request.post("login", data)
 	}
 	/* 商品列表 */
-	export const goodsList=function(){
+	export const goodsList = function() {
 		return Request.get("goods/goods/list")
+	}
+
+	// 查询价签管理列表
+	export function listPriceTag(query) {
+		return Request.get('/priceTag/priceTag/list', query)
+	}
+
+
+	// 查询价签管理详细
+	export function getPriceTag(tagId) {
+		return Request.get('/priceTag/priceTag/', tagId)
 	}

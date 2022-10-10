@@ -1,11 +1,9 @@
 <template>
 	<x-container title="价签列表">
 		<view class="card">
-			<image src="../../static/pic.svg" mode="aspectFill"></image>
+			<image :src="data.imgSrc" mode="aspectFill"></image>
 			<view class="info">
-				<view class="title">
-					西红柿
-				</view>
+				<view class="title" v-text="data.goodsName"></view>
 				<view class="size">
 					145*456
 				</view>
@@ -23,9 +21,8 @@
 					48度
 				</view>
 				<x-line></x-line>
-				<view>
-					在线
-				</view>
+				<view v-if="data.status===1">在线</view>
+				<view  v-else>离线</view>
 			</view>
 		</view>
 
@@ -41,15 +38,26 @@
 </template>
 
 <script>
+import { getPriceTag } from '../../http/api';
 	export default {
+
 		data() {
 			return {
-
+				data: {
+					goodsName:"",
+					imgSrc:"",
+					status:"",
+					tagId:""
+				}
 			}
 		},
-		methods: {
-
+		onLoad(option) {
+			getPriceTag(option.id).then(res=>{
+				console.log(res);
+				this.data = res.data
+			})
 		}
+
 	}
 </script>
 
@@ -74,6 +82,8 @@
 
 		image {
 			height: 300rpx;
+			background-color: #eee;
+			width: 100%;
 		}
 
 		.info {

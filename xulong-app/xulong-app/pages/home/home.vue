@@ -83,6 +83,13 @@
 				})
 			}
 		},
+		onLoad(){
+			var pages = getCurrentPages(); //获取所有页面的数组对象
+			var currPage = pages[pages.length - 1]; //当前页面
+			uni.reLaunch({
+							url: currPage.$page.fullPath
+						})
+		}
 	}
 </script>
 
@@ -91,7 +98,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		column-gap: 20rpx;
-		row-gap: 40rpx;
+		row-gap: 20rpx;
 
 		.card {
 			text-align: center;
@@ -118,7 +125,6 @@
 	}
 
 	.info-list {
-		margin-top: 60rpx;
 		display: flex;
 		justify-content: space-between;
 
@@ -132,6 +138,7 @@
 	}
 
 	.divider-line {
-		margin: 100rpx 0;
+		margin-top: 50rpx;
+		margin-bottom: 20rpx;
 	}
 </style>

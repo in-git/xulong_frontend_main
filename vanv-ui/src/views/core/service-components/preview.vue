@@ -53,7 +53,7 @@
             </el-dropdown-menu>
           </el-dropdown>
         </div>
-        <el-button type="primary" @click="addTp" size="mini" v-if="!stage.mode">
+        <el-button type="primary" @click="saveTpl" size="mini" v-if="!stage.mode">
           <i class="el-icon-files"></i>
           <span>保存</span>
         </el-button>
@@ -67,7 +67,7 @@
 </template>
 
 <script>
-import { addTpl, editTpl } from "@/api/template/template";
+import { saveTpl, editTpl } from "@/api/template/template";
 import { mapGetters } from "vuex";
 import { togglePreview } from "../mixin/addon.store";
 import { setStage } from "../mixin/store";
@@ -102,7 +102,7 @@ export default {
       });
     },
     /* 添加模板 */
-    addTp() {
+    saveTpl() {
       setStage.call(this, {
         imgSrc: this.preview.src,
       });
@@ -110,7 +110,7 @@ export default {
         templateList: this.templateList,
         stage: this.stage,
       };
-      addTpl(data)
+      saveTpl(data)
         .then((res) => {
           if (res.code === 200) {
             this.closeThisPage();

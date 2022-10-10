@@ -62,6 +62,15 @@ export function addTpl(data) {
   });
 }
 
+// 新增模板管理
+export function saveTpl(data) {
+  return request({
+    url: "/template/template/saveTpl",
+    method: "put",
+    data: data,
+  });
+}
+
 // 修改模板管理
 export function updateTemplate(data) {
   return request({

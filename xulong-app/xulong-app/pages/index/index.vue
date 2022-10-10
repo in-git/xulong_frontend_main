@@ -20,14 +20,7 @@
 <script>
 	import Request from "../../http/http.js"
 	export default {
-		data() {
-			return {
-				title: 'Hello'
-			}
-		},
-		onLoad() {},
 		methods: {
-
 			enter() {
 				uni.navigateTo({
 					url: '/pages/login/login'

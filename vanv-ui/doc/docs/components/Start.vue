@@ -1,7 +1,7 @@
 <template>
   <div>
     <div>
-      <a href="http://192.168.0.11/epts/" target="_blank">新系统</a>
+      <a href="http://192.168.0.44:9999/epts/" target="_blank">新系统</a>
     </div>
     <div>
       <a href="http://192.168.0.31/epts" target="_blank">旧系统</a>
