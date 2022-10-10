@@ -27,8 +27,8 @@
 		},
 		onLoad() {},
 		methods: {
-		
-			enter(){
+
+			enter() {
 				uni.navigateTo({
 					url: '/pages/login/login'
 				});
@@ -58,19 +58,22 @@
 			flex-direction: column;
 		}
 	}
-	.title{
+
+	.title {
 		font-weight: bold;
 		text-align: center;
 		margin-top: 50rpx;
 		color: #333;
 		font-size: 32rpx;
 	}
-	.desc{
+
+	.desc {
 		color: #999;
 		margin-top: 60rpx;
 		font-size: 24rpx;
 	}
-	.enter{
+
+	.enter {
 		margin-top: 150rpx;
 		text-align: center;
 		background-color: #00A3E4;
