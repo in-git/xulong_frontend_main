@@ -130,9 +130,9 @@
                 <div class="text-bold text-14 mr-2 flex align-center">
                   <div class="mr-2 goods-name text-nowrap">
                     <i class="el-icon-s-goods text-blue mr-2"></i>
-                    <span v-if="v.goodsName" class="text-nowrap">{{
-                      v.goodsName
-                    }}</span>
+                    <span v-if="v.goodsName" class="text-nowrap">
+                      {{v.goodsName}}
+                    </span>
                     <span v-else class="text-red">未绑定</span>
                   </div>
                 </div>
@@ -147,12 +147,12 @@
                   <el-button size="mini" type="text" @click="editTemplate(v)">
                     <x-text
                       :text="v.templateName"
-                      v-if="!!v.templateName&&!!v.templateId"
+                      v-if="!!v.templateName && !!v.templateId"
                       :w="60"
                     ></x-text>
-                    <span v-else class="text-red" @click.stop="() => false"
-                      >模板已删除</span
-                    >
+                    <span v-else class="text-red" @click.stop="() => false">
+                      模板已删除
+                    </span>
                   </el-button>
                 </el-tooltip>
               </div>
