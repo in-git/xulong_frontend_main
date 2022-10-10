@@ -170,7 +170,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             }
         }
         boolean bool = this.updateById(update);
-        ///iEptSendQueueService.saveSendQueue(update.getTagId(), update.getGoodsId()); ///自测时，暂时先关闭
+        iEptSendQueueService.saveSendQueue(update.getTagId(), update.getGoodsId()); ///自测时，暂时先关闭
         return bool;
     }
 
@@ -188,7 +188,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                     fileName = FileUploadUtils.uploadBase64(filePath, vo.getTagPhoto(), serverConfig.getUrlInIP()); //原为：serverConfig.getUrl()
                     if (StrUtil.isNotBlank(fileName)) {
                         this.lambdaUpdate().set(EptPriceTag::getTagPhoto, fileName).eq(EptPriceTag::getTagId, vo.getTagId()).update();
-                        ///iEptSendQueueService.saveSendQueue(vo.getTagId(), vo.getGoodsId()); ///自测时，暂时先关闭
+                        iEptSendQueueService.saveSendQueue(vo.getTagId(), vo.getGoodsId()); ///自测时，暂时先关闭
                     }
                 } catch (IOException e) {
                     throw new CustomException(e.getMessage(), e);
