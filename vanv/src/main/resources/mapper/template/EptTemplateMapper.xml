@@ -81,10 +81,16 @@
                         </foreach>
                     </if>
                     <if test="dictType != 'tag_resolution'.toString() and array != null and array.length > 0">
-                            and dict_label = #{array.[0]}
+                        and dict_label = #{array.[0]}
                     </if>
                 </otherwise>
             </choose>
         </where>
+    </select>
+
+    <!--以下：By zsj on Oct 02, 2022 Sun 17:04-->
+
+    <select id="getTagPricePhotos" resultType="com.vanvov.modules.template.vo.TagPhotoVo">
+        select tag_id, goods_id, tag_photo from ept_price_tag where (template_id = #{tplId}) and (goods_id is not null) and (tag_photo is not null) and (trim(tag_photo) != '')
     </select>
 </mapper>

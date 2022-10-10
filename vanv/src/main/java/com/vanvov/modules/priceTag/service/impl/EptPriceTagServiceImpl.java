@@ -2,17 +2,23 @@ package com.vanvov.modules.priceTag.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.StrUtil;
+import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.PageUtils;
 import com.vanvov.common.utils.file.FileUploadUtils;
+import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.framework.config.ServerConfig;
+import com.vanvov.modules.goods.goods.domain.EptGoods;
+import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.bo.EptPriceTagEditBo;
 import com.vanvov.modules.priceTag.bo.EptPriceTagQueryBo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -21,12 +27,22 @@ import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagImportVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
+import com.vanvov.modules.template.domain.EmbeddedRegion;
+import com.vanvov.modules.template.domain.EptTemplate;
+import com.vanvov.modules.template.service.IEptTemplateService;
+import com.vanvov.modules.template.service.impl.RegionComparator;
 import com.vanvov.modules.template.vo.TagPhotoVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.imageio.ImageIO;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.util.Date;
 import java.util.List;
 
@@ -39,11 +55,18 @@ import java.util.List;
 @Service
 public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPriceTag> implements IEptPriceTagService {
 
-	@Autowired
-	private IEptSendQueueService iEptSendQueueService;
-	@Autowired
-	private ServerConfig serverConfig;
-	
+    @Autowired
+    private IEptSendQueueService iEptSendQueueService;
+    @Autowired
+    private ServerConfig serverConfig;
+
+    @Autowired
+    private IEptTemplateService iEptTemplateService;
+    @Autowired
+    private IEptGoodsService iEptGoodsService;
+
+    private static final String PREVIEW_IMAGE_FORMAT = "bmp";
+
     @Override
     public TableDataInfo<EptPriceTagVo> queryPageList(EptPriceTagQueryBo bo) {
         Page<EptPriceTagVo> result = this.baseMapper.listPage(PageUtils.buildPage(), bo);
@@ -56,47 +79,47 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         return result.getRecords();
     }
 
-	@Override
-	public boolean verifyTagCode(Long tagId, String tagCode) {
-		// TODO Auto-generated method stub
-		LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+    @Override
+    public boolean verifyTagCode(Long tagId, String tagCode) {
+        // TODO Auto-generated method stub
+        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(EptPriceTag::getTagCode, tagCode);
         wrapper.ne((tagId != null && tagId > 0), EptPriceTag::getTagId, tagId);
         Integer count = baseMapper.selectCount(wrapper);
         return count > 0;
-	}
+    }
 
-	@Override
-	public String importTags(List<EptPriceTagImportVo> tagsList, boolean updateSupport, String operName) {
-		// TODO Auto-generated method stub
-		if(CollUtil.isEmpty(tagsList)) {
-			throw new CustomException("导入价签数据不能为空！");
-		}
+    @Override
+    public String importTags(List<EptPriceTagImportVo> tagsList, boolean updateSupport, String operName) {
+        // TODO Auto-generated method stub
+        if (CollUtil.isEmpty(tagsList)) {
+            throw new CustomException("导入价签数据不能为空！");
+        }
         int rowNum = 1;
-		int successNum = 0;
+        int successNum = 0;
         int failureNum = 0;
         StringBuilder successMsg = new StringBuilder();
         StringBuilder failureMsg = new StringBuilder();
         for (EptPriceTagImportVo tag : tagsList) {
             ++rowNum;
-            if(tag == null || StrUtil.isBlank(tag.getTagCode()) || StrUtil.isBlank(tag.getTagColor()) || StrUtil.isBlank(tag.getTagResolution())){
-                throw new CustomException("导入失败<br/>第"+rowNum+"行数据存在空值，请检查导入的数据或导入模板是否正确");
+            if (tag == null || StrUtil.isBlank(tag.getTagCode()) || StrUtil.isBlank(tag.getTagColor()) || StrUtil.isBlank(tag.getTagResolution())) {
+                throw new CustomException("导入失败<br/>第" + rowNum + "行数据存在空值，请检查导入的数据或导入模板是否正确");
             }
             try {
                 // 验证是否存在这个商品
-            	LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+                LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
                 wrapper.eq(EptPriceTag::getTagCode, tag.getTagCode());
                 EptPriceTag eptPriceTag = baseMapper.selectOne(wrapper);
                 if (Validator.isNull(eptPriceTag)) {
-                	EptPriceTag ptag = BeanUtil.toBean(tag, EptPriceTag.class);
-                	ptag.setCreateBy(operName);
-                	baseMapper.insert(ptag);
+                    EptPriceTag ptag = BeanUtil.toBean(tag, EptPriceTag.class);
+                    ptag.setCreateBy(operName);
+                    baseMapper.insert(ptag);
                     successNum++;
                     successMsg.append("<br/>" + successNum + "、价签 " + tag.getTagCode() + " 导入成功");
                 } else if (updateSupport) {
-                	EptPriceTag ptag = BeanUtil.toBean(tag, EptPriceTag.class);
-                	ptag.setUpdateBy(operName);
-                	ptag.setTagId(ptag.getTagId());
+                    EptPriceTag ptag = BeanUtil.toBean(tag, EptPriceTag.class);
+                    ptag.setUpdateBy(operName);
+                    ptag.setTagId(ptag.getTagId());
                     baseMapper.updateById(ptag);
                     successNum++;
                     successMsg.append("<br/>" + successNum + "、价签 " + tag.getTagCode() + " 更新成功");
@@ -117,61 +140,325 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         } else {
             successMsg.insert(0, "恭喜您，数据已全部导入成功！共 " + successNum + " 条，数据如下：");
         }
-		return successMsg.toString();
-	}
+        return successMsg.toString();
+    }
 
-	@Override @Transactional(rollbackFor = Exception.class)
-	public boolean updatePriceTag(EptPriceTagEditBo bo){
-        System.out.println("------update price");
-		// TODO Auto-generated method stub
-		EptPriceTag update = BeanUtil.toBean(bo, EptPriceTag.class);
-        if(bo.isBindGoods()){
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public boolean updatePriceTag(EptPriceTagEditBo bo) {
+        ///System.out.println("------update price");
+        /// TODO Auto-generated method stub
+        EptPriceTag update = BeanUtil.toBean(bo, EptPriceTag.class);
+        if (bo.isBindGoods()) {
             update.setBindingTime(new Date());
             //处理图片
             // 上传文件路径
             String filePath = VanvConfig.getUploadPath();
             // 上传并返回新文件名称
             String fileName;
-			try {
-                String host = "http://http://192.168.0.31:9030/epts-api"; //169.254.109.254:9020
-				fileName = FileUploadUtils.uploadBase64(filePath, bo.getTagPhoto(), host);
+            try {
+                String host = serverConfig.getUrlInIP(); //原为："http://169.254.109.254:9020/epts-api";
+                fileName = FileUploadUtils.uploadBase64(filePath, bo.getTagPhoto(), host);
 
-                System.out.println(serverConfig.getUrl());
-                if(StrUtil.isNotBlank(fileName)) {
-		            update.setTagPhoto(fileName);
-				}
-			} catch (IOException e) {
-				// TODO Auto-generated catch block
-				throw new CustomException(e.getMessage(), e);
-			}
+                ///System.out.println(serverConfig.getUrl());
+                if (StrUtil.isNotBlank(fileName)) {
+                    update.setTagPhoto(fileName);
+                }
+            } catch (IOException e) {
+                /// TODO Auto-generated catch block
+                throw new CustomException(e.getMessage(), e);
+            }
         }
         boolean bool = this.updateById(update);
-        iEptSendQueueService.saveSendQueue(update.getTagId(), update.getGoodsId());
-		return bool;
-	}
+        ///iEptSendQueueService.saveSendQueue(update.getTagId(), update.getGoodsId()); ///自测时，暂时先关闭
+        return bool;
+    }
 
-	@Override
-	public boolean updatePriceTagPhoto(List<TagPhotoVo> tagPhotos) {
-		// TODO Auto-generated method stub
-		if(CollUtil.isNotEmpty(tagPhotos)) {
-			String filePath = VanvConfig.getUploadPath();
-			for(TagPhotoVo vo : tagPhotos) {
-	            // 上传并返回新文件名称
-	            String fileName;
+    @Override
+    public boolean updatePriceTagPhoto(List<TagPhotoVo> tagPhotos) {
+        // TODO Auto-generated method stub
+        if (CollUtil.isNotEmpty(tagPhotos)) {
+            String filePath = VanvConfig.getUploadPath();
+            for (TagPhotoVo vo : tagPhotos) {
+                // 上传并返回新文件名称
+                String fileName;
 
-				try {
+                try {
 
-					fileName = FileUploadUtils.uploadBase64(filePath, vo.getTagPhoto(), serverConfig.getUrl());
-					if(StrUtil.isNotBlank(fileName)) {
-						this.lambdaUpdate().set(EptPriceTag::getTagPhoto, fileName).eq(EptPriceTag::getTagId, vo.getTagId()).update();
-						iEptSendQueueService.saveSendQueue(vo.getTagId(), vo.getGoodsId());
-					}
-				} catch (IOException e) {
-					throw new CustomException(e.getMessage(), e);
-				}
-			}
-		}
-		return true;
-	}
+                    fileName = FileUploadUtils.uploadBase64(filePath, vo.getTagPhoto(), serverConfig.getUrlInIP()); //原为：serverConfig.getUrl()
+                    if (StrUtil.isNotBlank(fileName)) {
+                        this.lambdaUpdate().set(EptPriceTag::getTagPhoto, fileName).eq(EptPriceTag::getTagId, vo.getTagId()).update();
+                        ///iEptSendQueueService.saveSendQueue(vo.getTagId(), vo.getGoodsId()); ///自测时，暂时先关闭
+                    }
+                } catch (IOException e) {
+                    throw new CustomException(e.getMessage(), e);
+                }
+            }
+        }
+        return true;
+    }
 
+    /**
+     * 价签模块-绑定模板和商品形成价签实例
+     *
+     * @author zsj
+     * @param tplId   模板标识
+     * @param goodsId 商品标识
+     * @return 图片的url和图片的Base64串表示（返给前端显示使用和后续传递给【保存&下发】功能）
+     *          0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
+     * @throws IOException
+     * @throws NoSuchFieldException
+     * @throws IllegalAccessException
+     * @throws WriterException
+     * @remark Oct 02, 2022 Sun 21:35
+     *  接下来，可以【保存&下发】到价签（物理）设备
+     */
+    @Override
+    public String[] bindTplAndGoods(Long tplId, Long goodsId) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException {
+        String[] strArrayRet = null;
+
+        // 生成写入图片文件的路径及其url
+        String[] strArrayPrepared = ImageBackendingUtils.preparePreview(PREVIEW_IMAGE_FORMAT);
+
+        EptTemplate template = iEptTemplateService.getById(tplId);
+
+        // 若图片待保存的路径生成失败或者收到的模板标识不是有效的，则直接返回null
+        if (strArrayPrepared == null || template == null) {
+            return strArrayRet;
+        }
+
+        strArrayPrepared[1] = serverConfig.getUrlInIP() + strArrayPrepared[1];
+
+        String strMetaDataOrPreview; //用以存放此模板（定义）的元数据或者（用于预览的）Base64串（Data URI格式）
+        EptGoods goods;
+
+        // 若提供了（欲绑定的）商品（标识），则获取模板中需要的商品属性并填充对应位置的动态文本，生成图片，返回其url和Base64串
+        if (goodsId != null && StrUtil.isNotEmpty(goodsId.toString().trim())) {
+            goods = iEptGoodsService.getById(goodsId);
+
+            strMetaDataOrPreview = template.getTemplateData(); //取得此模板的元数据（定义信息）
+
+            JSONObject jsonTplMetaData = JSONObject.parseObject(strMetaDataOrPreview);
+
+            JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
+
+            int iTplWidth = jsonStage.getIntValue("w");
+            int iTplHeight = jsonStage.getIntValue("h");
+
+            // 1.处理（底图）模板的描绘......
+
+            // 新建画布（底图）
+            BufferedImage image = new BufferedImage(iTplWidth, iTplHeight, BufferedImage.TYPE_INT_BGR);
+
+            // 创建画笔
+            Graphics2D g2D = image.createGraphics();
+
+            // 为模板画（白色）背景色（默认黑色）
+            g2D.setColor(Color.WHITE);
+            g2D.fillRect(0, 0, iTplWidth, iTplHeight);
+            g2D.dispose(); //释放画笔资源（下面的每个绘制方法中，自行再次获取）
+
+            // 2.处理内嵌图形（文本）、条形码、二维码等的描绘......
+
+            String strShapeType; //形状类别
+
+            List<EmbeddedRegion> templateList = jsonTplMetaData.getJSONArray("templateList").toJavaList(EmbeddedRegion.class);
+            templateList.sort(new RegionComparator()); //按照层级（zOrder）排序
+
+            //=====对于每个内嵌图形逐一处理...=====
+
+            for (EmbeddedRegion regionLocal : templateList) {
+                strShapeType = regionLocal.getShapeClass().toLowerCase(); //jsonImgData.getString("class");
+
+                if (strShapeType.equals("rect")) {
+                    image = ImageBackendingUtils.shapeDraw(image, regionLocal);
+                    continue;
+                }
+
+                if (strShapeType.equals("text")) {
+                    image = ImageBackendingUtils.textDraw(image, regionLocal);
+                    continue;
+                }
+
+                if (strShapeType.equals("d-text")) {
+                    // 如果提供的商品确实存在，那么获取此商品所需（动态展示）的属性信息，动态设置为待绘画的文本
+                    if (goods != null) {
+                        try {
+                            String strAttriName = regionLocal.getFieldCode();
+                            String strFirstLetter = strAttriName.split("")[0];
+                            String strMethodName = "get" + strAttriName.replaceFirst(strFirstLetter, strFirstLetter.toUpperCase());
+                            Method getterMethod = EptGoods.class.getDeclaredMethod(strMethodName);
+
+                            try {
+                                regionLocal.setText(getterMethod.invoke(goods).toString()); //动态文本的占位被实际商品信息替换
+                            } catch (InvocationTargetException e) {
+                                e.printStackTrace(System.err);
+                            }
+                        } catch (NoSuchMethodException e) {
+                            e.printStackTrace(System.err);
+                        }
+                    }
+
+                    image = ImageBackendingUtils.textDraw(image, regionLocal);
+                    continue;
+                }
+
+                if (strShapeType.contains("barcode")) {
+                    image = ImageBackendingUtils.barcodeDraw(image, regionLocal);
+                    continue;
+                }
+
+                if (strShapeType.contains("qrcode")) {
+                    image = ImageBackendingUtils.qrcodeDraw(image, regionLocal);
+                }
+            }
+
+            ImageIO.write(image, PREVIEW_IMAGE_FORMAT, new File(strArrayPrepared[0]));
+            strArrayRet = new String[]{strArrayPrepared[1], ImageBackendingUtils.getBase64OfBufferedImage(image, PREVIEW_IMAGE_FORMAT)};
+        } else {
+            strMetaDataOrPreview = template.getPreview();
+            BufferedImage bufImage = ImgUtil.toImage(strMetaDataOrPreview.substring(strMetaDataOrPreview.indexOf(',') + 1));
+            ImageIO.write(bufImage, PREVIEW_IMAGE_FORMAT, new File(strArrayPrepared[0]));
+            strArrayRet = new String[]{strArrayPrepared[1], ImageBackendingUtils.getBase64OfBufferedImage(bufImage, PREVIEW_IMAGE_FORMAT)};
+        }
+
+        return strArrayRet;
+    }
+
+    /**
+     * 价签模块-绑定模板和商品形成价签实例
+     *
+     * @author zsj
+     * @param tplId   模板标识
+     * @param goodsId 商品标识
+     * @return 图片的url
+     * @throws IOException
+     * @throws NoSuchFieldException
+     * @throws IllegalAccessException
+     * @throws WriterException
+     * @remark Oct 09, 2022 Sun 16:34
+     *  接下来，可以【保存&下发】到价签（物理）设备
+     */
+    @Override
+    public String clickTplPreviewWithGoods(Long tplId, Long goodsId) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException {
+        String strReturn = null;
+
+        // 生成写入图片文件的路径及其url
+        String[] strArrayPrepared = ImageBackendingUtils.preparePreview(PREVIEW_IMAGE_FORMAT);
+
+        EptTemplate template = iEptTemplateService.getById(tplId);
+
+        // 若图片待保存的路径生成失败或者收到的模板标识不是有效的，则直接返回null
+        if (strArrayPrepared == null || template == null) {
+            return strReturn;
+        } else {
+            strReturn = strArrayPrepared[1];
+        }
+
+        String strMetaDataOrPreview; //用以存放此模板（定义）的元数据或者（用于预览的）Base64串（Data URI格式）
+        EptGoods goods;
+
+        // 若提供了（欲绑定的）商品（标识），则获取模板中需要的商品属性并填充对应位置的动态文本，生成图片，返回其url和Base64串
+        if (goodsId != null && StrUtil.isNotEmpty(goodsId.toString().trim())) {
+            goods = iEptGoodsService.getById(goodsId);
+
+            strMetaDataOrPreview = template.getTemplateData(); //取得此模板的元数据（定义信息）
+
+            JSONObject jsonTplMetaData = JSONObject.parseObject(strMetaDataOrPreview);
+
+            JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
+
+            int iTplWidth = jsonStage.getIntValue("w");
+            int iTplHeight = jsonStage.getIntValue("h");
+
+            // 1.处理（底图）模板的描绘......
+
+            // 新建画布（底图）
+            BufferedImage image = new BufferedImage(iTplWidth, iTplHeight, BufferedImage.TYPE_INT_BGR);
+
+            // 创建画笔
+            Graphics2D g2D = image.createGraphics();
+
+            // 为模板画（白色）背景色（默认黑色）
+            g2D.setColor(Color.WHITE);
+            g2D.fillRect(0, 0, iTplWidth, iTplHeight);
+            g2D.dispose(); //释放画笔资源（下面的每个绘制方法中，自行再次获取）
+
+            // 2.处理内嵌图形（文本）、条形码、二维码等的描绘......
+
+            String strShapeType; //形状类别
+
+            List<EmbeddedRegion> templateList = jsonTplMetaData.getJSONArray("templateList").toJavaList(EmbeddedRegion.class);
+            templateList.sort(new RegionComparator()); //按照层级（zOrder）排序
+
+            //=====对于每个内嵌图形逐一处理...=====
+
+            for (EmbeddedRegion regionLocal : templateList) {
+                strShapeType = regionLocal.getShapeClass().toLowerCase(); //jsonImgData.getString("class");
+
+                if (strShapeType.equals("rect")) {
+                    image = ImageBackendingUtils.shapeDraw(image, regionLocal);
+                    continue;
+                }
+
+                if (strShapeType.equals("text")) {
+                    image = ImageBackendingUtils.textDraw(image, regionLocal);
+                    continue;
+                }
+
+                if (strShapeType.equals("d-text")) {
+                    // 如果提供的商品确实存在，那么获取此商品所需（动态展示）的属性信息，动态设置为待绘画的文本
+                    if (goods != null) {
+                        try {
+                            String strAttriName = regionLocal.getFieldCode();
+                            String strFirstLetter = strAttriName.split("")[0];
+                            String strMethodName = "get" + strAttriName.replaceFirst(strFirstLetter, strFirstLetter.toUpperCase());
+                            Method getterMethod = EptGoods.class.getDeclaredMethod(strMethodName);
+
+                            try {
+                                regionLocal.setText(getterMethod.invoke(goods).toString()); //动态文本的占位被实际商品信息替换
+                            } catch (InvocationTargetException e) {
+                                e.printStackTrace(System.err);
+                            }
+                        } catch (NoSuchMethodException e) {
+                            e.printStackTrace(System.err);
+                        }
+                    }
+
+                    image = ImageBackendingUtils.textDraw(image, regionLocal);
+                    continue;
+                }
+
+                if (strShapeType.contains("barcode")) {
+                    image = ImageBackendingUtils.barcodeDraw(image, regionLocal);
+                    continue;
+                }
+
+                if (strShapeType.contains("qrcode")) {
+                    image = ImageBackendingUtils.qrcodeDraw(image, regionLocal);
+                }
+            }
+
+            ImageIO.write(image, PREVIEW_IMAGE_FORMAT, new File(strArrayPrepared[0]));
+        } else {
+            strMetaDataOrPreview = template.getPreview();
+            BufferedImage bufImage = ImgUtil.toImage(strMetaDataOrPreview.substring(strMetaDataOrPreview.indexOf(',') + 1));
+            ImageIO.write(bufImage, PREVIEW_IMAGE_FORMAT, new File(strArrayPrepared[0]));
+        }
+
+        return strReturn;
+    }
+
+    /**
+     * 统计指定模板下绑定了多少个价签
+     *
+     * @author zsj
+     * @param tplId 模板标识
+     * @return 指定模板下绑定的价签的数量
+     * @reamark Oct 03, 2022 Mon 16:27
+     */
+    @Override
+    public Long countPriceTagByTplId(Long tplId) {
+        return this.baseMapper.selectCount(new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getTemplateId, tplId)).longValue();
+    }
 }

@@ -65,6 +65,8 @@ public class ImageBackendingUtils {
 
     private static final int TEXT_FONTSIZE_DEFAULT = 12;
 
+    private static final String PREVIEW_IMAGE_FORMAT = "bmp";
+
     static {
         hints.put(EncodeHintType.CHARACTER_SET, "utf-8");
     }
@@ -717,7 +719,8 @@ public class ImageBackendingUtils {
      *
      * @param bufImage 画布对象
      * @param region   内嵌区域对象（文本）
-     * @return
+     * @return 经在其绘制文本的（最新）画布对象
+     * @remark 此方法，静态文本、动态文本通用
      * @datetime Sep 30，2022 Fri 15:49
      */
     public static BufferedImage textDraw(BufferedImage bufImage, EmbeddedRegion region) throws NoSuchFieldException, IllegalAccessException {
@@ -744,7 +747,7 @@ public class ImageBackendingUtils {
             iFontSize = TEXT_FONTSIZE_DEFAULT;
         }
 
-        if (StringUtils.isEmpty(strFontFamily)) {
+        if (StringUtils.isEmpty(strFontFamily)) { //多数情况
             fontForText = new Font(TEXT_FONTFAMILY_DEFAULT, Font.PLAIN, iFontSize);
         } else {
             if (strFontFamily.toLowerCase().equals("zfull")) {
@@ -764,7 +767,7 @@ public class ImageBackendingUtils {
         attrString.addAttribute(TextAttribute.FOREGROUND, colorText);
         attrString.addAttribute(TextAttribute.BACKGROUND, colorBG);
 
-        // 使文本从内嵌框型的左上角开始绘制（或者接收传参）...
+        // 绘制文本
         g2D.drawString(attrString.getIterator(), iX, iY);
 
         g2D.dispose();
@@ -899,27 +902,48 @@ public class ImageBackendingUtils {
     }
 
     /**
-     * 返回源图片已拆分为（2个）像素点对象的Base64字符串
+     * 返回源图片已拆分为（2个）像素点对象的Base64字符串（Data URI格式）
      *
      * @param bufImage 源图片对象
-     * @return 经拆解的两个图片的Base64字符串（拼接）
+     * @return 经拆解的两个图片的Base64字符串
      * @datetime Sep 30，2022 Fri 13:52
      * @remark 若需输出非Data URI格式的Base64串，则调ImgUtil.toBase64()方法
-     *  对外服务方法
+     *  对内辅助方法
      */
-    public static String[] getBase64OfExtractedBufImg(BufferedImage bufImage) {
+    private static String[] getBase64OfExtractedBufImg(BufferedImage bufImage) {
         String[] strArrayRet = new String[2];
 
         BufferedImage[] bufImages = extractImagePixels(bufImage);
 
-        strArrayRet[0] = ImgUtil.toBase64DataUri(bufImages[0], "png");
-        strArrayRet[1] = ImgUtil.toBase64DataUri(bufImages[1], "png");
+        strArrayRet[0] = ImgUtil.toBase64DataUri(bufImages[0], PREVIEW_IMAGE_FORMAT);
+        strArrayRet[1] = ImgUtil.toBase64DataUri(bufImages[1], PREVIEW_IMAGE_FORMAT);
 
         return strArrayRet;
     }
 
     /**
-     * 获得指定url的图片的（2个）拆分图片对象的Base64字符串（拼接）
+     * 返回源图片已拆分为（2个）像素点对象的Base64字符串（Data URI格式）
+     *
+     * @param bufImage 源图片对象
+     * @param imageType 源图片格式类型（如，png、jpg等）
+     * @return 经拆解的两个图片的Base64字符串
+     * @datetime Oct 03，2022 Mon 10:21
+     * @remark 若需输出非Data URI格式的Base64串，则调ImgUtil.toBase64()方法
+     *  此方法为重载方法
+     */
+    private static String[] getBase64OfExtractedBufImg(BufferedImage bufImage, String imageType) {
+        String[] strArrayRet = new String[2];
+
+        BufferedImage[] bufImages = extractImagePixels(bufImage);
+
+        strArrayRet[0] = ImgUtil.toBase64DataUri(bufImages[0], imageType);
+        strArrayRet[1] = ImgUtil.toBase64DataUri(bufImages[1], imageType);
+
+        return strArrayRet;
+    }
+
+    /**
+     * 获得指定url的图片的（2个）拆分图片对象的Base64字符串（Data URI格式，拼接）
      *
      * @param imageURL 来源图片的url地址
      * @return 拼接起来的Base64字符串（以#分割）
@@ -933,6 +957,63 @@ public class ImageBackendingUtils {
         String[] strArrayBase64 = getBase64OfExtractedBufImg(image);
 
         strBase64Ret = strArrayBase64[0] + "#" + strArrayBase64[1];
+
+        return strBase64Ret;
+    }
+
+    /**
+     * 获得指定url的图片的（2个）拆分图片对象的Base64字符串（Data URI格式，拼接）
+     *
+     * @param imageURL 来源图片的url地址
+     * @return 拼接起来的Base64字符串（以#分割）
+     * @datetime Oct 03，2022 Mon 10:44
+     * @remark 此方法为重载方法
+     */
+    public static String getBase64OfImageURL(String imageURL, String imageType) throws MalformedURLException {
+        String strBase64Ret;
+
+        BufferedImage image = ImgUtil.read(new URL(imageURL));
+
+        String[] strArrayBase64 = getBase64OfExtractedBufImg(image, imageType);
+
+        strBase64Ret = strArrayBase64[0] + "#" + strArrayBase64[1];
+
+        return strBase64Ret;
+    }
+
+    /**
+     * 获得指定url的图片的（2个）拆分图片对象的Base64字符串（Data URI格式，拼接）
+     *
+     * @param image 来源图片对象
+     * @param imageType 源图片格式类型（如，png、jpg等）
+     * @return 拼接起来的Base64字符串（以#分割）
+     * @datetime Oct 03，2022 Mon 10:26
+     */
+    public static String getBase64OfBufferedImage(BufferedImage image, String imageType) throws MalformedURLException {
+        String strBase64Ret;
+
+        String[] strArrayBase64 = getBase64OfExtractedBufImg(image, imageType);
+
+        strBase64Ret = strArrayBase64[0] + "#" + strArrayBase64[1];
+
+        return strBase64Ret;
+    }
+
+    /**
+     * 根据模板的图片地址生成其preview字段值（Base64串，Data URI格式）
+     *
+     * @param imageURL 模板的图片url
+     * @param imageType 源图片格式类型（如，png、jpg等）
+     * @return 对应的preview字段值（Base64串）
+     * @throws MalformedURLException
+     * @remark Oct 02，2022 Sun 20:30/Oct 03，2022 Mon 11:06
+     */
+    public static String genBase64ForPreviewField(String imageURL, String imageType) throws MalformedURLException {
+        String strBase64Ret;
+
+        BufferedImage image = ImgUtil.read(new URL(imageURL));
+
+        strBase64Ret = ImgUtil.toBase64DataUri(image, imageType);
 
         return strBase64Ret;
     }

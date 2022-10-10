@@ -2,12 +2,15 @@ package com.vanvov.modules.template.mapper;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.vanvov.common.constant.Constants;
+import com.vanvov.common.core.page.BaseMapperPlus;
 import com.vanvov.modules.template.bo.EptTemplateQueryBo;
 import com.vanvov.modules.template.domain.EptTemplate;
-import com.vanvov.common.core.page.BaseMapperPlus;
 import com.vanvov.modules.template.vo.DictionaryVo;
 import com.vanvov.modules.template.vo.EptTemplateVo;
+import com.vanvov.modules.template.vo.TagPhotoVo;
 import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
 
 /**
  * 模板管理Mapper接口
@@ -41,4 +44,13 @@ public interface EptTemplateMapper extends BaseMapperPlus<EptTemplate> {
      * @remark Sep 23, 2022 Fri 14:01
      */
     DictionaryVo getDictVoByMapping(@Param("dictType") String dictType, @Param("array") String[] values, @Param("isGetLabelByValue") boolean getLabelByValue);
+
+    /**
+     * @author zsj
+     * 根据模板标识获取与其关联的所有价签的图片对象VO的列表
+     * @param templateId 模板id
+     * @return TagPhotoVo对象列表
+     * @remark Oct 02, 2022 Sun 17:01
+     */
+    List<TagPhotoVo> getTagPricePhotos(@Param("tplId") Long templateId);
 }

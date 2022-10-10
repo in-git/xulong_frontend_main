@@ -3,15 +3,19 @@ package com.vanvov.modules.priceTag.controller;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.lang.Validator;
+import cn.hutool.core.util.StrUtil;
+import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
+import com.vanvov.common.utils.DictUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
+import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
@@ -59,6 +63,11 @@ public class EptPriceTagController extends BaseController {
     private final IEptGoodsService iEptGoodsService;
     private final IEptTemplateService iEptTemplateService;
 
+    @Autowired
+    private ServerConfig serverConfig;
+
+    private static final String PREVIEW_IMAGE_FORMAT = "bmp";
+
     /**
      * 查询价签管理列表
      */
@@ -89,7 +98,7 @@ public class EptPriceTagController extends BaseController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
     @GetMapping("/{tagId}")
     public AjaxResult<EptPriceTagVo> getInfo(@NotNull(message = "主键不能为空")
-                                                  @PathVariable("tagId") Long tagId) {
+                                             @PathVariable("tagId") Long tagId) {
         EptPriceTag info = iEptPriceTagService.getById(tagId);
         EptPriceTagVo vo =  BeanUtil.toBean(info, EptPriceTagVo.class);
         if(Validator.isNotNull(info) && Validator.isNotNull(info.getGoodsId()) ){
@@ -115,28 +124,13 @@ public class EptPriceTagController extends BaseController {
 
     /**
      * 修改价签管理
-     * @throws IOException 
+     * @throws IOException
      */
     @ApiOperation("修改价签管理")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:edit')")
     @Log(title = "价签管理", businessType = BusinessType.UPDATE)
     @PutMapping()
-    public AjaxResult<Void> edit(@Validated @RequestBody EptPriceTagEditBo bo) throws MalformedURLException {
-        // Enhanced by zsj on Sep 29/30，2022 Thu/Fri, begin...
-        Long templateId = bo.getTemplateId();
-        String strImageInBase64; //Sep 30
-
-        EptTemplate tplBinded = iEptTemplateService.getById(templateId);
-
-        if (tplBinded != null) {
-            bo.setImgSrc(tplBinded.getImgSrc());
-            strImageInBase64 = ImageBackendingUtils.getBase64OfImageURL(tplBinded.getImgSrc()); //Sep 30
-            bo.setTagPhoto(strImageInBase64); //Sep 30
-        } else {
-            return toAjax(false);
-        }
-        // Enhanced by zsj on Sep 29/30，2022 Thu/Fri, end
-
+    public AjaxResult<Void> edit(@Validated @RequestBody EptPriceTagEditBo bo) /*throws MalformedURLException*/ {
         return toAjax(iEptPriceTagService.updatePriceTag(bo));
     }
 
@@ -148,10 +142,10 @@ public class EptPriceTagController extends BaseController {
     @Log(title = "价签管理" , businessType = BusinessType.DELETE)
     @DeleteMapping("/{tagIds}")
     public AjaxResult<Void> remove(@NotEmpty(message = "主键不能为空")
-                                       @PathVariable Long[] tagIds) {
+                                   @PathVariable Long[] tagIds) {
         return toAjax(iEptPriceTagService.removeByIds(Arrays.asList(tagIds)));
     }
-    
+
     /**
      * 验证价签code唯一
      */
@@ -162,14 +156,14 @@ public class EptPriceTagController extends BaseController {
     public AjaxResult<Boolean> verifyTagCode(EptPriceTagEditBo bo) {
         return AjaxResult.success(iEptPriceTagService.verifyTagCode(bo.getTagId(), bo.getTagCode()));
     }
-    
-    /**  
-    * @author mds 
-    * @DateTime 2021年10月13日 上午9:41:23 
-    * @serverComment 
-    *			商品价签导入模板下载
-    * @return         
-    */
+
+    /**
+     * @author mds
+     * @DateTime 2021年10月13日 上午9:41:23
+     * @serverComment
+     *			商品价签导入模板下载
+     * @return
+     */
     @ApiOperation("商品价签导入模板下载")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:import')")
     @Log(title = "商品价签导入模板下载", businessType = BusinessType.OTHER)
@@ -180,27 +174,27 @@ public class EptPriceTagController extends BaseController {
         list.add(new EptPriceTagImportVo("12340001","1","1"));
         return util.exportExcel(list, "批量新增价签");
     }
-    
-    /**  
-    * @author mds 
-    * @DateTime 2021年10月13日 上午10:51:29 
-    * @serverComment 
-    *			价签导入
-    * @param file
-    * @param updateSupport
-    * @return
-    * @throws Exception         
-    */
+
+    /**
+     * @author mds
+     * @DateTime 2021年10月13日 上午10:51:29
+     * @serverComment
+     *			价签导入
+     * @param file
+     * @param updateSupport
+     * @return
+     * @throws Exception
+     */
     @ApiOperation("价签导入")
     @Log(title = "价签管理", businessType = BusinessType.IMPORT)
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:import')")
     @PostMapping("/importTags")
     public AjaxResult importTags(MultipartFile file, boolean updateSupport) throws Exception {
-	   	LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-	   	String operName = loginUser.getUsername();
-	   	ExcelUtil<EptPriceTagImportVo> util = new ExcelUtil<EptPriceTagImportVo>(EptPriceTagImportVo.class);
-	    List<EptPriceTagImportVo> tagsList = util.importExcel(file.getInputStream());
-	    String message = iEptPriceTagService.importTags(tagsList, updateSupport, operName);
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        String operName = loginUser.getUsername();
+        ExcelUtil<EptPriceTagImportVo> util = new ExcelUtil<EptPriceTagImportVo>(EptPriceTagImportVo.class);
+        List<EptPriceTagImportVo> tagsList = util.importExcel(file.getInputStream());
+        String message = iEptPriceTagService.importTags(tagsList, updateSupport, operName);
         return AjaxResult.success(message);
     }
 
@@ -228,25 +222,98 @@ public class EptPriceTagController extends BaseController {
 
     /**
      * @author zsj
-     * 价签模板（商品）绑定
-     * @DateTime 2022年9月28日
-     * @remark 临时测试用途：价签的图片（地址）暂时采用模板的图片（地址）
+     * 【价签设备管理】->【保存&下发】功能触发
+     * @DateTime 2022年9月28日/2022年10月9日
+     * @remark 注意点：
+     * 1、传递来的属性bindGoods为true时，在此方法体最后调用的updatePriceTag()中才会生成tag_photo的url形式
+     * 2、传递来的属性tagPhoto不为null时，【保存&下发】后返回【价签设备管理】|编辑某模板|【批量更新】操作时才能更新与指定模板关联的所有价签的tagPhoto数据（为图片url连接形式）
      */
     @ApiOperation("价签模板（商品）绑定")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @Log(title = "价签模板（商品）绑定" , businessType = BusinessType.UPDATE)
-    @PutMapping("/tagTplBind")
-    public AjaxResult<Void> tagTemplateBind(@Validated @RequestBody EptPriceTagEditBo bo) {
+    @PutMapping("/saveAndSend")
+    public AjaxResult<Void> saveAndSend(@Validated @RequestBody EptPriceTagEditBo bo) throws MalformedURLException {
         Long templateId = bo.getTemplateId();
 
         EptTemplate tplBinded = iEptTemplateService.getById(templateId);
 
-        if (tplBinded != null) {
-            bo.setImgSrc(tplBinded.getImgSrc());
+        Long goodsId = bo.getGoodsId();
+        String imgSrc = bo.getImgSrc();
+        String tagResolution = bo.getTagResolution();
+        String tagColor = bo.getTagColor();
+
+        if (tplBinded != null && goodsId != null && StrUtil.isAllNotEmpty(imgSrc, tagResolution, tagColor)) { //ObjectUtil.isAllNotEmpty(tplBinded, goodsId, imgSrc, tagResolution, tagColor)
+            String strTagResolutionValue = DictUtils.getDictValue("tag_resolution", tagResolution);
+            String strTagColorValue = DictUtils.getDictValue("tag_color", tagColor);
+            bo.setTagResolution(strTagResolutionValue);
+            bo.setTagColor(strTagColorValue);
+
+            bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
+            return toAjax(iEptPriceTagService.updatePriceTag(bo));
         } else {
             return toAjax(false);
         }
+    }
 
-        return toAjax(iEptPriceTagService.updatePriceTag(bo));
+    /**
+     * @author zsj
+     * 【设备管理】：将模板与商品）绑定，生成价签实例
+     * @DateTime 2022年10月02日 23:07
+     * @return 图片的url和图片的Base64串表示（返给前端显示使用和后续传递给【保存&下发】功能）
+     *          0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
+     * @remark 【价签设备管理】中，双击进入某价签绑定窗体，点击左侧模板列表的某个模板时调用此方法
+     *          暂停用
+     */
+    @ApiOperation("设备管理-价签-绑定模板、商品")
+    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
+    @Log(title = "设备管理-价签-点击绑定模板（商品）" , businessType = BusinessType.UPDATE)
+    @GetMapping("/previewTplWithGoods")
+    public AjaxResult<String[]> tplGoodsEPTBinding(@NotNull(message = "模板标识参数必需") @RequestParam("templateId") Long tplId, @NotNull(message = "商品标识参数必需") @RequestParam("goodsId") Long goodsId) throws WriterException, NoSuchFieldException, IllegalAccessException, IOException {
+        String[] strArrayBind = iEptPriceTagService.bindTplAndGoods(tplId, goodsId);
+
+        if (strArrayBind != null) {
+            strArrayBind[0] = serverConfig.getUrlInIP() + strArrayBind[0];
+            return AjaxResult.success("Succeed", strArrayBind); //绑定成功，返回数组（第1个元素为图片url，前端直接显示出来；第2个元素为已拆分为两个图片的Base64串表示，以#号连接）
+        } else {
+            return AjaxResult.error(String.format("%d-%d绑定失败（指定的模板和/或商品可能无效）！", tplId, goodsId), null);
+        }
+    }
+
+    /**
+     * @author zsj
+     * 【设备管理】：将模板与商品）绑定，生成价签实例
+     * @DateTime 2022年10月09日 16:39
+     * @return 图片的url
+     * @remark 【价签设备管理】中，双击进入某价签绑定窗体，点击左侧模板列表的某个模板时调用此方法
+     */
+    @ApiOperation("设备管理-价签-绑定模板、商品")
+    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
+    @Log(title = "设备管理-价签-点击绑定模板（商品）" , businessType = BusinessType.UPDATE)
+    @GetMapping("/clickTplPreviewWithGoods")
+    public AjaxResult<String> tplGoodsEPTTie(@NotNull(message = "模板标识参数必需") @RequestParam("templateId") Long tplId, @NotNull(message = "商品标识参数必需") @RequestParam("goodsId") Long goodsId) throws WriterException, NoSuchFieldException, IllegalAccessException, IOException {
+        String strPreviewImageURL = iEptPriceTagService.clickTplPreviewWithGoods(tplId, goodsId);
+
+        if (strPreviewImageURL != null) {
+            strPreviewImageURL = serverConfig.getUrlInIP() + strPreviewImageURL;
+            return AjaxResult.success("Succeed", strPreviewImageURL); //绑定成功，返回数组（第1个元素为图片url，前端直接显示出来；第2个元素为已拆分为两个图片的Base64串表示，以#号连接）
+        } else {
+            return AjaxResult.error(String.format("%d-%d绑定失败（指定的模板和/或商品可能无效）！", tplId, goodsId), null);
+        }
+    }
+
+    /**
+     * 统计指定模板下绑定了多少个价签
+     *
+     * @author zsj
+     * @param tplId 模板标识
+     * @return 指定模板下绑定的价签的数量
+     * @reamark Oct 03, 2022 Mon 16:36
+     */
+    @ApiOperation("设备管理-价签-统计已绑定价签数量")
+    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
+    @Log(title = "设备管理-价签-统计模板下绑定的价签数量" , businessType = BusinessType.UPDATE)
+    @GetMapping("/countEPTsUnderTpl")
+    public AjaxResult<Long> countEPTsByTplId(@NotNull(message = "模板标识不可或缺") @RequestParam("templateId") Long tplId) {
+        return AjaxResult.success("Succeed", iEptPriceTagService.countPriceTagByTplId(tplId));
     }
 }

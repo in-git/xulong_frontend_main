@@ -8,6 +8,7 @@ import com.vanvov.modules.template.bo.EptTemplateEditBo;
 import com.vanvov.modules.template.bo.EptTemplateQueryBo;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.vo.EptTemplateVo;
+import com.vanvov.modules.template.vo.TagPhotoVo;
 
 import java.io.IOException;
 import java.util.List;
@@ -28,25 +29,25 @@ public interface IEptTemplateService extends IServicePlus<EptTemplate> {
      * 查询列表
      */
     List<EptTemplateVo> queryList(EptTemplateQueryBo bo);
-    
-    /**  
-    * @author mds 
-    * @DateTime 2022年3月16日 上午11:06:07 
-    * @serverComment 
-    *			保存模板信息
-    * @param bean
-    * @return         
-    */
+
+    /**
+     * @author mds
+     * @DateTime 2022年3月16日 上午11:06:07
+     * @serverComment
+     *			保存模板信息
+     * @param bean
+     * @return
+     */
     boolean saveTemplate(EptTemplate bean);
-    
-    /**  
-    * @author mds 
-    * @DateTime 2022年3月16日 上午11:06:41 
-    * @serverComment 
-    *			更新模板信息
-    * @param bo
-    * @return         
-    */
+
+    /**
+     * @author mds
+     * @DateTime 2022年3月16日 上午11:06:41
+     * @serverComment
+     *			更新模板信息
+     * @param bo
+     * @return
+     */
     boolean updateTemplate(EptTemplateEditBo bo);
 
     /**
@@ -103,4 +104,13 @@ public interface IEptTemplateService extends IServicePlus<EptTemplate> {
      *          对应的字典值数组，0：分辨率的标识值；1：颜色的标识值
      */
     String[] getDictValueByTypeLabel(JSONObject jsonTplMetaData);
+
+    /**
+     * @author zsj
+     * 根据模板标识获取与其关联的所有价签的图片对象VO的列表
+     * @param templateId 模板id
+     * @return TagPhotoVo对象列表
+     * @remark Oct 02, 2022 Sun 17:16
+     */
+    List<TagPhotoVo> getTagPricePhotos(Long templateId);
 }

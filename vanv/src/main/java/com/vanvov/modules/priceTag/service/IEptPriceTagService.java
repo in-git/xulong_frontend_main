@@ -1,16 +1,16 @@
 package com.vanvov.modules.priceTag.service;
 
+import com.google.zxing.WriterException;
+import com.vanvov.common.core.page.IServicePlus;
+import com.vanvov.common.core.page.TableDataInfo;
+import com.vanvov.modules.priceTag.bo.EptPriceTagEditBo;
+import com.vanvov.modules.priceTag.bo.EptPriceTagQueryBo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.vo.EptPriceTagImportVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.template.vo.TagPhotoVo;
-import com.vanvov.modules.priceTag.bo.EptPriceTagQueryBo;
-import com.vanvov.modules.priceTag.bo.EptPriceTagAddBo;
-import com.vanvov.modules.priceTag.bo.EptPriceTagEditBo;
-import com.vanvov.common.core.page.IServicePlus;
-import com.vanvov.common.core.page.TableDataInfo;
 
-import java.util.Collection;
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -30,46 +30,87 @@ public interface IEptPriceTagService extends IServicePlus<EptPriceTag> {
      */
     List<EptPriceTagVo> queryList(EptPriceTagQueryBo bo);
 
-    /**  
-     * @author mds 
-     * @DateTime 2021年10月12日 下午3:22:48 
-     * @serverComment 
+    /**
+     * @author mds
+     * @DateTime 2021年10月12日 下午3:22:48
+     * @serverComment
      *			验证商品条形码唯一
      * @param tagId
      * @param tagCode
-     * @return         
+     * @return
      */
-     boolean verifyTagCode(Long tagId, String tagCode);
-     
-     /**  
-    * @author mds 
-    * @DateTime 2021年10月13日 上午10:55:06 
-    * @serverComment 
-    *
-	* @param tagsList        价签数据列表
-	* @param isUpdateSupport 是否更新支持，如果已存在，则进行更新数据
-	* @param operName        操作用户
-    * @return         
-    */
+    boolean verifyTagCode(Long tagId, String tagCode);
+
+    /**
+     * @author mds
+     * @DateTime 2021年10月13日 上午10:55:06
+     * @serverComment
+     *
+     * @param tagsList        价签数据列表
+     * @param isUpdateSupport 是否更新支持，如果已存在，则进行更新数据
+     * @param operName        操作用户
+     * @return
+     */
     String importTags(List<EptPriceTagImportVo> tagsList, boolean updateSupport, String operName);
-    
-    /**  
-    * @author mds 
-    * @DateTime 2022年3月16日 上午10:22:08 
-    * @serverComment 
-    *			更新价签令牌
-    * @param bo
-    * @return         
-    */
+
+    /**
+     * @author mds
+     * @DateTime 2022年3月16日 上午10:22:08
+     * @serverComment
+     *			更新价签令牌
+     * @param bo
+     * @return
+     */
     boolean updatePriceTag(EptPriceTagEditBo bo);
-    
-    /**  
-    * @author mds 
-    * @DateTime 2022年3月17日 下午4:51:31 
-    * @serverComment 
-    *			更新价签图片
-    * @param bo
-    * @return         
-    */
+
+    /**
+     * @author mds
+     * @DateTime 2022年3月17日 下午4:51:31
+     * @serverComment
+     *			更新价签图片
+     * @param bo
+     * @return
+     */
     boolean updatePriceTagPhoto(List<TagPhotoVo> tagPhotos);
+
+    /**
+     * 价签模块-绑定模板和商品形成价签实例（紧接着下发到价签设备）
+     *
+     * @author zsj
+     * @param tplId 模板标识
+     * @param goodsId 商品标识
+     * @return 图片的url和图片的Base64串表示（返给前端）
+     *          0: 图片的url；1:图片的Base64串表示
+     * @throws IOException
+     * @throws NoSuchFieldException
+     * @throws IllegalAccessException
+     * @throws WriterException
+     * @remark Oct 02, 2022 Sun 21:17
+     */
+    String[] bindTplAndGoods(Long tplId, Long goodsId) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException;
+
+    /**
+     * 价签模块-绑定模板和商品形成价签实例（紧接着下发到价签设备）
+     *
+     * @author zsj
+     * @param tplId 模板标识
+     * @param goodsId 商品标识
+     * @return 图片的url（返给前端）
+     * @throws IOException
+     * @throws NoSuchFieldException
+     * @throws IllegalAccessException
+     * @throws WriterException
+     * @remark Oct 09, 2022 Sun 16:31
+     */
+    String clickTplPreviewWithGoods(Long tplId, Long goodsId) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException;
+
+    /**
+     * 统计指定模板下绑定了多少个价签
+     *
+     * @author zsj
+     * @param tplId 模板标识
+     * @return 指定模板下绑定的价签的数量
+     * @reamark Oct 03, 2022 Mon 16:24
+     */
+    Long countPriceTagByTplId(Long tplId);
 }

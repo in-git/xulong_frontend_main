@@ -9,16 +9,20 @@ import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
+import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.template.bo.EptTemplateAddBo;
 import com.vanvov.modules.template.bo.EptTemplateEditBo;
 import com.vanvov.modules.template.bo.EptTemplateQueryBo;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
+import com.vanvov.modules.template.vo.TagPhotoVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -32,6 +36,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -50,7 +55,7 @@ public class EptTemplateController extends BaseController {
 
     private final IEptTemplateService iEptTemplateService;
     private final IEptGoodsService iEptGoodsService;
-
+    private final IEptPriceTagService iEptPriceTagService;
 
     private static final String CHARSET = "utf-8";
     public static final String FORMAT = "JPG";
@@ -61,6 +66,7 @@ public class EptTemplateController extends BaseController {
     // LOGO高度
     private static final int LOGO_HEIGHT = 60;
 
+    private static final String PREVIEW_IMAGE_FORMAT = "bmp";
 
     @Autowired
     private ServerConfig serverConfig;
@@ -124,12 +130,14 @@ public class EptTemplateController extends BaseController {
 
     /**
      * 修改模板管理
+     * @remark 预览后的【保存】功能触发
      */
     @ApiOperation("修改模板管理")
     @PreAuthorize("@ss.hasPermi('template:template:edit')")
     @Log(title = "模板管理", businessType = BusinessType.UPDATE)
     @PutMapping()
     public AjaxResult<Void> edit(@Validated @RequestBody EptTemplateEditBo bo) {
+        // todo:-待确认bo的imgSrc属性已设置，否则（根据目前对imgSrc属性的注解）对应的imgSrc属字段将被置空
         return toAjax(iEptTemplateService.updateTemplate(bo));
     }
 
@@ -157,10 +165,8 @@ public class EptTemplateController extends BaseController {
     public AjaxResult<String> previewTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException {
         String strApplicationContext = serverConfig.getUrlInIP(); //getUrl()返回诸如：http://localhost:9020/epts-api
         String strImageLoc = iEptTemplateService.previewTemplate(jsonTplMetaData); //如：/profile/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
-        //String strBase64ForImage = iEptTemplateService.previewTemplate(jsonTplMetaData);
 
         return AjaxResult.success("Succeed", strApplicationContext + strImageLoc);
-        //return AjaxResult.success("Succeed", strBase64ForImage); //结果如：{"code":200,"data":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAgA......UAf/2Q==","msg":"Succeed"}
     }
 
     /**
@@ -224,7 +230,8 @@ public class EptTemplateController extends BaseController {
     /**
      * @author zsj
      * @DateTime 2022年9月23日 下午12:02:16
-     * 保存模板（按照新格式）
+     * 新增模板（按照新格式）
+     * @remark 前端页面可能不直接调用
      */
     @ApiOperation("新增模板管理")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
@@ -267,13 +274,72 @@ public class EptTemplateController extends BaseController {
     /**
      * @author zsj
      * @DateTime 2022年9月23日 下午16:58:46
-     * 保存模板（按照新格式）
+     * 保存模板操作（按照新格式），由【批量更新】功能调用
      */
-    @ApiOperation("修改模板管理（TEMP）")
+    @ApiOperation("修改模板管理（Revised）")
     @PreAuthorize("@ss.hasPermi('template:template:edit')")
     @Log(title = "模板管理", businessType = BusinessType.UPDATE)
-    @PutMapping("/editTpl")
-    public AjaxResult<Void> editTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) {
+    @PutMapping("/batchUpdateByTpl")
+    public AjaxResult<Void> batchUpdateByTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IOException, WriterException, NoSuchFieldException, IllegalAccessException { //editTemplate
+        JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
+
+        String strTplId = jsonStage.getString("id");
+        String strTplName = jsonStage.getString("name");
+        String strScale = jsonStage.getString("scale");
+        String strImgSrc = jsonStage.getString("imgSrc");
+
+        String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
+
+        if (!StrUtil.isAllNotEmpty(strTplId, strTplName, strImgSrc) || (dictArrayMapping == null)) {
+            return toAjax(false);
+        }
+
+        //Oct 09，2022 Sun 10:02/10:53 begin
+        Long lngTplId = Long.valueOf(strTplId);
+        List<TagPhotoVo> tagPricePhotos = iEptTemplateService.getTagPricePhotos(lngTplId);
+        String strBase64 = ImageBackendingUtils.genBase64ForPreviewField(strImgSrc, PREVIEW_IMAGE_FORMAT); //（最新的）模板图片Base64串
+        Long lngGoodsId, lngPriceTagId;
+        String[] strArrayUrlBase64; //0: 绑定了商品的整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
+
+        for (TagPhotoVo tpvLocal : tagPricePhotos) {
+            lngGoodsId = tpvLocal.getGoodsId();
+            lngPriceTagId = tpvLocal.getTagId();
+
+            strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId);
+
+            iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getImgSrc, strArrayUrlBase64[0]).eq(EptPriceTag::getTagId, lngPriceTagId).update();
+            tpvLocal.setTagPhoto(strArrayUrlBase64[1]);
+        }
+        //Oct 09，2022 Sun 10:02/11:02 end
+
+        EptTemplate tplToBeEdited = iEptTemplateService.getById(lngTplId);
+        EptTemplateEditBo tplEditBo = BeanUtil.toBean(tplToBeEdited, EptTemplateEditBo.class);
+
+        tplEditBo.setTemplateName(strTplName);
+        tplEditBo.setTemplateResolution(dictArrayMapping[0]);
+        tplEditBo.setTemplateColor(dictArrayMapping[1]);
+        tplEditBo.setScale(strScale);
+        tplEditBo.setImgSrc(strImgSrc);
+        tplEditBo.setTemplateData(jsonTplMetaData.toJSONString());
+        //Oct 02，2022 Sun 17:22/20:26， Oct 09，2022 Sun 10:00 begin
+        tplEditBo.setPreview(strBase64);
+        tplEditBo.setTagPhotos(tagPricePhotos);
+        //Oct 02，2022 Sun 17:22/20:48， Oct 09，2022 Sun 10:00 end
+
+        // 要求参数为EptTemplate类型的有：updateById()/saveOrUpdate()等
+        return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //与edit()保持一致
+    }
+
+    /**
+     * @author zsj
+     * @DateTime 2022年10月8日 下午16:30:39
+     * @remark 预览后的【保存】功能触发
+     */
+    @ApiOperation("保存模板")
+    @PreAuthorize("@ss.hasPermi('template:template:edit')")
+    @Log(title = "模板管理", businessType = BusinessType.UPDATE)
+    @PutMapping("/saveTpl")
+    public AjaxResult<Void> saveTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws MalformedURLException {
         JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
 
         long lngTplId = Long.parseLong(jsonStage.getString("id"));
@@ -288,22 +354,16 @@ public class EptTemplateController extends BaseController {
             return toAjax(false);
         }
 
-        //EptTemplateEditBo tplEditBo = new EptTemplateEditBo(); //或者...
-        EptTemplate tplToBeEdited = iEptTemplateService.getById(lngTplId); ///
-        EptTemplateEditBo tplEditBo = BeanUtil.toBean(tplToBeEdited, EptTemplateEditBo.class);
+        EptTemplate eptTemplate = iEptTemplateService.getById(lngTplId);
 
-        //EptTemplate tplToBeEdited = new EptTemplate();
-        ///tplToBeEdited.setTemplateId(lngTplId);
-        tplEditBo.setTemplateName(strTplName);
-        tplEditBo.setTemplateResolution(dictArrayMapping[0]);
-        tplEditBo.setTemplateColor(dictArrayMapping[1]);
-        tplEditBo.setScale(strScale);
-        tplEditBo.setImgSrc(strImgSrc);
-        tplEditBo.setTemplateData(jsonTplMetaData.toJSONString());
+        eptTemplate.setTemplateName(strTplName);
+        eptTemplate.setTemplateResolution(dictArrayMapping[0]);
+        eptTemplate.setTemplateColor(dictArrayMapping[1]);
+        eptTemplate.setScale(strScale);
+        eptTemplate.setImgSrc(strImgSrc);
+        eptTemplate.setTemplateData(jsonTplMetaData.toJSONString());
+        eptTemplate.setPreview(ImageBackendingUtils.genBase64ForPreviewField(strImgSrc, PREVIEW_IMAGE_FORMAT));
 
-        //return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //此方法要求EptTemplateEditBo类型，或者...
-        //return toAjax(iEptTemplateService.updateById(tplToBeEdited));
-        //return toAjax(iEptTemplateService.saveOrUpdate(tplToBeEdited));
-        return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //与edit()保持一致
+        return toAjax(iEptTemplateService.saveOrUpdate(eptTemplate));
     }
 }
