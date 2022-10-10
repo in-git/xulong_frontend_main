@@ -44,7 +44,6 @@ public class ServerConfig
 
         try {
             String strLocalIP = InetAddress.getLocalHost().getHostAddress();
-            System.out.println("-----" + strLocalIP + "-----");
             return strServerURL.replace("localhost", strLocalIP);
         } catch (UnknownHostException e) {
             e.printStackTrace(System.err);

@@ -9,6 +9,7 @@ import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
+import com.vanvov.common.utils.DictUtils;
 import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.framework.config.ServerConfig;
@@ -27,6 +28,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.RandomStringUtils;
+import org.apache.commons.lang3.RandomUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -163,7 +165,7 @@ public class EptTemplateController extends BaseController {
     @Log(title = "模板管理", businessType = BusinessType.INSERT)
     @PostMapping("/previewTpl")
     public AjaxResult<String> previewTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException {
-        String strApplicationContext = serverConfig.getUrlInIP(); //getUrl()返回诸如：http://localhost:9020/epts-api
+        String strApplicationContext = serverConfig.getUrlInIP(); //getUrl()则返回诸如：http://localhost:9020/epts-api
         String strImageLoc = iEptTemplateService.previewTemplate(jsonTplMetaData); //如：/profile/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
 
         return AjaxResult.success("Succeed", strApplicationContext + strImageLoc);
@@ -334,15 +336,21 @@ public class EptTemplateController extends BaseController {
      * @author zsj
      * @DateTime 2022年10月8日 下午16:30:39
      * @remark 预览后的【保存】功能触发
+     * （2022-10-10澄清为）调用场景：【模板管理】新增->（绘制）->预览|保存
      */
     @ApiOperation("保存模板")
-    @PreAuthorize("@ss.hasPermi('template:template:edit')")
-    @Log(title = "模板管理", businessType = BusinessType.UPDATE)
-    @PutMapping("/saveTpl")
+    @PreAuthorize("@ss.hasPermi('template:template:add')")
+    @Log(title = "模板管理", businessType = BusinessType.INSERT)
+    @PostMapping("/saveTpl") //可能按需改由下一方法使用
     public AjaxResult<Void> saveTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws MalformedURLException {
         JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
 
-        long lngTplId = Long.parseLong(jsonStage.getString("id"));
+        long lngTplId = RandomUtils.nextLong(); //Long.parseLong(jsonStage.getString("id")); //澄清为新增场景使用，则id由后端生成
+
+        // 查重，避过生成已存在的模板id
+        while (iEptTemplateService.getById(lngTplId) != null) {
+            lngTplId = RandomUtils.nextLong();
+        }
 
         String strTplName = jsonStage.getString("name");
         String strScale = jsonStage.getString("scale");
@@ -356,6 +364,7 @@ public class EptTemplateController extends BaseController {
 
         EptTemplate eptTemplate = iEptTemplateService.getById(lngTplId);
 
+        eptTemplate.setTemplateId(lngTplId);
         eptTemplate.setTemplateName(strTplName);
         eptTemplate.setTemplateResolution(dictArrayMapping[0]);
         eptTemplate.setTemplateColor(dictArrayMapping[1]);
@@ -365,5 +374,31 @@ public class EptTemplateController extends BaseController {
         eptTemplate.setPreview(ImageBackendingUtils.genBase64ForPreviewField(strImgSrc, PREVIEW_IMAGE_FORMAT));
 
         return toAjax(iEptTemplateService.saveOrUpdate(eptTemplate));
+    }
+
+    /**
+     * @author zsj
+     * @DateTime 2022年10月10日 下午13:41:37
+     * @remark 预览后的【保存】功能触发
+     * （2022-10-10澄清为）调用场景：【模板管理】新增->（绘制）->预览|保存
+     */
+    @ApiOperation("保存模板")
+    @PreAuthorize("@ss.hasPermi('template:template:add')")
+    @Log(title = "模板管理", businessType = BusinessType.INSERT)
+    //@PostMapping("/saveTpl")
+    public AjaxResult<Void> newTemplate(@Validated @RequestBody EptTemplateAddBo bo) throws MalformedURLException {
+        EptTemplate add = BeanUtil.toBean(bo, EptTemplate.class);
+
+        String strResolution = bo.getTemplateResolution();
+        String strColor = bo.getTemplateColor();
+
+        String strResolutionValue = DictUtils.getDictValue("tag_resolution", strResolution);
+        String strColorValue = DictUtils.getDictValue("tag_color", strColor);
+
+        add.setTemplateResolution(strResolutionValue);
+        add.setTemplateColor(strColorValue);
+        add.setPreview(ImageBackendingUtils.genBase64ForPreviewField(bo.getImgSrc(), PREVIEW_IMAGE_FORMAT));
+
+        return toAjax(iEptTemplateService.saveTemplate(add));
     }
 }
