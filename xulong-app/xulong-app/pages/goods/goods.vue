@@ -9,34 +9,33 @@
 			<view class="card" v-for="item in list">
 				<image src="../../static/shose.svg" mode="aspectFill"></image>
 				<view class="info">
-					<view class="info-header">
-						<view v-text="item.goodsName" v-if="item.goodsName"></view>
-						<view v-else>空</view>
-						<view class="action">
-							<view>
-								闪灯
-							</view>
-							<view>
-								改价
+					<view>
+						<view class="info-header">
+							<view v-text="item.goodsName" class="text-bold" v-if="item.goodsName"></view>
+							<view v-else class="text-bold">没有商品名</view>
+							<view class="action">
+								<view class="light x-btn"> 闪灯 </view>
+								<view class="x-btn change-price"> 改价 </view>
 							</view>
 						</view>
-					</view>
-					<view class="text-gray">
-						绑定价签5个
+						<view class="text-gray">
+							绑定价签5个
+						</view>
 					</view>
 
 					<!-- 价格 -->
 					<view class="price">
-						
 						<view>
-							<view v-text="item.memberPrice"></view>
-							<view class="text-gray">会员价</view>
+							<view v-text="item.memberPrice" v-if="item.memberPrice"></view>
+							<view v-else>空</view>
+							<view class="text-gray text-small">会员价</view>
 						</view>
-							<view>
-							<view v-text="item.salePrice"></view>
-							<view class="text-gray">零售价</view>
+						<view>
+							<view v-text="item.salePrice" v-if="item.salePrice"></view>
+							<view v-else>空</view>
+							<view class="text-gray text-small">零售价</view>
 						</view>
-						
+
 					</view>
 				</view>
 			</view>
@@ -51,17 +50,17 @@
 	export default {
 		data() {
 			return {
-list:[]
+				list: []
 			}
 		},
-		mounted(){
+		mounted() {
 			this.getGoodsList()
 		},
 		methods: {
 			getGoodsList() {
 				goodsList().then(res => {
 					console.log(res);
-					this.list= res.rows
+					this.list = res.rows
 				})
 			}
 		}
@@ -79,7 +78,7 @@ list:[]
 			flex: 1;
 			height: 170rpx;
 			margin-right: 20rpx;
-			border-radius: 20rpx;
+			border-radius: 10rpx;
 		}
 
 		.info {
@@ -130,5 +129,29 @@ list:[]
 
 	.flex {
 		display: flex;
+	}
+
+	.x-btn {
+		color: white;
+		padding: 5rpx 10rpx;
+		border-radius: 5rpx;
+	}
+
+	.light {
+		background-color: #fee440;
+
+	}
+
+	.change-price {
+		background-color: #00A3E4;
+		margin-left: 20rpx;
+	}
+
+	.text-small {
+		font-size: 16rpx;
+	}
+
+	.text-bold {
+		font-weight: bold;
 	}
 </style>

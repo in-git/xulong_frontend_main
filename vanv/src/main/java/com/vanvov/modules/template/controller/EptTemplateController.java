@@ -53,6 +53,7 @@ import java.util.Objects;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 @RequestMapping("/template/template")
+
 public class EptTemplateController extends BaseController {
 
     private final IEptTemplateService iEptTemplateService;
@@ -132,6 +133,7 @@ public class EptTemplateController extends BaseController {
 
     /**
      * 修改模板管理
+     *
      * @remark 预览后的【保存】功能触发
      */
     @ApiOperation("修改模板管理")
@@ -402,5 +404,15 @@ public class EptTemplateController extends BaseController {
         add.setPreview(ImageBackendingUtils.genBase64ForPreviewField(bo.getImgSrc(), PREVIEW_IMAGE_FORMAT));
 
         return toAjax(iEptTemplateService.saveTemplate(add));
+    }
+
+
+
+    
+    @ApiOperation("测试接口")
+    @PostMapping("testSave")
+    public AjaxResult<Void> testSave(@Validated @RequestBody TestStage stageConfig) {
+        System.out.println("======================"+stageConfig.toString());
+        return toAjax(true).setMsg("Hello");
     }
 }

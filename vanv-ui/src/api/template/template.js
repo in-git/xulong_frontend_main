@@ -66,7 +66,16 @@ export function addTpl(data) {
 export function saveTpl(data) {
   return request({
     url: "/template/template/saveTpl",
-    method: "put",
+    method: "post",
+    data: data,
+  });
+}
+
+/* 测试 */
+export function testSave(data) {
+  return request({
+    url: "/template/template/testSave",
+    method: "post",
     data: data,
   });
 }

@@ -1,7 +1,7 @@
 <template>
 	<view class="x-nav">
 		<view @click="goHome">
-			<img src="../../static/home.svg" alt="" width="24">
+			<img src="../../static/home.svg" alt="home.svg" width="24">
 		</view>
 		<view>
 			{{title}}

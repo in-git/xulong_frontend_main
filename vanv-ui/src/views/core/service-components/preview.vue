@@ -67,7 +67,7 @@
 </template>
 
 <script>
-import { saveTpl, editTpl } from "@/api/template/template";
+import { saveTpl, editTpl ,testSave} from "@/api/template/template";
 import { mapGetters } from "vuex";
 import { togglePreview } from "../mixin/addon.store";
 import { setStage } from "../mixin/store";
