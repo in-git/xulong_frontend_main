@@ -120,6 +120,11 @@
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
+      <el-table-column label="更新时间" align="center" prop="updateTime" width="180" v-if="columns[7].visible">
+        <template slot-scope="scope">
+          <span>{{ parseTime(scope.row.updateTime) }}</span>
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
@@ -159,28 +164,6 @@
         </el-form-item>
         <el-form-item label="区域备注" prop="areaRemark">
           <el-input v-model="form.areaRemark" type="textarea" placeholder="请输入内容" />
-        </el-form-item>
-        <el-form-item label="区域价签数量" prop="areaTagEquipmentCount">
-          <el-input v-model="form.areaTagEquipmentCount" placeholder="请输入区域价签数量" />
-        </el-form-item>
-        <el-form-item label="区域商品数量" prop="areaGoodsCount">
-          <el-input v-model="form.areaGoodsCount" placeholder="请输入区域商品数量" />
-        </el-form-item>
-        <el-form-item label="创建时间" prop="createTime">
-          <el-date-picker clearable size="small"
-            v-model="form.createTime"
-            type="datetime"
-            value-format="yyyy-MM-dd HH:mm:ss"
-            placeholder="选择创建时间">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="更新时间" prop="updateTime">
-          <el-date-picker clearable size="small"
-            v-model="form.updateTime"
-            type="datetime"
-            value-format="yyyy-MM-dd HH:mm:ss"
-            placeholder="选择更新时间">
-          </el-date-picker>
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -243,6 +226,7 @@ export default {
         { key: 4, label: `区域价签数量`, visible: true },
         { key: 5, label: `区域商品数量`, visible: true },
         { key: 6, label: `创建时间`, visible: true },
+        { key: 7, label: `更新时间`, visible: true }
       ],
       // 表单参数
       form: {},

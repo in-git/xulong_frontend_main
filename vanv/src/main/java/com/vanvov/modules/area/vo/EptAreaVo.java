@@ -1,11 +1,12 @@
 package com.vanvov.modules.area.vo;
 
-import com.vanvov.common.annotation.Excel;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import java.util.Date;
+import com.vanvov.common.annotation.Excel;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+
+import java.util.Date;
 
 
 /**
@@ -19,10 +20,12 @@ import lombok.Data;
 public class EptAreaVo {
 	private static final long serialVersionUID = 1L;
 
+
+
 	/** ID */
+	@Excel(name = "ID")
 	@ApiModelProperty("ID")
 	private Long id;
-
 	/** 区域名称 */
 	@Excel(name = "区域名称")
 	@ApiModelProperty("区域名称")
@@ -48,5 +51,10 @@ public class EptAreaVo {
 	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
 	@ApiModelProperty("创建时间")
 	private Date createTime;
+	/** 更新时间 */
+	@Excel(name = "更新时间" , width = 30, dateFormat = "yyyy-MM-dd")
+	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+	@ApiModelProperty("更新时间")
+	private Date updateTime;
 
 }
