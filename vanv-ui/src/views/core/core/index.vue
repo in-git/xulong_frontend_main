@@ -27,11 +27,12 @@ export default {
   components: { pannel, Main, Config, Contextmenu, Preview },
   mixins: [keyMapMixin],
   mounted() {
-    this.$store.commit("app/CLOSE_SIDEBAR");
+     this.$store.commit("app/CLOSE_SIDEBAR");
     window.addEventListener("keyup", this.reset);
     window.addEventListener("blur", this.reset);
     window.addEventListener("mouseup", this.mouseup);
   },
+
   methods: {
     mouseup(event) {
       this.$store.commit("templateAddon/setMouseup", event);
@@ -53,6 +54,8 @@ export default {
     window.removeEventListener("keyup", this.reset);
     window.removeEventListener("blur", this.reset);
     window.removeEventListener("mouseup", this.mouseup);
+     this.$store.commit("app/TOGGLE_SIDEBAR");
+  
   },
   computed: {
     ...mapGetters([
