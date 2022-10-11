@@ -363,7 +363,7 @@ public class EptTemplateController extends BaseController {
             return toAjax(false);
         }
 
-        EptTemplate eptTemplate = iEptTemplateService.getById(lngTplId);
+        EptTemplate eptTemplate = new EptTemplate();
 
         eptTemplate.setTemplateId(lngTplId);
         eptTemplate.setTemplateName(strTplName);
