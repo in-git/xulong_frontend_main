@@ -235,6 +235,7 @@ export default {
         this.template.list = [];
         this.template.active = -1;
         this.template.list = res.rows;
+        console.log( res.rows);
       });
     },
     /* 鼠标右键 */

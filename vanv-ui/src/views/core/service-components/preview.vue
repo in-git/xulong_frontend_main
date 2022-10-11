@@ -110,7 +110,7 @@ export default {
         templateList: this.templateList,
         stage: this.stage,
       };
-      testSave(data)
+      saveTpl(data)
         .then((res) => {
           if (res.code === 200) {
             this.closeThisPage();
