@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.modules.resolution.mapper.EptResolutionMapper">
+
+    <resultMap type="com.vanvov.modules.resolution.domain.EptResolution" id="EptResolutionResult">
+        <result property="resolutionId" column="resolution_id"/>
+        <result property="width" column="width"/>
+        <result property="height" column="height"/>
+        <result property="description" column="description"/>
+        <result property="dpi" column="dpi"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="scale" column="scale"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectEptResolutionVo">
+        p.resolution_id,p.width,p.height,p.description,p.dpi,p.create_by,p.create_time,p.scale,p.update_by,p.update_time
+    </sql>
+
+    <select id="listPage" resultType="com.vanvov.modules.resolution.vo.EptResolutionVo">
+        select <include refid="selectEptResolutionVo"/> from ept_resolution p
+        <where>
+            <if test="qb.width != null "> and p.width = #{qb.width}</if>
+            <if test="qb.height != null "> and p.height = #{qb.height}</if>
+            <if test="qb.description != null  and qb.description != ''"> and p.description = #{qb.description}</if>
+            <if test="qb.dpi != null "> and p.dpi = #{qb.dpi}</if>
+            <if test="qb.scale != null  and qb.scale != ''"> and p.scale = #{qb.scale}</if>
+        </where>
+    </select>
+
+</mapper>
