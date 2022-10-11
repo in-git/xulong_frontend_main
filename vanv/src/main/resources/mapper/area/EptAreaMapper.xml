@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.modules.area.mapper.EptAreaMapper">
+
+    <resultMap type="com.vanvov.modules.area.domain.EptArea" id="EptAreaResult">
+        <result property="id" column="id"/>
+        <result property="areaName" column="area_name"/>
+        <result property="areaStationCount" column="area_station_count"/>
+        <result property="areaRemark" column="area_remark"/>
+        <result property="areaTagEquipmentCount" column="area_tag_equipment_count"/>
+        <result property="areaGoodsCount" column="area_goods_count"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectEptAreaVo">
+        p.id,p.area_name,p.area_station_count,p.area_remark,p.area_tag_equipment_count,p.area_goods_count,p.create_time,p.update_time
+    </sql>
+
+    <select id="listPage" resultType="com.vanvov.modules.area.vo.EptAreaVo">
+        select <include refid="selectEptAreaVo"/> from ept_area p
+        <where>
+            <if test="qb.areaName != null  and qb.areaName != ''"> and p.area_name like concat('%', #{qb.areaName}, '%')</if>
+            <if test="qb.areaStationCount != null "> and p.area_station_count = #{qb.areaStationCount}</if>
+            <if test="qb.areaRemark != null  and qb.areaRemark != ''"> and p.area_remark = #{qb.areaRemark}</if>
+            <if test="qb.areaTagEquipmentCount != null "> and p.area_tag_equipment_count = #{qb.areaTagEquipmentCount}</if>
+            <if test="qb.areaGoodsCount != null "> and p.area_goods_count = #{qb.areaGoodsCount}</if>
+            <if test="qb.createTime != null "> and p.create_time = #{qb.createTime}</if>
+            <if test="qb.updateTime != null "> and p.update_time = #{qb.updateTime}</if>
+        </where>
+    </select>
+
+</mapper>

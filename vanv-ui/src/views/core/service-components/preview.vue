@@ -57,7 +57,7 @@
           <i class="el-icon-files"></i>
           <span>保存</span>
         </el-button>
-        <el-button type="primary" @click="editTpl" size="mini" v-else>
+        <el-button type="primary" @click="batchUpdateByTpl" size="mini" v-else>
           <i class="el-icon-files"></i>
           <span>批量更新</span>
         </el-button>
@@ -67,7 +67,7 @@
 </template>
 
 <script>
-import { saveTpl, editTpl ,testSave} from "@/api/template/template";
+import { saveTpl, editTpl ,testSave, batchUpdateByTpl} from "@/api/template/template";
 import { mapGetters } from "vuex";
 import { togglePreview } from "../mixin/addon.store";
 import { setStage } from "../mixin/store";
@@ -121,6 +121,15 @@ export default {
           this.$message.error("保存出错");
         });
     },
+    batchUpdateByTpl(){
+          var data = {
+        templateList: this.templateList,
+        stage: this.stage,
+      };
+      batchUpdateByTpl(data).then(res=>{
+        console.log(res);
+      })
+    }
   },
   computed: {
     ...mapGetters(["preview", "stage", "templateList"]),

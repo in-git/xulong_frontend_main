@@ -9,6 +9,15 @@ export function listPriceTag(query) {
   })
 }
 
+// 选择模板列表
+export function clickTplPreviewWithGoods(query) {
+  return request({
+    url: '/priceTag/priceTag/clickTplPreviewWithGoods',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询价签管理详细
 export function getPriceTag(tagId) {
   return request({
@@ -30,6 +39,15 @@ export function addPriceTag(data) {
 export function updatePriceTag(data) {
   return request({
     url: '/priceTag/priceTag',
+    method: 'put',
+    data: data
+  })
+}
+
+// 保存下发
+export function saveAndSend(data) {
+  return request({
+    url: '/priceTag/priceTag/saveAndSend',
     method: 'put',
     data: data
   })

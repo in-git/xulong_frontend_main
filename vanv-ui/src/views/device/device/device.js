@@ -1,7 +1,9 @@
 import BaseContainer from "@/views/core/components/base-container.vue";
 import {
+  clickTplPreviewWithGoods,
   delPriceTag,
   listPriceTag,
+  saveAndSend,
   updatePriceTag,
 } from "@/api/priceTag/priceTag";
 import Empty from "@/views/core/components/empty.vue";
@@ -123,7 +125,7 @@ export default {
       this.$router.push({
         path: "/core",
         query: {
-          id:item.templateId
+          id: item.templateId,
         },
       });
     },
@@ -150,10 +152,27 @@ export default {
       this.modeOfView = "goods-table";
     },
     /* 选择模板列表的某一项 */
-    selectTemplate(v, k) {
-      this.showPreviewImage();
-      this.template.templateId = v.templateId;
-      this.binding.preview = v.imgSrc;
+    // selectTemplate(v) {
+    //   this.showPreviewImage();
+    //   this.template.templateId = v.templateId;
+    //   this.binding.preview = v.imgSrc;
+    // },
+    /* 选择模板列表的某一项 */
+    clickTplPreviewWithGoods(v) {
+      // this.showPreviewImage();
+      this.binding.data.templateId = v.templateId
+      clickTplPreviewWithGoods({
+        templateId: v.templateId,
+        goodsId: this.binding.data.goodsId,
+      }).then((res) => {
+        this.binding.preview = res.data;
+        this.binding.data.imgSrc = res.data;
+      });
+    },
+    saveAndSend() {
+      saveAndSend(this.binding.data).then(res=>{
+        console.log(res);
+      })
     },
     /* 选择商品,绑定商品 */
     selectGoods(row) {
@@ -235,7 +254,7 @@ export default {
         this.template.list = [];
         this.template.active = -1;
         this.template.list = res.rows;
-        console.log( res.rows);
+        console.log(res.rows);
       });
     },
     /* 鼠标右键 */

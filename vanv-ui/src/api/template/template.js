@@ -71,19 +71,21 @@ export function saveTpl(data) {
   });
 }
 
-/* 测试 */
-export function testSave(data) {
-  return request({
-    url: "/template/template/testSave",
-    method: "post",
-    data: data,
-  });
-}
+
 
 // 修改模板管理
 export function updateTemplate(data) {
   return request({
     url: "/template/template",
+    method: "put",
+    data: data,
+  });
+}
+
+// 批量更新
+export function batchUpdateByTpl(data) {
+  return request({
+    url: "/template/template/batchUpdateByTpl",
     method: "put",
     data: data,
   });

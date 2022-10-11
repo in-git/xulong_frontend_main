@@ -19,15 +19,6 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="区域备注" prop="areaRemark">
-        <el-input
-          v-model="queryParams.areaRemark"
-          placeholder="请输入区域备注"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
       <el-form-item label="区域价签数量" prop="areaTagEquipmentCount">
         <el-input
           v-model="queryParams.areaTagEquipmentCount"
@@ -45,6 +36,22 @@
           size="small"
           @keyup.enter.native="handleQuery"
         />
+      </el-form-item>
+      <el-form-item label="创建时间" prop="createTime">
+        <el-date-picker clearable size="small"
+          v-model="queryParams.createTime"
+          type="date"
+          value-format="yyyy-MM-dd"
+          placeholder="选择创建时间">
+        </el-date-picker>
+      </el-form-item>
+      <el-form-item label="更新时间" prop="updateTime">
+        <el-date-picker clearable size="small"
+          v-model="queryParams.updateTime"
+          type="date"
+          value-format="yyyy-MM-dd"
+          placeholder="选择更新时间">
+        </el-date-picker>
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
@@ -102,12 +109,17 @@
     <el-table v-loading="loading" :data="areaList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
 	  <el-table-column type="index" :index="tableIndex" width="50"/>
-      <el-table-column label="区域商品数量" align="center" prop="id" v-if="columns[0].visible"/>
+      <el-table-column label="ID" align="center" prop="id" v-if="columns[0].visible"/>
       <el-table-column label="区域名称" align="center" prop="areaName" v-if="columns[1].visible"/>
       <el-table-column label="区域基站数量" align="center" prop="areaStationCount" v-if="columns[2].visible"/>
       <el-table-column label="区域备注" align="center" prop="areaRemark" v-if="columns[3].visible"/>
       <el-table-column label="区域价签数量" align="center" prop="areaTagEquipmentCount" v-if="columns[4].visible"/>
       <el-table-column label="区域商品数量" align="center" prop="areaGoodsCount" v-if="columns[5].visible"/>
+      <el-table-column label="创建时间" align="center" prop="createTime" width="180" v-if="columns[6].visible">
+        <template slot-scope="scope">
+          <span>{{ parseTime(scope.row.createTime) }}</span>
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
@@ -146,13 +158,29 @@
           <el-input v-model="form.areaStationCount" placeholder="请输入区域基站数量" />
         </el-form-item>
         <el-form-item label="区域备注" prop="areaRemark">
-          <el-input v-model="form.areaRemark" placeholder="请输入区域备注" />
+          <el-input v-model="form.areaRemark" type="textarea" placeholder="请输入内容" />
         </el-form-item>
         <el-form-item label="区域价签数量" prop="areaTagEquipmentCount">
           <el-input v-model="form.areaTagEquipmentCount" placeholder="请输入区域价签数量" />
         </el-form-item>
         <el-form-item label="区域商品数量" prop="areaGoodsCount">
           <el-input v-model="form.areaGoodsCount" placeholder="请输入区域商品数量" />
+        </el-form-item>
+        <el-form-item label="创建时间" prop="createTime">
+          <el-date-picker clearable size="small"
+            v-model="form.createTime"
+            type="datetime"
+            value-format="yyyy-MM-dd HH:mm:ss"
+            placeholder="选择创建时间">
+          </el-date-picker>
+        </el-form-item>
+        <el-form-item label="更新时间" prop="updateTime">
+          <el-date-picker clearable size="small"
+            v-model="form.updateTime"
+            type="datetime"
+            value-format="yyyy-MM-dd HH:mm:ss"
+            placeholder="选择更新时间">
+          </el-date-picker>
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -173,7 +201,7 @@ export default {
   data() {
     return {
       // 遮罩层
-      loading: false,
+      loading: true,
       // 导出遮罩层
       exportLoading: false,
       // 选中数组
@@ -202,16 +230,19 @@ export default {
         areaStationCount: undefined,
         areaRemark: undefined,
         areaTagEquipmentCount: undefined,
-        areaGoodsCount: undefined
+        areaGoodsCount: undefined,
+        createTime: undefined,
+        updateTime: undefined
       },
       // 列信息
       columns: [
-        { key: 0, label: `区域商品数量`, visible: false },
+        { key: 0, label: `ID`, visible: false },
         { key: 1, label: `区域名称`, visible: true },
         { key: 2, label: `区域基站数量`, visible: true },
         { key: 3, label: `区域备注`, visible: true },
         { key: 4, label: `区域价签数量`, visible: true },
-        { key: 5, label: `区域商品数量`, visible: true }
+        { key: 5, label: `区域商品数量`, visible: true },
+        { key: 6, label: `创建时间`, visible: true },
       ],
       // 表单参数
       form: {},
@@ -221,7 +252,7 @@ export default {
     };
   },
   created() {
-    // this.getList();
+    this.getList();
   },
   methods: {
     tableIndex(index) {
@@ -251,14 +282,16 @@ export default {
         areaStationCount: undefined,
         areaRemark: undefined,
         areaTagEquipmentCount: undefined,
-        areaGoodsCount: undefined
+        areaGoodsCount: undefined,
+        createTime: undefined,
+        updateTime: undefined
       };
       this.resetForm("form");
     },
     /** 搜索按钮操作 */
     handleQuery() {
       this.queryParams.pageNum = 1;
-      // this.getList();
+      this.getList();
     },
     /** 重置按钮操作 */
     resetQuery() {
@@ -289,7 +322,6 @@ export default {
     },
     /** 提交按钮 */
     submitForm() {
-      return
       this.$refs["form"].validate(valid => {
         if (valid) {
           if (this.form.id != null) {
@@ -310,7 +342,6 @@ export default {
     },
     /** 删除按钮操作 */
     handleDelete(row) {
-      return
       const ids = row.id || this.ids;
       this.$confirm('是否确认删除area编号为"' + ids + '"的数据项?', "警告", {
           confirmButtonText: "确定",

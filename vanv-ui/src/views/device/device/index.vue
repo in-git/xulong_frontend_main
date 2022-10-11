@@ -276,7 +276,7 @@
                 class="mb-4 relative cursor-pointer"
                 v-for="(v, k) in template.list"
                 :key="k"
-                @click="selectTemplate(v, k)"
+                @click="clickTplPreviewWithGoods(v, k)"
                 :class="{ active: v.templateId === template.templateId }"
                 :style="{ backgroundImage: `url('${v.imgSrc}')` }"
               >
@@ -375,7 +375,7 @@
                 icon="el-icon-edit"
               ></el-button>
 
-              <el-button type="primary" size="mini" @click="updatePriceTag">
+              <el-button type="primary" size="mini" @click="saveAndSend">
                 保存&下发
               </el-button>
             </div>

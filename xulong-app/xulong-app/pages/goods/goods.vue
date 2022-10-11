@@ -18,9 +18,7 @@
 								<view class="x-btn change-price"> 改价 </view>
 							</view>
 						</view>
-						<view class="text-gray">
-							绑定价签5个
-						</view>
+						<view class="text-gray"> 绑定价签5个 </view>
 					</view>
 
 					<!-- 价格 -->

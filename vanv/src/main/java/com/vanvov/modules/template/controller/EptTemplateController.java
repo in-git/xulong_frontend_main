@@ -53,7 +53,6 @@ import java.util.Objects;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 @RequestMapping("/template/template")
-
 public class EptTemplateController extends BaseController {
 
     private final IEptTemplateService iEptTemplateService;
@@ -61,6 +60,7 @@ public class EptTemplateController extends BaseController {
     private final IEptPriceTagService iEptPriceTagService;
 
     private static final String CHARSET = "utf-8";
+
     public static final String FORMAT = "JPG";
     // 二维码尺寸
     private static final int QRCODE_SIZE = 300;
@@ -406,13 +406,4 @@ public class EptTemplateController extends BaseController {
         return toAjax(iEptTemplateService.saveTemplate(add));
     }
 
-
-
-    
-    @ApiOperation("测试接口")
-    @PostMapping("testSave")
-    public AjaxResult<Void> testSave(@Validated @RequestBody TestStage stageConfig) {
-        System.out.println("======================"+stageConfig.toString());
-        return toAjax(true).setMsg("Hello");
-    }
 }
