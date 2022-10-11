@@ -240,13 +240,10 @@ public class EptPriceTagController extends BaseController {
         Long goodsId = bo.getGoodsId();
         String imgSrc = bo.getImgSrc();
         String tagResolution = bo.getTagResolution();
-        String tagColor = bo.getTagColor();
 
-        if (tplBinded != null && goodsId != null && StrUtil.isAllNotEmpty(imgSrc, tagResolution, tagColor)) { //ObjectUtil.isAllNotEmpty(tplBinded, goodsId, imgSrc, tagResolution, tagColor)
+        if (tplBinded != null && goodsId != null && StrUtil.isAllNotEmpty(imgSrc, tagResolution)) { //ObjectUtil.isAllNotEmpty(tplBinded, goodsId, imgSrc, tagResolution)
             String strTagResolutionValue = DictUtils.getDictValue("tag_resolution", tagResolution);
-            String strTagColorValue = DictUtils.getDictValue("tag_color", tagColor);
             bo.setTagResolution(strTagResolutionValue);
-            bo.setTagColor(strTagColorValue);
 
             bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
             return toAjax(iEptPriceTagService.updatePriceTag(bo));
@@ -262,12 +259,12 @@ public class EptPriceTagController extends BaseController {
      * @return 图片的url和图片的Base64串表示（返给前端显示使用和后续传递给【保存&下发】功能）
      *          0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
      * @remark 【价签设备管理】中，双击进入某价签绑定窗体，点击左侧模板列表的某个模板时调用此方法
-     *          暂停用
+     *          暂停使用
      */
     @ApiOperation("设备管理-价签-绑定模板、商品")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @Log(title = "设备管理-价签-点击绑定模板（商品）" , businessType = BusinessType.UPDATE)
-    @GetMapping("/previewTplWithGoods")
+    //@GetMapping("/previewTplWithGoods")
     public AjaxResult<String[]> tplGoodsEPTBinding(@NotNull(message = "模板标识参数必需") @RequestParam("templateId") Long tplId, @NotNull(message = "商品标识参数必需") @RequestParam("goodsId") Long goodsId) throws WriterException, NoSuchFieldException, IllegalAccessException, IOException {
         String[] strArrayBind = iEptPriceTagService.bindTplAndGoods(tplId, goodsId);
 
