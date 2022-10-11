@@ -337,6 +337,7 @@ public class EptTemplateController extends BaseController {
      * @DateTime 2022年10月8日 下午16:30:39
      * @remark 预览后的【保存】功能触发
      * （2022-10-10澄清为）调用场景：【模板管理】新增->（绘制）->预览|保存
+     * 实际上讲，是新增模板的时候，调用此接口
      */
     @ApiOperation("保存模板")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
@@ -381,6 +382,7 @@ public class EptTemplateController extends BaseController {
      * @DateTime 2022年10月10日 下午13:41:37
      * @remark 预览后的【保存】功能触发
      * （2022-10-10澄清为）调用场景：【模板管理】新增->（绘制）->预览|保存
+     * 实际上讲，是新增模板的时候，调用此接口
      */
     @ApiOperation("保存模板")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
