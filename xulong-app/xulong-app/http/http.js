@@ -55,7 +55,7 @@ class Request {
 							'function') {
 							let resInterceptors = this.interceptor.response(response.data);
 							if (resInterceptors !== false) {
-								
+
 								resolve(resInterceptors);
 							} else {
 								reject(response.data);
@@ -135,37 +135,54 @@ class Request {
 			response: null
 		}
 		// get请求
-		this.get = (url, data="" ) => {
+		this.get = (url, data = "") => {
+			var token = uni.getStorageSync('token');
 			return this.request({
 				method: 'GET',
-				url:url+data
+				url: url + data,
+				header: {
+					Authorization: token
+				}
 			})
 		}
 
 		// post请求
 		this.post = (url, data = {}) => {
+						var token = uni.getStorageSync('token');
 			return this.request({
 				url,
 				method: 'POST',
-				data
+				data,
+				header: {
+					Authorization: token
+				}
 			})
 		}
 
 		// put请求，不支持支付宝小程序(HX2.6.15)
 		this.put = (url, data = {}) => {
+				var token = uni.getStorageSync('token');
 			return this.request({
 				url,
 				method: 'PUT',
-				data
+				data,
+				header: {
+					Authorization: token
+				}
 			})
 		}
 
 		// delete请求，不支持支付宝和头条小程序(HX2.6.15)
 		this.delete = (url, data = {}) => {
+			
+				var token = uni.getStorageSync('token');
 			return this.request({
 				url,
 				method: 'DELETE',
-				data
+				data,
+				header: {
+					Authorization: token
+				}
 			})
 		}
 	}

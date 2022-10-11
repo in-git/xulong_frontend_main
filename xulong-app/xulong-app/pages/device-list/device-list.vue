@@ -46,7 +46,7 @@
 
 		<view class="card-list">
 			<view class="card" v-for="(item,k) in list" :key="k" @click="selectItem(item)">
-				<image mode=""></image>
+				<image mode="aspectFill" :src="item.imgSrc"></image>
 				<view class="actions">
 
 				</view>
