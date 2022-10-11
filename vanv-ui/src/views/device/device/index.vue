@@ -156,7 +156,12 @@
                   </el-button>
                 </el-tooltip>
               </div>
-              <div v-else class="text-gray">未绑定</div>
+              <div v-else class="text-gray">
+                 <el-button size="mini" type="text">
+              <span class="text-gray">未绑定</span>
+                  
+                  </el-button>
+              </div>
             </div>
             <!-- 底部信息 -->
             <div class="mt-3 flex align-center justify-between">
@@ -172,7 +177,7 @@
               </div>
               <el-divider direction="vertical"></el-divider>
               <!-- 在线状态 -->
-              <div class="flex align-center flex-col" v-if="v.status === 1">
+              <div class="flex align-center flex-col" v-if="v.status == 0">
                 <el-tooltip content="下线该价签" placement="top">
                   <div>
                     <span class="offline mr-1"></span>
@@ -186,8 +191,8 @@
               <!-- 在线状态 -->
               <div
                 class="flex align-center flex-col cursor-pointer"
-                v-else
                 @click.stop="online"
+                v-else
               >
                 <el-tooltip content="上线该价签" placement="top">
                   <div>
