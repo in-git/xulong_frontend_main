@@ -50,10 +50,9 @@
 </template>
 
 <script>
-import { setId } from "@/views/priceTag/priceTemplate/mixin/store.utils";
 import { mapGetters } from "vuex";
 import empty from "../components/empty.vue";
-import { deleteById } from "../mixin/store";
+import { deleteById, setId } from "../mixin/store";
 import { findItemBydIndex, getCollide, swapIndex } from "../mixin/store.utils";
 import { collide } from "../mixin/utils";
 export default {
