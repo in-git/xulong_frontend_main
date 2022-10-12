@@ -234,8 +234,8 @@ public class EptTemplateController extends BaseController {
     /**
      * @author zsj
      * @DateTime 2022年9月23日 下午12:02:16
-     * 新增模板（按照新格式）
-     * @remark 前端页面可能不直接调用
+     * 新增模板（按照修改后的新外观）
+     * @remark 前端页面暂不直接调用此接口
      */
     @ApiOperation("新增模板管理")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
@@ -278,32 +278,34 @@ public class EptTemplateController extends BaseController {
     /**
      * @author zsj
      * @DateTime 2022年9月23日 下午16:58:46
-     * 保存模板操作（按照新格式），由【批量更新】功能调用
+     * 保存模板操作（按照修改后外观），由“修改模板”业务的【保存】或者【批量更新】功能调用
      */
-    @ApiOperation("修改模板管理（Revised）")
+    @ApiOperation("修改模板-批量更新")
     @PreAuthorize("@ss.hasPermi('template:template:edit')")
-    @Log(title = "模板管理", businessType = BusinessType.UPDATE)
+    @Log(title = "修改模板-批量更新", businessType = BusinessType.UPDATE)
     @PutMapping("/batchUpdateByTpl")
-    public AjaxResult<Void> batchUpdateByTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IOException, WriterException, NoSuchFieldException, IllegalAccessException { //editTemplate
+    public AjaxResult<Void> batchUpdateByTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IOException, WriterException, NoSuchFieldException, IllegalAccessException {
         JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
 
         String strTplId = jsonStage.getString("id");
         String strTplName = jsonStage.getString("name");
         String strScale = jsonStage.getString("scale");
         String strImgSrc = jsonStage.getString("imgSrc");
+        String strResolution = jsonStage.getString("templateResolution");
+        String strColor = jsonStage.getString("deviceColor");
 
-        String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
+        //String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
 
-        if (!StrUtil.isAllNotEmpty(strTplId, strTplName, strImgSrc) || (dictArrayMapping == null)) {
-            return toAjax(false);
-        }
+        //if (!StrUtil.isAllNotEmpty(strTplId, strTplName, strImgSrc) || (dictArrayMapping == null)) {
+        //    return toAjax(false);
+        //}
 
         //Oct 09，2022 Sun 10:02/10:53 begin
         Long lngTplId = Long.valueOf(strTplId);
         List<TagPhotoVo> tagPricePhotos = iEptTemplateService.getTagPricePhotos(lngTplId);
         String strBase64 = ImageBackendingUtils.genBase64ForPreviewField(strImgSrc, PREVIEW_IMAGE_FORMAT); //（最新的）模板图片Base64串
         Long lngGoodsId, lngPriceTagId;
-        String[] strArrayUrlBase64; //0: 绑定了商品的整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
+        String[] strArrayUrlBase64; //用于保存-0: 绑定了商品的整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
 
         for (TagPhotoVo tpvLocal : tagPricePhotos) {
             lngGoodsId = tpvLocal.getGoodsId();
@@ -320,8 +322,10 @@ public class EptTemplateController extends BaseController {
         EptTemplateEditBo tplEditBo = BeanUtil.toBean(tplToBeEdited, EptTemplateEditBo.class);
 
         tplEditBo.setTemplateName(strTplName);
-        tplEditBo.setTemplateResolution(dictArrayMapping[0]);
-        tplEditBo.setTemplateColor(dictArrayMapping[1]);
+        //tplEditBo.setTemplateResolution(dictArrayMapping[0]);
+        //tplEditBo.setTemplateColor(dictArrayMapping[1]);
+        tplEditBo.setTemplateResolution(strResolution);
+        tplEditBo.setTemplateColor(strColor);
         tplEditBo.setScale(strScale);
         tplEditBo.setImgSrc(strImgSrc);
         tplEditBo.setTemplateData(jsonTplMetaData.toJSONString());
@@ -330,8 +334,8 @@ public class EptTemplateController extends BaseController {
         tplEditBo.setTagPhotos(tagPricePhotos);
         //Oct 02，2022 Sun 17:22/20:48， Oct 09，2022 Sun 10:00 end
 
-        // 要求参数为EptTemplate类型的有：updateById()/saveOrUpdate()等
-        return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //与edit()保持一致
+        // 而要求参数为EptTemplate类型的（内置方法）有：updateById()/saveOrUpdate()等
+        return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //前置处理后，与edit()保持一致
     }
 
     /**
@@ -350,7 +354,7 @@ public class EptTemplateController extends BaseController {
 
         long lngTplId = RandomUtils.nextLong(); //Long.parseLong(jsonStage.getString("id")); //澄清为新增场景使用，则id由后端生成
 
-        // 查重，避过生成已存在的模板id
+        // 查重（避过生成已存在的模板id）
         while (iEptTemplateService.getById(lngTplId) != null) {
             lngTplId = RandomUtils.nextLong();
         }
@@ -358,19 +362,23 @@ public class EptTemplateController extends BaseController {
         String strTplName = jsonStage.getString("name");
         String strScale = jsonStage.getString("scale");
         String strImgSrc = jsonStage.getString("imgSrc");
+        String strResolution = jsonStage.getString("templateResolution");
+        String strColor = jsonStage.getString("deviceColor");
 
-        String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
+        //String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
 
-        if (dictArrayMapping == null) {
-            return toAjax(false);
-        }
+        //if (dictArrayMapping == null) {
+            //return toAjax(false);
+        //}
 
         EptTemplate eptTemplate = new EptTemplate();
 
         eptTemplate.setTemplateId(lngTplId);
         eptTemplate.setTemplateName(strTplName);
-        eptTemplate.setTemplateResolution(dictArrayMapping[0]);
-        eptTemplate.setTemplateColor(dictArrayMapping[1]);
+        //eptTemplate.setTemplateResolution(dictArrayMapping[0]);
+        //eptTemplate.setTemplateColor(dictArrayMapping[1]);
+        eptTemplate.setTemplateResolution(strResolution);
+        eptTemplate.setTemplateColor(strColor);
         eptTemplate.setScale(strScale);
         eptTemplate.setImgSrc(strImgSrc);
         eptTemplate.setTemplateData(jsonTplMetaData.toJSONString());
@@ -385,6 +393,7 @@ public class EptTemplateController extends BaseController {
      * @remark 预览后的【保存】功能触发
      * （2022-10-10澄清为）调用场景：【模板管理】新增->（绘制）->预览|保存
      * 实际上讲，是新增模板的时候，调用此接口
+     * 此接口已停用
      */
     @ApiOperation("保存模板")
     @PreAuthorize("@ss.hasPermi('template:template:add')")

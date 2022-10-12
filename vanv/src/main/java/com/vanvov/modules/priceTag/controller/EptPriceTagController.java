@@ -235,11 +235,11 @@ public class EptPriceTagController extends BaseController {
 
         EptPriceTag priceTag = iEptPriceTagService.getById(tagId);
 
-        Long goodsId = bo.getGoodsId();
+        //Long goodsId = bo.getGoodsId();
         String imgSrc = bo.getImgSrc();
-        String tagResolution = bo.getTagResolution();
+        //String tagResolution = bo.getTagResolution();
 
-        if (priceTag != null && goodsId != null && StrUtil.isAllNotEmpty(imgSrc, tagResolution)) { //ObjectUtil/ObjUtil.isAllNotEmpty(priceTag, goodsId, imgSrc, tagResolution)
+        if (priceTag != null /*&& goodsId != null*/ && StrUtil.isAllNotEmpty(imgSrc/*, tagResolution*/)) { //ObjectUtil/ObjUtil.isAllNotEmpty(priceTag, goodsId, imgSrc, tagResolution)
             bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
             return toAjax(iEptPriceTagService.updatePriceTag(bo));
         } else {
