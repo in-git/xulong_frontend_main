@@ -240,7 +240,6 @@ export default {
     /* 查询列表信息 */
     listPriceTag() {
       listPriceTag(this.queryParams).then((res) => {
-        console.log(res.rows);
         this.devicedList = [];
         for (let index = 0; index < res.rows.length; index++) {
           res.rows[index].checked = false;
