@@ -7,8 +7,7 @@ const state = {
     w: 960,
     /* 画布高度 */
     h: 640,
-    /* 设备颜色 */
-    deviceColor: "黑白红",
+
     /* 是否允许超出父级元素? */
     parent: false,
     /* 可调整大小? */
@@ -49,7 +48,9 @@ const state = {
     */
     mode: false,
     /* 价签尺寸ID */
-    templateResolution:""
+    templateResolution: "",
+    /* 设备颜色 */
+    deviceColor: "黑白红",
   },
   templateList: [],
 

@@ -19,15 +19,15 @@
           </div>
         </li>
       </ul>
-
+    </config-panel>
+    <config-panel title="" :inline="true">
       <div class="cursor-pointer" @click="goto('price-template/resolution')">
         <div class="flex-2 text-blue">
-           <i class="el-icon-edit mr-2"></i>
+          <i class="el-icon-edit mr-2"></i>
           <span>尺寸管理</span>
         </div>
       </div>
     </config-panel>
-
     <config-panel title="适配价签颜色" :inline="true">
       <div class="flex justify-right">
         <slider-switch
@@ -76,8 +76,6 @@ export default {
   methods: {
     /* 选择列表 */
     selectItem(v, k) {
-      console.log("v", v);
-
       this.active = k;
       for (const key in v) {
         setStage.call(this, {
@@ -101,6 +99,7 @@ export default {
           };
           this.stageList.push(item);
         }
+           this.selectItem(this.stageList[0], 0);
       });
     },
     /* 跳转 */
@@ -149,6 +148,7 @@ export default {
     /* 如果模板数据 --不存在-- */
     if (!templateId) {
       this.listResolution();
+   
       this.stage.mode = false;
       setStage.call(this, this.stage);
       return;
