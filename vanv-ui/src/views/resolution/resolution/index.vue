@@ -250,10 +250,10 @@ export default {
         width: undefined,
         height: undefined,
         description: undefined,
-        dpi: undefined,
         createBy: undefined,
-        createTime: undefined,
+        dpi: undefined,
         scale: undefined,
+        createTime: undefined,
         updateBy: undefined,
         updateTime: undefined
       };
