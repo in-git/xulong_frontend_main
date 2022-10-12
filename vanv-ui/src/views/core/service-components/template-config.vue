@@ -14,11 +14,18 @@
           @click="selectItem(v, k)"
         >
           <div class="flex-2">
-            <span class="text-">{{ v.w }} x {{ v.h }}</span>
-            <span>[{{ v.desc }}]寸</span>
+            <span class="mr-2">{{ v.w }} x {{ v.h }}</span>
+            <span>[{{ v.desc }}]</span>
           </div>
         </li>
       </ul>
+
+      <div class="cursor-pointer" @click="goto('price-template/resolution')">
+        <div class="flex-2 text-blue">
+           <i class="el-icon-edit mr-2"></i>
+          <span>尺寸管理</span>
+        </div>
+      </div>
     </config-panel>
 
     <config-panel title="适配价签颜色" :inline="true">
@@ -39,53 +46,14 @@ import BaseContainer from "../components/base-container.vue";
 import ConfigPanel from "../components/config-panel.vue";
 import SliderSwitch from "../components/slider-switch.vue";
 import { setStage, setTemplateList, stageToCenter } from "../mixin/store";
+import { listResolution } from "@/api/resolution/resolution";
 
 export default {
   data() {
     return {
       active: 0,
-      stageList: [
-        {
-          w: 800,
-          h: 480,
-          scale: 1,
-          name: "",
-          desc: "7.5",
-          deviceColor: "danger",
-        },
-        {
-          w: 296,
-          h: 128,
-          scale: 1,
-          name: "",
-          desc: "2.9",
-          deviceColor: "danger",
-        },
-        {
-          w: 960,
-          h: 640,
-          scale: 1,
-          name: "",
-          desc: "10.2",
-          deviceColor: "danger",
-        },
-        {
-          w: 200,
-          h: 200,
-          scale: 1.5,
-          name: "",
-          desc: "1.54",
-          deviceColor: "danger",
-        },
-        {
-          w: 255,
-          h: 122,
-          scale: 1.5,
-          name: "",
-          desc: "2.13",
-          deviceColor: "danger",
-        },
-      ],
+      /* 价签尺寸列表 */
+      stageList: [],
       /* 价签支持显示的颜色,值是颜色首字母缩写 */
       deviceColorList: [
         {
@@ -108,6 +76,8 @@ export default {
   methods: {
     /* 选择列表 */
     selectItem(v, k) {
+      console.log("v", v);
+
       this.active = k;
       for (const key in v) {
         setStage.call(this, {
@@ -116,6 +86,26 @@ export default {
         });
         stageToCenter.call(this);
       }
+    },
+    /*获取尺寸列表 */
+    listResolution() {
+      listResolution().then((res) => {
+        for (const key in res.rows) {
+          var row = res.rows[key];
+          let item = {
+            w: row.width,
+            h: row.height,
+            desc: row.description,
+            scale: parseFloat(row.scale),
+            templateResolution: row.resolutionId,
+          };
+          this.stageList.push(item);
+        }
+      });
+    },
+    /* 跳转 */
+    goto(path) {
+      this.$router.push(path);
     },
   },
   computed: {
@@ -155,11 +145,16 @@ export default {
   mounted() {
     /* 判断是更新|新增 */
     var templateId = this.$route.query.id;
+
+    /* 如果模板数据 --不存在-- */
     if (!templateId) {
+      this.listResolution();
       this.stage.mode = false;
       setStage.call(this, this.stage);
       return;
     }
+
+    /* 如果模板数据存在 */
     getTemplate(templateId).then((res) => {
       if (!res.data) {
         this.$message.warning("模板数据不存在");

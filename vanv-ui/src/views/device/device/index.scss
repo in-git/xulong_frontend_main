@@ -299,7 +299,7 @@ div.progress {
   left: -175px;
   height: var(--hh);
   border-radius: 2px;
-
+z-index: 100;
   %hh {
     $hh: 30px;
     line-height: $hh;

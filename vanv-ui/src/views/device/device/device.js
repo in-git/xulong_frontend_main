@@ -165,6 +165,7 @@ export default {
         templateId: v.templateId,
         goodsId: this.binding.data.goodsId,
       }).then((res) => {
+        this.showPreviewImage()
         this.binding.preview = res.data;
         this.binding.data.imgSrc = res.data;
       });
@@ -172,6 +173,9 @@ export default {
     saveAndSend() {
       saveAndSend(this.binding.data).then(res=>{
         console.log(res);
+        if(res.code === 200){
+          this.$message.success("下发成功")
+        }
       })
     },
     /* 选择商品,绑定商品 */
@@ -237,6 +241,7 @@ export default {
     /* 查询列表信息 */
     listPriceTag() {
       listPriceTag(this.queryParams).then((res) => {
+        console.log(res.rows);
         this.devicedList = [];
         for (let index = 0; index < res.rows.length; index++) {
           res.rows[index].checked = false;

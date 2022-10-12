@@ -19,8 +19,8 @@
             placement="top-start"
           >
             <div class="ml-4 flex align-center">
-              <span v-if="isSelectAll">全选</span>
-              <span v-else>反选</span>
+              <span v-if="isSelectAll"> 反选</span>
+              <span v-else>全选</span>
 
               <el-switch
                 class="ml-2"
@@ -131,7 +131,7 @@
                   <div class="mr-2 goods-name text-nowrap">
                     <i class="el-icon-s-goods text-blue mr-2"></i>
                     <span v-if="v.goodsName" class="text-nowrap">
-                      {{v.goodsName}}
+                      {{ v.goodsName }}
                     </span>
                     <span v-else class="text-red">未绑定</span>
                   </div>
@@ -157,15 +157,17 @@
                 </el-tooltip>
               </div>
               <div v-else class="text-gray">
-                 <el-button size="mini" type="text">
-              <span class="text-gray">未绑定</span>
-                  
-                  </el-button>
+                <el-button size="mini" type="text">
+                  <span class="text-gray">去绑定</span>
+                </el-button>
               </div>
             </div>
             <!-- 底部信息 -->
             <div class="mt-3 flex align-center justify-between">
-              <x-text :text="v.tagId" class="text-gray" :w="60"></x-text>
+              <el-tooltip :content="v.tagId" placement="top">
+                <x-text :text="v.tagId" class="text-gray" :w="60"></x-text>
+              </el-tooltip>
+
               <el-divider direction="vertical"></el-divider>
               <div class="flex align-bottom text-gray">
                 <img
@@ -173,14 +175,14 @@
                   alt="battery"
                   class="mr-1"
                 />
-                <span>60%</span>
+                <span>-%</span>
               </div>
               <el-divider direction="vertical"></el-divider>
               <!-- 在线状态 -->
               <div class="flex align-center flex-col" v-if="v.status == 0">
                 <el-tooltip content="下线该价签" placement="top">
                   <div>
-                    <span class="offline mr-1"></span>
+                    <span class="online mr-1"></span>
                     <span class="text-8 text-gray">在线</span>
                   </div>
                 </el-tooltip>
@@ -208,6 +210,7 @@
                   size="mini"
                   @click.stop="itemContextmenu(v)"
                 >
+                <span>操作</span>
                   <i class="el-icon-d-arrow-right"></i>
                 </el-button>
               </div>
@@ -356,10 +359,15 @@
 
               <!-- 点击选择模板 -->
               <div
-                class="has-binded flex-s text-gray"
+                class="has-binded flex-s text-gray "
                 v-if="modeOfView == 'binding'"
               >
-                选择模板进行预览
+             <div class="text-center">
+                 <img src="../../../assets/images/layout.svg" alt="layout" width="100">
+                <div class="mt-4">
+                  在左侧选择模板进行预览
+                </div>
+             </div>
               </div>
             </div>
 

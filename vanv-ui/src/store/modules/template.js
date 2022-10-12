@@ -48,6 +48,8 @@ const state = {
       新增:false
     */
     mode: false,
+    /* 价签尺寸ID */
+    templateResolution:""
   },
   templateList: [],
 
