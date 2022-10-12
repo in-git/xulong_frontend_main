@@ -51,3 +51,21 @@ export function exportPriceTag(query) {
     params: query
   })
 }
+
+// 预览图片
+export function clickTplPreviewWithGoods(query) {
+  return request({
+    url: '/priceTag/priceTag/clickTplPreviewWithGoods',
+    method: 'get',
+    params: query
+  })
+}
+
+// 保存下发
+export function saveAndSend(data) {
+  return request({
+    url: '/priceTag/priceTag/saveAndSend',
+    method: 'put',
+    data
+  })
+}

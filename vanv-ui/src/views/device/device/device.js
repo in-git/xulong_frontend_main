@@ -41,7 +41,7 @@ export default {
         list: [
           /* 打开绑定 */
           {
-            text: "更多",
+            text: "绑定",
             action: () => {
               var item = this.devicedList.find((item) => {
                 if (item.checked) return item;
@@ -174,6 +174,7 @@ export default {
       saveAndSend(this.binding.data).then(res=>{
         if(res.code === 200){
           this.$message.success("下发成功")
+          this.closeBindingView()
         }
       })
     },
@@ -233,9 +234,16 @@ export default {
         this.goodsList = res.rows;
       });
     },
+    /* 检查所有的设备是否被全部选中 */
+    checkedDeviceIsActive(){
+      return this.devicedList.every((item) => {
+        return item.checked
+      });
+    },
     /* 选择&反选 */
     toggleChecked(item) {
       item.checked = !item.checked;
+      this.isSelectAll = this.checkedDeviceIsActive()
     },
     /* 查询列表信息 */
     listPriceTag() {
@@ -253,7 +261,9 @@ export default {
     },
     /* 获取所有模板 */
     listTemplate() {
-      listTemplate().then((res) => {
+      listTemplate({
+        pageSize: 8,
+      }).then((res) => {
         this.template.list = [];
         this.template.active = -1;
         this.template.list = res.rows;
@@ -281,6 +291,7 @@ export default {
       this.devicedList.forEach((item) => {
         item.checked = false;
       });
+      this.isSelectAll=false
     },
     /* 切换选择状态 */
     invertSelection() {

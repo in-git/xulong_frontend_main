@@ -49,7 +49,6 @@ $primary: #1890ff;
     column-gap: 16px;
     margin-top: 16px;
     row-gap: 16px;
-    min-height: 580px;
 
     li {
       height: 100px;
@@ -170,7 +169,10 @@ $primary: #1890ff;
   }
 
   li.active {
-    border: 1px solid $primary;
+    border: 1px solid $primary !important;
+    border: none;
+    transform: translateY(-2px);
+    transition: .1s;
   }
 }
 
@@ -210,6 +212,8 @@ div.progress {
 
 .device {
   height: 100%;
+  background-color: #f8f8f8;
+  min-height: calc(100vh - 100px);
 }
 
 .text-gray {
@@ -228,7 +232,7 @@ div.progress {
   background-color: #f8f8f8;
   border-bottom: 1px solid #9696964b;
   min-height: 90px;
-  border-radius: 5px;
+  border-radius: 2px;
   border-bottom-right-radius: 0;
   border-bottom-left-radius: 0;
   position: relative;
@@ -299,7 +303,8 @@ div.progress {
   left: -175px;
   height: var(--hh);
   border-radius: 2px;
-z-index: 100;
+  z-index: 100;
+
   %hh {
     $hh: 30px;
     line-height: $hh;
@@ -320,4 +325,12 @@ z-index: 100;
     color: white;
     border-radius: 2px;
   }
+}
+  
+.bg-black {
+  background-color: white;
+}
+
+.text-white {
+  color: white;
 }

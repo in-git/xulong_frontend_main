@@ -101,7 +101,7 @@
       <div class="card-list">
         <ul v-if="devicedList.length > 0">
           <li
-            class="p-2 relative flex-1"
+            class="p-2 relative flex-1 bg-black"
             v-for="(v, k) in devicedList"
             :key="k"
             :class="[{ active: v.checked }]"
@@ -111,7 +111,7 @@
           >
             <!-- 首页显示的图片 -->
             <div
-              class="flex justify-between tag-photo"
+              class="flex justify-between tag-photo cursor-pointer"
               :style="{ backgroundImage: `url(${v.imgSrc})` }"
               v-if="v.imgSrc"
             >
@@ -129,7 +129,7 @@
               <div class="flex">
                 <div class="text-bold text-14 mr-2 flex align-center">
                   <div class="mr-2 goods-name text-nowrap">
-                    <i class="el-icon-s-goods text-blue mr-2"></i>
+                    <i class="el-icon-s-goods mr-2"></i>
                     <span v-if="v.goodsName" class="text-nowrap">
                       {{ v.goodsName }}
                     </span>
@@ -139,7 +139,6 @@
               </div>
               <div v-if="v.templateId" class="binding-tag flex flex-s">
                 <el-tooltip
-                  class="item"
                   effect="dark"
                   :content="'点击编辑模板:' + v.templateName"
                   placement="top-start"
@@ -148,6 +147,7 @@
                     <x-text
                       :text="v.templateName"
                       v-if="!!v.templateName && !!v.templateId"
+                      class="text-gray"
                       :w="60"
                     ></x-text>
                     <span v-else class="text-red" @click.stop="() => false">
@@ -169,7 +169,7 @@
                   <div>
                     <x-text
                       :text="v.tagCode"
-                      class="text-center text-16"
+                      class="text-center text-14 text-bold"
                       :w="40"
                     ></x-text>
                   </div>
@@ -178,20 +178,23 @@
               </el-tooltip>
 
               <el-divider direction="vertical"></el-divider>
-              <div class="flex flex-col align-bottom">
+              <div class="flex flex-col">
                 <div>
-                  <img
-                    src="../../../assets/images/battery.svg"
-                    alt="battery"
-                    class="mr-1"
-                  />
-                  <span>-%</span>
+                  <span class="text-10">-%</span>
+                  <div>
+                    <img
+                      src="../../../assets/images/battery.svg"
+                      alt="battery"
+                      class="mr-1"
+                      width="6"
+                    />
+                  </div>
                 </div>
               </div>
               <el-divider direction="vertical"></el-divider>
               <!-- 在线状态 -->
-              <div class="flex align-center  flex-col" v-if="v.status == 0">
-               <div>
+              <div class="flex align-center flex-col" v-if="v.status == 0">
+                <div>
                   <span class="online mr-1"></span>
                   <span class="text-gray">在线</span>
                 </div>
@@ -213,12 +216,12 @@
               <el-divider direction="vertical"></el-divider>
               <div>
                 <el-button
-                  type="text"
+                  type="primary"
                   size="mini"
                   @click.stop="itemContextmenu(v)"
+                  class="py-1 px-2"
                 >
                   <span>操作</span>
-                  <i class="el-icon-d-arrow-right"></i>
                 </el-button>
               </div>
             </div>
@@ -242,18 +245,6 @@
             <span>绑定商品</span>
           </div>
           <div class="flex align-center">
-            <div class="flex align-center">
-              <span class="px-4">已绑定商品</span>
-              <span
-                class="binding-tag px-6 py-1"
-                v-if="binding.data.goodsName"
-                v-text="binding.data.goodsName"
-              ></span>
-              <div v-else class="text-gray flex align-center">
-                <span class="text-gray mr-2">暂未绑定</span>
-                <el-button type="text" icon="el-icon-plus"></el-button>
-              </div>
-            </div>
             <div class="flex align-center">
               <span class="px-4">价签ID</span>
               <x-text
@@ -285,6 +276,38 @@
         <!-- 绑定模块 -->
         <div class="flex-1 flex binding-view">
           <div class="flex-2 p-4 bg-white">
+            <div class="flex justify-between">
+              <div class="text-bold">绑定商品</div>
+            </div>
+
+            <div class="flex justify-between align-center mt-4">
+              <div class="flex align-center">
+                <span
+                  class="binding-tag px-6 py-1"
+                  v-if="binding.data.goodsName"
+                  v-text="binding.data.goodsName"
+                ></span>
+                <div v-else class="text-gray flex align-center">
+                  <span class="text-gray mr-2">暂未绑定</span>
+                  <el-button type="text" icon="el-icon-plus"></el-button>
+                </div>
+              </div>
+
+              <div>
+                <!-- 切换绑定商品按钮 -->
+
+                 <el-button
+                    icon="el-icon-edit"
+                    @click="showGoodsTable"
+                    size="mini"
+                    class="px-2 py-1"
+                  >
+                  绑定
+                  </el-button>
+              </div>
+            </div>
+            <el-divider class="my-4"></el-divider>
+
             <div class="text-bold">模板列表</div>
             <ul class="template-list" v-loading="template.list.length === 0">
               <li
@@ -382,7 +405,7 @@
 
             <!-- 绑定 -->
             <div class="binding-action flex justify-right">
-              <el-button
+              <!-- <el-button
                 type="text"
                 size="mini"
                 icon="el-icon-goods"
@@ -395,7 +418,7 @@
                 circle
                 size="mini"
                 icon="el-icon-edit"
-              ></el-button>
+              ></el-button> -->
 
               <el-button type="primary" size="mini" @click="saveAndSend">
                 保存&下发
