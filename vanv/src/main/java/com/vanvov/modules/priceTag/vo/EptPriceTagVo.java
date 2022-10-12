@@ -92,4 +92,25 @@ public class EptPriceTagVo {
 	@Excel(name = "摄氏温度")
 	@ApiModelProperty("摄氏温度")
 	private float centigrade;
+
+	/**
+	 * 采用模板的宽度（By zsj on Oct 12，2022 Wed 15:28）
+	 */
+	@Excel(name = "采用模板的宽度")
+	@ApiModelProperty("采用模板的宽度")
+	private int resolutionWidth;
+
+	/**
+	 * 采用模板的高度（By zsj on Oct 12，2022 Wed 15:31）
+	 */
+	@Excel(name = "采用模板的高度")
+	@ApiModelProperty("采用模板的高度")
+	private int resolutionHeight;
+
+	/**
+	 * 采用模板的描述（By zsj on Oct 12，2022 Wed 15:32）
+	 */
+	@Excel(name = "采用模板的描述")
+	@ApiModelProperty("采用模板的描述")
+	private String resolutionDesc;
 }

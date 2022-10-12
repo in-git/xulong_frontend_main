@@ -34,16 +34,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <select id="listPage" resultType="com.vanvov.modules.priceTag.vo.EptPriceTagVo">
         select 
-        	<include refid="selectEptPriceTagVo"/>,g.goods_name, t.template_name
+        	<include refid="selectEptPriceTagVo"/>,g.goods_name, t.template_name, r.width as resolution_width, r.height as resolution_height, r.description as resolution_desc
         from ept_price_tag p
             left join ept_goods g on p.goods_id = g.goods_id
-            	left join ept_template t on p.template_id = t.template_id 
+            	left join ept_template t on p.template_id = t.template_id
+                    left join ept_resolution r on p.tag_resolution = r.resolution_id
         <where>
             <if test="qb.tagCode != null  and qb.tagCode != ''">
                 and p.tag_code like concat('%', #{qb.tagCode}, '%')
             </if>
-            <if test="qb.tagResolution != null  and qb.tagResolution != ''"> and p.tag_resolution = #{qb.tagResolution}</if>
-            <if test="qb.status != null  and qb.status != ''"> and p.status = #{qb.status}</if>
+            <if test="qb.tagResolution != null and qb.tagResolution != ''"> and p.tag_resolution = #{qb.tagResolution}</if>
+            <if test="qb.status != null and qb.status != ''"> and p.status = #{qb.status}</if>
         </where>
     </select>
 
