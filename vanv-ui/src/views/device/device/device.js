@@ -120,6 +120,12 @@ export default {
     };
   },
   methods: {
+    comResolution(v) {
+      var { resolutionDesc, resolutionHeight, resolutionWidth } = v;
+      return (
+        resolutionHeight + "x" + resolutionWidth + "(" + resolutionDesc + ")"
+      );
+    },
     /* 前往编辑模板 */
     editTemplate(item) {
       this.$router.push({
@@ -160,23 +166,23 @@ export default {
     /* 选择模板列表的某一项 */
     clickTplPreviewWithGoods(v) {
       // this.showPreviewImage();
-      this.binding.data.templateId = v.templateId
+      this.binding.data.templateId = v.templateId;
       clickTplPreviewWithGoods({
         templateId: v.templateId,
         goodsId: this.binding.data.goodsId,
       }).then((res) => {
-        this.showPreviewImage()
+        this.showPreviewImage();
         this.binding.preview = res.data;
         this.binding.data.imgSrc = res.data;
       });
     },
     saveAndSend() {
-      saveAndSend(this.binding.data).then(res=>{
-        if(res.code === 200){
-          this.$message.success("下发成功")
-          this.closeBindingView()
+      saveAndSend(this.binding.data).then((res) => {
+        if (res.code === 200) {
+          this.$message.success("下发成功");
+          this.closeBindingView();
         }
-      })
+      });
     },
     /* 选择商品,绑定商品 */
     selectGoods(row) {
@@ -235,15 +241,15 @@ export default {
       });
     },
     /* 检查所有的设备是否被全部选中 */
-    checkedDeviceIsActive(){
+    checkedDeviceIsActive() {
       return this.devicedList.every((item) => {
-        return item.checked
+        return item.checked;
       });
     },
     /* 选择&反选 */
     toggleChecked(item) {
       item.checked = !item.checked;
-      this.isSelectAll = this.checkedDeviceIsActive()
+      this.isSelectAll = this.checkedDeviceIsActive();
     },
     /* 查询列表信息 */
     listPriceTag() {
@@ -291,7 +297,7 @@ export default {
       this.devicedList.forEach((item) => {
         item.checked = false;
       });
-      this.isSelectAll=false
+      this.isSelectAll = false;
     },
     /* 切换选择状态 */
     invertSelection() {

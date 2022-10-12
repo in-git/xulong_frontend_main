@@ -116,7 +116,7 @@
               v-if="v.imgSrc"
             >
               <div class="text-center flex-1">
-                <div class="text-gray text-8 tag-size">680x380</div>
+                <div class="text-gray text-8 tag-size" v-text="comResolution(v)">680x380</div>
               </div>
             </div>
 

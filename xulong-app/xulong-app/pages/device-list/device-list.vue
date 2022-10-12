@@ -52,7 +52,7 @@
 				</view>
 				<view class="card-info">
 					<view v-text="item.goodsName"></view>
-					<view v-text="item.tagId" class="tag-id"></view>
+					<view v-text="item.tagCode" class="tag-id"></view>
 				</view>
 			</view>
 
@@ -163,6 +163,9 @@
 			max-width: 100rpx;
 			overflow: hidden;
 			text-overflow: ellipsis;
+			text-align: center;
+			width: 200rpx;
+			font-weight: bold;
 		}
 	}
 </style>

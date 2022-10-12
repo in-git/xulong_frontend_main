@@ -83,13 +83,7 @@
 				})
 			}
 		},
-		onLoad(){
-			var pages = getCurrentPages(); //获取所有页面的数组对象
-			var currPage = pages[pages.length - 1]; //当前页面
-			uni.reLaunch({
-							url: currPage.$page.fullPath
-						})
-		}
+
 	}
 </script>
 

@@ -5,24 +5,46 @@
 			<view class="info">
 				<view class="title" v-text="data.goodsName"></view>
 				<view class="size">
-					145*456
-				</view>
-				<view class="desc">
-					7.5寸
+					<view class="size">
+						145*456
+					</view>
+					<view class="desc">
+						7.5寸
+					</view>
 				</view>
 			</view>
 
 			<view class="status">
 				<view>
-					50%电量
+					<view>
+						50%
+					</view>
+					<view>
+						电量
+					</view>
 				</view>
 				<x-line></x-line>
 				<view>
-					48度
+					<view>
+						48
+					</view>
+					<view>
+						温度
+					</view>
 				</view>
 				<x-line></x-line>
-				<view v-if="data.status===1">在线</view>
-				<view  v-else>离线</view>
+
+				<view>
+
+					<view>
+						<view v-if="data.status===1">在线</view>
+						<view v-else>离线</view>
+					</view>
+					<view>
+						状态
+					</view>
+
+				</view>
 			</view>
 		</view>
 
@@ -30,7 +52,30 @@
 			操作
 		</view>
 
-		<view>
+		<view class="actions">
+			<view class="item">
+				<view class="item-title">
+					闪灯次数
+				</view>
+				<select>
+					<option value="值">值</option>
+				</select>
+			</view>
+
+
+			<view class="item">
+				<view class="item-title">
+					灯光颜色
+				</view>
+				<select>
+					<option value="红">红</option>
+					<option value="绿">绿</option>
+				</select>
+			</view>
+
+			<view class="item save">
+				保存
+			</view>
 
 		</view>
 	</x-container>
@@ -38,21 +83,23 @@
 </template>
 
 <script>
-import { getPriceTag } from '../../http/api';
+	import {
+		getPriceTag
+	} from '../../http/api';
 	export default {
 
 		data() {
 			return {
 				data: {
-					goodsName:"",
-					imgSrc:"",
-					status:"",
-					tagId:""
+					goodsName: "",
+					imgSrc: "",
+					status: "",
+					tagId: ""
 				}
 			}
 		},
 		onLoad(option) {
-			getPriceTag(option.id).then(res=>{
+			getPriceTag(option.id).then(res => {
 				console.log(res);
 				this.data = res.data
 			})
@@ -62,6 +109,41 @@ import { getPriceTag } from '../../http/api';
 </script>
 
 <style scoped lang="scss">
+	.title-tips {
+		padding: 0 40rpx;
+		padding-top: 20rpx;
+	}
+
+	select {
+		border: none !important;
+		background-color: transparent;
+		font-size: 20rpx;
+		padding: 0 20rpx;
+		border-radius: 0;
+	}
+
+	.actions {
+		.item {
+			display: flex;
+			justify-content: space-between;
+			background-color: white;
+			padding: 20rpx 40rpx;
+			border-radius: 5rpx;
+			margin-bottom: 20rpx;
+		}
+
+		.item-title {
+			color: gray;
+		}
+
+		.save {
+			background-color: #00A3E4;
+			color: white;
+			justify-content: center;
+			margin-top: 60rpx;
+		}
+	}
+
 	.title-tips {
 		color: gray;
 		font-size: 24rpx;
@@ -92,6 +174,12 @@ import { getPriceTag } from '../../http/api';
 			display: flex;
 			margin-top: 20rpx;
 			align-items: center;
+			width: calc(100% - 80rpx);
+			justify-content: space-between;
+
+			.size {
+				display: flex;
+			}
 
 			.title {
 				font-weight: bold;
