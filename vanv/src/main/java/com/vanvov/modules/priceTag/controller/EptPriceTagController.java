@@ -11,7 +11,6 @@ import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
-import com.vanvov.common.utils.DictUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
@@ -26,7 +25,6 @@ import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagImportVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
-import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -223,28 +221,25 @@ public class EptPriceTagController extends BaseController {
     /**
      * @author zsj
      * 【价签设备管理】->【保存&下发】功能触发
-     * @DateTime 2022年9月28日/2022年10月9日
+     * @DateTime 2022年9月28日/2022年10月9、12日
      * @remark 注意点：
      * 1、传递来的属性bindGoods为true时，在此方法体最后调用的updatePriceTag()中才会生成tag_photo的url形式
      * 2、传递来的属性tagPhoto不为null时，【保存&下发】后返回【价签设备管理】|编辑某模板|【批量更新】操作时才能更新与指定模板关联的所有价签的tagPhoto数据（为图片url连接形式）
      */
-    @ApiOperation("价签模板（商品）绑定")
+    @ApiOperation("价签保存与下发")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
-    @Log(title = "价签模板（商品）绑定" , businessType = BusinessType.UPDATE)
+    @Log(title = "价签保存与下发" , businessType = BusinessType.UPDATE)
     @PutMapping("/saveAndSend")
     public AjaxResult<Void> saveAndSend(@Validated @RequestBody EptPriceTagEditBo bo) throws MalformedURLException {
-        Long templateId = bo.getTemplateId();
+        Long tagId = bo.getTagId();
 
-        EptTemplate tplBinded = iEptTemplateService.getById(templateId);
+        EptPriceTag priceTag = iEptPriceTagService.getById(tagId);
 
         Long goodsId = bo.getGoodsId();
         String imgSrc = bo.getImgSrc();
         String tagResolution = bo.getTagResolution();
 
-        if (tplBinded != null && goodsId != null && StrUtil.isAllNotEmpty(imgSrc, tagResolution)) { //ObjectUtil.isAllNotEmpty(tplBinded, goodsId, imgSrc, tagResolution)
-            String strTagResolutionValue = DictUtils.getDictValue("tag_resolution", tagResolution);
-            bo.setTagResolution(strTagResolutionValue);
-
+        if (priceTag != null && goodsId != null && StrUtil.isAllNotEmpty(imgSrc, tagResolution)) { //ObjectUtil/ObjUtil.isAllNotEmpty(priceTag, goodsId, imgSrc, tagResolution)
             bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
             return toAjax(iEptPriceTagService.updatePriceTag(bo));
         } else {
@@ -264,7 +259,7 @@ public class EptPriceTagController extends BaseController {
     @ApiOperation("设备管理-价签-绑定模板、商品")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @Log(title = "设备管理-价签-点击绑定模板（商品）" , businessType = BusinessType.UPDATE)
-    //@GetMapping("/previewTplWithGoods")
+    //@GetMapping("/previewTplWithGoods") //改用下一方法
     public AjaxResult<String[]> tplGoodsEPTBinding(@NotNull(message = "模板标识参数必需") @RequestParam("templateId") Long tplId, @NotNull(message = "商品标识参数必需") @RequestParam("goodsId") Long goodsId) throws WriterException, NoSuchFieldException, IllegalAccessException, IOException {
         String[] strArrayBind = iEptPriceTagService.bindTplAndGoods(tplId, goodsId);
 
@@ -292,7 +287,7 @@ public class EptPriceTagController extends BaseController {
 
         if (strPreviewImageURL != null) {
             strPreviewImageURL = serverConfig.getUrlInIP() + strPreviewImageURL;
-            return AjaxResult.success("Succeed", strPreviewImageURL); //绑定成功，返回数组（第1个元素为图片url，前端直接显示出来；第2个元素为已拆分为两个图片的Base64串表示，以#号连接）
+            return AjaxResult.success("Succeed", strPreviewImageURL); //绑定成功，返回字符串（价签图片url）
         } else {
             return AjaxResult.error(String.format("%d-%d绑定失败（指定的模板和/或商品可能无效）！", tplId, goodsId), null);
         }
