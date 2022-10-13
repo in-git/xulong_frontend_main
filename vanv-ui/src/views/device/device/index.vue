@@ -42,11 +42,7 @@
         </div>
         <div class="flex align-center">
           <div class="text-nowrap mr-4 text-gray relative">
-            <el-button
-              type="text"
-              size="mini"
-              @click="filter.show = !filter.show"
-            >
+            <el-button type="text" size="mini" @click="showFilter">
               <span class="text-gray mr-1">筛选</span>
               <i class="el-icon-sort"></i>
             </el-button>
@@ -75,9 +71,18 @@
                 </li>
               </ul>
               <div class="f-title">价签尺寸筛选</div>
-              <ul>
-                <li>
-                  <el-tag type="info" size="mini">200*215</el-tag>
+              <ul class="flex flex-wrap justify-between">
+                <li v-for="(item, k) in resolutionList" :key="k">
+                  <el-tag type="info" size="mini">
+                    {{
+                      item.width +
+                      "x" +
+                      item.height +
+                      "(" +
+                      item.description +
+                      ")"
+                    }}
+                  </el-tag>
                 </li>
               </ul>
             </div>
@@ -253,18 +258,24 @@
             <div class="flex align-center">
               <span class="px-4">价签ID</span>
               <x-text
-                :text="binding.data.tagId"
+                :text="binding.data.tagCode"
                 class="binding-tag px-6 py-1"
                 :w="140"
               ></x-text>
             </div>
             <div>
               <span class="px-4">分辨率</span>
-              <span class="binding-tag px-6 py-1">26*45</span>
+              <span
+                class="binding-tag px-6 py-1"
+                v-text="comResolution(binding.data)"
+              ></span>
             </div>
             <div>
               <span class="px-4">颜色</span>
-              <span class="binding-tag px-6 py-1">黑白</span>
+              <span
+                class="binding-tag px-6 py-1"
+                v-text="binding.data.tagColor"
+              ></span>
             </div>
 
             <div class="ml-8">
@@ -312,7 +323,14 @@
             </div>
             <el-divider class="my-4"></el-divider>
 
-            <div class="text-bold">模板列表</div>
+            <div>
+              <span class="text-bold mr-2">模板列表</span>
+              <span
+                style="color: #ff006e"
+              
+                v-text="comResolution(binding.data)"
+              ></span>
+            </div>
             <ul
               class="template-list"
               v-loading="template.list.length === 0"
@@ -343,7 +361,7 @@
                     @click="editTemplate(v)"
                     circle
                   >
-                  <i class="el-icon-edit text-white"></i>
+                    <i class="el-icon-edit text-white"></i>
                   </el-button>
                 </div>
               </li>

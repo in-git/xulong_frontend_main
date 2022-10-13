@@ -50,7 +50,7 @@
         />
       </el-form-item>
 
-      <el-form-item label="价签状态" prop="status">
+      <!-- <el-form-item label="价签状态" prop="status">
         <el-select
           v-model="queryParams.status"
           placeholder="请选择价签状态"
@@ -64,7 +64,7 @@
             :value="dict.dictValue"
           />
         </el-select>
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="剩余电量" prop="soc">
         <el-input
           v-model="queryParams.soc"
@@ -361,7 +361,7 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="价签状态" prop="status">
+        <!-- <el-form-item label="价签状态" prop="status">
           <el-select v-model="form.status" placeholder="请选择价签状态">
             <el-option
               v-for="dict in statusOptions"
@@ -370,7 +370,7 @@
               :value="dict.dictValue"
             ></el-option>
           </el-select>
-        </el-form-item>
+        </el-form-item> -->
         <el-form-item label="备注" prop="remark">
           <el-input
             v-model="form.remark"

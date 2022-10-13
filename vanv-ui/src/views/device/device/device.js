@@ -11,9 +11,11 @@ import XText from "@/views/core/components/x-text.vue";
 import Drag from "@/views/core/components/drag.vue";
 import { listTemplate } from "@/api/template/template";
 import { listGoods } from "@/api/goods/goods";
+import { listResolution } from "@/api/resolution/resolution";
 export default {
   mounted() {
     this.listPriceTag();
+    this.listResolution()
   },
   components: {
     BaseContainer,
@@ -91,44 +93,43 @@ export default {
           {
             text: "显示所有",
             action: () => {
-              console.log("显示所有");
-              this.fadeList= this.devicedList
+              this.fadeList = this.devicedList;
             },
           },
           {
             text: "未绑定商品",
             action: () => {
-              this.fadeList= this.devicedList
-              this.fadeList = this.fadeList.filter(item=>{
-                return !item.goodsId
-              })
+              this.fadeList = this.devicedList;
+              this.fadeList = this.fadeList.filter((item) => {
+                return !item.goodsId;
+              });
             },
           },
           {
             text: "已绑定商品",
             action: () => {
-              this.fadeList= this.devicedList
-              this.fadeList = this.fadeList.filter(item=>{
-                return !!item.goodsId
-              })
+              this.fadeList = this.devicedList;
+              this.fadeList = this.fadeList.filter((item) => {
+                return !!item.goodsId;
+              });
             },
           },
           {
             text: "在线价签",
             action: () => {
-              this.fadeList= this.devicedList
-              this.fadeList = this.fadeList.filter(item=>{
-                return item.status === 1
-              })
+              this.fadeList = this.devicedList;
+              this.fadeList = this.fadeList.filter((item) => {
+                return item.status == 0;
+              });
             },
           },
           {
             text: "离线价签",
             action: () => {
-              this.fadeList= this.devicedList
-              this.fadeList = this.fadeList.filter(item=>{
-                return item.status === 0
-              })
+              this.fadeList = this.devicedList;
+              this.fadeList = this.fadeList.filter((item) => {
+                return item.status == 1;
+              });
             },
           },
         ],
@@ -140,10 +141,27 @@ export default {
       /* 是否全选 */
       isSelectAll: false,
       /* 伪列表,用于条件过滤 */
-      fadeList:[]
+      fadeList: [],
+      /* 价签尺寸列表 */
+      resolutionList: [],
     };
   },
   methods: {
+    /* 关闭筛选 */
+    closeFilter() {
+      this.filter.show = false;
+    },
+    /* 显示过滤条件 */
+    showFilter(){
+      this.filter.show = !this.filter.show
+    },
+    /* 获取尺寸列表 */
+    listResolution() {
+      listResolution().then((res) => {
+        this.resolutionList = res.rows;
+      });
+    },
+    /* 尺寸显示 */
     comResolution(v) {
       var { resolutionDesc, resolutionHeight, resolutionWidth } = v;
       return (
@@ -181,12 +199,6 @@ export default {
       this.listGoods();
       this.modeOfView = "goods-table";
     },
-    /* 选择模板列表的某一项 */
-    // selectTemplate(v) {
-    //   this.showPreviewImage();
-    //   this.template.templateId = v.templateId;
-    //   this.binding.preview = v.imgSrc;
-    // },
     /* 选择模板列表的某一项 */
     clickTplPreviewWithGoods(v) {
       // this.showPreviewImage();
@@ -282,7 +294,7 @@ export default {
         for (let index = 0; index < res.rows.length; index++) {
           res.rows[index].checked = false;
           this.devicedList.push(res.rows[index]);
-          this.fadeList =  this.devicedList
+          this.fadeList = this.devicedList;
         }
         // this.devicedList = res.rows;
         this.queryParams.totalPage = Math.ceil(
@@ -291,10 +303,12 @@ export default {
       });
     },
     /* 获取所有模板 */
-    listTemplate() {
+    listTemplate(item) {
       listTemplate({
         pageSize: 8,
+        templateResolution:item.tagResolution
       }).then((res) => {
+        console.log(res.rows);
         this.template.list = [];
         this.template.active = -1;
         this.template.list = res.rows;
@@ -368,12 +382,10 @@ export default {
       this.binding.show = false;
       this.template.list = [];
     },
-    closeFilter() {
-      this.filter.show = false;
-    },
+  
     /* item:点击的价签 */
     openBindView(item) {
-      this.listTemplate();
+      this.listTemplate(item);
       this.binding.data = item;
       this.binding.show = true;
       this.binding.preview = "";
@@ -423,8 +435,8 @@ export default {
       };
     },
     /* 主列表 */
-    comDevicedList(){
-      return this.fadeList
-    }
+    comDevicedList() {
+      return this.fadeList;
+    },
   },
 };

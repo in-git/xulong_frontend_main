@@ -61,7 +61,6 @@ $primary: #1890ff;
 
     li.active {
       outline: 1px solid $primary;
-
       div {
         color: $primary ;
       }
@@ -295,7 +294,7 @@ div.progress {
 
 
 .filter {
-  --hh: 280px;
+  --hh: 310px;
   bottom: calc(-36px - var(--hh));
   background-color: white;
   width: 350px;
@@ -304,7 +303,6 @@ div.progress {
   height: var(--hh);
   border-radius: 2px;
   z-index: 100;
-
   %hh {
     $hh: 30px;
     line-height: $hh;
