@@ -116,7 +116,12 @@
               v-if="v.imgSrc"
             >
               <div class="text-center flex-1">
-                <div class="text-gray text-8 tag-size" v-text="comResolution(v)">680x380</div>
+                <div
+                  class="text-gray text-8 tag-size"
+                  v-text="comResolution(v)"
+                >
+                  680x380
+                </div>
               </div>
             </div>
 
@@ -163,7 +168,7 @@
               </div>
             </div>
             <!-- 底部信息 -->
-            <div class="mt-3 flex align-center justify-between text-center">
+            <div class="mt-1 flex align-center justify-between text-center">
               <el-tooltip :content="v.tagCode" placement="top">
                 <div>
                   <div>
@@ -289,27 +294,30 @@
                 ></span>
                 <div v-else class="text-gray flex align-center">
                   <span class="text-gray mr-2">暂未绑定</span>
-                  <el-button type="text" icon="el-icon-plus"></el-button>
                 </div>
               </div>
 
               <div>
                 <!-- 切换绑定商品按钮 -->
 
-                 <el-button
-                    icon="el-icon-edit"
-                    @click="showGoodsTable"
-                    size="mini"
-                    class="px-2 py-1"
-                  >
+                <el-button
+                  icon="el-icon-link"
+                  @click="showGoodsTable"
+                  size="mini"
+                  class="px-2 py-1"
+                >
                   绑定
-                  </el-button>
+                </el-button>
               </div>
             </div>
             <el-divider class="my-4"></el-divider>
 
             <div class="text-bold">模板列表</div>
-            <ul class="template-list" v-loading="template.list.length === 0">
+            <ul
+              class="template-list"
+              v-loading="template.list.length === 0"
+              v-if="binding.data.goodsId"
+            >
               <li
                 class="mb-4 relative cursor-pointer"
                 v-for="(v, k) in template.list"
@@ -319,11 +327,45 @@
                 :style="{ backgroundImage: `url('${v.imgSrc}')` }"
               >
                 <div
-                  class="template-name px-2 text-gray"
-                  v-text="v.templateName"
-                ></div>
+                  class="
+                    template-name
+                    px-2
+                    text-gray
+                    justify-between
+                    flex
+                    align-center
+                  "
+                >
+                  <span v-text="v.templateName"></span>
+                  <el-button
+                    size="mini"
+                    type="text"
+                    @click="editTemplate(v)"
+                    circle
+                  >
+                  <i class="el-icon-edit text-white"></i>
+                  </el-button>
+                </div>
               </li>
             </ul>
+            <div v-else class="text-center">
+              <img
+                src="../../../assets/images/empty-cat.svg"
+                alt="cat"
+                width="200"
+              />
+              <div class="text-gray mt-4">
+                需要先选择商品
+                <el-button
+                  icon="el-icon-edit"
+                  @click="showGoodsTable"
+                  size="mini"
+                  class="px-2 py-1"
+                >
+                  绑定商品
+                </el-button>
+              </div>
+            </div>
           </div>
           <!-- 绑定商品模式-->
           <!-- 预览模式 ,-->
@@ -405,21 +447,6 @@
 
             <!-- 绑定 -->
             <div class="binding-action flex justify-right">
-              <!-- <el-button
-                type="text"
-                size="mini"
-                icon="el-icon-goods"
-                @click="showGoodsTable"
-              >
-                更换绑定商品
-              </el-button>
-              <el-button
-                type="primary"
-                circle
-                size="mini"
-                icon="el-icon-edit"
-              ></el-button> -->
-
               <el-button type="primary" size="mini" @click="saveAndSend">
                 保存&下发
               </el-button>

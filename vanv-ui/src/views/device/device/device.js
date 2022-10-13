@@ -187,11 +187,11 @@ export default {
     /* 选择商品,绑定商品 */
     selectGoods(row) {
       this.selectedGoods = row;
-      this.binding.data.goodsId = row.goodsId;
       updatePriceTag(this.binding.data).then((res) => {
         if (res.code === 200) {
           this.showBinding();
           this.listPriceTag();
+          this.binding.data.goodsId = row.goodsId;
           if (this.binding.data) {
             this.binding.data.goodsName = row.goodsName;
           }
@@ -273,7 +273,6 @@ export default {
         this.template.list = [];
         this.template.active = -1;
         this.template.list = res.rows;
-        console.log(res.rows);
       });
     },
     /* 鼠标右键 */
