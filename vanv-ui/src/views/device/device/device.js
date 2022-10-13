@@ -92,23 +92,44 @@ export default {
             text: "显示所有",
             action: () => {
               console.log("显示所有");
+              this.fadeList= this.devicedList
             },
           },
           {
             text: "未绑定商品",
-            action: () => {},
+            action: () => {
+              this.fadeList= this.devicedList
+              this.fadeList = this.fadeList.filter(item=>{
+                return !item.goodsId
+              })
+            },
           },
           {
             text: "已绑定商品",
-            action: () => {},
+            action: () => {
+              this.fadeList= this.devicedList
+              this.fadeList = this.fadeList.filter(item=>{
+                return !!item.goodsId
+              })
+            },
           },
           {
             text: "在线价签",
-            action: () => {},
+            action: () => {
+              this.fadeList= this.devicedList
+              this.fadeList = this.fadeList.filter(item=>{
+                return item.status === 1
+              })
+            },
           },
           {
             text: "离线价签",
-            action: () => {},
+            action: () => {
+              this.fadeList= this.devicedList
+              this.fadeList = this.fadeList.filter(item=>{
+                return item.status === 0
+              })
+            },
           },
         ],
         /* 设置激活项 */
@@ -116,7 +137,10 @@ export default {
         /* 按尺寸筛选列表 */
         sizeList: [],
       },
+      /* 是否全选 */
       isSelectAll: false,
+      /* 伪列表,用于条件过滤 */
+      fadeList:[]
     };
   },
   methods: {
@@ -258,6 +282,7 @@ export default {
         for (let index = 0; index < res.rows.length; index++) {
           res.rows[index].checked = false;
           this.devicedList.push(res.rows[index]);
+          this.fadeList =  this.devicedList
         }
         // this.devicedList = res.rows;
         this.queryParams.totalPage = Math.ceil(
@@ -380,13 +405,16 @@ export default {
     /*  */
     keymap() {
       return {
+        /* 删除快捷键 */
         delete: () => {
           this.deleteCheckedItems();
         },
+        /* 全选快捷键 */
         "ctrl+a": () => {
           this.isSelectAll = !this.isSelectAll;
           this.invertSelection();
         },
+        /* 取消快捷键 */
         ESC: () => {
           this.unSelectAll();
           this.closeBindingView();
@@ -394,5 +422,9 @@ export default {
         },
       };
     },
+    /* 主列表 */
+    comDevicedList(){
+      return this.fadeList
+    }
   },
 };

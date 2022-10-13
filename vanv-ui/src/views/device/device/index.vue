@@ -99,10 +99,10 @@
     <!-- 卡片列表 -->
     <base-container class="p-2">
       <div class="card-list">
-        <ul v-if="devicedList.length > 0">
+        <ul v-if="comDevicedList.length > 0">
           <li
             class="p-2 relative flex-1 bg-black"
-            v-for="(v, k) in devicedList"
+            v-for="(v, k) in comDevicedList"
             :key="k"
             :class="[{ active: v.checked }]"
             @contextmenu="itemContextmenu(v)"
