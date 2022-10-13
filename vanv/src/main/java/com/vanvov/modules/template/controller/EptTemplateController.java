@@ -296,9 +296,9 @@ public class EptTemplateController extends BaseController {
 
         //String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
 
-        //if (!StrUtil.isAllNotEmpty(strTplId, strTplName, strImgSrc) || (dictArrayMapping == null)) {
-        //    return toAjax(false);
-        //}
+        if (!StrUtil.isAllNotEmpty(strTplId/*, strTplName*/, strImgSrc)/* || (dictArrayMapping == null)*/) {
+            return toAjax(false);
+        }
 
         //Oct 09，2022 Sun 10:02/10:53 begin
         Long lngTplId = Long.valueOf(strTplId);
@@ -348,7 +348,7 @@ public class EptTemplateController extends BaseController {
     @ApiOperation("保存模板")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @Log(title = "模板管理", businessType = BusinessType.INSERT)
-    @PostMapping("/saveTpl") //可能按需改由下一方法使用
+    @PostMapping("/saveTpl")
     public AjaxResult<Void> saveTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws MalformedURLException {
         JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
 
@@ -414,5 +414,4 @@ public class EptTemplateController extends BaseController {
 
         return toAjax(iEptTemplateService.saveTemplate(add));
     }
-
 }

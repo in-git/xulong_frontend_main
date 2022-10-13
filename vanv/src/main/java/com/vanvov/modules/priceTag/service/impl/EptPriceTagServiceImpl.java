@@ -149,6 +149,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         ///System.out.println("------update price");
         /// TODO Auto-generated method stub
         EptPriceTag update = BeanUtil.toBean(bo, EptPriceTag.class);
+
         if (bo.isBindGoods()) {
             update.setBindingTime(new Date());
             //处理图片
@@ -156,6 +157,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             String filePath = VanvConfig.getUploadPath();
             // 上传并返回新文件名称
             String fileName;
+
             try {
                 String host = serverConfig.getUrlInIP(); //原为："http://169.254.109.254:9020/epts-api";
                 fileName = FileUploadUtils.uploadBase64(filePath, bo.getTagPhoto(), host);
@@ -169,8 +171,11 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 throw new CustomException(e.getMessage(), e);
             }
         }
+
         boolean bool = this.updateById(update);
-        iEptSendQueueService.saveSendQueue(update.getTagId(), update.getGoodsId()); ///自测时，暂时先关闭
+
+        iEptSendQueueService.saveSendQueue(update.getTagId(), update.getGoodsId()); ///自测时，可以暂时先屏蔽
+
         return bool;
     }
 
@@ -179,22 +184,23 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // TODO Auto-generated method stub
         if (CollUtil.isNotEmpty(tagPhotos)) {
             String filePath = VanvConfig.getUploadPath();
+
             for (TagPhotoVo vo : tagPhotos) {
                 // 上传并返回新文件名称
                 String fileName;
 
                 try {
-
                     fileName = FileUploadUtils.uploadBase64(filePath, vo.getTagPhoto(), serverConfig.getUrlInIP()); //原为：serverConfig.getUrl()
                     if (StrUtil.isNotBlank(fileName)) {
                         this.lambdaUpdate().set(EptPriceTag::getTagPhoto, fileName).eq(EptPriceTag::getTagId, vo.getTagId()).update();
-                        iEptSendQueueService.saveSendQueue(vo.getTagId(), vo.getGoodsId()); ///自测时，暂时先关闭
+                        iEptSendQueueService.saveSendQueue(vo.getTagId(), vo.getGoodsId()); ///自测时，可以暂时先屏蔽
                     }
                 } catch (IOException e) {
                     throw new CustomException(e.getMessage(), e);
                 }
             }
         }
+
         return true;
     }
 
