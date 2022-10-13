@@ -147,6 +147,10 @@ export default {
     };
   },
   methods: {
+    /* 路由跳转 */
+    router(path){
+      this.$router.push(path)
+    },
     /* 关闭筛选 */
     closeFilter() {
       this.filter.show = false;
@@ -308,7 +312,6 @@ export default {
         pageSize: 8,
         templateResolution:item.tagResolution
       }).then((res) => {
-        console.log(res.rows);
         this.template.list = [];
         this.template.active = -1;
         this.template.list = res.rows;
@@ -382,7 +385,7 @@ export default {
       this.binding.show = false;
       this.template.list = [];
     },
-  
+
     /* item:点击的价签 */
     openBindView(item) {
       this.listTemplate(item);
@@ -397,10 +400,9 @@ export default {
         this.showBinding();
       } else if (!!item.imgSrc) {
         /* 已经绑定模板 */
-
         this.binding.preview = item.imgSrc;
+        this.showPreviewImage();
       }
-      this.showPreviewImage();
     },
     /* 修改价签 */
     updatePriceTag() {
