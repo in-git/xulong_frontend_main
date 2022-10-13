@@ -150,7 +150,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         /// TODO Auto-generated method stub
         EptPriceTag update = BeanUtil.toBean(bo, EptPriceTag.class);
 
-        if (bo.isBindGoods()) {
+        if (bo.getGoodsId() != null) { //.isBindGoods()
             update.setBindingTime(new Date());
             //处理图片
             // 上传文件路径
