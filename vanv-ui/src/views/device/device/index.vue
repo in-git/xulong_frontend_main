@@ -128,7 +128,7 @@
           >
             <!-- 首页显示的图片 -->
             <div
-              class="flex justify-between tag-photo cursor-pointer"
+              class="flex justify-between tag-photo cursor-pointer relative"
               :style="{ backgroundImage: `url(${v.imgSrc})` }"
               v-if="v.imgSrc"
             >
@@ -136,10 +136,10 @@
                 <div
                   class="text-gray text-8 tag-size"
                   v-text="comResolution(v)"
-                >
-                  680x380
-                </div>
+                ></div>
               </div>
+              <!-- 价签ID -->
+              <div v-text="v.tagCode" class=" absolute text-bold"></div>
             </div>
 
             <!-- 没有图片显示的状态 -->
@@ -190,24 +190,23 @@
                 <div>
                   <div>
                     <x-text
-                      :text="v.tagCode"
-                      class="text-center text-14 text-bold"
+                      text="-"
+                      class="text-center text-14 text-bold  text-warning"
                       :w="40"
                     ></x-text>
                   </div>
-                  <div class="text-8 text-gray">价签ID</div>
+                  <div class="text-8">温度</div>
                 </div>
               </el-tooltip>
 
               <el-divider direction="vertical"></el-divider>
               <div class="flex flex-col">
                 <div>
-                  <span class="text-10">-%</span>
+                  <span class="text-14 text-bold text-green">-</span>
                   <div>
                     <img
                       src="../../../assets/images/battery.svg"
                       alt="battery"
-                      class="mr-1"
                       width="6"
                     />
                   </div>

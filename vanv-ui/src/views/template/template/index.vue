@@ -25,9 +25,9 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="价签分辨率" prop="templateResolution">
+      <el-form-item label="价签分辨率" prop="resolution">
         <el-input
-          v-model="queryParams.templateResolution"
+          v-model="queryParams.resolution"
           placeholder="请输入价签分辨率"
           clearable
           size="small"
@@ -54,8 +54,16 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
+        <el-button
+          type="primary"
+          icon="el-icon-search"
+          size="mini"
+          @click="handleQuery"
+          >搜索</el-button
+        >
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery"
+          >重置</el-button
+        >
       </el-form-item>
     </el-form>
 
@@ -68,7 +76,8 @@
           size="mini"
           @click="$router.push('/core')"
           v-hasPermi="['template:template:add']"
-        >新增</el-button>
+          >新增</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -79,7 +88,8 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['template:template:edit']"
-        >修改</el-button>
+          >修改</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -90,7 +100,8 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['template:template:remove']"
-        >删除</el-button>
+          >删除</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -101,27 +112,64 @@
           :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['template:template:export']"
-        >导出</el-button>
+          >导出</el-button
+        >
       </el-col>
-      <right-toolbar :showSearch.sync="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <right-toolbar
+        :showSearch.sync="showSearch"
+        @queryTable="getList"
+        :columns="columns"
+      ></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="templateList" @selection-change="handleSelectionChange">
+    <el-table
+      v-loading="loading"
+      :data="templateList"
+      @selection-change="handleSelectionChange"
+    >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" :index="tableIndex" width="50" />
-      <el-table-column label="主键" align="center" prop="id" v-if="columns[0].visible" />
-      <el-table-column label="主键" align="center" prop="templateId" v-if="columns[1].visible" />
-      <el-table-column label="模板名称" align="center" prop="templateName" v-if="columns[2].visible" />
+      <el-table-column
+        label="主键"
+        align="center"
+        prop="id"
+        v-if="columns[0].visible"
+      />
+      <el-table-column
+        label="主键"
+        align="center"
+        prop="templateId"
+        v-if="columns[1].visible"
+      />
+      <el-table-column
+        label="模板名称"
+        align="center"
+        prop="templateName"
+        v-if="columns[2].visible"
+      />
       <el-table-column
         label="价签分辨率"
         align="center"
-        prop="templateResolution"
+        prop="resolution"
         v-if="columns[3].visible"
+      >
+        <template slot-scope="scope">
+          {{ scope.row }}
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="价签颜色"
+        align="center"
+        prop="templateColor"
+        v-if="columns[4].visible"
       />
-      <el-table-column label="价签颜色" align="center" prop="templateColor" v-if="columns[4].visible" />
       <!-- <el-table-column label="模板状态" align="center" prop="templateStatus" v-if="columns[5].visible" /> -->
       <!-- <el-table-column label="模板绘制数据" align="center" prop="templateData" v-if="columns[6].visible" /> -->
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column
+        label="操作"
+        align="center"
+        class-name="small-padding fixed-width"
+      >
         <template slot-scope="scope">
           <!-- <el-button
             size="mini"
@@ -136,19 +184,21 @@
             icon="el-icon-delete"
             @click="handleDelete(scope)"
             v-hasPermi="['template:template:remove']"
-          >删除</el-button>
+            >删除</el-button
+          >
           <el-button
             size="mini"
             type="text"
             icon="el-icon-platform-eleme"
             @click="updateTemplateData(scope.row)"
-          >绘制</el-button>
+            >绘制</el-button
+          >
         </template>
       </el-table-column>
     </el-table>
 
     <pagination
-      v-show="total>0"
+      v-show="total > 0"
       :total="total"
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
@@ -164,8 +214,11 @@
         <el-form-item label="模板名称" prop="templateName">
           <el-input v-model="form.templateName" placeholder="请输入模板名称" />
         </el-form-item>
-        <el-form-item label="价签分辨率" prop="templateResolution">
-          <el-input v-model="form.templateResolution" placeholder="请输入价签分辨率" />
+        <el-form-item label="价签分辨率" prop="resolution">
+          <el-input
+            v-model="form.resolution"
+            placeholder="请输入价签分辨率"
+          />
         </el-form-item>
         <el-form-item label="价签颜色" prop="templateColor">
           <el-input v-model="form.templateColor" placeholder="请输入价签颜色" />
@@ -253,7 +306,7 @@ export default {
         orderByColumn: "template_id",
         templateId: undefined,
         templateName: undefined,
-        templateResolution: undefined,
+        resolution: undefined,
         templateColor: undefined,
         templateStatus: undefined,
         templateData: undefined,
@@ -278,7 +331,7 @@ export default {
         templateName: [
           { required: true, message: "模板名称不能为空", trigger: "blur" },
         ],
-        templateResolution: [
+        resolution: [
           { required: true, message: "价签分辨率不能为空", trigger: "blur" },
         ],
         templateColor: [
@@ -302,10 +355,7 @@ export default {
   methods: {
     // 价签分辨率（尺寸）字典翻译
     resolutionFormat(row) {
-      return this.selectDictLabel(
-        this.tagResolutionOptions,
-        row.tagResolution
-      );
+      return this.selectDictLabel(this.tagResolutionOptions, row.tagResolution);
     },
     // 价签颜色字典翻译
     tagColorFormat(row) {
@@ -315,7 +365,7 @@ export default {
       const templateId = scope.templateId || this.ids;
       this.$router.push({
         path: "/core",
-        query: { templateId },
+        query: { id: templateId },
       });
     },
     tableIndex(index) {
@@ -331,8 +381,8 @@ export default {
           item.templateColor = this.tagColorFormat({
             tagColor: item.templateColor,
           });
-          item.templateResolution = this.resolutionFormat({
-            tagResolution: item.templateResolution,
+          item.resolution = this.resolutionFormat({
+            tagResolution: item.resolution,
           });
           return item;
         });
@@ -351,7 +401,7 @@ export default {
         id: undefined,
         templateId: undefined,
         templateName: undefined,
-        templateResolution: undefined,
+        resolution: undefined,
         templateColor: undefined,
         templateStatus: "0",
         templateData: undefined,

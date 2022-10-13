@@ -67,7 +67,7 @@
 </template>
 
 <script>
-import { saveTpl, editTpl , batchUpdateByTpl} from "@/api/template/template";
+import { saveTpl, editTpl , batchUpdateByTpl,testSave} from "@/api/template/template";
 import { mapGetters } from "vuex";
 import { togglePreview } from "../mixin/addon.store";
 import { setStage } from "../mixin/store";
@@ -110,7 +110,7 @@ export default {
         templateList: this.templateList,
         stage: this.stage,
       };
-      saveTpl(data)
+      testSave(data)
         .then((res) => {
           if (res.code === 200) {
             this.closeThisPage();

@@ -39,9 +39,7 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.IOException;
 import java.net.MalformedURLException;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * 模板管理Controller
@@ -368,7 +366,7 @@ public class EptTemplateController extends BaseController {
         //String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
 
         //if (dictArrayMapping == null) {
-            //return toAjax(false);
+        //return toAjax(false);
         //}
 
         EptTemplate eptTemplate = new EptTemplate();
@@ -413,5 +411,13 @@ public class EptTemplateController extends BaseController {
         add.setPreview(ImageBackendingUtils.genBase64ForPreviewField(bo.getImgSrc(), PREVIEW_IMAGE_FORMAT));
 
         return toAjax(iEptTemplateService.saveTemplate(add));
+    }
+
+    @PostMapping("/testSave")
+    public void testSave(@RequestBody Attr attr) throws ClassNotFoundException, InstantiationException, IllegalAccessException {
+        ArrayList<MyShape> templateList = attr.getTemplateList();
+        for (MyShape shapes : templateList) {
+            shapes.draw();
+        }
     }
 }
