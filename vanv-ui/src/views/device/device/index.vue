@@ -43,12 +43,20 @@
         <div class="flex align-center">
           <div class="text-nowrap mr-4 text-gray relative">
             <el-button
-              type="text"
               size="mini"
-              @click="filter.show = !filter.show"
+              type="warning"
+              @click="listPriceTag"
+              icon="el-icon-refresh"
             >
-              <span class="text-gray mr-1">筛选</span>
-              <i class="el-icon-sort"></i>
+              <span>刷新价签</span>
+            </el-button>
+            <el-button
+              type="primary"
+              size="mini"
+              @click="showFilter"
+              icon="el-icon-sort"
+            >
+              筛选
             </el-button>
 
             <div class="filter absolute p-4" v-if="filter.show">
@@ -75,9 +83,18 @@
                 </li>
               </ul>
               <div class="f-title">价签尺寸筛选</div>
-              <ul>
-                <li>
-                  <el-tag type="info" size="mini">200*215</el-tag>
+              <ul class="flex flex-wrap justify-between">
+                <li v-for="(item, k) in resolutionList" :key="k">
+                  <el-tag type="info" size="mini">
+                    {{
+                      item.width +
+                      "x" +
+                      item.height +
+                      "(" +
+                      item.description +
+                      ")"
+                    }}
+                  </el-tag>
                 </li>
               </ul>
             </div>
@@ -111,7 +128,7 @@
           >
             <!-- 首页显示的图片 -->
             <div
-              class="flex justify-between tag-photo cursor-pointer"
+              class="flex justify-between tag-photo cursor-pointer relative"
               :style="{ backgroundImage: `url(${v.imgSrc})` }"
               v-if="v.imgSrc"
             >
@@ -119,10 +136,10 @@
                 <div
                   class="text-gray text-8 tag-size"
                   v-text="comResolution(v)"
-                >
-                  680x380
-                </div>
+                ></div>
               </div>
+              <!-- 价签ID -->
+              <div v-text="v.tagCode" class=" absolute text-bold"></div>
             </div>
 
             <!-- 没有图片显示的状态 -->
@@ -173,24 +190,23 @@
                 <div>
                   <div>
                     <x-text
-                      :text="v.tagCode"
-                      class="text-center text-14 text-bold"
+                      text="-"
+                      class="text-center text-14 text-bold  text-warning"
                       :w="40"
                     ></x-text>
                   </div>
-                  <div class="text-8 text-gray">价签ID</div>
+                  <div class="text-8">温度</div>
                 </div>
               </el-tooltip>
 
               <el-divider direction="vertical"></el-divider>
               <div class="flex flex-col">
                 <div>
-                  <span class="text-10">-%</span>
+                  <span class="text-14 text-bold text-green">-</span>
                   <div>
                     <img
                       src="../../../assets/images/battery.svg"
                       alt="battery"
-                      class="mr-1"
                       width="6"
                     />
                   </div>
@@ -253,18 +269,24 @@
             <div class="flex align-center">
               <span class="px-4">价签ID</span>
               <x-text
-                :text="binding.data.tagId"
-                class="binding-tag px-6 py-1"
+                :text="binding.data.tagCode"
+                class="binding-tag px-6 py-1 text-center"
                 :w="140"
               ></x-text>
             </div>
             <div>
               <span class="px-4">分辨率</span>
-              <span class="binding-tag px-6 py-1">26*45</span>
+              <span
+                class="binding-tag px-6 py-1"
+                v-text="comResolution(binding.data)"
+              ></span>
             </div>
             <div>
               <span class="px-4">颜色</span>
-              <span class="binding-tag px-6 py-1">黑白</span>
+              <span
+                class="binding-tag px-6 py-1"
+                v-text="binding.data.tagColor"
+              ></span>
             </div>
 
             <div class="ml-8">
@@ -312,18 +334,20 @@
             </div>
             <el-divider class="my-4"></el-divider>
 
-            <div class="text-bold">模板列表</div>
-            <ul
-              class="template-list"
-              v-loading="template.list.length === 0"
-              v-if="binding.data.goodsId"
-            >
+            <div>
+              <span class="text-bold mr-2">模板列表</span>
+              <span
+                style="color: #ff006e"
+                v-text="comResolution(binding.data)"
+              ></span>
+            </div>
+            <ul class="template-list" v-if="binding.data.goodsId">
               <li
                 class="mb-4 relative cursor-pointer"
                 v-for="(v, k) in template.list"
                 :key="k"
                 @click="clickTplPreviewWithGoods(v, k)"
-                :class="{ active: v.templateId === template.templateId }"
+                :class="{ active: v.templateId === binding.data.templateId }"
                 :style="{ backgroundImage: `url('${v.imgSrc}')` }"
               >
                 <div
@@ -343,11 +367,12 @@
                     @click="editTemplate(v)"
                     circle
                   >
-                  <i class="el-icon-edit text-white"></i>
+                    <i class="el-icon-edit text-white"></i>
                   </el-button>
                 </div>
               </li>
             </ul>
+
             <div v-else class="text-center">
               <img
                 src="../../../assets/images/empty-cat.svg"
@@ -355,15 +380,35 @@
                 width="200"
               />
               <div class="text-gray mt-4">
-                需要先选择商品
+                <div class="mb-2">需要先选择商品</div>
                 <el-button
                   icon="el-icon-edit"
                   @click="showGoodsTable"
                   size="mini"
                   class="px-2 py-1"
+                  type="primary"
                 >
                   绑定商品
                 </el-button>
+              </div>
+            </div>
+
+            <div
+              v-if="template.list.length === 0"
+              class="text-center no-template flex flex-s mt-8"
+            >
+              <div>
+                <div class="text-bold mb-4">没有找到匹配的模板</div>
+                <div>
+                  <el-button
+                    @click="router('/core')"
+                    size="mini"
+                    class="px-2 py-1"
+                    type="success"
+                  >
+                    立即创建
+                  </el-button>
+                </div>
               </div>
             </div>
           </div>
@@ -440,7 +485,9 @@
                     alt="layout"
                     width="100"
                   />
-                  <div class="mt-4">在左侧选择模板进行预览</div>
+                  <div class="mt-4 text-16 text-black text-bold">
+                    在左侧选择模板进行预览
+                  </div>
                 </div>
               </div>
             </div>

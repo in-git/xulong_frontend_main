@@ -42,6 +42,12 @@ $primary: #1890ff;
     }
   }
 
+  .no-template {
+    background-color: #fcc04933;
+    width: 100%;
+    height: 200px;
+  }
+
   .template-list {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -57,6 +63,7 @@ $primary: #1890ff;
       background-repeat: no-repeat;
       background-size: cover;
       background-position: center;
+      border: 1px solid #eee;
     }
 
     li.active {
@@ -169,7 +176,7 @@ $primary: #1890ff;
   }
 
   li.active {
-    border: 1px solid $primary !important;
+    border: 1px solid $primary  !important;
     border: none;
     transform: translateY(-2px);
     transition: .1s;
@@ -227,7 +234,7 @@ div.progress {
 .m-auto {
   margin: auto;
 }
-
+/* 价签图片 */
 .tag-photo {
   background-color: #f8f8f8;
   border-bottom: 1px solid #9696964b;
@@ -295,7 +302,7 @@ div.progress {
 
 
 .filter {
-  --hh: 280px;
+  --hh: 310px;
   bottom: calc(-36px - var(--hh));
   background-color: white;
   width: 350px;
@@ -326,11 +333,15 @@ div.progress {
     border-radius: 2px;
   }
 }
-  
+
 .bg-black {
   background-color: white;
 }
 
 .text-white {
   color: white;
+}
+
+.text-black {
+  color: #333;
 }
