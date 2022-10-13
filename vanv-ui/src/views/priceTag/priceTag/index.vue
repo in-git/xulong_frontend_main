@@ -32,7 +32,12 @@
           clearable
           size="small"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option
+            :value="item.value"
+            :label="item.label"
+            v-for="(item, k) in resolutionList"
+            :key="k"
+          />
         </el-select>
       </el-form-item>
       <el-form-item label="价签颜色" prop="tagColor">
@@ -44,7 +49,7 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-    
+
       <el-form-item label="价签状态" prop="status">
         <el-select
           v-model="queryParams.status"
@@ -250,7 +255,7 @@
         v-if="columns[12].visible"
       >
         <template slot-scope="scope">
-          <img :src="scope.row.imgSrc" v-if="scope.row.imgSrc" alt="imgSrc" />
+          <img :src="scope.row.imgSrc" v-if="scope.row.imgSrc" alt="imgSrc" width="100" />
           <span v-else>没有图片</span>
         </template>
       </el-table-column>
@@ -302,16 +307,25 @@
 
     <!-- 添加或修改价签管理对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="价签code" prop="tagCode">
+      <el-form ref="form" :model="form" :rules="rules" label-width="110px">
+        <el-form-item label="价签ID" prop="tagCode">
           <el-input v-model="form.tagCode" placeholder="请输入价签code" />
         </el-form-item>
         <el-form-item label="价签分辨率" prop="tagResolution">
           <el-select
             v-model="form.tagResolution"
             placeholder="请选择价签分辨率"
+            clearable
+            size="small"
+            @change="selectTagResolution"
           >
-            <el-option label="请选择字典生成" value="" />
+            <el-option
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+              v-for="item in resolutionList"
+            />
+
           </el-select>
         </el-form-item>
         <el-form-item label="价签颜色" prop="tagColor">
@@ -334,8 +348,6 @@
             placeholder="请输入内容"
           />
         </el-form-item>
-     
-  
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm">确 定</el-button>
@@ -355,6 +367,7 @@ import {
   exportPriceTag,
 } from "@/api/priceTag/priceTag";
 import XText from "@/views/core/components/x-text.vue";
+import { listResolution } from "@/api/resolution/resolution";
 
 export default {
   name: "PriceTag",
@@ -438,9 +451,12 @@ export default {
           { required: true, message: "价签颜色不能为空", trigger: "blur" },
         ],
       },
+      /* 价签尺寸列表 */
+      resolutionList: [],
     };
   },
   created() {
+    this.listResolution();
     this.getList();
     this.getDicts("tag_color").then((response) => {
       this.tagColorOptions = response.data;
@@ -450,6 +466,24 @@ export default {
     });
   },
   methods: {
+    selectTagResolution(v) {
+      this.queryParams.tagResolution = v
+    },
+    /* 获取所有尺寸 */
+    listResolution() {
+      listResolution({}).then((res) => {
+        /* 组装价签尺寸列表 */
+        var rows = res.rows;
+        for (const key in rows) {
+          var { resolutionId, height, width, description } = rows[key];
+          var item = {
+            value: resolutionId,
+            label: height + "x" + width + "(" + description + ")",
+          };
+          this.resolutionList.push(item);
+        }
+      });
+    },
     tableIndex(index) {
       let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
       let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值
@@ -510,6 +544,7 @@ export default {
       this.queryParams.pageNum = 1;
       this.getList();
     },
+
     /** 重置按钮操作 */
     resetQuery() {
       this.resetForm("queryForm");
@@ -531,6 +566,7 @@ export default {
     handleUpdate(row) {
       this.reset();
       const tagId = row.tagId || this.ids;
+      console.log(tagId);
       getPriceTag(tagId).then((response) => {
         this.form = response.data;
         this.eptResolutionList = response.data.eptResolutionList;
@@ -540,6 +576,7 @@ export default {
     },
     /** 提交按钮 */
     submitForm() {
+      console.log(this.form);
       this.$refs["form"].validate((valid) => {
         if (valid) {
           this.form.eptResolutionList = this.eptResolutionList;
