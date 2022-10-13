@@ -2,6 +2,7 @@ package com.vanvov.modules.template.controller;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;
+import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
@@ -20,7 +21,7 @@ import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.template.bo.EptTemplateAddBo;
 import com.vanvov.modules.template.bo.EptTemplateEditBo;
 import com.vanvov.modules.template.bo.EptTemplateQueryBo;
-import com.vanvov.modules.template.domain.EptTemplate;
+import com.vanvov.modules.template.domain.*;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 import com.vanvov.modules.template.vo.TagPhotoVo;
@@ -266,7 +267,7 @@ public class EptTemplateController extends BaseController {
         EptTemplate tplAdding = new EptTemplate();
         tplAdding.setTemplateId(lngTplId);
         tplAdding.setTemplateName(strTplName);
-        tplAdding.setTemplateResolution(dictArrayMapping[0]);
+        tplAdding.setTemplateResolution(Long.valueOf(dictArrayMapping[0]));
         tplAdding.setTemplateColor(dictArrayMapping[1]);
         tplAdding.setScale(strScale);
         tplAdding.setImgSrc(strImgSrc);
@@ -291,7 +292,7 @@ public class EptTemplateController extends BaseController {
         String strTplName = jsonStage.getString("name");
         String strScale = jsonStage.getString("scale");
         String strImgSrc = jsonStage.getString("imgSrc");
-        String strResolution = jsonStage.getString("templateResolution");
+        Long lngResolution = jsonStage.getLong("resolution");
         String strColor = jsonStage.getString("deviceColor");
 
         //String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
@@ -324,7 +325,7 @@ public class EptTemplateController extends BaseController {
         tplEditBo.setTemplateName(strTplName);
         //tplEditBo.setTemplateResolution(dictArrayMapping[0]);
         //tplEditBo.setTemplateColor(dictArrayMapping[1]);
-        tplEditBo.setTemplateResolution(strResolution);
+        tplEditBo.setTemplateResolution(lngResolution);
         tplEditBo.setTemplateColor(strColor);
         tplEditBo.setScale(strScale);
         tplEditBo.setImgSrc(strImgSrc);
@@ -352,7 +353,7 @@ public class EptTemplateController extends BaseController {
     public AjaxResult<Void> saveTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws MalformedURLException {
         JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
 
-        long lngTplId = RandomUtils.nextLong(); //Long.parseLong(jsonStage.getString("id")); //澄清为新增场景使用，则id由后端生成
+        long lngTplId = RandomUtils.nextLong(); //Long.parseLong(jsonStage.getString("id")); //既然是新增场景使用，那么id由后端生成
 
         // 查重（避过生成已存在的模板id）
         while (iEptTemplateService.getById(lngTplId) != null) {
@@ -362,7 +363,7 @@ public class EptTemplateController extends BaseController {
         String strTplName = jsonStage.getString("name");
         String strScale = jsonStage.getString("scale");
         String strImgSrc = jsonStage.getString("imgSrc");
-        String strResolution = jsonStage.getString("templateResolution");
+        Long lngResolution = jsonStage.getLong("resolution");
         String strColor = jsonStage.getString("deviceColor");
 
         //String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
@@ -377,7 +378,7 @@ public class EptTemplateController extends BaseController {
         eptTemplate.setTemplateName(strTplName);
         //eptTemplate.setTemplateResolution(dictArrayMapping[0]);
         //eptTemplate.setTemplateColor(dictArrayMapping[1]);
-        eptTemplate.setTemplateResolution(strResolution);
+        eptTemplate.setTemplateResolution(lngResolution);
         eptTemplate.setTemplateColor(strColor);
         eptTemplate.setScale(strScale);
         eptTemplate.setImgSrc(strImgSrc);
@@ -393,7 +394,7 @@ public class EptTemplateController extends BaseController {
      * @remark 预览后的【保存】功能触发
      * （2022-10-10澄清为）调用场景：【模板管理】新增->（绘制）->预览|保存
      * 实际上讲，是新增模板的时候，调用此接口
-     * 此接口已停用
+     * 注意：不使用此接口
      */
     @ApiOperation("保存模板")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
@@ -402,16 +403,70 @@ public class EptTemplateController extends BaseController {
     public AjaxResult<Void> newTemplate(@Validated @RequestBody EptTemplateAddBo bo) throws MalformedURLException {
         EptTemplate add = BeanUtil.toBean(bo, EptTemplate.class);
 
-        String strResolution = bo.getTemplateResolution();
+        Long strResolution = bo.getTemplateResolution();
         String strColor = bo.getTemplateColor();
 
-        String strResolutionValue = DictUtils.getDictValue("tag_resolution", strResolution);
+        String strResolutionValue = DictUtils.getDictValue("tag_resolution", strResolution.toString());
         String strColorValue = DictUtils.getDictValue("tag_color", strColor);
 
-        add.setTemplateResolution(strResolutionValue);
+        add.setTemplateResolution(Long.valueOf(strResolutionValue));
         add.setTemplateColor(strColorValue);
         add.setPreview(ImageBackendingUtils.genBase64ForPreviewField(bo.getImgSrc(), PREVIEW_IMAGE_FORMAT));
 
         return toAjax(iEptTemplateService.saveTemplate(add));
+    }
+
+    /**
+     * 测试接口-参数接收对象改造
+     *
+     * @author zsj
+     * @datetime Oct 13，2022 Thu AM
+     * @param tpl 前端提交的json格式数据
+     * @return 预览模板本身（为了直观演示）
+     * @remark 初步结论：模板预览，不适用这种使用业务对象接收前端json数据的场景（绘制图形的类型/顺序不能事先确定）
+     */
+    @PostMapping("/tplPreviewing")
+    public AjaxResult<PreviewingTemplate> tplPreviewing(@Validated @RequestBody PreviewingTemplate tpl) {
+        System.out.println("tpl.getStage().getDeviceColor()=" + tpl.getStage().getDeviceColor()); //黑白红
+
+        Zone zoneShape = tpl.getTemplateList().get(0);
+        String zoneType = zoneShape.getType();
+
+        if (zoneType.equals("rect")) {
+            Shape shape = BeanUtil.toBean(zoneShape, Shape.class); //(Shape)zoneShape; //cannot be cast to
+
+            System.out.println("shape.getFontFamily()=" + shape.getFontFamily()); //null
+            System.out.println("shape.getBorderStyle()=" + shape.getBorderStyle()); //null
+        }
+
+        Zone zoneBarcode = tpl.getTemplateList().get(2);
+        zoneType = zoneBarcode.getType();
+
+        if (zoneType.equals("barcode")) {
+            BarCode barcode = BeanUtil.toBean(zoneBarcode, BarCode.class); //(BarCode)zoneBarcode; //...
+
+            System.out.println("barcode.getBarcodeConfig().isShowText()=" + barcode.getBarcodeConfig().isShowText()); //NullPointerException
+            System.out.println("barcode.getBarcodeConfig().getBartext()=" + barcode.getBarcodeConfig().getBartext()); //...
+        }
+
+        return AjaxResult.success("Looks well", tpl);
+    }
+
+    /**
+     * 临时测试接口
+     *
+     * @author zsj
+     * @datetime Oct 13，2022 Thu PM
+     * @param stage 前端提交的json格式数据（对应着Stage对象的属性）
+     * @return 预览模板本身的JSON字符串
+     * @remark ...
+     */
+    @PostMapping("/bo2JSON")
+    public AjaxResult<String> bo2JSON(@Validated @RequestBody Stage stage) {
+        String strJSON = JSON.toJSONString(stage);
+
+        System.out.println(strJSON);
+
+        return AjaxResult.success("Looks well", strJSON);
     }
 }

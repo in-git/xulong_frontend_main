@@ -169,7 +169,7 @@ public class EptPriceTagController extends BaseController {
     public AjaxResult downImportTemplate() {
         ExcelUtil<EptPriceTagImportVo> util = new ExcelUtil<EptPriceTagImportVo>(EptPriceTagImportVo.class);
         List<EptPriceTagImportVo> list = new ArrayList<>();
-        list.add(new EptPriceTagImportVo("12340001","1","1"));
+        list.add(new EptPriceTagImportVo("12340001",1L,"1"));
         return util.exportExcel(list, "批量新增价签");
     }
 

@@ -102,7 +102,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         StringBuilder failureMsg = new StringBuilder();
         for (EptPriceTagImportVo tag : tagsList) {
             ++rowNum;
-            if (tag == null || StrUtil.isBlank(tag.getTagCode()) || StrUtil.isBlank(tag.getTagColor()) || StrUtil.isBlank(tag.getTagResolution())) {
+            if (tag == null || StrUtil.isBlank(tag.getTagCode()) || StrUtil.isBlank(tag.getTagColor()) || tag.getTagResolution() == null) {
                 throw new CustomException("导入失败<br/>第" + rowNum + "行数据存在空值，请检查导入的数据或导入模板是否正确");
             }
             try {

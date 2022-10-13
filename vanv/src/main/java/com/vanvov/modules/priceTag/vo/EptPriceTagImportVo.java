@@ -1,8 +1,6 @@
 package com.vanvov.modules.priceTag.vo;
 
 import com.vanvov.common.annotation.Excel;
-import com.fasterxml.jackson.annotation.JsonFormat;
-import java.util.Date;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -31,7 +29,7 @@ public class EptPriceTagImportVo {
 	/** 价签分辨率 */
 	@Excel(name = "价签分辨率（尺寸）", dictType = "tag_resolution", combo = {"0"})
 	@ApiModelProperty("价签分辨率（尺寸）")
-	private String tagResolution;
+	private Long tagResolution; //String
 	
 	/** 价签颜色 */
 	@Excel(name = "价签颜色", dictType = "tag_color", combo = {"0"})

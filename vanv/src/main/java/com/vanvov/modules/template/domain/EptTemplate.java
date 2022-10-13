@@ -48,7 +48,7 @@ public class EptTemplate implements Serializable {
     /**
      * 价签分辨率
      */
-    private String templateResolution;
+    private Long templateResolution; //String
 
     /**
      * 价签颜色

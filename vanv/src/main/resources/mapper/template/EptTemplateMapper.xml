@@ -29,8 +29,9 @@
     <select id="listPage" resultType="com.vanvov.modules.template.vo.EptTemplateVo">
         select
         <include refid="selectEptTemplateVo"/>,
-        (select count(*) from ept_price_tag t where t.template_id = p.template_id) as use_num
+        (select count(*) from ept_price_tag t where t.template_id = p.template_id) as use_num, r.width as resolution_width, r.height as resolution_height, r.description as resolution_desc
         from ept_template p
+            left join ept_resolution r on p.template_resolution = r.resolution_id
         <where>
             <if test="qb.templateName != null  and qb.templateName != ''">
                 and (p.template_name like concat('%', #{qb.templateName}, '%') or p.template_code like concat('%',

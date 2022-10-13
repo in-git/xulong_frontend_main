@@ -1,16 +1,12 @@
 package com.vanvov.modules.sendqueue.bo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
-import java.util.Date;
-import javax.validation.constraints.*;
-
 
 import java.math.BigDecimal;
 import java.util.Date;
-import com.fasterxml.jackson.annotation.JsonFormat;
 
 /**
  * 下发队列添加对象 ept_send_queue
@@ -27,7 +23,7 @@ public class EptSendQueueAddBo {
     private String tagCode;
     /** 价签分辨率（尺寸） */
     @ApiModelProperty("价签分辨率（尺寸）")
-    private String tagResolution;
+    private Long tagResolution; //String
     /** 商品名称 */
     @ApiModelProperty("商品名称")
     private String goodsName;
