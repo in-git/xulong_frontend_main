@@ -270,7 +270,7 @@
               <span class="px-4">价签ID</span>
               <x-text
                 :text="binding.data.tagCode"
-                class="binding-tag px-6 py-1"
+                class="binding-tag px-6 py-1 text-center"
                 :w="140"
               ></x-text>
             </div>

@@ -20,6 +20,8 @@ import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.template.bo.EptTemplateAddBo;
 import com.vanvov.modules.template.bo.EptTemplateEditBo;
 import com.vanvov.modules.template.bo.EptTemplateQueryBo;
+import com.vanvov.modules.template.controller.shapes.Attr;
+import com.vanvov.modules.template.controller.shapes.MyShape;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
@@ -413,11 +415,4 @@ public class EptTemplateController extends BaseController {
         return toAjax(iEptTemplateService.saveTemplate(add));
     }
 
-    @PostMapping("/testSave")
-    public void testSave(@RequestBody Attr attr) throws ClassNotFoundException, InstantiationException, IllegalAccessException {
-        ArrayList<MyShape> templateList = attr.getTemplateList();
-        for (MyShape shapes : templateList) {
-            shapes.draw();
-        }
-    }
 }

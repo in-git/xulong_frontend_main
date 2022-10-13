@@ -32,7 +32,7 @@
       <div class="flex justify-right">
         <slider-switch
           :list="deviceColorList"
-          :active.sync="deviceColor"
+          :active.sync="templateColor"
         ></slider-switch>
       </div>
     </config-panel>
@@ -69,7 +69,7 @@ export default {
           value: "黑白黄",
         },
       ],
-      deviceColor: "黑白红",
+      templateColor: "黑白红",
       mode: false,
     };
   },
@@ -95,7 +95,7 @@ export default {
             h: row.height,
             desc: row.description,
             scale: parseFloat(row.scale),
-            resolution: row.resolutionId,
+            templateResolution: row.resolutionId,
           };
           this.stageList.push(item);
         }
@@ -132,10 +132,10 @@ export default {
   },
   watch: {
     /* 改变设备颜色 */
-    deviceColor: {
-      handler(deviceColor) {
+    templateColor: {
+      handler(templateColor) {
         setStage.call(this, {
-          deviceColor,
+          templateColor,
         });
       },
       immediate: true,
@@ -144,16 +144,13 @@ export default {
   mounted() {
     /* 判断是更新|新增 */
     var templateId = this.$route.query.id;
-
     /* 如果模板数据 --不存在-- */
     if (!templateId) {
       this.listResolution();
-   
       this.stage.mode = false;
       setStage.call(this, this.stage);
       return;
     }
-
     /* 如果模板数据存在 */
     getTemplate(templateId).then((res) => {
       if (!res.data) {

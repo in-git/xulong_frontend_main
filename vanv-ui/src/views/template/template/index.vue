@@ -25,9 +25,9 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="价签分辨率" prop="resolution">
+      <el-form-item label="价签分辨率" prop="templateResolution">
         <el-input
-          v-model="queryParams.resolution"
+          v-model="queryParams.templateResolution"
           placeholder="请输入价签分辨率"
           clearable
           size="small"
@@ -150,7 +150,7 @@
       <el-table-column
         label="价签分辨率"
         align="center"
-        prop="resolution"
+        prop="templateResolution"
         v-if="columns[3].visible"
       >
         <template slot-scope="scope">
@@ -214,9 +214,9 @@
         <el-form-item label="模板名称" prop="templateName">
           <el-input v-model="form.templateName" placeholder="请输入模板名称" />
         </el-form-item>
-        <el-form-item label="价签分辨率" prop="resolution">
+        <el-form-item label="价签分辨率" prop="templateResolution">
           <el-input
-            v-model="form.resolution"
+            v-model="form.templateResolution"
             placeholder="请输入价签分辨率"
           />
         </el-form-item>
@@ -306,7 +306,7 @@ export default {
         orderByColumn: "template_id",
         templateId: undefined,
         templateName: undefined,
-        resolution: undefined,
+        templateResolution: undefined,
         templateColor: undefined,
         templateStatus: undefined,
         templateData: undefined,
@@ -331,7 +331,7 @@ export default {
         templateName: [
           { required: true, message: "模板名称不能为空", trigger: "blur" },
         ],
-        resolution: [
+        templateResolution: [
           { required: true, message: "价签分辨率不能为空", trigger: "blur" },
         ],
         templateColor: [
@@ -381,8 +381,8 @@ export default {
           item.templateColor = this.tagColorFormat({
             tagColor: item.templateColor,
           });
-          item.resolution = this.resolutionFormat({
-            tagResolution: item.resolution,
+          item.templateResolution = this.resolutionFormat({
+            tagResolution: item.templateResolution,
           });
           return item;
         });
@@ -401,7 +401,7 @@ export default {
         id: undefined,
         templateId: undefined,
         templateName: undefined,
-        resolution: undefined,
+        templateResolution: undefined,
         templateColor: undefined,
         templateStatus: "0",
         templateData: undefined,

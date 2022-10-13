@@ -310,10 +310,10 @@ export default {
     listTemplate(item) {
       listTemplate({
         pageSize: 8,
-        resolution:item.tagResolution
       }).then((res) => {
         this.template.list = [];
         this.template.active = -1;
+        console.log(res.rows);
         this.template.list = res.rows;
       });
     },
