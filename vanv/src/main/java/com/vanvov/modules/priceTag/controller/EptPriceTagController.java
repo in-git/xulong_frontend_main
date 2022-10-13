@@ -254,7 +254,7 @@ public class EptPriceTagController extends BaseController {
      * @return 图片的url和图片的Base64串表示（返给前端显示使用和后续传递给【保存&下发】功能）
      *          0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
      * @remark 【价签设备管理】中，双击进入某价签绑定窗体，点击左侧模板列表的某个模板时调用此方法
-     *          暂停使用
+     * 此接口已暂停使用
      */
     @ApiOperation("设备管理-价签-绑定模板、商品")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
