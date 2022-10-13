@@ -7,7 +7,7 @@ export default [
       handles: ["mr", "ml"],
       w: 40,
       h: 2,
-      class: "line",
+      type: "line",
       desc: "线",
       bgcolor: "black",
       minHeight: 2,
@@ -24,7 +24,7 @@ export default [
     config: {
       w: 40,
       h: 40,
-      class: "star",
+      type: "star",
       desc: "星形",
       bgcolor: "black",
       minHeight: 40,
@@ -49,7 +49,7 @@ export default [
       /* svg专有属性-end */
       w: 40,
       h: 40,
-      class: "circle",
+      type: "circle",
       desc: "圆形",
       bgcolor: "black",
       minHeight: 40,
@@ -71,7 +71,7 @@ export default [
       /* svg专有属性-end */
       w: 40,
       h: 40,
-      class: "heart",
+      type: "heart",
       desc: "心形",
       bgcolor: "black",
       minHeight: 40,
@@ -92,7 +92,7 @@ export default [
       /* svg专有属性-end */
       w: 40,
       h: 40,
-      class: "triangle",
+      type: "triangle",
       desc: "三角形",
       bgcolor: "black",
       minHeight: 40,

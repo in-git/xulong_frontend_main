@@ -77,8 +77,8 @@
               <!-- 矩形 -->
               <div
                 :id="item.id"
-                v-if="item.class === 'rect'"
-                :class="[item.class, 'flex', item.rectClass]"
+                v-if="item.type === 'rect'"
+                :class="[item.type, 'flex', item.rectClass]"
                 :style="rectStyle(item)"
                 @dblclick="changeTextMode(item)"
                 @keyup.stop="() => false"
@@ -102,7 +102,7 @@
               <!-- 字体 -->
               <div
                 :id="item.id"
-                v-if="item.class === 'text'"
+                v-if="item.type === 'text'"
                 class="text w-100 h-100"
                 :style="textStyle(item)"
                 @keyup.stop="() => false"
@@ -131,7 +131,7 @@
 
               <!-- 图片 -->
               <div
-                v-if="item.class === 'image'"
+                v-if="item.type === 'image'"
                 class="image w-100 h-100"
                 :id="item.id"
               >
@@ -161,7 +161,7 @@
 
               <!-- 二维码图片 -->
               <div
-                v-if="item.class === 'qrcode'"
+                v-if="item.type === 'qrcode'"
                 :id="item.id"
                 :class="[
                   { 'item-active': item.isActive },
@@ -180,7 +180,7 @@
               </div>
               <!-- 条形码图片 -->
               <div
-                v-if="item.class === 'barcode'"
+                v-if="item.type === 'barcode'"
                 :id="item.id"
                 :style="{ backgroundImage: `URL(${item.preview})` }"
                 :class="[
@@ -196,7 +196,7 @@
               </div>
               <!-- 动态图形 -->
               <div
-                v-if="item.class === 'd-image'"
+                v-if="item.type === 'd-image'"
                 :id="item.id"
                 :class="[
                   { 'item-active': item.isActive },
@@ -209,7 +209,7 @@
               </div>
               <!-- 动态二维码图片 -->
               <div
-                v-if="item.class === 'd-qrcode'"
+                v-if="item.type === 'd-qrcode'"
                 :id="item.id"
                 :class="[
                   { 'item-active': item.isActive },
@@ -222,7 +222,7 @@
               </div>
               <!-- 动态条形码图片 -->
               <div
-                v-if="item.class === 'd-barcode'"
+                v-if="item.type === 'd-barcode'"
                 :id="item.id"
                 :class="[
                   { 'item-active': item.isActive },
@@ -236,7 +236,7 @@
               <!-- 动态文字 -->
               <div
                 :id="item.id"
-                v-if="item.class === 'd-text'"
+                v-if="item.type === 'd-text'"
                 class="text w-100 h-100"
                 :style="textStyle(item)"
                 @keyup.stop="() => false"
@@ -536,7 +536,7 @@ export default {
           fileToBase64(file).then((base64) => {
             if (this.id) {
               const currentObject = getById.call(this, this.id);
-              if (currentObject.class === "image") {
+              if (currentObject.type === "image") {
                 currentObject.src = base64;
                 this.$bus.$emit("upload");
               }

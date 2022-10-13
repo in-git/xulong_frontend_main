@@ -11,7 +11,7 @@ export default [
       /* 高度 */
       h: 30,
       /* 类名,用于区分矩形和其他图形 */
-      class: "rect",
+      type: "rect",
       /* 是否允许编辑 */
       editable: false,
       /* 描述信息 */
@@ -55,7 +55,7 @@ export default [
       /* 高度 */
       h: 16,
       /* 类名,用于区分文字和其他图形 */
-      class: "text",
+      type: "text",
       /* 描述信息 */
       desc: "文字",
       /* 默认字体 */
@@ -99,7 +99,7 @@ export default [
       /* 高度 */
       h: 100,
       /* 类名,用于区分图片和其他图形 */
-      class: "image",
+      type: "image",
       src: "",
       /* 描述信息 */
       desc: "图片",
@@ -134,7 +134,7 @@ export default [
       /* 高度 */
       h: 100,
       /* 类名,用于区分二维码和其他图形 */
-      class: "qrcode",
+      type: "qrcode",
       desc: "二维码",
       /* 二维码图片 */
       src: require("../image/qrcode.svg"),
@@ -167,7 +167,7 @@ export default [
       /* 高度 */
       h: 40,
       /* 类名,用于区分条形码和其他图形 */
-      class: "barcode",
+      type: "barcode",
       /* 描述信息 */
       desc: "条形码",
       /* base64图片 */

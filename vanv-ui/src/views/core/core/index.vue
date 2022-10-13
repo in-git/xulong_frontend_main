@@ -39,7 +39,7 @@ export default {
     },
     reset() {
       var item = getById.call(this, this.id);
-      if (!!item && item.class === "qrcode") {
+      if (!!item && item.type === "qrcode") {
         return;
       }
       if (!this.id) return;
