@@ -49,7 +49,7 @@ public class EptPriceTagVo {
 	/** 价签分辨率 */
 	@Excel(name = "价签分辨率")
 	@ApiModelProperty("价签分辨率")
-	private String tagResolution;
+	private Long tagResolution; //String
 	/** 价签颜色 */
 	@Excel(name = "价签颜色")
 	@ApiModelProperty("价签颜色")

@@ -32,7 +32,7 @@ public class EptPriceTagEditBo {
     /** 价签分辨率 */
     @ApiModelProperty("价签分辨率")
     @NotBlank(message = "价签分辨率不能为空")
-    private String tagResolution;
+    private Long tagResolution; //String
 
     /** 价签颜色 */
     @ApiModelProperty("价签颜色")

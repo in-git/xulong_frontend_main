@@ -37,7 +37,7 @@ public class EptTemplateVo {
 	/** 价签分辨率 */
 	@Excel(name = "价签分辨率")
 	@ApiModelProperty("价签分辨率")
-	private String templateResolution;
+	private Long templateResolution; //String
 	/** 价签颜色 */
 	@Excel(name = "价签颜色")
 	@ApiModelProperty("价签颜色")
@@ -90,4 +90,25 @@ public class EptTemplateVo {
 	@Excel(name = "模板图片地址")
 	@ApiModelProperty("模板图片地址")
 	private String imgSrc;
+
+	/**
+	 * 采用模板的宽度（By zsj on Oct 13，2022 Thu 17:31）
+	 */
+	@Excel(name = "采用模板的宽度")
+	@ApiModelProperty("采用模板的宽度")
+	private int resolutionWidth;
+
+	/**
+	 * 采用模板的高度（By zsj on Oct 13，2022 Thu 17:31）
+	 */
+	@Excel(name = "采用模板的高度")
+	@ApiModelProperty("采用模板的高度")
+	private int resolutionHeight;
+
+	/**
+	 * 采用模板的描述（By zsj on Oct 13，2022 Thu 17:31）
+	 */
+	@Excel(name = "采用模板的描述")
+	@ApiModelProperty("采用模板的描述")
+	private String resolutionDesc;
 }

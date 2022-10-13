@@ -31,7 +31,7 @@ private static final long serialVersionUID=1L;
     private String tagCode;
 
     /** 价签分辨率（尺寸） */
-    private String tagResolution;
+    private Long tagResolution; //String
 
     /**
      * 商品id

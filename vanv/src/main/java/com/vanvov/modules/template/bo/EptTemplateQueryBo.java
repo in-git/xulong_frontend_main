@@ -6,9 +6,6 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.util.Date;
-import com.fasterxml.jackson.annotation.JsonFormat;
-
 /**
  * 模板管理分页查询对象 ept_template
  *
@@ -27,7 +24,7 @@ public class EptTemplateQueryBo extends BaseEntity {
 	private String templateName;
 	/** 价签分辨率 */
 	@ApiModelProperty("价签分辨率")
-	private String templateResolution;
+	private Long templateResolution; //String
 	/** 价签颜色 */
 	@ApiModelProperty("价签颜色")
 	private String templateColor;

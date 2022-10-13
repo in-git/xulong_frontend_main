@@ -22,8 +22,8 @@ public class EptPriceTagQueryBo extends BaseEntity {
 	@ApiModelProperty("价签code")
 	private String tagCode;
 	/** 价签分辨率(尺寸) */
-	@ApiModelProperty("价签分辨率(尺寸)")
-	private String tagResolution;
+	@ApiModelProperty("价签分辨率（尺寸）")
+	private Long tagResolution; //String
 	/** 价签状态（0在线 1离线） */
 	@ApiModelProperty("价签状态（0在线 1离线）")
 	private String status;

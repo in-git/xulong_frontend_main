@@ -26,7 +26,7 @@ public class EptTemplateAddBo {
     /** 价签分辨率 */
     @ApiModelProperty("价签分辨率")
     @NotBlank(message = "价签分辨率不能为空")
-    private String templateResolution;
+    private Long templateResolution; //String
     /** 价签颜色 */
     @ApiModelProperty("价签颜色")
     @NotBlank(message = "价签颜色不能为空")

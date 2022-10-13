@@ -41,7 +41,7 @@ private static final long serialVersionUID=1L;
     private String mac;
 
     /** 价签分辨率 */
-    private String tagResolution;
+    private Long tagResolution; //String
 
     /** 价签颜色 */
     private String tagColor;

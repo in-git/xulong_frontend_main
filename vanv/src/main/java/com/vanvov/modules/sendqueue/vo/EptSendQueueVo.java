@@ -1,12 +1,13 @@
 package com.vanvov.modules.sendqueue.vo;
 
-import com.vanvov.common.annotation.Excel;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import java.math.BigDecimal;
-import java.util.Date;
+import com.vanvov.common.annotation.Excel;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+
+import java.math.BigDecimal;
+import java.util.Date;
 
 
 /**
@@ -31,7 +32,7 @@ public class EptSendQueueVo {
 	/** 价签分辨率（尺寸） */
 	@Excel(name = "价签分辨率（尺寸）")
     @ApiModelProperty("价签分辨率（尺寸）")
-    private String tagResolution;
+	private Long tagResolution; //String
 	/** 商品名称 */
 	@Excel(name = "商品名称")
 	@ApiModelProperty("商品名称")
