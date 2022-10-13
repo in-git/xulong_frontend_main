@@ -23,7 +23,7 @@ public class EmbeddedRegion implements Serializable {
 
     private String id;
 
-    @JSONField(name = "class")
+    @JSONField(name = "type")
     private String shapeClass;
     @JSONField(name = "w")
     private int width;
