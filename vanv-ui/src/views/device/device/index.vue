@@ -139,7 +139,7 @@
                 ></div>
               </div>
               <!-- 价签ID -->
-              <div v-text="v.tagCode" class=" absolute text-bold"></div>
+              <div v-text="v.tagCode" class="absolute text-bold"></div>
             </div>
 
             <!-- 没有图片显示的状态 -->
@@ -191,7 +191,7 @@
                   <div>
                     <x-text
                       text="-"
-                      class="text-center text-14 text-bold  text-warning"
+                      class="text-center text-14 text-bold text-warning"
                       :w="40"
                     ></x-text>
                   </div>
