@@ -42,9 +42,6 @@ export function keyMap() {
           lockAspectRatio: true,
         });
       },
-      keyup() {
-        console.log("uuup");
-      },
       desc: "长按等比缩放图形",
       keys: ["shift"],
     },

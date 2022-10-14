@@ -95,7 +95,7 @@ export default {
             h: row.height,
             desc: row.description,
             scale: parseFloat(row.scale),
-            resolution: row.resolutionId,
+            templateResolution: row.resolutionId,
           };
           this.stageList.push(item);
         }
@@ -144,9 +144,10 @@ export default {
   mounted() {
     /* 判断是更新|新增 */
     var templateId = this.$route.query.id;
+        this.listResolution();
     /* 如果模板数据 --不存在-- */
     if (!templateId) {
-      this.listResolution();
+  
       this.stage.mode = false;
       setStage.call(this, this.stage);
       return;

@@ -48,7 +48,7 @@ const state = {
     */
     mode: false,
     /* 价签尺寸ID */
-    resolution: "",
+    templateResolution: "",
     /* 设备颜色 */
     deviceColor: "黑白红",
   },

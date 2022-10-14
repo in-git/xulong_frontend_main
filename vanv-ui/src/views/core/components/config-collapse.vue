@@ -43,7 +43,6 @@ export default {
   },
   methods: {
     toggle() {
-      console.log("run");
       this.$emit("toggle");
     },
   },
