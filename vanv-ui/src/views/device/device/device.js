@@ -147,6 +147,10 @@ export default {
     };
   },
   methods: {
+    /* 根据价签尺寸筛选 */
+    filterBySize(item){
+      
+    },
     /* 路由跳转 */
     router(path){
       this.$router.push(path)
