@@ -6,14 +6,11 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.util.Date;
-import com.fasterxml.jackson.annotation.JsonFormat;
-
 /**
  * resolution分页查询对象 ept_resolution
  *
  * @author 文龙
- * @date 2022-10-11
+ * @date 2022-10-14
  */
 
 @Data
@@ -37,5 +34,8 @@ public class EptResolutionQueryBo extends BaseEntity {
 	/** 缩放尺寸 */
 	@ApiModelProperty("缩放尺寸")
 	private String scale;
+	/** 是否需要翻转（0：无须；1：需要） */
+	@ApiModelProperty("是否需要翻转（0：无须；1：需要）")
+	private Integer toRotate;
 
 }

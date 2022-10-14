@@ -2,19 +2,16 @@ package com.vanvov.modules.resolution.bo;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
-import java.util.Date;
-import javax.validation.constraints.*;
 
-import java.util.Date;
-import com.fasterxml.jackson.annotation.JsonFormat;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 
 /**
  * resolution编辑对象 ept_resolution
  *
  * @author 文龙
- * @date 2022-10-11
+ * @date 2022-10-14
  */
 @Data
 @ApiModel("resolution编辑对象")
@@ -47,4 +44,9 @@ public class EptResolutionEditBo {
     @ApiModelProperty("缩放尺寸")
     @NotBlank(message = "缩放尺寸不能为空")
     private String scale;
+
+    /** 是否需要翻转（0：无须；1：需要） */
+    @ApiModelProperty("是否需要翻转（0：无须；1：需要）")
+    @NotNull(message = "是否需要翻转（0：无须；1：需要）不能为空")
+    private Integer toRotate;
 }

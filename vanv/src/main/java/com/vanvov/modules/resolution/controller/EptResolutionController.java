@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * resolutionController
  *
  * @author 文龙
- * @date 2022-10-11
+ * @date 2022-10-14
  */
 @Api(value = "resolution控制器", tags = {"resolution管理"})
 @RequiredArgsConstructor(onConstructor_ = @Autowired)

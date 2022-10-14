@@ -3,7 +3,7 @@ package com.vanvov.modules.priceTag.controller;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.lang.Validator;
-import cn.hutool.core.util.StrUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.core.controller.BaseController;
@@ -25,6 +25,8 @@ import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagImportVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
+import com.vanvov.modules.resolution.domain.EptResolution;
+import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -60,11 +62,13 @@ public class EptPriceTagController extends BaseController {
     private final TokenService tokenService;
     private final IEptGoodsService iEptGoodsService;
     private final IEptTemplateService iEptTemplateService;
+    private final IEptResolutionService iEptResolutionService;
 
     @Autowired
     private ServerConfig serverConfig;
 
     private static final String PREVIEW_IMAGE_FORMAT = "bmp";
+    private static final int DEFAULT_ROTATE_DEGREE = -90; //逆时针90度（单位：角度）
 
     /**
      * 查询价签管理列表
@@ -237,10 +241,17 @@ public class EptPriceTagController extends BaseController {
 
         //Long goodsId = bo.getGoodsId();
         String imgSrc = bo.getImgSrc();
-        //String tagResolution = bo.getTagResolution();
+        Long tagResolutionId = bo.getTagResolution();
 
-        if (priceTag != null /*&& goodsId != null*/ && StrUtil.isAllNotEmpty(imgSrc/*, tagResolution*/)) { //ObjectUtil/ObjUtil.isAllNotEmpty(priceTag, goodsId, imgSrc, tagResolution)
-            bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
+        if (priceTag != null /*&& goodsId != null*/ && ObjectUtil.isAllNotEmpty(imgSrc, tagResolutionId)) {
+            EptResolution eptResolution = iEptResolutionService.getById(tagResolutionId);
+
+            if (eptResolution.getToRotate() == 0) {
+                bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
+            } else {
+                bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT, true, DEFAULT_ROTATE_DEGREE));
+            }
+
             return toAjax(iEptPriceTagService.updatePriceTag(bo));
         } else {
             return toAjax(false);

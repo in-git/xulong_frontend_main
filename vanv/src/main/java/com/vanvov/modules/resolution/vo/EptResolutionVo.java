@@ -1,8 +1,6 @@
 package com.vanvov.modules.resolution.vo;
 
 import com.vanvov.common.annotation.Excel;
-import com.fasterxml.jackson.annotation.JsonFormat;
-import java.util.Date;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -12,7 +10,7 @@ import lombok.Data;
  * resolution视图对象 mall_package
  *
  * @author 文龙
- * @date 2022-10-11
+ * @date 2022-10-14
  */
 @Data
 @ApiModel("resolution视图对象")
@@ -43,5 +41,9 @@ public class EptResolutionVo {
 	@Excel(name = "缩放尺寸")
 	@ApiModelProperty("缩放尺寸")
 	private String scale;
+	/** 是否需要翻转（0：无须；1：需要） */
+	@Excel(name = "是否需要翻转" , readConverterExp = "0=：无须；1：需要")
+	@ApiModelProperty("是否需要翻转（0：无须；1：需要）")
+	private Integer toRotate;
 
 }

@@ -37,6 +37,11 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
+      <el-form-item label="是否需要翻转" prop="toRotate">
+        <el-select v-model="queryParams.toRotate" placeholder="请选择是否需要翻转" clearable size="small">
+          <el-option label="请选择字典生成" value="" />
+        </el-select>
+      </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
         <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -99,6 +104,7 @@
       <el-table-column label="尺寸描述" align="center" prop="description" v-if="columns[3].visible"/>
       <el-table-column label="价签DPI" align="center" prop="dpi" v-if="columns[4].visible"/>
       <el-table-column label="缩放尺寸" align="center" prop="scale" v-if="columns[5].visible"/>
+      <el-table-column label="是否需要翻转" align="center" prop="toRotate" v-if="columns[6].visible"/>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
@@ -144,6 +150,11 @@
         </el-form-item>
         <el-form-item label="缩放尺寸" prop="scale">
           <el-input v-model="form.scale" placeholder="请输入缩放尺寸" />
+        </el-form-item>
+        <el-form-item label="是否需要翻转">
+          <el-radio-group v-model="form.toRotate">
+            <el-radio label="1">请选择字典生成</el-radio>
+          </el-radio-group>
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -194,6 +205,7 @@ export default {
         description: undefined,
         dpi: undefined,
         scale: undefined,
+        toRotate: undefined
       },
       // 列信息
       columns: [
@@ -203,6 +215,7 @@ export default {
         { key: 3, label: `尺寸描述`, visible: true },
         { key: 4, label: `价签DPI`, visible: true },
         { key: 5, label: `缩放尺寸`, visible: true },
+        { key: 6, label: `是否需要翻转`, visible: true }
       ],
       // 表单参数
       form: {},
@@ -217,6 +230,9 @@ export default {
         scale: [
           { required: true, message: "缩放尺寸不能为空", trigger: "blur" }
         ],
+        toRotate: [
+          { required: true, message: "是否需要翻转不能为空", trigger: "blur" }
+        ]
       }
     };
   },
@@ -252,10 +268,11 @@ export default {
         description: undefined,
         createBy: undefined,
         dpi: undefined,
-        scale: undefined,
         createTime: undefined,
+        scale: undefined,
         updateBy: undefined,
-        updateTime: undefined
+        updateTime: undefined,
+        toRotate: 0
       };
       this.resetForm("form");
     },

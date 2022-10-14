@@ -965,6 +965,7 @@ public class ImageBackendingUtils {
      * 获得指定url的图片的（2个）拆分图片对象的Base64字符串（Data URI格式，拼接）
      *
      * @param imageURL 来源图片的url地址
+     * @param imageType 来源图片的类型
      * @return 拼接起来的Base64字符串（以#分割）
      * @datetime Oct 03，2022 Mon 10:44
      * @remark 此方法为重载方法
@@ -973,6 +974,33 @@ public class ImageBackendingUtils {
         String strBase64Ret;
 
         BufferedImage image = ImgUtil.read(new URL(imageURL));
+
+        String[] strArrayBase64 = getBase64OfExtractedBufImg(image, imageType);
+
+        strBase64Ret = strArrayBase64[0] + "#" + strArrayBase64[1];
+
+        return strBase64Ret;
+    }
+
+    /**
+     * 获得指定url的图片的（2个）拆分图片对象的Base64字符串（Data URI格式，拼接）
+     *
+     * @param imageURL 来源图片的url地址
+     * @param imageType 来源图片的类型
+     * @param toRotate 来源图片是否要旋转处理
+     * @param degree 来源图片旋转处理的度数（单位：角度）
+     * @return 拼接起来的Base64字符串（以#分割）
+     * @datetime Oct 14，2022 Fri 11:48
+     * @remark 此方法为重载方法
+     */
+    public static String getBase64OfImageURL(String imageURL, String imageType, boolean toRotate, int degree) throws MalformedURLException {
+        String strBase64Ret;
+
+        BufferedImage image = ImgUtil.read(new URL(imageURL));
+
+        if (toRotate) {
+            image = (BufferedImage)ImgUtil.rotate(image, degree);
+        }
 
         String[] strArrayBase64 = getBase64OfExtractedBufImg(image, imageType);
 

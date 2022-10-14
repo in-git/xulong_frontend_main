@@ -11,7 +11,7 @@ import java.util.Date;
  * resolution对象 ept_resolution
  *
  * @author 文龙
- * @date 2022-10-11
+ * @date 2022-10-14
  */
 @Data
 @NoArgsConstructor
@@ -35,12 +35,12 @@ private static final long serialVersionUID=1L;
     /** 尺寸描述 */
     private String description;
 
-    /** 价签DPI */
-    private Long dpi;
-
     /** 创建者 */
     @TableField(fill = FieldFill.INSERT)
     private String createBy;
+
+    /** 价签DPI */
+    private Long dpi;
 
     /** 创建时间 */
     @TableField(fill = FieldFill.INSERT)
@@ -56,5 +56,8 @@ private static final long serialVersionUID=1L;
     /** 更新时间 */
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date updateTime;
+
+    /** 是否需要翻转（0：无须；1：需要） */
+    private Integer toRotate;
 
 }

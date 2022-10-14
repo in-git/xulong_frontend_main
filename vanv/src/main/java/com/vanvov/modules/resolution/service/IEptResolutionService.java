@@ -15,7 +15,7 @@ import java.util.List;
  * resolutionService接口
  *
  * @author 文龙
- * @date 2022-10-11
+ * @date 2022-10-14
  */
 public interface IEptResolutionService extends IServicePlus<EptResolution> {
 

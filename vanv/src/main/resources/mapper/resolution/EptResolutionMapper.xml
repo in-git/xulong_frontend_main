@@ -9,16 +9,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="width" column="width"/>
         <result property="height" column="height"/>
         <result property="description" column="description"/>
-        <result property="dpi" column="dpi"/>
         <result property="createBy" column="create_by"/>
+        <result property="dpi" column="dpi"/>
         <result property="createTime" column="create_time"/>
         <result property="scale" column="scale"/>
         <result property="updateBy" column="update_by"/>
         <result property="updateTime" column="update_time"/>
+        <result property="toRotate" column="toRotate"/>
     </resultMap>
 
     <sql id="selectEptResolutionVo">
-        p.resolution_id,p.width,p.height,p.description,p.dpi,p.create_by,p.create_time,p.scale,p.update_by,p.update_time
+        p.resolution_id,p.width,p.height,p.description,p.create_by,p.dpi,p.create_time,p.scale,p.update_by,p.update_time,p.toRotate
     </sql>
 
     <select id="listPage" resultType="com.vanvov.modules.resolution.vo.EptResolutionVo">
@@ -29,6 +30,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="qb.description != null  and qb.description != ''"> and p.description = #{qb.description}</if>
             <if test="qb.dpi != null "> and p.dpi = #{qb.dpi}</if>
             <if test="qb.scale != null  and qb.scale != ''"> and p.scale = #{qb.scale}</if>
+            <if test="qb.toRotate != null "> and p.toRotate = #{qb.toRotate}</if>
         </where>
     </select>
 

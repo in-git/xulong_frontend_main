@@ -12,7 +12,7 @@ import org.apache.ibatis.annotations.Param;
  * resolutionMapper接口
  *
  * @author 文龙
- * @date 2022-10-11
+ * @date 2022-10-14
  */
 public interface EptResolutionMapper extends BaseMapperPlus<EptResolution> {
 

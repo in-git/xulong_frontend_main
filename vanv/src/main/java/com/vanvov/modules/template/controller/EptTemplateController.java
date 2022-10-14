@@ -292,7 +292,7 @@ public class EptTemplateController extends BaseController {
         String strTplName = jsonStage.getString("name");
         String strScale = jsonStage.getString("scale");
         String strImgSrc = jsonStage.getString("imgSrc");
-        Long lngResolution = jsonStage.getLong("resolution");
+        Long lngResolution = jsonStage.getLong("templateResolution");
         String strColor = jsonStage.getString("deviceColor");
 
         //String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
@@ -363,7 +363,7 @@ public class EptTemplateController extends BaseController {
         String strTplName = jsonStage.getString("name");
         String strScale = jsonStage.getString("scale");
         String strImgSrc = jsonStage.getString("imgSrc");
-        Long lngResolution = jsonStage.getLong("resolution");
+        Long lngResolution = jsonStage.getLong("templateResolution");
         String strColor = jsonStage.getString("deviceColor");
 
         //String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
