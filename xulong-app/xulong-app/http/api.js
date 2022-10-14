@@ -17,3 +17,9 @@ import Request from "./http.js"
 	export function getPriceTag(tagId) {
 		return Request.get('/priceTag/priceTag/', tagId)
 	}
+
+	// 查询价签管理详细
+// 获取用户详细信息
+export function getInfo() {
+			return Request.get('/getInfo')
+}

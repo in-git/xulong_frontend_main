@@ -28,7 +28,7 @@
           :draggable="stage.draggable"
           :scale-ratio="stage.scale"
           :snap="true"
-          :snap-tolerance="5"
+          :snap-tolerance="2"
           :prevent-deactivation="stage.preventDeactivation"
           :onDrag="stageDrag"
           @resizing="stageResizing"

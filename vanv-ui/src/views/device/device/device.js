@@ -225,6 +225,7 @@ export default {
       });
     },
     saveAndSend() {
+      console.log(this.binding.data);
       saveAndSend(this.binding.data).then((res) => {
         if (res.code === 200) {
           this.$message.success("下发成功");
@@ -246,8 +247,6 @@ export default {
         }
       });
     },
-    /* 上线 */
-    online() {},
     /* 上一页 */
     prePage() {
       var { pageNum } = this.queryParams;

@@ -38,6 +38,8 @@ class Request {
 					// 判断是否存在拦截器
 					if (this.interceptor.response && typeof this.interceptor.response === 'function') {
 						let resInterceptors = this.interceptor.response(response);
+						var token = uni.getStorageSync('token');
+					
 						// 如果拦截器不返回false，就将拦截器返回的内容给this.$u.post的then回调
 						if (resInterceptors !== false) {
 							resolve(resInterceptors);
@@ -51,11 +53,17 @@ class Request {
 					}
 				} else {
 					if (response.statusCode == 200) {
+				
 						if (this.interceptor.response && typeof this.interceptor.response ===
 							'function') {
+								console.log(response.data.code);
+								if (!token ||response.data.code ===401) {
+									uni.navigateTo({
+										url: "/pages/login/login"
+									})
+								}
 							let resInterceptors = this.interceptor.response(response.data);
 							if (resInterceptors !== false) {
-
 								resolve(resInterceptors);
 							} else {
 								reject(response.data);
@@ -103,18 +111,10 @@ class Request {
 	}
 
 	constructor() {
-		var token = uni.getStorageSync('token');
-		if (!token) {
-			uni.navigateTo({
-				url: "/pages/login/login"
-			})
-		}
 		this.config = {
 			baseUrl: 'http://192.168.0.44:9020/epts-api', // 请求的根域名
 			// 默认的请求头
-			header: {
-				Authorization: token
-			},
+			header: {},
 			method: 'POST',
 			// 设置为json，返回后uni.request会对数据进行一次JSON.parse
 			dataType: 'json',
