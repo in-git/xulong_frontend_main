@@ -60,7 +60,7 @@
             <div class="filter absolute p-4" v-if="filter.show">
               <!--  -->
               <div class="f-title flex justify-between align-center">
-                <div>按绑定状态筛选</div>
+                <div class="text-bold">按绑定状态筛选</div>
                 <div @click="closeFilter" class="cursor-pointer">
                   <i class="el-icon-circle-close text-16 text-gray"></i>
                 </div>
@@ -80,7 +80,7 @@
                   ></i>
                 </li>
               </ul>
-              <div class="f-title">价签尺寸筛选</div>
+              <div class="f-title text-bold">价签尺寸筛选</div>
               <ul class="flex flex-wrap justify-between">
                 <li
                   v-for="(item, k) in resolutionList"
@@ -142,7 +142,10 @@
             ></div>
 
             <!-- 没有图片显示的状态 -->
-            <div class="flex justify-between no-tag-photo flex-s relative" v-else>
+            <div
+              class="flex justify-between no-tag-photo flex-s relative"
+              v-else
+            >
               <div class="text-gray text-8">没有相关图片显示</div>
             </div>
 
@@ -162,7 +165,7 @@
               <div v-if="v.templateId" class="binding-tag flex flex-s">
                 <el-tooltip
                   effect="dark"
-                  :content="'点击编辑模板:' + v.templateName"
+                  :content="v.templateName"
                   placement="top-start"
                 >
                   <el-button size="mini" type="text" @click="editTemplate(v)">
@@ -179,8 +182,8 @@
                 </el-tooltip>
               </div>
               <div v-else class="text-gray">
-                <el-button size="mini" type="text"   @click="router('/price-template/template-manager')">
-                  <span class="text-gray">去绑定</span>
+                <el-button size="mini" type="text" @click="router('/core')">
+                  <span class="text-gray">画模板</span>
                 </el-button>
               </div>
             </div>
