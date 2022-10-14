@@ -17,18 +17,18 @@
         </li>
         <li>
           <span class="text-nowrap text-gray">模板尺寸</span>
-          <span>{{ stage.w }}x{{ stage.h }}</span>
+          <span class="text-bold">{{ stage.w }}x{{ stage.h }}</span>
         </li>
         <li>
           <span class="text-nowrap text-gray">模板颜色</span>
-          <span>{{ stage.color }}</span>
+          <span class="text-bold">{{ stage.deviceColor }}</span>
         </li>
         <li>
           <span class="text-nowrap text-gray">已绑定价签个数</span>
-          <span v-if="stage.deviceList.length > 0">{{
-            stage.deviceList.length
-          }}</span>
-          <span v-else>未绑定</span>
+          <span v-if="stage.deviceList.length > 0" class="text-bold">
+            {{ stage.deviceList.length }}
+          </span>
+          <span v-else class="text-bold">未绑定</span>
         </li>
       </ul>
       <!-- 图片 -->
@@ -53,7 +53,12 @@
             </el-dropdown-menu>
           </el-dropdown>
         </div>
-        <el-button type="primary" @click="saveTpl" size="mini" v-if="!stage.mode">
+        <el-button
+          type="primary"
+          @click="saveTpl"
+          size="mini"
+          v-if="!stage.mode"
+        >
           <i class="el-icon-files"></i>
           <span>保存</span>
         </el-button>
@@ -67,7 +72,12 @@
 </template>
 
 <script>
-import { saveTpl, editTpl , batchUpdateByTpl,testSave} from "@/api/template/template";
+import {
+  saveTpl,
+  editTpl,
+  batchUpdateByTpl,
+  testSave,
+} from "@/api/template/template";
 import { mapGetters } from "vuex";
 import { togglePreview } from "../mixin/addon.store";
 import { setStage } from "../mixin/store";
@@ -121,15 +131,15 @@ export default {
           this.$message.error("保存出错");
         });
     },
-    batchUpdateByTpl(){
-          var data = {
+    batchUpdateByTpl() {
+      var data = {
         templateList: this.templateList,
         stage: this.stage,
       };
-      batchUpdateByTpl(data).then(res=>{
+      batchUpdateByTpl(data).then((res) => {
         console.log(res);
-      })
-    }
+      });
+    },
   },
   computed: {
     ...mapGetters(["preview", "stage", "templateList"]),

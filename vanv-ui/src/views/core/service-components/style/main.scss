@@ -88,9 +88,9 @@ $nav-height: 50px;
   position: absolute;
   transform-style: preserve-3d;
 }
-
+/* 元素选中的外框 */
 .subitem-active {
-  outline: 1px solid var(--primary) !important;
+  border: 1px solid var(--primary) !important;
 }
 
 .subitem-class {

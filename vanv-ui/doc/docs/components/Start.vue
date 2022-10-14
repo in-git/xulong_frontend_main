@@ -7,6 +7,9 @@
       <a href="http://192.168.0.31/epts" target="_blank">旧系统</a>
     </div>
     <div>
+      <a href="http://192.168.0.44/3000" target="_blank">APP页面</a>
+    </div>
+    <div>
       <a
         target="_blank"
         href="https://www.figma.com/file/yzStaCxbsCZAeq2uI9EGrT/xulong?node-id=0%3A1"
@@ -25,11 +28,6 @@
   </div>
 </template>
 
-<script>
-export default {
-  methods: {},
-};
-</script>
 
 <style lang="scss" scoped>
 button {

@@ -216,7 +216,11 @@
         prop="tagColor"
         :formatter="tagColorFormat"
         v-if="columns[6].visible"
-      />
+      >
+        <template slot-scope="scope">
+          <span>{{ scope.row.tagColor }}</span>
+        </template>
+      </el-table-column>
       <el-table-column
         label="绑定时间"
         align="center"
@@ -225,7 +229,10 @@
         v-if="columns[7].visible"
       >
         <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.bindingTime) }}</span>
+          <span v-if="scope.row.bindingTime">
+            {{ parseTime(scope.row.bindingTime) }}
+          </span>
+          <span v-else>空</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -236,7 +243,10 @@
         v-if="columns[8].visible"
       >
         <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.lastUpdateTime) }}</span>
+          <span v-if="scope.row.lastUpdateTime">{{
+            parseTime(scope.row.lastUpdateTime)
+          }}</span>
+          <span v-else>空</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -247,7 +257,10 @@
         v-if="columns[9].visible"
       >
         <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.lastOnlineTime) }}</span>
+          <span v-if="scope.row.lastOnlineTime">
+            {{ parseTime(scope.row.lastOnlineTime) }}
+          </span>
+          <span v-else>空</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -389,6 +402,6 @@
 
 <script>
 import data from "./data";
-import "in-less"
+import "in-less";
 export default data;
 </script>

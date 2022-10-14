@@ -152,6 +152,7 @@ export default {
       this.loading = true;
       listPriceTag(this.queryParams).then((response) => {
         this.priceTagList = response.rows;
+        console.log(  this.priceTagList );
         this.total = response.total;
         this.loading = false;
       });

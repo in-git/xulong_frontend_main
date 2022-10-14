@@ -34,8 +34,6 @@
           <div class="text-gray mr-4 text-10">
             共选中 <span class="text-blue">{{ getChecked().length }}</span> 项
           </div>
-          <el-button plain type="info" size="mini">批量上线</el-button>
-          <el-button plain type="info" size="mini">批量下线</el-button>
           <el-button plain type="info" size="mini">批量解绑商品</el-button>
           <el-button plain type="info" size="mini">批量解绑模板</el-button>
           <el-button plain type="danger" size="mini">批量删除</el-button>
@@ -84,8 +82,12 @@
               </ul>
               <div class="f-title">价签尺寸筛选</div>
               <ul class="flex flex-wrap justify-between">
-                <li v-for="(item, k) in resolutionList" :key="k">
-                  <el-tag type="info" size="mini">
+                <li
+                  v-for="(item, k) in resolutionList"
+                  :key="k"
+                  @click="filterBySize(item)"
+                >
+                  <el-tag type="primary" size="mini" class="cursor-pointer">
                     {{
                       item.width +
                       "x" +
@@ -139,7 +141,7 @@
                 ></div>
               </div>
               <!-- 价签ID -->
-              <div v-text="v.tagCode" class=" absolute text-bold"></div>
+              <div v-text="v.tagCode" class="absolute text-bold"></div>
             </div>
 
             <!-- 没有图片显示的状态 -->
@@ -191,7 +193,7 @@
                   <div>
                     <x-text
                       text="-"
-                      class="text-center text-14 text-bold  text-warning"
+                      class="text-center text-14 text-bold text-warning"
                       :w="40"
                     ></x-text>
                   </div>
