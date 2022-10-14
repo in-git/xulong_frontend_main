@@ -85,14 +85,17 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 		if(Validator.isNull(goodsId)) {
 			return;
 		}
+
 		//查询商品是否有绑定价签
 		LambdaQueryWrapper<EptPriceTag> wrapperPt = new LambdaQueryWrapper<>();
 		wrapperPt.eq(Validator.isNotNull(tagId), EptPriceTag::getTagId, tagId);
 		wrapperPt.eq(EptPriceTag::getGoodsId, goodsId);
 		List<EptPriceTag> priceTags = iEptPriceTagService.list(wrapperPt);
+
 		if(CollUtil.isEmpty(priceTags)) {
 			return;
 		}
+
 		//查询商品信息
 		EptGoods eptGoods = iEptGoodsService.getById(goodsId);
 		for(EptPriceTag priceTag : priceTags){
@@ -107,9 +110,10 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 			eptSendQueue.setStatus("1");
 			eptSendQueue.setTagCode(priceTag.getTagCode());
 			eptSendQueue.setTagResolution(priceTag.getTagResolution());
+
 			this.baseMapper.insert(eptSendQueue);
 		}
+
 		task.send(0, 1);
 	}
-
 }
