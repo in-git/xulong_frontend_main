@@ -210,6 +210,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      * @author zsj
      * @param tplId   模板标识
      * @param goodsId 商品标识
+     * @param toRotate 图片是否需要旋转
+     * @param degree 图片旋转角度
      * @return 图片的url和图片的Base64串表示（返给前端显示使用和后续传递给【保存&下发】功能）
      *          0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
      * @throws IOException
@@ -220,7 +222,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      *  接下来，可以【保存&下发】到价签（物理）设备
      */
     @Override
-    public String[] bindTplAndGoods(Long tplId, Long goodsId) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException {
+    public String[] bindTplAndGoods(Long tplId, Long goodsId, boolean toRotate, int degree) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException {
         String[] strArrayRet = null;
 
         // 生成写入图片文件的路径及其url
@@ -319,11 +321,20 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 }
             }
 
+            if (toRotate) {
+                image = (BufferedImage)ImgUtil.rotate(image, degree);
+            }
+
             ImageIO.write(image, PREVIEW_IMAGE_FORMAT, new File(strArrayPrepared[0]));
             strArrayRet = new String[]{strArrayPrepared[1], ImageBackendingUtils.getBase64OfBufferedImage(image, PREVIEW_IMAGE_FORMAT)};
         } else {
             strMetaDataOrPreview = template.getPreview();
             BufferedImage bufImage = ImgUtil.toImage(strMetaDataOrPreview.substring(strMetaDataOrPreview.indexOf(',') + 1));
+
+            if (toRotate) {
+                bufImage = (BufferedImage)ImgUtil.rotate(bufImage, degree);
+            }
+
             ImageIO.write(bufImage, PREVIEW_IMAGE_FORMAT, new File(strArrayPrepared[0]));
             strArrayRet = new String[]{strArrayPrepared[1], ImageBackendingUtils.getBase64OfBufferedImage(bufImage, PREVIEW_IMAGE_FORMAT)};
         }

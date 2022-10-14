@@ -1028,6 +1028,31 @@ public class ImageBackendingUtils {
     }
 
     /**
+     * 获得指定url的图片的（2个）拆分图片对象的Base64字符串（Data URI格式，拼接）
+     *
+     * @param image 来源图片对象
+     * @param imageType 源图片格式类型（如，png、jpg等）
+     * @param toRotate 来源图片是否要旋转处理
+     * @param degree 来源图片旋转处理的度数（单位：角度）
+     * @return 拼接起来的Base64字符串（以#分割）
+     * @datetime Oct 14，2022 Fri 16:03
+     * @remark 此方法为重载方法（暂未使用）
+     */
+    public static String getBase64OfBufferedImage(BufferedImage image, String imageType, boolean toRotate, int degree) throws MalformedURLException {
+        String strBase64Ret;
+
+        if (toRotate) {
+            image = (BufferedImage)ImgUtil.rotate(image, degree);
+        }
+
+        String[] strArrayBase64 = getBase64OfExtractedBufImg(image, imageType);
+
+        strBase64Ret = strArrayBase64[0] + "#" + strArrayBase64[1];
+
+        return strBase64Ret;
+    }
+
+    /**
      * 根据模板的图片地址生成其preview字段值（Base64串，Data URI格式）
      *
      * @param imageURL 模板的图片url
