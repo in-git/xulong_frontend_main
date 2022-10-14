@@ -4,6 +4,8 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.lang.Validator;
+import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.ReflectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -17,6 +19,10 @@ import com.vanvov.common.utils.PageUtils;
 import com.vanvov.common.utils.file.FileUploadUtils;
 import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.framework.config.ServerConfig;
+import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
+import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
+import com.vanvov.modules.goods.field.domain.EptGoodsField;
+import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.bo.EptPriceTagEditBo;
@@ -64,6 +70,10 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     private IEptTemplateService iEptTemplateService;
     @Autowired
     private IEptGoodsService iEptGoodsService;
+    @Autowired
+    private IEptGoodsFieldService iEptGoodsFieldService;
+    @Autowired
+    private IEptGoodsExpandService iEptGoodsExpandService;
 
     private static final String PREVIEW_IMAGE_FORMAT = "bmp";
 
@@ -295,14 +305,28 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                             String strAttriName = regionLocal.getFieldCode();
                             String strFirstLetter = strAttriName.split("")[0];
                             String strMethodName = "get" + strAttriName.replaceFirst(strFirstLetter, strFirstLetter.toUpperCase());
-                            Method getterMethod = EptGoods.class.getDeclaredMethod(strMethodName);
+                            ///Method getterMethod = EptGoods.class.getDeclaredMethod(strMethodName); //此调法，对于商品扩展字段如ASZ会报错
+                            String strText;
 
-                            try {
-                                regionLocal.setText(getterMethod.invoke(goods).toString()); //动态文本的占位被实际商品信息替换
-                            } catch (InvocationTargetException e) {
-                                e.printStackTrace(System.err);
+                            Method goodsMethod = ReflectUtil.getMethodByName(EptGoods.class, true, strMethodName);
+
+                            if (ObjectUtil.isNull(goodsMethod)) {
+                                EptGoodsField goodsField = iEptGoodsFieldService.getOne(new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getFieldCode, strAttriName));
+                                Long lngFieldId = goodsField.getFieldId();
+
+                                EptGoodsExpand goodsExpand = iEptGoodsExpandService.getOne(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goodsId).eq(EptGoodsExpand::getFieldId, lngFieldId));
+                                strText = goodsExpand.getValue();
+                            } else {
+                                strText = goodsMethod.invoke(goods).toString();
                             }
-                        } catch (NoSuchMethodException e) {
+
+                            ///try {
+                                ///regionLocal.setText(getterMethod.invoke(goods).toString()); //动态文本的占位被实际商品信息替换
+                                regionLocal.setText(strText); //动态文本的占位被实际商品信息替换
+                            ///} catch (InvocationTargetException e) {
+                                ///e.printStackTrace(System.err);
+                            ///}
+                        } catch (/*NoSuchMethodException | */InvocationTargetException e) {
                             e.printStackTrace(System.err);
                         }
                     }
