@@ -92,7 +92,6 @@ export default {
       previewBarCode(this.config).then((res) => {
         const img = new Image();
         img.src = res.data;
-        console.log("send", res);
         this.clear();
         img.onload = () => {
           setById.call(this, this.id, {

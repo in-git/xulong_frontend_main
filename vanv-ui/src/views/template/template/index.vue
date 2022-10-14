@@ -25,9 +25,9 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="价签分辨率" prop="templateResolution">
+      <el-form-item label="价签分辨率" prop="resolution">
         <el-input
-          v-model="queryParams.templateResolution"
+          v-model="queryParams.resolution"
           placeholder="请输入价签分辨率"
           clearable
           size="small"
@@ -150,11 +150,17 @@
       <el-table-column
         label="价签分辨率"
         align="center"
-        prop="templateResolution"
+        prop="resolution"
         v-if="columns[3].visible"
       >
         <template slot-scope="scope">
-          {{ scope.row }}
+          {{
+            scope.row.resolutionWidth +"x"+
+            scope.row.resolutionHeight +
+            "(" +
+            scope.row.resolutionDesc +
+            ")"
+          }}
         </template>
       </el-table-column>
       <el-table-column
@@ -171,13 +177,6 @@
         class-name="small-padding fixed-width"
       >
         <template slot-scope="scope">
-          <!-- <el-button
-            size="mini"
-            type="text"
-            icon="el-icon-edit"
-            @click="handleUpdate(scope.row)"
-            v-hasPermi="['template:template:edit']"
-          >修改</el-button>-->
           <el-button
             size="mini"
             type="text"
@@ -214,11 +213,8 @@
         <el-form-item label="模板名称" prop="templateName">
           <el-input v-model="form.templateName" placeholder="请输入模板名称" />
         </el-form-item>
-        <el-form-item label="价签分辨率" prop="templateResolution">
-          <el-input
-            v-model="form.templateResolution"
-            placeholder="请输入价签分辨率"
-          />
+        <el-form-item label="价签分辨率" prop="resolution">
+          <el-input v-model="form.resolution" placeholder="请输入价签分辨率" />
         </el-form-item>
         <el-form-item label="价签颜色" prop="templateColor">
           <el-input v-model="form.templateColor" placeholder="请输入价签颜色" />
@@ -306,7 +302,7 @@ export default {
         orderByColumn: "template_id",
         templateId: undefined,
         templateName: undefined,
-        templateResolution: undefined,
+        resolution: undefined,
         templateColor: undefined,
         templateStatus: undefined,
         templateData: undefined,
@@ -331,7 +327,7 @@ export default {
         templateName: [
           { required: true, message: "模板名称不能为空", trigger: "blur" },
         ],
-        templateResolution: [
+        resolution: [
           { required: true, message: "价签分辨率不能为空", trigger: "blur" },
         ],
         templateColor: [
@@ -381,8 +377,8 @@ export default {
           item.templateColor = this.tagColorFormat({
             tagColor: item.templateColor,
           });
-          item.templateResolution = this.resolutionFormat({
-            tagResolution: item.templateResolution,
+          item.resolution = this.resolutionFormat({
+            tagResolution: item.resolution,
           });
           return item;
         });
@@ -401,7 +397,7 @@ export default {
         id: undefined,
         templateId: undefined,
         templateName: undefined,
-        templateResolution: undefined,
+        resolution: undefined,
         templateColor: undefined,
         templateStatus: "0",
         templateData: undefined,

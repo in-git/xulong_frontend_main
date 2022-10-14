@@ -314,6 +314,14 @@
             size="mini"
             type="text"
             icon="el-icon-edit"
+            @click="$router.push('/price-template/tag-device')"
+          >
+            前往绑定
+          </el-button>
+          <el-button
+            size="mini"
+            type="text"
+            icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['priceTag:priceTag:edit']"
             >修改</el-button
@@ -324,8 +332,9 @@
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['priceTag:priceTag:remove']"
-            >删除</el-button
           >
+            删除
+          </el-button>
         </template>
       </el-table-column>
     </el-table>

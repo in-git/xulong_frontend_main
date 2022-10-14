@@ -251,7 +251,6 @@ export default {
       if (gw < 5 || gh < 5) return;
       this.group.w = gw;
       this.group.h = gh;
-      // console.log(this.group);
       this.group.show = true;
       this.group.list = Array.from(this.group.list);
       event.preventDefault();

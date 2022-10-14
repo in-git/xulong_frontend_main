@@ -76,7 +76,6 @@ import {
   saveTpl,
   editTpl,
   batchUpdateByTpl,
-  testSave,
 } from "@/api/template/template";
 import { mapGetters } from "vuex";
 import { togglePreview } from "../mixin/addon.store";
@@ -84,16 +83,7 @@ import { setStage } from "../mixin/store";
 export default {
   data() {
     return {
-      infoList: [
-        {
-          text: "模板尺寸",
-          value: "",
-        },
-        {
-          text: "模板颜色",
-          value: "红色",
-        },
-      ],
+     
     };
   },
   methods: {

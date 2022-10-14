@@ -15,7 +15,7 @@ import { listResolution } from "@/api/resolution/resolution";
 export default {
   mounted() {
     this.listPriceTag();
-    this.listResolution()
+    this.listResolution();
   },
   components: {
     BaseContainer,
@@ -25,6 +25,7 @@ export default {
   },
   data() {
     return {
+      /* 搜索的关键字 */
       keyword: "",
       /* 设备列表,核心 */
       devicedList: [],
@@ -148,20 +149,23 @@ export default {
   },
   methods: {
     /* 根据价签尺寸筛选 */
-    filterBySize(item){
-      
+    filterBySize(item) {
+      this.fadeList = this.devicedList;
+      this.fadeList = this.fadeList.filter((e) => {
+        return e.resolutionDesc === item.description;
+      });
     },
     /* 路由跳转 */
-    router(path){
-      this.$router.push(path)
+    router(path) {
+      this.$router.push(path);
     },
     /* 关闭筛选 */
     closeFilter() {
       this.filter.show = false;
     },
     /* 显示过滤条件 */
-    showFilter(){
-      this.filter.show = !this.filter.show
+    showFilter() {
+      this.filter.show = !this.filter.show;
     },
     /* 获取尺寸列表 */
     listResolution() {
@@ -310,15 +314,19 @@ export default {
         );
       });
     },
-    /* 获取所有模板 */
+    /* 获取对应尺寸的模板 */
     listTemplate(item) {
       listTemplate({
         pageSize: 8,
       }).then((res) => {
         this.template.list = [];
         this.template.active = -1;
-        console.log(res.rows);
-        this.template.list = res.rows;
+        this.template.list = res.rows.filter((e) => {
+          return (
+            e.resolutionDesc === item.resolutionDesc &&
+            item.resolutionHeight === e.resolutionHeight
+          );
+        });
       });
     },
     /* 鼠标右键 */
@@ -333,13 +341,13 @@ export default {
     },
     /* 全选所有 */
     selectAll() {
-      this.devicedList.forEach((item) => {
+      this.fadeList.forEach((item) => {
         item.checked = true;
       });
     },
     /* 反选所有 */
     unSelectAll() {
-      this.devicedList.forEach((item) => {
+      this.fadeList.forEach((item) => {
         item.checked = false;
       });
       this.isSelectAll = false;

@@ -85,7 +85,6 @@ export default {
       var maxIndex = Math.max(...list);
       swapIndex.call(this, item.z, maxIndex);
       var target = findItemBydIndex.call(this, maxIndex);
-      console.log(target, item);
       if (!target) return;
       let temp = item.z;
       item.z = target.z;

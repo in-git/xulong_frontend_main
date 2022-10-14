@@ -24,12 +24,12 @@
 					<!-- 价格 -->
 					<view class="price">
 						<view>
-							<view v-text="item.memberPrice" v-if="item.memberPrice"></view>
+							<view v-text="item.memberPrice" v-if="item.memberPrice" class=" text-bold"></view>
 							<view v-else>空</view>
 							<view class="text-gray text-small">会员价</view>
 						</view>
 						<view>
-							<view v-text="item.salePrice" v-if="item.salePrice"></view>
+							<view v-text="item.salePrice" v-if="item.salePrice" class=" text-bold"></view>
 							<view v-else>空</view>
 							<view class="text-gray text-small">零售价</view>
 						</view>
@@ -66,20 +66,25 @@
 </script>
 
 <style lang="scss">
-	.goods-list {}
+	.goods-list {
+		background-color: #f5f5f5;
+	}
 
 	.card {
 		display: flex;
 		margin-bottom: 30rpx;
+		background-color: white;
+		align-items: center;
 
 		image {
 			flex: 1;
-			height: 170rpx;
+			height: 140rpx;
 			margin-right: 20rpx;
 			border-radius: 10rpx;
 		}
 
 		.info {
+			padding: 10rpx;
 			flex: 2;
 			font-size: 24rpx;
 			display: flex;

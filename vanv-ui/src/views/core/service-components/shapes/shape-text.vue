@@ -282,7 +282,6 @@ export default {
         this.position = item.textPosition;
         this.bgcolor = item.bgcolor;
         this.textColor = item.textColor;
-        console.log(item.text);
         this.text = item.text;
       },
       immediate: true,

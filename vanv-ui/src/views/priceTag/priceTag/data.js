@@ -152,7 +152,6 @@ export default {
       this.loading = true;
       listPriceTag(this.queryParams).then((response) => {
         this.priceTagList = response.rows;
-        console.log(  this.priceTagList );
         this.total = response.total;
         this.loading = false;
       });
@@ -225,7 +224,6 @@ export default {
     handleUpdate(row) {
       this.reset();
       const tagId = row.tagId || this.ids;
-      console.log(tagId);
       getPriceTag(tagId).then((response) => {
         this.form = response.data;
         this.eptResolutionList = response.data.eptResolutionList;
@@ -235,7 +233,6 @@ export default {
     },
     /** 提交按钮 */
     submitForm() {
-      console.log(this.form);
       this.$refs["form"].validate((valid) => {
         if (valid) {
           this.form.eptResolutionList = this.eptResolutionList;
