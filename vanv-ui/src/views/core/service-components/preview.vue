@@ -117,7 +117,7 @@ export default {
             this.$message.success("添加成功");
           }
         })
-        .catch((err) => {
+        .catch(() => {
           this.$message.error("保存出错");
         });
     },

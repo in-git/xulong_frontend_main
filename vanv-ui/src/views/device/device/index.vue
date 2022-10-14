@@ -165,7 +165,7 @@
               <div v-if="v.templateId" class="binding-tag flex flex-s">
                 <el-tooltip
                   effect="dark"
-                  :content="v.templateName"
+                  :content="!!v.templateName ? v.templateName : '模板已删除'"
                   placement="top-start"
                 >
                   <el-button size="mini" type="text" @click="editTemplate(v)">
@@ -442,27 +442,28 @@
               <!-- 商品列表 -->
               <div v-if="modeOfView == 'goods-table'">
                 <ul>
-                  <el-table :data="goodsList" style="width: 100%">
+                  <el-table
+                    :data="goodsList"
+                    style="width: 100%"
+                    highlight-current-row
+                    @current-change="selectGoods"
+                  >
+                 
                     <el-table-column
                       prop="goodsName"
                       label="商品名字"
                       width="180"
                     >
+                      <template slot-scope="scope">
+                       <div v-if="scope.row.goodsName">{{scope.row.goodsName}}</div>
+                       <div v-else>没有商品名</div>
+                      </template>
                     </el-table-column>
                     <el-table-column prop="salePrice" label="售价" width="180">
                     </el-table-column>
                     <el-table-column prop="createTime" label="创建时间">
                     </el-table-column>
                     <el-table-column prop="memberPrice" label="会员价">
-                    </el-table-column>
-                    <el-table-column label="操作">
-                      <template slot-scope="scope">
-                        <el-button
-                          size="mini"
-                          @click="selectGoods(scope.row, scope.$index)"
-                          >选择商品
-                        </el-button>
-                      </template>
                     </el-table-column>
                   </el-table>
                 </ul>
