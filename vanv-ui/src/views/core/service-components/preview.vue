@@ -127,7 +127,10 @@ export default {
         stage: this.stage,
       };
       batchUpdateByTpl(data).then((res) => {
-        console.log(res);
+        if(res.code === 200){
+          this.$message.success("批量下发成功")
+          this.closeThisPage()
+        }
       });
     },
   },

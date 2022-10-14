@@ -22,7 +22,7 @@ export function addPriceTag(data) {
   return request({
     url: '/priceTag/priceTag',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -31,7 +31,7 @@ export function updatePriceTag(data) {
   return request({
     url: '/priceTag/priceTag',
     method: 'put',
-    data: data
+    data
   })
 }
 

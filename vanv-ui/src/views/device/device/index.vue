@@ -499,7 +499,8 @@
             </div>
 
             <!-- 绑定 -->
-            <div class="binding-action flex justify-right">
+            <div class="binding-action flex justify-between">
+              <el-button type="info" size="mini">升级硬件</el-button>
               <el-button
                 type="primary"
                 size="mini"

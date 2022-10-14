@@ -157,15 +157,15 @@
 	}
 
 	.card {
-		border-radius: 20rpx;
+		border-radius: 10rpx;
 		overflow: hidden;
 		margin-top: 50rpx;
 		background-color: white;
-
 		image {
 			height: 300rpx;
 			background-color: #eee;
 			width: 100%;
+			filter: brightness(90%);
 		}
 
 		.info {

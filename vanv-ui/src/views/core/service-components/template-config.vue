@@ -99,7 +99,7 @@ export default {
           };
           this.stageList.push(item);
         }
-           this.selectItem(this.stageList[0], 0);
+        this.selectItem(this.stageList[0], 0);
       });
     },
     /* 跳转 */
@@ -144,10 +144,9 @@ export default {
   mounted() {
     /* 判断是更新|新增 */
     var templateId = this.$route.query.id;
-        this.listResolution();
+    this.listResolution();
     /* 如果模板数据 --不存在-- */
     if (!templateId) {
-  
       this.stage.mode = false;
       setStage.call(this, this.stage);
       return;
@@ -161,6 +160,7 @@ export default {
       var { stage, templateList } = JSON.parse(data);
       /* 将模式改成更新模式 */
       stage.mode = true;
+      stage.id = templateId;
       setStage.call(this, stage);
       stageToCenter.call(this);
       setTemplateList.call(this, templateList);

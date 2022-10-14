@@ -51,8 +51,8 @@
 
 				</view>
 				<view class="card-info">
-					<view v-text="item.goodsName"></view>
 					<view v-text="item.tagCode" class="tag-id"></view>
+					<view v-text="item.goodsName" class="text-gray"></view>
 				</view>
 			</view>
 
@@ -92,7 +92,7 @@
 			selectItem(item) {
 				uni.$emit("device", item)
 				uni.navigateTo({
-					url: "/pages/device/device?id="+item.tagId
+					url: "/pages/device/device?id=" + item.tagId
 				})
 			}
 		}
@@ -141,29 +141,33 @@
 
 		.card {
 
-			height: 250rpx;
+			height: 180rpx;
 			border: #eee solid 2rpx;
 
 			image {
 				background-color: #eee;
 				width: 100%;
-				height: 200rpx;
+				height: 120rpx;
+				filter: brightness(90%);
 			}
 
 			.card-info {
 				display: flex;
 				justify-content: space-between;
 				padding: 0 20rpx;
+				height: calc(180rpx - 120rpx);
+				line-height: calc(180rpx - 120rpx);
 			}
 		}
 	}
 
 	.card {
-		.tag-id{
+		.tag-id {
 			max-width: 100rpx;
 			overflow: hidden;
 			text-overflow: ellipsis;
 			text-align: center;
+			white-space: nowrap;
 			width: 200rpx;
 			font-weight: bold;
 		}

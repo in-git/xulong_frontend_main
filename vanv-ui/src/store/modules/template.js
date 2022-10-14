@@ -51,6 +51,7 @@ const state = {
     templateResolution: "",
     /* 设备颜色 */
     deviceColor: "黑白红",
+    id:""
   },
   templateList: [],
 

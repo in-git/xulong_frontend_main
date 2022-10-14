@@ -7,12 +7,28 @@
 				</view>
 			</view>
 			<view class="info-list text-center">
-				<view v-for="n in 3">
+				
+				<view class="item">
 					<view class="text-gray desc">
-						职位
+						昵称
 					</view>
-					<view>
-						产品经理
+					<view v-text="userInfo.nickName" class=" text-bold">
+					</view>
+				</view>
+				
+				<view class="item">
+					<view class="text-gray desc">
+						角色
+					</view>
+					<view v-text="userInfo.remark" class=" text-bold">
+					</view>
+				</view>
+				
+				<view class="item">
+					<view class="text-gray desc">
+						手机号码
+					</view>
+					<view v-text="userInfo.phonenumber" class=" text-bold">
 					</view>
 				</view>
 
@@ -38,6 +54,9 @@
 	import rocket from "../../static/rocket.svg"
 	import house from "../../static/house.svg"
 	import device1 from "../../static/device1.svg"
+	import {
+		getInfo
+	} from "../../http/api"
 	export default {
 		data() {
 			return {
@@ -73,7 +92,8 @@
 						src: device1,
 						router: "/pages/device-list/device-list"
 					},
-				]
+				],
+				userInfo: {}
 			}
 		},
 		methods: {
@@ -81,9 +101,15 @@
 				uni.navigateTo({
 					url
 				})
-			}
+			},
 		},
+		mounted() {
 
+			getInfo().then(res => {
+				this.userInfo = res.data.user;
+				console.log(this.userInfo);
+			})
+		}
 	}
 </script>
 
@@ -121,7 +147,9 @@
 	.info-list {
 		display: flex;
 		justify-content: space-between;
-
+.item{
+	flex: 1;
+}
 		.desc {
 			margin-bottom: 25rpx;
 		}
@@ -134,5 +162,9 @@
 	.divider-line {
 		margin-top: 50rpx;
 		margin-bottom: 20rpx;
+	}
+
+	.text-bold {
+		font-weight: bold;
 	}
 </style>
