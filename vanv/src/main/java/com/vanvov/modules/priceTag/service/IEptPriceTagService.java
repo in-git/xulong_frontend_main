@@ -79,6 +79,7 @@ public interface IEptPriceTagService extends IServicePlus<EptPriceTag> {
      * @author zsj
      * @param tplId 模板标识
      * @param goodsId 商品标识
+     * @param toRotate 图像是否需要旋转
      * @return 图片的url和图片的Base64串表示（返给前端）
      *          0: 图片的url；1:图片的Base64串表示
      * @throws IOException
@@ -87,7 +88,7 @@ public interface IEptPriceTagService extends IServicePlus<EptPriceTag> {
      * @throws WriterException
      * @remark Oct 02, 2022 Sun 21:17
      */
-    String[] bindTplAndGoods(Long tplId, Long goodsId) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException;
+    String[] bindTplAndGoods(Long tplId, Long goodsId, boolean toRotate, int degree) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException;
 
     /**
      * 价签模块-绑定模板和商品形成价签实例（紧接着下发到价签设备）

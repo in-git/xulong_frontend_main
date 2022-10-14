@@ -19,6 +19,8 @@ import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.modules.resolution.domain.EptResolution;
+import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.template.bo.EptTemplateAddBo;
 import com.vanvov.modules.template.bo.EptTemplateEditBo;
 import com.vanvov.modules.template.bo.EptTemplateQueryBo;
@@ -59,6 +61,7 @@ public class EptTemplateController extends BaseController {
     private final IEptTemplateService iEptTemplateService;
     private final IEptGoodsService iEptGoodsService;
     private final IEptPriceTagService iEptPriceTagService;
+    private final IEptResolutionService iEptResolutionService;
 
     private static final String CHARSET = "utf-8";
 
@@ -71,6 +74,7 @@ public class EptTemplateController extends BaseController {
     private static final int LOGO_HEIGHT = 60;
 
     private static final String PREVIEW_IMAGE_FORMAT = "bmp";
+    private static final int DEFAULT_ROTATE_DEGREE = -90; //逆时针90度（单位：角度）
 
     @Autowired
     private ServerConfig serverConfig;
@@ -312,7 +316,13 @@ public class EptTemplateController extends BaseController {
             lngGoodsId = tpvLocal.getGoodsId();
             lngPriceTagId = tpvLocal.getTagId();
 
-            strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId);
+            EptResolution eptResolution = iEptResolutionService.getById(lngResolution);
+
+            if (eptResolution.getToRotate() == 0) {
+                strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0);
+            } else {
+                strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, true, DEFAULT_ROTATE_DEGREE);
+            }
 
             iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getImgSrc, strArrayUrlBase64[0]).eq(EptPriceTag::getTagId, lngPriceTagId).update();
             tpvLocal.setTagPhoto(strArrayUrlBase64[1]);
