@@ -95,7 +95,7 @@ export default {
             h: row.height,
             desc: row.description,
             scale: parseFloat(row.scale),
-            templateResolution: row.resolutionId,
+            resolution: row.resolutionId,
           };
           this.stageList.push(item);
         }

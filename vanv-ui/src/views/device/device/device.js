@@ -15,7 +15,7 @@ import { listResolution } from "@/api/resolution/resolution";
 export default {
   mounted() {
     this.listPriceTag();
-    this.listResolution()
+    this.listResolution();
   },
   components: {
     BaseContainer,
@@ -25,6 +25,7 @@ export default {
   },
   data() {
     return {
+      /* 搜索的关键字 */
       keyword: "",
       /* 设备列表,核心 */
       devicedList: [],
@@ -148,20 +149,18 @@ export default {
   },
   methods: {
     /* 根据价签尺寸筛选 */
-    filterBySize(item){
-      
-    },
+    filterBySize(item) {},
     /* 路由跳转 */
-    router(path){
-      this.$router.push(path)
+    router(path) {
+      this.$router.push(path);
     },
     /* 关闭筛选 */
     closeFilter() {
       this.filter.show = false;
     },
     /* 显示过滤条件 */
-    showFilter(){
-      this.filter.show = !this.filter.show
+    showFilter() {
+      this.filter.show = !this.filter.show;
     },
     /* 获取尺寸列表 */
     listResolution() {

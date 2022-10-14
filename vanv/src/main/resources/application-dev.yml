@@ -79,8 +79,8 @@ spring:
         max-wait: -1ms
 
 mqtt:
-  #192.168.0.164
-  url: tcp://192.168.0.64:1883
+  # 这里必须填写自己主机的IP,硬件与其保持一致
+  url: tcp://192.168.0.44:1883
   clientId: epts_dev
   userName: admin
   password: 123456

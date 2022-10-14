@@ -310,6 +310,12 @@
         class-name="small-padding fixed-width"
       >
         <template slot-scope="scope">
+              <el-button
+            size="mini"
+            type="text"
+            icon="el-icon-edit"
+            @click="$router.push('/price-template/tag-device')"
+          >前往绑定</el-button>
           <el-button
             size="mini"
             type="text"

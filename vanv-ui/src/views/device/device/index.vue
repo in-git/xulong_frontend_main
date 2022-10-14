@@ -128,26 +128,24 @@
             @click="toggleChecked(v)"
             @dblclick="openBindView(v)"
           >
+            <!-- 价签信息 -->
+            <div class="text-center flex justify-between tag-info px-2 py-1">
+              <el-tag v-text="v.tagCode" size="mini" type="primary"> </el-tag>
+              <el-tag v-text="comResolution(v)" size="mini" type="info">
+              </el-tag>
+            </div>
             <!-- 首页显示的图片 -->
             <div
               class="flex justify-between tag-photo cursor-pointer relative"
               :style="{ backgroundImage: `url(${v.imgSrc})` }"
               v-if="v.imgSrc"
-            >
-              <div class="text-center flex-1">
-                <div
-                  class="text-gray text-8 tag-size"
-                  v-text="comResolution(v)"
-                ></div>
-              </div>
-              <!-- 价签ID -->
-              <div v-text="v.tagCode" class="absolute text-bold"></div>
-            </div>
+            ></div>
 
             <!-- 没有图片显示的状态 -->
-            <div class="flex justify-between tag-photo flex-s" v-else>
+            <div class="flex justify-between no-tag-photo flex-s relative" v-else>
               <div class="text-gray text-8">没有相关图片显示</div>
             </div>
+
             <!-- 商品名 -->
             <div class="mt-2 flex justify-between align-center">
               <div class="flex">
@@ -181,25 +179,23 @@
                 </el-tooltip>
               </div>
               <div v-else class="text-gray">
-                <el-button size="mini" type="text">
+                <el-button size="mini" type="text"   @click="router('/price-template/template-manager')">
                   <span class="text-gray">去绑定</span>
                 </el-button>
               </div>
             </div>
             <!-- 底部信息 -->
             <div class="mt-1 flex align-center justify-between text-center">
-              <el-tooltip :content="v.tagCode" placement="top">
+              <div>
                 <div>
-                  <div>
-                    <x-text
-                      text="-"
-                      class="text-center text-14 text-bold text-warning"
-                      :w="40"
-                    ></x-text>
-                  </div>
-                  <div class="text-8">温度</div>
+                  <x-text
+                    text="-"
+                    class="text-center text-14 text-bold text-warning"
+                    :w="40"
+                  ></x-text>
                 </div>
-              </el-tooltip>
+                <div class="text-8">温度</div>
+              </div>
 
               <el-divider direction="vertical"></el-divider>
               <div class="flex flex-col">
@@ -252,7 +248,12 @@
         </ul>
         <div v-else class="w-50 m-auto text-center">
           <empty :desc="'暂时没有发现价签'"></empty>
-          <el-button type="primary" size="mini" class="mt-4">
+          <el-button
+            type="primary"
+            size="mini"
+            class="mt-4"
+            @click="router('/price-template/template-manager')"
+          >
             <span>添加一个</span>
           </el-button>
         </div>
@@ -496,7 +497,12 @@
 
             <!-- 绑定 -->
             <div class="binding-action flex justify-right">
-              <el-button type="primary" size="mini" @click="saveAndSend">
+              <el-button
+                type="primary"
+                size="mini"
+                @click="saveAndSend"
+                :disabled="!binding.data.goodsId || !binding.data.templateId"
+              >
                 保存&下发
               </el-button>
             </div>
@@ -531,6 +537,7 @@
 import xHelp from "@/views/components/x-help.vue";
 import data from "./device";
 import XImage from "@/views/components/x-image.vue";
+import "in-less";
 export default {
   components: { xHelp, XImage },
   mixins: [data],
