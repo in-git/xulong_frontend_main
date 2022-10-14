@@ -1,6 +1,7 @@
 package com.vanvov.modules.template.controller;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
@@ -370,6 +371,10 @@ public class EptTemplateController extends BaseController {
         //if (dictArrayMapping == null) {
         //return toAjax(false);
         //}
+
+        if (!ObjectUtil.isAllNotEmpty(lngResolution, strColor)) { //分辨率和颜色是必填信息（且无缺省值）
+            return toAjax(false);
+        }
 
         EptTemplate eptTemplate = new EptTemplate();
 
