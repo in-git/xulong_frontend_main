@@ -8,6 +8,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.util.Date;
 
 /**
@@ -31,7 +32,7 @@ public class EptPriceTagEditBo {
 
     /** 价签分辨率 */
     @ApiModelProperty("价签分辨率")
-    @NotBlank(message = "价签分辨率不能为空")
+    @NotNull(message = "价签分辨率不能为空")
     private Long tagResolution; //String
 
     /** 价签颜色 */

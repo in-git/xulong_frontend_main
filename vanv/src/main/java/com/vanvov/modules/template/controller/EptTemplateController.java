@@ -434,6 +434,7 @@ public class EptTemplateController extends BaseController {
         if (zoneType.equals("rect")) {
             Shape shape = BeanUtil.toBean(zoneShape, Shape.class); //(Shape)zoneShape; //cannot be cast to
 
+            System.out.println("shape.getBgcolor()=" + shape.getBgcolor()); //red（来自父类Zone）
             System.out.println("shape.getFontFamily()=" + shape.getFontFamily()); //null
             System.out.println("shape.getBorderStyle()=" + shape.getBorderStyle()); //null
         }
@@ -444,8 +445,10 @@ public class EptTemplateController extends BaseController {
         if (zoneType.equals("barcode")) {
             BarCode barcode = BeanUtil.toBean(zoneBarcode, BarCode.class); //(BarCode)zoneBarcode; //...
 
-            System.out.println("barcode.getBarcodeConfig().isShowText()=" + barcode.getBarcodeConfig().isShowText()); //NullPointerException
-            System.out.println("barcode.getBarcodeConfig().getBartext()=" + barcode.getBarcodeConfig().getBartext()); //...
+            //System.out.println("barcode.getBarcodeConfig().isShowText()=" + barcode.getBarcodeConfig().isShowText()); //NullPointerException
+            //System.out.println("barcode.getBarcodeConfig().getBartext()=" + barcode.getBarcodeConfig().getBartext()); //...
+            System.out.println("barcode.isShow()=" + barcode.isShow()); //true（来自父类Zone）
+            System.out.println("barcode.getDesc()=" + barcode.getDesc()); //条形码（来自父类Zone）
         }
 
         return AjaxResult.success("Looks well", tpl);
