@@ -250,11 +250,11 @@
                 </div>
               </div>
               <el-divider direction="vertical"></el-divider>
-              <div>
+              <div ref="action">
                 <el-button
                   type="primary"
                   size="mini"
-                  @click.stop="itemContextmenu(v)"
+                  @click.stop="itemContextmenu(v,k)"
                   class="py-1 px-2"
                 >
                   <span>操作</span>

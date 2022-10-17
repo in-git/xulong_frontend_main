@@ -370,7 +370,6 @@ export default {
     listPriceTag() {
       listPriceTag(this.queryParams).then((res) => {
         // this.devicedList = [];
-        console.log(res);
         for (let index = 0; index < res.rows.length; index++) {
           res.rows[index].checked = false;
           this.devicedList.push(res.rows[index]);
@@ -399,31 +398,36 @@ export default {
       });
     },
     /* 鼠标右键 */
-    itemContextmenu(item) {
+    itemContextmenu(item, index) {
       this.unSelectAll();
       item.checked = true;
       const { x, y } = window.event;
       window.event.preventDefault();
+      this.menu.show = true;
+      this.menu.tempData = item;
       this.$nextTick(() => {
+     
         const menu = this.$refs.menu;
-        var {  height,  width } = menu.getBoundingClientRect();
-        const maxH = window.innerHeight - height;
-        const maxW = window.innerWidth - width;
-        if (maxH <= y) {
+        var { height, width } = menu.getBoundingClientRect();
+        const maxH = window.innerHeight ;
+        const maxW = window.innerWidth ;
+        if (y+height >= maxH) {
           this.menu.y = window.innerHeight - height;
         } else {
           this.menu.y = y;
         }
+        console.log(x ,width,maxW);
+        if (x + width > maxW) {
 
-        if (maxW <= x) {
           this.menu.x = window.innerWidth - width;
         } else {
           this.menu.x = x;
         }
-
-        this.menu.show = true;
-        this.menu.tempData = item;
       });
+      function setPosition() {
+      
+
+      }
     },
     /* 全选所有 */
     selectAll() {
