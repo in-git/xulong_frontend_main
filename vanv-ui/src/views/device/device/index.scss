@@ -62,7 +62,7 @@ $primary: #1890ff;
       background-color: #f5f5f5;
       border-radius: 2px;
       background-repeat: no-repeat;
-      background-size: cover;
+      background-size: contain;
       background-position: center;
       border: 1px solid #eee;
     }
@@ -254,9 +254,9 @@ div.progress {
   border-bottom-left-radius: 0;
   position: relative;
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: contain;
   background-position: center;
-  filter: blur(1px) brightness(94%);
+  filter: blur(1px) brightness(96%);
 
   &:hover {
     filter: none;

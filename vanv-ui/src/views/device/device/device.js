@@ -16,6 +16,7 @@ export default {
   mounted() {
     this.listPriceTag();
     this.listResolution();
+    this.scrollToBottom();
   },
   components: {
     BaseContainer,
@@ -32,9 +33,12 @@ export default {
       /* 查询参数 */
       queryParams: {
         pageNum: 1,
-        pageSize: 60,
+        pageSize: 20,
         status: undefined,
+        /* 总页数,本地计算所得 */
         totalPage: 0,
+        /* 总条数 */
+        total: -0,
       },
       /* 鼠标右键 */
       menu: {
@@ -43,6 +47,12 @@ export default {
         show: false,
         list: [
           /* 打开绑定 */
+          {
+            text: "解绑商品",
+            action: () => {
+              this.unbindGoods();
+            },
+          },
           {
             text: "绑定",
             action: () => {
@@ -60,6 +70,8 @@ export default {
             },
           },
         ],
+        /* 菜单临时寄存数据 */
+        tempData: null,
       },
       /* 绑定界面 */
       binding: {
@@ -148,6 +160,33 @@ export default {
     };
   },
   methods: {
+    /* 解绑商品 */
+    unbindGoods() {
+      this.menu.tempData.goodsId = null;
+      updatePriceTag(this.menu.tempData).then((res) => {
+        if(res.code === 200){
+          this.$message.success("成功解绑商品");
+          this.refresh()
+        }
+      });
+    },
+    // 刷新价签
+    refresh() {
+      this.devicedList = [];
+      this.listPriceTag();
+      this.queryParams.pageNum = 1;
+    },
+    /* 滚动到底部触发翻页 */
+    scrollToBottom() {
+      window.addEventListener("scroll", () => {
+        const scrollTop = document.scrollingElement.scrollTop;
+        const clientHeight = document.scrollingElement.clientHeight;
+        const scrollHeight = document.scrollingElement.scrollHeight;
+        if (scrollTop + clientHeight === scrollHeight) {
+          this.nextPage();
+        }
+      });
+    },
     /* 根据价签尺寸筛选 */
     filterBySize(item) {
       this.fadeList = this.devicedList;
@@ -301,13 +340,15 @@ export default {
     /* 查询列表信息 */
     listPriceTag() {
       listPriceTag(this.queryParams).then((res) => {
-        this.devicedList = [];
+        // this.devicedList = [];
+        console.log(res);
         for (let index = 0; index < res.rows.length; index++) {
           res.rows[index].checked = false;
           this.devicedList.push(res.rows[index]);
-          this.fadeList = this.devicedList;
         }
+        this.fadeList = this.devicedList;
         // this.devicedList = res.rows;
+        this.queryParams.total = res.total;
         this.queryParams.totalPage = Math.ceil(
           res.total / this.queryParams.pageSize
         );
@@ -337,6 +378,7 @@ export default {
       this.menu.x = x;
       this.menu.y = y;
       this.menu.show = true;
+      this.menu.tempData = item;
     },
     /* 全选所有 */
     selectAll() {

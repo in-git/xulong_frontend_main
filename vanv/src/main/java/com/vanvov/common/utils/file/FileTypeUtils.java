@@ -1,13 +1,8 @@
 package com.vanvov.common.utils.file;
 
 import org.apache.commons.lang3.StringUtils;
-import sun.misc.BASE64Encoder;
 
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.IOException;
 
 /**
  * 文件类型工具类
