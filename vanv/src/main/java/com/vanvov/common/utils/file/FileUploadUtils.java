@@ -268,4 +268,37 @@ public class FileUploadUtils
 		}
     	return urls.substring(0, urls.length() - 1);
     }
+
+    /**
+    * @author zsj
+    * @DateTime 2022年10月17日 下午16:03
+    * @param baseDir 文件路径
+    * @param base64 图片内容
+    * @return 文件名称
+    * @throws IOException
+    * @remark 新增需求（Oct 17, 2022 Mon）：价签图片文件名称改为使用价签id
+    */
+    public static String uploadBase64(String baseDir, String base64, String prex, Long tagId) throws IOException {
+    	if(StrUtil.isBlank(base64) || !base64.startsWith("data:image")) {
+    		return "";
+    	}
+
+    	String[] arr = base64.split("#");
+    	StringBuffer urls = new StringBuffer();
+
+    	try {
+    	    for (String str : arr) {
+                str = str.substring(str.indexOf(",") + 1);
+                BufferedImage image = ImgUtil.copyImage(ImgUtil.toImage(str), BufferedImage.TYPE_BYTE_BINARY);
+                String fileName = DateUtils.datePath() + "/" + tagId.toString() + ".bmp";
+                ImageIO.write(image, "bmp", getAbsoluteFile(baseDir, fileName));
+                String url = prex + getPathFileName(baseDir, fileName);
+                urls.append(url).append("#");
+            }
+		} catch (IOException e) {
+			throw new IOException(e.getMessage(), e);
+		}
+
+    	return urls.substring(0, urls.length() - 1);
+    }
 }

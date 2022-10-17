@@ -284,7 +284,7 @@ public class EptTemplateController extends BaseController {
     /**
      * @author zsj
      * @DateTime 2022年9月23日 下午16:58:46
-     * 保存模板操作（按照修改后外观），由“修改模板”业务的【保存】或者【批量更新】功能调用
+     *  保存模板操作（按照修改后外观），由“修改模板”业务的【保存】或者【批量更新】功能调用
      */
     @ApiOperation("修改模板-批量更新")
     @PreAuthorize("@ss.hasPermi('template:template:edit')")
@@ -339,7 +339,7 @@ public class EptTemplateController extends BaseController {
             // 届时显示（预览）价签时，（横向）显示原图（不翻转），所以，imgSrc属性应保存为原图（Oct 15，2022 Sat/Oct 17，2022 Mon）
             if (ObjectUtil.isNotNull(resolution)) {
                 if (resolution.getToRotate() == 1) {
-                    strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0); //原图（填充了商品实际数据的）
+                    strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0); //原图（填充了商品数据的）
                 }
             }
             iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getImgSrc, strArrayUrlBase64[0]).eq(EptPriceTag::getTagId, lngPriceTagId).update();

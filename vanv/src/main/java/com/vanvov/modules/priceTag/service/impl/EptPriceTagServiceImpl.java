@@ -174,7 +174,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
             try {
                 String host = serverConfig.getUrlInIP(); //原为："http://169.254.109.254:9020/epts-api";
-                fileName = FileUploadUtils.uploadBase64(filePath, bo.getTagPhoto(), host);
+                fileName = FileUploadUtils.uploadBase64(filePath, bo.getTagPhoto(), host, bo.getTagId());
 
                 ///System.out.println(serverConfig.getUrl());
                 if (StrUtil.isNotBlank(fileName)) {
@@ -204,7 +204,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 String fileName;
 
                 try {
-                    fileName = FileUploadUtils.uploadBase64(filePath, vo.getTagPhoto(), serverConfig.getUrlInIP()); //原为：serverConfig.getUrl()
+                    fileName = FileUploadUtils.uploadBase64(filePath, vo.getTagPhoto(), serverConfig.getUrlInIP(), vo.getTagId()); //原为：serverConfig.getUrl()
+
                     if (StrUtil.isNotBlank(fileName)) {
                         this.lambdaUpdate().set(EptPriceTag::getTagPhoto, fileName).eq(EptPriceTag::getTagId, vo.getTagId()).update();
                         iEptSendQueueService.saveSendQueue(vo.getTagId(), vo.getGoodsId()); ///自测时，可以暂时先屏蔽
@@ -227,14 +228,14 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      * @param toRotate 价签图片是否需要旋转
      * @param degree   价签图片旋转的度数（单位：角度）
      * @return 图片的url和图片的Base64串表示（返给前端显示使用和后续传递给【保存&下发】功能）
-     * 0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
+     *  0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
      * @throws IOException
      * @throws NoSuchFieldException
      * @throws IllegalAccessException
      * @throws WriterException
      * @remark Oct 02, 2022 Sun 21:35
-     * 接下来，可以【保存&下发】到价签（物理）设备
-     * 注意：此方法暂时未作有效使用
+     *  接下来，可以【保存&下发】到价签（物理）设备
+     *  注意：此方法暂时仅在【批量更新】时有效调用
      */
     @Override
     public String[] bindTplAndGoods(Long tplId, Long goodsId, boolean toRotate, int degree) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException {
@@ -260,7 +261,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         if (goods != null) {
             ///boolean bToRotate;
 
-            /// 相同模板+相同商品，可能对应不同的价签尺寸，所以下面可能返回多条记录！
+            /// 相同模板+相同商品，可能对应不同的价签尺寸和/或价签颜色，所以下面可能返回多条记录！
             ///EptPriceTag priceTag = iEptPriceTagService.getBaseMapper().selectOne(new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getTemplateId, tplId).eq(EptPriceTag::getGoodsId, goodsId));
             ///EptResolution resolution = iEptResolutionService.getBaseMapper().selectOne(new LambdaQueryWrapper<EptResolution>().eq(EptResolution::getResolutionId, priceTag.getTagResolution()));
 
