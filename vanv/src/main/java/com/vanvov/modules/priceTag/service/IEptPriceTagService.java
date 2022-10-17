@@ -79,7 +79,8 @@ public interface IEptPriceTagService extends IServicePlus<EptPriceTag> {
      * @author zsj
      * @param tplId 模板标识
      * @param goodsId 商品标识
-     * @param toRotate 图像是否需要旋转
+     * @param toRotate 价签图片是否需要旋转
+     * @param degree   价签图片旋转的度数（单位：角度）
      * @return 图片的url和图片的Base64串表示（返给前端）
      *          0: 图片的url；1:图片的Base64串表示
      * @throws IOException

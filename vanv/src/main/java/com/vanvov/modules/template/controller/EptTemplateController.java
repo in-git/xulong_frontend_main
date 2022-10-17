@@ -25,7 +25,6 @@ import com.vanvov.modules.template.bo.EptTemplateAddBo;
 import com.vanvov.modules.template.bo.EptTemplateEditBo;
 import com.vanvov.modules.template.bo.EptTemplateQueryBo;
 import com.vanvov.modules.template.domain.*;
-import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 import com.vanvov.modules.template.vo.TagPhotoVo;
@@ -44,7 +43,9 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.IOException;
 import java.net.MalformedURLException;
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
 
 /**
  * 模板管理Controller
@@ -292,7 +293,7 @@ public class EptTemplateController extends BaseController {
     public AjaxResult<Void> batchUpdateByTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IOException, WriterException, NoSuchFieldException, IllegalAccessException {
         JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
 
-        String strTplId = jsonStage.getString("id");
+        Long lngTplId = jsonStage.getLong("id");
         String strTplName = jsonStage.getString("name");
         String strScale = jsonStage.getString("scale");
         String strImgSrc = jsonStage.getString("imgSrc");
@@ -301,30 +302,36 @@ public class EptTemplateController extends BaseController {
 
         //String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
 
-        if (!StrUtil.isAllNotEmpty(strTplId/*, strTplName*/, strImgSrc)/* || (dictArrayMapping == null)*/) {
+        if (!ObjectUtil.isAllNotEmpty(lngTplId, strImgSrc)/* || (dictArrayMapping == null)*/) {
+            return toAjax(false);
+        }
+
+        if (iEptTemplateService.getById(lngTplId) == null) {
             return toAjax(false);
         }
 
         //Oct 09，2022 Sun 10:02/10:53 begin
-        Long lngTplId = Long.valueOf(strTplId);
         List<TagPhotoVo> tagPricePhotos = iEptTemplateService.getTagPricePhotos(lngTplId);
         String strBase64 = ImageBackendingUtils.genBase64ForPreviewField(strImgSrc, PREVIEW_IMAGE_FORMAT); //（最新的）模板图片Base64串
         Long lngGoodsId, lngPriceTagId;
-        String[] strArrayUrlBase64; //用于保存-0: 绑定了商品的整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
+        String[] strArrayUrlBase64; //用于存放两个信息-0: 绑定了商品的整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
 
         for (TagPhotoVo tpvLocal : tagPricePhotos) {
             lngGoodsId = tpvLocal.getGoodsId();
             lngPriceTagId = tpvLocal.getTagId();
 
-            EptResolution eptResolution = iEptResolutionService.getById(lngResolution);
+            EptResolution resolution = iEptResolutionService.getById(lngResolution);
 
-            if (eptResolution.getToRotate() == 0) {
+            if (resolution.getToRotate() == 0) {
                 strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0);
             } else {
                 strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, true, DEFAULT_ROTATE_DEGREE);
             }
 
-            iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getImgSrc, strArrayUrlBase64[0]).eq(EptPriceTag::getTagId, lngPriceTagId).update();
+            // 届时显示（预览）价签时，（横向）显示原图（不翻转），所以，imgSrc属性应保存为原图，而非如下（Oct 15，2022 Sat）
+            //iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getImgSrc, strArrayUrlBase64[0]).eq(EptPriceTag::getTagId, lngPriceTagId).update();
+            iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getImgSrc, strImgSrc).eq(EptPriceTag::getTagId, lngPriceTagId).update();
+
             tpvLocal.setTagPhoto(strArrayUrlBase64[1]);
         }
         //Oct 09，2022 Sun 10:02/11:02 end

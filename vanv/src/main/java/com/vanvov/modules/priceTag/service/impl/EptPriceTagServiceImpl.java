@@ -75,7 +75,11 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     @Autowired
     private IEptGoodsExpandService iEptGoodsExpandService;
 
+    ///private IEptPriceTagService iEptPriceTagService;
+    ///private IEptResolutionService iEptResolutionService;
+
     private static final String PREVIEW_IMAGE_FORMAT = "bmp";
+    ///private static final int DEFAULT_ROTATE_DEGREE = -90; //逆时针90度（单位：角度）
 
     @Override
     public TableDataInfo<EptPriceTagVo> queryPageList(EptPriceTagQueryBo bo) {
@@ -160,7 +164,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         /// TODO Auto-generated method stub
         EptPriceTag update = BeanUtil.toBean(bo, EptPriceTag.class);
 
-        if (bo.getGoodsId() != null) { //.isBindGoods()
+        if (bo.getGoodsId() != null) { //原为：.isBindGoods()
             update.setBindingTime(new Date());
             //处理图片
             // 上传文件路径
@@ -218,22 +222,23 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      * 价签模块-绑定模板和商品形成价签实例
      *
      * @author zsj
-     * @param tplId   模板标识
-     * @param goodsId 商品标识
-     * @param toRotate 图片是否需要旋转
-     * @param degree 图片旋转角度
+     * @param tplId    模板标识
+     * @param goodsId  商品标识
+     * @param toRotate 价签图片是否需要旋转
+     * @param degree   价签图片旋转的度数（单位：角度）
      * @return 图片的url和图片的Base64串表示（返给前端显示使用和后续传递给【保存&下发】功能）
-     *          0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
+     * 0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
      * @throws IOException
      * @throws NoSuchFieldException
      * @throws IllegalAccessException
      * @throws WriterException
      * @remark Oct 02, 2022 Sun 21:35
-     *  接下来，可以【保存&下发】到价签（物理）设备
+     * 接下来，可以【保存&下发】到价签（物理）设备
+     * 暂时未作有效使用
      */
     @Override
     public String[] bindTplAndGoods(Long tplId, Long goodsId, boolean toRotate, int degree) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException {
-        String[] strArrayRet = null;
+        String[] strArrayReturn = null;
 
         // 生成写入图片文件的路径及其url
         String[] strArrayPrepared = ImageBackendingUtils.preparePreview(PREVIEW_IMAGE_FORMAT);
@@ -242,17 +247,24 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
         // 若图片待保存的路径生成失败或者收到的模板标识不是有效的，则直接返回null
         if (strArrayPrepared == null || template == null) {
-            return strArrayRet;
+            return strArrayReturn;
         }
 
         strArrayPrepared[1] = serverConfig.getUrlInIP() + strArrayPrepared[1];
 
+        EptGoods goods = iEptGoodsService.getById(goodsId);
+
         String strMetaDataOrPreview; //用以存放此模板（定义）的元数据或者（用于预览的）Base64串（Data URI格式）
-        EptGoods goods;
 
         // 若提供了（欲绑定的）商品（标识），则获取模板中需要的商品属性并填充对应位置的动态文本，生成图片，返回其url和Base64串
-        if (goodsId != null && StrUtil.isNotEmpty(goodsId.toString().trim())) {
-            goods = iEptGoodsService.getById(goodsId);
+        if (goods != null) {
+            ///boolean bToRotate;
+
+            /// 相同模板+相同商品，可能对应不同的价签尺寸，所以下面可能返回多条记录！
+            ///EptPriceTag priceTag = iEptPriceTagService.getBaseMapper().selectOne(new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getTemplateId, tplId).eq(EptPriceTag::getGoodsId, goodsId));
+            ///EptResolution resolution = iEptResolutionService.getBaseMapper().selectOne(new LambdaQueryWrapper<EptResolution>().eq(EptResolution::getResolutionId, priceTag.getTagResolution()));
+
+            ///bToRotate = (resolution.getToRotate() == 1);
 
             strMetaDataOrPreview = template.getTemplateData(); //取得此模板的元数据（定义信息）
 
@@ -300,35 +312,33 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
                 if (strShapeType.equals("d-text")) {
                     // 如果提供的商品确实存在，那么获取此商品所需（动态展示）的属性信息，动态设置为待绘画的文本
-                    if (goods != null) {
-                        try {
-                            String strAttriName = regionLocal.getFieldCode();
-                            String strFirstLetter = strAttriName.split("")[0];
-                            String strMethodName = "get" + strAttriName.replaceFirst(strFirstLetter, strFirstLetter.toUpperCase());
-                            ///Method getterMethod = EptGoods.class.getDeclaredMethod(strMethodName); //此调法，对于商品扩展字段如ASZ会报错
-                            String strText;
+                    try {
+                        String strAttriName = regionLocal.getFieldCode();
+                        String strFirstLetter = strAttriName.split("")[0];
+                        String strMethodName = "get" + strAttriName.replaceFirst(strFirstLetter, strFirstLetter.toUpperCase());
+                        ///Method getterMethod = EptGoods.class.getDeclaredMethod(strMethodName); //此调法，对于商品扩展字段如ASZ会报错
+                        String strText;
 
-                            Method goodsMethod = ReflectUtil.getMethodByName(EptGoods.class, true, strMethodName);
+                        Method goodsMethod = ReflectUtil.getMethodByName(EptGoods.class, true, strMethodName);
 
-                            if (ObjectUtil.isNull(goodsMethod)) {
-                                EptGoodsField goodsField = iEptGoodsFieldService.getOne(new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getFieldCode, strAttriName));
-                                Long lngFieldId = goodsField.getFieldId();
+                        if (ObjectUtil.isNull(goodsMethod)) {
+                            EptGoodsField goodsField = iEptGoodsFieldService.getOne(new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getFieldCode, strAttriName));
+                            Long lngFieldId = goodsField.getFieldId();
 
-                                EptGoodsExpand goodsExpand = iEptGoodsExpandService.getOne(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goodsId).eq(EptGoodsExpand::getFieldId, lngFieldId));
-                                strText = goodsExpand.getValue();
-                            } else {
-                                strText = goodsMethod.invoke(goods).toString();
-                            }
-
-                            ///try {
-                                ///regionLocal.setText(getterMethod.invoke(goods).toString()); //动态文本的占位被实际商品信息替换
-                                regionLocal.setText(strText); //动态文本的占位被实际商品信息替换
-                            ///} catch (InvocationTargetException e) {
-                                ///e.printStackTrace(System.err);
-                            ///}
-                        } catch (/*NoSuchMethodException | */InvocationTargetException e) {
-                            e.printStackTrace(System.err);
+                            EptGoodsExpand goodsExpand = iEptGoodsExpandService.getOne(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goodsId).eq(EptGoodsExpand::getFieldId, lngFieldId));
+                            strText = goodsExpand.getValue();
+                        } else {
+                            strText = goodsMethod.invoke(goods).toString();
                         }
+
+                        ///try {
+                        ///regionLocal.setText(getterMethod.invoke(goods).toString()); //动态文本的占位被实际商品信息替换
+                        regionLocal.setText(strText); //动态文本的占位被实际商品信息替换
+                        ///} catch (InvocationTargetException e) {
+                        ///e.printStackTrace(System.err);
+                        ///}
+                    } catch (/*NoSuchMethodException | */InvocationTargetException e) {
+                        e.printStackTrace(System.err);
                     }
 
                     image = ImageBackendingUtils.textDraw(image, regionLocal);
@@ -346,30 +356,26 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             }
 
             if (toRotate) {
-                image = (BufferedImage)ImgUtil.rotate(image, degree);
+                image = (BufferedImage) ImgUtil.rotate(image, degree);
             }
 
             ImageIO.write(image, PREVIEW_IMAGE_FORMAT, new File(strArrayPrepared[0]));
-            strArrayRet = new String[]{strArrayPrepared[1], ImageBackendingUtils.getBase64OfBufferedImage(image, PREVIEW_IMAGE_FORMAT)};
+
+            strArrayReturn = new String[]{strArrayPrepared[1], ImageBackendingUtils.getBase64OfBufferedImage(image, PREVIEW_IMAGE_FORMAT)};
         } else {
             strMetaDataOrPreview = template.getPreview();
             BufferedImage bufImage = ImgUtil.toImage(strMetaDataOrPreview.substring(strMetaDataOrPreview.indexOf(',') + 1));
-
-            if (toRotate) {
-                bufImage = (BufferedImage)ImgUtil.rotate(bufImage, degree);
-            }
-
             ImageIO.write(bufImage, PREVIEW_IMAGE_FORMAT, new File(strArrayPrepared[0]));
-            strArrayRet = new String[]{strArrayPrepared[1], ImageBackendingUtils.getBase64OfBufferedImage(bufImage, PREVIEW_IMAGE_FORMAT)};
+
+            strArrayReturn = new String[]{strArrayPrepared[1], ImageBackendingUtils.getBase64OfBufferedImage(bufImage, PREVIEW_IMAGE_FORMAT)};
         }
 
-        return strArrayRet;
+        return strArrayReturn;
     }
 
     /**
      * 价签模块-绑定模板和商品形成价签实例
      *
-     * @author zsj
      * @param tplId   模板标识
      * @param goodsId 商品标识
      * @return 图片的url
@@ -377,8 +383,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      * @throws NoSuchFieldException
      * @throws IllegalAccessException
      * @throws WriterException
+     * @author zsj
      * @remark Oct 09, 2022 Sun 16:34
-     *  接下来，可以【保存&下发】到价签（物理）设备
+     * 接下来，可以【保存&下发】到价签（物理）设备
      */
     @Override
     public String clickTplPreviewWithGoods(Long tplId, Long goodsId) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException {
@@ -396,13 +403,12 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             strReturn = strArrayPrepared[1];
         }
 
+        EptGoods goods = iEptGoodsService.getById(goodsId);
+
         String strMetaDataOrPreview; //用以存放此模板（定义）的元数据或者（用于预览的）Base64串（Data URI格式）
-        EptGoods goods;
 
-        // 若提供了（欲绑定的）商品（标识），则获取模板中需要的商品属性并填充对应位置的动态文本，生成图片，返回其url和Base64串
-        if (goodsId != null && StrUtil.isNotEmpty(goodsId.toString().trim())) {
-            goods = iEptGoodsService.getById(goodsId);
-
+        // 对所提供的（绑定）商品，获取模板中其各项属性并填充对应位置的动态文本，生成图片，返回其url和Base64串
+        if (goods != null) {
             strMetaDataOrPreview = template.getTemplateData(); //取得此模板的元数据（定义信息）
 
             JSONObject jsonTplMetaData = JSONObject.parseObject(strMetaDataOrPreview);
@@ -448,36 +454,29 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 }
 
                 if (strShapeType.equals("d-text")) {
-                    // 如果提供的商品确实存在，那么获取此商品所需（动态展示）的属性信息，动态设置为待绘画的文本
-                    if (goods != null) {
-                        try {
-                            String strAttriName = regionLocal.getFieldCode();
-                            String strFirstLetter = strAttriName.split("")[0];
-                            String strMethodName = "get" + strAttriName.replaceFirst(strFirstLetter, strFirstLetter.toUpperCase());
-                            ///Method getterMethod = EptGoods.class.getDeclaredMethod(strMethodName); //此调法，对于商品扩展字段如ASZ会报错
-                            String strText;
+                    // 获取此商品所需（动态展示）的属性信息，动态设置为待绘画的文本
+                    try {
+                        String strAttriName = regionLocal.getFieldCode();
+                        String strFirstLetter = strAttriName.split("")[0];
+                        String strMethodName = "get" + strAttriName.replaceFirst(strFirstLetter, strFirstLetter.toUpperCase());
 
-                            Method goodsMethod = ReflectUtil.getMethodByName(EptGoods.class, true, strMethodName);
+                        String strText;
 
-                            if (ObjectUtil.isNull(goodsMethod)) {
-                                EptGoodsField goodsField = iEptGoodsFieldService.getOne(new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getFieldCode, strAttriName));
-                                Long lngFieldId = goodsField.getFieldId();
+                        Method goodsMethod = ReflectUtil.getMethodByName(EptGoods.class, true, strMethodName);
 
-                                EptGoodsExpand goodsExpand = iEptGoodsExpandService.getOne(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goodsId).eq(EptGoodsExpand::getFieldId, lngFieldId));
-                                strText = goodsExpand.getValue();
-                            } else {
-                                strText = goodsMethod.invoke(goods).toString();
-                            }
+                        if (ObjectUtil.isNull(goodsMethod)) {
+                            EptGoodsField goodsField = iEptGoodsFieldService.getOne(new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getFieldCode, strAttriName));
+                            Long lngFieldId = goodsField.getFieldId();
 
-                            ///try {
-                            ///regionLocal.setText(getterMethod.invoke(goods).toString()); //动态文本的占位被实际商品信息替换
-                            regionLocal.setText(strText); //动态文本的占位被实际商品信息替换
-                            ///} catch (InvocationTargetException e) {
-                            ///e.printStackTrace(System.err);
-                            ///}
-                        } catch (/*NoSuchMethodException | */InvocationTargetException e) {
-                            e.printStackTrace(System.err);
+                            EptGoodsExpand goodsExpand = iEptGoodsExpandService.getOne(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goodsId).eq(EptGoodsExpand::getFieldId, lngFieldId));
+                            strText = goodsExpand.getValue();
+                        } else {
+                            strText = goodsMethod.invoke(goods).toString();
                         }
+
+                        regionLocal.setText(strText); //动态文本的占位被实际商品信息替换
+                    } catch (InvocationTargetException e) {
+                        e.printStackTrace(System.err);
                     }
 
                     image = ImageBackendingUtils.textDraw(image, regionLocal);
@@ -507,9 +506,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     /**
      * 统计指定模板下绑定了多少个价签
      *
-     * @author zsj
      * @param tplId 模板标识
      * @return 指定模板下绑定的价签的数量
+     * @author zsj
      * @reamark Oct 03, 2022 Mon 16:27
      */
     @Override

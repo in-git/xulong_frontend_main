@@ -272,7 +272,7 @@ public class EptPriceTagController extends BaseController {
     @Log(title = "设备管理-价签-点击绑定模板（商品）" , businessType = BusinessType.UPDATE)
     //@GetMapping("/previewTplWithGoods") //改用下一方法
     public AjaxResult<String[]> tplGoodsEPTBinding(@NotNull(message = "模板标识参数必需") @RequestParam("templateId") Long tplId, @NotNull(message = "商品标识参数必需") @RequestParam("goodsId") Long goodsId) throws WriterException, NoSuchFieldException, IllegalAccessException, IOException {
-        String[] strArrayBind = iEptPriceTagService.bindTplAndGoods(tplId, goodsId, false, 0); //此处，false, 0暂为硬编码
+        String[] strArrayBind = iEptPriceTagService.bindTplAndGoods(tplId, goodsId, false, 0); //最后两个参数暂且硬编码
 
         if (strArrayBind != null) {
             strArrayBind[0] = serverConfig.getUrlInIP() + strArrayBind[0];
