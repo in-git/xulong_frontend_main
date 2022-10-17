@@ -226,9 +226,8 @@ public class EptPriceTagController extends BaseController {
      * @author zsj
      * 【价签设备管理】->【保存&下发】功能触发
      * @DateTime 2022年9月28日/2022年10月9、12日
-     * @remark 注意点：
-     * 1、传递来的属性bindGoods为true时，在此方法体最后调用的updatePriceTag()中才会生成tag_photo的url形式
-     * 2、传递来的属性tagPhoto不为null时，【保存&下发】后返回【价签设备管理】|编辑某模板|【批量更新】操作时才能更新与指定模板关联的所有价签的tagPhoto数据（为图片url连接形式）
+     * @remark 注意：
+     *  传递来的属性tagPhoto不为null时，【保存&下发】后返回【价签设备管理】|编辑某模板|【批量更新】操作时才能更新与指定模板关联的所有价签的tagPhoto数据（为图片url连接形式）
      */
     @ApiOperation("价签保存与下发")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
@@ -243,13 +242,17 @@ public class EptPriceTagController extends BaseController {
         String imgSrc = bo.getImgSrc();
         Long tagResolutionId = bo.getTagResolution();
 
-        if (priceTag != null /*&& goodsId != null*/ && ObjectUtil.isAllNotEmpty(imgSrc, tagResolutionId)) {
+        if (ObjectUtil.isAllNotEmpty(priceTag/*, goodsId*/, imgSrc, tagResolutionId)) {
             EptResolution eptResolution = iEptResolutionService.getById(tagResolutionId);
 
-            if (eptResolution.getToRotate() == 0) {
+            if (ObjectUtil.isNotNull(eptResolution)) { //以防万一
+                if (eptResolution.getToRotate() == 0) {
+                    bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
+                } else {
+                    bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT, true, DEFAULT_ROTATE_DEGREE));
+                }
+            } else { //兜底策略
                 bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
-            } else {
-                bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT, true, DEFAULT_ROTATE_DEGREE));
             }
 
             return toAjax(iEptPriceTagService.updatePriceTag(bo));
@@ -265,7 +268,7 @@ public class EptPriceTagController extends BaseController {
      * @return 图片的url和图片的Base64串表示（返给前端显示使用和后续传递给【保存&下发】功能）
      *          0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
      * @remark 【价签设备管理】中，双击进入某价签绑定窗体，点击左侧模板列表的某个模板时调用此方法
-     * 此接口已暂停使用
+     *  注意：此接口已暂停使用
      */
     @ApiOperation("设备管理-价签-绑定模板、商品")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
@@ -298,6 +301,7 @@ public class EptPriceTagController extends BaseController {
 
         if (strPreviewImageURL != null) {
             strPreviewImageURL = serverConfig.getUrlInIP() + strPreviewImageURL;
+
             return AjaxResult.success("Succeed", strPreviewImageURL); //绑定成功，返回字符串（价签图片url）
         } else {
             return AjaxResult.error(String.format("%d-%d绑定失败（指定的模板和/或商品可能无效）！", tplId, goodsId), null);

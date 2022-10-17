@@ -241,7 +241,7 @@ public class EptTemplateController extends BaseController {
      * @author zsj
      * @DateTime 2022年9月23日 下午12:02:16
      * 新增模板（按照修改后的新外观）
-     * @remark 前端页面暂不直接调用此接口
+     * @remark 注意：前端页面暂不直接调用此接口
      */
     @ApiOperation("新增模板管理")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
@@ -302,7 +302,7 @@ public class EptTemplateController extends BaseController {
 
         //String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
 
-        if (!ObjectUtil.isAllNotEmpty(lngTplId, strImgSrc)/* || (dictArrayMapping == null)*/) {
+        if (!ObjectUtil.isAllNotEmpty(lngTplId, strImgSrc, lngResolution)/* || (dictArrayMapping == null)*/) {
             return toAjax(false);
         }
 
@@ -322,10 +322,14 @@ public class EptTemplateController extends BaseController {
 
             EptResolution resolution = iEptResolutionService.getById(lngResolution);
 
-            if (resolution.getToRotate() == 0) {
+            if (ObjectUtil.isNotNull(resolution)) { //以防万一
+                if (resolution.getToRotate() == 0) {
+                    strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0);
+                } else {
+                    strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, true, DEFAULT_ROTATE_DEGREE);
+                }
+            } else { //兜底策略
                 strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0);
-            } else {
-                strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, true, DEFAULT_ROTATE_DEGREE);
             }
 
             // 届时显示（预览）价签时，（横向）显示原图（不翻转），所以，imgSrc属性应保存为原图，而非如下（Oct 15，2022 Sat）
@@ -361,7 +365,7 @@ public class EptTemplateController extends BaseController {
      * @DateTime 2022年10月8日 下午16:30:39
      * @remark 预览后的【保存】功能触发
      * （2022-10-10澄清为）调用场景：【模板管理】新增->（绘制）->预览|保存
-     * 实际上讲，是新增模板的时候，调用此接口
+     * 注意：实际上是新增模板的时候，调用此接口！
      */
     @ApiOperation("保存模板")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
@@ -389,7 +393,7 @@ public class EptTemplateController extends BaseController {
         //return toAjax(false);
         //}
 
-        if (!ObjectUtil.isAllNotEmpty(lngResolution, strColor)) { //分辨率和颜色是必填信息（且无缺省值）
+        if (!ObjectUtil.isAllNotEmpty(lngResolution, strColor, strImgSrc)) { //分辨率和颜色是必填信息（且无缺省值），下面代码会用到strImgSrc
             return toAjax(false);
         }
 
@@ -438,13 +442,14 @@ public class EptTemplateController extends BaseController {
     }
 
     /**
-     * 测试接口-参数接收对象改造
+     * 仅作测试用途-参数接收对象改造
      *
      * @author zsj
      * @datetime Oct 13，2022 Thu AM
      * @param tpl 前端提交的json格式数据
      * @return 预览模板本身（为了直观演示）
      * @remark 初步结论：模板预览，不适用这种使用业务对象接收前端json数据的场景（绘制图形的类型/顺序不能事先确定）
+     *  todo:-接收对象定义为一个“大而全”的类型
      */
     @PostMapping("/tplPreviewing")
     public AjaxResult<PreviewingTemplate> tplPreviewing(@Validated @RequestBody PreviewingTemplate tpl) {
@@ -477,7 +482,7 @@ public class EptTemplateController extends BaseController {
     }
 
     /**
-     * 临时测试接口
+     * 仅作（临时）测试用途
      *
      * @author zsj
      * @datetime Oct 13，2022 Thu PM

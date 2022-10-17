@@ -234,7 +234,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      * @throws WriterException
      * @remark Oct 02, 2022 Sun 21:35
      * 接下来，可以【保存&下发】到价签（物理）设备
-     * 暂时未作有效使用
+     * 注意：此方法暂时未作有效使用
      */
     @Override
     public String[] bindTplAndGoods(Long tplId, Long goodsId, boolean toRotate, int degree) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException {
@@ -385,7 +385,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      * @throws WriterException
      * @author zsj
      * @remark Oct 09, 2022 Sun 16:34
-     * 接下来，可以【保存&下发】到价签（物理）设备
+     *  后续操作：【保存&下发】到价签（物理）设备
      */
     @Override
     public String clickTplPreviewWithGoods(Long tplId, Long goodsId) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException {
@@ -396,18 +396,18 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
         EptTemplate template = iEptTemplateService.getById(tplId);
 
-        // 若图片待保存的路径生成失败或者收到的模板标识不是有效的，则直接返回null
+        // 若图片待保存的路径生成失败或者收到的不是有效的模板，则直接返回null
         if (strArrayPrepared == null || template == null) {
             return strReturn;
         } else {
-            strReturn = strArrayPrepared[1];
+            strReturn = strArrayPrepared[1]; //待返回（下面将生成的）图片url
         }
 
         EptGoods goods = iEptGoodsService.getById(goodsId);
 
         String strMetaDataOrPreview; //用以存放此模板（定义）的元数据或者（用于预览的）Base64串（Data URI格式）
 
-        // 对所提供的（绑定）商品，获取模板中其各项属性并填充对应位置的动态文本，生成图片，返回其url和Base64串
+        // 对所提供的（绑定）商品，获取模板中其各项属性并填充对应位置的动态文本，生成图片
         if (goods != null) {
             strMetaDataOrPreview = template.getTemplateData(); //取得此模板的元数据（定义信息）
 
