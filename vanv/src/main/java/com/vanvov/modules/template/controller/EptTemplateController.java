@@ -312,7 +312,9 @@ public class EptTemplateController extends BaseController {
 
         //Oct 09，2022 Sun 10:02/10:53 begin
         List<TagPhotoVo> tagPricePhotos = iEptTemplateService.getTagPricePhotos(lngTplId);
+
         String strBase64 = ImageBackendingUtils.genBase64ForPreviewField(strImgSrc, PREVIEW_IMAGE_FORMAT); //（最新的）模板图片Base64串
+
         Long lngGoodsId, lngPriceTagId;
         String[] strArrayUrlBase64; //用于存放两个信息-0: 绑定了商品的整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
 
@@ -332,11 +334,11 @@ public class EptTemplateController extends BaseController {
                 strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0);
             }
 
-            // 届时显示（预览）价签时，（横向）显示原图（不翻转），所以，imgSrc属性应保存为原图，而非如下（Oct 15，2022 Sat）
-            //iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getImgSrc, strArrayUrlBase64[0]).eq(EptPriceTag::getTagId, lngPriceTagId).update();
-            iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getImgSrc, strImgSrc).eq(EptPriceTag::getTagId, lngPriceTagId).update();
-
             tpvLocal.setTagPhoto(strArrayUrlBase64[1]);
+
+            // 届时显示（预览）价签时，（横向）显示原图（不翻转），所以，imgSrc属性应保存为原图（Oct 15，2022 Sat/Oct 17，2022 Mon）
+            strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0);
+            iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getImgSrc, strArrayUrlBase64[0]).eq(EptPriceTag::getTagId, lngPriceTagId).update();
         }
         //Oct 09，2022 Sun 10:02/11:02 end
 
