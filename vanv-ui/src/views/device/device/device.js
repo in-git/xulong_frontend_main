@@ -168,14 +168,14 @@ export default {
     };
   },
   methods: {
-    copy(text){
-      copyText(text)
-      this.$message.success("已复制价签ID")
+    copy(text) {
+      copyText(text);
+      this.$message.success("已复制价签ID");
     },
     /* 搜索价签根据ID */
     search() {
       this.queryParams.tagCode = this.tagCode;
-      this.devicedList=[];
+      this.devicedList = [];
       this.listPriceTag(this.queryParams);
     },
     /* 解绑商品 */
@@ -203,7 +203,7 @@ export default {
       this.devicedList = [];
       this.queryParams.pageNum = 1;
       this.listPriceTag();
-      this.$message.info("已经刷新价签")
+      this.$message.info("已经刷新价签");
     },
     /* 滚动到底部触发翻页 */
     scrollToBottom() {
@@ -404,10 +404,26 @@ export default {
       item.checked = true;
       const { x, y } = window.event;
       window.event.preventDefault();
-      this.menu.x = x;
-      this.menu.y = y;
-      this.menu.show = true;
-      this.menu.tempData = item;
+      this.$nextTick(() => {
+        const menu = this.$refs.menu;
+        var {  height,  width } = menu.getBoundingClientRect();
+        const maxH = window.innerHeight - height;
+        const maxW = window.innerWidth - width;
+        if (maxH <= y) {
+          this.menu.y = window.innerHeight - height;
+        } else {
+          this.menu.y = y;
+        }
+
+        if (maxW <= x) {
+          this.menu.x = window.innerWidth - width;
+        } else {
+          this.menu.x = x;
+        }
+
+        this.menu.show = true;
+        this.menu.tempData = item;
+      });
     },
     /* 全选所有 */
     selectAll() {
@@ -516,16 +532,15 @@ export default {
           this.closeBindingView();
           this.closeFilter();
         },
-        F4:()=>{
+        F4: () => {
           console.log("RUN");
-          this.refresh()
-        }
+          this.refresh();
+        },
       };
     },
     /* 主列表 */
     comDevicedList() {
       return this.fadeList;
     },
-   
   },
 };

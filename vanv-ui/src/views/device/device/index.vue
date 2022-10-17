@@ -538,7 +538,7 @@
 
     <!-- 菜单 -->
     <drag :x="menu.x" :y="menu.y" v-show="menu.show" v-close>
-      <div class="menu py-2">
+      <div class="menu py-2" ref="menu">
         <ul>
           <li
             class="flex px-3 mb-1 cursor-pointer"
