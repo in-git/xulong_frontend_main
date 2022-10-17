@@ -39,6 +39,7 @@ export default {
         totalPage: 0,
         /* 总条数 */
         total: -0,
+        tagCode: "",
       },
       /* 鼠标右键 */
       menu: {
@@ -166,6 +167,10 @@ export default {
     };
   },
   methods: {
+    search() {
+      this.queryParams.tagCode = this.keyword;
+      this.listPriceTag()
+    },
     /* 解绑商品 */
     unbindGoods() {
       this.menu.tempData.goodsId = null;
@@ -189,8 +194,8 @@ export default {
     // 刷新价签
     refresh() {
       this.devicedList = [];
-      this.listPriceTag();
       this.queryParams.pageNum = 1;
+      this.listPriceTag();
     },
     /* 滚动到底部触发翻页 */
     scrollToBottom() {
