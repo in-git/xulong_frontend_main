@@ -13,6 +13,7 @@
             <i class="el-icon-plus"></i>
             <span>添加价签</span>
           </el-button>
+          <span class="ml-4"> 共计 <el-tag v-text="queryParams.total"></el-tag>个价签</span>
           <el-tooltip
             effect="dark"
             content="快捷键ctrl+a"
@@ -43,7 +44,7 @@
             <el-button
               size="mini"
               type="warning"
-              @click="listPriceTag"
+              @click="refresh"
               icon="el-icon-refresh"
             >
               <span>刷新价签</span>
@@ -349,7 +350,7 @@
             </div>
             <ul class="template-list" v-if="binding.data.goodsId">
               <li
-                class="mb-4 relative cursor-pointer"
+                class="mb-4 relative cursor-pointer preview-image"
                 v-for="(v, k) in template.list"
                 :key="k"
                 @click="clickTplPreviewWithGoods(v, k)"
@@ -448,15 +449,16 @@
                     highlight-current-row
                     @current-change="selectGoods"
                   >
-                 
                     <el-table-column
                       prop="goodsName"
                       label="商品名字"
                       width="180"
                     >
                       <template slot-scope="scope">
-                       <div v-if="scope.row.goodsName">{{scope.row.goodsName}}</div>
-                       <div v-else>没有商品名</div>
+                        <div v-if="scope.row.goodsName">
+                          {{ scope.row.goodsName }}
+                        </div>
+                        <div v-else>没有商品名</div>
                       </template>
                     </el-table-column>
                     <el-table-column prop="salePrice" label="售价" width="180">
@@ -501,7 +503,10 @@
 
             <!-- 绑定 -->
             <div class="binding-action flex justify-between">
-              <el-button type="info" size="mini">升级硬件</el-button>
+              <div>
+                <el-button type="info" size="mini">升级硬件</el-button>
+                <el-button type="warning" size="mini">闪灯</el-button>
+              </div>
               <el-button
                 type="primary"
                 size="mini"

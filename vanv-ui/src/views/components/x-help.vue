@@ -36,3 +36,8 @@ export default {
   },
 };
 </script>
+<style lang="scss" scoped>
+.x_help{
+  z-index: 200;
+}
+</style>
