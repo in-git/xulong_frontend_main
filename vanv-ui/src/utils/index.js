@@ -387,4 +387,13 @@ export function camelCase(str) {
 export function isNumberStr(str) {
   return /^[+-]?(0|([1-9]\d*))(\.\d+)?$/g.test(str)
 }
-
+/* 复制文本 */
+export function copyText(item){
+  let span=document.createElement('span');
+  let Text=document.createTextNode(item);
+  span.appendChild(Text);
+  document.body.appendChild(span);
+  window.getSelection().selectAllChildren(span);
+  document.execCommand ("Copy");
+  document.body.removeChild(span);
+}

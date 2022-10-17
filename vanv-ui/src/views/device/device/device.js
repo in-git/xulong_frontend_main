@@ -12,6 +12,7 @@ import Drag from "@/views/core/components/drag.vue";
 import { listTemplate } from "@/api/template/template";
 import { listGoods } from "@/api/goods/goods";
 import { listResolution } from "@/api/resolution/resolution";
+import { copyText } from "@/utils";
 export default {
   mounted() {
     this.listPriceTag();
@@ -27,7 +28,7 @@ export default {
   data() {
     return {
       /* 搜索的关键字 */
-      keyword: "",
+      tagCode: "",
       /* 设备列表,核心 */
       devicedList: [],
       /* 查询参数 */
@@ -39,6 +40,7 @@ export default {
         totalPage: 0,
         /* 总条数 */
         total: -0,
+        tagCode: "",
       },
       /* 鼠标右键 */
       menu: {
@@ -166,6 +168,16 @@ export default {
     };
   },
   methods: {
+    copy(text) {
+      copyText(text);
+      this.$message.success("已复制价签ID");
+    },
+    /* 搜索价签根据ID */
+    search() {
+      this.queryParams.tagCode = this.tagCode;
+      this.devicedList = [];
+      this.listPriceTag(this.queryParams);
+    },
     /* 解绑商品 */
     unbindGoods() {
       this.menu.tempData.goodsId = null;
@@ -189,8 +201,9 @@ export default {
     // 刷新价签
     refresh() {
       this.devicedList = [];
-      this.listPriceTag();
       this.queryParams.pageNum = 1;
+      this.listPriceTag();
+      this.$message.info("已经刷新价签");
     },
     /* 滚动到底部触发翻页 */
     scrollToBottom() {
@@ -357,7 +370,6 @@ export default {
     listPriceTag() {
       listPriceTag(this.queryParams).then((res) => {
         // this.devicedList = [];
-        console.log(res);
         for (let index = 0; index < res.rows.length; index++) {
           res.rows[index].checked = false;
           this.devicedList.push(res.rows[index]);
@@ -386,15 +398,36 @@ export default {
       });
     },
     /* 鼠标右键 */
-    itemContextmenu(item) {
+    itemContextmenu(item, index) {
       this.unSelectAll();
       item.checked = true;
       const { x, y } = window.event;
       window.event.preventDefault();
-      this.menu.x = x;
-      this.menu.y = y;
       this.menu.show = true;
       this.menu.tempData = item;
+      this.$nextTick(() => {
+     
+        const menu = this.$refs.menu;
+        var { height, width } = menu.getBoundingClientRect();
+        const maxH = window.innerHeight ;
+        const maxW = window.innerWidth ;
+        if (y+height >= maxH) {
+          this.menu.y = window.innerHeight - height;
+        } else {
+          this.menu.y = y;
+        }
+        console.log(x ,width,maxW);
+        if (x + width > maxW) {
+
+          this.menu.x = window.innerWidth - width;
+        } else {
+          this.menu.x = x;
+        }
+      });
+      function setPosition() {
+      
+
+      }
     },
     /* 全选所有 */
     selectAll() {
@@ -502,6 +535,10 @@ export default {
           this.unSelectAll();
           this.closeBindingView();
           this.closeFilter();
+        },
+        F4: () => {
+          console.log("RUN");
+          this.refresh();
         },
       };
     },

@@ -1,8 +1,11 @@
+import { uuid } from "@/views/core/mixin/utils";
+
+
 const state = {
   /* 模板样式配置 */
   stage: {
     /* 模板名称 */
-    name: "模板" + new Date().getSeconds(),
+    name: "模板" + uuid().slice(0,8),
     /* 画布宽度 */
     w: 960,
     /* 画布高度 */

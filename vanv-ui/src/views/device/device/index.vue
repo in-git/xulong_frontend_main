@@ -13,7 +13,9 @@
             <i class="el-icon-plus"></i>
             <span>添加价签</span>
           </el-button>
-          <span class="ml-4"> 共计 <el-tag v-text="queryParams.total"></el-tag>个价签</span>
+          <span class="ml-4">
+            共计 <el-tag v-text="queryParams.total"></el-tag>个价签</span
+          >
           <el-tooltip
             effect="dark"
             content="快捷键ctrl+a"
@@ -41,14 +43,17 @@
         </div>
         <div class="flex align-center">
           <div class="text-nowrap mr-4 text-gray relative">
-            <el-button
-              size="mini"
-              type="warning"
-              @click="refresh"
-              icon="el-icon-refresh"
-            >
-              <span>刷新价签</span>
-            </el-button>
+            <el-tooltip content="F4">
+              <el-button
+                size="mini"
+                type="warning"
+                @click="refresh"
+                icon="el-icon-refresh"
+              >
+                <span>刷新价签</span>
+              </el-button>
+            </el-tooltip>
+
             <el-button
               type="primary"
               size="mini"
@@ -103,13 +108,13 @@
             </div>
           </div>
           <el-input
-            v-model="keyword"
+            v-model="tagCode"
             size="mini"
             class="mr-2"
             placeholder="根据价签ID进行搜索"
-            @keydown.enter="keyword"
+            @keydown.enter="search"
           ></el-input>
-          <el-button type="primary" size="mini">搜索</el-button>
+          <el-button type="primary" size="mini" @click="search">搜索</el-button>
         </div>
       </div>
     </base-container>
@@ -122,7 +127,7 @@
       <div class="card-list">
         <ul v-if="comDevicedList.length > 0">
           <li
-            class="p-2 relative flex-1 bg-black"
+            class="relative flex-1 bg-black"
             v-for="(v, k) in comDevicedList"
             :key="k"
             :class="[{ active: v.checked }]"
@@ -132,7 +137,12 @@
           >
             <!-- 价签信息 -->
             <div class="text-center flex justify-between tag-info px-2 py-1">
-              <el-tag v-text="v.tagCode" size="mini" type="primary"> </el-tag>
+              <el-tag
+                v-text="v.tagCode"
+                size="mini"
+                type="primary"
+                @click="copy(v.tagCode)"
+              ></el-tag>
               <el-tag v-text="comResolution(v)" size="mini" type="info">
               </el-tag>
             </div>
@@ -152,11 +162,11 @@
             </div>
 
             <!-- 商品名 -->
-            <div class="mt-2 flex justify-between align-center">
+            <div class="mt-2 flex justify-between align-center px-2">
               <div class="flex">
                 <div class="text-bold text-14 mr-2 flex align-center">
                   <div class="mr-2 goods-name text-nowrap">
-                    <i class="el-icon-s-goods mr-2"></i>
+                    <i class="el-icon-s-goods"></i>
                     <span v-if="v.goodsName" class="text-nowrap">
                       {{ v.goodsName }}
                     </span>
@@ -190,20 +200,22 @@
               </div>
             </div>
             <!-- 底部信息 -->
-            <div class="mt-1 flex align-center justify-between text-center">
-              <div>
+            <div
+              class="mt-1 flex align-center justify-between text-center px-2"
+            >
+              <div class="flex flex-col justify-between">
+                <div class="text-center text-14 text-bold text-warning">-</div>
                 <div>
-                  <x-text
-                    text="-"
-                    class="text-center text-14 text-bold text-warning"
-                    :w="40"
-                  ></x-text>
+                  <img
+                    src="../../../assets/images/temperature.svg"
+                    alt="temperature"
+                    width="14"
+                  />
                 </div>
-                <div class="text-8">温度</div>
               </div>
 
               <el-divider direction="vertical"></el-divider>
-              <div class="flex flex-col">
+              <div class="flex flex-col justify-between">
                 <div>
                   <span class="text-14 text-bold text-green">-</span>
                   <div>
@@ -238,11 +250,11 @@
                 </div>
               </div>
               <el-divider direction="vertical"></el-divider>
-              <div>
+              <div ref="action">
                 <el-button
                   type="primary"
                   size="mini"
-                  @click.stop="itemContextmenu(v)"
+                  @click.stop="itemContextmenu(v,k)"
                   class="py-1 px-2"
                 >
                   <span>操作</span>
@@ -526,7 +538,7 @@
 
     <!-- 菜单 -->
     <drag :x="menu.x" :y="menu.y" v-show="menu.show" v-close>
-      <div class="menu py-2">
+      <div class="menu py-2" ref="menu">
         <ul>
           <li
             class="flex px-3 mb-1 cursor-pointer"
