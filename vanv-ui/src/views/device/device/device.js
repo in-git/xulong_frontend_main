@@ -12,6 +12,7 @@ import Drag from "@/views/core/components/drag.vue";
 import { listTemplate } from "@/api/template/template";
 import { listGoods } from "@/api/goods/goods";
 import { listResolution } from "@/api/resolution/resolution";
+import { copyText } from "@/utils";
 export default {
   mounted() {
     this.listPriceTag();
@@ -27,7 +28,7 @@ export default {
   data() {
     return {
       /* 搜索的关键字 */
-      keyword: "",
+      tagCode: "",
       /* 设备列表,核心 */
       devicedList: [],
       /* 查询参数 */
@@ -167,9 +168,15 @@ export default {
     };
   },
   methods: {
+    copy(text){
+      copyText(text)
+      this.$message.success("已复制价签ID")
+    },
+    /* 搜索价签根据ID */
     search() {
-      this.queryParams.tagCode = this.keyword;
-      this.listPriceTag()
+      this.queryParams.tagCode = this.tagCode;
+      this.devicedList=[];
+      this.listPriceTag(this.queryParams);
     },
     /* 解绑商品 */
     unbindGoods() {
@@ -196,6 +203,7 @@ export default {
       this.devicedList = [];
       this.queryParams.pageNum = 1;
       this.listPriceTag();
+      this.$message.info("已经刷新价签")
     },
     /* 滚动到底部触发翻页 */
     scrollToBottom() {
@@ -508,11 +516,16 @@ export default {
           this.closeBindingView();
           this.closeFilter();
         },
+        F4:()=>{
+          console.log("RUN");
+          this.refresh()
+        }
       };
     },
     /* 主列表 */
     comDevicedList() {
       return this.fadeList;
     },
+   
   },
 };
