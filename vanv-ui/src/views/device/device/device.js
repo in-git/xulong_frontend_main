@@ -33,7 +33,7 @@ export default {
       /* 查询参数 */
       queryParams: {
         pageNum: 1,
-        pageSize: 20,
+        pageSize: 40,
         status: undefined,
         /* 总页数,本地计算所得 */
         totalPage: 0,
@@ -51,6 +51,12 @@ export default {
             text: "解绑商品",
             action: () => {
               this.unbindGoods();
+            },
+          },
+          {
+            text: "解绑模板",
+            action: () => {
+              this.unbindTemplate();
             },
           },
           {
@@ -164,9 +170,19 @@ export default {
     unbindGoods() {
       this.menu.tempData.goodsId = null;
       updatePriceTag(this.menu.tempData).then((res) => {
-        if(res.code === 200){
+        if (res.code === 200) {
           this.$message.success("成功解绑商品");
-          this.refresh()
+          this.refresh();
+        }
+      });
+    },
+    /* 解绑模板 */
+    unbindTemplate() {
+      this.menu.tempData.templateId = null;
+      updatePriceTag(this.menu.tempData).then((res) => {
+        if (res.code === 200) {
+          this.$message.success("成功解绑商品");
+          this.refresh();
         }
       });
     },

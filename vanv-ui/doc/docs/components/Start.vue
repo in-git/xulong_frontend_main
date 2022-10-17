@@ -1,13 +1,12 @@
 <template>
   <div>
     <div>
-      <a href="http://192.168.0.44:9999/epts/" target="_blank">新系统</a>
+      <a href="http://192.168.0.31:9999/epts" target="_blank">系统【稳定】</a>
     </div>
     <div>
-      <a href="http://192.168.0.31/epts" target="_blank">旧系统</a>
-    </div>
-    <div>
-      <a href="http://192.168.0.44/3000" target="_blank">APP页面</a>
+      <a href="http://192.168.0.44:9999/epts/" target="_blank"
+        >系统【开发中...】</a
+      >
     </div>
     <div>
       <a
@@ -25,6 +24,7 @@
         移动端UI界面预览
       </a>
     </div>
+    <div>此网页每周更新一次</div>
   </div>
 </template>
 

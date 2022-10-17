@@ -107,6 +107,7 @@
             size="mini"
             class="mr-2"
             placeholder="根据价签ID进行搜索"
+            @keydown.enter="keyword"
           ></el-input>
           <el-button type="primary" size="mini">搜索</el-button>
         </div>
@@ -176,7 +177,7 @@
                       class="text-gray"
                       :w="60"
                     ></x-text>
-                    <span v-else class="text-red" @click.stop="() => false">
+                    <span v-else class="text-red" @click.stop="router('/core')">
                       模板已删除
                     </span>
                   </el-button>
