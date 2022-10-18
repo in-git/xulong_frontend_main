@@ -289,7 +289,7 @@ public class FileUploadUtils
     	try {
     	    for (String str : arr) {
                 str = str.substring(str.indexOf(",") + 1);
-                BufferedImage image = ImgUtil.copyImage(ImgUtil.toImage(str), BufferedImage.TYPE_BYTE_BINARY);
+                BufferedImage image = ImgUtil.toImage(str); //ImgUtil.copyImage(ImgUtil.toImage(str), BufferedImage.TYPE_BYTE_BINARY); //图像所有数据会转成黑白色
                 String fileName = DateUtils.datePath() + "/" + tagId.toString() + ".bmp";
                 ImageIO.write(image, "bmp", getAbsoluteFile(baseDir, fileName));
                 String url = prex + getPathFileName(baseDir, fileName);

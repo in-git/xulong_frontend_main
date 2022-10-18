@@ -37,29 +37,38 @@ public class SendQueueTask {
      */
     public void send(Integer timeout, Integer times) {
         EptSendQueue one = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal()).one();
+
+        // 如果存在正在更新的数据
         if (one != null) {
-            if (timeout == 0) {
+            if (timeout == 0) { //若（当前下发数据）指定为不作任何延时等待，则直接返回
                 return;
             }
+
             long overtime = DateUtil.between(one.getSendTime(), DateTime.now(), DateUnit.MINUTE);
+
             if (overtime > timeout * times) {
                 one.setStatus(QueueStatus.OVERDUE.getVal());
                 sendQueueService.updateById(one);
             } else {
                 int nowtimes = Optional.ofNullable(one.getRetryTimes()).orElse(0);
+
                 if (overtime / timeout == nowtimes + 1) { //设3分钟2轮，则4分钟的时候触发了重发一次
                     one.setRetryTimes(nowtimes + 1);
                     sendQueueService.updateById(one);
                     mqttService.send(TopicConstants.PRICE_TAG_UPDATE, one.getSendJson());
                 }
+
                 return;
             }
         }
+
         // 进行下一条发送，找创建时间最旧且为待更新的
         EptSendQueue sendQueue = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.TODO.getVal())
                 .orderByAsc(EptSendQueue::getQueueId).last(" limit 1 ").one();
+
         if (sendQueue != null) {
             String sendJson = sendQueue.getSendJson();
+
             mqttService.send(TopicConstants.PRICE_TAG_UPDATE, sendJson);
             sendQueue.setSendTime(new Date());
             sendQueue.setStatus(QueueStatus.UPDATING.getVal());

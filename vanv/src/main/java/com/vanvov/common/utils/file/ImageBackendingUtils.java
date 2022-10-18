@@ -1036,7 +1036,7 @@ public class ImageBackendingUtils {
      * @param degree 来源图片旋转处理的度数（单位：角度）
      * @return 拼接起来的Base64字符串（以#分割）
      * @datetime Oct 14，2022 Fri 16:03
-     * @remark 此方法为重载方法（暂未使用）
+     * @remark 此重载方法暂未使用
      */
     public static String getBase64OfBufferedImage(BufferedImage image, String imageType, boolean toRotate, int degree) throws MalformedURLException {
         String strBase64Ret;
