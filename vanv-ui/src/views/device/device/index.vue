@@ -43,6 +43,14 @@
         </div>
         <div class="flex align-center">
           <div class="text-nowrap mr-4 text-gray relative">
+            <el-button
+              size="mini"
+              type="info"
+              icon="el-icon-refresh"
+            >
+              <span>批量操作</span>
+            </el-button>
+
             <el-tooltip content="F4">
               <el-button
                 size="mini"
@@ -254,7 +262,7 @@
                 <el-button
                   type="primary"
                   size="mini"
-                  @click.stop="itemContextmenu(v,k)"
+                  @click.stop="itemContextmenu(v, k)"
                   class="py-1 px-2"
                 >
                   <span>操作</span>
