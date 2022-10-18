@@ -307,6 +307,8 @@ export default {
       updatePriceTag(this.binding.data).then((res) => {
         if (res.code === 200) {
           this.showBinding();
+          this.devicedList=[]
+          this.listPriceTag();
           this.binding.data.goodsId = row.goodsId;
           if (this.binding.data) {
             this.binding.data.goodsName = row.goodsName;
