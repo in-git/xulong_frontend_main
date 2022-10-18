@@ -532,7 +532,6 @@ export default {
           this.closeFilter();
         },
         F4: () => {
-          console.log("RUN");
           this.refresh();
         },
       };

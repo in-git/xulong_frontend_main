@@ -39,18 +39,20 @@
           </div>
           <el-button plain type="info" size="mini">批量解绑商品</el-button>
           <el-button plain type="info" size="mini">批量解绑模板</el-button>
-          <el-button plain type="danger" size="mini">批量删除</el-button>
+          <el-button plain type="danger" size="mini" @click="deleteCheckedItems"
+            >批量删除</el-button
+          >
         </div>
         <div class="flex align-center">
           <div class="text-nowrap mr-4 text-gray relative">
             <el-dropdown>
               <el-button type="info" size="mini" class="mr-2">
-                <span>批量操作</span>
+                <span>批量绑定</span>
                 <i class="el-icon-arrow-down el-icon--right"></i>
               </el-button>
               <el-dropdown-menu slot="dropdown">
-                <el-dropdown-item>批量导入</el-dropdown-item>
-                <el-dropdown-item>批量绑定</el-dropdown-item>
+                <el-dropdown-item>批量绑定[excel]</el-dropdown-item>
+                <el-dropdown-item>批量绑定[可视化]</el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown>
 
@@ -242,7 +244,7 @@
                 <div class="text-center text-14 text-bold text-warning">-</div>
                 <div>
                   <img
-                    src="../../../assets/images/temperature.svg"
+                    src="@/assets/images/temperature.svg"
                     alt="temperature"
                     width="14"
                   />
@@ -255,7 +257,7 @@
                   <span class="text-14 text-bold text-green">-</span>
                   <div>
                     <img
-                      src="../../../assets/images/battery.svg"
+                      src="@/assets/images/battery.svg"
                       alt="battery"
                       width="6"
                     />
@@ -265,24 +267,18 @@
               <el-divider direction="vertical"></el-divider>
               <!-- 在线状态 -->
               <div class="flex align-center flex-col" v-if="v.status == 0">
-                <div>
-                  <span class="online mr-1"></span>
-                  <span class="text-gray">在线</span>
-                </div>
+                <el-tooltip content="在线" placement="top-start">
+                  <img src="@/assets/images/router-online.svg" width="20" />
+                </el-tooltip>
               </div>
 
               <!-- 离线状态 -->
 
               <!-- 在线状态 -->
-              <div
-                class="flex align-center flex-col cursor-pointer"
-                @click.stop="online"
-                v-else
-              >
-                <div>
-                  <span class="offline mr-1"></span>
-                  <span class="text-8 text-gray">离线</span>
-                </div>
+              <div class="flex align-center flex-col cursor-pointer" v-else>
+                <el-tooltip content=" 离线" placement="top-start">
+                  <img src="@/assets/images/router.svg" width="20" />
+                </el-tooltip>
               </div>
               <el-divider direction="vertical"></el-divider>
               <div ref="action">
@@ -434,11 +430,7 @@
             </ul>
 
             <div v-else class="text-center">
-              <img
-                src="../../../assets/images/empty-cat.svg"
-                alt="cat"
-                width="200"
-              />
+              <img src="@/assets/images/empty-cat.svg" alt="cat" width="200" />
               <div class="text-gray mt-4">
                 <div class="mb-2">需要先选择商品</div>
                 <el-button
@@ -545,7 +537,7 @@
               >
                 <div class="text-center">
                   <img
-                    src="../../../assets/images/layout.svg"
+                    src="@/assets/images/layout.svg"
                     alt="layout"
                     width="100"
                   />
