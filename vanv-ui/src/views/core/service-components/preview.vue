@@ -156,15 +156,15 @@ export default {
   z-index: 10;
   .inner {
     width: 50vw;
-    height: 700px;
+    height: 600px;
     background-color: #f5f5f5;
-    left: calc(50% - 30vw);
-    top: calc(50% - 350px);
+    left: calc(50% - 500px);
+    top: calc(50% - 300px);
     position: absolute;
     padding: 20px 60px;
     padding-top: 30px;
     border-radius: 5px;
-    min-width: 1200px;
+    min-width: 1000px;
   }
   .image-container {
     min-width: 940px;
