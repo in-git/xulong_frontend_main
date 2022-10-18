@@ -14,6 +14,13 @@ export default {
   components: { XText },
   data() {
     return {
+      /* 开始值 */
+      /* 批量新增模式 */
+      isBatchMode: false,
+      batchMode: {
+        show: false,
+        number: 0,
+      },
       // 遮罩层
       loading: true,
       // 导出遮罩层
@@ -65,17 +72,17 @@ export default {
         { key: 1, label: `价签code`, visible: true },
         { key: 2, label: `商品Id`, visible: true },
         { key: 3, label: `模板Id`, visible: true },
-        { key: 4, label: `MAC地址`, visible: true },
+        { key: 4, label: `MAC地址`, visible: false },
         { key: 5, label: `价签分辨率`, visible: true },
         { key: 6, label: `价签颜色`, visible: true },
-        { key: 7, label: `绑定时间`, visible: true },
-        { key: 8, label: `最近更新时间`, visible: true },
-        { key: 9, label: `最后在线时间`, visible: true },
+        { key: 7, label: `绑定时间`, visible: false },
+        { key: 8, label: `最近更新时间`, visible: false },
+        { key: 9, label: `最后在线时间`, visible: false },
         { key: 10, label: `价签状态`, visible: true },
         { key: 11, label: `价签图片`, visible: true },
         { key: 12, label: `价签图片url`, visible: true },
         { key: 13, label: `剩余电量`, visible: true },
-        { key: 14, label: `摄氏温度`, visible: true },
+        { key: 14, label: `摄氏温度`, visible: false },
       ],
       // 表单参数
       form: {},
@@ -121,6 +128,28 @@ export default {
     });
   },
   methods: {
+    /* 批量更新 */
+    addMoreTag() {
+      var { number } = this.batchMode;
+      var arr = new Array(number).fill(0);
+      var i = 0;
+      console.log(arr, this.form);
+      var stop = setInterval(() => {
+        if (i++ < arr.length) {
+          this.form.tagCode++;
+          addPriceTag(this.form).then((res) => {
+            if (res.code == 200) {
+              arr[i] = true;
+            }
+          });
+        } else {
+          this.getList();
+          this.open = false;
+          clearInterval(stop);
+          this.msgSuccess("新增成功");
+        }
+      }, 50);
+    },
     comSize(item) {
       var { resolutionHeight, resolutionWidth, resolutionDesc } = item;
       return (

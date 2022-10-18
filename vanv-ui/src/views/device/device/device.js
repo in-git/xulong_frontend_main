@@ -184,17 +184,16 @@ export default {
       updatePriceTag(this.menu.tempData).then((res) => {
         if (res.code === 200) {
           this.$message.success("成功解绑商品");
-          this.refresh();
         }
       });
     },
     /* 解绑模板 */
     unbindTemplate() {
       this.menu.tempData.templateId = null;
+      this.menu.tempData.imgSrc = null;
       updatePriceTag(this.menu.tempData).then((res) => {
         if (res.code === 200) {
           this.$message.success("成功解绑商品");
-          this.refresh();
         }
       });
     },
@@ -261,6 +260,7 @@ export default {
     execFilterAction(v, k) {
       this.filter.active = k;
       v.action();
+      this.closeFilter()
     },
     /* 预览图模式 */
     showPreviewImage() {
@@ -406,28 +406,22 @@ export default {
       this.menu.show = true;
       this.menu.tempData = item;
       this.$nextTick(() => {
-     
+        /* 当菜单碰到屏幕边缘时,将菜单贴边 */
         const menu = this.$refs.menu;
         var { height, width } = menu.getBoundingClientRect();
-        const maxH = window.innerHeight ;
-        const maxW = window.innerWidth ;
-        if (y+height >= maxH) {
+        const maxH = window.innerHeight;
+        const maxW = window.innerWidth;
+        if (y + height >= maxH) {
           this.menu.y = window.innerHeight - height;
         } else {
           this.menu.y = y;
         }
-        console.log(x ,width,maxW);
         if (x + width > maxW) {
-
           this.menu.x = window.innerWidth - width;
         } else {
           this.menu.x = x;
         }
       });
-      function setPosition() {
-      
-
-      }
     },
     /* 全选所有 */
     selectAll() {
