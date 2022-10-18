@@ -201,6 +201,7 @@ export default {
     refresh() {
       this.devicedList = [];
       this.queryParams.pageNum = 1;
+      this.queryParams.tagCode = "";
       this.listPriceTag();
       this.$message.info("已经刷新价签");
     },
@@ -293,7 +294,6 @@ export default {
       });
     },
     saveAndSend() {
-      console.log(this.binding.data);
       saveAndSend(this.binding.data).then((res) => {
         if (res.code === 200) {
           this.$message.success("下发成功");
@@ -307,6 +307,7 @@ export default {
       updatePriceTag(this.binding.data).then((res) => {
         if (res.code === 200) {
           this.showBinding();
+          this.devicedList=[]
           this.listPriceTag();
           this.binding.data.goodsId = row.goodsId;
           if (this.binding.data) {
