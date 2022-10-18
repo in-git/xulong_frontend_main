@@ -159,15 +159,15 @@
               "
             >
               <el-tooltip content="点击复制价签ID" placement="top-start">
-                <el-tag
-                  v-text="v.tagCode"
-                  size="mini"
-                  type="primary"
-                  @click.stop="copy(v.tagCode)"
-                ></el-tag>
+                <div>
+                  <el-tag
+                    v-text="`ID:${v.tagCode}`"
+                    size="mini"
+                    @click.stop="copy(v.tagCode)"
+                    class="text-black text-bold"
+                  ></el-tag>
+                </div>
               </el-tooltip>
-              <el-tag v-text="comResolution(v)" size="mini" type="info">
-              </el-tag>
             </div>
             <!-- 首页显示的图片 -->
             <div
@@ -178,10 +178,23 @@
 
             <!-- 没有图片显示的状态 -->
             <div
-              class="flex justify-between no-tag-photo flex-s relative"
+              class="
+                flex
+                justify-between
+                no-tag-photo
+                flex-s
+                relative
+                cursor-pointer
+                text-10
+              "
               v-else
             >
-              <div class="text-gray text-8">没有绑定图片,双击此处进行绑定</div>
+              <div class="outline py-1 px-4 mt-7 text-center">
+                <div>
+                  <i class="el-icon-info text-22 text-warning"></i>
+                </div>
+                <div class="mt-2">双击此处进行绑定</div>
+              </div>
             </div>
 
             <!-- 商品名 -->
@@ -222,10 +235,9 @@
                 </el-button>
               </div>
             </div>
+            <el-divider class="my-0"></el-divider>
             <!-- 底部信息 -->
-            <div
-              class="flex align-center justify-between text-center px-2"
-            >
+            <div class="flex align-center justify-between text-center px-2">
               <div class="flex flex-col justify-between">
                 <div class="text-center text-14 text-bold text-warning">-</div>
                 <div>
@@ -274,7 +286,10 @@
               </div>
               <el-divider direction="vertical"></el-divider>
               <div ref="action">
-                <el-tooltip content="鼠标右键同样可以呼出" placement="top-start">
+                <el-tooltip
+                  content="鼠标右键同样可以呼出"
+                  placement="top-start"
+                >
                   <el-button
                     type="primary"
                     size="mini"
