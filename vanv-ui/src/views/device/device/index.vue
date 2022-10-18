@@ -529,11 +529,13 @@
                 class="preview-image flex flex-s"
                 v-if="modeOfView == 'preview-image'"
               >
-                <x-image
+                <el-image
                   :src="binding.preview"
-                  :w="200"
+                  style="width: 280px"
+                  :preview-src-list="[binding.preview, binding.preview]"
                   :key="binding.preview"
-                ></x-image>
+                >
+                </el-image>
               </div>
 
               <!-- 点击选择模板 -->

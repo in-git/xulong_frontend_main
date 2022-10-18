@@ -179,7 +179,13 @@
         v-if="columns[7].visible"
       >
         <template slot-scope="scope">
-          <img :src="scope.row.imgSrc" alt="imgSrc" width="100">
+          <el-image
+            :src="scope.row.imgSrc"
+            style="width: 80px"
+            :preview-src-list="[scope.row.imgSrc, scope.row.imgSrc]"
+          >
+          </el-image>
+          <!-- <img :src="scope.row.imgSrc" alt="imgSrc" width="100" /> -->
         </template>
       </el-table-column>
       <el-table-column
@@ -321,7 +327,7 @@ export default {
       // 列信息
       columns: [
         { key: 0, label: `主键`, visible: false },
-        { key: 1, label: `主键`, visible: true },
+        { key: 1, label: `主键`, visible: false },
         { key: 2, label: `模板名称`, visible: true },
         { key: 3, label: `价签分辨率`, visible: true },
         { key: 4, label: `价签颜色`, visible: true },
