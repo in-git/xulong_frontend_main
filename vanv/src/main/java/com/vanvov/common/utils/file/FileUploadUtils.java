@@ -291,7 +291,7 @@ public class FileUploadUtils
 
     	    for (String str : arr) {
                 str = str.substring(str.indexOf(",") + 1);
-                BufferedImage image = ImgUtil.toImage(str); //ImgUtil.copyImage(ImgUtil.toImage(str), BufferedImage.TYPE_BYTE_BINARY); //图像所有数据会转成黑白色
+                BufferedImage image = ImgUtil.copyImage(ImgUtil.toImage(str), BufferedImage.TYPE_BYTE_BINARY); //图像所有数据会转成黑白色（即单色）
                 String fileName = DateUtils.datePath() + "/" + tagId.toString() + "_" + iCounter + ".bmp";
                 ImageIO.write(image, "bmp", getAbsoluteFile(baseDir, fileName));
                 String url = prex + getPathFileName(baseDir, fileName);
