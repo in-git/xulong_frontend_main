@@ -185,7 +185,7 @@
             </div>
 
             <!-- 商品名 -->
-            <div class="mt-2 flex justify-between align-center px-2">
+            <div class="mt-1 flex justify-between align-center px-2">
               <div class="flex">
                 <div class="text-bold text-14 mr-2 flex align-center">
                   <div class="mr-2 goods-name text-nowrap">
@@ -224,7 +224,7 @@
             </div>
             <!-- 底部信息 -->
             <div
-              class="mt-1 flex align-center justify-between text-center px-2"
+              class="flex align-center justify-between text-center px-2"
             >
               <div class="flex flex-col justify-between">
                 <div class="text-center text-14 text-bold text-warning">-</div>
