@@ -147,13 +147,25 @@
             @dblclick="openBindView(v)"
           >
             <!-- 价签信息 -->
-            <div class="text-center flex justify-between tag-info px-2 py-1">
-              <el-tag
-                v-text="v.tagCode"
-                size="mini"
-                type="primary"
-                @click="copy(v.tagCode)"
-              ></el-tag>
+            <div
+              class="
+                text-center
+                flex
+                justify-between
+                tag-info
+                px-2
+                py-1
+                cursor-pointer
+              "
+            >
+              <el-tooltip content="点击复制价签ID" placement="top-start">
+                <el-tag
+                  v-text="v.tagCode"
+                  size="mini"
+                  type="primary"
+                  @click.stop="copy(v.tagCode)"
+                ></el-tag>
+              </el-tooltip>
               <el-tag v-text="comResolution(v)" size="mini" type="info">
               </el-tag>
             </div>
@@ -169,7 +181,7 @@
               class="flex justify-between no-tag-photo flex-s relative"
               v-else
             >
-              <div class="text-gray text-8">没有相关图片显示</div>
+              <div class="text-gray text-8">没有绑定图片,双击此处进行绑定</div>
             </div>
 
             <!-- 商品名 -->
@@ -262,14 +274,16 @@
               </div>
               <el-divider direction="vertical"></el-divider>
               <div ref="action">
-                <el-button
-                  type="primary"
-                  size="mini"
-                  @click.stop="itemContextmenu(v, k)"
-                  class="py-1 px-2"
-                >
-                  <span>操作</span>
-                </el-button>
+                <el-tooltip content="鼠标右键同样可以呼出" placement="top-start">
+                  <el-button
+                    type="primary"
+                    size="mini"
+                    @click.stop="itemContextmenu(v, k)"
+                    class="py-1 px-2"
+                  >
+                    <span>操作</span>
+                  </el-button>
+                </el-tooltip>
               </div>
             </div>
           </li>

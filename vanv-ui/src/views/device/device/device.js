@@ -184,17 +184,16 @@ export default {
       updatePriceTag(this.menu.tempData).then((res) => {
         if (res.code === 200) {
           this.$message.success("成功解绑商品");
-          this.refresh();
         }
       });
     },
     /* 解绑模板 */
     unbindTemplate() {
       this.menu.tempData.templateId = null;
+      this.menu.tempData.imgSrc = null;
       updatePriceTag(this.menu.tempData).then((res) => {
         if (res.code === 200) {
           this.$message.success("成功解绑商品");
-          this.refresh();
         }
       });
     },
@@ -261,6 +260,7 @@ export default {
     execFilterAction(v, k) {
       this.filter.active = k;
       v.action();
+      this.closeFilter()
     },
     /* 预览图模式 */
     showPreviewImage() {

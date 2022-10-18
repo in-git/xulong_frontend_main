@@ -154,6 +154,7 @@
 
     <el-table
       v-loading="loading"
+      :default-sort="{ prop: 'tagCode', order: 'descending' }"
       :data="priceTagList"
       @selection-change="handleSelectionChange"
     >
@@ -190,7 +191,9 @@
       >
         <template slot-scope="scope">
           <span v-if="scope.row.templateId">已绑定</span>
-          <span v-else class="text-red">未绑定</span>
+          <span v-else class="text-red">
+            未绑定
+          </span>
         </template>
       </el-table-column>
       <el-table-column
@@ -271,12 +274,6 @@
         v-if="columns[10].visible"
       />
       <el-table-column
-        label="价签图片"
-        align="center"
-        prop="tagPhoto"
-        v-if="columns[11].visible"
-      />
-      <el-table-column
         label="价签图片url"
         align="center"
         prop="imgSrc"
@@ -316,7 +313,7 @@
             icon="el-icon-edit"
             @click="$router.push('/price-template/tag-device')"
           >
-            前往绑定
+            绑定下发
           </el-button>
           <el-button
             size="mini"
@@ -411,7 +408,9 @@
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="warning" v-if="batchMode.show" @click="addMoreTag">批量绑定</el-button>
+        <el-button type="warning" v-if="batchMode.show" @click="addMoreTag"
+          >批量绑定</el-button
+        >
         <el-button type="primary" @click="submitForm" v-else>确 定</el-button>
         <el-button @click="cancel">取 消</el-button>
       </div>
