@@ -43,13 +43,16 @@
         </div>
         <div class="flex align-center">
           <div class="text-nowrap mr-4 text-gray relative">
-            <el-button
-              size="mini"
-              type="info"
-              icon="el-icon-refresh"
-            >
-              <span>批量操作</span>
-            </el-button>
+            <el-dropdown>
+              <el-button type="info" size="mini" class="mr-2">
+                <span>批量操作</span>
+                <i class="el-icon-arrow-down el-icon--right"></i>
+              </el-button>
+              <el-dropdown-menu slot="dropdown">
+                <el-dropdown-item>批量导入</el-dropdown-item>
+                <el-dropdown-item>批量绑定</el-dropdown-item>
+              </el-dropdown-menu>
+            </el-dropdown>
 
             <el-tooltip content="F4">
               <el-button

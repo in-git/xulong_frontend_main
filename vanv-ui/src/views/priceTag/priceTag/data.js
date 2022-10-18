@@ -14,6 +14,13 @@ export default {
   components: { XText },
   data() {
     return {
+      /* 开始值 */
+      /* 批量新增模式 */
+      isBatchMode: false,
+      batchMode: {
+        show: false,
+        number: 0,
+      },
       // 遮罩层
       loading: true,
       // 导出遮罩层
@@ -121,6 +128,28 @@ export default {
     });
   },
   methods: {
+    /* 批量更新 */
+    addMoreTag() {
+      var { number } = this.batchMode;
+      var arr = new Array(number).fill(0);
+      var i = 0;
+      console.log(arr, this.form);
+      var stop = setInterval(() => {
+        if (i++ < arr.length) {
+          this.form.tagCode++;
+          addPriceTag(this.form).then((res) => {
+            if (res.code == 200) {
+              arr[i] = true;
+            }
+          });
+        } else {
+          this.getList();
+          this.open = false;
+          clearInterval(stop);
+          this.msgSuccess("新增成功");
+        }
+      }, 50);
+    },
     comSize(item) {
       var { resolutionHeight, resolutionWidth, resolutionDesc } = item;
       return (
