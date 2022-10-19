@@ -729,7 +729,7 @@ public class ImageBackendingUtils {
 
         String strText, strTextColor, strBgColor;
 
-        Color colorText, colorBG;
+        Color colorText = null, colorBG;
         Font fontForText;
         String strFontFamily, strFontSize;
         int iFontSize;
@@ -759,9 +759,9 @@ public class ImageBackendingUtils {
 
         if (StrUtil.isNotEmpty(strTextColor) && !strTextColor.toLowerCase().equals("transparent")) {
             colorText = (Color) Color.class.getField(strTextColor).get(null); //文本前景色
-        } else {
+        } /*else { //前端不传颜色的话，后端宁愿报错
             colorText = Color.WHITE; //没有传递前景色，则默认置为白色
-        }
+        }*/
 
         if (StrUtil.isNotEmpty(strBgColor) && !strBgColor.toLowerCase().equals("transparent")) {
             colorBG = (Color) Color.class.getField(strBgColor).get(null); //文本背景色
@@ -775,10 +775,21 @@ public class ImageBackendingUtils {
         attrString.addAttribute(TextAttribute.BACKGROUND, colorBG);
 
         Graphics2D g2D = (Graphics2D) bufImage.getGraphics(); //获取画笔
-        FontMetrics fm = g2D.getFontMetrics(fontForText);
 
-        // 绘制文本
-        g2D.drawString(attrString.getIterator(), iX, iY + (int)(fm.getHeight() * (5.0/6)));
+        // 绘制文本的外围框
+        g2D.drawRect(iX, iY, region.getWidth(), region.getHeight());
+        g2D.setColor(colorBG);
+        g2D.fillRect(iX, iY, region.getWidth(), region.getHeight());
+        g2D.setColor(colorText);
+
+        FontMetrics fm = g2D.getFontMetrics(fontForText);
+        int iTextLength = fm.stringWidth(strText);
+        int iFontHeight = fm.getHeight();
+        int iTextRectWidth = region.getWidth();
+        int iTextRectHeight = region.getHeight();
+
+        // 绘制文本（在外围框内居中）
+        g2D.drawString(attrString.getIterator(), iX + (iTextRectWidth - iTextLength) / 2, iY + (iTextRectHeight - iFontHeight) / 2 + iFontSize); //(int)(fm.getHeight() * (5.0 / 6))    iFontSize
 
         g2D.dispose();
 
