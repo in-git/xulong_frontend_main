@@ -10,18 +10,11 @@
             'cursor-pointer',
             'flex flex-s',
             item.display == 'transparent' ? 'mask' : '',
+            { active: active == item.value },
           ]"
           @click="selectColor(item)"
         >
-          <div
-            :class="{ active: active == item.value }"
-            :style="{
-              backgroundColor:
-                item.display === 'white' || item.display === 'transparent'
-                  ? '#2b2d42'
-                  : 'white',
-            }"
-          ></div>
+          <i class="el-icon-check text-bold" v-if="active == item.value"></i>
         </li>
       </ul>
     </div>
@@ -52,22 +45,22 @@ export default {
 
 <style lang="scss" scoped>
 ._color_picker_ {
-  background-color: #F8F8F8;
+  background-color: #f8f8f8;
   border: 1px solid #eee;
   border-radius: 2px;
 
   li {
-    border-radius: 50%;
+    border-radius: 2px;
     height: 16px;
     width: 16px;
+    border: 1px solid #000;
+  }
+  .active {
+    border-radius: 50% !important;
+    color: #00d5f1b6;
   }
 }
-div.active {
-  border-radius: 50%;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
+
 .mask {
   border: 1px solid #999;
 }

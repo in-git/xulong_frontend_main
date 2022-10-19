@@ -12,7 +12,7 @@ export const colorList = [
   {
     text: "白",
     value: "white",
-    display: "white",
+    display: "#eee",
   },
   {
     text: "透明",

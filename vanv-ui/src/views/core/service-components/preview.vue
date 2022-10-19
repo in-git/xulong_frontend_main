@@ -81,11 +81,6 @@ import { mapGetters } from "vuex";
 import { togglePreview } from "../mixin/addon.store";
 import { setStage } from "../mixin/store";
 export default {
-  data() {
-    return {
-     
-    };
-  },
   methods: {
     /* 关闭这个页面 */
     closeThisPage() {
