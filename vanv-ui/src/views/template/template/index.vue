@@ -147,6 +147,7 @@
         prop="templateName"
         v-if="columns[2].visible"
       />
+
       <el-table-column
         label="价签分辨率"
         align="center"
@@ -155,7 +156,8 @@
       >
         <template slot-scope="scope">
           {{
-            scope.row.resolutionWidth +"x"+
+            scope.row.resolutionWidth +
+            "x" +
             scope.row.resolutionHeight +
             "(" +
             scope.row.resolutionDesc +
@@ -170,7 +172,22 @@
         v-if="columns[4].visible"
       />
       <!-- <el-table-column label="模板状态" align="center" prop="templateStatus" v-if="columns[5].visible" /> -->
-      <!-- <el-table-column label="模板绘制数据" align="center" prop="templateData" v-if="columns[6].visible" /> -->
+      <el-table-column
+        label="模板缩略图"
+        align="center"
+        prop="templateData"
+        v-if="columns[7].visible"
+      >
+        <template slot-scope="scope">
+          <el-image
+            :src="scope.row.imgSrc"
+            style="width: 80px"
+            :preview-src-list="[scope.row.imgSrc, scope.row.imgSrc]"
+          >
+          </el-image>
+          <!-- <img :src="scope.row.imgSrc" alt="imgSrc" width="100" /> -->
+        </template>
+      </el-table-column>
       <el-table-column
         label="操作"
         align="center"
@@ -310,12 +327,13 @@ export default {
       // 列信息
       columns: [
         { key: 0, label: `主键`, visible: false },
-        { key: 1, label: `主键`, visible: true },
+        { key: 1, label: `主键`, visible: false },
         { key: 2, label: `模板名称`, visible: true },
         { key: 3, label: `价签分辨率`, visible: true },
         { key: 4, label: `价签颜色`, visible: true },
         { key: 5, label: `模板状态`, visible: true },
         { key: 6, label: `模板绘制数据`, visible: true },
+        { key: 7, label: `预览图`, visible: true },
       ],
       // 表单参数
       form: {},
@@ -373,6 +391,8 @@ export default {
     getList() {
       this.loading = true;
       listTemplate(this.queryParams).then((response) => {
+        console.log("response", response);
+
         this.templateList = response.rows.filter((item) => {
           item.templateColor = this.tagColorFormat({
             tagColor: item.templateColor,

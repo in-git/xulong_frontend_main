@@ -182,7 +182,8 @@ $primary: #1890ff;
     border: none;
     transform: translateY(-2px);
     transition: .1s;
-    .tag-photo{
+
+    .tag-photo {
       filter: none;
     }
   }
@@ -250,7 +251,7 @@ div.progress {
 
 /* 价签图片 */
 .tag-photo {
-  background-color: white;
+  background-color: #f8f8f8;
   min-height: 90px;
   border-radius: 2px;
   border-bottom-right-radius: 0;
@@ -259,7 +260,8 @@ div.progress {
   background-repeat: no-repeat;
   background-size: contain;
   background-position: center;
-  filter: blur(1px) brightness(96%);
+  filter: blur(1px) brightness(96%) opacity(.2);
+  box-shadow: 0 0 5px #80808025;
 
   &:hover {
     filter: none;
@@ -269,6 +271,13 @@ div.progress {
 .no-tag-photo {
   @extend .tag-photo;
   filter: none;
+  background-color: #f8f8f8;
+
+  .outline {
+    border: 1px solid #f8ac59;
+    background-color: #f8ab592a;
+    border-radius: 5px;
+  }
 }
 
 %status {
@@ -364,4 +373,8 @@ div.progress {
 
 .bg-white {
   background-color: white;
+}
+
+.text-pink {
+  color: #ef9cda;
 }

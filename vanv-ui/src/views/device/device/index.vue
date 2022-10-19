@@ -39,18 +39,20 @@
           </div>
           <el-button plain type="info" size="mini">批量解绑商品</el-button>
           <el-button plain type="info" size="mini">批量解绑模板</el-button>
-          <el-button plain type="danger" size="mini">批量删除</el-button>
+          <el-button plain type="danger" size="mini" @click="deleteCheckedItems"
+            >批量删除</el-button
+          >
         </div>
         <div class="flex align-center">
           <div class="text-nowrap mr-4 text-gray relative">
             <el-dropdown>
               <el-button type="info" size="mini" class="mr-2">
-                <span>批量操作</span>
+                <span>批量绑定</span>
                 <i class="el-icon-arrow-down el-icon--right"></i>
               </el-button>
               <el-dropdown-menu slot="dropdown">
-                <el-dropdown-item>批量导入</el-dropdown-item>
-                <el-dropdown-item>批量绑定</el-dropdown-item>
+                <el-dropdown-item>批量绑定[excel]</el-dropdown-item>
+                <el-dropdown-item>批量绑定[可视化]</el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown>
 
@@ -159,15 +161,15 @@
               "
             >
               <el-tooltip content="点击复制价签ID" placement="top-start">
-                <el-tag
-                  v-text="v.tagCode"
-                  size="mini"
-                  type="primary"
-                  @click.stop="copy(v.tagCode)"
-                ></el-tag>
+                <div>
+                  <el-tag
+                    v-text="`ID:${v.tagCode}`"
+                    size="mini"
+                    @click.stop="copy(v.tagCode)"
+                    class="text-black text-bold"
+                  ></el-tag>
+                </div>
               </el-tooltip>
-              <el-tag v-text="comResolution(v)" size="mini" type="info">
-              </el-tag>
             </div>
             <!-- 首页显示的图片 -->
             <div
@@ -178,10 +180,23 @@
 
             <!-- 没有图片显示的状态 -->
             <div
-              class="flex justify-between no-tag-photo flex-s relative"
+              class="
+                flex
+                justify-between
+                no-tag-photo
+                flex-s
+                relative
+                cursor-pointer
+                text-10
+              "
               v-else
             >
-              <div class="text-gray text-8">没有绑定图片,双击此处进行绑定</div>
+              <div class="outline py-1 px-4 mt-7 text-center">
+                <div>
+                  <i class="el-icon-info text-22 text-warning"></i>
+                </div>
+                <div class="mt-2">双击此处进行绑定</div>
+              </div>
             </div>
 
             <!-- 商品名 -->
@@ -222,15 +237,14 @@
                 </el-button>
               </div>
             </div>
+            <el-divider class="my-0"></el-divider>
             <!-- 底部信息 -->
-            <div
-              class="flex align-center justify-between text-center px-2"
-            >
+            <div class="flex align-center justify-between text-center px-2">
               <div class="flex flex-col justify-between">
                 <div class="text-center text-14 text-bold text-warning">-</div>
                 <div>
                   <img
-                    src="../../../assets/images/temperature.svg"
+                    src="@/assets/images/temperature.svg"
                     alt="temperature"
                     width="14"
                   />
@@ -243,7 +257,7 @@
                   <span class="text-14 text-bold text-green">-</span>
                   <div>
                     <img
-                      src="../../../assets/images/battery.svg"
+                      src="@/assets/images/battery.svg"
                       alt="battery"
                       width="6"
                     />
@@ -253,28 +267,25 @@
               <el-divider direction="vertical"></el-divider>
               <!-- 在线状态 -->
               <div class="flex align-center flex-col" v-if="v.status == 0">
-                <div>
-                  <span class="online mr-1"></span>
-                  <span class="text-gray">在线</span>
-                </div>
+                <el-tooltip content="在线" placement="top-start">
+                  <img src="@/assets/images/router-online.svg" width="20" />
+                </el-tooltip>
               </div>
 
               <!-- 离线状态 -->
 
               <!-- 在线状态 -->
-              <div
-                class="flex align-center flex-col cursor-pointer"
-                @click.stop="online"
-                v-else
-              >
-                <div>
-                  <span class="offline mr-1"></span>
-                  <span class="text-8 text-gray">离线</span>
-                </div>
+              <div class="flex align-center flex-col cursor-pointer" v-else>
+                <el-tooltip content=" 离线" placement="top-start">
+                  <img src="@/assets/images/router.svg" width="20" />
+                </el-tooltip>
               </div>
               <el-divider direction="vertical"></el-divider>
               <div ref="action">
-                <el-tooltip content="鼠标右键同样可以呼出" placement="top-start">
+                <el-tooltip
+                  content="鼠标右键同样可以呼出"
+                  placement="top-start"
+                >
                   <el-button
                     type="primary"
                     size="mini"
@@ -419,11 +430,7 @@
             </ul>
 
             <div v-else class="text-center">
-              <img
-                src="../../../assets/images/empty-cat.svg"
-                alt="cat"
-                width="200"
-              />
+              <img src="@/assets/images/empty-cat.svg" alt="cat" width="200" />
               <div class="text-gray mt-4">
                 <div class="mb-2">需要先选择商品</div>
                 <el-button
@@ -514,11 +521,13 @@
                 class="preview-image flex flex-s"
                 v-if="modeOfView == 'preview-image'"
               >
-                <x-image
+                <el-image
                   :src="binding.preview"
-                  :w="200"
+                  style="width: 280px"
+                  :preview-src-list="[binding.preview, binding.preview]"
                   :key="binding.preview"
-                ></x-image>
+                >
+                </el-image>
               </div>
 
               <!-- 点击选择模板 -->
@@ -528,7 +537,7 @@
               >
                 <div class="text-center">
                   <img
-                    src="../../../assets/images/layout.svg"
+                    src="@/assets/images/layout.svg"
                     alt="layout"
                     width="100"
                   />
