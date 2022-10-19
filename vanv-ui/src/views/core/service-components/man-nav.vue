@@ -142,7 +142,6 @@ export default {
       previewTpl(data)
         .then((res) => {
           setPreview.call(this, res.data);
-          // togglePreview.call(this);
           openPreview.call(this);
         })
         .catch((err) => {

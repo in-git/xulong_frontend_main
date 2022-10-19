@@ -44,7 +44,6 @@ export default {
       }
       if (!this.id) return;
       setShapeConfig.call(this, {
-        lockAspectRatio: false,
         axis: "both",
       });
     },

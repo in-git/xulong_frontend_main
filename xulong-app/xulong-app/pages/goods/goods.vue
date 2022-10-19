@@ -57,7 +57,6 @@
 		methods: {
 			getGoodsList() {
 				goodsList().then(res => {
-					console.log(res);
 					this.list = res.rows
 				})
 			}

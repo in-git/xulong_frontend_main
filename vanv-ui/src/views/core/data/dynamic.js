@@ -48,6 +48,7 @@ export default [
       desc: "二维码",
       /* 二维码图片 */
       src: require("../image/qrcode.svg"),
+      handles: ["tl", "tr", "br", "bl"],
       /* 锁定缩放大小 */
       lockAspectRatio: true,
       /* 快捷键 */

@@ -40,7 +40,7 @@
 		</view>
 
 		<view class="card-list">
-			<view class="card" v-for="(item,index) in navList" @click="goto(item.router)">
+			<view class="card" v-for="(item,index) in navList" @click="goto(item.router)" :key="index">
 				<img :src="item.src">
 				<view v-text="item.text"></view>
 			</view>
@@ -70,17 +70,17 @@
 					{
 						text: "基站管理",
 						src: station,
-						router: ""
+						router: "/pages/station/station"
 					},
 					{
-						text: "商品管理",
+						text: "快速绑定",
 						src: goods,
 						router: ""
 					},
 					{
 						text: "下发列表",
 						src: rocket,
-						router: ""
+									router: "/pages/sendqueue/sendqueue"
 					},
 					{
 						text: "现场盘库",

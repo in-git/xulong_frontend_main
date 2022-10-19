@@ -293,6 +293,7 @@ export default {
     },
     /* 文字颜色 */
     textColor(color) {
+      console.log(color);
       this.setAttr({
         textColor: color,
       });
@@ -303,13 +304,9 @@ export default {
       });
     },
     bgcolor(color) {
-      let textColor = "";
-      if (color === "black") {
-        textColor = "white";
-      }
       this.setAttr({
         bgcolor: color,
-        textColor,
+        color,
       });
     },
     "wrap.value"(value) {
