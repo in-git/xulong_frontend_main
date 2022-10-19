@@ -35,16 +35,6 @@ export function keyMap() {
       desc: "长按取消各种弹窗",
       keys: ["esc"],
     },
-    shift: {
-      keydown: () => {
-        console.log(this.id);
-        setById.call(this, this.id, {
-          lockAspectRatio: true,
-        });
-      },
-      desc: "长按等比缩放图形",
-      keys: ["shift"],
-    },
     "shift+a": {
       keydown: () => {
         setShapeConfig.call(this, {

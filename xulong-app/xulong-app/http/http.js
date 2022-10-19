@@ -38,8 +38,8 @@ class Request {
 					// 判断是否存在拦截器
 					if (this.interceptor.response && typeof this.interceptor.response === 'function') {
 						let resInterceptors = this.interceptor.response(response);
-						var token = uni.getStorageSync('token');
-					
+			
+
 						// 如果拦截器不返回false，就将拦截器返回的内容给this.$u.post的then回调
 						if (resInterceptors !== false) {
 							resolve(resInterceptors);
@@ -53,15 +53,14 @@ class Request {
 					}
 				} else {
 					if (response.statusCode == 200) {
-				
+			var token = uni.getStorageSync('token');
+						if (!token || response.data.code === 401) {
+							uni.navigateTo({
+								url: "/pages/login/login"
+							})
+						}
 						if (this.interceptor.response && typeof this.interceptor.response ===
 							'function') {
-								console.log(response.data.code);
-								if (!token ||response.data.code ===401) {
-									uni.navigateTo({
-										url: "/pages/login/login"
-									})
-								}
 							let resInterceptors = this.interceptor.response(response.data);
 							if (resInterceptors !== false) {
 								resolve(resInterceptors);
@@ -148,7 +147,7 @@ class Request {
 
 		// post请求
 		this.post = (url, data = {}) => {
-						var token = uni.getStorageSync('token');
+			var token = uni.getStorageSync('token');
 			return this.request({
 				url,
 				method: 'POST',
@@ -161,7 +160,7 @@ class Request {
 
 		// put请求，不支持支付宝小程序(HX2.6.15)
 		this.put = (url, data = {}) => {
-				var token = uni.getStorageSync('token');
+			var token = uni.getStorageSync('token');
 			return this.request({
 				url,
 				method: 'PUT',
@@ -174,8 +173,8 @@ class Request {
 
 		// delete请求，不支持支付宝和头条小程序(HX2.6.15)
 		this.delete = (url, data = {}) => {
-			
-				var token = uni.getStorageSync('token');
+
+			var token = uni.getStorageSync('token');
 			return this.request({
 				url,
 				method: 'DELETE',

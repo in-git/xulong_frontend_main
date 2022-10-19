@@ -37,31 +37,25 @@
 		},
 		methods: {
 			login() {
-					uni.setStorageSync('token', "")
-					uni.getStorage({
-						key:"token"
-					}).then(res=>{
-						console.log(res);
-						login({
-							username: this.username,
-							password: this.password,
-						}).then(res => {
-							uni.setStorageSync('token', res.data.token);
-							
-							uni.redirectTo({
-								url: '/pages/home/home'
-							});
-						}).catch(err=>{
-							console.log(err);
-						uni.showToast({
-						    title: "登陆失败",
-						    //将值设置为 success 或者直接不用写icon这个参数
-						    icon: 'error',
-						    //显示持续时间为 2秒
-						    duration: 2000
-						})
+				uni.setStorageSync('token',"");
+				login({
+					username: this.username,
+					password: this.password,
+				}).then(res => {
+					uni.setStorageSync('token', res.data.token);
+					uni.navigateTo({
+						url: '/pages/home/home'
+					});
+				}).catch(err => {
+					console.log(err);
+					uni.showToast({
+						title: "登陆失败",
+						//将值设置为 success 或者直接不用写icon这个参数
+						icon: 'error',
+						//显示持续时间为 2秒
+						duration: 2000
 					})
-					})
+				})
 			},
 		}
 	}

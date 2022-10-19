@@ -183,6 +183,7 @@ export default {
             show: true,
             text: "文字",
             config: {
+              ...this.config,
               /* 宽度 */
               w: 70,
               /* 高度 */
@@ -223,8 +224,6 @@ export default {
               fieldId: "",
               fieldName: "",
               remark: "",
-
-              ...this.config,
             },
           };
           for (const k of ["fieldCode", "fieldId", "fieldName", "remark"]) {
@@ -275,8 +274,12 @@ export default {
     comList() {
       let res = this.list.filter((item) => {
         item.imageList = item.imageList.filter((el) => {
-          el.config = Object.assign(el.config, deepClone(this.config));
-          return el;
+          for (const key in this.config) {
+            if(!el.config.hasOwnProperty(key)){
+              el.config[key] = this.config[key]
+            }
+          }
+          return el
         });
         return item;
       });
