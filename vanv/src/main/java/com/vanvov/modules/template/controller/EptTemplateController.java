@@ -316,6 +316,7 @@ public class EptTemplateController extends BaseController {
         String strBase64 = ImageBackendingUtils.genBase64ForPreviewField(strImgSrc, PREVIEW_IMAGE_FORMAT); //（最新的）模板图片Base64串
 
         Long lngGoodsId, lngPriceTagId;
+        int iToRotate = 0;
         String[] strArrayUrlBase64; //用于存放两个信息-0: 绑定了商品的整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
 
         for (TagPhotoVo tpvLocal : tagPricePhotos) {
@@ -325,7 +326,9 @@ public class EptTemplateController extends BaseController {
             EptResolution resolution = iEptResolutionService.getById(lngResolution);
 
             if (ObjectUtil.isNotNull(resolution)) { //以防万一
-                if (resolution.getToRotate() == 0) {
+                iToRotate = resolution.getToRotate();
+
+                if (iToRotate == 0) {
                     strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0);
                 } else {
                     strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, true, DEFAULT_ROTATE_DEGREE);
@@ -336,11 +339,9 @@ public class EptTemplateController extends BaseController {
 
             tpvLocal.setTagPhoto(strArrayUrlBase64[1]);
 
-            // 届时显示（预览）价签时，（横向）显示原图（不翻转），所以，imgSrc属性应保存为原图（Oct 15，2022 Sat/Oct 17，2022 Mon）
-            if (ObjectUtil.isNotNull(resolution)) {
-                if (resolution.getToRotate() == 1) {
-                    strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0); //原图（填充了商品数据的）
-                }
+            // 届时显示（预览）价签时，还须显示原图（横向，不翻转），所以，imgSrc应保存为原图（Oct 15，2022 Sat/Oct 17，2022 Mon）
+            if (iToRotate != 0) {
+                strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0); //原图（填充了商品数据的）
             }
             iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getImgSrc, strArrayUrlBase64[0]).eq(EptPriceTag::getTagId, lngPriceTagId).update();
         }

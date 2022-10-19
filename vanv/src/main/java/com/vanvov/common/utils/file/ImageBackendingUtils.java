@@ -757,18 +757,28 @@ public class ImageBackendingUtils {
             }
         }
 
-        colorText = (Color) Color.class.getField(strTextColor).get(null); //文本前景色
-        colorBG = (Color) Color.class.getField(strBgColor).get(null); //文本背景色
+        if (StrUtil.isNotEmpty(strTextColor) && !strTextColor.toLowerCase().equals("transparent")) {
+            colorText = (Color) Color.class.getField(strTextColor).get(null); //文本前景色
+        } else {
+            colorText = new Color(0,0,0,0); //...（即：前景置为[完全]透明色）
+        }
 
-        Graphics2D g2D = (Graphics2D) bufImage.getGraphics(); //获取画笔
+        if (StrUtil.isNotEmpty(strBgColor) && !strBgColor.toLowerCase().equals("transparent")) {
+            colorBG = (Color) Color.class.getField(strBgColor).get(null); //文本背景色
+        } else {
+            colorBG = new Color(0,0,0,0); //...（即：背景置为[完全]透明色）
+        }
 
         AttributedString attrString = new AttributedString(strText);
         attrString.addAttribute(TextAttribute.FONT, fontForText);
         attrString.addAttribute(TextAttribute.FOREGROUND, colorText);
         attrString.addAttribute(TextAttribute.BACKGROUND, colorBG);
 
+        Graphics2D g2D = (Graphics2D) bufImage.getGraphics(); //获取画笔
+        FontMetrics fm = g2D.getFontMetrics(fontForText);
+
         // 绘制文本
-        g2D.drawString(attrString.getIterator(), iX, iY);
+        g2D.drawString(attrString.getIterator(), iX, iY + (int)(fm.getHeight() * (5.0/6)));
 
         g2D.dispose();
 
