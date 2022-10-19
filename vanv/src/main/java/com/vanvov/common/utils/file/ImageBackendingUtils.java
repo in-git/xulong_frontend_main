@@ -760,7 +760,7 @@ public class ImageBackendingUtils {
         if (StrUtil.isNotEmpty(strTextColor) && !strTextColor.toLowerCase().equals("transparent")) {
             colorText = (Color) Color.class.getField(strTextColor).get(null); //文本前景色
         } else {
-            colorText = new Color(0,0,0,0); //...（即：前景置为[完全]透明色）
+            colorText = Color.WHITE; //没有传递前景色，则默认置为白色
         }
 
         if (StrUtil.isNotEmpty(strBgColor) && !strBgColor.toLowerCase().equals("transparent")) {
