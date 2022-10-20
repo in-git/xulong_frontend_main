@@ -2,6 +2,7 @@ package com.vanvov.common.utils.file;
 
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.google.zxing.BarcodeFormat;
@@ -758,8 +759,9 @@ public class ImageBackendingUtils {
 
         Color colorText = null, colorBG;
         Font fontForText;
-        String strFontFamily, strFontSize;
-        int iFontSize;
+        String strFontFamily, strFontSize, strFontStyle, strDecoration;
+        boolean bIsBold;
+        int iFontSize, iFontStyle;
 
         strText = region.getText(); //要绘制的目标文本
         strTextColor = region.getTextColor();
@@ -767,6 +769,10 @@ public class ImageBackendingUtils {
 
         strFontFamily = region.getFontFamily();
         strFontSize = region.getFontSize();
+        bIsBold = region.isBold();
+        iFontStyle = Font.PLAIN;
+        strFontStyle = region.getFontStyle();
+        strDecoration = region.getDecoration();
 
         if (StrUtil.isNotEmpty(strFontSize)) {
             iFontSize = Integer.parseInt(strFontSize);
@@ -774,19 +780,29 @@ public class ImageBackendingUtils {
             iFontSize = TEXT_FONTSIZE_DEFAULT;
         }
 
+        if (ObjectUtil.isNotNull(bIsBold) && bIsBold) {
+            iFontStyle |= Font.BOLD;
+        }
+
+        if (StrUtil.isNotEmpty(strFontStyle)) {
+            if (strFontStyle.equalsIgnoreCase("italic")) {
+                iFontStyle |= Font.ITALIC;
+            }
+        }
+
         if (StringUtils.isEmpty(strFontFamily)) { //多数情况
-            fontForText = new Font(TEXT_FONTFAMILY_DEFAULT, Font.PLAIN, iFontSize);
+            fontForText = new Font(TEXT_FONTFAMILY_DEFAULT, iFontStyle, iFontSize);
         } else {
             if (strFontFamily.toLowerCase().equals("zfull")) {
-                fontForText = new Font("Zfull-GB", Font.PLAIN, iFontSize);
+                fontForText = new Font("Zfull-GB", iFontStyle, iFontSize);
             } else {
-                fontForText = new Font(strFontFamily, Font.PLAIN, iFontSize);
+                fontForText = new Font(strFontFamily, iFontStyle, iFontSize);
             }
         }
 
         if (StrUtil.isNotEmpty(strTextColor) && !strTextColor.toLowerCase().equals("transparent")) {
             colorText = (Color) Color.class.getField(strTextColor).get(null); //文本前景色
-        } /*else { //前端不传颜色的话，后端宁愿报错
+        } /*else { //前端不传颜色的话，后端宁愿报错（与前端确认）
             colorText = Color.WHITE; //没有传递前景色，则默认置为白色
         }*/
 
@@ -800,6 +816,14 @@ public class ImageBackendingUtils {
         attrString.addAttribute(TextAttribute.FONT, fontForText);
         attrString.addAttribute(TextAttribute.FOREGROUND, colorText);
         attrString.addAttribute(TextAttribute.BACKGROUND, colorBG);
+
+        if (StrUtil.isNotEmpty(strDecoration)) {
+            if (strDecoration.equalsIgnoreCase("underline")) {
+                attrString.addAttribute(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+            } else if (strDecoration.equalsIgnoreCase("line-through")) {
+                attrString.addAttribute(TextAttribute.STRIKETHROUGH, TextAttribute.STRIKETHROUGH_ON);
+            }
+        }
 
         Graphics2D g2D = (Graphics2D) bufImage.getGraphics(); //获取画笔
 

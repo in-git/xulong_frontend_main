@@ -19,7 +19,7 @@ import java.io.Serializable;
 @Setter
 @EqualsAndHashCode(of={"id"})
 public class EmbeddedRegion implements Serializable {
-    private static final long serialVersionUID = 1145674320954174844L;
+    private static final long serialVersionUID = 4172239480620529623L;
 
     private String id;
 
@@ -38,6 +38,9 @@ public class EmbeddedRegion implements Serializable {
 
     private String fontFamily;
     private String fontSize;
+    private boolean bold; //是否粗体
+    private String fontStyle; //目前在用值（或空白）：italic
+    private String decoration; //装饰线设置，2种可用值（或空白）：underline、line-through
 
     private boolean hasBorder;
     private int borderWidth;
