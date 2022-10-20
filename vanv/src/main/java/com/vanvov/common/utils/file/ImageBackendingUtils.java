@@ -755,6 +755,8 @@ public class ImageBackendingUtils {
         // 文本的起始点坐标
         int iX = region.getOffsetX(), iY = region.getOffsetY();
 
+        int iTextRectWidth = region.getWidth(), iTextRectHeight = region.getHeight();
+
         String strText, strTextColor, strBgColor;
 
         Color colorText = null, colorBG;
@@ -828,19 +830,17 @@ public class ImageBackendingUtils {
         Graphics2D g2D = (Graphics2D) bufImage.getGraphics(); //获取画笔
 
         // 绘制文本的外围框
-        g2D.drawRect(iX, iY, region.getWidth(), region.getHeight());
+        g2D.drawRect(iX, iY, iTextRectWidth, iTextRectHeight);
         g2D.setColor(colorBG);
-        g2D.fillRect(iX, iY, region.getWidth(), region.getHeight());
+        g2D.fillRect(iX, iY, iTextRectWidth, iTextRectHeight);
         g2D.setColor(colorText);
 
         FontMetrics fm = g2D.getFontMetrics(fontForText);
         int iTextLength = fm.stringWidth(strText);
         //int iFontHeight = fm.getHeight();
-        int iTextRectWidth = region.getWidth();
-        int iTextRectHeight = region.getHeight();
 
         // 绘制文本（在外围框内居中）
-        g2D.drawString(attrString.getIterator(), iX + (iTextRectWidth - iTextLength) / 2, iY + (iTextRectHeight - iFontSize) / 2 + iFontSize); //最后一参数曾使用：+(int)(fm.getHeight() * (5.0 / 6))、+(iTextRectHeight - iFontHeight) / 2 + iFontSize)和+iFontSize
+        g2D.drawString(attrString.getIterator(), iX + (iTextRectWidth - iTextLength) / 2, iY + (iTextRectHeight - iFontSize) / 2 + (int)(iFontSize * (5.0 / 6))); //最后一参数曾使用：+(int)(fm.getHeight() * (5.0 / 6))、+(iTextRectHeight - iFontSize) / 2 + iFontSize)和+iFontSize
 
         g2D.dispose();
 
