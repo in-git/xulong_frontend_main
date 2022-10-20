@@ -107,7 +107,7 @@ export default {
       return {
         fontWeight: !item.bold ? 400 : 700,
         textDecoration: item.decoration,
-        fontStyle: item.fontStyle ? "italic" : "normal",
+        fontStyle: item.fontStyle ,
         fontSize: item.fontSize + "px",
         color: item.textColor,
         fontFamily: item.fontFamily,

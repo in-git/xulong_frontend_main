@@ -96,7 +96,6 @@ export default {
           actions: (item) => {
             item.active = !item.active;
             var item = getById.call(this, this.id);
-            console.log(item);
             if (item.decoration === "line-through" || !item.decoration) {
               setDecoration.call(this, "underline");
             } else if (item.decoration === "underline") {
@@ -228,7 +227,7 @@ export default {
           this.fontStyleList[1].active = true;
         }
         this.fontStyleList[0].active = item.bold;
-        this.fontStyleList[3].active = item.fontStyle;
+        this.fontStyleList[3].active = item.fontStyle !== "normal";
 
          /* 初始化参数 */
         this.text = text;

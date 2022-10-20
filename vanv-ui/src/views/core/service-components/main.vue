@@ -3,142 +3,57 @@
     <man-nav></man-nav>
 
     <!-- 主画板 -->
-    <div
-      class="main-board relative"
-      :class="[{ 'cursor-grab': stage.draggable }]"
-      @contextmenu.prevent.stop="stageContenxtmenu"
-      @mousedown="stageMousedown"
-    >
-      <div
-        ref="stage"
-        class="w-100 h-100 stage-container"
-        @drop="stageDrop"
-        @dragover.prevent="stageDragover"
-        :style="comStageStyle"
-      >
+    <div class="main-board relative" :class="[{ 'cursor-grab': stage.draggable }]"
+      @contextmenu.prevent.stop="stageContenxtmenu" @mousedown="stageMousedown">
+      <div ref="stage" class="w-100 h-100 stage-container" @drop="stageDrop" @dragover.prevent="stageDragover"
+        :style="comStageStyle">
         <!-- 图形列表 -->
-        <vue-draggable-resizable
-          @dragover="cancelEvent"
-          :w="stage.w"
-          :h="stage.h"
-          className="stage-class absolute"
-          :resizable="stage.resizable"
-          :x="stage.x"
-          :y="stage.y"
-          :draggable="stage.draggable"
-          :scale-ratio="stage.scale"
-          :snap="true"
-          :snap-tolerance="2"
-          :prevent-deactivation="stage.preventDeactivation"
-          :onDrag="stageDrag"
-          @resizing="stageResizing"
-          @deactivated="stageDeactivated"
-          :class="{ 'drag-mode': dragMode }"
-        >
+        <vue-draggable-resizable @dragover="cancelEvent" :w="stage.w" :h="stage.h" className="stage-class absolute"
+          :resizable="stage.resizable" :x="stage.x" :y="stage.y" :draggable="stage.draggable" :scale-ratio="stage.scale"
+          :snap="true" :snap-tolerance="2" :prevent-deactivation="stage.preventDeactivation" :onDrag="stageDrag"
+          @resizing="stageResizing" @deactivated="stageDeactivated" :class="{ 'drag-mode': dragMode }">
           <div :style="comParentStyle" class="absolute" :key="stage.w">
             <!-- 子列表 -->
-            <vue-draggable-resizable
-              v-for="(item, key) in templateList"
-              :className="`subitem-class ${
-                item.hasBorder ? 'has-border' : 'no-border'
-              }`"
-              classNameActive="subitem-active"
-              :key="key"
-              :parent="item.parent"
-              :w="item.w"
-              :h="item.h"
-              :scaleRatio="stage.scale"
-              :draggable="item.draggable && !stage.draggable && !item.lock"
-              :resizable="item.resizable && !item.lock"
-              :x="item.x"
-              :y="item.y"
-              :grid="item.grid"
-              :z="item.z"
-              :axis="item.axis"
-              :minHeight="item.minHeight"
-              :minWidth="item.minWidth"
-              :lockAspectRatio="item.lockAspectRatio"
-              :snap="item.snap"
-              :snap-tolerance="item.snapTolerance"
-              :disableUserSelect="item.disableUserSelect"
-              :prevent-deactivation="item.preventDeactivation"
-              :onResizeStart="onResizeStart"
-              :onDrag="onDrag"
-              :onDragStart="onDragStart"
-              @refLineParams="getRefLineParams"
-              @resizing="onResizing"
-              @activated="onActivated(item)"
-              @deactivated="onDeactivated"
-              @resizestop="onResizestop"
-              @dragstop="onDragStop"
-              @contextmenu.stop.prevent="onContextmenu(item)"
-            >
+            <vue-draggable-resizable v-for="(item, key) in templateList" :className="`subitem-class ${
+              item.hasBorder ? 'has-border' : 'no-border'
+            }`" classNameActive="subitem-active" :key="key" :parent="item.parent" :w="item.w" :h="item.h"
+              :scaleRatio="stage.scale" :draggable="item.draggable && !stage.draggable && !item.lock"
+              :resizable="item.resizable && !item.lock" :x="item.x" :y="item.y" :grid="item.grid" :z="item.z"
+              :axis="item.axis" :minHeight="item.minHeight" :minWidth="item.minWidth"
+              :lockAspectRatio="item.lockAspectRatio" :snap="item.snap" :snap-tolerance="item.snapTolerance"
+              :disableUserSelect="item.disableUserSelect" :prevent-deactivation="item.preventDeactivation"
+              :onResizeStart="onResizeStart" :onDrag="onDrag" :onDragStart="onDragStart"
+              @refLineParams="getRefLineParams" @resizing="onResizing" @activated="onActivated(item)"
+              @deactivated="onDeactivated" @resizestop="onResizestop" @dragstop="onDragStop"
+              @contextmenu.stop.prevent="onContextmenu(item)">
               <!-- 静态图形 -->
               <!-- 矩形 -->
-              <div
-                :id="item.id"
-                v-if="item.type === 'rect'"
-                :class="[item.type, 'flex', item.rectClass]"
-                :style="rectStyle(item)"
-                @dblclick="changeTextMode(item)"
-                @keyup.stop="() => false"
-              >
-                <div
-                  v-text="item.text"
-                  v-if="!item.editable"
-                  class="w-100 h-100 text"
-                  :class="[{ 'item-active': item.isActive }, 'fixed']"
-                ></div>
-                <textarea
-                  v-else
-                  class="w-100 h-100"
-                  @blur="textComfirm(item)"
-                  v-model="item.text"
-                  :style="{ color: item.color }"
-                >
+              <div :id="item.id" v-if="item.type === 'rect'" :class="[item.type, 'flex', item.rectClass]"
+                :style="rectStyle(item)" @dblclick="changeTextMode(item)" @keyup.stop="() => false">
+                <div v-text="item.text" v-if="!item.editable" class="w-100 h-100 text"
+                  :class="[{ 'item-active': item.isActive }, 'fixed']"></div>
+                <textarea v-else class="w-100 h-100" @blur="textComfirm(item)" v-model="item.text"
+                  :style="{ color: item.color }">
                 </textarea>
               </div>
 
               <!-- 字体 -->
-              <div
-                :id="item.id"
-                v-if="item.type === 'text'"
-                class="text w-100 h-100"
-                @keyup.stop="() => false"
-                @dblclick="changeTextMode(item)"
-              >
-                <div
-                  v-text="item.text"
-                  v-if="!item.editable"
-                  :class="[
-                    item.textPosition,
-                    { 'item-active': item.isActive },
-                    'fixed',
-                  ]"
-                  class="w-100 h-100"
-                  :style="textStyle(item)"
-                ></div>
-                <textarea
-                  v-else
-                  class="w-100 h-100"
-                  @blur="textComfirm(item)"
-                  v-model="item.text"
-                  :style="{ height: item.h + 'px', color: item.color }"
-                >
+              <div :id="item.id" v-if="item.type === 'text'" class="text w-100 h-100" @keyup.stop="() => false"
+                @dblclick="changeTextMode(item)">
+                <div v-text="item.text" v-if="!item.editable" :class="[
+                  item.textPosition,
+                  { 'item-active': item.isActive },
+                  'fixed',
+                ]" class="w-100 h-100" :style="textStyle(item)"></div>
+                <textarea v-else class="w-100 h-100" @blur="textComfirm(item)" v-model="item.text"
+                  :style="{ height: item.h + 'px', color: item.color }">
                 </textarea>
               </div>
 
               <!-- 图片 -->
-              <div
-                v-if="item.type === 'image'"
-                class="image w-100 h-100"
-                :id="item.id"
-              >
-                <div
-                  v-if="item.src.length === 0"
-                  class="w-100 h-100 flex-s flex"
-                  :class="[{ 'item-active': item.isActive }, 'fixed']"
-                >
+              <div v-if="item.type === 'image'" class="image w-100 h-100" :id="item.id">
+                <div v-if="item.src.length === 0" class="w-100 h-100 flex-s flex"
+                  :class="[{ 'item-active': item.isActive }, 'fixed']">
                   <div>
                     <div class="flex align-center justify-center">
                       <el-button type="text" size="mini" @click="uploadFile">
@@ -159,106 +74,65 @@
               </div>
 
               <!-- 二维码图片 -->
-              <div
-                v-if="item.type === 'qrcode'"
-                :id="item.id"
-                :class="[
-                  { 'item-active': item.isActive },
-                  'fixed',
-                  'w-100 h-100 flex flex-s qrcode',
-                ]"
-              >
+              <div v-if="item.type === 'qrcode'" :id="item.id" :class="[
+                { 'item-active': item.isActive },
+                'fixed',
+                'w-100 h-100 flex flex-s qrcode',
+              ]">
                 <div v-if="item.preivew"></div>
-                <div
-                  v-else
-                  :style="{ backgroundImage: `URL(${item.preview})` }"
-                  class="w-100 h-100 qrcode"
-                >
+                <div v-else :style="{ backgroundImage: `URL(${item.preview})` }" class="w-100 h-100 qrcode">
                   <!-- <img :src="item.preview" alt="preivew" class="w-100" /> -->
                 </div>
               </div>
               <!-- 条形码图片 -->
-              <div
-                v-if="item.type === 'barcode'"
-                :id="item.id"
-                :style="{ backgroundImage: `URL(${item.preview})` }"
+              <div v-if="item.type === 'barcode'" :id="item.id" :style="{ backgroundImage: `URL(${item.preview})` }"
                 :class="[
                   { 'item-active': item.isActive },
                   'fixed',
                   'w-100 h-100 flex flex-s barcode',
-                ]"
-              >
+                ]">
                 <div v-if="item.preivew">条形码图片</div>
                 <div v-else>
                   <!-- <img :src="item.preview" alt="" /> -->
                 </div>
               </div>
               <!-- 动态图形 -->
-              <div
-                v-if="item.type === 'd-image'"
-                :id="item.id"
-                :class="[
-                  { 'item-active': item.isActive },
-                  'fixed',
-                  'dynamic-shape',
-                  'w-100 h-100 flex flex-s',
-                ]"
-              >
+              <div v-if="item.type === 'd-image'" :id="item.id" :class="[
+                { 'item-active': item.isActive },
+                'fixed',
+                'dynamic-shape',
+                'w-100 h-100 flex flex-s',
+              ]">
                 动态商品图片
               </div>
               <!-- 动态二维码图片 -->
-              <div
-                v-if="item.type === 'd-qrcode'"
-                :id="item.id"
-                :class="[
-                  { 'item-active': item.isActive },
-                  'fixed',
-                  'dynamic-shape',
-                  'w-100 h-100 flex flex-s',
-                ]"
-              >
+              <div v-if="item.type === 'd-qrcode'" :id="item.id" :class="[
+                { 'item-active': item.isActive },
+                'fixed',
+                'dynamic-shape',
+                'w-100 h-100 flex flex-s',
+              ]">
                 动态二维码图片
               </div>
               <!-- 动态条形码图片 -->
-              <div
-                v-if="item.type === 'd-barcode'"
-                :id="item.id"
-                :class="[
-                  { 'item-active': item.isActive },
-                  'fixed',
-                  'dynamic-shape',
-                  'w-100 h-100 flex flex-s',
-                ]"
-              >
+              <div v-if="item.type === 'd-barcode'" :id="item.id" :class="[
+                { 'item-active': item.isActive },
+                'fixed',
+                'dynamic-shape',
+                'w-100 h-100 flex flex-s',
+              ]">
                 动态条形码图片
               </div>
               <!-- 动态文字 -->
-              <div
-                :id="item.id"
-                v-if="item.type === 'd-text'"
-                class="text w-100 h-100"
-                :style="textStyle(item)"
-                @keyup.stop="() => false"
-                @dblclick="changeTextMode(item)"
-              >
-                <div
-                  v-text="item.text"
-                  v-if="!item.editable"
-                  :class="[
-                    item.textPosition,
-                    { 'item-active': item.isActive },
-                    'fixed',
-                  ]"
-                  class="w-100 h-100"
-                  :style="{ 'white-space': item.wrap ? 'initial' : 'nowrap' }"
-                ></div>
-                <textarea
-                  v-else
-                  class="w-100 h-100"
-                  @blur="textComfirm(item)"
-                  v-model="item.text"
-                  :style="{ height: item.h + 'px' }"
-                >
+              <div :id="item.id" v-if="item.type === 'd-text'" class="text w-100 h-100" :style="textStyle(item)"
+                @keyup.stop="() => false" @dblclick="changeTextMode(item)">
+                <div v-text="item.text" v-if="!item.editable" :class="[
+                  item.textPosition,
+                  { 'item-active': item.isActive },
+                  'fixed',
+                ]" class="w-100 h-100" :style="{ 'white-space': item.wrap ? 'initial' : 'nowrap' }"></div>
+                <textarea v-else class="w-100 h-100" @blur="textComfirm(item)" v-model="item.text"
+                  :style="{ height: item.h + 'px' }">
                 </textarea>
               </div>
               <!-- 
@@ -281,20 +155,9 @@
           </div>
 
           <!-- 框选后的盒子 -->
-          <vue-draggable-resizable
-            className="selected-rect"
-            :parent="true"
-            :resizable="false"
-            :active="false"
-            :x="group.x"
-            :y="group.y"
-            :w="group.w"
-            :h="group.h"
-            v-if="selectedGroup.show"
-            :onDrag="selectDrag"
-            :scaleRatio="stage.scale"
-            :z="1000"
-          ></vue-draggable-resizable>
+          <vue-draggable-resizable className="selected-rect" :parent="true" :resizable="false" :active="false"
+            :x="group.x" :y="group.y" :w="group.w" :h="group.h" v-if="selectedGroup.show" :onDrag="selectDrag"
+            :scaleRatio="stage.scale" :z="1000"></vue-draggable-resizable>
           <!-- 属性配置区域 -->
           <!-- 宽高 -->
           <div class="absolute config-width">{{ stage.w }}px</div>
@@ -303,41 +166,25 @@
           </div>
 
           <!-- 辅助线 -->
-          <span
-            class="ref-line v-line"
-            v-for="item in vLine"
-            v-show="item.display"
-            :key="item.top"
-            :style="{
-              left: item.position,
-              top: item.origin,
-              height: item.lineLength,
-            }"
-          />
-          <span
-            class="ref-line h-line"
-            v-for="item in hLine"
-            v-show="item.display"
-            :key="item.top"
-            :style="{
-              top: item.position,
-              left: item.origin,
-              width: item.lineLength,
-            }"
-          />
+          <span class="ref-line v-line" v-for="item in vLine" v-show="item.display" :key="item.top" :style="{
+            left: item.position,
+            top: item.origin,
+            height: item.lineLength,
+          }" />
+          <span class="ref-line h-line" v-for="item in hLine" v-show="item.display" :key="item.top" :style="{
+            top: item.position,
+            left: item.origin,
+            width: item.lineLength,
+          }" />
 
           <!-- 辅助线--end -->
         </vue-draggable-resizable>
       </div>
     </div>
     <!-- 框选 ,仅当拖出一定距离才显示-->
-    <div
-      class="selector"
-      :style="comSelector"
-      v-show="
-        selector.show && Math.abs(selector.w) > 5 && Math.abs(selector.h) > 5
-      "
-    ></div>
+    <div class="selector" :style="comSelector" v-show="
+      selector.show && Math.abs(selector.w) > 5 && Math.abs(selector.h) > 5
+    "></div>
     <!-- 显示画布比例 -->
     <div class="absolute config-scale" v-show="showScale">
       {{ (parseFloat(stage.scale) * 100).toFixed(0) }}%
@@ -373,6 +220,7 @@ import { checkImgType, fileToBase64, floatAdd, floatSub } from "../mixin/utils";
 import { getById } from "../mixin/store.utils";
 import { setPageType } from "../mixin/addon.store";
 import XHelp from "@/views/components/x-help.vue";
+import staticImage from "../data/static"
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
@@ -399,7 +247,7 @@ export default {
     });
   },
   computed: {
-    ...mapGetters(["stage", "templateList", "active", "id", "selectedGroup"]),
+    ...mapGetters(["stage", "templateList", "active", "id", "selectedGroup", "config"]),
     /* 主画布样式,用于缩放 */
     comStageStyle() {
       return {
@@ -532,13 +380,27 @@ export default {
         var isJson = /.json/.test(name);
 
         if (checkImgType(name)) {
+
           fileToBase64(file).then((base64) => {
+            console.log("run");
+            /* 如果选择组件 */
             if (this.id) {
               const currentObject = getById.call(this, this.id);
               if (currentObject.type === "image") {
                 currentObject.src = base64;
                 this.$bus.$emit("upload");
               }
+            }
+            /* 如果没有选择 ,新建一个组件*/
+            else {
+              var image = staticImage[2];
+              for (const key in this.config) {
+                if (!image.config.hasOwnProperty(key)) {
+                  image.config[key] = this.config[key]
+                }
+
+              }
+              console.log(image);
             }
           });
         } else if (isJson) {

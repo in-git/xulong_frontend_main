@@ -83,7 +83,7 @@ export default [
       /* 是否有外边框 */
       hasBorder: false,
       /* 字体倾斜 */
-      fontStyle: null,
+      fontStyle: "normal",
     },
   },
   /* 图片 */

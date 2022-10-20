@@ -15,7 +15,13 @@ export function setDecoration(type) {
 }
 export function setFontStyle() {
   var item = getById.call(this, this.id);
-  setById.call(this, this.id, {
-    fontStyle: !item.fontStyle,
-  });
+  if (item.fontStyle === "normal") {
+    setById.call(this, this.id, {
+      fontStyle: "italic",
+    });
+  } else {
+    setById.call(this, this.id, {
+      fontStyle: "normal",
+    });
+  }
 }
