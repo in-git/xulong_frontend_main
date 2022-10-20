@@ -165,6 +165,7 @@ export default {
       fadeList: [],
       /* 价签尺寸列表 */
       resolutionList: [],
+      currentResolutionIndex: -1,
     };
   },
   methods: {
@@ -217,8 +218,9 @@ export default {
       });
     },
     /* 根据价签尺寸筛选 */
-    filterBySize(item) {
+    filterBySize(item,k) {
       this.fadeList = this.devicedList;
+      this.currentResolutionIndex= k
       this.fadeList = this.fadeList.filter((e) => {
         return e.resolutionDesc === item.description;
       });
@@ -261,7 +263,7 @@ export default {
     execFilterAction(v, k) {
       this.filter.active = k;
       v.action();
-      this.closeFilter()
+      this.closeFilter();
     },
     /* 预览图模式 */
     showPreviewImage() {
@@ -307,7 +309,7 @@ export default {
       updatePriceTag(this.binding.data).then((res) => {
         if (res.code === 200) {
           this.showBinding();
-          this.devicedList=[]
+          this.devicedList = [];
           this.listPriceTag();
           this.binding.data.goodsId = row.goodsId;
           if (this.binding.data) {
