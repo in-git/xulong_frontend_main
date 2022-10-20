@@ -112,10 +112,14 @@ export default {
           actions: (item) => {
             item.active = !item.active;
             var item = getById.call(this, this.id);
+            console.log(item?.decoration);
             if (item?.decoration === "underline") {
               setDecoration.call(this, "line-through");
             } else if (item.decoration === "line-through") {
               setDecoration.call(this, null);
+            } else {
+              setDecoration.call(this, "line-through");
+
             }
             this.fontStyleList[1].active = false;
           },
@@ -219,7 +223,7 @@ export default {
     id: {
       handler(id) {
         var item = getById.call(this, id);
-        var { fontFamily, fontSize, text,  textPosition, bgcolor, textColor } = item
+        var { fontFamily, fontSize, text, textPosition, bgcolor, textColor } = item
         /* 解决装饰线 */
         if (item.decoration == "line-through") {
           this.fontStyleList[2].active = true;
@@ -229,7 +233,7 @@ export default {
         this.fontStyleList[0].active = item.bold;
         this.fontStyleList[3].active = item.fontStyle !== "normal";
 
-         /* 初始化参数 */
+        /* 初始化参数 */
         this.text = text;
         this.fontSize = item.fontSize;
         this.wrap.value = "nowrap";
