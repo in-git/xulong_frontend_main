@@ -186,8 +186,8 @@ export default {
       /* 字体列表 */
       fontFamilyList: [
         {
-          value: "",
-          label: "默认字体",
+          value: "微软雅黑",
+          label: "微软雅黑",
         },
         {
           value: "zfull",
@@ -195,7 +195,7 @@ export default {
         },
       ],
       /* 字体 */
-      fontFamily: "",
+      fontFamily: "微软雅黑",
       /* 位置 */
       position: "",
 

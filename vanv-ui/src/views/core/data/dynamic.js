@@ -115,7 +115,7 @@ export const dtext = {
     type: "d-text",
     /* 描述信息 */
     desc: "文字",
-    /* 默认字体 */
+    /* 文本 */
     text: "普通文本",
     /* 最小拉伸高度 */
     textColor: "black",
@@ -126,7 +126,7 @@ export const dtext = {
     /* 字体大小 */
     fontSize: 12,
     /* 字体 */
-    fontFamily: "",
+    fontFamily: "微软雅黑",
     /* 字体粗细 */
     bold: false,
     /* 是否允许编辑 */
