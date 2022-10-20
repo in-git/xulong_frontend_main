@@ -113,9 +113,9 @@ export default {
           actions: (item) => {
             item.active = !item.active;
             var item = getById.call(this, this.id);
-            if (item.decoration === "underline" || !item.decoration) {
-              setDecoration.call(this, "line-through ");
-            } else if (item.decoration === "line-through ") {
+            if (item?.decoration === "underline") {
+              setDecoration.call(this, "line-through");
+            } else if (item.decoration === "line-through") {
               setDecoration.call(this, null);
             }
             this.fontStyleList[1].active = false;
@@ -199,7 +199,6 @@ export default {
       this.measureText(fontFamily, fontSize, text)
     },
     measureText(fontFamily, fontSize, text,) {
-  
       this.measureConfig.fontFamily = fontFamily
       this.measureConfig.fontSize = fontSize;
       this.measureConfig.text = text;
