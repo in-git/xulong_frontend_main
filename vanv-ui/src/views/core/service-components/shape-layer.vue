@@ -6,8 +6,8 @@
         @mouseenter="mouseenter(item)"
         @mouseleave="mouseleave(item)"
         @click="comfirm(item)"
-        v-for="item in comTemplateList"
-        :key="item.z"
+        v-for="(item,index) in comTemplateList"
+        :key="index"
         :id="`id-${item.id}`"
         :class="{ active: item.id === id }"
       >

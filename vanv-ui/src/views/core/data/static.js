@@ -112,9 +112,9 @@ export default [
       /* 商品图片地址 */
       goodsImageSrc: "",
       /* 最小宽度 */
-      minWidth: 100,
+      minWidth: 50,
       /* 最小高度 */
-      minHeight: 100,
+      minHeight: 50,
       /* 快捷键 */
       shortcutKey: "",
       /* 是否具有边框 */
