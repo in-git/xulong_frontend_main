@@ -8,6 +8,7 @@ export function bold() {
   });
 }
 export function setDecoration(type) {
+  console.log(type);
   setById.call(this, this.id, {
     decoration: type,
   });

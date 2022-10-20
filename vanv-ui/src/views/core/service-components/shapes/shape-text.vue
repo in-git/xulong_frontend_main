@@ -96,6 +96,7 @@ export default {
           actions: (item) => {
             item.active = !item.active;
             var item = getById.call(this, this.id);
+            console.log(item);
             if (item.decoration === "line-through" || !item.decoration) {
               setDecoration.call(this, "underline");
             } else if (item.decoration === "underline") {
@@ -175,7 +176,6 @@ export default {
     ...mapGetters(["active", "id", "templateList"]),
     comMeasureConfigStyle() {
       var { fontSize, fontFamily, whiteSpace } = this.measureConfig;
-      console.log(fontSize,"fontSizefontSizefontSize");
       return {
         fontSize: fontSize + "px",
         fontFamily,
@@ -206,7 +206,6 @@ export default {
       this.$nextTick(() => {
         var measureText = this.$refs.measureText;
         var { width: w, height: h } = measureText.getBoundingClientRect();
-        console.log(w, h, measureText);
         this.setAttr({
           w, h
         });
@@ -222,7 +221,7 @@ export default {
     id: {
       handler(id) {
         var item = getById.call(this, id);
-        var { fontFamily, fontSize, text, wrap, textPosition, bgcolor, textColor } = item
+        var { fontFamily, fontSize, text,  textPosition, bgcolor, textColor } = item
         /* 解决装饰线 */
         if (item.decoration == "line-through") {
           this.fontStyleList[2].active = true;
@@ -232,27 +231,19 @@ export default {
         this.fontStyleList[0].active = item.bold;
         this.fontStyleList[3].active = item.fontStyle;
 
-        /* 测量文字 */
-        // this.measureConfig.fontSize = item.fontSize;
-    
-        // this.measureConfig.text = this.text;
-        // this.measureConfig.whiteSpace = item.wrap;
-        // this.measureConfig.width = item.width;
-
-    
+         /* 初始化参数 */
         this.text = text;
-        /* 初始化 */
         this.fontSize = item.fontSize;
         this.wrap.value = "nowrap";
         this.position = textPosition;
         this.bgcolor = bgcolor;
         this.textColor = textColor;
         this.text = text;
-
         this.measureText(fontFamily, fontSize, text)
       },
       immediate: true,
     },
+    /* 当字体发生改变时 */
     fontSize(fontSize) {
       this.setAttr({
         fontSize,

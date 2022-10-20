@@ -104,7 +104,6 @@
                 :id="item.id"
                 v-if="item.type === 'text'"
                 class="text w-100 h-100"
-                :style="textStyle(item)"
                 @keyup.stop="() => false"
                 @dblclick="changeTextMode(item)"
               >
@@ -117,7 +116,7 @@
                     'fixed',
                   ]"
                   class="w-100 h-100"
-                  :style="{ 'white-space': item.wrap ? 'initial' : 'nowrap' }"
+                  :style="textStyle(item)"
                 ></div>
                 <textarea
                   v-else
