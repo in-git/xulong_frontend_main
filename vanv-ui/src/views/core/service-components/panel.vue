@@ -275,11 +275,12 @@ export default {
       let res = this.list.filter((item) => {
         item.imageList = item.imageList.filter((el) => {
           for (const key in this.config) {
-            if(!el.config.hasOwnProperty(key)){
-              el.config[key] = this.config[key]
+            if (!el.config.hasOwnProperty(key)) {
+              el.config[key] = this.config[key];
+         
             }
           }
-          return el
+          return el;
         });
         return item;
       });

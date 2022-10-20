@@ -38,7 +38,7 @@ const state = {
     /* 禁止超出父元素 */
     parent: true,
     /* 吸附距离 */
-    snapTolerance: 5,
+    snapTolerance: 2,
     /* 允许吸附 */
     snap: true,
     /* 子元素 */
