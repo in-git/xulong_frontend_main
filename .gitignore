@@ -55,4 +55,4 @@ vanv/start.bat
 
 xulong-app/unpackage/
 xulong-app/node_modules
-vanv-ui/src/node-test/
+node-test/

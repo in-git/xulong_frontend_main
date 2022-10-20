@@ -20,7 +20,7 @@ export const collide = function (rect1, rect2) {
 };
 /* 判断是否为图片 */
 export const checkImgType = function (fileName) {
-  if (!/\.(jpg|jpeg|png|GIF|JPG|PNG|jfif)$/.test(fileName)) {
+  if (!/\.(jpg|jpeg|png|GIF|JPG|PNG|jfif|webp)$/.test(fileName)) {
     return false;
   } else {
     return true;
