@@ -350,7 +350,7 @@ public class ImageBackendingUtils {
      * @remark 整理于Sep 22, 2022 Thu 8:26
      */
     private static void genBasicBarCode(BufferedImage codeImage, String bottomStr, boolean showText, String saveToPath) throws NoSuchFieldException, IllegalAccessException, IOException {
-        // 取得二维码的尺寸
+        // 取得条形码的尺寸
         int barImageWidth = codeImage.getWidth();
         int barImageHeight = codeImage.getHeight();
 
@@ -422,7 +422,7 @@ public class ImageBackendingUtils {
      * @remark 整理于Sep 27, 2022 Tue 9:15
      */
     private static BufferedImage genBasicBarCode(BufferedImage codeImage, int outerWith, int outerHeight, boolean showText, String bottomStr) throws NoSuchFieldException, IllegalAccessException, IOException {
-        // 取得二维码的尺寸
+        // 取得条形码的尺寸
         int barImageWidth = codeImage.getWidth();
         int barImageHeight = codeImage.getHeight();
 
@@ -497,11 +497,21 @@ public class ImageBackendingUtils {
      * @remark 整理于Sep 22, 2022 Thu 8:28
      */
     public static void getBarCodeFilePath(String codeValue, int barWidth, int barHeight, String barFGColor, String barBGColor, boolean showText, String saveToPath) throws IllegalAccessException, NoSuchFieldException, IOException {
-        Field fieldFGColor = Color.class.getField(barFGColor);
-        Color colorBarFG = (Color) fieldFGColor.get(null);
+        Color colorBarFG, colorBarBG;
 
-        Field fieldBGColor = Color.class.getField(barBGColor);
-        Color colorBarBG = (Color) fieldBGColor.get(null);
+        if (!barFGColor.toLowerCase().equals("transparent")) {
+            Field fieldFGColor = Color.class.getField(barFGColor);
+            colorBarFG = (Color) fieldFGColor.get(null);
+        } else {
+            colorBarFG = new Color(0, 0, 0, 0); //透明色
+        }
+
+        if (!barBGColor.toLowerCase().equals("transparent")) {
+            Field fieldBGColor = Color.class.getField(barBGColor);
+            colorBarBG = (Color) fieldBGColor.get(null);
+        } else {
+            colorBarBG = new Color(0, 0, 0, 0); //...
+        }
 
         genBasicBarCode(genBarCodeImage(codeValue, barWidth, barHeight, colorBarFG.getRGB(), colorBarBG.getRGB()), codeValue, showText, saveToPath);
     }
@@ -551,11 +561,21 @@ public class ImageBackendingUtils {
      * @remark 根据业务需求编写
      */
     public static void getQrCodeFilePath(String content, int qrCodeWidth, int qrCodeHeight, String qrFGColor, String qrBGColor, String filePath) throws WriterException, NoSuchFieldException, IllegalAccessException, IOException {
-        Field fieldFGColor = Color.class.getField(qrFGColor);
-        Color colorQrFG = (Color) fieldFGColor.get(null);
+        Color colorQrFG, colorQrBG;
 
-        Field fieldBGColor = Color.class.getField(qrBGColor);
-        Color colorQrBG = (Color) fieldBGColor.get(null);
+        if (!qrFGColor.toLowerCase().equals("transparent")) {
+            Field fieldFGColor = Color.class.getField(qrFGColor);
+            colorQrFG = (Color) fieldFGColor.get(null);
+        } else {
+            colorQrFG = new Color(0,0,0,0); //透明色
+        }
+
+        if (!qrBGColor.toLowerCase().equals("transparent")) {
+            Field fieldBGColor = Color.class.getField(qrBGColor);
+            colorQrBG = (Color) fieldBGColor.get(null);
+        } else {
+            colorQrBG = new Color(0,0,0,0); //...
+        }
 
         // 建立底图
         BufferedImage bufImgBack = new BufferedImage(qrCodeWidth + DEFAULT_QR_CODE_MARGIN * 2, qrCodeHeight + DEFAULT_QR_CODE_MARGIN * 2 - 2, BufferedImage.TYPE_INT_BGR);
@@ -563,8 +583,9 @@ public class ImageBackendingUtils {
 
         // 生成二维码图片对象
         BufferedImage bufImgQRCode = genQrCodeBufferImage(content, qrCodeWidth, qrCodeHeight, colorQrFG.getRGB(), colorQrBG.getRGB());
+
         // 绘制出二维码
-        g2D.drawImage(bufImgQRCode, DEFAULT_QR_CODE_MARGIN, DEFAULT_QR_CODE_MARGIN - 1, qrCodeWidth, qrCodeHeight, null); //起点坐标偏移附加尺寸（宽度/高度）的一半
+        g2D.drawImage(bufImgQRCode, DEFAULT_QR_CODE_MARGIN, DEFAULT_QR_CODE_MARGIN - 1, qrCodeWidth, qrCodeHeight, null); //起点坐标偏移附加上（实际）边白尺寸（宽度/高度）的一半
 
         g2D.dispose();
 
@@ -589,7 +610,7 @@ public class ImageBackendingUtils {
 
         Color colorShapeBG, colorBorder, colorText;
         Font fontForText;
-        FontMetrics fontMetrics;
+        //FontMetrics fontMetrics;
         String strFontFamily, strFontSize;
         int iFontSize;
 
@@ -601,7 +622,7 @@ public class ImageBackendingUtils {
         bHasBorder = region.isHasBorder();
         strBorderColor = region.getBorderColor();
         iBorderWidth = region.getBorderWidth();
-        strText = region.getText(); //"text"
+        strText = region.getText(); //形状内的文本（对应前端传递的json字串的key："text"）
         strTextColor = region.getTextColor();
         strBgColor = region.getBgColor();
 
@@ -652,7 +673,7 @@ public class ImageBackendingUtils {
                     g2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0));
                 }
 
-                g2D.fillRect(iX + 1, iY + 1, iShapeWidth - 1, iShapeHeight - 1); //偏移1是因为左上角两条边线显示不出
+                g2D.fillRect(iX + 1, iY + 1, iShapeWidth - 1, iShapeHeight - 1); //偏移1是因为左上角两条边线（被填充色覆盖了而）显示不出
                 break;
             case "oval": //椭圆（圆形为其特例，即width=height时的椭圆）
                 // ...
@@ -740,7 +761,7 @@ public class ImageBackendingUtils {
         String strFontFamily, strFontSize;
         int iFontSize;
 
-        strText = region.getText();
+        strText = region.getText(); //要绘制的目标文本
         strTextColor = region.getTextColor();
         strBgColor = region.getBgColor();
 
@@ -822,11 +843,29 @@ public class ImageBackendingUtils {
         String barFGColor = jsonBarCodeMetaData.getString("lineColor");
         String barBGColor = jsonBarCodeMetaData.getString("bgcolor");
 
-        Field fieldFGColor = Color.class.getField(barFGColor);
-        Color colorBarFG = (Color) fieldFGColor.get(null);
+        Color colorBarFG, colorBarBG;
 
-        Field fieldBGColor = Color.class.getField(barBGColor);
-        Color colorBarBG = (Color) fieldBGColor.get(null);
+        if (StrUtil.isNotEmpty(barFGColor)) {
+            if (!barFGColor.equalsIgnoreCase("transparent")) {
+                Field fieldFGColor = Color.class.getField(barFGColor);
+                colorBarFG = (Color) fieldFGColor.get(null);
+            } else {
+                colorBarFG = new Color(0, 0, 0, 0); //透明色
+            }
+        } else {
+            colorBarFG = Color.WHITE;
+        }
+
+        if (StrUtil.isNotEmpty(barBGColor)) {
+            if (!barBGColor.equalsIgnoreCase("transparent")) {
+                Field fieldBGColor = Color.class.getField(barBGColor);
+                colorBarBG = (Color) fieldBGColor.get(null);
+            } else {
+                colorBarBG = new Color(0, 0, 0, 0); //...
+            }
+        } else {
+            colorBarBG = Color.WHITE;
+        }
 
         // 绘制条形码（仅本身）...
 
@@ -864,15 +903,34 @@ public class ImageBackendingUtils {
         String strFGColor = jsonQrCodeMetaData.getString("textColor");
         String strBGColor = jsonQrCodeMetaData.getString("bgcolor");
 
-        Field fieldFGColor = Color.class.getField(strFGColor);
-        Color colorQrFG = (Color) fieldFGColor.get(null);
+        Color colorQrFG, colorQrBG;
 
-        Field fieldBGColor = Color.class.getField(strBGColor);
-        Color colorQrBG = (Color) fieldBGColor.get(null);
+        if (StrUtil.isNotEmpty(strFGColor)) {
+            if (!strFGColor.equalsIgnoreCase("transparent")) {
+                Field fieldFGColor = Color.class.getField(strFGColor);
+                colorQrFG = (Color) fieldFGColor.get(null);
+            } else {
+                colorQrFG = new Color(0, 0, 0, 0); //透明色
+            }
+        } else {
+            colorQrFG = Color.WHITE;
+        }
+
+        if (StrUtil.isNotEmpty(strBGColor)) {
+            if (!strBGColor.equalsIgnoreCase("transparent")) {
+                Field fieldBGColor = Color.class.getField(strBGColor);
+                colorQrBG = (Color) fieldBGColor.get(null);
+            } else {
+                colorQrBG = new Color(0, 0, 0, 0); //...
+            }
+        } else {
+            colorQrBG = Color.WHITE;
+        }
 
         // 生成二维码图片对象
         BufferedImage bufImgQRCode = genQrCodeBufferImage(strContent, region.getWidth(), region.getHeight(), colorQrFG.getRGB(), colorQrBG.getRGB());
-        // 在外围画布绘制出二维码
+
+        // 在外围画布绘制出二维码...
         Graphics2D g2d = (Graphics2D) bufImage.getGraphics();
         g2d.drawImage(bufImgQRCode, region.getOffsetX(), region.getOffsetY(), region.getWidth(), region.getHeight(), null);
 
