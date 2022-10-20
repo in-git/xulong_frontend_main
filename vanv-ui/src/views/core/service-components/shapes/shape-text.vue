@@ -1,42 +1,25 @@
 <template>
   <div>
     <!-- 折叠面板 -->
-    <config-collapse
-      :title="'字体配置'"
-      :active="collapse.baseConfig"
-      @toggle="collapse.baseConfig = !collapse.baseConfig"
-      class="mb-4"
-    >
+    <config-collapse :title="'字体配置'" :active="collapse.baseConfig" @toggle="collapse.baseConfig = !collapse.baseConfig"
+      class="mb-4">
       <config-panel title="文字内容" align="top">
         <el-input v-model="text" type="textarea" resize="none" />
       </config-panel>
       <config-panel title="字体大小" align="center">
         <el-select v-model="fontSize" placeholder="请选择">
-          <el-option
-            v-for="item in fontSzieList"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          >
+          <el-option v-for="item in fontSzieList" :key="item.value" :label="item.label" :value="item.value">
           </el-option>
         </el-select>
       </config-panel>
       <config-panel title="字体" align="center">
         <el-select v-model="fontFamily" placeholder="请选择">
-          <el-option
-            v-for="item in fontFamilyList"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          >
+          <el-option v-for="item in fontFamilyList" :key="item.value" :label="item.label" :value="item.value">
           </el-option>
         </el-select>
       </config-panel>
       <config-panel title="字体颜色">
-        <color-picker
-          :color.sync="textColor"
-          :active="textColor"
-        ></color-picker>
+        <color-picker :color.sync="textColor" :active="textColor"></color-picker>
       </config-panel>
       <config-panel title="背景颜色">
         <color-picker :color.sync="bgcolor" :active="bgcolor"></color-picker>
@@ -44,13 +27,8 @@
 
       <config-panel title="字体装饰" align="center">
         <ul class="flex justify-between font-style px-4">
-          <li
-            class="flex align-center cursor-pointer justify-center"
-            v-for="(v, k) in fontStyleList"
-            :key="k"
-            @click="v.actions(v)"
-            :class="{ active: v.active }"
-          >
+          <li class="flex align-center cursor-pointer justify-center" v-for="(v, k) in fontStyleList" :key="k"
+            @click="v.actions(v)" :class="{ active: v.active }">
             <img :src="v.img" width="18" alt="img" />
           </li>
         </ul>
@@ -58,16 +36,9 @@
     </config-collapse>
 
     <!-- 文本对齐 -->
-    <config-collapse
-      :title="'字体对齐'"
-      :active="collapse.position"
-      @toggle="collapse.position = !collapse.position"
-    >
+    <config-collapse :title="'字体对齐'" :active="collapse.position" @toggle="collapse.position = !collapse.position">
       <config-panel title="自动换行">
-        <slider-switch
-          :list="wrap.list"
-          :active.sync="wrap.value"
-        ></slider-switch>
+        <slider-switch :list="wrap.list" :active.sync="wrap.value"></slider-switch>
       </config-panel>
 
       <config-panel title="自动宽高">
@@ -75,19 +46,11 @@
       </config-panel>
 
       <config-panel title="文本对齐" align="top" class="mt-2">
-        <flex-position
-          :position.sync="position"
-          :active="position"
-        ></flex-position>
+        <flex-position :position.sync="position" :active="position"></flex-position>
       </config-panel>
     </config-collapse>
     <!-- 测量文本的宽高 -->
-    <div
-      :style="comMeasureConfigStyle"
-      class="measure-text"
-      ref="measureText"
-      v-text="measureConfig.text"
-    ></div>
+    <div :style="comMeasureConfigStyle" class="measure-text" ref="measureText" v-text="measureConfig.text"></div>
   </div>
 </template>
 
@@ -133,6 +96,7 @@ export default {
           actions: (item) => {
             item.active = !item.active;
             var item = getById.call(this, this.id);
+            console.log(item);
             if (item.decoration === "line-through" || !item.decoration) {
               setDecoration.call(this, "underline");
             } else if (item.decoration === "underline") {
@@ -149,9 +113,9 @@ export default {
           actions: (item) => {
             item.active = !item.active;
             var item = getById.call(this, this.id);
-            if (item.decoration === "underline" || !item.decoration) {
-              setDecoration.call(this, "line-through ");
-            } else if (item.decoration === "line-through ") {
+            if (item?.decoration === "underline") {
+              setDecoration.call(this, "line-through");
+            } else if (item.decoration === "line-through") {
               setDecoration.call(this, null);
             }
             this.fontStyleList[1].active = false;
@@ -203,7 +167,6 @@ export default {
       measureConfig: {
         fontSize: 12,
         text: "",
-        width: 0,
         fontFamily: "",
         whiteSpace: false,
       },
@@ -212,11 +175,10 @@ export default {
   computed: {
     ...mapGetters(["active", "id", "templateList"]),
     comMeasureConfigStyle() {
-      var { fontSize, fontFamily, width, whiteSpace } = this.measureConfig;
+      var { fontSize, fontFamily, whiteSpace } = this.measureConfig;
       return {
         fontSize: fontSize + "px",
         fontFamily,
-        width: width + "px",
         whiteSpace: whiteSpace ? "initial" : "nowrap",
       };
     },
@@ -232,25 +194,22 @@ export default {
   methods: {
     /* 获取文本宽高 */
     verify() {
+      var item = getById.call(this, this.id);
+      var { fontFamily, fontSize, text } = item
+      this.measureText(fontFamily, fontSize, text)
+    },
+    measureText(fontFamily, fontSize, text,) {
+      this.measureConfig.fontFamily = fontFamily
+      this.measureConfig.fontSize = fontSize;
+      this.measureConfig.text = text;
       this.$nextTick(() => {
-        var item = getById.call(this, this.id);
-        this.fontFamily = this.measureConfig.fontFamily = item.fontFamily;
-        this.measureConfig.fontSize = item.fontSize + "px";
-
-        this.measureConfig.text = item.text;
-        this.measureConfig.width = item.w + "px";
-        this.measureConfig.whiteSpace = item.wrap ? "initial" : "nowrap";
-
         var measureText = this.$refs.measureText;
-        this.fontSize = item.fontSize;
-        this.text = item.text;
-        this.wrap.value = item.wrap ? "initial" : "nowrap";
         var { width: w, height: h } = measureText.getBoundingClientRect();
         this.setAttr({
-          w,
-          h,
+          w, h
         });
-      });
+      })
+
     },
     setAttr(config) {
       setById.call(this, this.id, config);
@@ -261,6 +220,7 @@ export default {
     id: {
       handler(id) {
         var item = getById.call(this, id);
+        var { fontFamily, fontSize, text,  textPosition, bgcolor, textColor } = item
         /* 解决装饰线 */
         if (item.decoration == "line-through") {
           this.fontStyleList[2].active = true;
@@ -270,31 +230,27 @@ export default {
         this.fontStyleList[0].active = item.bold;
         this.fontStyleList[3].active = item.fontStyle;
 
-        /* 测量文字 */
-        this.measureConfig.fontSize = item.fontSize;
-        this.measureConfig.text = this.text = item.text;
-        this.measureConfig.whiteSpace = item.wrap;
-        this.measureConfig.width = item.width;
-
+         /* 初始化参数 */
+        this.text = text;
         this.fontSize = item.fontSize;
-
         this.wrap.value = "nowrap";
-        this.position = item.textPosition;
-        this.bgcolor = item.bgcolor;
-        this.textColor = item.textColor;
-        this.text = item.text;
+        this.position = textPosition;
+        this.bgcolor = bgcolor;
+        this.textColor = textColor;
+        this.text = text;
+        this.measureText(fontFamily, fontSize, text)
       },
       immediate: true,
     },
+    /* 当字体发生改变时 */
     fontSize(fontSize) {
-      this.verify()
       this.setAttr({
         fontSize,
       });
+      this.verify()
     },
     /* 文字颜色 */
     textColor(color) {
-      console.log(color);
       this.setAttr({
         textColor: color,
       });
@@ -333,24 +289,30 @@ export default {
   background-color: #333;
   border-radius: 5px;
 }
+
 ul {
   min-height: 30px;
 }
+
 li {
   border-radius: 3px;
   min-width: 24px;
   min-height: 24px;
 }
+
 li.active {
   background-color: #999;
 }
+
 .measure-text {
-  display: inline;
   position: fixed;
   opacity: 0;
+  width: fit-content;
+  display: inline-block;
   // background-color: black;
   // top: 0;z-index: 10000;
 }
+
 ::v-deep .el-input input {
   border-top: none !important;
   border-left: none;

@@ -50,9 +50,9 @@ vanv-ui/.VSCodeCounter/
 vanv-ui/node_modules
 vanv-ui/dist
 
-xulong-app/unpackage/
+
 vanv/start.bat
 
-
-xulong-app/node_modules
 xulong-app/unpackage/
+xulong-app/node_modules
+vanv-ui/src/node-test/
