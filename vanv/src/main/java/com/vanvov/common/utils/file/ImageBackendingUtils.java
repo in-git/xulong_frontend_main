@@ -587,7 +587,7 @@ public class ImageBackendingUtils {
         int iShapeWidth, iShapeHeight, iBorderWidth;
         boolean bHasBorder;
 
-        Color colorShapeBG = null, colorBorder = null, colorText;
+        Color colorShapeBG, colorBorder, colorText;
         Font fontForText;
         FontMetrics fontMetrics;
         String strFontFamily, strFontSize;
@@ -617,14 +617,18 @@ public class ImageBackendingUtils {
         // 设置框型背景色
         if (StrUtil.isNotEmpty(strBgColor)) {
             if (strBgColor.equals("transparent")) {
-                colorShapeBG = Color.WHITE;
+                colorShapeBG = new Color(0,0,0,0); //设为透明
             } else {
                 colorShapeBG = (Color) Color.class.getField(strBgColor).get(null);
             }
+        } else {
+            colorShapeBG = Color.WHITE;
         }
 
         if (StrUtil.isNotEmpty(strBorderColor)) {
             colorBorder = (Color) Color.class.getField(strBorderColor).get(null); //框型边缘色
+        } else {
+            colorBorder = Color.BLACK;
         }
 
         colorText = (Color) Color.class.getField(strTextColor).get(null); //文本前景色
@@ -632,10 +636,7 @@ public class ImageBackendingUtils {
         Graphics2D g2D = (Graphics2D) bufImage.getGraphics(); //获取画笔
 
         if (bHasBorder) {
-            if (colorBorder != null) {
-                g2D.setColor(colorBorder);
-            }
-
+            g2D.setColor(colorBorder);
             g2D.setStroke(new BasicStroke(iBorderWidth)); //框型的边缘粗度
         }
 
@@ -646,9 +647,11 @@ public class ImageBackendingUtils {
 
                 // 为此框型填充底色（默认白色）
                 g2D.setColor(colorShapeBG);
-                if (strBgColor.equals("transparent")) {
+
+                if (StrUtil.isNotEmpty(strBgColor) && strBgColor.equals("transparent")) {
                     g2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0));
                 }
+
                 g2D.fillRect(iX + 1, iY + 1, iShapeWidth - 1, iShapeHeight - 1); //偏移1是因为左上角两条边线显示不出
                 break;
             case "oval": //椭圆（圆形为其特例，即width=height时的椭圆）
@@ -692,7 +695,7 @@ public class ImageBackendingUtils {
         // 处理形状里面的文本...
 
         if (StrUtil.isNotEmpty(strText)) {
-            if (strFontFamily.toLowerCase().equals("zfull")) {
+            if (StrUtil.isNotEmpty(strFontFamily) && strFontFamily.toLowerCase().equals("zfull")) {
                 fontForText = new Font("Zfull-GB", Font.PLAIN, iFontSize);
             } else {
                 fontForText = new Font(strFontFamily, Font.PLAIN, iFontSize);
@@ -702,11 +705,14 @@ public class ImageBackendingUtils {
             attrString.addAttribute(TextAttribute.FONT, fontForText);
             attrString.addAttribute(TextAttribute.FOREGROUND, colorText);
 
-            fontMetrics = g2D.getFontMetrics(fontForText);
-            int iFontHeight = fontMetrics.getHeight();
+            //fontMetrics = g2D.getFontMetrics(fontForText);
+            //int iTextLength = fontMetrics.stringWidth(strText);
+            //int iFontHeight = fontMetrics.getHeight();
 
-            // 使文本从内嵌框型的左上角开始绘制（或者接收传参）...
-            g2D.drawString(attrString.getIterator(), iX, iY + Math.round(0.8 * iFontHeight)); //纵向调整（使得文本落于框型内）
+            // 在内嵌框型的居中位置开始绘制文本...
+            //g2D.drawString(attrString.getIterator(), iX + (iShapeWidth - iTextLength) / 2, iY + (iShapeHeight - iFontSize) / 2 + iFontSize); //[纵向调整（使得文本落于框型内）]最后一参数曾使用：+ Math.round(0.8 * iFontHeight)
+            // 使文本从内嵌框型的左上角开始绘制（实现九宫格算法之前）...
+            g2D.drawString(attrString.getIterator(), iX, iY + iFontSize);
         }
 
         g2D.dispose(); //释放画笔资源
@@ -784,12 +790,12 @@ public class ImageBackendingUtils {
 
         FontMetrics fm = g2D.getFontMetrics(fontForText);
         int iTextLength = fm.stringWidth(strText);
-        int iFontHeight = fm.getHeight();
+        //int iFontHeight = fm.getHeight();
         int iTextRectWidth = region.getWidth();
         int iTextRectHeight = region.getHeight();
 
         // 绘制文本（在外围框内居中）
-        g2D.drawString(attrString.getIterator(), iX + (iTextRectWidth - iTextLength) / 2, iY + (iTextRectHeight - iFontHeight) / 2 + iFontSize); //(int)(fm.getHeight() * (5.0 / 6))    iFontSize
+        g2D.drawString(attrString.getIterator(), iX + (iTextRectWidth - iTextLength) / 2, iY + (iTextRectHeight - iFontSize) / 2 + iFontSize); //最后一参数曾使用：+(int)(fm.getHeight() * (5.0 / 6))、+(iTextRectHeight - iFontHeight) / 2 + iFontSize)和+iFontSize
 
         g2D.dispose();
 
