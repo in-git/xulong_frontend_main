@@ -222,7 +222,7 @@ export default {
     },
   },
   mounted() {
-    Array.from({ length: 100 }, (v, i) => i + 1).forEach((item) => {
+    Array.from({ length: 20 }, (v, i) => i + 1).forEach((item) => {
       this.fontSzieList.push({
         value: 11 + item,
         label: 11 + item + "px",
@@ -278,7 +278,7 @@ export default {
 
         this.fontSize = item.fontSize;
 
-        this.wrap.value = item.wrap === "nowrap";
+        this.wrap.value = "nowrap";
         this.position = item.textPosition;
         this.bgcolor = item.bgcolor;
         this.textColor = item.textColor;
@@ -287,6 +287,7 @@ export default {
       immediate: true,
     },
     fontSize(fontSize) {
+      this.verify()
       this.setAttr({
         fontSize,
       });
