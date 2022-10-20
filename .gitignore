@@ -49,6 +49,10 @@ vanv-ui/test/
 vanv-ui/.VSCodeCounter/
 vanv-ui/node_modules
 vanv-ui/dist
-xulong-app/xulong-app/unpackage/cache/apk/__UNI__1EDAFAC_cm.apk
-xulong-app/xulong-app/unpackage/
+
+xulong-app/unpackage/
 vanv/start.bat
+
+
+xulong-app/node_modules
+xulong-app/unpackage/
