@@ -539,7 +539,7 @@ public class ImageBackendingUtils {
         // 设置容错等级
         hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.H);
         // 设置边距，默认为5
-        hints.put(EncodeHintType.MARGIN, 2);
+        hints.put(EncodeHintType.MARGIN, 0);
         BitMatrix bitMatrix = qrCodeWriter.encode(content, BarcodeFormat.QR_CODE, width, height, hints);
 
         // 指定二维码的前景色、背景色
@@ -834,8 +834,8 @@ public class ImageBackendingUtils {
         int iTextLength = fm.stringWidth(strText);
         //int iFontHeight = fm.getHeight();
 
-        // 绘制文本的外围框
-        g2D.drawRect(iX, iY, iTextRectWidth, iTextRectHeight);
+        // 绘制文本的外围框（应不绘制）
+        //g2D.drawRect(iX, iY, iTextRectWidth, iTextRectHeight);
         g2D.setColor(colorBG);
         g2D.fillRect(iX, iY, iTextRectWidth, iTextRectHeight);
         g2D.setColor(colorText); //恢复画笔用色
