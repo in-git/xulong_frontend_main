@@ -565,7 +565,6 @@ export default {
               image.config.id = uuid();
               image.config.y = sh / 2 - 50;
               image.config.x = sw / 2 - 50;
-              console.log(image.config.z);
               add.call(this, image.config);
             }
             /* 如果选择组件 */

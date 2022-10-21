@@ -259,8 +259,7 @@ export default {
     id: {
       handler(id) {
         var item = getById.call(this, id);
-        var { fontFamily, fontSize, text, textPosition, bgcolor, textColor } =
-          item;
+        var { text, textPosition, bgcolor, textColor } = item;
         /* 解决装饰线 */
         if (item.decoration == "line-through") {
           this.fontStyleList[2].active = true;
@@ -278,8 +277,7 @@ export default {
         this.bgcolor = bgcolor;
         this.textColor = textColor;
         this.text = text;
-        console.log("rn");
-        this.measureText(fontFamily, fontSize, text);
+        // this.measureText(fontFamily, fontSize, text);
       },
       immediate: true,
     },
@@ -314,6 +312,7 @@ export default {
     },
     text(text) {
       this.setAttr({ text });
+      this.verify();
     },
     /* 字体位置 */
     position(position) {

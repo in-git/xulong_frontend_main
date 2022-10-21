@@ -88,6 +88,7 @@ $nav-height: 50px;
   position: absolute;
   transform-style: preserve-3d;
 }
+
 /* 元素选中的外框 */
 .subitem-active {
   border: 1px solid var(--primary) !important;
@@ -185,7 +186,7 @@ textarea {
 .item-active {
   background-color: #51a7f825;
   pointer-events: none;
-  outline: 1px solid #409eff;
+  border: 1px solid #409eff;
 }
 
 .image {
