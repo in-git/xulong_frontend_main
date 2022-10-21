@@ -33,7 +33,10 @@ public class SendQueueTask {
      * 如果有，且timeout为0，终止<br/>
      * 如果有，且更新时间超过timeout，更新此条为超时，进行下一条的发送<br/>
      * 如果没有，直接进行下一条的发送
-     * @param timeout
+     * @param timeout 超时时间（分钟数）
+     * @param times 超时次数
+     * @remark Added by zsj on Oct 21，2022 Fri 09:12
+     *  下发新的（价签更新）任务后，下发队列会阻塞，当发现有在处理当中的更新任务的时候，此新任务就循环等待（重试次数会每隔一个轮训时间递增1），直到超时或者更新当中的任务已经完成，而且，遵守FIFO策略而形成的所有排队都处理完才会处理当前任务。
      */
     public void send(Integer timeout, Integer times) {
         EptSendQueue one = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal()).one();

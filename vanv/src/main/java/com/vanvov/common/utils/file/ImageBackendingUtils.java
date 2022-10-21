@@ -749,7 +749,7 @@ public class ImageBackendingUtils {
      * @param region   内嵌区域对象（文本）
      * @return 经在其绘制文本的（最新）画布对象
      * @remark 此方法，静态文本、动态文本通用
-     * @datetime Sep 30，2022 Fri 15:49
+     * @datetime Sep 30，2022 Fri 15:49/Oct 19/20，2022 Wed/Thu
      */
     public static BufferedImage textDraw(BufferedImage bufImage, EmbeddedRegion region) throws NoSuchFieldException, IllegalAccessException {
         // 文本的起始点坐标
@@ -759,13 +759,13 @@ public class ImageBackendingUtils {
 
         String strText, strTextColor, strBgColor;
 
-        Color colorText = null, colorBG;
+        Color colorText, colorBG;
         Font fontForText;
         String strFontFamily, strFontSize, strFontStyle, strDecoration;
         boolean bIsBold;
         int iFontSize, iFontStyle;
 
-        strText = region.getText(); //要绘制的目标文本
+        strText = region.getText(); //要绘制的文本
         strTextColor = region.getTextColor();
         strBgColor = region.getBgColor();
 
@@ -804,9 +804,10 @@ public class ImageBackendingUtils {
 
         if (StrUtil.isNotEmpty(strTextColor) && !strTextColor.toLowerCase().equals("transparent")) {
             colorText = (Color) Color.class.getField(strTextColor).get(null); //文本前景色
-        } /*else { //前端不传颜色的话，后端宁愿报错（与前端确认）
-            colorText = Color.WHITE; //没有传递前景色，则默认置为白色
-        }*/
+        } else {
+            //colorText = Color.WHITE; //前端没有传递文本前景色，则默认置为白色
+            colorText = null; //前端不传文本颜色的话，后端宁愿报错（前端明确沟通）
+        }
 
         if (StrUtil.isNotEmpty(strBgColor) && !strBgColor.toLowerCase().equals("transparent")) {
             colorBG = (Color) Color.class.getField(strBgColor).get(null); //文本背景色
@@ -829,20 +830,20 @@ public class ImageBackendingUtils {
 
         Graphics2D g2D = (Graphics2D) bufImage.getGraphics(); //获取画笔
 
-        // 绘制文本的外围框
-        g2D.drawRect(iX, iY, iTextRectWidth, iTextRectHeight);
-        g2D.setColor(colorBG);
-        g2D.fillRect(iX, iY, iTextRectWidth, iTextRectHeight);
-        g2D.setColor(colorText);
-
         FontMetrics fm = g2D.getFontMetrics(fontForText);
         int iTextLength = fm.stringWidth(strText);
         //int iFontHeight = fm.getHeight();
 
-        // 绘制文本（在外围框内居中）
+        // 绘制文本的外围框
+        g2D.drawRect(iX, iY, iTextRectWidth, iTextRectHeight);
+        g2D.setColor(colorBG);
+        g2D.fillRect(iX, iY, iTextRectWidth, iTextRectHeight);
+        g2D.setColor(colorText); //恢复画笔用色
+
+        // 绘制文本（文本在外围框内部居中）
         g2D.drawString(attrString.getIterator(), iX + (iTextRectWidth - iTextLength) / 2, iY + (iTextRectHeight - iFontSize) / 2 + (int)(iFontSize * (5.0 / 6))); //最后一参数曾使用：+(int)(fm.getHeight() * (5.0 / 6))、+(iTextRectHeight - iFontSize) / 2 + iFontSize)和+iFontSize
 
-        g2D.dispose();
+        g2D.dispose(); //搁笔
 
         return bufImage;
     }
