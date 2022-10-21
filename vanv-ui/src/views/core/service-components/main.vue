@@ -61,7 +61,7 @@
               :snap="item.snap"
               :snap-tolerance="item.snapTolerance"
               :disableUserSelect="item.disableUserSelect"
-              :prevent-deactivation="item.preventDeactivation"
+              :prevent-deactivation="false"
               :onResizeStart="onResizeStart"
               :onDrag="onDrag"
               :onDragStart="onDragStart"
@@ -83,6 +83,7 @@
                 @dblclick="changeTextMode(item)"
                 @keyup.stop="() => false"
               >
+                {{ item.lockAspectRatio }}
                 <div
                   v-text="item.text"
                   v-if="!item.editable"
@@ -553,7 +554,7 @@ export default {
           fileToBase64(file).then((base64) => {
             function createNewImage() {
               var image = staticImage[2];
-              image = JSON.parse(JSON.stringify(image))
+              image = JSON.parse(JSON.stringify(image));
               for (const key in this.config) {
                 if (!image.config[key]) {
                   image.config[key] = this.config[key];

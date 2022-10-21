@@ -243,7 +243,7 @@
             </div>
             <el-divider class="my-0"></el-divider>
             <!-- 底部信息 -->
-            <div class="flex align-center justify-between text-center px-2">
+            <div class="flex align-center justify-between text-center px-2 tag-actions">
               <div class="flex flex-col justify-between">
                 <div class="text-center text-14 text-bold text-warning">-</div>
                 <div>

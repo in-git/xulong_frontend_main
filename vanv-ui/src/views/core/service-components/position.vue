@@ -21,9 +21,14 @@
         ></input-text>
 
         <template v-slot:plugin>
-          <el-button type="text" size="mini">
-            <i class="el-icon-lock"></i>
-          </el-button>
+          <el-tooltip content="锁定宽高比" placement="top-start">
+            <el-button type="text" size="mini" @click="lockAspectRatio">
+              <i
+                class="el-icon-lock"
+                :class="isLockAspectRatio ? 'text-red' : 'text-gray'"
+              ></i>
+            </el-button>
+          </el-tooltip>
         </template>
       </position-slot>
 
@@ -119,6 +124,7 @@ export default {
         },
       ],
       booleanList,
+      isLockAspectRatio: false,
     };
   },
   computed: {
@@ -164,6 +170,13 @@ export default {
           key: this.baseConfig[key],
         });
       }
+    },
+    lockAspectRatio() {
+      var item = getById.call(this, this.id);
+      this.isLockAspectRatio = !this.isLockAspectRatio;
+      setById.call(this, this.id, {
+        lockAspectRatio: !item.lockAspectRatio,
+      });
     },
   },
   mounted() {
