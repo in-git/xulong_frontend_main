@@ -100,13 +100,17 @@
                 </li>
               </ul>
               <div class="f-title text-bold">价签尺寸筛选</div>
-              <ul class="flex flex-wrap justify-between">
+              <ul class="flex flex-wrap gc-1">
                 <li
                   v-for="(item, k) in resolutionList"
                   :key="k"
-                  @click="filterBySize(item)"
+                  @click="filterBySize(item,k)"
                 >
-                  <el-tag type="primary" size="mini" class="cursor-pointer">
+                  <el-tag
+                    :type="currentResolutionIndex == k ? 'primary' : 'info'"
+                    size="mini"
+                    class="cursor-pointer"
+                  >
                     {{
                       item.width +
                       "x" +

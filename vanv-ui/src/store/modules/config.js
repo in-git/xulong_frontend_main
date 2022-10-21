@@ -22,7 +22,7 @@ const state = {
     // 是否禁止改变大小
     resizable: true,
     // 图层顺序
-    z: 0,
+    z: -1,
     /* 控制手柄显示 */
     handles: ["tl", "tm", "tr", "mr", "br", "bm", "bl", "ml"],
     /* 拖拽偏移 */

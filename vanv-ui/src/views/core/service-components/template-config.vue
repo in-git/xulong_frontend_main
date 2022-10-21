@@ -36,6 +36,7 @@
         ></slider-switch>
       </div>
     </config-panel>
+
   </div>
 </template>
 

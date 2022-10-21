@@ -36,7 +36,7 @@
             content="快捷键ctrl+s"
             placement="bottom-start"
           >
-            <el-button type="danger"  size="mini" @click="createImage">
+            <el-button type="primary" size="mini" @click="createImage" class="preview-btn">
               预览
             </el-button>
           </el-tooltip>
@@ -194,5 +194,8 @@ $nav-height: 50px;
   padding: 0 20px;
   background-color: white;
   height: fit-content;
+}
+.preview-btn{
+  min-width: 100px;
 }
 </style>
