@@ -173,7 +173,7 @@ $primary: #1890ff;
     border: 1px solid #eee;
     border-radius: 5px;
     position: relative;
-    min-height: 165px;
+    min-height: 160px;
     box-shadow: 0 3px 5px #bebebe62;
   }
 
@@ -182,7 +182,6 @@ $primary: #1890ff;
     border: none;
     transform: translateY(-2px);
     transition: .1s;
-
     .tag-photo {
       filter: none;
     }
@@ -247,6 +246,10 @@ div.progress {
   left: 0;
   width: 100%;
   z-index: 10;
+}
+
+.tag-actions {
+  background-color: #f5f5f5;
 }
 
 /* 价签图片 */

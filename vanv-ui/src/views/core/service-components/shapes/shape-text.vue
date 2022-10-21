@@ -272,12 +272,11 @@ export default {
         /* 初始化参数 */
         this.text = text;
         this.fontSize = item.fontSize;
-        this.wrap.value = "nowrap";
+        this.wrap.value = item.wrap === "initial";
         this.position = textPosition;
         this.bgcolor = bgcolor;
         this.textColor = textColor;
         this.text = text;
-        // this.measureText(fontFamily, fontSize, text);
       },
       immediate: true,
     },

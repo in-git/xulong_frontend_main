@@ -61,7 +61,7 @@
               :snap="item.snap"
               :snap-tolerance="item.snapTolerance"
               :disableUserSelect="item.disableUserSelect"
-              :prevent-deactivation="item.preventDeactivation"
+              :prevent-deactivation="false"
               :onResizeStart="onResizeStart"
               :onDrag="onDrag"
               :onDragStart="onDragStart"
@@ -365,6 +365,7 @@ import {
   redoAttr,
   resetSelectedGroup,
   resetStage,
+  setById,
   setId,
   setShapeConfig,
   setStage,
@@ -517,6 +518,20 @@ export default {
 
     /* 持续拖动 */
     onResizing(x, y, w, h) {
+      var item = getById.call(this, this.id);
+      /* 判断二维码 */
+      if (item.type === "qrcode" || item.type === "d-qrcode") {
+        item.qrConfig.size = w;
+        setById.call(this, this.id, {
+          qrConfig: item.qrConfig,
+        });
+      } else if (item.type === "barcode" || item.type === "d-barcode") {
+        item.barcodeConfig.w = w;
+        item.barcodeConfig.w = w;
+        setById.call(this, this.id, {
+          barcodeConfig: item.barcodeConfig,
+        });
+      }
       setShapeConfig.call(this, { w, h });
     },
     getRefLineParams(params) {
@@ -553,7 +568,7 @@ export default {
           fileToBase64(file).then((base64) => {
             function createNewImage() {
               var image = staticImage[2];
-              image = JSON.parse(JSON.stringify(image))
+              image = JSON.parse(JSON.stringify(image));
               for (const key in this.config) {
                 if (!image.config[key]) {
                   image.config[key] = this.config[key];

@@ -72,9 +72,6 @@ export default {
       },
       immediate: true,
     },
-    templateList(value) {
-      this.size = value.w;
-    },
     "config.bgcolor"() {
       this.previewQrCode();
     },
