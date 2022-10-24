@@ -9,6 +9,7 @@ import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.vanvov.common.constant.TopicConstants;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.utils.PageUtils;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
@@ -20,10 +21,11 @@ import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.bo.EptSendQueueQueryBo;
 import com.vanvov.modules.sendqueue.bo.PriceTagUpdate;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
+import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.mapper.EptSendQueueMapper;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
-import com.vanvov.quartz.task.SendQueueTask;
+import com.vanvov.mqtt.client.MqttService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -38,16 +40,18 @@ import java.util.*;
 @Service
 public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, EptSendQueue> implements IEptSendQueueService {
 
-	@Autowired
+    @Autowired
     private IEptPriceTagService iEptPriceTagService;
-	@Autowired
-	private IEptGoodsService iEptGoodsService;
+    @Autowired
+    private IEptGoodsService iEptGoodsService;
     @Autowired
     private IEptGoodsExpandService iEptGoodsExpandService;
-	@Autowired
-	private SendQueueTask task;
-	
-	@Override
+    //@Autowired
+    //private SendQueueTask task;
+    @Autowired
+    private MqttService mqttService;
+
+    @Override
     public TableDataInfo<EptSendQueueVo> queryPageList(EptSendQueueQueryBo bo) {
         Page<EptSendQueueVo> result = this.baseMapper.listPage(PageUtils.buildPage(), bo);
         return PageUtils.buildDataInfo(result);
@@ -67,53 +71,68 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         info.setQueueId(queueId.toString());
         info.setTagCode(tagCode);
         info.setImageStr(imageStr);
-		Date date = Optional.ofNullable(goods.getUpdateTime()).orElse(goods.getCreateTime());
-        info.setUpdateTime(date.getTime()/1000);
+        Date date = Optional.ofNullable(goods.getUpdateTime()).orElse(goods.getCreateTime());
+        info.setUpdateTime(date.getTime() / 1000);
         //expend转换
         Map<String, Object> expand = new HashMap<>();
-        List<EptGoodsExpandVo> expandVos  = iEptGoodsExpandService.findExpandGoodsId(goods.getGoodsId(), false);
-        for(EptGoodsExpandVo expandVo : expandVos){
+        List<EptGoodsExpandVo> expandVos = iEptGoodsExpandService.findExpandGoodsId(goods.getGoodsId(), false);
+        for (EptGoodsExpandVo expandVo : expandVos) {
             expand.put(expandVo.getFieldCode(), expandVo.getValue());
         }
         info.setExpand(expand);
         return JSONObject.toJSONString(info, SerializerFeature.WriteMapNullValue);
     }
 
-	@Override
-	public void saveSendQueue(Long tagId, Long goodsId) {
-		// TODO Auto-generated method stub
-		if(Validator.isNull(goodsId)) {
-			return;
-		}
+    /**
+     * @param tagId   价签Id
+     * @param goodsId 商品Id
+     * @remark （Oct 24，2022 Mon）例会中决定，改为立即下发，不作逻辑判断
+     * Modified by zsj
+     */
+    @Override
+    public void saveSendQueue(Long tagId, Long goodsId) {
+        // TODO Auto-generated method stub
+        if (Validator.isNull(goodsId)) {
+            return;
+        }
 
-		//查询商品是否有绑定价签
-		LambdaQueryWrapper<EptPriceTag> wrapperPt = new LambdaQueryWrapper<>();
-		wrapperPt.eq(Validator.isNotNull(tagId), EptPriceTag::getTagId, tagId);
-		wrapperPt.eq(EptPriceTag::getGoodsId, goodsId);
-		List<EptPriceTag> priceTags = iEptPriceTagService.list(wrapperPt);
+        // 查询商品是否有绑定价签
+        LambdaQueryWrapper<EptPriceTag> wrapperPt = new LambdaQueryWrapper<>();
+        wrapperPt.eq(Validator.isNotNull(tagId), EptPriceTag::getTagId, tagId);
+        wrapperPt.eq(EptPriceTag::getGoodsId, goodsId);
+        List<EptPriceTag> priceTags = iEptPriceTagService.list(wrapperPt);
 
-		if(CollUtil.isEmpty(priceTags)) {
-			return;
-		}
+        if (CollUtil.isEmpty(priceTags)) {
+            return;
+        }
 
-		//查询商品信息
-		EptGoods eptGoods = iEptGoodsService.getById(goodsId);
-		for(EptPriceTag priceTag : priceTags){
-			EptSendQueue eptSendQueue = new EptSendQueue();
-			long queueId = IdUtil.getSnowflake(1, 1).nextId();
-			eptSendQueue.setQueueId(queueId);
-			eptSendQueue.setBarCode(eptGoods.getBarCode());
-			eptSendQueue.setGoodsId(goodsId);
-			eptSendQueue.setGoodsName(eptGoods.getGoodsName());
-			eptSendQueue.setRetailPrice(eptGoods.getRetailPrice());
-			eptSendQueue.setSendJson(genSendJson(eptGoods, queueId, priceTag.getTagCode(), priceTag.getTagPhoto()));
-			eptSendQueue.setStatus("1");
-			eptSendQueue.setTagCode(priceTag.getTagCode());
-			eptSendQueue.setTagResolution(priceTag.getTagResolution());
+        // 查询商品信息
+        EptGoods eptGoods = iEptGoodsService.getById(goodsId);
 
-			this.baseMapper.insert(eptSendQueue);
-		}
+        for (EptPriceTag priceTag : priceTags) {
+            EptSendQueue eptSendQueue = new EptSendQueue();
 
-		task.send(0, 1);
-	}
+            long queueId = IdUtil.getSnowflake(1, 1).nextId();
+
+            //Oct 24，2022 Mon 14:00
+            String sendJson = genSendJson(eptGoods, queueId, priceTag.getTagCode(), priceTag.getTagPhoto());
+
+            eptSendQueue.setQueueId(queueId);
+            eptSendQueue.setBarCode(eptGoods.getBarCode());
+            eptSendQueue.setGoodsId(goodsId);
+            eptSendQueue.setGoodsName(eptGoods.getGoodsName());
+            eptSendQueue.setRetailPrice(eptGoods.getRetailPrice());
+            eptSendQueue.setSendJson(sendJson);
+            eptSendQueue.setStatus(QueueStatus.UPDATING.getVal()); //modified to "2"（原为："1"）on Oct 24，2022 Mon 14:00
+            eptSendQueue.setTagCode(priceTag.getTagCode());
+            eptSendQueue.setTagResolution(priceTag.getTagResolution());
+            eptSendQueue.setSendTime(new Date()); //added on Oct 24，2022 Mon 14:00
+
+            this.baseMapper.insert(eptSendQueue);
+
+            mqttService.send(TopicConstants.PRICE_TAG_UPDATE, sendJson); //added on Oct 24，2022 Mon 14:00
+        }
+
+        //task.send(0, 1); //commented on Oct 24，2022 Mon
+    }
 }

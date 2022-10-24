@@ -549,6 +549,40 @@ public class ImageBackendingUtils {
     }
 
     /**
+     * BitMatrix转BufferedImage
+     *
+     * @param content           二维码内容
+     * @param width             二维码宽度
+     * @param height            二维码高度
+     * @param margin            二维码边界宽度
+     * @param qrFGColor         二维码前景色
+     * @param qrBGColor         二维码背景色
+     * @return BufferedImage    二维码的图片对象
+     * @throws WriterException  写出的异常
+     * @datetime Oct 24，2022 Mon 9:18
+     * @remark 此方法改编自：https://blog.csdn.net/qq_27292113/article/details/109101878
+     *  此方法为重载方法
+     */
+    private static BufferedImage genQrCodeBufferImage(String content, int width, int height, int margin, int qrFGColor, int qrBGColor) throws WriterException{
+        QRCodeWriter qrCodeWriter = new QRCodeWriter();
+
+        // 定义二维码参数
+        Map<EncodeHintType, Object> hints = new HashMap<>();
+        // 设置编码
+        hints.put(EncodeHintType.CHARACTER_SET, "UTF-8");
+        // 设置容错等级
+        hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.H);
+        // 设置边距，默认为5
+        hints.put(EncodeHintType.MARGIN, margin);
+        BitMatrix bitMatrix = qrCodeWriter.encode(content, BarcodeFormat.QR_CODE, width, height, hints);
+
+        // 指定二维码的前景色、背景色
+        MatrixToImageConfig matrixToImgCfg = new MatrixToImageConfig(qrFGColor, qrBGColor);
+
+        return MatrixToImageWriter.toBufferedImage(bitMatrix, matrixToImgCfg);
+    }
+
+    /**
      * 获取二维码的BufferedImage并写入指定位置
      *
      * @param content       二维码内容
@@ -559,7 +593,7 @@ public class ImageBackendingUtils {
      * @param filePath      二维码输出文件路径
      * @throws WriterException, NoSuchFieldException, IllegalAccessException, IOException
      *  抛出的异常列表
-     * @remark 根据业务需求编写
+     * @remark 根据业务需求编写（改为使用下一个重载方法）
      */
     public static void getQrCodeFilePath(String content, int qrCodeWidth, int qrCodeHeight, String qrFGColor, String qrBGColor, String filePath) throws WriterException, NoSuchFieldException, IllegalAccessException, IOException {
         Color colorQrFG, colorQrBG;
@@ -584,6 +618,56 @@ public class ImageBackendingUtils {
 
         // 生成二维码图片对象
         BufferedImage bufImgQRCode = genQrCodeBufferImage(content, qrCodeWidth, qrCodeHeight, colorQrFG.getRGB(), colorQrBG.getRGB());
+
+        // 绘制出二维码
+        g2D.drawImage(bufImgQRCode, DEFAULT_QR_CODE_MARGIN, DEFAULT_QR_CODE_MARGIN - 1, qrCodeWidth, qrCodeHeight, null); //起点坐标偏移附加上（实际）边白尺寸（宽度/高度）的一半
+
+        g2D.dispose();
+
+        // 生成指定位置的图片
+        ImageIO.write(bufImgBack, filePath.substring(filePath.lastIndexOf(".") + 1), new File(filePath));
+    }
+
+    /**
+     * 获取二维码的BufferedImage并写入指定位置
+     *
+     * @param content       二维码内容
+     * @param qrCodeWidth   二维码宽度
+     * @param qrCodeHeight  二维码高度
+     * @param margin        二维码边界宽度
+     * @param qrFGColor     二维码前景色
+     * @param qrBGColor     二维码背景色
+     * @param filePath      二维码输出文件路径
+     * @throws WriterException, NoSuchFieldException, IllegalAccessException, IOException
+     *  抛出的异常列表
+     * @datetime Oct 24，2022 Mon 9:13
+     * @remark 根据业务需求编写
+     *  此方法为重载方法
+     */
+    public static void getQrCodeFilePath(String content, int qrCodeWidth, int qrCodeHeight, int margin, String qrFGColor, String qrBGColor, String filePath) throws WriterException, NoSuchFieldException, IllegalAccessException, IOException {
+        Color colorQrFG, colorQrBG;
+
+        if (!qrFGColor.toLowerCase().equals("transparent")) {
+            Field fieldFGColor = Color.class.getField(qrFGColor);
+            colorQrFG = (Color) fieldFGColor.get(null);
+        } else {
+            colorQrFG = new Color(0,0,0,0); //透明色
+        }
+
+        if (!qrBGColor.toLowerCase().equals("transparent")) {
+            Field fieldBGColor = Color.class.getField(qrBGColor);
+            colorQrBG = (Color) fieldBGColor.get(null);
+        } else {
+            colorQrBG = new Color(0,0,0,0); //...
+        }
+
+        // 建立底图
+        BufferedImage bufImgBack = new BufferedImage(qrCodeWidth + DEFAULT_QR_CODE_MARGIN * 2, qrCodeHeight + DEFAULT_QR_CODE_MARGIN * 2 - 2, BufferedImage.TYPE_INT_BGR);
+        Graphics2D g2D = bufImgBack.createGraphics();
+
+        // 生成二维码图片对象
+        //BufferedImage bufImgQRCode = genQrCodeBufferImage(content, qrCodeWidth, qrCodeHeight, colorQrFG.getRGB(), colorQrBG.getRGB());
+        BufferedImage bufImgQRCode = genQrCodeBufferImage(content, qrCodeWidth, qrCodeHeight, margin, colorQrFG.getRGB(), colorQrBG.getRGB());
 
         // 绘制出二维码
         g2D.drawImage(bufImgQRCode, DEFAULT_QR_CODE_MARGIN, DEFAULT_QR_CODE_MARGIN - 1, qrCodeWidth, qrCodeHeight, null); //起点坐标偏移附加上（实际）边白尺寸（宽度/高度）的一半
@@ -834,8 +918,8 @@ public class ImageBackendingUtils {
         int iTextLength = fm.stringWidth(strText);
         //int iFontHeight = fm.getHeight();
 
-        // 绘制文本的外围框（应不绘制）
-        //g2D.drawRect(iX, iY, iTextRectWidth, iTextRectHeight);
+        // 绘制文本的外围框
+        //g2D.drawRect(iX, iY, iTextRectWidth, iTextRectHeight); //不应绘制
         g2D.setColor(colorBG);
         g2D.fillRect(iX, iY, iTextRectWidth, iTextRectHeight);
         g2D.setColor(colorText); //恢复画笔用色
@@ -925,6 +1009,7 @@ public class ImageBackendingUtils {
         JSONObject jsonQrCodeMetaData = region.getJsonQrcode();
 
         String strContent = jsonQrCodeMetaData.getString("text");
+        Integer iMargin = jsonQrCodeMetaData.getInteger("margin"); //Oct 24，2022 Mon 9:27
         String strFGColor = jsonQrCodeMetaData.getString("textColor");
         String strBGColor = jsonQrCodeMetaData.getString("bgcolor");
 
@@ -953,7 +1038,8 @@ public class ImageBackendingUtils {
         }
 
         // 生成二维码图片对象
-        BufferedImage bufImgQRCode = genQrCodeBufferImage(strContent, region.getWidth(), region.getHeight(), colorQrFG.getRGB(), colorQrBG.getRGB());
+        //BufferedImage bufImgQRCode = genQrCodeBufferImage(strContent, region.getWidth(), region.getHeight(), colorQrFG.getRGB(), colorQrBG.getRGB());
+        BufferedImage bufImgQRCode = genQrCodeBufferImage(strContent, region.getWidth(), region.getHeight(), iMargin, colorQrFG.getRGB(), colorQrBG.getRGB()); //Oct 24，2022 Mon 9:25
 
         // 在外围画布绘制出二维码...
         Graphics2D g2d = (Graphics2D) bufImage.getGraphics();

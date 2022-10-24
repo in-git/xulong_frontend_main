@@ -482,10 +482,12 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 		}
 
 		String strContent = jsonQrCodeMetaData.getString("text");
+		Integer iMargin = jsonQrCodeMetaData.getInteger("margin"); //Oct 24，2022 Mon 9:10
 		String strFGColor = jsonQrCodeMetaData.getString("textColor");
 		String strBGColor = jsonQrCodeMetaData.getString("bgcolor");
 
-		ImageBackendingUtils.getQrCodeFilePath(strContent, DEFAULT_QR_CODE_WIDTH, DEFAULT_QR_CODE_HEIGHT, strFGColor, strBGColor, strArrayPrepared[0]);
+		//ImageBackendingUtils.getQrCodeFilePath(strContent, DEFAULT_QR_CODE_WIDTH, DEFAULT_QR_CODE_HEIGHT, strFGColor, strBGColor, strArrayPrepared[0]);
+		ImageBackendingUtils.getQrCodeFilePath(strContent, DEFAULT_QR_CODE_WIDTH, DEFAULT_QR_CODE_HEIGHT, iMargin, strFGColor, strBGColor, strArrayPrepared[0]); //Oct 24，2022 Mon 9:10
 
 		return strArrayPrepared[1];
 	}
