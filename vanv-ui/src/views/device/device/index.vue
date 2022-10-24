@@ -35,27 +35,49 @@
         </div>
         <div v-if="getChecked().length > 1" class="flex align-center">
           <div class="text-gray mr-4 text-10">
-            共选中 <span class="text-blue">{{ getChecked().length }}</span> 项
+            <span>共选中</span>
+            <span class="text-blue">{{ getChecked().length }}</span>
+            <span>项</span>
           </div>
-          <el-button plain type="info" size="mini">批量解绑商品</el-button>
-          <el-button plain type="info" size="mini">批量解绑模板</el-button>
-          <el-button plain type="danger" size="mini" @click="deleteCheckedItems"
-            >批量删除</el-button
-          >
+          <el-dropdown trigger="click">
+            <el-button size="mini" class="mr-2">
+              <span>批量操作</span>
+              <i class="el-icon-arrow-down el-icon--right"></i>
+            </el-button>
+            <el-dropdown-menu slot="dropdown">
+              <el-dropdown-item plain type="danger" size="mini">
+                <el-button
+                  @click="deleteCheckedItems"
+                  type="text"
+                  class="text-center w-100 text-red"
+                >
+                  批量删除
+                </el-button>
+              </el-dropdown-item>
+
+              <el-dropdown-item>批量绑定[可视化]</el-dropdown-item>
+              <el-dropdown-item plain type="info" size="mini">
+                批量解绑商品
+              </el-dropdown-item>
+              <el-dropdown-item plain type="info" size="mini">
+                批量解绑模板
+              </el-dropdown-item>
+            </el-dropdown-menu>
+          </el-dropdown>
+          <el-button plain size="mini">批量绑定[excel]</el-button>
         </div>
         <div class="flex align-center">
           <div class="text-nowrap mr-4 text-gray relative">
-            <el-dropdown>
-              <el-button type="info" size="mini" class="mr-2">
-                <span>批量绑定</span>
-                <i class="el-icon-arrow-down el-icon--right"></i>
-              </el-button>
-              <el-dropdown-menu slot="dropdown">
-                <el-dropdown-item>批量绑定[excel]</el-dropdown-item>
-                <el-dropdown-item>批量绑定[可视化]</el-dropdown-item>
-              </el-dropdown-menu>
-            </el-dropdown>
-
+            <el-button
+              size="mini"
+              type="info"
+              @click="isShowArea = true"
+              icon="el-icon-s-platform"
+              :disabled="getChecked().length <= 0"
+            >
+              <span>基站绑定</span>
+              {{ getChecked().length }}
+            </el-button>
             <el-tooltip content="F4">
               <el-button
                 size="mini"
@@ -600,7 +622,7 @@
     </drag>
     <!-- 帮助 -->
     <x-help :tips="'本页帮助'"></x-help>
-    <x-area v-if="isShowArea" />
+    <x-area v-if="isShowArea" :tagList="getChecked()" />
   </div>
 </template>
 

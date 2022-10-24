@@ -183,8 +183,7 @@ export default {
     },
     /* 显示或者关闭区域管理界面,子组件复用此组件 */
     closeAreaPage() {
-      console.log("run");
-      this.isShowArea = !this.isShowArea;
+      this.isShowArea = false;
     },
     /* 复制文本 */
     copy(text) {
@@ -550,6 +549,7 @@ export default {
           this.unSelectAll();
           this.closeBindingView();
           this.closeFilter();
+          this.closeAreaPage()
         },
         F4: () => {
           this.refresh();
