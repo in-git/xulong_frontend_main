@@ -113,18 +113,25 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
         for (EptPriceTag priceTag : priceTags) {
             // Added by zsj On Oct 24，2022 Mon 15:18/53 beigin ...
-            // 下发时，作废掉同一个价签（tagId）已在任何处理流程中的队列-全部值为“已过期”状态
-            LambdaQueryWrapper<EptSendQueue> qryWrapperQueue = new LambdaQueryWrapper<>();
+            //【保存&下发】时，作废掉同一个价签（tagId）已在任何处理流程中的队列-全部置为“已过期”状态；【批量更新】时，作废掉同一个模板下所有价签（tagId）的已在任何处理流程中的队列-全部置为“已过期”状态
+            wrapperPt = new LambdaQueryWrapper<>();
+            wrapperPt.eq(EptPriceTag::getTemplateId, priceTag.getTemplateId());
+            List<EptPriceTag> lstPriceTagByTplId = iEptPriceTagService.list(wrapperPt);
 
-            qryWrapperQueue.eq(EptSendQueue::getTagCode, priceTag.getTagCode()); //tag_code在价签表是唯一的（tag_id与其一一对应）
-            qryWrapperQueue.in(EptSendQueue::getStatus, Arrays.asList(QueueStatus.TODO.getVal(), QueueStatus.UPDATING.getVal()));
+            for (EptPriceTag priceTagTemp : lstPriceTagByTplId) {
 
-            List<EptSendQueue> preQueueByTagId = iEptSendQueueService.list(qryWrapperQueue);
+                LambdaQueryWrapper<EptSendQueue> qryWrapperQueue = new LambdaQueryWrapper<>();
 
-            for (EptSendQueue sendQueueTemp : preQueueByTagId) {
-                sendQueueTemp.setStatus(QueueStatus.OVERDUE.getVal());
+                qryWrapperQueue.eq(EptSendQueue::getTagCode, priceTagTemp.getTagCode()); //tag_code在价签表是唯一的（tag_id与其一一对应）
+                qryWrapperQueue.in(EptSendQueue::getStatus, Arrays.asList(QueueStatus.TODO.getVal(), QueueStatus.UPDATING.getVal()));
 
-                iEptSendQueueService.updateById(sendQueueTemp);
+                List<EptSendQueue> preQueueByTagId = iEptSendQueueService.list(qryWrapperQueue);
+
+                for (EptSendQueue sendQueueTemp : preQueueByTagId) {
+                    sendQueueTemp.setStatus(QueueStatus.OVERDUE.getVal());
+
+                    iEptSendQueueService.updateById(sendQueueTemp);
+                }
             }
             // Added by zsj On Oct 24，2022 Mon 15:53/56 end.
 
