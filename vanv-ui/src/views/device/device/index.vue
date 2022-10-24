@@ -25,7 +25,6 @@
               type="info"
               @click="isShowArea = true"
               icon="el-icon-s-platform"
-              :disabled="getChecked().length <= 0"
             >
               <span>基站绑定</span>
               {{ getChecked().length }}
