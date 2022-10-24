@@ -50,6 +50,8 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     //private SendQueueTask task;
     @Autowired
     private MqttService mqttService;
+    @Autowired
+    private IEptSendQueueService iEptSendQueueService;
 
     @Override
     public TableDataInfo<EptSendQueueVo> queryPageList(EptSendQueueQueryBo bo) {
@@ -110,6 +112,22 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         EptGoods eptGoods = iEptGoodsService.getById(goodsId);
 
         for (EptPriceTag priceTag : priceTags) {
+            // Added by zsj On Oct 24，2022 Mon 15:18/53 beigin ...
+            // 下发时，作废掉同一个价签（tagId）已在任何处理流程中的队列-全部值为“已过期”状态
+            LambdaQueryWrapper<EptSendQueue> qryWrapperQueue = new LambdaQueryWrapper<>();
+
+            qryWrapperQueue.eq(EptSendQueue::getTagCode, priceTag.getTagCode()); //tag_code在价签表是唯一的（tag_id与其一一对应）
+            qryWrapperQueue.in(EptSendQueue::getStatus, Arrays.asList(QueueStatus.TODO.getVal(), QueueStatus.UPDATING.getVal()));
+
+            List<EptSendQueue> preQueueByTagId = iEptSendQueueService.list(qryWrapperQueue);
+
+            for (EptSendQueue sendQueueTemp : preQueueByTagId) {
+                sendQueueTemp.setStatus(QueueStatus.OVERDUE.getVal());
+
+                iEptSendQueueService.updateById(sendQueueTemp);
+            }
+            // Added by zsj On Oct 24，2022 Mon 15:53/56 end.
+
             EptSendQueue eptSendQueue = new EptSendQueue();
 
             long queueId = IdUtil.getSnowflake(1, 1).nextId();
