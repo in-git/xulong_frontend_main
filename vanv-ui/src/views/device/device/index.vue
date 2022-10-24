@@ -4,7 +4,7 @@
       <div class="text-bold text-24">价签设备管理</div>
 
       <div class="flex mt-4 justify-between">
-        <div class="flex align-center">
+        <div class="flex align-center gc-4">
           <el-button
             type="primary"
             size="mini"
@@ -13,59 +13,11 @@
             <i class="el-icon-plus"></i>
             <span>添加价签</span>
           </el-button>
-          <span class="ml-4">
-            共计 <el-tag v-text="queryParams.total"></el-tag>个价签</span
-          >
-          <el-tooltip
-            effect="dark"
-            content="快捷键ctrl+a"
-            placement="top-start"
-          >
-            <div class="ml-4 flex align-center">
-              <span v-if="isSelectAll"> 反选</span>
-              <span v-else>全选</span>
-
-              <el-switch
-                class="ml-2"
-                v-model="isSelectAll"
-                @change="invertSelection"
-              ></el-switch>
-            </div>
-          </el-tooltip>
-        </div>
-        <div v-if="getChecked().length > 1" class="flex align-center">
-          <div class="text-gray mr-4 text-10">
-            <span>共选中</span>
-            <span class="text-blue">{{ getChecked().length }}</span>
-            <span>项</span>
+          <div>
+            <el-button plain size="mini">批量绑定[excel]</el-button>
           </div>
-          <el-dropdown trigger="click">
-            <el-button size="mini" class="mr-2">
-              <span>批量操作</span>
-              <i class="el-icon-arrow-down el-icon--right"></i>
-            </el-button>
-            <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item plain type="danger" size="mini">
-                <el-button
-                  @click="deleteCheckedItems"
-                  type="text"
-                  class="text-center w-100 text-red"
-                >
-                  批量删除
-                </el-button>
-              </el-dropdown-item>
-
-              <el-dropdown-item>批量绑定[可视化]</el-dropdown-item>
-              <el-dropdown-item plain type="info" size="mini">
-                批量解绑商品
-              </el-dropdown-item>
-              <el-dropdown-item plain type="info" size="mini">
-                批量解绑模板
-              </el-dropdown-item>
-            </el-dropdown-menu>
-          </el-dropdown>
-          <el-button plain size="mini">批量绑定[excel]</el-button>
         </div>
+
         <div class="flex align-center">
           <div class="text-nowrap mr-4 text-gray relative">
             <el-button
@@ -157,7 +109,57 @@
         </div>
       </div>
     </base-container>
+    <div class="flex mb-4 gc-4">
+      <span class="ml-4">
+        <span>共计</span>
+        <el-tag v-text="queryParams.total"></el-tag>
+        <span>个价签</span>
+      </span>
+      <el-tooltip effect="dark" content="快捷键ctrl+a" placement="top-start">
+        <div class="ml-4 flex align-center">
+          <span v-if="isSelectAll"> 反选</span>
+          <span v-else>全选</span>
 
+          <el-switch
+            class="ml-2"
+            v-model="isSelectAll"
+            @change="invertSelection"
+          ></el-switch>
+        </div>
+      </el-tooltip>
+      <div v-if="getChecked().length > 1" class="flex align-center">
+        <div class="text-gray mr-4 text-10">
+          <span>共选中</span>
+          <span class="text-blue">{{ getChecked().length }}</span>
+          <span>项</span>
+        </div>
+        <el-dropdown trigger="click">
+          <el-button size="mini" class="mr-2">
+            <span>批量操作</span>
+            <i class="el-icon-arrow-down el-icon--right"></i>
+          </el-button>
+          <el-dropdown-menu slot="dropdown">
+            <el-dropdown-item plain type="danger" size="mini">
+              <el-button
+                @click="deleteCheckedItems"
+                type="text"
+                class="text-center w-100 text-red"
+              >
+                批量删除
+              </el-button>
+            </el-dropdown-item>
+
+            <el-dropdown-item>批量绑定[可视化]</el-dropdown-item>
+            <el-dropdown-item plain type="info" size="mini">
+              批量解绑商品
+            </el-dropdown-item>
+            <el-dropdown-item plain type="info" size="mini">
+              批量解绑模板
+            </el-dropdown-item>
+          </el-dropdown-menu>
+        </el-dropdown>
+      </div>
+    </div>
     <!--分割线 -->
     <el-divider class="my-1"></el-divider>
 

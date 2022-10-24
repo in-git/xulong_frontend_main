@@ -128,7 +128,8 @@ export default {
 .tag-list {
   min-height: 100px;
   max-height: 300px;
-  overflow-y: scroll;
+  overflow-y: auto;
+  overscroll-behavior: none;
   ::v-deep .el-button {
     margin-left: 0;
     padding: 2px 4px;

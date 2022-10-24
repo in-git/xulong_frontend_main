@@ -69,8 +69,18 @@ export function keyMap() {
       keys: ["ctrl", "x"],
     },
     "ctrl+v": {
-      keydown: () => {
-        copyShape.call(this);
+      keydown: (evt) => {
+        // copyShape.call(this);
+        var input = document.createElement("input");
+        document.body.append(input);
+        input.addEventListener("paste", (e) => {
+          const clipboardData =
+            e?.clipboardData || e.originalEvent?.clipboardData;
+          console.log(clipboardData);
+        });
+        input.focus();
+        document.execCommand("paste");
+        input?.dispatchEvent(new Event("paste", { bubbles: true }));
       },
       desc: "粘贴图形",
       keys: ["ctrl", "v"],
@@ -139,13 +149,11 @@ export function keyMap() {
     },
     "ctrl+s": {
       keydown: () => {
-        openPreview.call(this)
+        openPreview.call(this);
       },
     },
     "ctrl+a": {
-      keydown: () => {
-        
-      },
+      keydown: () => {},
     },
   };
 }
@@ -160,12 +168,11 @@ function copyShape() {
   if (!this.id) return;
   else {
     var item = getById.call(this, this.id);
-    item.id = uuid();
-    item.x += 5;
-    item.y += 5;
-    item.active = false;
-    item.parent = true;
-    add.call(this, JSON.parse(JSON.stringify(item)));
+    var newItem = JSON.parse(JSON.stringify(item));
+    newItem.id = uuid();
+    newItem.x += 5;
+    newItem.y += 5;
+    add.call(this, newItem);
   }
 }
 

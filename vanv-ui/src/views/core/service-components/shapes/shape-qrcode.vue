@@ -78,6 +78,9 @@ export default {
     "config.textColor"() {
       this.previewQrCode();
     },
+    "config.text"() {
+      this.previewQrCode();
+    },
   },
   computed: {
     ...mapGetters(["id", "templateList"]),
@@ -87,6 +90,7 @@ export default {
       previewQrCode(this.config).then((res) => {
         setById.call(this, this.id, {
           preview: res.data,
+          qrConfig: this.config,
         });
       });
     },
