@@ -61,7 +61,7 @@
               :snap="item.snap"
               :snap-tolerance="item.snapTolerance"
               :disableUserSelect="item.disableUserSelect"
-              :prevent-deactivation="false"
+              :prevent-deactivation="item.preventDeactivation"
               :onResizeStart="onResizeStart"
               :onDrag="onDrag"
               :onDragStart="onDragStart"
@@ -72,6 +72,7 @@
               @resizestop="onResizestop"
               @dragstop="onDragStop"
               @contextmenu.stop.prevent="onContextmenu(item)"
+              :active="false"
             >
               <!-- 静态图形 -->
               <!-- 矩形 -->

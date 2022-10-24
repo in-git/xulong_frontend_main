@@ -4,7 +4,7 @@
       <div class="text-bold text-24">价签设备管理</div>
 
       <div class="flex mt-4 justify-between">
-        <div class="flex align-center">
+        <div class="flex align-center gc-4">
           <el-button
             type="primary"
             size="mini"
@@ -13,49 +13,23 @@
             <i class="el-icon-plus"></i>
             <span>添加价签</span>
           </el-button>
-          <span class="ml-4">
-            共计 <el-tag v-text="queryParams.total"></el-tag>个价签</span
-          >
-          <el-tooltip
-            effect="dark"
-            content="快捷键ctrl+a"
-            placement="top-start"
-          >
-            <div class="ml-4 flex align-center">
-              <span v-if="isSelectAll"> 反选</span>
-              <span v-else>全选</span>
-
-              <el-switch
-                class="ml-2"
-                v-model="isSelectAll"
-                @change="invertSelection"
-              ></el-switch>
-            </div>
-          </el-tooltip>
-        </div>
-        <div v-if="getChecked().length > 1" class="flex align-center">
-          <div class="text-gray mr-4 text-10">
-            共选中 <span class="text-blue">{{ getChecked().length }}</span> 项
+          <div>
+            <el-button plain size="mini">批量绑定[excel]</el-button>
           </div>
-          <el-button plain type="info" size="mini">批量解绑商品</el-button>
-          <el-button plain type="info" size="mini">批量解绑模板</el-button>
-          <el-button plain type="danger" size="mini" @click="deleteCheckedItems"
-            >批量删除</el-button
-          >
         </div>
+
         <div class="flex align-center">
           <div class="text-nowrap mr-4 text-gray relative">
-            <el-dropdown>
-              <el-button type="info" size="mini" class="mr-2">
-                <span>批量绑定</span>
-                <i class="el-icon-arrow-down el-icon--right"></i>
-              </el-button>
-              <el-dropdown-menu slot="dropdown">
-                <el-dropdown-item>批量绑定[excel]</el-dropdown-item>
-                <el-dropdown-item>批量绑定[可视化]</el-dropdown-item>
-              </el-dropdown-menu>
-            </el-dropdown>
-
+            <el-button
+              size="mini"
+              type="info"
+              @click="isShowArea = true"
+              icon="el-icon-s-platform"
+              :disabled="getChecked().length <= 0"
+            >
+              <span>基站绑定</span>
+              {{ getChecked().length }}
+            </el-button>
             <el-tooltip content="F4">
               <el-button
                 size="mini"
@@ -104,7 +78,7 @@
                 <li
                   v-for="(item, k) in resolutionList"
                   :key="k"
-                  @click="filterBySize(item,k)"
+                  @click="filterBySize(item, k)"
                 >
                   <el-tag
                     :type="currentResolutionIndex == k ? 'primary' : 'info'"
@@ -135,7 +109,57 @@
         </div>
       </div>
     </base-container>
+    <div class="flex mb-4 gc-4">
+      <span class="ml-4">
+        <span>共计</span>
+        <el-tag v-text="queryParams.total"></el-tag>
+        <span>个价签</span>
+      </span>
+      <el-tooltip effect="dark" content="快捷键ctrl+a" placement="top-start">
+        <div class="ml-4 flex align-center">
+          <span v-if="isSelectAll"> 反选</span>
+          <span v-else>全选</span>
 
+          <el-switch
+            class="ml-2"
+            v-model="isSelectAll"
+            @change="invertSelection"
+          ></el-switch>
+        </div>
+      </el-tooltip>
+      <div v-if="getChecked().length > 1" class="flex align-center">
+        <div class="text-gray mr-4 text-10">
+          <span>共选中</span>
+          <span class="text-blue">{{ getChecked().length }}</span>
+          <span>项</span>
+        </div>
+        <el-dropdown trigger="click">
+          <el-button size="mini" class="mr-2">
+            <span>批量操作</span>
+            <i class="el-icon-arrow-down el-icon--right"></i>
+          </el-button>
+          <el-dropdown-menu slot="dropdown">
+            <el-dropdown-item plain type="danger" size="mini">
+              <el-button
+                @click="deleteCheckedItems"
+                type="text"
+                class="text-center w-100 text-red"
+              >
+                批量删除
+              </el-button>
+            </el-dropdown-item>
+
+            <el-dropdown-item>批量绑定[可视化]</el-dropdown-item>
+            <el-dropdown-item plain type="info" size="mini">
+              批量解绑商品
+            </el-dropdown-item>
+            <el-dropdown-item plain type="info" size="mini">
+              批量解绑模板
+            </el-dropdown-item>
+          </el-dropdown-menu>
+        </el-dropdown>
+      </div>
+    </div>
     <!--分割线 -->
     <el-divider class="my-1"></el-divider>
 
@@ -243,7 +267,16 @@
             </div>
             <el-divider class="my-0"></el-divider>
             <!-- 底部信息 -->
-            <div class="flex align-center justify-between text-center px-2 tag-actions">
+            <div
+              class="
+                flex
+                align-center
+                justify-between
+                text-center
+                px-2
+                tag-actions
+              "
+            >
               <div class="flex flex-col justify-between">
                 <div class="text-center text-14 text-bold text-warning">-</div>
                 <div>
@@ -591,6 +624,7 @@
     </drag>
     <!-- 帮助 -->
     <x-help :tips="'本页帮助'"></x-help>
+    <x-area v-if="isShowArea" :tagList="getChecked()" />
   </div>
 </template>
 
@@ -599,8 +633,9 @@ import xHelp from "@/views/components/x-help.vue";
 import data from "./device";
 import XImage from "@/views/components/x-image.vue";
 import "in-less";
+import xArea from "./x-area.vue";
 export default {
-  components: { xHelp, XImage },
+  components: { xHelp, XImage, xArea },
   mixins: [data],
 };
 </script>
