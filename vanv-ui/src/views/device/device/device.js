@@ -28,6 +28,30 @@ export default {
   },
   data() {
     return {
+      /* 下发下去的状态 */
+      process: {
+        show: false,
+        stepList: [
+          {
+            title: "上传",
+            desc: "将消息发送给后端",
+          },
+          {
+            title: "下发",
+            desc: "后端将消息发送给网关",
+          },
+          {
+            title: "刷新",
+            desc: "刷新价签上的图片",
+          },
+          {
+            title: "完成",
+            desc: "已经完成整个流程",
+          },
+        ],
+        current: 1,
+      },
+
       /* 是否显示区域管理,鼠标滑动到左侧显示 */
       isShowArea: false,
       /* 搜索的关键字 */
@@ -172,12 +196,22 @@ export default {
     };
   },
   methods: {
+    showProcess() {
+      this.process.show = true;
+      saveAndSend(this.binding.data).then((res) => {
+        if (res.code === 200) {
+          setTimeout(() => {
+            this.process.current++;
+          },1000);
+        }
+      });
+    },
     /* 鼠标滑动到右侧显示区域管理 */
     showArea() {
       window.addEventListener("mousemove", (evt) => {
         var { x, y } = evt;
         if (x == window.innerWidth - 1) {
-          this.isShowArea=true
+          this.isShowArea = true;
         }
       });
     },
@@ -211,7 +245,7 @@ export default {
       this.menu.tempData.imgSrc = null;
       updatePriceTag(this.menu.tempData).then((res) => {
         if (res.code === 200) {
-          this.$message.success("成功解绑商品");
+          this.$message.success("成功解绑模板");
         }
       });
     },
@@ -313,12 +347,8 @@ export default {
       });
     },
     saveAndSend() {
-      saveAndSend(this.binding.data).then((res) => {
-        if (res.code === 200) {
-          this.$message.success("下发成功");
-          this.closeBindingView();
-        }
-      });
+      this.closeBindingView();
+      this.showProcess();
     },
     /* 选择商品,绑定商品 */
     selectGoods(row) {
@@ -475,18 +505,27 @@ export default {
         .then(() => {
           let count = 0;
           checkedList.forEach((item) => {
-            delPriceTag(item.tagId).then((res) => {
-              if (res.code === 200) {
+            delPriceTag(item.tagId)
+              .then((res) => {
                 count++;
-              }
-            });
-            if (checkedList.length === count) {
-              this.$message({
-                type: "success",
-                message: `成功删除${count}`,
+                if (res.code === 200 && checkedList.length === count) {
+                  this.$message({
+                    type: "success",
+                    message: `成功删除`,
+                  });
+                }
+              })
+              .catch((err) => {
+                console.log("删除失败");
               });
-            }
+            // if (checkedList.length === count) {
+            //   this.$message({
+            //     type: "success",
+            //     message: `成功删除`,
+            //   });
+            // }
           });
+          this.devicedList = [];
           this.listPriceTag();
         })
         .catch(() => {
@@ -549,7 +588,7 @@ export default {
           this.unSelectAll();
           this.closeBindingView();
           this.closeFilter();
-          this.closeAreaPage()
+          this.closeAreaPage();
         },
         F4: () => {
           this.refresh();
