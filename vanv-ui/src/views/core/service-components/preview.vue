@@ -34,7 +34,12 @@
       <!-- 图片 -->
       <div class="image-container flex flex-s flex-1 mt-4">
         <div>
-          <img :src="preview.src" alt="preview" width="400" />
+          <el-image
+            style="width: 400px; "
+           :src="preview.src"
+            :preview-src-list="[preview.src,preview.src]"
+          >
+          </el-image>
         </div>
       </div>
       <!-- 操作 -->
@@ -72,11 +77,7 @@
 </template>
 
 <script>
-import {
-  saveTpl,
-  editTpl,
-  batchUpdateByTpl,
-} from "@/api/template/template";
+import { saveTpl, editTpl, batchUpdateByTpl } from "@/api/template/template";
 import { mapGetters } from "vuex";
 import { togglePreview } from "../mixin/addon.store";
 import { setStage } from "../mixin/store";
@@ -122,9 +123,9 @@ export default {
         stage: this.stage,
       };
       batchUpdateByTpl(data).then((res) => {
-        if(res.code === 200){
-          this.$message.success("批量下发成功")
-          this.closeThisPage()
+        if (res.code === 200) {
+          this.$message.success("批量下发成功");
+          this.closeThisPage();
         }
       });
     },

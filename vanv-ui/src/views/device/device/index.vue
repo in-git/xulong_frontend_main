@@ -104,7 +104,7 @@
                 <li
                   v-for="(item, k) in resolutionList"
                   :key="k"
-                  @click="filterBySize(item,k)"
+                  @click="filterBySize(item, k)"
                 >
                   <el-tag
                     :type="currentResolutionIndex == k ? 'primary' : 'info'"
@@ -243,7 +243,16 @@
             </div>
             <el-divider class="my-0"></el-divider>
             <!-- 底部信息 -->
-            <div class="flex align-center justify-between text-center px-2 tag-actions">
+            <div
+              class="
+                flex
+                align-center
+                justify-between
+                text-center
+                px-2
+                tag-actions
+              "
+            >
               <div class="flex flex-col justify-between">
                 <div class="text-center text-14 text-bold text-warning">-</div>
                 <div>
@@ -591,6 +600,7 @@
     </drag>
     <!-- 帮助 -->
     <x-help :tips="'本页帮助'"></x-help>
+    <x-area v-if="isShowArea" />
   </div>
 </template>
 
@@ -599,8 +609,9 @@ import xHelp from "@/views/components/x-help.vue";
 import data from "./device";
 import XImage from "@/views/components/x-image.vue";
 import "in-less";
+import xArea from "./x-area.vue";
 export default {
-  components: { xHelp, XImage },
+  components: { xHelp, XImage, xArea },
   mixins: [data],
 };
 </script>

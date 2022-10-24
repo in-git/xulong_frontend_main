@@ -18,6 +18,7 @@ export default {
     this.listPriceTag();
     this.listResolution();
     this.scrollToBottom();
+    this.showArea();
   },
   components: {
     BaseContainer,
@@ -27,6 +28,8 @@ export default {
   },
   data() {
     return {
+      /* 是否显示区域管理,鼠标滑动到左侧显示 */
+      isShowArea: false,
       /* 搜索的关键字 */
       tagCode: "",
       /* 设备列表,核心 */
@@ -169,6 +172,21 @@ export default {
     };
   },
   methods: {
+    /* 鼠标滑动到右侧显示区域管理 */
+    showArea() {
+      window.addEventListener("mousemove", (evt) => {
+        var { x, y } = evt;
+        if (x == window.innerWidth - 1) {
+          this.isShowArea=true
+        }
+      });
+    },
+    /* 显示或者关闭区域管理界面,子组件复用此组件 */
+    closeAreaPage() {
+      console.log("run");
+      this.isShowArea = !this.isShowArea;
+    },
+    /* 复制文本 */
     copy(text) {
       copyText(text);
       this.$message.success("已复制价签ID");
@@ -218,9 +236,9 @@ export default {
       });
     },
     /* 根据价签尺寸筛选 */
-    filterBySize(item,k) {
+    filterBySize(item, k) {
       this.fadeList = this.devicedList;
-      this.currentResolutionIndex= k
+      this.currentResolutionIndex = k;
       this.fadeList = this.fadeList.filter((e) => {
         return e.resolutionDesc === item.description;
       });
