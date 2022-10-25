@@ -19,7 +19,7 @@ import java.io.Serializable;
 @Setter
 @EqualsAndHashCode(of={"id"})
 public class EmbeddedRegion implements Serializable {
-    private static final long serialVersionUID = 4172239480620529623L;
+    private static final long serialVersionUID = 8323265006349122300L;
 
     private String id;
 
@@ -54,6 +54,9 @@ public class EmbeddedRegion implements Serializable {
     private int zOrder; //图层顺序（数字越大，越在上层）
 
     private String fieldCode; //动态文本（商品各信息属性）[Sep 30，2022 Fri 15:50]
+
+    @JSONField(name = "textPosition")
+    private String positionerAt; //在定位器中选定的位置的标识-绘制（静态/动态）文本时，决定内容在外框的相对位置（Oct 25，2022 Tue 8:40）
 
     @JSONField(name = "barcodeConfig")
     private JSONObject jsonBarcode;

@@ -17,7 +17,9 @@ import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
+import com.vanvov.common.core.domain.Positioner;
 import com.vanvov.common.utils.DateUtils;
+import com.vanvov.common.utils.PositionerTool;
 import com.vanvov.modules.template.domain.EmbeddedRegion;
 import org.apache.commons.lang3.StringUtils;
 
@@ -48,6 +50,11 @@ public class ImageBackendingUtils {
     private static final Map<EncodeHintType, Object> hints = new HashMap<>();
 
     /**
+     * 存放定位器的中选定相对位置的（字符串）标识，与其序号的映射关系
+     */
+    private static final Map<String, Integer> mapPositionerAt_Order = new HashMap<>();
+
+    /**
      * 画布缺省的（背景）颜色
      */
     private static final Color DEFAULT_CANVAS_COLOR = Color.WHITE;
@@ -70,6 +77,16 @@ public class ImageBackendingUtils {
 
     static {
         hints.put(EncodeHintType.CHARACTER_SET, "utf-8");
+
+        mapPositionerAt_Order.put("flex-q", 1);
+        mapPositionerAt_Order.put("flex-w", 2);
+        mapPositionerAt_Order.put("flex-e", 3);
+        mapPositionerAt_Order.put("flex-a", 4);
+        mapPositionerAt_Order.put("flex-s", 5);
+        mapPositionerAt_Order.put("flex-d", 6);
+        mapPositionerAt_Order.put("flex-z", 7);
+        mapPositionerAt_Order.put("flex-x", 8);
+        mapPositionerAt_Order.put("flex-c", 9);
     }
 
     /**
@@ -917,6 +934,9 @@ public class ImageBackendingUtils {
         FontMetrics fm = g2D.getFontMetrics(fontForText);
         int iTextLength = fm.stringWidth(strText);
         //int iFontHeight = fm.getHeight();
+        // 下面的iMiniOffset_Y曾使用：+(int)(fm.getHeight() * (5.0 / 6))、+(iTextRectHeight - iFontSize) / 2 + iFontSize)和+iFontSize
+        int iMiniOffset_X = (iTextRectWidth - iTextLength) / 2, iMiniOffset_Y = (iTextRectHeight - iFontSize) / 2 + (int) (iFontSize * (5.0 / 6));
+        int iFinalX = iX + iMiniOffset_X, iFinalY = iY + iMiniOffset_Y;
 
         // 绘制文本的外围框
         //g2D.drawRect(iX, iY, iTextRectWidth, iTextRectHeight); //不应绘制
@@ -924,8 +944,44 @@ public class ImageBackendingUtils {
         g2D.fillRect(iX, iY, iTextRectWidth, iTextRectHeight);
         g2D.setColor(colorText); //恢复画笔用色
 
-        // 绘制文本（文本在外围框内部居中）
-        g2D.drawString(attrString.getIterator(), iX + (iTextRectWidth - iTextLength) / 2, iY + (iTextRectHeight - iFontSize) / 2 + (int)(iFontSize * (5.0 / 6))); //最后一参数曾使用：+(int)(fm.getHeight() * (5.0 / 6))、+(iTextRectHeight - iFontSize) / 2 + iFontSize)和+iFontSize
+        // 绘制文本...
+
+        // 所选不是居中位置的话，须校准起点位置和（直接）外围框的宽度和高度...
+        String strLocateId = region.getPositionerAt();
+
+        if (!strLocateId.equalsIgnoreCase("flex-s")) {
+            Positioner positioner = new Positioner(iX, iY, iTextRectWidth, iTextRectHeight, mapPositionerAt_Order.get(strLocateId));
+            int[] startPoint = PositionerTool.getStartPoint(positioner);
+
+            iX = startPoint[0];
+            iY = startPoint[1];
+
+            iTextRectWidth /= 3;
+            iTextRectHeight /= 3;
+
+            iMiniOffset_X = (iTextRectWidth - iTextLength) / 2;
+            iMiniOffset_Y = (iTextRectHeight - iFontSize) / 2 + iFontSize;
+
+            if (StringUtils.equalsAnyIgnoreCase(strLocateId, "flex-q", "flex-a", "flex-z")) { //第一列，特殊处理（小格子不足文本长度，则对齐左边界）
+                iMiniOffset_X = Math.max(iMiniOffset_X, 0);
+            } else if (StringUtils.equalsAnyIgnoreCase(strLocateId, "flex-e", "flex-d", "flex-c")) { //最后一列，特殊处理（小格子不足文本长度，则对齐右边界）
+                if (iTextLength > iTextRectWidth) {
+                    iMiniOffset_X = iTextRectWidth - iTextLength; //负值，后续逻辑表示自（横向）起点（向左）前移
+                }
+            }
+
+            iMiniOffset_Y = Math.max(iMiniOffset_Y, iFontSize);
+
+            if (StringUtils.equalsAnyIgnoreCase(strLocateId, "flex-q", "flex-w", "flex-e")) { //第一行，特别处理
+                iMiniOffset_Y += 1;
+            }
+
+            iFinalX = iX + iMiniOffset_X;
+            iFinalY = iY + iMiniOffset_Y;
+        }
+
+        // 文本在（直接）外框内部居中
+        g2D.drawString(attrString.getIterator(), iFinalX, iFinalY);
 
         g2D.dispose(); //搁笔
 
