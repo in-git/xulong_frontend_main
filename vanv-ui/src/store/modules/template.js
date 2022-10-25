@@ -1,11 +1,10 @@
 import { uuid } from "@/views/core/mixin/utils";
 
-
 const state = {
   /* 模板样式配置 */
   stage: {
     /* 模板名称 */
-    name: "模板" + uuid().slice(0,8),
+    name: "模板" + uuid().slice(0, 8),
     /* 画布宽度 */
     w: 960,
     /* 画布高度 */
@@ -54,7 +53,7 @@ const state = {
     templateResolution: "",
     /* 设备颜色 */
     deviceColor: "黑白红",
-    id:""
+    id: "",
   },
   templateList: [],
 
@@ -70,6 +69,7 @@ const state = {
     y: 0,
     show: false,
   },
+ 
 };
 /* 设置属性 */
 function setAttr(state, { keyName, config }) {

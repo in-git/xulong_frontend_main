@@ -205,6 +205,7 @@ export default {
             if (this.process.current < 4) {
               this.process.current++;
             } else {
+              this.closeProgress()
               this.process.current = 1;
               clearInterval(stop);
             }

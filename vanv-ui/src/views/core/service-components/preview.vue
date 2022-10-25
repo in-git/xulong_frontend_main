@@ -35,9 +35,9 @@
       <div class="image-container flex flex-s flex-1 mt-4">
         <div>
           <el-image
-            style="width: 400px; "
-           :src="preview.src"
-            :preview-src-list="[preview.src,preview.src]"
+            style="width: 400px"
+            :src="preview.src"
+            :preview-src-list="[preview.src, preview.src]"
           >
           </el-image>
         </div>
@@ -79,7 +79,7 @@
 <script>
 import { saveTpl, editTpl, batchUpdateByTpl } from "@/api/template/template";
 import { mapGetters } from "vuex";
-import { togglePreview } from "../mixin/addon.store";
+import { openProcess, togglePreview } from "../mixin/addon.store";
 import { setStage } from "../mixin/store";
 export default {
   methods: {
@@ -102,6 +102,7 @@ export default {
       setStage.call(this, {
         imgSrc: this.preview.src,
       });
+
       var data = {
         templateList: this.templateList,
         stage: this.stage,
@@ -118,14 +119,20 @@ export default {
         });
     },
     batchUpdateByTpl() {
+      setStage.call(this, {
+        imgSrc: this.preview.src,
+      });
       var data = {
         templateList: this.templateList,
         stage: this.stage,
       };
+      this.$message.success("批量下发成功");
+      this.closeThisPage();
+      openProcess.call(this);
+
       batchUpdateByTpl(data).then((res) => {
         if (res.code === 200) {
-          this.$message.success("批量下发成功");
-          this.closeThisPage();
+          // 待实现逻辑
         }
       });
     },
@@ -149,7 +156,7 @@ export default {
   height: 100%;
   background-color: #9999994f;
   backdrop-filter: blur(1px);
-  z-index: 10;
+  z-index: 5;
   .inner {
     width: 50vw;
     height: 600px;

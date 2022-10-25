@@ -351,12 +351,14 @@
     ></x-help>
     <!-- 文件上传 -->
     <input type="file" ref="staticImage" hidden />
+    <x-process></x-process>
   </div>
 </template>
 
 <script>
 import boardTools from "./board-tools.vue";
 import VueDraggableResizable from "./vue-draggable-resizable.vue";
+import XProcess from "../../components/process.vue";
 import "../service-components/style/vue-draggable-resizable.css";
 import { mapGetters } from "vuex";
 import subitemMixin from "./mixins/subitems.mixin";
@@ -389,7 +391,7 @@ import staticImage from "../data/static";
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
-  components: { boardTools, VueDraggableResizable, ManNav, XHelp },
+  components: { boardTools, VueDraggableResizable, ManNav, XHelp, XProcess },
   data() {
     return {
       /* 显示缩放百分比 */

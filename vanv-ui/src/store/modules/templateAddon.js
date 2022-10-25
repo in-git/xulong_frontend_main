@@ -19,6 +19,13 @@ const state = {
   mouseupEvent: null,
   /* 右侧配置展示 */
   configPageType: 0,
+  /* 展示进度的模块 */
+  process: {
+    /* 显示模块 */
+    show: false,
+    // 当前的进程
+    current: 0,
+  },
 };
 /* 设置属性 */
 function setAttr(state, { keyName, kv }) {
@@ -67,6 +74,10 @@ const mutations = {
   /* 设置配置页面类型,切换模板,属性,图层 */
   setPageType(state, type) {
     state.configPageType = type;
+  },
+  /* 打开预览组件 */
+  openProcess(state) {
+    state.process.show = true;
   },
 };
 

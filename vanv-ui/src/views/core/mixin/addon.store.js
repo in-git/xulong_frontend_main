@@ -26,6 +26,10 @@ export const openPreview = function () {
 export const closePreview = function () {
   this.$store.commit("templateAddon/closePreview");
 };
+/* 设置页面类型 */
 export const setPageType = function (type) {
   this.$store.commit("templateAddon/setPageType", type);
+};
+export const openProcess = function () {
+  this.$store.commit("templateAddon/openProcess");
 };
