@@ -621,10 +621,13 @@
         </ul>
       </div>
     </drag>
-    <!-- 帮助 -->
-    <x-help :tips="'本页帮助'"></x-help>
-    <x-area v-if="isShowArea" :tagList="getChecked()" />
-    <el-dialog title="下发进程" :visible.sync="process.show" center style="top: 20%">
+    <!-- 进程 -->
+    <el-dialog
+      title="下发进程"
+      :visible.sync="process.show"
+      center
+      style="top: 20%"
+    >
       <el-steps
         :active="process.current"
         align-center
@@ -639,10 +642,16 @@
         ></el-step>
       </el-steps>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="show = false">取 消</el-button>
-        <el-button type="primary" @click="show = false">确 定</el-button>
+        <el-button @click="process.show = false">取 消</el-button>
+        <el-button type="primary" @click="process.show = false"
+          >确 定</el-button
+        >
       </span>
     </el-dialog>
+
+    <!-- 帮助 -->
+    <x-help :tips="'本页帮助'"></x-help>
+    <x-area v-if="isShowArea" :tagList="getChecked()" />
   </div>
 </template>
 

@@ -200,11 +200,18 @@ export default {
       this.process.show = true;
       saveAndSend(this.binding.data).then((res) => {
         if (res.code === 200) {
-          setTimeout(() => {
-            this.process.current++;
-          },1000);
+          var stop = setInterval(() => {
+            if (this.process.current < 4) {
+              this.process.current++;
+            } else {
+              clearInterval(stop);
+            }
+          }, 1000);
         }
       });
+    },
+    closeProgress() {
+      this.process.show = false;
     },
     /* 鼠标滑动到右侧显示区域管理 */
     showArea() {
@@ -513,6 +520,8 @@ export default {
                     type: "success",
                     message: `成功删除`,
                   });
+                  this.devicedList = [];
+                  this.listPriceTag();
                 }
               })
               .catch((err) => {
@@ -525,8 +534,6 @@ export default {
             //   });
             // }
           });
-          this.devicedList = [];
-          this.listPriceTag();
         })
         .catch(() => {
           this.$message({
