@@ -196,6 +196,7 @@ export default {
     };
   },
   methods: {
+    /* 显示下发进程 */
     showProcess() {
       this.process.show = true;
       saveAndSend(this.binding.data).then((res) => {
@@ -204,6 +205,7 @@ export default {
             if (this.process.current < 4) {
               this.process.current++;
             } else {
+              this.process.current = 1;
               clearInterval(stop);
             }
           }, 1000);
