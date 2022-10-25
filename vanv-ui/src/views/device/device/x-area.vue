@@ -3,7 +3,7 @@
     <div class="header bg-white py-4 px-6">
       <div class="flex justify-between align-center">
         <div>
-          <span class="title text-16">区域管理</span>
+          <span class="title text-16">基站绑定</span>
           <div class="line"></div>
         </div>
         <el-button
