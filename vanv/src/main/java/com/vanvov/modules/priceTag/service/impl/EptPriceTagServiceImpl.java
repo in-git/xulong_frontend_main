@@ -318,7 +318,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                         String strFirstLetter = strAttriName.split("")[0];
                         String strMethodName = "get" + strAttriName.replaceFirst(strFirstLetter, strFirstLetter.toUpperCase());
                         ///Method getterMethod = EptGoods.class.getDeclaredMethod(strMethodName); //此调法，对于商品扩展字段如ASZ会报错
-                        String strText;
+                        String strText = "";
 
                         Method goodsMethod = ReflectUtil.getMethodByName(EptGoods.class, true, strMethodName);
 
@@ -327,9 +327,16 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                             Long lngFieldId = goodsField.getFieldId();
 
                             EptGoodsExpand goodsExpand = iEptGoodsExpandService.getOne(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goodsId).eq(EptGoodsExpand::getFieldId, lngFieldId));
-                            strText = goodsExpand.getValue();
+
+                            if (ObjectUtil.isNotNull(goodsExpand)) {
+                                strText = goodsExpand.getValue();
+                            }
                         } else {
                             strText = goodsMethod.invoke(goods).toString();
+                        }
+
+                        if (StrUtil.isEmpty(strText)) {
+                            continue;
                         }
 
                         ///try {
@@ -461,7 +468,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                         String strFirstLetter = strAttriName.split("")[0];
                         String strMethodName = "get" + strAttriName.replaceFirst(strFirstLetter, strFirstLetter.toUpperCase());
 
-                        String strText;
+                        String strText = "";
 
                         Method goodsMethod = ReflectUtil.getMethodByName(EptGoods.class, true, strMethodName);
 
@@ -470,9 +477,16 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                             Long lngFieldId = goodsField.getFieldId();
 
                             EptGoodsExpand goodsExpand = iEptGoodsExpandService.getOne(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goodsId).eq(EptGoodsExpand::getFieldId, lngFieldId));
-                            strText = goodsExpand.getValue();
+
+                            if (ObjectUtil.isNotNull(goodsExpand)) {
+                                strText = goodsExpand.getValue();
+                            }
                         } else {
                             strText = goodsMethod.invoke(goods).toString();
+                        }
+
+                        if (StrUtil.isEmpty(strText)) {
+                            continue;
                         }
 
                         regionLocal.setText(strText); //动态文本的占位被实际商品信息替换
