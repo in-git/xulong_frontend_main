@@ -959,8 +959,9 @@ public class ImageBackendingUtils {
             iTextRectWidth /= 3;
             iTextRectHeight /= 3;
 
+            // 重新计算
             iMiniOffset_X = (iTextRectWidth - iTextLength) / 2;
-            iMiniOffset_Y = (iTextRectHeight - iFontSize) / 2 + iFontSize;
+            iMiniOffset_Y = (iTextRectHeight - iFontSize) / 2 + (int) (iFontSize * (5.0 / 6));
 
             if (StringUtils.equalsAnyIgnoreCase(strLocateId, "flex-q", "flex-a", "flex-z")) { //第一列，特殊处理（小格子不足文本长度，则对齐左边界）
                 iMiniOffset_X = Math.max(iMiniOffset_X, 0);
@@ -970,10 +971,8 @@ public class ImageBackendingUtils {
                 }
             }
 
-            iMiniOffset_Y = Math.max(iMiniOffset_Y, iFontSize);
-
             if (StringUtils.equalsAnyIgnoreCase(strLocateId, "flex-q", "flex-w", "flex-e")) { //第一行，特别处理
-                iMiniOffset_Y += 1;
+                iMiniOffset_Y += iFontSize / 3;
             }
 
             iFinalX = iX + iMiniOffset_X;
