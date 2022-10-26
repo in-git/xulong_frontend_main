@@ -1031,7 +1031,15 @@ public class ImageBackendingUtils {
             colorBarBG = Color.WHITE;
         }
 
+        if (region.getShapeClass().equalsIgnoreCase("d-barcode")) { //若是动态条形码，则在外围调用方填充region的text属性为实际绑定商品的“条形码”字段信息
+            codeValue = region.getText();
+        }
+
         // 绘制条形码（仅本身）...
+
+        if (StrUtil.isEmpty(codeValue)) {
+            codeValue = "1234567890"; //codeValue为空白的话，后续绘制条形码会出异常！
+        }
 
         BufferedImage biBarcodeSingle = genBarCodeImage(codeValue, barWidth, barHeight, colorBarFG.getRGB(), colorBarBG.getRGB());
 
@@ -1092,8 +1100,13 @@ public class ImageBackendingUtils {
             colorQrBG = Color.WHITE;
         }
 
-        // 生成二维码图片对象
+        // 生成二维码图片对象，改为后面的调用方式
         //BufferedImage bufImgQRCode = genQrCodeBufferImage(strContent, region.getWidth(), region.getHeight(), colorQrFG.getRGB(), colorQrBG.getRGB());
+
+        if (region.getShapeClass().equalsIgnoreCase("d-qrcode")) { //若是动态二维码，则在外围调用方填充region的text属性为实际绑定商品的“二维码URL”字段信息
+            strContent = region.getText();
+        }
+
         BufferedImage bufImgQRCode = genQrCodeBufferImage(strContent, region.getWidth(), region.getHeight(), iMargin, colorQrFG.getRGB(), colorQrBG.getRGB()); //Oct 24，2022 Mon 9:25
 
         // 在外围画布绘制出二维码...

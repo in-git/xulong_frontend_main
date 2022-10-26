@@ -234,6 +234,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      * @throws IllegalAccessException
      * @throws WriterException
      * @remark Oct 02, 2022 Sun 21:35
+     *  目前，由【批量更新】调用此方法
      *  接下来，可以【保存&下发】到价签（物理）设备
      *  注意：此方法暂时仅在【批量更新】时有效调用
      */
@@ -354,11 +355,19 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 }
 
                 if (strShapeType.contains("barcode")) {
+                    if (strShapeType.equalsIgnoreCase("d-barcode")) { //若是动态条形码，则填充region的text属性为给定商品的“条形码”字段信息
+                        regionLocal.setText(goods.getBarCode());
+                    }
+
                     image = ImageBackendingUtils.barcodeDraw(image, regionLocal);
                     continue;
                 }
 
                 if (strShapeType.contains("qrcode")) {
+                    if (strShapeType.equalsIgnoreCase("d-qrcode")) { //若是动态二维码，则填充region的text属性为给定商品的“二维码URL”字段信息
+                        regionLocal.setText(goods.getQrcodeUrl());
+                    }
+
                     image = ImageBackendingUtils.qrcodeDraw(image, regionLocal);
                 }
             }
@@ -499,11 +508,19 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 }
 
                 if (strShapeType.contains("barcode")) {
+                    if (strShapeType.equalsIgnoreCase("d-barcode")) { //若是动态条形码，则填充region的text属性为给定商品的“条形码”字段信息
+                        regionLocal.setText(goods.getBarCode());
+                    }
+
                     image = ImageBackendingUtils.barcodeDraw(image, regionLocal);
                     continue;
                 }
 
                 if (strShapeType.contains("qrcode")) {
+                    if (strShapeType.equalsIgnoreCase("d-qrcode")) { //若是动态二维码，则填充region的text属性为给定商品的“二维码URL”字段信息
+                        regionLocal.setText(goods.getQrcodeUrl());
+                    }
+
                     image = ImageBackendingUtils.qrcodeDraw(image, regionLocal);
                 }
             }

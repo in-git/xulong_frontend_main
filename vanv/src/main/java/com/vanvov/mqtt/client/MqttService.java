@@ -29,7 +29,7 @@ public class MqttService {
 
     public boolean send(String topic, String payload) {
         MqttMessage message = new MqttMessage(payload.getBytes());
-        message.setQos(1); //2->1 on Oct 26, 2022 Wed 8:49
+        message.setQos(0); //为解决“下发过多/过快”的问题，2->0 on Oct 26, 2022 Wed 8:49
         try {
             client.publish(topic, message);
             return true;
