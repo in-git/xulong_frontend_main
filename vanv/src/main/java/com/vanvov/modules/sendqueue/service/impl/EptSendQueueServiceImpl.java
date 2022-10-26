@@ -4,6 +4,7 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -112,28 +113,52 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         EptGoods eptGoods = iEptGoodsService.getById(goodsId);
 
         for (EptPriceTag priceTag : priceTags) {
-            // Added by zsj On Oct 24，2022 Mon 15:18/53 beigin ...
+            //Added by zsj On Oct 24，2022 Mon 15:18/53 beigin ...
             //【保存&下发】时，作废掉同一个价签（tagId）已在任何处理流程中的队列-全部置为“已过期”状态；【批量更新】时，作废掉同一个模板下所有价签（tagId）的已在任何处理流程中的队列-全部置为“已过期”状态
-            wrapperPt = new LambdaQueryWrapper<>();
-            wrapperPt.eq(EptPriceTag::getTemplateId, priceTag.getTemplateId());
-            List<EptPriceTag> lstPriceTagByTplId = iEptPriceTagService.list(wrapperPt);
+            if (ObjectUtil.isNotNull(tagId)) { //修改商品也会调用本方法（tagId传的是null）进行下发，on Oct 26, 2022 Wed 17:40
+                wrapperPt = new LambdaQueryWrapper<>();
+                wrapperPt.eq(EptPriceTag::getTemplateId, priceTag.getTemplateId());
+                List<EptPriceTag> lstPriceTagByTplId = iEptPriceTagService.list(wrapperPt);
 
-            for (EptPriceTag priceTagTemp : lstPriceTagByTplId) {
+                for (EptPriceTag priceTagTemp : lstPriceTagByTplId) {
 
-                LambdaQueryWrapper<EptSendQueue> qryWrapperQueue = new LambdaQueryWrapper<>();
+                    LambdaQueryWrapper<EptSendQueue> qryWrapperQueue = new LambdaQueryWrapper<>();
 
-                qryWrapperQueue.eq(EptSendQueue::getTagCode, priceTagTemp.getTagCode()); //tag_code在价签表是唯一的（tag_id与其一一对应）
-                qryWrapperQueue.in(EptSendQueue::getStatus, Arrays.asList(QueueStatus.TODO.getVal(), QueueStatus.UPDATING.getVal()));
+                    qryWrapperQueue.eq(EptSendQueue::getTagCode, priceTagTemp.getTagCode()); //tag_code在价签表是唯一的（tag_id与其一一对应）
+                    qryWrapperQueue.in(EptSendQueue::getStatus, Arrays.asList(QueueStatus.TODO.getVal(), QueueStatus.UPDATING.getVal()));
 
-                List<EptSendQueue> preQueueByTagId = iEptSendQueueService.list(qryWrapperQueue);
+                    List<EptSendQueue> preQueueByTagId = iEptSendQueueService.list(qryWrapperQueue);
 
-                for (EptSendQueue sendQueueTemp : preQueueByTagId) {
-                    sendQueueTemp.setStatus(QueueStatus.OVERDUE.getVal());
+                    for (EptSendQueue sendQueueTemp : preQueueByTagId) {
+                        sendQueueTemp.setStatus(QueueStatus.OVERDUE.getVal());
 
-                    iEptSendQueueService.updateById(sendQueueTemp);
+                        iEptSendQueueService.updateById(sendQueueTemp);
+                    }
                 }
+                //Added by zsj On Oct 24，2022 Mon 15:53/56 end.
+            } else { //On Oct 26, 2022 Wed 17:40
+                //Added by zsj On Oct 26, 2022 Wed 17:41 begin ...
+                wrapperPt = new LambdaQueryWrapper<>();
+                wrapperPt.eq(EptPriceTag::getGoodsId, priceTag.getGoodsId());
+                List<EptPriceTag> lstPriceTagByGoodsId = iEptPriceTagService.list(wrapperPt);
+
+                for (EptPriceTag priceTagTemp : lstPriceTagByGoodsId) {
+
+                    LambdaQueryWrapper<EptSendQueue> qryWrapperQueue = new LambdaQueryWrapper<>();
+
+                    qryWrapperQueue.eq(EptSendQueue::getTagCode, priceTagTemp.getTagCode()); //...
+                    qryWrapperQueue.in(EptSendQueue::getStatus, Arrays.asList(QueueStatus.TODO.getVal(), QueueStatus.UPDATING.getVal()));
+
+                    List<EptSendQueue> preQueueByTagId = iEptSendQueueService.list(qryWrapperQueue);
+
+                    for (EptSendQueue sendQueueTemp : preQueueByTagId) {
+                        sendQueueTemp.setStatus(QueueStatus.OVERDUE.getVal());
+
+                        iEptSendQueueService.updateById(sendQueueTemp);
+                    }
+                }
+                //Added by zsj On Oct 26, 2022 Wed 17:43 end
             }
-            // Added by zsj On Oct 24，2022 Mon 15:53/56 end.
 
             EptSendQueue eptSendQueue = new EptSendQueue();
 
