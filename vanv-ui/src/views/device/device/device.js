@@ -13,6 +13,8 @@ import { listTemplate } from "@/api/template/template";
 import { listGoods } from "@/api/goods/goods";
 import { listResolution } from "@/api/resolution/resolution";
 import { copyText } from "@/utils";
+import { mapGetters } from "vuex";
+
 export default {
   mounted() {
     this.listPriceTag();
@@ -28,30 +30,6 @@ export default {
   },
   data() {
     return {
-      /* 下发下去的状态 */
-      process: {
-        show: false,
-        stepList: [
-          {
-            title: "上传",
-            desc: "将消息发送给后端",
-          },
-          {
-            title: "下发",
-            desc: "后端将消息发送给网关",
-          },
-          {
-            title: "刷新",
-            desc: "刷新价签上的图片",
-          },
-          {
-            title: "完成",
-            desc: "已经完成整个流程",
-          },
-        ],
-        current: 1,
-      },
-
       /* 是否显示区域管理,鼠标滑动到左侧显示 */
       isShowArea: false,
       /* 搜索的关键字 */
@@ -198,14 +176,14 @@ export default {
   methods: {
     /* 显示下发进程 */
     showProcess() {
-      this.process.show = true;
+      this.$store.commit("templateAddon/openProcess");
       saveAndSend(this.binding.data).then((res) => {
         if (res.code === 200) {
           var stop = setInterval(() => {
             if (this.process.current < 4) {
               this.process.current++;
             } else {
-              this.closeProgress()
+              this.closeProgress();
               this.process.current = 1;
               clearInterval(stop);
             }
@@ -214,7 +192,10 @@ export default {
       });
     },
     closeProgress() {
-      this.process.show = false;
+      this.$store.commit("templateAddon/closeProgress");
+    },
+    openProcess() {
+      this.$store.commit("templateAddon/openProcess");
     },
     /* 鼠标滑动到右侧显示区域管理 */
     showArea() {
@@ -609,5 +590,6 @@ export default {
     comDevicedList() {
       return this.fadeList;
     },
+    ...mapGetters(["process"]),
   },
 };
