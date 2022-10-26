@@ -306,9 +306,27 @@ public class EptTemplateController extends BaseController {
             return toAjax(false);
         }
 
-        if (iEptTemplateService.getById(lngTplId) == null) {
+        EptTemplate tplToBeEdited = iEptTemplateService.getById(lngTplId);
+
+        if (tplToBeEdited == null) {
             return toAjax(false);
         }
+
+        tplToBeEdited.setTemplateData(jsonTplMetaData.toJSONString());
+        tplToBeEdited.setImgSrc(strImgSrc);
+
+        if (!iEptTemplateService.updateById(tplToBeEdited)) {
+            return toAjax(false);
+        }
+
+        EptTemplateEditBo tplEditBo = BeanUtil.toBean(tplToBeEdited, EptTemplateEditBo.class);
+
+        tplEditBo.setTemplateName(strTplName);
+        //tplEditBo.setTemplateResolution(dictArrayMapping[0]);
+        //tplEditBo.setTemplateColor(dictArrayMapping[1]);
+        tplEditBo.setTemplateResolution(lngResolution);
+        tplEditBo.setTemplateColor(strColor);
+        tplEditBo.setScale(strScale);
 
         //Oct 09，2022 Sun 10:02/10:53 begin
         List<TagPhotoVo> tagPricePhotos = iEptTemplateService.getTagPricePhotos(lngTplId);
@@ -343,21 +361,11 @@ public class EptTemplateController extends BaseController {
             if (iToRotate != 0) {
                 strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0); //原图（填充了商品数据的）
             }
+            // 此时，strArrayUrlBase64[0]里面持有的可能是反转的图片（竖直）或者原始的图片（水平）
             iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getImgSrc, strArrayUrlBase64[0]).eq(EptPriceTag::getTagId, lngPriceTagId).update();
         }
         //Oct 09，2022 Sun 10:02/11:02 end
 
-        EptTemplate tplToBeEdited = iEptTemplateService.getById(lngTplId);
-        EptTemplateEditBo tplEditBo = BeanUtil.toBean(tplToBeEdited, EptTemplateEditBo.class);
-
-        tplEditBo.setTemplateName(strTplName);
-        //tplEditBo.setTemplateResolution(dictArrayMapping[0]);
-        //tplEditBo.setTemplateColor(dictArrayMapping[1]);
-        tplEditBo.setTemplateResolution(lngResolution);
-        tplEditBo.setTemplateColor(strColor);
-        tplEditBo.setScale(strScale);
-        tplEditBo.setImgSrc(strImgSrc);
-        tplEditBo.setTemplateData(jsonTplMetaData.toJSONString());
         //Oct 02，2022 Sun 17:22/20:26， Oct 09，2022 Sun 10:00 begin
         tplEditBo.setPreview(strBase64);
         tplEditBo.setTagPhotos(tagPricePhotos);
