@@ -622,7 +622,7 @@
       </div>
     </drag>
     <!-- 进程 -->
-    <el-dialog
+    <!-- <el-dialog
       title="下发进程"
       :visible.sync="process.show"
       center
@@ -647,8 +647,8 @@
           >确 定</el-button
         >
       </span>
-    </el-dialog>
-
+    </el-dialog> -->
+    <process v-if="process.show"></process>
     <!-- 帮助 -->
     <x-help :tips="'本页帮助'"></x-help>
     <x-area v-if="isShowArea" :tagList="getChecked()" />
@@ -661,8 +661,9 @@ import data from "./device";
 import XImage from "@/views/components/x-image.vue";
 import "in-less";
 import xArea from "./x-area.vue";
+import Process from "@/views/components/process.vue";
 export default {
-  components: { xHelp, XImage, xArea },
+  components: { xHelp, XImage, xArea, Process },
   mixins: [data],
 };
 </script>
