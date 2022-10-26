@@ -321,7 +321,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                         ///Method getterMethod = EptGoods.class.getDeclaredMethod(strMethodName); //此调法，对于商品扩展字段如ASZ会报错
                         String strText = "";
 
-                        Method goodsMethod = ReflectUtil.getMethodByName(EptGoods.class, true, strMethodName);
+                        Method goodsMethod = ReflectUtil.getMethodByName(EptGoods.class, true, strMethodName); //方法名不存在也不会报错
 
                         if (ObjectUtil.isNull(goodsMethod)) {
                             EptGoodsField goodsField = iEptGoodsFieldService.getOne(new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getFieldCode, strAttriName));

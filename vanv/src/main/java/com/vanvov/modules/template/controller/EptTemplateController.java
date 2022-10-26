@@ -300,7 +300,6 @@ public class EptTemplateController extends BaseController {
         Long lngResolution = jsonStage.getLong("templateResolution");
         String strColor = jsonStage.getString("deviceColor");
 
-        //String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
 
         if (!ObjectUtil.isAllNotEmpty(lngTplId, strImgSrc, lngResolution)/* || (dictArrayMapping == null)*/) {
             return toAjax(false);
@@ -315,9 +314,11 @@ public class EptTemplateController extends BaseController {
         tplToBeEdited.setTemplateData(jsonTplMetaData.toJSONString());
         tplToBeEdited.setImgSrc(strImgSrc);
 
-        if (!iEptTemplateService.updateById(tplToBeEdited)) {
+        if (!iEptTemplateService.updateById(tplToBeEdited)) { //先更新掉模板的定义数据下面.bindTplAndGoods()方法中会调取此数据！
             return toAjax(false);
         }
+
+        //String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
 
         EptTemplateEditBo tplEditBo = BeanUtil.toBean(tplToBeEdited, EptTemplateEditBo.class);
 
@@ -372,7 +373,10 @@ public class EptTemplateController extends BaseController {
         //Oct 02，2022 Sun 17:22/20:48， Oct 09，2022 Sun 10:00 end
 
         // 而要求参数为EptTemplate类型的（内置方法）有：updateById()/saveOrUpdate()等
-        return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //前置处理后，与edit()保持一致
+        //return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //前置处理后，与edit()保持一致
+
+        iEptTemplateService.updateTemplate(tplEditBo);
+        return toAjax(true);
     }
 
     /**
