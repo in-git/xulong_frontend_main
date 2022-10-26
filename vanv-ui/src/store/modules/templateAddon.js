@@ -79,6 +79,10 @@ const mutations = {
   openProcess(state) {
     state.process.show = true;
   },
+  /* 关闭预览组件 */
+  closeProcess(state) {
+    state.process.show = false;
+  },
 };
 
 export default {

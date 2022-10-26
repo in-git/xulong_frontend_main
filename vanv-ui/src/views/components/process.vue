@@ -1,18 +1,22 @@
 <template>
-  <div class="x-process flex-s flex" v-if="process.show">
+  <div class="x-process flex-s flex">
     <div class="inner flex justify-center">
-      <el-card class="box-card w-100" shadow="never">
+      <el-card class="box-card w-100" shadow="never" v-if="!finished">
         <div slot="header" class="flex justify-between align-center">
           <span class="text-16 text-bold">下发过程</span>
-          <el-button type="text">操作按钮</el-button>
+          <el-button
+            @click="closeProcess"
+            icon="el-icon-close"
+            circle
+          ></el-button>
         </div>
         <div class="text-center loading">
           <div class="text-24 mb-8 text-gray">正在下发中</div>
-          <i class="el-icon-loading text-48 text-info"></i>
+          <i class="el-icon-loading text-48 text-green"></i>
         </div>
         <div class="flex justify-center steps">
           <el-steps
-            :active="process.current"
+            :active="current"
             align-center
             finish-status="success"
             :space="400"
@@ -26,12 +30,30 @@
           </el-steps>
         </div>
       </el-card>
+      <el-card v-else class="w-100">
+        <div slot="header" class="flex justify-between align-center">
+          <div class="text-bold text-16">下发状态</div>
+          <el-button
+            @click="closeProcess"
+            icon="el-icon-close"
+            circle
+          ></el-button>
+        </div>
+        <div class="text-center flex flex-s flex-col h-100">
+          <img src="../../assets/images/success.svg" alt="success" width="100"/>
+          <div class="mt-8">
+            <el-button type="text">模板编辑</el-button>
+            <el-button type="text">保存下发</el-button>
+          </div>
+        </div>
+      </el-card>
     </div>
   </div>
 </template>
 
 <script>
 import { mapGetters } from "vuex";
+import { closeProcess } from "../core/mixin/addon.store";
 
 export default {
   data() {
@@ -56,10 +78,27 @@ export default {
         },
       ],
       current: 1,
+      finished: false,
     };
   },
   computed: {
     ...mapGetters(["process"]),
+  },
+  mounted() {
+    var stop = setInterval(() => {
+      if (this.current == 4) {
+        clearInterval(stop);
+        this.current = 1;
+        this.finished = true;
+      } else {
+        this.current++;
+      }
+    }, 1000);
+  },
+  methods: {
+    closeProcess() {
+      closeProcess.call(this);
+    },
   },
 };
 </script>
@@ -76,6 +115,7 @@ export default {
     width: 40%;
     height: 400px;
     background-color: white;
+    min-width: 600px;
   }
 }
 .loading {
@@ -84,7 +124,7 @@ export default {
   text-align: center;
   margin: auto;
 }
-.steps{
+.steps {
   padding: 20px 0;
 }
 </style>

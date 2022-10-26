@@ -33,3 +33,6 @@ export const setPageType = function (type) {
 export const openProcess = function () {
   this.$store.commit("templateAddon/openProcess");
 };
+export const closeProcess = function(){
+  this.$store.commit("templateAddon/closeProcess");
+}
