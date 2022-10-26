@@ -351,7 +351,7 @@
     ></x-help>
     <!-- 文件上传 -->
     <input type="file" ref="staticImage" hidden />
-    <x-process></x-process>
+    <x-process v-if="process.show"></x-process>
   </div>
 </template>
 
@@ -421,6 +421,7 @@ export default {
       "id",
       "selectedGroup",
       "config",
+      "process",
     ]),
     /* 主画布样式,用于缩放 */
     comStageStyle() {
@@ -656,6 +657,7 @@ export default {
         setStatus.call(this);
       }
     },
+   
   },
   destroyed() {
     window.removeEventListener("wheel", this.wheelEvent);

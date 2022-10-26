@@ -5,7 +5,7 @@
         <div class="text-16 text-bold text-primary">预览图片</div>
         <!-- 关闭 -->
         <div>
-          <el-button type="text" @click="closeThisPage">
+          <el-button circle @click="closeThisPage">
             <i class="el-icon-close"></i>
           </el-button>
         </div>
