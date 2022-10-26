@@ -39,7 +39,8 @@ const getters = {
   mouseupEvent: (state) => state.templateAddon.mouseupEvent,
   /* 配置页面类型 */
   configPageType: (state) => state.templateAddon.configPageType,
-
+  /* 展示进程的组件 */
+  process: (state) => state.templateAddon.process,
   /* end */
 };
 export default getters;
