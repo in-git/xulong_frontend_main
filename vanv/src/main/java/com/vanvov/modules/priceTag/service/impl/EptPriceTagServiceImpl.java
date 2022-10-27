@@ -188,7 +188,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
         boolean bool = this.updateById(update);
 
-        iEptSendQueueService.saveSendQueue(update.getTagId(), update.getGoodsId()); ///自测时，可以暂时先屏蔽
+        iEptSendQueueService.saveSendQueue(update.getTagId(), update.getGoodsId()); //自测时，可以暂时先屏蔽
 
         return bool;
     }
@@ -208,7 +208,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
                     if (StrUtil.isNotBlank(fileName)) {
                         this.lambdaUpdate().set(EptPriceTag::getTagPhoto, fileName).eq(EptPriceTag::getTagId, vo.getTagId()).update();
-                        iEptSendQueueService.saveSendQueue(vo.getTagId(), vo.getGoodsId()); ///自测时，可以暂时先屏蔽
+                        iEptSendQueueService.saveSendQueue(vo.getTagId(), vo.getGoodsId()); //自测时，可以暂时先屏蔽
                     }
                 } catch (IOException e) {
                     throw new CustomException(e.getMessage(), e);
