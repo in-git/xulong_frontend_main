@@ -254,7 +254,11 @@ public class EptPriceTagController extends BaseController {
                 bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
             }
 
-            return toAjax(iEptPriceTagService.updatePriceTag(bo));
+            //return toAjax(iEptPriceTagService.updatePriceTag(bo));
+
+            // 试图改善页面显示的“系统接口请求超时”提示
+            iEptPriceTagService.updatePriceTag(bo);
+            return toAjax(true);
         } else {
             return toAjax(false);
         }
