@@ -135,13 +135,13 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
                     //iEptSendQueueService.updateById(sendQueueTemp); //接口调用超时，数据库事务长时间无法自解锁
                 }
 
-                iEptSendQueueService.updateBatchById(preQueueByTplId,3);
+                iEptSendQueueService.updateBatchById(preQueueByTplId,2);
 
                 qryWrapperQueue.clear();
             }
         } else { //priceTags中可能包含有多个价签
             /**
-             * 更新商品引起【批量更新】时，作废掉同一个商品下所有价签（tagId）的已在任何处理流程中的队列-全部置为“已过期”状态[On Oct 26, 2022 Wed 17:40]
+             * 3、更新商品引起【批量更新】时，作废掉同一个商品下所有价签（tagId）的已在任何处理流程中的队列-全部置为“已过期”状态[On Oct 26, 2022 Wed 17:40]
              */
             LambdaQueryWrapper<EptSendQueue> qryWrapperQueue = new LambdaQueryWrapper<>();
 
@@ -156,7 +156,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
                     //iEptSendQueueService.updateById(sendQueueTemp); //...同前述...
                 }
 
-                iEptSendQueueService.updateBatchById(preQueueByGoodsId,3);
+                iEptSendQueueService.updateBatchById(preQueueByGoodsId,2);
 
                 qryWrapperQueue.clear();
             }

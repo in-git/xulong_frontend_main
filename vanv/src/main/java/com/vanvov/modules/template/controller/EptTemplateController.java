@@ -300,7 +300,6 @@ public class EptTemplateController extends BaseController {
         Long lngResolution = jsonStage.getLong("templateResolution");
         String strColor = jsonStage.getString("deviceColor");
 
-
         if (!ObjectUtil.isAllNotEmpty(lngTplId, strImgSrc, lngResolution)/* || (dictArrayMapping == null)*/) {
             return toAjax(false);
         }
@@ -374,6 +373,7 @@ public class EptTemplateController extends BaseController {
 
         // 而要求参数为EptTemplate类型的（内置方法）有：updateById()/saveOrUpdate()等
         //return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //前置处理后，与edit()保持一致
+
         // 试图改善“下发超时”问题
         iEptTemplateService.updateTemplate(tplEditBo);
         return toAjax(true);
