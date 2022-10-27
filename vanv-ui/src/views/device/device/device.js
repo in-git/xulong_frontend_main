@@ -184,7 +184,7 @@ export default {
               this.process.current++;
             } else {
               clearInterval(stop);
-    
+
               this.process.current = 1;
               this.closeProcess();
             }

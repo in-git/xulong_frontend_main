@@ -622,36 +622,12 @@
       </div>
     </drag>
     <!-- 进程 -->
-    <!-- <el-dialog
-      title="下发进程"
-      :visible.sync="process.show"
-      center
-      style="top: 20%"
-    >
-      <el-steps
-        :active="process.current"
-        align-center
-        finish-status="success"
-        :space="200"
-      >
-        <el-step
-          v-for="(item, k) in process.stepList"
-          :key="k"
-          :title="item.title"
-          :description="item.desc"
-        ></el-step>
-      </el-steps>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="process.show = false">取 消</el-button>
-        <el-button type="primary" @click="process.show = false"
-          >确 定</el-button
-        >
-      </span>
-    </el-dialog> -->
     <process v-if="process.show"></process>
     <!-- 帮助 -->
     <x-help :tips="'本页帮助'"></x-help>
+    <!-- 区域基站绑定 -->
     <x-area v-if="isShowArea" :tagList="getChecked()" />
+    <bantch-template :templateList="template.list" :tagList="devicedList"></bantch-template>
   </div>
 </template>
 
@@ -662,8 +638,9 @@ import XImage from "@/views/components/x-image.vue";
 import "in-less";
 import xArea from "./x-area.vue";
 import Process from "@/views/components/process.vue";
+import BantchTemplate from "./bantch-template.vue";
 export default {
-  components: { xHelp, XImage, xArea, Process },
+  components: { xHelp, XImage, xArea, Process, BantchTemplate },
   mixins: [data],
 };
 </script>
