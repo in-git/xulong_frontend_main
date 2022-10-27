@@ -183,16 +183,17 @@ export default {
             if (this.process.current < 4) {
               this.process.current++;
             } else {
-              this.closeProgress();
-              this.process.current = 1;
               clearInterval(stop);
+    
+              this.process.current = 1;
+              this.closeProcess();
             }
           }, 1000);
         }
       });
     },
-    closeProgress() {
-      this.$store.commit("templateAddon/closeProgress");
+    closeProcess() {
+      this.$store.commit("templateAddon/closeProcess");
     },
     openProcess() {
       this.$store.commit("templateAddon/openProcess");

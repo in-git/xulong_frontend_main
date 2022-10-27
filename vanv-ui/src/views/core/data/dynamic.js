@@ -57,7 +57,7 @@ export default [
       hasBorder: false,
       /* 二维码相关配置 */
       qrConfig: {
-        text: "www.google.com.cn",
+        text: "www.baidu.cn",
         size: 100,
         bgcolor: "white",
         textColor: "black",

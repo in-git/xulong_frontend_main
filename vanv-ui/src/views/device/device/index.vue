@@ -341,7 +341,7 @@
             type="primary"
             size="mini"
             class="mt-4"
-            @click="router('/price-template/template-manager')"
+            @click="router('/core')"
           >
             <span>添加一个</span>
           </el-button>
