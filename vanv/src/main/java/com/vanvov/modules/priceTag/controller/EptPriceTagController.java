@@ -4,6 +4,7 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.ObjectUtil;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.core.controller.BaseController;
@@ -120,7 +121,19 @@ public class EptPriceTagController extends BaseController {
     @Log(title = "价签管理", businessType = BusinessType.INSERT)
     @PostMapping()
     public AjaxResult<Void> add(@Validated @RequestBody EptPriceTagAddBo bo) {
+        // Added by zsj on Oct 27, 2022 15:30 begin ...
+        // 当在前端选择“批量绑定”模式时，其会循环递增tagCode（批量生成），但是tag_code字段具有唯一性约束从而下面save()出错
+        QueryWrapper<EptPriceTag> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("tag_code", bo.getTagCode());
+        EptPriceTag priceTag = iEptPriceTagService.getOne(queryWrapper);
+
+        if (ObjectUtil.isNotNull(priceTag)) {
+            return toAjax(true);
+        }
+        // Added by zsj on Oct 27, 2022 15:35 end
+
         EptPriceTag add = BeanUtil.toBean(bo, EptPriceTag.class);
+
         return toAjax(iEptPriceTagService.save(add));
     }
 

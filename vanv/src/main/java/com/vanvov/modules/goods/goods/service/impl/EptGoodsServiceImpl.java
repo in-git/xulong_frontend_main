@@ -13,9 +13,11 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.google.zxing.WriterException;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.PageUtils;
+import com.vanvov.common.utils.file.FileUploadUtils;
 import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
@@ -362,9 +364,13 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
 
             ImageIO.write(image, PREVIEW_IMAGE_FORMAT, new File(strArrayPrepared[0]));
-
-            priceTag.setTagPhoto(ImageBackendingUtils.getBase64OfBufferedImage(image, PREVIEW_IMAGE_FORMAT));
             priceTag.setImgSrc(strArrayPrepared[1]);
+
+            String filePath = VanvConfig.getUploadPath();
+            String strBase64 = ImageBackendingUtils.getBase64OfBufferedImage(image, PREVIEW_IMAGE_FORMAT);
+            String fileName = FileUploadUtils.uploadBase64(filePath, strBase64, serverConfig.getUrlInIP(), priceTag.getTagId());
+
+            priceTag.setTagPhoto(fileName);
 
             iEptPriceTagService.updateById(priceTag);
         }

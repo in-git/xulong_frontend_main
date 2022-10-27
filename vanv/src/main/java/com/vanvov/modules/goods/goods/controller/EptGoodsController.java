@@ -132,7 +132,7 @@ public class EptGoodsController extends BaseController {
         EptGoods update = BeanUtil.toBean(bo, EptGoods.class);
         boolean bool = iEptGoodsService.updateById(update);
 
-        //Added by zsj on Oct 27, 2022 Thu 10:30
+        //Block added by zsj on Oct 27, 2022 Thu 10:30
         try {
             bool = iEptGoodsService.batchUpdateEPTbyGoodsId(update.getGoodsId());
         } catch (IOException | NoSuchFieldException | IllegalAccessException | WriterException e) {
