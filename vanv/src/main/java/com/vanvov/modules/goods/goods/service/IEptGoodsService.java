@@ -84,11 +84,11 @@ public interface IEptGoodsService extends IServicePlus<EptGoods> {
 
     /**
      * @author zsj
+     * @param goodsId 商品标识
+     * @return 是否成功更新
      * @DateTime 2022年10月27日 上午09:26
      * @serverComment
      *  根据（修改过其信息的）商品Id批量更新与之关联的价签的图片相关信息（随后下发、刷新价签设备）
-     * @param goodsId 商品标识
-     * @return 是否成功更新
      */
     boolean batchUpdateEPTbyGoodsId(Long goodsId) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException;
 }

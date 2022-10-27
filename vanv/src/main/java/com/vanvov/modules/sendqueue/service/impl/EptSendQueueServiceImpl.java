@@ -89,8 +89,8 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     /**
      * @param tagId   价签Id
      * @param goodsId 商品Id
-     * @remark （Oct 24，2022 Mon）例会中决定，改为立即下发，不作逻辑判断
-     * Modified by zsj
+     * @remark （Oct 24，2022 Mon）例会中决定，改为立即下发，不作逻辑判断（详情参见方法体中注释）
+     * 更新模板引起的【批量更新】最终调用本方法，或者【保存&下发】（单个价签更新）最终调用本方法，再或者修改商品也会调用本方法（tagId传的是null）进行下发
      */
     @Override
     public void saveSendQueue(Long tagId, Long goodsId) {
@@ -109,44 +109,56 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
             return;
         }
 
-        //Added by zsj on 27, 2022 Thu 8:42 begin ...
-        for (EptPriceTag priceTag : priceTags) {
-            //Added by zsj On Oct 24，2022 Mon 15:18/53 beigin ...
-            //【保存&下发】时，作废掉同一个价签（tagId）已在任何处理流程中的队列-全部置为“已过期”状态；【批量更新】时，作废掉同一个模板下所有价签（tagId）的已在任何处理流程中的队列-全部置为“已过期”状态
-            if (ObjectUtil.isNotNull(tagId)) {
-                wrapperPt = new LambdaQueryWrapper<>();
-                wrapperPt.eq(EptPriceTag::getTemplateId, priceTag.getTemplateId());
-                List<EptPriceTag> lstPriceTagByTplId = iEptPriceTagService.list(wrapperPt);
+        //Added by zsj on Oct 24，2022 Mon 15:18/53，Oct 27, 2022 Thu 8:42 begin ...
 
-                for (EptPriceTag priceTagTemp : lstPriceTagByTplId) {
-                    LambdaQueryWrapper<EptSendQueue> qryWrapperQueue = new LambdaQueryWrapper<>();
+        /**
+         * 1、绑定价签引起【保存&下发】时，作废掉同一个价签（tagId）已在任何处理流程中的队列-全部置为“已过期”状态
+         * 2、更新模板引起【批量更新】时，作废掉同一个模板下所有价签（tagId）的已在任何处理流程中的队列-全部置为“已过期”状态
+         */
+        if (ObjectUtil.isNotNull(tagId)) {
+            EptPriceTag priceTag = priceTags.get(0); //只可能有一个价签
 
-                    qryWrapperQueue.eq(EptSendQueue::getTagCode, priceTagTemp.getTagCode()); //...同前述...
-                    qryWrapperQueue.in(EptSendQueue::getStatus, Arrays.asList(QueueStatus.TODO.getVal(), QueueStatus.UPDATING.getVal()));
+            wrapperPt = new LambdaQueryWrapper<>();
+            wrapperPt.eq(EptPriceTag::getTemplateId, priceTag.getTemplateId());
+            List<EptPriceTag> lstPriceTagByTplId = iEptPriceTagService.list(wrapperPt);
 
-                    List<EptSendQueue> preQueueByTagId = iEptSendQueueService.list(qryWrapperQueue);
-
-                    for (EptSendQueue sendQueueTemp : preQueueByTagId) {
-                        sendQueueTemp.setStatus(QueueStatus.OVERDUE.getVal());
-                        iEptSendQueueService.updateById(sendQueueTemp);
-                    }
-                }
-            //Added by zsj On Oct 24，2022 Mon 15:53/56 end.
-            } else { //（诸如更新商品数据触发的进行）【批量更新】时，作废掉同一个商品下所有价签（tagId）的已在任何处理流程中的队列-全部置为“已过期”状态[修改商品也会调用本方法（tagId传的是null）进行下发，On Oct 26, 2022 Wed 17:40]
+            for (EptPriceTag priceTagTemp : lstPriceTagByTplId) {
                 LambdaQueryWrapper<EptSendQueue> qryWrapperQueue = new LambdaQueryWrapper<>();
 
-                qryWrapperQueue.eq(EptSendQueue::getTagCode, priceTag.getTagCode()); //tag_code在价签表是唯一的（tag_id与其一一对应）
+                qryWrapperQueue.eq(EptSendQueue::getTagCode, priceTagTemp.getTagCode()); //tag_code在价签表是唯一的（tag_id与其一一对应）
                 qryWrapperQueue.in(EptSendQueue::getStatus, Arrays.asList(QueueStatus.TODO.getVal(), QueueStatus.UPDATING.getVal()));
 
                 List<EptSendQueue> preQueueByTagId = iEptSendQueueService.list(qryWrapperQueue);
 
                 for (EptSendQueue sendQueueTemp : preQueueByTagId) {
                     sendQueueTemp.setStatus(QueueStatus.OVERDUE.getVal());
-                    iEptSendQueueService.updateById(sendQueueTemp);
+                    //iEptSendQueueService.updateById(sendQueueTemp); //接口调用超时，数据库事务长时间无法自解锁
                 }
+
+                iEptSendQueueService.updateBatchById(preQueueByTagId,3);
+            }
+        } else { //可能有多个价签
+            /**
+             * 更新商品引起【批量更新】时，作废掉同一个商品下所有价签（tagId）的已在任何处理流程中的队列-全部置为“已过期”状态[On Oct 26, 2022 Wed 17:40]
+             */
+            LambdaQueryWrapper<EptSendQueue> qryWrapperQueue;
+
+            for (EptPriceTag priceTag : priceTags) {
+                qryWrapperQueue = new LambdaQueryWrapper<>();
+                qryWrapperQueue.eq(EptSendQueue::getTagCode, priceTag.getTagCode()); //...同前述...
+                qryWrapperQueue.in(EptSendQueue::getStatus, Arrays.asList(QueueStatus.TODO.getVal(), QueueStatus.UPDATING.getVal()));
+
+                List<EptSendQueue> preQueueByTagId = iEptSendQueueService.list(qryWrapperQueue);
+
+                for (EptSendQueue sendQueueTemp : preQueueByTagId) {
+                    sendQueueTemp.setStatus(QueueStatus.OVERDUE.getVal());
+                    //iEptSendQueueService.updateById(sendQueueTemp); //...同前述...
+                }
+
+                iEptSendQueueService.updateBatchById(preQueueByTagId,3);
             }
         }
-        //Added by zsj on Oct 27, 2022 Thu 8:52 end
+        //Added by zsj on Oct 24，2022 Mon 15:53/56，Oct 27, 2022 Thu 12:23 end
 
         // 查询商品信息
         EptGoods eptGoods = iEptGoodsService.getById(goodsId);
