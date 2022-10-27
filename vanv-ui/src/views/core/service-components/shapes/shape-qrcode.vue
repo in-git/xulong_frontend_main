@@ -40,7 +40,7 @@ export default {
   data() {
     return {
       config: {
-        text: "www.google.com.cn",
+        text: "www.baidu.cn",
         size: 100,
         bgcolor: "white",
         textColor: "black",
