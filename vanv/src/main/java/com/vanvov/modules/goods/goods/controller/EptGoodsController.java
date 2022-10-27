@@ -1,47 +1,24 @@
 package com.vanvov.modules.goods.goods.controller;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
-import javax.validation.constraints.NotEmpty;
-import javax.validation.constraints.NotNull;
-
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.lang.Validator;
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
-import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
-import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.multipart.MultipartFile;
-
+import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
-import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.framework.web.service.TokenService;
-import com.vanvov.modules.goods.field.bo.EptGoodsFieldEditBo;
+import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
+import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
+import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
-import com.vanvov.modules.goods.field.vo.EptGoodsFieldVo;
 import com.vanvov.modules.goods.goods.bo.EptGoodsAddBo;
 import com.vanvov.modules.goods.goods.bo.EptGoodsEditBo;
 import com.vanvov.modules.goods.goods.bo.EptGoodsQueryBo;
@@ -51,12 +28,21 @@ import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsPriceTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
-
-import cn.hutool.core.bean.BeanUtil;
-import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * 商品信息Controller
@@ -145,6 +131,14 @@ public class EptGoodsController extends BaseController {
     public AjaxResult<Void> edit(@Validated @RequestBody EptGoodsEditBo bo) {
         EptGoods update = BeanUtil.toBean(bo, EptGoods.class);
         boolean bool = iEptGoodsService.updateById(update);
+
+        //Added by zsj on Oct 27, 2022 Thu 10:30
+        try {
+            bool = iEptGoodsService.batchUpdateEPTbyGoodsId(update.getGoodsId());
+        } catch (IOException | NoSuchFieldException | IllegalAccessException | WriterException e) {
+            e.printStackTrace(System.err);
+        }
+
         iEptSendQueueService.saveSendQueue(null, update.getGoodsId());
         saveExpand(bo.getExpands(), update.getGoodsId());
         return toAjax(bool);

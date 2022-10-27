@@ -1,7 +1,6 @@
 package com.vanvov.modules.goods.goods.service;
 
-import java.util.List;
-
+import com.google.zxing.WriterException;
 import com.vanvov.common.core.page.IServicePlus;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.modules.goods.goods.bo.EptGoodsQueryBo;
@@ -9,6 +8,9 @@ import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsPriceTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
+
+import java.io.IOException;
+import java.util.List;
 
 /**
  * 商品信息Service接口
@@ -79,4 +81,14 @@ public interface IEptGoodsService extends IServicePlus<EptGoods> {
     * @return         
     */
     List<EptGoodsVo> findGoodsByTemplateId(Long templateId);
+
+    /**
+     * @author zsj
+     * @DateTime 2022年10月27日 上午09:26
+     * @serverComment
+     *  根据（修改过其信息的）商品Id批量更新与之关联的价签的图片相关信息（随后下发、刷新价签设备）
+     * @param goodsId 商品标识
+     * @return 是否成功更新
+     */
+    boolean batchUpdateEPTbyGoodsId(Long goodsId) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException;
 }

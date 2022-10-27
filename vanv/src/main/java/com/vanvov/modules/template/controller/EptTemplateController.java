@@ -332,7 +332,7 @@ public class EptTemplateController extends BaseController {
         //Oct 09，2022 Sun 10:02/10:53 begin
         List<TagPhotoVo> tagPricePhotos = iEptTemplateService.getTagPricePhotos(lngTplId);
 
-        String strBase64 = ImageBackendingUtils.genBase64ForPreviewField(strImgSrc, PREVIEW_IMAGE_FORMAT); //（最新的）模板图片Base64串
+        String strBase64 = ImageBackendingUtils.genBase64ForPreviewField(strImgSrc, PREVIEW_IMAGE_FORMAT); //（最新的）模板图片Base64串（静态）
 
         Long lngGoodsId, lngPriceTagId;
         int iToRotate = 0;
