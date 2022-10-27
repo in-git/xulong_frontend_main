@@ -68,7 +68,17 @@
 	export default {
 		data() {
 			return {
-				list: []
+				list: [],
+				query: {
+					pageNum: 1,
+					pageSize: 40,
+					status: undefined,
+					/* 总页数,本地计算所得 */
+					totalPage: 0,
+					/* 总条数 */
+					total: -0,
+					tagCode: "",
+				}
 			}
 		},
 		onLoad() {
@@ -77,9 +87,11 @@
 				this.list = res.rows
 			})
 		},
+		onReachBottom() {
+	
+		},
 		methods: {
 			scan() {
-				console.log("scan");
 				uni.scanCode({
 					success: (res) => {
 						this.msg = res.result

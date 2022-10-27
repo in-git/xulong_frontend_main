@@ -50,7 +50,6 @@
 		},
 		methods: {
 			listSendqueue() {
-				console.log(this.query);
 				listSendqueue(this.query).then(res => {
 					for (let key in res.rows) {
 						this.list.push(res.rows[key])
@@ -59,7 +58,6 @@
 			}
 		},
 		onReachBottom() {
-			console.log("riun");
 			this.query.pageNum++
 			this.listSendqueue()
 		}
