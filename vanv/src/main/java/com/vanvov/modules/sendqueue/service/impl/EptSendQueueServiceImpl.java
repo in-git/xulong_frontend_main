@@ -146,8 +146,8 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
              */
             LambdaQueryWrapper<EptSendQueue> qryWrapperQueue = new LambdaQueryWrapper<>();
 
-            for (EptPriceTag priceTag : priceTags) {
-                qryWrapperQueue.eq(EptSendQueue::getTagCode, priceTag.getTagCode()); //...同前述...
+            for (EptPriceTag priceTagLocal : priceTags) {
+                qryWrapperQueue.eq(EptSendQueue::getTagCode, priceTagLocal.getTagCode()); //...同前述...
                 qryWrapperQueue.in(EptSendQueue::getStatus, Arrays.asList(QueueStatus.TODO.getVal(), QueueStatus.UPDATING.getVal()));
 
                 List<EptSendQueue> preQueueByGoodsId = iEptSendQueueService.list(qryWrapperQueue);

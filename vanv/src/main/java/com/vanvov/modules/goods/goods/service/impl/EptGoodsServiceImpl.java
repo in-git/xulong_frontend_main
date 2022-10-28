@@ -364,13 +364,20 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
 
             ImageIO.write(image, PREVIEW_IMAGE_FORMAT, new File(strArrayPrepared[0]));
-            priceTag.setImgSrc(strArrayPrepared[1]);
 
             String filePath = VanvConfig.getUploadPath();
             String strBase64 = ImageBackendingUtils.getBase64OfBufferedImage(image, PREVIEW_IMAGE_FORMAT);
             String fileName = FileUploadUtils.uploadBase64(filePath, strBase64, serverConfig.getUrlInIP(), priceTag.getTagId());
 
             priceTag.setTagPhoto(fileName);
+
+            // 须在价签的imgSrc属性保存水平（横向）图片的url ...
+            if (toRotate) {
+                strArrayPrepared = ImageBackendingUtils.preparePreview(PREVIEW_IMAGE_FORMAT);
+                image = (BufferedImage) ImgUtil.rotate(image, DEFAULT_ROTATE_DEGREE * -1); //-90度->90度，亦即回归本位
+                ImageIO.write(image, PREVIEW_IMAGE_FORMAT, new File(strArrayPrepared[0]));
+            }
+            priceTag.setImgSrc(strArrayPrepared[1]);
 
             iEptPriceTagService.updateById(priceTag);
         }

@@ -5,6 +5,7 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.core.controller.BaseController;
@@ -133,8 +134,23 @@ public class EptTemplateController extends BaseController {
     @Log(title = "模板管理", businessType = BusinessType.INSERT)
     @PostMapping()
     public AjaxResult<Void> add(@Validated @RequestBody EptTemplateAddBo bo) {
-        EptTemplate add = BeanUtil.toBean(bo, EptTemplate.class);
-        return toAjax(iEptTemplateService.saveTemplate(add));
+        // 需求修改：新增时，如果已存在相同名称的模板，则自动变为覆盖/修改已存在的模板（Oct 28, 2022 Fri 11:18/11:29）
+        String tplName = bo.getTemplateName();
+        QueryWrapper<EptTemplate> tplQryWrapper = new QueryWrapper<>();
+        tplQryWrapper.eq("template_name", tplName);
+        EptTemplate one = iEptTemplateService.getOne(tplQryWrapper);
+
+        if (ObjectUtil.isNull(one)) {
+            EptTemplate add = BeanUtil.toBean(bo, EptTemplate.class); //原逻辑
+            return toAjax(iEptTemplateService.saveTemplate(add)); //...
+        } else {
+            Long tplId = one.getTemplateId(); //已有同名模板的id
+
+            EptTemplate template = BeanUtil.toBean(bo, EptTemplate.class);
+            template.setTemplateId(tplId);
+
+            return toAjax(iEptTemplateService.saveTemplate(template));
+        }
     }
 
     /**
