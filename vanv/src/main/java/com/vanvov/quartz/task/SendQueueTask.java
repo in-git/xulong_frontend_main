@@ -1,6 +1,5 @@
 package com.vanvov.quartz.task;
 
-import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUnit;
 import cn.hutool.core.date.DateUtil;
@@ -13,7 +12,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Date;
-import java.util.List;
 import java.util.Optional;
 
 /**
@@ -41,13 +39,13 @@ public class SendQueueTask {
      *  下发新的（价签更新）任务后，下发队列会阻塞，当发现有在处理当中的更新任务的时候，此新任务就循环等待（重试次数会每隔一个轮训时间递增1），直到超时或者更新当中的任务已经完成，而且，遵守FIFO策略而形成的所有排队都处理完才会处理当前任务。
      */
     public void send(Integer timeout, Integer times) {
-        //EptSendQueue one = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal()).one();
-        // 近期业务规格改动导致上一句可能返回多条记录而出错，现修改为（Oct 25, 2022 Tue 10:49/11:18）：
-        List<EptSendQueue> lstEptSendQueue = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal()).list();
-        EptSendQueue one = null;
-        if (CollUtil.isNotEmpty(lstEptSendQueue)) {
-            one = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal()).list().get(0);
-        }
+        EptSendQueue one = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal()).one();
+//        // 近期业务规格改动导致上一句可能返回多条记录而出错，现修改为（Oct 25, 2022 Tue 10:49/11:18）：
+//        List<EptSendQueue> lstEptSendQueue = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal()).list();
+//        EptSendQueue one = null;
+//        if (CollUtil.isNotEmpty(lstEptSendQueue)) {
+//            one = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal()).list().get(0);
+//        }
 
         // 如果存在正在更新的数据
         if (one != null) {
@@ -73,7 +71,7 @@ public class SendQueueTask {
             }
         }
 
-        // 进行下一条发送，找创建时间最旧且为待更新的
+        // 进行下一条发送（找创建时间最旧且为待更新的）
         EptSendQueue sendQueue = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.TODO.getVal())
                 .orderByAsc(EptSendQueue::getQueueId).last(" limit 1 ").one();
 

@@ -10,7 +10,6 @@ import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.vanvov.common.constant.TopicConstants;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.utils.PageUtils;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
@@ -27,6 +26,7 @@ import com.vanvov.modules.sendqueue.mapper.EptSendQueueMapper;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
 import com.vanvov.mqtt.client.MqttService;
+import com.vanvov.quartz.task.SendQueueTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -47,8 +47,8 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     private IEptGoodsService iEptGoodsService;
     @Autowired
     private IEptGoodsExpandService iEptGoodsExpandService;
-    //@Autowired
-    //private SendQueueTask task;
+    @Autowired
+    private SendQueueTask task;
     @Autowired
     private MqttService mqttService;
     @Autowired
@@ -109,6 +109,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
             return;
         }
 
+        //“系统接口调用超时”！
         //Added by zsj on Oct 24，2022 Mon 15:18/53，Oct 27, 2022 Thu 8:42 begin ...
 
         /**
@@ -162,35 +163,57 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
             }
         }
         //Added by zsj on Oct 24，2022 Mon 15:53/56，Oct 27, 2022 Thu 12:23 end
+//
+//        // 查询商品信息
+//        EptGoods eptGoods = iEptGoodsService.getById(goodsId);
+//
+//        for (EptPriceTag priceTag : priceTags) {
+//
+//            EptSendQueue eptSendQueue = new EptSendQueue();
+//
+//            long queueId = IdUtil.getSnowflake(1, 1).nextId();
+//
+//            //Oct 24，2022 Mon 14:00
+//            String sendJson = genSendJson(eptGoods, queueId, priceTag.getTagCode(), priceTag.getTagPhoto());
+//
+//            eptSendQueue.setQueueId(queueId);
+//            eptSendQueue.setBarCode(eptGoods.getBarCode());
+//            eptSendQueue.setGoodsId(goodsId);
+//            eptSendQueue.setGoodsName(eptGoods.getGoodsName());
+//            eptSendQueue.setRetailPrice(eptGoods.getRetailPrice());
+//            eptSendQueue.setSendJson(sendJson);
+//            eptSendQueue.setStatus(QueueStatus.UPDATING.getVal()); //modified to "2"（原为："1"）on Oct 24，2022 Mon 14:00
+//            eptSendQueue.setTagCode(priceTag.getTagCode());
+//            eptSendQueue.setTagResolution(priceTag.getTagResolution());
+//            eptSendQueue.setSendTime(new Date()); //added on Oct 24，2022 Mon 14:00
+//
+//            this.baseMapper.insert(eptSendQueue);
+//
+//            mqttService.send(TopicConstants.PRICE_TAG_UPDATE, sendJson); //added on Oct 24，2022 Mon 14:00
+//        }
+//
+//        //task.send(0, 1); //commented on Oct 24，2022 Mon
 
-        // 查询商品信息
+        //恢复为如下：
+
+        //查询商品信息
         EptGoods eptGoods = iEptGoodsService.getById(goodsId);
-
-        for (EptPriceTag priceTag : priceTags) {
-
+        for(EptPriceTag priceTag : priceTags){
             EptSendQueue eptSendQueue = new EptSendQueue();
-
             long queueId = IdUtil.getSnowflake(1, 1).nextId();
-
-            //Oct 24，2022 Mon 14:00
-            String sendJson = genSendJson(eptGoods, queueId, priceTag.getTagCode(), priceTag.getTagPhoto());
-
             eptSendQueue.setQueueId(queueId);
             eptSendQueue.setBarCode(eptGoods.getBarCode());
             eptSendQueue.setGoodsId(goodsId);
             eptSendQueue.setGoodsName(eptGoods.getGoodsName());
             eptSendQueue.setRetailPrice(eptGoods.getRetailPrice());
-            eptSendQueue.setSendJson(sendJson);
-            eptSendQueue.setStatus(QueueStatus.UPDATING.getVal()); //modified to "2"（原为："1"）on Oct 24，2022 Mon 14:00
+            eptSendQueue.setSendJson(genSendJson(eptGoods, queueId, priceTag.getTagCode(), priceTag.getTagPhoto()));
+            eptSendQueue.setStatus("1");
             eptSendQueue.setTagCode(priceTag.getTagCode());
             eptSendQueue.setTagResolution(priceTag.getTagResolution());
-            eptSendQueue.setSendTime(new Date()); //added on Oct 24，2022 Mon 14:00
 
             this.baseMapper.insert(eptSendQueue);
-
-            mqttService.send(TopicConstants.PRICE_TAG_UPDATE, sendJson); //added on Oct 24，2022 Mon 14:00
         }
 
-        //task.send(0, 1); //commented on Oct 24，2022 Mon
+        task.send(0, 1);
     }
 }

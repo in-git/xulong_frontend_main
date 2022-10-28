@@ -591,6 +591,7 @@ public class ImageBackendingUtils {
         hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.H);
         // 设置边距，默认为5
         hints.put(EncodeHintType.MARGIN, margin);
+
         BitMatrix bitMatrix = qrCodeWriter.encode(content, BarcodeFormat.QR_CODE, width, height, hints);
 
         // 指定二维码的前景色、背景色
@@ -972,7 +973,7 @@ public class ImageBackendingUtils {
             }
 
             if (StringUtils.equalsAnyIgnoreCase(strLocateId, "flex-q", "flex-w", "flex-e")) { //第一行，特别处理
-                iMiniOffset_Y += (iFontSize / 3 + 1);
+                iMiniOffset_Y += (iFontSize / 3 + 4);
             }
 
             iFinalX = iX + iMiniOffset_X;
