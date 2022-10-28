@@ -627,7 +627,7 @@
     <x-help :tips="'本页帮助'"></x-help>
     <!-- 区域基站绑定 -->
     <x-area v-if="isShowArea" :tagList="getChecked()" />
-    <bantch-template :templateList="template.list" :tagList="devicedList"></bantch-template>
+    <!-- <bantch-template :templateList="template.list" :tagList="devicedList"></bantch-template> -->
   </div>
 </template>
 
