@@ -71,7 +71,7 @@ public class SendQueueTask {
             }
         }
 
-        // 进行下一条发送，找创建时间最旧且为待更新的
+        // 进行下一条发送（找创建时间最旧且为待更新的）
         EptSendQueue sendQueue = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.TODO.getVal())
                 .orderByAsc(EptSendQueue::getQueueId).last(" limit 1 ").one();
 

@@ -517,8 +517,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 }
 
                 if (strShapeType.contains("qrcode")) {
-                    if (strShapeType.equalsIgnoreCase("d-qrcode")) { //若是动态二维码，则填充region的text属性为给定商品的“二维码URL”字段信息
-                        regionLocal.setText(goods.getQrcodeUrl());
+                    if (strShapeType.equalsIgnoreCase("d-qrcode")) { //若是动态二维码，则填充region的text属性为给定商品的“二维码URL”字段信息（有可能为空，若不处理后面绘制二维码将出错！）
+                        regionLocal.setText(StrUtil.emptyToDefault(goods.getQrcodeUrl().trim(), "http://www.xl-scan.cn/"));
                     }
 
                     image = ImageBackendingUtils.qrcodeDraw(image, regionLocal);
