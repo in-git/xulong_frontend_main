@@ -273,7 +273,9 @@ public class EptPriceTagController extends BaseController {
 //        } else {
 //            return toAjax(false);
 //        }
-        iEptPriceTagService.sendMessage();
+        for (int i = 0; i < 100; i++) {
+            iEptPriceTagService.sendMessage();
+        }
         return toAjax(true);
     }
 
