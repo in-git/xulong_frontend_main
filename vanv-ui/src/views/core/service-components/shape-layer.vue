@@ -97,6 +97,7 @@ export default {
     lock(item) {
       item.lock = !item.lock;
     },
+    /* 向下移动 */
     down(item) {
       var list = getCollide.call(this, item);
       swapIndex.call(this, item.z, Math.min(...list));

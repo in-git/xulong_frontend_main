@@ -238,6 +238,7 @@ export default {
       this.measureText(fontFamily, fontSize, text);
     },
     measureText(fontFamily, fontSize, text) {
+      console.log("text");
       this.measureConfig.fontFamily = fontFamily;
       this.measureConfig.fontSize = fontSize;
       this.measureConfig.text = text;
@@ -259,20 +260,29 @@ export default {
     id: {
       handler(id) {
         var item = getById.call(this, id);
-        var { text, textPosition, bgcolor, textColor } = item;
+        var {
+          text,
+          textPosition,
+          bgcolor,
+          textColor,
+          fontSize,
+          wrap,
+          bold,
+          fontStyle,
+        } = item;
         /* 解决装饰线 */
         if (item.decoration == "line-through") {
           this.fontStyleList[2].active = true;
         } else if (item.decoration === "underline") {
           this.fontStyleList[1].active = true;
         }
-        this.fontStyleList[0].active = item.bold;
-        this.fontStyleList[3].active = item.fontStyle !== "normal";
+        this.fontStyleList[0].active = bold;
+        this.fontStyleList[3].active = fontStyle !== "normal";
 
         /* 初始化参数 */
         this.text = text;
-        this.fontSize = item.fontSize;
-        this.wrap.value = item.wrap === "initial";
+        this.fontSize = fontSize;
+        this.wrap.value = wrap === "initial";
         this.position = textPosition;
         this.bgcolor = bgcolor;
         this.textColor = textColor;
@@ -285,7 +295,7 @@ export default {
       this.setAttr({
         fontSize,
       });
-      this.verify();
+      // this.verify();
     },
     /* 文字颜色 */
     textColor(color) {
@@ -311,7 +321,7 @@ export default {
     },
     text(text) {
       this.setAttr({ text });
-      this.verify();
+      // this.verify();
     },
     /* 字体位置 */
     position(position) {

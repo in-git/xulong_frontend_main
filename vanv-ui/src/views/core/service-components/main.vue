@@ -268,10 +268,10 @@
               ******
             -->
               <!-- 单个图形宽高配置 -->
-              <div class="absolute shape-width" v-if="id === item.id">
+              <div class="fixed shape-width" v-if="id === item.id">
                 {{ parseFloat(item.w).toFixed(0) }}
               </div>
-              <div class="absolute shape-height" v-if="id === item.id">
+              <div class="fixed shape-height" v-if="id === item.id">
                 {{ parseFloat(item.h).toFixed(0) }}
               </div>
               <!-- 锁定 -->

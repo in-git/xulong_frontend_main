@@ -65,12 +65,13 @@ export default {
       codeUrl: "",
       cookiePassword: "",
       loginForm: {
-        username: "dev",
-        password: "hellovanv#&%2017",
+        username: "",
+        password: "",
         rememberMe: false,
         code: "",
         uuid: ""
       },
+ 
       loginRules: {
         username: [
           { required: true, trigger: "blur", message: "用户名不能为空" }
