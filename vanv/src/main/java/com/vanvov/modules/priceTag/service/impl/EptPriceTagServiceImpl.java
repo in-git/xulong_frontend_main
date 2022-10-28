@@ -13,6 +13,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.TopicConstants;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.PageUtils;
@@ -38,6 +39,7 @@ import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.service.impl.RegionComparator;
 import com.vanvov.modules.template.vo.TagPhotoVo;
+import com.vanvov.mqtt.client.MqttService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -74,6 +76,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     private IEptGoodsFieldService iEptGoodsFieldService;
     @Autowired
     private IEptGoodsExpandService iEptGoodsExpandService;
+    @Autowired
+    private MqttService mqttService;
 
     ///private IEptPriceTagService iEptPriceTagService;
     ///private IEptResolutionService iEptResolutionService;
@@ -546,5 +550,10 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     @Override
     public Long countPriceTagByTplId(Long tplId) {
         return this.baseMapper.selectCount(new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getTemplateId, tplId)).longValue();
+    }
+
+    @Override
+    public void sendMessage() {
+        mqttService.send(TopicConstants.PRICE_TAG_UPDATE, "---------------------1234567890-------------------");
     }
 }
