@@ -8,7 +8,7 @@ export default defineConfig({
     theme: "material-palenight",
     lineNumbers: true,
   },
-  title:"旭龙软件",
+  title: "旭龙软件",
   // 主题配置
   themeConfig: {
     // 顶部导航栏设置：左侧
@@ -38,15 +38,18 @@ export default defineConfig({
     sidebar: [
       {
         text: "起始页",
+        items: [{ text: "起始页", link: "/start" }],
+      },
+      {
+        text: "账号管理",
         items: [
-          { text: "起始页", link: "/start" },
+          { text: "账号管理", link: "/account" },
+          { text: "可用账号名", link: "/username" },
         ],
       },
       {
         text: "快捷键",
-        items: [
-          { text: "快捷键", link: "/hotkey" },
-        ],
+        items: [{ text: "快捷键", link: "/hotkey" }],
       },
     ],
     // sidebar: {
@@ -67,6 +70,5 @@ export default defineConfig({
       message: "Released under the MIT License.",
       copyright: "Copyright ©",
     },
-    
   },
 });
