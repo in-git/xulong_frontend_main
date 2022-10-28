@@ -71,6 +71,7 @@ export default {
         code: "",
         uuid: ""
       },
+ 
       loginRules: {
         username: [
           { required: true, trigger: "blur", message: "用户名不能为空" }
