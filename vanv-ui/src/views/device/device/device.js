@@ -200,12 +200,12 @@ export default {
     },
     /* 鼠标滑动到右侧显示区域管理 */
     showArea() {
-      window.addEventListener("mousemove", (evt) => {
-        var { x, y } = evt;
-        if (x == window.innerWidth - 1) {
-          this.isShowArea = true;
-        }
-      });
+      // window.addEventListener("mousemove", (evt) => {
+      //   var { x, y } = evt;
+      //   if (x == window.innerWidth - 1) {
+      //     this.isShowArea = true;
+      //   }
+      // });
     },
     /* 显示或者关闭区域管理界面,子组件复用此组件 */
     closeAreaPage() {
