@@ -38,9 +38,13 @@ public class MqttMessageCallback implements MqttCallbackExtended {
     @Override
     public void messageArrived(String topic, MqttMessage message) throws Exception {
         String msg = new String(message.getPayload());
-        ///log.info("topic:{}; message:{}", topic, msg); ///信息量大，内容基本无用
+        ///log.info("topic:{}; message:{}", topic, msg); ///信息量大，内容基本无用（夹杂基站状态/心跳包等）
         JSONObject jo = JSONUtil.parseObj(msg);
-        MqttMessageHandler handler = MqttMessageHandlerFactory.getHandler(jo.getStr("action")); //具体而言，反射出如priceTagUpdated对应的PriceTagUpdatedHandler类
+        String strActionName = jo.getStr("action");
+        if (strActionName.equalsIgnoreCase("priceTagUpdated")) { ///
+            log.info("topic:{}; message:{}", topic, msg); ///只打印此WEB应用（从基站）订阅的价签“已更新”的消息
+        } ///
+        MqttMessageHandler handler = MqttMessageHandlerFactory.getHandler(strActionName); //具体而言，反射出如priceTagUpdated对应的PriceTagUpdatedHandler类
         if (handler != null) {
             try {
                 handler.process(jo);
