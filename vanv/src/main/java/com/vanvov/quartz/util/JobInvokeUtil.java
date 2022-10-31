@@ -39,6 +39,7 @@ public class JobInvokeUtil
             Object bean = Class.forName(beanName).newInstance();
             invokeMethod(bean, methodName, methodParams);
         }
+        //System.out.printf("--------->JobInvokeUtil.invokeMethod()：beanName=%s，methodName=%s\n", beanName, methodName);
     }
 
     /**

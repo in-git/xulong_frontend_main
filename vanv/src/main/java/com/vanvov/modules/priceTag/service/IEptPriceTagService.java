@@ -115,6 +115,4 @@ public interface IEptPriceTagService extends IServicePlus<EptPriceTag> {
      * @reamark Oct 03, 2022 Mon 16:24
      */
     Long countPriceTagByTplId(Long tplId);
-
-    void sendMessage();
 }

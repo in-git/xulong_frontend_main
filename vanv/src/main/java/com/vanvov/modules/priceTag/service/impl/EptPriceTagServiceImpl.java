@@ -13,7 +13,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.TopicConstants;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.PageUtils;
@@ -550,10 +549,5 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     @Override
     public Long countPriceTagByTplId(Long tplId) {
         return this.baseMapper.selectCount(new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getTemplateId, tplId)).longValue();
-    }
-
-    @Override
-    public void sendMessage() {
-        mqttService.send(TopicConstants.PRICE_TAG_UPDATE, "---------------------1234567890-------------------");
     }
 }

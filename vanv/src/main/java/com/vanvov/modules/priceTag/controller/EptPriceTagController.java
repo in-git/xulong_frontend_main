@@ -13,6 +13,7 @@ import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.framework.web.service.TokenService;
@@ -25,6 +26,7 @@ import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagImportVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
+import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import io.swagger.annotations.Api;
@@ -244,39 +246,35 @@ public class EptPriceTagController extends BaseController {
     @Log(title = "价签保存与下发", businessType = BusinessType.UPDATE)
     @PutMapping("/saveAndSend")
     public AjaxResult<Void> saveAndSend(@Validated @RequestBody EptPriceTagEditBo bo) throws MalformedURLException {
-//        Long tagId = bo.getTagId();
-//
-//        EptPriceTag priceTag = iEptPriceTagService.getById(tagId);
-//
-//        //Long goodsId = bo.getGoodsId();
-//        String imgSrc = bo.getImgSrc();
-//        Long tagResolutionId = bo.getTagResolution();
-//
-//        if (ObjectUtil.isAllNotEmpty(priceTag/*, goodsId*/, imgSrc, tagResolutionId)) {
-//            EptResolution eptResolution = iEptResolutionService.getById(tagResolutionId);
-//
-//            if (ObjectUtil.isNotNull(eptResolution)) { //以防万一
-//                if (eptResolution.getToRotate() == 0) {
-//                    bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
-//                } else {
-//                    bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT, true, DEFAULT_ROTATE_DEGREE));
-//                }
-//            } else { //兜底策略
-//                bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
-//            }
-//
-//            //return toAjax(iEptPriceTagService.updatePriceTag(bo));
-//
-//            // 试图改善页面显示的“系统接口请求超时”提示
-//            iEptPriceTagService.updatePriceTag(bo);
-//            return toAjax(true);
-//        } else {
-//            return toAjax(false);
-//        }
-        for (int i = 0; i < 100; i++) {
-            iEptPriceTagService.sendMessage();
+        Long tagId = bo.getTagId();
+
+        EptPriceTag priceTag = iEptPriceTagService.getById(tagId);
+
+        //Long goodsId = bo.getGoodsId();
+        String imgSrc = bo.getImgSrc();
+        Long tagResolutionId = bo.getTagResolution();
+
+        if (ObjectUtil.isAllNotEmpty(priceTag/*, goodsId*/, imgSrc, tagResolutionId)) {
+            EptResolution eptResolution = iEptResolutionService.getById(tagResolutionId);
+
+            if (ObjectUtil.isNotNull(eptResolution)) { //以防万一
+                if (eptResolution.getToRotate() == 0) {
+                    bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
+                } else {
+                    bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT, true, DEFAULT_ROTATE_DEGREE));
+                }
+            } else { //兜底策略
+                bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
+            }
+
+            //return toAjax(iEptPriceTagService.updatePriceTag(bo));
+
+            // 试图改善页面显示的“系统接口请求超时”提示
+            iEptPriceTagService.updatePriceTag(bo);
+            return toAjax(true);
+        } else {
+            return toAjax(false);
         }
-        return toAjax(true);
     }
 
     /**

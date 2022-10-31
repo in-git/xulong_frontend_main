@@ -10,6 +10,8 @@ import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.Arrays;
+
 /**
  * @description: mqtt服务
  * @author: Mao
@@ -41,11 +43,13 @@ public class MqttService {
 
     public void subscribe() {
         if (client != null && client.isConnected()) {
+            String[] strArrayTopics = properties.getTopic().split(",");
+
             try {
-                client.subscribe(properties.getTopic().split(","));
-                log.error("mqtt订阅成功");
+                client.subscribe(strArrayTopics);
+                log.info("mqtt订阅成功：{}", Arrays.toString(strArrayTopics));
             } catch (MqttException e) {
-                log.error("mqtt订阅失败",e);
+                log.error("mqtt订阅失败", e);
             }
         } else {
             log.error("mqtt订阅失败，客户端未连接");

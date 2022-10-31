@@ -40,7 +40,7 @@ public class SendQueueTask {
      */
     public void send(Integer timeout, Integer times) {
         EptSendQueue one = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal()).one();
-//        // 近期业务规格改动导致上一句可能返回多条记录而出错，现修改为（Oct 25, 2022 Tue 10:49/11:18）：
+//        // 切换为启用EptSendQueueServiceImpl.saveSendQueue()的屏蔽段将导致上一句可能返回多条记录而出错，现修改为（Oct 25, 2022 Tue 10:49/11:18）：
 //        List<EptSendQueue> lstEptSendQueue = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal()).list();
 //        EptSendQueue one = null;
 //        if (CollUtil.isNotEmpty(lstEptSendQueue)) {

@@ -10,8 +10,6 @@ import org.eclipse.paho.client.mqttv3.MqttCallbackExtended;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
 import org.springframework.stereotype.Component;
 
-import java.util.concurrent.TimeUnit;
-
 /**
  * @description: mqtt消息回调
  * @author: Mao
@@ -26,7 +24,7 @@ public class MqttMessageCallback implements MqttCallbackExtended {
     @Override
     public void connectComplete(boolean reconnect, String serverURI) {
         if (reconnect) {
-            log.error("mqtt重连成功，准备重新订阅");
+            log.info("mqtt重连成功，准备重新订阅...");
             mqttService.subscribe();
         }
     }
@@ -40,9 +38,9 @@ public class MqttMessageCallback implements MqttCallbackExtended {
     @Override
     public void messageArrived(String topic, MqttMessage message) throws Exception {
         String msg = new String(message.getPayload());
-        log.info("topic:{}; message:{}", topic, msg);
+        ///log.info("topic:{}; message:{}", topic, msg); ///信息量大，内容基本无用
         JSONObject jo = JSONUtil.parseObj(msg);
-        MqttMessageHandler handler = MqttMessageHandlerFactory.getHandler(jo.getStr("action"));
+        MqttMessageHandler handler = MqttMessageHandlerFactory.getHandler(jo.getStr("action")); //具体而言，反射出如priceTagUpdated对应的PriceTagUpdatedHandler类
         if (handler != null) {
             try {
                 handler.process(jo);
