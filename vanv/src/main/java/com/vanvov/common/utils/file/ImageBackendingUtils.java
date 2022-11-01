@@ -973,7 +973,7 @@ public class ImageBackendingUtils {
             }
 
             if (StringUtils.equalsAnyIgnoreCase(strLocateId, "flex-q", "flex-w", "flex-e")) { //第一行，特别处理
-                iMiniOffset_Y += (iFontSize / 3 + 4);
+                iMiniOffset_Y += (iFontSize / 3 + 8);
             }
 
             iFinalX = iX + iMiniOffset_X;
