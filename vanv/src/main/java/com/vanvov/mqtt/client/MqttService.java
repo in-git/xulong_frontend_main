@@ -2,10 +2,7 @@ package com.vanvov.mqtt.client;
 
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.eclipse.paho.client.mqttv3.MqttClient;
-import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
-import org.eclipse.paho.client.mqttv3.MqttException;
-import org.eclipse.paho.client.mqttv3.MqttMessage;
+import org.eclipse.paho.client.mqttv3.*;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -33,7 +30,9 @@ public class MqttService {
         MqttMessage message = new MqttMessage(payload.getBytes());
         message.setQos(1); //为解决“下发过多/过快”的问题，2->1 on Oct 26, 2022 Wed 8:49
         try {
-            client.publish(topic, message);
+            ///client.publish(topic, message);
+            MqttTopic mqttTopic = client.getTopic(topic); ///
+            mqttTopic.publish(message); //MqttDeliveryToken deliveryToken = ... ///
             return true;
         } catch (MqttException e) {
             log.error("mqtt发送消息失败", e);

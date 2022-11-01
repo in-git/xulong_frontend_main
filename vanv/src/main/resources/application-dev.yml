@@ -50,11 +50,19 @@ spring:
           enabled: true
           # 慢SQL记录
           log-slow-sql: true
-          slow-sql-millis: 1000
+          # Nov 01, 2022 Tue 10:37
+          # 1000
+          slow-sql-millis: 3000
           merge-sql: true
         wall:
           config:
             multi-statement-allow: true
+      # Nov 01, 2022 Tue 10:37 begin
+      #remove-abandoned: true
+      # 单位：s
+      #remove-abandoned-timeout: 300
+      #log-abandoned: true
+      # Nov 01, 2022 Tue 10:39 end
   # redis 配置
   redis:
     # 地址
@@ -82,7 +90,6 @@ mqtt:
   # 这里配置MQTT服务端的IP（硬件须与其保持一致）
   # 192.168.0.44:1883
   url: tcp://192.168.0.31:1883
-  # epts_dev_1
   clientId: ${random.value}
   userName: admin
   password: 123456

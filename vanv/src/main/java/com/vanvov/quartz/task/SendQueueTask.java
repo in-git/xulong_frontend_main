@@ -46,7 +46,7 @@ public class SendQueueTask {
         EptSendQueue one = null;
         List<EptSendQueue> lstEptSendQueue = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal()).list();
         if (CollUtil.isNotEmpty(lstEptSendQueue)) {
-            one = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal()).list().get(0);
+            one = lstEptSendQueue.get(0);
         }
 
         // 如果存在正在更新的数据
