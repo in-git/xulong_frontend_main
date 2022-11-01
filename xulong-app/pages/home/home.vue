@@ -7,7 +7,7 @@
 				</view>
 			</view>
 			<view class="info-list text-center">
-				
+
 				<view class="item">
 					<view class="text-gray desc">
 						昵称
@@ -15,21 +15,20 @@
 					<view v-text="userInfo.nickName" class=" text-bold">
 					</view>
 				</view>
-				
+
 				<view class="item">
 					<view class="text-gray desc">
 						角色
 					</view>
-					<view v-text="userInfo.remark" class=" text-bold">
+					<view v-text="userInfo.position" class=" text-bold">
 					</view>
 				</view>
-				
+
 				<view class="item">
 					<view class="text-gray desc">
 						手机号码
 					</view>
-					<view v-text="userInfo.phonenumber" class=" text-bold">
-					</view>
+					<view v-text="userInfo.phonenumber" class=" text-bold"></view>
 				</view>
 
 			</view>
@@ -80,7 +79,7 @@
 					{
 						text: "下发列表",
 						src: rocket,
-									router: "/pages/sendqueue/sendqueue"
+						router: "/pages/sendqueue/sendqueue"
 					},
 					{
 						text: "现场盘库",
@@ -147,9 +146,11 @@
 	.info-list {
 		display: flex;
 		justify-content: space-between;
-.item{
-	flex: 1;
-}
+
+		.item {
+			flex: 1;
+		}
+
 		.desc {
 			margin-bottom: 25rpx;
 		}

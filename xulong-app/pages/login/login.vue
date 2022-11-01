@@ -31,13 +31,12 @@
 	export default {
 		data() {
 			return {
-				username: "dev",
-				password: "hellovanv#&%2017",
+				username: "13000000000",
+				password: "123",
 			}
 		},
 		methods: {
 			login() {
-				uni.setStorageSync('token',"");
 				login({
 					username: this.username,
 					password: this.password,
