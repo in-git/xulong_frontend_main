@@ -180,7 +180,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 fileName = FileUploadUtils.uploadBase64(filePath, bo.getTagPhoto(), host, bo.getTagId());
 
                 ///System.out.println(serverConfig.getUrl());
-                if (StrUtil.isNotBlank(fileName)) {
+                if (StrUtil.isNotEmpty(fileName)) { //Nov 02, 2022 Wed 10:04：isNotBlank->...
                     update.setTagPhoto(fileName);
                 }
             } catch (IOException e) {
@@ -209,7 +209,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 try {
                     fileName = FileUploadUtils.uploadBase64(filePath, vo.getTagPhoto(), serverConfig.getUrlInIP(), vo.getTagId()); //原为：serverConfig.getUrl()
 
-                    if (StrUtil.isNotBlank(fileName)) {
+                    if (StrUtil.isNotEmpty(fileName)) { //Nov 02, 2022 Wed 10:04：isNotBlank->...
                         this.lambdaUpdate().set(EptPriceTag::getTagPhoto, fileName).eq(EptPriceTag::getTagId, vo.getTagId()).update();
                         iEptSendQueueService.saveSendQueue(vo.getTagId(), vo.getGoodsId()); //自测时，可以暂时先屏蔽
                     }

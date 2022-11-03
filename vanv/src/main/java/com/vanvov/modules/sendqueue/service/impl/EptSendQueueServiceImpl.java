@@ -134,7 +134,8 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 //                    //iEptSendQueueService.updateById(sendQueueTemp); //接口调用超时，数据库事务长时间无法自解锁
 //                }
 //
-//                iEptSendQueueService.updateBatchById(preQueueByTplId,1);
+//                //iEptSendQueueService.updateBatchById(preQueueByTplId, 1);
+//                iEptSendQueueService.updateBatchById(preQueueByTplId);
 //
 //                qryWrapperQueue.clear();
 //            }
@@ -155,7 +156,8 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 //                    //iEptSendQueueService.updateById(sendQueueTemp); //...同前述...
 //                }
 //
-//                iEptSendQueueService.updateBatchById(preQueueByGoodsId,1);
+//                //iEptSendQueueService.updateBatchById(preQueueByGoodsId, 1);
+//                iEptSendQueueService.updateBatchById(preQueueByGoodsId);
 //
 //                qryWrapperQueue.clear();
 //            }

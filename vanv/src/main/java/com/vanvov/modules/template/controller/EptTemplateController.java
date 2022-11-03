@@ -329,7 +329,7 @@ public class EptTemplateController extends BaseController {
         tplToBeEdited.setTemplateData(jsonTplMetaData.toJSONString());
         tplToBeEdited.setImgSrc(strImgSrc);
 
-        if (!iEptTemplateService.updateById(tplToBeEdited)) { //先更新掉模板的定义数据下面.bindTplAndGoods()方法中会调取此数据！
+        if (!iEptTemplateService.updateById(tplToBeEdited)) { //先更新掉模板的定义数据（下面.bindTplAndGoods()方法中会调取此数据）
             return toAjax(false);
         }
 
