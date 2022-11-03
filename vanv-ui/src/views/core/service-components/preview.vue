@@ -126,15 +126,21 @@ export default {
         templateList: this.templateList,
         stage: this.stage,
       };
-      this.$message.success("批量下发成功");
-      this.closeThisPage();
-      openProcess.call(this);
+      const h = this.$createElement;
 
-      batchUpdateByTpl(data).then((res) => {
-        if (res.code === 200) {
-          // 待实现逻辑
-        }
+      this.$notify({
+        title: "下发成功",
+        message: h(
+          "i",
+          { style: "color: teal" },
+          "即将刷新页面"
+        ),
       });
+      /* 不再等待后端执行结果 */
+      batchUpdateByTpl(data);
+      setTimeout(() => {
+        window.location.reload()
+      }, 2000);
     },
   },
   computed: {

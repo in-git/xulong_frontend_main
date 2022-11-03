@@ -223,7 +223,7 @@ export default {
     },
   },
   mounted() {
-    Array.from({ length: 20 }, (v, i) => i + 1).forEach((item) => {
+    Array.from({ length: 30 }, (v, i) => i + 1).forEach((item) => {
       this.fontSzieList.push({
         value: 11 + item,
         label: 11 + item + "px",
@@ -238,7 +238,6 @@ export default {
       this.measureText(fontFamily, fontSize, text);
     },
     measureText(fontFamily, fontSize, text) {
-      console.log("text");
       this.measureConfig.fontFamily = fontFamily;
       this.measureConfig.fontSize = fontSize;
       this.measureConfig.text = text;

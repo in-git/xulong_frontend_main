@@ -33,8 +33,8 @@
 							<view v-else>空</view>
 							<view class="text-gray text-small">零售价</view>
 						</view>
-
 					</view>
+					
 				</view>
 			</view>
 		</view>
