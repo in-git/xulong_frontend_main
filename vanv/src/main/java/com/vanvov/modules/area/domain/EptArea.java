@@ -10,8 +10,8 @@ import java.util.Date;
 /**
  * area对象 ept_area
  *
- * @author 吴文龙
- * @date 2022-10-11
+ * @author zsj
+ * @date 2022-11-04
  */
 @Data
 @NoArgsConstructor
@@ -22,24 +22,25 @@ public class EptArea implements Serializable {
 private static final long serialVersionUID=1L;
 
 
-    /** ID */
-    @TableId(value = "id")
-    private Long id;
+    /** 主键 */
+    @TableId(value = "area_id")
+    private Long areaId;
 
     /** 区域名称 */
     private String areaName;
 
-    /** 区域基站数量 */
-    private Long areaStationCount;
+    /** 基站标识 */
+    private Long areaStation;
 
-    /** 区域备注 */
-    private String areaRemark;
+    /** 价签标识 */
+    private Long areaPricetag;
 
-    /** 区域价签数量 */
-    private Long areaTagEquipmentCount;
+    /** 备注 */
+    private String memo;
 
-    /** 区域商品数量 */
-    private Long areaGoodsCount;
+    /** 创建者 */
+    @TableField(fill = FieldFill.INSERT)
+    private String createBy;
 
     /** 创建时间 */
     @TableField(fill = FieldFill.INSERT)
@@ -48,5 +49,9 @@ private static final long serialVersionUID=1L;
     /** 更新时间 */
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date updateTime;
+
+    /** 更新者 */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
+    private String updateBy;
 
 }

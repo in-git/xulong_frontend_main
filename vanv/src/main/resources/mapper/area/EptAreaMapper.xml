@@ -5,28 +5,29 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 <mapper namespace="com.vanvov.modules.area.mapper.EptAreaMapper">
 
     <resultMap type="com.vanvov.modules.area.domain.EptArea" id="EptAreaResult">
-        <result property="id" column="id"/>
+        <result property="areaId" column="area_id"/>
         <result property="areaName" column="area_name"/>
-        <result property="areaStationCount" column="area_station_count"/>
-        <result property="areaRemark" column="area_remark"/>
-        <result property="areaTagEquipmentCount" column="area_tag_equipment_count"/>
-        <result property="areaGoodsCount" column="area_goods_count"/>
+        <result property="areaStation" column="area_station"/>
+        <result property="areaPricetag" column="area_pricetag"/>
+        <result property="memo" column="memo"/>
+        <result property="createBy" column="create_by"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
+        <result property="updateBy" column="update_by"/>
     </resultMap>
 
     <sql id="selectEptAreaVo">
-        p.id,p.area_name,p.area_station_count,p.area_remark,p.area_tag_equipment_count,p.area_goods_count,p.create_time,p.update_time
+        p.area_id,p.area_name,p.area_station,p.area_pricetag,p.memo,p.create_by,p.create_time,p.update_time,p.update_by
     </sql>
 
     <select id="listPage" resultType="com.vanvov.modules.area.vo.EptAreaVo">
         select <include refid="selectEptAreaVo"/> from ept_area p
         <where>
+            <if test="qb.areaId != null "> and p.area_id = #{qb.areaId}</if>
             <if test="qb.areaName != null  and qb.areaName != ''"> and p.area_name like concat('%', #{qb.areaName}, '%')</if>
-            <if test="qb.areaStationCount != null "> and p.area_station_count = #{qb.areaStationCount}</if>
-            <if test="qb.areaRemark != null  and qb.areaRemark != ''"> and p.area_remark = #{qb.areaRemark}</if>
-            <if test="qb.areaTagEquipmentCount != null "> and p.area_tag_equipment_count = #{qb.areaTagEquipmentCount}</if>
-            <if test="qb.areaGoodsCount != null "> and p.area_goods_count = #{qb.areaGoodsCount}</if>
+            <if test="qb.areaStation != null "> and p.area_station = #{qb.areaStation}</if>
+            <if test="qb.areaPricetag != null "> and p.area_pricetag = #{qb.areaPricetag}</if>
+            <if test="qb.memo != null  and qb.memo != ''"> and p.memo = #{qb.memo}</if>
             <if test="qb.createTime != null "> and p.create_time = #{qb.createTime}</if>
             <if test="qb.updateTime != null "> and p.update_time = #{qb.updateTime}</if>
         </where>

@@ -10,9 +10,9 @@ export function listArea(query) {
 }
 
 // 查询area详细
-export function getArea(id) {
+export function getArea(areaId) {
   return request({
-    url: '/area/area/' + id,
+    url: '/area/area/' + areaId,
     method: 'get'
   })
 }
@@ -36,9 +36,9 @@ export function updateArea(data) {
 }
 
 // 删除area
-export function delArea(id) {
+export function delArea(areaId) {
   return request({
-    url: '/area/area/' + id,
+    url: '/area/area/' + areaId,
     method: 'delete'
   })
 }
