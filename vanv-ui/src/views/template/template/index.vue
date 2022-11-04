@@ -7,15 +7,7 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="模板绘制数据" prop="templateId">
-        <el-input
-          v-model="queryParams.templateId"
-          placeholder="请输入模板绘制数据"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
+    
       <el-form-item label="模板名称" prop="templateName">
         <el-input
           v-model="queryParams.templateName"
@@ -24,34 +16,6 @@
           size="small"
           @keyup.enter.native="handleQuery"
         />
-      </el-form-item>
-      <el-form-item label="价签分辨率" prop="resolution">
-        <el-input
-          v-model="queryParams.resolution"
-          placeholder="请输入价签分辨率"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="价签颜色" prop="templateColor">
-        <el-input
-          v-model="queryParams.templateColor"
-          placeholder="请输入价签颜色"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="模板状态" prop="templateStatus">
-        <el-select
-          v-model="queryParams.templateStatus"
-          placeholder="请选择模板状态"
-          clearable
-          size="small"
-        >
-          <el-option label="请选择字典生成" value />
-        </el-select>
       </el-form-item>
       <el-form-item>
         <el-button

@@ -82,14 +82,15 @@ export default {
         code: [{ required: true, trigger: "change", message: "验证码不能为空" }]
       },
       loading: false,
-      redirect: undefined,
+      redirect: "/",
       captchaEnabled:false
     };
   },
   watch: {
     $route: {
       handler: function(route) {
-        this.redirect = route.query && route.query.redirect;
+        // this.redirect = route.query && route.query.redirect;
+        this.redirect = "/";
       },
       immediate: true
     }

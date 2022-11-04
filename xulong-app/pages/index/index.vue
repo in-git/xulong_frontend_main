@@ -26,7 +26,7 @@
 					url: '/pages/login/login'
 				});
 			}
-		}
+		}	
 	}
 </script>
 

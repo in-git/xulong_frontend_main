@@ -8,12 +8,14 @@ import {
 } from "@/api/priceTag/priceTag";
 import XText from "@/views/core/components/x-text.vue";
 import { listResolution } from "@/api/resolution/resolution";
+import { listStation } from "@/api/station/station";
 
 export default {
   name: "PriceTag",
   components: { XText },
   data() {
     return {
+      stationList: [],
       /* 开始值 */
       /* 批量新增模式 */
       isBatchMode: false,
@@ -119,6 +121,7 @@ export default {
   },
   created() {
     this.listResolution();
+    this.getStationList();
     this.getList();
     this.getDicts("tag_color").then((response) => {
       this.tagColorOptions = response.data;
@@ -128,6 +131,17 @@ export default {
     });
   },
   methods: {
+    getStationList() {
+      listStation().then((res) => {
+        var rows = res.rows;
+        rows.filter((item) => {
+          this.stationList.push({
+            value: item.stationId,
+            label: item.stationNum,
+          });
+        });
+      });
+    },
     /* 批量更新 */
     addMoreTag() {
       var { number } = this.batchMode;
@@ -208,6 +222,7 @@ export default {
         mac: undefined,
         tagResolution: undefined,
         tagColor: undefined,
+        stationId: undefined,
         tagModel: undefined,
         bindingTime: undefined,
         lastUpdateTime: undefined,

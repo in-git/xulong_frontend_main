@@ -16,6 +16,7 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
+
       <el-form-item label="模板Id" prop="templateId">
         <el-input
           v-model="queryParams.templateId"
@@ -109,6 +110,7 @@
           >新增</el-button
         >
       </el-col>
+
       <el-col :span="1.5">
         <el-button
           type="success"
@@ -191,9 +193,7 @@
       >
         <template slot-scope="scope">
           <span v-if="scope.row.templateId">已绑定</span>
-          <span v-else class="text-red">
-            未绑定
-          </span>
+          <span v-else class="text-red"> 未绑定 </span>
         </template>
       </el-table-column>
       <el-table-column
@@ -377,6 +377,21 @@
               :label="item.label"
               :value="item.value"
               v-for="item in colorList"
+            />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="选择区域" prop="stationId">
+          <el-select
+            v-model="form.stationId"
+            placeholder="选择区域"
+            clearable
+            size="small"
+          >
+            <el-option
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+              v-for="item in stationList"
             />
           </el-select>
         </el-form-item>

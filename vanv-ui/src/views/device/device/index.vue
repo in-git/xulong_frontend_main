@@ -23,11 +23,9 @@
             <el-button
               size="mini"
               type="info"
-              @click="isShowArea = true"
               icon="el-icon-s-platform"
             >
               <span>基站绑定</span>
-              {{ getChecked().length }}
             </el-button>
             <el-tooltip content="F4">
               <el-button
@@ -626,7 +624,7 @@
     <!-- 帮助 -->
     <x-help :tips="'本页帮助'"></x-help>
     <!-- 区域基站绑定 -->
-    <x-area v-if="isShowArea" :tagList="getChecked()" />
+    <!-- <x-area v-if="isShowArea" :tagList="getChecked()" /> -->
     <!-- <bantch-template :templateList="template.list" :tagList="devicedList"></bantch-template> -->
   </div>
 </template>
