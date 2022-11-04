@@ -1,25 +1,6 @@
 <template>
   <div class="app-container">
-<<<<<<< HEAD
-    <el-form
-      :model="queryParams"
-      ref="queryForm"
-      :inline="true"
-      v-show="showSearch"
-      label-width="68px"
-    >
-=======
     <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="主键" prop="areaId">
-        <el-input
-          v-model="queryParams.areaId"
-          placeholder="请输入主键"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
->>>>>>> db50109f846824485ae39489b9fea88c68005a14
       <el-form-item label="区域名称" prop="areaName">
         <el-input
           v-model="queryParams.areaName"
@@ -47,39 +28,9 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
-        <el-date-picker
-          clearable
-          size="small"
-          v-model="queryParams.createTime"
-          type="date"
-          value-format="yyyy-MM-dd"
-          placeholder="选择创建时间"
-        >
-        </el-date-picker>
-      </el-form-item>
-      <el-form-item label="更新时间" prop="updateTime">
-        <el-date-picker
-          clearable
-          size="small"
-          v-model="queryParams.updateTime"
-          type="date"
-          value-format="yyyy-MM-dd"
-          placeholder="选择更新时间"
-        >
-        </el-date-picker>
-      </el-form-item>
       <el-form-item>
-        <el-button
-          type="primary"
-          icon="el-icon-search"
-          size="mini"
-          @click="handleQuery"
-          >搜索</el-button
-        >
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery"
-          >重置</el-button
-        >
+        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
 
@@ -92,8 +43,7 @@
           size="mini"
           @click="handleAdd"
           v-hasPermi="['area:area:add']"
-          >新增</el-button
-        >
+        >新增</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -104,8 +54,7 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['area:area:edit']"
-          >修改</el-button
-        >
+        >修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -116,8 +65,7 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['area:area:remove']"
-          >删除</el-button
-        >
+        >删除</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -125,24 +73,15 @@
           plain
           icon="el-icon-download"
           size="mini"
-          :loading="exportLoading"
+		  :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['area:area:export']"
-          >导出</el-button
-        >
+        >导出</el-button>
       </el-col>
-      <right-toolbar
-        :showSearch.sync="showSearch"
-        @queryTable="getList"
-        :columns="columns"
-      ></right-toolbar>
+      <right-toolbar :showSearch.sync="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
-    <el-table
-      v-loading="loading"
-      :data="areaList"
-      @selection-change="handleSelectionChange"
-    >
+    <el-table v-loading="loading" :data="areaList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
 	  <el-table-column type="index" :index="tableIndex" width="50"/>
       <el-table-column label="主键" align="center" prop="areaId" v-if="columns[0].visible"/>
@@ -150,21 +89,7 @@
       <el-table-column label="基站标识" align="center" prop="areaStation" v-if="columns[2].visible"/>
       <el-table-column label="价签标识" align="center" prop="areaPricetag" v-if="columns[3].visible"/>
       <el-table-column label="备注" align="center" prop="memo" v-if="columns[4].visible"/>
-      <el-table-column label="创建时间" align="center" prop="createTime" width="180" v-if="columns[5].visible">
-        <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.createTime) }}</span>
-        </template>
-      </el-table-column>
-      <el-table-column label="更新时间" align="center" prop="updateTime" width="180" v-if="columns[6].visible">
-        <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.updateTime) }}</span>
-        </template>
-      </el-table-column>
-      <el-table-column
-        label="操作"
-        align="center"
-        class-name="small-padding fixed-width"
-      >
+      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
             size="mini"
@@ -172,30 +97,20 @@
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['area:area:edit']"
-            >修改
-          </el-button>
+          >修改</el-button>
           <el-button
             size="mini"
             type="text"
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['area:area:remove']"
-            >删除
-          </el-button>
-          <el-button
-            size="mini"
-            type="text"
-            @click="managerArea(scope.row)"
-            v-hasPermi="['area:area:remove']"
-          >
-            管理区域
-          </el-button>
+          >删除</el-button>
         </template>
       </el-table-column>
     </el-table>
 
     <pagination
-      v-show="total > 0"
+      v-show="total>0"
       :total="total"
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
@@ -217,17 +132,6 @@
         <el-form-item label="备注" prop="memo">
           <el-input v-model="form.memo" type="textarea" placeholder="请输入内容" />
         </el-form-item>
-        <el-form-item label="创建者" prop="createBy">
-          <el-input v-model="form.createBy" placeholder="请输入创建者" />
-        </el-form-item>
-        <el-form-item label="创建时间" prop="createTime">
-          <el-date-picker clearable size="small"
-            v-model="form.createTime"
-            type="datetime"
-            value-format="yyyy-MM-dd HH:mm:ss"
-            placeholder="选择创建时间">
-          </el-date-picker>
-        </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm">确 定</el-button>
@@ -238,18 +142,12 @@
 </template>
 
 <script>
-import {
-  listArea,
-  getArea,
-  delArea,
-  addArea,
-  updateArea,
-  exportArea,
-} from "@/api/area/area";
+import { listArea, getArea, delArea, addArea, updateArea, exportArea } from "@/api/area/area";
 
 export default {
   name: "Area",
-  components: {},
+  components: {
+  },
   data() {
     return {
       // 遮罩层
@@ -278,13 +176,9 @@ export default {
         pageSize: 10,
           isAsc: 'desc',
           orderByColumn: 'area_id',
-        areaId: undefined,
         areaName: undefined,
         areaStation: undefined,
         areaPricetag: undefined,
-        memo: undefined,
-        createTime: undefined,
-        updateTime: undefined,
       },
       // 列信息
       columns: [
@@ -293,32 +187,27 @@ export default {
         { key: 2, label: `基站标识`, visible: true },
         { key: 3, label: `价签标识`, visible: true },
         { key: 4, label: `备注`, visible: true },
-        { key: 5, label: `创建时间`, visible: true },
-        { key: 6, label: `更新时间`, visible: true },
       ],
       // 表单参数
       form: {},
       // 表单校验
-      rules: {},
+      rules: {
+      }
     };
   },
   created() {
     this.getList();
   },
   methods: {
-    /*  */
-    managerArea(){
-
-    },
     tableIndex(index) {
-      let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
-      let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值
-      return index + 1 + (curPage - 1) * limitPage;
+        let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
+        let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值
+        return index + 1 + (curPage - 1) * limitPage;
     },
     /** 查询area列表 */
     getList() {
       this.loading = true;
-      listArea(this.queryParams).then((response) => {
+      listArea(this.queryParams).then(response => {
         this.areaList = response.rows;
         this.total = response.total;
         this.loading = false;
@@ -378,7 +267,7 @@ export default {
     },
     /** 提交按钮 */
     submitForm() {
-      this.$refs["form"].validate((valid) => {
+      this.$refs["form"].validate(valid => {
         if (valid) {
           if (this.form.areaId != null) {
             updateArea(this.form).then(response => {
@@ -387,7 +276,7 @@ export default {
               this.getList();
             });
           } else {
-            addArea(this.form).then((response) => {
+            addArea(this.form).then(response => {
               this.msgSuccess("新增成功");
               this.open = false;
               this.getList();
@@ -408,25 +297,23 @@ export default {
         }).then(() => {
           this.getList();
           this.msgSuccess("删除成功");
-        });
+        })
     },
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      this.$confirm("是否确认导出所有area数据项?", "警告", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning",
-      })
-        .then(() => {
+      this.$confirm('是否确认导出所有area数据项?', "警告", {
+          confirmButtonText: "确定",
+          cancelButtonText: "取消",
+          type: "warning"
+        }).then(() => {
           this.exportLoading = true;
           return exportArea(queryParams);
-        })
-        .then((response) => {
+        }).then(response => {
           this.download(response.msg);
           this.exportLoading = false;
-        });
-    },
-  },
+        })
+    }
+  }
 };
 </script>

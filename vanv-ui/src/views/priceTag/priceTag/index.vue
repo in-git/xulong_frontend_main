@@ -368,7 +368,7 @@
         <el-form-item label="价签颜色" prop="tagColor">
           <el-select
             v-model="form.tagColor"
-            placeholder="请选择价签分辨率"
+            placeholder="请选择价签颜色"
             clearable
             size="small"
           >
@@ -391,7 +391,7 @@
               :key="item.value"
               :label="item.label"
               :value="item.value"
-              v-for="item in stationList"
+              v-for="item in areaList"
             />
           </el-select>
         </el-form-item>

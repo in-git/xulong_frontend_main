@@ -40,13 +40,4 @@ public class EptAreaEditBo {
     /** 备注 */
     @ApiModelProperty("备注")
     private String memo;
-
-    /** 更新时间 */
-    @ApiModelProperty("更新时间")
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private Date updateTime;
-
-    /** 更新者 */
-    @ApiModelProperty("更新者")
-    private String updateBy;
 }

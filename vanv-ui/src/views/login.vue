@@ -65,8 +65,8 @@ export default {
       codeUrl: "",
       cookiePassword: "",
       loginForm: {
-        username: "13000000000",
-        password: "123",
+        username: "super_xl",
+        password: "yQUukZiRveNrIvjP",
         rememberMe: false,
         code: "",
         uuid: ""

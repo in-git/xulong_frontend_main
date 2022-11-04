@@ -33,11 +33,4 @@ public class EptAreaAddBo {
     /** 备注 */
     @ApiModelProperty("备注")
     private String memo;
-    /** 创建者 */
-    @ApiModelProperty("创建者")
-    private String createBy;
-    /** 创建时间 */
-    @ApiModelProperty("创建时间")
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private Date createTime;
 }

@@ -22,9 +22,6 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 public class EptAreaQueryBo extends BaseEntity {
 
 
-	/** 主键 */
-	@ApiModelProperty("主键")
-	private Long areaId;
 	/** 区域名称 */
 	@ApiModelProperty("区域名称")
 	private String areaName;
@@ -34,8 +31,5 @@ public class EptAreaQueryBo extends BaseEntity {
 	/** 价签标识 */
 	@ApiModelProperty("价签标识")
 	private Long areaPricetag;
-	/** 备注 */
-	@ApiModelProperty("备注")
-	private String memo;
 
 }
