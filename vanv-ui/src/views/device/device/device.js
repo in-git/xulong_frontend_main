@@ -45,7 +45,8 @@ export default {
         totalPage: 0,
         /* 总条数 */
         total: -0,
-        orderByColumn: 'tag_id',
+        orderByColumn: 'tag_code',
+        isAsc: "asc",
       },
       /* 鼠标右键 */
       menu: {
@@ -244,8 +245,7 @@ export default {
     // 刷新价签
     refresh() {
       this.devicedList = [];
-      this.queryParams.pageNum = 1;
-      this.queryParams.tagCode = "";
+      this.resetParams()
       this.listPriceTag();
       this.$message.info("已经刷新价签");
     },
@@ -411,19 +411,21 @@ export default {
     /* 查询列表信息 */
     listPriceTag() {
       listPriceTag(this.queryParams).then((res) => {
+        console.log(res);
         // this.devicedList = [];
         for (let index = 0; index < res.rows.length; index++) {
           res.rows[index].checked = false;
           this.devicedList.push(res.rows[index]);
         }
-        this.fadeList = this.devicedList.sort((a,b)=>{
-          if(isNaN(parseInt(b.tagCode )) || isNaN(parseInt(a.tagCode ))){
-            a.tagCode = 0;
-            b.tagCode = 0;
-          }
-          return parseInt(a.tagCode) -parseInt(b.tagCode)
-        });
+        // this.fadeList =this.devicedList.sort((a,b)=>{
+        //   if(isNaN(parseInt(b.tagCode)) || isNaN(parseInt(a.tagCode ))){
+        //     a.tagCode = 0;
+        //     b.tagCode = 0;
+        //   }
+        //   return parseInt(a.tagCode) -parseInt(b.tagCode)
+        // });
         // this.devicedList = res.rows;
+        this.fadeList= this.devicedList
         this.queryParams.total = res.total;
         this.queryParams.totalPage = Math.ceil(
           res.total / this.queryParams.pageSize
@@ -501,7 +503,8 @@ export default {
         totalPage: 0,
         /* 总条数 */
         total: -0,
-        orderByColumn: 'tag_id',
+        orderByColumn: 'tag_code',
+        isAsc: "desc",
       }
     },
     /* 删除选中的元素 */
