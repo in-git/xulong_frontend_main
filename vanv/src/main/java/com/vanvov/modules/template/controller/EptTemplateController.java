@@ -44,6 +44,7 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.IOException;
 import java.net.MalformedURLException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -333,16 +334,9 @@ public class EptTemplateController extends BaseController {
             return toAjax(false);
         }
 
+        EptResolution resolution = iEptResolutionService.getById(lngResolution);
+
         //String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
-
-        EptTemplateEditBo tplEditBo = BeanUtil.toBean(tplToBeEdited, EptTemplateEditBo.class);
-
-        tplEditBo.setTemplateName(strTplName);
-        //tplEditBo.setTemplateResolution(dictArrayMapping[0]);
-        //tplEditBo.setTemplateColor(dictArrayMapping[1]);
-        tplEditBo.setTemplateResolution(lngResolution);
-        tplEditBo.setTemplateColor(strColor);
-        tplEditBo.setScale(strScale);
 
         //Oct 09，2022 Sun 10:02/10:53 begin
         List<TagPhotoVo> tagPricePhotos = iEptTemplateService.getTagPricePhotos(lngTplId);
@@ -350,25 +344,24 @@ public class EptTemplateController extends BaseController {
         String strBase64 = ImageBackendingUtils.genBase64ForPreviewField(strImgSrc, PREVIEW_IMAGE_FORMAT); //（最新的）模板图片Base64串（静态）
 
         Long lngGoodsId, lngPriceTagId;
-        int iToRotate = 0;
         String[] strArrayUrlBase64; //用于存放两个信息-0: 绑定了商品的整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
+        int iToRotate = 0; //默认为横放
+
+        if (ObjectUtil.isNotNull(resolution)) {
+            iToRotate = resolution.getToRotate();
+        }
+
+        List<EptPriceTag> lstPriceTags = new ArrayList<>(); //Nov 07, 2022 Mon 14:54
 
         for (TagPhotoVo tpvLocal : tagPricePhotos) {
             lngGoodsId = tpvLocal.getGoodsId();
             lngPriceTagId = tpvLocal.getTagId();
+            EptPriceTag priceTag = iEptPriceTagService.getById(lngPriceTagId);
 
-            EptResolution resolution = iEptResolutionService.getById(lngResolution);
-
-            if (ObjectUtil.isNotNull(resolution)) { //以防万一
-                iToRotate = resolution.getToRotate();
-
-                if (iToRotate == 0) {
-                    strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0);
-                } else {
-                    strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, true, DEFAULT_ROTATE_DEGREE);
-                }
-            } else { //兜底策略
+            if (iToRotate == 0) {
                 strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0);
+            } else {
+                strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, true, DEFAULT_ROTATE_DEGREE);
             }
 
             tpvLocal.setTagPhoto(strArrayUrlBase64[1]);
@@ -378,10 +371,22 @@ public class EptTemplateController extends BaseController {
                 strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0); //原图（填充了商品数据的）
             }
             // 此时，strArrayUrlBase64[0]里面持有的可能是反转的图片（竖直）或者原始的图片（水平）
-            iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getImgSrc, strArrayUrlBase64[0]).eq(EptPriceTag::getTagId, lngPriceTagId).update();
+            //iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getImgSrc, strArrayUrlBase64[0]).eq(EptPriceTag::getTagId, lngPriceTagId).update(); //屏蔽 on Nov 07, 2022 Mon 14:57
+            priceTag.setImgSrc(strArrayUrlBase64[0]); //Nov 07, 2022 Mon 14:57
+            lstPriceTags.add(priceTag); //Nov 07, 2022 Mon 14:57
         }
         //Oct 09，2022 Sun 10:02/11:02 end
 
+        iEptPriceTagService.updateBatchById(lstPriceTags); //Nov 07, 2022 Mon 14:59
+
+        EptTemplateEditBo tplEditBo = BeanUtil.toBean(tplToBeEdited, EptTemplateEditBo.class);
+
+        tplEditBo.setTemplateName(strTplName);
+        //tplEditBo.setTemplateResolution(dictArrayMapping[0]);
+        //tplEditBo.setTemplateColor(dictArrayMapping[1]);
+        tplEditBo.setTemplateResolution(lngResolution);
+        tplEditBo.setTemplateColor(strColor);
+        tplEditBo.setScale(strScale);
         //Oct 02，2022 Sun 17:22/20:26， Oct 09，2022 Sun 10:00 begin
         tplEditBo.setPreview(strBase64);
         tplEditBo.setTagPhotos(tagPricePhotos);

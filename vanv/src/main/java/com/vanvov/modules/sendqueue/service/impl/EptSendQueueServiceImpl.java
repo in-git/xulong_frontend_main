@@ -4,6 +4,7 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -231,12 +232,15 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         }
 
         EptGoods eptGoods;
+        long queueId;
+        EptSendQueue eptSendQueue;
 
         for (TagPhotoVo tagPhotoLocal : tagPhotoVos) {
+            queueId = IdUtil.getSnowflake(1, 1).nextId();
             eptGoods = iEptGoodsService.getById(tagPhotoLocal.getGoodsId());
 
-            EptSendQueue eptSendQueue = new EptSendQueue();
-            long queueId = IdUtil.getSnowflake(1, 1).nextId();
+            eptSendQueue = new EptSendQueue();
+
             eptSendQueue.setQueueId(queueId);
             eptSendQueue.setBarCode(eptGoods.getBarCode());
             eptSendQueue.setGoodsId(tagPhotoLocal.getGoodsId());
@@ -260,14 +264,15 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
      */
     @Override
     public void saveSendQueue(EptPriceTag eptPriceTag) {
-        if (eptPriceTag == null) {
+        if (ObjectUtil.isNull(eptPriceTag)) {
             return;
         }
 
+        long queueId = IdUtil.getSnowflake(1, 1).nextId();
         EptGoods eptGoods = iEptGoodsService.getById(eptPriceTag.getGoodsId());
 
         EptSendQueue eptSendQueue = new EptSendQueue();
-        long queueId = IdUtil.getSnowflake(1, 1).nextId();
+
         eptSendQueue.setQueueId(queueId);
         eptSendQueue.setBarCode(eptGoods.getBarCode());
         eptSendQueue.setGoodsId(eptPriceTag.getGoodsId());

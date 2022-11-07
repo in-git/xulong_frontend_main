@@ -45,4 +45,12 @@ public class EptPriceTagQueryBo extends BaseEntity {
 	 */
 	@ApiModelProperty("摄氏温度")
 	private float centigrade;
+
+	/**
+	 * （列表时的）排序字段（By zsj on Nov 07，2022 Mon 15:55）
+	 * 前端新增需求：列表展示的时候，须有排序功能
+	 * @Remark 超类已有此属性
+	 */
+	//@ApiModelProperty("排序字段（名称）")
+	//private String orderByColumn;
 }

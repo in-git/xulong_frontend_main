@@ -46,6 +46,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="qb.tagResolution != null and qb.tagResolution != ''"> and p.tag_resolution = #{qb.tagResolution}</if>
             <if test="qb.status != null and qb.status != ''"> and p.status = #{qb.status}</if>
         </where>
+        <if test="qb.orderByColumn != null and qb.orderByColumn != ''">
+            order by #{qb.orderByColumn} ASC
+        </if>
     </select>
 
     <update id="updateTagStatus">
