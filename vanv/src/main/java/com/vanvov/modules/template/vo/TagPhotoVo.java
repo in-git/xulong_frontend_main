@@ -15,4 +15,11 @@ public class TagPhotoVo {
 	private Long goodsId;
 	 //价签图片
 	private String tagPhoto;
+
+	//Nov 07, 2022 Mon 11:02 ...
+
+	// 价签编码
+	private String tagCode;
+	// 价签尺寸
+	private Long tagResolution;
 }

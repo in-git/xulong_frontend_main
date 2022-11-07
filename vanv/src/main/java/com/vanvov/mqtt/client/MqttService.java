@@ -28,11 +28,13 @@ public class MqttService {
 
     public boolean send(String topic, String payload) {
         MqttMessage message = new MqttMessage(payload.getBytes());
-        message.setQos(1); //为解决“下发过多/过快”的问题，2->1 on Oct 26, 2022 Wed 8:49
+        message.setQos(0); //为解决“下发过多/过快”的问题，2->1 on Oct 26, 2022 Wed 8:49
+
         try {
             ///client.publish(topic, message);
             MqttTopic mqttTopic = client.getTopic(topic); ///
             mqttTopic.publish(message); //MqttDeliveryToken deliveryToken = ... ///
+            //log.info("-------->Topic: {}\tData: {}", topic, payload); //On Nov 07, 2022 Mon 09:43
             return true;
         } catch (MqttException e) {
             log.error("mqtt发送消息失败", e);

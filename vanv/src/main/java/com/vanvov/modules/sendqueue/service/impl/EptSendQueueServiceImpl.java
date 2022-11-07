@@ -20,9 +20,11 @@ import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.bo.EptSendQueueQueryBo;
 import com.vanvov.modules.sendqueue.bo.PriceTagUpdate;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
+import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.mapper.EptSendQueueMapper;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
+import com.vanvov.modules.template.vo.TagPhotoVo;
 import com.vanvov.mqtt.client.MqttService;
 import com.vanvov.quartz.task.SendQueueTask;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -213,6 +215,70 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
             this.baseMapper.insert(eptSendQueue);
         }
+
+        task.send(0, 1);
+    }
+
+    /**
+     * @author zsj
+     * @param tagPhotoVos TagPhotoVo对象列表
+     * @remark 批量传递TagPhotoVo，无须像前面saveSendQueue()再度查询
+     */
+    @Override
+    public void saveSendQueue(List<TagPhotoVo> tagPhotoVos) {
+        if (CollUtil.isEmpty(tagPhotoVos)) {
+            return;
+        }
+
+        EptGoods eptGoods;
+
+        for (TagPhotoVo tagPhotoLocal : tagPhotoVos) {
+            eptGoods = iEptGoodsService.getById(tagPhotoLocal.getGoodsId());
+
+            EptSendQueue eptSendQueue = new EptSendQueue();
+            long queueId = IdUtil.getSnowflake(1, 1).nextId();
+            eptSendQueue.setQueueId(queueId);
+            eptSendQueue.setBarCode(eptGoods.getBarCode());
+            eptSendQueue.setGoodsId(tagPhotoLocal.getGoodsId());
+            eptSendQueue.setGoodsName(eptGoods.getGoodsName());
+            eptSendQueue.setRetailPrice(eptGoods.getRetailPrice());
+            eptSendQueue.setSendJson(this.genSendJson(eptGoods, queueId, tagPhotoLocal.getTagCode(), tagPhotoLocal.getTagPhoto()));
+            eptSendQueue.setStatus(QueueStatus.TODO.getVal());
+            eptSendQueue.setTagCode(tagPhotoLocal.getTagCode());
+            eptSendQueue.setTagResolution(tagPhotoLocal.getTagResolution());
+
+            this.baseMapper.insert(eptSendQueue);
+        }
+
+        task.send(0, 1);
+    }
+
+    /**
+     * @author zsj
+     * @param eptPriceTag 单个价签（例如，【保存&下发】使用）
+     * @remark 单个传递EptPriceTag，无须像前面saveSendQueue()再度查询
+     */
+    @Override
+    public void saveSendQueue(EptPriceTag eptPriceTag) {
+        if (eptPriceTag == null) {
+            return;
+        }
+
+        EptGoods eptGoods = iEptGoodsService.getById(eptPriceTag.getGoodsId());
+
+        EptSendQueue eptSendQueue = new EptSendQueue();
+        long queueId = IdUtil.getSnowflake(1, 1).nextId();
+        eptSendQueue.setQueueId(queueId);
+        eptSendQueue.setBarCode(eptGoods.getBarCode());
+        eptSendQueue.setGoodsId(eptPriceTag.getGoodsId());
+        eptSendQueue.setGoodsName(eptGoods.getGoodsName());
+        eptSendQueue.setRetailPrice(eptGoods.getRetailPrice());
+        eptSendQueue.setSendJson(this.genSendJson(eptGoods, queueId, eptPriceTag.getTagCode(), eptPriceTag.getTagPhoto()));
+        eptSendQueue.setStatus(QueueStatus.TODO.getVal());
+        eptSendQueue.setTagCode(eptPriceTag.getTagCode());
+        eptSendQueue.setTagResolution(eptPriceTag.getTagResolution());
+
+        this.baseMapper.insert(eptSendQueue);
 
         task.send(0, 1);
     }

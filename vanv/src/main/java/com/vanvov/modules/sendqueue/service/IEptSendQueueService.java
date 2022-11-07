@@ -1,15 +1,14 @@
 package com.vanvov.modules.sendqueue.service;
 
-import com.vanvov.modules.goods.goods.domain.EptGoods;
-import com.vanvov.modules.sendqueue.domain.EptSendQueue;
-import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
-import com.vanvov.modules.sendqueue.bo.EptSendQueueQueryBo;
-import com.vanvov.modules.sendqueue.bo.EptSendQueueAddBo;
-import com.vanvov.modules.sendqueue.bo.EptSendQueueEditBo;
 import com.vanvov.common.core.page.IServicePlus;
 import com.vanvov.common.core.page.TableDataInfo;
+import com.vanvov.modules.goods.goods.domain.EptGoods;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.sendqueue.bo.EptSendQueueQueryBo;
+import com.vanvov.modules.sendqueue.domain.EptSendQueue;
+import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
+import com.vanvov.modules.template.vo.TagPhotoVo;
 
-import java.util.Collection;
 import java.util.List;
 
 /**
@@ -48,4 +47,22 @@ public interface IEptSendQueueService extends IServicePlus<EptSendQueue> {
     * @param goodsId 商品Id
     */
     void saveSendQueue(Long tagId, Long goodsId);
+
+    /**
+    * @author zsj
+    * @DateTime 2022年11月07日 上午11:08
+    * @serverComment
+    *			保存价签下发队列
+    * @param tagPhotoVos TagPhotoVo对象列表
+    */
+    void saveSendQueue(List<TagPhotoVo> tagPhotoVos);
+
+    /**
+    * @author zsj
+    * @DateTime 2022年11月07日 上午11:09
+    * @serverComment
+    *			保存价签下发队列
+    * @param eptPriceTag 单个价签（例如，【保存&下发】使用）
+    */
+    void saveSendQueue(EptPriceTag eptPriceTag);
 }

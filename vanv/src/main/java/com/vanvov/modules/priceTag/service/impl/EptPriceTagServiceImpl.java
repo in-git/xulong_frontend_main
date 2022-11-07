@@ -191,7 +191,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
         boolean bool = this.updateById(update);
 
-        iEptSendQueueService.saveSendQueue(update.getTagId(), update.getGoodsId()); //自测时，可以暂时先屏蔽
+//        iEptSendQueueService.saveSendQueue(update.getTagId(), update.getGoodsId()); //自测时，可以暂时先屏蔽
+        iEptSendQueueService.saveSendQueue(update); //On Nov 07, 2022 Mon 11:30
 
         return bool;
     }
@@ -211,13 +212,16 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
                     if (StrUtil.isNotEmpty(fileName)) { //Nov 02, 2022 Wed 10:04：isNotBlank->...
                         this.lambdaUpdate().set(EptPriceTag::getTagPhoto, fileName).eq(EptPriceTag::getTagId, vo.getTagId()).update();
-                        iEptSendQueueService.saveSendQueue(vo.getTagId(), vo.getGoodsId()); //自测时，可以暂时先屏蔽
+//                        iEptSendQueueService.saveSendQueue(vo.getTagId(), vo.getGoodsId()); //自测时，可以暂时先屏蔽
+                        vo.setTagPhoto(fileName); //On Nov 07, 2022 Mon 11:31
                     }
                 } catch (IOException e) {
                     throw new CustomException(e.getMessage(), e);
                 }
             }
         }
+
+        iEptSendQueueService.saveSendQueue(tagPhotos); //On Nov 07, 2022 Mon 11:32
 
         return true;
     }

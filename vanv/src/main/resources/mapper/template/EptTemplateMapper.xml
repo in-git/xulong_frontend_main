@@ -92,6 +92,6 @@
     <!--以下：By zsj on Oct 02, 2022 Sun 17:04-->
 
     <select id="getTagPricePhotos" resultType="com.vanvov.modules.template.vo.TagPhotoVo">
-        select tag_id, goods_id, tag_photo from ept_price_tag where (template_id = #{tplId}) and (goods_id is not null) and (tag_photo is not null) and (trim(tag_photo) != '')
+        select tag_id, tag_code, goods_id, tag_resolution, tag_photo from ept_price_tag where (template_id = #{tplId}) and (goods_id is not null) and (tag_photo is not null) and (trim(tag_photo) != '')
     </select>
 </mapper>
