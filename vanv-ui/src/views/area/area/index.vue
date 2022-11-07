@@ -152,19 +152,22 @@
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['area:area:edit']"
-            >修改
-          </el-button>
+            >修改</el-button
+          >
           <el-button
             size="mini"
             type="text"
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['area:area:remove']"
-            >删除
-          </el-button>
-          <el-button type="text" size="mini" @click="openPriceTagModal(scope.row)">
-            区域管理
-          </el-button>
+            >删除</el-button
+          >
+          <el-button
+            size="mini"
+            type="text"
+            @click="showBinding"
+            >区域管理</el-button
+          >
         </template>
       </el-table-column>
     </el-table>
@@ -178,7 +181,32 @@
     />
 
     <!-- 添加或修改area对话框 -->
-    <binding v-if="showBinding" :areaId="areaId"></binding>
+    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
+        <el-form-item label="区域名称" prop="areaName">
+          <el-input v-model="form.areaName" placeholder="请输入区域名称" />
+        </el-form-item>
+        <el-form-item label="基站标识" prop="areaStation">
+          <el-input v-model="form.areaStation" placeholder="请输入基站标识" />
+        </el-form-item>
+        <el-form-item label="价签标识" prop="areaPricetag">
+          <el-input v-model="form.areaPricetag" placeholder="请输入价签标识" />
+        </el-form-item>
+        <el-form-item label="备注" prop="memo">
+          <el-input
+            v-model="form.memo"
+            type="textarea"
+            placeholder="请输入内容"
+          />
+        </el-form-item>
+      </el-form>
+      <div slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="cancel">取 消</el-button>
+      </div>
+    </el-dialog>
+
+    <BindingVue v-if="isShowBinding"></BindingVue>
   </div>
 </template>
 
@@ -191,16 +219,15 @@ import {
   updateArea,
   exportArea,
 } from "@/api/area/area";
-
-import TemplateConfig from "@/views/core/service-components/template-config.vue";
-import Binding from "./binding.vue";
+import BindingVue from "./binding.vue";
 export default {
   name: "Area",
-  components: { TemplateConfig, Binding },
+  components: {
+    BindingVue,
+  },
   data() {
     return {
-      areaId: "",
-      showBinding: false,
+      isShowBinding: false,
       // 遮罩层
       loading: true,
       // 导出遮罩层
@@ -224,13 +251,12 @@ export default {
       // 查询参数
       queryParams: {
         pageNum: 1,
-        pageSize: 5,
+        pageSize: 10,
         isAsc: "desc",
         orderByColumn: "area_id",
         areaName: undefined,
         areaStation: undefined,
         areaPricetag: undefined,
-        total: 0,
       },
       // 列信息
       columns: [
@@ -250,12 +276,12 @@ export default {
     this.getList();
   },
   methods: {
-    openPriceTagModal(item) {
-      console.log(item);
-      this.areaId = item.areaId;
-      this.showBinding=true
+    showBinding(){
+      this.isShowBinding=true
     },
-    
+    closeBindingVue() {
+      this.isShowBinding = false;
+    },
     tableIndex(index) {
       let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
       let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值

@@ -20,13 +20,6 @@
 
         <div class="flex align-center">
           <div class="text-nowrap mr-4 text-gray relative">
-            <el-button
-              size="mini"
-              type="info"
-              icon="el-icon-s-platform"
-            >
-              <span>基站绑定</span>
-            </el-button>
             <el-tooltip content="F4">
               <el-button
                 size="mini"
@@ -175,15 +168,7 @@
           >
             <!-- 价签信息 -->
             <div
-              class="
-                text-center
-                flex
-                justify-between
-                tag-info
-                px-2
-                py-1
-                cursor-pointer
-              "
+              class="text-center flex justify-between tag-info px-2 py-1 cursor-pointer"
             >
               <el-tooltip content="点击复制价签ID" placement="top-start">
                 <div>
@@ -195,6 +180,13 @@
                   ></el-tag>
                 </div>
               </el-tooltip>
+              <el-badge :value="k+1">
+                <el-tag
+                  v-text="`序号`"
+                  size="mini"
+                  class="text-black text-bold"
+                ></el-tag>
+              </el-badge>
             </div>
             <!-- 首页显示的图片 -->
             <div
@@ -205,15 +197,7 @@
 
             <!-- 没有图片显示的状态 -->
             <div
-              class="
-                flex
-                justify-between
-                no-tag-photo
-                flex-s
-                relative
-                cursor-pointer
-                text-10
-              "
+              class="flex justify-between no-tag-photo flex-s relative cursor-pointer text-10"
               v-else
             >
               <div class="outline py-1 px-4 mt-7 text-center">
@@ -265,14 +249,7 @@
             <el-divider class="my-0"></el-divider>
             <!-- 底部信息 -->
             <div
-              class="
-                flex
-                align-center
-                justify-between
-                text-center
-                px-2
-                tag-actions
-              "
+              class="flex align-center justify-between text-center px-2 tag-actions"
             >
               <div class="flex flex-col justify-between">
                 <div class="text-center text-14 text-bold text-warning">-</div>
@@ -441,14 +418,7 @@
                 :style="{ backgroundImage: `url('${v.imgSrc}')` }"
               >
                 <div
-                  class="
-                    template-name
-                    px-2
-                    text-gray
-                    justify-between
-                    flex
-                    align-center
-                  "
+                  class="template-name px-2 text-gray justify-between flex align-center"
                 >
                   <span v-text="v.templateName"></span>
                   <el-button

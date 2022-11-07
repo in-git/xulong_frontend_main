@@ -159,7 +159,7 @@
     <el-dialog :title="title" :visible.sync="open" width="600px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="85px">
         <el-form-item label="商品图片" prop="remark">
-          <imageUpload v-model="form.goodsPhoto"/>
+          <imageUpload v-model="form.goodsPhoto" />
         </el-form-item>
 
         <el-row>

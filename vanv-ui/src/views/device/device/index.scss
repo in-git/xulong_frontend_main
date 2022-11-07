@@ -111,7 +111,8 @@ $primary: #1890ff;
       top: 0;
       left: 5vw;
     }
-    .template-list{
+
+    .template-list {
       max-height: 400px;
       overflow: auto;
     }
@@ -190,7 +191,7 @@ $primary: #1890ff;
   }
 
   li.active {
-    border: 1px solid $primary  !important;
+    border: 1px solid $primary !important;
     border: none;
     transform: translateY(-2px);
     transition: .1s;
@@ -394,3 +395,4 @@ div.progress {
 .text-pink {
   color: #ef9cda;
 }
+
