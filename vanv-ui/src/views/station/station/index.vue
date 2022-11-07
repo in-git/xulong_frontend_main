@@ -93,17 +93,6 @@
           >导出</el-button
         >
       </el-col>
-      <el-col :span="1.5">
-        <el-button
-          plain
-          icon="el-icon-download"
-          size="mini"
-          :loading="exportLoading"
-          @click="openPriceTagModal"
-          v-hasPermi="['station:station:export']"
-          >绑定价签</el-button
-        >
-      </el-col>
       <right-toolbar
         :showSearch.sync="showSearch"
         @queryTable="getList"
@@ -258,39 +247,6 @@
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm">确 定</el-button>
         <el-button @click="cancel">取 消</el-button>
-      </div>
-    </el-dialog>
-
-    <el-dialog center :visible.sync="bindingPriceTag" width="800px" lock-scroll>
-      <div class="binding">
-        <el-table
-          :data="priceTagList"
-          style="width: 100%"
-          @selection-change="priceTagSelectionChange"
-        >
-          <el-table-column type="selection"></el-table-column>
-          <el-table-column prop="tagCode" label="价签ID"> </el-table-column>
-          <el-table-column prop="imgSrc" label="价签图片">
-            <template slot-scope="scope">
-           <el-image :src="scope.row.imgSrc" alt="" width="60px" />
-            </template>
-          </el-table-column>
-          <el-table-column label="操作" width="100">
-            <template slot-scope="scope">
-              <el-button type="text" size="small" @click="scope">
-                选择
-              </el-button>
-            </template>
-          </el-table-column>
-        </el-table>
-      </div>
-      <div slot="title" class="flex justify-between">
-        <div>绑定价签</div>
-      </div>
-      <div slot="footer">
-        <div class="text-right w-100">
-          <el-button type="primary" size="small" @click="save">保存</el-button>
-        </div>
       </div>
     </el-dialog>
   </div>

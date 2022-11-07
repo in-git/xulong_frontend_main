@@ -9,7 +9,7 @@ import {
   getStationNews,
   cleanSendQueue,
 } from "@/api/station/station";
-import { listPriceTag } from "@/api/priceTag/priceTag";
+
 
 export default {
   name: "Station",
@@ -27,9 +27,8 @@ export default {
       );
     };
     return {
-      /* 绑定价签的模态框 */
-      bindingPriceTag: false,
-      priceTagList: [],
+
+   
       // 遮罩层
       loading: true,
       // 导出遮罩层
@@ -106,26 +105,11 @@ export default {
     this.getDicts("online_status").then((response) => {
       this.statusOptions = response.data;
     });
-    this.getPriceTagList();
   },
   methods: {
-    save(){
-        this.bindingPriceTag = false;
-        this.$message.info("保存成功")
-    },
-    /* 价签表格选择变化的时候触发 */
-    priceTagSelectionChange(val) {
-      console.log(val);
-    },
-    /* 打开价签绑定的模态框 */
-    openPriceTagModal() {
-      this.bindingPriceTag = true;
-    },
-    getPriceTagList() {
-      listPriceTag().then((res) => {
-        this.priceTagList = res.rows;
-      });
-    },
+ 
+
+  
     tableIndex(index) {
       let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
       let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值

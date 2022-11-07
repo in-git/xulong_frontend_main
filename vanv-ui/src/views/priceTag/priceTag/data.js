@@ -132,13 +132,13 @@ export default {
   },
   methods: {
     getStationList() {
-      
       listArea().then((res) => {
         var rows = res.rows;
         rows.filter((item) => {
+          console.log(item);
           this.areaList.push({
-            value: item.stationId,
-            label: item.stationNum,
+            value: item.areaId,
+            label: item.areaName,
           });
         });
       });
