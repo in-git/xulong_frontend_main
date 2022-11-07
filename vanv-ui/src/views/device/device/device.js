@@ -45,7 +45,7 @@ export default {
         totalPage: 0,
         /* 总条数 */
         total: -0,
-        tagCode: "",
+        orderByColumn: 'tag_id',
       },
       /* 鼠标右键 */
       menu: {
@@ -348,8 +348,8 @@ export default {
       updatePriceTag(this.binding.data).then((res) => {
         if (res.code === 200) {
           this.showBinding();
-          this.devicedList = [];
-          this.listPriceTag();
+          // this.devicedList = [];
+          // this.listPriceTag();
           this.binding.data.goodsId = row.goodsId;
           if (this.binding.data) {
             this.binding.data.goodsName = row.goodsName;
@@ -416,7 +416,13 @@ export default {
           res.rows[index].checked = false;
           this.devicedList.push(res.rows[index]);
         }
-        this.fadeList = this.devicedList;
+        this.fadeList = this.devicedList.sort((a,b)=>{
+          if(isNaN(parseInt(b.tagCode )) || isNaN(parseInt(a.tagCode ))){
+            a.tagCode = 0;
+            b.tagCode = 0;
+          }
+          return parseInt(a.tagCode) -parseInt(b.tagCode)
+        });
         // this.devicedList = res.rows;
         this.queryParams.total = res.total;
         this.queryParams.totalPage = Math.ceil(
@@ -486,6 +492,18 @@ export default {
         this.unSelectAll();
       }
     },
+    resetParams(){
+    this.queryParams={
+        pageNum: 1,
+        pageSize: 40,
+        status: undefined,
+        /* 总页数,本地计算所得 */
+        totalPage: 0,
+        /* 总条数 */
+        total: -0,
+        orderByColumn: 'tag_id',
+      }
+    },
     /* 删除选中的元素 */
     deleteCheckedItems() {
       var checkedList = this.getChecked();
@@ -506,6 +524,7 @@ export default {
                     message: `成功删除`,
                   });
                   this.devicedList = [];
+                  this.resetParams()
                   this.listPriceTag();
                 }
               })

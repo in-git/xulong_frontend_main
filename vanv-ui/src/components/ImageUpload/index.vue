@@ -7,7 +7,7 @@
       :before-upload="handleBeforeUpload"
       :on-error="handleUploadError"
       name="file"
-      :show-file-list="false"
+      :show-file-list="true"
       :headers="headers"
       style="display: inline-block; vertical-align: top"
     >
@@ -17,7 +17,11 @@
         </div>
       </el-image>
       <div v-else class="image">
-        <el-image :src="value" :style="`width:150px;height:150px;`" fit="fill"/>
+        <el-image
+          :src="value"
+          :style="`width:150px;height:150px;`"
+          fit="fill"
+        />
         <div class="mask">
           <div class="actions">
             <span title="预览" @click.stop="dialogVisible = true">
@@ -30,8 +34,16 @@
         </div>
       </div>
     </el-upload>
-    <el-dialog :visible.sync="dialogVisible" title="预览" width="800" append-to-body>
-      <img :src="value" style="display: block; max-width: 100%; margin: 0 auto;">
+    <el-dialog
+      :visible.sync="dialogVisible"
+      title="预览"
+      width="800"
+      append-to-body
+    >
+      <img
+        :src="value"
+        style="display: block; max-width: 100%; margin: 0 auto"
+      />
     </el-dialog>
   </div>
 </template>
@@ -60,15 +72,21 @@ export default {
       this.$emit("input", "");
     },
     handleUploadSuccess(res) {
+      console.log(res);
+      if (!res.data) {
+        this.$message.warning("上传失败");
+        return;
+      }
       this.$emit("input", res.data.url);
       this.loading.close();
     },
     handleBeforeUpload() {
-      this.loading = this.$loading({
-        lock: true,
-        text: "上传中",
-        background: "rgba(0, 0, 0, 0.7)",
-      });
+      console.log("上传", this.uploadImgUrl);
+      // this.loading = this.$loading({
+      //   lock: true,
+      //   text: "上传中",
+      //   background: "rgba(0, 0, 0, 0.7)",
+      // });
     },
     handleUploadError() {
       this.$message({
@@ -78,7 +96,6 @@ export default {
       this.loading.close();
     },
   },
-  watch: {},
 };
 </script>
 

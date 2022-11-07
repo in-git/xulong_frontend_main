@@ -14,8 +14,8 @@
 							<view v-text="item.goodsName" class="text-bold" v-if="item.goodsName"></view>
 							<view v-else class="text-bold">没有商品名</view>
 							<view class="action">
-								<view class="light x-btn"> 闪灯 </view>
-								<view class="x-btn change-price"> 改价 </view>
+								<view class="light x-btn" @click="goto('goods-light',item)"> 闪灯 </view>
+								<view class="x-btn change-price" @click="goto('goods-price',item)"> 改价 </view>
 							</view>
 						</view>
 						<view class="text-gray"> 绑定价签5个 </view>
@@ -34,7 +34,7 @@
 							<view class="text-gray text-small">零售价</view>
 						</view>
 					</view>
-					
+
 				</view>
 			</view>
 		</view>
@@ -55,6 +55,14 @@
 			this.getGoodsList()
 		},
 		methods: {
+			goto(path, goodsInfo) {
+				uni.navigateTo({
+					url: "/pages/" + path + "/" + path
+				})
+				uni.$emit('goodsInfo', {
+					goodsInfo
+				})
+			},
 			getGoodsList() {
 				goodsList().then(res => {
 					this.list = res.rows
