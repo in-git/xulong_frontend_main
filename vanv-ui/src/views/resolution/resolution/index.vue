@@ -1,52 +1,5 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="宽度" prop="width">
-        <el-input
-          v-model="queryParams.width"
-          placeholder="请输入宽度"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="高度" prop="height">
-        <el-input
-          v-model="queryParams.height"
-          placeholder="请输入高度"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="价签DPI" prop="dpi">
-        <el-input
-          v-model="queryParams.dpi"
-          placeholder="请输入价签DPI"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="缩放尺寸" prop="scale">
-        <el-input
-          v-model="queryParams.scale"
-          placeholder="请输入缩放尺寸"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="是否需要翻转" prop="toRotate">
-        <el-select v-model="queryParams.toRotate" placeholder="请选择是否需要翻转" clearable size="small">
-          <el-option label="请选择字典生成" value="" />
-        </el-select>
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
-      </el-form-item>
-    </el-form>
 
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
