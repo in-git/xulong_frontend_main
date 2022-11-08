@@ -188,12 +188,13 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 /// TODO Auto-generated catch block
                 throw new CustomException(e.getMessage(), e);
             }
+
+            iEptSendQueueService.saveSendQueue(update); //On Nov 07, 2022 Mon 11:30
         }
 
         boolean bool = this.updateById(update);
 
 //        iEptSendQueueService.saveSendQueue(update.getTagId(), update.getGoodsId()); //自测时，可以暂时先屏蔽
-        iEptSendQueueService.saveSendQueue(update); //On Nov 07, 2022 Mon 11:30
 
         return bool;
     }
@@ -220,9 +221,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                     throw new CustomException(e.getMessage(), e);
                 }
             }
-        }
 
-        iEptSendQueueService.saveSendQueue(tagPhotos); //On Nov 07, 2022 Mon 11:32
+            iEptSendQueueService.saveSendQueue(tagPhotos); //On Nov 07, 2022 Mon 11:32
+        }
 
         return true;
     }
