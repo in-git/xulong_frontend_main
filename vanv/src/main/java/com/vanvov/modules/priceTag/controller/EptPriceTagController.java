@@ -28,7 +28,7 @@ import com.vanvov.modules.priceTag.vo.EptPriceTagImportVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
-import com.vanvov.modules.template.service.IEptTemplateService;
+import com.vanvov.mqtt.client.MqttService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -62,11 +62,13 @@ public class EptPriceTagController extends BaseController {
     private final IEptPriceTagService iEptPriceTagService;
     private final TokenService tokenService;
     private final IEptGoodsService iEptGoodsService;
-    private final IEptTemplateService iEptTemplateService;
     private final IEptResolutionService iEptResolutionService;
 
     @Autowired
     private ServerConfig serverConfig;
+
+    @Autowired
+    private MqttService mqttService;
 
     private static final String PREVIEW_IMAGE_FORMAT = "bmp";
     private static final int DEFAULT_ROTATE_DEGREE = -90; //逆时针90度（单位：角度）
@@ -267,7 +269,9 @@ public class EptPriceTagController extends BaseController {
                 bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
             }
 
-            return toAjax(iEptPriceTagService.updatePriceTag(bo));
+            iEptPriceTagService.updatePriceTag(bo);
+
+            return toAjax(true);
         } else {
             return toAjax(false);
         }
