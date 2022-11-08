@@ -16,6 +16,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.PageUtils;
+import com.vanvov.common.utils.StringUtils;
 import com.vanvov.common.utils.file.FileUploadUtils;
 import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.framework.config.ServerConfig;
@@ -349,7 +350,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
                         ///try {
                         ///regionLocal.setText(getterMethod.invoke(goods).toString()); //动态文本的占位被实际商品信息替换
-                        regionLocal.setText(strText); //动态文本的占位被实际商品信息替换
+                        regionLocal.setText(StringUtils.textReplacing(regionLocal.getText(), strText)); //动态文本的占位被实际商品信息替换（Nov 08, 2022 Tue: "123{{ABC}}456" -> "123xyz456"）
                         ///} catch (InvocationTargetException e) {
                         ///e.printStackTrace(System.err);
                         ///}
@@ -505,7 +506,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                             continue;
                         }
 
-                        regionLocal.setText(strText); //动态文本的占位被实际商品信息替换
+                        regionLocal.setText(StringUtils.textReplacing(regionLocal.getText(), strText)); //动态文本的占位被实际商品信息替换（Nov 08, 2022 Tue: "123{{ABC}}456" -> "123xyz456"）
                     } catch (InvocationTargetException e) {
                         e.printStackTrace(System.err);
                     }
