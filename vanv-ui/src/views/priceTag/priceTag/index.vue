@@ -7,7 +7,7 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="价签code" prop="tagCode">
+      <el-form-item label="价签ID" prop="tagCode">
         <el-input
           v-model="queryParams.tagCode"
           placeholder="请输入价签code"
@@ -17,73 +17,7 @@
         />
       </el-form-item>
 
-      <el-form-item label="模板Id" prop="templateId">
-        <el-input
-          v-model="queryParams.templateId"
-          placeholder="请输入模板Id"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="价签分辨率" prop="tagResolution">
-        <el-select
-          v-model="queryParams.tagResolution"
-          placeholder="请选择价签分辨率"
-          clearable
-          size="small"
-        >
-          <el-option
-            :value="item.value"
-            :label="item.label"
-            v-for="(item, k) in resolutionList"
-            :key="k"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="价签颜色" prop="tagColor">
-        <el-input
-          v-model="queryParams.tagColor"
-          placeholder="请输入价签颜色"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-
-      <!-- <el-form-item label="价签状态" prop="status">
-        <el-select
-          v-model="queryParams.status"
-          placeholder="请选择价签状态"
-          clearable
-          size="small"
-        >
-          <el-option
-            v-for="dict in statusOptions"
-            :key="dict.dictValue"
-            :label="dict.dictLabel"
-            :value="dict.dictValue"
-          />
-        </el-select>
-      </el-form-item> -->
-      <el-form-item label="剩余电量" prop="soc">
-        <el-input
-          v-model="queryParams.soc"
-          placeholder="请输入剩余电量"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="摄氏温度" prop="centigrade">
-        <el-input
-          v-model="queryParams.centigrade"
-          placeholder="请输入摄氏温度"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
+  
       <el-form-item>
         <el-button
           type="primary"
