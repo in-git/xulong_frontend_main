@@ -1,30 +1,37 @@
 <template>
 	<view>
-		<uni-nav-bar left-icon="left" @clickLeft="clickLeft" title="扫描"></uni-nav-bar>
-
-		<uni-card title="绑定价签">
-			<view class="photo-container">
-				<view class="flex flex-s h-100" @click="scanDeviceCode" v-if="!deviceCode">
-					<uni-icons type="image-filled" size="60"></uni-icons>
+		<x-container title="快速绑定">
+			<uni-card title="绑定价签" margin="10px 0px">
+				<view class="photo-container">
+					<view class="flex flex-s h-100" @click="scanDeviceCode" v-if="!deviceCode">
+						<uni-icons type="image-filled" size="60"></uni-icons>
+					</view>
+					<view class="flex flex-s h-100">
+						<view class="">
+							{{deviceCode}}
+						</view>
+						<view class="block">
+							<button size="mini">重新扫描</button>
+						</view>
+					</view>
 				</view>
-				<view class="flex flex-s h-100">
-					{{deviceCode}}
-				</view>
-			</view>
-		</uni-card>
+			</uni-card>
 
-		<uni-card title="绑定商品">
-			<view class="photo-container">
-				<view class="flex flex-s h-100" @click="scanGoodsCode" v-if="!goodsCode">
-					<uni-icons type="image-filled" size="60"></uni-icons>
+			<uni-card title="绑定商品" margin="10px 0px">
+				<view class="photo-container">
+					<view class="flex flex-s h-100" @click="scanGoodsCode" v-if="!goodsCode">
+						<uni-icons type="image-filled" size="60"></uni-icons>
+					</view>
+					<view class="flex flex-s h-100">
+						<view class="block">
+							{{goodsCode}}
+						</view>
+						<button size="mini">重新扫描</button>
+					</view>
 				</view>
-				<view class="flex flex-s h-100">
-					{{goodsCode}}
-				</view>
-			</view>
-		</uni-card>
+			</uni-card>
 
-
+		</x-container>
 	</view>
 </template>
 
@@ -37,6 +44,7 @@
 				goodsCode: ""
 			};
 		},
+		
 		methods: {
 			clickLeft() {
 				uni.navigateBack({
@@ -55,6 +63,12 @@
 					success: (res) => {
 						this.goodsCode = res.result
 					},
+					fail() {
+						uni.showToast({
+							title:"失败",
+							
+						})
+					}
 				})
 			}
 		},

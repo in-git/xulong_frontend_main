@@ -40,7 +40,7 @@
 			const token = uni.getStorageSync("token")
 			if (token) {
 				uni.navigateTo({
-					url: '/pages/home/home'
+					url: '/pages/home/home',
 				});
 			}
 		},
@@ -54,14 +54,18 @@
 						return
 					}
 					uni.setStorageSync('token', res.data.token);
-				}).catch(err => {
-					console.log(err);
+				}).catch(err=>{
+					console.log(err.data);
 				})
 			},
 			goHome() {
-				console.log("只能怪");
 				uni.navigateTo({
-					url: '/pages/home/home'
+					url: '/pages/home/home',
+					fail() {
+						uni.showToast({
+							title: "错误"
+						})
+					}
 				})
 			}
 		}

@@ -26,8 +26,9 @@
 	min-height: 100vh;
 	background-color: #f8f8f8;
 	font-size: 24rpx;
-	padding: 0 48rpx;
+	padding: 0 16rpx;
 	position: sticky;
+	margin-top: 40rpx;
 	top: 0;
 	z-index: 100;
 }
