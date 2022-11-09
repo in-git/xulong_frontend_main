@@ -3,11 +3,13 @@ package com.vanvov.modules.sendqueue.service.impl;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.lang.Validator;
+import cn.hutool.core.text.CharSequenceUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.core.page.TableDataInfo;
@@ -25,8 +27,8 @@ import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.mapper.EptSendQueueMapper;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
+import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.vo.TagPhotoVo;
-import com.vanvov.mqtt.client.MqttService;
 import com.vanvov.quartz.task.SendQueueTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -51,9 +53,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     @Autowired
     private SendQueueTask task;
     @Autowired
-    private MqttService mqttService;
-    @Autowired
-    private IEptSendQueueService iEptSendQueueService;
+    private IEptStationService iEptStationService;
 
     @Override
     public TableDataInfo<EptSendQueueVo> queryPageList(EptSendQueueQueryBo bo) {
@@ -73,7 +73,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         BeanUtil.copyProperties(goods, info, "updateTime");
         info.setGoodsId(goods.getGoodsId().toString());
         info.setQueueId(queueId.toString());
-        info.setTagCode(tagCode);
+        info.setTagCode(CharSequenceUtil.subSufByLength(tagCode, 10)); //因业务需要，截取最长18位价签编码中的后面10位（Nov 09, 2022 Wed 17:01）
         info.setImageStr(imageStr);
         Date date = Optional.ofNullable(goods.getUpdateTime()).orElse(goods.getCreateTime());
         info.setUpdateTime(date.getTime() / 1000);
@@ -84,6 +84,16 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
             expand.put(expandVo.getFieldCode(), expandVo.getValue());
         }
         info.setExpand(expand);
+
+        //Begin on Nov 09, 2022 15:06 ...
+        QueryWrapper<EptPriceTag> tagQueryWrapper = new QueryWrapper<>();
+        tagQueryWrapper.eq("tag_code", tagCode);
+        EptPriceTag priceTag = iEptPriceTagService.getOne(tagQueryWrapper);
+        if (priceTag != null) {
+            info.setStationNum(iEptStationService.getById(priceTag.getStationId()).getStationNum());
+        }
+        //End on Nov 09, 2022 15:13
+
         return JSONObject.toJSONString(info, SerializerFeature.WriteMapNullValue);
     }
 

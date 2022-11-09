@@ -50,6 +50,14 @@ public class EptSendQueueAddBo {
     /** 下发的数据 */
     @ApiModelProperty("下发的数据")
     private String sendJson;
+
+    /**
+     * 包流号
+     * Added by zsj on Nov 09, 2022 Wed 16:08
+     * */
+    @ApiModelProperty("包流号")
+    private String packetSn;
+
     /** 创建者 */
     @ApiModelProperty("创建者")
     private String createBy;

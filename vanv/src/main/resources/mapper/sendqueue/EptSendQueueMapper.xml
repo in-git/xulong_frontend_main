@@ -16,6 +16,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="doneTime" column="done_time"/>
         <result property="status" column="status"/>
         <result property="sendJson" column="send_json"/>
+        <result property="packetSn" column="packet_sn"/>
         <result property="createBy" column="create_by"/>
         <result property="createTime" column="create_time"/>
         <result property="updateBy" column="update_by"/>
@@ -23,7 +24,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectEptSendQueueVo">
-        p.queue_id,p.tag_code,p.tag_resolution,p.goods_name,p.bar_code,p.retail_price,p.station_num,p.send_time,p.done_time,p.status,p.send_json,p.create_by,p.create_time,p.update_by,p.update_time
+        p.queue_id,p.tag_code,p.tag_resolution,p.goods_name,p.bar_code,p.retail_price,p.station_num,p.send_time,p.done_time,p.status,p.send_json,p.packet_sn,p.create_by,p.create_time,p.update_by,p.update_time
     </sql>
 
     <select id="listPage" resultType="com.vanvov.modules.sendqueue.vo.EptSendQueueVo">
