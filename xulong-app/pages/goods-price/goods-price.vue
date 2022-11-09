@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<uni-nav-bar title="商品改价"></uni-nav-bar>
+		<uni-nav-bar left-icon="left" @clickLeft="clickLeft" title="商品改价"></uni-nav-bar>
 		<uni-card title="基础卡片" extra="额外信息" margin="8px">
 			<uni-row class="demo-uni-row">
 				<uni-col :span="8">
@@ -11,12 +11,8 @@
 						<uni-row>
 							<uni-col>
 								<view class="flex justify-between">
-									<view class="">
-										商品名称
-									</view>
-									<view class="">
-										bas
-									</view>
+									<view class=""> </view>
+									<view class=""> {{formData.goodsName}} </view>
 								</view>
 							</uni-col>
 						</uni-row>
@@ -25,27 +21,23 @@
 			</uni-row>
 		</uni-card>
 
-
 		<uni-card title="商品价格" class="unicard" margin="8px">
-
 			<uni-forms :modelValue="formData">
 				<uni-forms-item label="零售价" name="name">
-					<uni-easyinput type="text" v-model="formData.count" placeholder="零售价" />
+					<uni-easyinput type="text" v-model="formData.retailPrice" placeholder="零售价" />
 				</uni-forms-item>
 				<uni-forms-item label="会员价" name="name">
-					<uni-easyinput type="text" v-model="formData.count" placeholder="会员价" />
+					<uni-easyinput type="text" v-model="formData.memberPrice" placeholder="会员价" />
 				</uni-forms-item>
 				<uni-forms-item label="促销价" name="name">
-					<uni-easyinput type="text" v-model="formData.count" placeholder="促销价" />
+					<uni-easyinput type="text" v-model="formData.salePrice" placeholder="促销价" />
 				</uni-forms-item>
-
 			</uni-forms>
 
 			<template #actions>
-
 				<div class="text-right">
 					<button size="mini" type="primary">确定</button>
-					<button size="mini">保存</button>
+					<button size="mini">取消</button>
 				</div>
 			</template>
 		</uni-card>
@@ -58,25 +50,37 @@
 			return {
 				formData: {
 					count: 0,
-					color: "red"
+					color: "red",
+					barCode: "",
+					createTime: "",
+					goodsId: "0",
+					goodsName: "",
+					goodsPhoto: null,
+					/* 会员价 */
+					memberPrice: 0,
+					qrcodeUrl: "",
+					refreshTimes: "0",
+					/* 零售价 */
+					retailPrice: 0,
+					salePrice: 0,
+					salesUnit: "",
+					tagId: null,
 				},
 			};
 		},
-		onLoad() {
-			uni.$on('goodsInfo',this.getGoodsInfo)
+		onLoad(option) {
+			let data = JSON.parse(decodeURIComponent(option.data))
+			console.log(data);
+			this.formData = data
 		},
-		onUnload() {
-			console.log("rim");
-			uni.$off('goodsInfo',this.getGoodsInfo)
-		},
-		methods:{
-			getGoodsInfo(data){
-				console.log(data);
+		methods: {
+			clickLeft() {
+				uni.navigateBack({
+					delta: 1, //返回层数，2则上上页
+				});
 			}
-		},
+		}
 	}
 </script>
 
-<style lang="scss">
-
-</style>
+<style lang="scss"></style>

@@ -57,14 +57,12 @@
 		methods: {
 			goto(path, goodsInfo) {
 				uni.navigateTo({
-					url: "/pages/" + path + "/" + path
-				})
-				uni.$emit('goodsInfo', {
-					goodsInfo
+					// url: "/pages/" + path + "/" + path
+					url: "/pages/goods-price/goods-price?data=" + encodeURIComponent(JSON.stringify(goodsInfo))
 				})
 			},
 			getGoodsList() {
-				goodsList().then(res => {
+				goodsList({pageSize:10}).then(res => {
 					this.list = res.rows
 				})
 			}

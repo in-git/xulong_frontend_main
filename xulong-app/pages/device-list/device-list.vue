@@ -6,29 +6,17 @@
 
 
 		<view class="condition">
-			<view class="title">
-				条件筛选
-			</view>
+	
 			<view>
-				<select>
-					<option>A区域</option>
-					<option>B区域</option>
-					<option>C区域</option>
-				</select>
+				<uni-data-select v-model="selected.netId" :localdata="netArea"></uni-data-select>
 			</view>
 
 			<view>
-				<select>
-					<option>在线</option>
-					<option>离线</option>
-				</select>
+				<uni-data-select v-model="selected.isOnline" :localdata="onLineOption"></uni-data-select>
 			</view>
 
 			<view>
-				<select>
-					<option>尺寸A</option>
-					<option>尺寸B</option>
-				</select>
+				<uni-data-select v-model="selected.sizeId" :localdata="sizeOptions"></uni-data-select>
 			</view>
 
 		</view>
@@ -69,6 +57,12 @@
 		data() {
 			return {
 				list: [],
+				// 选择框
+				selected: {
+					isOnline: false,
+					netId: 0,
+					sizeId: 0
+				},
 				query: {
 					pageNum: 1,
 					pageSize: 40,
@@ -77,8 +71,41 @@
 					totalPage: 0,
 					/* 总条数 */
 					total: -0,
-					tagCode: "",
-				}
+				},
+				// 扫描到的结果
+				qrcode: "",
+				// 网关区域
+				netArea: [{
+						value: 1,
+						text: "篮球"
+					},
+					{
+						value: 2,
+						text: "足球"
+					},
+					{
+						value: 3,
+						text: "游泳"
+					},
+				],
+				onLineOption: [{
+						value: 1,
+						text: "在线"
+					},
+					{
+						value: 2,
+						text: "离线"
+					},
+				],
+				sizeOptions: [{
+						value: 1,
+						text: "600*630"
+					},
+					{
+						value: 2,
+						text: "620*150"
+					},
+				]
 			}
 		},
 		onLoad() {
@@ -88,18 +115,11 @@
 			})
 		},
 		onReachBottom() {
-	
+
 		},
 		methods: {
 			scan() {
-				uni.scanCode({
-					success: (res) => {
-						this.msg = res.result
-						uni.showToast({
-							title: res.toString()
-						})
-					},
-				})
+				
 			},
 			selectItem(item) {
 				uni.$emit("device", item)

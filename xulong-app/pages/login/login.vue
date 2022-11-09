@@ -21,6 +21,7 @@
 		<view class="setting">
 			设置门店登陆地址
 		</view>
+		<view @click="goHome">进入主页</view>
 	</view>
 </template>
 
@@ -35,27 +36,34 @@
 				password: "123",
 			}
 		},
+		mounted() {
+			const token = uni.getStorageSync("token")
+			if (token) {
+				uni.navigateTo({
+					url: '/pages/home/home'
+				});
+			}
+		},
 		methods: {
 			login() {
 				login({
 					username: this.username,
 					password: this.password,
 				}).then(res => {
+					if (!res.data) {
+						return
+					}
 					uni.setStorageSync('token', res.data.token);
-					uni.navigateTo({
-						url: '/pages/home/home'
-					});
 				}).catch(err => {
 					console.log(err);
-					uni.showToast({
-						title: "登陆失败",
-						//将值设置为 success 或者直接不用写icon这个参数
-						icon: 'error',
-						//显示持续时间为 2秒
-						duration: 2000
-					})
 				})
 			},
+			goHome() {
+				console.log("只能怪");
+				uni.navigateTo({
+					url: '/pages/home/home'
+				})
+			}
 		}
 	}
 </script>

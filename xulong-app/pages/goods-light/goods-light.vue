@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<uni-nav-bar title="价签闪灯"></uni-nav-bar>
+			<uni-nav-bar left-icon="left" @clickLeft="clickLeft" title="价签闪灯"></uni-nav-bar>
 		<uni-card title="基础卡片" extra="额外信息" margin="8px">
 			<uni-row class="demo-uni-row">
 				<uni-col :span="8">
@@ -71,6 +71,11 @@
 		methods:{
 			getGoodsInfo(data){
 				console.log(data);
+			},
+			clickLeft(){
+				uni.navigateBack({
+					delta: 1
+				});
 			}
 		},
 		onLoad() {
