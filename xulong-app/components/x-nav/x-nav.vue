@@ -1,45 +1,40 @@
 <template>
-	<view class="x-nav">
-		<view @click="goHome">
-			<img src="../../static/home.svg" alt="home.svg" width="24">
-		</view>
-		<view>
-			{{title}}
-		</view>
-		<view></view>
-	</view>
+	<uni-nav-bar left-icon="left" right-icon="home" :title="title" @clickLeft="clickLeft" @clickTitle="goHome" />
 </template>
 
 <script>
 	export default {
-		name:"x-nav",
-		props:{
-			title:{
-				type:String
+		name: "x-nav",
+		props: {
+			title: {
+				type: String
 			}
 		},
-		methods:{
-			goHome(){
+		methods: {
+			goHome() {
 				uni.navigateTo({
-					url:"/pages/home/home"
+					url: "/pages/home/home"
 				})
+			},
+			clickLeft() {
+				uni.navigateBack(1)
 			}
 		}
 	}
 </script>
 
 <style lang="scss" scoped>
-.x-nav{
-	padding-top: 40rpx;
-	text-align: center;
-	font-weight: bold;
-	font-size: 36rpx;
-	display: flex;
-	justify-content: space-between;
-	align-content: center;
-	position: sticky;
-	top: 0;
-	background-color: #f5f5f5;
-	z-index: 100;
-}
+	.x-nav {
+		padding-top: 40rpx;
+		text-align: center;
+		font-weight: bold;
+		font-size: 36rpx;
+		display: flex;
+		justify-content: space-between;
+		align-content: center;
+		position: sticky;
+		top: 0;
+		background-color: #f5f5f5;
+		z-index: 100;
+	}
 </style>

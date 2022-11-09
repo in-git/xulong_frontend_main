@@ -28,7 +28,6 @@
 
 		<view class="card-list">
 			<view class="card" v-for="(item, index) in navList" @click="goto(item.router)" :key="index">
-				<img :src="item.src" />
 				<view v-text="item.text"></view>
 			</view>
 		</view>
@@ -36,11 +35,6 @@
 </template>
 
 <script>
-	import goods from "../../static/goods.svg";
-	import station from "../../static/station.svg";
-	import rocket from "../../static/rocket.svg";
-	import house from "../../static/house.svg";
-	import device1 from "../../static/device1.svg";
 	import {
 		getInfo
 	} from "../../http/api";
@@ -54,33 +48,27 @@
 				// 导航列表
 				navList: [{
 						text: "商品管理",
-						src: loadImage("goods.svg"),
 						router: "/pages/goods/goods",
 					},
 
 					{
 						text: "基站管理",
-						src: loadImage("station.svg"),
 						router: "/pages/station/station",
 					},
 					{
 						text: "快速绑定",
-						src: loadImage("goods.svg"),
 						router: "/pages/scan-page/scan-page",
 					},
 					{
 						text: "下发列表",
-						src: loadImage("rocket.svg"),
 						router: "/pages/sendqueue/sendqueue",
 					},
 					{
 						text: "现场盘库",
-						src: house,
 						router: "",
 					},
 					{
 						text: "价签管理",
-						src: loadImage("device1.svg"),
 						router: "/pages/device-list/device-list",
 					},
 				],
