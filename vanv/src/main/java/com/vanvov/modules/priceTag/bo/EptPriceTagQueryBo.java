@@ -53,4 +53,10 @@ public class EptPriceTagQueryBo extends BaseEntity {
 	 */
 	//@ApiModelProperty("排序字段（名称）")
 	//private String orderByColumn;
+
+	/**
+	 * 价签所属基站（标识，By zsj on Nov 09，2022 Wed 9:21）
+	 */
+	@ApiModelProperty("所属基站")
+	private Long stationId;
 }

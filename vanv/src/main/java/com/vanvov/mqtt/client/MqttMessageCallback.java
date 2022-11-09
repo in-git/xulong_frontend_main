@@ -79,7 +79,7 @@ public class MqttMessageCallback implements MqttCallbackExtended {
         //}
 
         //if (ArrayUtil.isNotEmpty(strArrayTopics)) {
-        //    log.info("-------->Topic: {}    Data: {}", strArrayTopics[0], strMessage);
+        //    log.info("----Sent---->Topic: {}\tData: {}", strArrayTopics[0], strMessage);
         //}
     }
 

@@ -103,7 +103,7 @@ public class SendQueueTask {
 
                         if (overtime / timeout == nowtimes + 1) { //...
                             queueLocal.setRetryTimes(nowtimes + 1);
-                            mqttService.send(TopicConstants.PRICE_TAG_UPDATE, queueLocal.getSendJson()); //有必要
+                            mqttService.send(TopicConstants.PRICE_TAG_UPDATE, queueLocal.getSendJson()); //有必要（重发，并没有新建队列行记录）
                         }
                     }
                 }
