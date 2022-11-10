@@ -139,7 +139,6 @@ export default {
     getStationList() {
       listArea().then((res) => {
         var rows = res.rows;
-        console.log(rows);
         rows.filter((item) => {
           this.areaList.push({
             value: item.areaName,
@@ -181,6 +180,7 @@ export default {
       listResolution({}).then((res) => {
         /* 组装价签尺寸列表 */
         var rows = res.rows;
+        console.log(rows,"resresresres");
         for (const key in rows) {
           var { resolutionId, height, width, description } = rows[key];
           var item = {

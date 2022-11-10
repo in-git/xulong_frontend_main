@@ -178,6 +178,7 @@ export default {
     /* 显示下发进程 */
     showProcess() {
       this.$store.commit("templateAddon/openProcess");
+      this.refresh()
       saveAndSend(this.binding.data).then((res) => {
         if (res.code === 200) {
           var stop = setInterval(() => {
@@ -185,7 +186,6 @@ export default {
               this.process.current++;
             } else {
               clearInterval(stop);
-
               this.process.current = 1;
               this.closeProcess();
             }

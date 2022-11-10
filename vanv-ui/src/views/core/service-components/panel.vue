@@ -6,28 +6,27 @@
       <div>图形模板</div>
       <div>
         <!-- 将画板复位 -->
-        <el-tooltip
+        <!-- <el-tooltip
           class="item"
           effect="dark"
           content="将画板复位"
           placement="top-start"
         >
-          <el-button size="mini" circle type="text">
+          <el-button size="mini" circle>
             <i class="el-icon-refresh-right"></i>
           </el-button>
-        </el-tooltip>
+        </el-tooltip> -->
         <!-- 打开侧边栏 -->
         <el-tooltip
-          class="item"
           effect="dark"
-          content="打开侧边栏"
-          placement="top-center"
+          content="返回主页"
         >
           <el-button
             size="mini"
             circle
-            icon="el-icon-s-unfold"
-            @click="$store.dispatch('app/toggleSideBar')"
+            type="primary"
+            icon="el-icon-house"
+            @click="$router.push('/')"
           >
           </el-button>
         </el-tooltip>

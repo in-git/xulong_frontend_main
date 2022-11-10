@@ -27,7 +27,7 @@ export default {
   components: { pannel, Main, Config, Contextmenu, Preview },
   mixins: [keyMapMixin],
   mounted() {
-     this.$store.commit("app/CLOSE_SIDEBAR");
+    this.$store.commit("app/CLOSE_SIDEBAR");
     window.addEventListener("keyup", this.reset);
     window.addEventListener("blur", this.reset);
     window.addEventListener("mouseup", this.mouseup);
@@ -53,8 +53,7 @@ export default {
     window.removeEventListener("keyup", this.reset);
     window.removeEventListener("blur", this.reset);
     window.removeEventListener("mouseup", this.mouseup);
-     this.$store.commit("app/TOGGLE_SIDEBAR");
-  
+    this.$store.commit("app/TOGGLE_SIDEBAR");
   },
   computed: {
     ...mapGetters([
@@ -81,10 +80,9 @@ export default {
   user-select: none;
   position: fixed;
   top: 0;
-  width: calc(100vw - 50px);
-  left: 50px;
-  z-index: 1000;
+  width: 100vw;
+  left: 0;
+  z-index: 1200;
   user-select: none;
 }
-
 </style>
