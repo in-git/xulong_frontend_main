@@ -105,6 +105,5 @@ private static final long serialVersionUID=1L;
     /**
      * 基站Id（By zsj on Nov 09，2022 Wed 9:24）
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
     private Long stationId;
 }

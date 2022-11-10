@@ -9,7 +9,6 @@ import cn.hutool.core.util.ObjectUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.core.page.TableDataInfo;
@@ -86,12 +85,14 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         info.setExpand(expand);
 
         //Begin on Nov 09, 2022 15:06 ...
+        /*
         QueryWrapper<EptPriceTag> tagQueryWrapper = new QueryWrapper<>();
         tagQueryWrapper.eq("tag_code", tagCode);
         EptPriceTag priceTag = iEptPriceTagService.getOne(tagQueryWrapper);
         if (priceTag != null) {
             info.setStationNum(iEptStationService.getById(priceTag.getStationId()).getStationNum());
         }
+        */
         //End on Nov 09, 2022 15:13
 
         return JSONObject.toJSONString(info, SerializerFeature.WriteMapNullValue);
