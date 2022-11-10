@@ -17,7 +17,6 @@
         />
       </el-form-item>
 
-  
       <el-form-item>
         <el-button
           type="primary"
@@ -26,9 +25,9 @@
           @click="handleQuery"
           >搜索</el-button
         >
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery"
-          >重置</el-button
-        >
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">
+          重置
+        </el-button>
       </el-form-item>
     </el-form>
 
@@ -90,9 +89,10 @@
 
     <el-table
       v-loading="loading"
-      :default-sort="{ prop: 'tagCode', order: 'descending' }"
+      :default-sort="{ prop: 'status', order: 'ascending' }"
       :data="priceTagList"
       @selection-change="handleSelectionChange"
+      highlight-current-row
     >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" :index="tableIndex" width="50" />
@@ -106,6 +106,7 @@
         label="价签code"
         align="center"
         prop="tagCode"
+        sortable
         v-if="columns[1].visible"
       />
       <el-table-column
@@ -113,6 +114,7 @@
         align="center"
         prop="goodsId"
         v-if="columns[2].visible"
+        sortable
       >
         <template slot-scope="scope">
           <span v-if="scope.row.goodsId">已绑定</span>
@@ -141,6 +143,7 @@
         align="center"
         prop="tagResolution"
         v-if="columns[5].visible"
+        sortable
       >
         <template slot-scope="scope">
           <span>{{ comSize(scope.row) }}</span>
@@ -214,12 +217,12 @@
         v-if="columns[12].visible"
       >
         <template slot-scope="scope">
-          <img
-            :src="scope.row.imgSrc"
+          <el-image
+          :src="scope.row.imgSrc"
+            :preview-src-list="[scope.row.imgSrc,scope.row.imgSrc]"
             v-if="scope.row.imgSrc"
-            alt="imgSrc"
-            width="100"
-          />
+          >
+          </el-image>
           <span v-else>没有图片</span>
         </template>
       </el-table-column>

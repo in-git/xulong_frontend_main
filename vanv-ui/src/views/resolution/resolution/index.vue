@@ -1,6 +1,5 @@
 <template>
   <div class="app-container">
-
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
         <el-button
@@ -10,7 +9,8 @@
           size="mini"
           @click="handleAdd"
           v-hasPermi="['resolution:resolution:add']"
-        >新增</el-button>
+          >新增</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -21,7 +21,8 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['resolution:resolution:edit']"
-        >修改</el-button>
+          >修改</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -32,7 +33,8 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['resolution:resolution:remove']"
-        >删除</el-button>
+          >删除</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -40,25 +42,73 @@
           plain
           icon="el-icon-download"
           size="mini"
-		  :loading="exportLoading"
+          :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['resolution:resolution:export']"
-        >导出</el-button>
+          >导出</el-button
+        >
       </el-col>
-      <right-toolbar :showSearch.sync="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <right-toolbar
+        :showSearch.sync="showSearch"
+        @queryTable="getList"
+        :columns="columns"
+      ></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="resolutionList" @selection-change="handleSelectionChange">
+    <el-table
+      v-loading="loading"
+      :data="resolutionList"
+      @selection-change="handleSelectionChange"
+    >
       <el-table-column type="selection" width="55" align="center" />
-	  <el-table-column type="index" :index="tableIndex" width="50"/>
-      <el-table-column label="主键" align="center" prop="resolutionId" v-if="columns[0].visible"/>
-      <el-table-column label="宽度" align="center" prop="width" v-if="columns[1].visible"/>
-      <el-table-column label="高度" align="center" prop="height" v-if="columns[2].visible"/>
-      <el-table-column label="尺寸描述" align="center" prop="description" v-if="columns[3].visible"/>
-      <el-table-column label="价签DPI" align="center" prop="dpi" v-if="columns[4].visible"/>
-      <el-table-column label="缩放尺寸" align="center" prop="scale" v-if="columns[5].visible"/>
-      <el-table-column label="是否需要翻转" align="center" prop="toRotate" v-if="columns[6].visible"/>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column type="index" :index="tableIndex" width="50" />
+      <el-table-column
+        label="主键"
+        align="center"
+        prop="resolutionId"
+        v-if="columns[0].visible"
+      />
+      <el-table-column
+        label="宽度"
+        align="center"
+        prop="width"
+        v-if="columns[1].visible"
+      />
+      <el-table-column
+        label="高度"
+        align="center"
+        prop="height"
+        v-if="columns[2].visible"
+      />
+      <el-table-column
+        label="尺寸描述"
+        align="center"
+        prop="description"
+        v-if="columns[3].visible"
+      />
+      <el-table-column
+        label="价签DPI"
+        align="center"
+        prop="dpi"
+        v-if="columns[4].visible"
+      />
+      <el-table-column
+        label="缩放尺寸"
+        align="center"
+        prop="scale"
+        v-if="columns[5].visible"
+      />
+      <el-table-column
+        label="是否需要翻转"
+        align="center"
+        prop="toRotate"
+        v-if="columns[6].visible"
+      />
+      <el-table-column
+        label="操作"
+        align="center"
+        class-name="small-padding fixed-width"
+      >
         <template slot-scope="scope">
           <el-button
             size="mini"
@@ -66,20 +116,22 @@
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['resolution:resolution:edit']"
-          >修改</el-button>
+            >修改</el-button
+          >
           <el-button
             size="mini"
             type="text"
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['resolution:resolution:remove']"
-          >删除</el-button>
+            >删除</el-button
+          >
         </template>
       </el-table-column>
     </el-table>
 
     <pagination
-      v-show="total>0"
+      v-show="total > 0"
       :total="total"
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
@@ -96,7 +148,11 @@
           <el-input v-model="form.height" placeholder="请输入高度" />
         </el-form-item>
         <el-form-item label="尺寸描述" prop="description">
-          <el-input v-model="form.description" type="textarea" placeholder="请输入内容" />
+          <el-input
+            v-model="form.description"
+            type="textarea"
+            placeholder="请输入内容"
+          />
         </el-form-item>
         <el-form-item label="价签DPI" prop="dpi">
           <el-input v-model="form.dpi" placeholder="请输入价签DPI" />
@@ -119,12 +175,18 @@
 </template>
 
 <script>
-import { listResolution, getResolution, delResolution, addResolution, updateResolution, exportResolution } from "@/api/resolution/resolution";
+import {
+  listResolution,
+  getResolution,
+  delResolution,
+  addResolution,
+  updateResolution,
+  exportResolution,
+} from "@/api/resolution/resolution";
 
 export default {
   name: "Resolution",
-  components: {
-  },
+  components: {},
   data() {
     return {
       // 遮罩层
@@ -151,14 +213,14 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
-          isAsc: 'desc',
-          orderByColumn: 'resolution_id',
+        isAsc: "desc",
+        orderByColumn: "resolution_id",
         width: undefined,
         height: undefined,
         description: undefined,
         dpi: undefined,
         scale: undefined,
-        toRotate: undefined
+        toRotate: undefined,
       },
       // 列信息
       columns: [
@@ -168,25 +230,21 @@ export default {
         { key: 3, label: `尺寸描述`, visible: true },
         { key: 4, label: `价签DPI`, visible: true },
         { key: 5, label: `缩放尺寸`, visible: true },
-        { key: 6, label: `是否需要翻转`, visible: true }
+        { key: 6, label: `是否需要翻转`, visible: true },
       ],
       // 表单参数
       form: {},
       // 表单校验
       rules: {
-        width: [
-          { required: true, message: "宽度不能为空", trigger: "blur" }
-        ],
-        height: [
-          { required: true, message: "高度不能为空", trigger: "blur" }
-        ],
+        width: [{ required: true, message: "宽度不能为空", trigger: "blur" }],
+        height: [{ required: true, message: "高度不能为空", trigger: "blur" }],
         scale: [
-          { required: true, message: "缩放尺寸不能为空", trigger: "blur" }
+          { required: true, message: "缩放尺寸不能为空", trigger: "blur" },
         ],
         toRotate: [
-          { required: true, message: "是否需要翻转不能为空", trigger: "blur" }
-        ]
-      }
+          { required: true, message: "是否需要翻转不能为空", trigger: "blur" },
+        ],
+      },
     };
   },
   created() {
@@ -194,14 +252,14 @@ export default {
   },
   methods: {
     tableIndex(index) {
-        let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
-        let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值
-        return index + 1 + (curPage - 1) * limitPage;
+      let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
+      let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值
+      return index + 1 + (curPage - 1) * limitPage;
     },
     /** 查询resolution列表 */
     getList() {
       this.loading = true;
-      listResolution(this.queryParams).then(response => {
+      listResolution(this.queryParams).then((response) => {
         this.resolutionList = response.rows;
         this.total = response.total;
         this.loading = false;
@@ -225,7 +283,7 @@ export default {
         scale: undefined,
         updateBy: undefined,
         updateTime: undefined,
-        toRotate: 0
+        toRotate: 0,
       };
       this.resetForm("form");
     },
@@ -241,9 +299,9 @@ export default {
     },
     // 多选框选中数据
     handleSelectionChange(selection) {
-      this.ids = selection.map(item => item.resolutionId)
-      this.single = selection.length!==1
-      this.multiple = !selection.length
+      this.ids = selection.map((item) => item.resolutionId);
+      this.single = selection.length !== 1;
+      this.multiple = !selection.length;
     },
     /** 新增按钮操作 */
     handleAdd() {
@@ -254,8 +312,8 @@ export default {
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
-      const resolutionId = row.resolutionId || this.ids
-      getResolution(resolutionId).then(response => {
+      const resolutionId = row.resolutionId || this.ids;
+      getResolution(resolutionId).then((response) => {
         this.form = response.data;
         this.open = true;
         this.title = "修改resolution";
@@ -263,16 +321,16 @@ export default {
     },
     /** 提交按钮 */
     submitForm() {
-      this.$refs["form"].validate(valid => {
+      this.$refs["form"].validate((valid) => {
         if (valid) {
           if (this.form.resolutionId != null) {
-            updateResolution(this.form).then(response => {
+            updateResolution(this.form).then((response) => {
               this.msgSuccess("修改成功");
               this.open = false;
               this.getList();
             });
           } else {
-            addResolution(this.form).then(response => {
+            addResolution(this.form).then((response) => {
               this.msgSuccess("新增成功");
               this.open = false;
               this.getList();
@@ -284,32 +342,40 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const resolutionIds = row.resolutionId || this.ids;
-      this.$confirm('是否确认删除resolution编号为"' + resolutionIds + '"的数据项?', "警告", {
+      this.$confirm(
+        '是否确认删除resolution编号为"' + resolutionIds + '"的数据项?',
+        "警告",
+        {
           confirmButtonText: "确定",
           cancelButtonText: "取消",
-          type: "warning"
-        }).then(function() {
+          type: "warning",
+        }
+      )
+        .then(function () {
           return delResolution(resolutionIds);
-        }).then(() => {
+        })
+        .then(() => {
           this.getList();
           this.msgSuccess("删除成功");
-        })
+        });
     },
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      this.$confirm('是否确认导出所有resolution数据项?', "警告", {
-          confirmButtonText: "确定",
-          cancelButtonText: "取消",
-          type: "warning"
-        }).then(() => {
+      this.$confirm("是否确认导出所有resolution数据项?", "警告", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
           this.exportLoading = true;
           return exportResolution(queryParams);
-        }).then(response => {
+        })
+        .then((response) => {
           this.download(response.msg);
           this.exportLoading = false;
-        })
-    }
-  }
+        });
+    },
+  },
 };
 </script>
