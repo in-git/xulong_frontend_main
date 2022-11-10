@@ -356,7 +356,7 @@ public class EptTemplateController extends BaseController {
         for (TagPhotoVo tpvLocal : tagPricePhotos) {
             lngGoodsId = tpvLocal.getGoodsId();
             lngPriceTagId = tpvLocal.getTagId();
-            EptPriceTag priceTag = iEptPriceTagService.getById(lngPriceTagId);
+            EptPriceTag priceTag = iEptPriceTagService.getById(lngPriceTagId); //Nov 07, 2022 Mon 14:55
 
             if (iToRotate == 0) {
                 strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0);
