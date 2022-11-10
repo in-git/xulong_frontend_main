@@ -80,6 +80,7 @@ public class EptPriceTagController extends BaseController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:list')")
     @GetMapping("/list")
     public TableDataInfo<EptPriceTagVo> list(@Validated EptPriceTagQueryBo bo) {
+        System.out.println(iEptPriceTagService.queryPageList(bo).toString());
         return iEptPriceTagService.queryPageList(bo);
     }
 
