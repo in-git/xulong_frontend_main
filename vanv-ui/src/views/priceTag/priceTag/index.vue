@@ -373,7 +373,7 @@
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="warning" v-if="batchMode.show" @click="addMoreTag"
-          >批量绑定
+          >批量新增
         </el-button>
         <el-button type="primary" @click="submitForm" v-else>确 定</el-button>
         <el-button @click="cancel">取 消</el-button>

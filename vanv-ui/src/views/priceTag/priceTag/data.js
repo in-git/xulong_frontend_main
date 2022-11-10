@@ -152,9 +152,9 @@ export default {
       var { number } = this.batchMode;
       var arr = new Array(number).fill(0);
       var i = 0;
-      console.log(arr, this.form);
+      this.open = false;
       var stop = setInterval(() => {
-        if (i++ < arr.length) {
+        if (i++ < arr.length-1) {
           this.form.tagCode++;
           addPriceTag(this.form).then((res) => {
             if (res.code == 200) {
@@ -163,7 +163,6 @@ export default {
           });
         } else {
           this.getList();
-          this.open = false;
           clearInterval(stop);
           this.msgSuccess("新增成功");
         }
