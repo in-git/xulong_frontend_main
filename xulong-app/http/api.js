@@ -3,8 +3,8 @@ export const login = function(data) {
 	return Request.post("login", data)
 }
 /* 商品列表 */
-export const goodsList = function() {
-	return Request.get("goods/goods/list")
+export const goodsList = function(query) {
+	return Request.get("goods/goods/list",query)
 }
 
 // 查询价签管理列表
@@ -25,10 +25,22 @@ export function getInfo() {
 
 
 export function listSendqueue(query) {
-	return Request.get('/sendqueue/sendqueue/list')
+	return Request.get('/sendqueue/sendqueue/list',query)
 }
 
 // 查询基站管理列表
 export function listStation(query) {
-	return Request.get('/station/station/list')
+	return Request.get('/station/station/list',query)
+}
+/* 模板列表 */
+export function listTemplate(query){
+	return Request.get("/template/template/list",query)
+}
+// 保存下发
+export function saveAndSend (data){
+	return Request.put('/priceTag/priceTag/saveAndSend',data)
+}
+// 更新价签
+export function updatePriceTag(data) {
+		return Request.put('/priceTag/priceTag',data)
 }

@@ -99,6 +99,9 @@ export default {
         tagColor: [
           { required: true, message: "价签颜色不能为空", trigger: "blur" },
         ],
+        stationId: [
+          { required: true, message: "区域ID不能为空", trigger: "blur" },
+        ],
       },
       /* 价签尺寸列表 */
       resolutionList: [],

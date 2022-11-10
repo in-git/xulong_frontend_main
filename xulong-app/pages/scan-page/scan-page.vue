@@ -3,15 +3,18 @@
 		<x-container title="快速绑定">
 			<uni-card title="绑定价签" margin="10px 0px">
 				<view class="photo-container">
-					<view class="flex flex-s h-100" @click="scanDeviceCode" v-if="!deviceCode">
-						<uni-icons type="image-filled" size="60"></uni-icons>
+					<view class="flex flex-s h-100" @click="scanDeviceCode" v-if="!current.tagCode">
+						<uni-icons type="plus-filled" size="48"></uni-icons>
 					</view>
-					<view class="flex flex-s h-100">
+					<view class="flex flex-s h-100" v-else>
+						
 						<view class="">
-							{{deviceCode}}
-						</view>
-						<view class="block">
-							<button size="mini">重新扫描</button>
+							<view class="inline-block">
+								{{current.tagCode}}
+							</view>
+							<view>
+								<button size="mini" @click="scanDeviceCode">重新扫描</button>
+							</view>
 						</view>
 					</view>
 				</view>
@@ -19,54 +22,105 @@
 
 			<uni-card title="绑定商品" margin="10px 0px">
 				<view class="photo-container">
-					<view class="flex flex-s h-100" @click="scanGoodsCode" v-if="!goodsCode">
-						<uni-icons type="image-filled" size="60"></uni-icons>
+					<view class="flex flex-s h-100" @click="scanGoodsCode" v-if="!current.goodsId">
+						<uni-icons type="plus-filled" size="48"></uni-icons>
 					</view>
-					<view class="flex flex-s h-100">
-						<view class="block">
-							{{goodsCode}}
+					<view class="flex flex-s h-100" v-else>
+						<view class="">
+							<view class="inline-block">
+								{{current.goodsId}}
+							</view>
+							<view>
+								<button size="mini" @click="scanGoodsCode">重新扫描</button>
+							</view>
 						</view>
-						<button size="mini">重新扫描</button>
 					</view>
 				</view>
 			</uni-card>
+			<view>
+				<uni-data-select label="选择模板" clear v-model="current.templateId" :localdata="templateOptions"
+					@change="selectItem">
+				</uni-data-select>
+			</view>
+			<uni-card margin="10px 0px" class="text-center preview-card " title="预览图">
+				<view class="flex flex-s">
+					<uni-icons type="image-filled" size="60"></uni-icons>
+				</view>
+			</uni-card>
 
+			<button class="save flex flex-s" @click="save">保存</button>
 		</x-container>
 	</view>
 </template>
 
 <script>
+	import {
+		getPriceTag,
+		listTemplate,
+		updatePriceTag
+	} from '../../http/api';
 	export default {
 		data() {
 			return {
 				// 扫描到设备的码
-				deviceCode: "",
-				goodsCode: ""
+				templateOptions: [],
+				current: {
+					templateId: "",
+					goodsId: "",
+					tagCode: ""
+				}
 			};
 		},
-		
+		mounted() {
+			listTemplate().then(res => {
+				var templateList = res.rows
+				templateList.forEach(templateItem => {
+					this.templateOptions.push({
+						value: templateItem.templateId,
+						text: templateItem.templateName
+					})
+				})
+			})
+		},
 		methods: {
+			save() {
+				console.log(this.current);
+				updatePriceTag(this.current).then(res => {
+					console.log(res);
+				})
+			},
+			selectItem(item) {
+				console.log(item);
+				// this.current.templateId = item.templateId
+			},
 			clickLeft() {
 				uni.navigateBack({
 					delta: 1
 				});
 			},
+			// 扫描到价签后,获取当下价签的数据
 			scanDeviceCode() {
+				
+				getPriceTag("1587016260073844738").then(tagInfo => {
+					console.log(tagInfo);
+				})
+				
 				uni.scanCode({
 					success: (res) => {
-						this.deviceCode = res.result
+						this.current.tagCode = res.result
+						console.log("chenggong");
+			
 					},
 				})
 			},
 			scanGoodsCode() {
 				uni.scanCode({
 					success: (res) => {
-						this.goodsCode = res.result
+						this.current.goodsId = res.result
 					},
 					fail() {
 						uni.showToast({
-							title:"失败",
-							
+							title: "失败",
 						})
 					}
 				})
@@ -77,6 +131,14 @@
 
 <style lang="scss">
 	.photo-container {
-		height: 200rpx;
+		height: 100rpx;
+	}
+
+	.preview-card {
+		min-height: 300rpx;
+	}
+
+	.save {
+		height: 80rpx;
 	}
 </style>

@@ -37,15 +37,17 @@
 			}
 		},
 		mounted() {
-			const token = uni.getStorageSync("token")
-			if (token) {
-				uni.navigateTo({
-					url: '/pages/home/home',
-				});
-			}
+			this.login()
 		},
 		methods: {
 			login() {
+				const token = uni.getStorageSync("token")
+				if (token) {
+					uni.navigateTo({
+						url: '/pages/home/home',
+					});
+					return
+				}
 				login({
 					username: this.username,
 					password: this.password,
@@ -54,8 +56,11 @@
 						return
 					}
 					uni.setStorageSync('token', res.data.token);
-				}).catch(err=>{
+				}).catch(err => {
 					console.log(err.data);
+					uni.showToast({
+						title: "错误"
+					})
 				})
 			},
 			goHome() {
