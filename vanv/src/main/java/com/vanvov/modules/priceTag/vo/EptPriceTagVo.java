@@ -42,6 +42,9 @@ public class EptPriceTagVo {
 	@Excel(name = "模板名称")
 	@ApiModelProperty("模板名称")
 	private String templateName;
+	/** 基站Id */
+	@ApiModelProperty("基站Id")
+	private Long stationId;
 	/** MAC地址 */
 	@Excel(name = "MAC地址")
 	@ApiModelProperty("MAC地址")

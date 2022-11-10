@@ -9,6 +9,7 @@ import cn.hutool.core.util.ObjectUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.core.page.TableDataInfo;
@@ -26,6 +27,7 @@ import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.mapper.EptSendQueueMapper;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
+import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.vo.TagPhotoVo;
 import com.vanvov.quartz.task.SendQueueTask;
@@ -85,14 +87,15 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         info.setExpand(expand);
 
         //Begin on Nov 09, 2022 15:06 ...
-        /*
         QueryWrapper<EptPriceTag> tagQueryWrapper = new QueryWrapper<>();
         tagQueryWrapper.eq("tag_code", tagCode);
         EptPriceTag priceTag = iEptPriceTagService.getOne(tagQueryWrapper);
         if (priceTag != null) {
-            info.setStationNum(iEptStationService.getById(priceTag.getStationId()).getStationNum());
+            EptStation stationOfPriceTag = iEptStationService.getById(priceTag.getStationId());
+            if (stationOfPriceTag != null) {
+                info.setStationNum(stationOfPriceTag.getStationNum());
+            }
         }
-        */
         //End on Nov 09, 2022 15:13
 
         return JSONObject.toJSONString(info, SerializerFeature.WriteMapNullValue);
