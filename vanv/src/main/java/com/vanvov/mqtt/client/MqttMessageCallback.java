@@ -41,7 +41,7 @@ public class MqttMessageCallback implements MqttCallbackExtended {
         ///log.info("topic:{}; message:{}", topic, msg); ///信息量大，内容基本无用（夹杂基站状态/心跳包等）
         JSONObject jo = JSONUtil.parseObj(msg);
         String strActionName = jo.getStr("action");
-        if (strActionName.equalsIgnoreCase("priceTagUpdated")) { ///received
+        if (strActionName.equalsIgnoreCase("priceTagInfo")) { ///priceTagUpdated    eptUpdateReceived
             //log.info("订阅主题:{}; 接收消息:{}", topic, msg); ///只打印此WEB应用（从基站）订阅的价签“已更新”的消息
             log.info("{}：{}", topic, msg); //...
         } ///

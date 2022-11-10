@@ -19,10 +19,10 @@ import java.util.Date;
 /**
  * @description: 对基站收到下发数据后立即发出的应答数据包进行处理
  * @author: zsj
- * @create: 2022-11-09 16:16
+ * @create: 2022-11-09 16:16/2022-11-10 17:28
  */
-@Service("received")
-public class ReceivedHandler implements MqttMessageHandler {
+@Service("eptUpdateReceived")
+public class EptUpdateReceivedHandler implements MqttMessageHandler {
 
     @Autowired
     private IEptSendQueueService sendQueueService;
@@ -55,7 +55,7 @@ public class ReceivedHandler implements MqttMessageHandler {
                 int iPreviousPacketNumber = Integer.parseInt(strPreviousPacketSN);
                 int iCurrentPacketNumber = Integer.parseInt(strCurrentPacketSN);
 
-                if (iCurrentPacketNumber == iPreviousPacketNumber + 1) {
+                if (iCurrentPacketNumber == iPreviousPacketNumber/* + 1*/) {
                     one.setStationNum(info.getStationNum());
                     one.setStatus(QueueStatus.UPDATED.getVal());
                     one.setDoneTime(new Date());
