@@ -67,6 +67,7 @@ export default {
         imgSrc: undefined,
         soc: undefined,
         centigrade: undefined,
+        stationId:undefined
       },
       // 列信息
       columns: [
@@ -83,8 +84,9 @@ export default {
         { key: 10, label: `价签状态`, visible: true },
         { key: 11, label: `价签图片`, visible: true },
         { key: 12, label: `价签图片url`, visible: true },
-        { key: 13, label: `剩余电量`, visible: true },
+        { key: 13, label: `剩余电量`, visible: false },
         { key: 14, label: `摄氏温度`, visible: false },
+        { key: 15, label: `基站ID`, visible: true },
       ],
       // 表单参数
       form: {},
@@ -138,9 +140,8 @@ export default {
       listArea().then((res) => {
         var rows = res.rows;
         rows.filter((item) => {
-          console.log(item);
           this.areaList.push({
-            value: item.areaId,
+            value: item.areaName,
             label: item.areaName,
           });
         });
@@ -179,6 +180,7 @@ export default {
       listResolution({}).then((res) => {
         /* 组装价签尺寸列表 */
         var rows = res.rows;
+        console.log(rows,"resresresres");
         for (const key in rows) {
           var { resolutionId, height, width, description } = rows[key];
           var item = {

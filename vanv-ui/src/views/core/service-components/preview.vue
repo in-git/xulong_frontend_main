@@ -44,7 +44,7 @@
       </div>
       <!-- 操作 -->
       <div class="flex justify-right mt-4">
-        <div class="mr-4">
+        <!-- <div class="mr-4">
           <el-dropdown>
             <span class="el-dropdown-link">
               <el-button type="text" size="mini">
@@ -57,7 +57,7 @@
               <el-dropdown-item>下载成BMP</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
-        </div>
+        </div> -->
         <el-button
           type="primary"
           @click="saveTpl"

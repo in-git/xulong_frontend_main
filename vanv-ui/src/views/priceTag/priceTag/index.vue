@@ -103,6 +103,18 @@
         v-if="columns[0].visible"
       />
       <el-table-column
+        label="基站ID"
+        align="center"
+        prop="stationId"
+        v-if="columns[15].visible"
+      >
+        <template slot-scope="scope">
+          <span v-if="scope.row.stationId">{{ scope.row.stationId }}</span>
+          <span v-else class="text-red">未绑定基站</span>
+        </template>
+      </el-table-column>
+
+      <el-table-column
         label="价签code"
         align="center"
         prop="tagCode"
@@ -218,8 +230,8 @@
       >
         <template slot-scope="scope">
           <el-image
-          :src="scope.row.imgSrc"
-            :preview-src-list="[scope.row.imgSrc,scope.row.imgSrc]"
+            :src="scope.row.imgSrc"
+            :preview-src-list="[scope.row.imgSrc, scope.row.imgSrc]"
             v-if="scope.row.imgSrc"
           >
           </el-image>
@@ -317,10 +329,10 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="选择区域" prop="stationId">
+        <el-form-item label="选取基站" prop="stationId">
           <el-select
             v-model="form.stationId"
-            placeholder="选择区域"
+            placeholder="选取基站"
             clearable
             size="small"
           >
