@@ -1,10 +1,9 @@
 package com.vanvov.mqtt.service;
 
 import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.text.CharSequenceUtil;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.priceTag.bo.PriceTag;
 import com.vanvov.modules.priceTag.bo.PriceTagInfo;
@@ -71,20 +70,25 @@ public class PriceTagInfoHandler implements MqttMessageHandler{
                 if (tagLocal.getPacketSn() != null) {
                     // tagCode须作截断匹配处理...
 
-                    SFunction<EptSendQueue, String> sFunction = new SFunction<EptSendQueue, String>() {
-                        private static final long serialVersionUID = -7239843351974194033L;
+                    // 报错：**.BuilderException: Error evaluating expression 'ew.sqlSegment != null and ew.sqlSegment != '' and ew.nonEmptyOfWhere' ... Didn't start with 'is', 'get' or 'set'.
+                    //SFunction<EptSendQueue, String> sFunction = new SFunction<EptSendQueue, String>() {
+                    //    private static final long serialVersionUID = -7239843351974194033L;
 
-                        @Override
-                        public String apply(EptSendQueue queue) {
-                            return CharSequenceUtil.subSufByLength(queue.getTagCode(), Math.min(queue.getTagCode().length(), 10));
-                        }
-                    };
+                    //    @Override
+                    //    public String apply(EptSendQueue queue) {
+                    //        return CharSequenceUtil.subSufByLength(queue.getTagCode(), Math.min(queue.getTagCode().length(), 10));
+                    //    }
+                    //};
+                    //SFunction<EptSendQueue, String> sFunction = (SFunction<EptSendQueue, String>) queue -> CharSequenceUtil.subSufByLength(queue.getTagCode(), Math.min(queue.getTagCode().length(), 10));
 
-                    EptSendQueue oneSendQueue = iEptSendQueueService.lambdaQuery()
-                            .eq(sFunction, tagLocal.getTagCode())
-                            .eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal())
-                            .eq(EptSendQueue::getPacketSn, tagLocal.getPacketSn() - 1)
-                            .one();
+                    //EptSendQueue oneSendQueue = iEptSendQueueService.lambdaQuery()
+                    //        .eq(sFunction, tagLocal.getTagCode())
+                    //        .eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal())
+                    //        .eq(EptSendQueue::getPacketSn, tagLocal.getPacketSn() - 1)
+                    //        .one();
+                    QueryWrapper<EptSendQueue> queryWrapper = new QueryWrapper<>();
+                    queryWrapper.eq("status", QueueStatus.UPDATING.getVal()).eq("packet_sn", tagLocal.getPacketSn() - 1).apply("substring(tag_code, GREATEST(-1 * char_length(tag_code), -10)) = {0}", tagLocal.getTagCode());
+                    EptSendQueue oneSendQueue = iEptSendQueueService.getOne(queryWrapper);
 
                     if (oneSendQueue != null) {
                         oneSendQueue.setStatus(QueueStatus.UPDATED.getVal());
