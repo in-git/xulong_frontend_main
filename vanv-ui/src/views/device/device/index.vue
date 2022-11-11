@@ -168,9 +168,9 @@
           >
             <!-- 价签信息 -->
             <div
-              class="text-center flex justify-between tag-info px-2 py-1 cursor-pointer"
+              class="text-center flex justify-between tag-info px-2 cursor-pointer py-3"
             >
-              <el-tooltip content="点击复制价签ID" placement="top-start">
+              <!-- <el-tooltip content="点击复制价签ID" placement="top-start">
                 <div>
                   <el-tag
                     v-text="`ID:${v.tagCode}`"
@@ -179,14 +179,14 @@
                     class="text-black text-bold"
                   ></el-tag>
                 </div>
-              </el-tooltip>
-              <el-badge :value="k+1">
+              </el-tooltip> -->
+              <!-- <el-badge :value="k+1">
                 <el-tag
                   v-text="`序号`"
                   size="mini"
                   class="text-black text-bold"
                 ></el-tag>
-              </el-badge>
+              </el-badge> -->
             </div>
             <!-- 首页显示的图片 -->
             <div
@@ -200,112 +200,52 @@
               class="flex justify-between no-tag-photo flex-s relative cursor-pointer text-10"
               v-else
             >
-              <div class="outline py-1 px-4 mt-7 text-center">
+              <div class="text-center">
                 <div>
                   <i class="el-icon-info text-22 text-warning"></i>
                 </div>
-                <div class="mt-2">双击此处进行绑定</div>
+                <div class="mt-2">未绑定价签</div>
               </div>
             </div>
 
-            <!-- 商品名 -->
-            <div class="mt-1 flex justify-between align-center px-2">
-              <div class="flex">
-                <div class="text-bold text-14 mr-2 flex align-center">
-                  <div class="mr-2 goods-name text-nowrap">
-                    <i class="el-icon-s-goods"></i>
-                    <span v-if="v.goodsName" class="text-nowrap">
-                      {{ v.goodsName }}
-                    </span>
-                    <span v-else class="text-red">未绑定</span>
+            <!-- 信息列表 -->
+            <div class="info-list">
+              <div class="mt-2 px-4">
+                <div
+                  class="text-bold text-14 flex justify-between align-center"
+                >
+                  <div @click.stop="copy(v.tagCode)" class="cursor-pointer">
+                    {{ v.tagCode.slice(8, 18) }}
                   </div>
                 </div>
+                <el-divider class="my-2"></el-divider>
               </div>
-              <div v-if="v.templateId" class="binding-tag flex flex-s">
-                <el-tooltip
-                  effect="dark"
-                  :content="!!v.templateName ? v.templateName : '模板已删除'"
-                  placement="top-start"
-                >
-                  <el-button size="mini" type="text" @click="editTemplate(v)">
-                    <x-text
-                      :text="v.templateName"
-                      v-if="!!v.templateName && !!v.templateId"
-                      class="text-gray"
-                      :w="60"
-                    ></x-text>
-                    <span v-else class="text-red" @click.stop="router('/core')">
-                      模板已删除
-                    </span>
-                  </el-button>
-                </el-tooltip>
+              <div class="px-4 flex flex-col gr-2 justify-between">
+                <div class="flex info">
+                  <div>绑定商品:</div>
+                  <div class="text-gray info" v-if="v.goodsName">
+                    {{ v.goodsName }}
+                  </div>
+                  <div v-else class="text-red">未绑定</div>
+                </div>
+                <div class="flex info">
+                  <div>是否在线:</div>
+                  <div class="text-green" v-if="v.status == 0">在线</div>
+                  <div v-else class="info">不在线</div>
+                </div>
+                <div class="flex info">
+                  <div>绑定模板:</div>
+                  <div class="text-gray" v-if="v.templateName">
+                    {{ v.templateName }}
+                  </div>
+                  <div v-else>未绑定模板</div>
+                </div>
               </div>
-              <div v-else class="text-gray">
-                <el-button size="mini" type="text" @click="router('/core')">
-                  <span class="text-gray">画模板</span>
+              <div class="actions py-1 mt-2 px-4 flex justify-between">
+                <el-button size="mini" circle icon="el-icon-delete"></el-button>
+                <el-button type="primary" size="mini" @click="openBindView(v)">
+                  绑定
                 </el-button>
-              </div>
-            </div>
-            <el-divider class="my-0"></el-divider>
-            <!-- 底部信息 -->
-            <div
-              class="flex align-center justify-between text-center px-2 tag-actions"
-            >
-              <div class="flex flex-col justify-between">
-                <div class="text-center text-14 text-bold text-warning">-</div>
-                <div>
-                  <img
-                    src="@/assets/images/temperature.svg"
-                    alt="temperature"
-                    width="14"
-                  />
-                </div>
-              </div>
-
-              <el-divider direction="vertical"></el-divider>
-              <div class="flex flex-col justify-between">
-                <div>
-                  <span class="text-14 text-bold text-green">-</span>
-                  <div>
-                    <img
-                      src="@/assets/images/battery.svg"
-                      alt="battery"
-                      width="6"
-                    />
-                  </div>
-                </div>
-              </div>
-              <el-divider direction="vertical"></el-divider>
-              <!-- 在线状态 -->
-              <div class="flex align-center flex-col" v-if="v.status == 0">
-                <el-tooltip content="在线" placement="top-start">
-                  <img src="@/assets/images/router-online.svg" width="20" />
-                </el-tooltip>
-              </div>
-
-              <!-- 离线状态 -->
-
-              <!-- 在线状态 -->
-              <div class="flex align-center flex-col cursor-pointer" v-else>
-                <el-tooltip content=" 离线" placement="top-start">
-                  <img src="@/assets/images/router.svg" width="20" />
-                </el-tooltip>
-              </div>
-              <el-divider direction="vertical"></el-divider>
-              <div ref="action">
-                <el-tooltip
-                  content="鼠标右键同样可以呼出"
-                  placement="top-start"
-                >
-                  <el-button
-                    type="primary"
-                    size="mini"
-                    @click.stop="itemContextmenu(v, k)"
-                    class="py-1 px-2"
-                  >
-                    <span>操作</span>
-                  </el-button>
-                </el-tooltip>
               </div>
             </div>
           </li>

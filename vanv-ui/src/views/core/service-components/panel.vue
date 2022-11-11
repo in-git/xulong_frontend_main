@@ -26,7 +26,7 @@
             circle
             type="primary"
             icon="el-icon-house"
-            @click="$router.push('/')"
+            @click="$router.back()"
           >
           </el-button>
         </el-tooltip>
