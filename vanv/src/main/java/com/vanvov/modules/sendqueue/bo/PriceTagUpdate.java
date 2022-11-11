@@ -59,4 +59,10 @@ public class PriceTagUpdate {
      * Added by zsj on Nov 09, 2022 15:04
      * */
     private String stationNum;
+
+    /**
+     * 包流号
+     * Added by zsj on Nov 11, 2022 14:24
+     * */
+    private Integer packetSn;
 }

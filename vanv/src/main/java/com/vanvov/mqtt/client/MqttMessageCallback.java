@@ -5,6 +5,7 @@ import cn.hutool.json.JSONUtil;
 import com.vanvov.mqtt.service.MqttMessageHandler;
 import com.vanvov.mqtt.service.MqttMessageHandlerFactory;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.eclipse.paho.client.mqttv3.IMqttDeliveryToken;
 import org.eclipse.paho.client.mqttv3.MqttCallbackExtended;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
@@ -41,7 +42,7 @@ public class MqttMessageCallback implements MqttCallbackExtended {
         ///log.info("topic:{}; message:{}", topic, msg); ///信息量大，内容基本无用（夹杂基站状态/心跳包等）
         JSONObject jo = JSONUtil.parseObj(msg);
         String strActionName = jo.getStr("action");
-        if (strActionName.equalsIgnoreCase("priceTagInfo")) { ///priceTagUpdated    eptUpdateReceived
+        if (StringUtils.equalsAnyIgnoreCase(strActionName, "priceTagInfo", "eptUpdateReceived")) { ///priceTagUpdated
             //log.info("订阅主题:{}; 接收消息:{}", topic, msg); ///只打印此WEB应用（从基站）订阅的价签“已更新”的消息
             log.info("{}：{}", topic, msg); //...
         } ///

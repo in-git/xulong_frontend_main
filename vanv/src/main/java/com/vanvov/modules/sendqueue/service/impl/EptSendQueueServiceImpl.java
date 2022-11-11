@@ -6,6 +6,7 @@ import cn.hutool.core.lang.Validator;
 import cn.hutool.core.text.CharSequenceUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.ObjectUtil;
+import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -87,18 +88,46 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         info.setExpand(expand);
 
         //Begin on Nov 09, 2022 15:06 ...
+
         QueryWrapper<EptPriceTag> tagQueryWrapper = new QueryWrapper<>();
         tagQueryWrapper.eq("tag_code", tagCode);
+
         EptPriceTag priceTag = iEptPriceTagService.getOne(tagQueryWrapper);
+
         if (priceTag != null) {
             EptStation stationOfPriceTag = iEptStationService.getById(priceTag.getStationId());
+
             if (stationOfPriceTag != null) {
                 info.setStationNum(stationOfPriceTag.getStationNum());
             }
         }
+
         //End on Nov 09, 2022 15:13
 
         return JSONObject.toJSONString(info, SerializerFeature.WriteMapNullValue);
+    }
+
+    /**
+     * 生成价签刷新的下发数据
+     * @param goods 商品信息 包含expend
+     * @param queueId 下发队列的主键
+     * @param tagCode 价签编号
+     * @param imageStr 模板图base64
+     * @param packetSN 包流号
+     * @return String 待发送的更新价签的数据（json格式）
+     * @remark Added by zsj on Nov 11, 2022 Fri 13:50
+     */
+    @Override
+    public String genSendJson(EptGoods goods, Long queueId, String tagCode, String imageStr, int packetSN) {
+        String strWithoutPacketSN = this.genSendJson(goods, queueId, tagCode, imageStr);
+
+        PriceTagUpdate priceTagUpdate = JSON.parseObject(strWithoutPacketSN, PriceTagUpdate.class);
+
+        priceTagUpdate.setPacketSn(packetSN);
+
+        String strResult = JSONObject.toJSONString(priceTagUpdate, SerializerFeature.WriteMapNullValue);
+
+        return strResult;
     }
 
     /**
@@ -106,6 +135,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
      * @param goodsId 商品Id
      * @remark （Oct 24，2022 Mon）例会中决定，改为立即下发，不作逻辑判断（详情参见方法体中注释）
      * 更新模板引起的【批量更新】最终调用本方法，或者【保存&下发】（单个价签更新）最终调用本方法，再或者修改商品也会调用本方法（tagId传的是null）进行下发
+     * 改为由其他两个重载方法实现（+被调用）
      */
     @Override
     public void saveSendQueue(Long tagId, Long goodsId) {
@@ -251,6 +281,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
         for (TagPhotoVo tagPhotoLocal : tagPhotoVos) {
             queueId = IdUtil.getSnowflake(1, 1).nextId();
+            int iPacketSN = (int)(255 * Math.random()); //价签设备端，采用尽可能短的空间（1个字节）存放包流号（By zsj on Nov 11, 2022 Fri 11:56）
             eptGoods = iEptGoodsService.getById(tagPhotoLocal.getGoodsId());
 
             eptSendQueue = new EptSendQueue();
@@ -260,11 +291,11 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
             eptSendQueue.setGoodsId(tagPhotoLocal.getGoodsId());
             eptSendQueue.setGoodsName(eptGoods.getGoodsName());
             eptSendQueue.setRetailPrice(eptGoods.getRetailPrice());
-            eptSendQueue.setSendJson(this.genSendJson(eptGoods, queueId, tagPhotoLocal.getTagCode(), tagPhotoLocal.getTagPhoto()));
+            eptSendQueue.setSendJson(this.genSendJson(eptGoods, queueId, tagPhotoLocal.getTagCode(), tagPhotoLocal.getTagPhoto(), iPacketSN));
             eptSendQueue.setStatus(QueueStatus.TODO.getVal());
             eptSendQueue.setTagCode(tagPhotoLocal.getTagCode());
             eptSendQueue.setTagResolution(tagPhotoLocal.getTagResolution());
-            eptSendQueue.setPacketSn((int)(255 * Math.random())); //价签设备端，采用尽可能短的空间（1个字节）存放包流号（By zsj on Nov 11, 2022 Fri 11:56）
+            eptSendQueue.setPacketSn(iPacketSN); //包流号
 
             this.baseMapper.insert(eptSendQueue);
         }
@@ -284,6 +315,8 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         }
 
         long queueId = IdUtil.getSnowflake(1, 1).nextId();
+        int iPacketSN = (int)(255 * Math.random()); //...
+
         EptGoods eptGoods = iEptGoodsService.getById(eptPriceTag.getGoodsId());
 
         EptSendQueue eptSendQueue = new EptSendQueue();
@@ -293,11 +326,11 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         eptSendQueue.setGoodsId(eptPriceTag.getGoodsId());
         eptSendQueue.setGoodsName(eptGoods.getGoodsName());
         eptSendQueue.setRetailPrice(eptGoods.getRetailPrice());
-        eptSendQueue.setSendJson(this.genSendJson(eptGoods, queueId, eptPriceTag.getTagCode(), eptPriceTag.getTagPhoto()));
+        eptSendQueue.setSendJson(this.genSendJson(eptGoods, queueId, eptPriceTag.getTagCode(), eptPriceTag.getTagPhoto(), iPacketSN));
         eptSendQueue.setStatus(QueueStatus.TODO.getVal());
         eptSendQueue.setTagCode(eptPriceTag.getTagCode());
         eptSendQueue.setTagResolution(eptPriceTag.getTagResolution());
-        eptSendQueue.setPacketSn((int)(255 * Math.random())); //...
+        eptSendQueue.setPacketSn(iPacketSN); //...
 
         this.baseMapper.insert(eptSendQueue);
 

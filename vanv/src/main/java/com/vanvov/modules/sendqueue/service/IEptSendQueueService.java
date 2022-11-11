@@ -37,7 +37,19 @@ public interface IEptSendQueueService extends IServicePlus<EptSendQueue> {
      * @return
      */
     String genSendJson(EptGoods goods, Long queueId, String tagCode, String imageStr);
-    
+
+    /**
+     * 生成价签刷新的下发数据
+     * @param goods 商品信息 包含expend
+     * @param queueId 下发队列的主键
+     * @param tagCode 价签编号
+     * @param imageStr 模板图base64
+     * @param packetSN 包流号
+     * @return String 待发送的更新价签的数据（json格式）
+     * @remark Added by zsj on Nov 11, 2022 Fri 13:44
+     */
+    String genSendJson(EptGoods goods, Long queueId, String tagCode, String imageStr, int packetSN);
+
     /**  
     * @author mds 
     * @DateTime 2021年10月14日 上午10:45:48 
