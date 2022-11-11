@@ -214,7 +214,8 @@
                 <div class="text-bold flex justify-between align-center">
                   <div @click.stop="copy(v.tagCode)" class="cursor-pointer">
                     <span class="text-gray text-8">
-                      {{ v.tagCode.slice(0, 8) }}</span
+                      {{ v.tagCode.slice(0, 8) }}
+                      </span
                     >
                     <span class="text-14"> {{ v.tagCode.slice(8, 18) }}</span>
                   </div>

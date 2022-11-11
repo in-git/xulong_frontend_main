@@ -154,7 +154,7 @@ export default {
       var i = 0;
       this.open = false;
       var stop = setInterval(() => {
-        if (i < arr.length - 1) {
+        if (i < arr.length ) {
           var Decimal = require("decimal.js");
           var tagCode = new Decimal(this.form.tagCode).add(new Decimal(1));
           // console.log(res.d.join(""));
