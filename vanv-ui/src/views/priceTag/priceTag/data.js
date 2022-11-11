@@ -67,7 +67,7 @@ export default {
         imgSrc: undefined,
         soc: undefined,
         centigrade: undefined,
-        stationId:undefined
+        stationId: undefined,
       },
       // 列信息
       columns: [
@@ -154,13 +154,19 @@ export default {
       var i = 0;
       this.open = false;
       var stop = setInterval(() => {
-        if (i++ < arr.length-1) {
-          this.form.tagCode++;
+        if (i < arr.length - 1) {
+          var Decimal = require("decimal.js");
+          var tagCode = new Decimal(this.form.tagCode).add(new Decimal(1));
+          // console.log(res.d.join(""));
+          // this.form.tagCode++;
+          this.$set(this.form, "tagCode", tagCode.d.join(""));
           addPriceTag(this.form).then((res) => {
             if (res.code == 200) {
               arr[i] = true;
             }
           });
+          i++
+          console.log(i);
         } else {
           this.getList();
           clearInterval(stop);
@@ -179,7 +185,7 @@ export default {
       listResolution({}).then((res) => {
         /* 组装价签尺寸列表 */
         var rows = res.rows;
-        console.log(rows,"resresresres");
+        console.log(rows, "resresresres");
         for (const key in rows) {
           var { resolutionId, height, width, description } = rows[key];
           var item = {
