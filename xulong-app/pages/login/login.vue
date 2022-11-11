@@ -37,7 +37,6 @@
 			}
 		},
 		mounted() {
-			this.login()
 		},
 		methods: {
 			login() {
