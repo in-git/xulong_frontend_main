@@ -211,11 +211,12 @@
             <!-- 信息列表 -->
             <div class="info-list">
               <div class="mt-2 px-4">
-                <div
-                  class="text-bold text-14 flex justify-between align-center"
-                >
+                <div class="text-bold flex justify-between align-center">
                   <div @click.stop="copy(v.tagCode)" class="cursor-pointer">
-                    {{ v.tagCode.slice(8, 18) }}
+                    <span class="text-gray text-8">
+                      {{ v.tagCode.slice(0, 8) }}</span
+                    >
+                    <span class="text-14"> {{ v.tagCode.slice(8, 18) }}</span>
                   </div>
                 </div>
                 <el-divider class="my-2"></el-divider>
