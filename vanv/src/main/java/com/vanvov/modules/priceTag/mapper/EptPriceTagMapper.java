@@ -24,4 +24,7 @@ public interface EptPriceTagMapper extends BaseMapperPlus<EptPriceTag> {
     void updateTagStatus(List<PriceTag> collect);
 
     void updateTimesAdd(String tagCode);
+
+    // 更新价签刷新次数（By zsj on Nov 11, 2022 Fri 11:28）
+    void refreshTimesAdd(String tagCode);
 }

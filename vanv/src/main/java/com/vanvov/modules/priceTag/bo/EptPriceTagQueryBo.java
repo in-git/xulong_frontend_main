@@ -59,4 +59,10 @@ public class EptPriceTagQueryBo extends BaseEntity {
 	 */
 	@ApiModelProperty("所属基站")
 	private Long stationId;
+
+	/**
+	 * 价签刷新次数（By zsj on Nov 11，2022 Fri 11:34）
+	 */
+	@ApiModelProperty("刷新次数")
+	private Long refreshTimes;
 }

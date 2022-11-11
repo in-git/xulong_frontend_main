@@ -55,7 +55,7 @@ public class EptSendQueueVo {
 	 * */
 	@Excel(name = "包流号")
 	@ApiModelProperty("包流号")
-	private String packetSn;
+	private Integer packetSn;
 	/** 下发时间 */
 	@Excel(name = "下发时间" , width = 30, dateFormat = "yyyy-MM-dd")
 	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")

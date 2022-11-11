@@ -3,14 +3,12 @@ package com.vanvov.mqtt.service;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
-import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.sendqueue.bo.PriceTagUpdated;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.mapper.EptStationMapper;
-import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.quartz.task.SendQueueTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -21,6 +19,7 @@ import java.util.Date;
  * @description: 下发处理成功
  * @author: Mao
  * @create: 2021-10-12 14:22
+ * @remark 以后收到的不是此Action了，改由EptUpdateReceivedHandler真正处理“完成更新”信号，during Nov 10-11 2022 by zsj
  */
 @Service("priceTagUpdated")
 public class PriceTagUpdatedHandler implements MqttMessageHandler{

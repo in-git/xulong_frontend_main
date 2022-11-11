@@ -264,6 +264,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
             eptSendQueue.setStatus(QueueStatus.TODO.getVal());
             eptSendQueue.setTagCode(tagPhotoLocal.getTagCode());
             eptSendQueue.setTagResolution(tagPhotoLocal.getTagResolution());
+            eptSendQueue.setPacketSn((int)(255 * Math.random())); //价签设备端，采用尽可能短的空间（1个字节）存放包流号（By zsj on Nov 11, 2022 Fri 11:56）
 
             this.baseMapper.insert(eptSendQueue);
         }
@@ -296,6 +297,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         eptSendQueue.setStatus(QueueStatus.TODO.getVal());
         eptSendQueue.setTagCode(eptPriceTag.getTagCode());
         eptSendQueue.setTagResolution(eptPriceTag.getTagResolution());
+        eptSendQueue.setPacketSn((int)(255 * Math.random())); //...
 
         this.baseMapper.insert(eptSendQueue);
 

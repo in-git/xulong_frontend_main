@@ -70,7 +70,7 @@ public class EptSendQueueEditBo {
      * Added by zsj on Nov 09, 2022 Wed 16:08
      * */
     @ApiModelProperty("包流号")
-    private String packetSn;
+    private Integer packetSn;
 
     /** 更新者 */
     @ApiModelProperty("更新者")

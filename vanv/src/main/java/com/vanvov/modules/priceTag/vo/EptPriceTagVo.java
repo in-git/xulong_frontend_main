@@ -43,6 +43,7 @@ public class EptPriceTagVo {
 	@ApiModelProperty("模板名称")
 	private String templateName;
 	/** 基站Id（标识，By zsj on Nov 10，2022 Thu 12:37） */
+	@Excel(name = "基站Id")
 	@ApiModelProperty("基站Id")
 	private Long stationId;
 	/** MAC地址 */
@@ -95,6 +96,13 @@ public class EptPriceTagVo {
 	@Excel(name = "摄氏温度")
 	@ApiModelProperty("摄氏温度")
 	private float centigrade;
+
+	/**
+	 * 价签刷新次数（By zsj on Nov 11，2022 Fri 11:37）
+	 */
+	@Excel(name = "刷新次数")
+	@ApiModelProperty("刷新次数")
+	private Long refreshTimes;
 
 	/**
 	 * 采用模板的宽度（By zsj on Oct 12，2022 Wed 15:28）

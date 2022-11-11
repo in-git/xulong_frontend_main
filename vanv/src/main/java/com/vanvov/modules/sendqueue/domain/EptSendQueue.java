@@ -73,7 +73,7 @@ private static final long serialVersionUID=1L;
      * 包流号
      * Added by zsj on Nov 09, 2022 Wed 16:10
      * */
-    private String packetSn;
+    private Integer packetSn;
 
     /** 创建者 */
     @TableField(fill = FieldFill.INSERT)

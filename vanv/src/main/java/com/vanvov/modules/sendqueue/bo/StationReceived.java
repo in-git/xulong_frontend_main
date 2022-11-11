@@ -7,9 +7,10 @@ import lombok.Data;
  * @author: zsj
  * @create: 2022-11-09 16:23
  */
+
 @Data
 public class StationReceived {
     private String queueId;
     private String stationNum;
-    private String packetSN; //包流号
+    private Integer packetSN; //包流号
 }
