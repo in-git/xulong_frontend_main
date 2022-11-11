@@ -125,9 +125,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
         priceTagUpdate.setPacketSn(packetSN);
 
-        String strResult = JSONObject.toJSONString(priceTagUpdate, SerializerFeature.WriteMapNullValue);
-
-        return strResult;
+        return JSONObject.toJSONString(priceTagUpdate, SerializerFeature.WriteMapNullValue);
     }
 
     /**
