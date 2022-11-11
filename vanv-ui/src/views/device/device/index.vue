@@ -215,7 +215,7 @@
                   class="text-bold text-14 flex justify-between align-center"
                 >
                   <div @click.stop="copy(v.tagCode)" class="cursor-pointer">
-                    {{ v.tagCode.slice(10, 18) }}
+                    {{ v.tagCode.slice(8, 18) }}
                   </div>
                 </div>
                 <el-divider class="my-2"></el-divider>
@@ -243,9 +243,9 @@
               </div>
               <div class="actions py-1 mt-2 px-4 flex justify-between">
                 <el-button size="mini" circle icon="el-icon-delete"></el-button>
-                <el-button type="primary" size="mini" @click="openBindView(v)"
-                  >绑定</el-button
-                >
+                <el-button type="primary" size="mini" @click="openBindView(v)">
+                  绑定
+                </el-button>
               </div>
             </div>
           </li>
