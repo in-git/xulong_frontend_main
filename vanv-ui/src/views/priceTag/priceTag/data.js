@@ -9,13 +9,14 @@ import {
 import XText from "@/views/core/components/x-text.vue";
 import { listResolution } from "@/api/resolution/resolution";
 import { listArea } from "@/api/area/area";
+import { listStation } from "@/api/station/station";
 
 export default {
   name: "PriceTag",
   components: { XText },
   data() {
     return {
-      areaList: [],
+      stationList: [],
       /* 开始值 */
       /* 批量新增模式 */
       isBatchMode: false,
@@ -137,12 +138,13 @@ export default {
   },
   methods: {
     getStationList() {
-      listArea().then((res) => {
+      
+      listStation().then((res) => {
         var rows = res.rows;
         rows.filter((item) => {
-          this.areaList.push({
-            value: item.stationId,
-            label: item.areaName,
+          this.stationList.push({
+            value: item.stationId ,
+            label: item.stationNum ,
           });
         });
       });

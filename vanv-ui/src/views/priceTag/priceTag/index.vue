@@ -340,7 +340,7 @@
               :key="item.value"
               :label="item.label"
               :value="item.value"
-              v-for="item in areaList"
+              v-for="item in stationList"
             />
           </el-select>
         </el-form-item>
