@@ -329,10 +329,10 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="选取基站" prop="stationId">
+        <el-form-item label="选取网关" prop="stationId">
           <el-select
             v-model="form.stationId"
-            placeholder="选取基站"
+            placeholder="选取网关"
             clearable
             size="small"
           >

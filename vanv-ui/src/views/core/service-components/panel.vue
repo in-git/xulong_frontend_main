@@ -19,7 +19,7 @@
         <!-- 打开侧边栏 -->
         <el-tooltip
           effect="dark"
-          content="返回主页"
+          content="返回上一页"
         >
           <el-button
             size="mini"

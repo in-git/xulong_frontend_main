@@ -141,7 +141,7 @@ export default {
         var rows = res.rows;
         rows.filter((item) => {
           this.areaList.push({
-            value: item.areaName,
+            value: item.stationId,
             label: item.areaName,
           });
         });
