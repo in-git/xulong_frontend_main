@@ -10,10 +10,12 @@ import {
   cleanSendQueue,
 } from "@/api/station/station";
 
-
+import BindingVue from "./binding.vue";
 export default {
   name: "Station",
-  components: {},
+  components: {
+    BindingVue,
+  },
   data() {
     let idExist = (_, value, callback) => {
       checkExist({ stationNum: value, stationId: this.form.stationId }).then(
@@ -27,8 +29,7 @@ export default {
       );
     };
     return {
-
-   
+      isShowBinding:false,
       // 遮罩层
       loading: true,
       // 导出遮罩层
@@ -107,9 +108,12 @@ export default {
     });
   },
   methods: {
- 
-
-  
+    showBinding() {
+      this.isShowBinding = true;
+    },
+    closeBindingVue() {
+      this.isShowBinding = false;
+    },
     tableIndex(index) {
       let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
       let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值

@@ -36,7 +36,9 @@
         ></slider-switch>
       </div>
     </config-panel>
-
+    <div class="px-4 w-100 mt-8">
+      <el-button size="mini" type="primary" class="w-100">下发</el-button>
+    </div>
   </div>
 </template>
 

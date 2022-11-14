@@ -126,7 +126,7 @@
         align="center"
         prop="goodsId"
         v-if="columns[2].visible"
-        sortable
+        
       >
         <template slot-scope="scope">
           <span v-if="scope.row.goodsId">已绑定</span>
@@ -329,10 +329,10 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="选取网关" prop="stationId">
+        <el-form-item label="选取基站" prop="stationId">
           <el-select
             v-model="form.stationId"
-            placeholder="选取网关"
+            placeholder="选取基站"
             clearable
             size="small"
           >
