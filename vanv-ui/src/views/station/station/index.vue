@@ -194,6 +194,13 @@
           <el-button
             size="mini"
             type="text"
+            @click="showBinding"
+            v-hasPermi="['station:station:remove']"
+            >管理基站</el-button
+          >
+          <el-button
+            size="mini"
+            type="text"
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['station:station:remove']"
@@ -249,6 +256,8 @@
         <el-button @click="cancel">取 消</el-button>
       </div>
     </el-dialog>
+
+    <BindingVue v-if="isShowBinding"></BindingVue>
   </div>
 </template>
 

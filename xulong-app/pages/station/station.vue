@@ -59,7 +59,6 @@
 			listStation() {
 				listStation(this.query).then((res) => {
 					this.list = res.rows
-					console.log(res);
 				})
 			}
 		},

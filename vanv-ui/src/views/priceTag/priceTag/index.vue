@@ -126,7 +126,7 @@
         align="center"
         prop="goodsId"
         v-if="columns[2].visible"
-        sortable
+        
       >
         <template slot-scope="scope">
           <span v-if="scope.row.goodsId">已绑定</span>
@@ -340,7 +340,7 @@
               :key="item.value"
               :label="item.label"
               :value="item.value"
-              v-for="item in areaList"
+              v-for="item in stationList"
             />
           </el-select>
         </el-form-item>
