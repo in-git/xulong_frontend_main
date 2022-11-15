@@ -150,7 +150,7 @@ public class EptPriceTagController extends BaseController {
     @Log(title = "价签管理", businessType = BusinessType.UPDATE)
     @PutMapping()
     public AjaxResult<Void> edit(@Validated @RequestBody EptPriceTagEditBo bo) /*throws MalformedURLException*/ {
-        return toAjax(iEptPriceTagService.updatePriceTag(bo));
+        return toAjax(iEptPriceTagService.updatePriceTag(bo, false));
     }
 
     /**
@@ -270,7 +270,7 @@ public class EptPriceTagController extends BaseController {
                 bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
             }
 
-            iEptPriceTagService.updatePriceTag(bo);
+            iEptPriceTagService.updatePriceTag(bo, true);
 
             return toAjax(true);
         } else {

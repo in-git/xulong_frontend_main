@@ -58,10 +58,12 @@ public interface IEptPriceTagService extends IServicePlus<EptPriceTag> {
      * @DateTime 2022年3月16日 上午10:22:08
      * @serverComment
      *			更新价签令牌
-     * @param bo
+     * @param bo 价签编辑对象
+     * @param toSendQueue 是否下发
      * @return
+     * @remark 添加参数toSendQueue（By zsj on Nov 14, 2022 Mon 18:03）
      */
-    boolean updatePriceTag(EptPriceTagEditBo bo);
+    boolean updatePriceTag(EptPriceTagEditBo bo, boolean toSendQueue);
 
     /**
      * @author mds

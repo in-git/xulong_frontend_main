@@ -163,7 +163,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public boolean updatePriceTag(EptPriceTagEditBo bo) {
+    public boolean updatePriceTag(EptPriceTagEditBo bo, boolean toSendQueue) {
         ///System.out.println("------update price");
         /// TODO Auto-generated method stub
         EptPriceTag update = BeanUtil.toBean(bo, EptPriceTag.class);
@@ -189,7 +189,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 throw new CustomException(e.getMessage(), e);
             }
 
-            iEptSendQueueService.saveSendQueue(update); //On Nov 07, 2022 Mon 11:30
+            if (toSendQueue) { ///Nov 14, 2022 Mon 18:05
+                iEptSendQueueService.saveSendQueue(update); //On Nov 07, 2022 Mon 11:30
+            } ///Nov 14, 2022 Mon 18:05
         }
 
         boolean bool = this.updateById(update);

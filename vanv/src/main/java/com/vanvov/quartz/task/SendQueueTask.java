@@ -103,7 +103,7 @@ public class SendQueueTask {
 
                         if (overtime / timeout == nowtimes + 1) { //...
                             queueLocal.setRetryTimes(nowtimes + 1);
-                            mqttService.send(TopicConstants.PRICE_TAG_UPDATE, queueLocal.getSendJson()); //有必要（重发，并没有新建队列行记录）
+                            //mqttService.send(TopicConstants.PRICE_TAG_UPDATE, queueLocal.getSendJson()); //有必要（重发，并没有新建队列行记录）[Nov 14, 2022 Mon，周例会反映同一价签短时间内下发多次的问题]
                         }
                     }
                 }
