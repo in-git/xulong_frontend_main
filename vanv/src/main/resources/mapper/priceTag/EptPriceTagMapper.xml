@@ -67,9 +67,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </update>
     -->
     <!--响应需求变更（Nov 09-10 2022），by zsj Nov 10, 2022 15:48：
-        1、价签表中的tag_code最长存储为18位，但下发更新数据时须截短为10位进行推送（定时反馈的应答数据中也是10位）
+        1、价签表中的tag_code最长存储为18位，但下发更新数据时须截短为10位进行推送（价签周期性上报的状况数据中也是10位）
         2、价签表中的tag_code也有可能存储为少于10位的不规则数据（例如，测试用途）
-        综上所述，此处须进行如下处理：
+    综上所述，此处须额外进行如下处理：
     -->
     <update id="updateTagStatus">
         update ept_price_tag set mac = case
@@ -89,5 +89,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <!--更新价签刷新次数（By zsj on Nov 11, 2022 Fri 11:30）-->
     <update id="refreshTimesAdd">
         update ept_price_tag set refresh_times = IFNULL(refresh_times, 0) + 1 where tag_code = #{tagCode}
+    </update>
+
+    <!--更新价签刷新的时间和总次数（将上述功能合二为一，By zsj on Nov 15, 2022 Tue 15:26）-->
+    <update id="refreshTimeAndTimes">
+        update ept_price_tag set last_update_time = now(), refresh_times = IFNULL(refresh_times, 0) + 1 where tag_code = #{tagCode}
     </update>
 </mapper>

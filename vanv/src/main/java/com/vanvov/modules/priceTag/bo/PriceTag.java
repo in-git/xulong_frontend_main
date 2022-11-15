@@ -12,7 +12,7 @@ import java.io.Serializable;
 
 @Data
 public class PriceTag implements Serializable {
-    private static final long serialVersionUID = -7725608042813959109L;
+    private static final long serialVersionUID = 3825994300497269089L;
 
     private String tagCode;
 
