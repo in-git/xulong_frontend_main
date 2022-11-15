@@ -249,9 +249,7 @@ public class EptPriceTagController extends BaseController {
     @Log(title = "价签保存与下发", businessType = BusinessType.UPDATE)
     @PutMapping("/saveAndSend")
     public AjaxResult<Void> saveAndSend(@Validated @RequestBody EptPriceTagEditBo bo) throws MalformedURLException {
-        Long tagId = bo.getTagId();
-
-        EptPriceTag priceTag = iEptPriceTagService.getById(tagId);
+        EptPriceTag priceTag = iEptPriceTagService.getById(bo.getTagId());
 
         //Long goodsId = bo.getGoodsId();
         String imgSrc = bo.getImgSrc();
@@ -272,7 +270,7 @@ public class EptPriceTagController extends BaseController {
 
             iEptPriceTagService.updatePriceTag(bo, true);
 
-            return toAjax(true);
+            return toAjax(true); //立即返回，以免前端报“操作超时”的错
         } else {
             return toAjax(false);
         }

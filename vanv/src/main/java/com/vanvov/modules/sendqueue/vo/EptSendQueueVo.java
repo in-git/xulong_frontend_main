@@ -71,4 +71,24 @@ public class EptSendQueueVo {
 	@ApiModelProperty("刷新状态(1待更新 2更新中 3已更新 4已过期)")
 	private String status;
 
+	/**
+	 * 其价签的宽度（By zsj on Nov 15，2022 Tue 9:49）
+	 */
+	@Excel(name = "价签宽度")
+	@ApiModelProperty("采用模板的宽度")
+	private int resolutionWidth;
+
+	/**
+	 * 其价签的高度（By zsj on Nov 15，2022 Tue 9:50）
+	 */
+	@Excel(name = "价签高度")
+	@ApiModelProperty("采用模板的高度")
+	private int resolutionHeight;
+
+	/**
+	 * 其价签的尺寸描述（By zsj on Nov 15，2022 Tue 9:50）
+	 */
+	@Excel(name = "尺寸描述")
+	@ApiModelProperty("采用模板的描述")
+	private String resolutionDesc;
 }

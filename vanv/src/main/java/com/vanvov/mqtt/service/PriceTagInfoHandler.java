@@ -12,7 +12,6 @@ import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
-import com.vanvov.modules.station.mapper.EptStationMapper;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.quartz.task.SendQueueTask;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,9 +42,6 @@ public class PriceTagInfoHandler implements MqttMessageHandler{
     private SendQueueTask task;
 
     @Autowired
-    private EptStationMapper stationMapper;
-
-    @Autowired
     private EptGoodsMapper goodsMapper;
 
     @Override
@@ -70,7 +66,7 @@ public class PriceTagInfoHandler implements MqttMessageHandler{
                 if (tagLocal.getPacketSn() != null) {
                     // tagCode须作截断匹配处理...
 
-                    // 报错：**.BuilderException: Error evaluating expression 'ew.sqlSegment != null and ew.sqlSegment != '' and ew.nonEmptyOfWhere' ... Didn't start with 'is', 'get' or 'set'.
+                    //下面方式运行报错：**.BuilderException: Error evaluating expression 'ew.sqlSegment != null and ew.sqlSegment != '' and ew.nonEmptyOfWhere' ... Didn't start with 'is', 'get' or 'set'.
                     //SFunction<EptSendQueue, String> sFunction = new SFunction<EptSendQueue, String>() {
                     //    private static final long serialVersionUID = -7239843351974194033L;
 
@@ -79,6 +75,7 @@ public class PriceTagInfoHandler implements MqttMessageHandler{
                     //        return CharSequenceUtil.subSufByLength(queue.getTagCode(), Math.min(queue.getTagCode().length(), 10));
                     //    }
                     //};
+                    //抑或，简化为Lambda表达式方式：
                     //SFunction<EptSendQueue, String> sFunction = (SFunction<EptSendQueue, String>) queue -> CharSequenceUtil.subSufByLength(queue.getTagCode(), Math.min(queue.getTagCode().length(), 10));
 
                     //EptSendQueue oneSendQueue = iEptSendQueueService.lambdaQuery()
@@ -87,7 +84,7 @@ public class PriceTagInfoHandler implements MqttMessageHandler{
                     //        .eq(EptSendQueue::getPacketSn, tagLocal.getPacketSn() - 1)
                     //        .one();
                     QueryWrapper<EptSendQueue> queryWrapper = new QueryWrapper<>();
-                    queryWrapper.eq("status", QueueStatus.UPDATING.getVal()).eq("packet_sn", tagLocal.getPacketSn() - 1).apply("substring(tag_code, GREATEST(-1 * char_length(tag_code), -10)) = {0}", tagLocal.getTagCode());
+                    queryWrapper.eq("status", QueueStatus.UPDATING.getVal()).eq("packet_sn", tagLocal.getPacketSn() - 1).apply("substring(tag_code, GREATEST(-1 * char_length(tag_code), -10)) = {0}", tagLocal.getTagCode()); //下发给价签的更新数据中，价签编码长度已截取为10位（设备端回馈信息也是10位）
                     EptSendQueue oneSendQueue = iEptSendQueueService.getOne(queryWrapper);
 
                     if (oneSendQueue != null) {
