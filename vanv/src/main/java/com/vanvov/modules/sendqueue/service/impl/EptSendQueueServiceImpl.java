@@ -278,7 +278,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         EptSendQueue eptSendQueue;
 
         Random random = new Random();
-        int iBoundOfRandom = 2 * Byte.MAX_VALUE;
+        int iBoundOfRandom = 2 * Short.MAX_VALUE;
         int iPacketSN; //包流号
 
         for (TagPhotoVo tagPhotoLocal : tagPhotoVos) {
@@ -317,7 +317,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         }
 
         long queueId = IdUtil.getSnowflake(1, 1).nextId();
-        int iPacketSN = new Random().nextInt(2 * Byte.MAX_VALUE); //价签设备端，...
+        int iPacketSN = new Random().nextInt(2 * Short.MAX_VALUE); //价签设备端，...
 
         EptGoods eptGoods = iEptGoodsService.getById(eptPriceTag.getGoodsId());
 
