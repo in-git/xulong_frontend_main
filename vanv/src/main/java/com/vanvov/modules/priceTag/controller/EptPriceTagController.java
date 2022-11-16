@@ -120,6 +120,29 @@ public class EptPriceTagController extends BaseController {
     }
 
     /**
+     * 获取价签管理详细信息（根据价签编码）
+     * @author zsj
+     * @remark Added on Nov 16，2022 Wed 14:46
+     */
+    @ApiOperation("获取价签管理详细信息（根据价签编码）")
+    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
+    @GetMapping("/getTagInfoByCode")
+    public AjaxResult<EptPriceTagVo> getTagInfoByCode(@NotNull(message = "价签编码不能为空") String tagCode) {
+        EptPriceTag info = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).one();
+
+        EptPriceTagVo vo = BeanUtil.toBean(info, EptPriceTagVo.class);
+
+        if (Validator.isNotNull(info) && Validator.isNotNull(info.getGoodsId())) {
+            EptGoods goods = iEptGoodsService.getById(info.getGoodsId());
+            if (Validator.isNotNull(goods)) {
+                vo.setGoodsName(goods.getGoodsName());
+            }
+        }
+
+        return AjaxResult.success(vo);
+    }
+
+    /**
      * 新增价签管理
      */
     @ApiOperation("新增价签管理")
