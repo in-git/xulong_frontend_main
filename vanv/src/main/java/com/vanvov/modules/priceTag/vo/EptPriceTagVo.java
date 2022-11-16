@@ -124,4 +124,11 @@ public class EptPriceTagVo {
 	@Excel(name = "采用模板的描述")
 	@ApiModelProperty("采用模板的描述")
 	private String resolutionDesc;
+
+	/**
+	 * 所属基站（名称）[By zsj on Nov 16，2022 Wed 8:29]
+	 */
+	@Excel(name = "所属基站（名称）")
+	@ApiModelProperty("所属基站（名称）")
+	private String stationName;
 }
