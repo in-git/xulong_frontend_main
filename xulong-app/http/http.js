@@ -54,7 +54,6 @@ class Request {
 				} else {
 					if (response.statusCode == 200) {
 						var token = uni.getStorageSync('token');
-						console.log(response.data.code);
 						if (!token || response.data.code === 401) {
 							uni.navigateTo({
 								url: "/pages/login/login"
@@ -147,7 +146,16 @@ class Request {
 				data
 			})
 		}
-
+		this.fetch = (url, data) => {
+			var token = uni.getStorageSync('token');
+			return this.request({
+				method: 'GET',
+				url: url + "/" + data,
+				header: {
+					Authorization: token
+				},
+			})
+		}
 		// post请求
 		this.post = (url, data = {}) => {
 			var token = uni.getStorageSync('token');

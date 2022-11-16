@@ -12,33 +12,21 @@
 				<uni-card :title="item.goodsName" :isFull="true" sub-title="绑定价签5个" extra="额外信息">
 					<!-- 价格 -->
 					<template #title>
-						<!-- 		<view class="price flex justify-betwee">
-							<view>
-								<view v-text="item.memberPrice" v-if="item.memberPrice" class=" text-bold"></view>
-								<view v-else>空</view>
-								<view class="text-gray text-small">会员价</view>
-							</view>
-							<view>
-								<view v-text="item.salePrice" v-if="item.salePrice" class=" text-bold"></view>
-								<view v-else>空</view>
-								<view class="text-gray text-small">零售价</view>
-							</view>
-						</view> -->
 
 						<uni-row>
 							<uni-col :span="12">
-								<uni-card>
+								<uni-card padding="10px 8px">
 									<view class="flex justify-between w-100">
-										<text>会员价</text>
-										<uni-tag :text="item.memberPrice" type="primary" />
+										<text class="text-nowrap">会员价</text>
+										<uni-tag :text="item.memberPrice+''" type="primary" />
 									</view>
 								</uni-card>
 							</uni-col>
 							<uni-col :span="12">
-								<uni-card>
+								<uni-card padding="10px 8px">
 									<view class="flex justify-between w-100">
-										<text>零售价</text>
-										<uni-tag :text="item.salePrice" type="primary" />
+										<text class="text-nowrap">零售价</text>
+										<uni-tag :text="item.salePrice+''" type="primary" ></uni-tag>
 									</view>
 
 								</uni-card>

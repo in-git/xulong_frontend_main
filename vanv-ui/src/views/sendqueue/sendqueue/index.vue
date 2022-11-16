@@ -278,7 +278,9 @@ export default {
     getList() {
       this.loading = true;
       listSendqueue(this.queryParams).then(response => {
-        this.sendqueueList = response.rows;
+        this.sendqueueList = response.rows.filter(data=>{
+          return data
+        })
         this.total = response.total;
         this.loading = false;
       });
