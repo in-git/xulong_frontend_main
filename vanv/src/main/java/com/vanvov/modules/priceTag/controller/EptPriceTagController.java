@@ -83,7 +83,7 @@ public class EptPriceTagController extends BaseController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:list')")
     @GetMapping("/list")
     public TableDataInfo<EptPriceTagVo> list(@Validated EptPriceTagQueryBo bo) {
-        System.out.println(iEptPriceTagService.queryPageList(bo).toString());
+        ///System.out.println(iEptPriceTagService.queryPageList(bo).toString());
         return iEptPriceTagService.queryPageList(bo);
     }
 
@@ -140,12 +140,12 @@ public class EptPriceTagController extends BaseController {
                 queryWrapper.eq("tag_code", codeLocal);
 
                 if (ObjectUtil.isNull(iEptPriceTagService.getOne(queryWrapper))) {
-                    EptPriceTag add = BeanUtil.toBean(bo, EptPriceTag.class);
+                    EptPriceTag eptNewOne = BeanUtil.toBean(bo, EptPriceTag.class);
 
-                    add.setTagId(IdUtil.getSnowflake(2, 2).nextId());
-                    add.setTagCode(codeLocal);
+                    eptNewOne.setTagId(IdUtil.getSnowflake(2, 2).nextId());
+                    eptNewOne.setTagCode(codeLocal);
 
-                    lstPriceTags.add(add);
+                    lstPriceTags.add(eptNewOne);
                 }
 
                 queryWrapper.clear();

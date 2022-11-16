@@ -131,4 +131,11 @@ public class EptPriceTagVo {
 	@Excel(name = "所属基站（名称）")
 	@ApiModelProperty("所属基站（名称）")
 	private String stationName;
+
+	/**
+	 * 所在基站连接此价签的信号强度（取值：0-100）[By zsj on Nov 16，2022 Wed 11:25]
+	 */
+	@Excel(name = "信号强度")
+	@ApiModelProperty("信号强度")
+	private Byte rssi;
 }

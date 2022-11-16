@@ -31,7 +31,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <sql id="selectEptPriceTagVo">
         p.tag_id,p.tag_code,p.goods_id,p.template_id,p.mac,p.tag_resolution,p.tag_color,p.tag_model,p.binding_time,
-        p.last_update_time,p.status,p.create_by,p.create_time,p.update_by,p.update_time,p.remark,p.imgSrc,p.soc,p.centigrade,p.station_id,p.refresh_times
+        p.last_update_time,p.status,p.create_by,p.create_time,p.update_by,p.update_time,p.remark,p.imgSrc,p.soc,p.centigrade,p.station_id,p.refresh_times,p.rssi
     </sql>
 
     <!--添加：关联基站、获取名称功能（及其相关属性/逻辑） by zsj on Nov 16，2022 Wed 8:26-->
@@ -39,10 +39,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         select 
         	<include refid="selectEptPriceTagVo"/>,g.goods_name, t.template_name, r.width as resolution_width, r.height as resolution_height, r.description as resolution_desc, s.station_name
         from ept_price_tag p
-            left join ept_goods g on p.goods_id = g.goods_id
-            left join ept_template t on p.template_id = t.template_id
-            left join ept_resolution r on p.tag_resolution = r.resolution_id
-            left join ept_station s on p.station_id = s.station_id
+        left join ept_goods g on p.goods_id = g.goods_id
+        left join ept_template t on p.template_id = t.template_id
+        left join ept_resolution r on p.tag_resolution = r.resolution_id
+        left join ept_station s on p.station_id = s.station_id
         <where>
             <if test="qb.tagCode != null  and qb.tagCode != ''">
                 and p.tag_code like concat('%', #{qb.tagCode}, '%')

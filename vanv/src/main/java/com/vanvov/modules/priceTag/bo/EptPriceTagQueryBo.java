@@ -65,4 +65,10 @@ public class EptPriceTagQueryBo extends BaseEntity {
 	 */
 	@ApiModelProperty("刷新次数")
 	private Long refreshTimes;
+
+	/**
+	 * 所在基站连接此价签的信号强度（取值：0-100）[By zsj on Nov 16，2022 Wed 11:21]
+	 */
+	@ApiModelProperty("信号强度")
+	private Byte rssi;
 }

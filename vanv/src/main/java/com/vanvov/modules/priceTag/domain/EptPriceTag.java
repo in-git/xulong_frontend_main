@@ -111,4 +111,9 @@ private static final long serialVersionUID=1L;
      * 价签刷新次数（By zsj on Nov 11，2022 Fri 11:35）
      */
     private Long refreshTimes;
+
+    /**
+     * 所在基站连接此价签的信号强度（取值：0-100）[By zsj on Nov 16，2022 Wed 11:24]
+     */
+    private Byte rssi;
 }
