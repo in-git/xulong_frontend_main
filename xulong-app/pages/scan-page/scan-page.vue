@@ -7,7 +7,7 @@
 						<uni-icons type="plus-filled" size="48"></uni-icons>
 					</view>
 					<view class="flex flex-s h-100" v-else>
-						
+
 						<view class="">
 							<view class="inline-block">
 								{{current.tagCode}}
@@ -59,6 +59,12 @@
 		listTemplate,
 		updatePriceTag
 	} from '../../http/api';
+	var globalEvent = uni.requireNativePlugin('globalEvent');
+
+	var barcodeModel = uni.requireNativePlugin("iData-BarcodePlugin-BarcodeModule")
+	// const modal = uni.requireNativePlugin('modal');
+
+	// var globalEvent = uni.requireNativePlugin('globalEvent');
 	export default {
 		data() {
 			return {
@@ -72,17 +78,29 @@
 			};
 		},
 		mounted() {
-			listTemplate().then(res => {
-				var templateList = res.rows
-				templateList.forEach(templateItem => {
-					this.templateOptions.push({
-						value: templateItem.templateId,
-						text: templateItem.templateName
-					})
-				})
-			})
+			this.getlistTemplate()
+			globalEvent.addEventListener('iDataBarcodeEvent', function(e) {
+				modal.toast({
+					//条码结果示例：{"barcode","条码数据"}
+					message: "收到条码：" + JSON.stringify(e),
+					duration: 1.5
+				});
+			});
+
 		},
 		methods: {
+			getlistTemplate() {
+				listTemplate().then(res => {
+					var templateList = res.rows
+					templateList.forEach(templateItem => {
+						this.templateOptions.push({
+							value: templateItem.templateId,
+							text: templateItem.templateName
+						})
+					})
+				})
+			},
+
 			save() {
 				console.log(this.current);
 				updatePriceTag(this.current).then(res => {
@@ -100,30 +118,21 @@
 			},
 			// 扫描到价签后,获取当下价签的数据
 			scanDeviceCode() {
-				
+				barcodeModel.initScan((ret) => {
+					uni.showToast({
+						title: "any"
+					})
+				});
 				getPriceTag("1587016260073844738").then(tagInfo => {
 					console.log(tagInfo);
 				})
-				
-				uni.scanCode({
-					success: (res) => {
-						this.current.tagCode = res.result
-						console.log("chenggong");
-			
-					},
-				})
 			},
 			scanGoodsCode() {
-				uni.scanCode({
-					success: (res) => {
-						this.current.goodsId = res.result
-					},
-					fail() {
-						uni.showToast({
-							title: "失败",
-						})
-					}
-				})
+				barcodeModel.initScan((ret) => {
+					uni.showToast({
+						title: "any"
+					})
+				});
 			}
 		},
 	}
