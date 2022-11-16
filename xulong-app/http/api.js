@@ -44,3 +44,7 @@ export function saveAndSend (data){
 export function updatePriceTag(data) {
 		return Request.put('/priceTag/priceTag',data)
 }
+// 修改商品信息
+export function updateGoods(data) {
+		return Request.put('/goods/goods',data)
+}
