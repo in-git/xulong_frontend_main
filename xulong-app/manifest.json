@@ -1,6 +1,6 @@
 {
     "name" : "xulong-app",
-    "appid" : "__UNI__1EDAFAC",
+    "appid" : "__UNI__E2FCF7A",
     "description" : "",
     "versionName" : "1.0.0",
     "versionCode" : "100",
@@ -49,6 +49,22 @@
             /* SDK配置 */
             "sdkConfigs" : {
                 "ad" : {}
+            }
+        },
+        "nativePlugins" : {
+            "iData-BarcodePlugin" : {
+                "__plugin_info__" : {
+                    "name" : "iData条码扫描插件",
+                    "description" : "实现了APP接收iData品牌PDA扫描的条码数据，适配iData品牌所有安卓PDA设备。",
+                    "platforms" : "Android",
+                    "url" : "https://ext.dcloud.net.cn/plugin?id=3898",
+                    "android_package_name" : "com.xulong",
+                    "ios_bundle_id" : "",
+                    "isCloud" : true,
+                    "bought" : 1,
+                    "pid" : "3898",
+                    "parameters" : {}
+                }
             }
         }
     },

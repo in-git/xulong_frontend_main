@@ -1,5 +1,5 @@
 <template>
-	<x-container title="旭龙物联">
+	<x-container title="旭龙物联" :showLeftIcon="false">
 		<view class="user-info">
 			<view class="text-center">
 				<view class="avatar">
@@ -19,7 +19,8 @@
 
 				<view class="item">
 					<view class="text-gray desc"> 手机号码 </view>
-					<view v-text="userInfo.phonenumber" class="text-bold"></view>
+					<view v-text="userInfo.phonenumber" v-if="userInfo.phonenumber" class="text-bold"></view>
+					<view v-else>空</view>
 				</view>
 			</view>
 		</view>
@@ -41,7 +42,6 @@
 	import {
 		loadImage
 	} from "../../utils/utils";
-
 	export default {
 		data() {
 			return {

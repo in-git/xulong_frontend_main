@@ -1,6 +1,12 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form
+      :model="queryParams"
+      ref="queryForm"
+      :inline="true"
+      v-show="showSearch"
+      label-width="68px"
+    >
       <el-form-item label="" prop="goodsName">
         <el-input
           v-model="queryParams.goodsName"
@@ -38,8 +44,16 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
+        <el-button
+          type="primary"
+          icon="el-icon-search"
+          size="mini"
+          @click="handleQuery"
+          >搜索</el-button
+        >
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery"
+          >重置</el-button
+        >
       </el-form-item>
     </el-form>
 
@@ -52,7 +66,8 @@
           size="mini"
           @click="handleAdd"
           v-hasPermi="['goods:goods:add']"
-        >新增</el-button>
+          >新增</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -63,7 +78,8 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['goods:goods:edit']"
-        >修改</el-button>
+          >修改</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -74,7 +90,8 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['goods:goods:remove']"
-        >删除</el-button>
+          >删除</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -84,7 +101,8 @@
           size="mini"
           @click="handleImport"
           v-hasPermi="['goods:goods:import']"
-        >导入</el-button>
+          >导入</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -92,10 +110,11 @@
           plain
           icon="el-icon-download"
           size="mini"
-		      :loading="exportLoading"
+          :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['goods:goods:export']"
-        >导出</el-button>
+          >导出</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -105,29 +124,93 @@
           size="mini"
           @click="handlePrice"
           v-hasPermi="['goods:goods:batchChangePrice']"
-        >批量改价</el-button>
+          >批量改价</el-button
+        >
       </el-col>
-      <right-toolbar :showSearch.sync="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <right-toolbar
+        :showSearch.sync="showSearch"
+        @queryTable="getList"
+        :columns="columns"
+      ></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="goodsList" @selection-change="handleSelectionChange">
+    <el-table
+      v-loading="loading"
+      :data="goodsList"
+      @selection-change="handleSelectionChange"
+    >
       <el-table-column type="selection" width="55" align="center" />
-	  <el-table-column type="index" :index="tableIndex" width="50"/>
-      <el-table-column label="商品Id" align="center" prop="goodsId" v-if="columns[0].visible"/>
-      <el-table-column label="商品名称" align="center" prop="goodsName" v-if="columns[1].visible"/>
-      <el-table-column label="条形码" align="center" prop="barCode" v-if="columns[2].visible"/>
-      <el-table-column label="计价单位" align="center" prop="salesUnit" v-if="columns[3].visible"/>
-      <el-table-column label="零售价" align="center" prop="retailPrice" v-if="columns[4].visible"/>
-      <el-table-column label="会员价" align="center" prop="memberPrice" v-if="columns[5].visible"/>
-      <el-table-column label="促销价" align="center" prop="salePrice" v-if="columns[6].visible"/>
-      <el-table-column label="二维码URL" align="center" prop="qrcodeUrl" v-if="columns[7].visible"/>
-      <el-table-column label="刷新次数" align="center" prop="refreshTimes" v-if="columns[8].visible"/>
-      <el-table-column label="创建时间" align="center" prop="createTime" width="180" v-if="columns[9].visible">
+      <el-table-column type="index" :index="tableIndex" width="50" />
+      <el-table-column
+        label="商品Id"
+        align="center"
+        prop="goodsId"
+        v-if="columns[0].visible"
+      />
+      <el-table-column
+        label="商品名称"
+        align="center"
+        prop="goodsName"
+        v-if="columns[1].visible"
+      />
+      <el-table-column
+        label="条形码"
+        align="center"
+        prop="barCode"
+        v-if="columns[2].visible"
+      />
+      <el-table-column
+        label="计价单位"
+        align="center"
+        prop="salesUnit"
+        v-if="columns[3].visible"
+      />
+      <el-table-column
+        label="零售价"
+        align="center"
+        prop="retailPrice"
+        v-if="columns[4].visible"
+      />
+      <el-table-column
+        label="会员价"
+        align="center"
+        prop="memberPrice"
+        v-if="columns[5].visible"
+      />
+      <el-table-column
+        label="促销价"
+        align="center"
+        prop="salePrice"
+        v-if="columns[6].visible"
+      />
+      <el-table-column
+        label="二维码URL"
+        align="center"
+        prop="qrcodeUrl"
+        v-if="columns[7].visible"
+      />
+      <el-table-column
+        label="刷新次数"
+        align="center"
+        prop="refreshTimes"
+        v-if="columns[8].visible"
+      />
+      <el-table-column
+        label="创建时间"
+        align="center"
+        prop="createTime"
+        width="180"
+        v-if="columns[9].visible"
+      >
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column
+        label="操作"
+        align="center"
+        class-name="small-padding fixed-width"
+      >
         <template slot-scope="scope">
           <el-button
             size="mini"
@@ -135,20 +218,22 @@
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['goods:goods:edit']"
-          >修改</el-button>
+            >修改</el-button
+          >
           <el-button
             size="mini"
             type="text"
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['goods:goods:remove']"
-          >删除</el-button>
+            >删除</el-button
+          >
         </template>
       </el-table-column>
     </el-table>
 
     <pagination
-      v-show="total>0"
+      v-show="total > 0"
       :total="total"
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
@@ -165,12 +250,20 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="商品名称" prop="goodsName">
-              <el-input v-model="form.goodsName" placeholder="请输入商品名称" size="small"/>
+              <el-input
+                v-model="form.goodsName"
+                placeholder="请输入商品名称"
+                size="small"
+              />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="条形码" prop="barCode">
-              <el-input v-model="form.barCode" placeholder="请输入条形码" size="small"/>
+              <el-input
+                v-model="form.barCode"
+                placeholder="请输入条形码"
+                size="small"
+              />
             </el-form-item>
           </el-col>
         </el-row>
@@ -178,12 +271,20 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="零售价" prop="retailPrice">
-              <el-input v-model="form.retailPrice" placeholder="请输入零售价" size="small"/>
+              <el-input
+                v-model="form.retailPrice"
+                placeholder="请输入零售价"
+                size="small"
+              />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="计价单位" prop="salesUnit">
-              <el-input v-model="form.salesUnit" placeholder="请输入计价单位" size="small"/>
+              <el-input
+                v-model="form.salesUnit"
+                placeholder="请输入计价单位"
+                size="small"
+              />
             </el-form-item>
           </el-col>
         </el-row>
@@ -191,18 +292,30 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="会员价" prop="memberPrice">
-              <el-input v-model="form.memberPrice" placeholder="请输入会员价" size="small"/>
+              <el-input
+                v-model="form.memberPrice"
+                placeholder="请输入会员价"
+                size="small"
+              />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="促销价" prop="salePrice">
-              <el-input v-model="form.salePrice" placeholder="请输入促销价" size="small"/>
+              <el-input
+                v-model="form.salePrice"
+                placeholder="请输入促销价"
+                size="small"
+              />
             </el-form-item>
           </el-col>
         </el-row>
 
         <el-form-item label="二维码URL" prop="qrcodeUrl">
-          <el-input v-model="form.qrcodeUrl" placeholder="请输入二维码URL" size="small"/>
+          <el-input
+            v-model="form.qrcodeUrl"
+            placeholder="请输入二维码URL"
+            size="small"
+          />
         </el-form-item>
 
         <!-- 动态生成 v-if="item.status == '0'" -->
@@ -211,12 +324,16 @@
             <el-form-item
               :label="item.fieldName"
               :key="item.fieldCode"
-              :prop="item.fieldCode" >
-              <el-input v-model="item.value" :placeholder="'请输入'+item.fieldName" size="small"></el-input>
+              :prop="item.fieldCode"
+            >
+              <el-input
+                v-model="item.value"
+                :placeholder="'请输入' + item.fieldName"
+                size="small"
+              ></el-input>
             </el-form-item>
           </el-col>
         </el-row>
-
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm">确 定</el-button>
@@ -224,13 +341,24 @@
       </div>
     </el-dialog>
     <!--导入商品信息-->
-    <el-dialog :title="upload.title" :visible.sync="upload.open" width="400px" append-to-body>
+    <el-dialog
+      :title="upload.title"
+      :visible.sync="upload.open"
+      width="400px"
+      append-to-body
+    >
       <el-upload
         ref="upload"
         :limit="1"
         accept=".xlsx, .xls"
         :headers="upload.headers"
-        :action="upload.url + '?updateSupport=' + upload.updateSupport + '&utype=' + upload.utype"
+        :action="
+          upload.url +
+          '?updateSupport=' +
+          upload.updateSupport +
+          '&utype=' +
+          upload.utype
+        "
         :disabled="upload.isUploading"
         :on-progress="handleFileUploadProgress"
         :on-success="handleFileSuccess"
@@ -243,10 +371,16 @@
           <em>点击上传</em>
         </div>
         <div class="el-upload__tip" slot="tip">
-          <el-checkbox v-model="upload.updateSupport" />是否更新已经存在的商品数据
-          <el-link type="info" style="font-size:12px" @click="downTemplate">下载模板</el-link>
+          <el-checkbox
+            v-model="upload.updateSupport"
+          />是否更新已经存在的商品数据
+          <el-link type="info" style="font-size: 12px" @click="downTemplate"
+            >下载模板</el-link
+          >
         </div>
-        <div class="el-upload__tip" style="color:red" slot="tip">提示：仅允许导入“xls”或“xlsx”格式文件！</div>
+        <div class="el-upload__tip" style="color: red" slot="tip">
+          提示：仅允许导入“xls”或“xlsx”格式文件！
+        </div>
       </el-upload>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitFileForm">确 定</el-button>
@@ -256,12 +390,21 @@
   </div>
 </template>
 
-
-
 <script>
-import { listGoods, getGoods, delGoods, addGoods, updateGoods, exportGoods, downImportTemplate, downPriceTemplate, findGoodsExpandFields, verifyBarCode } from "@/api/goods/goods";
+import {
+  listGoods,
+  getGoods,
+  delGoods,
+  addGoods,
+  updateGoods,
+  exportGoods,
+  downImportTemplate,
+  downPriceTemplate,
+  findGoodsExpandFields,
+  verifyBarCode,
+} from "@/api/goods/goods";
 import { getToken } from "@/utils/auth";
-import ImageUpload from '@/components/ImageUpload';
+import ImageUpload from "@/components/ImageUpload";
 export default {
   name: "Goods",
   components: {
@@ -273,24 +416,24 @@ export default {
       let goodsId = this.form.goodsId;
       let regExp = /^[0-9]*$/;
       if (regExp.test(value) === false) {
-        return callback(new Error('条形码必须由数字组成'));
+        return callback(new Error("条形码必须由数字组成"));
       }
       //查询字段代码是否重复
-      verifyBarCode(goodsId, value).then(res => {
+      verifyBarCode(goodsId, value).then((res) => {
         if (res.code == 200) {
-          if(res.data){
-            callback('条形码已经存在')
-          }else{
-            callback()
+          if (res.data) {
+            callback("条形码已经存在");
+          } else {
+            callback();
           }
-        }else{
+        } else {
           this.$notify.error({
-            title: '失败',
+            title: "失败",
             message: "条形码查询重复失败！",
-            duration: 2000
+            duration: 2000,
           });
         }
-      })
+      });
     };
     return {
       // 遮罩层
@@ -315,7 +458,7 @@ export default {
       open: false,
       openImport: false,
       openPrice: false,
-      dialogImageUrl: '',
+      dialogImageUrl: "",
       dialogVisible: false,
       //图片
       fileList: [],
@@ -323,8 +466,8 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
-          isAsc: 'desc',
-          orderByColumn: 'goods_id',
+        isAsc: "desc",
+        orderByColumn: "goods_id",
         goodsName: undefined,
         barCode: undefined,
         salesUnit: undefined,
@@ -332,7 +475,7 @@ export default {
         memberPrice: undefined,
       },
       //扩展信息
-      domains:[],
+      domains: [],
       // 列信息
       columns: [
         { key: 0, label: `商品Id`, visible: false },
@@ -351,21 +494,33 @@ export default {
       // 表单校验
       rules: {
         goodsName: [
-          { required: true, message: "商品名称不能为空", trigger: "blur" }
+          { required: true, message: "商品名称不能为空", trigger: "blur" },
         ],
         barCode: [
           { required: true, message: "条形码不能为空", trigger: "blur" },
-          { required: true, trigger: 'blur', validator: validateBarCode }
+          { required: true, trigger: "blur", validator: validateBarCode },
         ],
         retailPrice: [
           { required: true, message: "零售价不能为空", trigger: "blur" },
-          { pattern: /^[0-9][0-9]*([.][0-9]{1,2})?$/, message: "请输入正确的零售价", trigger: "blur"}
+          {
+            pattern: /^[0-9][0-9]*([.][0-9]{1,2})?$/,
+            message: "请输入正确的零售价",
+            trigger: "blur",
+          },
         ],
         memberPrice: [
-          { pattern: /^[0-9][0-9]*([.][0-9]{1,2})?$/, message: "请输入正确的会员价", trigger: "blur"}
+          {
+            pattern: /^[0-9][0-9]*([.][0-9]{1,2})?$/,
+            message: "请输入正确的会员价",
+            trigger: "blur",
+          },
         ],
         salePrice: [
-          { pattern: /^[0-9][0-9]*([.][0-9]{1,2})?$/, message: "请输入正确的促销价", trigger: "blur"}
+          {
+            pattern: /^[0-9][0-9]*([.][0-9]{1,2})?$/,
+            message: "请输入正确的促销价",
+            trigger: "blur",
+          },
         ],
       },
       upload: {
@@ -382,8 +537,8 @@ export default {
         // 设置上传的请求头部
         headers: { Authorization: "Bearer " + getToken() },
         // 上传的地址
-        url: process.env.VUE_APP_BASE_API + "/goods/goods/importGoods"
-      }
+        url: process.env.VUE_APP_BASE_API + "/goods/goods/importGoods",
+      },
     };
   },
   created() {
@@ -391,22 +546,22 @@ export default {
   },
   methods: {
     tableIndex(index) {
-        let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
-        let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值
-        return index + 1 + (curPage - 1) * limitPage;
+      let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
+      let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值
+      return index + 1 + (curPage - 1) * limitPage;
     },
     /** 查询商品信息列表 */
     getList() {
       this.loading = true;
-      listGoods(this.queryParams).then(response => {
+      listGoods(this.queryParams).then((response) => {
         this.goodsList = response.rows;
         this.total = response.total;
         this.loading = false;
       });
     },
     /** 查询商品扩展字段*/
-    findGoodsExpandFields(){
-      findGoodsExpandFields().then(response => {
+    findGoodsExpandFields() {
+      findGoodsExpandFields().then((response) => {
         this.arrTrans(2, response.data);
       });
     },
@@ -416,25 +571,25 @@ export default {
      * @param rows 每行显示个数
      * @param array 数组
      */
-    arrTrans(rows, array){
+    arrTrans(rows, array) {
       let len = array.length;
-      let lineNum = len % rows === 0 ? len / rows : Math.floor( (len / rows) + 1 );
+      let lineNum = len % rows === 0 ? len / rows : Math.floor(len / rows + 1);
       let resArray = [];
       for (let i = 0; i < lineNum; i++) {
         // slice() 方法返回一个从开始到结束（不包括结束）选择的数组的一部分浅拷贝到一个新数组对象。且原始数组不会被修改。
-        let temp = array.slice(i*rows, i*rows+rows);
+        let temp = array.slice(i * rows, i * rows + rows);
         resArray.push(temp);
       }
       this.domains = resArray;
     },
     // 取消按钮
     cancel(flag) {
-      if(flag == 'f'){
+      if (flag == "f") {
         this.open = false;
         this.reset();
-      }else if(flag == 'i'){
+      } else if (flag == "i") {
         this.openImport = false;
-      }else if(flag == 'p'){
+      } else if (flag == "p") {
         this.openPrice = false;
       }
     },
@@ -457,7 +612,7 @@ export default {
         createTime: undefined,
         updateBy: undefined,
         updateTime: undefined,
-        goodsPhoto: undefined
+        goodsPhoto: undefined,
       };
       this.resetForm("form");
       this.fileList = [];
@@ -474,9 +629,9 @@ export default {
     },
     // 多选框选中数据
     handleSelectionChange(selection) {
-      this.ids = selection.map(item => item.goodsId)
-      this.single = selection.length!==1
-      this.multiple = !selection.length
+      this.ids = selection.map((item) => item.goodsId);
+      this.single = selection.length !== 1;
+      this.multiple = !selection.length;
     },
     /** 新增按钮操作 */
     handleAdd() {
@@ -491,12 +646,12 @@ export default {
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
-      const goodsId = row.goodsId || this.ids
-      getGoods(goodsId).then(response => {
+      const goodsId = row.goodsId || this.ids;
+      getGoods(goodsId).then((response) => {
         this.arrTrans(2, response.data.expands);
         this.form = response.data;
-        if(this.form.goodsPhoto){
-          this.fileList = [{url:this.form.goodsPhoto}];
+        if (this.form.goodsPhoto) {
+          this.fileList = [{ url: this.form.goodsPhoto }];
         }
         this.open = true;
         this.title = "修改商品信息";
@@ -504,20 +659,22 @@ export default {
     },
     /** 提交按钮 */
     submitForm() {
-      this.$refs["form"].validate(valid => {
+      this.$refs["form"].validate((valid) => {
         if (valid) {
           // this.form.expands = this.domains;
-          if(this.domains.length > 0){
-            this.form.expands = this.domains.reduce(function (a, b) { return a.concat(b)} );
+          if (this.domains.length > 0) {
+            this.form.expands = this.domains.reduce(function (a, b) {
+              return a.concat(b);
+            });
           }
           if (this.form.goodsId != null) {
-            updateGoods(this.form).then(response => {
+            updateGoods(this.form).then((response) => {
               this.msgSuccess("修改成功");
               this.open = false;
               this.getList();
             });
           } else {
-            addGoods(this.form).then(response => {
+            addGoods(this.form).then((response) => {
               this.msgSuccess("新增成功");
               this.open = false;
               this.getList();
@@ -529,41 +686,49 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const goodsIds = row.goodsId || this.ids;
-      this.$confirm('是否确认删除商品信息编号为"' + goodsIds + '"的数据项?', "警告", {
+      this.$confirm(
+        '是否确认删除商品信息编号为"' + goodsIds + '"的数据项?',
+        "警告",
+        {
           confirmButtonText: "确定",
           cancelButtonText: "取消",
-          type: "warning"
-        }).then(function() {
+          type: "warning",
+        }
+      )
+        .then(function () {
           return delGoods(goodsIds);
-        }).then(() => {
+        })
+        .then(() => {
           this.getList();
           this.msgSuccess("删除成功");
-        })
+        });
     },
 
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      this.$confirm('是否确认导出所有商品信息数据项?', "警告", {
-          confirmButtonText: "确定",
-          cancelButtonText: "取消",
-          type: "warning"
-        }).then(() => {
+      this.$confirm("是否确认导出所有商品信息数据项?", "警告", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
           this.exportLoading = true;
           return exportGoods(queryParams);
-        }).then(response => {
+        })
+        .then((response) => {
           this.download(response.msg);
           this.exportLoading = false;
-        })
+        });
     },
 
     /** 文件类型 */
-    beforeUpload(file){
-      let suffix = file.name.substring(file.name.lastIndexOf('.') + 1);
-      if("xls" != suffix && "xlsx" != suffix){
+    beforeUpload(file) {
+      let suffix = file.name.substring(file.name.lastIndexOf(".") + 1);
+      if ("xls" != suffix && "xlsx" != suffix) {
         this.$message({
-          message: '上传文件只能是 xls、xlsx格式!',
-          type: 'warning'
+          message: "上传文件只能是 xls、xlsx格式!",
+          type: "warning",
         });
         return false;
       }
@@ -571,7 +736,7 @@ export default {
     },
 
     /** 导入商品信息 */
-    handleImport(){
+    handleImport() {
       // 弹出层标题
       this.upload.utype = "import";
       this.upload.title = "商品数据导入";
@@ -579,7 +744,7 @@ export default {
     },
 
     /** 批量改价*/
-    handlePrice(){
+    handlePrice() {
       this.upload.utype = "price";
       this.upload.title = "批量改价";
       this.upload.open = true;
@@ -600,21 +765,21 @@ export default {
     },
 
     /**下载导入模板 */
-    downTemplate(){
-      if(this.upload.utype == "import"){
-        downImportTemplate().then(response => {
+    downTemplate() {
+      if (this.upload.utype == "import") {
+        downImportTemplate().then((response) => {
           this.download(response.msg);
           this.exportLoading = false;
         });
-      }else if(this.upload.utype == "price"){
-        downPriceTemplate().then(response => {
+      } else if (this.upload.utype == "price") {
+        downPriceTemplate().then((response) => {
           this.download(response.msg);
           this.exportLoading = false;
         });
       }
     },
 
-    submitFileForm(){
+    submitFileForm() {
       this.$refs.upload.submit();
     },
 
@@ -625,31 +790,31 @@ export default {
       this.dialogVisible = true;
     },
     //添加文件、上传成功和上传失败时都会被调用
-    handleUploaderChange(file){
+    handleUploaderChange(file) {
       //const isLt2M = file.size / 1024 < 64;
-      const self = this
-      let reader = new FileReader()
-      reader.readAsDataURL(file.raw)
-      reader.onload  = function(event){
-        let img_base64 = this.result
+      const self = this;
+      let reader = new FileReader();
+      reader.readAsDataURL(file.raw);
+      reader.onload = function (event) {
+        let img_base64 = this.result;
         self.form.goodsPhoto = img_base64;
-      }
+      };
     },
 
     //删除图片
-    handleRemove(file, fileList){
+    handleRemove(file, fileList) {
       this.fileList = [];
       this.form.goodsPhoto = "";
     },
 
     //文件超出个数限制时的钩子
-    handleExceed(files, fileList){
+    handleExceed(files, fileList) {
       this.$notify.warning({
-        title: '提示',
+        title: "提示",
         message: "商品图片只能上传一张",
-        duration: 3000
+        duration: 3000,
       });
     },
-  }
+  },
 };
 </script>

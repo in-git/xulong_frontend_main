@@ -6,37 +6,57 @@
 			商品列表
 		</view>
 		<view class="goods-list">
-			<view class="card" v-for="item in list">
-				<image src="../../static/shose.svg" mode="aspectFill"></image>
-				<view class="info">
-					<view>
-						<view class="info-header">
-							<view v-text="item.goodsName" class="text-bold" v-if="item.goodsName"></view>
-							<view v-else class="text-bold">没有商品名</view>
-							<view class="action">
-								<view class="light x-btn" @click="goto('goods-light',item)"> 闪灯 </view>
-								<view class="x-btn change-price" @click="goto('goods-price',item)"> 改价 </view>
-							</view>
-						</view>
-						<view class="text-gray"> 绑定价签5个 </view>
-					</view>
 
+
+			<uni-section :title="item.goodsName" type="line" v-for="item in list">
+				<uni-card :title="item.goodsName" :isFull="true" sub-title="绑定价签5个" extra="额外信息">
 					<!-- 价格 -->
-					<view class="price">
-						<view>
-							<view v-text="item.memberPrice" v-if="item.memberPrice" class=" text-bold"></view>
-							<view v-else>空</view>
-							<view class="text-gray text-small">会员价</view>
-						</view>
-						<view>
-							<view v-text="item.salePrice" v-if="item.salePrice" class=" text-bold"></view>
-							<view v-else>空</view>
-							<view class="text-gray text-small">零售价</view>
-						</view>
-					</view>
+					<template #title>
+						<!-- 		<view class="price flex justify-betwee">
+							<view>
+								<view v-text="item.memberPrice" v-if="item.memberPrice" class=" text-bold"></view>
+								<view v-else>空</view>
+								<view class="text-gray text-small">会员价</view>
+							</view>
+							<view>
+								<view v-text="item.salePrice" v-if="item.salePrice" class=" text-bold"></view>
+								<view v-else>空</view>
+								<view class="text-gray text-small">零售价</view>
+							</view>
+						</view> -->
 
-				</view>
-			</view>
+						<uni-row>
+							<uni-col :span="12">
+								<uni-card>
+									<view class="flex justify-between w-100">
+										<text>会员价</text>
+										<uni-tag :text="item.memberPrice" type="primary" />
+									</view>
+								</uni-card>
+							</uni-col>
+							<uni-col :span="12">
+								<uni-card>
+									<view class="flex justify-between w-100">
+										<text>零售价</text>
+										<uni-tag :text="item.salePrice" type="primary" />
+									</view>
+
+								</uni-card>
+							</uni-col>
+						</uni-row>
+					</template>
+
+					<view slot="actions">
+						<uni-list >
+							<uni-list-item clickable title="闪灯" @click="goto('goods-light',item)" showArrow></uni-list-item>
+							<uni-list-item clickable title="改价" @click="goto('goods-price',item)" showArrow></uni-list-item>
+						</uni-list>
+					</view>
+				</uni-card>
+			</uni-section>
+
+
+	
 		</view>
 	</x-container>
 </template>
@@ -57,12 +77,13 @@
 		methods: {
 			goto(path, goodsInfo) {
 				uni.navigateTo({
-					// url: "/pages/" + path + "/" + path
-					url: "/pages/goods-price/goods-price?data=" + encodeURIComponent(JSON.stringify(goodsInfo))
+					url: "/pages/" + path + "/" + path + "?data=" + encodeURIComponent(JSON.stringify(goodsInfo))
 				})
 			},
 			getGoodsList() {
-				goodsList({pageSize:10}).then(res => {
+				goodsList({
+					pageSize: 10
+				}).then(res => {
 					this.list = res.rows
 				})
 			}
@@ -97,11 +118,6 @@
 			flex-direction: column;
 		}
 
-		.price {
-			display: flex;
-			justify-content: space-between;
-			text-align: center;
-		}
 
 		.info-header {
 			display: flex;
@@ -121,11 +137,6 @@
 
 	}
 
-	.x-title {
-		font-size: 24rpx;
-		color: gray;
-		margin-bottom: 20rpx;
-	}
 
 	.my-10 {
 		margin: 60rpx 0;
@@ -133,10 +144,6 @@
 
 	.text-gray {
 		color: gray;
-	}
-
-	.flex {
-		display: flex;
 	}
 
 	.x-btn {

@@ -1,7 +1,7 @@
 {
-  "name": "uView",
+  "name": "xu-long",
   "version": "1.8.6",
-  "description": "uView UI，是uni-app生态优秀的UI框架，全面的组件和便捷的工具会让您信手拈来，如鱼得水",
+  "description": "xuxu-long",
   "main": "index.js",
   "keywords": [
     "uview",
@@ -19,14 +19,10 @@
     "node-sass": "^4.14.0",
     "sass-loader": "^8.0.2"
   },
-  "author": "uView",
+  "author": "xu-long",
   "license": "MIT",
-  "id": "uview-v1",
+  "id": "xu-long",
   "dcloudext": {
-    "category": [
-      "前端组件",
-      "通用组件"
-    ]
   },
   "dependencies": {
     "in-less": "^1.2.2"
