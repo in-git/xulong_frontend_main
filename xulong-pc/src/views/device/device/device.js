@@ -307,7 +307,6 @@ export default {
             } else {
               clearInterval(stop);
               this.process.current = 1;
-              this.closeProcess();
             }
           }, 1000);
         }
