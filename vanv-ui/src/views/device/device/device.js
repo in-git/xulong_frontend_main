@@ -340,7 +340,7 @@ export default {
     },
     saveAndSend() {
       this.closeBindingView();
-      this.showProcess();
+      this.$message.success("成功下发")
     },
     /* 选择商品,绑定商品 */
     selectGoods(row) {

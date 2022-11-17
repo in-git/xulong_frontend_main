@@ -44,20 +44,6 @@
       </div>
       <!-- 操作 -->
       <div class="flex justify-right mt-4">
-        <!-- <div class="mr-4">
-          <el-dropdown>
-            <span class="el-dropdown-link">
-              <el-button type="text" size="mini">
-                <span>下载</span>
-                <i class="el-icon-arrow-down el-icon--right"></i>
-              </el-button>
-            </span>
-            <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item>下载成PNG</el-dropdown-item>
-              <el-dropdown-item>下载成BMP</el-dropdown-item>
-            </el-dropdown-menu>
-          </el-dropdown>
-        </div> -->
         <el-button
           type="primary"
           @click="saveTpl"
@@ -79,7 +65,7 @@
 <script>
 import { saveTpl, editTpl, batchUpdateByTpl } from "@/api/template/template";
 import { mapGetters } from "vuex";
-import { openProcess, togglePreview } from "../mixin/addon.store";
+import { togglePreview } from "../mixin/addon.store";
 import { setStage } from "../mixin/store";
 export default {
   methods: {
@@ -130,16 +116,12 @@ export default {
 
       this.$notify({
         title: "下发成功",
-        message: h(
-          "i",
-          { style: "color: teal" },
-          "即将刷新页面"
-        ),
+        message: h("i", { style: "color: teal" }, "即将刷新页面"),
       });
       /* 不再等待后端执行结果 */
       batchUpdateByTpl(data);
       setTimeout(() => {
-        window.location.reload()
+        window.location.reload();
       }, 2000);
     },
   },

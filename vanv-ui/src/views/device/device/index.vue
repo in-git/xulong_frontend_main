@@ -553,9 +553,8 @@ import XImage from "@/views/components/x-image.vue";
 import "in-less";
 import xArea from "./x-area.vue";
 import Process from "@/views/components/process.vue";
-import BantchTemplate from "./bantch-template.vue";
 export default {
-  components: { xHelp, XImage, xArea, Process, BantchTemplate },
+  components: { xHelp, XImage, xArea, Process },
   mixins: [data],
 };
 </script>
