@@ -93,7 +93,7 @@
             size="mini"
             class="mr-2"
             placeholder="根据价签ID进行搜索"
-            @keydown.enter="search"
+            @change="search"
           ></el-input>
           <el-button type="primary" size="mini" @click="search">搜索</el-button>
         </div>

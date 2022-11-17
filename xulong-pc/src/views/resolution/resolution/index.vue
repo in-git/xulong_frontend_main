@@ -160,11 +160,11 @@
         <el-form-item label="缩放尺寸" prop="scale">
           <el-input v-model="form.scale" placeholder="请输入缩放尺寸" />
         </el-form-item>
-        <el-form-item label="是否需要翻转">
+        <!-- <el-form-item label="是否需要翻转">
           <el-radio-group v-model="form.toRotate">
             <el-radio label="1">请选择字典生成</el-radio>
           </el-radio-group>
-        </el-form-item>
+        </el-form-item> -->
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm">确 定</el-button>

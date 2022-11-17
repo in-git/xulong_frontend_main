@@ -219,6 +219,7 @@ export default {
     },
     /* 搜索价签根据ID */
     search() {
+      console.log("====");
       this.queryParams.tagCode = this.tagCode;
       this.devicedList = [];
       this.listPriceTag(this.queryParams);
