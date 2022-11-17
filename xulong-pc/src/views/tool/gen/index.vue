@@ -269,7 +269,7 @@ export default {
           this.msgSuccess("成功生成到自定义路径：" + row.genPath);
         });
       } else {
-        downLoadZip("/tool/gen/batchGenCode?tables=" + tableNames, "vanv");
+        downLoadZip("/tool/gen/batchGenCode?tables=" + tableNames, "xulong");
       }
     },
     /** 同步数据库操作 */

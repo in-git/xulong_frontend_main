@@ -1,6 +1,6 @@
 /**
  * 通用js方法封装处理
- * Copyright (c) 2019 vanv
+ * Copyright (c) 2019 xulong
  */
 
 const baseURL = process.env.VUE_APP_BASE_API

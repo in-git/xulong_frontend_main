@@ -15,19 +15,6 @@
     <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
 
     <div class="right-menu">
-      <!-- <template v-if="device!=='mobile'">
-        <search id="header-search" class="right-menu-item" />
-
-        <screenfull id="screenfull" class="right-menu-item hover-effect" />
-
-        <el-tooltip content="布局大小" effect="dark" placement="bottom">
-          <size-select id="size-select" class="right-menu-item hover-effect" />
-        </el-tooltip>
-
-        <el-tooltip :content="'系统版本：'+version" effect="dark" placement="bottom">
-          <vanv-version id="vanv-version" class="right-menu-item hover-effect" />
-        </el-tooltip>
-      </template> -->
 
       <el-dropdown
         class="avatar-container right-menu-item hover-effect"
@@ -61,7 +48,6 @@ import Hamburger from "@/components/Hamburger";
 import Screenfull from "@/components/Screenfull";
 import SizeSelect from "@/components/SizeSelect";
 import Search from "@/components/HeaderSearch";
-import VanvVersion from "@/components/VanvVersion";
 import { getVersion } from "@/api/index";
 
 export default {
@@ -72,7 +58,6 @@ export default {
     Screenfull,
     SizeSelect,
     Search,
-    VanvVersion,
   },
   data() {
     return {

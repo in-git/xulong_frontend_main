@@ -1,6 +1,6 @@
  /**
  * 操作权限处理
- * Copyright (c) 2019 vanv
+ * Copyright (c) 2019 
  */
 
 import store from '@/store'

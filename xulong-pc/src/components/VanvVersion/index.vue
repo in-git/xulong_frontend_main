@@ -7,7 +7,7 @@
 
 <script>
   export default {
-    name: 'VanvVersion',
+    name: 'xulong',
     data() {
       return {
       }
