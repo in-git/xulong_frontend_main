@@ -11,14 +11,14 @@
       </config-panel>
       <config-panel title="背景颜色">
         <color-picker
-          :color.sync="config.background"
-          :active="config.background"
+          :color.sync="config.bgcolor"
+          :active="config.bgcolor"
         ></color-picker>
       </config-panel>
       <config-panel title="线条颜色">
         <color-picker
-          :color.sync="config.foreground"
-          :active="config.foreground"
+          :color.sync="config.textColor"
+          :active="config.textColor"
         ></color-picker>
       </config-panel>
     </config-collapse>
@@ -73,12 +73,14 @@ export default {
       immediate: true,
     },
     "config.bgcolor"() {
+      console.log("run");
       this.previewQrCode();
     },
     "config.textColor"() {
       this.previewQrCode();
     },
     "config.text"() {
+      console.log("run");
       this.previewQrCode();
     },
   },

@@ -118,36 +118,21 @@
         </div>
       </el-tooltip>
       <div v-if="getChecked().length > 1" class="flex align-center">
-        <div class="text-gray mr-4 text-10">
+        <div class="text-gray mr-4 text-10 text-nowrap">
           <span>共选中</span>
           <span class="text-blue">{{ getChecked().length }}</span>
           <span>项</span>
         </div>
-        <el-dropdown trigger="click">
-          <el-button size="mini" class="mr-2">
-            <span>批量操作</span>
-            <i class="el-icon-arrow-down el-icon--right"></i>
-          </el-button>
-          <el-dropdown-menu slot="dropdown">
-            <el-dropdown-item plain type="danger" size="mini">
-              <el-button
-                @click="deleteCheckedItems"
-                type="text"
-                class="text-center w-100 text-red"
-              >
-                批量删除
-              </el-button>
-            </el-dropdown-item>
-
-            <el-dropdown-item>批量绑定[可视化]</el-dropdown-item>
-            <el-dropdown-item plain type="info" size="mini">
-              批量解绑商品
-            </el-dropdown-item>
-            <el-dropdown-item plain type="info" size="mini">
-              批量解绑模板
-            </el-dropdown-item>
-          </el-dropdown-menu>
-        </el-dropdown>
+        <el-button size="mini" type="text" @click="light.show "
+          >批量闪灯</el-button
+        >
+        <el-button
+          @click="deleteCheckedItems"
+          type="text"
+          class="text-center w-100 text-red"
+        >
+          批量删除
+        </el-button>
       </div>
     </div>
     <!--分割线 -->
@@ -216,11 +201,10 @@
                     @click.stop="copy(v.tagCode)"
                     class="cursor-pointer text-center"
                   >
-                  <div class="text-gray text-8">
+                    <div class="text-gray text-8">
                       {{ v.tagCode.slice(0, 8) }}
                     </div>
                     <span class="text-16"> {{ v.tagCode.slice(8, 18) }}</span>
-                  
                   </div>
                 </div>
                 <el-divider class="my-2"></el-divider>
@@ -248,7 +232,13 @@
               </div>
               <div class="actions py-1 mt-2 px-4 flex justify-between">
                 <div>
-                  <el-button size="mini" type="text" circle>闪灯</el-button>
+                  <el-button
+                    size="mini"
+                    type="text"
+                    circle
+                    @click="lightShow(v)"
+                    >闪灯</el-button
+                  >
                 </div>
                 <el-button type="primary" size="mini" @click="openBindView(v)">
                   绑定
@@ -540,6 +530,32 @@
     <process v-if="process.show"></process>
     <!-- 帮助 -->
     <x-help :tips="'本页帮助'"></x-help>
+
+    <!-- 闪灯 -->
+    <el-dialog title="闪灯配置" :visible.sync="light.show" width="30%" center>
+      <el-form label-width="80px" :model="light">
+        <el-form-item label="闪灯次数">
+          <el-input v-model="light.count"></el-input>
+        </el-form-item>
+        <el-form-item label="闪灯颜色">
+          <el-select v-model="light.color" placeholder="请选择">
+            <el-option
+              v-for="item in colorList"
+              :key="item.value"
+              :label="item.value"
+              :value="item.label"
+            >
+            </el-option>
+          </el-select>
+        </el-form-item>
+      </el-form>
+
+      <span slot="footer" class="dialog-footer">
+        <el-button size="mini" type="primary" @click="sendLightSign">
+          确 定
+        </el-button>
+      </span>
+    </el-dialog>
   </div>
 </template>
 
@@ -550,6 +566,7 @@ import XImage from "@/views/components/x-image.vue";
 import "in-less";
 import xArea from "./x-area.vue";
 import Process from "@/views/components/process.vue";
+
 export default {
   components: { xHelp, XImage, xArea, Process },
   mixins: [data],
