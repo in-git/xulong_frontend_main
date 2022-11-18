@@ -37,7 +37,7 @@
 
 <script>
 	import {
-		getInfo
+		getInfo,
 	} from "../../http/api";
 	import {
 		loadImage
@@ -83,6 +83,7 @@
 			},
 		},
 		mounted() {
+
 			getInfo().then((res) => {
 				if (res.data)
 					this.userInfo = res.data.user;

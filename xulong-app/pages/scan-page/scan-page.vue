@@ -1,34 +1,34 @@
 <template>
 	<view>
 		<x-container title="快速绑定">
-			<uni-card title="绑定价签" margin="10px 0px">
+			<uni-card title="绑定价签" margin="10rpx 0px" padding="0px">
 				<view class="photo-container">
-					<view class="flex flex-s h-100" @click="scanDeviceCode" v-if="!current.tagCode">
+					<view class="flex flex-s" @click="scanDeviceCode" v-if="!tagInfo.tagCode">
 						<uni-icons type="plus-filled" size="48"></uni-icons>
 					</view>
 					<view class="flex flex-s h-100" v-else>
-
-						<view class="">
-							<view class="inline-block">
-								{{current.tagCode}}
-							</view>
-							<view>
+						<uni-card :title="tagInfo.tagCode.slice(10,18)" extra="额外信息" margin="0px">
+							<uni-list>
+								<uni-list-item title="价签颜色" :rightText="tagInfo.tagColor"></uni-list-item>
+								<uni-list-item title="绑定的商品" :rightText="tagInfo.goodsName"></uni-list-item>
+							</uni-list>
+							<template #actions>
 								<button size="mini" @click="scanDeviceCode">重新扫描</button>
-							</view>
-						</view>
+							</template>
+						</uni-card>
 					</view>
 				</view>
 			</uni-card>
 
-			<uni-card title="绑定商品" margin="10px 0px">
+			<uni-card title="绑定商品" margin="10rpx 0px">
 				<view class="photo-container">
-					<view class="flex flex-s h-100" @click="scanGoodsCode" v-if="!current.goodsId">
+					<view class="flex flex-s h-100" @click="scanGoodsCode" v-if="!tagInfo.goodsId">
 						<uni-icons type="plus-filled" size="48"></uni-icons>
 					</view>
 					<view class="flex flex-s h-100" v-else>
 						<view class="">
 							<view class="inline-block">
-								{{current.goodsId}}
+								{{tagInfo.goodsId}}
 							</view>
 							<view>
 								<button size="mini" @click="scanGoodsCode">重新扫描</button>
@@ -38,55 +38,93 @@
 				</view>
 			</uni-card>
 			<view>
-				<uni-data-select label="选择模板" clear v-model="current.templateId" :localdata="templateOptions"
-					@change="selectItem">
-				</uni-data-select>
+				<view class="py-3">
+					<uni-title type="h3" title="选择模板"></uni-title>
+					<uni-data-select placeholder="选择模板" clear v-model="tagInfo.templateId" :localdata="templateOptions"
+						@change="selectTemplate">
+					</uni-data-select>
+				</view>
 			</view>
-			<uni-card margin="10px 0px" class="text-center preview-card " title="预览图">
+			<uni-card margin="10rpx 0px" class="text-center preview-card " title="预览图">
 				<view class="flex flex-s">
-					<uni-icons type="image-filled" size="60"></uni-icons>
+					<uni-icons type="image-filled" size="60" v-if="!tagInfo.imgSrc"></uni-icons>
+					<image :src="tagInfo.imgSrc" mode="aspectFit" v-else></image>
 				</view>
 			</uni-card>
 
-			<button class="save flex flex-s" @click="save">保存</button>
+			<button class="save flex flex-s" @click="saveAndSend">下发</button>
 		</x-container>
 	</view>
 </template>
 
 <script>
 	import {
+		clickTplPreviewWithGoods,
 		getPriceTag,
+		getTagInfoByCode,
 		listTemplate,
+		saveAndSend,
 		updatePriceTag
 	} from '../../http/api';
-	var globalEvent = uni.requireNativePlugin('globalEvent');
+
 
 	var barcodeModel = uni.requireNativePlugin("iData-BarcodePlugin-BarcodeModule")
-	// const modal = uni.requireNativePlugin('modal');
+	const modal = uni.requireNativePlugin('modal');
 
-	// var globalEvent = uni.requireNativePlugin('globalEvent');
 	export default {
 		data() {
 			return {
 				// 扫描到设备的码
 				templateOptions: [],
-				current: {
+				tagInfo: {
 					templateId: "",
 					goodsId: "",
-					tagCode: ""
-				}
+					tagCode: "",
+					type: ""
+				},
 			};
 		},
-		mounted() {
-			this.getlistTemplate()
-			globalEvent.addEventListener('iDataBarcodeEvent', function(e) {
+		onLoad() {
+			barcodeModel.initScan((ret) => {
 				modal.toast({
-					//条码结果示例：{"barcode","条码数据"}
-					message: "收到条码：" + JSON.stringify(e),
+					message: ret,
 					duration: 1.5
 				});
 			});
 
+		},
+		mounted() {
+			this.getlistTemplate()
+			var globalEvent = uni.requireNativePlugin('globalEvent');
+			globalEvent.addEventListener('iDataBarcodeEvent', (e) => {
+				var {
+					barcode
+				} = e
+				if (this.tagInfo.type == "tag") {
+					getTagInfoByCode({
+						tagCode: barcode
+					}).then(res => {
+						var data = res.data
+						console.log(data);
+						if (data) {
+							this.tagInfo = data
+
+						} else {
+							modal.toast({
+								message: "库中没有价签信息",
+							});
+						}
+					})
+					this.tagInfo.tagCode = barcode + ''
+				} else {
+					this.tagInfo.goodsId = barcode + ''
+				}
+				// modal.toast({
+				// 	message: "收到条码：" + barcode,
+				// 	duration: 1.5
+				// });
+
+			});
 		},
 		methods: {
 			getlistTemplate() {
@@ -101,46 +139,50 @@
 				})
 			},
 
-			save() {
-				console.log(this.current);
-				updatePriceTag(this.current).then(res => {
-					console.log(res);
+			// 选择模板
+			selectTemplate(item) {
+				this.tagInfo.templateId = item;
+				if (!this.tagInfo.tagCode) {
+					uni.showToast({
+						title: "未选择价签"
+					})
+					return
+				}
+
+				clickTplPreviewWithGoods(this.tagInfo).then(res => {
+					this.tagInfo.imgSrc = res.data
 				})
-			},
-			selectItem(item) {
-				console.log(item);
-				// this.current.templateId = item.templateId
-			},
-			clickLeft() {
-				uni.navigateBack({
-					delta: 1
-				});
 			},
 			// 扫描到价签后,获取当下价签的数据
 			scanDeviceCode() {
-				barcodeModel.initScan((ret) => {
-					uni.showToast({
-						title: "any"
-					})
-				});
-				getPriceTag("1587016260073844738").then(tagInfo => {
-					console.log(tagInfo);
+				this.tagInfo.type = "tag"
+				barcodeModel.scanStart((ret) => {})
+			},
+			// 扫描商品
+			scanGoodsCode() {
+				this.tagInfo.type = "goods"
+				barcodeModel.scanStart(() => {});
+			},
+			saveAndSend() {
+				saveAndSend(this.tagInfo).then(res => {
+					if (res.code === 200) {
+						uni.showToast({
+							title: "下发成功"
+						})
+						return
+					}
+				}).catch(err => {
+					console.log(err);
 				})
 			},
-			scanGoodsCode() {
-				barcodeModel.initScan((ret) => {
-					uni.showToast({
-						title: "any"
-					})
-				});
-			}
 		},
 	}
 </script>
 
 <style lang="scss">
 	.photo-container {
-		height: 100rpx;
+		min-height: 300rpx;
+
 	}
 
 	.preview-card {
