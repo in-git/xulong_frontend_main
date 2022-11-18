@@ -121,8 +121,9 @@
       </el-tooltip>
 
       <div>
-        <el-button type="info" size="mini">升级硬件</el-button>
-        <el-button type="warning" size="mini">闪灯</el-button>
+        <el-button type="info" size="mini" @click="updateDevice.show = true">
+          升级硬件
+        </el-button>
       </div>
       <div v-if="getChecked().length > 1" class="flex align-center">
         <div class="text-gray mr-4 text-10 text-nowrap">
@@ -479,7 +480,7 @@
             </div>
 
             <!-- 绑定 -->
-            <div class="binding-action flex justify-between">
+            <div class="mt-2 text-right">
               <el-button
                 type="primary"
                 size="mini"
@@ -574,6 +575,15 @@
         </div>
       </el-upload>
     </el-dialog>
+
+    <el-dialog
+      title="升级硬件"
+      :visible.sync="updateDevice.show"
+      width="30%"
+      center
+    >
+      <FileUpload :fileType="['xls']" />
+    </el-dialog>
   </div>
 </template>
 
@@ -582,11 +592,10 @@ import xHelp from "@/views/components/x-help.vue";
 import data from "./device";
 import XImage from "@/views/components/x-image.vue";
 import "in-less";
-import xArea from "./x-area.vue";
-import Process from "@/views/components/process.vue";
+import FileUpload from "@/components/FileUpload/index.vue";
 
 export default {
-  components: { xHelp, XImage, xArea, Process },
+  components: { xHelp, XImage, FileUpload },
   mixins: [data],
 };
 </script>

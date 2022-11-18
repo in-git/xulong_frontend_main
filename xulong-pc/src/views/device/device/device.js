@@ -29,6 +29,9 @@ export default {
   },
   data() {
     return {
+      updateDevice:{
+        show:false
+      },
       /* 批量绑定 */
       batchBinding: {
         show: false,
@@ -210,7 +213,6 @@ export default {
   methods: {
     /* 发送闪灯信号 */
     sendLightSign() {
-      console.log(this.getChecked(), "选中的价签");
       this.light.show = false;
     },
     lightShow(item) {
@@ -427,7 +429,6 @@ export default {
     /* 查询列表信息 */
     listPriceTag() {
       listPriceTag(this.queryParams).then((res) => {
-        console.log(res);
         // this.devicedList = [];
         for (let index = 0; index < res.rows.length; index++) {
           res.rows[index].checked = false;

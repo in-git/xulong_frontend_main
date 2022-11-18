@@ -174,7 +174,6 @@ export default {
         if (i < arr.length) {
           var Decimal = require("decimal.js");
           var tagCode = new Decimal(this.form.tagCode).add(new Decimal(1));
-          // console.log(res.d.join(""));
           // this.form.tagCode++;
           this.$set(this.form, "tagCode", tagCode.d.join(""));
           addPriceTag(this.form).then((res) => {
@@ -183,7 +182,6 @@ export default {
             }
           });
           i++;
-          console.log(i);
         } else {
           this.getList();
           clearInterval(stop);
@@ -202,7 +200,6 @@ export default {
       listResolution({}).then((res) => {
         /* 组装价签尺寸列表 */
         var rows = res.rows;
-        console.log(rows, "resresresres");
         for (const key in rows) {
           var { resolutionId, height, width, description } = rows[key];
           var item = {
@@ -222,6 +219,7 @@ export default {
     getList() {
       this.loading = true;
       listPriceTag(this.queryParams).then((response) => {
+        console.log(response.rows);
         this.priceTagList = response.rows;
         this.total = response.total;
         this.loading = false;

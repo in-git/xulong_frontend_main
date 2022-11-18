@@ -103,13 +103,13 @@
         v-if="columns[0].visible"
       />
       <el-table-column
-        label="基站ID"
+        label="基站编码"
         align="center"
-        prop="stationId"
+        prop="stationName"
         v-if="columns[15].visible"
       >
         <template slot-scope="scope">
-          <span v-if="scope.row.stationId">{{ scope.row.stationId }}</span>
+          <span v-if="scope.row.stationName">{{ scope.row.stationName }}</span>
           <span v-else class="text-red">未绑定基站</span>
         </template>
       </el-table-column>
@@ -294,7 +294,7 @@
 
     <!-- 添加或修改价签管理对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="110px">
+      <el-form ref="form" :model="form" :rules="rules" label-width="140px">
         <el-form-item label="价签ID" prop="tagCode">
           <el-input v-model="form.tagCode" placeholder="请输入价签code" />
         </el-form-item>
@@ -361,36 +361,32 @@
           />
         </el-form-item>
 
-        <el-form-item label="批量绑定模式" prop="remark">
-          <el-switch v-model="batchMode.show"> </el-switch>
+        <el-form-item label="批量添加" prop="remark">
+          <el-upload
+            :action="
+              batchUpload.url +
+              '?updateSupport=' +
+              batchUpload.updateSupport +
+              '&utype=' +
+              batchUpload.utype
+            "
+            :show-file-list="false"
+          >
+            <i class="el-icon-upload text-48"></i>
+            <div class="el-upload__text">
+              将文件拖到此处，或
+              <em>点击上传</em>
+            </div>
+            <div class="el-upload__tip" slot="tip">
+              <el-link type="info" style="font-size: 12px" @click=""
+                >下载模板
+              </el-link>
+            </div>
+            <div class="el-upload__tip" style="color: red" slot="tip">
+              提示：仅允许导入“xls”或“xlsx”格式文件！
+            </div>
+          </el-upload>
         </el-form-item>
-
-        <el-upload
-          v-if="batchMode.show"
-          class="text-center"
-          :action="
-            batchUpload.url +
-            '?updateSupport=' +
-            batchUpload.updateSupport +
-            '&utype=' +
-            batchUpload.utype
-          "
-          :show-file-list="false"
-        >
-          <i class="el-icon-upload text-48"></i>
-          <div class="el-upload__text">
-            将文件拖到此处，或
-            <em>点击上传</em>
-          </div>
-          <div class="el-upload__tip" slot="tip">
-            <el-link type="info" style="font-size: 12px" @click=""
-              >下载模板
-            </el-link>
-          </div>
-          <div class="el-upload__tip" style="color: red" slot="tip">
-            提示：仅允许导入“xls”或“xlsx”格式文件！
-          </div>
-        </el-upload>
       </el-form>
     </el-dialog>
   </div>
