@@ -7,6 +7,7 @@ import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
@@ -156,7 +157,7 @@ public class EptPriceTagController extends BaseController {
     @PostMapping()
     public AjaxResult<Void> add(@Validated @RequestBody EptPriceTagAddBo bo) {
 
-        // 批量价签新增（用户在前端选择“批量绑定”模式）
+        // 批量价签新增（用户在前端选择“批量绑定”模式）[后改由上传excel文件的方式来进行批量新增]
         //Added by zsj on Nov 15, 2022 Tue 10:43 begin ...
         if (ArrayUtil.isNotEmpty(bo.getTagCodes())) {
             List<EptPriceTag> lstPriceTags = new ArrayList<>();
@@ -408,14 +409,22 @@ public class EptPriceTagController extends BaseController {
      * 价签固件升级
      *
      * @author zsj
-     * @remark Nov 17，2022 Thu 17:11
+     * @remark Nov 17/18，2022 Thu/Fri 17:11/15:22
      */
     @ApiOperation("价签固件升级")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:edit')")
     @Log(title = "固件升级", businessType = BusinessType.UPGRADE)
-    @GetMapping("/updateDevice")
-    public AjaxResult<Void> fwUpgrade(@Validated String fwCode, @Validated String[] tagCodes) {
-        return toAjax(iEptPriceTagService.priceTagUpgrade(fwCode, tagCodes));
+    @GetMapping("/upgradeDevice")
+    public AjaxResult<Void> fwUpgrade(@NotNull(message = "固件版本号不可或缺") String fwCode, String[] tagCodes, String upgradeAll) {
+        if (ObjectUtil.isAllEmpty(tagCodes, upgradeAll)) {
+            return toAjax(false);
+        } else if (StrUtil.isNotEmpty(upgradeAll)) {
+            if (upgradeAll.equalsIgnoreCase("yes")) {
+                return toAjax(iEptPriceTagService.priceTagUpgrade(fwCode, tagCodes, true));
+            }
+        }
+
+        return toAjax(iEptPriceTagService.priceTagUpgrade(fwCode, tagCodes, false));
     }
 
 

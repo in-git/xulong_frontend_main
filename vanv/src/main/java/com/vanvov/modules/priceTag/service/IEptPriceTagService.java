@@ -76,7 +76,6 @@ public interface IEptPriceTagService extends IServicePlus<EptPriceTag> {
     /**
      * 价签模块-绑定模板和商品形成价签实例（紧接着下发到价签设备）
      *
-     * @author zsj
      * @param tplId    模板标识
      * @param goodsId  商品标识
      * @param toRotate 价签图片是否需要旋转
@@ -87,6 +86,7 @@ public interface IEptPriceTagService extends IServicePlus<EptPriceTag> {
      * @throws NoSuchFieldException
      * @throws IllegalAccessException
      * @throws WriterException
+     * @author zsj
      * @remark Oct 02, 2022 Sun 21:17
      */
     String[] bindTplAndGoods(Long tplId, Long goodsId, boolean toRotate, int degree) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException;
@@ -94,7 +94,6 @@ public interface IEptPriceTagService extends IServicePlus<EptPriceTag> {
     /**
      * 价签模块-绑定模板和商品形成价签实例（紧接着下发到价签设备）
      *
-     * @author zsj
      * @param tplId   模板标识
      * @param goodsId 商品标识
      * @return 图片的url（返给前端）
@@ -102,6 +101,7 @@ public interface IEptPriceTagService extends IServicePlus<EptPriceTag> {
      * @throws NoSuchFieldException
      * @throws IllegalAccessException
      * @throws WriterException
+     * @author zsj
      * @remark Oct 09, 2022 Sun 16:31
      */
     String clickTplPreviewWithGoods(Long tplId, Long goodsId) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException;
@@ -109,9 +109,9 @@ public interface IEptPriceTagService extends IServicePlus<EptPriceTag> {
     /**
      * 统计指定模板下绑定了多少个价签
      *
-     * @author zsj
      * @param tplId 模板标识
      * @return 指定模板下绑定的价签的数量
+     * @author zsj
      * @reamark Oct 03, 2022 Mon 16:24
      */
     Long countPriceTagByTplId(Long tplId);
@@ -119,11 +119,12 @@ public interface IEptPriceTagService extends IServicePlus<EptPriceTag> {
     /**
      * 处理升级价签固件请求
      *
-     * @author zsj
-     * @param fwCode   升级到的版本号（例如，v2211170001）
-     * @param tagCodes 待升级的价签的编码（数组）
+     * @param fwCode     升级到的版本号（例如，v2211170001）
+     * @param tagCodes   待升级的价签的编码（数组）
+     * @param upgradeAll 是否升级全部价签的固件（此时，前端可不提供tagCodes参数）
      * @return 操作结果（true：成功；false：失败）
+     * @author zsj
      * @datetime Nov 17，2022 Thu 15:17
      */
-    boolean priceTagUpgrade(String fwCode, String[] tagCodes);
+    boolean priceTagUpgrade(String fwCode, String[] tagCodes, boolean upgradeAll);
 }

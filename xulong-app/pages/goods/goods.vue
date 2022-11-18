@@ -8,43 +8,62 @@
 		<view class="goods-list">
 
 
-			<uni-section :title="item.goodsName" type="line" v-for="item in list">
-				<uni-card :title="item.goodsName" :isFull="true" sub-title="绑定价签5个" extra="额外信息">
-					<!-- 价格 -->
-					<template #title>
-
-						<uni-row>
-							<uni-col :span="12">
-								<uni-card padding="10px 8px">
-									<view class="flex justify-between w-100">
-										<text class="text-nowrap">会员价</text>
-										<uni-tag :text="item.memberPrice+''" type="primary" />
+			<uni-section :title="item.goodsName" type="line" v-for="item in list" :key="item">
+				<uni-card :isFull="true" sub-title="绑定价签5个" padding="10rpx">
+					<uni-row :gutter="45">
+						<uni-col :span="8">
+							<view v-if="!item.goodsPhoto" class="no-goods-photo flex flex-s">
+								没有图片
+							</view>
+							<view v-else>
+								图片
+							</view>
+						</uni-col>
+						<uni-col :span="16">
+							
+							<view class="flex flex-1 gc-2 justify-between">
+								<view>
+									<view class="flex flex-1">
+										<text class=" text-nowrap">名称:</text>
+										<text class=" text-nowrap">{{item.goodsName}}</text>
 									</view>
-								</uni-card>
-							</uni-col>
-							<uni-col :span="12">
-								<uni-card padding="10px 8px">
-									<view class="flex justify-between w-100">
-										<text class="text-nowrap">零售价</text>
-										<uni-tag :text="item.salePrice+''" type="primary" ></uni-tag>
+
+
+									<view class="flex flex-1">
+										<text class=" text-nowrap">条形码:</text>
+										<text class=" text-nowrap">{{item.barCode}}</text>
 									</view>
 
-								</uni-card>
-							</uni-col>
-						</uni-row>
-					</template>
+									<view class="flex flex-1">
+										<text class=" text-nowrap">会员价:</text>
+										<text class=" text-nowrap">{{item.memberPrice}}</text>
+									</view>
 
-					<view slot="actions">
-						<uni-list >
-							<uni-list-item clickable title="闪灯" @click="goto('goods-light',item)" showArrow></uni-list-item>
-							<uni-list-item clickable title="改价" @click="goto('goods-price',item)" showArrow></uni-list-item>
-						</uni-list>
-					</view>
+									<view class="flex flex-1">
+										<text class=" text-nowrap">零售价:</text>
+										<text class=" text-nowrap">{{item.retailPrice}}</text>
+									</view>
+
+
+									<view class="flex flex-1">
+										<text class=" text-nowrap">促销价:</text>
+										<text class=" text-nowrap">{{item.salePrice}}</text>
+									</view>
+								</view>
+								<view class="flex flex-col justify-between">
+									<view class="button light" @click="goto('goods-light',goods-price)">改价</view>
+									<view class="button light" @click="goto('goods-light',item)">闪灯</view>
+								</view>
+							</view>
+							
+						</uni-col>
+					</uni-row>
+
 				</uni-card>
 			</uni-section>
 
 
-	
+
 		</view>
 	</x-container>
 </template>
@@ -72,6 +91,7 @@
 				goodsList({
 					pageSize: 10
 				}).then(res => {
+					console.log(res.rows);
 					this.list = res.rows
 				})
 			}
@@ -156,5 +176,30 @@
 
 	.text-bold {
 		font-weight: bold;
+	}
+
+	button {
+		width: 50rpx;
+		height: 35rpx;
+		padding: 0 5 rpx;
+	}
+
+	.button {
+		white-space: nowrap;
+		padding: 5rpx 10rpx;
+		border-radius: 5rpx;
+		height: fit-content;
+	}
+
+	.light {
+		background-color: #00A3E4;
+		color: white;
+	}
+
+
+	.no-goods-photo {
+		border: 2rpx solid #ececec;
+		height: 100%;
+		min-height: 200rpx;
 	}
 </style>

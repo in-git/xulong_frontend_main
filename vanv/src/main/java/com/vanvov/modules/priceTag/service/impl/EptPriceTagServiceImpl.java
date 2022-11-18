@@ -4,7 +4,6 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.lang.Validator;
-import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.ReflectUtil;
 import cn.hutool.core.util.StrUtil;
@@ -585,14 +584,14 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      * @datetime Nov 17，2022 Thu 16:11
      */
     @Override
-    public boolean priceTagUpgrade(String fwCode, String[] tagCodes) {
+    public boolean priceTagUpgrade(String fwCode, String[] tagCodes, boolean upgradeAll) {
 
         // 生成升级文件的url...
 
         String strUpgradeFilePath = String.format("%s/%s.%s", VanvConfig.getUpgradePath(), fwCode, "bin"); //例如：/home/soft/springboot/epts/uploadPath/upgrade/v2211170001.bin
 
         // 判断请求的升级文件是否存在
-        if (!new File(strUpgradeFilePath).exists() || ArrayUtil.isEmpty(tagCodes)) {
+        if (!new File(strUpgradeFilePath).exists()) {
             return false;
         }
 
@@ -607,35 +606,35 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         QueryWrapper<EptPriceTag> queryWrapper = new QueryWrapper<>();
         Map<String, List<EptUpgradeVo>> map = new HashMap<>();
 
-        for (String tagCodeLocal : tagCodes) {
-            queryWrapper.eq("tag_code", tagCodeLocal);
+        if (upgradeAll) {
+            queryWrapper.select("station_id");
+            List<EptPriceTag> lstAllPriceTag = iEptPriceTagService.list(queryWrapper);
 
-            EptPriceTag priceTag = iEptPriceTagService.getOne(queryWrapper);
+            for (EptPriceTag eptLocal : lstAllPriceTag) {
+                EptStation station = iEptStationService.getById(eptLocal.getStationId());
 
-            if (priceTag != null) {
-                EptStation station = iEptStationService.getById(priceTag.getStationId());
-
-                EptUpgradeVo upgradeVo = new EptUpgradeVo();
-                upgradeVo.setTagCode(tagCodeLocal);
-
-                if (map.containsKey(station.getStationNum())) {
-                    List<EptUpgradeVo> lstMapValue = map.get(station.getStationNum());
-                    lstMapValue.add(upgradeVo);
-                    map.replace(station.getStationNum(), lstMapValue);
-                } else {
-                    List<EptUpgradeVo> lstUpgradeVo = new ArrayList<>();
-                    lstUpgradeVo.add(upgradeVo);
-
-                    map.put(station.getStationNum(), lstUpgradeVo);
-                }
+                this.appendPriceTagByStation(map, station.getStationNum(), eptLocal.getTagCode());
             }
+        } else {
+            for (String tagCodeLocal : tagCodes) {
+                queryWrapper.eq("tag_code", tagCodeLocal);
 
-            queryWrapper.clear();
+                EptPriceTag priceTag = iEptPriceTagService.getOne(queryWrapper);
+
+                if (priceTag != null) {
+                    EptStation station = iEptStationService.getById(priceTag.getStationId());
+
+                    this.appendPriceTagByStation(map, station.getStationNum(), tagCodeLocal);
+                }
+
+                queryWrapper.clear();
+            }
         }
 
         for (String strKeyLocal : map.keySet()) {
             EptUpgradeInfo upgradeInfo = new EptUpgradeInfo();
             upgradeInfo.setStationNum(strKeyLocal);
+            upgradeInfo.setFwCode(fwCode);
             upgradeInfo.setBinUrl(strBinURL);
             upgradeInfo.setTags(map.get(strKeyLocal));
 
@@ -643,5 +642,21 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         }
 
         return true;
+    }
+
+    private void appendPriceTagByStation(Map<String, List<EptUpgradeVo>> map, String stationNum, String tagCode) {
+        EptUpgradeVo upgradeVo = new EptUpgradeVo();
+        upgradeVo.setTagCode(tagCode);
+
+        if (map.containsKey(stationNum)) {
+            List<EptUpgradeVo> lstMapValue = map.get(stationNum);
+            lstMapValue.add(upgradeVo);
+            map.replace(stationNum, lstMapValue);
+        } else {
+            List<EptUpgradeVo> lstUpgradeVo = new ArrayList<>();
+            lstUpgradeVo.add(upgradeVo);
+
+            map.put(stationNum, lstUpgradeVo);
+        }
     }
 }
