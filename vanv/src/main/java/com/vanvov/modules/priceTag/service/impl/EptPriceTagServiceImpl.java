@@ -4,15 +4,20 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.lang.Validator;
+import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.ReflectUtil;
 import cn.hutool.core.util.StrUtil;
+import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.Constants;
+import com.vanvov.common.constant.TopicConstants;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.PageUtils;
@@ -33,7 +38,11 @@ import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagImportVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
+import com.vanvov.modules.priceTag.vo.EptUpgradeInfo;
+import com.vanvov.modules.priceTag.vo.EptUpgradeVo;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
+import com.vanvov.modules.station.domain.EptStation;
+import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EmbeddedRegion;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
@@ -51,8 +60,8 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.Date;
 import java.util.List;
+import java.util.*;
 
 /**
  * 价签管理Service业务层处理
@@ -60,6 +69,7 @@ import java.util.List;
  * @author vanv
  * @date 2021-10-12
  */
+
 @Service
 public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPriceTag> implements IEptPriceTagService {
 
@@ -78,6 +88,11 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     private IEptGoodsExpandService iEptGoodsExpandService;
     @Autowired
     private MqttService mqttService;
+
+    @Autowired
+    private IEptPriceTagService iEptPriceTagService;
+    @Autowired
+    private IEptStationService iEptStationService;
 
     ///private IEptPriceTagService iEptPriceTagService;
     ///private IEptResolutionService iEptResolutionService;
@@ -558,5 +573,75 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     @Override
     public Long countPriceTagByTplId(Long tplId) {
         return this.baseMapper.selectCount(new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getTemplateId, tplId)).longValue();
+    }
+
+    /**
+     * 处理升级价签固件请求
+     *
+     * @author zsj
+     * @param fwCode   升级到的版本号（例如，v2211170001）
+     * @param tagCodes 待升级的价签的编码（数组）
+     * @return 操作结果（true：成功；false：失败）
+     * @datetime Nov 17，2022 Thu 16:11
+     */
+    @Override
+    public boolean priceTagUpgrade(String fwCode, String[] tagCodes) {
+
+        // 生成升级文件的url...
+
+        String strUpgradeFilePath = String.format("%s/%s.%s", VanvConfig.getUpgradePath(), fwCode, "bin"); //例如：/home/soft/springboot/epts/uploadPath/upgrade/v2211170001.bin
+
+        // 判断请求的升级文件是否存在
+        if (!new File(strUpgradeFilePath).exists() || ArrayUtil.isEmpty(tagCodes)) {
+            return false;
+        }
+
+        int iLastUploadPathIndex = VanvConfig.getProfile().length() + 1; //相当于："/home/soft/springboot/epts/uploadPath/".length()
+        String strLastUploadPathName = StrUtil.subSuf(VanvConfig.getUpgradePath(), iLastUploadPathIndex); //亦即：upgrade
+        String strFileNameRet = String.format("%s/%s/%s.%s", Constants.RESOURCE_PREFIX, strLastUploadPathName, fwCode, "bin"); //例如，/profile/upgrade/v2211170001.bin
+
+        String strBinURL = serverConfig.getUrlInIP() + strFileNameRet; //例如，http://192.168.0.121:9020/epts-api/profile/upgrade/v2211170001.bin
+
+        // 生成下发对象...
+
+        QueryWrapper<EptPriceTag> queryWrapper = new QueryWrapper<>();
+        Map<String, List<EptUpgradeVo>> map = new HashMap<>();
+
+        for (String tagCodeLocal : tagCodes) {
+            queryWrapper.eq("tag_code", tagCodeLocal);
+
+            EptPriceTag priceTag = iEptPriceTagService.getOne(queryWrapper);
+
+            if (priceTag != null) {
+                EptStation station = iEptStationService.getById(priceTag.getStationId());
+
+                EptUpgradeVo upgradeVo = new EptUpgradeVo();
+                upgradeVo.setTagCode(tagCodeLocal);
+
+                if (map.containsKey(station.getStationNum())) {
+                    List<EptUpgradeVo> lstMapValue = map.get(station.getStationNum());
+                    lstMapValue.add(upgradeVo);
+                    map.replace(station.getStationNum(), lstMapValue);
+                } else {
+                    List<EptUpgradeVo> lstUpgradeVo = new ArrayList<>();
+                    lstUpgradeVo.add(upgradeVo);
+
+                    map.put(station.getStationNum(), lstUpgradeVo);
+                }
+            }
+
+            queryWrapper.clear();
+        }
+
+        for (String strKeyLocal : map.keySet()) {
+            EptUpgradeInfo upgradeInfo = new EptUpgradeInfo();
+            upgradeInfo.setStationNum(strKeyLocal);
+            upgradeInfo.setBinUrl(strBinURL);
+            upgradeInfo.setTags(map.get(strKeyLocal));
+
+            mqttService.send(TopicConstants.PRICE_TAG_UPGRADE, JSON.toJSONString(upgradeInfo));
+        }
+
+        return true;
     }
 }

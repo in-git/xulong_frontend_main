@@ -103,7 +103,12 @@
         align="center"
         prop="toRotate"
         v-if="columns[6].visible"
-      />
+      >
+        <template slot-scope="scope">
+          <span v-if="scope.row.toRotate == 1">是</span>
+          <span v-else>否</span>
+        </template>
+      </el-table-column>
       <el-table-column
         label="操作"
         align="center"
@@ -140,7 +145,7 @@
 
     <!-- 添加或修改resolution对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
+      <el-form ref="form" :model="form" :rules="rules" label-width="120px">
         <el-form-item label="宽度" prop="width">
           <el-input v-model="form.width" placeholder="请输入宽度" />
         </el-form-item>
@@ -160,11 +165,12 @@
         <el-form-item label="缩放尺寸" prop="scale">
           <el-input v-model="form.scale" placeholder="请输入缩放尺寸" />
         </el-form-item>
-        <!-- <el-form-item label="是否需要翻转">
+        <el-form-item label="是否需要翻转" >
           <el-radio-group v-model="form.toRotate">
-            <el-radio label="1">请选择字典生成</el-radio>
+            <el-radio :label="0">否</el-radio>
+            <el-radio :label="1">是</el-radio>
           </el-radio-group>
-        </el-form-item> -->
+        </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm">确 定</el-button>

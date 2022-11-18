@@ -14,13 +14,11 @@ import { listGoods } from "@/api/goods/goods";
 import { listResolution } from "@/api/resolution/resolution";
 import { copyText } from "@/utils";
 import { mapGetters } from "vuex";
-
 export default {
   mounted() {
     this.listPriceTag();
     this.listResolution();
     this.scrollToBottom();
-    this.showArea();
   },
   components: {
     BaseContainer,
@@ -30,8 +28,26 @@ export default {
   },
   data() {
     return {
-      /* 是否显示区域管理,鼠标滑动到左侧显示 */
-      isShowArea: false,
+      light: {
+        show: false,
+        count: 1,
+        color: "red",
+        list: [] /* 闪灯接口 */,
+      },
+      colorList: [
+        {
+          value: "黑",
+          label: "black",
+        },
+        {
+          value: "白",
+          label: "white",
+        },
+        {
+          value: "红",
+          label: "red",
+        },
+      ],
       /* 搜索的关键字 */
       tagCode: "",
       /* 设备列表,核心 */
@@ -45,7 +61,7 @@ export default {
         totalPage: 0,
         /* 总条数 */
         total: -0,
-        orderByColumn: 'tag_code',
+        orderByColumn: "tag_code",
         isAsc: "asc",
       },
       /* 鼠标右键 */
@@ -175,42 +191,12 @@ export default {
     };
   },
   methods: {
-    /* 显示下发进程 */
-    showProcess() {
-      this.$store.commit("templateAddon/openProcess");
-      this.refresh()
-      saveAndSend(this.binding.data).then((res) => {
-        if (res.code === 200) {
-          var stop = setInterval(() => {
-            if (this.process.current < 4) {
-              this.process.current++;
-            } else {
-              clearInterval(stop);
-              this.process.current = 1;
-              this.closeProcess();
-            }
-          }, 1000);
-        }
-      });
+    /* 发送闪灯信号 */
+    sendLightSign() {
+      console.log(this.getChecked(), "选中的价签");
     },
-    closeProcess() {
-      this.$store.commit("templateAddon/closeProcess");
-    },
-    openProcess() {
-      this.$store.commit("templateAddon/openProcess");
-    },
-    /* 鼠标滑动到右侧显示区域管理 */
-    showArea() {
-      // window.addEventListener("mousemove", (evt) => {
-      //   var { x, y } = evt;
-      //   if (x == window.innerWidth - 1) {
-      //     this.isShowArea = true;
-      //   }
-      // });
-    },
-    /* 显示或者关闭区域管理界面,子组件复用此组件 */
-    closeAreaPage() {
-      this.isShowArea = false;
+    lightShow(item) {
+      this.light.show = true;
     },
     /* 复制文本 */
     copy(text) {
@@ -219,7 +205,6 @@ export default {
     },
     /* 搜索价签根据ID */
     search() {
-      console.log("====");
       this.queryParams.tagCode = this.tagCode;
       this.devicedList = [];
       this.listPriceTag(this.queryParams);
@@ -246,7 +231,7 @@ export default {
     // 刷新价签
     refresh() {
       this.devicedList = [];
-      this.resetParams()
+      this.resetParams();
       this.listPriceTag();
       this.$message.info("已经刷新价签");
     },
@@ -340,8 +325,20 @@ export default {
       });
     },
     saveAndSend() {
+      saveAndSend(this.binding.data).then((res) => {
+        if (res.code === 200) {
+          var stop = setInterval(() => {
+            if (this.process.current < 4) {
+              this.process.current++;
+            } else {
+              clearInterval(stop);
+              this.process.current = 1;
+            }
+          }, 1000);
+        }
+      });
       this.closeBindingView();
-      this.$message.success("成功下发")
+      this.$message.success("成功下发");
     },
     /* 选择商品,绑定商品 */
     selectGoods(row) {
@@ -418,15 +415,7 @@ export default {
           res.rows[index].checked = false;
           this.devicedList.push(res.rows[index]);
         }
-        // this.fadeList =this.devicedList.sort((a,b)=>{
-        //   if(isNaN(parseInt(b.tagCode)) || isNaN(parseInt(a.tagCode ))){
-        //     a.tagCode = 0;
-        //     b.tagCode = 0;
-        //   }
-        //   return parseInt(a.tagCode) -parseInt(b.tagCode)
-        // });
-        // this.devicedList = res.rows;
-        this.fadeList= this.devicedList
+        this.fadeList = this.devicedList;
         this.queryParams.total = res.total;
         this.queryParams.totalPage = Math.ceil(
           res.total / this.queryParams.pageSize
@@ -495,8 +484,8 @@ export default {
         this.unSelectAll();
       }
     },
-    resetParams(){
-    this.queryParams={
+    resetParams() {
+      this.queryParams = {
         pageNum: 1,
         pageSize: 40,
         status: undefined,
@@ -504,9 +493,9 @@ export default {
         totalPage: 0,
         /* 总条数 */
         total: -0,
-        orderByColumn: 'tag_code',
+        orderByColumn: "tag_code",
         isAsc: "desc",
-      }
+      };
     },
     /* 删除选中的元素 */
     deleteCheckedItems() {
@@ -528,7 +517,7 @@ export default {
                     message: `成功删除`,
                   });
                   this.devicedList = [];
-                  this.resetParams()
+                  this.resetParams();
                   this.listPriceTag();
                 }
               })

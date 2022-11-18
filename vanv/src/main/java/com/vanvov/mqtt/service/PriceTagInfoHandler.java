@@ -9,6 +9,7 @@ import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.priceTag.bo.PriceTag;
 import com.vanvov.modules.priceTag.bo.PriceTagInfo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.enums.UpgradeResult;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.bo.PriceTagUpdate;
@@ -57,13 +58,19 @@ public class PriceTagInfoHandler implements MqttMessageHandler {
 
         String strStationNum = info.getStationNum(); //反馈的基站编号（By zsj On Nov 16，2022 Wed 11:35）
 
-        // 更新上报的每个价签对应的下发队列的状态，及其自身的在线状态（By zsj on Nov 11/15, 2022 Fri/Tue 9:49/14:56）...
+        // 更新上报的每个价签对应的下发队列的状态，及其自身的在线状态（By zsj on Nov 11/15, 2022 Fri/Tue 9:49/14:56）......
 
         List<PriceTag> tags = info.getTags();
 
         if (CollUtil.isNotEmpty(tags)) {
-            for (PriceTag tagLocal : tags) { //现在设备端（基站+价签）提供了包流号Field，无须判断tagLocal.getPacketSn()是否为空
-                // 注意：tagCode须作截断匹配处理...
+            String strTagCode; //价签上报信息中的价签编码
+
+            for (PriceTag tagLocal : tags) { //现在设备端（基站+价签）提供了包流号Field，故无须判断tagLocal.getPacketSn()是否为空
+                /**
+                 * 逻辑一：更新下发队列每条下发任务（注意，tagCode须作截断匹配处理）...
+                 * 1、修改更新状态
+                 * 2、修改完成时间
+                 */
 
                 //下面屏蔽的实现方式运行报错：**.BuilderException: Error evaluating expression 'ew.sqlSegment != null and ew.sqlSegment != '' and ew.nonEmptyOfWhere' ... Didn't start with 'is', 'get' or 'set'.
                 //SFunction<EptSendQueue, String> sFunction = new SFunction<EptSendQueue, String>() {
@@ -82,10 +89,11 @@ public class PriceTagInfoHandler implements MqttMessageHandler {
                 //        .eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal())
                 //        .eq(EptSendQueue::getPacketSn, tagLocal.getPacketSn() - 1)
                 //        .one();
+                strTagCode = tagLocal.getTagCode();
                 QueryWrapper<EptSendQueue> queryWrapper = new QueryWrapper<>();
                 queryWrapper.eq("status", QueueStatus.UPDATING.getVal())
                         .eq("packet_sn", tagLocal.getPacketSn() - 1)
-                        .apply("substring(tag_code, GREATEST(-1 * char_length(tag_code), -10)) = {0}", tagLocal.getTagCode()); //下发给价签的更新数据中，价签编码长度已截取为10位（设备端回馈信息也是10位）
+                        .apply("substring(tag_code, GREATEST(-1 * char_length(tag_code), -1 * {0})) = {1}", strTagCode.length(), strTagCode); //下发给价签的更新数据中，价签编码长度已截取为10位（设备端回馈信息也是10位-即，{0}处可写作10）
                 EptSendQueue oneSendQueue = iEptSendQueueService.getOne(queryWrapper);
 
                 if (oneSendQueue != null) {
@@ -105,15 +113,15 @@ public class PriceTagInfoHandler implements MqttMessageHandler {
                 }
 
                 /**
-                 * 1、按照反馈的基站连接价签的信号强度更新价签（表）的所属基站（为后续下发作准备）+信号强度
+                 * 逻辑二：根据（基站连接此价签的）信号强度刷新关联的基站（on Nov 16，2022 Wed AM）
+                 * 1、按照反馈的基站连接价签的信号强度更新价签（表）的所属基站（为后续下发作准备）和信号强度
                  * 2、并更新每个“待更新”状态的队列（表）的目标基站编号为最强信号的基站（为马上下发作准备）......
-                 * By zsj on Nov 16，2022 Wed AM
                  */
 
                 EptStation stationOne = stationService.getOne(new QueryWrapper<EptStation>().eq("station_num", strStationNum));
 
                 EptPriceTag priceTag = iEptPriceTagService.lambdaQuery()
-                        .apply("substring(tag_code, GREATEST(-1 * char_length(tag_code), -10)) = {0}", tagLocal.getTagCode())
+                        .apply("substring(tag_code, GREATEST(-1 * char_length(tag_code), -1 * {0})) = {1}", strTagCode.length(), strTagCode)
                         .lt(EptPriceTag::getRssi, tagLocal.getRssi()).one();
 
                 if (priceTag != null) {
@@ -125,7 +133,7 @@ public class PriceTagInfoHandler implements MqttMessageHandler {
                     // 2、还要更新关联此价签的、状态为“待更新”的所有（即将）下发的队列的send_json字段的station_num信息
 
                     queryWrapper.clear();
-                    queryWrapper.apply("substring(tag_code, GREATEST(-1 * char_length(tag_code), -10)) = {0}", tagLocal.getTagCode())
+                    queryWrapper.apply("substring(tag_code, GREATEST(-1 * char_length(tag_code), -1 * {0})) = {1}", strTagCode.length(), strTagCode)
                             .eq("status", QueueStatus.TODO.getVal())
                             .select("send_json");
                     List<EptSendQueue> todoQueues = iEptSendQueueService.getBaseMapper().selectList(queryWrapper);
@@ -139,6 +147,52 @@ public class PriceTagInfoHandler implements MqttMessageHandler {
                         }
 
                         iEptSendQueueService.updateBatchById(todoQueues);
+                    }
+                }
+
+                /**
+                 * 逻辑三：处理价签固件升级的反馈信息（Nov 18，2022 Fri 9:34）...
+                 * 1、更改价签的当前固件版本号为反馈的版本号
+                 * 2、写入请求刷新的固件版本号
+                 * 3、更新固件升级结果
+                 */
+
+                if (tagLocal.getFlag() != null) { //当硬件侧提供此信息后，可免去判断
+                    EptPriceTag eptUpgrade = iEptPriceTagService.lambdaQuery()
+                            .apply("substring(tag_code, GREATEST(-1 * char_length(tag_code), -1 * {0})) = {1}", strTagCode.length(), strTagCode)
+                            .one();
+
+                    switch (tagLocal.getFlag()) {
+                        case 1: //信息类型：电量+温度+功率+速率
+                            //...
+                            break;
+                        case 2: //信息类型：固件版本
+                            String strCurrentFwcode = eptUpgrade.getCurrentFwcode();
+                            String strRequestedFwcode = eptUpgrade.getRequestedFwcode();
+                            String feedbackFwCode = tagLocal.getFwCode();
+
+                            if (strCurrentFwcode == null || !strCurrentFwcode.equalsIgnoreCase(feedbackFwCode)) {
+                                eptUpgrade.setCurrentFwcode(feedbackFwCode);
+                            }
+
+                            if (strRequestedFwcode == null) {
+                                eptUpgrade.setRequestedFwcode(feedbackFwCode);
+                            } else if (strRequestedFwcode.equalsIgnoreCase(feedbackFwCode)) {
+                                eptUpgrade.setUpgradeResult(UpgradeResult.SUCCEED.getVal());
+                            } else {
+                                eptUpgrade.setUpgradeResult(UpgradeResult.FAILED.getVal());
+                            }
+
+                            iEptPriceTagService.updateById(eptUpgrade);
+
+                            break;
+                        case 3: //信息类型：屏参数（尺寸+IC+颜色+温度）
+                            //...
+                            break;
+                        case 4: //信息类型：硬件参数（IC+NFC+灯颜色）
+                            //...
+                            break;
+                        default:
                     }
                 }
 
