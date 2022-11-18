@@ -120,11 +120,14 @@ public class PriceTagInfoHandler implements MqttMessageHandler {
 
                 EptStation stationOne = stationService.getOne(new QueryWrapper<EptStation>().eq("station_num", strStationNum));
 
-                EptPriceTag priceTag = iEptPriceTagService.lambdaQuery()
+                // 有可能多于一个（因为有可能前端操作删除了价签而实际仍有价签上报心跳数据，此时可能匹配到多个这种“意外”的数据，此时对于系统库中这种没有的价签不应处理）
+                List<EptPriceTag> lstMatchedEPT = iEptPriceTagService.lambdaQuery()
                         .apply("substring(tag_code, GREATEST(-1 * char_length(tag_code), -1 * {0})) = {1}", strTagCode.length(), strTagCode)
-                        .lt(EptPriceTag::getRssi, tagLocal.getRssi()).one();
+                        .lt(EptPriceTag::getRssi, tagLocal.getRssi()).list();
 
-                if (priceTag != null) {
+                if (lstMatchedEPT.size() == 1) {
+                    EptPriceTag priceTag = lstMatchedEPT.get(0);
+
                     // 1、及时更新价签表中此价签的隶属基站为（当前）更强信号的基站（为该价签的稳定下发作准备），除此之外...
                     priceTag.setStationId(stationOne.getStationId());
                     priceTag.setRssi(Byte.parseByte(tagLocal.getRssi()));
