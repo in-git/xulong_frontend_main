@@ -25,53 +25,65 @@ public class EptPriceTagVo {
 	private Long tagId;
 
 	/** 价签code */
-	@Excel(name = "价签code")
-	@ApiModelProperty("价签code")
+	@Excel(name = "价签编码")
+	@ApiModelProperty("价签编码")
 	private String tagCode;
+
 	/** 商品Id */
 	@ApiModelProperty("商品Id")
 	private Long goodsId;
+
 	/** 商品名称 */
 	@Excel(name = "商品名称")
 	@ApiModelProperty("商品名称")
 	private String goodsName;
+
 	/** 模板Id */
 	@ApiModelProperty("模板Id")
 	private Long templateId;
+
 	/** 模板名称 */
 	@Excel(name = "模板名称")
 	@ApiModelProperty("模板名称")
 	private String templateName;
+
 	/** 基站Id（标识，By zsj on Nov 10，2022 Thu 12:37） */
-	@Excel(name = "基站Id")
+	@Excel(name = "基站标识")
 	@ApiModelProperty("基站Id")
 	private Long stationId;
+
 	/** MAC地址 */
 	@Excel(name = "MAC地址")
 	@ApiModelProperty("MAC地址")
 	private String mac;
+
 	/** 价签分辨率 */
-	@Excel(name = "价签分辨率")
-	@ApiModelProperty("价签分辨率")
+	@Excel(name = "分辨率标识")
+	@ApiModelProperty("尺寸Id")
 	private Long tagResolution; //String
+
 	/** 价签颜色 */
 	@Excel(name = "价签颜色")
 	@ApiModelProperty("价签颜色")
 	private String tagColor;
+
 	/** 绑定时间 */
 	@Excel(name = "绑定时间" , width = 30, dateFormat = "yyyy-MM-dd")
 	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
 	@ApiModelProperty("绑定时间")
 	private Date bindingTime;
+
 	/** 最近更新时间 */
 	@Excel(name = "最近更新时间" , width = 30, dateFormat = "yyyy-MM-dd")
 	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
 	@ApiModelProperty("最近更新时间")
 	private Date lastUpdateTime;
-	/** 价签状态（0在线 1离线） */
+
+	/** 价签状态（0：在线；1：离线） */
 	@Excel(name = "价签状态" , readConverterExp = "0=在线,1=离线")
 	@ApiModelProperty("价签状态（0在线 1离线）")
 	private String status;
+
 	/**价签图片（base64）*/
 	@ApiModelProperty("价签图片（base64）")
     private String tagPhoto;
@@ -86,15 +98,15 @@ public class EptPriceTagVo {
 	/**
 	 * 剩余电量（By zsj on Sep 28，2022 Wed 10:31）
 	 */
-	@Excel(name = "剩余电量")
-	@ApiModelProperty("剩余电量")
+	@Excel(name = "电量")
+	@ApiModelProperty("（剩余）电量")
 	private float soc;
 
 	/**
 	 * 摄氏温度（By zsj on Sep 28，2022 Wed 10:31）
 	 */
-	@Excel(name = "摄氏温度")
-	@ApiModelProperty("摄氏温度")
+	@Excel(name = "温度")
+	@ApiModelProperty("（摄氏）温度")
 	private float centigrade;
 
 	/**
@@ -107,28 +119,28 @@ public class EptPriceTagVo {
 	/**
 	 * 采用模板的宽度（By zsj on Oct 12，2022 Wed 15:28）
 	 */
-	@Excel(name = "采用模板的宽度")
-	@ApiModelProperty("采用模板的宽度")
+	@Excel(name = "价签宽度")
+	@ApiModelProperty("价签尺寸-宽度")
 	private int resolutionWidth;
 
 	/**
 	 * 采用模板的高度（By zsj on Oct 12，2022 Wed 15:31）
 	 */
-	@Excel(name = "采用模板的高度")
-	@ApiModelProperty("采用模板的高度")
+	@Excel(name = "价签高度")
+	@ApiModelProperty("价签尺寸-高度")
 	private int resolutionHeight;
 
 	/**
 	 * 采用模板的描述（By zsj on Oct 12，2022 Wed 15:32）
 	 */
-	@Excel(name = "采用模板的描述")
-	@ApiModelProperty("采用模板的描述")
+	@Excel(name = "尺寸描述")
+	@ApiModelProperty("价签尺寸-描述")
 	private String resolutionDesc;
 
 	/**
 	 * 所属基站（名称）[By zsj on Nov 16，2022 Wed 8:29]
 	 */
-	@Excel(name = "所属基站（名称）")
+	@Excel(name = "所属基站")
 	@ApiModelProperty("所属基站（名称）")
 	private String stationName;
 
