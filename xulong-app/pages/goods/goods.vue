@@ -8,8 +8,8 @@
 		<view class="goods-list">
 
 
-			<uni-section :title="item.goodsName" type="line" v-for="item in list">
-				<uni-card :isFull="true" sub-title="绑定价签5个" extra="额外信息" padding="10rpx">
+			<uni-section :title="item.goodsName" type="line" v-for="item in list" :key="item">
+				<uni-card :isFull="true" sub-title="绑定价签5个" padding="10rpx">
 					<uni-row :gutter="45">
 						<uni-col :span="8">
 							<view v-if="!item.goodsPhoto" class="no-goods-photo flex flex-s">
@@ -20,6 +20,7 @@
 							</view>
 						</uni-col>
 						<uni-col :span="16">
+							
 							<view class="flex flex-1 gc-2 justify-between">
 								<view>
 									<view class="flex flex-1">
@@ -54,6 +55,7 @@
 									<view class="button light" @click="goto('goods-light',item)">闪灯</view>
 								</view>
 							</view>
+							
 						</uni-col>
 					</uni-row>
 
