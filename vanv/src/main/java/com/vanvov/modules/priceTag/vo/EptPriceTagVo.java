@@ -138,4 +138,25 @@ public class EptPriceTagVo {
 	@Excel(name = "信号强度")
 	@ApiModelProperty("信号强度")
 	private Byte rssi;
+
+	/**
+	 * 价签固件的当前版本（更新自价签心跳包）[By zsj on Nov 17，2022 Thu 15:51]
+	 */
+	@Excel(name = "当前固件版本")
+	@ApiModelProperty("价签固件的当前版本")
+	private String currentFwcode;
+
+	/**
+	 * 上次请求升级到的固件版本（By zsj on Nov 17，2022 Thu 15:51）
+	 */
+	@Excel(name = "升级固件版本")
+	@ApiModelProperty("上次请求升级到的固件版本")
+	private String requestedFwcode;
+
+	/**
+	 * 固件升级的结果（0：成功；1：失败）[By zsj on Nov 17，2022 Thu 15:51]
+	 */
+	@Excel(name = "升级结果")
+	@ApiModelProperty("固件升级的结果")
+	private Integer upgradeResult;
 }

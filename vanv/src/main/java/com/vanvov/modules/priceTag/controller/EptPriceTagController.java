@@ -121,25 +121,28 @@ public class EptPriceTagController extends BaseController {
 
     /**
      * 获取价签管理详细信息（根据价签编码）
+     *
      * @author zsj
-     * @remark Added on Nov 16，2022 Wed 14:46
+     * @remark 应用于APP端
+     * Developed on Nov 16，2022 Wed 14:46
      */
     @ApiOperation("获取价签管理详细信息（根据价签编码）")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
     @GetMapping("/getTagInfoByCode")
     public AjaxResult<EptPriceTagVo> getTagInfoByCode(@NotNull(message = "价签编码不能为空") String tagCode) {
-        EptPriceTag info = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).one();
+        EptPriceTag priceTag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).one();
 
-        EptPriceTagVo vo = BeanUtil.toBean(info, EptPriceTagVo.class);
+        EptPriceTagVo priceTagVo = BeanUtil.toBean(priceTag, EptPriceTagVo.class);
 
-        if (Validator.isNotNull(info) && Validator.isNotNull(info.getGoodsId())) {
-            EptGoods goods = iEptGoodsService.getById(info.getGoodsId());
+        if (Validator.isNotNull(priceTag) && Validator.isNotNull(priceTag.getGoodsId())) {
+            EptGoods goods = iEptGoodsService.getById(priceTag.getGoodsId());
+
             if (Validator.isNotNull(goods)) {
-                vo.setGoodsName(goods.getGoodsName());
+                priceTagVo.setGoodsName(goods.getGoodsName());
             }
         }
 
-        return AjaxResult.success(vo);
+        return AjaxResult.success(priceTagVo);
     }
 
     /**
@@ -301,7 +304,7 @@ public class EptPriceTagController extends BaseController {
      * 【价签设备管理】->【保存&下发】功能触发
      * @DateTime 2022年9月28日/2022年10月9、12日
      * @remark 注意：
-     *  传递来的属性tagPhoto不为null时，【保存&下发】后返回【价签设备管理】|编辑某模板|【批量更新】操作时才能更新与指定模板关联的所有价签的tagPhoto数据（为图片url连接形式）
+     * 传递来的属性tagPhoto不为null时，【保存&下发】后返回【价签设备管理】|编辑某模板|【批量更新】操作时才能更新与指定模板关联的所有价签的tagPhoto数据（为图片url连接形式）
      */
     @ApiOperation("价签保存与下发")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
@@ -338,12 +341,12 @@ public class EptPriceTagController extends BaseController {
     /**
      * 【设备管理】：将模板与商品）绑定，生成价签实例
      *
-     * @author zsj
      * @return 图片的url和图片的Base64串表示（返给前端显示使用和后续传递给【保存&下发】功能）
-     *  0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
+     * 0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
+     * @author zsj
      * @DateTime 2022年10月02日 23:07
      * @remark 【价签设备管理】中，双击进入某价签绑定窗体，点击左侧模板列表的某个模板时调用此方法
-     *  注意：此接口已暂停使用
+     * 注意：此接口已暂停使用
      */
     @ApiOperation("设备管理-价签-绑定模板、商品")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
@@ -397,5 +400,19 @@ public class EptPriceTagController extends BaseController {
     @GetMapping("/countEPTsUnderTpl")
     public AjaxResult<Long> countEPTsByTplId(@NotNull(message = "模板标识不可或缺") @RequestParam("templateId") Long tplId) {
         return AjaxResult.success("Succeed", iEptPriceTagService.countPriceTagByTplId(tplId));
+    }
+
+    /**
+     * 价签固件升级
+     *
+     * @author zsj
+     * @remark Nov 17，2022 Thu 17:11
+     */
+    @ApiOperation("价签固件升级")
+    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:edit')")
+    @Log(title = "固件升级", businessType = BusinessType.UPGRADE)
+    @GetMapping("/updateDevice")
+    public AjaxResult<Void> fwUpgrade(@Validated @RequestParam("fwCode") String fwCode, @Validated @RequestParam("tagCodes") String[] tagCodes) {
+        return toAjax(iEptPriceTagService.priceTagUpgrade(fwCode, tagCodes));
     }
 }

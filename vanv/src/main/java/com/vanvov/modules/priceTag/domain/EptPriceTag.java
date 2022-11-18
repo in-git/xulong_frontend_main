@@ -116,4 +116,19 @@ private static final long serialVersionUID=1L;
      * 所在基站连接此价签的信号强度（取值：0-100）[By zsj on Nov 16，2022 Wed 11:24]
      */
     private Byte rssi;
+
+    /**
+     * 价签固件的当前版本（更新自价签心跳包）[By zsj on Nov 17，2022 Thu 15:43]
+     */
+    private String currentFwcode;
+
+    /**
+     * 上次请求升级到的固件版本（By zsj on Nov 17，2022 Thu 15:44）
+     */
+    private String requestedFwcode;
+
+    /**
+     * 固件升级的结果（0：成功；1：失败）[By zsj on Nov 17，2022 Thu 15:45]
+     */
+    private Integer upgradeResult;
 }

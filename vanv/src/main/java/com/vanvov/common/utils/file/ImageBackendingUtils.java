@@ -104,7 +104,7 @@ public class ImageBackendingUtils {
         String strUploadFullPath = VanvConfig.getUploadPath(); //亦即：/home/soft/springboot/epts/uploadPath/upload
         String strFileFullPath = strUploadFullPath + "/" + strNewPathFile; //亦即：/home/soft/springboot/epts/uploadPath/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
 
-        int iLastUploadPathIndex = VanvConfig.getProfile().length() + 1; //亦即："/home/soft/springboot/epts/uploadPath/u".length()
+        int iLastUploadPathIndex = VanvConfig.getProfile().length() + 1; //相当于："/home/soft/springboot/epts/uploadPath/".length()
         String strLastUploadPathName = StrUtil.subSuf(strUploadFullPath, iLastUploadPathIndex); //亦即：upload
         String strFileNameRet = Constants.RESOURCE_PREFIX + "/" + strLastUploadPathName + "/" + strNewPathFile; //亦即：/profile/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
 
