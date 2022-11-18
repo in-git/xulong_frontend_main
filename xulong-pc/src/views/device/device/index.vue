@@ -14,7 +14,9 @@
             <span>添加价签</span>
           </el-button>
           <div>
-            <el-button plain size="mini">批量绑定[excel]</el-button>
+            <el-button plain size="mini" @click="batchBinding.show = true"
+              >批量绑定[excel]
+            </el-button>
           </div>
         </div>
 
@@ -117,13 +119,18 @@
           ></el-switch>
         </div>
       </el-tooltip>
+
+      <div>
+        <el-button type="info" size="mini">升级硬件</el-button>
+        <el-button type="warning" size="mini">闪灯</el-button>
+      </div>
       <div v-if="getChecked().length > 1" class="flex align-center">
         <div class="text-gray mr-4 text-10 text-nowrap">
           <span>共选中</span>
           <span class="text-blue">{{ getChecked().length }}</span>
           <span>项</span>
         </div>
-        <el-button size="mini" type="text" @click="light.show "
+        <el-button size="mini" type="text" @click="light.show = true"
           >批量闪灯</el-button
         >
         <el-button
@@ -154,25 +161,7 @@
             <!-- 价签信息 -->
             <div
               class="text-center flex justify-between tag-info px-2 cursor-pointer py-3"
-            >
-              <!-- <el-tooltip content="点击复制价签ID" placement="top-start">
-                <div>
-                  <el-tag
-                    v-text="`ID:${v.tagCode}`"
-                    size="mini"
-                    @click.stop="copy(v.tagCode)"
-                    class="text-black text-bold"
-                  ></el-tag>
-                </div>
-              </el-tooltip> -->
-              <!-- <el-badge :value="k+1">
-                <el-tag
-                  v-text="`序号`"
-                  size="mini"
-                  class="text-black text-bold"
-                ></el-tag>
-              </el-badge> -->
-            </div>
+            ></div>
             <!-- 首页显示的图片 -->
             <div
               class="flex justify-between tag-photo cursor-pointer relative"
@@ -491,10 +480,6 @@
 
             <!-- 绑定 -->
             <div class="binding-action flex justify-between">
-              <div>
-                <el-button type="info" size="mini">升级硬件</el-button>
-                <el-button type="warning" size="mini">闪灯</el-button>
-              </div>
               <el-button
                 type="primary"
                 size="mini"
@@ -555,6 +540,39 @@
           确 定
         </el-button>
       </span>
+    </el-dialog>
+
+    <el-dialog
+      title="批量绑定"
+      :visible.sync="batchBinding.show"
+      width="30%"
+      center
+    >
+      <el-upload
+        class="text-center"
+        :action="
+          batchBinding.url +
+          '?updateSupport=' +
+          batchBinding.updateSupport +
+          '&utype=' +
+          batchBinding.utype
+        "
+        :show-file-list="false"
+      >
+        <i class="el-icon-upload text-48"></i>
+        <div class="el-upload__text">
+          将文件拖到此处，或
+          <em>点击上传</em>
+        </div>
+        <div class="el-upload__tip" slot="tip">
+          <el-link type="info" style="font-size: 12px" @click=""
+            >下载模板
+          </el-link>
+        </div>
+        <div class="el-upload__tip" style="color: red" slot="tip">
+          提示：仅允许导入“xls”或“xlsx”格式文件！
+        </div>
+      </el-upload>
     </el-dialog>
   </div>
 </template>
