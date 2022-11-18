@@ -8,14 +8,30 @@ import {
 } from "@/api/priceTag/priceTag";
 import XText from "@/views/core/components/x-text.vue";
 import { listResolution } from "@/api/resolution/resolution";
-import { listArea } from "@/api/area/area";
 import { listStation } from "@/api/station/station";
+import { getToken } from "@/utils/auth";
 
 export default {
   name: "PriceTag",
   components: { XText },
   data() {
     return {
+      /* 批量上传 */
+      batchUpload: {
+        show: false,
+        // 是否显示弹出层
+        open: false,
+        // 导入数据类型 import:导入商品信息 price:批量改价
+        utype: "",
+        // 是否禁用上传
+        isUploading: false,
+        // 是否更新已经存在的用户数据
+        updateSupport: 0,
+        // 设置上传的请求头部
+        headers: { Authorization: "Bearer " + getToken() },
+        // 上传的地址
+        url: process.env.VUE_APP_BASE_API + "/goods/goods/importGoods",
+      },
       stationList: [],
       /* 开始值 */
       /* 批量新增模式 */
@@ -138,13 +154,12 @@ export default {
   },
   methods: {
     getStationList() {
-      
       listStation().then((res) => {
         var rows = res.rows;
         rows.filter((item) => {
           this.stationList.push({
-            value: item.stationId ,
-            label: item.stationNum ,
+            value: item.stationId,
+            label: item.stationNum,
           });
         });
       });
@@ -156,7 +171,7 @@ export default {
       var i = 0;
       this.open = false;
       var stop = setInterval(() => {
-        if (i < arr.length ) {
+        if (i < arr.length) {
           var Decimal = require("decimal.js");
           var tagCode = new Decimal(this.form.tagCode).add(new Decimal(1));
           // console.log(res.d.join(""));
@@ -167,7 +182,7 @@ export default {
               arr[i] = true;
             }
           });
-          i++
+          i++;
           console.log(i);
         } else {
           this.getList();
