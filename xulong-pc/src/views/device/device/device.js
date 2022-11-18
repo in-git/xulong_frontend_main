@@ -14,7 +14,7 @@ import { listGoods } from "@/api/goods/goods";
 import { listResolution } from "@/api/resolution/resolution";
 import { copyText } from "@/utils";
 import { mapGetters } from "vuex";
-
+import { getToken } from "@/utils/auth";
 export default {
   mounted() {
     this.listPriceTag();
@@ -29,6 +29,42 @@ export default {
   },
   data() {
     return {
+      /* 批量绑定 */
+      batchBinding: {
+        show: false,
+        // 是否显示弹出层
+        open: false,
+        // 导入数据类型 import:导入商品信息 price:批量改价
+        utype: "",
+        // 是否禁用上传
+        isUploading: false,
+        // 是否更新已经存在的用户数据
+        updateSupport: 0,
+        // 设置上传的请求头部
+        headers: { Authorization: "Bearer " + getToken() },
+        // 上传的地址
+        url: process.env.VUE_APP_BASE_API + "/goods/goods/importGoods",
+      },
+      light: {
+        show: false,
+        count: 1,
+        color: "red",
+        list: [] /* 闪灯接口 */,
+      },
+      colorList: [
+        {
+          value: "黑",
+          label: "black",
+        },
+        {
+          value: "白",
+          label: "white",
+        },
+        {
+          value: "红",
+          label: "red",
+        },
+      ],
       /* 搜索的关键字 */
       tagCode: "",
       /* 设备列表,核心 */
@@ -172,6 +208,14 @@ export default {
     };
   },
   methods: {
+    /* 发送闪灯信号 */
+    sendLightSign() {
+      console.log(this.getChecked(), "选中的价签");
+      this.light.show = false;
+    },
+    lightShow(item) {
+      this.light.show = true;
+    },
     /* 复制文本 */
     copy(text) {
       copyText(text);
@@ -389,14 +433,6 @@ export default {
           res.rows[index].checked = false;
           this.devicedList.push(res.rows[index]);
         }
-        // this.fadeList =this.devicedList.sort((a,b)=>{
-        //   if(isNaN(parseInt(b.tagCode)) || isNaN(parseInt(a.tagCode ))){
-        //     a.tagCode = 0;
-        //     b.tagCode = 0;
-        //   }
-        //   return parseInt(a.tagCode) -parseInt(b.tagCode)
-        // });
-        // this.devicedList = res.rows;
         this.fadeList = this.devicedList;
         this.queryParams.total = res.total;
         this.queryParams.totalPage = Math.ceil(
