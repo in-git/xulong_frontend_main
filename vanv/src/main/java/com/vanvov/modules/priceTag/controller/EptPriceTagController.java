@@ -412,7 +412,7 @@ public class EptPriceTagController extends BaseController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:edit')")
     @Log(title = "固件升级", businessType = BusinessType.UPGRADE)
     @GetMapping("/updateDevice")
-    public AjaxResult<Void> fwUpgrade(@Validated @RequestParam("fwCode") String fwCode, @Validated @RequestParam("tagCodes") String[] tagCodes) {
+    public AjaxResult<Void> fwUpgrade(@Validated String fwCode, @Validated String[] tagCodes) {
         return toAjax(iEptPriceTagService.priceTagUpgrade(fwCode, tagCodes));
     }
 }
