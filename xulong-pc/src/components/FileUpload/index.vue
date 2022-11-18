@@ -12,6 +12,7 @@
       :headers="headers"
       class="upload-file-uploader"
       ref="upload"
+
     >
       <!-- 上传按钮 -->
       <el-button size="mini" type="primary">选取文件</el-button>
@@ -135,6 +136,7 @@ export default {
     // 上传成功回调
     handleUploadSuccess(res, file) {
       this.$message.success("上传成功");
+      console.log(res);
       this.$emit("input", res.data.url);
     },
     // 删除文件
@@ -154,6 +156,7 @@ export default {
   created() {
     this.fileList = this.list;
   },
+  name:"FileUpload"
 };
 </script>
 
