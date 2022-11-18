@@ -43,6 +43,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 商品信息Controller
@@ -71,12 +72,12 @@ public class EptGoodsController extends BaseController {
     public TableDataInfo<EptGoodsVo> list(@Validated EptGoodsQueryBo bo) {
         return iEptGoodsService.queryPageList(bo);
     }
-    
+
     @ApiOperation("查询所有商品信息列表")
     @PreAuthorize("@ss.hasPermi('goods:goods:list')")
     @GetMapping("/findGoods")
     public AjaxResult<List<EptGoodsVo>> findGoods() {
-    	return AjaxResult.success(iEptGoodsService.findGoods());
+        return AjaxResult.success(iEptGoodsService.findGoods());
     }
 
     /**
@@ -99,7 +100,7 @@ public class EptGoodsController extends BaseController {
     @PreAuthorize("@ss.hasPermi('goods:goods:query')")
     @GetMapping("/{goodsId}")
     public AjaxResult<EptGoodsVo> getInfo(@NotNull(message = "主键不能为空")
-                                                  @PathVariable("goodsId") Long goodsId) {
+                                          @PathVariable("goodsId") Long goodsId) {
         EptGoods info = iEptGoodsService.getById(goodsId);
         List<EptGoodsExpandVo> expands = iEptGoodsExpandService.findExpandGoodsId(info.getGoodsId(), true);
         EptGoodsVo goodsVo = BeanUtil.toBean(info, EptGoodsVo.class);
@@ -144,15 +145,15 @@ public class EptGoodsController extends BaseController {
         return toAjax(bool);
     }
 
-    private void saveExpand(List<EptGoodsExpandVo> expandVos, Long goodsId){
+    private void saveExpand(List<EptGoodsExpandVo> expandVos, Long goodsId) {
         //删除
         LambdaQueryWrapper<EptGoodsExpand> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(EptGoodsExpand::getGoodsId, goodsId);
         iEptGoodsExpandService.remove(wrapper);
 
-        if(CollUtil.isNotEmpty(expandVos)){
+        if (CollUtil.isNotEmpty(expandVos)) {
             List<EptGoodsExpand> expandUpdates = new ArrayList<>();
-            for(EptGoodsExpandVo expandVo : expandVos){
+            for (EptGoodsExpandVo expandVo : expandVos) {
                 EptGoodsExpand expandUpdate = BeanUtil.toBean(expandVo, EptGoodsExpand.class);
                 expandUpdate.setGoodsId(goodsId);
                 expandUpdates.add(expandUpdate);
@@ -166,94 +167,96 @@ public class EptGoodsController extends BaseController {
      */
     @ApiOperation("删除商品信息")
     @PreAuthorize("@ss.hasPermi('goods:goods:remove')")
-    @Log(title = "商品信息" , businessType = BusinessType.DELETE)
+    @Log(title = "商品信息", businessType = BusinessType.DELETE)
     @DeleteMapping("/{goodsIds}")
     public AjaxResult<Void> remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] goodsIds) {
         return toAjax(iEptGoodsService.removeByIds(Arrays.asList(goodsIds)));
     }
 
-    /**  
-    * @author mds 
-    * @DateTime 2021年10月12日 上午9:52:37 
-    * @serverComment 
-    *			获取商品扩展字段信息
-    * @return         
-    */
+    /**
+     * @return
+     * @author mds
+     * @DateTime 2021年10月12日 上午9:52:37
+     * @serverComment 获取商品扩展字段信息
+     */
     @ApiOperation("获取商品扩展字段信息")
     @GetMapping("/findGoodsExpandFields")
-    public AjaxResult<List<EptGoodsExpandVo>> findGoodsExpandFields(){
+    public AjaxResult<List<EptGoodsExpandVo>> findGoodsExpandFields() {
         List<EptGoodsField> fields = iEptGoodsFieldService.findGoodsExpandFields();
         List<EptGoodsExpandVo> fieldVos = new ArrayList<>();
-        for(EptGoodsField field : fields){
+        for (EptGoodsField field : fields) {
             fieldVos.add(BeanUtil.toBean(field, EptGoodsExpandVo.class));
         }
         return AjaxResult.success(fieldVos);
     }
-    
-    /**  
-    * @author mds 
-    * @DateTime 2021年10月12日 上午10:04:24 
-    * @serverComment 
-    *			商品导入模板下载
-    * @return         
-    */
+
+    /**
+     * @return
+     * @author mds
+     * @DateTime 2021年10月12日 上午10:04:24
+     * @serverComment 商品导入模板下载
+     */
     @ApiOperation("商品导入模板下载")
     @PreAuthorize("@ss.hasPermi('goods:goods:import')")
     @Log(title = "商品导入模板下载", businessType = BusinessType.OTHER)
     @GetMapping("/downImportTemplate")
     public AjaxResult downImportTemplate() {
-        ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<EptGoodsImportTemplateVo>(EptGoodsImportTemplateVo.class);
+        // 获取商品字段
+        List<EptGoodsField> fields = iEptGoodsFieldService.findGoodsExpandFields();
+        // 过滤出正在使用的字段
+        List<String> list = fields.stream().filter(t -> "0".equals(t.getStatus())).map(EptGoodsField::getFieldName).collect(Collectors.toList());
+        // 传入拓展字段
+        ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<EptGoodsImportTemplateVo>(EptGoodsImportTemplateVo.class, list);
         return util.importTemplateExcel("商品导入");
     }
-    
-    /**  
-     * @author mds 
-     * @DateTime 2021年10月12日 上午10:04:24 
-     * @serverComment 
-     *			商品改价模板下载
-     * @return         
-     */
-     @ApiOperation("商品改价模板下载")
-     @PreAuthorize("@ss.hasPermi('goods:goods:batchChangePrice')")
-     @Log(title = "商品改价模板下载", businessType = BusinessType.OTHER)
-     @GetMapping("/downPriceTemplate")
-     public AjaxResult downPriceTemplate() {
-         ExcelUtil<EptGoodsPriceTemplateVo> util = new ExcelUtil<EptGoodsPriceTemplateVo>(EptGoodsPriceTemplateVo.class);
-         return util.importTemplateExcel("商品改价");
-     }
-     
-     /**  
-    * @author mds 
-    * @DateTime 2021年10月12日 上午11:33:32 
-    * @serverComment 
-    *			商品数据导入、批量改价
-    * @param file
-    * @param updateSupport
-    * @param utype 导入数据类型 import:导入商品信息 price:批量改价
-    * @return
-    * @throws Exception         
-    */
-    @ApiOperation("商品数据导入、批量改价")
-     @Log(title = "商品管理", businessType = BusinessType.IMPORT)
-     @PreAuthorize("@ss.hasAnyPermi('goods:goods:import, goods:goods:batchChangePrice')")
-     @PostMapping("/importGoods")
-     public AjaxResult importGoods(MultipartFile file, boolean updateSupport, String utype) throws Exception {
-    	String message = "";
-    	LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-    	String operName = loginUser.getUsername();
-         if(StrUtil.equals("import", utype)) {
-        	 ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<EptGoodsImportTemplateVo>(EptGoodsImportTemplateVo.class);
-             List<EptGoodsImportTemplateVo> goodsList = util.importExcel(file.getInputStream());
-             message = iEptGoodsService.importGoods(goodsList, updateSupport, operName);
-         }else if(StrUtil.equals("price", utype)) {
-        	 ExcelUtil<EptGoodsPriceTemplateVo> util = new ExcelUtil<EptGoodsPriceTemplateVo>(EptGoodsPriceTemplateVo.class);
-             List<EptGoodsPriceTemplateVo> goodsList = util.importExcel(file.getInputStream());
-             message = iEptGoodsService.batchChangePrice(goodsList, updateSupport, operName);
-         }
-         return AjaxResult.success(message);
-     }
 
-    
+    /**
+     * @return
+     * @author mds
+     * @DateTime 2021年10月12日 上午10:04:24
+     * @serverComment 商品改价模板下载
+     */
+    @ApiOperation("商品改价模板下载")
+    @PreAuthorize("@ss.hasPermi('goods:goods:batchChangePrice')")
+    @Log(title = "商品改价模板下载", businessType = BusinessType.OTHER)
+    @GetMapping("/downPriceTemplate")
+    public AjaxResult downPriceTemplate() {
+        ExcelUtil<EptGoodsPriceTemplateVo> util = new ExcelUtil<EptGoodsPriceTemplateVo>(EptGoodsPriceTemplateVo.class);
+        return util.importTemplateExcel("商品改价");
+    }
+
+    /**
+     * @param file
+     * @param updateSupport
+     * @param utype         导入数据类型 import:导入商品信息 price:批量改价
+     * @return
+     * @throws Exception
+     * @author mds
+     * @DateTime 2021年10月12日 上午11:33:32
+     * @serverComment 商品数据导入、批量改价
+     */
+    @ApiOperation("商品数据导入、批量改价")
+    @Log(title = "商品管理", businessType = BusinessType.IMPORT)
+    @PreAuthorize("@ss.hasAnyPermi('goods:goods:import, goods:goods:batchChangePrice')")
+    @PostMapping("/importGoods")
+    public AjaxResult importGoods(MultipartFile file, boolean updateSupport, String utype) throws Exception {
+        String message = "";
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        String operName = loginUser.getUsername();
+        if (StrUtil.equals("import", utype)) {
+            ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<EptGoodsImportTemplateVo>(EptGoodsImportTemplateVo.class);
+            List<EptGoodsImportTemplateVo> goodsList = util.importExcel(file.getInputStream());
+
+            message = iEptGoodsService.importGoods(goodsList, updateSupport, operName);
+        } else if (StrUtil.equals("price", utype)) {
+            ExcelUtil<EptGoodsPriceTemplateVo> util = new ExcelUtil<EptGoodsPriceTemplateVo>(EptGoodsPriceTemplateVo.class);
+            List<EptGoodsPriceTemplateVo> goodsList = util.importExcel(file.getInputStream());
+            message = iEptGoodsService.batchChangePrice(goodsList, updateSupport, operName);
+        }
+        return AjaxResult.success(message);
+    }
+
+
     /**
      * 验证条形码唯一
      */
