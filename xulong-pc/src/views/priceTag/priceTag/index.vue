@@ -126,7 +126,6 @@
         align="center"
         prop="goodsId"
         v-if="columns[2].visible"
-        
       >
         <template slot-scope="scope">
           <span v-if="scope.row.goodsId">已绑定</span>
@@ -361,23 +360,38 @@
             placeholder="请输入内容"
           />
         </el-form-item>
+
         <el-form-item label="批量绑定模式" prop="remark">
           <el-switch v-model="batchMode.show"> </el-switch>
         </el-form-item>
-        <el-form-item label="价签个数" v-if="batchMode.show">
-          <el-input
-            v-model.number="batchMode.number"
-            placeholder="价签个数"
-          ></el-input>
-        </el-form-item>
+
+        <el-upload
+          v-if="batchMode.show"
+          class="text-center"
+          :action="
+            batchUpload.url +
+            '?updateSupport=' +
+            batchUpload.updateSupport +
+            '&utype=' +
+            batchUpload.utype
+          "
+          :show-file-list="false"
+        >
+          <i class="el-icon-upload text-48"></i>
+          <div class="el-upload__text">
+            将文件拖到此处，或
+            <em>点击上传</em>
+          </div>
+          <div class="el-upload__tip" slot="tip">
+            <el-link type="info" style="font-size: 12px" @click=""
+              >下载模板
+            </el-link>
+          </div>
+          <div class="el-upload__tip" style="color: red" slot="tip">
+            提示：仅允许导入“xls”或“xlsx”格式文件！
+          </div>
+        </el-upload>
       </el-form>
-      <div slot="footer" class="dialog-footer">
-        <el-button type="warning" v-if="batchMode.show" @click="addMoreTag">
-          批量新增
-        </el-button>
-        <el-button type="primary" @click="submitForm" v-else>确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
-      </div>
     </el-dialog>
   </div>
 </template>
