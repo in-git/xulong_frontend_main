@@ -582,7 +582,11 @@
       width="30%"
       center
     >
-      <FileUpload path="/priceTag/priceTag/upload" :data="{type:'firmware'}"/>
+      <FileUpload
+        path="/priceTag/priceTag/upload"
+        :fileType="['bin']"
+        :data="{ type: 'firmware' }"
+      />
     </el-dialog>
   </div>
 </template>
