@@ -582,7 +582,7 @@
       width="30%"
       center
     >
-      <FileUpload :fileType="['xls']" />
+      <FileUpload path="/priceTag/priceTag/upload" :data="{type:'firmware'}"/>
     </el-dialog>
   </div>
 </template>

@@ -69,3 +69,13 @@ export function saveAndSend(data) {
     data
   })
 }
+
+
+// 文件上传
+export function upload(data) {
+  return request({
+    url: '/priceTag/priceTag/upload',
+    method: 'post',
+    data
+  })
+}

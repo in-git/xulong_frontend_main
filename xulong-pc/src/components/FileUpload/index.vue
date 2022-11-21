@@ -8,10 +8,11 @@
       :on-error="handleUploadError"
       :on-exceed="handleExceed"
       :on-success="handleUploadSuccess"
-      :show-file-list="false"
+      :show-file-list="true"
       :headers="headers"
       class="upload-file-uploader"
       ref="upload"
+      :data="data"
     >
       <!-- 上传按钮 -->
       <el-button size="mini" type="primary">选取文件</el-button>
@@ -44,8 +45,8 @@
         </el-link>
         <div class="ele-upload-list__item-content-action">
           <el-link :underline="false" @click="handleDelete(index)" type="danger"
-            >删除</el-link
-          >
+            >删除
+          </el-link>
         </div>
       </li>
     </transition-group>
@@ -74,10 +75,17 @@ export default {
       type: Boolean,
       default: true,
     },
+    path: {
+      type: String,
+    },
+    data: {
+      type: Object,
+    },
   },
   data() {
     return {
-      uploadFileUrl: process.env.VUE_APP_BASE_API + "/common/upload", // 上传的图片服务器地址
+      // uploadFileUrl: process.env.VUE_APP_BASE_API + "/common/upload", // 上传的图片服务器地址
+      uploadFileUrl: process.env.VUE_APP_BASE_API + this.path, // 上传的图片服务器地址
       headers: {
         Authorization: "Bearer " + getToken(),
       },
@@ -152,6 +160,7 @@ export default {
     handleUploadSuccess(res, file) {
       this.$message.success("上传成功");
       console.log(res);
+      this.fileList = [];
       this.$emit("input", res.data.url);
     },
     // 删除文件
