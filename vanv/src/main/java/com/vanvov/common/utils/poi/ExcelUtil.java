@@ -107,6 +107,7 @@ public class ExcelUtil<T> {
 
     public ExcelUtil(Class<T> clazz) {
         this.clazz = clazz;
+        this.cols = new ArrayList<>();
     }
 
     public ExcelUtil(Class<T> clazz, List<String> cols) {
