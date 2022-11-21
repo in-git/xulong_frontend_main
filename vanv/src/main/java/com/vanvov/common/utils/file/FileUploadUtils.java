@@ -56,7 +56,7 @@ public class FileUploadUtils {
      * @return 文件名称
      * @throws Exception
      */
-    public static final String upload(MultipartFile file) throws IOException {
+    public static String upload(MultipartFile file) throws IOException {
         try {
             return upload(getDefaultBaseDir(), file, MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION, null, null);
         } catch (Exception e) {
@@ -108,6 +108,7 @@ public class FileUploadUtils {
         fileName = fileName == null ? extractFilename(file) : fileName;
 
         File desc = getAbsoluteFile(String.format(Locale.CHINA, "%s/%s", baseDir, subPath == null ? DateUtils.datePath() : subPath), fileName);
+
         file.transferTo(desc);
         return getPathFileName(baseDir, fileName);
     }
@@ -178,7 +179,7 @@ public class FileUploadUtils {
      * @param allowedExtension
      * @return
      */
-    public static final boolean isAllowedExtension(String extension, String[] allowedExtension) {
+    public static boolean isAllowedExtension(String extension, String[] allowedExtension) {
         for (String str : allowedExtension) {
             if (str.equalsIgnoreCase(extension)) {
                 return true;
@@ -193,7 +194,7 @@ public class FileUploadUtils {
      * @param file 表单文件
      * @return 后缀名
      */
-    public static final String getExtension(MultipartFile file) {
+    public static String getExtension(MultipartFile file) {
         String extension = FilenameUtils.getExtension(file.getOriginalFilename());
         if (Validator.isEmpty(extension)) {
             extension = MimeTypeUtils.getExtension(file.getContentType());
@@ -210,7 +211,7 @@ public class FileUploadUtils {
      * @DateTime 2022年3月15日 下午5:30:39
      * @serverComment
      */
-    public static final String uploadBase64(String baseDir, String base64, String prex) throws IOException {
+    public static String uploadBase64(String baseDir, String base64, String prex) throws IOException {
         if (StrUtil.isBlank(base64) || !base64.startsWith("data:image")) {
             return "";
         }

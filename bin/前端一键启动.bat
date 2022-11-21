@@ -1,3 +1,3 @@
 @echo off
-cd ../vanv-ui
+cd ../xulong-pc
 npm run dev

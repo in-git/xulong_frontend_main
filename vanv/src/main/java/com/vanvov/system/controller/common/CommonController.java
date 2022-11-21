@@ -5,10 +5,8 @@ import com.vanvov.common.annotation.AuthIgnore;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.core.domain.AjaxResult;
-import com.vanvov.common.utils.DateUtils;
 import com.vanvov.common.utils.file.FileUploadUtils;
 import com.vanvov.common.utils.file.FileUtils;
-import com.vanvov.common.utils.file.MimeTypeUtils;
 import com.vanvov.framework.config.ServerConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,7 +20,6 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.util.HashMap;
-import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -74,7 +71,7 @@ public class CommonController {
         // 上传文件路径
         String filePath = VanvConfig.getProfile();
         // 上传并返回新文件名称
-        String fileName = FileUploadUtils.upload(filePath, file, MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION, "upgrade", String.format(Locale.CHINA, "v%s.bin", DateUtils.dateTime()));
+        String fileName = FileUploadUtils.upload(filePath, file);
         String url = serverConfig.getUrl() + fileName;
         Map<String, Object> ajax = new HashMap<>();
         ajax.put("fileName", fileName);

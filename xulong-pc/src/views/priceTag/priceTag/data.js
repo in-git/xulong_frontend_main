@@ -18,6 +18,7 @@ export default {
     return {
       /* 批量上传 */
       batchUpload: {
+        title:"批量添加",
         show: false,
         // 是否显示弹出层
         open: false,

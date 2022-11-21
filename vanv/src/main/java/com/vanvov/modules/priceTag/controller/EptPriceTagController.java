@@ -452,7 +452,7 @@ public class EptPriceTagController extends BaseController {
         }
         // todo
         if ("bind".equals(type)) {
-
+            return AjaxResult.success("hhh");
         }
 
         return AjaxResult.error("未定义的接口");
