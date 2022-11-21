@@ -480,7 +480,7 @@
             </div>
 
             <!-- 绑定 -->
-            <div class="binding-action flex justify-between">
+            <div class="mt-2 text-right">
               <el-button
                 type="primary"
                 size="mini"
@@ -581,9 +581,8 @@
       :visible.sync="updateDevice.show"
       width="30%"
       center
-   
     >
-      <FileUpload    :fileType="['jpg']"/>
+      <FileUpload :fileType="['xls']" />
     </el-dialog>
   </div>
 </template>
