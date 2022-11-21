@@ -51,8 +51,8 @@
 									</view>
 								</view>
 								<view class="flex flex-col justify-between">
-									<view class="button light" @click="goto('goods-light',goods-price)">改价</view>
-									<view class="button light" @click="goto('goods-light',item)">闪灯</view>
+									<view class="button light" @click="goto('goods-light',item)" >改价</view>
+									<view class="button light" @click="goto('price',item)">闪灯</view>
 								</view>
 							</view>
 							

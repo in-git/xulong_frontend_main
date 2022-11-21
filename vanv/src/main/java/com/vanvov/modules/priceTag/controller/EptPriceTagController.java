@@ -11,13 +11,17 @@ import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
+import com.vanvov.common.utils.DateUtils;
 import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.common.utils.file.FileUploadUtils;
 import com.vanvov.common.utils.file.ImageBackendingUtils;
+import com.vanvov.common.utils.file.MimeTypeUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.framework.web.service.TokenService;
@@ -47,9 +51,7 @@ import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.MalformedURLException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 /**
  * 价签管理Controller
@@ -424,4 +426,36 @@ public class EptPriceTagController extends BaseController {
 
         return toAjax(iEptPriceTagService.priceTagUpgrade(fwCode, tagCodes, false));
     }
+
+
+    /**
+     * @param file 文件
+     * @param type 价签上聚合接口 firmware:固件 bing:批量绑定
+     * @return
+     * @throws Exception
+     */
+    @ApiOperation("商品数据导入、批量改价")
+    @Log(title = "商品管理", businessType = BusinessType.IMPORT)
+    @PreAuthorize("@ss.hasAnyPermi('priceTag:priceTag:edit')")
+    @PostMapping("/upload")
+    public AjaxResult uploadFile(@NotNull MultipartFile file, @NotNull String type) throws Exception {
+        Map<String, Object> ajax = new HashMap<>();
+        if ("firmware".equals(type)) {
+            // 上传文件路径
+            String filePath = VanvConfig.getProfile();
+            // 上传并返回新文件名称
+            String fileName = FileUploadUtils.upload(filePath, file, MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION, "upgrade", String.format(Locale.CHINA, "v%s.bin", DateUtils.dateTime()));
+            String url = serverConfig.getUrl() + fileName;
+            ajax.put("fileName", fileName);
+            ajax.put("url", url);
+            return AjaxResult.success(ajax);
+        }
+        // todo
+        if ("bind".equals(type)) {
+            return AjaxResult.success("hhh");
+        }
+
+        return AjaxResult.error("未定义的接口");
+    }
+
 }

@@ -7,7 +7,7 @@
 						<uni-icons type="plus-filled" size="48"></uni-icons>
 					</view>
 					<view class="flex flex-s h-100" v-else>
-						<uni-card :title="tagInfo.tagCode.slice(10,18)" extra="额外信息" margin="0px">
+						<uni-card :title="tagInfo.tagCode" extra="额外信息" margin="0px">
 							<uni-list>
 								<uni-list-item title="价签颜色" :rightText="tagInfo.tagColor"></uni-list-item>
 								<uni-list-item title="绑定的商品" :rightText="tagInfo.goodsName"></uni-list-item>
@@ -60,6 +60,7 @@
 <script>
 	import {
 		clickTplPreviewWithGoods,
+		getGoods,
 		getPriceTag,
 		getTagInfoByCode,
 		listTemplate,
@@ -82,6 +83,7 @@
 					tagCode: "",
 					type: ""
 				},
+				goodsInfo: {}
 			};
 		},
 		onLoad() {
@@ -101,24 +103,29 @@
 					barcode
 				} = e
 				if (this.tagInfo.type == "tag") {
+					console.log(barcode, "barcodebarcode");
 					getTagInfoByCode({
 						tagCode: barcode
 					}).then(res => {
 						var data = res.data
-						console.log(data);
 						if (data) {
 							this.tagInfo = data
-
-						} else {
-							modal.toast({
-								message: "库中没有价签信息",
-							});
+						}
+						// 如果没有查询到信息
+						if (!data) {
+							this.tagInfo.imgSrc = ""
 						}
 					})
 					this.tagInfo.tagCode = barcode + ''
-				} else {
+				} else if (this.tagInfo.type == "goods") {
+
 					this.tagInfo.goodsId = barcode + ''
 				}
+
+				getGoods(barcode).then(res => {
+					this.goodsInfo = res.data;
+					console.log(this.goodsInfo);
+				})
 				// modal.toast({
 				// 	message: "收到条码：" + barcode,
 				// 	duration: 1.5
@@ -168,6 +175,9 @@
 					if (res.code === 200) {
 						uni.showToast({
 							title: "下发成功"
+						})
+						uni.navigateTo({
+							url: "/pages/home/home"
 						})
 						return
 					}

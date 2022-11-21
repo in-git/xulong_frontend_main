@@ -60,3 +60,8 @@ export function updatePriceTag(data) {
 export function updateGoods(data) {
 	return Request.put('/goods/goods', data)
 }
+
+// 根据商品ID获取商品信息
+export function getGoods(goodsId) {
+	return Request.get('/goods/goods', goodsId)
+}

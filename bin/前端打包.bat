@@ -1,4 +1,4 @@
 @echo off
-cd ../vanv-ui
+cd ../xulong-pc
 npm run build:prod
 pause
