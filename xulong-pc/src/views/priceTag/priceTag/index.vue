@@ -43,6 +43,16 @@
           >新增</el-button
         >
       </el-col>
+      <el-col :span="1.5">
+        <el-button
+          plain
+          icon="el-icon-plus"
+          size="mini"
+          @click="batchUpload.show = true"
+          v-hasPermi="['priceTag:priceTag:add']"
+          >批量新增</el-button
+        >
+      </el-col>
 
       <el-col :span="1.5">
         <el-button
@@ -360,7 +370,19 @@
             placeholder="请输入内容"
           />
         </el-form-item>
+      </el-form>
+      <span slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="submitForm">确 定 </el-button>
+      </span>
+    </el-dialog>
 
+    <el-dialog
+      :title="batchUpload.title"
+      :visible.sync="batchUpload.show"
+      width="500px"
+      append-to-body
+    >
+      <el-form :model="batchUpload">
         <el-form-item label="批量添加" prop="remark">
           <el-upload
             :action="
