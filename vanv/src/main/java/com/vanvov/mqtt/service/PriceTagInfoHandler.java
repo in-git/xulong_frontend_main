@@ -63,11 +63,11 @@ public class PriceTagInfoHandler implements MqttMessageHandler {
         List<PriceTag> tags = info.getTags();
 
         if (CollUtil.isNotEmpty(tags)) {
-            String strTagCode; //价签上报信息中的价签编码
+            String strTagCode; //后端收到的价签上报信息中的价签编码
 
             for (PriceTag tagLocal : tags) { //现在设备端（基站+价签）提供了包流号Field，故无须判断tagLocal.getPacketSn()是否为空
                 /**
-                 * 逻辑一：更新下发队列每条下发任务（注意，tagCode须作截断匹配处理）...
+                 * 逻辑一：更新下发队列每条下发任务（注意，tagCode须作截断匹配处理）的...
                  * 1、修改更新状态
                  * 2、修改完成时间
                  */
@@ -113,9 +113,9 @@ public class PriceTagInfoHandler implements MqttMessageHandler {
                 }
 
                 /**
-                 * 逻辑二：根据（基站连接此价签的）信号强度刷新关联的基站（on Nov 16，2022 Wed AM）
-                 * 1、按照反馈的基站连接价签的信号强度更新价签（表）的所属基站（为后续下发作准备）和信号强度
-                 * 2、并更新每个“待更新”状态的队列（表）的目标基站编号为最强信号的基站（为马上下发作准备）......
+                 * 逻辑二：根据（基站连接此价签的）信号强度刷新其关联的基站（on Nov 16，2022 Wed AM）......
+                 * 1、按照反馈的基站连接价签的信号强度更新价签（表）的所属基站（为后续下发作准备）及其信号强度
+                 * 2、同时更新每个“待更新”状态的下发队列（表）的目标基站编号为最强信号的基站（为马上下发作准备）
                  */
 
                 EptStation stationOne = stationService.getOne(new QueryWrapper<EptStation>().eq("station_num", strStationNum));
@@ -125,15 +125,15 @@ public class PriceTagInfoHandler implements MqttMessageHandler {
                         .apply("substring(tag_code, GREATEST(-1 * char_length(tag_code), -1 * {0})) = {1}", strTagCode.length(), strTagCode)
                         .lt(EptPriceTag::getRssi, tagLocal.getRssi()).list();
 
-                if (lstMatchedEPT.size() == 1) {
+                if ((lstMatchedEPT != null) && (lstMatchedEPT.size() == 1)) {
                     EptPriceTag priceTag = lstMatchedEPT.get(0);
 
-                    // 1、及时更新价签表中此价签的隶属基站为（当前）更强信号的基站（为该价签的稳定下发作准备），除此之外...
+                    // 1、及时更新价签表中此价签的隶属基站为（当前）更强信号的基站（为该价签的稳定下发作准备），除此之外，
                     priceTag.setStationId(stationOne.getStationId());
                     priceTag.setRssi(Byte.parseByte(tagLocal.getRssi()));
                     iEptPriceTagService.updateById(priceTag);
 
-                    // 2、还要更新关联此价签的、状态为“待更新”的所有（即将）下发的队列的send_json字段的station_num信息
+                    // 2、还要更新关联此价签的、状态为“待更新”的所有（即将）下发队列的send_json字段中的station_num信息
 
                     queryWrapper.clear();
                     queryWrapper.apply("substring(tag_code, GREATEST(-1 * char_length(tag_code), -1 * {0})) = {1}", strTagCode.length(), strTagCode)

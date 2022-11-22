@@ -4,8 +4,10 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUnit;
 import cn.hutool.core.date.DateUtil;
+import cn.hutool.json.JSONUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.vanvov.common.constant.TopicConstants;
+import com.vanvov.modules.sendqueue.bo.PriceTagUpdate;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
@@ -103,7 +105,7 @@ public class SendQueueTask {
 
                         if (overtime / timeout == nowtimes + 1) { //...
                             queueLocal.setRetryTimes(nowtimes + 1);
-                            //mqttService.send(TopicConstants.PRICE_TAG_UPDATE, queueLocal.getSendJson()); //有必要（重发，并没有新建队列行记录）[Nov 14, 2022 Mon，周例会反映同一价签短时间内下发多次的问题]
+                            //mqttService.send(TopicConstants.PRICE_TAG_UPDATE, queueLocal.getSendJson()); //有必要再发（并没有新建队列行记录）[Nov 14, 2022 Mon，周例会反映同一价签短时间内下发多次的问题]
                         }
                     }
                 }
@@ -118,14 +120,14 @@ public class SendQueueTask {
 
         if (CollUtil.isNotEmpty(lstQueuesToUpdate)) {
             for (EptSendQueue queueLocal : lstQueuesToUpdate) {
-                mqttService.send(TopicConstants.PRICE_TAG_UPDATE, queueLocal.getSendJson());
+                PriceTagUpdate eptUpdate = JSONUtil.toBean(queueLocal.getSendJson(), PriceTagUpdate.class);
+                mqttService.send(TopicConstants.getEPTUpdateTopicByStationNum(eptUpdate.getStationNum()), queueLocal.getSendJson());
                 queueLocal.setSendTime(new Date());
                 queueLocal.setStatus(QueueStatus.UPDATING.getVal());
             }
 
             sendQueueService.updateBatchById(lstQueuesToUpdate);
         }
-        //System.out.printf("-----%s---->lstQueuesToUpdate.size(): %s\n", new Date(), lstQueuesToUpdate.size());
     }
 
     /**
