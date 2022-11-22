@@ -145,6 +145,13 @@ public class EptPriceTagVo {
 	private String stationName;
 
 	/**
+	 * 基站编号（By zsj on Nov 22，2022 Tue 14:22）
+	 */
+	@Excel(name = "基站编号")
+	@ApiModelProperty("基站编号")
+	private String stationNum;
+
+	/**
 	 * 所在基站连接此价签的信号强度（取值：0-100）[By zsj on Nov 16，2022 Wed 11:25]
 	 */
 	@Excel(name = "信号强度")

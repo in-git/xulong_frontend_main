@@ -248,21 +248,21 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     /**
      * 价签模块-绑定模板和商品形成价签实例
      *
-     * @author zsj
      * @param tplId    模板标识
      * @param goodsId  商品标识
      * @param toRotate 价签图片是否需要旋转
      * @param degree   价签图片旋转的度数（单位：角度）
      * @return 图片的url和图片的Base64串表示（返给前端显示使用和后续传递给【保存&下发】功能）
-     *  0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
+     * 0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
      * @throws IOException
      * @throws NoSuchFieldException
      * @throws IllegalAccessException
      * @throws WriterException
+     * @author zsj
      * @remark Oct 02, 2022 Sun 21:35
-     *  目前，由【批量更新】调用此方法
-     *  接下来，可以【保存&下发】到价签（物理）设备
-     *  注意：此方法暂时仅在【批量更新】时有效调用
+     * 目前，由【批量更新】调用此方法
+     * 接下来，可以【保存&下发】到价签（物理）设备
+     * 注意：此方法暂时仅在【批量更新】时有效调用
      */
     @Override
     public String[] bindTplAndGoods(Long tplId, Long goodsId, boolean toRotate, int degree) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException {
@@ -428,7 +428,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      * @throws WriterException
      * @author zsj
      * @remark Oct 09, 2022 Sun 16:34
-     *  后续操作：【保存&下发】到价签（物理）设备
+     * 后续操作：【保存&下发】到价签（物理）设备
      */
     @Override
     public String clickTplPreviewWithGoods(Long tplId, Long goodsId) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException {
@@ -577,10 +577,10 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     /**
      * 处理升级价签固件请求
      *
-     * @author zsj
      * @param fwCode   升级到的版本号（例如，v2211170001）
      * @param tagCodes 待升级的价签的编码（数组）
      * @return 操作结果（true：成功；false：失败）
+     * @author zsj
      * @datetime Nov 17，2022 Thu 16:11
      */
     @Override
@@ -601,7 +601,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
         String strBinURL = serverConfig.getUrlInIP() + strFileNameRet; //例如，http://192.168.0.121:9020/epts-api/profile/upgrade/v2211170001.bin
 
-        // 生成下发对象...
+        // 生成并下发数据包......
 
         QueryWrapper<EptPriceTag> queryWrapper = new QueryWrapper<>();
         Map<String, List<EptUpgradeVo>> map = new HashMap<>();
@@ -631,19 +631,28 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             }
         }
 
-        for (String strKeyLocal : map.keySet()) {
+        for (String stationNum : map.keySet()) {
             EptUpgradeInfo upgradeInfo = new EptUpgradeInfo();
-            upgradeInfo.setStationNum(strKeyLocal);
+            upgradeInfo.setStationNum(stationNum);
             upgradeInfo.setFwCode(fwCode);
             upgradeInfo.setBinUrl(strBinURL);
-            upgradeInfo.setTags(map.get(strKeyLocal));
+            upgradeInfo.setTags(map.get(stationNum));
 
-            mqttService.send(TopicConstants.PRICE_TAG_UPGRADE, JSON.toJSONString(upgradeInfo));
+            mqttService.send(TopicConstants.getEPTUpgradeTopicByStationNum(stationNum), JSON.toJSONString(upgradeInfo));
         }
 
         return true;
     }
 
+    /**
+     * 组成待更新固件版本的价签的列表（以不同的所属基站进行映射）
+     *
+     * @param map        映射容器对象
+     * @param stationNum 基站编码
+     * @param tagCode    价签编码
+     * @author zsj
+     * @remark 辅助方法
+     */
     private void appendPriceTagByStation(Map<String, List<EptUpgradeVo>> map, String stationNum, String tagCode) {
         EptUpgradeVo upgradeVo = new EptUpgradeVo();
         upgradeVo.setTagCode(tagCode);

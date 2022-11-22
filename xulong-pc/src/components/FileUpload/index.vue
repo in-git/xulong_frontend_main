@@ -1,5 +1,5 @@
 <template>
-  <div class="upload-file">
+  <div class="upload-file text-center">
     <el-upload
       :action="uploadFileUrl"
       :before-upload="handleBeforeUpload"
@@ -28,7 +28,11 @@
         的文件
       </div>
     </el-upload>
-
+    <div>
+      <el-button type="text" class="text-gray" @click.stop="downloadTemplate" v-if="$listeners['downloadTemplate']">
+        下载模板
+      </el-button>
+    </div>
     <!-- 文件列表 -->
     <transition-group
       class="upload-file-list el-upload-list el-upload-list--text"
@@ -118,6 +122,10 @@ export default {
     },
   },
   methods: {
+    /* 下载模板 */
+    downloadTemplate() {
+      this.$emit("downloadTemplate");
+    },
     // 上传前校检格式和大小
     handleBeforeUpload(file) {
       // 校检文件类型

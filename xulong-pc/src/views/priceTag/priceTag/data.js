@@ -5,15 +5,16 @@ import {
   addPriceTag,
   updatePriceTag,
   exportPriceTag,
+  downloadTemplate,
 } from "@/api/priceTag/priceTag";
 import XText from "@/views/core/components/x-text.vue";
 import { listResolution } from "@/api/resolution/resolution";
 import { listStation } from "@/api/station/station";
 import { getToken } from "@/utils/auth";
-
+import FileUpload from "@/components/FileUpload"
 export default {
   name: "PriceTag",
-  components: { XText },
+  components: { XText ,FileUpload},
   data() {
     return {
       /* 批量上传 */
@@ -154,6 +155,12 @@ export default {
     });
   },
   methods: {
+    downloadTemplate(){
+      this.$message.info("需要模板下载接口")
+      downloadTemplate({type:"bind"}).then(res=>{
+        console.log(res);
+      })
+    },
     getStationList() {
       listStation().then((res) => {
         var rows = res.rows;

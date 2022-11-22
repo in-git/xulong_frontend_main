@@ -1,6 +1,12 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form
+      :model="queryParams"
+      ref="queryForm"
+      :inline="true"
+      v-show="showSearch"
+      label-width="68px"
+    >
       <el-form-item label="" prop="tagCode">
         <el-input
           v-model="queryParams.tagCode"
@@ -11,7 +17,12 @@
         />
       </el-form-item>
       <el-form-item label="" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择刷新状态" clearable size="small">
+        <el-select
+          v-model="queryParams.status"
+          placeholder="请选择刷新状态"
+          clearable
+          size="small"
+        >
           <el-option
             v-for="dict in refreshStatusOptions"
             :key="dict.dictValue"
@@ -21,8 +32,16 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
+        <el-button
+          type="primary"
+          icon="el-icon-search"
+          size="mini"
+          @click="handleQuery"
+          >搜索</el-button
+        >
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery"
+          >重置</el-button
+        >
       </el-form-item>
     </el-form>
 
@@ -35,7 +54,8 @@
           size="mini"
           @click="handleAdd"
           v-hasPermi="['sendqueue:sendqueue:add']"
-        >新增</el-button>
+          >新增</el-button
+        >
       </el-col>
       <el-col :span="1.5" v-if="false">
         <el-button
@@ -46,7 +66,8 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['sendqueue:sendqueue:edit']"
-        >修改</el-button>
+          >修改</el-button
+        >
       </el-col>
       <el-col :span="1.5" v-if="false">
         <el-button
@@ -57,7 +78,8 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['sendqueue:sendqueue:remove']"
-        >删除</el-button>
+          >删除</el-button
+        >
       </el-col>
       <el-col :span="1.5" v-if="false">
         <el-button
@@ -65,40 +87,106 @@
           plain
           icon="el-icon-download"
           size="mini"
-		      :loading="exportLoading"
+          :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['sendqueue:sendqueue:export']"
-        >导出</el-button>
+          >导出</el-button
+        >
       </el-col>
-      <right-toolbar :showSearch.sync="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <right-toolbar
+        :showSearch.sync="showSearch"
+        @queryTable="getList"
+        :columns="columns"
+      ></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="sendqueueList" @selection-change="handleSelectionChange">
+    <el-table
+      v-loading="loading"
+      :data="sendqueueList"
+      @selection-change="handleSelectionChange"
+    >
       <el-table-column type="selection" width="55" align="center" />
-	    <el-table-column type="index" :index="tableIndex" width="50"/>
-      <el-table-column label="Id" align="center" prop="queueId" v-if="columns[0].visible"/>
-      <el-table-column label="价签ID" align="center" prop="tagCode" v-if="columns[1].visible"/>
-      <el-table-column label="价签尺寸" align="center" prop="tagSize" :formatter="resolutionFormat" v-if="columns[2].visible"/>
-      <el-table-column label="商品名称" align="center" prop="goodsName" v-if="columns[3].visible"/>
-      <el-table-column label="条形码" align="center" prop="barCode" v-if="columns[4].visible"/>
-      <el-table-column label="零售价" align="center" prop="retailPrice" v-if="columns[5].visible"/>
-      <el-table-column label="基站编号" align="center" prop="stationNum" v-if="columns[6].visible"/>
-      <el-table-column label="下发时间" align="center" prop="sendTime" width="180" v-if="columns[7].visible">
+      <el-table-column type="index" :index="tableIndex" width="50" />
+      <el-table-column
+        label="Id"
+        align="center"
+        prop="queueId"
+        v-if="columns[0].visible"
+      />
+      <el-table-column
+        label="价签ID"
+        align="center"
+        prop="tagCode"
+        v-if="columns[1].visible"
+      />
+      <el-table-column
+        label="价签尺寸"
+        align="center"
+        prop="tagSize"
+        :formatter="resolutionFormat"
+        v-if="columns[2].visible"
+      />
+      <el-table-column
+        label="商品名称"
+        align="center"
+        prop="goodsName"
+        v-if="columns[3].visible"
+      />
+      <el-table-column
+        label="条形码"
+        align="center"
+        prop="barCode"
+        v-if="columns[4].visible"
+      />
+      <el-table-column
+        label="零售价"
+        align="center"
+        prop="retailPrice"
+        v-if="columns[5].visible"
+      />
+      <el-table-column
+        label="基站编号"
+        align="center"
+        prop="stationNum"
+        v-if="columns[6].visible"
+      />
+      <el-table-column
+        label="下发时间"
+        align="center"
+        prop="sendTime"
+        width="180"
+        v-if="columns[7].visible"
+      >
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.sendTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="完成时间" align="center" prop="doneTime" width="180" v-if="columns[8].visible">
+      <el-table-column
+        label="完成时间"
+        align="center"
+        prop="doneTime"
+        width="180"
+        v-if="columns[8].visible"
+      >
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.doneTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="刷新状态" align="center" prop="status" v-if="columns[9].visible">
+      <el-table-column
+        label="刷新状态"
+        align="center"
+        prop="status"
+        v-if="columns[9].visible"
+      >
         <template slot-scope="scope">
           <span v-html="refreshStatusFormat(scope.row)"></span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column
+        label="操作"
+        align="center"
+        class-name="small-padding fixed-width"
+      >
         <template slot-scope="scope">
           <el-button
             size="mini"
@@ -107,13 +195,14 @@
             :disabled="scope.row.status != '4'"
             @click="handleReissue(scope.row)"
             v-hasPermi="['sendqueue:sendqueue:reissue']"
-          >重新下发</el-button>
+            >重新下发</el-button
+          >
         </template>
       </el-table-column>
     </el-table>
 
     <pagination
-      v-show="total>0"
+      v-show="total > 0"
       :total="total"
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
@@ -142,49 +231,71 @@
           <el-input v-model="form.stationNum" placeholder="请输入基站编号" />
         </el-form-item>
         <el-form-item label="下发时间" prop="sendTime">
-          <el-date-picker clearable size="small"
+          <el-date-picker
+            clearable
+            size="small"
             v-model="form.sendTime"
             type="datetime"
             value-format="yyyy-MM-dd HH:mm:ss"
-            placeholder="选择下发时间">
+            placeholder="选择下发时间"
+          >
           </el-date-picker>
         </el-form-item>
         <el-form-item label="完成时间" prop="doneTime">
-          <el-date-picker clearable size="small"
+          <el-date-picker
+            clearable
+            size="small"
             v-model="form.doneTime"
             type="datetime"
             value-format="yyyy-MM-dd HH:mm:ss"
-            placeholder="选择完成时间">
+            placeholder="选择完成时间"
+          >
           </el-date-picker>
         </el-form-item>
-        <el-form-item label="刷新状态(1待更新 2更新中 3已更新 4已过期)" prop="status">
-          <el-select v-model="form.status" placeholder="请选择刷新状态(1待更新 2更新中 3已更新 4已过期)">
+        <el-form-item
+          label="刷新状态(1待更新 2更新中 3已更新 4已过期)"
+          prop="status"
+        >
+          <el-select
+            v-model="form.status"
+            placeholder="请选择刷新状态(1待更新 2更新中 3已更新 4已过期)"
+          >
             <el-option label="请选择字典生成" value="" />
           </el-select>
         </el-form-item>
         <el-form-item label="下发的数据" prop="sendJson">
-          <el-input v-model="form.sendJson" type="textarea" placeholder="请输入内容" />
+          <el-input
+            v-model="form.sendJson"
+            type="textarea"
+            placeholder="请输入内容"
+          />
         </el-form-item>
         <el-form-item label="创建者" prop="createBy">
           <el-input v-model="form.createBy" placeholder="请输入创建者" />
         </el-form-item>
         <el-form-item label="创建时间" prop="createTime">
-          <el-date-picker clearable size="small"
+          <el-date-picker
+            clearable
+            size="small"
             v-model="form.createTime"
             type="datetime"
             value-format="yyyy-MM-dd HH:mm:ss"
-            placeholder="选择创建时间">
+            placeholder="选择创建时间"
+          >
           </el-date-picker>
         </el-form-item>
         <el-form-item label="更新者" prop="updateBy">
           <el-input v-model="form.updateBy" placeholder="请输入更新者" />
         </el-form-item>
         <el-form-item label="更新时间" prop="updateTime">
-          <el-date-picker clearable size="small"
+          <el-date-picker
+            clearable
+            size="small"
             v-model="form.updateTime"
             type="datetime"
             value-format="yyyy-MM-dd HH:mm:ss"
-            placeholder="选择更新时间">
+            placeholder="选择更新时间"
+          >
           </el-date-picker>
         </el-form-item>
       </el-form>
@@ -197,12 +308,19 @@
 </template>
 
 <script>
-import { listSendqueue, getSendqueue, delSendqueue, addSendqueue, updateSendqueue, exportSendqueue, reissue} from "@/api/sendqueue/sendqueue";
+import {
+  listSendqueue,
+  getSendqueue,
+  delSendqueue,
+  addSendqueue,
+  updateSendqueue,
+  exportSendqueue,
+  reissue,
+} from "@/api/sendqueue/sendqueue";
 
 export default {
   name: "Sendqueue",
-  components: {
-  },
+  components: {},
   data() {
     return {
       // 遮罩层
@@ -231,8 +349,8 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
-          isAsc: 'desc',
-          orderByColumn: 'queue_id',
+        isAsc: "desc",
+        orderByColumn: "queue_id",
         tagCode: undefined,
         status: undefined,
       },
@@ -252,48 +370,47 @@ export default {
       // 表单参数
       form: {},
       // 表单校验
-      rules: {
-      }
+      rules: {},
     };
   },
   created() {
-    this.queryParams.status = this.$route.query && this.$route.query.status
+    this.queryParams.status = this.$route.query && this.$route.query.status;
     this.getList();
 
-    this.getDicts("tag_resolution").then(response => {
+    this.getDicts("tag_resolution").then((response) => {
       this.tagResolutionOptions = response.data;
     });
 
-    this.getDicts("refresh_status").then(response => {
+    this.getDicts("refresh_status").then((response) => {
       this.refreshStatusOptions = response.data;
     });
   },
   methods: {
     tableIndex(index) {
-        let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
-        let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值
-        return index + 1 + (curPage - 1) * limitPage;
+      let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
+      let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值
+      return index + 1 + (curPage - 1) * limitPage;
     },
     /** 查询下发队列列表 */
     getList() {
       this.loading = true;
-      listSendqueue(this.queryParams).then(response => {
-        this.sendqueueList = response.rows.filter(data=>{
-          return data
-        })
+      listSendqueue(this.queryParams).then((response) => {
+        this.sendqueueList = response.rows.filter((data) => {
+          return data;
+        });
         this.total = response.total;
         this.loading = false;
       });
     },
-     // 价签分辨率（尺寸）字典翻译
+    // 价签分辨率（尺寸）字典翻译
     resolutionFormat(row, column) {
       return this.selectDictLabel(this.tagResolutionOptions, row.tagResolution);
     },
     // 刷新状态字典翻译
     refreshStatusFormat(row, column) {
-      let txt = this.selectDictLabel(this.refreshStatusOptions, row.status)
-      if (txt == '已过期') {
-        txt = '<span style="color:red">已过期</span>'
+      let txt = this.selectDictLabel(this.refreshStatusOptions, row.status);
+      if (txt == "已过期"||txt =="已超时") {
+        txt = `<span style="color:red">${txt}</span>`;
       }
       return txt;
     },
@@ -319,7 +436,7 @@ export default {
         createBy: undefined,
         createTime: undefined,
         updateBy: undefined,
-        updateTime: undefined
+        updateTime: undefined,
       };
       this.resetForm("form");
     },
@@ -336,9 +453,9 @@ export default {
     },
     // 多选框选中数据
     handleSelectionChange(selection) {
-      this.ids = selection.map(item => item.queueId)
-      this.single = selection.length!==1
-      this.multiple = !selection.length
+      this.ids = selection.map((item) => item.queueId);
+      this.single = selection.length !== 1;
+      this.multiple = !selection.length;
     },
     /** 新增按钮操作 */
     handleAdd() {
@@ -349,8 +466,8 @@ export default {
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
-      const queueId = row.queueId || this.ids
-      getSendqueue(queueId).then(response => {
+      const queueId = row.queueId || this.ids;
+      getSendqueue(queueId).then((response) => {
         this.form = response.data;
         this.open = true;
         this.title = "修改下发队列";
@@ -358,16 +475,16 @@ export default {
     },
     /** 提交按钮 */
     submitForm() {
-      this.$refs["form"].validate(valid => {
+      this.$refs["form"].validate((valid) => {
         if (valid) {
           if (this.form.queueId != null) {
-            updateSendqueue(this.form).then(response => {
+            updateSendqueue(this.form).then((response) => {
               this.msgSuccess("修改成功");
               this.open = false;
               this.getList();
             });
           } else {
-            addSendqueue(this.form).then(response => {
+            addSendqueue(this.form).then((response) => {
               this.msgSuccess("新增成功");
               this.open = false;
               this.getList();
@@ -379,47 +496,55 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const queueIds = row.queueId || this.ids;
-      this.$confirm('是否确认删除下发队列编号为"' + queueIds + '"的数据项?', "警告", {
+      this.$confirm(
+        '是否确认删除下发队列编号为"' + queueIds + '"的数据项?',
+        "警告",
+        {
           confirmButtonText: "确定",
           cancelButtonText: "取消",
-          type: "warning"
-        }).then(function() {
+          type: "warning",
+        }
+      )
+        .then(function () {
           return delSendqueue(queueIds);
-        }).then(() => {
+        })
+        .then(() => {
           this.getList();
           this.msgSuccess("删除成功");
-        })
+        });
     },
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      this.$confirm('是否确认导出所有下发队列数据项?', "警告", {
-          confirmButtonText: "确定",
-          cancelButtonText: "取消",
-          type: "warning"
-        }).then(() => {
+      this.$confirm("是否确认导出所有下发队列数据项?", "警告", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
           this.exportLoading = true;
           return exportSendqueue(queryParams);
-        }).then(response => {
+        })
+        .then((response) => {
           this.download(response.msg);
           this.exportLoading = false;
-        })
+        });
     },
     /** 重新下发 */
     handleReissue(row) {
       const queryParams = this.queryParams;
-      this.$confirm('是否确认重新下发队列数据项?', "警告", {
-          confirmButtonText: "确定",
-          cancelButtonText: "取消",
-          type: "warning"
-        }).then(() => {
-          const queueId = row.queueId || this.ids
-          reissue(queueId).then(response => {
-              this.msgSuccess("操作成功");
-              this.getList();
-            });
-        })
-    }
-  }
+      this.$confirm("是否确认重新下发队列数据项?", "警告", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(() => {
+        const queueId = row.queueId || this.ids;
+        reissue(queueId).then((response) => {
+          this.msgSuccess("操作成功");
+          this.getList();
+        });
+      });
+    },
+  },
 };
 </script>

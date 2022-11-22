@@ -555,6 +555,7 @@ export default {
       this.loading = true;
       listGoods(this.queryParams).then((response) => {
         this.goodsList = response.rows;
+        console.log( this.goodsList );
         this.total = response.total;
         this.loading = false;
       });
@@ -707,6 +708,7 @@ export default {
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
+      const expandList = []
       this.$confirm("是否确认导出所有商品信息数据项?", "警告", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
