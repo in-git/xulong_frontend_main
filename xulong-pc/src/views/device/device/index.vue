@@ -101,7 +101,7 @@
         </div>
       </div>
     </base-container>
-    <div class="flex mb-4 gc-4">
+    <div class="flex mb-4 gc-4 align-center">
       <span class="ml-4">
         <span>共计</span>
         <el-tag v-text="queryParams.total"></el-tag>
@@ -160,9 +160,22 @@
             @dblclick="openBindView(v)"
           >
             <!-- 价签信息 -->
-            <div
-              class="text-center flex justify-between tag-info px-2 cursor-pointer py-3"
-            ></div>
+            <div class="mt-2 px-4">
+              <div class="text-bold flex justify-left align-center">
+                <div
+                  class="cursor-pointer text-left"
+                  @click.stop="copy(v.tagCode)"
+                >
+                  <span class="text-16">
+                    {{ v.tagCode.slice(8, 18) ? v.tagCode.slice(8, 18) : "" }}
+                  </span>
+                  <div class="text-gray text-8">
+                    {{ v.tagCode.slice(0, 8) }}
+                  </div>
+                </div>
+              </div>
+              <el-divider class="my-2"></el-divider>
+            </div>
             <!-- 首页显示的图片 -->
             <div
               class="flex justify-between tag-photo cursor-pointer relative"
@@ -185,21 +198,8 @@
 
             <!-- 信息列表 -->
             <div class="info-list">
-              <div class="mt-2 px-4">
-                <div class="text-bold flex justify-center align-center">
-                  <div
-                    @click.stop="copy(v.tagCode)"
-                    class="cursor-pointer text-center"
-                  >
-                    <div class="text-gray text-8">
-                      {{ v.tagCode.slice(0, 8) }}
-                    </div>
-                    <span class="text-16"> {{ v.tagCode.slice(8, 18) }}</span>
-                  </div>
-                </div>
-                <el-divider class="my-2"></el-divider>
-              </div>
               <div class="px-4 flex flex-col gr-2 justify-between">
+                <el-divider class="my-2"></el-divider>
                 <div class="flex info">
                   <div>绑定商品:</div>
                   <div class="text-gray info" v-if="v.goodsName">
@@ -216,6 +216,13 @@
                   <div>绑定模板:</div>
                   <div class="text-gray" v-if="v.templateName">
                     {{ v.templateName }}
+                  </div>
+                  <div v-else>未绑定模板</div>
+                </div>
+                <div class="flex info">
+                  <div>所属基站:</div>
+                  <div class="text-gray" v-if="v.templateName">
+                    {{ v.stationName }}
                   </div>
                   <div v-else>未绑定模板</div>
                 </div>
@@ -549,31 +556,11 @@
       width="30%"
       center
     >
-      <el-upload
-        class="text-center"
-        :action="
-          batchBinding.url +
-          '?updateSupport=' +
-          batchBinding.updateSupport +
-          '&utype=' +
-          batchBinding.utype
-        "
-        :show-file-list="false"
-      >
-        <i class="el-icon-upload text-48"></i>
-        <div class="el-upload__text">
-          将文件拖到此处，或
-          <em>点击上传</em>
-        </div>
-        <div class="el-upload__tip" slot="tip">
-          <el-link type="info" style="font-size: 12px" @click=""
-            >下载模板
-          </el-link>
-        </div>
-        <div class="el-upload__tip" style="color: red" slot="tip">
-          提示：仅允许导入“xls”或“xlsx”格式文件！
-        </div>
-      </el-upload>
+      <FileUpload
+        path="/priceTag/priceTag/upload"
+        :data="{ type: 'bind' }"
+        @downloadTemplate="downloadBindedTemplate"
+      ></FileUpload>
     </el-dialog>
 
     <el-dialog
