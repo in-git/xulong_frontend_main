@@ -213,16 +213,15 @@ export default {
     };
   },
   methods: {
-    upgreade(){
+    upgreade() {
       downloadTemplate({ type: "bind" }).then((res) => {
-        console.log(res);
+        this.download(res.msg);
       });
     },
     /* 批量下发 */
     downloadBindedTemplate() {
-      this.$message.info("需要模板下载接口");
       downloadTemplate({ type: "bind" }).then((res) => {
-        console.log(res);
+        this.download(res.msg);
       });
     },
     /* 发送闪灯信号 */
