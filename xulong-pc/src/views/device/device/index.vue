@@ -178,10 +178,11 @@
             </div>
             <!-- 首页显示的图片 -->
             <div
-              class="flex justify-between tag-photo cursor-pointer relative"
-              :style="{ backgroundImage: `url(${v.imgSrc})` }"
+              class="flex justify-between tag-photo cursor-pointer relative px-4"
               v-if="v.imgSrc"
-            ></div>
+            >
+              <el-image :src="v.imgSrc" fit="scale-down"></el-image>
+            </div>
 
             <!-- 没有图片显示的状态 -->
             <div
@@ -234,8 +235,8 @@
                     type="text"
                     circle
                     @click="lightShow(v)"
-                    >闪灯</el-button
-                  >
+                    >闪灯
+                  </el-button>
                 </div>
                 <el-button type="primary" size="mini" @click="openBindView(v)">
                   绑定
@@ -559,7 +560,7 @@
       <FileUpload
         path="/priceTag/priceTag/upload"
         :data="{ type: 'bind' }"
-        @downloadTemplate="downloadBindedTemplate"
+        @downloadTemplate="upgreade"
       ></FileUpload>
     </el-dialog>
 
@@ -573,6 +574,7 @@
         path="/priceTag/priceTag/upload"
         :fileType="['bin']"
         :data="{ type: 'firmware' }"
+        @downloadTemplate="downloadBindedTemplate"
       />
     </el-dialog>
   </div>
