@@ -32,6 +32,7 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.vo.TagPhotoVo;
 import com.vanvov.quartz.task.SendQueueTask;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -43,6 +44,8 @@ import java.util.*;
  * @author vanv
  * @date 2021-10-12
  */
+
+@Slf4j
 @Service
 public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, EptSendQueue> implements IEptSendQueueService {
 
@@ -282,9 +285,15 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         int iPacketSN; //包流号
 
         for (TagPhotoVo tagPhotoLocal : tagPhotoVos) {
+            eptGoods = iEptGoodsService.getById(tagPhotoLocal.getGoodsId());
+
+            if (eptGoods == null) {
+                log.warn("编码为{}的价签所绑定的标识为{}的商品已不存在，请检查！", tagPhotoLocal.getTagCode(), tagPhotoLocal.getGoodsId());
+                continue;
+            }
+
             queueId = IdUtil.getSnowflake(1, 1).nextId();
             iPacketSN = random.nextInt(iBoundOfRandom); //价签设备端，采用尽可能小的空间（2个字节）存放包流号（正整数）[By zsj on Nov 11, 2022 Fri 11:56]
-            eptGoods = iEptGoodsService.getById(tagPhotoLocal.getGoodsId());
 
             eptSendQueue = new EptSendQueue();
 
@@ -316,10 +325,15 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
             return;
         }
 
+        EptGoods eptGoods = iEptGoodsService.getById(eptPriceTag.getGoodsId());
+
+        if (eptGoods == null) {
+            log.error("当前编码为{}的价签所绑定的标识为{}的商品已不存在，请检查并重新绑定！", eptPriceTag.getTagCode(), eptPriceTag.getGoodsId());
+            return;
+        }
+
         long queueId = IdUtil.getSnowflake(1, 1).nextId();
         int iPacketSN = new Random().nextInt(2 * Short.MAX_VALUE); //价签设备端，...
-
-        EptGoods eptGoods = iEptGoodsService.getById(eptPriceTag.getGoodsId());
 
         EptSendQueue eptSendQueue = new EptSendQueue();
 
