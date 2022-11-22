@@ -382,34 +382,13 @@
       width="500px"
       append-to-body
     >
-      <el-form :model="batchUpload">
-        <el-form-item label="批量添加" prop="remark">
-          <el-upload
-            :action="
-              batchUpload.url +
-              '?updateSupport=' +
-              batchUpload.updateSupport +
-              '&utype=' +
-              batchUpload.utype
-            "
-            :show-file-list="false"
-          >
-            <i class="el-icon-upload text-48"></i>
-            <div class="el-upload__text">
-              将文件拖到此处，或
-              <em>点击上传</em>
-            </div>
-            <div class="el-upload__tip" slot="tip">
-              <el-link type="info" style="font-size: 12px" @click=""
-                >下载模板
-              </el-link>
-            </div>
-            <div class="el-upload__tip" style="color: red" slot="tip">
-              提示：仅允许导入“xls”或“xlsx”格式文件！
-            </div>
-          </el-upload>
-        </el-form-item>
-      </el-form>
+      <div>
+        <FileUpload
+          path="/priceTag/priceTag/upload"
+          :data="{ type: 'bind' }"
+          @downloadTemplate="downloadTemplate"
+        ></FileUpload>
+      </div>
     </el-dialog>
   </div>
 </template>

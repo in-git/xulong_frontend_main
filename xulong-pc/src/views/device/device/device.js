@@ -2,6 +2,7 @@ import BaseContainer from "@/views/core/components/base-container.vue";
 import {
   clickTplPreviewWithGoods,
   delPriceTag,
+  exportPriceTag,
   listPriceTag,
   saveAndSend,
   updatePriceTag,
@@ -29,8 +30,8 @@ export default {
   },
   data() {
     return {
-      updateDevice:{
-        show:false
+      updateDevice: {
+        show: false,
       },
       /* 批量绑定 */
       batchBinding: {
@@ -211,8 +212,14 @@ export default {
     };
   },
   methods: {
-    downloadBindedTemplate(){
-      console.log("下载模板");
+    downloadBindedTemplate() {
+      this.$message.info("需要模板下载接口");
+      // exportPriceTag({
+      //   templateId:undefined
+      // }).then(res=>{
+      //   console.log(res);
+      //   this.download(res.msg)
+      // })
     },
     /* 发送闪灯信号 */
     sendLightSign() {

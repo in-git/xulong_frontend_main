@@ -29,7 +29,7 @@
       </div>
     </el-upload>
     <div>
-      <el-button type="text" class="text-gray" @click.stop="downloadTemplate">
+      <el-button type="text" class="text-gray" @click.stop="downloadTemplate" v-if="$listeners['downloadTemplate']">
         下载模板
       </el-button>
     </div>
@@ -187,7 +187,6 @@ export default {
   },
   created() {
     this.fileList = this.list;
-    console.log(this);
   },
   name: "FileUpload",
 };
