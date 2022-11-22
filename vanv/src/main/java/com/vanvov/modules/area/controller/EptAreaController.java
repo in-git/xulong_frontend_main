@@ -1,36 +1,35 @@
 package com.vanvov.modules.area.controller;
 
-import cn.hutool.core.bean.BeanUtil;
+import java.util.List;
+import java.util.Arrays;
+
+import lombok.RequiredArgsConstructor;
+import javax.validation.constraints.*;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.validation.annotation.Validated;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
-import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
-import com.vanvov.common.utils.poi.ExcelUtil;
+import com.vanvov.modules.area.vo.EptAreaVo;
+import com.vanvov.modules.area.bo.EptAreaQueryBo;
 import com.vanvov.modules.area.bo.EptAreaAddBo;
 import com.vanvov.modules.area.bo.EptAreaEditBo;
-import com.vanvov.modules.area.bo.EptAreaQueryBo;
 import com.vanvov.modules.area.domain.EptArea;
 import com.vanvov.modules.area.service.IEptAreaService;
-import com.vanvov.modules.area.vo.EptAreaVo;
+import com.vanvov.common.utils.poi.ExcelUtil;
+import cn.hutool.core.bean.BeanUtil;
+import com.vanvov.common.core.page.TableDataInfo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
-
-import javax.validation.constraints.NotEmpty;
-import javax.validation.constraints.NotNull;
-import java.util.Arrays;
-import java.util.List;
 
 /**
  * areaController
  *
- * @author 吴文龙
- * @date 2022-10-11
+ * @author zsj
+ * @date 2022-11-04
  */
 @Api(value = "area控制器", tags = {"area管理"})
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
@@ -68,10 +67,10 @@ public class EptAreaController extends BaseController {
      */
     @ApiOperation("获取area详细信息")
     @PreAuthorize("@ss.hasPermi('area:area:query')")
-    @GetMapping("/{id}")
+    @GetMapping("/{areaId}")
     public AjaxResult<EptAreaVo> getInfo(@NotNull(message = "主键不能为空")
-                                                  @PathVariable("id") Long id) {
-        EptArea info = iEptAreaService.getById(id);
+                                                  @PathVariable("areaId") Long areaId) {
+        EptArea info = iEptAreaService.getById(areaId);
         return AjaxResult.success(BeanUtil.toBean(info, EptAreaVo.class));
     }
 
@@ -105,9 +104,9 @@ public class EptAreaController extends BaseController {
     @ApiOperation("删除area")
     @PreAuthorize("@ss.hasPermi('area:area:remove')")
     @Log(title = "area" , businessType = BusinessType.DELETE)
-    @DeleteMapping("/{ids}")
+    @DeleteMapping("/{areaIds}")
     public AjaxResult<Void> remove(@NotEmpty(message = "主键不能为空")
-                                       @PathVariable Long[] ids) {
-        return toAjax(iEptAreaService.removeByIds(Arrays.asList(ids)));
+                                       @PathVariable Long[] areaIds) {
+        return toAjax(iEptAreaService.removeByIds(Arrays.asList(areaIds)));
     }
 }

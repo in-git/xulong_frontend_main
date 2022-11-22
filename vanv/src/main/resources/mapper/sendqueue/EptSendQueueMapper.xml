@@ -16,6 +16,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="doneTime" column="done_time"/>
         <result property="status" column="status"/>
         <result property="sendJson" column="send_json"/>
+        <result property="packetSn" column="packet_sn"/>
         <result property="createBy" column="create_by"/>
         <result property="createTime" column="create_time"/>
         <result property="updateBy" column="update_by"/>
@@ -23,9 +24,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectEptSendQueueVo">
-        p.queue_id,p.tag_code,p.tag_resolution,p.goods_name,p.bar_code,p.retail_price,p.station_num,p.send_time,p.done_time,p.status,p.send_json,p.create_by,p.create_time,p.update_by,p.update_time
+        p.queue_id,p.tag_code,p.tag_resolution,p.goods_name,p.bar_code,p.retail_price,p.station_num,p.send_time,p.done_time,p.status,p.send_json,p.packet_sn,p.create_by,p.create_time,p.update_by,p.update_time
     </sql>
 
+    <!--
     <select id="listPage" resultType="com.vanvov.modules.sendqueue.vo.EptSendQueueVo">
         select <include refid="selectEptSendQueueVo"/> from ept_send_queue p
         <where>
@@ -33,5 +35,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="qb.status != null  and qb.status != ''"> and p.status = #{qb.status}</if>
         </where>
     </select>
-
+    -->
+    <!--下发队列列表增加显示价签尺寸数据（By zsj on Nov 15，2022 Tue 9:46）-->
+    <select id="listPage" resultType="com.vanvov.modules.sendqueue.vo.EptSendQueueVo">
+        select <include refid="selectEptSendQueueVo"/>, r.width as resolution_width, r.height as resolution_height, r.description as resolution_desc
+        from ept_send_queue p
+            left join ept_resolution r on p.tag_resolution = r.resolution_id
+        <where>
+            <if test="qb.tagCode != null  and qb.tagCode != ''"> and p.tag_code like concat('%', #{qb.tagCode}, '%')</if>
+            <if test="qb.status != null  and qb.status != ''"> and p.status = #{qb.status}</if>
+        </where>
+    </select>
 </mapper>

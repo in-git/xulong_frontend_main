@@ -38,7 +38,7 @@ class Request {
 					// 判断是否存在拦截器
 					if (this.interceptor.response && typeof this.interceptor.response === 'function') {
 						let resInterceptors = this.interceptor.response(response);
-			
+
 
 						// 如果拦截器不返回false，就将拦截器返回的内容给this.$u.post的then回调
 						if (resInterceptors !== false) {
@@ -53,11 +53,12 @@ class Request {
 					}
 				} else {
 					if (response.statusCode == 200) {
-			var token = uni.getStorageSync('token');
+						var token = uni.getStorageSync('token');
 						if (!token || response.data.code === 401) {
 							uni.navigateTo({
 								url: "/pages/login/login"
 							})
+							uni.setStorageSync("token", "")
 						}
 						if (this.interceptor.response && typeof this.interceptor.response ===
 							'function') {
@@ -134,17 +135,27 @@ class Request {
 			response: null
 		}
 		// get请求
-		this.get = (url, data = "") => {
+		this.get = (url, data) => {
 			var token = uni.getStorageSync('token');
 			return this.request({
 				method: 'GET',
-				url: url + data,
+				url: url,
 				header: {
 					Authorization: token
-				}
+				},
+				data
 			})
 		}
-
+		this.fetch = (url, data) => {
+			var token = uni.getStorageSync('token');
+			return this.request({
+				method: 'GET',
+				url: url + "/" + data,
+				header: {
+					Authorization: token
+				},
+			})
+		}
 		// post请求
 		this.post = (url, data = {}) => {
 			var token = uni.getStorageSync('token');

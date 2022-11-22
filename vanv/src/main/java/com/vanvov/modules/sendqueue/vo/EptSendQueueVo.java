@@ -49,6 +49,13 @@ public class EptSendQueueVo {
 	@Excel(name = "基站编号")
 	@ApiModelProperty("基站编号")
 	private String stationNum;
+	/**
+	 * 包流号
+	 * Added by zsj on Nov 09, 2022 Wed 17:23
+	 * */
+	@Excel(name = "包流号")
+	@ApiModelProperty("包流号")
+	private Integer packetSn;
 	/** 下发时间 */
 	@Excel(name = "下发时间" , width = 30, dateFormat = "yyyy-MM-dd")
 	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
@@ -64,4 +71,24 @@ public class EptSendQueueVo {
 	@ApiModelProperty("刷新状态(1待更新 2更新中 3已更新 4已过期)")
 	private String status;
 
+	/**
+	 * 其价签的宽度（By zsj on Nov 15，2022 Tue 9:49）
+	 */
+	@Excel(name = "价签宽度")
+	@ApiModelProperty("采用模板的宽度")
+	private int resolutionWidth;
+
+	/**
+	 * 其价签的高度（By zsj on Nov 15，2022 Tue 9:50）
+	 */
+	@Excel(name = "价签高度")
+	@ApiModelProperty("采用模板的高度")
+	private int resolutionHeight;
+
+	/**
+	 * 其价签的尺寸描述（By zsj on Nov 15，2022 Tue 9:50）
+	 */
+	@Excel(name = "尺寸描述")
+	@ApiModelProperty("采用模板的描述")
+	private String resolutionDesc;
 }

@@ -3,7 +3,6 @@ package com.vanvov.modules.sendqueue.bo;
 import lombok.Data;
 
 import java.math.BigDecimal;
-import java.util.Date;
 import java.util.Map;
 
 /**
@@ -54,4 +53,16 @@ public class PriceTagUpdate {
      * 扩展字段
      */
     private Map<String, Object> expand;
+
+    /**
+     * 基站编号
+     * Added by zsj on Nov 09, 2022 15:04
+     * */
+    private String stationNum;
+
+    /**
+     * 包流号
+     * Added by zsj on Nov 11, 2022 14:24
+     * */
+    private Integer packetSn;
 }

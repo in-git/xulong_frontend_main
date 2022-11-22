@@ -2,75 +2,54 @@
 	<x-container title="价签列表">
 		<view class="card">
 			<image :src="data.imgSrc" mode="aspectFill"></image>
-			<view class="info">
-				<view class="title" v-text="data.goodsName"></view>
-				<view class="size">
-					<view class="size">
-						145*456
-					</view>
-					<view class="desc">
-						7.5寸
-					</view>
-				</view>
-			</view>
-
-			<view class="status">
-				<view>
-					<view>
-						50%
-					</view>
-					<view>
-						电量
-					</view>
-				</view>
-				<x-line></x-line>
-				<view>
-					<view>
-						48
-					</view>
-					<view>
-						温度
-					</view>
-				</view>
-				<x-line></x-line>
-
-				<view>
-
-					<view>
-						<view v-if="data.status===1">在线</view>
-						<view v-else>离线</view>
-					</view>
-					<view>
-						状态
-					</view>
-
-				</view>
-			</view>
 		</view>
+		<uni-list>
+			<uni-list-item title="价签编码" :rightText="data.tagCode"></uni-list-item>
+			<uni-list-item title="商品名" :rightText="data.goodsName">
+			</uni-list-item>
+			<uni-list-item title="电量" rightText="50%"></uni-list-item>
+			<uni-list-item title="温度" rightText="50C"></uni-list-item>
+			<uni-list-item title="状态" rightText="在线"></uni-list-item>
+		</uni-list>
+
+		<uni-card title="商品信息" padding="0" margin="20rpx 0 0 0 ">
+			<uni-list>
+				<uni-list-item>
+
+					<template #header>
+						<view class="flex justify-between w-100 align-center">
+							<text>商品名</text>
+							<input v-model="data.goodsName" />
+						</view>
+					</template>
+
+				</uni-list-item>
+
+			</uni-list>
+		</uni-card>
 
 		<view class="title-tips">
 			操作
 		</view>
 
 		<view class="actions">
-			<view class="item">
+			<view class="item align-center">
 				<view class="item-title">
 					闪灯次数
 				</view>
-				<select>
-					<option value="值">值</option>
-				</select>
+				<view>
+					<uni-data-select v-model="temp.count" :localdata="colorList"></uni-data-select>
+				</view>
 			</view>
 
 
-			<view class="item">
-				<view class="item-title">
+			<view class="item flex align-center">
+				<view>
 					灯光颜色
 				</view>
-				<select>
-					<option value="红">红</option>
-					<option value="绿">绿</option>
-				</select>
+				<view>
+					<uni-data-select v-model="temp.color" :localdata="colorList"></uni-data-select>
+				</view>
 			</view>
 
 			<view class="item save">
@@ -95,13 +74,30 @@
 					imgSrc: "",
 					status: "",
 					tagId: ""
-				}
+				},
+				temp: {
+					count: "",
+					color: ""
+				},
+				colorList: [{
+						value: "red",
+						text: "红色"
+					},
+					{
+						value: "black",
+						text: "黑色"
+					},
+					{
+						value: "white",
+						text: "白色"
+					},
+				]
 			}
 		},
 		onLoad(option) {
 			getPriceTag(option.id).then(res => {
-				console.log(res);
 				this.data = res.data
+
 			})
 		}
 
@@ -161,6 +157,7 @@
 		overflow: hidden;
 		margin-top: 50rpx;
 		background-color: white;
+
 		image {
 			height: 300rpx;
 			background-color: #eee;
@@ -202,5 +199,12 @@
 			margin: 40rpx 0;
 			color: gray;
 		}
+	}
+
+	input {
+		border: none;
+		text-align: center;
+		color: #666;
+		width: 150rpx;
 	}
 </style>

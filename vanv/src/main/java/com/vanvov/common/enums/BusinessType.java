@@ -56,4 +56,9 @@ public enum BusinessType
      * 清空数据
      */
     CLEAN,
+
+    /**
+     * 升级固件
+     */
+    UPGRADE; //By zsj on Nov 17，2022 Thu 17:00
 }

@@ -24,4 +24,11 @@ public class EptSendQueueQueryBo extends BaseEntity {
 	/** 刷新状态(1待更新 2更新中 3已更新 4已过期) */
 	@ApiModelProperty("刷新状态(1待更新 2更新中 3已更新 4已过期)")
 	private String status;
+
+	/**
+	 * 包流号
+	 * Added by zsj on Nov 09, 2022 Wed 16:08
+	 * */
+	@ApiModelProperty("包流号")
+	private Integer packetSn;
 }

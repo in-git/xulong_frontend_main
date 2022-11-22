@@ -11,8 +11,8 @@ import org.apache.ibatis.annotations.Param;
 /**
  * areaMapper接口
  *
- * @author 吴文龙
- * @date 2022-10-11
+ * @author zsj
+ * @date 2022-11-04
  */
 public interface EptAreaMapper extends BaseMapperPlus<EptArea> {
 

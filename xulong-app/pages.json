@@ -14,7 +14,17 @@
 		},
 		{
 			"path": "pages/home/home"
-		}, {
+		},
+		{
+			"path": "pages/goods-light/goods-light"
+		},
+		{
+			"path": "pages/goods-price/goods-price"
+		},
+		{
+			"path": "pages/take-stock/take-stock"
+		},
+		{
 			"path": "pages/goods/goods",
 			"style": {
 				"navigationBarTitleText": "",
@@ -36,7 +46,16 @@
 			}
 
 		}
-	],
+	    ,{
+            "path" : "pages/scan-page/scan-page",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+    ],
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
 		"navigationBarTitleText": "uni-app",

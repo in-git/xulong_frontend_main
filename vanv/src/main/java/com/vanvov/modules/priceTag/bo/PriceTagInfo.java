@@ -12,6 +12,7 @@ import java.util.List;
  */
 @Data
 public class PriceTagInfo implements Serializable {
+    private static final long serialVersionUID = -1706035208826795552L;
 
     /** 基站编号 */
     private String stationNum;

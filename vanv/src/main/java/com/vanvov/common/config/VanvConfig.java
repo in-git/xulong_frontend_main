@@ -73,4 +73,12 @@ public class VanvConfig
     {
         return getProfile() + "/upload";
     }
+
+    /**
+     * 获取价签升级文件的路径
+     * Added by zsj on Nov 17，2022 Thu 9:54
+     */
+    public static String getUpgradePath() {
+        return getProfile() + "/upgrade";
+    }
 }

@@ -6,37 +6,64 @@
 			商品列表
 		</view>
 		<view class="goods-list">
-			<view class="card" v-for="item in list">
-				<image src="../../static/shose.svg" mode="aspectFill"></image>
-				<view class="info">
-					<view>
-						<view class="info-header">
-							<view v-text="item.goodsName" class="text-bold" v-if="item.goodsName"></view>
-							<view v-else class="text-bold">没有商品名</view>
-							<view class="action">
-								<view class="light x-btn"> 闪灯 </view>
-								<view class="x-btn change-price"> 改价 </view>
+
+
+			<uni-section :title="item.goodsName" type="line" v-for="item in list" :key="item">
+				<uni-card :isFull="true" sub-title="绑定价签5个" padding="10rpx">
+					<uni-row :gutter="45">
+						<uni-col :span="8">
+							<view v-if="!item.goodsPhoto" class="no-goods-photo flex flex-s">
+								没有图片
 							</view>
-						</view>
-						<view class="text-gray"> 绑定价签5个 </view>
-					</view>
+							<view v-else>
+								图片
+							</view>
+						</uni-col>
+						<uni-col :span="16">
+							
+							<view class="flex flex-1 gc-2 justify-between">
+								<view>
+									<view class="flex flex-1">
+										<text class=" text-nowrap">名称:</text>
+										<text class=" text-nowrap">{{item.goodsName}}</text>
+									</view>
 
-					<!-- 价格 -->
-					<view class="price">
-						<view>
-							<view v-text="item.memberPrice" v-if="item.memberPrice" class=" text-bold"></view>
-							<view v-else>空</view>
-							<view class="text-gray text-small">会员价</view>
-						</view>
-						<view>
-							<view v-text="item.salePrice" v-if="item.salePrice" class=" text-bold"></view>
-							<view v-else>空</view>
-							<view class="text-gray text-small">零售价</view>
-						</view>
 
-					</view>
-				</view>
-			</view>
+									<view class="flex flex-1">
+										<text class=" text-nowrap">条形码:</text>
+										<text class=" text-nowrap">{{item.barCode}}</text>
+									</view>
+
+									<view class="flex flex-1">
+										<text class=" text-nowrap">会员价:</text>
+										<text class=" text-nowrap">{{item.memberPrice}}</text>
+									</view>
+
+									<view class="flex flex-1">
+										<text class=" text-nowrap">零售价:</text>
+										<text class=" text-nowrap">{{item.retailPrice}}</text>
+									</view>
+
+
+									<view class="flex flex-1">
+										<text class=" text-nowrap">促销价:</text>
+										<text class=" text-nowrap">{{item.salePrice}}</text>
+									</view>
+								</view>
+								<view class="flex flex-col justify-between">
+									<view class="button light" @click="goto('goods-light',item)" >改价</view>
+									<view class="button light" @click="goto('price',item)">闪灯</view>
+								</view>
+							</view>
+							
+						</uni-col>
+					</uni-row>
+
+				</uni-card>
+			</uni-section>
+
+
+
 		</view>
 	</x-container>
 </template>
@@ -55,8 +82,16 @@
 			this.getGoodsList()
 		},
 		methods: {
+			goto(path, goodsInfo) {
+				uni.navigateTo({
+					url: "/pages/" + path + "/" + path + "?data=" + encodeURIComponent(JSON.stringify(goodsInfo))
+				})
+			},
 			getGoodsList() {
-				goodsList().then(res => {
+				goodsList({
+					pageSize: 10
+				}).then(res => {
+					console.log(res.rows);
 					this.list = res.rows
 				})
 			}
@@ -91,11 +126,6 @@
 			flex-direction: column;
 		}
 
-		.price {
-			display: flex;
-			justify-content: space-between;
-			text-align: center;
-		}
 
 		.info-header {
 			display: flex;
@@ -115,11 +145,6 @@
 
 	}
 
-	.x-title {
-		font-size: 24rpx;
-		color: gray;
-		margin-bottom: 20rpx;
-	}
 
 	.my-10 {
 		margin: 60rpx 0;
@@ -127,10 +152,6 @@
 
 	.text-gray {
 		color: gray;
-	}
-
-	.flex {
-		display: flex;
 	}
 
 	.x-btn {
@@ -155,5 +176,30 @@
 
 	.text-bold {
 		font-weight: bold;
+	}
+
+	button {
+		width: 50rpx;
+		height: 35rpx;
+		padding: 0 5 rpx;
+	}
+
+	.button {
+		white-space: nowrap;
+		padding: 5rpx 10rpx;
+		border-radius: 5rpx;
+		height: fit-content;
+	}
+
+	.light {
+		background-color: #00A3E4;
+		color: white;
+	}
+
+
+	.no-goods-photo {
+		border: 2rpx solid #ececec;
+		height: 100%;
+		min-height: 200rpx;
 	}
 </style>

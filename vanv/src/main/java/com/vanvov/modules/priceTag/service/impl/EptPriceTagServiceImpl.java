@@ -7,15 +7,20 @@ import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.ReflectUtil;
 import cn.hutool.core.util.StrUtil;
+import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.Constants;
+import com.vanvov.common.constant.TopicConstants;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.PageUtils;
+import com.vanvov.common.utils.StringUtils;
 import com.vanvov.common.utils.file.FileUploadUtils;
 import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.framework.config.ServerConfig;
@@ -32,12 +37,17 @@ import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagImportVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
+import com.vanvov.modules.priceTag.vo.EptUpgradeInfo;
+import com.vanvov.modules.priceTag.vo.EptUpgradeVo;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
+import com.vanvov.modules.station.domain.EptStation;
+import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EmbeddedRegion;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.service.impl.RegionComparator;
 import com.vanvov.modules.template.vo.TagPhotoVo;
+import com.vanvov.mqtt.client.MqttService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -49,8 +59,8 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.Date;
 import java.util.List;
+import java.util.*;
 
 /**
  * 价签管理Service业务层处理
@@ -58,6 +68,7 @@ import java.util.List;
  * @author vanv
  * @date 2021-10-12
  */
+
 @Service
 public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPriceTag> implements IEptPriceTagService {
 
@@ -74,6 +85,13 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     private IEptGoodsFieldService iEptGoodsFieldService;
     @Autowired
     private IEptGoodsExpandService iEptGoodsExpandService;
+    @Autowired
+    private MqttService mqttService;
+
+    @Autowired
+    private IEptPriceTagService iEptPriceTagService;
+    @Autowired
+    private IEptStationService iEptStationService;
 
     ///private IEptPriceTagService iEptPriceTagService;
     ///private IEptResolutionService iEptResolutionService;
@@ -159,12 +177,13 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public boolean updatePriceTag(EptPriceTagEditBo bo) {
+    public boolean updatePriceTag(EptPriceTagEditBo bo, boolean toSendQueue) {
         ///System.out.println("------update price");
         /// TODO Auto-generated method stub
         EptPriceTag update = BeanUtil.toBean(bo, EptPriceTag.class);
 
-        if (bo.getGoodsId() != null) { //原为：.isBindGoods()
+        // 操作[保存&下发]时才修改价签图片信息-而修改价签自身信息（【价签管理】模块）时不会/不应进入下面控制逻辑
+        if (bo.getGoodsId() != null) { //原为.isBindGoods()
             update.setBindingTime(new Date());
             //处理图片
             // 上传文件路径
@@ -177,18 +196,22 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 fileName = FileUploadUtils.uploadBase64(filePath, bo.getTagPhoto(), host, bo.getTagId());
 
                 ///System.out.println(serverConfig.getUrl());
-                if (StrUtil.isNotBlank(fileName)) {
+                if (StrUtil.isNotEmpty(fileName)) { //Nov 02, 2022 Wed 10:04：isNotBlank->...
                     update.setTagPhoto(fileName);
                 }
             } catch (IOException e) {
                 /// TODO Auto-generated catch block
                 throw new CustomException(e.getMessage(), e);
             }
+
+            if (toSendQueue) { ///Nov 14, 2022 Mon 18:05
+                iEptSendQueueService.saveSendQueue(update); //On Nov 07, 2022 Mon 11:30
+            } ///Nov 14, 2022 Mon 18:05
         }
 
         boolean bool = this.updateById(update);
 
-        iEptSendQueueService.saveSendQueue(update.getTagId(), update.getGoodsId()); //自测时，可以暂时先屏蔽
+//        iEptSendQueueService.saveSendQueue(update.getTagId(), update.getGoodsId()); //自测时，可以暂时先屏蔽
 
         return bool;
     }
@@ -206,14 +229,17 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 try {
                     fileName = FileUploadUtils.uploadBase64(filePath, vo.getTagPhoto(), serverConfig.getUrlInIP(), vo.getTagId()); //原为：serverConfig.getUrl()
 
-                    if (StrUtil.isNotBlank(fileName)) {
+                    if (StrUtil.isNotEmpty(fileName)) { //Nov 02, 2022 Wed 10:04：isNotBlank->...
                         this.lambdaUpdate().set(EptPriceTag::getTagPhoto, fileName).eq(EptPriceTag::getTagId, vo.getTagId()).update();
-                        iEptSendQueueService.saveSendQueue(vo.getTagId(), vo.getGoodsId()); //自测时，可以暂时先屏蔽
+//                        iEptSendQueueService.saveSendQueue(vo.getTagId(), vo.getGoodsId()); //自测时，可以暂时先屏蔽
+                        vo.setTagPhoto(fileName); //On Nov 07, 2022 Mon 11:31
                     }
                 } catch (IOException e) {
                     throw new CustomException(e.getMessage(), e);
                 }
             }
+
+            iEptSendQueueService.saveSendQueue(tagPhotos); //On Nov 07, 2022 Mon 11:32
         }
 
         return true;
@@ -222,21 +248,21 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     /**
      * 价签模块-绑定模板和商品形成价签实例
      *
-     * @author zsj
      * @param tplId    模板标识
      * @param goodsId  商品标识
      * @param toRotate 价签图片是否需要旋转
      * @param degree   价签图片旋转的度数（单位：角度）
      * @return 图片的url和图片的Base64串表示（返给前端显示使用和后续传递给【保存&下发】功能）
-     *  0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
+     * 0: 整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
      * @throws IOException
      * @throws NoSuchFieldException
      * @throws IllegalAccessException
      * @throws WriterException
+     * @author zsj
      * @remark Oct 02, 2022 Sun 21:35
-     *  目前，由【批量更新】调用此方法
-     *  接下来，可以【保存&下发】到价签（物理）设备
-     *  注意：此方法暂时仅在【批量更新】时有效调用
+     * 目前，由【批量更新】调用此方法
+     * 接下来，可以【保存&下发】到价签（物理）设备
+     * 注意：此方法暂时仅在【批量更新】时有效调用
      */
     @Override
     public String[] bindTplAndGoods(Long tplId, Long goodsId, boolean toRotate, int degree) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException {
@@ -342,7 +368,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
                         ///try {
                         ///regionLocal.setText(getterMethod.invoke(goods).toString()); //动态文本的占位被实际商品信息替换
-                        regionLocal.setText(strText); //动态文本的占位被实际商品信息替换
+                        regionLocal.setText(StringUtils.textReplacing(regionLocal.getText(), strText)); //动态文本的占位被实际商品信息替换（Nov 08, 2022 Tue: "123{{ABC}}456" -> "123xyz456"）
                         ///} catch (InvocationTargetException e) {
                         ///e.printStackTrace(System.err);
                         ///}
@@ -402,7 +428,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      * @throws WriterException
      * @author zsj
      * @remark Oct 09, 2022 Sun 16:34
-     *  后续操作：【保存&下发】到价签（物理）设备
+     * 后续操作：【保存&下发】到价签（物理）设备
      */
     @Override
     public String clickTplPreviewWithGoods(Long tplId, Long goodsId) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException {
@@ -498,7 +524,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                             continue;
                         }
 
-                        regionLocal.setText(strText); //动态文本的占位被实际商品信息替换
+                        regionLocal.setText(StringUtils.textReplacing(regionLocal.getText(), strText)); //动态文本的占位被实际商品信息替换（Nov 08, 2022 Tue: "123{{ABC}}456" -> "123xyz456"）
                     } catch (InvocationTargetException e) {
                         e.printStackTrace(System.err);
                     }
@@ -517,8 +543,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 }
 
                 if (strShapeType.contains("qrcode")) {
-                    if (strShapeType.equalsIgnoreCase("d-qrcode")) { //若是动态二维码，则填充region的text属性为给定商品的“二维码URL”字段信息
-                        regionLocal.setText(goods.getQrcodeUrl());
+                    if (strShapeType.equalsIgnoreCase("d-qrcode")) { //若是动态二维码，则填充region的text属性为给定商品的“二维码URL”字段信息（有可能为空，若不处理后面绘制二维码将出错！）
+                        regionLocal.setText(StrUtil.emptyToDefault(goods.getQrcodeUrl().trim(), "http://www.xl-scan.cn/"));
                     }
 
                     image = ImageBackendingUtils.qrcodeDraw(image, regionLocal);
@@ -546,5 +572,100 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     @Override
     public Long countPriceTagByTplId(Long tplId) {
         return this.baseMapper.selectCount(new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getTemplateId, tplId)).longValue();
+    }
+
+    /**
+     * 处理升级价签固件请求
+     *
+     * @param fwCode   升级到的版本号（例如，v2211170001）
+     * @param tagCodes 待升级的价签的编码（数组）
+     * @return 操作结果（true：成功；false：失败）
+     * @author zsj
+     * @datetime Nov 17，2022 Thu 16:11
+     */
+    @Override
+    public boolean priceTagUpgrade(String fwCode, String[] tagCodes, boolean upgradeAll) {
+
+        // 生成升级文件的url...
+
+        String strUpgradeFilePath = String.format("%s/%s.%s", VanvConfig.getUpgradePath(), fwCode, "bin"); //例如：/home/soft/springboot/epts/uploadPath/upgrade/v2211170001.bin
+
+        // 判断请求的升级文件是否存在
+        if (!new File(strUpgradeFilePath).exists()) {
+            return false;
+        }
+
+        int iLastUploadPathIndex = VanvConfig.getProfile().length() + 1; //相当于："/home/soft/springboot/epts/uploadPath/".length()
+        String strLastUploadPathName = StrUtil.subSuf(VanvConfig.getUpgradePath(), iLastUploadPathIndex); //亦即：upgrade
+        String strFileNameRet = String.format("%s/%s/%s.%s", Constants.RESOURCE_PREFIX, strLastUploadPathName, fwCode, "bin"); //例如，/profile/upgrade/v2211170001.bin
+
+        String strBinURL = serverConfig.getUrlInIP() + strFileNameRet; //例如，http://192.168.0.121:9020/epts-api/profile/upgrade/v2211170001.bin
+
+        // 生成并下发数据包......
+
+        QueryWrapper<EptPriceTag> queryWrapper = new QueryWrapper<>();
+        Map<String, List<EptUpgradeVo>> map = new HashMap<>();
+
+        if (upgradeAll) {
+            queryWrapper.select("station_id");
+            List<EptPriceTag> lstAllPriceTag = iEptPriceTagService.list(queryWrapper);
+
+            for (EptPriceTag eptLocal : lstAllPriceTag) {
+                EptStation station = iEptStationService.getById(eptLocal.getStationId());
+
+                this.appendPriceTagByStation(map, station.getStationNum(), eptLocal.getTagCode());
+            }
+        } else {
+            for (String tagCodeLocal : tagCodes) {
+                queryWrapper.eq("tag_code", tagCodeLocal);
+
+                EptPriceTag priceTag = iEptPriceTagService.getOne(queryWrapper);
+
+                if (priceTag != null) {
+                    EptStation station = iEptStationService.getById(priceTag.getStationId());
+
+                    this.appendPriceTagByStation(map, station.getStationNum(), tagCodeLocal);
+                }
+
+                queryWrapper.clear();
+            }
+        }
+
+        for (String stationNum : map.keySet()) {
+            EptUpgradeInfo upgradeInfo = new EptUpgradeInfo();
+            upgradeInfo.setStationNum(stationNum);
+            upgradeInfo.setFwCode(fwCode);
+            upgradeInfo.setBinUrl(strBinURL);
+            upgradeInfo.setTags(map.get(stationNum));
+
+            mqttService.send(TopicConstants.getEPTUpgradeTopicByStationNum(stationNum), JSON.toJSONString(upgradeInfo));
+        }
+
+        return true;
+    }
+
+    /**
+     * 组成待更新固件版本的价签的列表（以不同的所属基站进行映射）
+     *
+     * @param map        映射容器对象
+     * @param stationNum 基站编码
+     * @param tagCode    价签编码
+     * @author zsj
+     * @remark 辅助方法
+     */
+    private void appendPriceTagByStation(Map<String, List<EptUpgradeVo>> map, String stationNum, String tagCode) {
+        EptUpgradeVo upgradeVo = new EptUpgradeVo();
+        upgradeVo.setTagCode(tagCode);
+
+        if (map.containsKey(stationNum)) {
+            List<EptUpgradeVo> lstMapValue = map.get(stationNum);
+            lstMapValue.add(upgradeVo);
+            map.replace(stationNum, lstMapValue);
+        } else {
+            List<EptUpgradeVo> lstUpgradeVo = new ArrayList<>();
+            lstUpgradeVo.add(upgradeVo);
+
+            map.put(stationNum, lstUpgradeVo);
+        }
     }
 }

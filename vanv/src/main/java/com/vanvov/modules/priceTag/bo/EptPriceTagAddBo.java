@@ -68,4 +68,14 @@ public class EptPriceTagAddBo {
      */
     @ApiModelProperty("摄氏温度")
     private float centigrade;
+
+    /**
+     * 价签所属基站（标识，By zsj on Nov 09，2022 Wed 9:20）
+     */
+    @ApiModelProperty("所属基站")
+    private Long stationId;
+
+    /** 价签code数组（批量新增功能） */
+    @ApiModelProperty("价签code（数组）")
+    private String[] tagCodes;
 }

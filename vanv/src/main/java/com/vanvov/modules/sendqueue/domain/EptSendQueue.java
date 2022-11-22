@@ -1,9 +1,13 @@
 package com.vanvov.modules.sendqueue.domain;
 
-import com.baomidou.mybatisplus.annotation.*;
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
+
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -64,6 +68,12 @@ private static final long serialVersionUID=1L;
 
     /** 下发的数据 */
     private String sendJson;
+
+    /**
+     * 包流号
+     * Added by zsj on Nov 09, 2022 Wed 16:10
+     * */
+    private Integer packetSn;
 
     /** 创建者 */
     @TableField(fill = FieldFill.INSERT)

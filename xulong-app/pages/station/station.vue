@@ -51,7 +51,6 @@
 					totalPage: 0,
 					/* 总条数 */
 					total: -0,
-					tagCode: "",
 				},
 				list: []
 			}
@@ -60,7 +59,6 @@
 			listStation() {
 				listStation(this.query).then((res) => {
 					this.list = res.rows
-					console.log(res.rows);
 				})
 			}
 		},
