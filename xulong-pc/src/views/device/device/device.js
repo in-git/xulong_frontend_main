@@ -211,11 +211,14 @@ export default {
     };
   },
   methods: {
+    downloadBindedTemplate(){
+      console.log("下载模板");
+    },
     /* 发送闪灯信号 */
     sendLightSign() {
       this.light.show = false;
     },
-    lightShow(item) {
+    lightShow() {
       this.light.show = true;
     },
     /* 复制文本 */
