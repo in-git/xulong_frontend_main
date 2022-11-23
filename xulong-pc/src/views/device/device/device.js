@@ -3,7 +3,6 @@ import {
   clickTplPreviewWithGoods,
   delPriceTag,
   downloadTemplate,
-  exportPriceTag,
   listPriceTag,
   saveAndSend,
   updatePriceTag,
@@ -22,6 +21,12 @@ export default {
     this.listPriceTag();
     this.listResolution();
     this.scrollToBottom();
+    var isFirstLogin = localStorage.getItem("persistence");
+    if (!isFirstLogin) {
+      console.log("第一次登陆");
+      this.help.show = true;
+      localStorage.setItem("persistence",true)
+    }
   },
   components: {
     BaseContainer,
@@ -31,6 +36,13 @@ export default {
   },
   data() {
     return {
+      help: {
+        /* 通过按钮控制帮助信息的显示 */
+        show: false,
+        /* 判断是否为第一次,是:显示,不是:关闭 */
+        persistence: true,
+      },
+      /* 更新设备 */
       updateDevice: {
         show: false,
       },

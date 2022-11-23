@@ -17,6 +17,10 @@
             <el-button plain size="mini" @click="batchBinding.show = true"
               >批量绑定[excel]
             </el-button>
+
+            <el-button size="mini" @click="help.show = true">
+              打开帮助
+            </el-button>
           </div>
         </div>
 
@@ -178,7 +182,7 @@
             </div>
             <!-- 首页显示的图片 -->
             <div
-              class="flex flex-s tag-photo cursor-pointer  px-4"
+              class="flex flex-s tag-photo cursor-pointer px-4"
               v-if="v.imgSrc"
             >
               <el-image :src="v.imgSrc" fit="scale-down"></el-image>
@@ -225,7 +229,7 @@
                   <div class="text-gray" v-if="v.templateName">
                     {{ v.stationName }}
                   </div>
-                  <div v-else>未绑定模板</div>
+                  <div v-else>未绑定基站</div>
                 </div>
               </div>
               <div class="actions py-1 mt-2 px-4 flex justify-between">
@@ -577,6 +581,7 @@
         @downloadTemplate="downloadBindedTemplate"
       />
     </el-dialog>
+    <DeviceHelp v-if="help.show" />
   </div>
 </template>
 
@@ -586,9 +591,9 @@ import data from "./device";
 import XImage from "@/views/components/x-image.vue";
 import "in-less";
 import FileUpload from "@/components/FileUpload/index.vue";
-
+import DeviceHelp from "./DeviceHelp.vue";
 export default {
-  components: { xHelp, XImage, FileUpload },
+  components: { xHelp, XImage, FileUpload, DeviceHelp },
   mixins: [data],
 };
 </script>
