@@ -156,8 +156,7 @@ export default {
   },
   methods: {
     downloadTemplate(){
-      this.$message.info("需要模板下载接口")
-      downloadTemplate({type:"import"}).then(res=>{
+      downloadTemplate().then(res=>{
         this.download(res.msg)
       })
     },

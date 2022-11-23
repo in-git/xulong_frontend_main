@@ -178,7 +178,7 @@
             </div>
             <!-- 首页显示的图片 -->
             <div
-              class="flex justify-between tag-photo cursor-pointer relative px-4"
+              class="flex flex-s tag-photo cursor-pointer  px-4"
               v-if="v.imgSrc"
             >
               <el-image :src="v.imgSrc" fit="scale-down"></el-image>
