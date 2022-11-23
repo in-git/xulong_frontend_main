@@ -341,7 +341,9 @@
             <el-divider class="my-4"></el-divider>
 
             <div>
-              <span class="text-bold mr-2">模板列表</span>
+              <span class="text-bold mr-2"
+                >模板列表[{{ this.template.list.length }}]
+              </span>
               <span
                 style="color: #ff006e"
                 v-text="comResolution(binding.data)"

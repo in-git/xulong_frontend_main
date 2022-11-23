@@ -62,7 +62,7 @@ export default {
 
 <style lang="scss" scoped>
 .item {
-  min-height: 500px;
+  min-height: 600px;
   padding: 0 32px;
 }
 </style>

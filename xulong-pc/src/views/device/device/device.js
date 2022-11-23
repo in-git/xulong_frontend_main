@@ -469,7 +469,7 @@ export default {
     /* 获取对应尺寸的模板 */
     listTemplate(item) {
       listTemplate({
-        pageSize: 8,
+        pageSize: 30,
       }).then((res) => {
         this.template.list = [];
         this.template.active = -1;
