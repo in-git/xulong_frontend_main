@@ -54,14 +54,10 @@ public class FileUploadUtils {
      *
      * @param file 上传的文件
      * @return 文件名称
-     * @throws Exception
+     * @throws IOException
      */
     public static String upload(MultipartFile file) throws IOException {
-        try {
-            return upload(getDefaultBaseDir(), file, MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION, null, null);
-        } catch (Exception e) {
-            throw new IOException(e.getMessage(), e);
-        }
+        return upload(getDefaultBaseDir(), file);
     }
 
     /**
@@ -98,8 +94,8 @@ public class FileUploadUtils {
      * @throws InvalidExtensionException            文件校验异常
      */
     public static String upload(String baseDir, MultipartFile file, String[] allowedExtension, String subPath, String fileName) throws FileSizeLimitExceededException, IOException, FileNameLengthLimitExceededException, InvalidExtensionException {
-        int fileNamelength = Objects.requireNonNull(file.getOriginalFilename()).length();
-        if (fileNamelength > FileUploadUtils.DEFAULT_FILE_NAME_LENGTH) {
+        int fileNameLength = Objects.requireNonNull(file.getOriginalFilename()).length();
+        if (fileNameLength > FileUploadUtils.DEFAULT_FILE_NAME_LENGTH) {
             throw new FileNameLengthLimitExceededException(FileUploadUtils.DEFAULT_FILE_NAME_LENGTH);
         }
 
@@ -128,7 +124,13 @@ public class FileUploadUtils {
             //noinspection ResultOfMethodCallIgnored
             dir.mkdirs();
         }
-        return new File(dir, fileName);
+        // 移除同名文件
+        File file = new File(dir, fileName);
+        if (file.exists() && file.isFile()) {
+            //noinspection ResultOfMethodCallIgnored
+            file.delete();
+        }
+        return file;
     }
 
     private static String getPathFileName(String uploadDir, String fileName) throws IOException {
