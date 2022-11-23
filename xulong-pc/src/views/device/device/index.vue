@@ -171,10 +171,10 @@
                   @click.stop="copy(v.tagCode)"
                 >
                   <span class="text-16">
-                    {{ v.tagCode.slice(8, 18) ? v.tagCode.slice(8, 18) : "" }}
+                    {{ !!v.tagCode.slice(8, 18) ? v.tagCode.slice(8, 18) : "-" }}
                   </span>
                   <div class="text-gray text-8">
-                    {{ v.tagCode.slice(0, 8) }}
+                    {{ !!v.tagCode.slice(0, 8) ? v.tagCode.slice(0, 8) : "-" }}
                   </div>
                 </div>
               </div>
