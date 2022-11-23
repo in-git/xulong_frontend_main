@@ -37,7 +37,7 @@
       </div>
     </config-panel>
     <div class="px-4 w-100 mt-8">
-      <el-button size="mini" type="primary" class="w-100">下发</el-button>
+      <el-button size="mini" type="primary" class="w-100" @click="openPreview">下发</el-button>
     </div>
   </div>
 </template>
@@ -50,6 +50,7 @@ import ConfigPanel from "../components/config-panel.vue";
 import SliderSwitch from "../components/slider-switch.vue";
 import { setStage, setTemplateList, stageToCenter } from "../mixin/store";
 import { listResolution } from "@/api/resolution/resolution";
+import { openPreview } from "../mixin/addon.store";
 
 export default {
   data() {
@@ -77,6 +78,9 @@ export default {
     };
   },
   methods: {
+    openPreview(){
+      openPreview.call(this)
+    },
     /* 选择列表 */
     selectItem(v, k) {
       this.active = k;

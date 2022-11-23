@@ -2,7 +2,7 @@ import BaseContainer from "@/views/core/components/base-container.vue";
 import {
   clickTplPreviewWithGoods,
   delPriceTag,
-  exportPriceTag,
+  downloadTemplate,
   listPriceTag,
   saveAndSend,
   updatePriceTag,
@@ -21,6 +21,12 @@ export default {
     this.listPriceTag();
     this.listResolution();
     this.scrollToBottom();
+    var isFirstLogin = localStorage.getItem("persistence");
+    if (!isFirstLogin) {
+      console.log("第一次登陆");
+      this.help.show = true;
+      localStorage.setItem("persistence",true)
+    }
   },
   components: {
     BaseContainer,
@@ -30,6 +36,13 @@ export default {
   },
   data() {
     return {
+      help: {
+        /* 通过按钮控制帮助信息的显示 */
+        show: false,
+        /* 判断是否为第一次,是:显示,不是:关闭 */
+        persistence: true,
+      },
+      /* 更新设备 */
       updateDevice: {
         show: false,
       },
@@ -212,14 +225,16 @@ export default {
     };
   },
   methods: {
+    upgreade() {
+      downloadTemplate({ type: "bind" }).then((res) => {
+        this.download(res.msg);
+      });
+    },
+    /* 批量下发 */
     downloadBindedTemplate() {
-      this.$message.info("需要模板下载接口");
-      // exportPriceTag({
-      //   templateId:undefined
-      // }).then(res=>{
-      //   console.log(res);
-      //   this.download(res.msg)
-      // })
+      downloadTemplate({ type: "bind" }).then((res) => {
+        this.download(res.msg);
+      });
     },
     /* 发送闪灯信号 */
     sendLightSign() {
@@ -454,7 +469,7 @@ export default {
     /* 获取对应尺寸的模板 */
     listTemplate(item) {
       listTemplate({
-        pageSize: 8,
+        pageSize: 30,
       }).then((res) => {
         this.template.list = [];
         this.template.active = -1;

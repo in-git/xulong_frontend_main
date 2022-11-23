@@ -17,6 +17,10 @@
             <el-button plain size="mini" @click="batchBinding.show = true"
               >批量绑定[excel]
             </el-button>
+
+            <el-button size="mini" @click="help.show = true">
+              打开帮助
+            </el-button>
           </div>
         </div>
 
@@ -178,10 +182,11 @@
             </div>
             <!-- 首页显示的图片 -->
             <div
-              class="flex justify-between tag-photo cursor-pointer relative"
-              :style="{ backgroundImage: `url(${v.imgSrc})` }"
+              class="flex flex-s tag-photo cursor-pointer px-4"
               v-if="v.imgSrc"
-            ></div>
+            >
+              <el-image :src="v.imgSrc" fit="scale-down"></el-image>
+            </div>
 
             <!-- 没有图片显示的状态 -->
             <div
@@ -224,7 +229,7 @@
                   <div class="text-gray" v-if="v.templateName">
                     {{ v.stationName }}
                   </div>
-                  <div v-else>未绑定模板</div>
+                  <div v-else>未绑定基站</div>
                 </div>
               </div>
               <div class="actions py-1 mt-2 px-4 flex justify-between">
@@ -234,8 +239,8 @@
                     type="text"
                     circle
                     @click="lightShow(v)"
-                    >闪灯</el-button
-                  >
+                    >闪灯
+                  </el-button>
                 </div>
                 <el-button type="primary" size="mini" @click="openBindView(v)">
                   绑定
@@ -336,7 +341,9 @@
             <el-divider class="my-4"></el-divider>
 
             <div>
-              <span class="text-bold mr-2">模板列表</span>
+              <span class="text-bold mr-2"
+                >模板列表[{{ this.template.list.length }}]
+              </span>
               <span
                 style="color: #ff006e"
                 v-text="comResolution(binding.data)"
@@ -559,7 +566,7 @@
       <FileUpload
         path="/priceTag/priceTag/upload"
         :data="{ type: 'bind' }"
-        @downloadTemplate="downloadBindedTemplate"
+        @downloadTemplate="upgreade"
       ></FileUpload>
     </el-dialog>
 
@@ -573,8 +580,10 @@
         path="/priceTag/priceTag/upload"
         :fileType="['bin']"
         :data="{ type: 'firmware' }"
+        @downloadTemplate="downloadBindedTemplate"
       />
     </el-dialog>
+    <DeviceHelp v-if="help.show" />
   </div>
 </template>
 
@@ -584,9 +593,9 @@ import data from "./device";
 import XImage from "@/views/components/x-image.vue";
 import "in-less";
 import FileUpload from "@/components/FileUpload/index.vue";
-
+import DeviceHelp from "./DeviceHelp.vue";
 export default {
-  components: { xHelp, XImage, FileUpload },
+  components: { xHelp, XImage, FileUpload, DeviceHelp },
   mixins: [data],
 };
 </script>

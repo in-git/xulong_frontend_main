@@ -82,12 +82,14 @@ public class EptGoodsController extends BaseController {
 
     /**
      * 导出商品信息列表
+     *
+     * @return
      */
     @ApiOperation("导出商品信息列表")
     @PreAuthorize("@ss.hasPermi('goods:goods:export')")
     @Log(title = "商品信息", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
-    public AjaxResult<EptGoodsVo> export(@Validated EptGoodsQueryBo bo) {
+    public AjaxResult export(@Validated EptGoodsQueryBo bo) {
         List<EptGoodsVo> list = iEptGoodsService.queryList(bo);
         ExcelUtil<EptGoodsVo> util = new ExcelUtil<EptGoodsVo>(EptGoodsVo.class);
         return util.exportExcel(list, "商品信息");
@@ -206,8 +208,8 @@ public class EptGoodsController extends BaseController {
         // 过滤出正在使用的字段
         List<String> list = fields.stream().filter(t -> "0".equals(t.getStatus())).map(EptGoodsField::getFieldName).collect(Collectors.toList());
         // 传入拓展字段
-        ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<EptGoodsImportTemplateVo>(EptGoodsImportTemplateVo.class, list);
-        return util.importTemplateExcel("商品导入");
+        ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<>(EptGoodsImportTemplateVo.class);
+        return AjaxResult.success(util.exportTemplate("商品导入", list));
     }
 
     /**
@@ -222,7 +224,7 @@ public class EptGoodsController extends BaseController {
     @GetMapping("/downPriceTemplate")
     public AjaxResult downPriceTemplate() {
         ExcelUtil<EptGoodsPriceTemplateVo> util = new ExcelUtil<EptGoodsPriceTemplateVo>(EptGoodsPriceTemplateVo.class);
-        return util.importTemplateExcel("商品改价");
+        return AjaxResult.success(util.exportTemplate("商品改价"));
     }
 
     /**
@@ -244,9 +246,8 @@ public class EptGoodsController extends BaseController {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         String operName = loginUser.getUsername();
         if (StrUtil.equals("import", utype)) {
-            ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<EptGoodsImportTemplateVo>(EptGoodsImportTemplateVo.class);
+            ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<>(EptGoodsImportTemplateVo.class);
             List<EptGoodsImportTemplateVo> goodsList = util.importExcel(file.getInputStream());
-
             message = iEptGoodsService.importGoods(goodsList, updateSupport, operName);
         } else if (StrUtil.equals("price", utype)) {
             ExcelUtil<EptGoodsPriceTemplateVo> util = new ExcelUtil<EptGoodsPriceTemplateVo>(EptGoodsPriceTemplateVo.class);
