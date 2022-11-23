@@ -385,7 +385,7 @@
       <div>
         <FileUpload
           path="/priceTag/priceTag/upload"
-          :data="{ type: 'bind' }"
+          :data="{ type: 'import' }"
           @downloadTemplate="downloadTemplate"
         ></FileUpload>
       </div>
