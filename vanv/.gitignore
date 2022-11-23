@@ -12,5 +12,6 @@
 # Generated files
 */target/
 src/main/test
+logs
 # Java class files
 *.class

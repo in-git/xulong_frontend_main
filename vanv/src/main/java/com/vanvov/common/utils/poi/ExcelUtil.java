@@ -2,6 +2,7 @@ package com.vanvov.common.utils.poi;
 
 import cn.hutool.core.convert.Convert;
 import cn.hutool.core.lang.Validator;
+import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.vanvov.common.annotation.Excel;
 import com.vanvov.common.annotation.Excel.ColumnType;
@@ -43,7 +44,7 @@ public class ExcelUtil<T> {
     /**
      * Excel sheet最大行数，默认65536
      */
-    public static final int sheetSize = 65536;
+    private static final int sheetSize = 65536;
 
     /**
      * 工作表名称
@@ -88,7 +89,7 @@ public class ExcelUtil<T> {
     /**
      * 统计列表
      */
-    private Map<Integer, Double> statistics = new HashMap<Integer, Double>();
+    private Map<Integer, Double> statistics = new HashMap<>();
 
     /**
      * 数字格式
@@ -98,30 +99,19 @@ public class ExcelUtil<T> {
     /**
      * 实体对象
      */
-    public Class<T> clazz;
+    private Class<T> clazz;
 
-    /**
-     * 动态列
-     */
-    private List<String> cols;
 
     public ExcelUtil(Class<T> clazz) {
         this.clazz = clazz;
-        this.cols = new ArrayList<>();
-    }
 
-    public ExcelUtil(Class<T> clazz, List<String> cols) {
-        this.clazz = clazz;
-        this.cols = cols == null ? new ArrayList<>() : cols;
     }
 
     public void init(List<T> list, String sheetName, Type type) {
-        if (list == null) {
-            list = new ArrayList<T>();
-        }
-        this.list = list;
+        this.list = list == null ? new ArrayList<>() : list;
         this.sheetName = sheetName;
         this.type = type;
+
         createExcelField();
         createWorkbook();
     }
@@ -144,9 +134,9 @@ public class ExcelUtil<T> {
      * @return 转换后集合
      */
     public List<T> importExcel(String sheetName, InputStream is) throws Exception {
-        this.type = Type.IMPORT;
-        this.wb = WorkbookFactory.create(is);
-        List<T> list = new ArrayList<T>();
+        type = Type.IMPORT;
+        wb = WorkbookFactory.create(is);
+        List<T> list = new ArrayList<>();
         Sheet sheet;
         if (Validator.isNotEmpty(sheetName)) {
             // 如果指定sheet名,则取指定sheet中的内容.
@@ -164,24 +154,26 @@ public class ExcelUtil<T> {
 
         if (rows > 0) {
             // 定义一个map用于存放excel列的序号和field.
-            Map<String, Integer> cellMap = new HashMap<String, Integer>();
+            Map<String, Integer> cellMap = new HashMap<>();
             // 获取表头
             Row heard = sheet.getRow(0);
             for (int i = 0; i < heard.getPhysicalNumberOfCells(); i++) {
                 Cell cell = heard.getCell(i);
                 if (Validator.isNotNull(cell)) {
-                    String value = this.getCellValue(heard, i).toString();
+                    String value = getCellValue(heard, i).toString();
                     cellMap.put(value, i);
                 } else {
                     cellMap.put(null, i);
                 }
             }
+
+            // 基础字段
+            List<String> baseFields = new ArrayList<>();
             // 有数据时才处理 得到类的所有field.
             Field[] allFields = clazz.getDeclaredFields();
             // 定义一个map用于存放列的序号和field.
-            Map<Integer, Field> fieldsMap = new HashMap<Integer, Field>();
-            for (int col = 0; col < allFields.length; col++) {
-                Field field = allFields[col];
+            Map<Integer, Field> fieldsMap = new HashMap<>();
+            for (Field field : allFields) {
                 Excel attr = field.getAnnotation(Excel.class);
                 if (attr != null && (attr.type() == Type.ALL || attr.type() == type)) {
                     // 设置类的私有字段属性可访问.
@@ -189,19 +181,38 @@ public class ExcelUtil<T> {
                     Integer column = cellMap.get(attr.name());
                     if (column != null) {
                         fieldsMap.put(column, field);
+                        baseFields.add(attr.name());
                     }
                 }
             }
+
+            // 提取出扩展字段
+            Map<Integer, String> eFields = new HashMap<>();
+            for (Map.Entry<String, Integer> entry : cellMap.entrySet()) {
+                if (!baseFields.contains(entry.getKey())) {
+                    eFields.put(entry.getValue(), entry.getKey());
+                }
+            }
+
             for (int i = 1; i < rows; i++) {
                 // 从第2行开始取数据,默认第一行是表头.
                 Row row = sheet.getRow(i);
                 if (row == null) {
                     continue;
                 }
+
+                // 存储有值扩展数据
+                Map<Object, Object> map = new HashMap<>();
+                for (Map.Entry<Integer, String> entry : eFields.entrySet()) {
+                    Object value = getCellValue(row, entry.getKey());
+                    if (ObjectUtil.isNotEmpty(value)) {
+                        map.put(entry.getValue(), value);
+                    }
+                }
+
                 T entity = null;
                 for (Map.Entry<Integer, Field> entry : fieldsMap.entrySet()) {
-                    Object val = this.getCellValue(row, entry.getKey());
-
+                    Object val = getCellValue(row, entry.getKey());
                     // 如果不存在实例则新建.
                     entity = (entity == null ? clazz.newInstance() : entity);
                     // 从map中得到对应列的field.
@@ -239,6 +250,7 @@ public class ExcelUtil<T> {
                     } else if (Boolean.TYPE == fieldType || Boolean.class == fieldType) {
                         val = Convert.toBool(val, false);
                     }
+
                     if (Validator.isNotNull(fieldType)) {
                         Excel attr = field.getAnnotation(Excel.class);
                         String propertyName = field.getName();
@@ -252,10 +264,27 @@ public class ExcelUtil<T> {
                         ReflectUtils.invokeSetter(entity, propertyName, val);
                     }
                 }
+
+                // 有扩展字段，存储到实体中
+                if (!map.isEmpty()) {
+                    ReflectUtils.invokeSetter(entity, "expands", map);
+                }
+
                 list.add(entity);
             }
         }
+
         return list;
+    }
+
+    /**
+     * 导出不包含数据的空模板
+     *
+     * @param sheetName 工作表的名称
+     * @return 结果
+     */
+    public AjaxResult importTemplateExcel(String sheetName) {
+        return exportExcel(null, sheetName);
     }
 
     /**
@@ -266,19 +295,85 @@ public class ExcelUtil<T> {
      * @return 结果
      */
     public AjaxResult exportExcel(List<T> list, String sheetName) {
-        this.init(list, sheetName, Type.EXPORT);
+        init(list, sheetName, Type.EXPORT);
         return exportExcel();
     }
 
     /**
-     * 对list数据源将其里面的数据导入到excel表单
-     *
-     * @param sheetName 工作表的名称
-     * @return 结果
+     * @param sheetName 模板名称
+     * @return 文件名称
+     * @Description 导出excel模板
+     * @author HuangYongLang
+     * @date 2022/11/22
      */
-    public AjaxResult importTemplateExcel(String sheetName) {
-        this.init(null, sheetName, Type.IMPORT);
-        return exportExcel();
+    public String exportTemplate(String sheetName) {
+        return exportTemplate(sheetName, null, null);
+    }
+
+    /**
+     * @param sheetName 模板名称
+     * @param cols      扩展字段
+     * @return 文件名称
+     * @Description 导出excel模板
+     * @author HuangYongLang
+     * @date 2022/11/22
+     */
+    public String exportTemplate(String sheetName, List<String> cols) {
+        return exportTemplate(sheetName, cols, null);
+    }
+
+    /**
+     * @param sheetName 模板名称
+     * @param cols      扩展字段
+     * @param data      下拉项
+     * @return 文件名称
+     * @Description 导出excel模板
+     * @author HuangYongLang
+     * @date 2022/11/22
+     */
+
+    public String exportTemplate(String sheetName, List<String> cols, Map<String, String[]> data) {
+        this.sheetName = sheetName;
+        cols = cols == null ? new ArrayList<>() : cols;
+        data = data == null ? new HashMap<>() : data;
+        //  读取字段
+        createExcelField();
+        //  创建工作簿
+        wb = new SXSSFWorkbook(500);
+        //  创建工作表
+        createSheet(0, 0);
+        // 产生一行
+        Row row = sheet.createRow(0);
+        int column = 0;
+        //  写入列头
+        for (Object[] field : fields) {
+            Excel excel = (Excel) field[1];
+            if (data.containsKey(excel.name())) {
+                setXSSFValidation(sheet, data.get(excel.name()), 1, 200, column, column);
+            }
+            Cell cell = createCell(excel, row, column++);
+        }
+        // 扩展字段
+        for (String col : cols) {
+            Cell cell = createCell(col, row, column++);
+        }
+        // 编码模板名称
+        String filename = encodingFilename(sheetName);
+        try (OutputStream out = new FileOutputStream(getAbsoluteFile(filename))) {
+            wb.write(out);
+            return filename;
+        } catch (IOException e) {
+            log.error("导出Excel异常{}", e.getMessage());
+            throw new CustomException("导出Excel失败，请联系网站管理员！");
+        } finally {
+            if (wb != null) {
+                try {
+                    wb.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
     }
 
     /**
@@ -293,19 +388,13 @@ public class ExcelUtil<T> {
             double sheetNo = Math.ceil(list.size() / sheetSize);
             for (int index = 0; index <= sheetNo; index++) {
                 createSheet(sheetNo, index);
-
                 // 产生一行
                 Row row = sheet.createRow(0);
                 int column = 0;
                 // 写入各个字段的列头名称
                 for (Object[] os : fields) {
                     Excel excel = (Excel) os[1];
-                    this.createCell(excel, row, column++);
-                }
-
-                //  商品拓展字段处理
-                for (String col : cols) {
-                    this.createCell(col, row, column++);
+                    createCell(excel, row, column++);
                 }
 
                 if (Type.EXPORT.equals(type)) {
@@ -350,14 +439,14 @@ public class ExcelUtil<T> {
         for (int i = startNo; i < endNo; i++) {
             row = sheet.createRow(i + 1 - startNo);
             // 得到导出对象.
-            T vo = (T) list.get(i);
+            T vo = list.get(i);
             int column = 0;
             for (Object[] os : fields) {
                 Field field = (Field) os[0];
                 Excel excel = (Excel) os[1];
                 // 设置实体类私有属性可访问
                 field.setAccessible(true);
-                this.addCell(excel, row, vo, field, column++);
+                addCell(excel, row, vo, field, column++);
             }
         }
     }
@@ -452,7 +541,10 @@ public class ExcelUtil<T> {
         cell.setCellValue(name);
         // 设置列宽
         sheet.setColumnWidth(column, 4000);
-        cell.setCellStyle(styles.get("header"));
+        CellStyle style = styles.get("header");
+
+        cell.setCellStyle(style);
+
         return cell;
     }
 
@@ -509,7 +601,7 @@ public class ExcelUtil<T> {
      * 创建表格样式
      */
     public void setDataValidation(Excel attr, Row row, int column) {
-        if (attr.name().indexOf("注：") >= 0) {
+        if (attr.name().contains("注：")) {
             sheet.setColumnWidth(column, 6000);
         } else {
             // 设置列宽
@@ -650,7 +742,7 @@ public class ExcelUtil<T> {
             if (StrUtil.containsAny(separator, propertyValue)) {
                 for (String value : propertyValue.split(separator)) {
                     if (itemArray[0].equals(value)) {
-                        propertyString.append(itemArray[1] + separator);
+                        propertyString.append(itemArray[1]).append(separator);
                         break;
                     }
                 }
@@ -679,7 +771,7 @@ public class ExcelUtil<T> {
             if (StrUtil.containsAny(separator, propertyValue)) {
                 for (String value : propertyValue.split(separator)) {
                     if (itemArray[1].equals(value)) {
-                        propertyString.append(itemArray[0] + separator);
+                        propertyString.append(itemArray[0]).append(separator);
                         break;
                     }
                 }
@@ -738,7 +830,7 @@ public class ExcelUtil<T> {
      */
     public void addStatisticsRow() {
         if (statistics.size() > 0) {
-            Cell cell = null;
+            Cell cell;
             Row row = sheet.createRow(sheet.getLastRowNum() + 1);
             Set<Integer> keys = statistics.keySet();
             cell = row.createCell(0);
@@ -771,8 +863,10 @@ public class ExcelUtil<T> {
         String downloadPath = VanvConfig.getDownloadPath() + filename;
         File desc = new File(downloadPath);
         if (!desc.getParentFile().exists()) {
+            //noinspection ResultOfMethodCallIgnored
             desc.getParentFile().mkdirs();
         }
+        log.info("download:" + downloadPath);
         return downloadPath;
     }
 
@@ -823,7 +917,7 @@ public class ExcelUtil<T> {
      * 得到所有定义字段
      */
     private void createExcelField() {
-        this.fields = new ArrayList<Object[]>();
+        fields = new ArrayList<>();
         List<Field> tempFields = new ArrayList<>();
         tempFields.addAll(Arrays.asList(clazz.getSuperclass().getDeclaredFields()));
         tempFields.addAll(Arrays.asList(clazz.getDeclaredFields()));
@@ -842,8 +936,8 @@ public class ExcelUtil<T> {
                 }
             }
         }
-        this.fields = this.fields.stream().sorted(Comparator.comparing(objects -> ((Excel) objects[1]).sort())).collect(Collectors.toList());
-        this.maxHeight = getRowHeight();
+        fields = fields.stream().sorted(Comparator.comparing(objects -> ((Excel) objects[1]).sort())).collect(Collectors.toList());
+        maxHeight = getRowHeight();
     }
 
     /**
@@ -851,9 +945,9 @@ public class ExcelUtil<T> {
      */
     public short getRowHeight() {
         double maxHeight = 0;
-        for (Object[] os : this.fields) {
+        for (Object[] os : fields) {
             Excel excel = (Excel) os[1];
-            maxHeight = maxHeight > excel.height() ? maxHeight : excel.height();
+            maxHeight = Math.max(maxHeight, excel.height());
         }
         return (short) (maxHeight * 20);
     }
@@ -863,7 +957,7 @@ public class ExcelUtil<T> {
      */
     private void putToField(Field field, Excel attr) {
         if (attr != null && (attr.type() == Type.ALL || attr.type() == type)) {
-            this.fields.add(new Object[]{field, attr});
+            fields.add(new Object[]{field, attr});
         }
     }
 
@@ -871,7 +965,7 @@ public class ExcelUtil<T> {
      * 创建一个工作簿
      */
     public void createWorkbook() {
-        this.wb = new SXSSFWorkbook(500);
+        wb = new SXSSFWorkbook(500);
     }
 
     /**
@@ -881,8 +975,8 @@ public class ExcelUtil<T> {
      * @param index   序号
      */
     public void createSheet(double sheetNo, int index) {
-        this.sheet = wb.createSheet();
-        this.styles = createStyles(wb);
+        sheet = wb.createSheet();
+        styles = createStyles(wb);
         // 设置工作表的名称.
         if (sheetNo == 0) {
             wb.setSheetName(index, sheetName);
@@ -900,7 +994,7 @@ public class ExcelUtil<T> {
      */
     public Object getCellValue(Row row, int column) {
         if (row == null) {
-            return row;
+            return null;
         }
         Object val = "";
         try {

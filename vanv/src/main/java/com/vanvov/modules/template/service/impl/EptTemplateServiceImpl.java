@@ -21,6 +21,7 @@ import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.DictionaryVo;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 import com.vanvov.modules.template.vo.TagPhotoVo;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -38,6 +39,7 @@ import java.util.List;
  * @author vanv
  * @date 2022-03-11
  */
+@Slf4j
 @Service
 public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTemplate> implements IEptTemplateService {
 
@@ -300,6 +302,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 	 */
 	@Override
 	public String previewTemplate(JSONObject jsonTplMetaData) throws NoSuchFieldException, IllegalAccessException, IOException, WriterException {
+
 		String[] strArrayPrepared = ImageBackendingUtils.preparePreview(PREVIEW_IMAGE_FORMAT);
 
 		if (strArrayPrepared == null) {
