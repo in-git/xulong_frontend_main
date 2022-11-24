@@ -63,6 +63,7 @@
 
 <script>
 	import {
+		findGoodsByBarcode,
 		getPriceTag
 	} from '../../http/api';
 	export default {
@@ -97,7 +98,9 @@
 		onLoad(option) {
 			getPriceTag(option.id).then(res => {
 				this.data = res.data
-
+				findGoodsByBarcode(this.data.goodsId).then(res=>{
+					console.log(res);
+				})
 			})
 		}
 

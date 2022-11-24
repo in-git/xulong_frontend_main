@@ -16,7 +16,8 @@
 
 
 		<view class="card-list">
-			<view class="card flex justify-between align-center gc-3" v-for="(item,k) in list" :key="k">
+			<view class="card flex justify-between align-center gc-3" v-for="(item,k) in list" :key="k"
+				@click="selectItem(item)" f>
 				<image mode="aspectFit" :src="item.imgSrc"></image>
 				<view class="flex-1">
 					<view class="flex">
@@ -40,14 +41,14 @@
 						<text class="text-gray">{{item.status === "0" ? '在线':'离线'}}</text>
 					</view>
 
-					<view class="flex mt-2 gc-2">
+					<!-- 					<view class="flex mt-2 gc-2">
 						<view class="button" @click="selectItem(item)">
 							编辑
 						</view>
 						<view class="button">
 							改价
 						</view>
-					</view>
+					</view> -->
 				</view>
 
 			</view>

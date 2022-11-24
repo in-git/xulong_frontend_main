@@ -1,5 +1,6 @@
 import BaseContainer from "@/views/core/components/base-container.vue";
 import {
+  base64ToBmp,
   clickTplPreviewWithGoods,
   delPriceTag,
   downloadTemplate,

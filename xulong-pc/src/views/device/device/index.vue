@@ -171,7 +171,9 @@
                   @click.stop="copy(v.tagCode)"
                 >
                   <span class="text-16">
-                    {{ !!v.tagCode.slice(8, 18) ? v.tagCode.slice(8, 18) : "-" }}
+                    {{
+                      !!v.tagCode.slice(8, 18) ? v.tagCode.slice(8, 18) : "-"
+                    }}
                   </span>
                   <div class="text-gray text-8">
                     {{ !!v.tagCode.slice(0, 8) ? v.tagCode.slice(0, 8) : "-" }}
@@ -495,6 +497,7 @@
 
             <!-- 绑定 -->
             <div class="mt-2 text-right">
+              <!-- <el-button size="mini" @click="toBase64">黑白</el-button> -->
               <el-button
                 type="primary"
                 size="mini"
