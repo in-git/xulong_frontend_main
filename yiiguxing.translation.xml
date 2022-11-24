@@ -1,0 +1,27 @@
+<application>
+  <component name="AppStorage">
+    <histories>
+      <item value="Choose an image-scaling algorithm that gives higher priority * to image smoothness than scaling speed" />
+      <item value="Coordinate out of bounds!" />
+      <item value="regions" />
+      <item value="Deadlock found when trying to get lock" />
+      <item value="Quartz Scheduler" />
+      <item value="Ept Goods" />
+    </histories>
+    <option name="languageScores">
+      <map>
+        <entry key="CHINESE" value="4" />
+        <entry key="ENGLISH" value="5" />
+      </map>
+    </option>
+  </component>
+  <component name="Settings">
+    <option name="baiduTranslateSettings">
+      <app-key>
+        <option name="appId" value="20221122001465674" />
+      </app-key>
+    </option>
+    <option name="ignoreRegExp" value="" />
+    <option name="translator" value="fanyi.baidu" />
+  </component>
+</application>
