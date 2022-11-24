@@ -29,7 +29,12 @@
       </div>
     </el-upload>
     <div>
-      <el-button type="text" class="text-gray" @click.stop="downloadTemplate" v-if="$listeners['downloadTemplate']">
+      <el-button
+        type="text"
+        class="text-gray"
+        @click.stop="downloadTemplate"
+        v-if="$listeners['downloadTemplate']"
+      >
         下载模板
       </el-button>
     </div>
@@ -59,6 +64,7 @@
 
 <script>
 import { getToken } from "@/utils/auth";
+import data from "@/views/priceTag/priceTag/data";
 
 export default {
   props: {
@@ -169,7 +175,7 @@ export default {
       this.$message.success("上传成功");
       console.log(res);
       this.fileList = [];
-      this.$emit("input", res.data.url);
+      if (res.data.url) this.$emit("input", res.data.url);
     },
     // 删除文件
     handleDelete(index) {

@@ -14,6 +14,7 @@ import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.utils.DictUtils;
 import com.vanvov.common.utils.file.ImageBackendingUtils;
+import com.vanvov.common.utils.file.ImageDrawUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
@@ -42,7 +43,9 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.net.MalformedURLException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -189,11 +192,15 @@ public class EptTemplateController extends BaseController {
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @Log(title = "模板管理", businessType = BusinessType.INSERT)
     @PostMapping("/previewTpl")
-    public AjaxResult<String> previewTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException {
+    public AjaxResult<String> previewTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException, InvocationTargetException {
         String strApplicationContext = serverConfig.getUrlInIP(); //getUrl()则返回诸如：http://localhost:9020/epts-api
-        String strImageLoc = iEptTemplateService.previewTemplate(jsonTplMetaData); //如：/profile/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
+        //  String strImageLoc = iEptTemplateService.previewTemplate(jsonTplMetaData); //如：/profile/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
 
-        return AjaxResult.success("Succeed", strApplicationContext + strImageLoc);
+        // return AjaxResult.success("Succeed", strApplicationContext + strImageLoc);
+
+        // 2022/11/23 HuangYongLang
+        BufferedImage image = ImageDrawUtils.json2image(jsonTplMetaData,null);
+        return AjaxResult.success("Succeed", strApplicationContext + ImageDrawUtils.writeImage(image));
     }
 
     /**
@@ -301,7 +308,7 @@ public class EptTemplateController extends BaseController {
     /**
      * @author zsj
      * @DateTime 2022年9月23日 下午16:58:46
-     *  保存模板操作（按照修改后外观），由“修改模板”业务的【保存】或者【批量更新】功能调用
+     * 保存模板操作（按照修改后外观），由“修改模板”业务的【保存】或者【批量更新】功能调用
      */
     @ApiOperation("修改模板-批量更新")
     @PreAuthorize("@ss.hasPermi('template:template:edit')")
@@ -482,16 +489,15 @@ public class EptTemplateController extends BaseController {
     }
 
 
-
     /**
      * 仅作测试用途-参数接收对象改造
      *
-     * @author zsj
-     * @datetime Oct 13，2022 Thu AM
      * @param tpl 前端提交的json格式数据
      * @return 预览模板本身（为了直观演示）
+     * @author zsj
+     * @datetime Oct 13，2022 Thu AM
      * @remark 初步结论：模板预览，不适用这种使用业务对象接收前端json数据的场景（绘制图形的类型/顺序不能事先确定）
-     *  todo:-接收对象定义为一个“大而全”的类型
+     * todo:-接收对象定义为一个“大而全”的类型
      */
     @PostMapping("/tplPreviewing")
     public AjaxResult<PreviewingTemplate> tplPreviewing(@Validated @RequestBody PreviewingTemplate tpl) {
@@ -526,10 +532,10 @@ public class EptTemplateController extends BaseController {
     /**
      * 仅作（临时）测试用途
      *
-     * @author zsj
-     * @datetime Oct 13，2022 Thu PM
      * @param stage 前端提交的json格式数据（对应着Stage对象的属性）
      * @return 预览模板本身的JSON字符串
+     * @author zsj
+     * @datetime Oct 13，2022 Thu PM
      * @remark ...
      */
     @PostMapping("/bo2JSON")

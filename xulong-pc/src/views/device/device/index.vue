@@ -17,6 +17,10 @@
             <el-button plain size="mini" @click="batchBinding.show = true"
               >批量绑定[excel]
             </el-button>
+
+            <el-button size="mini" @click="help.show = true">
+              打开帮助
+            </el-button>
           </div>
         </div>
 
@@ -167,10 +171,12 @@
                   @click.stop="copy(v.tagCode)"
                 >
                   <span class="text-16">
-                    {{ v.tagCode.slice(8, 18) ? v.tagCode.slice(8, 18) : "" }}
+                    {{
+                      !!v.tagCode.slice(8, 18) ? v.tagCode.slice(8, 18) : "-"
+                    }}
                   </span>
                   <div class="text-gray text-8">
-                    {{ v.tagCode.slice(0, 8) }}
+                    {{ !!v.tagCode.slice(0, 8) ? v.tagCode.slice(0, 8) : "-" }}
                   </div>
                 </div>
               </div>
@@ -178,7 +184,7 @@
             </div>
             <!-- 首页显示的图片 -->
             <div
-              class="flex flex-s tag-photo cursor-pointer  px-4"
+              class="flex flex-s tag-photo cursor-pointer px-4"
               v-if="v.imgSrc"
             >
               <el-image :src="v.imgSrc" fit="scale-down"></el-image>
@@ -225,7 +231,7 @@
                   <div class="text-gray" v-if="v.templateName">
                     {{ v.stationName }}
                   </div>
-                  <div v-else>未绑定模板</div>
+                  <div v-else>未绑定基站</div>
                 </div>
               </div>
               <div class="actions py-1 mt-2 px-4 flex justify-between">
@@ -337,7 +343,9 @@
             <el-divider class="my-4"></el-divider>
 
             <div>
-              <span class="text-bold mr-2">模板列表</span>
+              <span class="text-bold mr-2"
+                >模板列表[{{ this.template.list.length }}]
+              </span>
               <span
                 style="color: #ff006e"
                 v-text="comResolution(binding.data)"
@@ -489,6 +497,7 @@
 
             <!-- 绑定 -->
             <div class="mt-2 text-right">
+              <!-- <el-button size="mini" @click="toBase64">黑白</el-button> -->
               <el-button
                 type="primary"
                 size="mini"
@@ -560,7 +569,7 @@
       <FileUpload
         path="/priceTag/priceTag/upload"
         :data="{ type: 'bind' }"
-        @downloadTemplate="upgreade"
+        @downloadTemplate="upgrade"
       ></FileUpload>
     </el-dialog>
 
@@ -577,6 +586,7 @@
         @downloadTemplate="downloadBindedTemplate"
       />
     </el-dialog>
+    <DeviceHelp v-if="help.show" />
   </div>
 </template>
 
@@ -586,9 +596,9 @@ import data from "./device";
 import XImage from "@/views/components/x-image.vue";
 import "in-less";
 import FileUpload from "@/components/FileUpload/index.vue";
-
+import DeviceHelp from "./DeviceHelp.vue";
 export default {
-  components: { xHelp, XImage, FileUpload },
+  components: { xHelp, XImage, FileUpload, DeviceHelp },
   mixins: [data],
 };
 </script>

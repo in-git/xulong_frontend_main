@@ -257,7 +257,6 @@ public class EptGoodsController extends BaseController {
         return AjaxResult.success(message);
     }
 
-
     /**
      * 验证条形码唯一
      */
@@ -267,5 +266,19 @@ public class EptGoodsController extends BaseController {
     @GetMapping("/verifyBarCode")
     public AjaxResult<Boolean> verifyBarCode(@Validated EptGoodsEditBo bo) {
         return AjaxResult.success(iEptGoodsService.verifyBarCode(bo.getGoodsId(), bo.getBarCode()));
+    }
+
+    /**
+     * 根据商品条形码获取商品信息详细信息
+     */
+    @ApiOperation("（根据商品条形码）获取商品信息")
+    @PreAuthorize("@ss.hasPermi('goods:goods:query')")
+    @GetMapping("/findGoodsByBarcode")
+    public AjaxResult<EptGoodsVo> findGoodsByBarcode(@NotNull(message = "不能忽略指定条形码") String barCode) {
+        EptGoodsVo goodsVo = iEptGoodsService.findGoodsByBarcode(barCode);
+        List<EptGoodsExpandVo> expands = iEptGoodsExpandService.findExpandGoodsId(goodsVo.getGoodsId(), true);
+        goodsVo.setExpands(expands);
+
+        return AjaxResult.success(goodsVo);
     }
 }

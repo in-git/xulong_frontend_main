@@ -410,4 +410,16 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
         return true;
     }
+
+    /**
+     * @author zsj
+     * @DateTime 2021年11月24日
+     * @serverComment
+     *			根据条码获得商品信息
+     * @return 查找到的对应的商品对象
+     */
+    @Override
+    public EptGoodsVo findGoodsByBarcode(String barCode) {
+        return this.getBaseMapper().findGoodsByBarcode(barCode);
+    }
 }

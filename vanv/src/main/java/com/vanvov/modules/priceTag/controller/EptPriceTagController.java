@@ -8,6 +8,7 @@ import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
+import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
@@ -19,9 +20,10 @@ import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.file.FileUploadUtils;
-import com.vanvov.common.utils.file.ImageBackendingUtils;
+import com.vanvov.common.utils.file.ImageDrawUtils;
 import com.vanvov.common.utils.file.MimeTypeUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
+import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
@@ -55,7 +57,7 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.net.MalformedURLException;
+import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -331,14 +333,29 @@ public class EptPriceTagController extends BaseController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @Log(title = "价签保存与下发", businessType = BusinessType.UPDATE)
     @PutMapping("/saveAndSend")
-    public AjaxResult<Void> saveAndSend(@Validated @RequestBody EptPriceTagEditBo bo) throws MalformedURLException {
+    public AjaxResult<Void> saveAndSend(@Validated @RequestBody EptPriceTagEditBo bo) {
         EptPriceTag priceTag = iEptPriceTagService.getById(bo.getTagId());
-
-        //Long goodsId = bo.getGoodsId();
+        // 2022/11/24 HuangYongLang
+        if (priceTag == null) {
+            return AjaxResult.error("没有ID为[" + bo.getTagId() + "]的价签数据");
+        }
         String imgSrc = bo.getImgSrc();
-        Long tagResolutionId = bo.getTagResolution();
+        if (StrUtil.isEmpty(imgSrc)) {
+            return AjaxResult.error("价签模板URL为空");
+        }
+        EptResolution resolution = iEptResolutionService.getById(bo.getTagResolution());
+        // 无需翻转
+        if (resolution == null || resolution.getToRotate() == 0) {
+            bo.setTagPhoto(ImageDrawUtils.imageToBase64(imgSrc, PREVIEW_IMAGE_FORMAT));
+        } else {
+            bo.setTagPhoto(ImageDrawUtils.imageToBase64(imgSrc, PREVIEW_IMAGE_FORMAT, true, DEFAULT_ROTATE_DEGREE));
+        }
+        iEptPriceTagService.updatePriceTag(bo, true);
+        return AjaxResult.success("保存下发操作成功");
 
-        if (ObjectUtil.isAllNotEmpty(priceTag/*, goodsId*/, imgSrc, tagResolutionId)) {
+       /* Long tagResolutionId = bo.getTagResolution();
+
+        if (ObjectUtil.isAllNotEmpty(priceTag*//*, goodsId*//*, imgSrc, tagResolutionId)) {
             EptResolution eptResolution = iEptResolutionService.getById(tagResolutionId);
 
             if (ObjectUtil.isNotNull(eptResolution)) { //以防万一
@@ -350,13 +367,12 @@ public class EptPriceTagController extends BaseController {
             } else { //兜底策略
                 bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
             }
-
             iEptPriceTagService.updatePriceTag(bo, true);
 
             return toAjax(true); //立即返回，以免前端报“操作超时”的错
         } else {
             return toAjax(false);
-        }
+        }*/
     }
 
     /**
@@ -395,9 +411,14 @@ public class EptPriceTagController extends BaseController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @Log(title = "设备管理-价签-点击绑定模板（商品）", businessType = BusinessType.UPDATE)
     @GetMapping("/clickTplPreviewWithGoods")
-    public AjaxResult<String> tplGoodsEPTTie(@NotNull(message = "模板标识参数必需") @RequestParam("templateId") Long tplId, @NotNull(message = "商品标识参数必需") @RequestParam("goodsId") Long goodsId) throws WriterException, NoSuchFieldException, IllegalAccessException, IOException {
-        String strPreviewImageURL = iEptPriceTagService.clickTplPreviewWithGoods(tplId, goodsId);
+    public AjaxResult<String> tplGoodsEPTTie(@NotNull(message = "模板标识参数必需") @RequestParam("templateId") Long tplId, @NotNull(message = "商品标识参数必需") @RequestParam("goodsId") Long goodsId) throws WriterException, NoSuchFieldException, IllegalAccessException, IOException, InvocationTargetException {
+        //String strPreviewImageURL = iEptPriceTagService.clickTplPreviewWithGoods(tplId, goodsId);
 
+        // 2022/11/24 HuangYongLang todo 测试完毕再处理商品数据
+        EptTemplate template = SpringUtils.getBean(IEptTemplateService.class).getById(tplId);
+        JSONObject object = JSONObject.parseObject(template.getTemplateData());
+        BufferedImage image = ImageDrawUtils.json2image(object,null);
+        String strPreviewImageURL = ImageDrawUtils.writeImage(image);
         if (strPreviewImageURL != null) {
             strPreviewImageURL = serverConfig.getUrlInIP() + strPreviewImageURL;
 
@@ -470,7 +491,7 @@ public class EptPriceTagController extends BaseController {
 
         if ("import".equals(type)) {
             String[] station = stationService.list().stream().map(EptStation::getStationName).toArray(String[]::new);
-            String[] resolution = resolutionService.list().stream().map(EptResolution::getDescription).toArray(String[]::new);
+            String[] resolution = resolutionService.list().stream().map(t -> String.format("%s(%d*%d)", t.getDescription(), t.getWidth(), t.getHeight())).toArray(String[]::new);
             String[] color = new String[]{"黑白红", "黑白黄", "黑白"};
 
             Map<String, String[]> map = new HashMap<>();
@@ -482,7 +503,7 @@ public class EptPriceTagController extends BaseController {
             return AjaxResult.success(util.exportTemplate("价签批量新增", null, map));
         }
 
-        return AjaxResult.error("未定义操作");
+        return AjaxResult.error("无效操作");
     }
 
     /**
@@ -513,7 +534,7 @@ public class EptPriceTagController extends BaseController {
         if ("bind".equals(type)) {
             // todo
 
-            return AjaxResult.success("SUCCESS");
+            return AjaxResult.success("SUCCESS[接口尚未完成]");
         }
 
         if ("import".equals(type)) {
@@ -524,7 +545,7 @@ public class EptPriceTagController extends BaseController {
             // 基站
             Map<String, Long> stations = stationService.list().stream().collect(Collectors.toMap(EptStation::getStationName, EptStation::getStationId, (v1, v2) -> v1));
             // 尺寸
-            Map<String, Long> resolution = resolutionService.list().stream().collect(Collectors.toMap(EptResolution::getDescription, EptResolution::getResolutionId, (v1, v2) -> v2));
+            Map<String, Long> resolution = resolutionService.list().stream().collect(Collectors.toMap(t -> String.format("%s(%d*%d)", t.getDescription(), t.getWidth(), t.getHeight()), EptResolution::getResolutionId, (v1, v2) -> v2));
             // 匹配尺寸Id与基站Id
             List<EptPriceTag> tags = templateVos.stream().map(t -> {
                 // 默认新增价签
@@ -541,10 +562,18 @@ public class EptPriceTagController extends BaseController {
                 return tag;
             }).collect(Collectors.toList());
 
-            if (iEptPriceTagService.saveOrUpdateBatch(tags)) {
-                return AjaxResult.success("价签批量导入成功");
+            StringBuilder builder = new StringBuilder();
+            int count = 0;
+            for (EptPriceTag tag : tags) {
+                if (!iEptPriceTagService.saveOrUpdate(tag)) {
+                    builder.append("<br/>").append("、价签 ").append(tag.getTagCode()).append(" 导入失败");
+                    count++;
+                }
             }
-            return AjaxResult.error("价签批量导入失败");
+
+            if (count == 0) return AjaxResult.success("价签已全部导入成功");
+
+            return AjaxResult.error("价签导入失败，共" + count + "条,详细信息如下:" + builder.toString());
         }
 
         return AjaxResult.error("未定义的接口");
