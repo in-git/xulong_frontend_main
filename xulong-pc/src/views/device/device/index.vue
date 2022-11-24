@@ -569,7 +569,7 @@
       <FileUpload
         path="/priceTag/priceTag/upload"
         :data="{ type: 'bind' }"
-        @downloadTemplate="upgreade"
+        @downloadTemplate="upgrade"
       ></FileUpload>
     </el-dialog>
 

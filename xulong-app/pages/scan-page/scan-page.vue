@@ -15,7 +15,7 @@
 							<template #actions>
 								<view class="text-center">
 									<button size="mini" @click="scanDeviceCode">重新扫描</button>
-								</div>
+								</view>
 							</template>
 						</uni-card>
 					</view>
