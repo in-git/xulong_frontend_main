@@ -20,7 +20,6 @@ import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.file.FileUploadUtils;
-import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.common.utils.file.ImageDrawUtils;
 import com.vanvov.common.utils.file.MimeTypeUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
@@ -58,7 +57,7 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.net.MalformedURLException;
+import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -334,14 +333,29 @@ public class EptPriceTagController extends BaseController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @Log(title = "价签保存与下发", businessType = BusinessType.UPDATE)
     @PutMapping("/saveAndSend")
-    public AjaxResult<Void> saveAndSend(@Validated @RequestBody EptPriceTagEditBo bo) throws MalformedURLException {
+    public AjaxResult<Void> saveAndSend(@Validated @RequestBody EptPriceTagEditBo bo) {
         EptPriceTag priceTag = iEptPriceTagService.getById(bo.getTagId());
-
-        //Long goodsId = bo.getGoodsId();
+        // 2022/11/24 HuangYongLang
+        if (priceTag == null) {
+            return AjaxResult.error("没有ID为[" + bo.getTagId() + "]的价签数据");
+        }
         String imgSrc = bo.getImgSrc();
-        Long tagResolutionId = bo.getTagResolution();
+        if (StrUtil.isEmpty(imgSrc)) {
+            return AjaxResult.error("价签模板URL为空");
+        }
+        EptResolution resolution = iEptResolutionService.getById(bo.getTagResolution());
+        // 无需翻转
+        if (resolution == null || resolution.getToRotate() == 0) {
+            bo.setTagPhoto(ImageDrawUtils.imageToBase64(imgSrc, PREVIEW_IMAGE_FORMAT));
+        } else {
+            bo.setTagPhoto(ImageDrawUtils.imageToBase64(imgSrc, PREVIEW_IMAGE_FORMAT, true, DEFAULT_ROTATE_DEGREE));
+        }
+        iEptPriceTagService.updatePriceTag(bo, true);
+        return AjaxResult.success("保存下发操作成功");
 
-        if (ObjectUtil.isAllNotEmpty(priceTag/*, goodsId*/, imgSrc, tagResolutionId)) {
+       /* Long tagResolutionId = bo.getTagResolution();
+
+        if (ObjectUtil.isAllNotEmpty(priceTag*//*, goodsId*//*, imgSrc, tagResolutionId)) {
             EptResolution eptResolution = iEptResolutionService.getById(tagResolutionId);
 
             if (ObjectUtil.isNotNull(eptResolution)) { //以防万一
@@ -358,7 +372,7 @@ public class EptPriceTagController extends BaseController {
             return toAjax(true); //立即返回，以免前端报“操作超时”的错
         } else {
             return toAjax(false);
-        }
+        }*/
     }
 
     /**
@@ -397,13 +411,13 @@ public class EptPriceTagController extends BaseController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @Log(title = "设备管理-价签-点击绑定模板（商品）", businessType = BusinessType.UPDATE)
     @GetMapping("/clickTplPreviewWithGoods")
-    public AjaxResult<String> tplGoodsEPTTie(@NotNull(message = "模板标识参数必需") @RequestParam("templateId") Long tplId, @NotNull(message = "商品标识参数必需") @RequestParam("goodsId") Long goodsId) throws WriterException, NoSuchFieldException, IllegalAccessException, IOException {
+    public AjaxResult<String> tplGoodsEPTTie(@NotNull(message = "模板标识参数必需") @RequestParam("templateId") Long tplId, @NotNull(message = "商品标识参数必需") @RequestParam("goodsId") Long goodsId) throws WriterException, NoSuchFieldException, IllegalAccessException, IOException, InvocationTargetException {
         //String strPreviewImageURL = iEptPriceTagService.clickTplPreviewWithGoods(tplId, goodsId);
 
         // 2022/11/24 HuangYongLang todo 测试完毕再处理商品数据
         EptTemplate template = SpringUtils.getBean(IEptTemplateService.class).getById(tplId);
         JSONObject object = JSONObject.parseObject(template.getTemplateData());
-        BufferedImage image = ImageDrawUtils.json2image(object);
+        BufferedImage image = ImageDrawUtils.json2image(object,null);
         String strPreviewImageURL = ImageDrawUtils.writeImage(image);
         if (strPreviewImageURL != null) {
             strPreviewImageURL = serverConfig.getUrlInIP() + strPreviewImageURL;

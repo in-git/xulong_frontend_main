@@ -45,6 +45,7 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.net.MalformedURLException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -191,14 +192,14 @@ public class EptTemplateController extends BaseController {
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @Log(title = "模板管理", businessType = BusinessType.INSERT)
     @PostMapping("/previewTpl")
-    public AjaxResult<String> previewTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException {
+    public AjaxResult<String> previewTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException, InvocationTargetException {
         String strApplicationContext = serverConfig.getUrlInIP(); //getUrl()则返回诸如：http://localhost:9020/epts-api
         //  String strImageLoc = iEptTemplateService.previewTemplate(jsonTplMetaData); //如：/profile/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
 
         // return AjaxResult.success("Succeed", strApplicationContext + strImageLoc);
 
         // 2022/11/23 HuangYongLang
-        BufferedImage image = ImageDrawUtils.json2image(jsonTplMetaData);
+        BufferedImage image = ImageDrawUtils.json2image(jsonTplMetaData,null);
         return AjaxResult.success("Succeed", strApplicationContext + ImageDrawUtils.writeImage(image));
     }
 

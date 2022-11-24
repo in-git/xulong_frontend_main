@@ -1,21 +1,35 @@
 package com.vanvov.common.utils.file;
 
+import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.ReflectUtil;
+import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.DateUtils;
+import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
+import com.vanvov.modules.goods.field.domain.EptGoodsField;
+import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
+import com.vanvov.modules.goods.goods.bo.EptGoodsFields;
+import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.template.domain.EmbeddedRegion;
+import lombok.extern.slf4j.Slf4j;
 
 import javax.imageio.ImageIO;
-import javax.validation.constraints.NotNull;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.net.URL;
 import java.util.Base64;
 import java.util.Comparator;
 import java.util.List;
@@ -26,6 +40,7 @@ import java.util.stream.Collectors;
  * @createDate:2022/11/24 8:49
  * @description:
  */
+@Slf4j
 public class ImageDrawUtils {
     /**
      * 黑白屏
@@ -211,7 +226,7 @@ public class ImageDrawUtils {
      * @author HuangYongLang
      * @date 2022/11/23
      */
-    public static BufferedImage json2image(JSONObject object) throws NoSuchFieldException, IllegalAccessException, IOException, WriterException {
+    public static BufferedImage json2image(JSONObject object, EptGoodsFields goods) throws NoSuchFieldException, IllegalAccessException, IOException, WriterException, InvocationTargetException {
 
         if (object == null || object.isEmpty()) {
             throw new CustomException("接收到的JSON为空");
@@ -219,6 +234,8 @@ public class ImageDrawUtils {
         if (!(object.containsKey("stage") && object.containsKey("templateList"))) {
             throw new CustomException("JSON中没有绘制信息");
         }
+
+        goods = goods == null ? new EptGoodsFields() : goods;
 
         JSONObject stage = object.getJSONObject("stage");
 
@@ -238,6 +255,8 @@ public class ImageDrawUtils {
         });
         templates = templates.stream().sorted(Comparator.comparingInt(EmbeddedRegion::getZOrder)).collect(Collectors.toList());
 
+        IEptGoodsFieldService service = SpringUtils.getBean(IEptGoodsFieldService.class);
+        IEptGoodsExpandService expandService = SpringUtils.getBean(IEptGoodsExpandService.class);
         String shapeType;
         for (EmbeddedRegion template : templates) {
             shapeType = template.getShapeClass();
@@ -252,13 +271,38 @@ public class ImageDrawUtils {
                 continue;
             }
             // 条形码
-            if ("barcode".equalsIgnoreCase(shapeType)) {
+            if (shapeType.contains("barcode")) {
+                if ("d-barcode".equalsIgnoreCase(shapeType)) {
+                    String code = goods.getBarCode();
+                    template.setText(StrUtil.isNotEmpty(code) ? code : "http://www.xl-scan.cn/");
+                }
                 ImageBackendingUtils.barcodeDraw(image, template);
                 continue;
             }
             //  二维码
-            if ("qrcode".equalsIgnoreCase(shapeType)) {
+            if (shapeType.contains("qrcode")) {
+                if ("d-qrcode".equalsIgnoreCase(shapeType)) {
+                    String url = goods.getQrcodeUrl();
+                    template.setText(StrUtil.isNotEmpty(url) ? url : "http://www.xl-scan.cn/");
+                }
                 ImageBackendingUtils.qrcodeDraw(image, template);
+                continue;
+            }
+            if ("d-text".equalsIgnoreCase(shapeType)) {
+
+                // todo
+/*                String attrName = template.getFieldCode();
+                String methodLastName = attrName.split("")[0];
+                String methodName = "get" + attrName.replaceFirst(methodLastName, methodLastName.toUpperCase());
+
+                String str = "";
+                Method method = ReflectUtil.getMethodByName(EptGoods.class, true, methodName);
+                if (ObjectUtil.isNotNull(method)) {
+                    str = (String) method.invoke(goods);
+                } else {
+                    EptGoodsField field = service.getOne(new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getFieldCode, methodLastName));
+                }*/
+                ImageBackendingUtils.textDraw(image, template);
                 continue;
             }
             // 图片
@@ -280,7 +324,7 @@ public class ImageDrawUtils {
                     floydSteinberg(read, buffered, "黑白黄".equals(deviceColor) ? PALETTE_BWY : PALETTE_BW);
                 }
                 //  缩放图片
-                Image img = buffered.getScaledInstance(template.getWidth(), template.getHeight(), Image.SCALE_SMOOTH);
+                Image img = buffered.getScaledInstance(template.getWidth(), template.getHeight(), Image.SCALE_AREA_AVERAGING);
                 //  将图片绘制到画布中
                 g2d.drawImage(img, template.getOffsetX(), template.getOffsetY(), null);
             }
@@ -291,13 +335,78 @@ public class ImageDrawUtils {
     }
 
     /**
+     * 图片分层
+     *
+     * @param image 源图
+     * @param type  消除色   0红色  1黑色
+     * @return 二值化后的图
+     */
+    private static BufferedImage extractImagePixels(BufferedImage image, int type) {
+
+        BufferedImage cache = ImgUtil.copyImage(image, BufferedImage.TYPE_INT_RGB);
+
+        Color color = type == 0 ? Color.RED : Color.BLACK;
+        for (int i = 0; i < image.getWidth(); i++) {
+            for (int j = 0; j < image.getHeight(); j++) {
+                Color pixel = ImgUtil.getColor(image.getRGB(i, j));
+                if (color.equals(pixel)) {
+                    cache.setRGB(i, j, Color.WHITE.getRGB());
+                }
+            }
+        }
+
+        return cache;
+    }
+
+    /**
+     * @param imageURL  源图片
+     * @param imageType 格式
+     */
+    public static String imageToBase64(String imageURL, String imageType) {
+        return imageToBase64(imageURL, imageType, false, 0);
+    }
+
+    /**
+     * @param imageURL  源图片
+     * @param imageType 格式
+     * @param rotate    是否旋转
+     * @param degree    旋转角度
+     * @return
+     */
+    public static String imageToBase64(String imageURL, String imageType, boolean rotate, int degree) {
+        try {
+            // 载入图片
+            BufferedImage read = ImageIO.read(new URL(imageURL));
+            // 图像翻转
+            if (rotate) {
+                read = (BufferedImage) ImgUtil.rotate(read, degree);
+            }
+            //  红白
+            BufferedImage rw = extractImagePixels(read, 0);
+            //  黑白
+            BufferedImage bw = extractImagePixels(read, 1);
+
+            ImageIO.write(read, imageType, new File("d:/temp/image/原图.bmp"));
+
+            ImageIO.write(rw, imageType, new File("d:/temp/image/红白.bmp"));
+
+            ImageIO.write(bw, imageType, new File("d:/temp/image/黑白.bmp"));
+
+            return ImgUtil.toBase64DataUri(rw, imageType) + "#" + ImgUtil.toBase64DataUri(bw, imageType);
+        } catch (IOException e) {
+            log.error("错误", e);
+            throw new CustomException("URL转base64错误");
+        }
+    }
+
+    /**
      * @param image 图片信息
      * @return
      * @Description 保存图片
      * @author HuangYongLang
      * @date 2022/11/23
      */
-    public static String writeImage(@NotNull BufferedImage image) throws IOException {
+    public static String writeImage(BufferedImage image) throws IOException {
         String url = String.format("/upload/%s/%s.bmp", DateUtils.datePath(), IdUtil.fastUUID());
         ImageIO.write(image, "bmp", new File(String.format("%s%s", VanvConfig.getProfile(), url)));
         return String.format("/profile%s", url);
