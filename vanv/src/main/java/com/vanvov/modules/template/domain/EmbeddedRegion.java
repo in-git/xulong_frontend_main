@@ -17,7 +17,7 @@ import java.io.Serializable;
 
 @Getter
 @Setter
-@EqualsAndHashCode(of={"id"})
+@EqualsAndHashCode(of = {"id"})
 public class EmbeddedRegion implements Serializable {
     private static final long serialVersionUID = 8323265006349122300L;
 
@@ -63,4 +63,7 @@ public class EmbeddedRegion implements Serializable {
 
     @JSONField(name = "qrConfig")
     private JSONObject jsonQrcode;
+
+    @JSONField(name = "src")
+    private String base64;
 }
