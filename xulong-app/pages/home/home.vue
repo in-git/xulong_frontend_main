@@ -64,10 +64,6 @@
 						router: "/pages/sendqueue/sendqueue",
 					},
 					{
-						text: "现场盘库",
-						router: "",
-					},
-					{
 						text: "价签管理",
 						router: "/pages/device-list/device-list",
 					},

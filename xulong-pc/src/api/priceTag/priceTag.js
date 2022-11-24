@@ -96,3 +96,12 @@ export function countEPTsUnderTpl(query) {
     params: query,
   });
 }
+
+// 查询模板绑定的id:templateId
+export function base64ToBmp(data) {
+  return request({
+    url: "priceTag/priceTag/base64ToBmp",
+    method: "POST",
+    data,
+  });
+}

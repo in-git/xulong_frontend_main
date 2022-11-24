@@ -59,4 +59,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 		where t.template_id = #{templateId}
     </select>
 
+    <select id="findGoodsByBarcode" resultType="com.vanvov.modules.goods.goods.vo.EptGoodsVo">
+        select <include refid="selectEptGoodsVo"/> from ept_goods p
+        <where>
+            p.bar_code = #{barCode}
+        </where>
+    </select>
 </mapper>
