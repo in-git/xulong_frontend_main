@@ -1,6 +1,5 @@
 import BaseContainer from "@/views/core/components/base-container.vue";
 import {
-  base64ToBmp,
   clickTplPreviewWithGoods,
   delPriceTag,
   downloadTemplate,
@@ -226,7 +225,7 @@ export default {
     };
   },
   methods: {
-    upgreade() {
+    upgrade() {
       downloadTemplate({ type: "bind" }).then((res) => {
         this.download(res.msg);
       });

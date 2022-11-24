@@ -67,6 +67,6 @@ export function getGoods(goodsId) {
 }
 
 // 根据商品ID获取商品信息
-export function findGoodsByBarcode(goodsId) {
-	return Request.get('/goods/goods/findGoodsByBarcode', goodsId)
+export function findGoodsByBarcode(barCode) {
+	return Request.get('/goods/goods/findGoodsByBarcode', barCode)
 }
