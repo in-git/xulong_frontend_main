@@ -63,10 +63,10 @@ export function updateGoods(data) {
 
 // 根据商品ID获取商品信息
 export function getGoods(goodsId) {
-	return Request.get('/goods/goods', goodsId)
+	return Request.fetch('/goods/goods', goodsId)
 }
 
 // 根据商品ID获取商品信息
 export function findGoodsByBarcode(goodsId) {
-	return Request.fetch('/goods/goods/findGoodsByBarcode', goodsId)
+	return Request.get('/goods/goods/findGoodsByBarcode', goodsId)
 }

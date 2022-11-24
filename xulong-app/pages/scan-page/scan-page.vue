@@ -7,13 +7,15 @@
 						<uni-icons type="plus-filled" size="48"></uni-icons>
 					</view>
 					<view class="flex flex-s h-100" v-else>
-						<uni-card :title="tagInfo.tagCode" extra="额外信息" margin="0px">
+						<uni-card :title="tagInfo.tagCode" margin="0px">
 							<uni-list>
 								<uni-list-item title="价签颜色" :rightText="tagInfo.tagColor"></uni-list-item>
 								<uni-list-item title="绑定的商品" :rightText="tagInfo.goodsName"></uni-list-item>
 							</uni-list>
 							<template #actions>
-								<button size="mini" @click="scanDeviceCode">重新扫描</button>
+								<view class="text-center">
+									<button size="mini" @click="scanDeviceCode">重新扫描</button>
+								</div>
 							</template>
 						</uni-card>
 					</view>
@@ -60,6 +62,7 @@
 <script>
 	import {
 		clickTplPreviewWithGoods,
+		findGoodsByBarcode,
 		getGoods,
 		getPriceTag,
 		getTagInfoByCode,
@@ -88,10 +91,10 @@
 		},
 		onLoad() {
 			barcodeModel.initScan((ret) => {
-				modal.toast({
-					message: ret,
-					duration: 1.5
-				});
+				// modal.toast({
+				// 	message: ret,
+				// 	duration: 1.5
+				// });
 			});
 
 		},
@@ -121,8 +124,7 @@
 
 					this.tagInfo.goodsId = barcode + ''
 				}
-
-				getGoods(barcode).then(res => {
+				findGoodsByBarcode(barcode).then(res => {
 					this.goodsInfo = res.data;
 					console.log(this.goodsInfo);
 				})
