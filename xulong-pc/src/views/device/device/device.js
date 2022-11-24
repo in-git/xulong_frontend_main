@@ -636,7 +636,6 @@ export default {
           this.unSelectAll();
           this.closeBindingView();
           this.closeFilter();
-          this.closeAreaPage();
         },
         F4: () => {
           this.refresh();
