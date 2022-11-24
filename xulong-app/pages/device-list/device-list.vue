@@ -5,20 +5,7 @@
 		</view>
 
 
-		<view class="condition">
-			<view>
-				<uni-data-select v-model="selected.netId" :localdata="netArea"></uni-data-select>
-			</view>
 
-			<view>
-				<uni-data-select v-model="selected.isOnline" :localdata="onLineOption"></uni-data-select>
-			</view>
-
-			<view>
-				<uni-data-select v-model="selected.sizeId" :localdata="sizeOptions"></uni-data-select>
-			</view>
-
-		</view>
 
 		<view class="action-title">
 			<view>

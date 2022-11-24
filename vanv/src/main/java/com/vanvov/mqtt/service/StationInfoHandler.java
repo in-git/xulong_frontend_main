@@ -29,13 +29,16 @@ public class StationInfoHandler implements MqttMessageHandler {
     @Override
     public void process(JSONObject jo) {
         StationInfo info = JSONUtil.toBean(jo, StationInfo.class);
+
         EptStation station = stationService.lambdaQuery().eq(EptStation::getStationNum, info.getStationNum()).one();
+
         if (station == null) {
             info.setTime(new Date());
             redisCache.setCacheMapValue(RedisKey.STATION_NEWS, info.getStationNum(), info);
         } else {
             station.setStationIp(info.getStationIp());
             station.setMac(info.getMac());
+            station.setStatus("0"); //Nov 23，2022 Wed 15:28
             stationService.updateById(station);
         }
     }
