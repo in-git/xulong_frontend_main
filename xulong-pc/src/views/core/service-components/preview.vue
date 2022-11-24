@@ -25,8 +25,8 @@
         </li>
         <li>
           <span class="text-nowrap text-gray">已绑定价签个数</span>
-          <span v-if="stage.deviceList.length > 0" class="text-bold">
-            {{ stage.deviceList.length }}
+          <span v-if="count > 0" class="text-bold">
+            {{ count }}
           </span>
           <span v-else class="text-bold">未绑定</span>
         </li>
@@ -63,11 +63,20 @@
 </template>
 
 <script>
+import { countEPTsUnderTpl } from "@/api/priceTag/priceTag";
 import { saveTpl, editTpl, batchUpdateByTpl } from "@/api/template/template";
 import { mapGetters } from "vuex";
 import { togglePreview } from "../mixin/addon.store";
 import { setStage } from "../mixin/store";
 export default {
+  data() {
+    return {
+      count: 0,
+    };
+  },
+  mounted() {
+    this.countEPTsUnderTpl();
+  },
   methods: {
     /* 关闭这个页面 */
     closeThisPage() {
@@ -81,6 +90,14 @@ export default {
       };
       editTpl(data).then((res) => {
         console.log(res);
+      });
+    },
+    countEPTsUnderTpl() {
+      var templateId = this.$route.query.id;
+      countEPTsUnderTpl({
+        templateId,
+      }).then((res) => {
+        this.count= res.data
       });
     },
     /* 添加模板 */
