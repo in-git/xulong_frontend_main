@@ -94,10 +94,11 @@ export default {
     },
     countEPTsUnderTpl() {
       var templateId = this.$route.query.id;
+      if (!templateId) return;
       countEPTsUnderTpl({
         templateId,
       }).then((res) => {
-        this.count= res.data
+        this.count = res.data;
       });
     },
     /* 添加模板 */
