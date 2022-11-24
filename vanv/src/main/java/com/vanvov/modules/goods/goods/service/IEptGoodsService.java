@@ -91,4 +91,13 @@ public interface IEptGoodsService extends IServicePlus<EptGoods> {
      *  根据（修改过其信息的）商品Id批量更新与之关联的价签的图片相关信息（随后下发、刷新价签设备）
      */
     boolean batchUpdateEPTbyGoodsId(Long goodsId) throws IOException, NoSuchFieldException, IllegalAccessException, WriterException;
+
+    /**
+     * @author zsj
+     * @DateTime 2021年11月24日
+     * @serverComment
+     *			根据条码获得商品信息
+     * @return 查找到的对应的商品对象
+     */
+    EptGoodsVo findGoodsByBarcode(String barCode);
 }
