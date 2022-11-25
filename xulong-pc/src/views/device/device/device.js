@@ -1,6 +1,5 @@
 import BaseContainer from "@/views/core/components/base-container.vue";
 import {
-  base64ToBmp,
   clickTplPreviewWithGoods,
   delPriceTag,
   downloadTemplate,
@@ -226,7 +225,7 @@ export default {
     };
   },
   methods: {
-    upgreade() {
+    upgrade() {
       downloadTemplate({ type: "bind" }).then((res) => {
         this.download(res.msg);
       });
@@ -372,17 +371,10 @@ export default {
     },
     saveAndSend() {
       saveAndSend(this.binding.data).then((res) => {
-        if (res.code === 200) {
-          var stop = setInterval(() => {
-            if (this.process.current < 4) {
-              this.process.current++;
-            } else {
-              clearInterval(stop);
-              this.process.current = 1;
-            }
-          }, 1000);
-        }
-      });
+        console.log(res);
+      }).catch(err=>{
+        console.log(err);
+      })
       this.closeBindingView();
       this.$message.success("成功下发");
     },
@@ -637,7 +629,6 @@ export default {
           this.unSelectAll();
           this.closeBindingView();
           this.closeFilter();
-          this.closeAreaPage();
         },
         F4: () => {
           this.refresh();
