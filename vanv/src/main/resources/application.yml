@@ -10,7 +10,7 @@ vanv:
   demoEnabled: true
   # 文件路径，使用jvm系统变量，兼容windows和linux
   # （微信）morphy：无须事先创建，（若不存在）代码会自动创建（对于Win平台，会从运行时的驱动器的根开始创建）
-  profile: /home/soft/springboot/epts/uploadPath
+  profile: C:/home/soft/springboot/epts/uploadPath
   # 获取ip地址开关
   addressEnabled: true
 
