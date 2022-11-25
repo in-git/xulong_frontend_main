@@ -200,7 +200,7 @@ public class EptTemplateController extends BaseController {
 
         // 2022/11/23 HuangYongLang
         BufferedImage image = ImageDrawUtils.json2image(jsonTplMetaData,null);
-        return AjaxResult.success("Succeed", strApplicationContext + ImageDrawUtils.writeImage(image));
+        return AjaxResult.success("Succeed", strApplicationContext + ImageDrawUtils.image2Url(image));
     }
 
     /**

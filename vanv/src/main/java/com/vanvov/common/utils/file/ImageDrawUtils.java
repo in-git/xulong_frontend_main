@@ -1,23 +1,16 @@
 package com.vanvov.common.utils.file;
 
 import cn.hutool.core.img.ImgUtil;
+import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.IdUtil;
-import cn.hutool.core.util.ObjectUtil;
-import cn.hutool.core.util.ReflectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.DateUtils;
-import com.vanvov.common.utils.spring.SpringUtils;
-import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
-import com.vanvov.modules.goods.field.domain.EptGoodsField;
-import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
-import com.vanvov.modules.goods.goods.bo.EptGoodsFields;
-import com.vanvov.modules.goods.goods.domain.EptGoods;
+import com.vanvov.common.utils.StringUtils;
 import com.vanvov.modules.template.domain.EmbeddedRegion;
 import lombok.extern.slf4j.Slf4j;
 
@@ -28,11 +21,9 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.net.URL;
-import java.util.Base64;
-import java.util.Comparator;
 import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -226,16 +217,14 @@ public class ImageDrawUtils {
      * @author HuangYongLang
      * @date 2022/11/23
      */
-    public static BufferedImage json2image(JSONObject object, EptGoodsFields goods) throws NoSuchFieldException, IllegalAccessException, IOException, WriterException, InvocationTargetException {
-
+    public static BufferedImage json2image(JSONObject object, Map<String, Object> goods) throws NoSuchFieldException, IllegalAccessException, IOException, WriterException, InvocationTargetException {
         if (object == null || object.isEmpty()) {
             throw new CustomException("接收到的JSON为空");
         }
         if (!(object.containsKey("stage") && object.containsKey("templateList"))) {
             throw new CustomException("JSON中没有绘制信息");
         }
-
-        goods = goods == null ? new EptGoodsFields() : goods;
+        goods = goods == null ? new HashMap<>() : goods;
 
         JSONObject stage = object.getJSONObject("stage");
 
@@ -251,12 +240,10 @@ public class ImageDrawUtils {
         g2d.setColor(Color.WHITE);
         g2d.fillRect(0, 0, width, height);
         //  读取图形信息
-        java.util.List<EmbeddedRegion> templates = object.getObject("templateList", new TypeReference<List<EmbeddedRegion>>() {
+        List<EmbeddedRegion> templates = object.getObject("templateList", new TypeReference<List<EmbeddedRegion>>() {
         });
         templates = templates.stream().sorted(Comparator.comparingInt(EmbeddedRegion::getZOrder)).collect(Collectors.toList());
 
-        IEptGoodsFieldService service = SpringUtils.getBean(IEptGoodsFieldService.class);
-        IEptGoodsExpandService expandService = SpringUtils.getBean(IEptGoodsExpandService.class);
         String shapeType;
         for (EmbeddedRegion template : templates) {
             shapeType = template.getShapeClass();
@@ -273,7 +260,7 @@ public class ImageDrawUtils {
             // 条形码
             if (shapeType.contains("barcode")) {
                 if ("d-barcode".equalsIgnoreCase(shapeType)) {
-                    String code = goods.getBarCode();
+                    String code = (String) goods.get(template.getDesc());
                     template.setText(StrUtil.isNotEmpty(code) ? code : "http://www.xl-scan.cn/");
                 }
                 ImageBackendingUtils.barcodeDraw(image, template);
@@ -282,26 +269,17 @@ public class ImageDrawUtils {
             //  二维码
             if (shapeType.contains("qrcode")) {
                 if ("d-qrcode".equalsIgnoreCase(shapeType)) {
-                    String url = goods.getQrcodeUrl();
+                    String url = (String) goods.get(template.getDesc());
                     template.setText(StrUtil.isNotEmpty(url) ? url : "http://www.xl-scan.cn/");
                 }
                 ImageBackendingUtils.qrcodeDraw(image, template);
                 continue;
             }
             if ("d-text".equalsIgnoreCase(shapeType)) {
-
-                // todo
-/*                String attrName = template.getFieldCode();
-                String methodLastName = attrName.split("")[0];
-                String methodName = "get" + attrName.replaceFirst(methodLastName, methodLastName.toUpperCase());
-
-                String str = "";
-                Method method = ReflectUtil.getMethodByName(EptGoods.class, true, methodName);
-                if (ObjectUtil.isNotNull(method)) {
-                    str = (String) method.invoke(goods);
-                } else {
-                    EptGoodsField field = service.getOne(new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getFieldCode, methodLastName));
-                }*/
+                String name = template.getDesc();
+                if (goods.containsKey(name)) {
+                    template.setText(StringUtils.textReplacing(template.getText(), StrUtil.toString(goods.get(name))));
+                }
                 ImageBackendingUtils.textDraw(image, template);
                 continue;
             }
@@ -386,11 +364,11 @@ public class ImageDrawUtils {
             //  黑白
             BufferedImage bw = extractImagePixels(read, 1);
 
-            ImageIO.write(read, imageType, new File("d:/temp/image/原图.bmp"));
+            //ImageIO.write(read, imageType, new File("d:/temp/image/原图.bmp"));
 
-            ImageIO.write(rw, imageType, new File("d:/temp/image/红白.bmp"));
+            //ImageIO.write(rw, imageType, new File("d:/temp/image/红白.bmp"));
 
-            ImageIO.write(bw, imageType, new File("d:/temp/image/黑白.bmp"));
+            //ImageIO.write(bw, imageType, new File("d:/temp/image/黑白.bmp"));
 
             return ImgUtil.toBase64DataUri(rw, imageType) + "#" + ImgUtil.toBase64DataUri(bw, imageType);
         } catch (IOException e) {
@@ -399,6 +377,7 @@ public class ImageDrawUtils {
         }
     }
 
+
     /**
      * @param image 图片信息
      * @return
@@ -406,8 +385,11 @@ public class ImageDrawUtils {
      * @author HuangYongLang
      * @date 2022/11/23
      */
-    public static String writeImage(BufferedImage image) throws IOException {
-        String url = String.format("/upload/%s/%s.bmp", DateUtils.datePath(), IdUtil.fastUUID());
+    public static String image2Url(BufferedImage image) throws IOException {
+        String datePath = DateUtils.datePath();
+        String url = String.format("/upload/%s/%s.bmp", datePath, IdUtil.fastUUID());
+        // 创建目录
+        FileUtil.mkdir(String.format("%s/%s", VanvConfig.getUploadPath(), datePath));
         ImageIO.write(image, "bmp", new File(String.format("%s%s", VanvConfig.getProfile(), url)));
         return String.format("/profile%s", url);
     }
