@@ -1,24 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            overflow: hidden;
+        }
+    </style>
 </head>
+
 <body>
+
+    <div id="app">
+        <input type="range" v-model="range" :max="3.1415" step=".1">
+        <span>弧度{{range}}</span>
+        <span>角度{{range *180/Math.PI}}</span>
+    </div>
     <canvas id="canvas"></canvas>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <script>
+        const { createApp } = Vue
+
         /** @type {HTMLCanvasElement} */
         const mw = window.innerWidth;
         const mh = window.innerHeight;
-        var canvas = document.querySelector("#canvas") ;
+        var canvas = document.querySelector("#canvas");
         canvas.width = mw;
         canvas.height = mh;
         const ctx = canvas.getContext("2d");
-        ctx.moveTo(75, 25);
-        ctx.quadraticCurveTo(25, 25, 25, 62.5);
-        ctx.stroke()
+        // ctx.lineCap = "square"
+        ctx.lineDashOffset = [];
+        function clear() {
+            ctx.clearRect(0, 0, mw, mh)
+        }
+        drawLine()
+        function drawLine(deg = 0) {
+            clear()
+            ctx.save()
+
+            ctx.translate(100, 100)
+            ctx.rotate(-deg)
+
+            ctx.lineWidth = 50
+            ctx.beginPath()
+            ctx.moveTo(0, 0)
+            ctx.lineTo(200, 100)
+            ctx.stroke();
+            ctx.closePath()
+            ctx.restore()
+
+            drawRect()
+
+        }
+        function drawRect() {
+            ctx.rect(0, 0, 100, 100)
+            ctx.fill()
+        }
+
+        createApp({
+            data() {
+                return {
+                    range: 0
+                }
+            },
+            watch: {
+                range(value) {
+                    drawLine(parseFloat(value) * 180 / Math.PI)
+                }
+            }
+        }).mount('#app')
+
     </script>
 </body>
+
 </html>

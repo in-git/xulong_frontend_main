@@ -228,7 +228,7 @@
                 </div>
                 <div class="flex info">
                   <div>所属基站:</div>
-                  <div class="text-gray" v-if="v.templateName">
+                  <div class="text-gray" v-if="v.stationName">
                     {{ v.stationName }}
                   </div>
                   <div v-else>未绑定基站</div>

@@ -45,10 +45,10 @@ nbdist/
 
 uploadPath/
 rebel.xml
-vanv-ui/test/
-vanv-ui/.VSCodeCounter/
-vanv-ui/node_modules
-vanv-ui/dist
+xulong-pc/test/
+xulong-pc/.VSCodeCounter/
+xulong-pc/node_modules
+xulong-pc/dist
 
 
 vanv/start.bat
