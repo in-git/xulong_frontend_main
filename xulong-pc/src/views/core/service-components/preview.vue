@@ -48,7 +48,7 @@
           type="primary"
           @click="saveTpl"
           size="mini"
-          v-if="!stage.mode"
+          v-if="!stage.mode||count==0"
         >
           <i class="el-icon-files"></i>
           <span>保存</span>

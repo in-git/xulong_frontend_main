@@ -81,8 +81,6 @@
                 v-if="item.type === 'rect'"
                 :class="[item.type, 'flex', item.rectClass]"
                 :style="rectStyle(item)"
-                @dblclick="changeTextMode(item)"
-                @keyup.stop="() => false"
               >
                 <div
                   v-text="item.text"
@@ -90,14 +88,14 @@
                   class="w-100 h-100 text"
                   :class="[{ 'item-active': item.isActive }, 'fixed']"
                 ></div>
-                <textarea
+                <!-- <textarea
                   v-else
                   class="w-100 h-100"
                   @blur="textComfirm(item)"
                   v-model="item.text"
                   :style="{ color: item.color }"
                 >
-                </textarea>
+                </textarea> -->
               </div>
 
               <!-- 字体 -->
