@@ -937,7 +937,7 @@ public class ImageBackendingUtils {
         int iTextLength = fm.stringWidth(strText);
         //int iFontHeight = fm.getHeight();
         // 下面的iMiniOffset_Y曾使用：+(int)(fm.getHeight() * (5.0 / 6))、+(iTextRectHeight - iFontSize) / 2 + iFontSize)和+iFontSize
-        int iMiniOffset_X = (iTextRectWidth - iTextLength) / 2, iMiniOffset_Y = (iTextRectHeight - iFontSize) / 2 + iFontSize; //(int) (iFontSize * (5.0 / 6))
+        int iMiniOffset_X = (iTextRectWidth - iTextLength) / 2, iMiniOffset_Y = (iTextRectHeight - iFontSize) / 2 + (int) (iFontSize * (5.0 / 6));
         int iFinalX = iX + iMiniOffset_X, iFinalY = iY + iMiniOffset_Y;
 
         // 绘制文本的外围框
