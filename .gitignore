@@ -46,12 +46,9 @@ nbdist/
 uploadPath/
 rebel.xml
 xulong-pc/test/
-xulong-pc/.VSCodeCounter/
 xulong-pc/node_modules
 xulong-pc/dist
 
-
-vanv/start.bat
 
 xulong-app/unpackage/
 xulong-app/node_modules
