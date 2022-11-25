@@ -66,4 +66,6 @@ public class EmbeddedRegion implements Serializable {
 
     @JSONField(name = "src")
     private String base64;
+
+    private String desc;
 }

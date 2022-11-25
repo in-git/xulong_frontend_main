@@ -15,15 +15,42 @@
 		<uni-card title="商品信息" padding="0" margin="20rpx 0 0 0 ">
 			<uni-list>
 				<uni-list-item>
-
 					<template #header>
 						<view class="flex justify-between w-100 align-center">
 							<text>商品名</text>
-							<input v-model="data.goodsName" />
+							<input v-model="goodsInfo.goodsName" />
 						</view>
 					</template>
-
 				</uni-list-item>
+
+				<uni-list-item>
+					<template #header>
+						<view class="flex justify-between w-100 align-center">
+							<text>零售价</text>
+							<input v-model="goodsInfo.retailPrice" />
+						</view>
+					</template>
+				</uni-list-item>
+
+				<uni-list-item>
+					<template #header>
+						<view class="flex justify-between w-100 align-center">
+							<text>零售价</text>
+							<input v-model="goodsInfo.salePrice" />
+						</view>
+					</template>
+				</uni-list-item>
+
+
+				<uni-list-item>
+					<template #header>
+						<view class="flex justify-between w-100 align-center">
+							<text>会员价</text>
+							<input v-model="goodsInfo.memberPrice" />
+						</view>
+					</template>
+				</uni-list-item>
+
 
 			</uni-list>
 		</uni-card>
@@ -52,7 +79,7 @@
 				</view>
 			</view>
 
-			<view class="item save">
+			<view class="item save" @click="save">
 				保存
 			</view>
 
@@ -63,12 +90,22 @@
 
 <script>
 	import {
-		getPriceTag
+		findGoodsByBarcode,
+		getGoods,
+		getPriceTag,
+		updateGoods
 	} from '../../http/api';
 	export default {
 
 		data() {
 			return {
+				// 商品信息
+				goodsInfo: {
+					goodsName: "",
+					retailPrice: "",
+					memberPrice: "",
+					salePrice: "",
+				},
 				data: {
 					goodsName: "",
 					imgSrc: "",
@@ -98,9 +135,19 @@
 			getPriceTag(option.id).then(res => {
 				this.data = res.data
 
+				getGoods(this.data.goodsId).then(res => {
+					console.log(res);
+					this.goodsInfo = res.data
+				})
 			})
+		},
+		methods: {
+			save() {
+				updateGoods(this.goodsInfo).then(res => {
+					console.log(res);
+				})
+			}
 		}
-
 	}
 </script>
 

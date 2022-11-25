@@ -1133,8 +1133,11 @@ public class ImageBackendingUtils {
     private static BufferedImage[] extractImagePixels(BufferedImage bufImage) {
         BufferedImage[] bufImagesRet = new BufferedImage[2];
 
-/*        Color clOfPixel; //每个像素的颜色
+        BufferedImage copiedImage = ImgUtil.copyImage(bufImage, BufferedImage.TYPE_INT_ARGB);
+
+        Color clOfPixel; //每个像素的颜色
         Color clOther = null; //除黑白色外的其他（第三种）颜色
+
         for (int y = bufImage.getMinY(); y < bufImage.getHeight(); y++) {
             for (int x = bufImage.getMinX(); x < bufImage.getWidth(); x++) {
                 clOfPixel = ImgUtil.getColor(bufImage.getRGB(x, y));
@@ -1153,32 +1156,14 @@ public class ImageBackendingUtils {
 
                 // 将不是（第三种）彩色又不是白色的其他颜色（即黑色），设置为白色（初始色）
                 if (!clOfPixel.equals(clOther) && !clOfPixel.equals(Color.WHITE)) {
-                    copiedImage.setRGB(x, y, 187 << 16 + 48 << 18 + 21);
-                }
-            }
-        }*/
-
-        BufferedImage image = ImgUtil.copyImage(bufImage, BufferedImage.TYPE_INT_BGR);
-        for (int i = 0; i < image.getWidth(); i++) {
-            for (int j = 0; j < image.getHeight(); j++) {
-                Color pixel = ImgUtil.getColor(bufImage.getRGB(i, j));
-                if (Color.RED.equals(pixel)) {
-                    bufImage.setRGB(i, j, Color.WHITE.getRGB());
+                    copiedImage.setRGB(x, y, Color.WHITE.getRGB());
                 }
             }
         }
 
-        bufImagesRet[0] = image;
-        for (int i = 0; i < bufImage.getWidth(); i++) {
-            for (int j = 0; j < bufImage.getHeight(); j++) {
-                Color pixel = ImgUtil.getColor(bufImage.getRGB(i, j));
-                if (Color.BLACK.equals(pixel)) {
-                    bufImage.setRGB(i, j, Color.WHITE.getRGB());
-                }
-            }
-        }
+        bufImagesRet[0] = bufImage;
+        bufImagesRet[1] = copiedImage;
 
-        bufImagesRet[1] = bufImage;
         return bufImagesRet;
     }
 
@@ -1351,4 +1336,6 @@ public class ImageBackendingUtils {
 
         return strBase64Ret;
     }
+
+
 }
