@@ -44,23 +44,23 @@
             clear()
             ctx.save()
 
-            ctx.translate(75, 75)
-            // ctx.setTransform(1, 0, 0, 1, 150, 150)
-            ctx.rotate(deg)
-            // ctx.setTransform(1, 0, 0, 1, 0, 0)
-            ctx.translate(0, 0)
+            ctx.translate(100, 100)
+            ctx.rotate(-deg)
+
+            ctx.lineWidth = 50
             ctx.beginPath()
-            ctx.rect(-75, -75, 150, 150)
-            ctx.fill()
+            ctx.moveTo(0, 0)
+            ctx.lineTo(200, 100)
+            ctx.stroke();
             ctx.closePath()
             ctx.restore()
 
-
             drawRect()
+
         }
-        drawRect()
         function drawRect() {
-            ctx.fillRect(100, 300, 400, 200)
+            ctx.rect(0, 0, 100, 100)
+            ctx.fill()
         }
 
         createApp({
