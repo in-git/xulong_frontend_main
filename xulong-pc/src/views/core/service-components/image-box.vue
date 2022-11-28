@@ -70,7 +70,8 @@ const requireAll = (requireContext) => {
         }
       })
     );
-    let origin = "http://localhost:9999/epts/static/";
+    console.log();
+    let origin = window.location.origin + "/epts/static/";
     return {
       type,
       name,
@@ -98,14 +99,16 @@ export default {
     selectImage(item) {
       var img = new Image();
       img.src = item.src;
+      img.setAttribute("crossOrigin", "Anonymous");
+      img.crossOrigin = "anonymous";
       img.onload = () => {
         var canvas = document.createElement("canvas");
         canvas.hidden = true;
-        canvas.width = img.width
-        canvas.height = img.height
+        canvas.width = img.width;
+        canvas.height = img.height;
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0);
-        var base64 = canvas.toDataURL();
+        var base64 = canvas.toDataURL("image/png");
         const obj = getById.call(this, this.id);
         obj.src = base64;
         this.closeImageBox();
