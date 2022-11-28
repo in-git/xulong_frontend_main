@@ -457,17 +457,17 @@ export default {
           return;
         } else if (files.length === 1) {
           var file = files[0];
-          var item = getById.call(this, this.id);
-          fileToBase64(file).then((imageBase64) => {
-            item.src = imageBase64;
-            this.$bus.$emit("upload");
-          });
-          // if (checkImgType(file.name)) {
-
-          // } else {
-          //   this.$message.warning("上传的不是图片");
-          //   return;
-          // }
+          if (!checkImgType(file.name)) {
+            this.$message.warning("上传的不是图片");
+            return;
+          } else {
+            var item = getById.call(this, this.id);
+            fileToBase64(file).then((imageBase64) => {
+              item.src = imageBase64;
+              this.$bus.$emit("upload");
+            });
+            return;
+          }
         }
       };
     },
