@@ -3,18 +3,13 @@
     <div v-if="!showConfig">
       <empty desc="请将图片拖入中间的主窗体"></empty>
     </div>
-    <div v-else>
-      <config-panel :title="'滤镜效果'">
-        <el-select v-model="filterType" placeholder="请选择">
-          <el-option
-            v-for="item in filterList"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          >
-          </el-option>
-        </el-select>
-      </config-panel>
+
+    <el-divider></el-divider>
+    <div class="mt-4 px-4 flex align-center">
+      <div class="mr-8">或者</div>
+      <el-button type="primary" size="mini" @click="showImageBox">
+        打开图片管理器
+      </el-button>
     </div>
   </div>
 </template>
@@ -24,6 +19,7 @@ import { mapGetters } from "vuex";
 import { getById } from "../../mixin/store.utils";
 import empty from "../../components/empty.vue";
 import ConfigPanel from "../../components/config-panel.vue";
+import { closeImageBox, showImageBox } from "../../mixin/addon.store";
 export default {
   components: { empty, ConfigPanel },
   computed: {
@@ -45,6 +41,12 @@ export default {
   methods: {
     uploadFinished() {
       this.showConfig = true;
+    },
+    showImageBox() {
+      showImageBox.call(this);
+    },
+    closeImageBox() {
+      closeImageBox.call(this);
     },
   },
   destroyed() {

@@ -58,7 +58,7 @@ export default {
           icon: "el-icon-eye",
           isChecked: false,
           action: () => {
-            openPreview.call(this)
+            openPreview.call(this);
             hideContextmenu.call(this);
           },
         },
@@ -87,7 +87,8 @@ export default {
     };
   },
   methods: {
-    stageDragover(event) {
+    stageDragover() {
+      var event = window.event;
       event.preventDefault();
       this.dragMode = true;
     },
@@ -200,7 +201,7 @@ export default {
         this.group.show = false;
         var id = Array.from(this.group.list)[0];
         setId.call(this, id);
-        setPageType.call(this,1)
+        setPageType.call(this, 1);
         return;
       }
       groupList.filter((id) => {

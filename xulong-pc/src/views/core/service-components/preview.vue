@@ -140,7 +140,7 @@ export default {
       batchUpdateByTpl(data);
       setTimeout(() => {
         window.location.reload();
-      }, 2000);
+      }, 500);
     },
   },
   computed: {

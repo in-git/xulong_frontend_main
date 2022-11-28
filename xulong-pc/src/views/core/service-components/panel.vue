@@ -3,20 +3,7 @@
     <div
       class="_pannel_nav_ text-bold text-12 flex justify-between bg-white px-4"
     >
-      <div>图形模板</div>
-      <div>
-        <!-- 将画板复位 -->
-        <!-- <el-tooltip
-          class="item"
-          effect="dark"
-          content="将画板复位"
-          placement="top-start"
-        >
-          <el-button size="mini" circle>
-            <i class="el-icon-refresh-right"></i>
-          </el-button>
-        </el-tooltip> -->
-        <!-- 打开侧边栏 -->
+    <div>
         <el-tooltip
           effect="dark"
           content="返回上一页"
@@ -31,6 +18,8 @@
           </el-button>
         </el-tooltip>
       </div>
+      <div>图形模板</div>
+   
     </div>
     <ul class="dropdown pt-4">
       <li
