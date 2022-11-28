@@ -3,13 +3,16 @@
     <div v-if="!showConfig">
       <empty desc="请将图片拖入中间的主窗体"></empty>
     </div>
-
+    <div v-else>
+      <ConfigPanel title="图形配置"> 空 </ConfigPanel>
+    </div>
     <el-divider></el-divider>
-    <div class="mt-4 px-4 flex align-center">
-      <div class="mr-8">或者</div>
-      <el-button type="primary" size="mini" @click="showImageBox">
-        打开图片管理器
-      </el-button>
+    <div>
+      <ConfigPanel>
+        <el-button type="primary" size="mini" @click="showImageBox">
+          打开图片管理器
+        </el-button>
+      </ConfigPanel>
     </div>
   </div>
 </template>
