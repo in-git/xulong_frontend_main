@@ -529,8 +529,6 @@
         </ul>
       </div>
     </drag>
-    <!-- 进程 -->
-    <process v-if="process.show"></process>
     <!-- 帮助 -->
     <x-help :tips="'本页帮助'"></x-help>
 
