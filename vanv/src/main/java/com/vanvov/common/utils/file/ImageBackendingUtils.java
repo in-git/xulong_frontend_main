@@ -940,7 +940,7 @@ public class ImageBackendingUtils {
         int iMiniOffset_X = (iTextRectWidth - iTextLength) / 2, iMiniOffset_Y = (iTextRectHeight - iFontSize) / 2 + (int) (iFontSize * (5.0 / 6)); //
         int iFinalX = iX + iMiniOffset_X, iFinalY = iY + iMiniOffset_Y;
 
-        if (iFontSize >= 18 && iFontSize <= 24) {
+        if (iFontSize >= 12 && iFontSize <= 24) {
             iFinalY += 4;
         }
 
