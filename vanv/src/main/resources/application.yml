@@ -80,7 +80,8 @@ spring:
       # 设置总上传的文件大小
       max-request-size: 20MB
       # （微信）morphy：无须事先创建，（若不存在）代码会自动创建（对于Win平台，会从运行时的驱动器的根开始创建）
-      location: /home/soft/springboot/epts/uploadPath
+      # 使用系统临时目录
+      #location: /home/soft/springboot/epts/uploadPath
   # 服务模块
   devtools:
     restart:

@@ -49,11 +49,6 @@ public class ImageDrawUtils {
     public final static int PALETTE_BWY = 2;
 
     /**
-     *
-     */
-    public final static int PALETTE_WR = 3;
-
-    /**
      * 取二值化屏幕类型
      *
      * @param deviceType 屏幕类型
@@ -286,14 +281,10 @@ public class ImageDrawUtils {
             // 图片
             if ("image".equalsIgnoreCase(shapeType)) {
                 //  base64转字节
-                String base64 = template.getBase64();
-                if (base64.contains("data:image")) {
-                    base64 = base64.substring(base64.indexOf(",") + 1);
-                }
-                base64 = base64.replace("\r\n", "");
-                byte[] decode = Base64.getDecoder().decode(base64);
-                // 字节转流
-                BufferedImage read = ImageIO.read(new ByteArrayInputStream(decode));
+                BufferedImage read = baseToBuffer(template.getBase64());
+
+                if (read == null) continue;
+
                 //  图片分层
                 BufferedImage buffered = new BufferedImage(read.getWidth(), read.getHeight(), BufferedImage.TYPE_INT_BGR);
                 if ("黑白红".equals(deviceColor)) {
@@ -337,6 +328,23 @@ public class ImageDrawUtils {
     }
 
     /**
+     * base64 转BufferImage
+     *
+     * @param base64
+     * @return
+     * @throws IOException
+     */
+    public static BufferedImage baseToBuffer(String base64) throws IOException {
+        if (base64.contains("data:image")) {
+            base64 = base64.substring(base64.indexOf(",") + 1);
+        }
+        // 解码
+        byte[] decode = Base64.getDecoder().decode(base64);
+        // 字节转流
+        return ImageIO.read(new ByteArrayInputStream(decode));
+    }
+
+    /**
      * @param imageURL  源图片
      * @param imageType 格式
      */
@@ -363,12 +371,6 @@ public class ImageDrawUtils {
             BufferedImage rw = extractImagePixels(read, 0);
             //  黑白
             BufferedImage bw = extractImagePixels(read, 1);
-
-            //ImageIO.write(read, imageType, new File("d:/temp/image/原图.bmp"));
-
-            //ImageIO.write(rw, imageType, new File("d:/temp/image/红白.bmp"));
-
-            //ImageIO.write(bw, imageType, new File("d:/temp/image/黑白.bmp"));
 
             return ImgUtil.toBase64DataUri(rw, imageType) + "#" + ImgUtil.toBase64DataUri(bw, imageType);
         } catch (IOException e) {

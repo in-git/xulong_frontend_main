@@ -106,6 +106,7 @@ public class FileUploadUtils {
         File desc = getAbsoluteFile(String.format(Locale.CHINA, "%s/%s", baseDir, subPath == null ? DateUtils.datePath() : subPath), fileName);
 
         file.transferTo(desc);
+
         return getPathFileName(baseDir, fileName);
     }
 

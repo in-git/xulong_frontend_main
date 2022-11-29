@@ -355,27 +355,6 @@ public class EptPriceTagController extends BaseController {
         }
         iEptPriceTagService.updatePriceTag(bo, true);
         return AjaxResult.success("保存下发操作成功");
-
-       /* Long tagResolutionId = bo.getTagResolution();
-
-        if (ObjectUtil.isAllNotEmpty(priceTag*//*, goodsId*//*, imgSrc, tagResolutionId)) {
-            EptResolution eptResolution = iEptResolutionService.getById(tagResolutionId);
-
-            if (ObjectUtil.isNotNull(eptResolution)) { //以防万一
-                if (eptResolution.getToRotate() == 0) {
-                    bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
-                } else {
-                    bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT, true, DEFAULT_ROTATE_DEGREE));
-                }
-            } else { //兜底策略
-                bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
-            }
-            iEptPriceTagService.updatePriceTag(bo, true);
-
-            return toAjax(true); //立即返回，以免前端报“操作超时”的错
-        } else {
-            return toAjax(false);
-        }*/
     }
 
     /**
@@ -557,7 +536,7 @@ public class EptPriceTagController extends BaseController {
         }
 
         if ("bind".equals(type)) {
-            // todo
+            // todo 处理好批量下发后再对接
 
             return AjaxResult.success("SUCCESS[接口尚未完成]");
         }
