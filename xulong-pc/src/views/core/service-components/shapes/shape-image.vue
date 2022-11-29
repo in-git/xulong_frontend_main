@@ -4,16 +4,34 @@
       <empty desc="请将图片拖入中间的主窗体"></empty>
     </div>
     <div v-else>
-      <ConfigPanel title="图形配置"> 空 </ConfigPanel>
-    </div>
-    <el-divider></el-divider>
-    <div>
-      <ConfigPanel>
-        <el-button type="primary" size="mini" @click="showImageBox">
-          打开图片管理器
-        </el-button>
+      <ConfigPanel title="图形配置">
+        <el-checkbox v-model="comparison">
+          <span v-if="!comparison">原图</span>
+          <span v-else>算法优化图</span>
+        </el-checkbox>
+      </ConfigPanel>
+
+      <ConfigPanel title="操作">
+        <el-tooltip
+          class="item"
+          effect="dark"
+          content="删除图片，不删组件"
+          placement="top-start"
+        >
+          <el-button
+            type="danger"
+            @click="deleteImageSrc"
+            size="mini"
+            icon="el-icon-delete"
+          ></el-button>
+        </el-tooltip>
       </ConfigPanel>
     </div>
+    <ConfigPanel title="图库">
+      <el-button type="primary" size="mini" @click="showImageBox">
+        打开图库
+      </el-button>
+    </ConfigPanel>
   </div>
 </template>
 
@@ -32,6 +50,8 @@ export default {
     return {
       showConfig: false,
       filterType: "",
+      /* 原图对比 */
+      comparison: false,
       filterList: [
         {
           label: "黑白",
@@ -42,12 +62,20 @@ export default {
   },
   mounted() {},
   methods: {
+    /* 删除图片，不删组件 */
+    deleteImageSrc() {
+      var currentObject = getById.call(this, this.id);
+      currentObject.src = "";
+    },
+    /* 当上传完成出发 */
     uploadFinished() {
       this.showConfig = true;
     },
+    /* 显示图库 */
     showImageBox() {
       showImageBox.call(this);
     },
+    /* 关闭图库 */
     closeImageBox() {
       closeImageBox.call(this);
     },
@@ -65,6 +93,9 @@ export default {
     },
     filterType() {
       this.uploadFinished();
+    },
+    comparison(value) {
+      console.log("原图对比", value);
     },
   },
 };
