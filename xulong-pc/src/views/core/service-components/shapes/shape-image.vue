@@ -14,20 +14,21 @@
       </ConfigPanel>
 
       <ConfigPanel title="操作">
-        <el-tooltip content="复制优化图" placement="top-start">
+        <el-tooltip content="下载优化图" placement="top-start">
           <el-button
             size="mini"
-            icon="el-icon-document-checked"
+            icon="el-icon-download"
             circle
-            @click="copyDitheredSrc"
+            type="primary"
+            @click="downloadDitheredSrc"
           ></el-button>
         </el-tooltip>
-        <el-tooltip content="复制原图" placement="top-start">
+        <el-tooltip content="下载原图" placement="top-start">
           <el-button
             size="mini"
-            icon="el-icon-document-copy"
+            icon="el-icon-download"
             circle
-            @click="copySrouceImage"
+            @click="downloadSrouceImage"
           ></el-button>
         </el-tooltip>
         <el-tooltip
@@ -60,7 +61,7 @@ import empty from "../../components/empty.vue";
 import ConfigPanel from "../../components/config-panel.vue";
 import { closeImageBox, showImageBox } from "../../mixin/addon.store";
 import { dithered } from "@/api/tool/image";
-import { copyText } from "@/utils";
+import { downloadText, downloadFile } from "@/utils";
 export default {
   components: { empty, ConfigPanel },
   computed: {
@@ -108,16 +109,15 @@ export default {
     closeImageBox() {
       closeImageBox.call(this);
     },
-    /* 复制原图 */
-    copySrouceImage() {
+    /* 下载原图 */
+    downloadSrouceImage() {
       var currentObject = getById.call(this, this.id);
-      copyText(currentObject.src);
+      downloadFile(currentObject.src, "download.png");
     },
-    /* 复制算法优化图 */
-    copyDitheredSrc() {
+    /* 下载算法优化图 */
+    downloadDitheredSrc() {
       var currentObject = getById.call(this, this.id);
-      console.log(currentObject.cache);
-      copyText(currentObject.cache.ditheredSrc);
+      downloadFile(currentObject.cache.ditheredSrc, "download.png");
     },
   },
   destroyed() {
@@ -142,7 +142,7 @@ export default {
       if (value) {
         currentObject.cache.mode = true;
         if (currentObject.cache.ditheredSrc.length > 0) {
-          currentObject.src= currentObject.cache.ditheredSrc 
+          currentObject.src = currentObject.cache.ditheredSrc;
           return;
         }
         dithered({
