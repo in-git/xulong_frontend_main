@@ -12,13 +12,29 @@
       </ConfigPanel>
 
       <ConfigPanel title="操作">
+        <el-tooltip content="复制优化图" placement="top-start">
+          <el-button
+            size="mini"
+            icon="el-icon-document-checked"
+            circle
+            @click="copyDitheredSrc"
+          ></el-button>
+        </el-tooltip>
+        <el-tooltip content="复制原图" placement="top-start">
+          <el-button
+            size="mini"
+            icon="el-icon-document-copy"
+            circle
+            @click="copySrouceImage"
+          ></el-button>
+        </el-tooltip>
         <el-tooltip
-          class="item"
           effect="dark"
           content="删除图片，不删组件"
           placement="top-start"
         >
           <el-button
+            circle
             type="danger"
             @click="deleteImageSrc"
             size="mini"
@@ -28,7 +44,7 @@
       </ConfigPanel>
     </div>
     <ConfigPanel title="图库">
-      <el-button type="primary" size="mini" @click="showImageBox">
+      <el-button size="mini" type="primary" @click="showImageBox">
         打开图库
       </el-button>
     </ConfigPanel>
@@ -41,6 +57,8 @@ import { getById } from "../../mixin/store.utils";
 import empty from "../../components/empty.vue";
 import ConfigPanel from "../../components/config-panel.vue";
 import { closeImageBox, showImageBox } from "../../mixin/addon.store";
+import { dithered } from "@/api/tool/image";
+import { copyText } from "@/utils";
 export default {
   components: { empty, ConfigPanel },
   computed: {
@@ -79,6 +97,17 @@ export default {
     closeImageBox() {
       closeImageBox.call(this);
     },
+    /* 复制原图 */
+    copySrouceImage() {
+      var currentObject = getById.call(this, this.id);
+      copyText(currentObject.src);
+    },
+    /* 复制算法优化图 */
+    copyDitheredSrc() {
+      var currentObject = getById.call(this, this.id);
+      console.log(currentObject.cache);
+      copyText(currentObject.cache.ditheredSrc);
+    },
   },
   destroyed() {
     this.$bus.$off("upload", this.uploadFinished);
@@ -88,6 +117,7 @@ export default {
       handler() {
         var currentObject = getById.call(this, this.id);
         this.showConfig = currentObject.src.length > 0;
+        this.showConfig = true;
       },
       immediate: true,
     },
@@ -95,7 +125,20 @@ export default {
       this.uploadFinished();
     },
     comparison(value) {
-      console.log("原图对比", value);
+      var currentObject = getById.call(this, this.id);
+      /* 将源地址src保存下来 */
+      currentObject.cache.source = currentObject.src;
+      /* 爲真 */
+      if (value) {
+        dithered({
+          str: currentObject.src,
+        }).then((res) => {
+          currentObject.cache.ditheredSrc = res.data;
+          currentObject.src = res.data;
+        });
+      } else {
+        currentObject.src = currentObject.cache.source;
+      }
     },
   },
 };

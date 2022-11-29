@@ -145,6 +145,7 @@ export default {
 <style lang="scss" scoped>
 .image-box {
   position: absolute;
+  padding-top: 0 !important;
   width: 100%;
   height: 100%;
   top: 0;
@@ -193,7 +194,6 @@ export default {
   li {
     flex-basis: 80px;
     height: 80px;
-    background-color: transparent;
     border: 2px solid #fff;
   }
 }

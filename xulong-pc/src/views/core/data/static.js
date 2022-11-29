@@ -100,6 +100,7 @@ export default [
       h: 100,
       /* 类名,用于区分图片和其他图形 */
       type: "image",
+      /* 图片真实地址 */
       src: "",
       /* 描述信息 */
       desc: "图片",
@@ -119,6 +120,15 @@ export default [
       shortcutKey: "",
       /* 是否具有边框 */
       hasBorder: false,
+      /* 算法处理后的图片 */
+
+      /* 图片缓存地址 */
+      cache: {
+        /* 源地址 */
+        source: "",
+        /* 优化后的地址 */
+        ditheredSrc: "",
+      },
     },
   },
   /* 二维码 */
