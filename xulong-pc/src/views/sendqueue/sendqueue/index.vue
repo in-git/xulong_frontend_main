@@ -105,7 +105,7 @@
       :data="sendqueueList"
       @selection-change="handleSelectionChange"
     >
-      <el-table-column type="selection" width="55" align="center" />
+      <el-table-column type="selection" width="55" align="center"/>
       <el-table-column type="index" :index="tableIndex" width="50" />
       <el-table-column
         label="Id"
@@ -118,14 +118,21 @@
         align="center"
         prop="tagCode"
         v-if="columns[1].visible"
-      />
+      >
+        <template slot-scope="scope">
+          <span class="text-nowrap">{{ scope.row.tagCode }}</span>
+        </template>
+      </el-table-column>
       <el-table-column
         label="价签尺寸"
         align="center"
-        prop="tagSize"
-        :formatter="resolutionFormat"
+        prop="resolutionDesc"
         v-if="columns[2].visible"
-      />
+      >
+        <template slot-scope="scope">
+          <span class="text-nowrap">{{ scope.row.resolutionDesc }}</span>
+        </template>
+      </el-table-column>
       <el-table-column
         label="商品名称"
         align="center"
@@ -227,7 +234,7 @@
         <el-form-item label="零售价" prop="retailPrice">
           <el-input v-model="form.retailPrice" placeholder="请输入零售价" />
         </el-form-item>
-        <el-form-item label="基站编号" prop="stationNum">
+        <el-form-item label="反馈基站编号" prop="stationNum">
           <el-input v-model="form.stationNum" placeholder="请输入基站编号" />
         </el-form-item>
         <el-form-item label="下发时间" prop="sendTime">
@@ -361,7 +368,7 @@ export default {
         { key: 2, label: `价签尺寸`, visible: true },
         { key: 3, label: `商品名称`, visible: true },
         { key: 4, label: `条形码`, visible: true },
-        { key: 5, label: `零售价`, visible: true },
+        { key: 5, label: `零售价`, visible: false },
         { key: 6, label: `基站编号`, visible: true },
         { key: 7, label: `下发时间`, visible: true },
         { key: 8, label: `完成时间`, visible: true },
@@ -398,6 +405,7 @@ export default {
         this.sendqueueList = response.rows.filter((data) => {
           return data;
         });
+        console.log(this.sendqueueList);
         this.total = response.total;
         this.loading = false;
       });
@@ -409,7 +417,7 @@ export default {
     // 刷新状态字典翻译
     refreshStatusFormat(row, column) {
       let txt = this.selectDictLabel(this.refreshStatusOptions, row.status);
-      if (txt == "已过期"||txt =="已超时") {
+      if (txt == "已过期" || txt == "已超时") {
         txt = `<span style="color:red">${txt}</span>`;
       }
       return txt;

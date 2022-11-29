@@ -15,17 +15,13 @@ const state = {
     show: false,
     list: [],
   },
+  imageBox: {
+    show: false,
+  },
   /* 关闭弹出的组件 */
   mouseupEvent: null,
   /* 右侧配置展示 */
   configPageType: 0,
-  /* 展示进度的模块 */
-  process: {
-    /* 显示模块 */
-    show: false,
-    // 当前的进程
-    current: 0,
-  },
 };
 /* 设置属性 */
 function setAttr(state, { keyName, kv }) {
@@ -75,13 +71,13 @@ const mutations = {
   setPageType(state, type) {
     state.configPageType = type;
   },
-  /* 打开预览组件 */
-  openProcess(state) {
-    state.process.show = true;
+  /* 显示图片容器 */
+  showImageBox(state) {
+    state.imageBox.show = true;
   },
-  /* 关闭预览组件 */
-  closeProcess(state) {
-    state.process.show = false;
+  /* 关闭图片容器 */
+  closeImageBox(state) {
+    state.imageBox.show = false;
   },
 };
 

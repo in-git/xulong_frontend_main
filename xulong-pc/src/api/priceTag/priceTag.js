@@ -84,6 +84,24 @@ export function downloadTemplate(query) {
   return request({
     url: "/priceTag/priceTag/template",
     method: "get",
-    params:query,
+    params: query,
+  });
+}
+
+// 查询模板绑定的id:templateId
+export function countEPTsUnderTpl(query) {
+  return request({
+    url: "priceTag/priceTag/countEPTsUnderTpl",
+    method: "get",
+    params: query,
+  });
+}
+
+// 查询模板绑定的id:templateId
+export function base64ToBmp(data) {
+  return request({
+    url: "priceTag/priceTag/base64ToBmp",
+    method: "POST",
+    data,
   });
 }

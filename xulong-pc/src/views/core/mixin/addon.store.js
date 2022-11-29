@@ -36,3 +36,9 @@ export const openProcess = function () {
 export const closeProcess = function(){
   this.$store.commit("templateAddon/closeProcess");
 }
+export const showImageBox = function(){
+  this.$store.commit("templateAddon/showImageBox");
+}
+export const closeImageBox = function(){
+  this.$store.commit("templateAddon/closeImageBox");
+}

@@ -19,7 +19,7 @@
     </config-collapse>
 
     <!-- 文本配置 -->
-    <config-collapse
+    <!-- <config-collapse
       title="文本配置"
       :active="panel.text"
       @toggle="panel.text = !panel.text"
@@ -27,7 +27,7 @@
       <config-panel title="文字位置" :align="'top'">
         <flex-position :position.sync="position" :active="position" />
       </config-panel>
-    </config-collapse>
+    </config-collapse> -->
   </div>
 </template>
 

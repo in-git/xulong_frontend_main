@@ -1,29 +1,31 @@
 package com.vanvov.modules.sendqueue.controller;
 
-import java.util.List;
-import java.util.Arrays;
-
-import lombok.RequiredArgsConstructor;
-import javax.validation.constraints.*;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.validation.annotation.Validated;
+import cn.hutool.core.bean.BeanUtil;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
+import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
-import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
-import com.vanvov.modules.sendqueue.bo.EptSendQueueQueryBo;
+import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.modules.sendqueue.bo.EptSendQueueAddBo;
 import com.vanvov.modules.sendqueue.bo.EptSendQueueEditBo;
+import com.vanvov.modules.sendqueue.bo.EptSendQueueQueryBo;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
+import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
-import com.vanvov.common.utils.poi.ExcelUtil;
-import cn.hutool.core.bean.BeanUtil;
-import com.vanvov.common.core.page.TableDataInfo;
+import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * 下发队列Controller
@@ -118,9 +120,12 @@ public class EptSendQueueController extends BaseController {
     @Log(title = "重新下发数据" , businessType = BusinessType.UPDATE)
     @PutMapping("/reissue/{queueId}")
     public AjaxResult<Void> reissue(@NotEmpty(message = "主键不能为空")@PathVariable Long queueId) {
-    	EptSendQueue update = new EptSendQueue();
-    	update.setQueueId(queueId);
-    	update.setStatus("1");
-        return toAjax(iEptSendQueueService.updateById(update));
+    	///EptSendQueue update = new EptSendQueue(); //Nov 24，2022 Thu ...
+    	///update.setQueueId(queueId);
+    	///update.setStatus("1");
+        EptSendQueue sendQueue = iEptSendQueueService.getById(queueId);
+        sendQueue.setStatus(QueueStatus.TODO.getVal());
+        ///return toAjax(iEptSendQueueService.updateById(update));
+        return toAjax(iEptSendQueueService.updateById(sendQueue));
     }
 }

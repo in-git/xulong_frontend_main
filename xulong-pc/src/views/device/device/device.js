@@ -3,7 +3,6 @@ import {
   clickTplPreviewWithGoods,
   delPriceTag,
   downloadTemplate,
-  exportPriceTag,
   listPriceTag,
   saveAndSend,
   updatePriceTag,
@@ -22,6 +21,12 @@ export default {
     this.listPriceTag();
     this.listResolution();
     this.scrollToBottom();
+    var isFirstLogin = localStorage.getItem("persistence");
+    if (!isFirstLogin) {
+      console.log("第一次登陆");
+      this.help.show = true;
+      localStorage.setItem("persistence",true)
+    }
   },
   components: {
     BaseContainer,
@@ -31,6 +36,13 @@ export default {
   },
   data() {
     return {
+      help: {
+        /* 通过按钮控制帮助信息的显示 */
+        show: false,
+        /* 判断是否为第一次,是:显示,不是:关闭 */
+        persistence: true,
+      },
+      /* 更新设备 */
       updateDevice: {
         show: false,
       },
@@ -213,7 +225,7 @@ export default {
     };
   },
   methods: {
-    upgreade() {
+    upgrade() {
       downloadTemplate({ type: "bind" }).then((res) => {
         this.download(res.msg);
       });
@@ -359,17 +371,10 @@ export default {
     },
     saveAndSend() {
       saveAndSend(this.binding.data).then((res) => {
-        if (res.code === 200) {
-          var stop = setInterval(() => {
-            if (this.process.current < 4) {
-              this.process.current++;
-            } else {
-              clearInterval(stop);
-              this.process.current = 1;
-            }
-          }, 1000);
-        }
-      });
+        console.log(res);
+      }).catch(err=>{
+        console.log(err);
+      })
       this.closeBindingView();
       this.$message.success("成功下发");
     },
@@ -457,7 +462,7 @@ export default {
     /* 获取对应尺寸的模板 */
     listTemplate(item) {
       listTemplate({
-        pageSize: 8,
+        pageSize: 30,
       }).then((res) => {
         this.template.list = [];
         this.template.active = -1;
@@ -624,7 +629,6 @@ export default {
           this.unSelectAll();
           this.closeBindingView();
           this.closeFilter();
-          this.closeAreaPage();
         },
         F4: () => {
           this.refresh();

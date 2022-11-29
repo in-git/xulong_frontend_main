@@ -49,7 +49,10 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * 商品信息Service业务层处理
@@ -99,10 +102,15 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
     @Override
     public String importGoods(List<EptGoodsImportTemplateVo> goodsList, Boolean isUpdateSupport, String operName) {
-        // TODO Auto-generated method stub
         if (CollUtil.isEmpty(goodsList)) {
             throw new CustomException("导入商品数据不能为空！");
         }
+
+        // 扩展字段名称
+        List<EptGoodsField> fields = iEptGoodsFieldService.findGoodsExpandFields();
+        // 有效的扩展字段
+        Map<String, Long> map = fields.stream().filter(t -> "0".equals(t.getStatus())).collect(Collectors.toMap(EptGoodsField::getFieldName, EptGoodsField::getFieldId, (v1, v2) -> v1));
+
         int rowNum = 1;
         int successNum = 0;
         int failureNum = 0;
@@ -113,6 +121,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             if (goods == null || StrUtil.isBlank(goods.getGoodsName()) || StrUtil.isBlank(goods.getBarCode()) || goods.getRetailPrice() == null) {
                 throw new CustomException("导入失败<br/>第" + rowNum + "行数据存在空值，请检查导入的数据或导入模板是否正确");
             }
+            // 扩展内容
+            Map<String, String> expands = goods.getExpands();
             try {
                 // 验证是否存在这个商品
                 LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
@@ -122,23 +132,39 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                     EptGoods tGoods = BeanUtil.toBean(goods, EptGoods.class);
                     tGoods.setCreateBy(operName);
                     baseMapper.insert(tGoods);
+
+                    // 新增扩展字段
+                    if (expands != null) {
+                        List<EptGoodsExpand> expandList = new ArrayList<>();
+                        for (Map.Entry<String, String> entry : expands.entrySet()) {
+                            EptGoodsExpand expand = new EptGoodsExpand();
+                            expand.setGoodsId(tGoods.getGoodsId());
+                            expand.setFieldId(map.get(entry.getKey()));
+                            expand.setValue(String.valueOf(entry.getValue()));
+                            expandList.add(expand);
+                        }
+                        if (!iEptGoodsExpandService.saveBatch(expandList)) {
+                            failureMsg.append("<br/>").append("、商品").append(goods.getGoodsName()).append(" 扩展属性导入失败");
+                        }
+                    }
+
                     successNum++;
-                    successMsg.append("<br/>" + successNum + "、商品 " + goods.getGoodsName() + " 导入成功");
+                    successMsg.append("<br/>").append(successNum).append("、商品 ").append(goods.getGoodsName()).append(" 导入成功");
                 } else if (isUpdateSupport) {
                     EptGoods tGoods = BeanUtil.toBean(goods, EptGoods.class);
                     tGoods.setUpdateBy(operName);
                     tGoods.setGoodsId(eptGoods.getGoodsId());
                     baseMapper.updateById(tGoods);
                     successNum++;
-                    successMsg.append("<br/>" + successNum + "、商品 " + goods.getGoodsName() + " 更新成功");
+                    successMsg.append("<br/>").append(successNum).append("、商品 ").append(goods.getGoodsName()).append(" 更新成功");
                 } else {
                     failureNum++;
-                    failureMsg.append("<br/>" + failureNum + "、商品 " + goods.getGoodsName() + " 已存在");
+                    failureMsg.append("<br/>").append(failureNum).append("、商品 ").append(goods.getGoodsName()).append(" 已存在");
                 }
             } catch (Exception e) {
                 failureNum++;
                 String msg = "<br/>" + failureNum + "、商品 " + goods.getGoodsName() + " 导入失败：";
-                failureMsg.append(msg + e.getMessage());
+                failureMsg.append(msg).append(e.getMessage());
                 log.error(msg, e);
             }
         }
@@ -222,9 +248,9 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     }
 
     /**
-     * @author zsj
      * @param goodsId 商品标识
      * @return 是否成功更新
+     * @author zsj
      * @DateTime 2022年10月27日 上午09:26
      * @serverComment 根据（修改过其信息的）商品Id批量更新与之关联的价签的图片相关信息（随后下发、刷新价签设备）
      */
@@ -383,5 +409,17 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }
 
         return true;
+    }
+
+    /**
+     * @author zsj
+     * @DateTime 2021年11月24日
+     * @serverComment
+     *			根据条码获得商品信息
+     * @return 查找到的对应的商品对象
+     */
+    @Override
+    public EptGoodsVo findGoodsByBarcode(String barCode) {
+        return this.getBaseMapper().findGoodsByBarcode(barCode);
     }
 }

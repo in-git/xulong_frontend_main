@@ -11,15 +11,15 @@ import XText from "@/views/core/components/x-text.vue";
 import { listResolution } from "@/api/resolution/resolution";
 import { listStation } from "@/api/station/station";
 import { getToken } from "@/utils/auth";
-import FileUpload from "@/components/FileUpload"
+import FileUpload from "@/components/FileUpload/index.vue";
 export default {
   name: "PriceTag",
-  components: { XText ,FileUpload},
+  components: { XText, FileUpload },
   data() {
     return {
       /* 批量上传 */
       batchUpload: {
-        title:"批量添加",
+        title: "批量添加",
         show: false,
         // 是否显示弹出层
         open: false,
@@ -155,11 +155,10 @@ export default {
     });
   },
   methods: {
-    downloadTemplate(){
-      this.$message.info("需要模板下载接口")
-      downloadTemplate({type:"import"}).then(res=>{
-        this.download(res.msg)
-      })
+    downloadTemplate() {
+      downloadTemplate({ type: "import" }).then((res) => {
+        this.download(res.msg);
+      });
     },
     getStationList() {
       listStation().then((res) => {

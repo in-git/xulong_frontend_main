@@ -37,8 +37,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * @description 前端图片处理后端化工具类
  * @author zsj
+ * @description 前端图片处理后端化工具类
  * @date Sep 21, 2022 Wed 9:42
  * @remark 包括模板预览、条形码、二维码等
  */
@@ -90,11 +90,11 @@ public class ImageBackendingUtils {
     }
 
     /**
-     * @datetime 2022年9月15日 下午14:06:27
-     * @comment 提取为公共方法on Sep 21, 2022 Wed 9:46
      * @param strImgFileFormat 预览图片的格式
      * @return String[]
-     *          0：输出图片时文件全路径；1：待返回前端的图片的url
+     * 0：输出图片时文件全路径；1：待返回前端的图片的url
+     * @datetime 2022年9月15日 下午14:06:27
+     * @comment 提取为公共方法on Sep 21, 2022 Wed 9:46
      */
     public static String[] preparePreview(String strImgFileFormat) {
         String[] strArrayReturn = new String[2];
@@ -143,9 +143,9 @@ public class ImageBackendingUtils {
     /**
      * 设置背景为指定颜色（工具方法）
      *
-     * @param g2d 画笔对象
-     * @param width 区域宽度度
-     * @param height 区域高度
+     * @param g2d     画笔对象
+     * @param width   区域宽度度
+     * @param height  区域高度
      * @param bgColor 背景色（字符串）
      */
     private static void setColor(Graphics2D g2d, int width, int height, String bgColor) throws NoSuchFieldException, IllegalAccessException {
@@ -164,9 +164,9 @@ public class ImageBackendingUtils {
     /**
      * 设置背景为指定颜色（工具方法）
      *
-     * @param g2d 画笔对象
-     * @param width 区域宽度度
-     * @param height 区域高度
+     * @param g2d     画笔对象
+     * @param width   区域宽度度
+     * @param height  区域高度
      * @param bgColor 背景色（字符串）
      */
     private static void setColor(Graphics2D g2d, int width, int height, Color bgColor) throws NoSuchFieldException, IllegalAccessException {
@@ -233,12 +233,12 @@ public class ImageBackendingUtils {
     /**
      * 获取含条形码的整张图（数组版本）
      *
-     * @param picWidth 整张图宽度
-     * @param picHeight 整张图高度
-     * @param codeImage 条形码图片
+     * @param picWidth   整张图宽度
+     * @param picHeight  整张图高度
+     * @param codeImage  条形码图片
      * @param codeStartX 条形码起始位置（横轴）
      * @param codeStartY 条形码起始位置（纵轴）
-     * @param bottomStr 底部文字
+     * @param bottomStr  底部文字
      * @param saveToPath 整体图片（很条形码）保存路径
      * @return 条形码图片对象
      * @remark @remark 为了切合实际业务需要而编写（Sep 21, 2022 Wed 11:15）
@@ -293,16 +293,16 @@ public class ImageBackendingUtils {
     /**
      * 获取条形码（对外调用；数组版本）
      *
-     * @param picWidth     整合图片的宽度
-     * @param picHeight    整合图片的高度
-     * @param codeValue    条形码内容
-     * @param codeStartX   条形码起始位置（横轴）
-     * @param codeStartY   条形码起始位置（纵轴）
-     * @param barWidth     条形码宽度
-     * @param barHeight    条形码高度
-     * @param barFGColor   条形码本身前景色
-     * @param barBGColor   条形码本身背景色
-     * @param saveToPath   条形码最终保存路径
+     * @param picWidth   整合图片的宽度
+     * @param picHeight  整合图片的高度
+     * @param codeValue  条形码内容
+     * @param codeStartX 条形码起始位置（横轴）
+     * @param codeStartY 条形码起始位置（纵轴）
+     * @param barWidth   条形码宽度
+     * @param barHeight  条形码高度
+     * @param barFGColor 条形码本身前景色
+     * @param barBGColor 条形码本身背景色
+     * @param saveToPath 条形码最终保存路径
      * @remark 为了切合实际业务需要而编写（Sep 21, 2022 Wed 11:03）
      */
     public static void getBarCodesFilePath(int picWidth, int picHeight, String[] codeValue, int[] codeStartX, int[] codeStartY, int[] barWidth, int[] barHeight, String[] barFGColor, String[] barBGColor, String saveToPath) throws IllegalAccessException, NoSuchFieldException, IOException {
@@ -361,10 +361,10 @@ public class ImageBackendingUtils {
     /**
      * 生成包含（单一）条形码的整张图（画布采用默认底色-白色）[辅助方法]
      *
-     * @param codeImage     条形码图片
-     * @param bottomStr     底部文字
-     * @param showText      是否在条形码底端显示其对应信息
-     * @param saveToPath    整体图片（很条形码）保存路径
+     * @param codeImage  条形码图片
+     * @param bottomStr  底部文字
+     * @param showText   是否在条形码底端显示其对应信息
+     * @param saveToPath 整体图片（很条形码）保存路径
      * @remark 整理于Sep 22, 2022 Thu 8:26
      */
     private static void genBasicBarCode(BufferedImage codeImage, String bottomStr, boolean showText, String saveToPath) throws NoSuchFieldException, IllegalAccessException, IOException {
@@ -433,9 +433,9 @@ public class ImageBackendingUtils {
     /**
      * 生成包含（单一）条形码的整张图（画布采用默认底色-白色）[辅助方法]
      *
-     * @param codeImage     条形码图片
-     * @param bottomStr     底部文字
-     * @param showText      是否在条形码底端显示其对应信息
+     * @param codeImage 条形码图片
+     * @param bottomStr 底部文字
+     * @param showText  是否在条形码底端显示其对应信息
      * @return 条形码图片对象
      * @remark 整理于Sep 27, 2022 Tue 9:15
      */
@@ -505,13 +505,13 @@ public class ImageBackendingUtils {
     /**
      * 生成（单一）条形码（对外调用）
      *
-     * @param codeValue     条形码内容
-     * @param barWidth      条形码宽度
-     * @param barHeight     条形码高度
-     * @param barFGColor    条形码本身前景色
-     * @param barBGColor    条形码本身背景色
-     * @param showText      是否在条形码底端显示其对应信息
-     * @param saveToPath    条形码最终保存路径
+     * @param codeValue  条形码内容
+     * @param barWidth   条形码宽度
+     * @param barHeight  条形码高度
+     * @param barFGColor 条形码本身前景色
+     * @param barBGColor 条形码本身背景色
+     * @param showText   是否在条形码底端显示其对应信息
+     * @param saveToPath 条形码最终保存路径
      * @remark 整理于Sep 22, 2022 Thu 8:28
      */
     public static void getBarCodeFilePath(String codeValue, int barWidth, int barHeight, String barFGColor, String barBGColor, boolean showText, String saveToPath) throws IllegalAccessException, NoSuchFieldException, IOException {
@@ -537,16 +537,16 @@ public class ImageBackendingUtils {
     /**
      * BitMatrix转BufferedImage
      *
-     * @param content           二维码内容
-     * @param width             二维码宽度
-     * @param height            二维码高度
-     * @param qrFGColor         二维码前景色
-     * @param qrBGColor         二维码背景色
+     * @param content   二维码内容
+     * @param width     二维码宽度
+     * @param height    二维码高度
+     * @param qrFGColor 二维码前景色
+     * @param qrBGColor 二维码背景色
      * @return BufferedImage    二维码的图片对象
-     * @throws WriterException  写出的异常
+     * @throws WriterException 写出的异常
      * @remark 此方法改编自：https://blog.csdn.net/qq_27292113/article/details/109101878
      */
-    private static BufferedImage genQrCodeBufferImage(String content, int width, int height, int qrFGColor, int qrBGColor) throws WriterException{
+    private static BufferedImage genQrCodeBufferImage(String content, int width, int height, int qrFGColor, int qrBGColor) throws WriterException {
         QRCodeWriter qrCodeWriter = new QRCodeWriter();
 
         // 定义二维码参数
@@ -568,19 +568,19 @@ public class ImageBackendingUtils {
     /**
      * BitMatrix转BufferedImage
      *
-     * @param content           二维码内容
-     * @param width             二维码宽度
-     * @param height            二维码高度
-     * @param margin            二维码边界宽度
-     * @param qrFGColor         二维码前景色
-     * @param qrBGColor         二维码背景色
+     * @param content   二维码内容
+     * @param width     二维码宽度
+     * @param height    二维码高度
+     * @param margin    二维码边界宽度
+     * @param qrFGColor 二维码前景色
+     * @param qrBGColor 二维码背景色
      * @return BufferedImage    二维码的图片对象
-     * @throws WriterException  写出的异常
+     * @throws WriterException 写出的异常
      * @datetime Oct 24，2022 Mon 9:18
      * @remark 此方法改编自：https://blog.csdn.net/qq_27292113/article/details/109101878
-     *  此方法为重载方法
+     * 此方法为重载方法
      */
-    private static BufferedImage genQrCodeBufferImage(String content, int width, int height, int margin, int qrFGColor, int qrBGColor) throws WriterException{
+    private static BufferedImage genQrCodeBufferImage(String content, int width, int height, int margin, int qrFGColor, int qrBGColor) throws WriterException {
         QRCodeWriter qrCodeWriter = new QRCodeWriter();
 
         // 定义二维码参数
@@ -603,14 +603,14 @@ public class ImageBackendingUtils {
     /**
      * 获取二维码的BufferedImage并写入指定位置
      *
-     * @param content       二维码内容
-     * @param qrCodeWidth   二维码宽度
-     * @param qrCodeHeight  二维码高度
-     * @param qrFGColor     二维码前景色
-     * @param qrBGColor     二维码背景色
-     * @param filePath      二维码输出文件路径
+     * @param content      二维码内容
+     * @param qrCodeWidth  二维码宽度
+     * @param qrCodeHeight 二维码高度
+     * @param qrFGColor    二维码前景色
+     * @param qrBGColor    二维码背景色
+     * @param filePath     二维码输出文件路径
      * @throws WriterException, NoSuchFieldException, IllegalAccessException, IOException
-     *  抛出的异常列表
+     *                          抛出的异常列表
      * @remark 根据业务需求编写（改为使用下一个重载方法）
      */
     public static void getQrCodeFilePath(String content, int qrCodeWidth, int qrCodeHeight, String qrFGColor, String qrBGColor, String filePath) throws WriterException, NoSuchFieldException, IllegalAccessException, IOException {
@@ -620,14 +620,14 @@ public class ImageBackendingUtils {
             Field fieldFGColor = Color.class.getField(qrFGColor);
             colorQrFG = (Color) fieldFGColor.get(null);
         } else {
-            colorQrFG = new Color(0,0,0,0); //透明色
+            colorQrFG = new Color(0, 0, 0, 0); //透明色
         }
 
         if (!qrBGColor.toLowerCase().equals("transparent")) {
             Field fieldBGColor = Color.class.getField(qrBGColor);
             colorQrBG = (Color) fieldBGColor.get(null);
         } else {
-            colorQrBG = new Color(0,0,0,0); //...
+            colorQrBG = new Color(0, 0, 0, 0); //...
         }
 
         // 建立底图
@@ -649,18 +649,18 @@ public class ImageBackendingUtils {
     /**
      * 获取二维码的BufferedImage并写入指定位置
      *
-     * @param content       二维码内容
-     * @param qrCodeWidth   二维码宽度
-     * @param qrCodeHeight  二维码高度
-     * @param margin        二维码边界宽度
-     * @param qrFGColor     二维码前景色
-     * @param qrBGColor     二维码背景色
-     * @param filePath      二维码输出文件路径
+     * @param content      二维码内容
+     * @param qrCodeWidth  二维码宽度
+     * @param qrCodeHeight 二维码高度
+     * @param margin       二维码边界宽度
+     * @param qrFGColor    二维码前景色
+     * @param qrBGColor    二维码背景色
+     * @param filePath     二维码输出文件路径
      * @throws WriterException, NoSuchFieldException, IllegalAccessException, IOException
-     *  抛出的异常列表
+     *                          抛出的异常列表
      * @datetime Oct 24，2022 Mon 9:13
      * @remark 根据业务需求编写
-     *  此方法为重载方法
+     * 此方法为重载方法
      */
     public static void getQrCodeFilePath(String content, int qrCodeWidth, int qrCodeHeight, int margin, String qrFGColor, String qrBGColor, String filePath) throws WriterException, NoSuchFieldException, IllegalAccessException, IOException {
         Color colorQrFG, colorQrBG;
@@ -669,14 +669,14 @@ public class ImageBackendingUtils {
             Field fieldFGColor = Color.class.getField(qrFGColor);
             colorQrFG = (Color) fieldFGColor.get(null);
         } else {
-            colorQrFG = new Color(0,0,0,0); //透明色
+            colorQrFG = new Color(0, 0, 0, 0); //透明色
         }
 
         if (!qrBGColor.toLowerCase().equals("transparent")) {
             Field fieldBGColor = Color.class.getField(qrBGColor);
             colorQrBG = (Color) fieldBGColor.get(null);
         } else {
-            colorQrBG = new Color(0,0,0,0); //...
+            colorQrBG = new Color(0, 0, 0, 0); //...
         }
 
         // 建立底图
@@ -698,8 +698,9 @@ public class ImageBackendingUtils {
 
     /**
      * 绘制形状
+     *
      * @param bufImage 画布对象
-     * @param region 形状对象
+     * @param region   形状对象
      * @return 经在其绘制形状的（最新）画布对象
      * @remark Sep 27, 2022 Tue 8:30
      */
@@ -741,7 +742,7 @@ public class ImageBackendingUtils {
         // 设置框型背景色
         if (StrUtil.isNotEmpty(strBgColor)) {
             if (strBgColor.equals("transparent")) {
-                colorShapeBG = new Color(0,0,0,0); //设为透明
+                colorShapeBG = new Color(0, 0, 0, 0); //设为透明
             } else {
                 colorShapeBG = (Color) Color.class.getField(strBgColor).get(null);
             }
@@ -914,7 +915,7 @@ public class ImageBackendingUtils {
         if (StrUtil.isNotEmpty(strBgColor) && !strBgColor.toLowerCase().equals("transparent")) {
             colorBG = (Color) Color.class.getField(strBgColor).get(null); //文本背景色
         } else {
-            colorBG = new Color(0,0,0,0); //...（即：背景置为[完全]透明色）
+            colorBG = new Color(0, 0, 0, 0); //...（即：背景置为[完全]透明色）
         }
 
         AttributedString attrString = new AttributedString(strText);
@@ -936,8 +937,12 @@ public class ImageBackendingUtils {
         int iTextLength = fm.stringWidth(strText);
         //int iFontHeight = fm.getHeight();
         // 下面的iMiniOffset_Y曾使用：+(int)(fm.getHeight() * (5.0 / 6))、+(iTextRectHeight - iFontSize) / 2 + iFontSize)和+iFontSize
-        int iMiniOffset_X = (iTextRectWidth - iTextLength) / 2, iMiniOffset_Y = (iTextRectHeight - iFontSize) / 2 + (int) (iFontSize * (5.0 / 6));
+        int iMiniOffset_X = (iTextRectWidth - iTextLength) / 2, iMiniOffset_Y = (iTextRectHeight - iFontSize) / 2 + (int) (iFontSize * (5.0 / 6)); //
         int iFinalX = iX + iMiniOffset_X, iFinalY = iY + iMiniOffset_Y;
+
+        if (iFontSize >= 18 && iFontSize <= 24) {
+            iFinalY += 4;
+        }
 
         // 绘制文本的外围框
         //g2D.drawRect(iX, iY, iTextRectWidth, iTextRectHeight); //不应绘制
@@ -973,7 +978,7 @@ public class ImageBackendingUtils {
             }
 
             if (StringUtils.equalsAnyIgnoreCase(strLocateId, "flex-q", "flex-w", "flex-e")) { //第一行，特别处理
-                iMiniOffset_Y += (iFontSize / 2 + 8);
+                iMiniOffset_Y += (iFontSize / 3 + 2);
             }
 
             iFinalX = iX + iMiniOffset_X;
@@ -992,7 +997,7 @@ public class ImageBackendingUtils {
      * 绘制条形码
      *
      * @param bufImage 画布对象
-     * @param region 内嵌区域对象（条形码）
+     * @param region   内嵌区域对象（条形码）
      * @return 经在其绘制条形码的（最新）画布对象
      * @remark Sep 27, 2022 Tue 8:56
      */
@@ -1062,7 +1067,7 @@ public class ImageBackendingUtils {
      * 绘制二维码
      *
      * @param bufImage 画布对象
-     * @param region 内嵌区域对象（二维码）
+     * @param region   内嵌区域对象（二维码）
      * @return 经在其绘制二维码的（最新）画布对象
      * @throws NoSuchFieldException
      * @throws IllegalAccessException
@@ -1127,7 +1132,7 @@ public class ImageBackendingUtils {
      * 0：图片对象1（含黑、白两色）；1：图片对象2（含彩、白两色）
      * @datetime Sep 30，2022 Fri 13:50
      * @remark 自动感知到（除了黑、白色之外的）第三种颜色（彩色）
-     *  对内辅助方法，对于png图片比较有效
+     * 对内辅助方法，对于png图片比较有效
      */
     private static BufferedImage[] extractImagePixels(BufferedImage bufImage) {
         BufferedImage[] bufImagesRet = new BufferedImage[2];
@@ -1173,7 +1178,7 @@ public class ImageBackendingUtils {
      * @return 经拆解的两个图片的Base64字符串
      * @datetime Sep 30，2022 Fri 13:52
      * @remark 若需输出非Data URI格式的Base64串，则调ImgUtil.toBase64()方法
-     *  对内辅助方法
+     * 对内辅助方法
      */
     private static String[] getBase64OfExtractedBufImg(BufferedImage bufImage) {
         String[] strArrayRet = new String[2];
@@ -1189,12 +1194,12 @@ public class ImageBackendingUtils {
     /**
      * 返回源图片已拆分为（2个）像素点对象的Base64字符串（Data URI格式）
      *
-     * @param bufImage 源图片对象
+     * @param bufImage  源图片对象
      * @param imageType 源图片格式类型（如，png、jpg等）
      * @return 经拆解的两个图片的Base64字符串
      * @datetime Oct 03，2022 Mon 10:21
      * @remark 若需输出非Data URI格式的Base64串，则调ImgUtil.toBase64()方法
-     *  此方法为重载方法
+     * 此方法为重载方法
      */
     private static String[] getBase64OfExtractedBufImg(BufferedImage bufImage, String imageType) {
         String[] strArrayRet = new String[2];
@@ -1229,7 +1234,7 @@ public class ImageBackendingUtils {
     /**
      * 获得指定url的图片的（2个）拆分图片对象的Base64字符串（Data URI格式，拼接）
      *
-     * @param imageURL 来源图片的url地址
+     * @param imageURL  来源图片的url地址
      * @param imageType 来源图片的类型
      * @return 拼接起来的Base64字符串（以#分割）
      * @datetime Oct 03，2022 Mon 10:44
@@ -1250,10 +1255,10 @@ public class ImageBackendingUtils {
     /**
      * 获得指定url的图片的（2个）拆分图片对象的Base64字符串（Data URI格式，拼接）
      *
-     * @param imageURL 来源图片的url地址
+     * @param imageURL  来源图片的url地址
      * @param imageType 来源图片的类型
-     * @param toRotate 来源图片是否要旋转处理
-     * @param degree 来源图片旋转处理的度数（单位：角度）
+     * @param toRotate  来源图片是否要旋转处理
+     * @param degree    来源图片旋转处理的度数（单位：角度）
      * @return 拼接起来的Base64字符串（以#分割）
      * @datetime Oct 14，2022 Fri 11:48
      * @remark 此方法为重载方法
@@ -1264,7 +1269,7 @@ public class ImageBackendingUtils {
         BufferedImage image = ImgUtil.read(new URL(imageURL));
 
         if (toRotate) {
-            image = (BufferedImage)ImgUtil.rotate(image, degree);
+            image = (BufferedImage) ImgUtil.rotate(image, degree);
         }
 
         String[] strArrayBase64 = getBase64OfExtractedBufImg(image, imageType);
@@ -1277,7 +1282,7 @@ public class ImageBackendingUtils {
     /**
      * 获得指定url的图片的（2个）拆分图片对象的Base64字符串（Data URI格式，拼接）
      *
-     * @param image 来源图片对象
+     * @param image     来源图片对象
      * @param imageType 源图片格式类型（如，png、jpg等）
      * @return 拼接起来的Base64字符串（以#分割）
      * @datetime Oct 03，2022 Mon 10:26
@@ -1295,10 +1300,10 @@ public class ImageBackendingUtils {
     /**
      * 获得指定url的图片的（2个）拆分图片对象的Base64字符串（Data URI格式，拼接）
      *
-     * @param image 来源图片对象
+     * @param image     来源图片对象
      * @param imageType 源图片格式类型（如，png、jpg等）
-     * @param toRotate 来源图片是否要旋转处理
-     * @param degree 来源图片旋转处理的度数（单位：角度）
+     * @param toRotate  来源图片是否要旋转处理
+     * @param degree    来源图片旋转处理的度数（单位：角度）
      * @return 拼接起来的Base64字符串（以#分割）
      * @datetime Oct 14，2022 Fri 16:03
      * @remark 此重载方法暂未使用
@@ -1307,7 +1312,7 @@ public class ImageBackendingUtils {
         String strBase64Ret;
 
         if (toRotate) {
-            image = (BufferedImage)ImgUtil.rotate(image, degree);
+            image = (BufferedImage) ImgUtil.rotate(image, degree);
         }
 
         String[] strArrayBase64 = getBase64OfExtractedBufImg(image, imageType);
@@ -1320,7 +1325,7 @@ public class ImageBackendingUtils {
     /**
      * 根据模板的图片地址生成其preview字段值（Base64串，Data URI格式）
      *
-     * @param imageURL 模板的图片url
+     * @param imageURL  模板的图片url
      * @param imageType 源图片格式类型（如，png、jpg等）
      * @return 对应的preview字段值（Base64串）
      * @throws MalformedURLException
@@ -1335,4 +1340,6 @@ public class ImageBackendingUtils {
 
         return strBase64Ret;
     }
+
+
 }

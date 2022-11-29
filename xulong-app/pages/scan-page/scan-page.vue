@@ -7,13 +7,15 @@
 						<uni-icons type="plus-filled" size="48"></uni-icons>
 					</view>
 					<view class="flex flex-s h-100" v-else>
-						<uni-card :title="tagInfo.tagCode" extra="额外信息" margin="0px">
+						<uni-card :title="tagInfo.tagCode" margin="0px">
 							<uni-list>
 								<uni-list-item title="价签颜色" :rightText="tagInfo.tagColor"></uni-list-item>
 								<uni-list-item title="绑定的商品" :rightText="tagInfo.goodsName"></uni-list-item>
 							</uni-list>
 							<template #actions>
-								<button size="mini" @click="scanDeviceCode">重新扫描</button>
+								<view class="text-center">
+									<button size="mini" @click="scanDeviceCode">重新扫描</button>
+								</view>
 							</template>
 						</uni-card>
 					</view>
@@ -26,14 +28,18 @@
 						<uni-icons type="plus-filled" size="48"></uni-icons>
 					</view>
 					<view class="flex flex-s h-100" v-else>
-						<view class="">
-							<view class="inline-block">
-								{{tagInfo.goodsId}}
-							</view>
-							<view>
-								<button size="mini" @click="scanGoodsCode">重新扫描</button>
-							</view>
-						</view>
+						<uni-card :title="goodsInfo.goodsName" margin="0px">
+							<uni-list>
+								<uni-list-item title="零售价" :rightText="goodsInfo.retailPrice+''"></uni-list-item>
+								<uni-list-item title="促销价" :rightText="goodsInfo.salePrice+''"></uni-list-item>
+								<uni-list-item title="会员价" :rightText="goodsInfo.memberPrice+''"></uni-list-item>
+							</uni-list>
+							<template #actions>
+								<view class="text-center">
+									<button size="mini" @click="scanGoodsCode">重新扫描</button>
+								</view>
+							</template>
+						</uni-card>
 					</view>
 				</view>
 			</uni-card>
@@ -60,6 +66,7 @@
 <script>
 	import {
 		clickTplPreviewWithGoods,
+		findGoodsByBarcode,
 		getGoods,
 		getPriceTag,
 		getTagInfoByCode,
@@ -88,10 +95,6 @@
 		},
 		onLoad() {
 			barcodeModel.initScan((ret) => {
-				modal.toast({
-					message: ret,
-					duration: 1.5
-				});
 			});
 
 		},
@@ -101,15 +104,22 @@
 			globalEvent.addEventListener('iDataBarcodeEvent', (e) => {
 				var {
 					barcode
-				} = e
+				} = e;
+				
+				
+				// 如果是价签
 				if (this.tagInfo.type == "tag") {
-					console.log(barcode, "barcodebarcode");
 					getTagInfoByCode({
 						tagCode: barcode
 					}).then(res => {
 						var data = res.data
-						if (data) {
-							this.tagInfo = data
+						if (!!data) {
+							this.tagInfo = data;
+							// 查询商品信息
+							getGoods(this.tagInfo.goodsId).then(data => {
+								console.log(data);
+								this.goodsInfo = data.data
+							})
 						}
 						// 如果没有查询到信息
 						if (!data) {
@@ -117,15 +127,26 @@
 						}
 					})
 					this.tagInfo.tagCode = barcode + ''
-				} else if (this.tagInfo.type == "goods") {
-
+				} 
+				
+				// 如果是商品
+				else if (this.tagInfo.type == "goods") {
+				
 					this.tagInfo.goodsId = barcode + ''
+					findGoodsByBarcode({
+						barCode: barcode
+					}).then(res => {
+						if (!res.data) {
+							uni.showToast({
+								title: "没有找到商品"
+							})
+							return
+						}
+						this.goodsInfo = res.data;
+						console.log(res);
+					})
 				}
 
-				getGoods(barcode).then(res => {
-					this.goodsInfo = res.data;
-					console.log(this.goodsInfo);
-				})
 				// modal.toast({
 				// 	message: "收到条码：" + barcode,
 				// 	duration: 1.5
