@@ -11,7 +11,7 @@ import XText from "@/views/core/components/x-text.vue";
 import { listResolution } from "@/api/resolution/resolution";
 import { listStation } from "@/api/station/station";
 import { getToken } from "@/utils/auth";
-import FileUpload from "@/components/FileUpload";
+import FileUpload from "@/components/FileUpload/index.vue";
 export default {
   name: "PriceTag",
   components: { XText, FileUpload },
