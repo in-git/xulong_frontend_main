@@ -142,6 +142,7 @@ export default {
         const obj = getById.call(this, this.id);
         obj.src = base64;
         this.closeImageBox();
+        this.$bus.$emit("upload",true)
       };
     },
   },

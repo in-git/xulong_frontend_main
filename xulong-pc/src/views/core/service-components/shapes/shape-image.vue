@@ -81,12 +81,20 @@ export default {
       sourceImage: "",
     };
   },
-  mounted() {},
+  mounted() {
+    this.$bus.$on("upload", () => {
+      var currentObject = getById.call(this, this.id);
+      console.log(currentObject, "currentObject");
+      currentObject.cache.source = currentObject.src;
+      this.showConfig = true;
+    });
+  },
   methods: {
     /* 删除图片，不删组件 */
     deleteImageSrc() {
       var currentObject = getById.call(this, this.id);
       currentObject.src = "";
+      this.showConfig = false;
     },
     /* 当上传完成出发 */
     uploadFinished() {
@@ -120,7 +128,6 @@ export default {
       handler() {
         var currentObject = getById.call(this, this.id);
         this.showConfig = currentObject.src.length > 0;
-        this.sourceImage = currentObject.src;
       },
       immediate: true,
     },
@@ -134,6 +141,10 @@ export default {
       /* 爲真 */
       if (value) {
         currentObject.cache.mode = true;
+        if (currentObject.cache.ditheredSrc.length > 0) {
+          currentObject.src= currentObject.cache.ditheredSrc 
+          return;
+        }
         dithered({
           str: currentObject.src,
         }).then((res) => {
@@ -141,7 +152,7 @@ export default {
           currentObject.src = res.data;
         });
       } else {
-        currentObject.src = this.sourceImage;
+        currentObject.src = currentObject.cache.source;
       }
     },
   },
