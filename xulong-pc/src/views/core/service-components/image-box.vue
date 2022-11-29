@@ -1,6 +1,6 @@
 <template>
   <div class="image-box flex flex-s">
-    <div class="inner p-4 border-2 flex flex-col gr-4">
+    <div class="inner  p-4 border-2 flex flex-col gr-4 ">
       <div class="nav-head flex justify-between">
         <span>选择图片</span>
         <div>
@@ -19,8 +19,9 @@
             <li
               v-for="(item, key) in typeList"
               :key="key"
-              :class="{ active: key === nav.active }"
+              :class="{ active: key === active }"
               class="cursor-pointer"
+              @click="selectType(item, key)"
             >
               {{ item.text }}
             </li>
@@ -31,7 +32,7 @@
           <ul class="p-2 flex flex-wrap gr-2 image-list justify-between">
             <li
               class="overflow-hidden flex flex-s p-2 border-1 cursor-pointer"
-              v-for="(item, n) in nav.list"
+              v-for="(item, n) in currentItem.items"
               :key="n"
               @click="selectImage(item)"
             >
@@ -55,22 +56,28 @@ let typeList = [];
 const requireAll = (requireContext) => {
   const typeNameList = [
     {
-      key: "fruit",
+      type: "fruit",
       text: "水果",
+      items: [],
+    },
+    {
+      type: "brand",
+      text: "品牌",
+      items: [],
     },
   ];
-  var path = requireContext.keys().map((item) => {
+  return requireContext.keys().map((item) => {
     item = item.replace(/\.\//, "").split("/");
+
     var type = item[0];
     var name = item[1];
     typeList.push(
       typeNameList.find((e) => {
-        if (e.key === type) {
+        if (e.type === type) {
           return e;
         }
       })
     );
-    console.log();
     let origin = window.location.origin + "/epts/static/";
     return {
       type,
@@ -78,16 +85,26 @@ const requireAll = (requireContext) => {
       src: origin + type + "/" + name,
     };
   });
-  return path;
 };
 var navList = requireAll(images);
+typeList = typeList.filter((item) => {
+  navList.forEach((e) => {
+    console.log(e.type, item.type);
+    if (e.type === item.type) {
+      item.items.push(e);
+    }
+  });
+  return item;
+});
+console.log(typeList);
 export default {
   data() {
     return {
+      active: 0,
       typeList,
+      currentItem: typeList[0],
       nav: {
         list: navList,
-        active: 0,
         type: "fruit",
       },
     };
@@ -95,6 +112,10 @@ export default {
   methods: {
     closeImageBox() {
       closeImageBox.call(this);
+    },
+    selectType(item, key) {
+      this.currentItem = item;
+      this.active = key;
     },
     selectImage(item) {
       var img = new Image();
@@ -170,8 +191,9 @@ export default {
     height: 100%;
   }
   li {
-    flex-basis: 100px;
+    flex-basis: 80px;
     height: 80px;
+    background-color: transparent;
     border: 2px solid #fff;
   }
 }

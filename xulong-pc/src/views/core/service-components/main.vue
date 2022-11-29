@@ -88,14 +88,6 @@
                 class="w-100 h-100 text"
                 :class="[{ 'item-active': item.isActive }, 'fixed']"
               ></div>
-              <!-- <textarea
-                  v-else
-                  class="w-100 h-100"
-                  @blur="textComfirm(item)"
-                  v-model="item.text"
-                  :style="{ color: item.color }"
-                >
-                </textarea> -->
             </div>
 
             <!-- 字体 -->
@@ -139,7 +131,7 @@
                 :class="[{ 'item-active': item.isActive }, 'fixed']"
               >
                 <div>
-                  <div class="flex align-center justify-center">
+                  <div class="flex align-center justify-center text-12">
                     <el-button type="text" size="mini" @click="uploadFile">
                       点击
                     </el-button>
@@ -150,7 +142,7 @@
                       </el-button>
                     </div>
                   </div>
-                  <div class="mt-4">图片到这里上传</div>
+                  <div class="mt-4 text-nowrap text-12">图片到这里上传</div>
                 </div>
               </div>
 
