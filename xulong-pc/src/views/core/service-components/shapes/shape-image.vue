@@ -5,10 +5,12 @@
     </div>
     <div v-else>
       <ConfigPanel title="图形配置">
-        <el-checkbox v-model="comparison">
-          <span v-if="!comparison">原图</span>
-          <span v-else>算法优化图</span>
-        </el-checkbox>
+        <el-switch
+          v-model="comparison"
+          active-text=" 算法优化图"
+          inactive-text="原图"
+        >
+        </el-switch>
       </ConfigPanel>
 
       <ConfigPanel title="操作">
@@ -76,6 +78,7 @@ export default {
           value: "黑白",
         },
       ],
+      sourceImage: "",
     };
   },
   mounted() {},
@@ -117,7 +120,7 @@ export default {
       handler() {
         var currentObject = getById.call(this, this.id);
         this.showConfig = currentObject.src.length > 0;
-        this.showConfig = true;
+        this.sourceImage = currentObject.src;
       },
       immediate: true,
     },
@@ -127,9 +130,10 @@ export default {
     comparison(value) {
       var currentObject = getById.call(this, this.id);
       /* 将源地址src保存下来 */
-      currentObject.cache.source = currentObject.src;
+
       /* 爲真 */
       if (value) {
+        currentObject.cache.mode = true;
         dithered({
           str: currentObject.src,
         }).then((res) => {
@@ -137,7 +141,7 @@ export default {
           currentObject.src = res.data;
         });
       } else {
-        currentObject.src = currentObject.cache.source;
+        currentObject.src = this.sourceImage;
       }
     },
   },

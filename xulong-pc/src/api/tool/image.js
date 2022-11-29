@@ -20,7 +20,7 @@ export function createBarcode(data) {
 
 export function dithered(data) {
   return request({
-    url: "demo/image",
+    url: "v2/image/floyd",
     method: "post",
     data: data,
   });

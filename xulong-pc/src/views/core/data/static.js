@@ -128,6 +128,7 @@ export default [
         source: "",
         /* 优化后的地址 */
         ditheredSrc: "",
+        mode: true,
       },
     },
   },
