@@ -470,8 +470,10 @@
                 v-if="modeOfView == 'preview-image'"
               >
                 <el-image
+                  v-loading="binding.imageLoading"
                   :src="binding.preview"
-                  style="width: 280px"
+                  style="width: 280px; min-height: 120px"
+                  @load="binding.imageLoading = false"
                   :preview-src-list="[binding.preview, binding.preview]"
                   :key="binding.preview"
                 >

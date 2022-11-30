@@ -161,7 +161,7 @@ export default {
       setStage.call(this, this.stage);
       return;
     } else {
-      this.fullscreenLoading=true
+      this.fullscreenLoading = true;
       /* 如果模板数据存在 */
       getTemplate(templateId).then((res) => {
         if (!res.data) {
@@ -175,7 +175,7 @@ export default {
         setStage.call(this, stage);
         stageToCenter.call(this);
         setTemplateList.call(this, templateList);
-         this.fullscreenLoading=false
+        this.fullscreenLoading = false;
       });
     }
   },

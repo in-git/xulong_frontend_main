@@ -61,6 +61,7 @@ export default {
         headers: { Authorization: "Bearer " + getToken() },
         // 上传的地址
         url: process.env.VUE_APP_BASE_API + "/goods/goods/importGoods",
+
       },
       light: {
         show: false,
@@ -144,6 +145,7 @@ export default {
         data: null,
         /* 预览图 */
         preview: "",
+        imageLoading: true,
       },
       /* 模板相关配置 */
       template: {
@@ -373,6 +375,7 @@ export default {
     clickTplPreviewWithGoods(v) {
       // this.showPreviewImage();
       this.binding.data.templateId = v.templateId;
+      this.binding.imageLoading = true;
       clickTplPreviewWithGoods({
         templateId: v.templateId,
         goodsId: this.binding.data.goodsId,

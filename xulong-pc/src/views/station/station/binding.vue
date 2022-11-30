@@ -1,35 +1,13 @@
 <template>
   <div class="binding px-4 mt-4">
-    <el-card>
-      <div class="mb-4 flex justify-between align-center">
-        <div>
-          <el-button
-            @click="goBack"
-            size="mini"
-            icon="el-icon-back"
-            circle
-          ></el-button>
-        </div>
-      </div>
-      <el-table :data="stationList" border fit>
-        <el-table-column prop="stationNum" label="基站编号" width="180">
-        </el-table-column>
-        <el-table-column prop="stationName" label="基站名" width="180">
-        </el-table-column>
-        <el-table-column prop="stationIp" label="地址"> </el-table-column>
-        <el-table-column prop="stationIp" label="操作">
-          <template slot-scope="scope">
-            <el-button type="text" @click="deleteStation(scope)" size="small">
-              删除
-            </el-button>
-          </template>
-        </el-table-column>
-      </el-table>
-    </el-card>
-    <el-divider>选择价签</el-divider>
-
     <!-- 这里读取当前区域下所有的价签 -->
     <el-card>
+      <el-button
+        @click="goBack"
+        size="mini"
+        icon="el-icon-back"
+        circle
+      ></el-button>
       <div class="flex justify-between align-center">
         <div>选择价签</div>
         <el-button @click="tagListForm.show = true" size="small" class="mb-4">
@@ -37,9 +15,8 @@
         </el-button>
       </div>
       <el-table :data="areaTagListTable.tagList" style="width: 100%">
-        <el-table-column prop="tagCode" label="价签ID" width="180">
-        </el-table-column>
-        <el-table-column prop="resolutionDesc" label="价签尺寸" width="180">
+        <el-table-column prop="tagCode" label="价签ID"> </el-table-column>
+        <el-table-column prop="resolutionDesc" label="价签尺寸">
         </el-table-column>
         <el-table-column prop="tagColor" label="颜色"> </el-table-column>
         <el-table-column prop="templateName" label="操作">
@@ -69,9 +46,8 @@
     >
       <el-card>
         <el-table :data="priceTagList" style="width: 100%">
-          <el-table-column prop="tagCode" label="价签ID" width="180">
-          </el-table-column>
-          <el-table-column prop="resolutionDesc" label="价签尺寸" width="180">
+          <el-table-column prop="tagCode" label="价签ID"> </el-table-column>
+          <el-table-column prop="resolutionDesc" label="价签尺寸">
           </el-table-column>
           <el-table-column prop="tagColor" label="颜色"> </el-table-column>
           <el-table-column prop="templateName" label="操作">
