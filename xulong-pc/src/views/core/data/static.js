@@ -129,6 +129,8 @@ export default [
         /* 优化后的地址 */
         ditheredSrc: "",
         mode: true,
+        /* 黑白图 */
+        wbImage: "",
       },
     },
   },

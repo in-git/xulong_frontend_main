@@ -109,7 +109,6 @@ import { uuid } from "../mixin/utils";
 import { mapGetters } from "vuex";
 import { add } from "../mixin/store";
 import { listField } from "@/api/goods/field";
-import { deepClone } from "@/utils";
 
 export default {
   data() {

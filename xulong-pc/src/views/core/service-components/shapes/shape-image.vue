@@ -45,12 +45,21 @@
           ></el-button>
         </el-tooltip>
       </ConfigPanel>
+
+      <ConfigPanel title="本地转换">
+        <el-tooltip content="仅本地预览">
+          <el-button size="mini" type="text" @click="toBlack">黑白</el-button>
+        </el-tooltip>
+        <el-button size="mini" @click="resetImage">原图</el-button>
+      </ConfigPanel>
     </div>
     <ConfigPanel title="图库">
       <el-button size="mini" type="primary" @click="showImageBox">
         打开图库
       </el-button>
     </ConfigPanel>
+
+    <canvas id="image-canvas" hidden></canvas>
   </div>
 </template>
 
@@ -85,15 +94,68 @@ export default {
   mounted() {
     var currentObject = getById.call(this, this.id);
     currentObject.cache.source = currentObject.src;
+
+    /* 当文件上传上来的时候 */
     this.$bus.$on("upload", () => {
       var currentObject = getById.call(this, this.id);
+      console.log(currentObject.cache);
       currentObject.cache.source = currentObject.src;
       this.showConfig = true;
       this.comparison = false;
-      currentObject.cache.ditheredSrc = "";
     });
   },
   methods: {
+    /* 复原图片 */
+    resetImage() {
+      var currentObject = getById.call(this, this.id);
+      currentObject.src = currentObject.cache.source;
+      this.comparison = false;
+      currentObject.cache.ditheredSrc = "";
+    },
+    toBlack() {
+      var currentObject = getById.call(this, this.id);
+      var canvas = document.getElementById("image-canvas");
+      var image = new Image();
+      image.src = currentObject.src;
+      const ctx = canvas.getContext("2d");
+      image.onload = () => {
+        canvas.width = image.width;
+        canvas.height = image.height;
+        ctx.drawImage(image, 0, 0);
+        var imageData = ctx.getImageData(0, 0, image.width, image.height);
+        var data = imageData.data;
+        for (let i = 0; i < data.length; i += 4) {
+          let r = data[i];
+          let g = data[i + 1];
+          let b = data[i + 2];
+
+          let gray = (r + g + b) / 3;
+          if (gray < 128 && r < 100 && r + g + b < 200) {
+            data[i] = 0;
+            data[i + 1] = 0;
+            data[i + 2] = 0;
+            if (Math.random() > 0.999) {
+              data[i] = 255;
+              data[i + 1] = 255;
+              data[i + 2] = 255;
+            }
+          } else {
+            data[i] = 255;
+            data[i + 1] = 255;
+            data[i + 2] = 255;
+            if (Math.random() > 0.99) {
+              data[i] = 0;
+              data[i + 1] = 0;
+              data[i + 2] = 0;
+            }
+          }
+        }
+        ctx.putImageData(imageData, 0, 0);
+        var base64 = canvas.toDataURL("image/png", 1);
+        currentObject.src = base64;
+        currentObject.cache.wbImage = base64;
+      };
+    },
     /* 删除图片，不删组件 */
     deleteImageSrc() {
       var currentObject = getById.call(this, this.id);
@@ -120,6 +182,10 @@ export default {
     /* 下载算法优化图 */
     downloadDitheredSrc() {
       var currentObject = getById.call(this, this.id);
+      if(!currentObject.cache.ditheredSrc){
+        this.$message.warning("当前没有存储优化图")
+        return
+      }
       downloadFile(currentObject.cache.ditheredSrc, "download.png");
     },
   },

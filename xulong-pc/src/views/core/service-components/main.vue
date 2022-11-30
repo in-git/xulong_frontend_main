@@ -122,7 +122,7 @@
                 class="w-100 h-100"
                 @blur="textComfirm(item)"
                 v-model="item.text"
-                :style="{ height: item.h + 'px', color: item.color }"
+                :style="{ height: item.h + 'px', width: item.w + 'px' }"
               >
               </textarea>
             </div>
@@ -139,7 +139,7 @@
                 :class="[{ 'item-active': item.isActive }, 'fixed']"
               >
                 <div>
-                  <div class="flex align-center justify-center ">
+                  <div class="flex align-center justify-center">
                     <el-button type="text" size="mini" @click="uploadFile">
                       点击
                     </el-button>

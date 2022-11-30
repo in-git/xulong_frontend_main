@@ -359,6 +359,7 @@
                 @click="clickTplPreviewWithGoods(v, k)"
                 :class="{ active: v.templateId === binding.data.templateId }"
                 :style="{ backgroundImage: `url('${v.imgSrc}')` }"
+                @dblclick="fastSendSave(v)"
               >
                 <div
                   class="template-name px-2 text-gray justify-between flex align-center"

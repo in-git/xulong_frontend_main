@@ -25,7 +25,7 @@ export default {
     if (!isFirstLogin) {
       console.log("第一次登陆");
       this.help.show = true;
-      localStorage.setItem("persistence",true)
+      localStorage.setItem("persistence", true);
     }
   },
   components: {
@@ -225,6 +225,12 @@ export default {
     };
   },
   methods: {
+    /* 双击快速下发，跳过预览 */
+    fastSendSave(v) {
+      this.binding.data.templateId = v.templateId;
+      this.saveAndSend();
+    },
+    /* 升级硬件 */
     upgrade() {
       downloadTemplate({ type: "bind" }).then((res) => {
         this.download(res.msg);
@@ -370,11 +376,13 @@ export default {
       });
     },
     saveAndSend() {
-      saveAndSend(this.binding.data).then((res) => {
-        console.log(res);
-      }).catch(err=>{
-        console.log(err);
-      })
+      saveAndSend(this.binding.data)
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
       this.closeBindingView();
       this.$message.success("成功下发");
     },

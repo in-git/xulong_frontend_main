@@ -1,13 +1,17 @@
 <template>
-  <div class="binding px-4">
+  <div class="binding px-4 mt-4">
     <el-card>
       <div class="mb-4 flex justify-between align-center">
         <div>
-          <el-button @click="goBack">返回区域管理</el-button>
+          <el-button
+            @click="goBack"
+            size="mini"
+            icon="el-icon-back"
+            circle
+          ></el-button>
         </div>
-        <el-button disabled>新增基站</el-button>
       </div>
-      <el-table :data="stationList" style="width: 100%">
+      <el-table :data="stationList" border fit>
         <el-table-column prop="stationNum" label="基站编号" width="180">
         </el-table-column>
         <el-table-column prop="stationName" label="基站名" width="180">
@@ -28,7 +32,9 @@
     <el-card>
       <div class="flex justify-between align-center">
         <div>选择价签</div>
-        <el-button @click="tagListForm.show=true" size="small" class="mb-4"> 选择价签 </el-button>
+        <el-button @click="tagListForm.show = true" size="small" class="mb-4">
+          选择价签
+        </el-button>
       </div>
       <el-table :data="areaTagListTable.tagList" style="width: 100%">
         <el-table-column prop="tagCode" label="价签ID" width="180">
@@ -49,13 +55,18 @@
         :current-page="areaTagListTable.tagQuery.pageNum"
         :page-count="areaTagListTable.tagQuery.total"
         @current-change="tagCurrentChange"
-        v-show="areaTagListTable.tagList >0"
+        v-show="areaTagListTable.tagList > 0"
       >
       </el-pagination>
     </el-card>
 
     <!-- 这里是价签列表.从这里选择新的价签 -->
-    <el-dialog :visible.sync="tagListForm.show" width="1000px" title="选择价签" append-to-body>
+    <el-dialog
+      :visible.sync="tagListForm.show"
+      width="1000px"
+      title="选择价签"
+      append-to-body
+    >
       <el-card>
         <el-table :data="priceTagList" style="width: 100%">
           <el-table-column prop="tagCode" label="价签ID" width="180">
@@ -202,5 +213,8 @@ export default {
   height: 100%;
   z-index: 10;
   background-color: white;
+}
+:v-deep table {
+  table-layout: fixed !important;
 }
 </style>

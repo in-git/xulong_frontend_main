@@ -55,6 +55,10 @@
           </li>
         </ul>
       </config-panel>
+
+      <config-panel title="自动宽高">
+        <el-button class="w-100" size="mini" @click="verify">校准</el-button>
+      </config-panel>
     </config-collapse>
 
     <!-- 文本对齐 -->
@@ -68,10 +72,6 @@
           :list="wrap.list"
           :active.sync="wrap.value"
         ></slider-switch>
-      </config-panel>
-
-      <config-panel title="自动宽高">
-        <el-button class="w-100" size="mini" @click="verify">校准</el-button>
       </config-panel>
 
       <config-panel title="文本对齐" align="top" class="mt-2">
