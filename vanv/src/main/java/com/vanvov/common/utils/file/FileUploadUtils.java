@@ -1,6 +1,7 @@
 package com.vanvov.common.utils.file;
 
 import cn.hutool.core.img.ImgUtil;
+import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
@@ -41,14 +42,6 @@ public class FileUploadUtils {
      */
     private static String defaultBaseDir = VanvConfig.getProfile();
 
-    public static void setDefaultBaseDir(String defaultBaseDir) {
-        FileUploadUtils.defaultBaseDir = defaultBaseDir;
-    }
-
-    public static String getDefaultBaseDir() {
-        return defaultBaseDir;
-    }
-
     /**
      * 以默认配置进行文件上传
      *
@@ -57,7 +50,7 @@ public class FileUploadUtils {
      * @throws IOException
      */
     public static String upload(MultipartFile file) throws IOException {
-        return upload(getDefaultBaseDir(), file);
+        return upload(defaultBaseDir, file);
     }
 
     /**
@@ -102,12 +95,17 @@ public class FileUploadUtils {
         assertAllowed(file, allowedExtension);
 
         fileName = fileName == null ? extractFilename(file) : fileName;
-
-        File desc = getAbsoluteFile(String.format(Locale.CHINA, "%s/%s", baseDir, subPath == null ? DateUtils.datePath() : subPath), fileName);
-
+        // 创建目录
+        File mkdir = FileUtil.mkdir(String.format(Locale.CHINA, "%s/%s", baseDir, subPath == null ? DateUtils.datePath() : subPath));
+        File desc = new File(mkdir.getCanonicalPath(), fileName);
+        // 上传文件已存在则先删除
+        if (desc.exists() && desc.isFile()) {
+            //noinspection ResultOfMethodCallIgnored
+            desc.delete();
+        }
         file.transferTo(desc);
-
-        return getPathFileName(baseDir, fileName);
+        // 返回虚拟路径
+        return String.format(Locale.CHINA, "%s/%s/%s", Constants.RESOURCE_PREFIX, subPath, fileName);
     }
 
     /**
@@ -118,23 +116,18 @@ public class FileUploadUtils {
         return IdUtil.fastUUID() + "." + extension;
     }
 
-    private static File getAbsoluteFile(String uploadDir, String fileName) throws IOException {
-        // 判断路径是否存在
-        File dir = new File(uploadDir);
-        if (!dir.exists() || !dir.isDirectory()) {
-            //noinspection ResultOfMethodCallIgnored
-            dir.mkdirs();
+    public static File getAbsoluteFile(String uploadDir, String fileName) throws IOException {
+        File desc = new File(uploadDir + File.separator + fileName);
+
+        if (!desc.exists()) {
+            if (!desc.getParentFile().exists()) {
+                desc.getParentFile().mkdirs();
+            }
         }
-        // 移除同名文件
-        File file = new File(dir, fileName);
-        if (file.exists() && file.isFile()) {
-            //noinspection ResultOfMethodCallIgnored
-            file.delete();
-        }
-        return file;
+        return desc;
     }
 
-    private static String getPathFileName(String uploadDir, String fileName) throws IOException {
+    public static String getPathFileName(String uploadDir, String fileName) throws IOException {
         int dirLastIndex = VanvConfig.getProfile().length() + 1;
         String currentDir = StrUtil.subSuf(uploadDir, dirLastIndex);
         return Constants.RESOURCE_PREFIX + "/" + currentDir + "/" + fileName;

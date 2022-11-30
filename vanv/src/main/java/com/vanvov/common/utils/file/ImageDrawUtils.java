@@ -8,9 +8,12 @@ import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.DateUtils;
 import com.vanvov.common.utils.StringUtils;
+import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.modules.template.domain.EmbeddedRegion;
 import lombok.extern.slf4j.Slf4j;
 
@@ -20,7 +23,6 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
-import java.lang.reflect.InvocationTargetException;
 import java.net.URL;
 import java.util.List;
 import java.util.*;
@@ -212,7 +214,7 @@ public class ImageDrawUtils {
      * @author HuangYongLang
      * @date 2022/11/23
      */
-    public static BufferedImage json2image(JSONObject object, Map<String, Object> goods) throws NoSuchFieldException, IllegalAccessException, IOException, WriterException, InvocationTargetException {
+    public static BufferedImage json2image(JSONObject object, Map<String, Object> goods) throws NoSuchFieldException, IllegalAccessException, IOException, WriterException {
         if (object == null || object.isEmpty()) {
             throw new CustomException("接收到的JSON为空");
         }
@@ -303,28 +305,121 @@ public class ImageDrawUtils {
         return image;
     }
 
+
     /**
      * 图片分层
      *
      * @param image 源图
-     * @param type  消除色   0红色  1黑色
+     * @param type  颜色 0灰色  1黑白 2红白  3 黄白
      * @return 二值化后的图
      */
-    private static BufferedImage extractImagePixels(BufferedImage image, int type) {
+    public static BufferedImage extractImagePixels(BufferedImage image, int type) {
 
-        BufferedImage cache = ImgUtil.copyImage(image, BufferedImage.TYPE_INT_RGB);
+        int width = image.getWidth();
+        int height = image.getHeight();
 
-        Color color = type == 0 ? Color.RED : Color.BLACK;
-        for (int i = 0; i < image.getWidth(); i++) {
-            for (int j = 0; j < image.getHeight(); j++) {
-                Color pixel = ImgUtil.getColor(image.getRGB(i, j));
-                if (color.equals(pixel)) {
-                    cache.setRGB(i, j, Color.WHITE.getRGB());
+        BufferedImage cache = new BufferedImage(width, height, BufferedImage.TYPE_BYTE_BINARY);
+        // 白色
+        int white = (255 << 24) | (255 << 16) | (255 << 8) | 255;
+
+        for (int i = 0; i < width; i++) {
+            for (int j = 0; j < height; j++) {
+                // 颜色
+                int pixel = image.getRGB(i, j);
+                // 灰度
+                int ax = (pixel >> 24) & 0xff;
+                // 红色
+                int rx = (pixel >> 16) & 0xff;
+                // 绿色
+                int gx = (pixel >> 8) & 0xff;
+                // 蓝色
+                int bx = pixel & 0xff;
+
+                int avg = (rx + gx + bx) / 3;
+
+                int gray = (ax << 24) | (avg << 16) | (avg << 8) | avg;
+                // 灰色
+                if (type == 0) {
+                    cache.setRGB(i, j, gray);
+                    continue;
                 }
+                // 黑白
+                if (type == 1) {
+                    byte near = findNearestColor(new RGBTriple(rx, gx, bx), new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255)});
+                    if (near == 0) {
+                        cache.setRGB(i, j, 0);
+                    } else {
+                        cache.setRGB(i, j, white);
+                    }
+                    continue;
+                }
+                // 红白/黄白
+                if (type == 2 || type == 3) {
+                    byte near = findNearestColor(new RGBTriple(rx, gx, bx), new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, (type == 2) ? 0 : 255, 0)});
+                    if (near == 0) {
+                        cache.setRGB(i, j, white);
+                    } else {
+                        cache.setRGB(i, j, pixel);
+                    }
+                }
+
             }
         }
 
         return cache;
+    }
+
+
+    /**
+     * @param imageUrl 图片网络地址
+     * @param type     图片类型
+     * @param degree   翻转度数
+     * @return 图片访问路径
+     */
+    public static String imageToUrl(String imageUrl, String type, int degree, String name) {
+        // 确保是有效的URL路径
+        if (StrUtil.isNotEmpty(imageUrl) || imageUrl.startsWith("http")) {
+            type = StrUtil.isEmpty(type) ? "bmp" : type;
+            ServerConfig config = SpringUtils.getBean(ServerConfig.class);
+            String ip = config.getUrlInIP();
+            String pre = VanvConfig.getProfile();
+
+            StringBuilder builder = new StringBuilder();
+            try {
+                BufferedImage read = ImageIO.read(new URL(imageUrl));
+                // 翻转
+                read = (BufferedImage) ImgUtil.rotate(read, degree);
+                // 抖动处理
+                floydSteinberg(read, read, PALETTE_BWR);
+                //  黑白
+                BufferedImage bw = extractImagePixels(read, 1);
+                //  红白
+                BufferedImage rw = extractImagePixels(read, 2);
+                // 文件目录
+                String dir = String.format("%s/%s/", VanvConfig.getUploadPath(), DateUtils.datePath());
+                FileUtil.mkdir(dir);
+
+                // 文件名
+                String firstName = name == null ? IdUtil.fastUUID() : name;
+                for (int i = 0; i < 2; i++) {
+                    String fileName = String.format("%s_%d.%s", firstName, i + 1, type);
+                    File file = FileUtil.touch(dir, fileName);
+                    ImageIO.write(i == 0 ? bw : rw, type, file);
+                    builder.append(ip)
+                            .append(Constants.RESOURCE_PREFIX)
+                            .append(dir.replace(pre, ""))
+                            .append(fileName)
+                            .append("#");
+                }
+                // 移除末尾的#号
+                return builder.substring(0, builder.length() - 1);
+
+            } catch (IOException e) {
+                log.error("URL转图片错误", e);
+                throw new CustomException("URL转图片错误");
+            }
+        }
+        return "";
     }
 
     /**
@@ -343,42 +438,6 @@ public class ImageDrawUtils {
         // 字节转流
         return ImageIO.read(new ByteArrayInputStream(decode));
     }
-
-    /**
-     * @param imageURL  源图片
-     * @param imageType 格式
-     */
-    public static String imageToBase64(String imageURL, String imageType) {
-        return imageToBase64(imageURL, imageType, false, 0);
-    }
-
-    /**
-     * @param imageURL  源图片
-     * @param imageType 格式
-     * @param rotate    是否旋转
-     * @param degree    旋转角度
-     * @return
-     */
-    public static String imageToBase64(String imageURL, String imageType, boolean rotate, int degree) {
-        try {
-            // 载入图片
-            BufferedImage read = ImageIO.read(new URL(imageURL));
-            // 图像翻转
-            if (rotate) {
-                read = (BufferedImage) ImgUtil.rotate(read, degree);
-            }
-            //  红白
-            BufferedImage rw = extractImagePixels(read, 0);
-            //  黑白
-            BufferedImage bw = extractImagePixels(read, 1);
-
-            return ImgUtil.toBase64DataUri(rw, imageType) + "#" + ImgUtil.toBase64DataUri(bw, imageType);
-        } catch (IOException e) {
-            log.error("错误", e);
-            throw new CustomException("URL转base64错误");
-        }
-    }
-
 
     /**
      * @param image 图片信息

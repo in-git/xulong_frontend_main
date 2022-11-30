@@ -24,7 +24,7 @@ import java.io.IOException;
 public class ImageController {
 
     @PostMapping("/floyd")
-    public AjaxResult demo(@RequestBody JSONObject data) throws IOException {
+    public AjaxResult floydView(@RequestBody JSONObject data) throws IOException {
 
         if (data == null || data.isEmpty() || StrUtil.isEmpty(data.getString("str"))) {
             return AjaxResult.error("上传数据为空");
