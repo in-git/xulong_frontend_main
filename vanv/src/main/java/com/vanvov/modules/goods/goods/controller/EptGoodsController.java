@@ -6,6 +6,7 @@ import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
+import com.vanvov.common.annotation.PackData;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.model.LoginUser;
@@ -238,23 +239,26 @@ public class EptGoodsController extends BaseController {
      * @serverComment 商品数据导入、批量改价
      */
     @ApiOperation("商品数据导入、批量改价")
+    @PackData
     @Log(title = "商品管理", businessType = BusinessType.IMPORT)
     @PreAuthorize("@ss.hasAnyPermi('goods:goods:import, goods:goods:batchChangePrice')")
     @PostMapping("/importGoods")
-    public AjaxResult importGoods(MultipartFile file, boolean updateSupport, String utype) throws Exception {
-        String message = "";
+    public Object importGoods(MultipartFile file, boolean updateSupport, String utype) throws Exception {
+
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         String operName = loginUser.getUsername();
         if (StrUtil.equals("import", utype)) {
             ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<>(EptGoodsImportTemplateVo.class);
             List<EptGoodsImportTemplateVo> goodsList = util.importExcel(file.getInputStream());
-            message = iEptGoodsService.importGoods(goodsList, updateSupport, operName);
-        } else if (StrUtil.equals("price", utype)) {
+            return iEptGoodsService.importGoods(goodsList, updateSupport, operName);
+        }
+        if (StrUtil.equals("price", utype)) {
             ExcelUtil<EptGoodsPriceTemplateVo> util = new ExcelUtil<EptGoodsPriceTemplateVo>(EptGoodsPriceTemplateVo.class);
             List<EptGoodsPriceTemplateVo> goodsList = util.importExcel(file.getInputStream());
-            message = iEptGoodsService.batchChangePrice(goodsList, updateSupport, operName);
+            return iEptGoodsService.batchChangePrice(goodsList, updateSupport, operName);
         }
-        return AjaxResult.success(message);
+
+        return "未执行任何操作";
     }
 
     /**

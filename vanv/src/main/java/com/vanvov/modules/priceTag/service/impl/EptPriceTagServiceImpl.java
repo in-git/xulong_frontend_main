@@ -185,6 +185,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 操作[保存&下发]时才修改价签图片信息-而修改价签自身信息（【价签管理】模块）时不会/不应进入下面控制逻辑
         if (bo.getGoodsId() != null) { //原为.isBindGoods()
             update.setBindingTime(new Date());
+
             //处理图片
             // 上传文件路径
             String filePath = VanvConfig.getUploadPath();
@@ -203,16 +204,13 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 /// TODO Auto-generated catch block
                 throw new CustomException(e.getMessage(), e);
             }
-
-            if (toSendQueue) { ///Nov 14, 2022 Mon 18:05
+            if (toSendQueue) { //Nov 14, 2022 Mon 18:05
                 iEptSendQueueService.saveSendQueue(update); //On Nov 07, 2022 Mon 11:30
             } ///Nov 14, 2022 Mon 18:05
         }
 
         boolean bool = this.updateById(update);
-
-//        iEptSendQueueService.saveSendQueue(update.getTagId(), update.getGoodsId()); //自测时，可以暂时先屏蔽
-
+        //iEptSendQueueService.saveSendQueue(update.getTagId(), update.getGoodsId()); //自测时，可以暂时先屏蔽
         return bool;
     }
 
