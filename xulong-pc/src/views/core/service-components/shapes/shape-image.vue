@@ -14,7 +14,7 @@
       </ConfigPanel>
 
       <ConfigPanel title="操作">
-        <el-tooltip content="下载优化图" placement="top-start">
+        <el-tooltip content="下载优化图" placement="right">
           <el-button
             size="mini"
             icon="el-icon-download"
@@ -23,7 +23,7 @@
             @click="downloadDitheredSrc"
           ></el-button>
         </el-tooltip>
-        <el-tooltip content="下载原图" placement="top-start">
+        <el-tooltip content="下载原图" placement="bottom">
           <el-button
             size="mini"
             icon="el-icon-download"
@@ -33,8 +33,8 @@
         </el-tooltip>
         <el-tooltip
           effect="dark"
-          content="删除图片，不删组件"
-          placement="top-start"
+          content="删除图片和缓存，不删组件"
+          placement="right"
         >
           <el-button
             circle
@@ -96,10 +96,11 @@ export default {
     currentObject.cache.source = currentObject.src;
 
     /* 当文件上传上来的时候 */
-    this.$bus.$on("upload", () => {
+    this.$bus.$on("upload", (data) => {
       var currentObject = getById.call(this, this.id);
-      console.log(currentObject.cache);
       currentObject.cache.source = currentObject.src;
+      // currentObject.src= data;
+      console.log(data);
       this.showConfig = true;
       this.comparison = false;
     });
@@ -160,6 +161,15 @@ export default {
     deleteImageSrc() {
       var currentObject = getById.call(this, this.id);
       currentObject.src = "";
+      currentObject.cache = {
+        /* 源地址 */
+        source: "",
+        /* 优化后的地址 */
+        ditheredSrc: "",
+        mode: true,
+        /* 黑白图 */
+        wbImage: "",
+      };
       this.showConfig = false;
     },
     /* 当上传完成出发 */
@@ -182,9 +192,9 @@ export default {
     /* 下载算法优化图 */
     downloadDitheredSrc() {
       var currentObject = getById.call(this, this.id);
-      if(!currentObject.cache.ditheredSrc){
-        this.$message.warning("当前没有存储优化图")
-        return
+      if (!currentObject.cache.ditheredSrc) {
+        this.$message.warning("当前没有存储优化图");
+        return;
       }
       downloadFile(currentObject.cache.ditheredSrc, "download.png");
     },

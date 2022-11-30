@@ -2,16 +2,19 @@
   <div class="binding px-4 mt-4">
     <!-- 这里读取当前区域下所有的价签 -->
     <el-card>
-      <el-button
-        @click="goBack"
-        size="mini"
-        icon="el-icon-back"
-        circle
-      ></el-button>
-      <div class="flex justify-between align-center">
-        <div>选择价签</div>
-        <el-button @click="tagListForm.show = true" size="small" class="mb-4">
-          选择价签
+      <div class="flex justify-between align-center mb-4">
+        <div>
+          <el-button
+            @click="goBack"
+            size="mini"
+            icon="el-icon-back"
+            circle
+          ></el-button>
+          <span class="ml-4">选择价签</span>
+        </div>
+
+        <el-button @click="tagListForm.show = true" size="small">
+          添加价签
         </el-button>
       </div>
       <el-table :data="areaTagListTable.tagList" style="width: 100%">
@@ -50,11 +53,26 @@
           <el-table-column prop="resolutionDesc" label="价签尺寸">
           </el-table-column>
           <el-table-column prop="tagColor" label="颜色"> </el-table-column>
-          <el-table-column prop="templateName" label="操作">
+          <el-table-column align="right">
+            <template slot="header">
+              <el-input
+                v-model="keyword"
+                size="mini"
+                placeholder="输入关键字搜索"
+              />
+            </template>
             <template slot-scope="scope">
-              <el-button type="text" @click="deleteStation(scope)" size="small">
-                删除
-              </el-button>
+              <el-button
+                size="mini"
+                @click="handleEdit(scope.$index, scope.row)"
+                >添加</el-button
+              >
+              <el-button
+                size="mini"
+                type="danger"
+                @click="handleDelete(scope.$index, scope.row)"
+                >删除</el-button
+              >
             </template>
           </el-table-column>
         </el-table>
@@ -69,7 +87,7 @@
 
       <div slot="footer" class="dialog-footer">
         <el-button type="primary">确 定</el-button>
-        <el-button>取 消</el-button>
+        <el-button @click="tagListForm.show = false">取 消</el-button>
       </div>
     </el-dialog>
   </div>
@@ -96,6 +114,7 @@ export default {
           total: 0,
         },
       },
+      keyword:"",
       /* 价签列表,用于选择新价签 */
       tagListForm: {
         show: false,

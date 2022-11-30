@@ -114,7 +114,7 @@
         v-if="columns[0].visible"
       />
       <el-table-column
-        label="基站ID"
+        label="基站编码"
         align="center"
         prop="stationNum"
         v-if="columns[1].visible"

@@ -8,7 +8,6 @@
       :class="[{ 'cursor-grab': stage.draggable }]"
       @contextmenu.prevent.stop="stageContenxtmenu"
       @mousedown="stageMousedown"
-   
     >
       <div
         ref="stage"
@@ -134,24 +133,28 @@
                 v-if="item.src.length === 0"
                 class="w-100 h-100 flex-s flex"
                 :class="[{ 'item-active': item.isActive }, 'fixed']"
+                @dblclick.stop="uploadFile"
               >
                 <div>
-                  <div class="flex align-center justify-center">
-                    <el-button type="text" size="mini" @click="uploadFile">
-                      点击
+                  <div class=" text-center justify-center">
+                    <el-button class="py-0" type="text" size="mini" @click="uploadFile">
+                      双击
                     </el-button>
-                    <span>或</span>
-                    <div>
-                      <el-button type="text" size="mini" disabled>
-                        拖拽
-                      </el-button>
-                    </div>
+                    <div class="text-8 my-2">或</div>
+                    <div>拖拽</div>
                   </div>
-                  <div class="mt-4 text-nowrap">图片到这里上传</div>
+                  <div class="mt-4 text-nowrap text-6 text-center text-gray">
+                    图片到这里上传
+                  </div>
                 </div>
               </div>
 
-              <img v-else :src="item.src" class="w-100 h-100" />
+              <img
+                v-else
+                :src="item.src"
+                class="w-100 h-100"
+                @dblclick.stop="uploadFile"
+              />
             </div>
 
             <!-- 二维码图片 -->
@@ -396,7 +399,6 @@ export default {
       activeId: false,
       /*  */
       dragMode: false,
- 
     };
   },
   mounted() {
@@ -448,7 +450,7 @@ export default {
       const staticImage = this.$refs.staticImage;
       staticImage.click();
 
-      staticImage.onchange = () => {
+      staticImage.oninput = () => {
         var files = staticImage.files;
         if (files.length > 1) {
           this.$message.warning("目前仅支持处理单个图片");
