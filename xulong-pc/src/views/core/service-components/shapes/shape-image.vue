@@ -83,11 +83,14 @@ export default {
     };
   },
   mounted() {
+    var currentObject = getById.call(this, this.id);
+    currentObject.cache.source = currentObject.src;
     this.$bus.$on("upload", () => {
       var currentObject = getById.call(this, this.id);
-      console.log(currentObject, "currentObject");
       currentObject.cache.source = currentObject.src;
       this.showConfig = true;
+      this.comparison = false;
+      currentObject.cache.ditheredSrc = "";
     });
   },
   methods: {
