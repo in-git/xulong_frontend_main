@@ -14,8 +14,8 @@
             <span>添加价签</span>
           </el-button>
           <div>
-            <el-button plain size="mini" @click="batchBinding.show = true"
-              >批量绑定[excel]
+            <el-button plain size="mini" @click="batchBinding.show = true">
+              批量绑定[excel]
             </el-button>
 
             <el-button size="mini" @click="help.show = true">
@@ -106,7 +106,7 @@
       </div>
     </base-container>
     <div class="flex mb-4 gc-4 align-center">
-      <span class="ml-4">
+      <span class="ml-4 my-2">
         <span>共计</span>
         <el-tag v-text="queryParams.total"></el-tag>
         <span>个价签</span>
@@ -123,7 +123,7 @@
           ></el-switch>
         </div>
       </el-tooltip>
-
+      <el-button size="mini" @click="loadAll">加载所有</el-button>
       <div>
         <el-button type="info" size="mini" @click="updateDevice.show = true">
           升级硬件

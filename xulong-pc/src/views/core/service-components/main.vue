@@ -8,6 +8,7 @@
       :class="[{ 'cursor-grab': stage.draggable }]"
       @contextmenu.prevent.stop="stageContenxtmenu"
       @mousedown="stageMousedown"
+   
     >
       <div
         ref="stage"
@@ -111,19 +112,15 @@
                 v-if="!item.editable"
                 :class="[
                   item.textPosition,
-                  { 'item-active': item.isActive },
+                  {
+                    'item-active': item.isActive,
+                  },
                   'fixed',
                 ]"
                 class="w-100 h-100"
                 :style="textStyle(item)"
               ></div>
-              <textarea
-                v-else
-                class="w-100 h-100"
-                @blur="textComfirm(item)"
-                v-model="item.text"
-                :style="{ height: item.h + 'px', width: item.w + 'px' }"
-              >
+              <textarea v-else @blur="textComfirm(item)" v-model="item.text">
               </textarea>
             </div>
 
@@ -399,6 +396,7 @@ export default {
       activeId: false,
       /*  */
       dragMode: false,
+ 
     };
   },
   mounted() {

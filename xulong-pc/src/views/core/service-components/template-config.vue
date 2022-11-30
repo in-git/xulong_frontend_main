@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-loading.fullscreen.lock="fullscreenLoading">
     <config-panel :title="'模板名称'">
       <el-input v-model="comStageName" placeholder="输入模板名称"></el-input>
     </config-panel>
@@ -37,7 +37,9 @@
       </div>
     </config-panel>
     <div class="px-4 w-100 mt-8">
-      <el-button size="mini" type="primary" class="w-100" @click="openPreview">下发</el-button>
+      <el-button size="mini" type="primary" class="w-100" @click="openPreview"
+        >下发</el-button
+      >
     </div>
   </div>
 </template>
@@ -75,11 +77,12 @@ export default {
       ],
       templateColor: "黑白红",
       mode: false,
+      fullscreenLoading: false,
     };
   },
   methods: {
-    openPreview(){
-      openPreview.call(this)
+    openPreview() {
+      openPreview.call(this);
     },
     /* 选择列表 */
     selectItem(v, k) {
@@ -157,21 +160,24 @@ export default {
       this.stage.mode = false;
       setStage.call(this, this.stage);
       return;
+    } else {
+      this.fullscreenLoading=true
+      /* 如果模板数据存在 */
+      getTemplate(templateId).then((res) => {
+        if (!res.data) {
+          this.$message.warning("模板数据不存在");
+        }
+        var data = res.data.templateData;
+        var { stage, templateList } = JSON.parse(data);
+        /* 将模式改成更新模式 */
+        stage.mode = true;
+        stage.id = templateId;
+        setStage.call(this, stage);
+        stageToCenter.call(this);
+        setTemplateList.call(this, templateList);
+         this.fullscreenLoading=false
+      });
     }
-    /* 如果模板数据存在 */
-    getTemplate(templateId).then((res) => {
-      if (!res.data) {
-        this.$message.warning("模板数据不存在");
-      }
-      var data = res.data.templateData;
-      var { stage, templateList } = JSON.parse(data);
-      /* 将模式改成更新模式 */
-      stage.mode = true;
-      stage.id = templateId;
-      setStage.call(this, stage);
-      stageToCenter.call(this);
-      setTemplateList.call(this, templateList);
-    });
   },
 };
 </script>

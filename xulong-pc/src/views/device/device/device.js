@@ -225,6 +225,13 @@ export default {
     };
   },
   methods: {
+    // 加载所有
+    loadAll() {
+      var total = this.queryParams.total;
+      this.queryParams.pageSize = total;
+      this.listPriceTag();
+      this.$message.success("成功加载所有价签");
+    },
     /* 双击快速下发，跳过预览 */
     fastSendSave(v) {
       this.binding.data.templateId = v.templateId;
@@ -455,7 +462,6 @@ export default {
     /* 查询列表信息 */
     listPriceTag() {
       listPriceTag(this.queryParams).then((res) => {
-        // this.devicedList = [];
         for (let index = 0; index < res.rows.length; index++) {
           res.rows[index].checked = false;
           this.devicedList.push(res.rows[index]);

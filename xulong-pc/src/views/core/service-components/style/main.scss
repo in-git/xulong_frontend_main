@@ -105,6 +105,7 @@ $nav-height: 50px;
 
   .text {
     // white-space: nowrap;
+    overflow:visible;
     word-wrap: break-word;
   }
 
@@ -132,7 +133,10 @@ textarea {
   outline: none;
   padding: 0;
   color: inherit;
-
+  white-space: nowrap;
+  overflow: visible !important;
+  width: fit-content;
+  width: 100%;
   &::-webkit-scrollbar {
     display: none;
   }
