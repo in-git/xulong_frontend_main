@@ -63,7 +63,7 @@ export default [
       /* 最小拉伸高度 */
       textColor: "black",
       /* 背景颜色 */
-      bgcolor: "white",
+      bgcolor: "transparent",
       /* flex 对齐属性 */
       textPosition: "flex-s",
       /* 字体大小 */
@@ -95,9 +95,9 @@ export default [
     /* 私有属性,与公共属性冲突时,使用当前属性 */
     config: {
       /* 宽度 */
-      w: 100,
+      w: 80,
       /* 高度 */
-      h: 100,
+      h: 80,
       /* 类名,用于区分图片和其他图形 */
       type: "image",
       /* 图片真实地址 */

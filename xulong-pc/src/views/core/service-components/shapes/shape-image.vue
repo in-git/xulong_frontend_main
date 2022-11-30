@@ -70,7 +70,7 @@ import empty from "../../components/empty.vue";
 import ConfigPanel from "../../components/config-panel.vue";
 import { closeImageBox, showImageBox } from "../../mixin/addon.store";
 import { dithered } from "@/api/tool/image";
-import { downloadText, downloadFile } from "@/utils";
+import { downloadFile } from "@/utils";
 export default {
   components: { empty, ConfigPanel },
   computed: {
@@ -96,11 +96,9 @@ export default {
     currentObject.cache.source = currentObject.src;
 
     /* 当文件上传上来的时候 */
-    this.$bus.$on("upload", (data) => {
+    this.$bus.$on("upload", () => {
       var currentObject = getById.call(this, this.id);
       currentObject.cache.source = currentObject.src;
-      // currentObject.src= data;
-      console.log(data);
       this.showConfig = true;
       this.comparison = false;
     });
@@ -111,7 +109,6 @@ export default {
       var currentObject = getById.call(this, this.id);
       currentObject.src = currentObject.cache.source;
       this.comparison = false;
-      currentObject.cache.ditheredSrc = "";
     },
     toBlack() {
       var currentObject = getById.call(this, this.id);
@@ -159,8 +156,9 @@ export default {
     },
     /* 删除图片，不删组件 */
     deleteImageSrc() {
+      this.showConfig = false;
       var currentObject = getById.call(this, this.id);
-      currentObject.src = "";
+      currentObject.src=""
       currentObject.cache = {
         /* 源地址 */
         source: "",
@@ -170,7 +168,6 @@ export default {
         /* 黑白图 */
         wbImage: "",
       };
-      this.showConfig = false;
     },
     /* 当上传完成出发 */
     uploadFinished() {
@@ -229,9 +226,10 @@ export default {
         }).then((res) => {
           currentObject.cache.ditheredSrc = res.data;
           currentObject.src = res.data;
+          this.$message.success("优化成功");
         });
       } else {
-        currentObject.src = currentObject.cache.source;
+        this.resetImage();
       }
     },
   },

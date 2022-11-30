@@ -140,8 +140,8 @@
                     <el-button class="py-0" type="text" size="mini" @click="uploadFile">
                       双击
                     </el-button>
-                    <div class="text-8 my-2">或</div>
-                    <div>拖拽</div>
+                    <div class="text-8">或</div>
+                    <div class="text-8">拖拽</div>
                   </div>
                   <div class="mt-4 text-nowrap text-6 text-center text-gray">
                     图片到这里上传
