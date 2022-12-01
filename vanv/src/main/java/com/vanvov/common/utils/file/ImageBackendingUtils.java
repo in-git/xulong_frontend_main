@@ -1100,7 +1100,7 @@ public class ImageBackendingUtils {
                 Field fieldBGColor = Color.class.getField(strBGColor);
                 colorQrBG = (Color) fieldBGColor.get(null);
             } else {
-                colorQrBG = new Color(0, 0, 0, 0); //...
+                colorQrBG = new Color(0, 0, 0, 0); //同上
             }
         } else {
             colorQrBG = Color.WHITE;
