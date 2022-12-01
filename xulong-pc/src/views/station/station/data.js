@@ -29,6 +29,7 @@ export default {
       );
     };
     return {
+      stationNum:"",
       isShowBinding:false,
       // 遮罩层
       loading: true,
@@ -108,8 +109,9 @@ export default {
     });
   },
   methods: {
-    showBinding() {
+    showBinding(row) {
       this.isShowBinding = true;
+      this.stationNum = row.stationNum
     },
     closeBindingVue() {
       this.isShowBinding = false;

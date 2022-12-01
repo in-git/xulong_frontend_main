@@ -194,7 +194,7 @@
           <el-button
             size="mini"
             type="text"
-            @click="showBinding"
+            @click="showBinding(scope.row)"
             v-hasPermi="['station:station:remove']"
             >管理基站</el-button
           >
@@ -257,7 +257,7 @@
       </div>
     </el-dialog>
 
-    <BindingVue v-if="isShowBinding"></BindingVue>
+    <BindingVue v-if="isShowBinding" :stationNum="stationNum"></BindingVue>
   </div>
 </template>
 

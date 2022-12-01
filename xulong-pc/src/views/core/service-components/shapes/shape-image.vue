@@ -128,7 +128,7 @@ export default {
           let b = data[i + 2];
 
           let gray = (r + g + b) / 3;
-          if (gray < 128 && r < 100 && r + g + b < 200) {
+          if (gray < 100 && r < 100 && r + g + b < 200) {
             data[i] = 0;
             data[i + 1] = 0;
             data[i + 2] = 0;

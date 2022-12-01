@@ -279,7 +279,7 @@
               <x-text
                 :text="binding.data.tagCode"
                 class="binding-tag px-6 py-1 text-center"
-                :w="140"
+                :w="180"
               ></x-text>
             </div>
             <div>
