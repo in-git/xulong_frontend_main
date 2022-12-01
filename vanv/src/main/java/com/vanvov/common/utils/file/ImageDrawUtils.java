@@ -286,7 +286,6 @@ public class ImageDrawUtils {
                 BufferedImage read = baseToBuffer(template.getBase64());
 
                 if (read == null) continue;
-
                 //  图片分层
                 BufferedImage buffered = new BufferedImage(read.getWidth(), read.getHeight(), BufferedImage.TYPE_INT_BGR);
                 if ("黑白红".equals(deviceColor)) {
@@ -294,8 +293,9 @@ public class ImageDrawUtils {
                 } else {
                     floydSteinberg(read, buffered, "黑白黄".equals(deviceColor) ? PALETTE_BWY : PALETTE_BW);
                 }
-                //  缩放图片
-                Image img = buffered.getScaledInstance(template.getWidth(), template.getHeight(), Image.SCALE_AREA_AVERAGING);
+
+                //缩放图片
+                Image img = buffered.getScaledInstance(template.getWidth(), template.getHeight(), Image.SCALE_SMOOTH);
                 //  将图片绘制到画布中
                 g2d.drawImage(img, template.getOffsetX(), template.getOffsetY(), null);
             }
@@ -366,6 +366,38 @@ public class ImageDrawUtils {
             }
         }
 
+        // 降噪
+/*        if (type == 1) {
+            for (int i = 3; i < width; i += 3) {
+                for (int j = 3; j < height; j += 3) {
+                    // 黑点个数
+                    int count = 0;
+                    // 计算黑点个数
+                    for (int x = i - 3; (x < i + 3) && (x < width); x++) {
+                        for (int y = j - 3; (y < j + 3) && (y < height); y++) {
+                            int pixel = cache.getRGB(x, y);
+                            int rx = (pixel >> 16) & 0xff;
+                            int gx = (pixel >> 8) & 0xff;
+                            int bx = pixel & 0xff;
+                            // 黑点
+                            if (findNearestColor(new RGBTriple(rx, gx, bx), new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255)}) == 0)
+                                count++;
+                        }
+                    }
+
+                    for (int x = i - 3; (x < i + 3) && (x < width); x++) {
+                        for (int y = j - 3; (y < j + 3) && (y < height); y++) {
+
+                            if (count < 3) {
+                                cache.setRGB(x, y, (255 << 24) | (255 << 16) | (255 << 8) | 255);
+                            }
+
+                        }
+                    }
+
+                }
+            }
+        }*/
         return cache;
     }
 
