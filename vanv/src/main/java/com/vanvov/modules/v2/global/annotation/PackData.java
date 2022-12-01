@@ -1,4 +1,4 @@
-package com.vanvov.common.annotation;
+package com.vanvov.modules.v2.global.annotation;
 
 import java.lang.annotation.*;
 

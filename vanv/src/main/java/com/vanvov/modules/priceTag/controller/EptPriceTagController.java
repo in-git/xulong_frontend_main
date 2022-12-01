@@ -10,7 +10,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
-import com.vanvov.common.annotation.PackData;
+import com.vanvov.modules.v2.global.annotation.PackData;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
@@ -62,7 +62,6 @@ import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.lang.reflect.Field;
-import java.net.MalformedURLException;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -340,7 +339,7 @@ public class EptPriceTagController extends BaseController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @Log(title = "价签保存与下发", businessType = BusinessType.UPDATE)
     @PutMapping("/saveAndSend")
-    public AjaxResult<Void> saveAndSend(@Validated @RequestBody EptPriceTagEditBo bo) throws MalformedURLException {
+    public AjaxResult<Void> saveAndSend(@Validated @RequestBody EptPriceTagEditBo bo) {
         EptPriceTag priceTag = iEptPriceTagService.getById(bo.getTagId());
 
         //Long goodsId = bo.getGoodsId();

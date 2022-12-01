@@ -1,0 +1,41 @@
+package com.vanvov.modules.v2.station.service;
+
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.station.domain.EptStation;
+
+/**
+ * 基站管理价签
+ */
+public interface StationManageService {
+    /**
+     * 查询基站
+     *
+     * @param stationNum 基站编号
+     * @return
+     */
+    EptStation findStation(String stationNum);
+
+    /**
+     * 查询价签
+     *
+     * @param tagCode 价签编号
+     * @return
+     */
+    EptPriceTag findPriceTag(String tagCode);
+
+    /**
+     * 删除价签
+     *
+     * @param stationNum 基站编号
+     * @param tagCode    价签编号
+     */
+    void unbind(String stationNum, String tagCode);
+
+    /**
+     * @param stationNum 基站编号
+     * @param tagCode    价签编号
+     * @return
+     */
+    Object bind(String stationNum, String tagCode);
+
+}
