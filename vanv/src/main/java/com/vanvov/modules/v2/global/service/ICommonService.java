@@ -16,4 +16,5 @@ public interface ICommonService {
      */
     Object list(RequestParams param, String... params);
 
+
 }
