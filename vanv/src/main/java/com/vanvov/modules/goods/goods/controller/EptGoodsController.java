@@ -28,6 +28,7 @@ import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsPriceTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
+import com.vanvov.modules.v2.global.annotation.PackData;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -238,23 +239,26 @@ public class EptGoodsController extends BaseController {
      * @serverComment 商品数据导入、批量改价
      */
     @ApiOperation("商品数据导入、批量改价")
+    @PackData
     @Log(title = "商品管理", businessType = BusinessType.IMPORT)
     @PreAuthorize("@ss.hasAnyPermi('goods:goods:import, goods:goods:batchChangePrice')")
     @PostMapping("/importGoods")
-    public AjaxResult importGoods(MultipartFile file, boolean updateSupport, String utype) throws Exception {
-        String message = "";
+    public Object importGoods(MultipartFile file, boolean updateSupport, String utype) throws Exception {
+
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         String operName = loginUser.getUsername();
         if (StrUtil.equals("import", utype)) {
             ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<>(EptGoodsImportTemplateVo.class);
             List<EptGoodsImportTemplateVo> goodsList = util.importExcel(file.getInputStream());
-            message = iEptGoodsService.importGoods(goodsList, updateSupport, operName);
-        } else if (StrUtil.equals("price", utype)) {
+            return iEptGoodsService.importGoods(goodsList, updateSupport, operName);
+        }
+        if (StrUtil.equals("price", utype)) {
             ExcelUtil<EptGoodsPriceTemplateVo> util = new ExcelUtil<EptGoodsPriceTemplateVo>(EptGoodsPriceTemplateVo.class);
             List<EptGoodsPriceTemplateVo> goodsList = util.importExcel(file.getInputStream());
-            message = iEptGoodsService.batchChangePrice(goodsList, updateSupport, operName);
+            return iEptGoodsService.batchChangePrice(goodsList, updateSupport, operName);
         }
-        return AjaxResult.success(message);
+
+        return "未执行任何操作";
     }
 
     /**

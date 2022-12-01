@@ -14,8 +14,8 @@
             <span>添加价签</span>
           </el-button>
           <div>
-            <el-button plain size="mini" @click="batchBinding.show = true"
-              >批量绑定[excel]
+            <el-button plain size="mini" @click="batchBinding.show = true">
+              批量绑定[excel]
             </el-button>
 
             <el-button size="mini" @click="help.show = true">
@@ -106,7 +106,7 @@
       </div>
     </base-container>
     <div class="flex mb-4 gc-4 align-center">
-      <span class="ml-4">
+      <span class="ml-4 my-2">
         <span>共计</span>
         <el-tag v-text="queryParams.total"></el-tag>
         <span>个价签</span>
@@ -123,7 +123,7 @@
           ></el-switch>
         </div>
       </el-tooltip>
-
+      <el-button size="mini" @click="loadAll">加载所有</el-button>
       <div>
         <el-button type="info" size="mini" @click="updateDevice.show = true">
           升级硬件
@@ -279,7 +279,7 @@
               <x-text
                 :text="binding.data.tagCode"
                 class="binding-tag px-6 py-1 text-center"
-                :w="140"
+                :w="180"
               ></x-text>
             </div>
             <div>
@@ -359,6 +359,7 @@
                 @click="clickTplPreviewWithGoods(v, k)"
                 :class="{ active: v.templateId === binding.data.templateId }"
                 :style="{ backgroundImage: `url('${v.imgSrc}')` }"
+                @dblclick="fastSendSave(v)"
               >
                 <div
                   class="template-name px-2 text-gray justify-between flex align-center"
@@ -469,8 +470,10 @@
                 v-if="modeOfView == 'preview-image'"
               >
                 <el-image
+                  v-loading="binding.imageLoading"
                   :src="binding.preview"
-                  style="width: 280px"
+                  style="width: 280px; min-height: 120px"
+                  @load="binding.imageLoading = false"
                   :preview-src-list="[binding.preview, binding.preview]"
                   :key="binding.preview"
                 >

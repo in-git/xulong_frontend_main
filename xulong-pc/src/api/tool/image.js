@@ -1,11 +1,11 @@
-import request from '@/utils/request'
+import request from "@/utils/request";
 
 // 生成二维码
 export function createQrcode(data) {
   return request({
     url: "template/template/createQrcode",
     method: "post",
-    params: data,
+    data: data,
   });
 }
 
@@ -14,6 +14,14 @@ export function createBarcode(data) {
   return request({
     url: "template/template/createBarcode",
     method: "post",
-    params: data,
+    data: data,
+  });
+}
+
+export function dithered(data) {
+  return request({
+    url: "v2/image/floyd",
+    method: "post",
+    data: data,
   });
 }

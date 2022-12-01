@@ -88,6 +88,14 @@
                 class="w-100 h-100 text"
                 :class="[{ 'item-active': item.isActive }, 'fixed']"
               ></div>
+              <!-- <textarea
+                  v-else
+                  class="w-100 h-100"
+                  @blur="textComfirm(item)"
+                  v-model="item.text"
+                  :style="{ color: item.color }"
+                >
+                </textarea> -->
             </div>
 
             <!-- 字体 -->
@@ -103,19 +111,15 @@
                 v-if="!item.editable"
                 :class="[
                   item.textPosition,
-                  { 'item-active': item.isActive },
+                  {
+                    'item-active': item.isActive,
+                  },
                   'fixed',
                 ]"
                 class="w-100 h-100"
                 :style="textStyle(item)"
               ></div>
-              <textarea
-                v-else
-                class="w-100 h-100"
-                @blur="textComfirm(item)"
-                v-model="item.text"
-                :style="{ height: item.h + 'px', color: item.color }"
-              >
+              <textarea v-else @blur="textComfirm(item)" v-model="item.text">
               </textarea>
             </div>
 
@@ -129,24 +133,28 @@
                 v-if="item.src.length === 0"
                 class="w-100 h-100 flex-s flex"
                 :class="[{ 'item-active': item.isActive }, 'fixed']"
+                @dblclick.stop="uploadFile"
               >
                 <div>
-                  <div class="flex align-center justify-center text-12">
-                    <el-button type="text" size="mini" @click="uploadFile">
-                      点击
+                  <div class=" text-center justify-center">
+                    <el-button class="py-0" type="text" size="mini" @click="uploadFile">
+                      双击
                     </el-button>
-                    <span>或</span>
-                    <div>
-                      <el-button type="text" size="mini" disabled>
-                        拖拽
-                      </el-button>
-                    </div>
+                    <div class="text-8">或</div>
+                    <div class="text-8">拖拽</div>
                   </div>
-                  <div class="mt-4 text-nowrap text-12">图片到这里上传</div>
+                  <div class="mt-4 text-nowrap text-6 text-center text-gray">
+                    图片到这里上传
+                  </div>
                 </div>
               </div>
 
-              <img v-else :src="item.src" class="w-100 h-100" />
+              <img
+                v-else
+                :src="item.src"
+                class="w-100 h-100"
+                @dblclick.stop="uploadFile"
+              />
             </div>
 
             <!-- 二维码图片 -->
@@ -442,7 +450,7 @@ export default {
       const staticImage = this.$refs.staticImage;
       staticImage.click();
 
-      staticImage.onchange = () => {
+      staticImage.oninput = () => {
         var files = staticImage.files;
         if (files.length > 1) {
           this.$message.warning("目前仅支持处理单个图片");

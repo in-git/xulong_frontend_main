@@ -1,6 +1,6 @@
 <template>
   <div class="image-box flex flex-s">
-    <div class="inner  p-4 border-2 flex flex-col gr-4 ">
+    <div class="inner p-4 border-2 flex flex-col gr-4">
       <div class="nav-head flex justify-between">
         <span>选择图片</span>
         <div>
@@ -29,14 +29,14 @@
         </div>
 
         <div class="flex-1 bgcolor">
-          <ul class="p-2 flex flex-wrap gr-2 image-list justify-between">
+          <ul class="p-2 flex flex-wrap gr-2 image-list">
             <li
               class="overflow-hidden flex flex-s p-2 border-1 cursor-pointer"
-              v-for="(item, n) in currentItem.items"
+              v-for="(item, n) in currentItem"
               :key="n"
               @click="selectImage(item)"
             >
-              <img class="border-1 image" width="100" :src="item.src" />
+              <img class="border-1 image" width="100" :src="origin + item" />
             </li>
           </ul>
         </div>
@@ -53,56 +53,64 @@ import { getById } from "../mixin/store.utils";
 const images = require.context("../../../../public/static/", true, /\.*/);
 let typeList = [];
 
-const requireAll = (requireContext) => {
+const getType = (requireContext) => {
   const typeNameList = [
     {
       type: "fruit",
       text: "水果",
-      items: [],
     },
     {
       type: "brand",
       text: "品牌",
-      items: [],
     },
   ];
   return requireContext.keys().map((item) => {
     item = item.replace(/\.\//, "").split("/");
 
     var type = item[0];
-    var name = item[1];
-    typeList.push(
-      typeNameList.find((e) => {
-        if (e.type === type) {
-          return e;
-        }
-      })
-    );
-    let origin = window.location.origin + "/epts/static/";
-    return {
-      type,
-      name,
-      src: origin + type + "/" + name,
-    };
+    typeNameList.find((e) => {
+      if (e.type === type) {
+        if (
+          typeList.findIndex((el) => {
+            if (el.type === e.type) {
+              return true;
+            }
+          }) < 0
+        )
+          typeList.push(e);
+      }
+    });
+
+    return typeList;
   });
 };
-var navList = requireAll(images);
+var navList = getType(images);
+let getImageBytype = (currentType) => {
+  let list = [];
+  images.keys().filter((item) => {
+    var res = item.replace(/\.\//, "").split("/");
+    var type = res[0];
+    if (type === currentType) {
+      list.push(res.join("/"));
+    }
+  });
+  return list;
+};
 typeList = typeList.filter((item) => {
   navList.forEach((e) => {
-    console.log(e.type, item.type);
     if (e.type === item.type) {
       item.items.push(e);
     }
   });
   return item;
 });
-console.log(typeList);
 export default {
   data() {
     return {
-      active: 0,
+      origin: window.location.origin + "/epts/static/",
+      active: 1,
       typeList,
-      currentItem: typeList[0],
+      currentItem: getImageBytype("fruit"),
       nav: {
         list: navList,
         type: "fruit",
@@ -114,12 +122,13 @@ export default {
       closeImageBox.call(this);
     },
     selectType(item, key) {
-      this.currentItem = item;
       this.active = key;
+      this.currentItem = getImageBytype(item.type);
+      console.log(this.currentItem);
     },
     selectImage(item) {
       var img = new Image();
-      img.src = item.src;
+      img.src = this.origin + item;
       img.setAttribute("crossOrigin", "Anonymous");
       img.crossOrigin = "anonymous";
       img.onload = () => {
@@ -133,6 +142,7 @@ export default {
         const obj = getById.call(this, this.id);
         obj.src = base64;
         this.closeImageBox();
+        this.$bus.$emit("upload",true)
       };
     },
   },
@@ -145,6 +155,7 @@ export default {
 <style lang="scss" scoped>
 .image-box {
   position: absolute;
+  padding-top: 0 !important;
   width: 100%;
   height: 100%;
   top: 0;
@@ -193,7 +204,6 @@ export default {
   li {
     flex-basis: 80px;
     height: 80px;
-    background-color: transparent;
     border: 2px solid #fff;
   }
 }
