@@ -28,4 +28,7 @@ export default defineConfig({
     },
     open: true
   },
+  build:{
+    outDir:"./target-html"
+  }
 });
