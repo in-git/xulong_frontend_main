@@ -3,7 +3,6 @@
 
 <head>
     <meta charset="UTF-8">
-    <!-- import CSS -->
     <style>
         * {
             margin: 0;
@@ -72,6 +71,19 @@
             order: 1;
             flex-grow: 0;
             margin-bottom: 32px;
+            padding: 0 20px;
+        }
+
+        a {
+            color: unset;
+            text-decoration: none;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: inline-block;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
     </style>
 </head>
@@ -86,7 +98,7 @@
                         <input id="username" />
                     </div>
                     <label for="password">密码</label>
-                    <input id="password" />
+                    <input id="password" type="password" />
 
                     <div class="button flex  flex-s" id="button">登陆</div>
                 </div>
@@ -94,23 +106,33 @@
         </div>
     </div>
 </body>
-<script src="https://cdn.bootcdn.net/ajax/libs/axios/1.2.0/axios.min.js"></script>
 <script>
     var url = "/login";
- 
+
 
     var button = document.getElementById("button")
     button.onclick = () => {
         var httpRequest = new XMLHttpRequest();
-    httpRequest.open('POST', url, true);
-    httpRequest.setRequestHeader("Content-type", "application/json");
+        httpRequest.open('POST', url, true);
+        httpRequest.setRequestHeader("Content-type", "application/json");
         var obj = {
             "username": username.value,
             "password": password.value,
         };
-
         httpRequest.send(JSON.stringify(obj));
+        httpRequest.onreadystatechange = function () {
+            if (httpRequest.readyState == 4 && httpRequest.status == 200) {
+                var json = httpRequest.responseText;
+                if (!!data ) {
+                    window.location.href = "./nav.html"
+                } else {
+                    alert("登陆失败")
+                }
+            }
+        };
     }
+
+
 </script>
 
 </html>
