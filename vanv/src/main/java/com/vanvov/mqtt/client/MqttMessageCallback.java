@@ -44,8 +44,8 @@ public class MqttMessageCallback implements MqttCallbackExtended {
         String strActionName = jo.getStr("action");
         if (StringUtils.equalsAnyIgnoreCase(strActionName, "priceTagInfo", "eptUpdateReceived")) { ///priceTagUpdated
             //log.info("订阅主题:{}; 接收消息:{}", topic, msg); ///只打印此WEB应用（从基站）订阅的价签“已更新”的消息
-            log.info("{}：{}", topic, msg); //...
-        } ///
+            log.debug("{}：{}", topic, msg); //...
+        }
         MqttMessageHandler handler = MqttMessageHandlerFactory.getHandler(strActionName); //具体而言，反射出如priceTagUpdated对应的PriceTagUpdatedHandler类
         if (handler != null) {
             try {
@@ -59,29 +59,6 @@ public class MqttMessageCallback implements MqttCallbackExtended {
     @Override
     public void deliveryComplete(IMqttDeliveryToken token) {
         //发送成功就ok
-        // Added on Nov 07, 2022 Mon 09:06 as below ...
-        //if (token.isComplete()) {
-        //    log.info("完成发送消息：{}", token.getMessageId());
-        //}
-        //String[] strArrayTopics = token.getTopics();
-        //String strMessage = "";
-
-        //try {
-        //    MqttMessage mqttMessage = token.getMessage();
-        //    if (mqttMessage == null) {
-        //        log.warn("mqttMessage为空！"); //此处与MqttService中QOS设为非0（message.setQos(1)）无关
-        //    } else if (mqttMessage.getPayload() == null) {
-        //        log.warn("mqttMessage.getPayload()为空！");
-        //    } else {
-        //        strMessage = new String(mqttMessage.getPayload());
-        //    }
-        //} catch (MqttException e) {
-        //    e.printStackTrace();
-        //}
-
-        //if (ArrayUtil.isNotEmpty(strArrayTopics)) {
-        //    log.info("----Sent---->Topic: {}\tData: {}", strArrayTopics[0], strMessage);
-        //}
     }
 
     public void setService(MqttService mqttService) {

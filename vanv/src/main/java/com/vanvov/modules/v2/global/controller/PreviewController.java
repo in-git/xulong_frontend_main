@@ -21,7 +21,7 @@ import java.io.IOException;
 
 @RestController
 @RequestMapping("/v2/image")
-public class ImageController {
+public class PreviewController {
 
     @PostMapping("/floyd")
     public AjaxResult<String> floydView(@RequestBody JSONObject data) throws IOException {
@@ -30,7 +30,7 @@ public class ImageController {
             return AjaxResult.error("上传数据为空", null);
         }
 
-        BufferedImage image = ImageDrawUtils.baseToBuffer(data.getString("str"));
+        BufferedImage image = ImageDrawUtils.decodeImage(data.getString("str"));
 
         if (image == null) return AjaxResult.error("无效的图片", null);
 

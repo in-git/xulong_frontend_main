@@ -41,7 +41,7 @@ public class ImageDrawUtils {
     /**
      * 默认旋转90度
      */
-    public final static int IMAGE_DEGREE = 90;
+    public final static int IMAGE_DEGREE = -90;
 
     /**
      * 黑白屏
@@ -345,7 +345,7 @@ public class ImageDrawUtils {
             // 图片
             if ("image".equalsIgnoreCase(shapeType)) {
                 //  base64转字节
-                BufferedImage read = baseToBuffer(template.getBase64());
+                BufferedImage read = decodeImage(template.getBase64());
 
                 if (read == null) continue;
                 //  图片分层
@@ -476,10 +476,9 @@ public class ImageDrawUtils {
      * @return 图片访问路径
      */
     public static String imageToUrl(BufferedImage image, String type, int degree, String name) {
-        type = StrUtil.isEmpty(type) ? "bmp" : type;
+        type = StrUtil.isEmpty(type) ? IMAGE_FORMAT : type;
         ServerConfig config = SpringUtils.getBean(ServerConfig.class);
         String ip = config.getUrlInIP();
-        //String ip = "http://localhost:9020/epts-api/";
         String pre = VanvConfig.getProfile();
 
         StringBuilder builder = new StringBuilder();
@@ -555,18 +554,27 @@ public class ImageDrawUtils {
     /**
      * base64 转BufferImage
      *
-     * @param base64
+     * @param base64 图片信息
      * @return
-     * @throws IOException
      */
-    public static BufferedImage baseToBuffer(String base64) throws IOException {
-        if (base64.contains("data:image")) {
+    public static BufferedImage decodeImage(String base64) {
+
+        if (base64 == null) return null;
+
+        if (base64.startsWith("data:image")) {
             base64 = base64.substring(base64.indexOf(",") + 1);
         }
+
         // 解码
         byte[] decode = Base64.getDecoder().decode(base64);
+
         // 字节转流
-        return ImageIO.read(new ByteArrayInputStream(decode));
+        try {
+            return ImageIO.read(new ByteArrayInputStream(decode));
+        } catch (IOException e) {
+            log.error("图片[base64]解码失败", e);
+            return null;
+        }
     }
 
 }

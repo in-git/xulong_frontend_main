@@ -1,6 +1,8 @@
 package com.vanvov.modules.v2.send;
 
 import cn.hutool.core.img.ImgUtil;
+import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
@@ -8,8 +10,10 @@ import com.google.zxing.WriterException;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.file.ImageDrawUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
+import com.vanvov.modules.priceTag.bo.EptPriceTagEditBo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.resolution.domain.EptResolution;
@@ -34,9 +38,7 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -63,11 +65,31 @@ public class SendServiceImpl implements SendService {
 
     private final MqttService mqttService;
 
+    private final ServerConfig config;
+
+    @Override
+    public String randQueueId() {
+        return String.valueOf(IdUtil.getSnowflake(1, 1).nextId());
+    }
+
+    @Override
+    public String tagCodeSub(String tagCode) {
+
+        if (tagCode == null) return "";
+
+        return (tagCode.length() > 10) ? tagCode.substring(tagCode.length() - 10) : tagCode;
+    }
+
+    @Override
+    public int randSn() {
+        return new Random().nextInt(2 * Short.MAX_VALUE);
+    }
+
     /**
      * @param data 模板数据
      */
     @Override
-    public void tplUpgradeBachPrice(JSONObject data) {
+    public void templateBachUpdate(JSONObject data) {
 
         JSONObject stage = data.getJSONObject("stage");
         // 价签ID
@@ -178,7 +200,7 @@ public class SendServiceImpl implements SendService {
 
                 BufferedImage image = map.get(t.getGoodsId());
 
-                BufferedImage cache = ImgUtil.copyImage(image, BufferedImage.TYPE_INT_RGB);
+                BufferedImage cache = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
                 ImageDrawUtils.floydSteinberg(image, cache, color);
 
                 String image2Url = ImageDrawUtils.imageToUrl(image);
@@ -204,8 +226,11 @@ public class SendServiceImpl implements SendService {
 
         // 转换队列
         List<BackstageTopic> topics = list.stream().map(t -> {
+
             BackstageTopic topic = new BackstageTopic();
-            topic.setTagCode(t.getTagCode());
+            topic.setQueueId(randQueueId());
+            topic.setTagCode(tagCodeSub(t.getTagCode()));
+            topic.setPacketSn(randSn());
             topic.setImageStr(t.getTagPhoto());
 
             topic.setTagResolution(t.getTagResolution());
@@ -216,12 +241,80 @@ public class SendServiceImpl implements SendService {
             return topic;
         }).collect(Collectors.toList());
 
-        updateTags(topics);
+        createQueue(topics);
 
     }
 
     @Override
-    public void updateTags(List<BackstageTopic> topics) {
+    public void tagPriceUpdate(EptPriceTagEditBo ep) {
+        // 查询价签
+        EptPriceTag tag = eptPriceTagService.getById(ep.getTagId());
+        if (tag == null) {
+            throw new CustomException("没有对应的价签的价签数据");
+        }
+
+        String imgSrc = tag.getImgSrc();
+        if (StrUtil.isEmpty(imgSrc)) {
+            throw new CustomException("价签模板URL为空");
+        }
+
+        // 查询商品
+        EptGoods goods = goodsService.getById(tag.getGoodsId());
+        if (goods == null) {
+            throw new CustomException("未查询到与价签[" + tag.getTagCode() + "]绑定的商品");
+        }
+        // 查询基站
+        EptStation station = stationService.getById(tag.getStationId());
+        if (station == null) {
+            throw new CustomException("价签未绑定基站");
+        }
+
+        if (imgSrc.startsWith("/")) {
+            imgSrc = config.getUrlInIP() + imgSrc;
+        }
+        // 图片分层
+        EptResolution resolution = resolutionService.getById(tag.getTagResolution());
+        // 图片无需翻转
+        if (resolution == null || resolution.getToRotate() == 0) {
+            tag.setTagPhoto(ImageDrawUtils.imageToUrl(imgSrc, ImageDrawUtils.IMAGE_FORMAT, 0, String.valueOf(tag.getTagId())));
+        } else {
+            tag.setTagPhoto(ImageDrawUtils.imageToUrl(imgSrc, ImageDrawUtils.IMAGE_FORMAT, ImageDrawUtils.IMAGE_DEGREE, String.valueOf(tag.getTagId())));
+        }
+
+        if (!eptPriceTagService.updateById(tag)) {
+            throw new CustomException("价签[" + tag.getTagCode() + "]信息更新错误");
+        }
+
+        // 创建主题
+        BackstageTopic topic = new BackstageTopic();
+        topic.setQueueId(randQueueId());
+        topic.setTagCode(tagCodeSub(tag.getTagCode()));
+        topic.setPacketSn(randSn());
+        topic.setImageStr(tag.getTagPhoto());
+
+        topic.setTagResolution(tag.getTagResolution());
+        topic.setGoods(goods);
+
+        topic.setStationNum(station.getStationNum());
+
+        createQueue(Collections.singletonList(topic));
+    }
+
+    @Override
+    public void sendTopic(List<BackstageTopic> topics) {
+
+        for (BackstageTopic topic : topics) {
+            mqttService.send(topic.sendAddr(), JSON.toJSONString(topic));
+            EptSendQueue queue = queueService.getById(topic.getQueueId());
+            queue.setStatus(QueueStatus.UPDATING.getVal());
+            queue.setSendTime(new Date());
+            queueService.updateById(queue);
+            System.out.println("发送:" + topic);
+        }
+    }
+
+    @Override
+    public void createQueue(List<BackstageTopic> topics) {
 
         List<EptSendQueue> queues = topics.stream().map(t -> {
 
@@ -230,7 +323,7 @@ public class SendServiceImpl implements SendService {
             EptSendQueue queue = new EptSendQueue();
             queue.setQueueId(Long.valueOf(t.getQueueId()));
             queue.setTagCode(t.getTagCode());
-            // 初始状态
+            // 待更新
             queue.setStatus(QueueStatus.TODO.getVal());
             queue.setSendJson(JSON.toJSONString(t));
             queue.setBarCode(goods.getBarCode());
@@ -238,6 +331,7 @@ public class SendServiceImpl implements SendService {
             queue.setGoodsName(goods.getGoodsName());
             queue.setStationNum(t.getStationNum());
             queue.setTagResolution(t.getTagResolution());
+            queue.setPacketSn(t.getPacketSn());
 
             return queue;
         }).collect(Collectors.toList());
@@ -246,8 +340,6 @@ public class SendServiceImpl implements SendService {
             throw new CustomException("任务队列添加失败");
         }
 
-        for (BackstageTopic topic : topics) {
-            mqttService.send(topic.sendAddr(), JSON.toJSONString(topic));
-        }
+        sendTopic(topics);
     }
 }

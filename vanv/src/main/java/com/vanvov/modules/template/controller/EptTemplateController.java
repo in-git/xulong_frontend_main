@@ -308,7 +308,7 @@ public class EptTemplateController extends BaseController {
     @PutMapping("/batchUpdateByTpl")
     public AjaxResult<String> batchUpdateByTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject data) {
 
-        SpringUtils.getBean(SendService.class).tplUpgradeBachPrice(data);
+        SpringUtils.getBean(SendService.class).templateBachUpdate(data);
 
         return AjaxResult.success("模板更新成功", null);
     }

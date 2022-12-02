@@ -46,6 +46,7 @@ import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.v2.global.annotation.PackData;
 import com.vanvov.modules.v2.goods.GoodsUtils;
+import com.vanvov.modules.v2.send.SendService;
 import com.vanvov.mqtt.client.MqttService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -337,27 +338,10 @@ public class EptPriceTagController extends BaseController {
     @Log(title = "价签保存与下发", businessType = BusinessType.UPDATE)
     @PutMapping("/saveAndSend")
     public AjaxResult<Void> saveAndSend(@Validated @RequestBody EptPriceTagEditBo bo) {
-        EptPriceTag priceTag = iEptPriceTagService.getById(bo.getTagId());
 
-        if (priceTag == null) {
-            return AjaxResult.error("没有ID为[" + bo.getTagId() + "]的价签数据");
-        }
-        String imgSrc = bo.getImgSrc();
-        if (StrUtil.isEmpty(imgSrc)) {
-            return AjaxResult.error("价签模板URL为空");
-        }
-        // 图片分层
-        EptResolution resolution = iEptResolutionService.getById(bo.getTagResolution());
-        // 图片无需翻转
-        if (resolution == null || resolution.getToRotate() == 0) {
-            bo.setTagPhoto(ImageDrawUtils.imageToUrl(imgSrc, PREVIEW_IMAGE_FORMAT, 0, String.valueOf(bo.getTagId())));
-        } else {
-            bo.setTagPhoto(ImageDrawUtils.imageToUrl(imgSrc, PREVIEW_IMAGE_FORMAT, DEFAULT_ROTATE_DEGREE, String.valueOf(bo.getTagId())));
-        }
+        SpringUtils.getBean(SendService.class).tagPriceUpdate(bo);
 
-        iEptPriceTagService.updatePriceTag(bo, true);
-
-        return toAjax(true); //立即返回，以免前端报“操作超时”的错
+        return toAjax(true);
 
     }
 
@@ -409,7 +393,7 @@ public class EptPriceTagController extends BaseController {
         Map<String, Object> obj = SpringUtils.getBean(GoodsUtils.class).goodsInformation(goods);
 
         // 渲染静态模板
-        BufferedImage image = ImageDrawUtils.json2image(object,false);
+        BufferedImage image = ImageDrawUtils.json2image(object, false);
         // 绘制动态属性
         ImageDrawUtils.json2image(ImageDrawUtils.json2templates(object), obj, image);
 

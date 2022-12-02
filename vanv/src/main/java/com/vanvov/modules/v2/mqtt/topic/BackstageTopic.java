@@ -1,13 +1,10 @@
 package com.vanvov.modules.v2.mqtt.topic;
 
-import cn.hutool.core.util.IdUtil;
 import com.alibaba.fastjson.annotation.JSONField;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
-
-import java.util.Random;
 
 /**
  * @authoer: HuangYongLang
@@ -45,18 +42,6 @@ public class BackstageTopic extends Topic {
      */
     @JSONField(serialize = false)
     private Long tagResolution;
-
-    public String getQueueId() {
-        return String.valueOf(IdUtil.getSnowflake(1, 1).nextId());
-    }
-
-    public String getTagCode() {
-        return (tagCode.length() > 10) ? tagCode.substring(tagCode.length() - 10) : tagCode;
-    }
-
-    public int getPacketSn() {
-        return new Random().nextInt(2 * Short.MAX_VALUE);
-    }
 
     @Override
     public String getAction() {

@@ -2,43 +2,58 @@ package com.vanvov.mqtt.service;
 
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
+import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
+import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.sendqueue.bo.StationReceived;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
+import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.mapper.EptStationMapper;
 import com.vanvov.quartz.task.SendQueueTask;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
+
 /**
- * @description: 对基站收到下发数据后立即发出的应答数据包进行处理
- * @author: zsj
- * @create: 2022-11-09 16:16/2022-11-10 17:28/2022-11-11 11:22
+ * @description: 下发处理成功
+ * @author: Mao
+ * @create: 2021-10-12 14:22
+ * @remark
  */
+@Slf4j
+@AllArgsConstructor
 @Service("eptUpdateReceived")
 public class EptUpdateReceivedHandler implements MqttMessageHandler {
 
-    @Autowired
-    private IEptSendQueueService sendQueueService;
+    private final IEptSendQueueService sendQueueService;
 
-    @Autowired
-    private SendQueueTask task;
+    private final SendQueueTask task;
 
-    @Autowired
-    private EptStationMapper stationMapper;
+    private final EptStationMapper stationMapper;
+
+    private final EptGoodsMapper goodsMapper;
+
+    private final EptPriceTagMapper priceTagMapper;
 
     @Override
     public void process(JSONObject jo) {
         StationReceived info = JSONUtil.toBean(jo, StationReceived.class);
-
-        EptSendQueue oneSendQueue = sendQueueService.getById(info.getQueueId());
-
-        if (oneSendQueue != null) {
-            oneSendQueue.setStationNum(info.getStationNum());
-            sendQueueService.updateById(oneSendQueue);
+        EptSendQueue queue = sendQueueService.getById(info.getQueueId());
+        System.out.println("接收 = " + queue);
+        if (queue != null) {
+            queue.setStationNum(info.getStationNum());
+            queue.setStatus(QueueStatus.UPDATED.getVal());
+            queue.setDoneTime(new Date());
+            sendQueueService.updateById(queue);
 
             // 更新基站下发次数
             stationMapper.updateTimesAdd(info.getStationNum());
+            //更新商品刷新次数
+            goodsMapper.updateTimesAdd(queue.getGoodsId());
+            //更新价签最近更新时间
+            priceTagMapper.updateTimesAdd(queue.getTagCode());
 
             task.send(0, 1);
         }
