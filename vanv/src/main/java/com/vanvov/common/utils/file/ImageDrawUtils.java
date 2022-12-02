@@ -250,8 +250,8 @@ public class ImageDrawUtils {
             if ("d-text".equalsIgnoreCase(shapeType)) {
                 String name = template.getDesc();
                 if (goods.containsKey(name)) {
-                    Object o = goods.get(name);
-                    String value = o == null ? " " : (String) o;
+
+                    String value = StrUtil.toString(goods.get(name));
 
                     String text = template.getText();
                     text = text.replaceAll("\\{\\{.+}}", value);
