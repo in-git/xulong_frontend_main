@@ -123,7 +123,7 @@
         httpRequest.onreadystatechange = function () {
             if (httpRequest.readyState == 4 && httpRequest.status == 200) {
                 var json = httpRequest.responseText;
-                if (data == true) {
+                if (!!data ) {
                     window.location.href = "./nav.html"
                 } else {
                     alert("登陆失败")
