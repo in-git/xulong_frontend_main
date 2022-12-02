@@ -4,7 +4,6 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
@@ -13,6 +12,7 @@ import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
+import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
@@ -29,18 +29,19 @@ import com.vanvov.modules.goods.goods.vo.EptGoodsPriceTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.v2.global.annotation.PackData;
+import com.vanvov.modules.v2.send.SendService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -128,23 +129,21 @@ public class EptGoodsController extends BaseController {
     /**
      * 修改商品信息
      */
+    @Transactional(rollbackFor = Exception.class)
     @ApiOperation("修改商品信息")
     @PreAuthorize("@ss.hasPermi('goods:goods:edit')")
     @Log(title = "商品信息", businessType = BusinessType.UPDATE)
-    @PutMapping()
+    @PutMapping
     public AjaxResult<Void> edit(@Validated @RequestBody EptGoodsEditBo bo) {
+
         EptGoods update = BeanUtil.toBean(bo, EptGoods.class);
+
         boolean bool = iEptGoodsService.updateById(update);
 
-        //Block added by zsj on Oct 27, 2022 Thu 10:30
-        try {
-            bool = iEptGoodsService.batchUpdateEPTbyGoodsId(update.getGoodsId());
-        } catch (IOException | NoSuchFieldException | IllegalAccessException | WriterException e) {
-            e.printStackTrace(System.err);
-        }
-
-        iEptSendQueueService.saveSendQueue(null, update.getGoodsId());
         saveExpand(bo.getExpands(), update.getGoodsId());
+
+        SpringUtils.getBean(SendService.class).goodsUpdate(update);
+
         return toAjax(bool);
     }
 

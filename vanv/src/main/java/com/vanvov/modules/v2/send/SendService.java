@@ -2,6 +2,7 @@ package com.vanvov.modules.v2.send;
 
 
 import com.alibaba.fastjson.JSONObject;
+import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.priceTag.bo.EptPriceTagEditBo;
 import com.vanvov.modules.v2.mqtt.topic.BackstageTopic;
 
@@ -35,7 +36,6 @@ public interface SendService {
      */
     int randSn();
 
-
     /**
      * 模板更新更新价签
      *
@@ -47,6 +47,11 @@ public interface SendService {
      * @param ep 价签信息
      */
     void tagPriceUpdate(EptPriceTagEditBo ep);
+
+    /**
+     * @param goods 商品信息
+     */
+    void goodsUpdate(EptGoods goods);
 
     /**
      * @param topics 消息列表

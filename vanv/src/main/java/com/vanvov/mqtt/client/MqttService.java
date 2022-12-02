@@ -31,7 +31,7 @@ public class MqttService {
 
     public boolean send(String topic, String payload) {
         MqttMessage message = new MqttMessage(payload.getBytes());
-        message.setQos(1);
+        message.setQos(0);
         try {
             client.publish(topic, message);
             return true;

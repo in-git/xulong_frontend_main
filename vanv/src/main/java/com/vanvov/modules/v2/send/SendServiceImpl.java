@@ -2,7 +2,6 @@ package com.vanvov.modules.v2.send;
 
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.util.IdUtil;
-import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
@@ -252,12 +251,11 @@ public class SendServiceImpl implements SendService {
         if (tag == null) {
             throw new CustomException("没有对应的价签的价签数据");
         }
-
-        String imgSrc = tag.getImgSrc();
-        if (StrUtil.isEmpty(imgSrc)) {
-            throw new CustomException("价签模板URL为空");
+        // 获取模板
+        EptTemplate template = templateService.getById(ep.getTemplateId());
+        if (template == null) {
+            throw new CustomException("请选择绑定的模板");
         }
-
         // 查询商品
         EptGoods goods = goodsService.getById(tag.getGoodsId());
         if (goods == null) {
@@ -269,16 +267,27 @@ public class SendServiceImpl implements SendService {
             throw new CustomException("价签未绑定基站");
         }
 
-        if (imgSrc.startsWith("/")) {
-            imgSrc = config.getUrlInIP() + imgSrc;
+        String data = template.getTemplateData();
+        if (data == null || !data.startsWith("{")) {
+            throw new CustomException("无效的模板格式");
         }
-        // 图片分层
-        EptResolution resolution = resolutionService.getById(tag.getTagResolution());
-        // 图片无需翻转
-        if (resolution == null || resolution.getToRotate() == 0) {
-            tag.setTagPhoto(ImageDrawUtils.imageToUrl(imgSrc, ImageDrawUtils.IMAGE_FORMAT, 0, String.valueOf(tag.getTagId())));
-        } else {
-            tag.setTagPhoto(ImageDrawUtils.imageToUrl(imgSrc, ImageDrawUtils.IMAGE_FORMAT, ImageDrawUtils.IMAGE_DEGREE, String.valueOf(tag.getTagId())));
+        JSONObject object = JSON.parseObject(data);
+
+        try {
+            BufferedImage image = ImageDrawUtils.json2image(object, false);
+            // 保存模板
+            tag.setImgSrc(ImageDrawUtils.imageToUrl(image));
+            // 图片分层
+            EptResolution resolution = resolutionService.getById(tag.getTagResolution());
+            // 图片无需翻转
+            if (resolution == null || resolution.getToRotate() == 0) {
+                tag.setTagPhoto(ImageDrawUtils.imageToUrl(image, ImageDrawUtils.IMAGE_FORMAT, 0, String.valueOf(tag.getTagId())));
+            } else {
+                tag.setTagPhoto(ImageDrawUtils.imageToUrl(image, ImageDrawUtils.IMAGE_FORMAT, ImageDrawUtils.IMAGE_DEGREE, String.valueOf(tag.getTagId())));
+            }
+        } catch (NoSuchFieldException | IllegalAccessException | IOException | WriterException e) {
+            log.error("模板渲染:", e);
+            throw new CustomException("模板渲染错误");
         }
 
         if (!eptPriceTagService.updateById(tag)) {
@@ -298,6 +307,23 @@ public class SendServiceImpl implements SendService {
         topic.setStationNum(station.getStationNum());
 
         createQueue(Collections.singletonList(topic));
+    }
+
+    @Override
+    public void goodsUpdate(EptGoods goods) {
+        if (goods == null) {
+            log.warn("无效的商品信息 {}", (Object) null);
+            return;
+        }
+        // 根据商品查找价签
+        EptPriceTag tag = eptPriceTagService.getById(goods.getGoodsId());
+        // 查询基站
+        if (tag == null) {
+            log.warn("没有查询到与商品[" + goods.getGoodsName() + "]匹配的基站");
+            return;
+        }
+
+
     }
 
     @Override
