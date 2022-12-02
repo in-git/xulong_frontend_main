@@ -97,12 +97,13 @@
 <script src="https://cdn.bootcdn.net/ajax/libs/axios/1.2.0/axios.min.js"></script>
 <script>
     var url = "/login";
-    var httpRequest = new XMLHttpRequest();
-    httpRequest.open('POST', url, true);
-    httpRequest.setRequestHeader("Content-type", "application/json");
+ 
 
     var button = document.getElementById("button")
     button.onclick = () => {
+        var httpRequest = new XMLHttpRequest();
+    httpRequest.open('POST', url, true);
+    httpRequest.setRequestHeader("Content-type", "application/json");
         var obj = {
             "username": username.value,
             "password": password.value,
