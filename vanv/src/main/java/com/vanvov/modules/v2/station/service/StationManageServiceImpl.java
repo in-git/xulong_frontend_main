@@ -57,6 +57,11 @@ public class StationManageServiceImpl implements ICommonService, StationManageSe
         return templateService.list().stream().collect(Collectors.toMap(EptTemplate::getTemplateId, t -> t, (v1, v2) -> v1));
     }
 
+    /**
+     * @param param  查询条件
+     * @param params 额外参数
+     * @return
+     */
     @Override
     public Object list(RequestParams param, String... params) {
         EptStation station = findStation(params[0]);
@@ -106,6 +111,10 @@ public class StationManageServiceImpl implements ICommonService, StationManageSe
         return tags;
     }
 
+    /**
+     * @param stationNum 基站编号
+     * @return
+     */
     @Override
     public EptStation findStation(String stationNum) {
 
@@ -122,6 +131,10 @@ public class StationManageServiceImpl implements ICommonService, StationManageSe
         return station;
     }
 
+    /**
+     * @param tagCode 价签编号
+     * @return
+     */
     @Override
     public EptPriceTag findPriceTag(String tagCode) {
 
@@ -138,6 +151,11 @@ public class StationManageServiceImpl implements ICommonService, StationManageSe
         return tag;
     }
 
+    /**
+     * @param stationNum 基站编号
+     * @param tagCode    价签编号
+     * @return
+     */
     @Override
     public String unbind(String stationNum, String tagCode) {
 
@@ -154,6 +172,11 @@ public class StationManageServiceImpl implements ICommonService, StationManageSe
         return "价签[" + tag.getTagCode() + "]解绑成功";
     }
 
+    /**
+     * @param stationNum 基站编号
+     * @param tagCode    价签编号
+     * @return
+     */
     @Override
     public Object bind(String stationNum, String tagCode) {
 

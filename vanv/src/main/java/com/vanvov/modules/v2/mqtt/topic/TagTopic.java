@@ -24,11 +24,11 @@ public class TagTopic extends Topic {
         /**
          * 基站连接价签的信号强度值
          */
-        private Short rssi;
+        private int rssi;
         /**
          * 更新任务执行流水号（跟踪结果）
          */
-        private Short packetSn;
+        private int packetSn;
         /**
          * 指明
          * 后续 数据域业务 含义
@@ -45,7 +45,7 @@ public class TagTopic extends Topic {
         /**
          * 剩余电量
          */
-        private Short sco;
+        private int sco;
         /**
          * （摄氏）温度
          */
@@ -69,7 +69,7 @@ public class TagTopic extends Topic {
     }
 
     @Override
-    protected String sendAddr() {
+    public String sendAddr() {
         return "/epts/c2s/station/" + getStationNum() + "/priceTag";
     }
 

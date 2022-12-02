@@ -11,7 +11,6 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.DateUtils;
-import com.vanvov.common.utils.StringUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.modules.template.domain.EmbeddedRegion;
@@ -35,6 +34,15 @@ import java.util.stream.Collectors;
  */
 @Slf4j
 public class ImageDrawUtils {
+    /**
+     * 图片格式
+     */
+    public final static String IMAGE_FORMAT = "bmp";
+    /**
+     * 默认旋转90度
+     */
+    public final static int IMAGE_DEGREE = 90;
+
     /**
      * 黑白屏
      */
@@ -208,20 +216,87 @@ public class ImageDrawUtils {
     }
 
     /**
-     * @param object 源数据
+     * @param templates 模板数据
+     * @param goods     商品数据
+     * @param image     临时图片
+     */
+    public static void json2image(List<EmbeddedRegion> templates, Map<String, Object> goods, BufferedImage image) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException {
+        // 静态信息
+        if (image == null) {
+            throw new CustomException("请传入静态绘制信息");
+        }
+        // 没有动态属性需要绘制
+        if (templates == null || templates.isEmpty()) return;
+        //没有额外的动态属性值
+        if (goods == null) return;
+
+        String shapeType;
+        for (EmbeddedRegion template : templates) {
+            shapeType = template.getShapeClass();
+            // 条形码
+            if ("d-barcode".equalsIgnoreCase(shapeType)) {
+                String code = (String) goods.get(template.getDesc());
+                template.setText(StrUtil.isNotEmpty(code) ? code : "http://www.xl-scan.cn/");
+                ImageBackendingUtils.barcodeDraw(image, template);
+                continue;
+            }
+            //  二维码
+            if ("d-qrcode".equalsIgnoreCase(shapeType)) {
+                String url = (String) goods.get(template.getDesc());
+                template.setText(StrUtil.isNotEmpty(url) ? url : "http://www.xl-scan.cn/");
+                ImageBackendingUtils.qrcodeDraw(image, template);
+                continue;
+            }
+            if ("d-text".equalsIgnoreCase(shapeType)) {
+                String name = template.getDesc();
+                if (goods.containsKey(name)) {
+
+                    String value = StrUtil.toString(goods.get(name));
+
+                    String text = template.getText();
+                    text = text.replaceAll("\\{\\{.+}}", value);
+                    template.setText(text);
+
+                }
+                ImageBackendingUtils.textDraw(image, template);
+            }
+        }
+    }
+
+    public static List<EmbeddedRegion> json2templates(JSONObject object) {
+
+        if (object == null || object.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        if (!object.containsKey("templateList")) {
+            return new ArrayList<>();
+        }
+        //  读取图形信息
+        List<EmbeddedRegion> templates = object.getObject("templateList", new TypeReference<List<EmbeddedRegion>>() {
+        });
+
+        templates = templates.stream().sorted(Comparator.comparingInt(EmbeddedRegion::getZOrder)).collect(Collectors.toList());
+
+        return templates.stream().filter(t -> "d-text".equalsIgnoreCase(t.getShapeClass()) || "d-qrcode".equalsIgnoreCase(t.getShapeClass()) || "d-barcode".equalsIgnoreCase(t.getShapeClass())).collect(Collectors.toList());
+    }
+
+    /**
+     * 根据json描述绘制图片
+     *
+     * @param object  模板信息
+     * @param dynamic 是否生成动态模板[默认值]
      * @return 返回图片信息
-     * @Description 根据json描述绘制图片
      * @author HuangYongLang
      * @date 2022/11/23
      */
-    public static BufferedImage json2image(JSONObject object, Map<String, Object> goods) throws NoSuchFieldException, IllegalAccessException, IOException, WriterException {
+    public static BufferedImage json2image(JSONObject object, boolean dynamic) throws NoSuchFieldException, IllegalAccessException, IOException, WriterException {
         if (object == null || object.isEmpty()) {
             throw new CustomException("接收到的JSON为空");
         }
         if (!(object.containsKey("stage") && object.containsKey("templateList"))) {
             throw new CustomException("JSON中没有绘制信息");
         }
-        goods = goods == null ? new HashMap<>() : goods;
 
         JSONObject stage = object.getJSONObject("stage");
 
@@ -239,6 +314,7 @@ public class ImageDrawUtils {
         //  读取图形信息
         List<EmbeddedRegion> templates = object.getObject("templateList", new TypeReference<List<EmbeddedRegion>>() {
         });
+
         templates = templates.stream().sorted(Comparator.comparingInt(EmbeddedRegion::getZOrder)).collect(Collectors.toList());
 
         String shapeType;
@@ -254,30 +330,16 @@ public class ImageDrawUtils {
                 ImageBackendingUtils.textDraw(image, template);
                 continue;
             }
-            // 条形码
-            if (shapeType.contains("barcode")) {
-                if ("d-barcode".equalsIgnoreCase(shapeType)) {
-                    String code = (String) goods.get(template.getDesc());
-                    template.setText(StrUtil.isNotEmpty(code) ? code : "http://www.xl-scan.cn/");
-                }
+            // 静态条形码
+            if ("barcode".equalsIgnoreCase(shapeType)) {
+                template.setText("http://www.xl-scan.cn/");
                 ImageBackendingUtils.barcodeDraw(image, template);
                 continue;
             }
-            //  二维码
-            if (shapeType.contains("qrcode")) {
-                if ("d-qrcode".equalsIgnoreCase(shapeType)) {
-                    String url = (String) goods.get(template.getDesc());
-                    template.setText(StrUtil.isNotEmpty(url) ? url : "http://www.xl-scan.cn/");
-                }
+            //  静态二维码
+            if ("qrcode".equalsIgnoreCase(shapeType)) {
+                template.setText("http://www.xl-scan.cn/");
                 ImageBackendingUtils.qrcodeDraw(image, template);
-                continue;
-            }
-            if ("d-text".equalsIgnoreCase(shapeType)) {
-                String name = template.getDesc();
-                if (goods.containsKey(name)) {
-                    template.setText(StringUtils.textReplacing(template.getText(), StrUtil.toString(goods.get(name))));
-                }
-                ImageBackendingUtils.textDraw(image, template);
                 continue;
             }
             // 图片
@@ -300,6 +362,12 @@ public class ImageDrawUtils {
                 g2d.drawImage(img, template.getOffsetX(), template.getOffsetY(), null);
             }
         }
+
+        if (dynamic) {
+            List<EmbeddedRegion> collect = templates.stream().filter(t -> "d-text".equalsIgnoreCase(t.getShapeClass()) || "d-qrcode".equalsIgnoreCase(t.getShapeClass()) || "d-barcode".equalsIgnoreCase(t.getShapeClass())).collect(Collectors.toList());
+            json2image(collect, new HashMap<>(), image);
+        }
+
         // 释放画笔
         g2d.dispose();
         return image;
@@ -401,6 +469,53 @@ public class ImageDrawUtils {
         return cache;
     }
 
+    /**
+     * @param image  图片信息
+     * @param type   图片类型
+     * @param degree 翻转度数
+     * @return 图片访问路径
+     */
+    public static String imageToUrl(BufferedImage image, String type, int degree, String name) {
+        type = StrUtil.isEmpty(type) ? "bmp" : type;
+        ServerConfig config = SpringUtils.getBean(ServerConfig.class);
+        String ip = config.getUrlInIP();
+        //String ip = "http://localhost:9020/epts-api/";
+        String pre = VanvConfig.getProfile();
+
+        StringBuilder builder = new StringBuilder();
+        try {
+            // 翻转
+            image = (BufferedImage) ImgUtil.rotate(image, degree);
+            // 抖动处理
+            floydSteinberg(image, image, PALETTE_BWR);
+            //  黑白
+            BufferedImage bw = extractImagePixels(image, 1);
+            //  红白
+            BufferedImage rw = extractImagePixels(image, 2);
+            // 文件目录
+            String dir = String.format("%s/%s/", VanvConfig.getUploadPath(), DateUtils.datePath());
+            FileUtil.mkdir(dir);
+
+            // 文件名
+            String firstName = name == null ? IdUtil.fastUUID() : name;
+            for (int i = 0; i < 2; i++) {
+                String fileName = String.format("%s_%d.%s", firstName, i + 1, type);
+                File file = FileUtil.touch(dir, fileName);
+                ImageIO.write(i == 0 ? bw : rw, type, file);
+                builder.append(ip)
+                        .append(Constants.RESOURCE_PREFIX)
+                        .append(dir.replace(pre, ""))
+                        .append(fileName)
+                        .append("#");
+            }
+            // 移除末尾的#号
+            return builder.substring(0, builder.length() - 1);
+
+        } catch (IOException e) {
+            log.error("图片拆分写入错误", e);
+            throw new CustomException("图片写入拆分错误");
+        }
+    }
 
     /**
      * @param imageUrl 图片网络地址
@@ -411,47 +526,30 @@ public class ImageDrawUtils {
     public static String imageToUrl(String imageUrl, String type, int degree, String name) {
         // 确保是有效的URL路径
         if (StrUtil.isNotEmpty(imageUrl) || imageUrl.startsWith("http")) {
-            type = StrUtil.isEmpty(type) ? "bmp" : type;
-            ServerConfig config = SpringUtils.getBean(ServerConfig.class);
-            String ip = config.getUrlInIP();
-            String pre = VanvConfig.getProfile();
-
-            StringBuilder builder = new StringBuilder();
             try {
-                BufferedImage read = ImageIO.read(new URL(imageUrl));
-                // 翻转
-                read = (BufferedImage) ImgUtil.rotate(read, degree);
-                // 抖动处理
-                floydSteinberg(read, read, PALETTE_BWR);
-                //  黑白
-                BufferedImage bw = extractImagePixels(read, 1);
-                //  红白
-                BufferedImage rw = extractImagePixels(read, 2);
-                // 文件目录
-                String dir = String.format("%s/%s/", VanvConfig.getUploadPath(), DateUtils.datePath());
-                FileUtil.mkdir(dir);
-
-                // 文件名
-                String firstName = name == null ? IdUtil.fastUUID() : name;
-                for (int i = 0; i < 2; i++) {
-                    String fileName = String.format("%s_%d.%s", firstName, i + 1, type);
-                    File file = FileUtil.touch(dir, fileName);
-                    ImageIO.write(i == 0 ? bw : rw, type, file);
-                    builder.append(ip)
-                            .append(Constants.RESOURCE_PREFIX)
-                            .append(dir.replace(pre, ""))
-                            .append(fileName)
-                            .append("#");
-                }
-                // 移除末尾的#号
-                return builder.substring(0, builder.length() - 1);
-
+                return imageToUrl(ImageIO.read(new URL(imageUrl)), type, degree, name);
             } catch (IOException e) {
                 log.error("URL转图片错误", e);
                 throw new CustomException("URL转图片错误");
             }
         }
         return "";
+    }
+
+    /**
+     * @param image 图片信息
+     * @return
+     * @Description 保存图片
+     * @author HuangYongLang
+     * @date 2022/11/23
+     */
+    public static String imageToUrl(BufferedImage image) throws IOException {
+        String datePath = DateUtils.datePath();
+        String url = String.format("/upload/%s/%s.bmp", datePath, IdUtil.fastUUID());
+        // 创建目录
+        FileUtil.mkdir(String.format("%s/%s", VanvConfig.getUploadPath(), datePath));
+        ImageIO.write(image, "bmp", new File(String.format("%s%s", VanvConfig.getProfile(), url)));
+        return String.format("/profile%s", url);
     }
 
     /**
@@ -469,22 +567,6 @@ public class ImageDrawUtils {
         byte[] decode = Base64.getDecoder().decode(base64);
         // 字节转流
         return ImageIO.read(new ByteArrayInputStream(decode));
-    }
-
-    /**
-     * @param image 图片信息
-     * @return
-     * @Description 保存图片
-     * @author HuangYongLang
-     * @date 2022/11/23
-     */
-    public static String image2Url(BufferedImage image) throws IOException {
-        String datePath = DateUtils.datePath();
-        String url = String.format("/upload/%s/%s.bmp", datePath, IdUtil.fastUUID());
-        // 创建目录
-        FileUtil.mkdir(String.format("%s/%s", VanvConfig.getUploadPath(), datePath));
-        ImageIO.write(image, "bmp", new File(String.format("%s%s", VanvConfig.getProfile(), url)));
-        return String.format("/profile%s", url);
     }
 
 }

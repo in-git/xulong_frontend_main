@@ -14,11 +14,11 @@ public class GatewayTopic extends Topic {
     /**
      * 下发队列id 执行完后回传
      */
-    private Long queueId;
+    private String queueId;
     /**
      * 任务执行流水号标识
      */
-    private Short packetSn;
+    private String packetSn;
 
     @Override
     public String getAction() {
@@ -26,7 +26,7 @@ public class GatewayTopic extends Topic {
     }
 
     @Override
-    protected String sendAddr() {
+    public String sendAddr() {
         return "/epts/c2s/priceTag/update/received";
     }
 

@@ -16,12 +16,11 @@ import com.vanvov.common.utils.DictUtils;
 import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.common.utils.file.ImageDrawUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
+import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
-import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
-import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.template.bo.EptTemplateAddBo;
 import com.vanvov.modules.template.bo.EptTemplateEditBo;
@@ -29,7 +28,7 @@ import com.vanvov.modules.template.bo.EptTemplateQueryBo;
 import com.vanvov.modules.template.domain.*;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
-import com.vanvov.modules.template.vo.TagPhotoVo;
+import com.vanvov.modules.v2.send.SendService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -46,7 +45,6 @@ import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.MalformedURLException;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -193,12 +191,8 @@ public class EptTemplateController extends BaseController {
     @PostMapping("/previewTpl")
     public AjaxResult<String> previewTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IOException, IllegalAccessException, NoSuchFieldException, WriterException {
         String strApplicationContext = serverConfig.getUrlInIP(); //getUrl()则返回诸如：http://localhost:9020/epts-api
-        //String strImageLoc = iEptTemplateService.previewTemplate(jsonTplMetaData); //如：/profile/upload/2022/09/14/66957dc0-fe47-40b1-89f6-bb6cf4605864.jpg
-
-        //return AjaxResult.success("Succeed", strApplicationContext + strImageLoc);
-        // 2022/11/23 HuangYongLang
-        BufferedImage image = ImageDrawUtils.json2image(jsonTplMetaData, null);
-        return AjaxResult.success("Succeed", strApplicationContext + ImageDrawUtils.image2Url(image));
+        BufferedImage image = ImageDrawUtils.json2image(jsonTplMetaData, true);
+        return AjaxResult.success("Succeed", strApplicationContext + ImageDrawUtils.imageToUrl(image));
     }
 
     /**
@@ -312,97 +306,11 @@ public class EptTemplateController extends BaseController {
     @PreAuthorize("@ss.hasPermi('template:template:edit')")
     @Log(title = "修改模板-批量更新", businessType = BusinessType.UPDATE)
     @PutMapping("/batchUpdateByTpl")
-    public AjaxResult<Void> batchUpdateByTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IOException, WriterException, NoSuchFieldException, IllegalAccessException {
-        JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
+    public AjaxResult<String> batchUpdateByTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject data) {
 
-        Long lngTplId = jsonStage.getLong("id");
-        String strTplName = jsonStage.getString("name");
-        String strScale = jsonStage.getString("scale");
-        String strImgSrc = jsonStage.getString("imgSrc");
-        Long lngResolution = jsonStage.getLong("templateResolution");
-        String strColor = jsonStage.getString("deviceColor");
+        SpringUtils.getBean(SendService.class).tplUpgradeBachPrice(data);
 
-        if (!ObjectUtil.isAllNotEmpty(lngTplId, strImgSrc, lngResolution)/* || (dictArrayMapping == null)*/) {
-            return toAjax(false);
-        }
-
-        EptTemplate tplToBeEdited = iEptTemplateService.getById(lngTplId);
-
-        if (tplToBeEdited == null) {
-            return toAjax(false);
-        }
-
-        tplToBeEdited.setTemplateData(jsonTplMetaData.toJSONString());
-        tplToBeEdited.setImgSrc(strImgSrc);
-
-        if (!iEptTemplateService.updateById(tplToBeEdited)) { //先更新掉模板的定义数据（下面.bindTplAndGoods()方法中会调取此数据）
-            return toAjax(false);
-        }
-
-        EptResolution resolution = iEptResolutionService.getById(lngResolution);
-
-        //String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
-
-        //Oct 09，2022 Sun 10:02/10:53 begin
-        List<TagPhotoVo> tagPricePhotos = iEptTemplateService.getTagPricePhotos(lngTplId);
-
-        String strBase64 = ImageBackendingUtils.genBase64ForPreviewField(strImgSrc, PREVIEW_IMAGE_FORMAT); //（最新的）模板图片Base64串（静态）
-
-        Long lngGoodsId, lngPriceTagId;
-        String[] strArrayUrlBase64; //用于存放两个信息-0: 绑定了商品的整张（彩色）图片的url；1:已拆分为两个图片的Base64串表示（Data URI格式，以#号连接）
-        int iToRotate = 0; //默认为横放
-
-        if (ObjectUtil.isNotNull(resolution)) {
-            iToRotate = resolution.getToRotate();
-        }
-
-        List<EptPriceTag> lstPriceTags = new ArrayList<>(); //Nov 07, 2022 Mon 14:54
-
-        for (TagPhotoVo tpvLocal : tagPricePhotos) {
-            lngGoodsId = tpvLocal.getGoodsId();
-            lngPriceTagId = tpvLocal.getTagId();
-            EptPriceTag priceTag = iEptPriceTagService.getById(lngPriceTagId); //Nov 07, 2022 Mon 14:55
-
-            if (iToRotate == 0) {
-                strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0);
-            } else {
-                strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, true, DEFAULT_ROTATE_DEGREE);
-            }
-
-            tpvLocal.setTagPhoto(strArrayUrlBase64[1]);
-
-            // 届时显示（预览）价签时，还须显示原图（横向，不翻转），所以，imgSrc应保存为原图（Oct 15，2022 Sat/Oct 17，2022 Mon）
-            if (iToRotate != 0) {
-                strArrayUrlBase64 = iEptPriceTagService.bindTplAndGoods(lngTplId, lngGoodsId, false, 0); //原图（填充了商品数据的）
-            }
-            // 此时，strArrayUrlBase64[0]里面持有的可能是反转的图片（竖直）或者原始的图片（水平）
-            //iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getImgSrc, strArrayUrlBase64[0]).eq(EptPriceTag::getTagId, lngPriceTagId).update(); //屏蔽 on Nov 07, 2022 Mon 14:57
-            priceTag.setImgSrc(strArrayUrlBase64[0]); //Nov 07, 2022 Mon 14:57
-            lstPriceTags.add(priceTag); //Nov 07, 2022 Mon 14:57
-        }
-        //Oct 09，2022 Sun 10:02/11:02 end
-
-        iEptPriceTagService.updateBatchById(lstPriceTags); //Nov 07, 2022 Mon 14:59
-
-        EptTemplateEditBo tplEditBo = BeanUtil.toBean(tplToBeEdited, EptTemplateEditBo.class);
-
-        tplEditBo.setTemplateName(strTplName);
-        //tplEditBo.setTemplateResolution(dictArrayMapping[0]);
-        //tplEditBo.setTemplateColor(dictArrayMapping[1]);
-        tplEditBo.setTemplateResolution(lngResolution);
-        tplEditBo.setTemplateColor(strColor);
-        tplEditBo.setScale(strScale);
-        //Oct 02，2022 Sun 17:22/20:26， Oct 09，2022 Sun 10:00 begin
-        tplEditBo.setPreview(strBase64);
-        tplEditBo.setTagPhotos(tagPricePhotos);
-        //Oct 02，2022 Sun 17:22/20:48， Oct 09，2022 Sun 10:00 end
-
-        // 而要求参数为EptTemplate类型的（内置方法）有：updateById()/saveOrUpdate()等
-        //return toAjax(iEptTemplateService.updateTemplate(tplEditBo)); //前置处理后，与edit()保持一致
-
-        // 试图改善页面显示的“系统接口请求超时”提示
-        iEptTemplateService.updateTemplate(tplEditBo);
-        return toAjax(true);
+        return AjaxResult.success("模板更新成功", null);
     }
 
     /**

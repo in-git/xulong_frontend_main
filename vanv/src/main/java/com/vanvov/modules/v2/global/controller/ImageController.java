@@ -24,15 +24,15 @@ import java.io.IOException;
 public class ImageController {
 
     @PostMapping("/floyd")
-    public AjaxResult floydView(@RequestBody JSONObject data) throws IOException {
+    public AjaxResult<String> floydView(@RequestBody JSONObject data) throws IOException {
 
         if (data == null || data.isEmpty() || StrUtil.isEmpty(data.getString("str"))) {
-            return AjaxResult.error("上传数据为空");
+            return AjaxResult.error("上传数据为空", null);
         }
 
         BufferedImage image = ImageDrawUtils.baseToBuffer(data.getString("str"));
 
-        if (image == null) return AjaxResult.error("无效的图片");
+        if (image == null) return AjaxResult.error("无效的图片", null);
 
         BufferedImage buffer = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
 

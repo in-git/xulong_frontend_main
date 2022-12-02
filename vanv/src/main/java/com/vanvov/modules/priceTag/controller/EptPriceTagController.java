@@ -4,13 +4,14 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.lang.Validator;
-import cn.hutool.core.util.*;
+import cn.hutool.core.util.ArrayUtil;
+import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
-import com.vanvov.modules.v2.global.annotation.PackData;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
@@ -26,10 +27,6 @@ import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.framework.web.service.TokenService;
-import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
-import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
-import com.vanvov.modules.goods.field.domain.EptGoodsField;
-import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.bo.EptPriceTagAddBo;
@@ -47,6 +44,8 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
+import com.vanvov.modules.v2.global.annotation.PackData;
+import com.vanvov.modules.v2.goods.GoodsUtils;
 import com.vanvov.mqtt.client.MqttService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -61,7 +60,6 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.lang.reflect.Field;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -96,7 +94,6 @@ public class EptPriceTagController extends BaseController {
 
     @Autowired
     private IEptResolutionService resolutionService;
-
 
     private static final String PREVIEW_IMAGE_FORMAT = "bmp";
     private static final int DEFAULT_ROTATE_DEGREE = -90; //逆时针90度（单位：角度）
@@ -342,31 +339,6 @@ public class EptPriceTagController extends BaseController {
     public AjaxResult<Void> saveAndSend(@Validated @RequestBody EptPriceTagEditBo bo) {
         EptPriceTag priceTag = iEptPriceTagService.getById(bo.getTagId());
 
-        //Long goodsId = bo.getGoodsId();
-        /*String imgSrc = bo.getImgSrc();
-        Long tagResolutionId = bo.getTagResolution();
-
-        if (ObjectUtil.isAllNotEmpty(priceTag*//*, goodsId*//*, imgSrc, tagResolutionId)) {
-            EptResolution eptResolution = iEptResolutionService.getById(tagResolutionId);
-
-            if (ObjectUtil.isNotNull(eptResolution)) { //以防万一
-                if (eptResolution.getToRotate() == 0) {
-                    bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
-                } else {
-                    bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT, true, DEFAULT_ROTATE_DEGREE));
-                }
-            } else { //兜底策略
-                bo.setTagPhoto(ImageBackendingUtils.getBase64OfImageURL(imgSrc, PREVIEW_IMAGE_FORMAT));
-            }
-
-            iEptPriceTagService.updatePriceTag(bo, true);
-
-            return toAjax(true); //立即返回，以免前端报“操作超时”的错
-        } else {
-            return toAjax(false);
-        }*/
-
-        // 2022/11/24 HuangYongLang
         if (priceTag == null) {
             return AjaxResult.error("没有ID为[" + bo.getTagId() + "]的价签数据");
         }
@@ -427,37 +399,21 @@ public class EptPriceTagController extends BaseController {
     @Log(title = "设备管理-价签-点击绑定模板（商品）", businessType = BusinessType.UPDATE)
     @GetMapping("/clickTplPreviewWithGoods")
     public Object tplGoodsEPTTie(@NotNull(message = "模板标识参数必需") @RequestParam("templateId") Long tplId, @NotNull(message = "商品标识参数必需") @RequestParam("goodsId") Long goodsId) throws IOException, IllegalAccessException, NoSuchFieldException, WriterException {
-        //String strPreviewImageURL = iEptPriceTagService.clickTplPreviewWithGoods(tplId, goodsId);
 
-        // 2022/11/24 HuangYongLang
         EptTemplate template = SpringUtils.getBean(IEptTemplateService.class).getById(tplId);
         JSONObject object = JSONObject.parseObject(template.getTemplateData());
 
         EptGoods goods = iEptGoodsService.getById(goodsId);
-        if (goods == null) throw new CustomException("请先选定商品再执行操作");
-        // 商品字段
-        List<String> strings = Arrays.stream(ReflectUtil.getFields(EptGoods.class)).map(Field::getName).collect(Collectors.toList());
-        // 商品属性
-        List<EptGoodsField> fields = SpringUtils.getBean(IEptGoodsFieldService.class).list();
+        if (goods == null) throw new CustomException("请先选定绑定商品后再执行操作");
 
-        Map<String, Object> data = new HashMap<>();
-        //匹配商品属性名与值
-        fields.stream().filter(t -> strings.contains(t.getFieldCode())).forEach(t -> {
-            String code = t.getFieldCode();
-            String method = String.format("get%s%s", code.toUpperCase().substring(0, 1), code.substring(1));
-            data.put(t.getFieldName(), ReflectUtil.invoke(goods, method));
-        });
+        Map<String, Object> obj = SpringUtils.getBean(GoodsUtils.class).goodsInformation(goods);
 
-        // 扩展字段
-        Map<Long, String> map = SpringUtils.getBean(IEptGoodsFieldService.class).list().stream().collect(Collectors.toMap(EptGoodsField::getFieldId, EptGoodsField::getFieldName, (v1, v2) -> v1));
-        // 扩展字段的值
-        List<EptGoodsExpand> expands = SpringUtils.getBean(IEptGoodsExpandService.class).list(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goods.getGoodsId()));
+        // 渲染静态模板
+        BufferedImage image = ImageDrawUtils.json2image(object,false);
+        // 绘制动态属性
+        ImageDrawUtils.json2image(ImageDrawUtils.json2templates(object), obj, image);
 
-        expands.stream().filter(t -> map.containsKey(t.getFieldId())).forEach(t -> data.put(map.get(t.getFieldId()), t.getValue()));
-
-        // json转image
-        BufferedImage image = ImageDrawUtils.json2image(object, data);
-        String strPreviewImageURL = ImageDrawUtils.image2Url(image);
+        String strPreviewImageURL = ImageDrawUtils.imageToUrl(image);
         if (strPreviewImageURL != null) {
             strPreviewImageURL = serverConfig.getUrlInIP() + strPreviewImageURL;
 

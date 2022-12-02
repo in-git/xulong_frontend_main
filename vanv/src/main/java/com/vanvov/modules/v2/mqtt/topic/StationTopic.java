@@ -27,7 +27,7 @@ public class StationTopic extends Topic {
     }
 
     @Override
-    protected String sendAddr() {
+    public String sendAddr() {
         return "/epts/c2s/station/" + getStationNum() + "/info";
     }
 

@@ -5,7 +5,7 @@ package com.vanvov.modules.v2.mqtt.topic;
  * @createDate: 2022/11/28 20:41
  * @description: 消息主题公共部分
  */
-abstract class Topic {
+public abstract class Topic {
     /**
      * 操作类型
      */
@@ -14,6 +14,10 @@ abstract class Topic {
      * 基站编号
      */
     private String stationNum;
+
+    public void setAction(String action) {
+        this.action = action;
+    }
 
     public String getAction() {
         return action;
@@ -30,7 +34,7 @@ abstract class Topic {
     /**
      * @return mqtt接口地址
      */
-    protected abstract String sendAddr();
+    public abstract String sendAddr();
 
     @Override
     public String toString() {

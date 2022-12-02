@@ -1,7 +1,13 @@
 package com.vanvov.modules.v2.mqtt.topic;
 
-import lombok.Data;
+import cn.hutool.core.util.IdUtil;
+import com.alibaba.fastjson.annotation.JSONField;
+import com.vanvov.modules.goods.goods.domain.EptGoods;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.Random;
 
 /**
  * @authoer: HuangYongLang
@@ -10,12 +16,13 @@ import lombok.EqualsAndHashCode;
  */
 
 @EqualsAndHashCode(callSuper = true)
-@Data
+@Getter
+@Setter
 public class BackstageTopic extends Topic {
     /**
      * 下发队列,执行完后回传
      */
-    private Long queueId;
+    private String queueId;
     /**
      * 价签ID
      */
@@ -27,7 +34,29 @@ public class BackstageTopic extends Topic {
     /**
      * 任务执行流水号标识
      */
-    private Short packetSn;
+    private int packetSn;
+    /**
+     * 商品信息
+     */
+    @JSONField(serialize = false)
+    private EptGoods goods;
+    /**
+     * 尺寸
+     */
+    @JSONField(serialize = false)
+    private Long tagResolution;
+
+    public String getQueueId() {
+        return String.valueOf(IdUtil.getSnowflake(1, 1).nextId());
+    }
+
+    public String getTagCode() {
+        return (tagCode.length() > 10) ? tagCode.substring(tagCode.length() - 10) : tagCode;
+    }
+
+    public int getPacketSn() {
+        return new Random().nextInt(2 * Short.MAX_VALUE);
+    }
 
     @Override
     public String getAction() {
@@ -35,13 +64,13 @@ public class BackstageTopic extends Topic {
     }
 
     @Override
-    protected String sendAddr() {
-        return "/epts/s2c/priceTag/update";
+    public String sendAddr() {
+        return "/epts/s2c/" + getStationNum() + "/priceTag/update";
     }
 
     @Override
     public String toString() {
-        return super.toString() + "PriceTagRefresh{" +
+        return super.toString() + "BackstageTopic{" +
                 "queueId=" + queueId +
                 ", tagCode='" + tagCode + '\'' +
                 ", imageStr='" + imageStr + '\'' +

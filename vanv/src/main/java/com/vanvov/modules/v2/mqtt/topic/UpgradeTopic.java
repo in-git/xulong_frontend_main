@@ -39,7 +39,7 @@ public class UpgradeTopic extends Topic {
     }
 
     @Override
-    protected String sendAddr() {
+    public String sendAddr() {
         return "/epts/s2c/priceTag/upgrade";
     }
 
