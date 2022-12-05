@@ -11,8 +11,6 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.DateUtils;
-import com.vanvov.common.utils.spring.SpringUtils;
-import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.modules.template.domain.EmbeddedRegion;
 import lombok.extern.slf4j.Slf4j;
 
@@ -274,7 +272,8 @@ public class ImageDrawUtils {
             return new ArrayList<>();
         }
         //  读取图形信息
-        List<EmbeddedRegion> templates = object.getObject("templateList", new TypeReference<List<EmbeddedRegion>>() {});
+        List<EmbeddedRegion> templates = object.getObject("templateList", new TypeReference<List<EmbeddedRegion>>() {
+        });
 
         templates = templates.stream().sorted(Comparator.comparingInt(EmbeddedRegion::getZOrder)).collect(Collectors.toList());
 
@@ -312,7 +311,8 @@ public class ImageDrawUtils {
         g2d.setColor(Color.WHITE);
         g2d.fillRect(0, 0, width, height);
         //  读取图形信息
-        List<EmbeddedRegion> templates = object.getObject("templateList", new TypeReference<List<EmbeddedRegion>>() {});
+        List<EmbeddedRegion> templates = object.getObject("templateList", new TypeReference<List<EmbeddedRegion>>() {
+        });
 
         templates = templates.stream().sorted(Comparator.comparingInt(EmbeddedRegion::getZOrder)).collect(Collectors.toList());
 
@@ -474,10 +474,8 @@ public class ImageDrawUtils {
      * @param degree 翻转度数
      * @return 图片访问路径
      */
-    public static String imageToUrl(BufferedImage image, String type, int degree, String name) {
+    public static String imageToUrl(BufferedImage image, String type, String ip, int degree, String name) {
         type = StrUtil.isEmpty(type) ? IMAGE_FORMAT : type;
-        ServerConfig config = SpringUtils.getBean(ServerConfig.class);
-        String ip = config.getUrlInIP();
         String pre = VanvConfig.getProfile();
 
         StringBuilder builder = new StringBuilder();
@@ -521,11 +519,11 @@ public class ImageDrawUtils {
      * @param degree   翻转度数
      * @return 图片访问路径
      */
-    public static String imageToUrl(String imageUrl, String type, int degree, String name) {
+    public static String imageToUrl(String imageUrl, String type, String ip, int degree, String name) {
         // 确保是有效的URL路径
         if (StrUtil.isNotEmpty(imageUrl) || imageUrl.startsWith("http")) {
             try {
-                return imageToUrl(ImageIO.read(new URL(imageUrl)), type, degree, name);
+                return imageToUrl(ImageIO.read(new URL(imageUrl)), type, ip, degree, name);
             } catch (IOException e) {
                 log.error("URL转图片错误", e);
                 throw new CustomException("URL转图片错误");
