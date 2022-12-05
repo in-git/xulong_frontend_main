@@ -10,22 +10,30 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
 
 app.post("/login", (req, res) => {
-  console.log(req.body);
   res.send({
     data: true,
   });
 });
+
 app.get("/restart", (req, res) => {
   res.send({
     data: true,
   });
 });
+
 app.post("/update", (req, res) => {
   console.log(req.body);
   res.send({
     data: true,
   });
 });
+
+app.get("/test", (req, res) => {
+  res.send({
+    data: true,
+  });
+});
+
 app.post(
   "/update",
   upload.single("file"),
