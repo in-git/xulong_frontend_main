@@ -152,9 +152,9 @@
         httpRequest.send(JSON.stringify(obj));
         httpRequest.onreadystatechange = function () {
             if (httpRequest.readyState == 4 && httpRequest.status == 200) {
-                var json = httpRequest.responseText;
-                if (!!data ) {
-                    alert("登陆成功")
+                var data = JSON.parse(httpRequest.responseText);
+                if (!!data.data) {
+                    alert("修改成功")
                 }
             }
         };
