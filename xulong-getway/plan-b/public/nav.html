@@ -128,9 +128,9 @@
                         <a href="./manager.html">管理基站</a>
                     </div>
                     <div class="nav-item bg-yellow">
-                        <a href="./updateStation.html">基站升级</a>
+                        <a href="./update.html">基站升级</a>
                     </div>
-                    <div class="nav-item bg-pink" onclick="reload()">
+                    <div class="nav-item bg-pink" onclick="restart()">
                         <a href="javascript:void(0)">重启基站</a>
                     </div>
                     <div class="nav-item bg-red">
@@ -142,16 +142,16 @@
     </div>
 </body>
 <script>
-    let url = "reload"
-    function reload() {
+    let url = "restart"
+    function restart() {
         var httpRequest = new XMLHttpRequest();
         httpRequest.open('GET', url, true);
         httpRequest.send();
         httpRequest.onreadystatechange = function () {
             if (httpRequest.readyState == 4 && httpRequest.status == 200) {
-                var json = httpRequest.responseText;
-                if (!!data ) {
-                    alert("登陆成功")
+                var data = JSON.parse(httpRequest.responseText);
+                if (!!data.data) {
+                    alert("重启成功")
                 }
             }
         };

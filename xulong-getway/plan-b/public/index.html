@@ -125,7 +125,9 @@
                 var data = JSON.parse(httpRequest.responseText);
                 console.log(data.data);
                 if (!!data.data) {
-                    window.location.href = "./nav.html"
+                    const link = document.createElement("a")
+                    link.href="./nav.html"
+                    link.click()
                 } else {
                     alert("登陆失败")
                 }

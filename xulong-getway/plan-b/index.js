@@ -15,6 +15,11 @@ app.post("/login", (req, res) => {
     data: true,
   });
 });
+app.get("/restart", (req, res) => {
+  res.send({
+    data: true,
+  });
+});
 app.post("/update", (req, res) => {
   console.log(req.body);
   res.send({
@@ -22,7 +27,7 @@ app.post("/update", (req, res) => {
   });
 });
 app.post(
-  "/updateStation",
+  "/update",
   upload.single("file"),
   function (req, res, next) {
     res.send({
