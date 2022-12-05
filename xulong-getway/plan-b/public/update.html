@@ -46,8 +46,10 @@
         }
 
         label {
-            width: 100px;
+            width: 100%;
+            text-align: center;
             display: inline-block;
+            padding: 32px;
         }
 
         .button {
@@ -70,8 +72,27 @@
             flex: none;
             order: 1;
             flex-grow: 0;
-            margin-bottom: 32px;
             padding: 0 20px;
+        }
+
+        .file {
+            position: relative;
+            margin-bottom: 32px;
+            display: inline-block;
+            background: #D0EEFF;
+            border: 1px solid #99D3F5;
+            border-radius: 4px;
+            overflow: hidden;
+            color: #1E88C7;
+            text-decoration: none;
+            text-indent: 0;
+            line-height: 20px;
+            width: 465px;
+        }
+
+        .title {
+            margin-bottom: 60px;
+            text-align: center;
         }
 
         .link-list {
@@ -99,24 +120,13 @@
         <div class="home flex flex-s">
             <div class="inner flex flex-s ">
                 <div>
-                    <div>
-                        <label for="tagCode"> 基站ID</label>
-                        <input id="tagCode" />
+                    <h1 class="title">基站升级</h1>
+                    <div class="file">
+                        <label for="updateFile">点击上传文件</label>
+                        <input id="updateFile" type="file" />
                     </div>
-                    <div>
-                        <label for="ip">目标服务地址</label>
-                        <input id="ip" type="text" />
-                    </div>
-                    <div>
-                        <label for="address">mac地址</label>
-                        <input id="address" type="text" />
-                    </div>
-                    <div>
-                        <label for="version">固件版本</label>
-                        <input id="version" type="text" />
-                    </div>
+                    <div class="button flex  flex-s" id="button">上传</div>
 
-                    <div class="button flex  flex-s" id="button">修改</div>
                     <div class="link-list">
                         <a href="./nav.html">返回导航</a>
                     </div>
@@ -127,39 +137,40 @@
 </body>
 <script>
     var url = "/update";
-
     var button = document.getElementById("button")
-
-
     button.onclick = () => {
-        var httpRequest = new XMLHttpRequest();
-        httpRequest.open('POST', url, true);
-        httpRequest.setRequestHeader("Content-type", "application/json");
-
-        var button = document.getElementById("tagCode")
-        var ip = document.getElementById("ip")
-        var version = document.getElementById("version")
-        var address = document.getElementById("address")
-
-        var obj = {
-            "address": address.value,
-            "ip": ip.value,
-            "password": version.value,
-            "version": tagCode.value,
-        };
-
-
-        httpRequest.send(JSON.stringify(obj));
-        httpRequest.onreadystatechange = function () {
-            if (httpRequest.readyState == 4 && httpRequest.status == 200) {
-                var json = httpRequest.responseText;
-                if (!!data ) {
-                    alert("登陆成功")
-                }
-            }
-        };
+        submitUpload()
     }
 
+    function submitUpload() {
+        //获得文件列表，注意这里不是数组，而是对象
+        var fileList = document.getElementById('updateFile').files;
+        if (!fileList.length) {
+            alert('请选择文件');
+            return;
+        }
+        var file = new FormData(); //构造FormData对象
+        for (var i = 0; i < fileList.length; i++) {
+            file.append('file', fileList[i]); //支持多文件上传
+        }
+        for (var value of file.values()) {
+            console.log(value);
+        }
+        var xhr = new XMLHttpRequest(); //创建对象
+        xhr.open("POST", url);
+        xhr.send(file); //发送时  Content-Type默认就是: multipart/form-data; 
+        xhr.onreadystatechange = function () {
+            console.log('state change', xhr.readyState);
+            if (this.readyState == 4 && this.status == 200) {
+                var obj = JSON.parse(xhr.responseText); //返回值
+                console.log(obj);
+                if (obj.data) {
+                    alert('上传成功');
+                }
+            }
+        }
+
+    }
 
 </script>
 

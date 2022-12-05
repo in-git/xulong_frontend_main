@@ -42,7 +42,7 @@ nbdist/
 !*/build/*.java
 !*/build/*.html
 !*/build/*.xml
-
+node_modules/
 uploadPath/
 rebel.xml
 xulong-pc/test/
@@ -53,3 +53,4 @@ xulong-pc/dist
 xulong-app/unpackage/
 xulong-app/node_modules
 node-test/
+xulong-getway/plan-b/express/node_modules/

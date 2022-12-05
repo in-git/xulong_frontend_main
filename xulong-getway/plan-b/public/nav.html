@@ -74,6 +74,37 @@
             padding: 0 20px;
         }
 
+        .nav-item {
+            width: 217px;
+            height: 94px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .bg-green {
+            background-color: #B3FAFF;
+        }
+
+        .bg-red {
+            background-color: #FFB3B3;
+        }
+
+        .bg-pink {
+            background-color: #D0B3FF;
+        }
+
+        .bg-yellow {
+            background-color: #CBFFB3;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            row-gap: 20px;
+            column-gap: 20px;
+        }
+
         a {
             color: unset;
             text-decoration: none;
@@ -92,47 +123,39 @@
     <div id="app">
         <div class="home flex flex-s">
             <div class="inner flex flex-s ">
-                <div>
-                    <div>
-                        <label for="username">用户名</label>
-                        <input id="username" />
+                <div class="grid">
+                    <div class="nav-item bg-green">
+                        <a href="./manager.html">管理基站</a>
                     </div>
-                    <label for="password">密码</label>
-                    <input id="password" type="password" />
-
-                    <div class="button flex  flex-s" id="button">登陆</div>
+                    <div class="nav-item bg-yellow">
+                        <a href="./update.html">基站升级</a>
+                    </div>
+                    <div class="nav-item bg-pink" onclick="restart()">
+                        <a href="javascript:void(0)">重启基站</a>
+                    </div>
+                    <div class="nav-item bg-red">
+                        <a href="./index.html">退出登陆</a>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </body>
 <script>
-    var url = "/login";
-
-
-    var button = document.getElementById("button")
-    button.onclick = () => {
+    let url = "restart"
+    function restart() {
         var httpRequest = new XMLHttpRequest();
-        httpRequest.open('POST', url, true);
-        httpRequest.setRequestHeader("Content-type", "application/json");
-        var obj = {
-            "username": username.value,
-            "password": password.value,
-        };
-        httpRequest.send(JSON.stringify(obj));
+        httpRequest.open('GET', url, true);
+        httpRequest.send();
         httpRequest.onreadystatechange = function () {
             if (httpRequest.readyState == 4 && httpRequest.status == 200) {
-                var json = httpRequest.responseText;
-                if (!!data ) {
-                    window.location.href = "./nav.html"
-                } else {
-                    alert("登陆失败")
+                var data = JSON.parse(httpRequest.responseText);
+                if (!!data.data) {
+                    alert("重启成功")
                 }
             }
         };
-    }
-
-
+    }  
 </script>
 
 </html>
