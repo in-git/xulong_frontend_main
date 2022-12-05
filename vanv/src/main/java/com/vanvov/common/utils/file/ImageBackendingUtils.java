@@ -23,7 +23,6 @@ import com.vanvov.common.utils.PositionerTool;
 import com.vanvov.modules.template.domain.EmbeddedRegion;
 import org.apache.commons.lang3.StringUtils;
 
-import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.font.TextAttribute;
 import java.awt.image.BufferedImage;
@@ -69,7 +68,7 @@ public class ImageBackendingUtils {
      */
     private static final int DEFAULT_QR_CODE_MARGIN = 2;
 
-    private static final String TEXT_FONTFAMILY_DEFAULT = "微软雅黑";
+    private static final String TEXT_FONT_FAMILY_DEFAULT = "微软雅黑";
 
     private static final int TEXT_FONTSIZE_DEFAULT = 12;
 
@@ -169,7 +168,7 @@ public class ImageBackendingUtils {
      * @param height  区域高度
      * @param bgColor 背景色（字符串）
      */
-    private static void setColor(Graphics2D g2d, int width, int height, Color bgColor) throws NoSuchFieldException, IllegalAccessException {
+    private static void setColor(Graphics2D g2d, int width, int height, Color bgColor) {
         g2d.setColor(bgColor);
 
         // 填充整个屏幕
@@ -287,7 +286,7 @@ public class ImageBackendingUtils {
 
         g2d.dispose();
 
-        ImageIO.write(picImage, saveToPath.substring(saveToPath.lastIndexOf(".") + 1), new File(saveToPath));
+        //ImageIO.write(picImage, saveToPath.substring(saveToPath.lastIndexOf(".") + 1), new File(saveToPath));
     }
 
     /**
@@ -427,7 +426,7 @@ public class ImageBackendingUtils {
 
         g2d.dispose();
 
-        ImageIO.write(picImage, saveToPath.substring(saveToPath.lastIndexOf(".") + 1), new File(saveToPath));
+        //ImageIO.write(picImage, saveToPath.substring(saveToPath.lastIndexOf(".") + 1), new File(saveToPath));
     }
 
     /**
@@ -643,7 +642,7 @@ public class ImageBackendingUtils {
         g2D.dispose();
 
         // 生成指定位置的图片
-        ImageIO.write(bufImgBack, filePath.substring(filePath.lastIndexOf(".") + 1), new File(filePath));
+        //ImageIO.write(bufImgBack, filePath.substring(filePath.lastIndexOf(".") + 1), new File(filePath));
     }
 
     /**
@@ -693,7 +692,7 @@ public class ImageBackendingUtils {
         g2D.dispose();
 
         // 生成指定位置的图片
-        ImageIO.write(bufImgBack, filePath.substring(filePath.lastIndexOf(".") + 1), new File(filePath));
+        //ImageIO.write(bufImgBack, filePath.substring(filePath.lastIndexOf(".") + 1), new File(filePath));
     }
 
     /**
@@ -896,7 +895,7 @@ public class ImageBackendingUtils {
         }
 
         if (StringUtils.isEmpty(strFontFamily)) { //多数情况
-            fontForText = new Font(TEXT_FONTFAMILY_DEFAULT, iFontStyle, iFontSize);
+            fontForText = new Font(TEXT_FONT_FAMILY_DEFAULT, iFontStyle, iFontSize);
         } else {
             if (strFontFamily.toLowerCase().equals("zfull")) {
                 fontForText = new Font("Zfull-GB", iFontStyle, iFontSize);

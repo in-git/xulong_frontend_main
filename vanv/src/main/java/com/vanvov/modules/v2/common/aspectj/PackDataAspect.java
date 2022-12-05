@@ -1,4 +1,4 @@
-package com.vanvov.modules.v2.global.aspectj;
+package com.vanvov.modules.v2.common.aspectj;
 
 import com.vanvov.common.core.domain.AjaxResult;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 public class PackDataAspect {
 
     // 配置切入点
-    @Pointcut("@annotation(com.vanvov.modules.v2.global.annotation.PackData)")
+    @Pointcut("@annotation(com.vanvov.modules.v2.common.annotation.PackData)")
     public void point() {
     }
 

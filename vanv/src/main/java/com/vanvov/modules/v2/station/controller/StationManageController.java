@@ -1,7 +1,7 @@
 package com.vanvov.modules.v2.station.controller;
 
 import cn.hutool.json.JSONObject;
-import com.vanvov.modules.v2.global.annotation.PackMessage;
+import com.vanvov.modules.v2.common.annotation.PackMessage;
 import com.vanvov.modules.v2.param.RequestParams;
 import com.vanvov.modules.v2.station.service.StationManageServiceImpl;
 import lombok.RequiredArgsConstructor;

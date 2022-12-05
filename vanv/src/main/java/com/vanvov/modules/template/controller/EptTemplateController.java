@@ -20,8 +20,6 @@ import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
-import com.vanvov.modules.priceTag.service.IEptPriceTagService;
-import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.template.bo.EptTemplateAddBo;
 import com.vanvov.modules.template.bo.EptTemplateEditBo;
 import com.vanvov.modules.template.bo.EptTemplateQueryBo;
@@ -63,24 +61,7 @@ public class EptTemplateController extends BaseController {
 
     private final IEptTemplateService iEptTemplateService;
     private final IEptGoodsService iEptGoodsService;
-    private final IEptPriceTagService iEptPriceTagService;
-    private final IEptResolutionService iEptResolutionService;
-
-    private static final String CHARSET = "utf-8";
-
-    public static final String FORMAT = "JPG";
-    // 二维码尺寸
-    private static final int QRCODE_SIZE = 300;
-    // LOGO宽度
-    private static final int LOGO_WIDTH = 60;
-    // LOGO高度
-    private static final int LOGO_HEIGHT = 60;
-
-    private static final String PREVIEW_IMAGE_FORMAT = "bmp";
-    private static final int DEFAULT_ROTATE_DEGREE = -90; //逆时针90度（单位：角度）
-
-    @Autowired
-    private ServerConfig serverConfig;
+    private final ServerConfig serverConfig;
 
     /**
      * 查询模板管理列表
@@ -101,7 +82,8 @@ public class EptTemplateController extends BaseController {
     @GetMapping("/export")
     public AjaxResult<EptTemplateVo> export(@Validated EptTemplateQueryBo bo) {
         List<EptTemplateVo> list = iEptTemplateService.queryList(bo);
-        ExcelUtil<EptTemplateVo> util = new ExcelUtil<EptTemplateVo>(EptTemplateVo.class);
+        ExcelUtil<EptTemplateVo> util = new ExcelUtil<>(EptTemplateVo.class);
+        //noinspection unchecked
         return util.exportExcel(list, "模板管理");
     }
 
@@ -190,9 +172,8 @@ public class EptTemplateController extends BaseController {
 
     @PostMapping("/previewTpl")
     public AjaxResult<String> previewTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IOException, IllegalAccessException, NoSuchFieldException, WriterException {
-        String strApplicationContext = serverConfig.getUrlInIP(); //getUrl()则返回诸如：http://localhost:9020/epts-api
         BufferedImage image = ImageDrawUtils.json2image(jsonTplMetaData, true);
-        return AjaxResult.success("Succeed", strApplicationContext + ImageDrawUtils.imageToUrl(image));
+        return AjaxResult.success("Succeed", serverConfig.getUrlInIP() + ImageDrawUtils.imageToUrl(image));
     }
 
     /**
@@ -307,7 +288,7 @@ public class EptTemplateController extends BaseController {
     @Log(title = "修改模板-批量更新", businessType = BusinessType.UPDATE)
     @PutMapping("/batchUpdateByTpl")
     public AjaxResult<String> batchUpdateByTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject data) {
-
+        // todo 待迁移
         SpringUtils.getBean(SendService.class).templateBachUpdate(data);
 
         return AjaxResult.success("模板更新成功", null);
@@ -361,7 +342,7 @@ public class EptTemplateController extends BaseController {
         eptTemplate.setScale(strScale);
         eptTemplate.setImgSrc(strImgSrc);
         eptTemplate.setTemplateData(jsonTplMetaData.toJSONString());
-        eptTemplate.setPreview(ImageBackendingUtils.genBase64ForPreviewField(strImgSrc, PREVIEW_IMAGE_FORMAT));
+        eptTemplate.setPreview(ImageBackendingUtils.genBase64ForPreviewField(strImgSrc, ImageDrawUtils.IMAGE_FORMAT));
 
         return toAjax(iEptTemplateService.saveOrUpdate(eptTemplate));
     }
@@ -389,7 +370,7 @@ public class EptTemplateController extends BaseController {
 
         add.setTemplateResolution(Long.valueOf(strResolutionValue));
         add.setTemplateColor(strColorValue);
-        add.setPreview(ImageBackendingUtils.genBase64ForPreviewField(bo.getImgSrc(), PREVIEW_IMAGE_FORMAT));
+        add.setPreview(ImageBackendingUtils.genBase64ForPreviewField(bo.getImgSrc(), ImageDrawUtils.IMAGE_FORMAT));
 
         return toAjax(iEptTemplateService.saveTemplate(add));
     }

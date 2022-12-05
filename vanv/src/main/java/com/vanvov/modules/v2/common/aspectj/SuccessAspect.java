@@ -1,7 +1,7 @@
-package com.vanvov.modules.v2.global.aspectj;
+package com.vanvov.modules.v2.common.aspectj;
 
 import com.vanvov.common.core.domain.AjaxResult;
-import com.vanvov.modules.v2.global.annotation.PackMessage;
+import com.vanvov.modules.v2.common.annotation.PackMessage;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;

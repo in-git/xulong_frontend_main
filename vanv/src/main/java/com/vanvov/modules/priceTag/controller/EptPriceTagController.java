@@ -44,7 +44,7 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
-import com.vanvov.modules.v2.global.annotation.PackData;
+import com.vanvov.modules.v2.common.annotation.PackData;
 import com.vanvov.modules.v2.goods.GoodsUtils;
 import com.vanvov.modules.v2.send.SendService;
 import com.vanvov.mqtt.client.MqttService;

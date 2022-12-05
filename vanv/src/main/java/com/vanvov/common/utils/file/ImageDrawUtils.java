@@ -251,7 +251,8 @@ public class ImageDrawUtils {
                 String name = template.getDesc();
                 if (goods.containsKey(name)) {
 
-                    String value = StrUtil.toString(goods.get(name));
+                    Object obj = goods.get(name);
+                    String value = obj == null ? "&nbsp" : String.valueOf(obj);
 
                     String text = template.getText();
                     text = text.replaceAll("\\{\\{.+}}", value);
@@ -273,8 +274,7 @@ public class ImageDrawUtils {
             return new ArrayList<>();
         }
         //  读取图形信息
-        List<EmbeddedRegion> templates = object.getObject("templateList", new TypeReference<List<EmbeddedRegion>>() {
-        });
+        List<EmbeddedRegion> templates = object.getObject("templateList", new TypeReference<List<EmbeddedRegion>>() {});
 
         templates = templates.stream().sorted(Comparator.comparingInt(EmbeddedRegion::getZOrder)).collect(Collectors.toList());
 
@@ -312,8 +312,7 @@ public class ImageDrawUtils {
         g2d.setColor(Color.WHITE);
         g2d.fillRect(0, 0, width, height);
         //  读取图形信息
-        List<EmbeddedRegion> templates = object.getObject("templateList", new TypeReference<List<EmbeddedRegion>>() {
-        });
+        List<EmbeddedRegion> templates = object.getObject("templateList", new TypeReference<List<EmbeddedRegion>>() {});
 
         templates = templates.stream().sorted(Comparator.comparingInt(EmbeddedRegion::getZOrder)).collect(Collectors.toList());
 

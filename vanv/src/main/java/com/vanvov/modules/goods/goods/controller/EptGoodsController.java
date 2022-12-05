@@ -28,7 +28,7 @@ import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsPriceTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
-import com.vanvov.modules.v2.global.annotation.PackData;
+import com.vanvov.modules.v2.common.annotation.PackData;
 import com.vanvov.modules.v2.send.SendService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -141,7 +141,7 @@ public class EptGoodsController extends BaseController {
         boolean bool = iEptGoodsService.updateById(update);
 
         saveExpand(bo.getExpands(), update.getGoodsId());
-
+        // todo 待移移
         SpringUtils.getBean(SendService.class).goodsUpdate(update);
 
         return toAjax(bool);

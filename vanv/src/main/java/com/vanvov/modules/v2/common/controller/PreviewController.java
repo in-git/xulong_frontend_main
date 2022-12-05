@@ -1,4 +1,4 @@
-package com.vanvov.modules.v2.global.controller;
+package com.vanvov.modules.v2.common.controller;
 
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.util.StrUtil;

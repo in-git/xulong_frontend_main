@@ -13,7 +13,7 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
-import com.vanvov.modules.v2.global.service.ICommonService;
+import com.vanvov.modules.v2.common.service.ICommonService;
 import com.vanvov.modules.v2.param.RequestParams;
 import com.vanvov.modules.v2.station.vo.StationTagsVo;
 import lombok.RequiredArgsConstructor;

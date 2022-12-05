@@ -131,8 +131,7 @@ public class SendServiceImpl implements SendService {
         try {
             tmp = ImageDrawUtils.json2image(data, false);
         } catch (NoSuchFieldException | IllegalAccessException | IOException | WriterException e) {
-            log.error(e.getMessage(), e);
-            throw new CustomException("静态模板绘制错误");
+            throw new CustomException("静态模板绘制错误", e);
         }
         template.setPreview(ImgUtil.toBase64DataUri(tmp, ImageDrawUtils.IMAGE_FORMAT));
 
@@ -175,8 +174,7 @@ public class SendServiceImpl implements SendService {
                 input.close();
             }
         } catch (IOException | IllegalAccessException | WriterException | NoSuchFieldException e) {
-            log.error(e.getMessage(), e);
-            throw new CustomException("动态模板绘制错误");
+            throw new CustomException("动态模板绘制错误", e);
         }
 
         int color;
@@ -256,11 +254,17 @@ public class SendServiceImpl implements SendService {
         if (template == null) {
             throw new CustomException("请选择绑定的模板");
         }
+        // 更新绑定模板
+        tag.setTemplateId(template.getTemplateId());
+
         // 查询商品
         EptGoods goods = goodsService.getById(tag.getGoodsId());
         if (goods == null) {
             throw new CustomException("未查询到与价签[" + tag.getTagCode() + "]绑定的商品");
         }
+        // 更新绑定商品
+        tag.setGoodsId(goods.getGoodsId());
+
         // 查询基站
         EptStation station = stationService.getById(tag.getStationId());
         if (station == null) {
@@ -275,8 +279,12 @@ public class SendServiceImpl implements SendService {
 
         try {
             BufferedImage image = ImageDrawUtils.json2image(object, false);
+
+            Map<String, Object> obj = SpringUtils.getBean(GoodsUtils.class).goodsInformation(goods);
+            // 绘制动态属性
+            ImageDrawUtils.json2image(ImageDrawUtils.json2templates(object), obj, image);
             // 保存模板
-            tag.setImgSrc(ImageDrawUtils.imageToUrl(image));
+            tag.setImgSrc(config.getUrlInIP() + ImageDrawUtils.imageToUrl(image));
             // 图片分层
             EptResolution resolution = resolutionService.getById(tag.getTagResolution());
             // 图片无需翻转
@@ -286,8 +294,7 @@ public class SendServiceImpl implements SendService {
                 tag.setTagPhoto(ImageDrawUtils.imageToUrl(image, ImageDrawUtils.IMAGE_FORMAT, ImageDrawUtils.IMAGE_DEGREE, String.valueOf(tag.getTagId())));
             }
         } catch (NoSuchFieldException | IllegalAccessException | IOException | WriterException e) {
-            log.error("模板渲染:", e);
-            throw new CustomException("模板渲染错误");
+            throw new CustomException("模板渲染错误", e);
         }
 
         if (!eptPriceTagService.updateById(tag)) {
@@ -316,13 +323,35 @@ public class SendServiceImpl implements SendService {
             return;
         }
         // 根据商品查找价签
-        EptPriceTag tag = eptPriceTagService.getById(goods.getGoodsId());
+        QueryWrapper<EptPriceTag> wrapper = new QueryWrapper<>();
+        wrapper.eq("goods_id", goods.getGoodsId());
+        List<EptPriceTag> tags = eptPriceTagService.list(wrapper);
+        if (tags == null || tags.size() == 0) {
+            log.warn("没有查询到与商品[" + goods.getGoodsName() + "]匹配的价签");
+            return;
+        }
         // 查询基站
-        if (tag == null) {
-            log.warn("没有查询到与商品[" + goods.getGoodsName() + "]匹配的基站");
+        QueryWrapper<EptStation> queryWrapper = new QueryWrapper<>();
+        queryWrapper.in("station_id", tags.stream().map(EptPriceTag::getStationId).collect(Collectors.toList()));
+        List<EptStation> stations = stationService.list(queryWrapper);
+        if (stations == null || stations.isEmpty()) {
+            log.warn("价签都没有绑定基站");
+            return;
+        }
+        //stations.stream().collect(Collectors.toMap(()))
+        // 查询模板
+        QueryWrapper<EptTemplate> templateQueryWrapper = new QueryWrapper<>();
+        templateQueryWrapper.in("template_id", tags.stream().map(EptPriceTag::getTemplateId).collect(Collectors.toList()));
+        List<EptTemplate> templates = templateService.list(templateQueryWrapper);
+        if (templates == null || templates.isEmpty()) {
+            log.warn("价签都没有绑定模板");
             return;
         }
 
+        // 渲染模板
+        /*tags.stream().map(t -> {
+
+        })*/
 
     }
 
@@ -330,12 +359,13 @@ public class SendServiceImpl implements SendService {
     public void sendTopic(List<BackstageTopic> topics) {
 
         for (BackstageTopic topic : topics) {
-            mqttService.send(topic.sendAddr(), JSON.toJSONString(topic));
-            EptSendQueue queue = queueService.getById(topic.getQueueId());
-            queue.setStatus(QueueStatus.UPDATING.getVal());
-            queue.setSendTime(new Date());
-            queueService.updateById(queue);
-            System.out.println("发送:" + topic);
+            if (mqttService.send(topic.sendAddr(), JSON.toJSONString(topic))) {
+                EptSendQueue queue = queueService.getById(topic.getQueueId());
+                queue.setStatus(QueueStatus.UPDATING.getVal());
+                queue.setSendTime(new Date());
+                queueService.updateById(queue);
+                log.debug("发送:" + topic);
+            }
         }
     }
 

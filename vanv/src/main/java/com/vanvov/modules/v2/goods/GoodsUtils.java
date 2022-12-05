@@ -2,13 +2,13 @@ package com.vanvov.modules.v2.goods;
 
 import cn.hutool.core.util.ReflectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Component;
 
@@ -24,6 +24,7 @@ import java.util.stream.Collectors;
  * @createDate: 2022/12/1 12:29:01
  * @description: 商品处理
  */
+@Slf4j
 @AllArgsConstructor
 @Component
 public class GoodsUtils {
@@ -74,7 +75,8 @@ public class GoodsUtils {
      */
     public Map<String, Object> goodsInformation(EptGoods goods) {
         if (goods == null) {
-            throw new CustomException("商品数据不能为空");
+            log.error("传入的商品数据为空");
+            return new HashMap<>();
         }
         // 存储字段与值
         Map<String, Object> obj = new HashMap<>();

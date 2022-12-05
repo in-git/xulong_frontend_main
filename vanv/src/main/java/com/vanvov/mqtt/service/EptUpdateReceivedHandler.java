@@ -41,7 +41,7 @@ public class EptUpdateReceivedHandler implements MqttMessageHandler {
     public void process(JSONObject jo) {
         StationReceived info = JSONUtil.toBean(jo, StationReceived.class);
         EptSendQueue queue = sendQueueService.getById(info.getQueueId());
-        System.out.println("接收 = " + queue);
+        log.debug("接收 = " + queue);
         if (queue != null) {
             queue.setStationNum(info.getStationNum());
             queue.setStatus(QueueStatus.UPDATED.getVal());

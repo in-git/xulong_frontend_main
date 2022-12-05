@@ -1,4 +1,4 @@
-package com.vanvov.modules.v2.global.service;
+package com.vanvov.modules.v2.common.service;
 
 import com.vanvov.modules.v2.param.RequestParams;
 
