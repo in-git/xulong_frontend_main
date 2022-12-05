@@ -8,7 +8,6 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.file.ImageDrawUtils;
-import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.framework.manager.AsyncManager;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
@@ -66,6 +65,8 @@ public class SendServiceImpl implements SendService {
     private final MqttService mqttService;
 
     private final ServerConfig config;
+
+    private final GoodsUtils goodsUtils;
 
     @Override
     public String randQueueId() {
@@ -158,7 +159,6 @@ public class SendServiceImpl implements SendService {
         }
 
         String ip = config.getUrlInIP();
-
         // 异步下发
         AsyncManager.me().execute(new TimerTask() {
             @Override
@@ -166,7 +166,6 @@ public class SendServiceImpl implements SendService {
                 // 获取动态属性
                 final List<EmbeddedRegion> templates = ImageDrawUtils.json2templates(data);
 
-                GoodsUtils utils = SpringUtils.getBean(GoodsUtils.class);
 
                 Map<Long, BufferedImage> map = new HashMap<>();
 
@@ -174,7 +173,7 @@ public class SendServiceImpl implements SendService {
                     ImageIO.write(tmp, "bmp", out);
                     // 填充商品数据
                     for (EptGoods good : goods) {
-                        Map<String, Object> obj = utils.goodsInformation(good);
+                        Map<String, Object> obj = goodsUtils.goodsInformation(good);
                         ByteArrayInputStream input = new ByteArrayInputStream(out.toByteArray());
                         BufferedImage buffer = ImageIO.read(input);
                         ImageDrawUtils.json2image(templates, obj, buffer);
@@ -208,9 +207,7 @@ public class SendServiceImpl implements SendService {
                         BufferedImage cache = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
                         ImageDrawUtils.floydSteinberg(image, cache, color);
 
-                        String image2Url = ImageDrawUtils.imageToUrl(image);
-
-                        t.setImgSrc(image2Url);
+                        t.setImgSrc(ip + ImageDrawUtils.imageToUrl(image));
                         // 拆图
                         if (resolution == null || resolution.getToRotate() == 0) {
                             t.setTagPhoto(ImageDrawUtils.imageToUrl(cache, ImageDrawUtils.IMAGE_FORMAT, ip, 0, String.valueOf(t.getTagId())));
@@ -219,7 +216,7 @@ public class SendServiceImpl implements SendService {
                         }
                     }
                 } catch (IOException e) {
-                    log.error(e.getMessage(), e);
+                    log.error("价签批量绘图错误[模板更新]", e);
                 }
 
                 // 更新价签
@@ -267,7 +264,7 @@ public class SendServiceImpl implements SendService {
         tag.setTemplateId(template.getTemplateId());
 
         // 查询商品
-        EptGoods goods = goodsService.getById(tag.getGoodsId());
+        EptGoods goods = goodsService.getById(ep.getGoodsId());
         if (goods == null) {
             throw new CustomException("未查询到与价签[" + tag.getTagCode() + "]绑定的商品");
         }
@@ -289,15 +286,14 @@ public class SendServiceImpl implements SendService {
         try {
             BufferedImage image = ImageDrawUtils.json2image(object, false);
 
-            Map<String, Object> obj = SpringUtils.getBean(GoodsUtils.class).goodsInformation(goods);
+            Map<String, Object> obj = goodsUtils.goodsInformation(goods);
             // 绘制动态属性
             ImageDrawUtils.json2image(ImageDrawUtils.json2templates(object), obj, image);
-            // 保存模板
-            tag.setImgSrc(config.getUrlInIP() + ImageDrawUtils.imageToUrl(image));
+            // 新模板预览图
+            String ip = config.getUrlInIP();
+            tag.setImgSrc(ip + ImageDrawUtils.imageToUrl(image));
             // 图片分层
             EptResolution resolution = resolutionService.getById(tag.getTagResolution());
-
-            String ip = config.getUrlInIP();
 
             // 图片无需翻转
             if (resolution == null || resolution.getToRotate() == 0) {
@@ -305,6 +301,7 @@ public class SendServiceImpl implements SendService {
             } else {
                 tag.setTagPhoto(ImageDrawUtils.imageToUrl(image, ImageDrawUtils.IMAGE_FORMAT, ip, ImageDrawUtils.IMAGE_DEGREE, String.valueOf(tag.getTagId())));
             }
+
         } catch (NoSuchFieldException | IllegalAccessException | IOException | WriterException e) {
             throw new CustomException("模板渲染错误", e);
         }
@@ -342,6 +339,8 @@ public class SendServiceImpl implements SendService {
             log.warn("没有查询到与商品[" + goods.getGoodsName() + "]匹配的价签");
             return;
         }
+        // 商品转换
+        //Map<String, Object> obj = goodsUtils.goodsInformation(goods);
         // 查询基站
         QueryWrapper<EptStation> queryWrapper = new QueryWrapper<>();
         queryWrapper.in("station_id", tags.stream().map(EptPriceTag::getStationId).collect(Collectors.toList()));
@@ -350,7 +349,8 @@ public class SendServiceImpl implements SendService {
             log.warn("价签都没有绑定基站");
             return;
         }
-        //stations.stream().collect(Collectors.toMap(()))
+        // 基站列表
+        Map<Long, String> mStation = stations.stream().collect(Collectors.toMap(EptStation::getStationId, EptStation::getStationNum, (v1, v2) -> v1));
         // 查询模板
         QueryWrapper<EptTemplate> templateQueryWrapper = new QueryWrapper<>();
         templateQueryWrapper.in("template_id", tags.stream().map(EptPriceTag::getTemplateId).collect(Collectors.toList()));
@@ -360,10 +360,50 @@ public class SendServiceImpl implements SendService {
             return;
         }
 
-        // 渲染模板
-        /*tags.stream().map(t -> {
+        Map<Long, EptTemplate> mTemplate = templates.stream().collect(Collectors.toMap(EptTemplate::getTemplateId, t -> t, (v1, v2) -> v1));
 
-        })*/
+        String ip = config.getUrlInIP();
+
+
+        // 异步渲染模板
+        AsyncManager.me().execute(new TimerTask() {
+            @Override
+            public void run() {
+                // 图片分层
+                EptResolution resolution;
+
+                try {
+                    for (EptPriceTag tag : tags) {
+                        // 尺寸
+                        resolution = resolutionService.getById(tag.getTagResolution());
+
+                        EptTemplate template = mTemplate.get(tag.getTemplateId());
+                        String data = template.getTemplateData();
+
+                        BufferedImage image = ImageDrawUtils.json2image(JSONObject.parseObject(data), false);
+
+                        BufferedImage cache = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
+                        ImageDrawUtils.floydSteinberg(image, cache, ImageDrawUtils.PALETTE_BWR);
+
+                        tag.setImgSrc(ip + ImageDrawUtils.imageToUrl(image));
+                        // 拆图
+                        if (resolution == null || resolution.getToRotate() == 0) {
+                            tag.setTagPhoto(ImageDrawUtils.imageToUrl(cache, ImageDrawUtils.IMAGE_FORMAT, ip, 0, String.valueOf(tag.getTagId())));
+                        } else {
+                            tag.setTagPhoto(ImageDrawUtils.imageToUrl(cache, ImageDrawUtils.IMAGE_FORMAT, ip, ImageDrawUtils.IMAGE_DEGREE, String.valueOf(tag.getTagId())));
+                        }
+                    }
+                } catch (NoSuchFieldException | IllegalAccessException | IOException | WriterException e) {
+                    log.error("价签批量绘图错误[商品更新]", e);
+                }
+
+                if (!eptPriceTagService.updateBatchById(tags)) {
+                    log.error("模板信息更新错误");
+                    return;
+                }
+
+            }
+        });
 
     }
 

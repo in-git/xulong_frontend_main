@@ -142,7 +142,7 @@ public class EptGoodsController extends BaseController {
 
         saveExpand(bo.getExpands(), update.getGoodsId());
         // todo 待移移
-        SpringUtils.getBean(SendService.class).goodsUpdate(update);
+        //SpringUtils.getBean(SendService.class).goodsUpdate(update);
 
         return toAjax(bool);
     }
