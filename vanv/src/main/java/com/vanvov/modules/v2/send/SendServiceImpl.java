@@ -163,20 +163,21 @@ public class SendServiceImpl implements SendService {
         AsyncManager.me().execute(new TimerTask() {
             @Override
             public void run() {
-                // 获取动态属性
-                final List<EmbeddedRegion> templates = ImageDrawUtils.json2templates(data);
-
-
                 Map<Long, BufferedImage> map = new HashMap<>();
 
                 try (ByteArrayOutputStream out = new ByteArrayOutputStream();) {
+                    // 拷贝数据
                     ImageIO.write(tmp, "bmp", out);
                     // 填充商品数据
                     for (EptGoods good : goods) {
+                        // 获取动态属性
+                        List<EmbeddedRegion> templates = ImageDrawUtils.json2templates(data);
+
                         Map<String, Object> obj = goodsUtils.goodsInformation(good);
                         ByteArrayInputStream input = new ByteArrayInputStream(out.toByteArray());
                         BufferedImage buffer = ImageIO.read(input);
                         ImageDrawUtils.json2image(templates, obj, buffer);
+
                         map.put(good.getGoodsId(), buffer);
                         input.close();
                     }

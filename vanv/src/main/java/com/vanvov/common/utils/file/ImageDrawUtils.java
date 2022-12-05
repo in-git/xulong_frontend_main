@@ -250,12 +250,14 @@ public class ImageDrawUtils {
                 if (goods.containsKey(name)) {
 
                     Object obj = goods.get(name);
-                    String value = obj == null ? "&nbsp" : String.valueOf(obj);
+
+                    String value = obj == null ? " " : String.valueOf(obj);
 
                     String text = template.getText();
-                    text = text.replaceAll("\\{\\{.+}}", value);
-                    template.setText(text);
 
+                    text = text.replaceAll("\\{\\{.+}}", value);
+
+                    template.setText(text);
                 }
                 ImageBackendingUtils.textDraw(image, template);
             }
