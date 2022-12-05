@@ -33,6 +33,7 @@ import com.vanvov.modules.v2.send.SendService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
@@ -53,6 +54,8 @@ import java.util.stream.Collectors;
  * @author vanv
  * @date 2021-10-09
  */
+
+@Slf4j
 @Api(value = "商品信息控制器", tags = {"商品信息管理"})
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
@@ -141,8 +144,8 @@ public class EptGoodsController extends BaseController {
         boolean bool = iEptGoodsService.updateById(update);
 
         saveExpand(bo.getExpands(), update.getGoodsId());
-        // todo 待移移
-        //SpringUtils.getBean(SendService.class).goodsUpdate(update);
+        // todo 待迁移
+        SpringUtils.getBean(SendService.class).goodsUpdate(update);
 
         return toAjax(bool);
     }
