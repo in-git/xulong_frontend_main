@@ -4,6 +4,7 @@ import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
+import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
 import com.google.zxing.WriterException;
@@ -227,9 +228,11 @@ public class ImageDrawUtils {
         if (templates == null || templates.isEmpty()) return;
         //没有额外的动态属性值
         if (goods == null) return;
+        // 拷贝一份操作
+        List<EmbeddedRegion> templateList = JSON.parseArray(JSON.toJSONString(templates), EmbeddedRegion.class);
 
         String shapeType;
-        for (EmbeddedRegion template : templates) {
+        for (EmbeddedRegion template : templateList) {
             shapeType = template.getShapeClass();
             // 条形码
             if ("d-barcode".equalsIgnoreCase(shapeType)) {
@@ -250,18 +253,24 @@ public class ImageDrawUtils {
                 if (goods.containsKey(name)) {
 
                     Object obj = goods.get(name);
-                    String value = obj == null ? "&nbsp" : String.valueOf(obj);
+
+                    String value = obj == null ? " " : String.valueOf(obj);
 
                     String text = template.getText();
-                    text = text.replaceAll("\\{\\{.+}}", value);
-                    template.setText(text);
 
+                    text = text.replaceAll("\\{\\{.+}}", value);
+
+                    template.setText(text);
                 }
                 ImageBackendingUtils.textDraw(image, template);
             }
         }
     }
 
+    /**
+     * @param object 绘图JSON对象
+     * @return 动态属性
+     */
     public static List<EmbeddedRegion> json2templates(JSONObject object) {
 
         if (object == null || object.isEmpty()) {
