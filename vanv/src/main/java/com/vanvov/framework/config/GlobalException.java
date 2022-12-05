@@ -1,5 +1,6 @@
 package com.vanvov.framework.config;
 
+import com.mysql.cj.jdbc.exceptions.MysqlDataTruncation;
 import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.user.UserException;
@@ -59,6 +60,7 @@ public class GlobalException {
                 return AjaxResult.error(message == null ? "请求参数错误" : message);
             }
         }
+
         return AjaxResult.error("请求参数错误");
     }
 
@@ -77,6 +79,8 @@ public class GlobalException {
 
     @ExceptionHandler({Exception.class})
     public AjaxResult handler(Exception e) {
+
+        log.error("异常处理:", e);
 
         if (e instanceof UserException) {
             return AjaxResult.error(e.getMessage());
@@ -98,7 +102,9 @@ public class GlobalException {
             return AjaxResult.error("数据库操作出错");
         }
 
-        log.error("异常处理:", e);
+        if (e instanceof MysqlDataTruncation) {
+            return AjaxResult.error("输入数据格式不正确");
+        }
 
         if (e instanceof HttpRequestMethodNotSupportedException) {
             return AjaxResult.error("请求方法[" + ((HttpRequestMethodNotSupportedException) e).getMethod() + "]不支持");

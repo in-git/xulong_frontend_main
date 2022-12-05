@@ -257,7 +257,7 @@ public class ImageDrawUtils {
                     String value = obj == null ? " " : String.valueOf(obj);
 
                     String text = template.getText();
-
+                    // 替换商品内容
                     text = text.replaceAll("\\{\\{.+}}", value);
 
                     template.setText(text);

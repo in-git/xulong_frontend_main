@@ -2,8 +2,6 @@ package com.vanvov.mqtt.service;
 
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
-import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
-import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.sendqueue.bo.StationReceived;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.enums.QueueStatus;
@@ -33,27 +31,21 @@ public class EptUpdateReceivedHandler implements MqttMessageHandler {
 
     private final EptStationMapper stationMapper;
 
-    private final EptGoodsMapper goodsMapper;
-
-    private final EptPriceTagMapper priceTagMapper;
-
     @Override
     public void process(JSONObject jo) {
+
         StationReceived info = JSONUtil.toBean(jo, StationReceived.class);
         EptSendQueue queue = sendQueueService.getById(info.getQueueId());
-        System.out.println(("接收 = " + queue));
         if (queue != null) {
+
             queue.setStationNum(info.getStationNum());
-            queue.setStatus(QueueStatus.UPDATED.getVal());
-            queue.setDoneTime(new Date());
+            // 正在更新中
+            queue.setStatus(QueueStatus.UPDATING.getVal());
+            queue.setSendTime(new Date());
             sendQueueService.updateById(queue);
 
             // 更新基站下发次数
             stationMapper.updateTimesAdd(info.getStationNum());
-            //更新商品刷新次数
-            goodsMapper.updateTimesAdd(queue.getGoodsId());
-            //更新价签最近更新时间
-            priceTagMapper.updateTimesAdd(queue.getTagCode());
 
             task.send(0, 1);
         }

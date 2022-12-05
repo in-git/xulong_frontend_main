@@ -2,7 +2,10 @@ package com.vanvov.mqtt.client;
 
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.eclipse.paho.client.mqttv3.*;
+import org.eclipse.paho.client.mqttv3.MqttClient;
+import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
+import org.eclipse.paho.client.mqttv3.MqttException;
+import org.eclipse.paho.client.mqttv3.MqttTopic;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -20,18 +23,15 @@ public class MqttService {
 
     @Autowired
     private MqttProperties properties;
-
     @Autowired
     private MqttMessageCallback callBack;
 
-    private MqttClient client = null;
+    private MqttClient client;
 
     public boolean send(String topic, String payload) {
-        MqttMessage message = new MqttMessage(payload.getBytes());
-        message.setQos(0);
         try {
             MqttTopic mqttTopic = client.getTopic(topic);
-            mqttTopic.publish(message);
+            mqttTopic.publish(payload.getBytes(), 0, false);
             return true;
         } catch (MqttException e) {
             log.error("mqtt发送消息失败", e);
@@ -82,7 +82,7 @@ public class MqttService {
 
         connOpts.setMaxInflight(1000); //支持同时发送的消息数为1000（Added on Oct 26, 2022 Wed 12:19）
         // 保留会话
-        connOpts.setConnectionTimeout(10);
+        connOpts.setConnectionTimeout(20);
         //connOpts.setKeepAliveInterval(60); //20->60，on Oct 31, 2022 14:56（近期频繁发生“Timed out as no activity, keepAlive=...”的问题MQTTException引起mqtt连接丢失）
         connOpts.setKeepAliveInterval(30);
         connOpts.setCleanSession(true);
