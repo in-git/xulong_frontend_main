@@ -23,6 +23,7 @@ import com.vanvov.common.utils.PositionerTool;
 import com.vanvov.modules.template.domain.EmbeddedRegion;
 import org.apache.commons.lang3.StringUtils;
 
+import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.font.TextAttribute;
 import java.awt.image.BufferedImage;
@@ -286,7 +287,7 @@ public class ImageBackendingUtils {
 
         g2d.dispose();
 
-        //ImageIO.write(picImage, saveToPath.substring(saveToPath.lastIndexOf(".") + 1), new File(saveToPath));
+        ImageIO.write(picImage, saveToPath.substring(saveToPath.lastIndexOf(".") + 1), new File(saveToPath));
     }
 
     /**
@@ -426,7 +427,7 @@ public class ImageBackendingUtils {
 
         g2d.dispose();
 
-        //ImageIO.write(picImage, saveToPath.substring(saveToPath.lastIndexOf(".") + 1), new File(saveToPath));
+        ImageIO.write(picImage, saveToPath.substring(saveToPath.lastIndexOf(".") + 1), new File(saveToPath));
     }
 
     /**
@@ -642,7 +643,7 @@ public class ImageBackendingUtils {
         g2D.dispose();
 
         // 生成指定位置的图片
-        //ImageIO.write(bufImgBack, filePath.substring(filePath.lastIndexOf(".") + 1), new File(filePath));
+        ImageIO.write(bufImgBack, filePath.substring(filePath.lastIndexOf(".") + 1), new File(filePath));
     }
 
     /**
@@ -692,7 +693,7 @@ public class ImageBackendingUtils {
         g2D.dispose();
 
         // 生成指定位置的图片
-        //ImageIO.write(bufImgBack, filePath.substring(filePath.lastIndexOf(".") + 1), new File(filePath));
+        ImageIO.write(bufImgBack, filePath.substring(filePath.lastIndexOf(".") + 1), new File(filePath));
     }
 
     /**

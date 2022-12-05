@@ -10,6 +10,7 @@ import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.file.ImageDrawUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.config.ServerConfig;
+import com.vanvov.framework.manager.AsyncManager;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.bo.EptPriceTagEditBo;
@@ -155,91 +156,99 @@ public class SendServiceImpl implements SendService {
         if (goods == null || goods.isEmpty()) {
             return;
         }
-        // 获取动态属性
-        final List<EmbeddedRegion> templates = ImageDrawUtils.json2templates(data);
 
-        GoodsUtils utils = SpringUtils.getBean(GoodsUtils.class);
+        String ip = config.getUrlInIP();
 
-        Map<Long, BufferedImage> map = new HashMap<>();
+        // 异步下发
+        AsyncManager.me().execute(new TimerTask() {
+            @Override
+            public void run() {
+                // 获取动态属性
+                final List<EmbeddedRegion> templates = ImageDrawUtils.json2templates(data);
 
-        try (ByteArrayOutputStream out = new ByteArrayOutputStream();) {
-            ImageIO.write(tmp, "bmp", out);
-            // 填充商品数据
-            for (EptGoods good : goods) {
-                Map<String, Object> obj = utils.goodsInformation(good);
-                ByteArrayInputStream input = new ByteArrayInputStream(out.toByteArray());
-                BufferedImage buffer = ImageIO.read(input);
-                ImageDrawUtils.json2image(templates, obj, buffer);
-                map.put(good.getGoodsId(), buffer);
-                input.close();
-            }
-        } catch (IOException | IllegalAccessException | WriterException | NoSuchFieldException e) {
-            throw new CustomException("动态模板绘制错误", e);
-        }
+                GoodsUtils utils = SpringUtils.getBean(GoodsUtils.class);
 
-        int color;
-        if ("黑白红".equals(deviceColor)) {
-            color = ImageDrawUtils.PALETTE_BWR;
-        } else {
-            color = "黑白黄".equals(deviceColor) ? ImageDrawUtils.PALETTE_BWY : ImageDrawUtils.PALETTE_BW;
-        }
+                Map<Long, BufferedImage> map = new HashMap<>();
 
-        // 匹配价签生成图片
-        List<EptPriceTag> list = tags.stream().filter(t -> map.containsKey(t.getGoodsId())).collect(Collectors.toList());
-
-        // 图片分层
-        EptResolution resolution;
-
-        try {
-            for (EptPriceTag t : list) {
-                // 尺寸
-                resolution = resolutionService.getById(resolutionId);
-
-                BufferedImage image = map.get(t.getGoodsId());
-
-                BufferedImage cache = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
-                ImageDrawUtils.floydSteinberg(image, cache, color);
-
-                String image2Url = ImageDrawUtils.imageToUrl(image);
-
-                t.setImgSrc(image2Url);
-                // 拆图
-                if (resolution == null || resolution.getToRotate() == 0) {
-                    t.setTagPhoto(ImageDrawUtils.imageToUrl(cache, ImageDrawUtils.IMAGE_FORMAT, 0, String.valueOf(t.getTagId())));
-                } else {
-                    t.setTagPhoto(ImageDrawUtils.imageToUrl(cache, ImageDrawUtils.IMAGE_FORMAT, ImageDrawUtils.IMAGE_DEGREE, String.valueOf(t.getTagId())));
+                try (ByteArrayOutputStream out = new ByteArrayOutputStream();) {
+                    ImageIO.write(tmp, "bmp", out);
+                    // 填充商品数据
+                    for (EptGoods good : goods) {
+                        Map<String, Object> obj = utils.goodsInformation(good);
+                        ByteArrayInputStream input = new ByteArrayInputStream(out.toByteArray());
+                        BufferedImage buffer = ImageIO.read(input);
+                        ImageDrawUtils.json2image(templates, obj, buffer);
+                        map.put(good.getGoodsId(), buffer);
+                        input.close();
+                    }
+                } catch (IOException | IllegalAccessException | WriterException | NoSuchFieldException e) {
+                    throw new CustomException("动态模板绘制错误", e);
                 }
+
+                int color;
+                if ("黑白红".equals(deviceColor)) {
+                    color = ImageDrawUtils.PALETTE_BWR;
+                } else {
+                    color = "黑白黄".equals(deviceColor) ? ImageDrawUtils.PALETTE_BWY : ImageDrawUtils.PALETTE_BW;
+                }
+
+                // 匹配价签生成图片
+                List<EptPriceTag> list = tags.stream().filter(t -> map.containsKey(t.getGoodsId())).collect(Collectors.toList());
+
+                // 图片分层
+                EptResolution resolution;
+
+                try {
+                    for (EptPriceTag t : list) {
+                        // 尺寸
+                        resolution = resolutionService.getById(resolutionId);
+
+                        BufferedImage image = map.get(t.getGoodsId());
+
+                        BufferedImage cache = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
+                        ImageDrawUtils.floydSteinberg(image, cache, color);
+
+                        String image2Url = ImageDrawUtils.imageToUrl(image);
+
+                        t.setImgSrc(image2Url);
+                        // 拆图
+                        if (resolution == null || resolution.getToRotate() == 0) {
+                            t.setTagPhoto(ImageDrawUtils.imageToUrl(cache, ImageDrawUtils.IMAGE_FORMAT, ip, 0, String.valueOf(t.getTagId())));
+                        } else {
+                            t.setTagPhoto(ImageDrawUtils.imageToUrl(cache, ImageDrawUtils.IMAGE_FORMAT, ip, ImageDrawUtils.IMAGE_DEGREE, String.valueOf(t.getTagId())));
+                        }
+                    }
+                } catch (IOException e) {
+                    log.error(e.getMessage(), e);
+                }
+
+                // 更新价签
+                if (!eptPriceTagService.updateBatchById(list)) {
+                    return;
+                }
+
+                Map<Long, EptGoods> mGoods = goods.stream().collect(Collectors.toMap(EptGoods::getGoodsId, t -> t, (v1, v2) -> v1));
+
+                // 转换队列
+                List<BackstageTopic> topics = list.stream().map(t -> {
+
+                    BackstageTopic topic = new BackstageTopic();
+                    topic.setQueueId(randQueueId());
+                    topic.setTagCode(tagCodeSub(t.getTagCode()));
+                    topic.setPacketSn(randSn());
+                    topic.setImageStr(t.getTagPhoto());
+
+                    topic.setTagResolution(t.getTagResolution());
+                    topic.setGoods(mGoods.get(t.getGoodsId()));
+
+                    topic.setStationNum(stations.get(t.getStationId()));
+
+                    return topic;
+                }).collect(Collectors.toList());
+
+                createQueue(topics);
             }
-        } catch (IOException e) {
-            log.error(e.getMessage(), e);
-        }
-
-        // 更新价签
-        if (!eptPriceTagService.updateBatchById(list)) {
-            return;
-        }
-
-        Map<Long, EptGoods> mGoods = goods.stream().collect(Collectors.toMap(EptGoods::getGoodsId, t -> t, (v1, v2) -> v1));
-
-        // 转换队列
-        List<BackstageTopic> topics = list.stream().map(t -> {
-
-            BackstageTopic topic = new BackstageTopic();
-            topic.setQueueId(randQueueId());
-            topic.setTagCode(tagCodeSub(t.getTagCode()));
-            topic.setPacketSn(randSn());
-            topic.setImageStr(t.getTagPhoto());
-
-            topic.setTagResolution(t.getTagResolution());
-            topic.setGoods(mGoods.get(t.getGoodsId()));
-
-            topic.setStationNum(stations.get(t.getStationId()));
-
-            return topic;
-        }).collect(Collectors.toList());
-
-        createQueue(topics);
-
+        });
     }
 
     @Override
@@ -287,11 +296,14 @@ public class SendServiceImpl implements SendService {
             tag.setImgSrc(config.getUrlInIP() + ImageDrawUtils.imageToUrl(image));
             // 图片分层
             EptResolution resolution = resolutionService.getById(tag.getTagResolution());
+
+            String ip = config.getUrlInIP();
+
             // 图片无需翻转
             if (resolution == null || resolution.getToRotate() == 0) {
-                tag.setTagPhoto(ImageDrawUtils.imageToUrl(image, ImageDrawUtils.IMAGE_FORMAT, 0, String.valueOf(tag.getTagId())));
+                tag.setTagPhoto(ImageDrawUtils.imageToUrl(image, ImageDrawUtils.IMAGE_FORMAT, ip, 0, String.valueOf(tag.getTagId())));
             } else {
-                tag.setTagPhoto(ImageDrawUtils.imageToUrl(image, ImageDrawUtils.IMAGE_FORMAT, ImageDrawUtils.IMAGE_DEGREE, String.valueOf(tag.getTagId())));
+                tag.setTagPhoto(ImageDrawUtils.imageToUrl(image, ImageDrawUtils.IMAGE_FORMAT, ip, ImageDrawUtils.IMAGE_DEGREE, String.valueOf(tag.getTagId())));
             }
         } catch (NoSuchFieldException | IllegalAccessException | IOException | WriterException e) {
             throw new CustomException("模板渲染错误", e);
@@ -364,7 +376,7 @@ public class SendServiceImpl implements SendService {
                 queue.setStatus(QueueStatus.UPDATING.getVal());
                 queue.setSendTime(new Date());
                 queueService.updateById(queue);
-                log.debug("发送:" + topic);
+                System.out.println(("发送:" + topic));
             }
         }
     }
