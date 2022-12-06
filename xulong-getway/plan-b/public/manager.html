@@ -125,23 +125,42 @@
         </div>
     </div>
 </body>
-<script src="./http.js"></script>
 <script>
+    var url = "/update";
+
     var button = document.getElementById("button")
+
+
     button.onclick = () => {
-        var url = "/update";
-        var data = {
+        var httpRequest = new XMLHttpRequest();
+        httpRequest.open('POST', url, true);
+        httpRequest.setRequestHeader("Content-type", "application/json");
+
+        var button = document.getElementById("tagCode")
+        var ip = document.getElementById("ip")
+        var version = document.getElementById("version")
+        var address = document.getElementById("address")
+
+        var obj = {
             "address": address.value,
             "ip": ip.value,
             "password": version.value,
             "version": tagCode.value,
         };
-        post(url, data).then(res => {
-            if (!!res.data) {
-                alert("修改成功")
+
+
+        httpRequest.send(JSON.stringify(obj));
+        httpRequest.onreadystatechange = function () {
+            if (httpRequest.readyState == 4 && httpRequest.status == 200) {
+                var data = JSON.parse(httpRequest.responseText);
+                if (!!data.data) {
+                    alert("修改成功")
+                }
             }
-        })
+        };
     }
+
+
 </script>
 
 </html>
