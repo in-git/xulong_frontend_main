@@ -437,6 +437,11 @@ public class SendServiceImpl implements SendService {
     public void sendTopic(List<BackstageTopic> topics) {
         for (BackstageTopic topic : topics) {
             mqttService.send(topic.sendAddr(), JSON.toJSONString(topic));
+            EptSendQueue queue = queueService.getById(topic.getQueueId());
+            //已发送
+            queue.setStatus(QueueStatus.SENDING.getVal());
+            queue.setSendTime(new Date());
+            queueService.updateById(queue);
         }
     }
 

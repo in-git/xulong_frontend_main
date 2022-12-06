@@ -46,7 +46,6 @@ public class SendQueueTask {
         wrapper.eq("status", QueueStatus.TODO.getVal());
         List<EptSendQueue> list = sendQueueService.list(wrapper);
         list = list == null ? new ArrayList<>() : list;
-
         if (timeout != 0) {
             // 查询
             List<EptSendQueue> queues = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal()).list();
@@ -75,7 +74,6 @@ public class SendQueueTask {
         }
 
         List<BackstageTopic> topics = list.stream().map(t -> JSONObject.parseObject(t.getSendJson(), BackstageTopic.class)).collect(Collectors.toList());
-
         sendService.sendTopic(topics);
     }
 

@@ -31,7 +31,7 @@ public class MqttService {
     public boolean send(String topic, String payload) {
         try {
             MqttTopic mqttTopic = client.getTopic(topic);
-            mqttTopic.publish(payload.getBytes(), 0, false);
+            mqttTopic.publish(payload.getBytes(), 1, false);
             return true;
         } catch (MqttException e) {
             log.error("mqtt发送消息失败", e);
