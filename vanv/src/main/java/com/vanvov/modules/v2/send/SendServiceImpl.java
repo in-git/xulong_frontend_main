@@ -340,14 +340,13 @@ public class SendServiceImpl implements SendService {
         }
         // 根据商品查找价签
         QueryWrapper<EptPriceTag> wrapper = new QueryWrapper<>();
+        // 过滤未绑定模板的价签
         wrapper.eq("goods_id", goods.getGoodsId());
         List<EptPriceTag> tags = eptPriceTagService.list(wrapper);
         if (tags == null || tags.size() == 0) {
             log.warn("没有查询到与商品[" + goods.getGoodsName() + "]匹配的价签");
             return;
         }
-        // 商品转换
-        //Map<String, Object> obj = goodsUtils.goodsInformation(goods);
         // 查询基站
         QueryWrapper<EptStation> queryWrapper = new QueryWrapper<>();
         queryWrapper.in("station_id", tags.stream().map(EptPriceTag::getStationId).collect(Collectors.toList()));
@@ -384,6 +383,8 @@ public class SendServiceImpl implements SendService {
                         resolution = resolutionService.getById(tag.getTagResolution());
 
                         EptTemplate template = mTemplate.get(tag.getTemplateId());
+                        if (template == null) continue;
+
                         String data = template.getTemplateData();
 
                         JSONObject json = JSONObject.parseObject(data);
@@ -407,19 +408,23 @@ public class SendServiceImpl implements SendService {
 
                 // 转换队列
                 List<BackstageTopic> topics = tags.stream().map(t -> {
-                    BackstageTopic topic = new BackstageTopic();
-                    topic.setQueueId(randQueueId());
-                    topic.setTagCode(tagCodeSub(t.getTagCode()));
-                    topic.setPacketSn(randSn());
-                    topic.setImageStr(t.getTagPhoto());
 
-                    topic.setTagResolution(t.getTagResolution());
-                    topic.setGoods(goods);
+                    if (mTemplate.get(t.getTemplateId()) != null) {
+                        BackstageTopic topic = new BackstageTopic();
+                        topic.setQueueId(randQueueId());
+                        topic.setTagCode(tagCodeSub(t.getTagCode()));
+                        topic.setPacketSn(randSn());
+                        topic.setImageStr(t.getTagPhoto());
 
-                    topic.setStationNum(mStation.get(t.getStationId()));
+                        topic.setTagResolution(t.getTagResolution());
+                        topic.setGoods(goods);
 
-                    return topic;
-                }).collect(Collectors.toList());
+                        topic.setStationNum(mStation.get(t.getStationId()));
+
+                        return topic;
+                    }
+                    return null;
+                }).filter(Objects::nonNull).collect(Collectors.toList());
 
                 createQueue(topics);
             }
@@ -431,13 +436,7 @@ public class SendServiceImpl implements SendService {
     @Override
     public void sendTopic(List<BackstageTopic> topics) {
         for (BackstageTopic topic : topics) {
-            if (mqttService.send(topic.sendAddr(), JSON.toJSONString(topic))) {
-                EptSendQueue queue = queueService.getById(topic.getQueueId());
-                queue.setStatus(QueueStatus.UPDATING.getVal());
-                queue.setSendTime(new Date());
-                queueService.updateById(queue);
-                System.out.println(("发送:" + topic));
-            }
+            mqttService.send(topic.sendAddr(), JSON.toJSONString(topic));
         }
     }
 
