@@ -106,35 +106,26 @@
         </div>
     </div>
 </body>
+<script src="./http.js"></script>
 <script>
-    var url = "/login";
-
 
     var button = document.getElementById("button")
     button.onclick = () => {
-        var httpRequest = new XMLHttpRequest();
-        httpRequest.open('POST', url, true);
-        httpRequest.setRequestHeader("Content-type", "application/json");
-        var obj = {
+        var url = "/login";
+        var data = {
             "username": username.value,
             "password": password.value,
         };
-        httpRequest.send(JSON.stringify(obj));
-        httpRequest.onreadystatechange = function () {
-            if (httpRequest.readyState == 4 && httpRequest.status == 200) {
-                var data = JSON.parse(httpRequest.responseText);
-                /* 看下控制台是否输出“登陆反馈”，如果没有执行，则说明服务器没有反馈信息 */
-                if (!!data.data) {
-                    const link = document.createElement("a");
-                    link.href = "./nav.html";
-                    link.click();
-                } else {
-                    alert("登陆失败");
-                }
+        post(url, data).then(res => {
+            if (!!res.data) {
+                const link = document.createElement("a");
+                link.href = "./nav.html";
+                link.click();
+            } else {
+                alert("登陆失败");
             }
-        };
+        })
     }
-
 
 </script>
 
