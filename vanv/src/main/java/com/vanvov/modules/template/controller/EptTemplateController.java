@@ -26,7 +26,7 @@ import com.vanvov.modules.template.bo.EptTemplateQueryBo;
 import com.vanvov.modules.template.domain.*;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
-import com.vanvov.modules.v2.send.SendService;
+import com.vanvov.modules.v2.mqtt.service.SendService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;

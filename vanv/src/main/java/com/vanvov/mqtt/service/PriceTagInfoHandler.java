@@ -2,8 +2,7 @@ package com.vanvov.mqtt.service;
 
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.vanvov.common.utils.spring.SpringUtils;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.priceTag.bo.PriceTag;
 import com.vanvov.modules.priceTag.bo.PriceTagInfo;
@@ -16,7 +15,6 @@ import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
-import com.vanvov.modules.v2.send.SendService;
 import com.vanvov.quartz.task.SendQueueTask;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -60,17 +58,14 @@ public class PriceTagInfoHandler implements MqttMessageHandler {
 
         if (tags != null && tags.size() > 0) {
 
-            String tagCode; //后端收到的价签上报信息中的价签编码
-
             for (PriceTag tag : tags) { //现在设备端（基站+价签）提供了包流号Field，故无须判断tagLocal.getPacketSn()是否为空
 
-                tagCode = tag.getTagCode();
-                QueryWrapper<EptSendQueue> wrapper = new QueryWrapper<>();
-                wrapper.eq("status", QueueStatus.UPDATING.getVal())
-                        .eq("packet_sn", tag.getPacketSn() - 1)
-                        .eq("tag_code", SpringUtils.getBean(SendService.class).tagCodeSub(tag.getTagCode()));
+                LambdaQueryWrapper<EptSendQueue> queryWrapper = new LambdaQueryWrapper<EptSendQueue>().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getVal())
+                        .eq(EptSendQueue::getPacketSn, tag.getPacketSn() - 1)
+                        .eq(EptSendQueue::getTagCode, tag.getTagCode());
 
-                EptSendQueue queue = queueService.getOne(wrapper);
+                EptSendQueue queue = queueService.getOne(queryWrapper);
+
 
                 if (queue != null) {
                     queue.setStatus(QueueStatus.UPDATED.getVal());
@@ -87,7 +82,7 @@ public class PriceTagInfoHandler implements MqttMessageHandler {
                 if (tag.getFlag() != null) { //当硬件侧提供此信息后，可免去判断
 
                     EptPriceTag eptUpgrade = iEptPriceTagService.lambdaQuery()
-                            .apply(tagCode)
+                            .apply(tag.getTagCode())
                             .one();
 
                     switch (tag.getFlag()) {

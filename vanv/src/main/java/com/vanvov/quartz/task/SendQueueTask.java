@@ -3,20 +3,21 @@ package com.vanvov.quartz.task;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUnit;
 import cn.hutool.core.date.DateUtil;
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.vanvov.modules.goods.goods.domain.EptGoods;
+import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
+import com.vanvov.modules.v2.mqtt.service.SendService;
 import com.vanvov.modules.v2.mqtt.topic.BackstageTopic;
-import com.vanvov.modules.v2.send.SendService;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 /**
  * @description: 下发队列
@@ -30,6 +31,8 @@ public class SendQueueTask {
     private final IEptSendQueueService sendQueueService;
 
     private final SendService sendService;
+
+    private final IEptGoodsService goodsService;
 
     /**
      * 先查看是否有在更新中的数据<br/>
@@ -73,8 +76,16 @@ public class SendQueueTask {
             }
         }
 
-        List<BackstageTopic> topics = list.stream().map(t -> JSONObject.parseObject(t.getSendJson(), BackstageTopic.class)).collect(Collectors.toList());
-        sendService.sendTopic(topics);
+        for (EptSendQueue queue : list) {
+            BackstageTopic topic = JSON.parseObject(queue.getSendJson(), BackstageTopic.class);
+            EptGoods goods = goodsService.getById(topic.getGoodId());
+            //  没有商品信息
+            if (goods == null) {
+                continue;
+            }
+            topic.setGoods(goods);
+            sendService.sendBackstage(topic);
+        }
     }
 
     /**
