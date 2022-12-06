@@ -25,7 +25,11 @@ public enum QueueStatus {
     /**
      * 已删除
      */
-    DELETED("5");
+    DELETED("5"),
+    /**
+     * 已推送
+     */
+    SENDING("6");
 
     private final String val;
 
