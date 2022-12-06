@@ -33,6 +33,10 @@ public class BackstageTopic extends Topic {
      */
     private int packetSn;
     /**
+     * 商品ID
+     */
+    private long goodId;
+    /**
      * 商品信息
      */
     @JSONField(serialize = false)
