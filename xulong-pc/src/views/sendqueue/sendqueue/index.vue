@@ -69,7 +69,7 @@
           >修改</el-button
         >
       </el-col>
-      <el-col :span="1.5" v-if="false">
+      <el-col :span="1.5">
         <el-button
           type="danger"
           plain
@@ -99,7 +99,6 @@
         :columns="columns"
       ></right-toolbar>
     </el-row>
-
     <el-table
       v-loading="loading"
       :data="sendqueueList"

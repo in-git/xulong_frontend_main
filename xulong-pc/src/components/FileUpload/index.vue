@@ -64,7 +64,6 @@
 
 <script>
 import { getToken } from "@/utils/auth";
-import data from "@/views/priceTag/priceTag/data";
 
 export default {
   props: {
@@ -172,10 +171,13 @@ export default {
     },
     // 上传成功回调
     handleUploadSuccess(res, file) {
-      this.$message.success("上传成功");
-      console.log(res);
-      this.fileList = [];
-      if (res.data.url) this.$emit("input", res.data.url);
+      if (res.code === 200) {
+        this.$message.success("上传成功");
+        this.fileList = [];
+        if (res.data.url) this.$emit("input", res.data.url);
+      }else{
+        this.$message.warning("导入失败")
+      }
     },
     // 删除文件
     handleDelete(index) {

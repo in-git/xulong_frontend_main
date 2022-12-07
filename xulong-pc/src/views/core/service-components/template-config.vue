@@ -38,8 +38,8 @@
     </config-panel>
     <div class="px-4 w-100 mt-8">
       <el-button size="mini" type="primary" class="w-100" @click="openPreview"
-        >下发</el-button
-      >
+        >下发
+      </el-button>
     </div>
   </div>
 </template>
@@ -109,7 +109,8 @@ export default {
           };
           this.stageList.push(item);
         }
-        this.selectItem(this.stageList[0], 0);
+        var defaultKey = 1;/* 没有绑定的默认值 */
+        this.selectItem(this.stageList[defaultKey], defaultKey);
       });
     },
     /* 跳转 */
