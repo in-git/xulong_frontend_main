@@ -199,7 +199,7 @@
                 <div>
                   <i class="el-icon-info text-22 text-warning"></i>
                 </div>
-                <div class="mt-2">未绑定价签</div>
+                <div class="mt-2">空价签</div>
               </div>
             </div>
 
