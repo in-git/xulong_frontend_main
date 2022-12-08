@@ -1,10 +1,10 @@
-package com.vanvov.modules.v2.mqtt.service;
+package com.vanvov.modules.v2.common.mqtt.service;
 
 
 import com.alibaba.fastjson.JSONObject;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.priceTag.bo.EptPriceTagEditBo;
-import com.vanvov.modules.v2.mqtt.topic.BackstageTopic;
+import com.vanvov.modules.v2.common.mqtt.topic.BackstageTopic;
 
 /**
  * @authoer: HuangYongLang

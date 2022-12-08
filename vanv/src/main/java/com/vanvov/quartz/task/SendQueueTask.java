@@ -10,8 +10,8 @@ import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
-import com.vanvov.modules.v2.mqtt.service.SendService;
-import com.vanvov.modules.v2.mqtt.topic.BackstageTopic;
+import com.vanvov.modules.v2.common.mqtt.service.SendService;
+import com.vanvov.modules.v2.common.mqtt.topic.BackstageTopic;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -80,9 +80,8 @@ public class SendQueueTask {
             BackstageTopic topic = JSON.parseObject(queue.getSendJson(), BackstageTopic.class);
             EptGoods goods = goodsService.getById(topic.getGoodId());
             //  没有商品信息
-            if (goods == null) {
-                continue;
-            }
+            if (goods == null) continue;
+
             topic.setGoods(goods);
             sendService.sendBackstage(topic);
         }

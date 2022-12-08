@@ -38,7 +38,7 @@ public class ImageDrawUtils {
      */
     public final static String IMAGE_FORMAT = "bmp";
     /**
-     * 默认旋转90度
+     * 逆时针90度（单位：角度）
      */
     public final static int IMAGE_DEGREE = -90;
 
@@ -145,7 +145,6 @@ public class ImageDrawUtils {
         byte[][] to = floydSteinbergDither(image, getPalette(deviceType));
         for (int i = 0; i < to.length; i++) {
             for (int j = 0; j < to[i].length; j++) {
-                // System.out.println(to[i][j]);
                 if (to[i][j] == 0) {
                     // 处理黑色
                     newBufferedImage.setRGB(i, j, 0);
@@ -354,8 +353,8 @@ public class ImageDrawUtils {
             if ("image".equalsIgnoreCase(shapeType)) {
                 //  base64转字节
                 BufferedImage read = decodeImage(template.getBase64());
-
                 if (read == null) continue;
+
                 //  图片分层
                 BufferedImage buffered = new BufferedImage(read.getWidth(), read.getHeight(), BufferedImage.TYPE_INT_BGR);
                 if ("黑白红".equals(deviceColor)) {

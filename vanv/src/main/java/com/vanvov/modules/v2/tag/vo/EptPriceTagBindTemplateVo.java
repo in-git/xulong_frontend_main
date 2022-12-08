@@ -1,4 +1,4 @@
-package com.vanvov.modules.priceTag.vo;
+package com.vanvov.modules.v2.tag.vo;
 
 import com.vanvov.common.annotation.Excel;
 import io.swagger.annotations.ApiModel;

@@ -1,4 +1,4 @@
-package com.vanvov.modules.v2.mqtt.topic;
+package com.vanvov.modules.v2.common.mqtt.topic;
 
 /**
  * @authoer: HuangYongLang
