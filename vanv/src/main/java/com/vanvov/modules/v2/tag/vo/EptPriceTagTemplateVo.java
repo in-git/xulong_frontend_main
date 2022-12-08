@@ -21,8 +21,8 @@ public class EptPriceTagTemplateVo {
     @ApiModelProperty("所属基站")
     private String stationName;
 
-    @Excel(name = "价签ID")
-    @ApiModelProperty("价签ID")
+    @Excel(name = "价签编码")
+    @ApiModelProperty("价签编码")
     private String tagCode;
 
     @Excel(name = "尺寸")

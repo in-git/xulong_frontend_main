@@ -194,6 +194,8 @@ public class SendServiceImpl implements SendService {
             return;
         }
 
+        log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
+
         if (!mqttService.send(topic.sendAddr(), JSON.toJSONString(topic))) {
             log.error("价签刷新下发失败 {}", topic);
         }

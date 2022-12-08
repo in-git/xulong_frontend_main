@@ -5,6 +5,7 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
@@ -12,7 +13,7 @@ import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
-import com.vanvov.common.utils.DictUtils;
+import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.common.utils.file.ImageDrawUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
@@ -26,12 +27,13 @@ import com.vanvov.modules.template.bo.EptTemplateQueryBo;
 import com.vanvov.modules.template.domain.*;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
+import com.vanvov.modules.v2.common.annotation.PackData;
 import com.vanvov.modules.v2.common.mqtt.service.SendService;
+import com.vanvov.modules.v2.common.mqtt.service.SendServiceImpl;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.RandomStringUtils;
-import org.apache.commons.lang3.RandomUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -301,80 +303,50 @@ public class EptTemplateController extends BaseController {
      * （2022-10-10澄清为）调用场景：【模板管理】新增->（绘制）->预览|保存
      * 注意：实际上是新增模板的时候，调用此接口！
      */
+    @PackData
     @ApiOperation("保存模板")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @Log(title = "模板管理", businessType = BusinessType.INSERT)
     @PostMapping("/saveTpl")
-    public AjaxResult<Void> saveTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws MalformedURLException {
-        JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
+    public Object saveTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject object) throws MalformedURLException {
 
-        long lngTplId = RandomUtils.nextLong(); //Long.parseLong(jsonStage.getString("id")); //既然是新增场景使用，那么id由后端生成
+        JSONObject jsonStage = object.getJSONObject("stage");
 
-        // 查重（避过生成已存在的模板id）
-        while (iEptTemplateService.getById(lngTplId) != null) {
-            lngTplId = RandomUtils.nextLong();
+        String imgSrc = jsonStage.getString("imgSrc");
+        Long resolution = jsonStage.getLong("templateResolution");
+        String deviceColor = jsonStage.getString("deviceColor");
+        String scale = jsonStage.getString("scale");
+
+        if (!ObjectUtil.isAllNotEmpty(resolution, deviceColor, imgSrc)) { //分辨率和颜色是必填信息（且无缺省值），下面代码会用到strImgSrc
+            throw new CustomException("图片、尺寸、颜色等属性不能为空");
         }
-
-        String strTplName = jsonStage.getString("name");
-        String strScale = jsonStage.getString("scale");
-        String strImgSrc = jsonStage.getString("imgSrc");
-        Long lngResolution = jsonStage.getLong("templateResolution");
-        String strColor = jsonStage.getString("deviceColor");
-
-        //String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
-
-        //if (dictArrayMapping == null) {
-        //return toAjax(false);
-        //}
-
-        if (!ObjectUtil.isAllNotEmpty(lngResolution, strColor, strImgSrc)) { //分辨率和颜色是必填信息（且无缺省值），下面代码会用到strImgSrc
-            return toAjax(false);
+        // 2022/12/08 HuangYongLang
+        String tplName = jsonStage.getString("name");
+        int count = iEptTemplateService.count(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getTemplateName, tplName));
+        if (count > 0) {
+            throw new CustomException("模板名称已存在[" + tplName + "]");
         }
+        // 生成ID
+        long id = SendServiceImpl.snowId();
 
-        EptTemplate eptTemplate = new EptTemplate();
 
-        eptTemplate.setTemplateId(lngTplId);
-        eptTemplate.setTemplateName(strTplName);
-        //eptTemplate.setTemplateResolution(dictArrayMapping[0]);
-        //eptTemplate.setTemplateColor(dictArrayMapping[1]);
-        eptTemplate.setTemplateResolution(lngResolution);
-        eptTemplate.setTemplateColor(strColor);
-        eptTemplate.setScale(strScale);
-        eptTemplate.setImgSrc(strImgSrc);
-        eptTemplate.setTemplateData(jsonTplMetaData.toJSONString());
-        eptTemplate.setPreview(ImageBackendingUtils.genBase64ForPreviewField(strImgSrc, ImageDrawUtils.IMAGE_FORMAT));
+        EptTemplate template = new EptTemplate();
 
-        return toAjax(iEptTemplateService.saveOrUpdate(eptTemplate));
+        template.setTemplateId(id);
+        template.setTemplateName(tplName);
+        template.setTemplateResolution(resolution);
+        template.setTemplateColor(deviceColor);
+        template.setScale(scale);
+        template.setImgSrc(imgSrc);
+        template.setTemplateData(object.toJSONString());
+
+        template.setPreview(ImageBackendingUtils.genBase64ForPreviewField(imgSrc, ImageDrawUtils.IMAGE_FORMAT));
+
+        if (!iEptTemplateService.save(template)) {
+            throw new CustomException("模板添加失败");
+        }
+        return template;
     }
-
-    /**
-     * @author zsj
-     * @DateTime 2022年10月10日 下午13:41:37
-     * @remark 预览后的【保存】功能触发
-     * （2022-10-10澄清为）调用场景：【模板管理】新增->（绘制）->预览|保存
-     * 实际上讲，是新增模板的时候，调用此接口
-     * 注意：不使用此接口
-     */
-    @ApiOperation("保存模板")
-    @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理", businessType = BusinessType.INSERT)
-    //@PostMapping("/saveTpl")
-    public AjaxResult<Void> newTemplate(@Validated @RequestBody EptTemplateAddBo bo) throws MalformedURLException {
-        EptTemplate add = BeanUtil.toBean(bo, EptTemplate.class);
-
-        Long strResolution = bo.getTemplateResolution();
-        String strColor = bo.getTemplateColor();
-
-        String strResolutionValue = DictUtils.getDictValue("tag_resolution", strResolution.toString());
-        String strColorValue = DictUtils.getDictValue("tag_color", strColor);
-
-        add.setTemplateResolution(Long.valueOf(strResolutionValue));
-        add.setTemplateColor(strColorValue);
-        add.setPreview(ImageBackendingUtils.genBase64ForPreviewField(bo.getImgSrc(), ImageDrawUtils.IMAGE_FORMAT));
-
-        return toAjax(iEptTemplateService.saveTemplate(add));
-    }
-
 
     /**
      * 仅作测试用途-参数接收对象改造

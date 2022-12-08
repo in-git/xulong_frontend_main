@@ -5,6 +5,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * @authoer: HuangYongLang
  * @createDate:2022/11/21
@@ -13,9 +15,7 @@ import lombok.Data;
 
 @Data
 @ApiModel("价签批量绑定模板")
-public class EptPriceTagBindTemplateVo {
-
-    private static final long serialVersionUID = 1L;
+public class EptPriceTagBindTemplateVo implements Serializable {
 
     @Excel(name = "模板名称")
     @ApiModelProperty("模板名称")
@@ -25,9 +25,9 @@ public class EptPriceTagBindTemplateVo {
     @ApiModelProperty("商品条形码")
     private String goodLineCode;
 
-    @Excel(name = "价签ID")
-    @ApiModelProperty("价签ID")
-    private String tagId;
+    @Excel(name = "价签编码")
+    @ApiModelProperty("价签编码")
+    private String tagCode;
 
 
 }
