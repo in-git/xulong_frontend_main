@@ -53,7 +53,6 @@ export default {
   methods: {
     close() {
       localStorage.setItem("persistence", true);
-      console.log(this.$parent.help.show);
       this.$parent.help.show = false;
     },
   },
