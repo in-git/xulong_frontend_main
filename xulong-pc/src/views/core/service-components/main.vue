@@ -136,8 +136,13 @@
                 @dblclick.stop="uploadFile"
               >
                 <div>
-                  <div class=" text-center justify-center">
-                    <el-button class="py-0" type="text" size="mini" @click="uploadFile">
+                  <div class="text-center justify-center">
+                    <el-button
+                      class="py-0"
+                      type="text"
+                      size="mini"
+                      @click="uploadFile"
+                    >
                       双击
                     </el-button>
                     <div class="text-8">或</div>
@@ -163,8 +168,7 @@
               :id="item.id"
               :class="[
                 { 'item-active': item.isActive },
-                'fixed',
-                'w-100 h-100 flex flex-s qrcode',
+                'fixed w-100 h-100 flex flex-s qrcode',
               ]"
             >
               <div v-if="item.preivew"></div>
@@ -183,8 +187,7 @@
               :style="{ backgroundImage: `URL(${item.preview})` }"
               :class="[
                 { 'item-active': item.isActive },
-                'fixed',
-                'w-100 h-100 flex flex-s barcode',
+                'fixed w-100 h-100 flex flex-s barcode',
               ]"
             >
               <div v-if="item.preivew">条形码图片</div>
@@ -198,9 +201,7 @@
               :id="item.id"
               :class="[
                 { 'item-active': item.isActive },
-                'fixed',
-                'dynamic-shape',
-                'w-100 h-100 flex flex-s',
+                'w-100 h-100 flex flex-s p-1 dynamic-shape fixed',
               ]"
             >
               动态商品图片
@@ -211,9 +212,7 @@
               :id="item.id"
               :class="[
                 { 'item-active': item.isActive },
-                'fixed',
-                'dynamic-shape',
-                'w-100 h-100 flex flex-s',
+                'w-100 h-100 flex flex-s p-1 dynamic-shape fixed',
               ]"
             >
               动态二维码图片
@@ -224,9 +223,7 @@
               :id="item.id"
               :class="[
                 { 'item-active': item.isActive },
-                'fixed',
-                'dynamic-shape',
-                'w-100 h-100 flex flex-s',
+                'fixed dynamic-shape w-100 h-100 flex flex-s p-1',
               ]"
             >
               动态条形码图片
