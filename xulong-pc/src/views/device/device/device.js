@@ -231,6 +231,7 @@ export default {
     loadAll() {
       var total = this.queryParams.total;
       this.queryParams.pageSize = total;
+      this.devicedList=[]
       this.listPriceTag();
       this.$message.success("成功加载所有价签");
     },
