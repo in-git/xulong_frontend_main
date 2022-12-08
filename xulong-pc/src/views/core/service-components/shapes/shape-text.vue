@@ -225,8 +225,8 @@ export default {
   mounted() {
     Array.from({ length: 30 }, (v, i) => i + 1).forEach((item) => {
       this.fontSzieList.push({
-        value: 11 + item,
-        label: 11 + item + "px",
+        value: 40 + item,
+        label: 40 + item + "px",
       });
     });
   },

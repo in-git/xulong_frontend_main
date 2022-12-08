@@ -11,7 +11,7 @@
           v-for="(v, k) in comStageList"
           :key="k"
           :class="{ active: k === active }"
-          @click="selectItem(v, k)"
+          @click="selectSize(v, k)"
         >
           <div class="flex-2">
             <span class="mr-2">{{ v.w }} x {{ v.h }}</span>
@@ -84,9 +84,19 @@ export default {
     openPreview() {
       openPreview.call(this);
     },
+    selectSize(v, k) {
+      this.$confirm("切换尺寸可能会导致当前部分组件异常, 是否继续?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(() => {
+        this.selectItem(v, k);
+      });
+    },
     /* 选择列表 */
     selectItem(v, k) {
       this.active = k;
+
       for (const key in v) {
         setStage.call(this, {
           [key]: v[key],

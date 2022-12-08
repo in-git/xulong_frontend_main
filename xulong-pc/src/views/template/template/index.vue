@@ -385,6 +385,7 @@ export default {
     getList() {
       this.loading = true;
       listTemplate(this.queryParams).then((response) => {
+        console.log(response.rows);
         this.templateList = response.rows.filter((item) => {
           item.templateColor = this.tagColorFormat({
             tagColor: item.templateColor,
