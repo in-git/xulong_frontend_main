@@ -109,7 +109,7 @@ export default {
           };
           this.stageList.push(item);
         }
-        var defaultKey = 1;/* 没有绑定的默认值 */
+        var defaultKey = 1; /* 没有绑定的默认值 */
         this.selectItem(this.stageList[defaultKey], defaultKey);
       });
     },
@@ -177,6 +177,10 @@ export default {
         stageToCenter.call(this);
         setTemplateList.call(this, templateList);
         this.fullscreenLoading = false;
+        var index = this.stageList.findIndex((item) => {
+          return item.templateResolution === stage.templateResolution;
+        });
+        this.active = index;
       });
     }
   },

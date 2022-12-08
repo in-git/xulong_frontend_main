@@ -150,6 +150,7 @@ public class SendServiceImpl implements SendService {
      */
     @Override
     public synchronized void sendBackstage(BackstageTopic topic) {
+        if (topic == null) return;
         // 设置队列ID
         long id = snowId();
         topic.setQueueId(String.valueOf(id));
