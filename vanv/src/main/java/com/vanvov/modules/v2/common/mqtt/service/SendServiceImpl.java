@@ -191,6 +191,10 @@ public class SendServiceImpl implements SendService {
             log.error("价签刷新下发任务存储失败 {}", topic);
             return;
         }
+
+
+        log.info("topic: {} ====> {}",topic.sendAddr(), JSON.toJSONString(topic));
+
         if (!mqttService.send(topic.sendAddr(), JSON.toJSONString(topic))) {
             log.error("价签刷新下发失败 {}", topic);
         }
@@ -321,8 +325,11 @@ public class SendServiceImpl implements SendService {
                     return;
                 }
                 BackstageTopic topic = new BackstageTopic();
+
                 topic.setStationNum(num);
+
                 topic.setTagCode(t.getTagCode());
+
                 topic.setImageStr(t.getTagPhoto());
 
                 topic.setTagResolution(t.getTagResolution());
@@ -395,8 +402,12 @@ public class SendServiceImpl implements SendService {
 
         // 创建主题
         BackstageTopic topic = new BackstageTopic();
+
         topic.setTagCode(tag.getTagCode());
+
         topic.setImageStr(tag.getTagPhoto());
+
+        topic.setStationNum(station.getStationNum());
 
         topic.setTagResolution(tag.getTagResolution());
 

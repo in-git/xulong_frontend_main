@@ -59,10 +59,13 @@ public class BackstageTopic extends Topic {
     @Override
     public String toString() {
         return super.toString() + "BackstageTopic{" +
-                "queueId=" + queueId +
+                "queueId='" + queueId + '\'' +
                 ", tagCode='" + tagCode + '\'' +
                 ", imageStr='" + imageStr + '\'' +
                 ", packetSn=" + packetSn +
+                ", goodId=" + goodId +
+                ", goods=" + goods +
+                ", tagResolution=" + tagResolution +
                 '}';
     }
 }
