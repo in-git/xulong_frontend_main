@@ -3,19 +3,21 @@ package com.vanvov.quartz.task;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUnit;
 import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.date.LocalDateTimeUtil;
 import com.alibaba.fastjson.JSON;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.vanvov.modules.goods.goods.domain.EptGoods;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
-import com.vanvov.modules.v2.common.mqtt.service.SendService;
 import com.vanvov.modules.v2.common.mqtt.topic.BackstageTopic;
-import lombok.AllArgsConstructor;
+import com.vanvov.mqtt.client.MqttService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,13 +26,13 @@ import java.util.Optional;
  * @author: Mao
  * @create: 2021-10-12 15:19
  */
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Component("sendQueueTask")
 public class SendQueueTask {
 
     private final IEptSendQueueService sendQueueService;
 
-    private final SendService sendService;
+    private final MqttService mqttService;
 
     private final IEptGoodsService goodsService;
 
@@ -43,10 +45,16 @@ public class SendQueueTask {
      * @param timeout 超时时间（分钟数）
      * @param times   超时次数
      */
-    public void send(Integer timeout, Integer times) {
-        // 查询待更新数据
-        QueryWrapper<EptSendQueue> wrapper = new QueryWrapper<>();
-        wrapper.eq("status", QueueStatus.TODO.getVal());
+    public synchronized void send(Integer timeout, Integer times) {
+
+        LocalDateTime time = LocalDateTime.now();
+        time = time.minusHours(12);
+
+        // 查询12个小时以内待更新数据
+        LambdaQueryWrapper<EptSendQueue> wrapper = new LambdaQueryWrapper<EptSendQueue>()
+                .eq(EptSendQueue::getStatus, QueueStatus.TODO.getVal())
+                .ge(EptSendQueue::getSendTime, LocalDateTimeUtil.format(time, "yyyy-MM-dd HH:mm:ss"));
+
         List<EptSendQueue> list = sendQueueService.list(wrapper);
         list = list == null ? new ArrayList<>() : list;
         if (timeout != 0) {
@@ -77,13 +85,14 @@ public class SendQueueTask {
         }
 
         for (EptSendQueue queue : list) {
-            BackstageTopic topic = JSON.parseObject(queue.getSendJson(), BackstageTopic.class);
-            EptGoods goods = goodsService.getById(topic.getGoodId());
-            //  没有商品信息
-            if (goods == null) continue;
 
-            topic.setGoods(goods);
-            sendService.sendBackstage(topic);
+            BackstageTopic topic = JSON.parseObject(queue.getSendJson(), BackstageTopic.class);
+            // 设置已推送状态
+            if (mqttService.send(topic.sendAddr(), JSON.toJSONString(topic))) {
+                queue.setSendTime(new Date());
+                queue.setStatus(QueueStatus.SENDING.getVal());
+                sendQueueService.updateById(queue);
+            }
         }
     }
 

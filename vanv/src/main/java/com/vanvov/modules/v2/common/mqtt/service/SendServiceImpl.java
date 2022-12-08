@@ -36,6 +36,7 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ScheduledExecutorService;
@@ -159,6 +160,7 @@ public class SendServiceImpl implements SendService {
         topic.setTagCode(subCodeStr(topic.getTagCode()));
         // 下发数据
         String send = JSON.toJSONString(topic);
+
         //  商品数据
         EptGoods goods = topic.getGoods();
 
@@ -191,11 +193,13 @@ public class SendServiceImpl implements SendService {
             return;
         }
 
-        log.info("topic: {} ====> {}",topic.sendAddr(), JSON.toJSONString(topic));
-
         if (!mqttService.send(topic.sendAddr(), JSON.toJSONString(topic))) {
             log.error("价签刷新下发失败 {}", topic);
         }
+        // 设置已推送状态
+        queue.setSendTime(new Date());
+        queue.setStatus(QueueStatus.SENDING.getVal());
+        queueService.updateById(queue);
     }
 
 

@@ -36,6 +36,7 @@ public class EptUpdateReceivedHandler implements MqttMessageHandler {
 
         StationReceived info = JSONUtil.toBean(jo, StationReceived.class);
         EptSendQueue queue = sendQueueService.getById(info.getQueueId());
+
         if (queue != null) {
 
             queue.setStationNum(info.getStationNum());
