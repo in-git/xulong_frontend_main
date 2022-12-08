@@ -1,5 +1,7 @@
 package com.vanvov.common.exception.file;
 
+import com.vanvov.common.utils.MessageUtils;
+
 /**
  * 文件名大小限制异常类
  *
@@ -11,6 +13,6 @@ public class FileSizeLimitExceededException extends FileException
 
     public FileSizeLimitExceededException(long defaultMaxSize)
     {
-        super("upload.exceed.maxSize", new Object[] { defaultMaxSize });
+        super(MessageUtils.message("upload.exceed.maxSize"), new Object[] { defaultMaxSize });
     }
 }

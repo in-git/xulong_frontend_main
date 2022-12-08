@@ -29,7 +29,7 @@ import com.vanvov.modules.goods.goods.vo.EptGoodsPriceTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.v2.common.annotation.PackData;
-import com.vanvov.modules.v2.mqtt.service.SendService;
+import com.vanvov.modules.v2.common.mqtt.service.SendService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;

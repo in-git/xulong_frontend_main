@@ -1,4 +1,4 @@
-package com.vanvov.modules.v2.param;
+package com.vanvov.modules.v2.common.param;
 
 import lombok.Getter;
 import lombok.Setter;

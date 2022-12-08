@@ -1,6 +1,6 @@
 package com.vanvov.modules.v2.common.service;
 
-import com.vanvov.modules.v2.param.RequestParams;
+import com.vanvov.modules.v2.common.param.RequestParams;
 
 /**
  * @authoer: HuangYongLang

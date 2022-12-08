@@ -34,9 +34,9 @@ import com.vanvov.modules.priceTag.bo.EptPriceTagEditBo;
 import com.vanvov.modules.priceTag.bo.EptPriceTagQueryBo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
-import com.vanvov.modules.priceTag.vo.EptPriceTagBindTemplateVo;
+import com.vanvov.modules.v2.tag.vo.EptPriceTagBindTemplateVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagImportVo;
-import com.vanvov.modules.priceTag.vo.EptPriceTagTemplateVo;
+import com.vanvov.modules.v2.tag.vo.EptPriceTagTemplateVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
@@ -46,8 +46,7 @@ import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.v2.common.annotation.PackData;
 import com.vanvov.modules.v2.goods.GoodsUtils;
-import com.vanvov.modules.v2.mqtt.service.SendService;
-import com.vanvov.mqtt.client.MqttService;
+import com.vanvov.modules.v2.common.mqtt.service.SendService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -77,27 +76,18 @@ import java.util.stream.Collectors;
 public class EptPriceTagController extends BaseController {
 
     private final IEptPriceTagService iEptPriceTagService;
+
     private final TokenService tokenService;
+
     private final IEptGoodsService iEptGoodsService;
-    private final IEptResolutionService iEptResolutionService;
 
-    @Autowired
-    private ServerConfig serverConfig;
+    private final ServerConfig serverConfig;
 
-    @Autowired
-    private MqttService mqttService;
+    private final IEptTemplateService templateService;
 
-    @Autowired
-    private IEptTemplateService templateService;
+    private final IEptStationService stationService;
 
-    @Autowired
-    private IEptStationService stationService;
-
-    @Autowired
-    private IEptResolutionService resolutionService;
-
-    private static final String PREVIEW_IMAGE_FORMAT = "bmp";
-    private static final int DEFAULT_ROTATE_DEGREE = -90; //逆时针90度（单位：角度）
+    private final IEptResolutionService resolutionService;
 
     /**
      * 查询价签管理列表
@@ -106,7 +96,6 @@ public class EptPriceTagController extends BaseController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:list')")
     @GetMapping("/list")
     public TableDataInfo<EptPriceTagVo> list(@Validated EptPriceTagQueryBo bo) {
-        ///System.out.println(iEptPriceTagService.queryPageList(bo).toString());
         return iEptPriceTagService.queryPageList(bo);
     }
 
@@ -249,8 +238,7 @@ public class EptPriceTagController extends BaseController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:remove')")
     @Log(title = "价签管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/{tagIds}")
-    public AjaxResult<Void> remove(@NotEmpty(message = "主键不能为空")
-                                   @PathVariable Long[] tagIds) {
+    public AjaxResult<Void> remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] tagIds) {
         return toAjax(iEptPriceTagService.removeByIds(Arrays.asList(tagIds)));
     }
 

@@ -1,4 +1,4 @@
-package com.vanvov.modules.v2.mqtt.topic;
+package com.vanvov.modules.v2.common.mqtt.topic;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
@@ -44,7 +44,6 @@ public class BackstageTopic extends Topic {
     /**
      * 尺寸
      */
-    @JSONField(serialize = false)
     private Long tagResolution;
 
     @Override

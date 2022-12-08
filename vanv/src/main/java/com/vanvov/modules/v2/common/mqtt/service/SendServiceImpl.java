@@ -1,4 +1,4 @@
-package com.vanvov.modules.v2.mqtt.service;
+package com.vanvov.modules.v2.common.mqtt.service;
 
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.util.IdUtil;
@@ -24,8 +24,8 @@ import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EmbeddedRegion;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
+import com.vanvov.modules.v2.common.mqtt.topic.BackstageTopic;
 import com.vanvov.modules.v2.goods.GoodsUtils;
-import com.vanvov.modules.v2.mqtt.topic.BackstageTopic;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -38,7 +38,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -83,8 +82,9 @@ public class SendServiceImpl implements SendService {
     /**
      * @return 生成SN标识码
      */
-    public synchronized static int sortId() {
-        return new Random().nextInt(2 * Short.MAX_VALUE);
+    public synchronized static int shortId() {
+        // 生成 1-32767*2 的值
+        return (int) (Math.random() * Math.round(Short.MAX_VALUE * 2 - 1) + 1);
     }
 
     /**
@@ -143,16 +143,18 @@ public class SendServiceImpl implements SendService {
     }
 
     /**
+     * 加个锁排队下发
+     *
      * @param topic 下发价签更新数据
      */
     @Override
-    public void sendBackstage(BackstageTopic topic) {
+    public synchronized void sendBackstage(BackstageTopic topic) {
         if (topic == null) return;
         // 设置队列ID
         long id = snowId();
         topic.setQueueId(String.valueOf(id));
         // 任务编码
-        int sn = sortId();
+        int sn = shortId();
         topic.setPacketSn(sn);
         // 截取价签编码
         topic.setTagCode(subCodeStr(topic.getTagCode()));
@@ -185,14 +187,11 @@ public class SendServiceImpl implements SendService {
         // 下发标识
         queue.setPacketSn(topic.getPacketSn());
 
-        log.info("下发数据: {}", JSON.toJSONString(topic));
-
         if (!queueService.save(queue)) {
             log.error("价签刷新下发任务存储失败 {}", topic);
             return;
         }
-
-        if (!mqttService.send(topic.sendAddr(), send)) {
+        if (!mqttService.send(topic.sendAddr(), JSON.toJSONString(topic))) {
             log.error("价签刷新下发失败 {}", topic);
         }
     }
@@ -404,8 +403,6 @@ public class SendServiceImpl implements SendService {
         topic.setGoodId(tag.getGoodsId());
 
         topic.setGoods(goods);
-
-        topic.setStationNum(station.getStationNum());
 
         sendBackstage(topic);
     }
