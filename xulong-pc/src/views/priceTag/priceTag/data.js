@@ -91,7 +91,7 @@ export default {
       // 列信息
       columns: [
         { key: 0, label: `价签Id`, visible: false },
-        { key: 1, label: `价签code`, visible: true },
+        { key: 1, label: `价签编码`, visible: true },
         { key: 2, label: `商品Id`, visible: true },
         { key: 3, label: `模板Id`, visible: true },
         { key: 4, label: `MAC地址`, visible: false },
@@ -112,7 +112,7 @@ export default {
       // 表单校验
       rules: {
         tagCode: [
-          { required: true, message: "价签code不能为空", trigger: "blur" },
+          { required: true, message: "价签编码不能为空", trigger: "blur" },
         ],
         tagResolution: [
           { required: true, message: "价签分辨率不能为空", trigger: "change" },

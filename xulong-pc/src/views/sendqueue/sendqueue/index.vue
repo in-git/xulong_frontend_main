@@ -218,8 +218,8 @@
     <!-- 添加或修改下发队列对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="价签code" prop="tagCode">
-          <el-input v-model="form.tagCode" placeholder="请输入价签code" />
+        <el-form-item label="价签编码" prop="tagCode">
+          <el-input v-model="form.tagCode" placeholder="请输入价签编码" />
         </el-form-item>
         <el-form-item label="价签尺寸" prop="tagSize">
           <el-input v-model="form.tagSize" placeholder="请输入价签尺寸" />
