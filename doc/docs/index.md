@@ -19,7 +19,9 @@ features:
     title: 标题C
     details: 描述C
 ---
+
 <home></home>
+
 <script setup>
-    import home from "./.vitepress/theme/components/Home.vue"
+    import home from "./components/Home.vue"
 </script>

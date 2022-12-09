@@ -107,7 +107,7 @@ typeList = typeList.filter((item) => {
 export default {
   data() {
     return {
-      origin: window.location.origin + "/epts/static/",
+      origin: window.location.origin + "//static/",
       active: 1,
       typeList,
       currentItem: getImageBytype("fruit"),

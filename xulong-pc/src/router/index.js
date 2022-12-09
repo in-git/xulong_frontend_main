@@ -122,7 +122,7 @@ export const constantRoutes = [
 ]
 
 export default new Router({
-  base: "/epts",
+  base: "/",
   mode: 'history', // 去掉url中的#
   scrollBehavior: () => ({ y: 0 }),
   routes: constantRoutes
