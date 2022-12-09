@@ -6,6 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
   <meta name="renderer" content="webkit">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <script async src="./script.js"></script>
   <link rel="icon" href="./favicon.ico">
   <title>旭龙物联</title>
   <!--[if lt IE 11]><script>window.location.href='/html/ie.html';</script><![endif]-->
@@ -34,13 +35,12 @@
 
 <body>
   <div id="google_translate_element"></div>
-  <div id="app">
-    <a href="http://localhost:9999/login">
-      <canvas id="canvas"></canvas>
-    </a>
+  <div id="app" hidden>
+    <canvas id="effect"></canvas>
   </div>
+
 </body>
-<script src="./script.js"></script>
+
 <script>
   function googleTranslateElementInit() {
     new google.translate.TranslateElement({
