@@ -24,7 +24,7 @@ const navList = ref([
   {
     title: "测试系统",
     color: "#fcbf49",
-    link: "http://192.168.0.166:9999/epts",
+    link: "http://192.168.0.166:9999/",
   },
   {
     title: "【31】旧服务器",
