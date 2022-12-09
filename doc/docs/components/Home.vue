@@ -34,7 +34,7 @@ const navList = ref([
   {
     title: "开发环境",
     color: "#588157",
-    link: "http://192.168.0.44:9999/epts/",
+    link: "http://192.168.0.44:9999/",
   },
 ]);
 </script>
