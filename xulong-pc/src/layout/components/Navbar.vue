@@ -15,7 +15,6 @@
     <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
 
     <div class="right-menu">
-
       <el-dropdown
         class="avatar-container right-menu-item hover-effect"
         trigger="click"
@@ -30,6 +29,9 @@
           </router-link>
           <el-dropdown-item @click.native="setting = true">
             <span>布局设置</span>
+          </el-dropdown-item>
+          <el-dropdown-item @click.native="translate">
+            <span>ENGLISH</span>
           </el-dropdown-item>
           <el-dropdown-item divided @click.native="logout">
             <span>退出登录</span>
@@ -49,7 +51,6 @@ import Screenfull from "@/components/Screenfull";
 import SizeSelect from "@/components/SizeSelect";
 import Search from "@/components/HeaderSearch";
 import { getVersion } from "@/api/index";
-
 export default {
   components: {
     Breadcrumb,
@@ -89,6 +90,12 @@ export default {
     },
   },
   methods: {
+    translate() {
+      const script = document.createElement("script");
+      script.src =
+        "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      document.body.append(script);
+    },
     toggleSideBar() {
       this.$store.dispatch("app/toggleSideBar");
     },
