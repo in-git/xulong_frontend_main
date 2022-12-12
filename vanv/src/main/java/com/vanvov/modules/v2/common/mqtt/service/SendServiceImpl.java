@@ -201,7 +201,7 @@ public class SendServiceImpl implements SendService {
         }
         // 设置已推送状态
         queue.setSendTime(new Date());
-        queue.setStatus(QueueStatus.SENDING.getVal());
+        queue.setStatus(QueueStatus.UPDATING.getVal());
         queueService.updateById(queue);
     }
 
