@@ -207,6 +207,10 @@ export default {
       listResolution({}).then((res) => {
         /* 组装价签尺寸列表 */
         var rows = res.rows;
+        var { height, width, description } = res.rows[0];
+        console.log(res.rows[0]);
+        // this.form.tagResolution=res.rows[0]
+        // height + "x" + width + "(" + description + ")"
         for (const key in rows) {
           var { resolutionId, height, width, description } = rows[key];
           var item = {
@@ -226,7 +230,6 @@ export default {
     getList() {
       this.loading = true;
       listPriceTag(this.queryParams).then((response) => {
-        console.log(response.rows);
         this.priceTagList = response.rows;
         this.total = response.total;
         this.loading = false;
@@ -254,7 +257,7 @@ export default {
         templateId: undefined,
         mac: undefined,
         tagResolution: undefined,
-        tagColor: undefined,
+        tagColor: "黑白",
         stationId: undefined,
         tagModel: undefined,
         bindingTime: undefined,

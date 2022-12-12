@@ -30,9 +30,6 @@
           <el-dropdown-item @click.native="setting = true">
             <span>布局设置</span>
           </el-dropdown-item>
-          <el-dropdown-item @click.native="translate">
-            <span>ENGLISH</span>
-          </el-dropdown-item>
           <el-dropdown-item divided @click.native="logout">
             <span>退出登录</span>
           </el-dropdown-item>
@@ -90,12 +87,6 @@ export default {
     },
   },
   methods: {
-    translate() {
-      const script = document.createElement("script");
-      script.src =
-        "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-      document.body.append(script);
-    },
     toggleSideBar() {
       this.$store.dispatch("app/toggleSideBar");
     },
