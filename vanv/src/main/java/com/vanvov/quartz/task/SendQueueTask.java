@@ -87,12 +87,14 @@ public class SendQueueTask {
         for (EptSendQueue queue : list) {
 
             BackstageTopic topic = JSON.parseObject(queue.getSendJson(), BackstageTopic.class);
-            // 设置已推送状态
-            if (mqttService.send(topic.sendAddr(), JSON.toJSONString(topic))) {
-                queue.setSendTime(new Date());
-                queue.setStatus(QueueStatus.SENDING.getVal());
-                sendQueueService.updateById(queue);
-            }
+
+            if (!mqttService.send(topic.sendAddr(), JSON.toJSONString(topic))) continue;
+
+            queue.setSendTime(new Date());
+
+            queue.setStatus(QueueStatus.UPDATING.getVal());
+
+            sendQueueService.updateById(queue);
         }
     }
 

@@ -1,18 +1,12 @@
 package com.vanvov.mqtt.service;
 
 import cn.hutool.json.JSONObject;
-import cn.hutool.json.JSONUtil;
-import com.vanvov.modules.sendqueue.bo.StationReceived;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
-import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.mapper.EptStationMapper;
-import com.vanvov.quartz.task.SendQueueTask;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-
-import java.util.Date;
 
 /**
  * @description: 下发处理成功
@@ -27,28 +21,18 @@ public class EptUpdateReceivedHandler implements MqttMessageHandler {
 
     private final IEptSendQueueService sendQueueService;
 
-    private final SendQueueTask task;
-
     private final EptStationMapper stationMapper;
+
+    //private final SendQueueTask task;
 
     @Override
     public void process(JSONObject jo) {
-
-        StationReceived info = JSONUtil.toBean(jo, StationReceived.class);
-        EptSendQueue queue = sendQueueService.getById(info.getQueueId());
-
-        if (queue != null) {
-
-            queue.setStationNum(info.getStationNum());
-            // 正在更新中
-            queue.setStatus(QueueStatus.UPDATING.getVal());
-            queue.setSendTime(new Date());
-            sendQueueService.updateById(queue);
-
-            // 更新基站下发次数
-            stationMapper.updateTimesAdd(info.getStationNum());
-
-            task.send(0, 1);
-        }
+        // 基站已接收主题
+        EptSendQueue queue = sendQueueService.getById(jo.getLong("queueId"));
+        if (queue == null) return;
+        // 更新基站下发次数
+        stationMapper.updateTimesAdd(jo.getStr("stationNum"));
+        // 移除调用定时扫描，减少数据负担
+        //task.send(0, 1);
     }
 }

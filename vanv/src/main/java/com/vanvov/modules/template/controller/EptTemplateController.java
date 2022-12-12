@@ -316,6 +316,8 @@ public class EptTemplateController extends BaseController {
         Long resolution = jsonStage.getLong("templateResolution");
         String deviceColor = jsonStage.getString("deviceColor");
         String scale = jsonStage.getString("scale");
+        // 获取模板ID,用于判断更新还是新增
+        Long id = jsonStage.getLong("id");
 
         if (!ObjectUtil.isAllNotEmpty(resolution, deviceColor, imgSrc)) { //分辨率和颜色是必填信息（且无缺省值），下面代码会用到strImgSrc
             throw new CustomException("图片、尺寸、颜色等属性不能为空");
@@ -323,12 +325,12 @@ public class EptTemplateController extends BaseController {
         // 2022/12/08 HuangYongLang
         String tplName = jsonStage.getString("name");
         int count = iEptTemplateService.count(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getTemplateName, tplName));
-        if (count > 0) {
+        // 模板名称已存在
+        if (count > 0 && id == null) {
             throw new CustomException("模板名称已存在[" + tplName + "]");
         }
-        // 生成ID
-        long id = SendServiceImpl.snowId();
-
+        // 更新或生成ID
+        id = id == null ? SendServiceImpl.snowId() : id;
 
         EptTemplate template = new EptTemplate();
 
@@ -342,8 +344,8 @@ public class EptTemplateController extends BaseController {
 
         template.setPreview(ImageBackendingUtils.genBase64ForPreviewField(imgSrc, ImageDrawUtils.IMAGE_FORMAT));
 
-        if (!iEptTemplateService.save(template)) {
-            throw new CustomException("模板添加失败");
+        if (!iEptTemplateService.saveOrUpdate(template)) {
+            throw new CustomException("模板添加/更新失败");
         }
         return template;
     }
