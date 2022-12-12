@@ -1,9 +1,9 @@
 package com.vanvov.modules.v2.station.controller;
 
 import cn.hutool.json.JSONObject;
-import com.vanvov.modules.v2.common.annotation.PackMessage;
+import com.vanvov.modules.v2.common.annotation.SuccessHandle;
 import com.vanvov.modules.v2.common.param.RequestParams;
-import com.vanvov.modules.v2.station.service.StationManageServiceImpl;
+import com.vanvov.modules.v2.station.service.StationManageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/v2/station/manage")
 public class StationManageController {
 
-    private final StationManageServiceImpl stationService;
+    private final StationManageService stationService;
 
     /**
      * 根据基站查询价签
@@ -26,9 +26,10 @@ public class StationManageController {
      * @param stationNum 基站名称
      * @return 返回成功结果
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('station:station:query')")
     @GetMapping("/list")
-    public Object list(int pageNum, int pageSize, String isAsc, String orderByColumn, String stationNum) {
+    public Object manageList(int pageNum, int pageSize, String isAsc, String orderByColumn, String stationNum) {
 
         RequestParams params = new RequestParams();
         params.setPageNum(pageNum);
@@ -46,8 +47,8 @@ public class StationManageController {
      * @param tagCode    价签编码
      * @return 成功消息
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('station:station:edit')")
-    @PackMessage
     @GetMapping("/unbind")
     public Object unbind(@RequestParam("stationNum") String stationNum, @RequestParam("tagCode") String tagCode) {
         return stationService.unbind(stationNum, tagCode);
@@ -59,6 +60,7 @@ public class StationManageController {
      * @param obj 前端参数
      * @return 修改的对象
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('station:station:edit')")
     @PostMapping("/bind")
     public Object bind(@RequestBody JSONObject obj) {

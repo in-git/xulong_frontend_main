@@ -17,8 +17,8 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
-import java.util.Locale;
 import java.util.Objects;
 
 /**
@@ -40,7 +40,7 @@ public class FileUploadUtils {
     /**
      * 默认上传的地址
      */
-    private static String defaultBaseDir = VanvConfig.getProfile();
+    private static final String defaultBaseDir = VanvConfig.getProfile();
 
     /**
      * 以默认配置进行文件上传
@@ -96,16 +96,13 @@ public class FileUploadUtils {
 
         fileName = fileName == null ? extractFilename(file) : fileName;
         // 创建目录
-        File mkdir = FileUtil.mkdir(String.format(Locale.CHINA, "%s/%s", baseDir, subPath == null ? DateUtils.datePath() : subPath));
-        File desc = new File(mkdir.getCanonicalPath(), fileName);
-        // 上传文件已存在则先删除
-        if (desc.exists() && desc.isFile()) {
-            //noinspection ResultOfMethodCallIgnored
-            desc.delete();
+        File mkdir = FileUtil.mkdir(String.format("%s/%s" , baseDir, subPath == null ? DateUtils.datePath() : subPath));
+        try (FileOutputStream out = new FileOutputStream(new File(mkdir.getCanonicalPath(), fileName))) {
+            out.write(file.getBytes());
+            out.flush();
         }
-        file.transferTo(desc);
-        // 返回虚拟路径
-        return String.format(Locale.CHINA, "%s/%s/%s", Constants.RESOURCE_PREFIX, subPath, fileName);
+        // 返回访问路径
+        return String.format("%s/%s/%s" , Constants.RESOURCE_PREFIX, subPath, fileName);
     }
 
     /**
@@ -209,7 +206,7 @@ public class FileUploadUtils {
      */
     public static String uploadBase64(String baseDir, String base64, String prex) throws IOException {
         if (StrUtil.isBlank(base64) || !base64.startsWith("data:image")) {
-            return "";
+            return "" ;
         }
         String[] arr = base64.split("#");
         StringBuffer urls = new StringBuffer();
@@ -217,8 +214,8 @@ public class FileUploadUtils {
             for (String str : arr) {
                 str = str.substring(str.indexOf(",") + 1);
                 BufferedImage image = ImgUtil.copyImage(ImgUtil.toImage(str), BufferedImage.TYPE_BYTE_BINARY);
-                String fileName = DateUtils.datePath() + "/" + IdUtil.fastUUID() + ".bmp";
-                ImageIO.write(image, "bmp", getAbsoluteFile(baseDir, fileName));
+                String fileName = DateUtils.datePath() + "/" + IdUtil.fastUUID() + ".bmp" ;
+                ImageIO.write(image, "bmp" , getAbsoluteFile(baseDir, fileName));
                 String url = prex + getPathFileName(baseDir, fileName);
                 urls.append(url).append("#");
             }
@@ -239,7 +236,7 @@ public class FileUploadUtils {
      */
     public static String uploadBase64(String baseDir, String base64, String prex, Long tagId) throws IOException {
         if (StrUtil.isBlank(base64) || !base64.startsWith("data:image")) {
-            return "";
+            return "" ;
         }
 
         String[] arr = base64.split("#");
@@ -251,8 +248,8 @@ public class FileUploadUtils {
             for (String str : arr) {
                 str = str.substring(str.indexOf(",") + 1);
                 BufferedImage image = ImgUtil.copyImage(ImgUtil.toImage(str), BufferedImage.TYPE_BYTE_BINARY); //图像所有数据会转成黑白色（即单色）
-                String fileName = DateUtils.datePath() + "/" + tagId.toString() + "_" + iCounter + ".bmp";
-                ImageIO.write(image, "bmp", getAbsoluteFile(baseDir, fileName));
+                String fileName = DateUtils.datePath() + "/" + tagId.toString() + "_" + iCounter + ".bmp" ;
+                ImageIO.write(image, "bmp" , getAbsoluteFile(baseDir, fileName));
                 String url = prex + getPathFileName(baseDir, fileName);
                 urls.append(url).append("#");
                 iCounter++;

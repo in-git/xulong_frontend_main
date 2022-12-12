@@ -27,7 +27,7 @@ import com.vanvov.modules.template.bo.EptTemplateQueryBo;
 import com.vanvov.modules.template.domain.*;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
-import com.vanvov.modules.v2.common.annotation.PackData;
+import com.vanvov.modules.v2.common.annotation.SuccessHandle;
 import com.vanvov.modules.v2.common.mqtt.service.SendService;
 import com.vanvov.modules.v2.common.mqtt.service.SendServiceImpl;
 import io.swagger.annotations.Api;
@@ -55,7 +55,7 @@ import java.util.Objects;
  * @author vanv
  * @date 2022-03-11
  */
-@Api(value = "模板管理控制器", tags = {"模板管理管理"})
+@Api(value = "模板管理控制器" , tags = {"模板管理管理" })
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 @RequestMapping("/template/template")
@@ -80,7 +80,7 @@ public class EptTemplateController extends BaseController {
      */
     @ApiOperation("导出模板管理列表")
     @PreAuthorize("@ss.hasPermi('template:template:export')")
-    @Log(title = "模板管理", businessType = BusinessType.EXPORT)
+    @Log(title = "模板管理" , businessType = BusinessType.EXPORT)
     @GetMapping("/export")
     public AjaxResult<EptTemplateVo> export(@Validated EptTemplateQueryBo bo) {
         List<EptTemplateVo> list = iEptTemplateService.queryList(bo);
@@ -116,13 +116,13 @@ public class EptTemplateController extends BaseController {
      */
     @ApiOperation("新增模板管理")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理", businessType = BusinessType.INSERT)
+    @Log(title = "模板管理" , businessType = BusinessType.INSERT)
     @PostMapping()
     public AjaxResult<Void> add(@Validated @RequestBody EptTemplateAddBo bo) {
         // 需求修改：新增时，如果已存在相同名称的模板，则自动变为覆盖/修改已存在的模板（Oct 28, 2022 Fri 11:18/11:29）
         String tplName = bo.getTemplateName();
         QueryWrapper<EptTemplate> tplQryWrapper = new QueryWrapper<>();
-        tplQryWrapper.eq("template_name", tplName);
+        tplQryWrapper.eq("template_name" , tplName);
         EptTemplate one = iEptTemplateService.getOne(tplQryWrapper);
 
         if (ObjectUtil.isNull(one)) {
@@ -145,7 +145,7 @@ public class EptTemplateController extends BaseController {
      */
     @ApiOperation("修改模板管理")
     @PreAuthorize("@ss.hasPermi('template:template:edit')")
-    @Log(title = "模板管理", businessType = BusinessType.UPDATE)
+    @Log(title = "模板管理" , businessType = BusinessType.UPDATE)
     @PutMapping()
     public AjaxResult<Void> edit(@Validated @RequestBody EptTemplateEditBo bo) {
         // todo:-待确认bo的imgSrc属性已设置，否则（根据目前对imgSrc属性的注解）对应的imgSrc属字段将被置空
@@ -157,7 +157,7 @@ public class EptTemplateController extends BaseController {
      */
     @ApiOperation("删除模板管理")
     @PreAuthorize("@ss.hasPermi('template:template:remove')")
-    @Log(title = "模板管理", businessType = BusinessType.DELETE)
+    @Log(title = "模板管理" , businessType = BusinessType.DELETE)
     @DeleteMapping("/{ids}")
     public AjaxResult<Void> remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] ids) {
         return toAjax(iEptTemplateService.removeByIds(Arrays.asList(ids)));
@@ -170,12 +170,12 @@ public class EptTemplateController extends BaseController {
      */
     @ApiOperation("模板预览")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理", businessType = BusinessType.INSERT)
+    @Log(title = "模板管理" , businessType = BusinessType.INSERT)
 
     @PostMapping("/previewTpl")
     public AjaxResult<String> previewTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IOException, IllegalAccessException, NoSuchFieldException, WriterException {
         BufferedImage image = ImageDrawUtils.json2image(jsonTplMetaData, true);
-        return AjaxResult.success("Succeed", serverConfig.getUrlInIP() + ImageDrawUtils.imageToUrl(image));
+        return AjaxResult.success("Succeed" , serverConfig.getUrlInIP() + ImageDrawUtils.imageToUrl(image));
     }
 
     /**
@@ -185,14 +185,14 @@ public class EptTemplateController extends BaseController {
      */
     @ApiOperation("（复合）条形码预览")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理", businessType = BusinessType.INSERT)
+    @Log(title = "模板管理" , businessType = BusinessType.INSERT)
     @PostMapping("/previewBarCodes")
     public AjaxResult<String> previewBarCodes(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonBarCodesMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
         String strApplicationContext = serverConfig.getUrlInIP(); //...
         String strImageLoc = iEptTemplateService.previewBarCodes(jsonBarCodesMetaData); //...
         //String strBase64ForImage = iEptTemplateService.previewBarCode(jsonBarCodesMetaData);
 
-        return AjaxResult.success("Succeed", strApplicationContext + strImageLoc);
+        return AjaxResult.success("Succeed" , strApplicationContext + strImageLoc);
         //return AjaxResult.success("Succeed", strBase64ForImage); //...
     }
 
@@ -203,17 +203,17 @@ public class EptTemplateController extends BaseController {
      */
     @ApiOperation("拖拽，生成、预览条形码")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理", businessType = BusinessType.INSERT)
+    @Log(title = "模板管理" , businessType = BusinessType.INSERT)
     @PostMapping("/previewBarCode")
     public AjaxResult<String> previewBarCode(@NotEmpty(message = "条形码定义数据不能为空") @RequestBody JSONObject jsonBarCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
         String strApplicationContext = serverConfig.getUrlInIP(); //...
         String strImageLoc = iEptTemplateService.previewBarCode(jsonBarCodeMetaData); //生成预览条形码
 
         if (StringUtils.isEmpty(strImageLoc)) {
-            strApplicationContext = "";
+            strApplicationContext = "" ;
         }
 
-        return AjaxResult.success("Succeed", strApplicationContext + strImageLoc);
+        return AjaxResult.success("Succeed" , strApplicationContext + strImageLoc);
     }
 
     /**
@@ -223,17 +223,17 @@ public class EptTemplateController extends BaseController {
      */
     @ApiOperation("拖拽，生成、预览二维码")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理", businessType = BusinessType.INSERT)
+    @Log(title = "模板管理" , businessType = BusinessType.INSERT)
     @PostMapping("/previewQrCode")
     public AjaxResult<String> previewQrCode(@NotEmpty(message = "二维码定义数据不能为空") @RequestBody JSONObject jsonQrCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException {
         String strApplicationContext = serverConfig.getUrlInIP(); //...
         String strImageLoc = iEptTemplateService.previewQrCode(jsonQrCodeMetaData); //生成预览二维码
 
         if (StringUtils.isEmpty(strImageLoc)) {
-            strApplicationContext = "";
+            strApplicationContext = "" ;
         }
 
-        return AjaxResult.success("Succeed", strApplicationContext + strImageLoc);
+        return AjaxResult.success("Succeed" , strApplicationContext + strImageLoc);
     }
 
     /**
@@ -244,7 +244,7 @@ public class EptTemplateController extends BaseController {
      */
     @ApiOperation("新增模板管理")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理", businessType = BusinessType.INSERT)
+    @Log(title = "模板管理" , businessType = BusinessType.INSERT)
     @PostMapping("/addTpl")
     public AjaxResult<Void> addTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) {
         JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
@@ -287,13 +287,13 @@ public class EptTemplateController extends BaseController {
      */
     @ApiOperation("修改模板-批量更新")
     @PreAuthorize("@ss.hasPermi('template:template:edit')")
-    @Log(title = "修改模板-批量更新", businessType = BusinessType.UPDATE)
+    @Log(title = "修改模板-批量更新" , businessType = BusinessType.UPDATE)
     @PutMapping("/batchUpdateByTpl")
     public AjaxResult<String> batchUpdateByTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject data) {
         // todo 待迁移
         SpringUtils.getBean(SendService.class).templateBachUpdate(data);
 
-        return AjaxResult.success("模板更新成功", null);
+        return AjaxResult.success("模板更新成功" , null);
     }
 
     /**
@@ -303,10 +303,10 @@ public class EptTemplateController extends BaseController {
      * （2022-10-10澄清为）调用场景：【模板管理】新增->（绘制）->预览|保存
      * 注意：实际上是新增模板的时候，调用此接口！
      */
-    @PackData
+    @SuccessHandle
     @ApiOperation("保存模板")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理", businessType = BusinessType.INSERT)
+    //@Log(title = "模板管理" , businessType = BusinessType.INSERT)
     @PostMapping("/saveTpl")
     public Object saveTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject object) throws MalformedURLException {
 
@@ -387,7 +387,7 @@ public class EptTemplateController extends BaseController {
             System.out.println("barcode.getDesc()=" + barcode.getDesc()); //条形码（来自父类Zone）
         }
 
-        return AjaxResult.success("Looks well", tpl);
+        return AjaxResult.success("Looks well" , tpl);
     }
 
     /**
@@ -405,6 +405,6 @@ public class EptTemplateController extends BaseController {
 
         System.out.println(strJSON);
 
-        return AjaxResult.success("Looks well", strJSON);
+        return AjaxResult.success("Looks well" , strJSON);
     }
 }

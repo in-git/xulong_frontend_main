@@ -10,5 +10,11 @@ import java.lang.annotation.*;
 @Documented
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface PackData {
+public @interface SuccessHandle {
+    /**
+     * 0 返回为结果 1 返回为消息 2 解析分页查询后返回结果
+     *
+     * @return 默认为结果
+     */
+    int value() default 0;
 }

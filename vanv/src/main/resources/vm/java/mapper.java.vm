@@ -1,21 +1,23 @@
 package ${packageName}.mapper;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.vanvov.common.constant.Constants;
-import ${packageName}.bo.${ClassName}QueryBo;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import ${packageName}.bo.${ClassName}Query;
 import ${packageName}.domain.${ClassName};
-import com.vanvov.common.core.page.BaseMapperPlus;
 import ${packageName}.vo.${ClassName}Vo;
 import org.apache.ibatis.annotations.Param;
 
 /**
- * ${functionName}Mapper接口
- *
- * @author ${author}
- * @date ${datetime}
+ *@authoer: vanvov
+ *@createDate: ${DATE} ${TIME}
+ *@description: ${functionName}Mapper接口
  */
-public interface ${ClassName}Mapper extends BaseMapperPlus<${ClassName}> {
-
-    Page<${ClassName}Vo> listPage(Page<${ClassName}Vo> page, @Param(Constants.QB) ${ClassName}QueryBo bo);
+public interface ${ClassName}Mapper extends BaseMapper<${ClassName}> {
+    /**
+     * ${functionName} 分页查询接口
+     * @param iPage 分页信息
+     * @param param 查询条件
+     */
+    IPage<${ClassName}Vo> listPage(IPage<${ClassName}Vo> iPage, @Param("ew") ${ClassName}Query param);
 
 }

@@ -31,10 +31,10 @@ public class MqttService {
     public boolean send(String topic, String payload) {
         try {
             MqttTopic mqttTopic = client.getTopic(topic);
-            mqttTopic.publish(payload.getBytes(), 1, false);
+            mqttTopic.publish(payload.getBytes(), 2, false);
             return true;
         } catch (MqttException e) {
-            log.error("mqtt发送消息失败", e);
+            log.error("mqtt发送消息失败" , e);
         }
         return false;
     }
@@ -45,9 +45,9 @@ public class MqttService {
 
             try {
                 client.subscribe(strArrayTopics);
-                log.info("mqtt订阅成功：{}", Arrays.toString(strArrayTopics));
+                log.info("mqtt订阅成功：{}" , Arrays.toString(strArrayTopics));
             } catch (MqttException e) {
-                log.error("mqtt订阅失败", e);
+                log.error("mqtt订阅失败" , e);
             }
         } else {
             log.error("mqtt订阅失败，客户端未连接");
@@ -65,11 +65,11 @@ public class MqttService {
             client.setCallback(callBack);
             // 建立连接
             client.connect(connOpts);
-            log.info("mqtt连接:{}", properties.getUrl());
+            log.info("mqtt连接:{}" , properties.getUrl());
             //订阅
             client.subscribe(properties.getTopic().split(","));
         } catch (MqttException e) {
-            log.error("mqtt连接失败:", e);
+            log.error("mqtt连接失败:" , e);
         }
     }
 

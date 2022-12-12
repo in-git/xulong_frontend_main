@@ -1,41 +1,28 @@
 package ${packageName}.service.impl;
 
-    #if($table.crud || $table.sub)
-import com.vanvov.common.utils.PageUtils;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.vanvov.common.core.page.TableDataInfo;
-#end
-import org.springframework.stereotype.Service;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import ${packageName}.bo.${ClassName}QueryBo;
+import ${packageName}.bo.${ClassName}Query;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.mapper.${ClassName}Mapper;
 import ${packageName}.vo.${ClassName}Vo;
 import ${packageName}.service.I${ClassName}Service;
-
-import java.util.List;
+import org.springframework.stereotype.Service;
 
 /**
- * ${functionName}Service业务层处理
- *
- * @author ${author}
- * @date ${datetime}
+ *@authoer: vanvov
+ *@createDate: ${DATE} ${TIME}
+ *@description: ${functionName}Service业务层处理
  */
 @Service
 public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${ClassName}> implements I${ClassName}Service {
-
-#if($table.crud || $table.sub)
+    /**
+     * ${functionName} 分页查询接口
+     * @param iPage 分页信息
+     * @param param 查询条件
+     */
     @Override
-    public TableDataInfo<${ClassName}Vo> queryPageList(${ClassName}QueryBo bo) {
-        Page<${ClassName}Vo> result = this.baseMapper.listPage(PageUtils.buildPage(), bo);
-        return PageUtils.buildDataInfo(result);
+    public IPage<${ClassName}Vo> listPage(IPage<${ClassName}Vo> iPage, ${ClassName}Query param) {
+        return this.baseMapper.listPage(iPage, param);
     }
-#end
-
-    @Override
-    public List<${ClassName}Vo> queryList(${ClassName}QueryBo bo) {
-        Page<${ClassName}Vo> result = this.baseMapper.listPage(PageUtils.buildExcelPage(), bo);
-        return result.getRecords();
-    }
-
 }
