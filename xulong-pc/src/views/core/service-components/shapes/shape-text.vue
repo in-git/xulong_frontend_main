@@ -223,10 +223,10 @@ export default {
     },
   },
   mounted() {
-    Array.from({ length: 30 }, (v, i) => i + 1).forEach((item) => {
+    Array.from({ length: 60 }, (v, i) => i + 1).forEach((item) => {
       this.fontSzieList.push({
-        value: 40 + item,
-        label: 40 + item + "px",
+        value: 11 + item,
+        label: 11 + item + "px",
       });
     });
   },
