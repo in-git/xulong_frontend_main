@@ -23,7 +23,6 @@ export default {
     this.scrollToBottom();
     var isFirstLogin = localStorage.getItem("persistence");
     if (!isFirstLogin) {
-      console.log("第一次登陆");
       this.help.show = true;
       localStorage.setItem("persistence", true);
     }

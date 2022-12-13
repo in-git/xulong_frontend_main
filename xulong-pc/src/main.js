@@ -12,6 +12,9 @@ import store from "./store";
 import router from "./router";
 import permission from "./directive/permission";
 
+
+
+
 import "./assets/icons"; // icon
 import "./permission"; // permission control
 import { getDicts } from "@/api/system/dict/data";
@@ -29,7 +32,7 @@ import {
 import Pagination from "@/components/Pagination";
 // 自定义表格工具扩展
 import RightToolbar from "@/components/RightToolbar";
-
+import locale from 'element-ui/lib/locale/lang/en'
 import VueDraggableResizable from "vue-draggable-resizable";
 import "vue-draggable-resizable/dist/VueDraggableResizable.css";
 Vue.component("vue-draggable-resizable", VueDraggableResizable);
@@ -77,7 +80,9 @@ Vue.use(VueHotkey);
 
 Vue.use(Element, {
   size: Cookies.get("size") || "medium", // set element-ui default size
+  locale
 });
+
 
 Vue.config.productionTip = false;
 
