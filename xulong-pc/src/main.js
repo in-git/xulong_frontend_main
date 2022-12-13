@@ -38,7 +38,7 @@ import i18n from './i18n'
 import Pagination from "@/components/Pagination";
 // 自定义表格工具扩展
 import RightToolbar from "@/components/RightToolbar";
-import locale from 'element-ui/lib/locale/lang/en'
+// import locale from 'element-ui/lib/locale/lang/zh-CN'
 import VueDraggableResizable from "vue-draggable-resizable";
 import "vue-draggable-resizable/dist/VueDraggableResizable.css";
 Vue.component("vue-draggable-resizable", VueDraggableResizable);
@@ -71,8 +71,7 @@ Vue.component("Pagination", Pagination);
 Vue.component("RightToolbar", RightToolbar);
 
 Vue.use(permission);
-
-
+  
 Vue.use(VueHotkey);
 /**
  * If you don't want to use mock-server
@@ -85,7 +84,7 @@ Vue.use(VueHotkey);
 
 Vue.use(Element, {
   size: Cookies.get("size") || "medium", // set element-ui default size
-  locale
+  // locale
 });
 
 

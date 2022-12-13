@@ -15,7 +15,7 @@
     <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
 
     <div class="right-menu flex">
-      <el-dropdown>
+      <el-dropdown trigger="click">
         <div class="cursor-pointer mr-4">
           <span>语言选择</span>
           <i class="el-icon-arrow-down el-icon--right"></i>
@@ -63,6 +63,7 @@ import Screenfull from "@/components/Screenfull";
 import SizeSelect from "@/components/SizeSelect";
 import Search from "@/components/HeaderSearch";
 import { getVersion } from "@/api/index";
+import { setLang } from "../../store/utils/app";
 export default {
   components: {
     Breadcrumb,
@@ -113,8 +114,8 @@ export default {
   },
   methods: {
     translate(lang) {
-      console.log(lang);
-      this.$i18n.locale = lang;
+      setLang.call(this, lang);
+      location.reload()
     },
     toggleSideBar() {
       this.$store.dispatch("app/toggleSideBar");

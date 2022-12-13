@@ -1,5 +1,6 @@
 const getters = {
   sidebar: (state) => state.app.sidebar,
+  lang: (state) => state.app.lang,
   size: (state) => state.app.size,
   device: (state) => state.app.device,
   visitedViews: (state) => state.tagsView.visitedViews,

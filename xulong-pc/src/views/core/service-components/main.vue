@@ -339,6 +339,9 @@
     <input type="file" ref="staticImage" hidden />
 
     <image-box v-if="imageBox.show" />
+
+    <!-- 迷你工具箱 -->
+    
   </div>
 </template>
 

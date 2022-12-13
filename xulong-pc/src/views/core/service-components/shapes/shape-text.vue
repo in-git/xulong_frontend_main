@@ -10,28 +10,30 @@
       <config-panel title="文字内容" align="top">
         <el-input v-model="text" type="textarea" resize="none" />
       </config-panel>
-      <config-panel title="字体大小" align="center">
-        <el-select v-model="fontSize" placeholder="请选择">
-          <el-option
-            v-for="item in fontSzieList"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          >
-          </el-option>
-        </el-select>
-      </config-panel>
-      <config-panel title="字体" align="center">
-        <el-select v-model="fontFamily" placeholder="请选择">
-          <el-option
-            v-for="item in fontFamilyList"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          >
-          </el-option>
-        </el-select>
-      </config-panel>
+      <div class="flex px-4">
+        <config-panel title="大小" align="center" dense class="mr-4">
+          <el-select v-model="fontSize" placeholder="请选择">
+            <el-option
+              v-for="item in fontSzieList"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            >
+            </el-option>
+          </el-select>
+        </config-panel>
+        <config-panel title="字体" align="center" dense>
+          <el-select v-model="fontFamily" placeholder="请选择">
+            <el-option
+              v-for="item in fontFamilyList"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            >
+            </el-option>
+          </el-select>
+        </config-panel>
+      </div>
       <config-panel title="字体颜色">
         <color-picker
           :color.sync="textColor"
@@ -143,7 +145,6 @@ export default {
           actions: (item) => {
             item.active = !item.active;
             var item = getById.call(this, this.id);
-            console.log(item?.decoration);
             if (item?.decoration === "underline") {
               setDecoration.call(this, "line-through");
             } else if (item.decoration === "line-through") {
@@ -183,8 +184,8 @@ export default {
       /* 字体列表 */
       fontFamilyList: [
         {
-          value: "微软雅黑",
-          label: "微软雅黑",
+          value: "默认",
+          label: "默认",
         },
         {
           value: "zfull",
@@ -192,7 +193,7 @@ export default {
         },
       ],
       /* 字体 */
-      fontFamily: "微软雅黑",
+      fontFamily: "默认",
       /* 位置 */
       position: "",
 

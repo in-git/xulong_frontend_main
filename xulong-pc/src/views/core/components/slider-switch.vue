@@ -46,6 +46,7 @@ export default {
   $hh: 15px;
   // height: $hh;
   // line-height: $hh;
+  min-width: 80px;
 }
 $primary: #409eff;
 li {

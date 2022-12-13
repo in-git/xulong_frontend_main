@@ -33,13 +33,16 @@ import * as echarts from "echarts";
 export default {
   name: "index",
   data() {
-    return {};
+    return {
+      t: undefined,
+    };
   },
   mounted() {
     this.initPriceTagChange();
     this.initPullList();
     this.initPriceTagStatus();
     this.initStationStatus();
+    this.t = this.$t("home");
   },
   methods: {
     initPriceTagChange() {
@@ -62,7 +65,8 @@ export default {
           { value: data.v2, name: "已更新" },
           { value: data.v3, name: "已过期" },
         ];
-        let option = this.getPullListOption("下发队列", datas, [
+        //     <span>{{ $t("home.sendQueue") }}</span>
+        let option = this.getPullListOption(this.comT.sendQueue, datas, [
           "#ff0000",
           "#28AEB0",
           "#9F8EC2",
@@ -199,6 +203,17 @@ export default {
       };
     },
   },
+  computed: {
+    comT() {
+      return this.$t("home");
+    },
+  },
+  watch: {
+    $t(value) {
+      console.log("change");
+      this.$t = value;
+    },
+  },
 };
 </script>
 
@@ -207,4 +222,3 @@ export default {
   padding: 10px;
 }
 </style>
-
