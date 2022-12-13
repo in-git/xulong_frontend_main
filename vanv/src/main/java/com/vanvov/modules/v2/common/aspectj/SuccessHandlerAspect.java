@@ -30,16 +30,16 @@ public class SuccessHandlerAspect {
     public Object doListAfter(ProceedingJoinPoint jp) throws Throwable {
         // 解析分页查询结果
         Map<String, Object> success = new HashMap<>();
-        success.put("code" , 200);
+        success.put("code", 200);
         //noinspection unchecked
         IPage<Object> object = (IPage<Object>) jp.proceed();
-        success.put("msg" , "查询成功");
-        success.put("total" , (int) object.getTotal());
-        success.put("rows" , object.getRecords());
+        success.put("msg", "查询成功");
+        success.put("total", (int) object.getTotal());
+        success.put("rows", object.getRecords());
         return success;
     }
 
-    @Pointcut("execution(public Object com.vanvov.modules..controller.*.export(..))" + "||execution(public Object com.vanvov.modules..controller.*.getInfo(..))" + "||execution(public Object com.vanvov.modules..controller.*.add(..))" + "||execution(public Object com.vanvov.modules..controller.*.edit(..))" + "||execution(public Object com.vanvov.modules..controller.*.exist(..))" + "||execution(public Object com.vanvov.modules..controller.*.news(..))")
+    @Pointcut("execution(public Object com.vanvov.modules..controller.*.getInfo(..))||execution(public Object com.vanvov.modules..controller.*.add(..))||execution(public Object com.vanvov.modules..controller.*.edit(..))||execution(public Object com.vanvov.modules..controller.*.exist(..))||execution(public Object com.vanvov.modules..controller.*.news(..))")
     public void edit() {
 
     }
@@ -48,13 +48,14 @@ public class SuccessHandlerAspect {
     public Object doEditAfter(ProceedingJoinPoint jp) throws Throwable {
         // 解析分页查询结果
         Map<String, Object> success = new HashMap<>();
-        success.put("code" , 200);
-        success.put("msg" , "SUCCESS");
-        success.put("data" , jp.proceed());
+        success.put("code", 200);
+        success.put("msg", "SUCCESS");
+        success.put("data", jp.proceed());
         return success;
     }
 
-    @Pointcut("execution(public Object com.vanvov.modules..controller.*.remove(..))||execution(public Object com.vanvov.modules..controller.*.cleanSendQueue(..))")
+    // fixme
+    @Pointcut("execution(public Object com.vanvov.modules..controller.*.export(..))||execution(public Object com.vanvov.modules..controller.*.remove(..))||execution(public Object com.vanvov.modules..controller.*.cleanSendQueue(..))")
     public void remove() {
     }
 
@@ -63,8 +64,8 @@ public class SuccessHandlerAspect {
     public Object doRemoveAfter(ProceedingJoinPoint jp) throws Throwable {
         // 解析分页查询结果
         Map<String, Object> success = new HashMap<>();
-        success.put("code" , 200);
-        success.put("msg" , jp.proceed());
+        success.put("code", 200);
+        success.put("msg", jp.proceed());
         return success;
     }
 }

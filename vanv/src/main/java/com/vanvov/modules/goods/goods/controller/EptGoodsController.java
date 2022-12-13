@@ -27,7 +27,6 @@ import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsPriceTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
-import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.v2.common.annotation.SuccessHandle;
 import com.vanvov.modules.v2.common.mqtt.service.SendService;
 import io.swagger.annotations.Api;
@@ -56,7 +55,7 @@ import java.util.stream.Collectors;
  */
 
 @Slf4j
-@Api(value = "商品信息控制器" , tags = {"商品信息管理" })
+@Api(value = "商品信息控制器", tags = {"商品信息管理"})
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 @RequestMapping("/goods/goods")
@@ -65,7 +64,6 @@ public class EptGoodsController extends BaseController {
     private final IEptGoodsService iEptGoodsService;
     private final IEptGoodsExpandService iEptGoodsExpandService;
     private final TokenService tokenService;
-    private final IEptSendQueueService iEptSendQueueService;
     private final IEptGoodsFieldService iEptGoodsFieldService;
 
     /**
@@ -92,7 +90,7 @@ public class EptGoodsController extends BaseController {
      */
     @ApiOperation("导出商品信息列表")
     @PreAuthorize("@ss.hasPermi('goods:goods:export')")
-    @Log(title = "商品信息" , businessType = BusinessType.EXPORT)
+    @Log(title = "商品信息", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
     public AjaxResult export(@Validated EptGoodsQueryBo bo) {
         List<EptGoodsVo> list = iEptGoodsService.queryList(bo);
@@ -106,8 +104,7 @@ public class EptGoodsController extends BaseController {
     @ApiOperation("获取商品信息详细信息")
     @PreAuthorize("@ss.hasPermi('goods:goods:query')")
     @GetMapping("/{goodsId}")
-    public AjaxResult<EptGoodsVo> getInfo(@NotNull(message = "主键不能为空")
-                                          @PathVariable("goodsId") Long goodsId) {
+    public AjaxResult<EptGoodsVo> getInfo(@NotNull(message = "主键不能为空") @PathVariable("goodsId") Long goodsId) {
         EptGoods info = iEptGoodsService.getById(goodsId);
         List<EptGoodsExpandVo> expands = iEptGoodsExpandService.findExpandGoodsId(info.getGoodsId(), true);
         EptGoodsVo goodsVo = BeanUtil.toBean(info, EptGoodsVo.class);
@@ -120,7 +117,7 @@ public class EptGoodsController extends BaseController {
      */
     @ApiOperation("新增商品信息")
     @PreAuthorize("@ss.hasPermi('goods:goods:add')")
-    @Log(title = "商品信息" , businessType = BusinessType.INSERT)
+    @Log(title = "商品信息", businessType = BusinessType.INSERT)
     @PostMapping()
     public AjaxResult<Void> add(@Validated @RequestBody EptGoodsAddBo bo) {
         EptGoods add = BeanUtil.toBean(bo, EptGoods.class);
@@ -135,7 +132,7 @@ public class EptGoodsController extends BaseController {
     @Transactional(rollbackFor = Exception.class)
     @ApiOperation("修改商品信息")
     @PreAuthorize("@ss.hasPermi('goods:goods:edit')")
-    @Log(title = "商品信息" , businessType = BusinessType.UPDATE)
+    @Log(title = "商品信息", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult<Void> edit(@Validated @RequestBody EptGoodsEditBo bo) {
 
@@ -172,7 +169,7 @@ public class EptGoodsController extends BaseController {
      */
     @ApiOperation("删除商品信息")
     @PreAuthorize("@ss.hasPermi('goods:goods:remove')")
-    @Log(title = "商品信息" , businessType = BusinessType.DELETE)
+    @Log(title = "商品信息", businessType = BusinessType.DELETE)
     @DeleteMapping("/{goodsIds}")
     public AjaxResult<Void> remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] goodsIds) {
         return toAjax(iEptGoodsService.removeByIds(Arrays.asList(goodsIds)));
@@ -203,7 +200,7 @@ public class EptGoodsController extends BaseController {
      */
     @ApiOperation("商品导入模板下载")
     @PreAuthorize("@ss.hasPermi('goods:goods:import')")
-    @Log(title = "商品导入模板下载" , businessType = BusinessType.OTHER)
+    @Log(title = "商品导入模板下载", businessType = BusinessType.OTHER)
     @GetMapping("/downImportTemplate")
     public AjaxResult downImportTemplate() {
         // 获取商品字段
@@ -212,7 +209,7 @@ public class EptGoodsController extends BaseController {
         List<String> list = fields.stream().filter(t -> "0".equals(t.getStatus())).map(EptGoodsField::getFieldName).collect(Collectors.toList());
         // 传入拓展字段
         ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<>(EptGoodsImportTemplateVo.class);
-        return AjaxResult.success(util.exportTemplate("商品导入" , list));
+        return AjaxResult.success(util.exportTemplate("商品导入", list));
     }
 
     /**
@@ -223,7 +220,7 @@ public class EptGoodsController extends BaseController {
      */
     @ApiOperation("商品改价模板下载")
     @PreAuthorize("@ss.hasPermi('goods:goods:batchChangePrice')")
-    @Log(title = "商品改价模板下载" , businessType = BusinessType.OTHER)
+    @Log(title = "商品改价模板下载", businessType = BusinessType.OTHER)
     @GetMapping("/downPriceTemplate")
     public AjaxResult downPriceTemplate() {
         ExcelUtil<EptGoodsPriceTemplateVo> util = new ExcelUtil<EptGoodsPriceTemplateVo>(EptGoodsPriceTemplateVo.class);
@@ -233,7 +230,7 @@ public class EptGoodsController extends BaseController {
     /**
      * @param file
      * @param updateSupport
-     * @param utype         导入数据类型 import:导入商品信息 price:批量改价
+     * @param type          导入数据类型 import:导入商品信息 price:批量改价
      * @return
      * @throws Exception
      * @author mds
@@ -242,25 +239,25 @@ public class EptGoodsController extends BaseController {
      */
     @ApiOperation("商品数据导入、批量改价")
     @SuccessHandle(value = 1)
-    @Log(title = "商品管理" , businessType = BusinessType.IMPORT)
+    @Log(title = "商品管理", businessType = BusinessType.IMPORT)
     @PreAuthorize("@ss.hasAnyPermi('goods:goods:import, goods:goods:batchChangePrice')")
     @PostMapping("/importGoods")
-    public Object importGoods(MultipartFile file, boolean updateSupport, String utype) throws Exception {
+    public Object importGoods(MultipartFile file, int updateSupport, @RequestParam("utype") String type) throws Exception {
 
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-        String operName = loginUser.getUsername();
-        if (StrUtil.equals("import" , utype)) {
+        String username = loginUser.getUsername();
+        if (StrUtil.equals("import", type)) {
             ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<>(EptGoodsImportTemplateVo.class);
             List<EptGoodsImportTemplateVo> goodsList = util.importExcel(file.getInputStream());
-            return iEptGoodsService.importGoods(goodsList, updateSupport, operName);
+            return iEptGoodsService.importGoods(goodsList, updateSupport == 0, username);
         }
-        if (StrUtil.equals("price" , utype)) {
-            ExcelUtil<EptGoodsPriceTemplateVo> util = new ExcelUtil<EptGoodsPriceTemplateVo>(EptGoodsPriceTemplateVo.class);
+        if (StrUtil.equals("price", type)) {
+            ExcelUtil<EptGoodsPriceTemplateVo> util = new ExcelUtil<>(EptGoodsPriceTemplateVo.class);
             List<EptGoodsPriceTemplateVo> goodsList = util.importExcel(file.getInputStream());
-            return iEptGoodsService.batchChangePrice(goodsList, updateSupport, operName);
+            return iEptGoodsService.batchChangePrice(goodsList, updateSupport == 0, username);
         }
 
-        return "未执行任何操作" ;
+        return "未执行任何操作";
     }
 
     /**
@@ -268,7 +265,7 @@ public class EptGoodsController extends BaseController {
      */
     @ApiOperation("验证条形码唯一")
     @PreAuthorize("@ss.hasPermi('goods:goods:edit')")
-    @Log(title = "商品条形码" , businessType = BusinessType.OTHER)
+    @Log(title = "商品条形码", businessType = BusinessType.OTHER)
     @GetMapping("/verifyBarCode")
     public AjaxResult<Boolean> verifyBarCode(@Validated EptGoodsEditBo bo) {
         return AjaxResult.success(iEptGoodsService.verifyBarCode(bo.getGoodsId(), bo.getBarCode()));

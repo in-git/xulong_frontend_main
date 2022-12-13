@@ -9,7 +9,7 @@
     </resultMap>
 
     <sql id="select${ClassName}Vo">
-            #foreach($column in $columns)p.$column.columnName#if($velocityCount != $columns.size()),#end#end
+            #foreach($column in $columns) $column.columnName#if($velocityCount != $columns.size()),#end#end
 
     </sql>
 

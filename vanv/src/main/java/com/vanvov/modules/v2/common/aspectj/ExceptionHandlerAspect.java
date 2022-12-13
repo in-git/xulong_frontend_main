@@ -19,7 +19,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class ExceptionHandlerAspect {
 
-    @Pointcut("execution(public Object com.vanvov.framework.config.GlobalException.handler(..)))")
+    @Pointcut("execution(public Object com.vanvov.framework.web.exception.GlobalExceptionHandler.handler(..)))")
     public void data() {
 
     }
@@ -31,7 +31,7 @@ public class ExceptionHandlerAspect {
         try {
             proceed = jp.proceed();
         } catch (Throwable throwable) {
-            log.error("ExceptionHandler: " , throwable);
+            log.error("ExceptionHandler: ", throwable);
             return AjaxResult.error(MessageUtils.message("sys.unknown.error"));
         }
 

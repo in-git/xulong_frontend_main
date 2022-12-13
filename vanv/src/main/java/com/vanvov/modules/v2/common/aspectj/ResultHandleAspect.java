@@ -34,7 +34,7 @@ public class ResultHandleAspect {
         SuccessHandle annotation = ((MethodSignature) jp.getSignature()).getMethod().getAnnotation(SuccessHandle.class);
         // 数据放在消息体
         if (annotation.value() == 0) {
-            return AjaxResult.success("SUCCESS" , proceed);
+            return AjaxResult.success("SUCCESS", proceed);
         }
         // 已字符串形式返回
         if (annotation.value() == 1) {
@@ -42,18 +42,18 @@ public class ResultHandleAspect {
         }
         // 解析分页查询结果
         Map<String, Object> success = new HashMap<>();
-        success.put("code" , 200);
+        success.put("code", 200);
         if (proceed == null) {
-            success.put("msg" , "没有查询到相关的数据");
-            success.put("total" , 0);
-            success.put("rows" , "[]");
+            success.put("msg", "没有查询到相关的数据");
+            success.put("total", 0);
+            success.put("rows", "[]");
             return success;
         }
         //noinspection unchecked
         IPage<Object> object = (IPage<Object>) proceed;
-        success.put("msg" , "查询成功");
-        success.put("total" , (int) object.getTotal());
-        success.put("rows" , object.getRecords());
+        success.put("msg", "查询成功");
+        success.put("total", (int) object.getTotal());
+        success.put("rows", object.getRecords());
         return success;
     }
 }

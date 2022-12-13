@@ -3,17 +3,10 @@ package com.vanvov.modules.goods.goods.bo;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
-import java.util.Date;
-import javax.validation.constraints.*;
-
 
 import java.math.BigDecimal;
-import java.util.Date;
 import java.util.List;
-
-import com.fasterxml.jackson.annotation.JsonFormat;
 
 /**
  * 商品信息添加对象 ept_goods
@@ -25,34 +18,54 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 @ApiModel("商品信息添加对象")
 public class EptGoodsAddBo {
 
-    /** 商品名称 */
+    /**
+     * 商品名称
+     */
     @ApiModelProperty("商品名称")
     private String goodsName;
-    /** 条形码 */
+    /**
+     * 条形码
+     */
     @ApiModelProperty("条形码")
     private String barCode;
-    /** 计价单位 */
+    /**
+     * 计价单位
+     */
     @ApiModelProperty("计价单位")
     private String salesUnit;
-    /** 零售价 */
+    /**
+     * 零售价
+     */
     @ApiModelProperty("零售价")
     private BigDecimal retailPrice;
-    /** 会员价 */
+    /**
+     * 会员价
+     */
     @ApiModelProperty("会员价")
     private BigDecimal memberPrice;
-    /** 促销价 */
+    /**
+     * 促销价
+     */
     @ApiModelProperty("促销价")
     private BigDecimal salePrice;
-    /** 二维码URL */
+    /**
+     * 二维码URL
+     */
     @ApiModelProperty("二维码URL")
     private String qrcodeUrl;
-    /** 刷新次数 */
+    /**
+     * 刷新次数
+     */
     @ApiModelProperty("刷新次数")
     private Long refreshTimes;
-    /** 扩展信息 */
+    /**
+     * 扩展信息
+     */
     @ApiModelProperty("扩展信息")
     private List<EptGoodsExpandVo> expands;
-    /** 商品图片（base64） */
+    /**
+     * 商品图片（base64）
+     */
     @ApiModelProperty("商品图片（base64）")
     private String goodsPhoto;
 }

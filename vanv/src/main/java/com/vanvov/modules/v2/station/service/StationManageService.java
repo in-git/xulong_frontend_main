@@ -2,7 +2,6 @@ package com.vanvov.modules.v2.station.service;
 
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.station.domain.EptStation;
-import com.vanvov.modules.v2.common.param.RequestParams;
 
 import java.util.Map;
 
@@ -11,11 +10,9 @@ import java.util.Map;
  */
 public interface StationManageService {
     /**
-     * @param param  查询条件
-     * @param params 额外参数
      * @return 查询结果
      */
-    Map<String, Object> list(RequestParams param, String... params);
+    Map<String, Object> list(int pageNum, int pageSize, String isAsc, String orderByColumn, String stationNum);
 
 
     /**

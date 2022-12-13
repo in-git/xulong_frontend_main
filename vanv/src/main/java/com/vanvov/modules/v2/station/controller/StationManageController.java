@@ -2,7 +2,6 @@ package com.vanvov.modules.v2.station.controller;
 
 import cn.hutool.json.JSONObject;
 import com.vanvov.modules.v2.common.annotation.SuccessHandle;
-import com.vanvov.modules.v2.common.param.RequestParams;
 import com.vanvov.modules.v2.station.service.StationManageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -30,14 +29,7 @@ public class StationManageController {
     @PreAuthorize("@ss.hasPermi('station:station:query')")
     @GetMapping("/list")
     public Object manageList(int pageNum, int pageSize, String isAsc, String orderByColumn, String stationNum) {
-
-        RequestParams params = new RequestParams();
-        params.setPageNum(pageNum);
-        params.setPageSize(pageSize);
-        params.setIsAsc(isAsc);
-        params.setOrderByColumn(orderByColumn);
-
-        return stationService.list(params, stationNum);
+        return stationService.list(pageNum, pageSize, isAsc, orderByColumn, stationNum);
     }
 
     /**

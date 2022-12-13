@@ -1,0 +1,53 @@
+package com.vanvov.modules.v2.common.utils;
+
+import com.alibaba.excel.EasyExcel;
+import com.alibaba.excel.write.metadata.style.WriteCellStyle;
+import com.alibaba.excel.write.style.HorizontalCellStyleStrategy;
+import com.vanvov.common.utils.poi.EasyExcelStyle;
+import com.vanvov.common.utils.poi.EasyTitleHandler;
+
+import javax.validation.constraints.NotNull;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * @author: HuangYongLang
+ * @Date: 2022/12/10
+ * @Description: 处理表格工具类
+ * @Version: 1.0
+ */
+public final class EasyExcelUtils {
+    /**
+     * @param data     导出数据
+     * @param tClass   导出对象
+     * @param downList 下拉选项列表
+     * @return 字节流
+     */
+    public static <T> byte[] exportExcel(List<T> data, @NotNull Class<T> tClass, String sheetName, Map<Integer, String[]> downList) throws IOException {
+
+        Map<String, WriteCellStyle> styles = EasyExcelStyle.getStyles();
+        // 这个策略是 头是头的样式 内容是内容的样式 其他的策略可以自己实现
+        HorizontalCellStyleStrategy horizontalCellStyleStrategy = new HorizontalCellStyleStrategy(styles.get("header"), styles.get("data"));
+
+        try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            EasyExcel.write(out, tClass).registerWriteHandler(horizontalCellStyleStrategy).registerWriteHandler(new EasyTitleHandler(downList)).sheet(sheetName).doWrite(data);
+            return out.toByteArray();
+        }
+    }
+
+    /**
+     * @param bytes  数据的字节流
+     * @param tClass 导入对象
+     * @return list
+     */
+    public static <T> List<T> parseExcel(byte[] bytes, @NotNull Class<T> tClass) throws IOException {
+        if (bytes == null || bytes.length == 0) return new ArrayList<>();
+        try (ByteArrayInputStream in = new ByteArrayInputStream(bytes)) {
+            return EasyExcel.read(in).head(tClass).sheet().doReadSync();
+        }
+    }
+}

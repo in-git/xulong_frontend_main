@@ -25,7 +25,10 @@ import com.vanvov.modules.template.domain.EmbeddedRegion;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.v2.common.mqtt.topic.BackstageTopic;
-import com.vanvov.modules.v2.goods.GoodsUtils;
+import com.vanvov.modules.v2.common.service.ExcelCommonService;
+import com.vanvov.modules.v2.common.utils.GoodsUtils;
+import com.vanvov.modules.v2.excel.LambdaExecute;
+import com.vanvov.modules.v2.excel.vo.EptPriceTagBindVo;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -70,6 +73,8 @@ public class SendServiceImpl implements SendService {
     private final ServerConfig config;
 
     private final GoodsUtils goodsUtils;
+
+    private final ExcelCommonService excelCommonService;
 
     private final ScheduledExecutorService executorService;
 
@@ -515,5 +520,126 @@ public class SendServiceImpl implements SendService {
             }, 10, TimeUnit.MILLISECONDS);
 
         }
+    }
+
+    @Override
+    public void bachBindExcel(byte[] bytes) {
+        LambdaExecute.parse(mBytes -> {
+            List<EptPriceTagBindVo> list = excelCommonService.parseExcelData(mBytes, EptPriceTagBindVo.class, "价签批量绑定");
+            // empty rows
+            if (list.size() == 0) return true;
+
+            // 查询商品
+            List<String> goods = list.stream().map(EptPriceTagBindVo::getGoodLineCode).collect(Collectors.toList());
+            // goods codes invalid
+            if (goods.size() == 0) return true;
+
+            LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
+            wrapper.in(EptGoods::getBarCode, goods);
+            List<EptGoods> eptGoods = goodsService.list(wrapper);
+            // goods not found
+            if (eptGoods == null || eptGoods.size() == 0) return true;
+
+            Map<String, EptGoods> mGoods = eptGoods.stream().collect(Collectors.toMap(EptGoods::getBarCode, t -> t, (v1, v2) -> v1));
+
+            // 查询模板
+            List<String> templates = list.stream().map(EptPriceTagBindVo::getTemplateName).collect(Collectors.toList());
+            // templates invalid
+            if (templates.size() == 0) return true;
+
+            LambdaQueryWrapper<EptTemplate> queryWrapper = new LambdaQueryWrapper<>();
+            queryWrapper.in(EptTemplate::getTemplateName, templates);
+            List<EptTemplate> eptTemplates = templateService.list(queryWrapper);
+            // templates not found
+            if (eptTemplates == null || eptTemplates.size() == 0) return true;
+
+            Map<String, EptTemplate> mTemplate = eptTemplates.stream().collect(Collectors.toMap(EptTemplate::getTemplateName, t -> t, (v1, v2) -> v1));
+            // 查询价签
+            List<String> priceTags = list.stream().map(EptPriceTagBindVo::getTagCode).filter(org.apache.commons.lang.StringUtils::isNotEmpty).distinct().collect(Collectors.toList());
+            // priceTag invalid
+            if (priceTags.size() == 0) return true;
+
+            List<EptPriceTag> eptPriceTags = eptPriceTagService.list(new LambdaQueryWrapper<EptPriceTag>().in(EptPriceTag::getTagCode, priceTags));
+            // priceTag not found
+            if (eptPriceTags == null || eptPriceTags.size() == 0) return true;
+
+            Map<String, EptPriceTag> mPriceTag = eptPriceTags.stream().collect(Collectors.toMap(EptPriceTag::getTagCode, t -> t, (v1, v2) -> v1));
+            // 尺寸
+            Map<Long, EptResolution> mResolution = resolutionService.list().stream().collect(Collectors.toMap(EptResolution::getResolutionId, t -> t, (v1, v2) -> v1));
+            // 服务器前缀
+            String ip = config.getUrlInIP();
+            // match
+            list.stream().filter(t -> mGoods.containsKey(t.getGoodLineCode()) && mTemplate.containsKey(t.getTemplateName()) && mPriceTag.containsKey(t.getTagCode())).forEach(t -> {
+
+                executorService.schedule(() -> {
+                    // goods
+                    EptGoods goodsObj = mGoods.get(t.getGoodLineCode());
+                    // goods info
+                    Map<String, Object> obj = goodsUtils.goodsInformation(goodsObj);
+                    // priceTag
+                    EptPriceTag tag = mPriceTag.get(t.getTagCode());
+                    // template
+                    EptTemplate template = mTemplate.get(t.getTemplateName());
+
+                    tag.setGoodsId(goodsObj.getGoodsId());
+
+                    tag.setTemplateId(template.getTemplateId());
+
+                    EptResolution resolution = mResolution.get(template.getTemplateResolution());
+
+                    String data = template.getTemplateData();
+
+                    JSONObject json = JSONObject.parseObject(data);
+                    try {
+                        // 绘制静态模板
+                        BufferedImage image = ImageDrawUtils.json2image(json, false);
+                        // 动态属性
+                        List<EmbeddedRegion> templateList = ImageDrawUtils.json2templates(json);
+                        // 颜色
+                        int color = findColor(tag.getTagColor());
+                        // 绘制动态属性
+                        ImageDrawUtils.json2image(templateList, obj, image);
+                        // 更新到价签
+                        tagUpdate(image, tag, resolution, ip, color);
+
+                    } catch (NoSuchFieldException | IllegalAccessException | IOException | WriterException e) {
+                        throw new CustomException("商品修改:动态模板绘制错误", e);
+                    }
+                    // 更新价签
+                    if (!eptPriceTagService.updateById(tag)) {
+                        log.error("价签更新错误 {}", t);
+                        return;
+                    }
+
+                    EptStation station = stationService.getOne(new LambdaQueryWrapper<EptStation>().eq(EptStation::getStationId, tag.getStationId()));
+
+                    if (station == null || station.getStationNum().length() == 0) {
+                        log.error("没有对应的基站编码 {}", t);
+                        return;
+                    }
+
+                    BackstageTopic topic = new BackstageTopic();
+
+                    topic.setTagCode(t.getTagCode());
+
+                    topic.setImageStr(tag.getTagPhoto());
+
+                    topic.setTagResolution(tag.getTagResolution());
+
+                    topic.setGoodId(tag.getGoodsId());
+
+                    topic.setGoods(goodsObj);
+
+                    topic.setStationNum(station.getStationNum());
+
+                    sendBackstage(topic);
+
+                }, 10, TimeUnit.MILLISECONDS);
+
+            });
+
+
+            return true;
+        }, bytes);
     }
 }

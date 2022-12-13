@@ -41,5 +41,11 @@ public interface SendService {
      */
     void goodsUpdate(EptGoods goods);
 
+    /**
+     * 上传批量绑定文件后执行
+     *
+     * @param bytes 字节流
+     */
+    void bachBindExcel(byte[] bytes);
 
 }

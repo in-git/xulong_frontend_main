@@ -63,8 +63,8 @@ public class EptStoreController {
         IPage<EptStoreVo> page = iEptStoreService.listPage(new Page<>(), param);
 
         ExcelUtil<EptStoreVo> util = new ExcelUtil<>(EptStoreVo.class);
-
-        return util.exportExcel(page.getRecords(), "store");
+        // fixme
+        return util.exportExcel(page.getRecords(), "store").getMsg();
     }
 
     /**
@@ -126,8 +126,7 @@ public class EptStoreController {
     @PreAuthorize("@ss.hasPermi('store:store:remove')")
     @Log(title = "store" , businessType = BusinessType.DELETE)
     @DeleteMapping("/{ids}")
-    public String remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] ids) {
-
+    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] ids) {
         if (!iEptStoreService.removeByIds(Arrays.asList(ids))) {
             throw new CustomException("store删除失败");
         }

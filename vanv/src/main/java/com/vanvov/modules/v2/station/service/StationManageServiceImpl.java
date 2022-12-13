@@ -11,9 +11,7 @@ import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
-import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
-import com.vanvov.modules.v2.common.param.RequestParams;
 import com.vanvov.modules.v2.station.vo.StationTagsVo;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang.StringUtils;
@@ -49,34 +47,22 @@ public class StationManageServiceImpl implements StationManageService {
         return resolutionService.list().stream().collect(Collectors.toMap(EptResolution::getResolutionId, t -> t, (v1, v2) -> v1));
     }
 
-    /**
-     * @return 所有模板
-     */
-    private Map<Long, EptTemplate> templateList() {
-        return templateService.list().stream().collect(Collectors.toMap(EptTemplate::getTemplateId, t -> t, (v1, v2) -> v1));
-    }
 
-    /**
-     * @param param  查询条件
-     * @param params 额外参数
-     * @return
-     */
     @Override
-    public Map<String, Object> list(RequestParams param, String... params) {
-        EptStation station = findStation(params[0]);
+    public Map<String, Object> list(int pageNum, int pageSize, String isAsc, String orderByColumn, String stationNum) {
+        EptStation station = findStation(stationNum);
         if (station == null) {
-            throw new CustomException("没有找到编号为[" + params[0] + "]的基站");
+            throw new CustomException("没有找到编号为[" + stationNum + "]的基站");
         }
 
-        String column = param.getOrderByColumn();
-        boolean asc = "asc".equalsIgnoreCase(param.getIsAsc());
+        boolean asc = "asc".equalsIgnoreCase(isAsc);
 
         QueryWrapper<EptPriceTag> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq("station_id" , station.getStationId()).orderBy(true, asc, column);
+        queryWrapper.eq("station_id", station.getStationId()).orderBy(true, asc, orderByColumn);
 
         IPage<EptPriceTag> page = new Page<>();
-        page.setSize(param.getPageSize());
-        page.setCurrent(param.getPageNum());
+        page.setSize(pageSize);
+        page.setCurrent(pageNum);
 
         IPage<EptPriceTag> iPage = priceTagService.page(page, queryWrapper);
 
@@ -100,12 +86,12 @@ public class StationManageServiceImpl implements StationManageService {
 
         Map<String, Object> tags = new HashMap<>();
 
-        tags.put("current" , iPage.getCurrent());
-        tags.put("size" , iPage.getSize());
-        tags.put("total" , iPage.getTotal());
-        tags.put("pages" , iPage.getPages());
+        tags.put("current", iPage.getCurrent());
+        tags.put("size", iPage.getSize());
+        tags.put("total", iPage.getTotal());
+        tags.put("pages", iPage.getPages());
 
-        tags.put("records" , collect);
+        tags.put("records", collect);
 
         return tags;
     }
@@ -122,7 +108,7 @@ public class StationManageServiceImpl implements StationManageService {
         }
 
         QueryWrapper<EptStation> wrapper = new QueryWrapper<>();
-        wrapper.eq("station_num" , stationNum);
+        wrapper.eq("station_num", stationNum);
         EptStation station = stationService.getOne(wrapper);
         if (station == null) {
             throw new CustomException("没有找到编号为[" + stationNum + "]的基站");
@@ -142,7 +128,7 @@ public class StationManageServiceImpl implements StationManageService {
         }
 
         QueryWrapper<EptPriceTag> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq("tag_code" , tagCode);
+        queryWrapper.eq("tag_code", tagCode);
         EptPriceTag tag = priceTagService.getOne(queryWrapper);
         if (tag == null) {
             throw new CustomException("没有找到编号为[" + tagCode + "]的价签");
@@ -163,12 +149,12 @@ public class StationManageServiceImpl implements StationManageService {
         EptPriceTag tag = findPriceTag(tagCode);
 
         UpdateWrapper<EptPriceTag> wrapper = new UpdateWrapper<>();
-        wrapper.eq("tag_id" , tag.getTagId()).eq("station_id" , station.getStationId()).set("station_id" , 0);
+        wrapper.eq("tag_id", tag.getTagId()).eq("station_id", station.getStationId()).set("station_id", 0);
 
         if (!priceTagService.update(wrapper)) {
             throw new CustomException("价签[" + tag.getTagCode() + "]解绑失败,请检查价签是否归属当前基站");
         }
-        return "价签[" + tag.getTagCode() + "]解绑成功" ;
+        return "价签[" + tag.getTagCode() + "]解绑成功";
     }
 
     /**
@@ -184,7 +170,7 @@ public class StationManageServiceImpl implements StationManageService {
         EptPriceTag tag = findPriceTag(tagCode);
 
         UpdateWrapper<EptPriceTag> wrapper = new UpdateWrapper<>();
-        wrapper.eq("tag_id" , tag.getTagId()).set("station_id" , station.getStationId());
+        wrapper.eq("tag_id", tag.getTagId()).set("station_id", station.getStationId());
 
         if (!priceTagService.update(wrapper)) {
             throw new CustomException("价签[" + tag.getTagCode() + "]绑定失败");

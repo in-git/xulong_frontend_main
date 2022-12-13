@@ -128,7 +128,7 @@ public class ${ClassName}Controller {
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:remove')")
     @Log(title = "${functionName}" , businessType = BusinessType.DELETE)
     @DeleteMapping("/{${pkColumn.javaField}s}")
-    public String remove(@NotEmpty(message = "主键不能为空") @PathVariable ${pkColumn.javaType}[] ${pkColumn.javaField}s) {
+    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable ${pkColumn.javaType}[] ${pkColumn.javaField}s) {
 
         if (!i${ClassName}Service.removeByIds(Arrays.asList(${pkColumn.javaField}s))) {
             throw new CustomException("${functionName}删除失败");

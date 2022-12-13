@@ -7,8 +7,6 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.math.BigDecimal;
-import java.util.Date;
-import com.fasterxml.jackson.annotation.JsonFormat;
 
 /**
  * 商品信息分页查询对象 ept_goods
@@ -23,20 +21,30 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 public class EptGoodsQueryBo extends BaseEntity {
 
 
-	/** 商品名称 */
-	@ApiModelProperty("商品名称")
-	private String goodsName;
-	/** 条形码 */
-	@ApiModelProperty("条形码")
-	private String barCode;
-	/** 计价单位 */
-	@ApiModelProperty("计价单位")
-	private String salesUnit;
-	/** 零售价 */
-	@ApiModelProperty("零售价")
-	private BigDecimal retailPrice;
-	/** 会员价 */
-	@ApiModelProperty("会员价")
-	private BigDecimal memberPrice;
+    /**
+     * 商品名称
+     */
+    @ApiModelProperty("商品名称")
+    private String goodsName;
+    /**
+     * 条形码
+     */
+    @ApiModelProperty("条形码")
+    private String barCode;
+    /**
+     * 计价单位
+     */
+    @ApiModelProperty("计价单位")
+    private String salesUnit;
+    /**
+     * 零售价
+     */
+    @ApiModelProperty("零售价")
+    private BigDecimal retailPrice;
+    /**
+     * 会员价
+     */
+    @ApiModelProperty("会员价")
+    private BigDecimal memberPrice;
 
 }
