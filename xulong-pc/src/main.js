@@ -29,6 +29,12 @@ import {
   handleTree,
 } from "@/utils/ruoyi";
 
+
+import "in-less";
+import VueHotkey from "v-hotkey";
+import i18n from './i18n'
+
+
 import Pagination from "@/components/Pagination";
 // 自定义表格工具扩展
 import RightToolbar from "@/components/RightToolbar";
@@ -65,8 +71,7 @@ Vue.component("Pagination", Pagination);
 Vue.component("RightToolbar", RightToolbar);
 
 Vue.use(permission);
-import "in-less";
-import VueHotkey from "v-hotkey";
+
 
 Vue.use(VueHotkey);
 /**
@@ -90,5 +95,6 @@ new Vue({
   el: "#app",
   router,
   store,
-  render: (h) => h(App),
+  i18n,
+  render: (h) => h(App)
 });

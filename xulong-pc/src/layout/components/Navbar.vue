@@ -14,7 +14,22 @@
     />
     <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
 
-    <div class="right-menu">
+    <div class="right-menu flex">
+      <el-dropdown>
+        <div class="cursor-pointer mr-4">
+          <span>语言选择</span>
+          <i class="el-icon-arrow-down el-icon--right"></i>
+        </div>
+        <el-dropdown-menu slot="dropdown">
+          <el-dropdown-item
+            v-for="(item, key) in langList"
+            :key="key"
+            @click.native="translate(item.lang)"
+          >
+            {{ item.text }}
+          </el-dropdown-item>
+        </el-dropdown-menu>
+      </el-dropdown>
       <el-dropdown
         class="avatar-container right-menu-item hover-effect"
         trigger="click"
@@ -60,6 +75,16 @@ export default {
   data() {
     return {
       version: "",
+      langList: [
+        {
+          lang: "en",
+          text: "英文",
+        },
+        {
+          lang: "zh",
+          text: "中文",
+        },
+      ],
     };
   },
   created() {
@@ -87,6 +112,10 @@ export default {
     },
   },
   methods: {
+    translate(lang) {
+      console.log(lang);
+      this.$i18n.locale = lang;
+    },
     toggleSideBar() {
       this.$store.dispatch("app/toggleSideBar");
     },
