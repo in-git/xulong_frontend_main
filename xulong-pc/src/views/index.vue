@@ -2,7 +2,6 @@
   <div class="app-container home">
     <el-row :gutter="20">
       <el-col :span="8">
-          <p>{{ $t('message') }}</p>
         <div id="pull-list" style="width: 100%; height: 400px"></div>
       </el-col>
       <el-col :span="8">
@@ -28,6 +27,7 @@ import {
   getPriceTagStatus,
   getStationStatus,
 } from "@/api/index";
+
 import * as echarts from "echarts";
 
 export default {

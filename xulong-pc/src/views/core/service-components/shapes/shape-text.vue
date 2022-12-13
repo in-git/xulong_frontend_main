@@ -59,14 +59,7 @@
       <config-panel title="自动宽高">
         <el-button class="w-100" size="mini" @click="verify">校准</el-button>
       </config-panel>
-    </config-collapse>
 
-    <!-- 文本对齐 -->
-    <config-collapse
-      :title="'字体对齐'"
-      :active="collapse.position"
-      @toggle="collapse.position = !collapse.position"
-    >
       <config-panel title="自动换行">
         <slider-switch
           :list="wrap.list"
@@ -81,6 +74,7 @@
         ></flex-position>
       </config-panel>
     </config-collapse>
+
     <!-- 测量文本的宽高 -->
     <div
       :style="comMeasureConfigStyle"

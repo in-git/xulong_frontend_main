@@ -88,14 +88,6 @@
                 class="w-100 h-100 text"
                 :class="[{ 'item-active': item.isActive }, 'fixed']"
               ></div>
-              <!-- <textarea
-                  v-else
-                  class="w-100 h-100"
-                  @blur="textComfirm(item)"
-                  v-model="item.text"
-                  :style="{ color: item.color }"
-                >
-                </textarea> -->
             </div>
 
             <!-- 字体 -->
@@ -246,7 +238,7 @@
                   'fixed',
                 ]"
                 class="w-100 h-100"
-                :style="{ 'white-space': item.wrap ? 'initial' : 'nowrap' }"
+                 :style="textStyle(item)"
               ></div>
               <textarea
                 v-else
