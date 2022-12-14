@@ -594,12 +594,11 @@
 <script>
 import xHelp from "@/views/components/x-help.vue";
 import data from "./device";
-import XImage from "@/views/components/x-image.vue";
 import "in-less";
 import FileUpload from "@/components/FileUpload/index.vue";
 import DeviceHelp from "./DeviceHelp.vue";
 export default {
-  components: { xHelp, XImage, FileUpload, DeviceHelp },
+  components: { xHelp, FileUpload, DeviceHelp },
   mixins: [data],
 };
 </script>

@@ -105,7 +105,7 @@
             <div
               v-for="(item, index) in translate.langItem"
               :key="index"
-              class="flex-1 table-item "
+              class="flex-1 table-item"
             >
               <div v-text="item.text"></div>
             </div>

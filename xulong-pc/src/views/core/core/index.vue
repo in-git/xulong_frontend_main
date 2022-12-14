@@ -10,7 +10,6 @@
 </template>
 
 <script>
-import "font-awesome/css/font-awesome.min.css";
 import "@/assets/styles/anime.css";
 import "./theme.css";
 import pannel from "../service-components/panel.vue";

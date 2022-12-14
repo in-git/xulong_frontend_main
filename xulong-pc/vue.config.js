@@ -122,12 +122,38 @@ module.exports = {
 
   pluginOptions: {
     i18n: {
-      locale: 'zh',
-      fallbackLocale: 'zh',
-      localeDir: '/lang',
+      locale: "zh",
+      fallbackLocale: "zh",
+      localeDir: "/lang",
       enableInSFC: true,
       includeLocales: false,
-      enableBridge: true
-    }
-  }
+      enableBridge: true,
+    },
+  },
+
+  configureWebpack: {
+    optimization: {
+      runtimeChunk: "single",
+      splitChunks: {
+        chunks: "all",
+        maxInitialRequests: Infinity,
+        // 针对大于20000k的文件，最终命名方式是npm.依赖包.js文件
+        minSize: 20000,
+        cacheGroups: {
+          vendor: {
+            test: /[\\/]node_modules[\\/]/,
+            name(module) {
+              // get the name. E.g. node_modules/packageName/not/this/part.js
+              // or node_modules/packageName
+              const packageName = module.context.match(
+                /[\\/]node_modules[\\/](.*?)([\\/]|$)/
+              )[1];
+              // npm package names are URL-safe, but some servers don't like @ symbols
+              return `npm.${packageName.replace("@", "")}`;
+            },
+          },
+        },
+      },
+    },
+  },
 };
