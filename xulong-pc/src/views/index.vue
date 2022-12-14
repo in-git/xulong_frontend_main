@@ -42,7 +42,7 @@ export default {
     this.initPullList();
     this.initPriceTagStatus();
     this.initStationStatus();
-    this.t = this.$t("home");
+    this.t = this.$t("homePage");
   },
   methods: {
     initPriceTagChange() {
@@ -61,12 +61,11 @@ export default {
       getPullList().then((res) => {
         let data = res.data;
         let datas = [
-          { value: data.v1, name: "待更新" },
-          { value: data.v2, name: "已更新" },
-          { value: data.v3, name: "已过期" },
+          { value: data.v1, name: this.t.Waitingforupdate },
+          { value: data.v2, name: this.t.Updatecompleted },
+          { value: data.v3, name: this.t.expired },
         ];
-        //     <span>{{ $t("home.sendQueue") }}</span>
-        let option = this.getPullListOption(this.comT.sendQueue, datas, [
+        let option = this.getPullListOption(this.t.Distributionqueue, datas, [
           "#ff0000",
           "#28AEB0",
           "#9F8EC2",
@@ -81,8 +80,8 @@ export default {
       getPriceTagStatus().then((res) => {
         let data = res.data;
         let datas = [
-          { value: data.v1, name: "在线" },
-          { value: data.v2, name: "离线" },
+          { value: data.v1, name: this.t.online },
+          { value: data.v2, name: this.t.offLine },
         ];
         let option = this.getPullListOption("价签状态", datas, [
           "#28AEB0",
@@ -98,8 +97,8 @@ export default {
       getStationStatus().then((res) => {
         let data = res.data;
         let datas = [
-          { value: data.v1, name: "在线" },
-          { value: data.v2, name: "离线" },
+          { value: data.v1, name: this.t.online },
+          { value: data.v2, name: this.t.offLine },
         ];
         let option = this.getPullListOption("基站状态", datas, [
           "#28AEB0",
@@ -205,7 +204,7 @@ export default {
   },
   computed: {
     comT() {
-      return this.$t("home");
+      return this.$t("homePage");
     },
   },
   watch: {

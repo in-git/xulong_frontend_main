@@ -27,7 +27,7 @@ const store = new Vuex.Store({
   plugins: [
     persistedState({
       storage: window.localStorage,
-      paths: ["app.lang"],
+      paths: ["app"],
     }),
   ],
 });

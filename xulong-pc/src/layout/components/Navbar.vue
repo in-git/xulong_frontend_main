@@ -24,9 +24,9 @@
           <el-dropdown-item
             v-for="(item, key) in langList"
             :key="key"
-            @click.native="translate(item.lang)"
+            @click.native="translate(item.value)"
           >
-            {{ item.text }}
+            {{ item.value }}
           </el-dropdown-item>
         </el-dropdown-menu>
       </el-dropdown>
@@ -63,7 +63,8 @@ import Screenfull from "@/components/Screenfull";
 import SizeSelect from "@/components/SizeSelect";
 import Search from "@/components/HeaderSearch";
 import { getVersion } from "@/api/index";
-import { setLang } from "../../store/utils/app";
+import { langList } from "../../i18n";
+import { setItem } from "../../utils/storage";
 export default {
   components: {
     Breadcrumb,
@@ -76,16 +77,7 @@ export default {
   data() {
     return {
       version: "",
-      langList: [
-        {
-          lang: "en",
-          text: "英文",
-        },
-        {
-          lang: "zh",
-          text: "中文",
-        },
-      ],
+      langList,
     };
   },
   created() {
@@ -114,8 +106,8 @@ export default {
   },
   methods: {
     translate(lang) {
-      setLang.call(this, lang);
-      location.reload()
+      setItem("lang", lang);
+      location.reload();
     },
     toggleSideBar() {
       this.$store.dispatch("app/toggleSideBar");

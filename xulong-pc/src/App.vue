@@ -5,20 +5,20 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex";
-import { getLang, setLang } from "./store/utils/app";
+import { getItem, setItem } from "./utils/storage";
 export default {
   name: "App",
   mounted() {
     /* 当没有设置语言时，设置语言 */
+    // this.$i18n.locale = this.lang;
 
-    if (!this.lang) {
-      setLang.call(this, "zh");
+    var lang = getItem("lang");
+    if (!lang) {
+      setItem("lang", "zh");
+      this.$i18n.locale = "zh";
+    } else {
+      this.$i18n.locale = lang;
     }
-    this.$i18n.locale = this.lang;
-  },
-  computed: {
-    ...mapGetters(["lang"]),
   },
 };
 </script>
