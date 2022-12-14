@@ -202,7 +202,7 @@ export default [
         lineColor: "black",
         w: 20,
         h: 40,
-        maring: 0,
+        margin: 0,
       },
     },
   },
