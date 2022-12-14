@@ -24,7 +24,7 @@
           <el-dropdown-item
             v-for="(item, key) in langList"
             :key="key"
-            @click.native="translate(item.value)"
+            @click.native="translate(item.lang)"
           >
             {{ item.value }}
           </el-dropdown-item>
@@ -64,7 +64,6 @@ import SizeSelect from "@/components/SizeSelect";
 import Search from "@/components/HeaderSearch";
 import { getVersion } from "@/api/index";
 import { langList } from "../../i18n";
-import { setItem } from "../../utils/storage";
 export default {
   components: {
     Breadcrumb,
@@ -106,7 +105,7 @@ export default {
   },
   methods: {
     translate(lang) {
-      setItem("lang", lang);
+      setLang.call(this, lang);
       location.reload();
     },
     toggleSideBar() {

@@ -26,11 +26,10 @@
                     <el-card class="box-card">
                         <template #header>
                             <div class="card-header">
-                                <span>列表</span>
-                                <el-button class="button" text>Operation button</el-button>
+                                <span>模块</span>
                             </div>
                         </template>
-                        <div class="py-4" v-for="o in header" :key="o">{{ o }}</div>
+                        <div class="py-4" v-for="o in header" :key="o" @click="select(o)">{{ o }}</div>
                     </el-card>
                 </div>
             </el-col>
@@ -38,8 +37,7 @@
                 <el-card class="box-card">
                     <template #header>
                         <div class="card-header">
-                            <span>列表</span>
-                            <el-button class="button" text>Operation button</el-button>
+                            <span>翻译项</span>
                         </div>
                     </template>
                     <div class="d-grid content">
@@ -47,7 +45,7 @@
                             <div>
                                 {{ item }}
                             </div>
-                           <el-tag>{{k}}</el-tag>
+                            <el-tag>{{k}}</el-tag>
                         </div>
                     </div>
                 </el-card>
@@ -66,23 +64,27 @@
                     item: undefined
                 };
             },
-            mounted() {
-                for (const key in lang) {
-                    if (key == "zh") {
-                        let module = lang[key]
+            methods: {
+                select(item = "homePage") {
+                    this.header=[]
+                    for (const key in lang) {
+                        if (key == "zh") {
+                            let module = lang[key]
 
-                        for (const k in module) {
-                            if (k === 'homePage') {
+                            for (const k in module) {
+                                if (k === item) {
 
-                                this.item = module[k]
+                                    this.item = module[k]
+                                }
+                                this.header.push(k)
                             }
-                            this.header.push(k)
-                        }
 
+                        }
                     }
                 }
-                console.log(this.item);
-
+            },
+            mounted() {
+                this.select()
             }
         };
         const app = Vue.createApp(App);
