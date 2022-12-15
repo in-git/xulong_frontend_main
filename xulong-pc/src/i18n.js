@@ -18,39 +18,25 @@ modules = getModules(sourceData);
 export const langList = [
   {
     text: "俄文",
-    value: "ru",
+    value: "ru"
   },
   {
     text: "中文",
-    value: "zh",
+    value: "zh"
   },
   {
     text: "英文",
-    value: "en",
+    value: "en"
   },
   {
     text: "西班牙",
-    value: "es",
+    value: "es"
   },
   {
     text: "葡萄牙",
-    value: "pt",
+    value: "pt"
   },
 ];
-/* 
-  [
-      {
-        "语言": {
-          模块: {
-            变量：对应字段,
-            变量：对应字段,
-            变量：对应字段,
-            变量：对应字段,
-          },
-      },
-    }
-  ]
-*/
 
 /* 获取语言下的模块 */
 let _lang = {};
@@ -62,7 +48,7 @@ langList.forEach((l) => {
     _lang[l.value][m] = {};
     /* item:具体数据 */
     sourceData.forEach((item) => {
-      let variable = item.中文
+      let variable = item.中文;
       for (const key in item) {
         if (key === l.text && m == item.modules) {
           _lang[l.value][m][variable] = item[key];
@@ -73,25 +59,16 @@ langList.forEach((l) => {
 });
 /* 下载 */
 // downloadText(JSON.stringify(_lang),"翻译文件")
-console.log(_lang);
 
 Vue.use(VueI18n);
 
-// function loadLocaleMessages() {
-//   const locales = require.context(".//lang", true, /[A-Za-z0-9-_,\s]+\.json$/i);
-//   const messages = {};
-//   locales.keys().forEach((key) => {
-//     const matched = key.match(/([A-Za-z0-9-_]+)\./i);
-//     if (matched && matched.length > 1) {
-//       const locale = matched[1];
-//       messages[locale] = locales(key);
-//     }
-//   });
-//   return messages;
-// }
 
-export default new VueI18n({
+export const i18n = new VueI18n({
   locale: process.env.VUE_APP_I18N_LOCALE || "zh",
-  fallbackLocale: process.env.VUE_APP_I18N_FALLBACK_LOCALE || "zh",
-  messages: lang,
+  // fallbackLocale: process.env.VUE_APP_I18N_FALLBACK_LOCALE || "zh",
+  messages: {},
 });
+export const setSourceLanguage = function (lang, message) {
+  console.log(lang, message);
+  i18n.setLocaleMessage(lang, { ...message });
+};

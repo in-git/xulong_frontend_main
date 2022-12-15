@@ -44,6 +44,13 @@ export default {
     this.initStationStatus();
     this.t = this.$t("homePage");
   },
+  watch: {
+    $i18n: {
+      handler() {
+        console.log("change");
+      },
+    },
+  },
   methods: {
     initPriceTagChange() {
       let chartDom = document.getElementById("price-tag-change");
@@ -66,7 +73,7 @@ export default {
           { value: data.v3, name: this.t["已过期"] },
         ];
         //     <span>{{ $t("home.sendQueue") }}</span>
-        let option = this.getPullListOption("下发队列", datas, [
+        let option = this.getPullListOption(this.t["下发队列"], datas, [
           "#ff0000",
           "#28AEB0",
           "#9F8EC2",

@@ -32,7 +32,7 @@ import {
 
 import "in-less";
 import VueHotkey from "v-hotkey";
-import i18n from './i18n'
+import {i18n} from './i18n'
 
 
 import Pagination from "@/components/Pagination";
