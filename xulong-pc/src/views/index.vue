@@ -42,7 +42,7 @@ export default {
     this.initPullList();
     this.initPriceTagStatus();
     this.initStationStatus();
-    this.t = this.$t("home");
+    this.t = this.$t("homePage");
   },
   methods: {
     initPriceTagChange() {
@@ -61,9 +61,9 @@ export default {
       getPullList().then((res) => {
         let data = res.data;
         let datas = [
-          { value: data.v1, name: "待更新" },
-          { value: data.v2, name: "已更新" },
-          { value: data.v3, name: "已过期" },
+          { value: data.v1, name: this.t["待更新"] },
+          { value: data.v2, name: this.t["已更新"] },
+          { value: data.v3, name: this.t["已过期"] },
         ];
         //     <span>{{ $t("home.sendQueue") }}</span>
         let option = this.getPullListOption("下发队列", datas, [
@@ -201,17 +201,6 @@ export default {
           },
         ],
       };
-    },
-  },
-  computed: {
-    comT() {
-      return this.$t("home");
-    },
-  },
-  watch: {
-    $t(value) {
-      console.log("change");
-      this.$t = value;
     },
   },
 };
