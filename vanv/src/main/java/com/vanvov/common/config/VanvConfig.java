@@ -81,4 +81,9 @@ public class VanvConfig
     public static String getUpgradePath() {
         return getProfile() + "/upgrade";
     }
+
+    public static String getLanguagePath() {
+        return getProfile() + "/language";
+    }
+
 }

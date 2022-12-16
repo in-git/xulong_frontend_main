@@ -101,6 +101,10 @@ public class Constants
      * 资源映射路径 前缀
      */
     public static final String RESOURCE_PREFIX = "/profile";
+    /**
+     * 映射文件名
+     */
+    public static final String LANGUAGE_MAP_NAME = "language";
 
     public static final String QB = "qb";
 
