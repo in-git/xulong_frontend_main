@@ -1,46 +1,38 @@
 package com.vanvov.mqtt.service;
 
 import cn.hutool.json.JSONObject;
-import cn.hutool.json.JSONUtil;
-import com.vanvov.modules.sendqueue.bo.StationReceived;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.mapper.EptStationMapper;
-import com.vanvov.quartz.task.SendQueueTask;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 /**
- * @description: 对基站收到下发数据后立即发出的应答数据包进行处理
- * @author: zsj
- * @create: 2022-11-09 16:16/2022-11-10 17:28/2022-11-11 11:22
+ * @description: 下发处理成功
+ * @author: Mao
+ * @create: 2021-10-12 14:22
+ * @remark
  */
+@Slf4j
+@AllArgsConstructor
 @Service("eptUpdateReceived")
 public class EptUpdateReceivedHandler implements MqttMessageHandler {
 
-    @Autowired
-    private IEptSendQueueService sendQueueService;
+    private final IEptSendQueueService sendQueueService;
 
-    @Autowired
-    private SendQueueTask task;
+    private final EptStationMapper stationMapper;
 
-    @Autowired
-    private EptStationMapper stationMapper;
+    //private final SendQueueTask task;
 
     @Override
     public void process(JSONObject jo) {
-        StationReceived info = JSONUtil.toBean(jo, StationReceived.class);
-
-        EptSendQueue oneSendQueue = sendQueueService.getById(info.getQueueId());
-
-        if (oneSendQueue != null) {
-            oneSendQueue.setStationNum(info.getStationNum());
-            sendQueueService.updateById(oneSendQueue);
-
-            // 更新基站下发次数
-            stationMapper.updateTimesAdd(info.getStationNum());
-
-            task.send(0, 1);
-        }
+        // 基站已接收主题
+        EptSendQueue queue = sendQueueService.getById(jo.getLong("queueId"));
+        if (queue == null) return;
+        // 更新基站下发次数
+        stationMapper.updateTimesAdd(jo.getStr("stationNum"));
+        // 移除调用定时扫描，减少数据负担
+        //task.send(0, 1);
     }
 }

@@ -109,7 +109,6 @@ import { uuid } from "../mixin/utils";
 import { mapGetters } from "vuex";
 import { add } from "../mixin/store";
 import { listField } from "@/api/goods/field";
-import { deepClone } from "@/utils";
 
 export default {
   data() {
@@ -185,9 +184,9 @@ export default {
               /* 最小拉伸高度 */
               textColor: "black",
               /* 背景颜色 */
-              bgcolor: "white",
+              bgcolor: "transparent",
               /* flex 对齐属性 */
-              textPosition: "flex-s",
+              textPosition: "flex-q",
               /* 字体大小 */
               fontSize: 12,
               /* 字体 */

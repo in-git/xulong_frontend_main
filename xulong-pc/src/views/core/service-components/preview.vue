@@ -48,7 +48,7 @@
           type="primary"
           @click="saveTpl"
           size="mini"
-          v-if="!stage.mode||count==0"
+          v-if="!stage.mode || count == 0"
         >
           <i class="el-icon-files"></i>
           <span>保存</span>
@@ -106,7 +106,15 @@ export default {
       setStage.call(this, {
         imgSrc: this.preview.src,
       });
-
+      this.templateList.forEach((item) => {
+        if (item.type === "image" && item.cache) {
+          item.cache = {
+            source: "",
+            ditheredSrc: "",
+            mode: true,
+          };
+        }
+      });
       var data = {
         templateList: this.templateList,
         stage: this.stage,
@@ -140,7 +148,7 @@ export default {
       batchUpdateByTpl(data);
       setTimeout(() => {
         window.location.reload();
-      }, 500);
+      }, 1000);
     },
   },
   computed: {

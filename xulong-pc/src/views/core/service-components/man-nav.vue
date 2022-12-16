@@ -18,7 +18,9 @@
                 <i class="el-icon-arrow-down el-icon--right"></i>
               </div>
               <el-dropdown-menu slot="dropdown">
-                <el-dropdown-item>模拟数据类型1</el-dropdown-item>
+                <el-dropdown-item @click.native="selectGoods">
+                  模拟数据类型A
+                </el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown>
           </div>
@@ -36,7 +38,12 @@
             content="快捷键ctrl+s"
             placement="bottom-start"
           >
-            <el-button type="primary" size="mini" @click="createImage" class="preview-btn">
+            <el-button
+              type="primary"
+              size="mini"
+              @click="createImage"
+              class="preview-btn"
+            >
               预览
             </el-button>
           </el-tooltip>
@@ -76,7 +83,7 @@
 import { previewTpl } from "@/api/template/template";
 import { mapGetters } from "vuex";
 import drag from "../components/drag.vue";
-import { openPreview, setPreview, togglePreview } from "../mixin/addon.store";
+import { openPreview, setPreview } from "../mixin/addon.store";
 export default {
   components: { drag },
   data() {
@@ -118,6 +125,9 @@ export default {
     };
   },
   methods: {
+    selectGoods() {
+      console.log("选择商品");
+    },
     /* 导出文件 */
     exportFile(fileName, content) {
       const urlObject = window.URL || window.webkitURL || window;
@@ -195,7 +205,7 @@ $nav-height: 50px;
   background-color: white;
   height: fit-content;
 }
-.preview-btn{
+.preview-btn {
   min-width: 100px;
 }
 </style>

@@ -7,7 +7,6 @@
       v-show="showSearch"
       label-width="68px"
     >
-    
       <el-form-item label="模板名称" prop="templateName">
         <el-input
           v-model="queryParams.templateName"
@@ -187,7 +186,7 @@
 
     <!-- 添加或修改模板管理对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
+      <el-form ref="form" :model="form" :rules="rules" label-width="120px">
         <el-form-item label="更新时间" prop="templateId">
           <el-input v-model="form.templateId" placeholder="请输入更新时间" />
         </el-form-item>
@@ -195,16 +194,29 @@
           <el-input v-model="form.templateName" placeholder="请输入模板名称" />
         </el-form-item>
         <el-form-item label="价签分辨率" prop="resolution">
-          <el-input v-model="form.resolution" placeholder="请输入价签分辨率" />
+          <el-select
+            v-model="form.tagResolution"
+            placeholder="请选择价签分辨率"
+            clearable
+            size="small"
+          >
+            <el-option
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+              v-for="item in resolutionList"
+            />
+          </el-select>
         </el-form-item>
         <el-form-item label="价签颜色" prop="templateColor">
           <el-input v-model="form.templateColor" placeholder="请输入价签颜色" />
         </el-form-item>
-        <el-form-item label="模板状态">
+        <!-- <el-form-item label="模板状态">
           <el-radio-group v-model="form.templateStatus">
-            <el-radio label="1">请选择字典生成</el-radio>
+            <el-radio label="1"></el-radio>
+            <el-radio label="1"></el-radio>
           </el-radio-group>
-        </el-form-item>
+        </el-form-item> -->
         <el-form-item label="创建者" prop="createBy">
           <el-input v-model="form.createBy" placeholder="请输入创建者" />
         </el-form-item>
@@ -241,6 +253,7 @@
 </template>
 
 <script>
+import { listResolution } from "@/api/resolution/resolution";
 import {
   listTemplate,
   getTemplate,
@@ -318,6 +331,7 @@ export default {
       },
       tagResolutionOptions: [],
       tagColorOptions: [],
+      resolutionList:[]
     };
   },
   created() {
@@ -329,8 +343,24 @@ export default {
       this.tagResolutionOptions = response.data;
     });
     this.getList();
+    this.listResolution()
   },
   methods: {
+    /* 获取所有尺寸 */
+    listResolution() {
+      listResolution().then((res) => {
+        /* 组装价签尺寸列表 */
+        var rows = res.rows;
+        for (const key in rows) {
+          var { resolutionId, height, width, description } = rows[key];
+          var item = {
+            value: resolutionId,
+            label: height + "x" + width + "(" + description + ")",
+          };
+          this.resolutionList.push(item);
+        }
+      });
+    },
     // 价签分辨率（尺寸）字典翻译
     resolutionFormat(row) {
       return this.selectDictLabel(this.tagResolutionOptions, row.tagResolution);
@@ -355,8 +385,7 @@ export default {
     getList() {
       this.loading = true;
       listTemplate(this.queryParams).then((response) => {
-        console.log("response", response);
-
+        console.log(response.rows);
         this.templateList = response.rows.filter((item) => {
           item.templateColor = this.tagColorFormat({
             tagColor: item.templateColor,

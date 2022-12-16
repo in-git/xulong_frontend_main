@@ -27,7 +27,7 @@ public enum QueueStatus {
      */
     DELETED("5");
 
-    private String val;
+    private final String val;
 
     public String getVal() {
         return val;

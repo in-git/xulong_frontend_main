@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.modules.store.mapper.EptStoreMapper">
+
+    <resultMap type="com.vanvov.modules.store.domain.EptStore" id="EptStoreResult">
+        <id property="id" column="id"/>
+        <result property="storeName" column="store_name"/>
+        <result property="storeUrl" column="store_url"/>
+        <result property="storeAccount" column="store_account"/>
+        <result property="storePassword" column="store_password"/>
+        <result property="storeManager" column="store_manager"/>
+        <result property="storePhone" column="store_phone"/>
+        <result property="storeEquipmentCount" column="store_equipment_count"/>
+    </resultMap>
+
+    <sql id="selectEptStoreVo">
+        id
+        ,store_name,store_url,store_account,store_password,store_manager,store_phone,store_equipment_count
+    </sql>
+
+    <select id="listPage" resultType="com.vanvov.modules.store.vo.EptStoreVo">
+        select
+        <include refid="selectEptStoreVo"/>
+        from ept_store
+        <where>
+            <if test="ew.storeName != null  and ew.storeName != ''">
+                and store_name like concat('%', #{ew.storeName}, '%')
+            </if>
+            <if test="ew.storeUrl != null  and ew.storeUrl != ''">
+                and store_url = #{ew.storeUrl}
+            </if>
+            <if test="ew.storeAccount != null  and ew.storeAccount != ''">
+                and store_account = #{ew.storeAccount}
+            </if>
+            <if test="ew.storePassword != null  and ew.storePassword != ''">
+                and store_password = #{ew.storePassword}
+            </if>
+            <if test="ew.storeManager != null  and ew.storeManager != ''">
+                and store_manager = #{ew.storeManager}
+            </if>
+            <if test="ew.storePhone != null  and ew.storePhone != ''">
+                and store_phone = #{ew.storePhone}
+            </if>
+            <if test="ew.storeEquipmentCount != null  and ew.storeEquipmentCount != ''">
+                and store_equipment_count = #{ew.storeEquipmentCount}
+            </if>
+            <if test="ew.params.isAsc!=null and ew.params.orderByColumn!=null">
+                order by ew.orderByColumn
+                <choose>
+                    <when test="ew.params.isAsc =='asc'">asc</when>
+                    <otherwise>desc</otherwise>
+                </choose>
+            </if>
+        </where>
+    </select>
+
+</mapper>

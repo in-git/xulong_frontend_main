@@ -4,7 +4,6 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
@@ -13,6 +12,7 @@ import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
+import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
@@ -27,19 +27,21 @@ import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsPriceTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
-import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
+import com.vanvov.modules.v2.common.annotation.SuccessHandle;
+import com.vanvov.modules.v2.common.mqtt.service.SendService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -51,6 +53,8 @@ import java.util.stream.Collectors;
  * @author vanv
  * @date 2021-10-09
  */
+
+@Slf4j
 @Api(value = "商品信息控制器", tags = {"商品信息管理"})
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
@@ -60,7 +64,6 @@ public class EptGoodsController extends BaseController {
     private final IEptGoodsService iEptGoodsService;
     private final IEptGoodsExpandService iEptGoodsExpandService;
     private final TokenService tokenService;
-    private final IEptSendQueueService iEptSendQueueService;
     private final IEptGoodsFieldService iEptGoodsFieldService;
 
     /**
@@ -101,8 +104,7 @@ public class EptGoodsController extends BaseController {
     @ApiOperation("获取商品信息详细信息")
     @PreAuthorize("@ss.hasPermi('goods:goods:query')")
     @GetMapping("/{goodsId}")
-    public AjaxResult<EptGoodsVo> getInfo(@NotNull(message = "主键不能为空")
-                                          @PathVariable("goodsId") Long goodsId) {
+    public AjaxResult<EptGoodsVo> getInfo(@NotNull(message = "主键不能为空") @PathVariable("goodsId") Long goodsId) {
         EptGoods info = iEptGoodsService.getById(goodsId);
         List<EptGoodsExpandVo> expands = iEptGoodsExpandService.findExpandGoodsId(info.getGoodsId(), true);
         EptGoodsVo goodsVo = BeanUtil.toBean(info, EptGoodsVo.class);
@@ -127,23 +129,21 @@ public class EptGoodsController extends BaseController {
     /**
      * 修改商品信息
      */
+    @Transactional(rollbackFor = Exception.class)
     @ApiOperation("修改商品信息")
     @PreAuthorize("@ss.hasPermi('goods:goods:edit')")
     @Log(title = "商品信息", businessType = BusinessType.UPDATE)
-    @PutMapping()
+    @PutMapping
     public AjaxResult<Void> edit(@Validated @RequestBody EptGoodsEditBo bo) {
+
         EptGoods update = BeanUtil.toBean(bo, EptGoods.class);
+
         boolean bool = iEptGoodsService.updateById(update);
 
-        //Block added by zsj on Oct 27, 2022 Thu 10:30
-        try {
-            bool = iEptGoodsService.batchUpdateEPTbyGoodsId(update.getGoodsId());
-        } catch (IOException | NoSuchFieldException | IllegalAccessException | WriterException e) {
-            e.printStackTrace(System.err);
-        }
-
-        iEptSendQueueService.saveSendQueue(null, update.getGoodsId());
         saveExpand(bo.getExpands(), update.getGoodsId());
+        // todo 待迁移
+        SpringUtils.getBean(SendService.class).goodsUpdate(update);
+
         return toAjax(bool);
     }
 
@@ -230,7 +230,7 @@ public class EptGoodsController extends BaseController {
     /**
      * @param file
      * @param updateSupport
-     * @param utype         导入数据类型 import:导入商品信息 price:批量改价
+     * @param type          导入数据类型 import:导入商品信息 price:批量改价
      * @return
      * @throws Exception
      * @author mds
@@ -238,23 +238,26 @@ public class EptGoodsController extends BaseController {
      * @serverComment 商品数据导入、批量改价
      */
     @ApiOperation("商品数据导入、批量改价")
+    @SuccessHandle(value = 1)
     @Log(title = "商品管理", businessType = BusinessType.IMPORT)
     @PreAuthorize("@ss.hasAnyPermi('goods:goods:import, goods:goods:batchChangePrice')")
     @PostMapping("/importGoods")
-    public AjaxResult importGoods(MultipartFile file, boolean updateSupport, String utype) throws Exception {
-        String message = "";
+    public Object importGoods(MultipartFile file, int updateSupport, @RequestParam("utype") String type) throws Exception {
+
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-        String operName = loginUser.getUsername();
-        if (StrUtil.equals("import", utype)) {
+        String username = loginUser.getUsername();
+        if (StrUtil.equals("import", type)) {
             ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<>(EptGoodsImportTemplateVo.class);
             List<EptGoodsImportTemplateVo> goodsList = util.importExcel(file.getInputStream());
-            message = iEptGoodsService.importGoods(goodsList, updateSupport, operName);
-        } else if (StrUtil.equals("price", utype)) {
-            ExcelUtil<EptGoodsPriceTemplateVo> util = new ExcelUtil<EptGoodsPriceTemplateVo>(EptGoodsPriceTemplateVo.class);
-            List<EptGoodsPriceTemplateVo> goodsList = util.importExcel(file.getInputStream());
-            message = iEptGoodsService.batchChangePrice(goodsList, updateSupport, operName);
+            return iEptGoodsService.importGoods(goodsList, updateSupport == 0, username);
         }
-        return AjaxResult.success(message);
+        if (StrUtil.equals("price", type)) {
+            ExcelUtil<EptGoodsPriceTemplateVo> util = new ExcelUtil<>(EptGoodsPriceTemplateVo.class);
+            List<EptGoodsPriceTemplateVo> goodsList = util.importExcel(file.getInputStream());
+            return iEptGoodsService.batchChangePrice(goodsList, updateSupport == 0, username);
+        }
+
+        return "未执行任何操作";
     }
 
     /**

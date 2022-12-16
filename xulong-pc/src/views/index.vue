@@ -27,18 +27,29 @@ import {
   getPriceTagStatus,
   getStationStatus,
 } from "@/api/index";
+
 import * as echarts from "echarts";
 
 export default {
   name: "index",
   data() {
-    return {};
+    return {
+      t: undefined,
+    };
   },
   mounted() {
     this.initPriceTagChange();
     this.initPullList();
     this.initPriceTagStatus();
     this.initStationStatus();
+    this.t = this.$t("homePage");
+  },
+  watch: {
+    $i18n: {
+      handler() {
+        console.log("change");
+      },
+    },
   },
   methods: {
     initPriceTagChange() {
@@ -57,11 +68,12 @@ export default {
       getPullList().then((res) => {
         let data = res.data;
         let datas = [
-          { value: data.v1, name: "待更新" },
-          { value: data.v2, name: "已更新" },
-          { value: data.v3, name: "已过期" },
+          { value: data.v1, name: this.t["待更新"] },
+          { value: data.v2, name: this.t["已更新"] },
+          { value: data.v3, name: this.t["已过期"] },
         ];
-        let option = this.getPullListOption("下发队列", datas, [
+        //     <span>{{ $t("home.sendQueue") }}</span>
+        let option = this.getPullListOption(this.t["下发队列"], datas, [
           "#ff0000",
           "#28AEB0",
           "#9F8EC2",
@@ -206,4 +218,3 @@ export default {
   padding: 10px;
 }
 </style>
-

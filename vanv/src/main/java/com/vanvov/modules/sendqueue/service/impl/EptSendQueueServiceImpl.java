@@ -112,9 +112,10 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
     /**
      * 生成价签刷新的下发数据
-     * @param goods 商品信息 包含expend
-     * @param queueId 下发队列的主键
-     * @param tagCode 价签编号
+     *
+     * @param goods    商品信息 包含expend
+     * @param queueId  下发队列的主键
+     * @param tagCode  价签编号
      * @param imageStr 模板图base64
      * @param packetSN 包流号
      * @return String 待发送的更新价签的数据（json格式）
@@ -246,7 +247,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
         //查询商品信息
         EptGoods eptGoods = iEptGoodsService.getById(goodsId);
-        for(EptPriceTag priceTag : priceTags){
+        for (EptPriceTag priceTag : priceTags) {
             EptSendQueue eptSendQueue = new EptSendQueue();
             long queueId = IdUtil.getSnowflake(1, 1).nextId();
             eptSendQueue.setQueueId(queueId);
@@ -266,8 +267,8 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     }
 
     /**
-     * @author zsj
      * @param tagPhotoVos TagPhotoVo对象列表
+     * @author zsj
      * @remark 批量传递TagPhotoVo，无须像前面saveSendQueue()再度查询
      */
     @Override
@@ -315,8 +316,8 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     }
 
     /**
-     * @author zsj
      * @param eptPriceTag 单个价签（例如，【保存&下发】使用）
+     * @author zsj
      * @remark 单个传递EptPriceTag，无须像前面saveSendQueue()再度查询
      */
     @Override
@@ -342,6 +343,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         eptSendQueue.setGoodsId(eptPriceTag.getGoodsId());
         eptSendQueue.setGoodsName(eptGoods.getGoodsName());
         eptSendQueue.setRetailPrice(eptGoods.getRetailPrice());
+
         eptSendQueue.setSendJson(this.genSendJson(eptGoods, queueId, eptPriceTag.getTagCode(), eptPriceTag.getTagPhoto(), iPacketSN));
         eptSendQueue.setStatus(QueueStatus.TODO.getVal());
         eptSendQueue.setTagCode(eptPriceTag.getTagCode());

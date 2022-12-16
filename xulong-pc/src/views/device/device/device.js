@@ -23,9 +23,8 @@ export default {
     this.scrollToBottom();
     var isFirstLogin = localStorage.getItem("persistence");
     if (!isFirstLogin) {
-      console.log("第一次登陆");
       this.help.show = true;
-      localStorage.setItem("persistence",true)
+      localStorage.setItem("persistence", true);
     }
   },
   components: {
@@ -61,6 +60,7 @@ export default {
         headers: { Authorization: "Bearer " + getToken() },
         // 上传的地址
         url: process.env.VUE_APP_BASE_API + "/goods/goods/importGoods",
+
       },
       light: {
         show: false,
@@ -144,6 +144,7 @@ export default {
         data: null,
         /* 预览图 */
         preview: "",
+        imageLoading: true,
       },
       /* 模板相关配置 */
       template: {
@@ -225,6 +226,20 @@ export default {
     };
   },
   methods: {
+    // 加载所有
+    loadAll() {
+      var total = this.queryParams.total;
+      this.queryParams.pageSize = total;
+      this.devicedList=[]
+      this.listPriceTag();
+      this.$message.success("成功加载所有价签");
+    },
+    /* 双击快速下发，跳过预览 */
+    fastSendSave(v) {
+      this.binding.data.templateId = v.templateId;
+      this.saveAndSend();
+    },
+    /* 升级硬件 */
     upgrade() {
       downloadTemplate({ type: "bind" }).then((res) => {
         this.download(res.msg);
@@ -360,6 +375,7 @@ export default {
     clickTplPreviewWithGoods(v) {
       // this.showPreviewImage();
       this.binding.data.templateId = v.templateId;
+      this.binding.imageLoading = true;
       clickTplPreviewWithGoods({
         templateId: v.templateId,
         goodsId: this.binding.data.goodsId,
@@ -370,11 +386,13 @@ export default {
       });
     },
     saveAndSend() {
-      saveAndSend(this.binding.data).then((res) => {
-        console.log(res);
-      }).catch(err=>{
-        console.log(err);
-      })
+      saveAndSend(this.binding.data)
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
       this.closeBindingView();
       this.$message.success("成功下发");
     },
@@ -447,7 +465,6 @@ export default {
     /* 查询列表信息 */
     listPriceTag() {
       listPriceTag(this.queryParams).then((res) => {
-        // this.devicedList = [];
         for (let index = 0; index < res.rows.length; index++) {
           res.rows[index].checked = false;
           this.devicedList.push(res.rows[index]);

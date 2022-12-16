@@ -1,35 +1,26 @@
 package ${packageName}.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.service.IService;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.vo.${ClassName}Vo;
-import ${packageName}.bo.${ClassName}QueryBo;
-import ${packageName}.bo.${ClassName}AddBo;
-import ${packageName}.bo.${ClassName}EditBo;
-import com.vanvov.common.core.page.IServicePlus;
-#if($table.crud || $table.sub)
-import com.vanvov.common.core.page.TableDataInfo;
-#end
+import ${packageName}.bo.${ClassName}Query;
+
 
 import java.util.Collection;
 import java.util.List;
 
 /**
- * ${functionName}Service接口
- *
- * @author ${author}
- * @date ${datetime}
+ *@authoer: vanvov
+ *@createDate: ${DATE} ${TIME}
+ *@description: ${functionName}Service接口
  */
-public interface I${ClassName}Service extends IServicePlus<${ClassName}> {
-
-#if($table.crud || $table.sub)
+public interface I${ClassName}Service extends IService<${ClassName}> {
     /**
-     * 查询列表
+     * ${functionName} 分页查询接口
+     * @param iPage 分页信息
+     * @param param 查询条件
      */
-    TableDataInfo<${ClassName}Vo> queryPageList(${ClassName}QueryBo bo);
-#end
-    /**
-     * 查询列表
-     */
-    List<${ClassName}Vo> queryList(${ClassName}QueryBo bo);
+    IPage<${ClassName}Vo> listPage(IPage<${ClassName}Vo> iPage, ${ClassName}Query param);
 
 }

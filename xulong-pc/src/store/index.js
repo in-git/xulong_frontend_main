@@ -27,9 +27,7 @@ const store = new Vuex.Store({
   plugins: [
     persistedState({
       storage: window.localStorage,
-      reducer(val) {
-        return val.config.config;
-      },
+      paths: ["app"],
     }),
   ],
 });

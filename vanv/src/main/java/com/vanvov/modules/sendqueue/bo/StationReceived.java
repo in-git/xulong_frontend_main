@@ -12,5 +12,5 @@ import lombok.Data;
 public class StationReceived {
     private String queueId;
     private String stationNum;
-    private Integer packetSN; //包流号
+    private Integer packetSn; //包流号
 }

@@ -103,19 +103,15 @@
                 v-if="!item.editable"
                 :class="[
                   item.textPosition,
-                  { 'item-active': item.isActive },
+                  {
+                    'item-active': item.isActive,
+                  },
                   'fixed',
                 ]"
                 class="w-100 h-100"
                 :style="textStyle(item)"
               ></div>
-              <textarea
-                v-else
-                class="w-100 h-100"
-                @blur="textComfirm(item)"
-                v-model="item.text"
-                :style="{ height: item.h + 'px', color: item.color }"
-              >
+              <textarea v-else @blur="textComfirm(item)" v-model="item.text">
               </textarea>
             </div>
 
@@ -129,24 +125,33 @@
                 v-if="item.src.length === 0"
                 class="w-100 h-100 flex-s flex"
                 :class="[{ 'item-active': item.isActive }, 'fixed']"
+                @dblclick.stop="uploadFile"
               >
                 <div>
-                  <div class="flex align-center justify-center text-12">
-                    <el-button type="text" size="mini" @click="uploadFile">
-                      点击
+                  <div class="text-center justify-center">
+                    <el-button
+                      class="py-0"
+                      type="text"
+                      size="mini"
+                      @click="uploadFile"
+                    >
+                      双击
                     </el-button>
-                    <span>或</span>
-                    <div>
-                      <el-button type="text" size="mini" disabled>
-                        拖拽
-                      </el-button>
-                    </div>
+                    <div class="text-8">或</div>
+                    <div class="text-8">拖拽</div>
                   </div>
-                  <div class="mt-4 text-nowrap text-12">图片到这里上传</div>
+                  <div class="mt-4 text-nowrap text-6 text-center text-gray">
+                    图片到这里上传
+                  </div>
                 </div>
               </div>
 
-              <img v-else :src="item.src" class="w-100 h-100" />
+              <img
+                v-else
+                :src="item.src"
+                class="w-100 h-100"
+                @dblclick.stop="uploadFile"
+              />
             </div>
 
             <!-- 二维码图片 -->
@@ -155,8 +160,7 @@
               :id="item.id"
               :class="[
                 { 'item-active': item.isActive },
-                'fixed',
-                'w-100 h-100 flex flex-s qrcode',
+                'fixed w-100 h-100 flex flex-s qrcode',
               ]"
             >
               <div v-if="item.preivew"></div>
@@ -175,8 +179,7 @@
               :style="{ backgroundImage: `URL(${item.preview})` }"
               :class="[
                 { 'item-active': item.isActive },
-                'fixed',
-                'w-100 h-100 flex flex-s barcode',
+                'fixed w-100 h-100 flex flex-s barcode',
               ]"
             >
               <div v-if="item.preivew">条形码图片</div>
@@ -190,9 +193,7 @@
               :id="item.id"
               :class="[
                 { 'item-active': item.isActive },
-                'fixed',
-                'dynamic-shape',
-                'w-100 h-100 flex flex-s',
+                'w-100 h-100 flex flex-s p-1 dynamic-shape fixed',
               ]"
             >
               动态商品图片
@@ -203,9 +204,7 @@
               :id="item.id"
               :class="[
                 { 'item-active': item.isActive },
-                'fixed',
-                'dynamic-shape',
-                'w-100 h-100 flex flex-s',
+                'w-100 h-100 flex flex-s p-1 dynamic-shape fixed',
               ]"
             >
               动态二维码图片
@@ -216,9 +215,7 @@
               :id="item.id"
               :class="[
                 { 'item-active': item.isActive },
-                'fixed',
-                'dynamic-shape',
-                'w-100 h-100 flex flex-s',
+                'fixed dynamic-shape w-100 h-100 flex flex-s p-1',
               ]"
             >
               动态条形码图片
@@ -241,7 +238,7 @@
                   'fixed',
                 ]"
                 class="w-100 h-100"
-                :style="{ 'white-space': item.wrap ? 'initial' : 'nowrap' }"
+                 :style="textStyle(item)"
               ></div>
               <textarea
                 v-else
@@ -252,9 +249,9 @@
               >
               </textarea>
             </div>
-            <!-- 
+            <!--
               ******
-                end 
+                end
               ******
             -->
             <!-- 单个图形宽高配置 -->
@@ -342,6 +339,9 @@
     <input type="file" ref="staticImage" hidden />
 
     <image-box v-if="imageBox.show" />
+
+    <!-- 迷你工具箱 -->
+
   </div>
 </template>
 
@@ -376,7 +376,7 @@ import {
 } from "../mixin/utils";
 import { getById } from "../mixin/store.utils";
 import { setPageType } from "../mixin/addon.store";
-import XHelp from "@/views/components/x-help.vue";
+import XHelp from "@/components/Help/index";
 import staticImage from "../data/static";
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
@@ -442,7 +442,7 @@ export default {
       const staticImage = this.$refs.staticImage;
       staticImage.click();
 
-      staticImage.onchange = () => {
+      staticImage.oninput = () => {
         var files = staticImage.files;
         if (files.length > 1) {
           this.$message.warning("目前仅支持处理单个图片");

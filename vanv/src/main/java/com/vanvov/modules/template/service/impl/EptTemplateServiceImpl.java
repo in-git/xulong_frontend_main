@@ -354,7 +354,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
 			if (strShapeType.contains("qrcode")) {
 				if (strShapeType.equalsIgnoreCase("d-qrcode")) {
-					regionLocal.setText("http://www.xl-scan.cn/"); //对于预览功能而言，显示静态信息（不设文本值，后续逻辑会出异常！）
+					regionLocal.setText("x"); //对于预览功能而言，显示静态信息（不设文本值，后续逻辑会出异常！）
 				}
 
 				image = ImageBackendingUtils.qrcodeDraw(image, regionLocal);

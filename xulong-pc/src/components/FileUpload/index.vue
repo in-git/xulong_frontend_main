@@ -14,10 +14,20 @@
       ref="upload"
       :data="data"
     >
-      <!-- 上传按钮 -->
-      <el-button size="mini" type="primary">选取文件</el-button>
+      <div class="flex flex-col">
+
+        <el-image
+          :src="require('@/assets/images/folder.svg')"
+          fit="fill"
+          :lazy="true"
+          style="height: 140px"
+        ></el-image>
+              <!-- 上传按钮 -->
+              <el-button size="mini" type="primary">选取文件</el-button>
+      </div>
+
       <!-- 上传提示 -->
-      <div class="el-upload__tip" slot="tip" v-if="showTip">
+      <div class="el-upload__tip mt-4" slot="tip" v-if="showTip">
         请上传
         <template v-if="fileSize">
           大小不超过 <b style="color: #f56c6c">{{ fileSize }}MB</b>
@@ -53,8 +63,12 @@
           <span class="el-icon-document"> {{ getFileName(file.name) }} </span>
         </el-link>
         <div class="ele-upload-list__item-content-action">
-          <el-link :underline="false" @click="handleDelete(index)" type="danger"
-            >删除
+          <el-link
+            :underline="false"
+            @click="handleDelete(index)"
+            type="danger"
+          >
+            删除
           </el-link>
         </div>
       </li>
@@ -64,7 +78,6 @@
 
 <script>
 import { getToken } from "@/utils/auth";
-import data from "@/views/priceTag/priceTag/data";
 
 export default {
   props: {
@@ -172,10 +185,13 @@ export default {
     },
     // 上传成功回调
     handleUploadSuccess(res, file) {
-      this.$message.success("上传成功");
-      console.log(res);
-      this.fileList = [];
-      if (res.data.url) this.$emit("input", res.data.url);
+      if (res.code === 200) {
+        this.$message.success("上传成功");
+        this.fileList = [];
+        if (res.data.url) this.$emit("input", res.data.url);
+      } else {
+        this.$message.warning("导入失败");
+      }
     },
     // 删除文件
     handleDelete(index) {

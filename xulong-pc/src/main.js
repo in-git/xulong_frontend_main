@@ -12,6 +12,9 @@ import store from "./store";
 import router from "./router";
 import permission from "./directive/permission";
 
+
+
+
 import "./assets/icons"; // icon
 import "./permission"; // permission control
 import { getDicts } from "@/api/system/dict/data";
@@ -26,10 +29,16 @@ import {
   handleTree,
 } from "@/utils/ruoyi";
 
+
+import "in-less";
+import VueHotkey from "v-hotkey";
+import {i18n} from './i18n'
+
+
 import Pagination from "@/components/Pagination";
 // 自定义表格工具扩展
 import RightToolbar from "@/components/RightToolbar";
-
+// import locale from 'element-ui/lib/locale/lang/zh-CN'
 import VueDraggableResizable from "vue-draggable-resizable";
 import "vue-draggable-resizable/dist/VueDraggableResizable.css";
 Vue.component("vue-draggable-resizable", VueDraggableResizable);
@@ -62,8 +71,6 @@ Vue.component("Pagination", Pagination);
 Vue.component("RightToolbar", RightToolbar);
 
 Vue.use(permission);
-import "in-less";
-import VueHotkey from "v-hotkey";
 
 Vue.use(VueHotkey);
 /**
@@ -76,8 +83,10 @@ Vue.use(VueHotkey);
  */
 
 Vue.use(Element, {
-  size: Cookies.get("size") || "medium", // set element-ui default size
+  size: Cookies.get("size") || "mini", // set element-ui default size
+  // locale
 });
+
 
 Vue.config.productionTip = false;
 
@@ -85,5 +94,6 @@ new Vue({
   el: "#app",
   router,
   store,
-  render: (h) => h(App),
+  i18n,
+  render: (h) => h(App)
 });

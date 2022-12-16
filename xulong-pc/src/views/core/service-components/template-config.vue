@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-loading.fullscreen.lock="fullscreenLoading">
     <config-panel :title="'模板名称'">
       <el-input v-model="comStageName" placeholder="输入模板名称"></el-input>
     </config-panel>
@@ -11,7 +11,7 @@
           v-for="(v, k) in comStageList"
           :key="k"
           :class="{ active: k === active }"
-          @click="selectItem(v, k)"
+          @click="selectSize(v, k)"
         >
           <div class="flex-2">
             <span class="mr-2">{{ v.w }} x {{ v.h }}</span>
@@ -37,7 +37,9 @@
       </div>
     </config-panel>
     <div class="px-4 w-100 mt-8">
-      <el-button size="mini" type="primary" class="w-100" @click="openPreview">下发</el-button>
+      <el-button size="mini" type="primary" class="w-100" @click="openPreview"
+        >下发
+      </el-button>
     </div>
   </div>
 </template>
@@ -75,15 +77,26 @@ export default {
       ],
       templateColor: "黑白红",
       mode: false,
+      fullscreenLoading: false,
     };
   },
   methods: {
-    openPreview(){
-      openPreview.call(this)
+    openPreview() {
+      openPreview.call(this);
+    },
+    selectSize(v, k) {
+      this.$confirm("切换尺寸可能会导致当前部分组件异常, 是否继续?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(() => {
+        this.selectItem(v, k);
+      });
     },
     /* 选择列表 */
     selectItem(v, k) {
       this.active = k;
+
       for (const key in v) {
         setStage.call(this, {
           [key]: v[key],
@@ -106,7 +119,8 @@ export default {
           };
           this.stageList.push(item);
         }
-        this.selectItem(this.stageList[0], 0);
+        var defaultKey = 1; /* 没有绑定的默认值 */
+        this.selectItem(this.stageList[defaultKey], defaultKey);
       });
     },
     /* 跳转 */
@@ -157,21 +171,28 @@ export default {
       this.stage.mode = false;
       setStage.call(this, this.stage);
       return;
+    } else {
+      this.fullscreenLoading = true;
+      /* 如果模板数据存在 */
+      getTemplate(templateId).then((res) => {
+        if (!res.data) {
+          this.$message.warning("模板数据不存在");
+        }
+        var data = res.data.templateData;
+        var { stage, templateList } = JSON.parse(data);
+        /* 将模式改成更新模式 */
+        stage.mode = true;
+        stage.id = templateId;
+        setStage.call(this, stage);
+        stageToCenter.call(this);
+        setTemplateList.call(this, templateList);
+        this.fullscreenLoading = false;
+        var index = this.stageList.findIndex((item) => {
+          return item.templateResolution === stage.templateResolution;
+        });
+        this.active = index;
+      });
     }
-    /* 如果模板数据存在 */
-    getTemplate(templateId).then((res) => {
-      if (!res.data) {
-        this.$message.warning("模板数据不存在");
-      }
-      var data = res.data.templateData;
-      var { stage, templateList } = JSON.parse(data);
-      /* 将模式改成更新模式 */
-      stage.mode = true;
-      stage.id = templateId;
-      setStage.call(this, stage);
-      stageToCenter.call(this);
-      setTemplateList.call(this, templateList);
-    });
   },
 };
 </script>

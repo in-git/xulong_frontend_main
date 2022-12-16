@@ -1,12 +1,10 @@
 <template>
   <div>
     <div>
-      <a href="http://192.168.0.31:9999/epts" target="_blank">系统【稳定】</a>
+      <a href="http://192.168.0.166:9999/" target="_blank">系统【稳定】</a>
     </div>
     <div>
-      <a href="http://192.168.0.44:9999/epts/" target="_blank"
-        >系统【开发中...】</a
-      >
+      <a href="http://192.168.0.44:9999/" target="_blank">系统【开发中...】 </a>
     </div>
     <div>
       <a
@@ -27,7 +25,6 @@
     <div>此网页每周更新一次</div>
   </div>
 </template>
-
 
 <style lang="scss" scoped>
 button {

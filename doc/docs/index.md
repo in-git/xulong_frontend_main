@@ -1,6 +1,4 @@
 ---
-layout: home
-
 hero:
   name: 旭龙软件帮助文档
   # text: 知识总结及实战笔记
@@ -21,3 +19,9 @@ features:
     title: 标题C
     details: 描述C
 ---
+
+<home></home>
+
+<script setup>
+    import home from "./components/Home.vue"
+</script>

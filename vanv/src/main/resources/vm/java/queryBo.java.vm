@@ -9,37 +9,29 @@ import lombok.EqualsAndHashCode;
 #foreach ($import in $importList)
 import ${import};
 #end
-#if($table.crud || $table.sub)
-#elseif($table.tree)
-#end
 
 /**
  * ${functionName}分页查询对象 ${tableName}
  *
- * @author ${author}
+ * @author vanvov
  * @date ${datetime}
  */
-#if($table.crud || $table.sub)
-#set($Entity="BaseEntity")
-#elseif($table.tree)
-#set($Entity="TreeEntity")
-#end
-
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ApiModel("${functionName}分页查询对象")
-public class ${ClassName}QueryBo extends ${Entity} {
+public class ${ClassName}Query extends BaseEntity {
 
-
-#foreach ($column in $columns)
-#if(!$table.isSuperColumn($column.javaField) && $column.query)
-	/** $column.columnComment */
-#if($column.javaType == 'Date')
-	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-#end
-	@ApiModelProperty("$column.columnComment")
-	private $column.javaType $column.javaField;
-#end
-#end
+    #foreach ($column in $columns)
+        #if(!$table.isSuperColumn($column.javaField) && $column.query)
+            /** $column.columnComment */
+            #if($column.javaType == 'Date' || $column.javaType == 'LocalDate' || $column.javaType == 'LocalDateTime')
+            @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+            #elseif($column.javaType == 'Time')
+            @JsonFormat(pattern = "HH:mm:ss")
+            #end
+        @ApiModelProperty("$column.columnComment")
+        private $column.javaType $column.javaField;
+        #end
+    #end
 
 }

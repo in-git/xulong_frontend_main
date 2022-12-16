@@ -2,49 +2,51 @@ package ${packageName}.vo;
 
 import com.vanvov.common.annotation.Excel;
 import com.fasterxml.jackson.annotation.JsonFormat;
-#foreach ($import in $importList1)
-import ${import};
-#end
+    #foreach ($import in $importList1)
+    import ${import};
+    #end
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
-
+import java.io.Serializable;
 
 /**
- * ${functionName}视图对象 mall_package
- *
- * @author ${author}
- * @date ${datetime}
+ *@authoer: vanvov
+ *@createDate: ${DATE} ${TIME}
+ *@description: ${functionName}视图对象
  */
 @Data
 @ApiModel("${functionName}视图对象")
-public class ${ClassName}Vo {
-	private static final long serialVersionUID = 1L;
+public class ${ClassName}Vo implements Serializable {
 
-	/** $pkColumn.columnComment */
-	@ApiModelProperty("$pkColumn.columnComment")
-	private ${pkColumn.javaType} ${pkColumn.javaField};
+    private static final long serialVersionUID = 1L;
 
-#foreach ($column in $columns)
-#if($column.isList)
-	/** $column.columnComment */
-#set($parentheseIndex=$column.columnComment.indexOf("（"))
-#if($parentheseIndex != -1)
-#set($comment=$column.columnComment.substring(0, $parentheseIndex))
-#else
-#set($comment=$column.columnComment)
-#end
-#if($parentheseIndex != -1)
-	@Excel(name = "${comment}" , readConverterExp = "$column.readConverterExp()")
-#elseif($column.javaType == 'Date')
-	@Excel(name = "${comment}" , width = 30, dateFormat = "yyyy-MM-dd")
-	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-#else
-	@Excel(name = "${comment}")
-#end
-	@ApiModelProperty("$column.columnComment")
-	private $column.javaType $column.javaField;
-#end
-#end
+    /** $pkColumn.columnComment */
+    @ApiModelProperty("$pkColumn.columnComment")
+    private ${pkColumn.javaType} ${pkColumn.javaField};
+
+    #foreach ($column in $columns)
+        #if($column.isList)
+            /** $column.columnComment */
+            #set($parentheseIndex=$column.columnComment.indexOf("（"))
+            #if($parentheseIndex != -1)
+                #set($comment=$column.columnComment.substring(0, $parentheseIndex))
+            #else
+                #set($comment=$column.columnComment)
+            #end
+            #if($parentheseIndex != -1)
+            @Excel(name = "${comment}" , readConverterExp = "$column.readConverterExp()")
+            #elseif($column.javaType == 'Date' || $column.javaType == 'LocalDate' || $column.javaType =='LocalDateTime')
+            @Excel(name = "${comment}" , width = 30, dateFormat = "yyyy-MM-dd")
+            @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+            #elseif($column.javaType == 'Time')
+            @JsonFormat(pattern = "HH:mm:ss")
+            #else
+            @Excel(name = "${comment}")
+            #end
+        @ApiModelProperty("$column.columnComment")
+        private $column.javaType $column.javaField;
+        #end
+    #end
 
 }

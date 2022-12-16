@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        .home {
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(107.34deg,
+                    rgba(235, 0, 255, 0.03) 0.31%,
+                    rgba(0, 240, 255, 0.12) 100%);
+        }
+
+        .home .inner {
+            background: #ffffff;
+            border: 5px solid #c2ebff;
+            border-radius: 20px;
+            width: 800px;
+            height: 500px;
+        }
+
+        .login-title {
+            position: absolute;
+            top: 50px;
+            width: 100%;
+            left: 0;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-s {
+            justify-content: center;
+            align-items: center;
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        label {
+            width: 100px;
+            display: inline-block;
+        }
+
+        .button {
+            width: 100%;
+            height: 44px;
+            left: 213px;
+            top: 326px;
+            background: #1F87FF;
+            border-radius: 2px;
+            color: white;
+            cursor: pointer;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 374px;
+            height: 42px;
+            border: 1px solid #E3E3E3;
+            border-radius: 2px;
+            flex: none;
+            order: 1;
+            flex-grow: 0;
+            margin-bottom: 32px;
+            padding: 0 20px;
+        }
+
+        .nav-item {
+            width: 217px;
+            height: 94px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .bg-green {
+            background-color: #B3FAFF;
+        }
+
+        .bg-red {
+            background-color: #FFB3B3;
+        }
+
+        .bg-pink {
+            background-color: #D0B3FF;
+        }
+
+        .bg-yellow {
+            background-color: #CBFFB3;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            row-gap: 20px;
+            column-gap: 20px;
+        }
+
+        a {
+            color: unset;
+            text-decoration: none;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: inline-block;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <div class="home flex flex-s">
+            <div class="inner flex flex-s ">
+                <div class="grid">
+                    <div class="nav-item bg-green">
+                        <a href="./manager.html">管理基站</a>
+                    </div>
+                    <div class="nav-item bg-yellow">
+                        <a href="./update.html">基站升级</a>
+                    </div>
+                    <div class="nav-item bg-pink" onclick="restart()">
+                        <a href="javascript:void(0)">重启基站</a>
+                    </div>
+                    <div class="nav-item bg-red">
+                        <a href="./index.html">退出登陆</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    let url = "restart"
+    function restart() {
+        var httpRequest = new XMLHttpRequest();
+        httpRequest.open('GET', url, true);
+        httpRequest.send();
+        httpRequest.onreadystatechange = function () {
+            if (httpRequest.readyState == 4 && httpRequest.status == 200) {
+                var data = JSON.parse(httpRequest.responseText);
+                if (!!data.data) {
+                    alert("重启成功")
+                }
+            }
+        };
+    }  
+</script>
+
+</html>

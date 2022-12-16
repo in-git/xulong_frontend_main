@@ -21,25 +21,39 @@ public class GoodsInfoRspBO {
 
     private Long updateTime;
 
-    /** 商品名称 */
+    /**
+     * 商品名称
+     */
     private String goodsName;
 
-    /** 条形码 */
+    /**
+     * 条形码
+     */
     private String barCode;
 
-    /** 计价单位 */
+    /**
+     * 计价单位
+     */
     private String salesUnit;
 
-    /** 零售价 */
+    /**
+     * 零售价
+     */
     private BigDecimal retailPrice;
 
-    /** 会员价 */
+    /**
+     * 会员价
+     */
     private BigDecimal memberPrice;
 
-    /** 促销价 */
+    /**
+     * 促销价
+     */
     private BigDecimal salePrice;
 
-    /** 二维码URL */
+    /**
+     * 二维码URL
+     */
     private String qrcodeUrl;
 
     /**

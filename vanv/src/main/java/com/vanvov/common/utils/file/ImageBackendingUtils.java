@@ -69,7 +69,7 @@ public class ImageBackendingUtils {
      */
     private static final int DEFAULT_QR_CODE_MARGIN = 2;
 
-    private static final String TEXT_FONTFAMILY_DEFAULT = "微软雅黑";
+    private static final String TEXT_FONT_FAMILY_DEFAULT = "微软雅黑";
 
     private static final int TEXT_FONTSIZE_DEFAULT = 12;
 
@@ -169,7 +169,7 @@ public class ImageBackendingUtils {
      * @param height  区域高度
      * @param bgColor 背景色（字符串）
      */
-    private static void setColor(Graphics2D g2d, int width, int height, Color bgColor) throws NoSuchFieldException, IllegalAccessException {
+    private static void setColor(Graphics2D g2d, int width, int height, Color bgColor) {
         g2d.setColor(bgColor);
 
         // 填充整个屏幕
@@ -896,7 +896,7 @@ public class ImageBackendingUtils {
         }
 
         if (StringUtils.isEmpty(strFontFamily)) { //多数情况
-            fontForText = new Font(TEXT_FONTFAMILY_DEFAULT, iFontStyle, iFontSize);
+            fontForText = new Font(TEXT_FONT_FAMILY_DEFAULT, iFontStyle, iFontSize);
         } else {
             if (strFontFamily.toLowerCase().equals("zfull")) {
                 fontForText = new Font("Zfull-GB", iFontStyle, iFontSize);
@@ -940,7 +940,7 @@ public class ImageBackendingUtils {
         int iMiniOffset_X = (iTextRectWidth - iTextLength) / 2, iMiniOffset_Y = (iTextRectHeight - iFontSize) / 2 + (int) (iFontSize * (5.0 / 6)); //
         int iFinalX = iX + iMiniOffset_X, iFinalY = iY + iMiniOffset_Y;
 
-        if (iFontSize >= 18 && iFontSize <= 24) {
+        if (iFontSize >= 12 && iFontSize <= 24) {
             iFinalY += 4;
         }
 
@@ -1100,7 +1100,7 @@ public class ImageBackendingUtils {
                 Field fieldBGColor = Color.class.getField(strBGColor);
                 colorQrBG = (Color) fieldBGColor.get(null);
             } else {
-                colorQrBG = new Color(0, 0, 0, 0); //...
+                colorQrBG = new Color(0, 0, 0, 0); //同上
             }
         } else {
             colorQrBG = Color.WHITE;
