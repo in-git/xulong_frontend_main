@@ -37,8 +37,8 @@ module.exports = {
     open: true,
     proxy: {
       [process.env.VUE_APP_BASE_API]: {
-        // target: `http://localhost:9020/epts-api`,
-        target: `http://192.168.0.96:9020/epts-api`,
+        target: `http://localhost:9020/epts-api`,
+        // target: `http://192.168.0.96:9020/epts-api`,
         changeOrigin: true,
         pathRewrite: {
           ["^" + process.env.VUE_APP_BASE_API]: "",

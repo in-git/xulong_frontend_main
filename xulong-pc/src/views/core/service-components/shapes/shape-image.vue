@@ -7,7 +7,7 @@
       <ConfigPanel title="图形配置">
         <el-switch
           v-model="comparison"
-          active-text=" 算法优化图"
+          active-text=" 算法优化"
           inactive-text="原图"
         >
         </el-switch>
@@ -93,11 +93,13 @@ export default {
   },
   mounted() {
     var currentObject = getById.call(this, this.id);
+    if (!currentObject) return;
     currentObject.cache.source = currentObject.src;
 
     /* 当文件上传上来的时候 */
     this.$bus.$on("upload", () => {
       var currentObject = getById.call(this, this.id);
+      if (!currentObject.cache) return;
       currentObject.cache.source = currentObject.src;
       this.showConfig = true;
       this.comparison = false;
@@ -110,6 +112,7 @@ export default {
       currentObject.src = currentObject.cache.source;
       this.comparison = false;
     },
+    /* 转成黑白 */
     toBlack() {
       var currentObject = getById.call(this, this.id);
       var canvas = document.getElementById("image-canvas");
@@ -158,7 +161,7 @@ export default {
     deleteImageSrc() {
       this.showConfig = false;
       var currentObject = getById.call(this, this.id);
-      currentObject.src=""
+      currentObject.src = "";
       currentObject.cache = {
         /* 源地址 */
         source: "",
