@@ -60,7 +60,7 @@
     <el-dialog
       title="翻译"
       :visible.sync="translateFile.show"
-      width="30%"
+      width="600px"
       @close="translateFile.show = false"
     >
       <div>

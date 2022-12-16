@@ -16,6 +16,7 @@ export default {
     var lang = getItem("lang");
     var mapUrl =
       "http://192.168.0.96:9020/epts-api/profile/language/language.json";
+      // "http://localhost:9020/epts-api/profile/language/language.json";
     var { data } = await get(mapUrl);
     setLangMap.call(this, data);
     if (!lang) {
