@@ -29,7 +29,7 @@ import {
 } from "@/api/index";
 
 import * as echarts from "echarts";
-
+import { get } from "axios";
 export default {
   name: "index",
   data() {
@@ -88,10 +88,10 @@ export default {
       getPriceTagStatus().then((res) => {
         let data = res.data;
         let datas = [
-          { value: data.v1, name: "在线" },
-          { value: data.v2, name: "离线" },
+          { value: data.v1, name: this.t["在线"] },
+          { value: data.v2, name: this.t["离线"] },
         ];
-        let option = this.getPullListOption("价签状态", datas, [
+        let option = this.getPullListOption(this.t["价签状态"], datas, [
           "#28AEB0",
           "#ff0000",
         ]);
@@ -105,10 +105,10 @@ export default {
       getStationStatus().then((res) => {
         let data = res.data;
         let datas = [
-          { value: data.v1, name: "在线" },
-          { value: data.v2, name: "离线" },
+          { value: data.v1, name: this.t["在线"] },
+          { value: data.v2, name: this.t["离线"] },
         ];
-        let option = this.getPullListOption("基站状态", datas, [
+        let option = this.getPullListOption(this.t["基站状态"], datas, [
           "#28AEB0",
           "#ff0000",
         ]);
@@ -139,13 +139,13 @@ export default {
     getPriceTagChangeOption(times, datas) {
       return {
         title: {
-          text: "价签跳频",
+          text: this.t["价签跳频"],
         },
         tooltip: {
           trigger: "axis",
         },
         legend: {
-          data: ["价签跳频"],
+          data: [this.t["价签跳频"]],
         },
         color: ["#00d9ff"],
         grid: {

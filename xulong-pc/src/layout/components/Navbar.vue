@@ -27,9 +27,9 @@
         </div>
         <el-dropdown-menu slot="dropdown">
           <el-dropdown-item
-            v-for="(item, key) in langList"
+            v-for="(item, key) in langMap"
             :key="key"
-            @click.native="translate(item.value)"
+            @click.native="translate(item)"
           >
             {{ item.value }}
           </el-dropdown-item>
@@ -60,12 +60,12 @@
     <el-dialog
       title="翻译"
       :visible.sync="translateFile.show"
-      width="30%"
+      width="600px"
       @close="translateFile.show = false"
     >
-    <div>
-      <fileUpload/>
-    </div>
+      <div>
+        <fileUpload path="/v2/sys/api/language" :fileType="['xls']"/>
+      </div>
       <span slot="footer">
         <el-button @click="translateFile.show = false">Cancel</el-button>
         <el-button type="primary" @click="">OK</el-button>
@@ -129,10 +129,11 @@ export default {
         return this.$store.state.settings.topNav;
       },
     },
+    ...mapGetters(["langMap"]),
   },
   methods: {
-    translate(lang) {
-      setItem("lang", lang);
+    translate({ resource }) {
+      setItem("lang", resource);
       location.reload();
     },
     toggleSideBar() {

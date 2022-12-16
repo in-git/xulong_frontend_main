@@ -9,7 +9,7 @@ const state = {
   },
   device: "desktop",
   size: Cookies.get("size") || "medium",
-  lang: "",
+  langMap: [],
 };
 
 const mutations = {
@@ -35,7 +35,7 @@ const mutations = {
     Cookies.set("size", size);
   },
   /* 设置语言 */
-  SET_LANG: (state, lang) => {
+  SET_LANGMAP: (state, lang) => {
     state.lang = lang;
   },
 };

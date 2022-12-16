@@ -8,13 +8,17 @@
 import { setSourceLanguage } from "./i18n";
 import { getItem, setItem } from "./utils/storage";
 import { get } from "axios";
-
+import { setLangMap } from "./store/utils/app";
 export default {
   name: "App",
-  beforeCreate() {
+  async beforeCreate() {
     /* 当没有设置语言时，设置语言 */
     var lang = getItem("lang");
-    let url = `http://wven.oss-cn-hangzhou.aliyuncs.com/xulong/`;
+    var mapUrl =
+      "http://192.168.0.96:9020/epts-api/profile/language/language.json";
+      // "http://localhost:9020/epts-api/profile/language/language.json";
+    var { data } = await get(mapUrl);
+    setLangMap.call(this, data);
     if (!lang) {
       setItem("lang", "zh");
       lang = "zh";
@@ -22,7 +26,7 @@ export default {
     } else {
       this.$i18n.locale = lang;
     }
-    get(url + `${lang}.json`).then((res) => {
+    get(lang).then((res) => {
       setSourceLanguage.call(this, lang, res.data);
     });
   },
