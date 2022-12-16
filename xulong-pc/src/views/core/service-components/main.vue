@@ -249,9 +249,9 @@
               >
               </textarea>
             </div>
-            <!-- 
+            <!--
               ******
-                end 
+                end
               ******
             -->
             <!-- 单个图形宽高配置 -->
@@ -341,7 +341,7 @@
     <image-box v-if="imageBox.show" />
 
     <!-- 迷你工具箱 -->
-    
+
   </div>
 </template>
 
@@ -376,7 +376,7 @@ import {
 } from "../mixin/utils";
 import { getById } from "../mixin/store.utils";
 import { setPageType } from "../mixin/addon.store";
-import XHelp from "@/views/components/x-help.vue";
+import XHelp from "@/components/Help/index";
 import staticImage from "../data/static";
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {

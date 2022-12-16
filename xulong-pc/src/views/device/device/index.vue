@@ -592,7 +592,7 @@
 </template>
 
 <script>
-import xHelp from "@/views/components/x-help.vue";
+import xHelp from "@/components/Help/index.vue";
 import data from "./device";
 import "in-less";
 import FileUpload from "@/components/FileUpload/index.vue";

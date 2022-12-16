@@ -14,7 +14,12 @@
     />
     <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
 
-    <div class="right-menu flex">
+    <div class="right-menu flex gc-4">
+      <div class="relative">
+        <el-button type="text" @click="translateFile.show = true"
+          >更新翻译</el-button
+        >
+      </div>
       <el-dropdown trigger="click">
         <div class="cursor-pointer mr-4">
           <span>语言选择</span>
@@ -51,6 +56,21 @@
         </el-dropdown-menu>
       </el-dropdown>
     </div>
+    <!-- 添加翻译 -->
+    <el-dialog
+      title="翻译"
+      :visible.sync="translateFile.show"
+      width="30%"
+      @close="translateFile.show = false"
+    >
+    <div>
+      <fileUpload/>
+    </div>
+      <span slot="footer">
+        <el-button @click="translateFile.show = false">Cancel</el-button>
+        <el-button type="primary" @click="">OK</el-button>
+      </span>
+    </el-dialog>
   </div>
 </template>
 
@@ -65,6 +85,8 @@ import Search from "@/components/HeaderSearch";
 import { getVersion } from "@/api/index";
 import { langList } from "../../i18n";
 import { setItem } from "../../utils/storage";
+
+import fileUpload from "../../components/FileUpload/index";
 export default {
   components: {
     Breadcrumb,
@@ -73,11 +95,15 @@ export default {
     Screenfull,
     SizeSelect,
     Search,
+    fileUpload,
   },
   data() {
     return {
       version: "",
       langList,
+      translateFile: {
+        show: false,
+      },
     };
   },
   created() {
@@ -129,7 +155,7 @@ export default {
 
 <style lang="scss" scoped>
 .navbar {
-  height: 60px;
+  height: 48px;
   overflow: hidden;
   position: relative;
   background: #fff;

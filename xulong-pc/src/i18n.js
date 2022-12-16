@@ -69,6 +69,5 @@ export const i18n = new VueI18n({
   messages: {},
 });
 export const setSourceLanguage = function (lang, message) {
-  console.log(lang, message);
   i18n.setLocaleMessage(lang, { ...message });
 };
