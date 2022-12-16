@@ -1,9 +1,12 @@
 package com.vanvov.framework.manager;
 
+import cn.hutool.core.io.FileUtil;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.mqtt.client.MqttService;
 import com.vanvov.quartz.service.ISysJobService;
 import com.vanvov.system.service.ISysConfigService;
 import com.vanvov.system.service.ISysDictTypeService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -13,27 +16,42 @@ import org.springframework.stereotype.Component;
  * @author: Mao
  * @create: 2021-06-07 17:29
  */
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Component
 public class StartManager implements CommandLineRunner {
 
-	@Autowired
-	private ISysConfigService sysConfigService;
+    private final ISysConfigService sysConfigService;
 
-	@Autowired
-	private ISysJobService sysJobService;
+    private final ISysJobService sysJobService;
 
-	@Autowired
-	private ISysDictTypeService sysDictTypeService;
+    private final ISysDictTypeService sysDictTypeService;
 
-	@Autowired
-	private MqttService mqttService;
+    private final MqttService mqttService;
 
-	@Override
-	public void run(String... args) throws Exception {
-		sysConfigService.loadingConfigCache();
-		sysDictTypeService.loadingDictCache();
-		sysJobService.init();
+    @Override
+    public void run(String... args) throws Exception {
 
-		mqttService.init();
-	}
+        sysConfigService.loadingConfigCache();
+
+        sysDictTypeService.loadingDictCache();
+
+        sysJobService.init();
+
+        mqttService.init();
+
+        // 创建相关文件目录
+
+        FileUtil.mkdir(VanvConfig.getProfile());
+
+		FileUtil.mkdir(VanvConfig.getAvatarPath());
+
+		FileUtil.mkdir(VanvConfig.getUploadPath());
+
+		FileUtil.mkdir(VanvConfig.getDownloadPath());
+
+		FileUtil.mkdir(VanvConfig.getUpgradePath());
+
+		FileUtil.mkdir(VanvConfig.getLanguagePath());
+    }
+
 }
