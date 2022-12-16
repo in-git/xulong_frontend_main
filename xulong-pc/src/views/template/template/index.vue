@@ -7,10 +7,10 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="模板名称" prop="templateName">
+      <el-form-item :label="t['模板名称']" prop="templateName">
         <el-input
           v-model="queryParams.templateName"
-          placeholder="请输入模板名称"
+          :placeholder="t['请输入模板名称id']"
           clearable
           size="small"
           @keyup.enter.native="handleQuery"
@@ -22,7 +22,7 @@
           icon="el-icon-search"
           size="mini"
           @click="handleQuery"
-          >搜索</el-button
+          >{{ t["搜索"] }}</el-button
         >
         <el-button icon="el-icon-refresh" size="mini" @click="resetQuery"
           >重置</el-button
@@ -63,8 +63,8 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['template:template:remove']"
-          >删除</el-button
-        >
+          >{{ t["删除"] }}
+        </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -75,8 +75,8 @@
           :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['template:template:export']"
-          >导出</el-button
-        >
+          >导出
+        </el-button>
       </el-col>
       <right-toolbar
         :showSearch.sync="showSearch"
@@ -105,14 +105,14 @@
         v-if="columns[1].visible"
       />
       <el-table-column
-        label="模板名称"
+        :label="t['模板名称']"
         align="center"
         prop="templateName"
         v-if="columns[2].visible"
       />
 
       <el-table-column
-        label="价签分辨率"
+        :label="t['价签分辨率']"
         align="center"
         prop="resolution"
         v-if="columns[3].visible"
@@ -129,7 +129,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="价签颜色"
+        :label="t['价签颜色']"
         align="center"
         prop="templateColor"
         v-if="columns[4].visible"
@@ -152,7 +152,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="操作"
+        label=" "
         align="center"
         class-name="small-padding fixed-width"
       >
@@ -163,7 +163,7 @@
             icon="el-icon-delete"
             @click="handleDelete(scope)"
             v-hasPermi="['template:template:remove']"
-            >删除</el-button
+            >{{t['删除']}}</el-button
           >
           <el-button
             size="mini"
@@ -301,6 +301,7 @@ export default {
         templateStatus: undefined,
         templateData: undefined,
       },
+      t: undefined,
       // 列信息
       columns: [
         { key: 0, label: `主键`, visible: false },
@@ -331,7 +332,7 @@ export default {
       },
       tagResolutionOptions: [],
       tagColorOptions: [],
-      resolutionList:[]
+      resolutionList: [],
     };
   },
   created() {
@@ -343,7 +344,8 @@ export default {
       this.tagResolutionOptions = response.data;
     });
     this.getList();
-    this.listResolution()
+    this.listResolution();
+    this.t = this.$t("templateManagement");
   },
   methods: {
     /* 获取所有尺寸 */
@@ -481,7 +483,7 @@ export default {
         "警告",
         {
           confirmButtonText: "确定",
-          cancelButtonText: "取消",
+          cancelButtonText: this.t["取消"],
           type: "warning",
         }
       )
