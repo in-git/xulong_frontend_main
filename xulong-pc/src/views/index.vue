@@ -29,7 +29,7 @@ import {
 } from "@/api/index";
 
 import * as echarts from "echarts";
-
+import { get } from "axios";
 export default {
   name: "index",
   data() {
@@ -139,7 +139,7 @@ export default {
     getPriceTagChangeOption(times, datas) {
       return {
         title: {
-          text:this.t["价签跳频"] ,
+          text: this.t["价签跳频"],
         },
         tooltip: {
           trigger: "axis",
