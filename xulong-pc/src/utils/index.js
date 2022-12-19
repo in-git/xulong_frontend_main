@@ -393,9 +393,9 @@ export function isNumberStr(str) {
   return /^[+-]?(0|([1-9]\d*))(\.\d+)?$/g.test(str);
 }
 /* 复制文本 */
-export function copyText(item) {
+export function copyText(string) {
   let span = document.createElement("span");
-  let Text = document.createTextNode(item);
+  let Text = document.createTextNode(string);
   span.appendChild(Text);
   document.body.appendChild(span);
   window.getSelection().selectAllChildren(span);

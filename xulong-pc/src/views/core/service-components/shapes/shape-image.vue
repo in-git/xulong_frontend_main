@@ -23,6 +23,14 @@
             @click="downloadDitheredSrc"
           ></el-button>
         </el-tooltip>
+        <el-tooltip content="复制BASE64" placement="right">
+          <el-button
+            size="mini"
+            icon="el-icon-camera-solid"
+            circle
+            @click="copyBase64"
+          ></el-button>
+        </el-tooltip>
         <el-tooltip content="下载原图" placement="bottom">
           <el-button
             size="mini"
@@ -58,14 +66,17 @@
         打开图库
       </el-button>
     </ConfigPanel>
-    <ConfigPanel title="base64">
-      <el-input
-        type="textarea"
-        placeholder="请输入内容"
-        :autosize="{ minRows: 2, maxRows: 4 }"
-        v-model="base64"
-      >
-      </el-input>
+    <ConfigPanel title="base64" :align="'top'">
+      <div>
+        <el-input
+          type="textarea"
+          placeholder="请输入内容"
+          :autosize="{ minRows: 2, maxRows: 4 }"
+          v-model="base64"
+        >
+        </el-input>
+      </div>
+      <el-button class="mt-2" @click="toImage">转换</el-button>
     </ConfigPanel>
 
     <canvas id="image-canvas" hidden></canvas>
@@ -79,7 +90,7 @@ import empty from "../../components/empty.vue";
 import ConfigPanel from "../../components/config-panel.vue";
 import { closeImageBox, showImageBox } from "../../mixin/addon.store";
 import { dithered } from "@/api/tool/image";
-import { downloadFile } from "@/utils";
+import { downloadFile, copyText } from "@/utils";
 export default {
   components: { empty, ConfigPanel },
   computed: {
@@ -116,6 +127,18 @@ export default {
     });
   },
   methods: {
+    /* 复制base64 */
+    copyBase64() {
+      var currentObject = getById.call(this, this.id);
+      copyText(currentObject.src);
+      this.$message.success("成功复制base64");
+    },
+    /* base64转图片 */
+    toImage() {
+      var currentObject = getById.call(this, this.id);
+      currentObject.src = this.base64;
+      this.showConfig=!this.showConfig
+    },
     /* 复原图片 */
     resetImage() {
       var currentObject = getById.call(this, this.id);
@@ -244,10 +267,6 @@ export default {
       } else {
         this.resetImage();
       }
-    },
-    base64(base64) {
-      var currentObject = getById.call(this, this.id);
-      currentObject.src = base64;
     },
   },
 };

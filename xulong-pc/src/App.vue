@@ -12,11 +12,13 @@ import { setLangMap } from "./store/utils/app";
 export default {
   name: "App",
   async beforeCreate() {
+    console.log(process.env);
     /* 当没有设置语言时，设置语言 */
     var lang = getItem("lang");
-    var mapUrl =
-      "http://192.168.0.96:9020/epts-api/profile/language/language.json";
-      // "http://localhost:9020/epts-api/profile/language/language.json";
+    var host = process.env.VUE_APP_BASE_HOST;
+    console.log(host);
+    var mapUrl = `${host}/epts-api/profile/language/language.json`;
+    // "http://localhost:9020/epts-api/profile/language/language.json";
     var { data } = await get(mapUrl);
     setLangMap.call(this, data);
     if (!lang) {
