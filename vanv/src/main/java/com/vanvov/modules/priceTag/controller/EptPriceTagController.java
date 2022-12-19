@@ -389,8 +389,7 @@ public class EptPriceTagController extends BaseController {
         EptGoods goods = iEptGoodsService.getById(goodsId);
         if (goods == null) throw new CustomException("请先选定绑定商品后再执行操作");
 
-        Map<String, Object> obj = SpringUtils.getBean(GoodsUtils.class).goodsInformation(goods);
-
+        Map<String, Object> obj = SpringUtils.getBean(GoodsUtils.class).goodsExpands(goods);
         // 渲染静态模板
         BufferedImage image = ImageDrawUtils.json2image(object, false);
         // 绘制动态属性

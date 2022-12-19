@@ -309,7 +309,7 @@ public class SendServiceImpl implements SendService {
                     // 拷贝数据
                     ImageIO.write(tmp, "bmp", out);
                     //读取完整的商品数据
-                    Map<String, Object> obj = goodsUtils.goodsInformation(eptGoods);
+                    Map<String, Object> obj = goodsUtils.goodsExpands(eptGoods);
 
                     ByteArrayInputStream input = new ByteArrayInputStream(out.toByteArray());
                     BufferedImage buffer = ImageIO.read(input);
@@ -392,7 +392,7 @@ public class SendServiceImpl implements SendService {
         try {
             BufferedImage image = ImageDrawUtils.json2image(object, false);
 
-            Map<String, Object> obj = goodsUtils.goodsInformation(goods);
+            Map<String, Object> obj = goodsUtils.goodsExpands(goods);
             // 绘制动态属性
             ImageDrawUtils.json2image(ImageDrawUtils.json2templates(object), obj, image);
             // 颜色
@@ -460,7 +460,7 @@ public class SendServiceImpl implements SendService {
         // 服务器前缀
         String ip = config.getUrlInIP();
         // 商品完整信息
-        Map<String, Object> obj = goodsUtils.goodsInformation(goods);
+        Map<String, Object> obj = goodsUtils.goodsExpands(goods);
 
         for (final EptPriceTag t : tags) {
 
@@ -575,7 +575,7 @@ public class SendServiceImpl implements SendService {
                     // goods
                     EptGoods goodsObj = mGoods.get(t.getGoodLineCode());
                     // goods info
-                    Map<String, Object> obj = goodsUtils.goodsInformation(goodsObj);
+                    Map<String, Object> obj = goodsUtils.goodsExpands(goodsObj);
                     // priceTag
                     EptPriceTag tag = mPriceTag.get(t.getTagCode());
                     // template

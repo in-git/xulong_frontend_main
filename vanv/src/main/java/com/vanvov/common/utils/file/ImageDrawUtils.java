@@ -235,32 +235,29 @@ public class ImageDrawUtils {
             shapeType = template.getShapeClass();
             // 条形码
             if ("d-barcode".equalsIgnoreCase(shapeType)) {
-                String code = (String) goods.get(template.getDesc());
+                String code = (String) goods.get(template.getFieldCode());
                 template.setText(StrUtil.isNotEmpty(code) ? code : "http://www.xl-scan.cn/");
                 ImageBackendingUtils.barcodeDraw(image, template);
                 continue;
             }
             //  二维码
             if ("d-qrcode".equalsIgnoreCase(shapeType)) {
-                String url = (String) goods.get(template.getDesc());
+                String url = (String) goods.get(template.getFieldCode());
                 template.setText(StrUtil.isNotEmpty(url) ? url : "http://www.xl-scan.cn/");
                 ImageBackendingUtils.qrcodeDraw(image, template);
                 continue;
             }
             if ("d-text".equalsIgnoreCase(shapeType)) {
-                String name = template.getDesc();
+                String name = template.getFieldCode();
+                String value = " ";
                 if (goods.containsKey(name)) {
-
                     Object obj = goods.get(name);
-
-                    String value = obj == null ? " " : String.valueOf(obj);
-
-                    String text = template.getText();
-                    // 替换商品内容
-                    text = text.replaceAll("\\{\\{.+}}", value);
-
-                    template.setText(text);
+                    value = obj == null ? " " : String.valueOf(obj);
                 }
+                String text = template.getText();
+                // 替换商品内容
+                text = text.replaceAll("\\{\\{.+}}", value);
+                template.setText(text);
                 ImageBackendingUtils.textDraw(image, template);
             }
         }
