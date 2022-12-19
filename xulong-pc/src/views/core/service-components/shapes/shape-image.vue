@@ -58,6 +58,15 @@
         打开图库
       </el-button>
     </ConfigPanel>
+    <ConfigPanel title="base64">
+      <el-input
+        type="textarea"
+        placeholder="请输入内容"
+        :autosize="{ minRows: 2, maxRows: 4 }"
+        v-model="base64"
+      >
+      </el-input>
+    </ConfigPanel>
 
     <canvas id="image-canvas" hidden></canvas>
   </div>
@@ -89,6 +98,7 @@ export default {
         },
       ],
       sourceImage: "",
+      base64: "",
     };
   },
   mounted() {
@@ -234,6 +244,10 @@ export default {
       } else {
         this.resetImage();
       }
+    },
+    base64(base64) {
+      var currentObject = getById.call(this, this.id);
+      currentObject.src = base64;
     },
   },
 };
