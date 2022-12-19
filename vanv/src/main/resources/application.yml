@@ -262,13 +262,14 @@ feign:
 
 # 多语言解析预定义
 languages:
-  - name: 中文
-    iso: zh
-  - name: 英文
-    iso: en
-  - name: 俄文
-    iso: ru
-  - name: 西班牙
-    iso: es
-  - name: 葡萄牙
-    iso: pl
+  values:
+    - name: 中文
+      iso: zh
+    - name: 英文
+      iso: en
+    - name: 俄文
+      iso: ru
+    - name: 西班牙
+      iso: es
+    - name: 葡萄牙
+      iso: pl
