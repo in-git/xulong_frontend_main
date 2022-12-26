@@ -70,7 +70,7 @@ public class GoodsUtils {
         }
         List<String> strings = goodsFields();
         List<EptGoodsExpand> expands = eptGoodsExpandService.list(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goods.getGoodsId()));
-        Map<Long, String> mExpands = expands.stream().filter(t -> t.getFieldId() != null && StringUtils.isNotBlank(t.getValue())).collect(Collectors.toMap(EptGoodsExpand::getFieldId, EptGoodsExpand::getValue, (v1, v2) -> v1));
+        Map<Long, String> mExpands = expands.stream().filter(t -> t.getFieldId() != null).collect(Collectors.toMap(EptGoodsExpand::getFieldId, t -> StringUtils.isBlank(t.getValue()) ? " " : t.getValue(), (v1, v2) -> v1));
         // 存储字段与值
         Map<String, Object> obj = new HashMap<>();
 

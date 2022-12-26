@@ -5,8 +5,7 @@ package com.vanvov.common.constant;
  *
  * @author vanv
  */
-public class Constants
-{
+public class Constants {
     /**
      * UTF-8 字符集
      */
@@ -106,8 +105,9 @@ public class Constants
      */
     public static final String LANGUAGE_MAP_NAME = "language";
 
+
     public static final String QB = "qb";
 
-	public static final int EXCEL_MAX_ROW = 10000;
+    public static final int EXCEL_MAX_ROW = 10000;
 
 }

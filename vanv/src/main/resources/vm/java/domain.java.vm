@@ -11,9 +11,10 @@ import ${import};
 #end
 
 /**
- *@authoer: vanvov
- *@createDate: ${DATE} ${TIME}
- *@description: ${functionName}对象 ${tableName}
+ * ${functionName}对象 ${tableName}
+ *
+ * @author ${author}
+ * @date ${datetime}
  */
 @Data
 @NoArgsConstructor

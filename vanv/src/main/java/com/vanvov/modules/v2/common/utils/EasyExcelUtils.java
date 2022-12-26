@@ -40,6 +40,22 @@ public final class EasyExcelUtils {
     }
 
     /**
+     * 动态模板
+     *
+     * @param sheetName 表名
+     * @param header    表头
+     */
+    public static byte[] exportExcel(String sheetName, List<List<String>> header) throws IOException {
+        Map<String, WriteCellStyle> styles = EasyExcelStyle.getStyles();
+        // 这个策略是 头是头的样式 内容是内容的样式 其他的策略可以自己实现
+        HorizontalCellStyleStrategy horizontalCellStyleStrategy = new HorizontalCellStyleStrategy(styles.get("header"), styles.get("data"));
+        try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            EasyExcel.write(out).registerWriteHandler(horizontalCellStyleStrategy).head(header).sheet(sheetName).doWrite(new ArrayList<>());
+            return out.toByteArray();
+        }
+    }
+
+    /**
      * @param bytes  数据的字节流
      * @param tClass 导入对象
      * @return list

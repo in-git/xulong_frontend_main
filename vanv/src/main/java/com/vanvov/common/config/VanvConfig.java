@@ -18,65 +18,69 @@ import org.springframework.stereotype.Component;
 @Accessors(chain = true)
 @Component
 @ConfigurationProperties(prefix = "vanv")
-public class VanvConfig
-{
-    /** 项目名称 */
+public class VanvConfig {
+    /**
+     * 项目名称
+     */
     private String name;
 
-    /** 版本 */
+    /**
+     * 版本
+     */
     private String version;
 
-    /** 版权年份 */
+    /**
+     * 版权年份
+     */
     private String copyrightYear;
 
-    /** 实例演示开关 */
+    /**
+     * 实例演示开关
+     */
     private boolean demoEnabled;
 
-    /** 上传路径 */
+    /**
+     * 上传路径
+     */
     @Getter
     private static String profile;
-
-    /** 获取地址开关 */
+    /**
+     * 获取地址开关
+     */
     @Getter
     private static boolean addressEnabled;
 
-    public void setProfile(String profile)
-    {
-		VanvConfig.profile = profile;
+    public void setProfile(String profile) {
+        VanvConfig.profile = profile;
     }
 
-    public void setAddressEnabled(boolean addressEnabled)
-    {
-		VanvConfig.addressEnabled = addressEnabled;
+    public void setAddressEnabled(boolean addressEnabled) {
+        VanvConfig.addressEnabled = addressEnabled;
     }
 
     /**
-     * 获取头像上传路径
+     * 头像上传路径
      */
-    public static String getAvatarPath()
-    {
+    public static String getAvatarPath() {
         return getProfile() + "/avatar";
     }
 
     /**
-     * 获取下载路径
+     * 下载路径
      */
-    public static String getDownloadPath()
-    {
-        return getProfile() + "/download/";
+    public static String getDownloadPath() {
+        return getProfile() + "/download";
     }
 
     /**
      * 获取上传路径
      */
-    public static String getUploadPath()
-    {
+    public static String getUploadPath() {
         return getProfile() + "/upload";
     }
 
     /**
-     * 获取价签升级文件的路径
-     * Added by zsj on Nov 17，2022 Thu 9:54
+     * 基站升级包路径
      */
     public static String getUpgradePath() {
         return getProfile() + "/upgrade";

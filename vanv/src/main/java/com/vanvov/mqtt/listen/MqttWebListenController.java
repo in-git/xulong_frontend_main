@@ -1,8 +1,8 @@
 package com.vanvov.mqtt.listen;
 
-import cn.hutool.json.JSONObject;
+import com.alibaba.fastjson.JSONObject;
 import com.vanvov.common.annotation.AuthIgnore;
-import com.vanvov.common.core.domain.AjaxResult;
+import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import lombok.RequiredArgsConstructor;
@@ -23,21 +23,21 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/mqtt")
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class MqttWebListenController {
-
     private final IEptStationService iEptStationService;
 
     @AuthIgnore
     @PostMapping("/listen")
-    public void listen(@RequestBody JSONObject jo) {
-        String station = jo.getStr("clientid");
-        String action = jo.getStr("event");
-        if ("client.connected".equals(action)) { //上线
-            iEptStationService.lambdaUpdate().set(EptStation::getStatus, 0)
-                    .eq(EptStation::getStationNum, station).update();
-        } else if ("client.disconnected".equals(action)) { //离线
-            iEptStationService.lambdaUpdate().set(EptStation::getStatus, 1)
-                    .eq(EptStation::getStationNum, station).update();
-        }
+    public void listen(@RequestBody JSONObject object) {
+        String station = object.getString("clientid");
+        String action = object.getString("event");
+
         log.info("{}发生事件{}", station, action);
+        if ("client.connected".equals(action)) { //上线
+            iEptStationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.ON_LINE.getValue()).eq(EptStation::getStationNum, station).update();
+            return;
+        }
+        if ("client.disconnected".equals(action)) { //离线
+            iEptStationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.OFF_LINE.getValue()).eq(EptStation::getStationNum, station).update();
+        }
     }
 }

@@ -1,30 +1,27 @@
 package com.vanvov.modules.station.service;
 
-import com.vanvov.modules.station.vo.EChartsLineVO;
-import com.vanvov.modules.station.vo.StatisticsVO;
+
+import java.util.List;
+import java.util.Map;
 
 public interface IndexService {
     /**
      * 统计下发队列状态数量
-     * @return
      */
-    StatisticsVO statPullList();
+    Map<String, Long> statPullList();
 
     /**
      * 统计价签在线状态
-     * @return
      */
-    StatisticsVO statPriceTagStatus();
+    Map<String, Long> statPriceTagStatus();
 
     /**
      * 统计基站在线状态
-     * @return
      */
-    StatisticsVO statStationStatus();
+    Map<String, Long> statStationStatus();
 
     /**
      * 统计7天价签跳频
-     * @return
      */
-    EChartsLineVO statPriceTagChange();
+    Map<String, List<String>> statPriceTagChange();
 }

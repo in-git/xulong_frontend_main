@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
-PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vanvov.modules.station.mapper.EptStationMapper">
-
-    <resultMap type="com.vanvov.modules.station.domain.EptStation" id="EptStationResult">
-        <result property="stationId" column="station_id"/>
+    <!-- 查询所有字段 -->
+    <resultMap id="BaseResultMap" type="com.vanvov.modules.station.domain.EptStation">
+        <id property="stationId" column="station_id"/>
         <result property="stationNum" column="station_num"/>
         <result property="stationName" column="station_name"/>
         <result property="stationIp" column="station_ip"/>
@@ -17,24 +15,52 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="createTime" column="create_time"/>
         <result property="updateBy" column="update_by"/>
         <result property="updateTime" column="update_time"/>
-        <result property="remark" column="remark"/>
     </resultMap>
+    <!-- 查询列表字段 -->
+    <resultMap id="VoResultMap" type="com.vanvov.modules.station.vo.EptStationVo">
+        <id property="stationId" column="station_id"/>
+        <result property="stationNum" column="station_num"/>
+        <result property="stationName" column="station_name"/>
+        <result property="stationIp" column="station_ip"/>
+        <result property="mac" column="mac"/>
+        <result property="status" column="status"/>
+        <result property="rangeTag" column="range_tag"/>
+        <result property="sendTimes" column="send_times"/>
+        <result property="createTime" column="create_time"/>
+        <!-- 未下发个数 -->
+        <association property="retainSend"
+                     javaType="java.lang.Integer"
+                     select="com.vanvov.modules.sendqueue.mapper.EptSendQueueMapper.getTodo"
+                     column="station_num=station_num"/>
 
+    </resultMap>
+    <!-- 列表字段 -->
     <sql id="selectEptStationVo">
-        p.station_id,p.station_num,p.station_name,p.station_ip,p.mac,p.status,p.range_tag,p.send_times,p.create_by,p.create_time,p.update_by,p.update_time,p.remark
-    </sql>
+        station_id
+        , station_num , station_name , station_ip , mac , status , range_tag , send_times , create_by , create_time , update_by , update_time      </sql>
 
-    <select id="listPage" resultType="com.vanvov.modules.station.vo.EptStationVo">
-        select <include refid="selectEptStationVo"/> from ept_station p
+    <select id="mListPage" resultMap="VoResultMap">
+        select
+        <include refid="selectEptStationVo"/>
+        from ept_station
         <where>
-            <if test="qb.stationName != null  and qb.stationName != ''">
-             and (p.station_name like concat('%', #{qb.stationName}, '%') or p.station_num like concat('%', #{qb.stationName}, '%'))
+
+            <if test="ew.stationName != null  and ew.stationName != ''">
+                and station_name like concat('%', #{ew.stationName}, '%')
             </if>
-            <if test="qb.status != null  and qb.status != ''"> and p.status = #{qb.status}</if>
+            <if test="ew.status != null  and ew.status != ''">
+                and status = #{ew.status}
+            </if>
         </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
+        </if>
     </select>
 
-    <update id="updateTimesAdd">
-        update ept_station set send_times = IFNULL(send_times,0) + 1 where station_num = #{stationNum}
-    </update>
+    <select id="getStationById" resultMap="VoResultMap" useCache="true">
+        select
+        <include refid="selectEptStationVo"/>
+        from ept_station where station_id = #{station_id}
+    </select>
 </mapper>

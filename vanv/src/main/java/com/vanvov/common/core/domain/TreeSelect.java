@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * Treeselect树结构实体类
+ * TreeSelect树结构实体类
  *
  * @author vanv
  */

@@ -1,21 +1,26 @@
 package com.vanvov.modules.resolution.mapper;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.vanvov.common.constant.Constants;
-import com.vanvov.modules.resolution.bo.EptResolutionQueryBo;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.modules.resolution.domain.EptResolution;
-import com.vanvov.common.core.page.BaseMapperPlus;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import org.apache.ibatis.annotations.Param;
-
+import java.util.List;
 /**
- * resolutionMapper接口
- *
- * @author 文龙
- * @date 2022-10-14
+ * @description 尺寸Mapper接口
+ * @author vanv
+ * @date 2022-12-23
+ * @version 1.0
  */
-public interface EptResolutionMapper extends BaseMapperPlus<EptResolution> {
+public interface EptResolutionMapper extends BaseMapper<EptResolution> {
+    /**
+     * @param page 分页信息
+     * @param vo 查询条件
+     */
+    IPage<EptResolutionVo> mListPage(IPage<EptResolutionVo> page, @Param("ew") EptResolutionVo vo);
 
-    Page<EptResolutionVo> listPage(Page<EptResolutionVo> page, @Param(Constants.QB) EptResolutionQueryBo bo);
-
+    /**
+     * @param vo 查询条件
+     */
+    List<EptResolutionVo> mListPage(@Param("ew") EptResolutionVo vo);
 }

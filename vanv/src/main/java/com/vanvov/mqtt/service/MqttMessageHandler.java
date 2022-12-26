@@ -1,8 +1,13 @@
 package com.vanvov.mqtt.service;
 
-import cn.hutool.json.JSONObject;
+import com.alibaba.fastjson.JSONObject;
 
+/**
+ * 根据 不同的主题转发到不同的消息处理器
+ */
 public interface MqttMessageHandler {
-
+    /**
+     * @param jo 接收到的消息
+     */
     void process(JSONObject jo);
 }

@@ -1,33 +1,26 @@
 package com.vanvov.modules.priceTag.mapper;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.vanvov.common.constant.Constants;
-import com.vanvov.modules.priceTag.bo.EptPriceTagQueryBo;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
-import com.vanvov.common.core.page.BaseMapperPlus;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
-import com.vanvov.modules.priceTag.bo.PriceTag;
 import org.apache.ibatis.annotations.Param;
-
 import java.util.List;
-
 /**
- * 价签管理Mapper接口
- *
+ * @description 价签Mapper接口
  * @author vanv
- * @date 2021-10-12
+ * @date 2022-12-25
+ * @version 1.0
  */
-public interface EptPriceTagMapper extends BaseMapperPlus<EptPriceTag> {
+public interface EptPriceTagMapper extends BaseMapper<EptPriceTag> {
+    /**
+     * @param page 分页信息
+     * @param vo 查询条件
+     */
+    IPage<EptPriceTagVo> mListPage(IPage<EptPriceTagVo> page, @Param("ew") EptPriceTagVo vo);
 
-    Page<EptPriceTagVo> listPage(Page<EptPriceTagVo> page, @Param(Constants.QB) EptPriceTagQueryBo bo);
-
-    void updateTagStatus(List<PriceTag> collect);
-
-    void updateTimesAdd(String tagCode);
-
-    // 更新价签刷新次数（By zsj on Nov 11, 2022 Fri 11:28）
-    void refreshTimesAdd(String tagCode);
-
-    // 价签的更新时间和刷新次数，一同更新（合并上述二功能，By zsj on Nov 15, 2022 Tue 15:25）
-    void refreshTimeAndTimes(String tagCode);
+    /**
+     * @param vo 查询条件
+     */
+    List<EptPriceTagVo> mListPage(@Param("ew") EptPriceTagVo vo);
 }

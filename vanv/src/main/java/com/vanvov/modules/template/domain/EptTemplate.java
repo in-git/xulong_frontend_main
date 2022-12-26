@@ -12,17 +12,19 @@ import java.io.Serializable;
 import java.util.Date;
 
 /**
- * 模板管理对象 ept_template
+ * 模版对象 ept_template
  *
  * @author vanv
- * @date 2022-03-11
+ * @date 2022-12-23
  */
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
 @TableName("ept_template")
 public class EptTemplate implements Serializable {
+
     private static final long serialVersionUID = 1L;
+
 
     /**
      * 主键
@@ -31,12 +33,12 @@ public class EptTemplate implements Serializable {
     private Long templateId;
 
     /**
-     * 模板Code
+     * 模板代码
      */
     private String templateCode;
 
     /**
-     * 编号
+     * 自动编号
      */
     private Integer autoNum;
 
@@ -48,7 +50,7 @@ public class EptTemplate implements Serializable {
     /**
      * 价签分辨率
      */
-    private Long templateResolution; //String
+    private Long templateResolution;
 
     /**
      * 价签颜色
@@ -69,6 +71,11 @@ public class EptTemplate implements Serializable {
      * 模板预览图(base64)
      */
     private String preview;
+
+    /**
+     * 缩放比例
+     */
+    private Float scale;
 
     /**
      * 创建者
@@ -94,14 +101,4 @@ public class EptTemplate implements Serializable {
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date updateTime;
 
-    /**
-     * 缩放比例（By zsj on Sep 23，2022 Fri 16:53）
-     */
-    private String scale;
-
-    /**
-     * 模板图片地址（By zsj on Sep 28，2022 Wed 9:55）
-     */
-    @TableField(value = "imgSrc", fill = FieldFill.INSERT_UPDATE)
-    private String imgSrc;
 }

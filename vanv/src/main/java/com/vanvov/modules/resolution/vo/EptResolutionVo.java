@@ -1,49 +1,88 @@
 package com.vanvov.modules.resolution.vo;
 
-import com.vanvov.common.annotation.Excel;
+import com.alibaba.excel.annotation.ExcelIgnore;
+import com.alibaba.excel.annotation.ExcelProperty;
+import com.alibaba.excel.annotation.write.style.ColumnWidth;
+import com.alibaba.excel.annotation.write.style.ContentRowHeight;
+import com.alibaba.excel.annotation.write.style.HeadRowHeight;
+import com.vanvov.modules.v2.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.v2.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+import java.io.Serializable;
 
 
 /**
- * resolution视图对象 mall_package
- *
- * @author 文龙
- * @date 2022-10-14
+ * @author vanv
+ * @version 1.0
+ * @description 尺寸视图对象
+ * @date 2022-12-23
  */
+@EqualsAndHashCode(callSuper = false)
+@HeadRowHeight(20)
+@ContentRowHeight(18)
+@ColumnWidth(25)
 @Data
-@ApiModel("resolution视图对象")
-public class EptResolutionVo {
-	private static final long serialVersionUID = 1L;
+@ApiModel("尺寸视图对象")
+public class EptResolutionVo extends PramsVo implements Serializable {
 
-	/** 主键 */
-	@ApiModelProperty("主键")
-	private Long resolutionId;
+    private static final long serialVersionUID = 1L;
 
-	/** 宽度 */
-	@Excel(name = "宽度")
-	@ApiModelProperty("宽度")
-	private Integer width;
-	/** 高度 */
-	@Excel(name = "高度")
-	@ApiModelProperty("高度")
-	private Integer height;
-	/** 尺寸描述 */
-	@Excel(name = "尺寸描述")
-	@ApiModelProperty("尺寸描述")
-	private String description;
-	/** 价签DPI */
-	@Excel(name = "价签DPI")
-	@ApiModelProperty("价签DPI")
-	private Long dpi;
-	/** 缩放尺寸 */
-	@Excel(name = "缩放尺寸")
-	@ApiModelProperty("缩放尺寸")
-	private String scale;
-	/** 是否需要翻转（0：无须；1：需要） */
-	@Excel(name = "是否需要翻转" , readConverterExp = "0=：无须；1：需要")
-	@ApiModelProperty("是否需要翻转（0：无须；1：需要）")
-	private Integer toRotate;
+    /**
+     * 主键
+     */
+    @ExcelIgnore
+    @ApiModelProperty("主键")
+    private Long resolutionId;
 
+    /**
+     * 宽度
+     */
+    @ApiModelProperty("宽度")
+    @FieldExecuteAttr(required = "宽度不能为空")
+    @ExcelProperty("宽度")
+    private Integer width;
+
+    /**
+     * 高度
+     */
+    @ApiModelProperty("高度")
+    @FieldExecuteAttr(required = "高度不能为空")
+    @ExcelProperty("高度")
+    private Integer height;
+
+    /**
+     * 尺寸描述
+     */
+    @ApiModelProperty("尺寸描述")
+    @FieldExecuteAttr
+    @ExcelProperty("尺寸描述")
+    private String description;
+
+    /**
+     * 价签DPI
+     */
+    @ApiModelProperty("价签DPI")
+    @FieldExecuteAttr
+    @ExcelProperty("价签DPI")
+    private Long dpi;
+
+    /**
+     * 缩放尺寸
+     */
+    @ApiModelProperty("缩放尺寸")
+    @FieldExecuteAttr(required = "缩放尺寸不能为空")
+    @ExcelProperty("缩放尺寸")
+    private String scale;
+
+    /**
+     * 是否需要翻转（0：无须；1：需要）
+     */
+    @ApiModelProperty("是否需要翻转（0：无须；1：需要）")
+    @FieldExecuteAttr(required = "是否需要翻转不能为空")
+    @ExcelProperty("是否需要翻转（0：无须；1：需要）")
+    private Integer toRotate;
 }

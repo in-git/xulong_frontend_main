@@ -7,5 +7,4 @@ package com.vanvov.modules.v2.common.service;
  */
 
 public interface ICommonService {
-
 }

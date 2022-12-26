@@ -1,348 +1,252 @@
 package com.vanvov.modules.template.controller;
 
-import cn.hutool.core.bean.BeanUtil;
-import cn.hutool.core.util.ObjectUtil;
-import cn.hutool.core.util.StrUtil;
+import cn.hutool.core.img.ImgUtil;
+import cn.hutool.core.util.IdUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
-import com.vanvov.common.core.controller.BaseController;
-import com.vanvov.common.core.domain.AjaxResult;
-import com.vanvov.common.core.page.TableDataInfo;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
-import com.vanvov.common.utils.file.ImageBackendingUtils;
 import com.vanvov.common.utils.file.ImageDrawUtils;
-import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.common.utils.spring.SpringUtils;
-import com.vanvov.framework.config.ServerConfig;
-import com.vanvov.modules.goods.goods.service.IEptGoodsService;
-import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
-import com.vanvov.modules.template.bo.EptTemplateAddBo;
-import com.vanvov.modules.template.bo.EptTemplateEditBo;
-import com.vanvov.modules.template.bo.EptTemplateQueryBo;
-import com.vanvov.modules.template.domain.*;
+import com.vanvov.modules.template.domain.EptTemplate;
+import com.vanvov.modules.template.json.EptBarCode;
+import com.vanvov.modules.template.json.EptCanvas;
+import com.vanvov.modules.template.json.EptQrCode;
+import com.vanvov.modules.template.json.EptTemplateJson;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 import com.vanvov.modules.v2.common.annotation.SuccessHandle;
 import com.vanvov.modules.v2.common.mqtt.service.SendService;
-import com.vanvov.modules.v2.common.mqtt.service.SendServiceImpl;
+import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
+import java.io.FileOutputStream;
 import java.io.IOException;
-import java.net.MalformedURLException;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
+import java.util.UUID;
 
 /**
- * 模板管理Controller
- *
  * @author vanv
- * @date 2022-03-11
+ * @version 1.0
+ * @description 模版控制器
+ * @date 2022-12-23
  */
-@Api(value = "模板管理控制器" , tags = {"模板管理管理" })
+
+@Api(value = "模版控制器", tags = {"模版管理"})
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 @RequestMapping("/template/template")
-public class EptTemplateController extends BaseController {
-
+public class EptTemplateController {
     private final IEptTemplateService iEptTemplateService;
-    private final IEptGoodsService iEptGoodsService;
-    private final ServerConfig serverConfig;
 
     /**
-     * 查询模板管理列表
+     * 查询模版
      */
-    @ApiOperation("查询模板管理列表")
+    @ApiOperation("查询模版")
     @PreAuthorize("@ss.hasPermi('template:template:list')")
     @GetMapping("/list")
-    public TableDataInfo<EptTemplateVo> list(@Validated EptTemplateQueryBo bo) {
-        return iEptTemplateService.queryPageList(bo);
+    public Object list(EptTemplateVo param) {
+        return iEptTemplateService.mListPage(param);
     }
 
     /**
-     * 导出模板管理列表
+     * 导出模版
      */
-    @ApiOperation("导出模板管理列表")
+    @ApiOperation("导出模版")
     @PreAuthorize("@ss.hasPermi('template:template:export')")
-    @Log(title = "模板管理" , businessType = BusinessType.EXPORT)
     @GetMapping("/export")
-    public AjaxResult<EptTemplateVo> export(@Validated EptTemplateQueryBo bo) {
-        List<EptTemplateVo> list = iEptTemplateService.queryList(bo);
-        ExcelUtil<EptTemplateVo> util = new ExcelUtil<>(EptTemplateVo.class);
-        //noinspection unchecked
-        return util.exportExcel(list, "模板管理");
+    public Object export(EptTemplateVo param) {
+        List<EptTemplateVo> list = iEptTemplateService.mList(param);
+        try {
+            byte[] bytes = EasyExcelUtils.exportExcel(list, EptTemplateVo.class, "模版", null);
+            String name = "/" + UUID.randomUUID() + "_模版.xlsx" ;
+            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
+            out.write(bytes);
+            out.close();
+            return name;
+        } catch (IOException e) {
+            throw new CustomException("仓库数据导出失败");
+        }
     }
 
     /**
-     * 获取模板管理详细信息
+     * 获取模版详细信息
      */
-    @ApiOperation("获取模板管理详细信息")
+    @ApiOperation("获取模版详细信息")
     @PreAuthorize("@ss.hasPermi('template:template:query')")
-    @GetMapping("/{id}")
-    public AjaxResult<EptTemplateVo> getInfo(@NotNull(message = "主键不能为空")
-                                             @PathVariable("id") Long id) {
-        EptTemplate info = iEptTemplateService.getById(id);
-        EptTemplateVo vo = null;
-        if (Objects.nonNull(info)) {
-            if (StrUtil.equals(info.getTemplateData(), "{}")) {
-                //当TemplateData为""或null时数据库会报错
-                info.setTemplateData(null);
-            }
-            List<EptGoodsVo> goodsVos = iEptGoodsService.findGoodsByTemplateId(info.getTemplateId());
-            vo = BeanUtil.toBean(info, EptTemplateVo.class);
-            vo.setGoodsVos(goodsVos);
+    @GetMapping("/{templateId}")
+    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("templateId") Long templateId) {
+        EptTemplate obj = iEptTemplateService.getById(templateId);
+        if (obj == null) {
+            throw new CustomException("没有查询到与[" + templateId + "]相关的模版");
         }
-        return AjaxResult.success(vo);
+        return obj;
     }
 
     /**
-     * 新增模板管理
+     * 新增模版
      */
-    @ApiOperation("新增模板管理")
+    @ApiOperation("新增模版")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理" , businessType = BusinessType.INSERT)
-    @PostMapping()
-    public AjaxResult<Void> add(@Validated @RequestBody EptTemplateAddBo bo) {
-        // 需求修改：新增时，如果已存在相同名称的模板，则自动变为覆盖/修改已存在的模板（Oct 28, 2022 Fri 11:18/11:29）
-        String tplName = bo.getTemplateName();
-        QueryWrapper<EptTemplate> tplQryWrapper = new QueryWrapper<>();
-        tplQryWrapper.eq("template_name" , tplName);
-        EptTemplate one = iEptTemplateService.getOne(tplQryWrapper);
-
-        if (ObjectUtil.isNull(one)) {
-            EptTemplate add = BeanUtil.toBean(bo, EptTemplate.class); //原逻辑
-            return toAjax(iEptTemplateService.saveTemplate(add)); //...
-        } else {
-            Long tplId = one.getTemplateId(); //已有同名模板的id
-
-            EptTemplate template = BeanUtil.toBean(bo, EptTemplate.class);
-            template.setTemplateId(tplId);
-
-            return toAjax(iEptTemplateService.saveTemplate(template));
+    @PostMapping
+    public Object add(@RequestBody EptTemplateVo vo) {
+        EptTemplate target = new EptTemplate();
+        BeanUtils.copyProperties(vo, target);
+        if (!iEptTemplateService.save(target)) {
+            throw new CustomException("模版添加失败");
         }
+        return vo;
     }
 
     /**
-     * 修改模板管理
-     *
-     * @remark 预览后的【保存】功能触发
+     * 修改模版
      */
-    @ApiOperation("修改模板管理")
+    @ApiOperation("修改模版")
     @PreAuthorize("@ss.hasPermi('template:template:edit')")
-    @Log(title = "模板管理" , businessType = BusinessType.UPDATE)
-    @PutMapping()
-    public AjaxResult<Void> edit(@Validated @RequestBody EptTemplateEditBo bo) {
-        // todo:-待确认bo的imgSrc属性已设置，否则（根据目前对imgSrc属性的注解）对应的imgSrc属字段将被置空
-        return toAjax(iEptTemplateService.updateTemplate(bo));
+    @PutMapping
+    public Object edit(@RequestBody EptTemplateVo vo) {
+        EptTemplate target = new EptTemplate();
+        BeanUtils.copyProperties(vo, target);
+        if (!iEptTemplateService.updateById(target)) {
+            throw new CustomException("模版修改失败");
+        }
+        return vo;
     }
 
     /**
-     * 删除模板管理
+     * 删除模版
      */
-    @ApiOperation("删除模板管理")
+    @ApiOperation("删除模版")
     @PreAuthorize("@ss.hasPermi('template:template:remove')")
-    @Log(title = "模板管理" , businessType = BusinessType.DELETE)
-    @DeleteMapping("/{ids}")
-    public AjaxResult<Void> remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] ids) {
-        return toAjax(iEptTemplateService.removeByIds(Arrays.asList(ids)));
+    @Log(title = "模版", businessType = BusinessType.DELETE)
+    @DeleteMapping("/{templateIds}")
+    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] templateIds) {
+        if (!iEptTemplateService.removeByIds(Arrays.asList(templateIds))) {
+            throw new CustomException("模版删除失败");
+        }
+        return "模版删除成功" ;
     }
 
     /**
-     * @author zsj
-     * @DateTime 2022年9月13日 上午11:28:39
-     * 模板预览
+     * 模板效果预览
      */
+    @SuccessHandle
     @ApiOperation("模板预览")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理" , businessType = BusinessType.INSERT)
-
+    @Log(title = "模板管理", businessType = BusinessType.INSERT)
     @PostMapping("/previewTpl")
-    public AjaxResult<String> previewTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) throws IOException, IllegalAccessException, NoSuchFieldException, WriterException {
-        BufferedImage image = ImageDrawUtils.json2image(jsonTplMetaData, true);
-        return AjaxResult.success("Succeed" , serverConfig.getUrlInIP() + ImageDrawUtils.imageToUrl(image));
-    }
-
-    /**
-     * @author zsj
-     * @DateTime 2022年9月21日 下午15:18:39
-     * （复合）条形码预览
-     */
-    @ApiOperation("（复合）条形码预览")
-    @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理" , businessType = BusinessType.INSERT)
-    @PostMapping("/previewBarCodes")
-    public AjaxResult<String> previewBarCodes(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonBarCodesMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
-        String strApplicationContext = serverConfig.getUrlInIP(); //...
-        String strImageLoc = iEptTemplateService.previewBarCodes(jsonBarCodesMetaData); //...
-        //String strBase64ForImage = iEptTemplateService.previewBarCode(jsonBarCodesMetaData);
-
-        return AjaxResult.success("Succeed" , strApplicationContext + strImageLoc);
-        //return AjaxResult.success("Succeed", strBase64ForImage); //...
-    }
-
-    /**
-     * @author zsj
-     * @DateTime 2022年9月22日 上午8:57:49
-     * 拖拽，生成、预览条形码
-     */
-    @ApiOperation("拖拽，生成、预览条形码")
-    @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理" , businessType = BusinessType.INSERT)
-    @PostMapping("/previewBarCode")
-    public AjaxResult<String> previewBarCode(@NotEmpty(message = "条形码定义数据不能为空") @RequestBody JSONObject jsonBarCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException {
-        String strApplicationContext = serverConfig.getUrlInIP(); //...
-        String strImageLoc = iEptTemplateService.previewBarCode(jsonBarCodeMetaData); //生成预览条形码
-
-        if (StringUtils.isEmpty(strImageLoc)) {
-            strApplicationContext = "" ;
+    public Object previewTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject json) {
+        BufferedImage image;
+        try {
+            image = ImageDrawUtils.json2image(json, false);
+        } catch (Exception e) {
+            throw new CustomException("图像绘制失败", e);
         }
-
-        return AjaxResult.success("Succeed" , strApplicationContext + strImageLoc);
+        return ImgUtil.toBase64DataUri(image, ImgUtil.IMAGE_TYPE_PNG);
     }
 
     /**
-     * @author zsj
-     * @DateTime 2022年9月22日 下午14:23:31
-     * 拖拽，生成、预览二维码
+     * 拖拽，生成、预览
      */
+    @SuccessHandle
+    @ApiOperation("拖拽，生成、条形码")
+    @PreAuthorize("@ss.hasPermi('template:template:add')")
+    @Log(title = "模板管理", businessType = BusinessType.OTHER)
+    @PostMapping("/previewBarCode")
+    public Object previewBarCode(@NotEmpty(message = "条形码定义数据不能为空") @RequestBody EptBarCode json) {
+        BufferedImage bufferedImage;
+        try {
+            bufferedImage = ImageDrawUtils.drawBarCode(json);
+        } catch (WriterException e) {
+            throw new CustomException("条形码绘制失败", e);
+        }
+        return ImgUtil.toBase64DataUri(bufferedImage, ImgUtil.IMAGE_TYPE_PNG);
+    }
+
+    /**
+     * 拖拽，生成、二维码
+     */
+    @SuccessHandle
     @ApiOperation("拖拽，生成、预览二维码")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理" , businessType = BusinessType.INSERT)
+    @Log(title = "模板管理", businessType = BusinessType.OTHER)
     @PostMapping("/previewQrCode")
-    public AjaxResult<String> previewQrCode(@NotEmpty(message = "二维码定义数据不能为空") @RequestBody JSONObject jsonQrCodeMetaData) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException {
-        String strApplicationContext = serverConfig.getUrlInIP(); //...
-        String strImageLoc = iEptTemplateService.previewQrCode(jsonQrCodeMetaData); //生成预览二维码
-
-        if (StringUtils.isEmpty(strImageLoc)) {
-            strApplicationContext = "" ;
+    public Object previewQrCode(@NotEmpty(message = "二维码定义数据不能为空") @RequestBody EptQrCode json) {
+        BufferedImage bufferedImage;
+        try {
+            bufferedImage = ImageDrawUtils.drawQRCode(json);
+        } catch (WriterException e) {
+            throw new CustomException("二维码绘制失败", e);
         }
-
-        return AjaxResult.success("Succeed" , strApplicationContext + strImageLoc);
+        return ImgUtil.toBase64DataUri(bufferedImage, ImgUtil.IMAGE_TYPE_PNG);
     }
 
     /**
-     * @author zsj
-     * @DateTime 2022年9月23日 下午12:02:16
-     * 新增模板（按照修改后的新外观）
-     * @remark 注意：前端页面暂不直接调用此接口
-     */
-    @ApiOperation("新增模板管理")
-    @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理" , businessType = BusinessType.INSERT)
-    @PostMapping("/addTpl")
-    public AjaxResult<Void> addTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jsonTplMetaData) {
-        JSONObject jsonStage = jsonTplMetaData.getJSONObject("stage");
-
-        String str19Digits = RandomStringUtils.randomNumeric(19);
-
-        // java的long型整数的最大值为9223372036854775807，下面产生的19位随机数有可能大于这个数
-        while (str19Digits.compareTo(String.valueOf(Long.MAX_VALUE)) >= 0) {
-            str19Digits = RandomStringUtils.randomNumeric(19);
-        }
-
-        long lngTplId = Long.parseLong(str19Digits);
-
-        String strTplName = jsonStage.getString("name");
-        String strScale = jsonStage.getString("scale");
-        String strImgSrc = jsonStage.getString("imgSrc");
-
-        String[] dictArrayMapping = iEptTemplateService.getDictValueByTypeLabel(jsonTplMetaData);
-
-        if (dictArrayMapping == null) {
-            return toAjax(false);
-        }
-
-        EptTemplate tplAdding = new EptTemplate();
-        tplAdding.setTemplateId(lngTplId);
-        tplAdding.setTemplateName(strTplName);
-        tplAdding.setTemplateResolution(Long.valueOf(dictArrayMapping[0]));
-        tplAdding.setTemplateColor(dictArrayMapping[1]);
-        tplAdding.setScale(strScale);
-        tplAdding.setImgSrc(strImgSrc);
-        tplAdding.setTemplateData(jsonTplMetaData.toJSONString());
-
-        return toAjax(iEptTemplateService.saveTemplate(tplAdding));
-    }
-
-    /**
-     * @author zsj
-     * @DateTime 2022年9月23日 下午16:58:46
-     * 保存模板操作（按照修改后外观），由“修改模板”业务的【保存】或者【批量更新】功能调用
-     */
-    @ApiOperation("修改模板-批量更新")
-    @PreAuthorize("@ss.hasPermi('template:template:edit')")
-    @Log(title = "修改模板-批量更新" , businessType = BusinessType.UPDATE)
-    @PutMapping("/batchUpdateByTpl")
-    public AjaxResult<String> batchUpdateByTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject data) {
-        // todo 待迁移
-        SpringUtils.getBean(SendService.class).templateBachUpdate(data);
-
-        return AjaxResult.success("模板更新成功" , null);
-    }
-
-    /**
-     * @author zsj
-     * @DateTime 2022年10月8日 下午16:30:39
-     * @remark 预览后的【保存】功能触发
-     * （2022-10-10澄清为）调用场景：【模板管理】新增->（绘制）->预览|保存
-     * 注意：实际上是新增模板的时候，调用此接口！
+     * 绘制模板保存或更新
      */
     @SuccessHandle
     @ApiOperation("保存模板")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
-    //@Log(title = "模板管理" , businessType = BusinessType.INSERT)
     @PostMapping("/saveTpl")
-    public Object saveTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject object) throws MalformedURLException {
-
-        JSONObject jsonStage = object.getJSONObject("stage");
-
-        String imgSrc = jsonStage.getString("imgSrc");
-        Long resolution = jsonStage.getLong("templateResolution");
-        String deviceColor = jsonStage.getString("deviceColor");
-        String scale = jsonStage.getString("scale");
-        // 获取模板ID,用于判断更新还是新增
-        Long id = jsonStage.getLong("id");
-
-        if (!ObjectUtil.isAllNotEmpty(resolution, deviceColor, imgSrc)) { //分辨率和颜色是必填信息（且无缺省值），下面代码会用到strImgSrc
-            throw new CustomException("图片、尺寸、颜色等属性不能为空");
+    public Object saveTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject data) {
+        EptTemplateJson value = JSON.parseObject(data.toJSONString(), EptTemplateJson.class);
+        EptCanvas stage = value.getStage();
+        if (stage == null) {
+            throw new CustomException("缺少画布数据");
         }
-        // 2022/12/08 HuangYongLang
-        String tplName = jsonStage.getString("name");
-        int count = iEptTemplateService.count(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getTemplateName, tplName));
+        if (StringUtils.isBlank(stage.getName())) {
+            throw new CustomException("请输入模板名称");
+        }
+        if (stage.getResolutionId() == null || stage.getResolutionId().length() == 0) {
+            throw new CustomException("请选择模板尺寸");
+        }
+        if (StringUtils.isBlank(stage.getTemplateColor())) {
+            throw new CustomException("请选择模板颜色");
+        }
+        if (StringUtils.isBlank(stage.getSrc())) {
+            throw new CustomException("预览数据为NULL");
+        }
+        // 模板ID,用于判断更新还是新增
+        Long id = stage.getId();
+        // 模板名称，判断是否已存在
+        int count = iEptTemplateService.count(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getTemplateName, stage.getName()));
         // 模板名称已存在
         if (count > 0 && id == null) {
-            throw new CustomException("模板名称已存在[" + tplName + "]");
+            throw new CustomException("模板名称已存在[" + stage.getName() + "]");
         }
         // 更新或生成ID
-        id = id == null ? SendServiceImpl.snowId() : id;
+        id = id == null ? IdUtil.getSnowflake(1, 1).nextId() : id;
+        // 生成预览图
+        BufferedImage image = ImageDrawUtils.drawImageByBase64(stage.getSrc());
 
         EptTemplate template = new EptTemplate();
 
         template.setTemplateId(id);
-        template.setTemplateName(tplName);
-        template.setTemplateResolution(resolution);
-        template.setTemplateColor(deviceColor);
-        template.setScale(scale);
-        template.setImgSrc(imgSrc);
-        template.setTemplateData(object.toJSONString());
+        template.setTemplateName(stage.getName());
+        template.setTemplateResolution(Long.valueOf(stage.getResolutionId()));
+        template.setTemplateColor(stage.getDeviceColor());
+        template.setScale(stage.getScale());
+        if (count == 0) {
+            template.setTemplateStatus("0");
+        }
+        template.setTemplateData(data.toJSONString());
 
-        template.setPreview(ImageBackendingUtils.genBase64ForPreviewField(imgSrc, ImageDrawUtils.IMAGE_FORMAT));
+        template.setPreview(ImgUtil.toBase64DataUri(image, ImageDrawUtils.IMAGE_FORMAT));
 
         if (!iEptTemplateService.saveOrUpdate(template)) {
             throw new CustomException("模板添加/更新失败");
@@ -351,60 +255,15 @@ public class EptTemplateController extends BaseController {
     }
 
     /**
-     * 仅作测试用途-参数接收对象改造
-     *
-     * @param tpl 前端提交的json格式数据
-     * @return 预览模板本身（为了直观演示）
-     * @author zsj
-     * @datetime Oct 13，2022 Thu AM
-     * @remark 初步结论：模板预览，不适用这种使用业务对象接收前端json数据的场景（绘制图形的类型/顺序不能事先确定）
-     * todo:-接收对象定义为一个“大而全”的类型
+     * 批量更新
      */
-    @PostMapping("/tplPreviewing")
-    public AjaxResult<PreviewingTemplate> tplPreviewing(@Validated @RequestBody PreviewingTemplate tpl) {
-        System.out.println("tpl.getStage().getDeviceColor()=" + tpl.getStage().getDeviceColor()); //黑白红
-
-        Zone zoneShape = tpl.getTemplateList().get(0);
-        String zoneType = zoneShape.getType();
-
-        if (zoneType.equals("rect")) {
-            Shape shape = BeanUtil.toBean(zoneShape, Shape.class); //(Shape)zoneShape; //cannot be cast to
-
-            System.out.println("shape.getBgcolor()=" + shape.getBgcolor()); //red（来自父类Zone）
-            System.out.println("shape.getFontFamily()=" + shape.getFontFamily()); //null
-            System.out.println("shape.getBorderStyle()=" + shape.getBorderStyle()); //null
-        }
-
-        Zone zoneBarcode = tpl.getTemplateList().get(2);
-        zoneType = zoneBarcode.getType();
-
-        if (zoneType.equals("barcode")) {
-            BarCode barcode = BeanUtil.toBean(zoneBarcode, BarCode.class); //(BarCode)zoneBarcode; //...
-
-            //System.out.println("barcode.getBarcodeConfig().isShowText()=" + barcode.getBarcodeConfig().isShowText()); //NullPointerException
-            //System.out.println("barcode.getBarcodeConfig().getBartext()=" + barcode.getBarcodeConfig().getBartext()); //...
-            System.out.println("barcode.isShow()=" + barcode.isShow()); //true（来自父类Zone）
-            System.out.println("barcode.getDesc()=" + barcode.getDesc()); //条形码（来自父类Zone）
-        }
-
-        return AjaxResult.success("Looks well" , tpl);
-    }
-
-    /**
-     * 仅作（临时）测试用途
-     *
-     * @param stage 前端提交的json格式数据（对应着Stage对象的属性）
-     * @return 预览模板本身的JSON字符串
-     * @author zsj
-     * @datetime Oct 13，2022 Thu PM
-     * @remark ...
-     */
-    @PostMapping("/bo2JSON")
-    public AjaxResult<String> bo2JSON(@Validated @RequestBody Stage stage) {
-        String strJSON = JSON.toJSONString(stage);
-
-        System.out.println(strJSON);
-
-        return AjaxResult.success("Looks well" , strJSON);
+    @SuccessHandle
+    @ApiOperation("修改模板-批量更新")
+    @PreAuthorize("@ss.hasPermi('template:template:edit')")
+    @PutMapping("/batchUpdateByTpl")
+    public Object batchUpdateByTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject data) {
+        // todo 待迁移
+        SpringUtils.getBean(SendService.class).templateBachUpdate(data);
+        return "SUCCESS" ;
     }
 }

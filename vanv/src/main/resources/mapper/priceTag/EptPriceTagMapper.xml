@@ -1,101 +1,126 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
-PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vanvov.modules.priceTag.mapper.EptPriceTagMapper">
-
-    <resultMap type="com.vanvov.modules.priceTag.domain.EptPriceTag" id="EptPriceTagResult">
-        <result property="tagId" column="tag_id"/>
+    <!-- 查询所有字段 -->
+    <resultMap id="BaseResultMap" type="com.vanvov.modules.priceTag.domain.EptPriceTag">
+        <id property="tagId" column="tag_id"/>
         <result property="tagCode" column="tag_code"/>
         <result property="goodsId" column="goods_id"/>
         <result property="templateId" column="template_id"/>
         <result property="mac" column="mac"/>
         <result property="tagResolution" column="tag_resolution"/>
+        <result property="stationId" column="station_id"/>
         <result property="tagColor" column="tag_color"/>
         <result property="tagModel" column="tag_model"/>
         <result property="bindingTime" column="binding_time"/>
         <result property="lastUpdateTime" column="last_update_time"/>
+        <result property="lastOnlineTime" column="last_online_time"/>
         <result property="status" column="status"/>
-        <result property="tagPhoto" column="tag_photo"/>
         <result property="createBy" column="create_by"/>
+        <result property="tagPhoto" column="tag_photo"/>
         <result property="createTime" column="create_time"/>
         <result property="updateBy" column="update_by"/>
         <result property="updateTime" column="update_time"/>
+        <result property="rssi" column="rssi"/>
         <result property="remark" column="remark"/>
-        <result property="imgSrc" column="imgSrc"/>
-        <result property="soc" column="soc"/>
-        <result property="centigrade" column="centigrade"/>
-        <result property="stationId" column="station_id"/>
         <result property="refreshTimes" column="refresh_times"/>
+        <result property="currentFwcode" column="current_fwcode"/>
+        <result property="imgSrc" column="img_src"/>
+        <result property="requestedFwcode" column="requested_fwcode"/>
+        <result property="soc" column="soc"/>
+        <result property="upgradeResult" column="upgrade_result"/>
+        <result property="centigrade" column="centigrade"/>
     </resultMap>
+    <!-- 查询列表字段 -->
+    <resultMap id="VoResultMap" type="com.vanvov.modules.priceTag.vo.EptPriceTagVo">
+        <id property="tagId" column="tag_id"/>
+        <result property="tagCode" column="tag_code"/>
+        <result property="goodsId" column="goods_id"/>
+        <result property="templateId" column="template_id"/>
+        <result property="mac" column="mac"/>
+        <result property="tagResolution" column="tag_resolution"/>
+        <result property="stationId" column="station_id"/>
+        <result property="tagColor" column="tag_color"/>
+        <result property="bindingTime" column="binding_time"/>
+        <result property="lastUpdateTime" column="last_update_time"/>
+        <result property="lastOnlineTime" column="last_online_time"/>
+        <result property="status" column="status"/>
+        <result property="tagPhoto" column="tag_photo"/>
+        <result property="rssi" column="rssi"/>
+        <result property="refreshTimes" column="refresh_times"/>
+        <result property="currentFwcode" column="current_fwcode"/>
+        <result property="imgSrc" column="img_src"/>
+        <result property="requestedFwcode" column="requested_fwcode"/>
+        <result property="soc" column="soc"/>
+        <result property="upgradeResult" column="upgrade_result"/>
+        <result property="centigrade" column="centigrade"/>
+        <!-- 基站 -->
+        <association property="stationVo"
+                     javaType="com.vanvov.modules.station.vo.EptStationVo"
+                     select="com.vanvov.modules.station.mapper.EptStationMapper.getStationById"
+                     column="station_id=station_id"/>
+        <!--尺寸描述-->
+        <association property="resolution"
+                     javaType="com.vanvov.modules.resolution.vo.EptResolutionVo"
+                     select="com.vanvov.modules.resolution.mapper.EptResolutionMapper.getResolution"
+                     column="resolution_id=tag_resolution"/>
+        <!--商品-->
+        <association property="goodsName"
+                     javaType="java.lang.String"
+                     select="com.vanvov.modules.goods.goods.mapper.EptGoodsMapper.getGoodsName"
+                     column="goods_id=goods_id"/>
+        <!--模板-->
+        <association property="templateName"
+                     javaType="java.lang.String"
+                     select="com.vanvov.modules.template.mapper.EptTemplateMapper.getTemplateName"
+                     column="template_id=template_id"/>
 
+    </resultMap>
+    <!-- 列表字段 -->
     <sql id="selectEptPriceTagVo">
-        p.tag_id,p.tag_code,p.goods_id,p.template_id,p.mac,p.tag_resolution,p.tag_color,p.tag_model,p.binding_time,
-        p.last_update_time,p.status,p.create_by,p.create_time,p.update_by,p.update_time,p.remark,p.imgSrc,p.soc,
-        p.centigrade,p.station_id,p.refresh_times,p.rssi,p.current_fwcode,p.requested_fwcode,p.upgrade_result
-    </sql>
-
-    <!--添加：关联基站、获取名称功能（及其相关属性/逻辑） by zsj on Nov 16，2022 Wed 8:26-->
-    <select id="listPage" resultType="com.vanvov.modules.priceTag.vo.EptPriceTagVo">
-        select 
-        	<include refid="selectEptPriceTagVo"/>,g.goods_name, t.template_name, r.width as resolution_width, r.height as resolution_height, r.description as resolution_desc, s.station_name, s.station_num
-        from ept_price_tag p
-        left join ept_goods g on p.goods_id = g.goods_id
-        left join ept_template t on p.template_id = t.template_id
-        left join ept_resolution r on p.tag_resolution = r.resolution_id
-        left join ept_station s on p.station_id = s.station_id
+        tag_id
+        , tag_code , goods_id , template_id , mac , tag_resolution , station_id , tag_color , tag_model , binding_time , last_update_time , last_online_time , status , create_by , tag_photo , create_time , update_by , update_time , rssi , remark , refresh_times , current_fwcode , img_src , requested_fwcode , soc , upgrade_result , centigrade     </sql>
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="VoResultMap">
+        select
+        <include refid="selectEptPriceTagVo"/>
+        from ept_price_tag
         <where>
-            <if test="qb.tagCode != null  and qb.tagCode != ''">
-                and p.tag_code like concat('%', #{qb.tagCode}, '%')
+
+            <if test="ew.tagId != null ">
+                and tag_id = #{ew.tagId}
             </if>
-            <if test="qb.tagResolution != null and qb.tagResolution != ''"> and p.tag_resolution = #{qb.tagResolution}</if>
-            <if test="qb.status != null and qb.status != ''"> and p.status = #{qb.status}</if>
-            <if test="qb.stationId != null and qb.stationId != ''"> and p.station_id = #{qb.stationId}</if>
+            <if test="ew.tagCode != null  and ew.tagCode != ''">
+                and tag_code like concat('%', #{ew.tagCode}, '%')
+            </if>
+            <if test="ew.templateId != null ">
+                and template_id = #{ew.templateId}
+            </if>
+            <if test="ew.tagResolution != null ">
+                and tag_resolution = #{ew.tagResolution}
+            </if>
+            <if test="ew.stationId != null ">
+                and station_id = #{ew.stationId}
+            </if>
+            <if test="ew.status != null  and ew.status != ''">
+                and status = #{ew.status}
+            </if>
+            <if test="ew.rssi != null ">
+                and rssi = #{ew.rssi}
+            </if>
+            <if test="ew.soc != null ">
+                and soc = #{ew.soc}
+            </if>
         </where>
-        <if test="qb.orderByColumn != null and qb.orderByColumn != ''">
-            order by #{qb.orderByColumn} ASC
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
         </if>
     </select>
 
-    <!--
-    <update id="updateTagStatus">
-        update ept_price_tag set mac = case
-        <foreach collection="list" item="item" index="index">
-             when tag_code = #{item.tagCode} then mac = #{item.mac}
-        </foreach>
-        end, `status` = 0, last_online_time = now() where tag_code in
-        <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
-            #{item.tagCode}
-        </foreach>
-    </update>
-    -->
-    <!--响应需求变更（Nov 09-10 2022），by zsj Nov 10, 2022 15:48：
-        1、价签表中的tag_code最长存储为18位，但下发更新数据时须截短为10位进行推送（价签周期性上报的状况数据中也是10位）
-        2、价签表中的tag_code也有可能存储为少于10位的不规则数据（例如，测试用途）
-    综上所述，此处须额外进行如下处理：
-    -->
-    <update id="updateTagStatus">
-        update ept_price_tag set mac = case
-        <foreach collection="list" item="item" index="index">
-             when substring(tag_code, locate(#{item.tagCode}, tag_code)) = #{item.tagCode} then mac = #{item.mac}
-        </foreach>
-        end, `status` = 0, last_online_time = now() where substring(tag_code, GREATEST(-1 * char_length(tag_code), -10)) in
-        <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
-            #{item.tagCode}
-        </foreach>
-    </update>
-
-    <update id="updateTimesAdd">
-        update ept_price_tag set last_update_time = now() where tag_code = #{tagCode}
-    </update>
-
-    <!--更新价签刷新次数（By zsj on Nov 11, 2022 Fri 11:30）-->
-    <update id="refreshTimesAdd">
-        update ept_price_tag set refresh_times = IFNULL(refresh_times, 0) + 1 where tag_code = #{tagCode}
-    </update>
-
-    <!--更新价签刷新的时间和总次数（将上述功能合二为一，By zsj on Nov 15, 2022 Tue 15:26）-->
-    <update id="refreshTimeAndTimes">
-        update ept_price_tag set last_update_time = now(), refresh_times = IFNULL(refresh_times, 0) + 1 where tag_code = #{tagCode}
-    </update>
+    <select id="getUseNum" resultType="java.lang.Integer">
+        select COUNT(1)
+        from ept_price_tag
+        where template_id = #{template_id}
+    </select>
 </mapper>

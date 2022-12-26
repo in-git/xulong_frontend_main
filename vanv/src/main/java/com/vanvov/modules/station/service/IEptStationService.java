@@ -1,30 +1,32 @@
 package com.vanvov.modules.station.service;
 
-import com.vanvov.common.core.page.IServicePlus;
-import com.vanvov.common.core.page.TableDataInfo;
-import com.vanvov.modules.station.bo.EptStationQueryBo;
-import com.vanvov.modules.station.bo.StationInfo;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.vo.EptStationVo;
+import com.vanvov.modules.v2.common.mqtt.domain.MQStationInfo;
 
 import java.util.List;
 
 /**
- * 基站管理Service接口
- *
  * @author vanv
- * @date 2021-10-08
+ * @version 1.0
+ * @description 基站业务层接口
+ * @date 2022-12-23
  */
-public interface IEptStationService extends IServicePlus<EptStation> {
+public interface IEptStationService extends IService<EptStation> {
+    /**
+     * @param vo 查询条件
+     */
+    IPage<EptStationVo> mListPage(EptStationVo vo);
 
     /**
-     * 查询列表
+     * @param vo 查询条件
      */
-    TableDataInfo<EptStationVo> queryPageList(EptStationQueryBo bo);
-    /**
-     * 查询列表
-     */
-    List<EptStationVo> queryList(EptStationQueryBo bo);
+    List<EptStationVo> mList(EptStationVo vo);
 
-    List<StationInfo> listNews();
+    /**
+     * 基站缓存
+     */
+    List<MQStationInfo> listNews();
 }

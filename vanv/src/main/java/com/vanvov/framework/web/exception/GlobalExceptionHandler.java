@@ -29,6 +29,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MultipartException;
 import org.springframework.web.servlet.NoHandlerFoundException;
 
 import javax.validation.ConstraintViolationException;
@@ -47,12 +48,17 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler({Exception.class})
     public Object handler(Exception e) {
+
         // 自定义异常
-        if (e instanceof CustomException | e instanceof UserException | e instanceof CaptchaException | e instanceof CaptchaExpireException | e instanceof UserPasswordNotMatchException) {
+        if (e instanceof UserException | e instanceof CaptchaException | e instanceof CaptchaExpireException | e instanceof UserPasswordNotMatchException) {
             return e.getMessage() == null ? MessageUtils.message("sys.unknown.error") : e.getMessage();
         }
-
-        if (e instanceof FileNameLengthLimitExceededException | e instanceof FileSizeLimitExceededException) {
+        if (e instanceof MultipartException) {
+            return "file upload error,the file must be not null";
+        }
+        // 记录日志
+        log.error("Global:", e);
+        if (e instanceof CustomException | e instanceof FileNameLengthLimitExceededException | e instanceof FileSizeLimitExceededException) {
             return e.getMessage() == null ? MessageUtils.message("sys.file.error") : e.getMessage();
         }
 
@@ -81,8 +87,6 @@ public class GlobalExceptionHandler {
             return MessageUtils.message("user.access.denied");
         }
 
-        // 记录日志
-        log.error("全局捕获异常:", e);
         // 请求body
         if (e instanceof HttpMessageNotReadableException) {
             return MessageUtils.message("request.miss");

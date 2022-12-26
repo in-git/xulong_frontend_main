@@ -1,210 +1,279 @@
 package com.vanvov.modules.priceTag.vo;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
-import com.vanvov.common.annotation.Excel;
+import com.alibaba.excel.annotation.ExcelIgnore;
+import com.alibaba.excel.annotation.ExcelProperty;
+import com.alibaba.excel.annotation.format.NumberFormat;
+import com.alibaba.excel.annotation.write.style.ColumnWidth;
+import com.alibaba.excel.annotation.write.style.ContentRowHeight;
+import com.alibaba.excel.annotation.write.style.HeadRowHeight;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.vanvov.common.converter.CustomDateConverter;
+import com.vanvov.modules.resolution.vo.EptResolutionVo;
+import com.vanvov.modules.station.vo.EptStationVo;
+import com.vanvov.modules.v2.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.v2.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
+import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 
 
 /**
- * 价签管理视图对象 mall_package
- *
  * @author vanv
- * @date 2021-10-12
+ * @version 1.0
+ * @description 价签视图对象
+ * @date 2022-12-25
  */
+@EqualsAndHashCode(callSuper = false)
+@HeadRowHeight(20)
+@ContentRowHeight(18)
+@ColumnWidth(25)
 @Data
-@ApiModel("价签管理视图对象")
-public class EptPriceTagVo {
+@ApiModel("价签视图对象")
+public class EptPriceTagVo extends PramsVo implements Serializable {
+
     private static final long serialVersionUID = 1L;
 
     /**
      * 价签Id
      */
+    @ExcelIgnore
     @ApiModelProperty("价签Id")
     private Long tagId;
 
     /**
      * 价签code
      */
-    @Excel(name = "价签编码")
-    @ApiModelProperty("价签编码")
+    @ApiModelProperty("价签code")
+    @FieldExecuteAttr(required = "价签code不能为空")
+    @ExcelProperty("价签code")
     private String tagCode;
 
     /**
      * 商品Id
      */
     @ApiModelProperty("商品Id")
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty("商品Id")
     private Long goodsId;
-
-    /**
-     * 商品名称
-     */
-    @Excel(name = "商品名称")
-    @ApiModelProperty("商品名称")
-    private String goodsName;
 
     /**
      * 模板Id
      */
     @ApiModelProperty("模板Id")
+    @FieldExecuteAttr(value = 5)
+    @ExcelProperty("模板Id")
     private Long templateId;
-
-    /**
-     * 模板名称
-     */
-    @Excel(name = "模板名称")
-    @ApiModelProperty("模板名称")
-    private String templateName;
-
-    /**
-     * 基站Id（标识，By zsj on Nov 10，2022 Thu 12:37）
-     */
-    @Excel(name = "基站标识")
-    @ApiModelProperty("基站Id")
-    private Long stationId;
 
     /**
      * MAC地址
      */
-    @Excel(name = "MAC地址")
     @ApiModelProperty("MAC地址")
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty("MAC地址")
     private String mac;
 
     /**
      * 价签分辨率
      */
-    @Excel(name = "分辨率标识")
-    @ApiModelProperty("尺寸Id")
-    private Long tagResolution; //String
+    @ApiModelProperty("价签分辨率")
+    @FieldExecuteAttr(required = "价签分辨率不能为空")
+    @ExcelProperty("价签分辨率")
+    private Long tagResolution;
+
+    /**
+     * 所属基站/网关
+     */
+    @ApiModelProperty("所属基站/网关")
+    @FieldExecuteAttr
+    @ExcelProperty("所属基站/网关")
+    private Long stationId;
 
     /**
      * 价签颜色
      */
-    @Excel(name = "价签颜色")
     @ApiModelProperty("价签颜色")
+    @FieldExecuteAttr(required = "价签颜色不能为空")
+    @ExcelProperty("价签颜色")
     private String tagColor;
 
     /**
      * 绑定时间
      */
-    @Excel(name = "绑定时间", width = 30, dateFormat = "yyyy-MM-dd")
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @ApiModelProperty("绑定时间")
+    @FieldExecuteAttr(value = 1)
+    @ColumnWidth(30)
+    @ExcelProperty(value = "绑定时间", converter = CustomDateConverter.class)
     private Date bindingTime;
 
     /**
      * 最近更新时间
      */
-    @Excel(name = "最近更新时间", width = 30, dateFormat = "yyyy-MM-dd")
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @ApiModelProperty("最近更新时间")
+    @FieldExecuteAttr(value = 1)
+    @ColumnWidth(30)
+    @ExcelProperty(value = "最近更新时间", converter = CustomDateConverter.class)
     private Date lastUpdateTime;
 
     /**
-     * 价签状态（0：在线；1：离线）
+     * 最后在线时间
      */
-    @Excel(name = "价签状态", readConverterExp = "0=在线,1=离线")
+    @ApiModelProperty("最后在线时间")
+    @FieldExecuteAttr(value = 1)
+    @ColumnWidth(30)
+    @ExcelProperty(value = "最后在线时间", converter = CustomDateConverter.class)
+    private Date lastOnlineTime;
+
+    /**
+     * 价签状态（0在线 1离线）
+     */
     @ApiModelProperty("价签状态（0在线 1离线）")
+    @FieldExecuteAttr(value = 3)
+    @ExcelProperty("价签状态（0在线 1离线）")
     private String status;
 
     /**
      * 价签图片（base64）
      */
     @ApiModelProperty("价签图片（base64）")
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty("价签图片（base64）")
     private String tagPhoto;
 
     /**
-     * 价签图片地址（By zsj on Sep 28，2022 Wed 10:31）
+     * 此基站连接该价签的信号强度值（0-100）
      */
-    @Excel(name = "价签图片地址")
-    @ApiModelProperty("价签图片地址")
-    private String imgSrc;
+    @ApiModelProperty("此基站连接该价签的信号强度值（0-100）")
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty("此基站连接该价签的信号强度值（0-100）")
+    private Integer rssi;
 
     /**
-     * 剩余电量（By zsj on Sep 28，2022 Wed 10:31）
+     * 此价签刷新次数
      */
-    @Excel(name = "电量")
-    @ApiModelProperty("（剩余）电量")
-    private float soc;
+    @ApiModelProperty("此价签刷新次数")
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty("此价签刷新次数")
+    private Integer refreshTimes;
 
     /**
-     * 摄氏温度（By zsj on Sep 28，2022 Wed 10:31）
+     * 价签固件的当前版本（更新自价签心跳包）
      */
-    @Excel(name = "温度")
-    @ApiModelProperty("（摄氏）温度")
-    private float centigrade;
-
-    /**
-     * 价签刷新次数（By zsj on Nov 11，2022 Fri 11:37）
-     */
-    @Excel(name = "刷新次数")
-    @ApiModelProperty("刷新次数")
-    private Long refreshTimes;
-
-    /**
-     * 采用模板的宽度（By zsj on Oct 12，2022 Wed 15:28）
-     */
-    @Excel(name = "价签宽度")
-    @ApiModelProperty("价签尺寸-宽度")
-    private int resolutionWidth;
-
-    /**
-     * 采用模板的高度（By zsj on Oct 12，2022 Wed 15:31）
-     */
-    @Excel(name = "价签高度")
-    @ApiModelProperty("价签尺寸-高度")
-    private int resolutionHeight;
-
-    /**
-     * 采用模板的描述（By zsj on Oct 12，2022 Wed 15:32）
-     */
-    @Excel(name = "尺寸描述")
-    @ApiModelProperty("价签尺寸-描述")
-    private String resolutionDesc;
-
-    /**
-     * 所属基站（名称）[By zsj on Nov 16，2022 Wed 8:29]
-     */
-    @Excel(name = "所属基站")
-    @ApiModelProperty("所属基站（名称）")
-    private String stationName;
-
-    /**
-     * 基站编号（By zsj on Nov 22，2022 Tue 14:22）
-     */
-    @Excel(name = "基站编号")
-    @ApiModelProperty("基站编号")
-    private String stationNum;
-
-    /**
-     * 所在基站连接此价签的信号强度（取值：0-100）[By zsj on Nov 16，2022 Wed 11:25]
-     */
-    @Excel(name = "信号强度")
-    @ApiModelProperty("信号强度")
-    private Byte rssi;
-
-    /**
-     * 价签固件的当前版本（更新自价签心跳包）[By zsj on Nov 17，2022 Thu 15:51]
-     */
-    @Excel(name = "当前固件版本")
-    @ApiModelProperty("价签固件的当前版本")
+    @ApiModelProperty("价签固件的当前版本（更新自价签心跳包）")
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty("价签固件的当前版本（更新自价签心跳包）")
     private String currentFwcode;
 
     /**
-     * 上次请求升级到的固件版本（By zsj on Nov 17，2022 Thu 15:51）
+     * 价签图片url
      */
-    @Excel(name = "升级固件版本")
+    @ApiModelProperty("价签图片url")
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty("价签图片url")
+    private String imgSrc;
+
+    /**
+     * 上次请求升级到的固件版本
+     */
     @ApiModelProperty("上次请求升级到的固件版本")
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty("上次请求升级到的固件版本")
     private String requestedFwcode;
 
     /**
-     * 固件升级的结果（0：成功；1：失败）[By zsj on Nov 17，2022 Thu 15:51]
+     * 剩余电量
      */
-    @Excel(name = "升级结果")
-    @ApiModelProperty("固件升级的结果")
+    @ApiModelProperty("剩余电量")
+    @FieldExecuteAttr(value = 1)
+    @NumberFormat("##.##")
+    private BigDecimal soc;
+
+    /**
+     * 固件升级的结果（0：成功；1：失败）
+     */
+    @ApiModelProperty("固件升级的结果（0：成功；1：失败）")
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty("固件升级的结果（0：成功；1：失败）")
     private Integer upgradeResult;
+
+    /**
+     * 摄氏温度
+     */
+    @ApiModelProperty("摄氏温度")
+    @FieldExecuteAttr(value = 1)
+    @NumberFormat("##.##")
+    private BigDecimal centigrade;
+
+    @ApiModelProperty("基站信息")
+    @ExcelIgnore
+    @JsonIgnore
+    private EptStationVo stationVo;
+    @ApiModelProperty("价签尺寸信息")
+    @ExcelIgnore
+    @JsonIgnore
+    private EptResolutionVo resolution;
+
+    // 以下是为兼容旧接口格式
+
+    @ApiModelProperty("基站名称")
+    @ExcelProperty("基站名称")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String stationName;
+
+    @ApiModelProperty("基站编号")
+    @ExcelProperty("基站编号")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String stationNum;
+
+    @ApiModelProperty("模板的描述")
+    @ExcelProperty("模板描述")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String resolutionDesc;
+
+    @ApiModelProperty("模板的宽度")
+    @ExcelProperty("模板宽度")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private int resolutionWidth;
+
+    @ApiModelProperty("模板的高度")
+    @ExcelProperty("模板高度")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private int resolutionHeight;
+
+    @ApiModelProperty("商品名称")
+    @ExcelProperty("商品名称")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String goodsName;
+
+    @ApiModelProperty("模版名称")
+    @ExcelProperty("模版名称")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String templateName;
+
+    public String getStationName() {
+        return stationVo == null ? null : stationVo.getStationName();
+    }
+
+    public String getStationNum() {
+        return stationVo == null ? null : stationVo.getStationNum();
+    }
+
+
+    public String getResolutionDesc() {
+        return resolution == null ? "" : resolution.getDescription();
+    }
+
+    public int getResolutionWidth() {
+        return resolution == null ? 0 : resolution.getWidth();
+    }
+
+    public int getResolutionHeight() {
+        return resolution == null ? 0 : resolution.getHeight();
+    }
 
 }

@@ -4,27 +4,27 @@ import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.util.IdUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.google.zxing.WriterException;
+import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.file.ImageDrawUtils;
 import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
-import com.vanvov.modules.priceTag.bo.EptPriceTagEditBo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
-import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EmbeddedRegion;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
-import com.vanvov.modules.v2.common.mqtt.topic.BackstageTopic;
+import com.vanvov.modules.v2.common.mqtt.topic.TagSend;
 import com.vanvov.modules.v2.common.service.ExcelCommonService;
 import com.vanvov.modules.v2.common.utils.GoodsUtils;
 import com.vanvov.modules.v2.excel.LambdaExecute;
@@ -32,6 +32,7 @@ import com.vanvov.modules.v2.excel.vo.EptPriceTagBindVo;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import javax.imageio.ImageIO;
@@ -52,7 +53,7 @@ import java.util.stream.Collectors;
  * @description:
  */
 @Slf4j
-@AllArgsConstructor
+@AllArgsConstructor(onConstructor_ = @Autowired)
 @Component
 public class SendServiceImpl implements SendService {
 
@@ -98,9 +99,7 @@ public class SendServiceImpl implements SendService {
      * @return 截取10位长度的价签编码
      */
     public static String subCodeStr(String tagCode) {
-
         if (tagCode == null) return "";
-
         return (tagCode.length() > 10) ? tagCode.substring(tagCode.length() - 10) : tagCode;
     }
 
@@ -109,11 +108,9 @@ public class SendServiceImpl implements SendService {
      * @return 颜色序号
      */
     public static int findColor(String color) {
-
         if ("黑白红".equals(color)) {
             return ImageDrawUtils.PALETTE_BWR;
         }
-
         return "黑白黄".equals(color) ? ImageDrawUtils.PALETTE_BWY : ImageDrawUtils.PALETTE_BW;
     }
 
@@ -128,7 +125,6 @@ public class SendServiceImpl implements SendService {
      * @throws IOException IO
      */
     public void tagUpdate(BufferedImage image, EptPriceTag t, EptResolution resolution, String ip, int color) throws IOException {
-
         if (image == null) return;
 
         if (t == null) return;
@@ -154,7 +150,7 @@ public class SendServiceImpl implements SendService {
      * @param topic 下发价签更新数据
      */
     @Override
-    public synchronized void sendBackstage(BackstageTopic topic) {
+    public synchronized void sendQueue(TagSend topic) {
         if (topic == null) return;
         // 设置队列ID
         long id = snowId();
@@ -178,7 +174,7 @@ public class SendServiceImpl implements SendService {
         // 签编码
         queue.setTagCode(topic.getTagCode());
         // 设置待更新
-        queue.setStatus(QueueStatus.TODO.getVal());
+        queue.setStatus(QueueStatus.TODO.getValue());
         // 存储主题内容
         queue.setSendJson(send);
         // 下发条码
@@ -198,15 +194,14 @@ public class SendServiceImpl implements SendService {
             log.error("价签刷新下发任务存储失败 {}", topic);
             return;
         }
-
         log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
 
-        if (!mqttService.send(topic.sendAddr(), JSON.toJSONString(topic))) {
+        if (!mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
             log.error("价签刷新下发失败 {}", topic);
         }
         // 设置已推送状态
         queue.setSendTime(new Date());
-        queue.setStatus(QueueStatus.UPDATING.getVal());
+        queue.setStatus(QueueStatus.UPDATING.getValue());
         queueService.updateById(queue);
     }
 
@@ -240,24 +235,23 @@ public class SendServiceImpl implements SendService {
         // 价签名称
         String name = stage.getString("name");
         // 缩放比例
-        String scale = stage.getString("scale");
+        Float scale = stage.getFloat("scale");
         // 颜色
         String deviceColor = stage.getString("deviceColor");
 
         template.setTemplateData(data.toJSONString());
-        template.setImgSrc(imgSrc);
         template.setTemplateName(name);
         template.setScale(scale);
         template.setTemplateColor(deviceColor);
         template.setTemplateResolution(resolutionId);
-        // 生成静态模板图像
+
+        // 生成模版预览图
         BufferedImage tmp;
         try {
             tmp = ImageDrawUtils.json2image(data, false);
         } catch (NoSuchFieldException | IllegalAccessException | IOException | WriterException e) {
-            throw new CustomException("静态模板绘制错误", e);
+            throw new CustomException("模版绘制失败", e);
         }
-        // 设置预览
         template.setPreview(ImgUtil.toBase64DataUri(tmp, ImageDrawUtils.IMAGE_FORMAT));
 
         if (!templateService.updateById(template)) {
@@ -286,12 +280,14 @@ public class SendServiceImpl implements SendService {
         Map<Long, EptGoods> mGoods = goods.stream().collect(Collectors.toMap(EptGoods::getGoodsId, t -> t, (v1, v2) -> v1));
         // 获取动态属性
         final List<EmbeddedRegion> templates = ImageDrawUtils.json2templates(data);
-        // 服务器前缀
+
         final String ip = config.getUrlInIP();
         // 模板统一颜色
         final int color = findColor(deviceColor);
         // 模板统一尺寸
         final EptResolution resolution = resolutionService.getById(resolutionId);
+        // 静态模版
+
 
         // 启用线程绘制数据
         for (final EptPriceTag t : tags) {
@@ -334,7 +330,7 @@ public class SendServiceImpl implements SendService {
                     log.error("没有对应的基站编码 {}", t);
                     return;
                 }
-                BackstageTopic topic = new BackstageTopic();
+                TagSend topic = new TagSend();
 
                 topic.setStationNum(num);
 
@@ -348,14 +344,14 @@ public class SendServiceImpl implements SendService {
 
                 topic.setGoods(eptGoods);
 
-                sendBackstage(topic);
+                sendQueue(topic);
 
             }, 10, TimeUnit.MILLISECONDS);
         }
     }
 
     @Override
-    public void tagPriceUpdate(EptPriceTagEditBo ep) {
+    public void tagPriceUpdate(EptPriceTag ep) {
         // 查询价签
         EptPriceTag tag = eptPriceTagService.getById(ep.getTagId());
         if (tag == null) {
@@ -411,7 +407,7 @@ public class SendServiceImpl implements SendService {
         }
 
         // 创建主题
-        BackstageTopic topic = new BackstageTopic();
+        TagSend topic = new TagSend();
 
         topic.setTagCode(tag.getTagCode());
 
@@ -425,7 +421,7 @@ public class SendServiceImpl implements SendService {
 
         topic.setGoods(goods);
 
-        sendBackstage(topic);
+        sendQueue(topic);
     }
 
     @Override
@@ -501,7 +497,7 @@ public class SendServiceImpl implements SendService {
                     log.error("没有对应的基站编码 {}", t);
                     return;
                 }
-                BackstageTopic topic = new BackstageTopic();
+                TagSend topic = new TagSend();
 
                 topic.setTagCode(t.getTagCode());
 
@@ -515,7 +511,7 @@ public class SendServiceImpl implements SendService {
 
                 topic.setStationNum(num);
 
-                sendBackstage(topic);
+                sendQueue(topic);
 
             }, 10, TimeUnit.MILLISECONDS);
 
@@ -618,7 +614,7 @@ public class SendServiceImpl implements SendService {
                         return;
                     }
 
-                    BackstageTopic topic = new BackstageTopic();
+                    TagSend topic = new TagSend();
 
                     topic.setTagCode(t.getTagCode());
 
@@ -632,12 +628,11 @@ public class SendServiceImpl implements SendService {
 
                     topic.setStationNum(station.getStationNum());
 
-                    sendBackstage(topic);
+                    sendQueue(topic);
 
                 }, 10, TimeUnit.MILLISECONDS);
 
             });
-
 
             return true;
         }, bytes);

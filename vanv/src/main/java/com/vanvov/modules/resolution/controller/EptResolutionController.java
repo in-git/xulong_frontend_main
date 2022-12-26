@@ -1,112 +1,128 @@
 package com.vanvov.modules.resolution.controller;
 
-import java.util.List;
-import java.util.Arrays;
-
-import lombok.RequiredArgsConstructor;
-import javax.validation.constraints.*;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.validation.annotation.Validated;
 import com.vanvov.common.annotation.Log;
-import com.vanvov.common.core.controller.BaseController;
-import com.vanvov.common.core.domain.AjaxResult;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.enums.BusinessType;
-import com.vanvov.modules.resolution.vo.EptResolutionVo;
-import com.vanvov.modules.resolution.bo.EptResolutionQueryBo;
-import com.vanvov.modules.resolution.bo.EptResolutionAddBo;
-import com.vanvov.modules.resolution.bo.EptResolutionEditBo;
+import com.vanvov.common.exception.CustomException;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
-import com.vanvov.common.utils.poi.ExcelUtil;
-import cn.hutool.core.bean.BeanUtil;
-import com.vanvov.common.core.page.TableDataInfo;
+import com.vanvov.modules.resolution.vo.EptResolutionVo;
+import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
+import java.util.UUID;
 
 /**
- * resolutionController
- *
- * @author 文龙
- * @date 2022-10-14
+ * @author vanv
+ * @version 1.0
+ * @description 尺寸控制器
+ * @date 2022-12-23
  */
-@Api(value = "resolution控制器", tags = {"resolution管理"})
+
+@Api(value = "尺寸控制器", tags = {"尺寸管理"})
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 @RequestMapping("/resolution/resolution")
-public class EptResolutionController extends BaseController {
-
+public class EptResolutionController {
     private final IEptResolutionService iEptResolutionService;
 
     /**
-     * 查询resolution列表
+     * 查询尺寸
      */
-    @ApiOperation("查询resolution列表")
+    @ApiOperation("查询尺寸")
     @PreAuthorize("@ss.hasPermi('resolution:resolution:list')")
     @GetMapping("/list")
-    public TableDataInfo<EptResolutionVo> list(@Validated EptResolutionQueryBo bo) {
-        return iEptResolutionService.queryPageList(bo);
+    public Object list(EptResolutionVo param) {
+        return iEptResolutionService.mListPage(param);
     }
 
     /**
-     * 导出resolution列表
+     * 导出尺寸
      */
-    @ApiOperation("导出resolution列表")
+    @ApiOperation("导出尺寸")
     @PreAuthorize("@ss.hasPermi('resolution:resolution:export')")
-    @Log(title = "resolution", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
-    public AjaxResult<EptResolutionVo> export(@Validated EptResolutionQueryBo bo) {
-        List<EptResolutionVo> list = iEptResolutionService.queryList(bo);
-        ExcelUtil<EptResolutionVo> util = new ExcelUtil<EptResolutionVo>(EptResolutionVo.class);
-        return util.exportExcel(list, "resolution");
+    public Object export(EptResolutionVo param) {
+        List<EptResolutionVo> list = iEptResolutionService.mList(param);
+        try {
+            byte[] bytes = EasyExcelUtils.exportExcel(list, EptResolutionVo.class, "尺寸", null);
+            String name = "/" + UUID.randomUUID() + "_尺寸.xlsx";
+            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
+            out.write(bytes);
+            out.close();
+            return name;
+        } catch (IOException e) {
+            throw new CustomException("仓库数据导出失败");
+        }
     }
 
     /**
-     * 获取resolution详细信息
+     * 获取尺寸详细信息
      */
-    @ApiOperation("获取resolution详细信息")
+    @ApiOperation("获取尺寸详细信息")
     @PreAuthorize("@ss.hasPermi('resolution:resolution:query')")
     @GetMapping("/{resolutionId}")
-    public AjaxResult<EptResolutionVo> getInfo(@NotNull(message = "主键不能为空")
-                                                  @PathVariable("resolutionId") Long resolutionId) {
-        EptResolution info = iEptResolutionService.getById(resolutionId);
-        return AjaxResult.success(BeanUtil.toBean(info, EptResolutionVo.class));
+    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("resolutionId") Long resolutionId) {
+        EptResolution obj = iEptResolutionService.getById(resolutionId);
+        if (obj == null) {
+            throw new CustomException("没有查询到与[" + resolutionId + "]相关的尺寸");
+        }
+        return obj;
     }
 
     /**
-     * 新增resolution
+     * 新增尺寸
      */
-    @ApiOperation("新增resolution")
+    @ApiOperation("新增尺寸")
     @PreAuthorize("@ss.hasPermi('resolution:resolution:add')")
-    @Log(title = "resolution", businessType = BusinessType.INSERT)
-    @PostMapping()
-    public AjaxResult<Void> add(@Validated @RequestBody EptResolutionAddBo bo) {
-        EptResolution add = BeanUtil.toBean(bo, EptResolution.class);
-        return toAjax(iEptResolutionService.save(add));
+    @PostMapping
+    public Object add(@RequestBody EptResolutionVo vo) {
+        EptResolution target = new EptResolution();
+        BeanUtils.copyProperties(vo, target);
+        if (!iEptResolutionService.save(target)) {
+            throw new CustomException("尺寸添加失败");
+        }
+        return vo;
     }
 
     /**
-     * 修改resolution
+     * 修改尺寸
      */
-    @ApiOperation("修改resolution")
+    @ApiOperation("修改尺寸")
     @PreAuthorize("@ss.hasPermi('resolution:resolution:edit')")
-    @Log(title = "resolution", businessType = BusinessType.UPDATE)
-    @PutMapping()
-    public AjaxResult<Void> edit(@Validated @RequestBody EptResolutionEditBo bo) {
-        EptResolution update = BeanUtil.toBean(bo, EptResolution.class);
-        return toAjax(iEptResolutionService.updateById(update));
+    @PutMapping
+    public Object edit(@RequestBody EptResolutionVo vo) {
+        EptResolution target = new EptResolution();
+        BeanUtils.copyProperties(vo, target);
+        if (!iEptResolutionService.updateById(target)) {
+            throw new CustomException("尺寸修改失败");
+        }
+        return vo;
     }
 
     /**
-     * 删除resolution
+     * 删除尺寸
      */
-    @ApiOperation("删除resolution")
+    @ApiOperation("删除尺寸")
     @PreAuthorize("@ss.hasPermi('resolution:resolution:remove')")
-    @Log(title = "resolution" , businessType = BusinessType.DELETE)
+    @Log(title = "尺寸", businessType = BusinessType.DELETE)
     @DeleteMapping("/{resolutionIds}")
-    public AjaxResult<Void> remove(@NotEmpty(message = "主键不能为空")
-                                       @PathVariable Long[] resolutionIds) {
-        return toAjax(iEptResolutionService.removeByIds(Arrays.asList(resolutionIds)));
+    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] resolutionIds) {
+        if (!iEptResolutionService.removeByIds(Arrays.asList(resolutionIds))) {
+            throw new CustomException("尺寸删除失败");
+        }
+        return "尺寸删除成功";
     }
 }

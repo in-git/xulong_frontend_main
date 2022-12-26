@@ -1,18 +1,22 @@
 package com.vanvov.modules.priceTag.domain;
 
-import com.baomidou.mybatisplus.annotation.*;
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
- * 价签管理对象 ept_price_tag
+ * 价签对象 ept_price_tag
  *
  * @author vanv
- * @date 2021-10-12
+ * @date 2022-12-25
  */
 @Data
 @NoArgsConstructor
@@ -20,115 +24,147 @@ import java.util.Date;
 @TableName("ept_price_tag")
 public class EptPriceTag implements Serializable {
 
-private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
-    /** 价签Id */
+
+    /**
+     * 价签Id
+     */
     @TableId(value = "tag_id")
     private Long tagId;
 
-    /** 价签code */
+    /**
+     * 价签code
+     */
     private String tagCode;
 
-    /** 商品Id */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    /**
+     * 商品Id
+     */
     private Long goodsId;
-    
-    /** 模板Id */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+
+    /**
+     * 模板Id
+     */
     private Long templateId;
 
-    /** MAC地址 */
+    /**
+     * MAC地址
+     */
     private String mac;
 
-    /** 价签分辨率 */
-    private Long tagResolution; //String
-
-    /** 价签颜色 */
-    private String tagColor;
-
-    /** 价签型号 */
-    private String tagModel;
-
-    /** 绑定时间 */
-    private Date bindingTime;
-
-    /** 最近更新时间 */
-    private Date lastUpdateTime;
-
-    /** 最近在线时间 */
-    private Date lastOnlineTime;
-
-    /** 价签状态（0在线 1离线） */
-    private String status;
-    
-    /**价签图片（base64）*/
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
-    private String tagPhoto;
-
-    /** 创建者 */
-    @TableField(fill = FieldFill.INSERT)
-    private String createBy;
-
-    /** 创建时间 */
-    @TableField(fill = FieldFill.INSERT)
-    private Date createTime;
-
-    /** 更新者 */
-    @TableField(fill = FieldFill.INSERT_UPDATE)
-    private String updateBy;
-
-    /** 更新时间 */
-    @TableField(fill = FieldFill.INSERT_UPDATE)
-    private Date updateTime;
-
-    /** 备注 */
-    private String remark;
-
     /**
-     * 价签图片地址（By zsj on Sep 28，2022 Wed 10:17）
+     * 价签分辨率
      */
-    @TableField(value = "imgSrc", fill = FieldFill.INSERT_UPDATE) //通常情况下，默认的映射规则会导致：Unknown column 'img_src' in 'field list'
-    private String imgSrc;
+    private Long tagResolution;
 
     /**
-     * 剩余电量（By zsj on Sep 28，2022 Wed 10:18）
-     */
-    @TableField(numericScale = "2")
-    private float soc;
-
-    /**
-     * 摄氏温度（By zsj on Sep 28，2022 Wed 10:26）
-     */
-    @TableField(numericScale = "2")
-    private float centigrade;
-
-    /**
-     * 基站Id（By zsj on Nov 09，2022 Wed 9:24）
+     * 所属基站/网关
      */
     private Long stationId;
 
     /**
-     * 价签刷新次数（By zsj on Nov 11，2022 Fri 11:35）
+     * 价签颜色
      */
-    private Long refreshTimes;
+    private String tagColor;
 
     /**
-     * 所在基站连接此价签的信号强度（取值：0-100）[By zsj on Nov 16，2022 Wed 11:24]
+     * 价签型号
      */
-    private Byte rssi;
+    private String tagModel;
 
     /**
-     * 价签固件的当前版本（更新自价签心跳包）[By zsj on Nov 17，2022 Thu 15:43]
+     * 绑定时间
+     */
+    private Date bindingTime;
+
+    /**
+     * 最近更新时间
+     */
+    private Date lastUpdateTime;
+
+    /**
+     * 最后在线时间
+     */
+    private Date lastOnlineTime;
+
+    /**
+     * 价签状态（0在线 1离线）
+     */
+    private String status;
+
+    /**
+     * 创建者
+     */
+    @TableField(fill = FieldFill.INSERT)
+    private String createBy;
+
+    /**
+     * 价签图片（base64）
+     */
+    private String tagPhoto;
+
+    /**
+     * 创建时间
+     */
+    @TableField(fill = FieldFill.INSERT)
+    private Date createTime;
+
+    /**
+     * 更新者
+     */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
+    private String updateBy;
+
+    /**
+     * 更新时间
+     */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
+    private Date updateTime;
+
+    /**
+     * 此基站连接该价签的信号强度值（0-100）
+     */
+    private Integer rssi;
+
+    /**
+     * 备注
+     */
+    private String remark;
+
+    /**
+     * 此价签刷新次数
+     */
+    private Integer refreshTimes;
+
+    /**
+     * 价签固件的当前版本（更新自价签心跳包）
      */
     private String currentFwcode;
 
     /**
-     * 上次请求升级到的固件版本（By zsj on Nov 17，2022 Thu 15:44）
+     * 价签图片url
+     */
+    private String imgSrc;
+
+    /**
+     * 上次请求升级到的固件版本
      */
     private String requestedFwcode;
 
     /**
-     * 固件升级的结果（0：成功；1：失败）[By zsj on Nov 17，2022 Thu 15:45]
+     * 剩余电量
+     */
+    private BigDecimal soc;
+
+    /**
+     * 固件升级的结果（0：成功；1：失败）
      */
     private Integer upgradeResult;
+
+    /**
+     * 摄氏温度
+     */
+    private BigDecimal centigrade;
+
 }

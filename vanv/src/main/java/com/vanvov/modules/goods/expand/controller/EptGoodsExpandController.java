@@ -2,111 +2,130 @@ package com.vanvov.modules.goods.expand.controller;
 
 import java.util.List;
 import java.util.Arrays;
+import java.io.FileOutputStream;
 
+import com.vanvov.common.config.VanvConfig;
 import lombok.RequiredArgsConstructor;
-import javax.validation.constraints.*;
+
+import org.springframework.beans.BeanUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.validation.annotation.Validated;
 import com.vanvov.common.annotation.Log;
-import com.vanvov.common.core.controller.BaseController;
-import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
-import com.vanvov.modules.goods.expand.bo.EptGoodsExpandQueryBo;
-import com.vanvov.modules.goods.expand.bo.EptGoodsExpandAddBo;
-import com.vanvov.modules.goods.expand.bo.EptGoodsExpandEditBo;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
-import com.vanvov.common.utils.poi.ExcelUtil;
-import cn.hutool.core.bean.BeanUtil;
-import com.vanvov.common.core.page.TableDataInfo;
+import com.vanvov.common.exception.CustomException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
+import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
+
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
+import java.io.IOException;
+import java.util.UUID;
+
 /**
- * 商品扩展信息Controller
- *
+ * @description 商品扩展属性业务层处理
  * @author vanv
- * @date 2021-10-18
+ * @date 2022-12-23
+ * @version 1.0
  */
-@Api(value = "商品扩展信息控制器", tags = {"商品扩展信息管理"})
+
+@Api(value = "商品扩展属性控制器", tags = {"商品扩展属性管理"})
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 @RequestMapping("/goods/expand")
-public class EptGoodsExpandController extends BaseController {
-
+public class EptGoodsExpandController {
     private final IEptGoodsExpandService iEptGoodsExpandService;
 
     /**
-     * 查询商品扩展信息列表
+     * 查询商品扩展属性
      */
-    @ApiOperation("查询商品扩展信息列表")
+    @ApiOperation("查询商品扩展属性")
     @PreAuthorize("@ss.hasPermi('goods:expand:list')")
     @GetMapping("/list")
-    public TableDataInfo<EptGoodsExpandVo> list(@Validated EptGoodsExpandQueryBo bo) {
-        return iEptGoodsExpandService.queryPageList(bo);
+    public Object list(EptGoodsExpandVo param) {
+        return iEptGoodsExpandService.mListPage(param);
     }
 
     /**
-     * 导出商品扩展信息列表
+     * 导出商品扩展属性
      */
-    @ApiOperation("导出商品扩展信息列表")
+    @ApiOperation("导出商品扩展属性")
     @PreAuthorize("@ss.hasPermi('goods:expand:export')")
-    @Log(title = "商品扩展信息", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
-    public AjaxResult<EptGoodsExpandVo> export(@Validated EptGoodsExpandQueryBo bo) {
-        List<EptGoodsExpandVo> list = iEptGoodsExpandService.queryList(bo);
-        ExcelUtil<EptGoodsExpandVo> util = new ExcelUtil<EptGoodsExpandVo>(EptGoodsExpandVo.class);
-        return util.exportExcel(list, "商品扩展信息");
+    public Object export(EptGoodsExpandVo param) {
+        List<EptGoodsExpandVo> list = iEptGoodsExpandService.mList(param);
+        try {
+            byte[] bytes = EasyExcelUtils.exportExcel(list, EptGoodsExpandVo.class, "商品扩展属性", null);
+            String name = "/" + UUID.randomUUID() + "_商品扩展属性.xlsx" ;
+            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
+            out.write(bytes);
+            out.close();
+            return name;
+        } catch (IOException e) {
+            throw new CustomException("仓库数据导出失败");
+        }
     }
 
     /**
-     * 获取商品扩展信息详细信息
+     * 获取商品扩展属性详细信息
      */
-    @ApiOperation("获取商品扩展信息详细信息")
+    @ApiOperation("获取商品扩展属性详细信息")
     @PreAuthorize("@ss.hasPermi('goods:expand:query')")
     @GetMapping("/{expandId}")
-    public AjaxResult<EptGoodsExpandVo> getInfo(@NotNull(message = "主键不能为空")
-                                                  @PathVariable("expandId") Long expandId) {
-        EptGoodsExpand info = iEptGoodsExpandService.getById(expandId);
-        return AjaxResult.success(BeanUtil.toBean(info, EptGoodsExpandVo.class));
+    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("expandId") Long expandId) {
+        EptGoodsExpand obj = iEptGoodsExpandService.getById(expandId);
+        if (obj == null) {
+            throw new CustomException("没有查询到与[" + expandId +"]相关的商品扩展属性");
+        }
+        return obj;
     }
 
     /**
-     * 新增商品扩展信息
+     * 新增商品扩展属性
      */
-    @ApiOperation("新增商品扩展信息")
+    @ApiOperation("新增商品扩展属性")
     @PreAuthorize("@ss.hasPermi('goods:expand:add')")
-    @Log(title = "商品扩展信息", businessType = BusinessType.INSERT)
-    @PostMapping()
-    public AjaxResult<Void> add(@Validated @RequestBody EptGoodsExpandAddBo bo) {
-        EptGoodsExpand add = BeanUtil.toBean(bo, EptGoodsExpand.class);
-        return toAjax(iEptGoodsExpandService.save(add));
+    @PostMapping
+    public Object add(@RequestBody EptGoodsExpandVo vo) {
+        EptGoodsExpand target = new EptGoodsExpand();
+        BeanUtils.copyProperties(vo, target);
+        if (!iEptGoodsExpandService.save(target)) {
+            throw new CustomException("商品扩展属性添加失败");
+        }
+        return vo;
     }
 
     /**
-     * 修改商品扩展信息
+     * 修改商品扩展属性
      */
-    @ApiOperation("修改商品扩展信息")
+    @ApiOperation("修改商品扩展属性")
     @PreAuthorize("@ss.hasPermi('goods:expand:edit')")
-    @Log(title = "商品扩展信息", businessType = BusinessType.UPDATE)
-    @PutMapping()
-    public AjaxResult<Void> edit(@Validated @RequestBody EptGoodsExpandEditBo bo) {
-        EptGoodsExpand update = BeanUtil.toBean(bo, EptGoodsExpand.class);
-        return toAjax(iEptGoodsExpandService.updateById(update));
+    @PutMapping
+    public Object edit(@RequestBody EptGoodsExpandVo vo) {
+        EptGoodsExpand target = new EptGoodsExpand();
+        BeanUtils.copyProperties(vo, target);
+        if (!iEptGoodsExpandService.updateById(target)) {
+            throw new CustomException("商品扩展属性修改失败");
+        }
+        return vo;
     }
 
     /**
-     * 删除商品扩展信息
+     * 删除商品扩展属性
      */
-    @ApiOperation("删除商品扩展信息")
+    @ApiOperation("删除商品扩展属性")
     @PreAuthorize("@ss.hasPermi('goods:expand:remove')")
-    @Log(title = "商品扩展信息" , businessType = BusinessType.DELETE)
+    @Log(title = "商品扩展属性", businessType = BusinessType.DELETE)
     @DeleteMapping("/{expandIds}")
-    public AjaxResult<Void> remove(@NotEmpty(message = "主键不能为空")
-                                       @PathVariable Long[] expandIds) {
-        return toAjax(iEptGoodsExpandService.removeByIds(Arrays.asList(expandIds)));
+    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] expandIds) {
+        if (!iEptGoodsExpandService.removeByIds(Arrays.asList(expandIds))) {
+            throw new CustomException("商品扩展属性删除失败");
+        }
+        return "商品扩展属性删除成功" ;
     }
 }

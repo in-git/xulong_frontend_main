@@ -1,11 +1,10 @@
 package com.vanvov.mqtt.client;
 
-import cn.hutool.json.JSONObject;
-import cn.hutool.json.JSONUtil;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.vanvov.mqtt.service.MqttMessageHandler;
 import com.vanvov.mqtt.service.MqttMessageHandlerFactory;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.eclipse.paho.client.mqttv3.IMqttDeliveryToken;
 import org.eclipse.paho.client.mqttv3.MqttCallbackExtended;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
@@ -37,22 +36,30 @@ public class MqttMessageCallback implements MqttCallbackExtended {
     }
 
     @Override
-    public void messageArrived(String topic, MqttMessage message) throws Exception {
-        String msg = new String(message.getPayload());
-        ///log.info("topic:{}; message:{}", topic, msg); ///信息量大，内容基本无用（夹杂基站状态/心跳包等）
-        JSONObject jo = JSONUtil.parseObj(msg);
-        String strActionName = jo.getStr("action");
-        if (StringUtils.equalsAnyIgnoreCase(strActionName, "priceTagInfo", "eptUpdateReceived")) { ///priceTagUpdated
-            //log.info("订阅主题:{}; 接收消息:{}", topic, msg); ///只打印此WEB应用（从基站）订阅的价签“已更新”的消息
-            log.debug("{}：{}", topic, msg); //...
+    public void messageArrived(String topic, MqttMessage message) {
+        byte[] payload = message.getPayload();
+        if (payload.length == 0) {
+            log.warn("没有发送任何消息 {}", topic);
+            return;
         }
-        MqttMessageHandler handler = MqttMessageHandlerFactory.getHandler(strActionName); //具体而言，反射出如priceTagUpdated对应的PriceTagUpdatedHandler类
-        if (handler != null) {
-            try {
-                handler.process(jo);
-            } catch (Exception e) {
-                log.error("mqtt业务错误", e);
-            }
+
+        String msg = new String(payload);
+
+        //log.debug("topic:{}; message:{}", topic, msg);
+
+        JSONObject object = JSON.parseObject(msg);
+
+        String action = object.getString("action");
+        MqttMessageHandler handler = MqttMessageHandlerFactory.getHandler(action);
+
+        if (handler == null) {
+            log.warn("未订阅的主题消息 {} : {}", topic, message);
+            return;
+        }
+        try {
+            handler.process(object);
+        } catch (Exception e) {
+            log.error("mqtt处理主题错误!", e);
         }
     }
 
