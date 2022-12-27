@@ -39,8 +39,43 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
 
     private final IEptPriceTagService priceTagService;
 
+    /**
+     * 更新下发队列的状态
+     *
+     * @param object 价签信息
+     */
+    private void sendQueueChange(MQPriceTagInfo object) {
+        // 查询出与此基站相关且正在更新中的价签下发队列
+        List<EptSendQueue> queues = queueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).eq(EptSendQueue::getStationNum, object.getStationNum()).list();
+        // 没用待更新中的队列信息
+        if (queues == null || queues.size() == 0) return;
+
+        Map<String, MQPriceTagInfo.TagInfo> mTags = object.getTags().stream().collect(Collectors.toMap(MQPriceTagInfo.TagInfo::getTagCode, t -> t, (v1, v2) -> v1));
+        // 过滤出更新成功的价签
+        List<EptSendQueue> list = queues.stream().filter(queue -> {
+            //不在更新中的价签中
+            if (!mTags.containsKey(queue.getTagCode())) return false;
+            // 发送前的SN标识码
+            int integer = mTags.get(queue.getTagCode()).getPacketSn();
+            // 没有 [+1] 表示没更新
+            return integer == (queue.getPacketSn() + 1);
+        }).peek(t -> {
+            // 设置已更新状态
+            t.setStatus(QueueStatus.UPDATED.getValue());
+            // 设置完成时间
+            t.setDoneTime(new Date());
+            // 更新商品刷新次数
+            goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, t.getGoodsId()).update();
+            // 更新价签刷新次数
+            priceTagService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptPriceTag::getTagCode, t.getTagCode()).or().eq(EptPriceTag::getTagCode, "22072900" + t.getTagCode()).update();
+        }).collect(Collectors.toList());
+
+        queueService.updateBatchById(list);
+    }
+
     @Override
     public void process(JSONObject jo) {
+        System.out.println("jo = " + jo);
         MQPriceTagInfo object = jo.toJavaObject(MQPriceTagInfo.class);
         String count = object.getRangeTag();
         if (StringUtils.isBlank(count)) {
@@ -51,45 +86,27 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
             log.warn("缺少基站的编码：{}", object);
             return;
         }
-        // 查询出与此基站相关且正在更新中的价签下发队列
-        List<EptSendQueue> queues = queueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).eq(EptSendQueue::getStationNum, object.getStationNum()).list();
-        if (queues != null && queues.size() > 0) {
-            Map<String, MQPriceTagInfo.TagInfo> mTags = object.getTags().stream().collect(Collectors.toMap(MQPriceTagInfo.TagInfo::getTagCode, t -> t, (v1, v2) -> v1));
-            // 处理价签下发结果
-            queues.stream().filter(queue -> {
-                //不在更新中的价签中
-                if (!mTags.containsKey(queue.getTagCode())) return false;
-                // 发送前的SN标识码
-                int integer = mTags.get(queue.getTagCode()).getPacketSn();
-                // 没有 [+1] 表示没更新
-                return integer == (queue.getPacketSn() + 1);
-            }).forEach(queue -> {
-                queue.setStatus(QueueStatus.UPDATED.getValue());
-                // 设置完成时间
-                queue.setDoneTime(new Date());
-                queueService.updateById(queue);
-                // 更新商品刷新次数
-                goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
-            });
-        }
+        // 更新下发队列状态
+        sendQueueChange(object);
 
         // 处理其他信号
         object.getTags().forEach(t -> {
-
-            EptPriceTag tmp = priceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, t.getTagCode()).oneOpt().orElse(null);
-
+            // todo
+            EptPriceTag tmp = priceTagService.lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode).eq(EptPriceTag::getTagCode, t.getTagCode()).or().eq(EptPriceTag::getTagCode, "22072900" + t.getTagCode()).oneOpt().orElse(null);
             if (tmp == null) return;
+            tmp.setLastOnlineTime(new Date());
+            tmp.setStatus(OnlineStatus.ON_LINE.getValue());
+            // 更新价签在线状态
+            priceTagService.updateById(tmp);
 
             final long id = tmp.getTagId();
-
-            priceTagService.lambdaUpdate().set(EptPriceTag::getLastOnlineTime, new Date()).set(EptPriceTag::getStatus, OnlineStatus.ON_LINE.getValue()).eq(EptPriceTag::getTagId, id).update();
-
             // 电量+温度+功率+速率
             if ("1".equals(t.getFlag())) {
                 // 温度
                 Optional.ofNullable(t.getCentigrade()).ifPresent(centigrade -> priceTagService.lambdaUpdate().set(EptPriceTag::getCentigrade, centigrade).eq(EptPriceTag::getTagId, id).update());
                 // 电量
                 Optional.ofNullable(t.getSoc()).ifPresent(soc -> priceTagService.lambdaUpdate().set(EptPriceTag::getSoc, soc).eq(EptPriceTag::getTagId, id).update());
+
                 // todo 功率、速率
                 return;
             }

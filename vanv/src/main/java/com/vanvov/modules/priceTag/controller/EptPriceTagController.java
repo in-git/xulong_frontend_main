@@ -189,6 +189,30 @@ public class EptPriceTagController {
     }
 
     /**
+     * 根据价签编码获取价签管理详细信息
+     *
+     * @param tagCode 价签编码
+     * @return
+     */
+    @SuccessHandle
+    @ApiOperation("获取价签管理详细信息（根据价签编码）")
+    @GetMapping("/getTagInfoByCode")
+    public Object getTagInfoByCode(@NotNull(message = "价签编码不能为空") String tagCode) {
+
+        EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).one();
+        if (tag == null) {
+            throw new CustomException("没用查询到与[" + tagCode + "]相关的价签");
+        }
+
+        EptPriceTagVo vo = new EptPriceTagVo();
+        BeanUtils.copyProperties(tag, vo);
+        if (vo.getGoodsId() != null) {
+            goodsService.lambdaQuery().select(EptGoods::getGoodsName).eq(EptGoods::getGoodsId, vo.getGoodsId()).oneOpt().ifPresent(t -> vo.setGoodsName(t.getGoodsName()));
+        }
+        return vo;
+    }
+
+    /**
      * 价签绑定效果预览
      *
      * @return 预览URL
@@ -296,26 +320,21 @@ public class EptPriceTagController {
                 Map<String, Long> mResolution = iEptResolutionService.list().stream().collect(Collectors.toMap(t -> String.format("%s(%d*%d)", t.getDescription(), t.getWidth(), t.getHeight()), EptResolution::getResolutionId, (v1, v2) -> v2));
 
                 // 过滤掉无效的数据,留下待新增的价签
-                List<EptPriceTag> tagList = list.stream()
-                        .filter(t -> StringUtils.isNotEmpty(t.getColor()))
-                        .filter(t -> StringUtils.isNotEmpty(t.getTagCode()))
-                        .filter(t -> mStation.containsKey(t.getStationNum()))
-                        .filter(t -> mResolution.containsKey(t.getResolution()))
-                        .map(t -> {
-                            EptPriceTag target = new EptPriceTag();
-                            target.setTagCode(t.getTagCode());
-                            if (mPriceTag.containsKey(t.getTagCode())) {
-                                BeanUtils.copyProperties(mPriceTag.get(t.getTagCode()), target);
-                            }
-                            // 基站
-                            target.setStationId(mStation.get(t.getStationNum()));
-                            // 尺寸
-                            target.setTagResolution(mResolution.get(t.getResolution()));
-                            // 颜色
-                            target.setTagColor(t.getColor());
+                List<EptPriceTag> tagList = list.stream().filter(t -> StringUtils.isNotEmpty(t.getColor())).filter(t -> StringUtils.isNotEmpty(t.getTagCode())).filter(t -> mStation.containsKey(t.getStationNum())).filter(t -> mResolution.containsKey(t.getResolution())).map(t -> {
+                    EptPriceTag target = new EptPriceTag();
+                    target.setTagCode(t.getTagCode());
+                    if (mPriceTag.containsKey(t.getTagCode())) {
+                        BeanUtils.copyProperties(mPriceTag.get(t.getTagCode()), target);
+                    }
+                    // 基站
+                    target.setStationId(mStation.get(t.getStationNum()));
+                    // 尺寸
+                    target.setTagResolution(mResolution.get(t.getResolution()));
+                    // 颜色
+                    target.setTagColor(t.getColor());
 
-                            return target;
-                        }).collect(Collectors.toList());
+                    return target;
+                }).collect(Collectors.toList());
 
                 if (tagList.size() == 0) return true;
 

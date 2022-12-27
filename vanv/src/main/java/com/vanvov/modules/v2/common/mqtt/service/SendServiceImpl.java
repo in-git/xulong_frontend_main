@@ -246,13 +246,12 @@ public class SendServiceImpl implements SendService {
         template.setTemplateResolution(resolutionId);
 
         // 生成模版预览图
-        BufferedImage tmp;
         try {
-            tmp = ImageDrawUtils.json2image(data, false);
+            BufferedImage json2image = ImageDrawUtils.json2image(data, true);
+            template.setPreview(ImgUtil.toBase64DataUri(json2image, ImageDrawUtils.IMAGE_FORMAT));
         } catch (NoSuchFieldException | IllegalAccessException | IOException | WriterException e) {
             throw new CustomException("模版绘制失败", e);
         }
-        template.setPreview(ImgUtil.toBase64DataUri(tmp, ImageDrawUtils.IMAGE_FORMAT));
 
         if (!templateService.updateById(template)) {
             throw new CustomException("更新模板数据失败");
@@ -286,9 +285,14 @@ public class SendServiceImpl implements SendService {
         final int color = findColor(deviceColor);
         // 模板统一尺寸
         final EptResolution resolution = resolutionService.getById(resolutionId);
+
         // 静态模版
-
-
+        BufferedImage tmp;
+        try {
+            tmp = ImageDrawUtils.json2image(data, false);
+        } catch (NoSuchFieldException | IllegalAccessException | IOException | WriterException e) {
+            throw new CustomException("生成模板公共部分错误", e);
+        }
         // 启用线程绘制数据
         for (final EptPriceTag t : tags) {
             // 延迟10ms 发送
@@ -378,11 +382,16 @@ public class SendServiceImpl implements SendService {
         if (station == null) {
             throw new CustomException("价签未绑定基站");
         }
-
+        //获取到模版数据
         String data = template.getTemplateData();
         if (data == null || !data.startsWith("{")) {
             throw new CustomException("模板数据不是有效的JSON格式");
         }
+        // 展示的内容
+        //Map<String, Object> obj = goodsUtils.goodsExpands(goods);
+        // 模版
+        //EptTemplateJson object = JSON.parseObject(data, EptTemplateJson.class);
+
         JSONObject object = JSON.parseObject(data);
 
         try {

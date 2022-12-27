@@ -67,7 +67,7 @@ public class EptStationController {
         List<EptStationVo> list = iEptStationService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptStationVo.class, "基站", null);
-            String name = "/" + UUID.randomUUID() + "_基站.xlsx" ;
+            String name = "/" + UUID.randomUUID() + "_基站.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
@@ -137,7 +137,7 @@ public class EptStationController {
         if (!iEptStationService.removeByIds(Arrays.asList(stationIds))) {
             throw new CustomException("基站删除失败");
         }
-        return "基站删除成功" ;
+        return "基站删除成功";
     }
 
     /**
@@ -160,7 +160,7 @@ public class EptStationController {
     @PostMapping("/cleanSendQueue")
     public Object cleanSendQueue() {
         sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).eq(EptSendQueue::getStatus, QueueStatus.TODO.getValue()).update();
-        return "SUCCESS" ;
+        return "SUCCESS";
     }
 
 }

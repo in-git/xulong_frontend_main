@@ -1,7 +1,6 @@
 package com.vanvov.modules.v2.common.mqtt.handler;
 
 import com.alibaba.fastjson.JSONObject;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.OnlineStatus;
@@ -27,7 +26,6 @@ import java.util.Date;
 @Service("stationInfo")
 public class MQStationInfoHandler implements MqttMessageHandler {
     private final RedisCache redisCache;
-
     private final IEptStationService stationService;
 
     @Override
@@ -38,14 +36,14 @@ public class MQStationInfoHandler implements MqttMessageHandler {
             log.warn("基站编号丢失 {}", jo);
             return;
         }
-        EptStation eptStation = stationService.getOne(new LambdaQueryWrapper<EptStation>().eq(EptStation::getStationNum, object.getStationNum()));
+        EptStation eptStation = stationService.lambdaQuery().eq(EptStation::getStationNum, object.getStationNum()).oneOpt().orElse(null);
         if (eptStation == null) {
             log.warn("基站[" + object.getStationNum() + "]不存在或更新错误", object);
             object.setTime(new Date());
             redisCache.setCacheMapValue(RedisKey.STATION_NEWS, object.getStationNum(), object);
             return;
         }
-        // 更新
+        // 更新基站在线状态
         stationService.lambdaUpdate()
                 .set(EptStation::getStationIp, object.getStationIp())
                 .set(EptStation::getMac, object.getMac())

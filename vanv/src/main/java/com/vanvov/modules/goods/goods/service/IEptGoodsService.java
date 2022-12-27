@@ -27,6 +27,12 @@ public interface IEptGoodsService extends IService<EptGoods> {
     List<EptGoodsVo> mList(EptGoodsVo vo);
 
     /**
+     * @param obj 商品本地信息
+     * @return
+     */
+    EptGoodsVo getGoods(EptGoods obj);
+
+    /**
      * 批量修改价格
      *
      * @param goodsList       改价数据

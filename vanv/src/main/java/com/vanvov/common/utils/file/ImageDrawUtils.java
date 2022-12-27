@@ -23,7 +23,6 @@ import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.DateUtils;
 import com.vanvov.modules.template.domain.EmbeddedRegion;
 import com.vanvov.modules.template.json.*;
-import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
@@ -52,15 +51,11 @@ public class ImageDrawUtils {
     /**
      * 图片格式
      */
-    public final static String IMAGE_FORMAT = "bmp" ;
-    /**
-     * 预览格式
-     */
-    public final static String PREVIEW_FORMAT = "png" ;
+    public final static String IMAGE_FORMAT = "bmp";
     /**
      * 默认字体
      */
-    public final static String DEFAULT_TEXT_FONT_FAMILY = "微软雅黑" ;
+    public final static String DEFAULT_TEXT_FONT_FAMILY = "微软雅黑";
     /**
      * 逆时针90度（单位：角度）
      */
@@ -513,7 +508,6 @@ public class ImageDrawUtils {
      * @param element 文本组件信息
      * @link <a href="https://www.jianshu.com/p/9c6e86672618">...</a>
      */
-    @SneakyThrows
     private static BufferedImage drawText(EptElement element) {
         if (StringUtils.isBlank(element.getText())) return null;
         // 文本
@@ -561,10 +555,10 @@ public class ImageDrawUtils {
         g2d.fillRect(0, 0, width, height);
         // 度量字体
         FontMetrics metrics = g2d.getFontMetrics(font);
+        
         int t = metrics.stringWidth(text);
-        System.out.println("element = " + element);
         // 消除文字锯齿
-        //g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         // 消除画图锯
         g2d.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_DEFAULT);
 
@@ -640,7 +634,6 @@ public class ImageDrawUtils {
         return eptTemplateBytes;
     }
 
-
     /**
      * @param json    模板数据
      * @param preview 绘制预览
@@ -676,6 +669,7 @@ public class ImageDrawUtils {
             // 预览绘制或静态绘制
             return !type.startsWith("d-") || preview;
         }).collect(Collectors.toList());
+
         if (elementList.size() == 0) {
             log.warn("not found any element or static element!");
             g2d.dispose();
@@ -746,15 +740,18 @@ public class ImageDrawUtils {
                 continue;
             }
             if ("d-text".equalsIgnoreCase(shapeType)) {
-                String name = template.getFieldCode();
-                String value = " " ;
-                if (goods.containsKey(name)) {
-                    Object obj = goods.get(name);
-                    value = obj == null ? " " : String.valueOf(obj);
-                }
                 String text = template.getText();
-                // 替换商品内容
-                text = text.replaceAll("\\{\\{.+}}", value);
+                //todo
+                if (!goods.isEmpty()) {
+                    String name = template.getFieldCode();
+                    String value = " ";
+                    if (goods.containsKey(name)) {
+                        Object obj = goods.get(name);
+                        value = obj == null ? " " : String.valueOf(obj);
+                    }
+                    // 替换商品内容
+                    text = text.replaceAll("\\{\\{.+}}", value);
+                }
                 template.setText(text);
                 ImageBackendingUtils.textDraw(image, template);
             }

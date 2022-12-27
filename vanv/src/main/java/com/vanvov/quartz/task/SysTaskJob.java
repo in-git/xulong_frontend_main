@@ -1,6 +1,5 @@
 package com.vanvov.quartz.task;
 
-import cn.hutool.core.lang.Console;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.enums.OnlineStatus;
@@ -41,7 +40,6 @@ public class SysTaskJob {
      * @param minute 分钟
      */
     public synchronized void offline(Integer minute) {
-        Console.log("价签离线检测 =>", LocalDateTime.now());
         // 默认30分钟
         LocalDateTime safe = LocalDateTime.now().minusMinutes((minute > 0 ? minute : 30));
         // 正在更新中状态并且时间比 safe 还早
@@ -54,7 +52,6 @@ public class SysTaskJob {
      * @param minute 分钟
      */
     public synchronized void overdue(Integer minute) {
-        Console.log("下发超时检测 =>", LocalDateTime.now());
         // 默认10分钟
         LocalDateTime safe = LocalDateTime.now().minusMinutes((minute > 0 ? minute : 10));
         queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.OVERDUE.getValue()).eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).lt(EptSendQueue::getSendTime, safe).update();
@@ -64,7 +61,6 @@ public class SysTaskJob {
      * 定时发送未完成的下发任务重新下发
      */
     public synchronized void resend() {
-        Console.log("队列重发任务 =>", LocalDateTime.now());
         LocalDateTime before = LocalDateTime.now().minusHours(7);
         List<EptSendQueue> queues = queueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.TODO.getValue()).ge(EptSendQueue::getSendTime, before).list();
         if (queues == null || queues.size() == 0) return;
@@ -82,7 +78,8 @@ public class SysTaskJob {
             Integer retryTimes = t.getRetryTimes();
             retryTimes = retryTimes == null ? 0 : retryTimes;
             // 发送失败
-            if (!mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) return;
+            if (!mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue)))
+                return;
             // 更新为已发送
             queueService.lambdaUpdate().set(EptSendQueue::getRetryTimes, retryTimes).set(EptSendQueue::getStatus, QueueStatus.UPDATING).set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getUpdateBy, "SYSTEM").eq(EptSendQueue::getQueueId, t.getQueueId());
         });

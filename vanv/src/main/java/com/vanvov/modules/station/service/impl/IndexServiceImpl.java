@@ -3,6 +3,7 @@ package com.vanvov.modules.station.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
+import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
@@ -38,6 +39,9 @@ public class IndexServiceImpl implements IndexService {
 
     private final RedisCache redisCache;
 
+    /**
+     * 价签跳频
+     */
     @Override
     public Map<String, List<String>> statPriceTagChange() {
         LocalDate time = LocalDate.now();
@@ -53,10 +57,10 @@ public class IndexServiceImpl implements IndexService {
             }
             if (val == null) {
                 LambdaQueryWrapper<EptSendQueue> wrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getQueueId);
-                wrapper.eq(EptSendQueue::getStatus, "3").between(EptSendQueue::getDoneTime, format + " 00:00:00", format + " 23:59:59");
+                wrapper.eq(EptSendQueue::getStatus, QueueStatus.UPDATED.getValue()).between(EptSendQueue::getDoneTime, format + " 00:00:00", format + " 23:59:59");
                 List<EptSendQueue> list = sendQueueService.list(wrapper);
                 if (list == null || list.size() == 0) {
-                    val = "0" ;
+                    val = "0";
                 } else {
                     val = String.valueOf(list.size());
                 }

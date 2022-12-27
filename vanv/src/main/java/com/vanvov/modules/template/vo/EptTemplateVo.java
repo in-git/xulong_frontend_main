@@ -139,7 +139,6 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private int resolutionWidth;
 
-
     @ApiModelProperty("模板的高度")
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)

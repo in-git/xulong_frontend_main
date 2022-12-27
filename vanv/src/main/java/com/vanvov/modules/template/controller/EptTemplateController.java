@@ -74,7 +74,7 @@ public class EptTemplateController {
         List<EptTemplateVo> list = iEptTemplateService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptTemplateVo.class, "模版", null);
-            String name = "/" + UUID.randomUUID() + "_模版.xlsx" ;
+            String name = "/" + UUID.randomUUID() + "_模版.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
@@ -139,7 +139,7 @@ public class EptTemplateController {
         if (!iEptTemplateService.removeByIds(Arrays.asList(templateIds))) {
             throw new CustomException("模版删除失败");
         }
-        return "模版删除成功" ;
+        return "模版删除成功";
     }
 
     /**
@@ -153,7 +153,7 @@ public class EptTemplateController {
     public Object previewTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject json) {
         BufferedImage image;
         try {
-            image = ImageDrawUtils.json2image(json, false);
+            image = ImageDrawUtils.json2image(json, true);
         } catch (Exception e) {
             throw new CustomException("图像绘制失败", e);
         }
@@ -203,7 +203,7 @@ public class EptTemplateController {
     @ApiOperation("保存模板")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @PostMapping("/saveTpl")
-    public Object saveTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject data) {
+    public Object saveTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject data) throws IOException, NoSuchFieldException, WriterException, IllegalAccessException {
         EptTemplateJson value = JSON.parseObject(data.toJSONString(), EptTemplateJson.class);
         EptCanvas stage = value.getStage();
         if (stage == null) {
@@ -232,7 +232,7 @@ public class EptTemplateController {
         // 更新或生成ID
         id = id == null ? IdUtil.getSnowflake(1, 1).nextId() : id;
         // 生成预览图
-        BufferedImage image = ImageDrawUtils.drawImageByBase64(stage.getSrc());
+        BufferedImage image = ImageDrawUtils.json2image(data, true);
 
         EptTemplate template = new EptTemplate();
 
@@ -264,6 +264,6 @@ public class EptTemplateController {
     public Object batchUpdateByTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject data) {
         // todo 待迁移
         SpringUtils.getBean(SendService.class).templateBachUpdate(data);
-        return "SUCCESS" ;
+        return "SUCCESS";
     }
 }

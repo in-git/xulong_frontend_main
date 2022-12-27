@@ -8,10 +8,10 @@ import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import java.util.List;
 
 /**
- * @description 价签业务层接口
  * @author vanv
- * @date 2022-12-25
  * @version 1.0
+ * @description 价签业务层接口
+ * @date 2022-12-25
  */
 public interface IEptPriceTagService extends IService<EptPriceTag> {
     /**

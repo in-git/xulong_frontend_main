@@ -12,7 +12,6 @@ import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
-import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
@@ -101,23 +100,7 @@ public class EptGoodsController {
         if (obj == null) {
             throw new CustomException("没有查询到与[" + goodsId + "]相关的商品");
         }
-        EptGoodsVo goods = new EptGoodsVo();
-        BeanUtils.copyProperties(obj, goods);
-
-        Map<Long, EptGoodsExpand> mExpand = iEptGoodsExpandService.list(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goods.getGoodsId())).stream().collect(Collectors.toMap(EptGoodsExpand::getFieldId, t -> t, (t1, t2) -> t1));
-
-        LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0");
-        List<EptGoodsField> list = iEptGoodsFieldService.list(wrapper);
-        goods.setExpands(list.stream().map(t -> {
-            EptGoodsExpandVo vo = new EptGoodsExpandVo();
-            BeanUtils.copyProperties(t, vo);
-            if (mExpand.containsKey(t.getFieldId())) {
-                BeanUtils.copyProperties(mExpand.get(t.getFieldId()), vo);
-            }
-            return vo;
-        }).collect(Collectors.toList()));
-
-        return goods;
+        return iEptGoodsService.getGoods(obj);
     }
 
     /**
@@ -208,6 +191,18 @@ public class EptGoodsController {
     public Object verifyBarCode(EptGoods obj) {
         LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<EptGoods>().ne(obj.getGoodsId() != null, EptGoods::getGoodsId, obj.getGoodsId()).eq(EptGoods::getBarCode, obj.getBarCode());
         return iEptGoodsService.count(wrapper) > 0;
+    }
+
+    @SuccessHandle
+    @ApiOperation("根据商品条码查询商品信息")
+    @PreAuthorize("@ss.hasPermi('goods:goods:query')")
+    @GetMapping("/findGoodsByBarcode")
+    public Object findGoodsByBarcode(@NotNull(message = "不能忽略指定条形码") String barCode) {
+        EptGoods goods = iEptGoodsService.getOne(new LambdaQueryWrapper<EptGoods>().eq(EptGoods::getBarCode, barCode));
+        if (goods == null) {
+            throw new CustomException("没用查询到与[" + barCode + "]相关的商品");
+        }
+        return iEptGoodsService.getGoods(goods);
     }
 
     /**

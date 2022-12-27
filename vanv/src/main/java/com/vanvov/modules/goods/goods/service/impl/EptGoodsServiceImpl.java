@@ -9,6 +9,7 @@ import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
+import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
@@ -20,6 +21,7 @@ import com.vanvov.modules.v2.excel.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.v2.excel.vo.EptGoodsPriceUpdate;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -37,6 +39,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> implements IEptGoodsService {
+
     private final IEptGoodsFieldService iEptGoodsFieldService;
 
     private final IEptGoodsExpandService iEptGoodsExpandService;
@@ -67,6 +70,27 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         if (vo == null) new EptGoodsVo();
         List<EptGoodsVo> list = baseMapper.mListPage(vo);
         return list == null ? new ArrayList<>() : list;
+    }
+
+    @Override
+    public EptGoodsVo getGoods(EptGoods obj) {
+        EptGoodsVo goods = new EptGoodsVo();
+        BeanUtils.copyProperties(obj, goods);
+
+        Map<Long, EptGoodsExpand> mExpand = iEptGoodsExpandService.list(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goods.getGoodsId())).stream().collect(Collectors.toMap(EptGoodsExpand::getFieldId, t -> t, (t1, t2) -> t1));
+
+        LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0");
+        List<EptGoodsField> list = iEptGoodsFieldService.list(wrapper);
+        goods.setExpands(list.stream().map(t -> {
+            EptGoodsExpandVo vo = new EptGoodsExpandVo();
+            BeanUtils.copyProperties(t, vo);
+            if (mExpand.containsKey(t.getFieldId())) {
+                BeanUtils.copyProperties(mExpand.get(t.getFieldId()), vo);
+            }
+            return vo;
+        }).collect(Collectors.toList()));
+
+        return goods;
     }
 
     @Override
@@ -112,7 +136,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }
 
         String message = failure.toString();
-        message = message.length() > 0 ? message.substring(0, message.length() - 1) : "" ;
+        message = message.length() > 0 ? message.substring(0, message.length() - 1) : "";
         if (count == 0) {
             throw new CustomException(MessageUtils.message("goods.batch.change.price", message));
         }
@@ -240,7 +264,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }
 
         String message = failure.toString();
-        message = message.length() > 0 ? message.substring(0, message.length() - 1) : "" ;
+        message = message.length() > 0 ? message.substring(0, message.length() - 1) : "";
 
         if ((list.size() - count - update) > 0) {
             throw new CustomException(MessageUtils.message("goods.excel.error.message", message));
