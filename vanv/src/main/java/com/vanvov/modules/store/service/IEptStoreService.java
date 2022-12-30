@@ -4,23 +4,23 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.vo.EptStoreVo;
-import com.vanvov.modules.store.bo.EptStoreQuery;
 
-
-import java.util.Collection;
 import java.util.List;
 
 /**
- *@authoer: vanvov
- *@createDate: ${DATE} ${TIME}
- *@description: storeService接口
+ * @description 门店业务层接口
+ * @author vanv
+ * @date 2022-12-27
+ * @version 1.0
  */
 public interface IEptStoreService extends IService<EptStore> {
     /**
-     * store 分页查询接口
-     * @param iPage 分页信息
-     * @param param 查询条件
+     * @param vo 查询条件
      */
-    IPage<EptStoreVo> listPage(IPage<EptStoreVo> iPage, EptStoreQuery param);
+    IPage<EptStoreVo> mListPage(EptStoreVo vo);
 
+    /**
+     * @param vo 查询条件
+     */
+    List<EptStoreVo> mList(EptStoreVo vo);
 }

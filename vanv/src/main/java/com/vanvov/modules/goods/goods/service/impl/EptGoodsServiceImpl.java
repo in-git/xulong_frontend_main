@@ -1,66 +1,146 @@
 package com.vanvov.modules.goods.goods.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
-import cn.hutool.core.collection.CollUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.MessageUtils;
-import com.vanvov.common.utils.PageUtils;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
+import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
-import com.vanvov.modules.goods.goods.bo.EptGoodsQueryBo;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
-import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
-import com.vanvov.modules.goods.goods.vo.EptGoodsPriceTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
+import com.vanvov.modules.v2.common.annotation.GenPageValue;
+import com.vanvov.modules.v2.excel.vo.EptGoodsImportTemplateVo;
+import com.vanvov.modules.v2.excel.vo.EptGoodsPriceUpdate;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * 商品信息Service业务层处理
- *
  * @author vanv
- * @date 2021-10-09
+ * @version 1.0
+ * @description 商品业务层处理
+ * @date 2022-12-23
  */
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> implements IEptGoodsService {
 
-    private final IEptGoodsExpandService iEptGoodsExpandService;
-
     private final IEptGoodsFieldService iEptGoodsFieldService;
 
+    private final IEptGoodsExpandService iEptGoodsExpandService;
+
+    /**
+     * 商品 分页查询接口
+     *
+     * @param vo 查询条件
+     */
+    @GenPageValue
     @Override
-    public TableDataInfo<EptGoodsVo> queryPageList(EptGoodsQueryBo bo) {
-        Page<EptGoodsVo> result = this.baseMapper.listPage(PageUtils.buildPage(), bo);
-        return PageUtils.buildDataInfo(result);
+    public IPage<EptGoodsVo> mListPage(EptGoodsVo vo) {
+        IPage<EptGoodsVo> page = new Page<>();
+        if (vo == null) {
+            vo = new EptGoodsVo();
+        }
+        page.setCurrent(vo.getPageNum());
+        page.setSize(vo.getPageSize());
+        IPage<EptGoodsVo> iPage = baseMapper.mListPage(page, vo);
+        return iPage == null ? page : iPage;
+    }
+
+    /**
+     * @param vo 查询条件
+     */
+    @Override
+    public List<EptGoodsVo> mList(EptGoodsVo vo) {
+        if (vo == null) new EptGoodsVo();
+        List<EptGoodsVo> list = baseMapper.mListPage(vo);
+        return list == null ? new ArrayList<>() : list;
     }
 
     @Override
-    public List<EptGoodsVo> queryList(EptGoodsQueryBo bo) {
-        Page<EptGoodsVo> result = this.baseMapper.listPage(PageUtils.buildExcelPage(), bo);
-        return result.getRecords();
+    public EptGoodsVo getGoods(EptGoods obj) {
+        EptGoodsVo goods = new EptGoodsVo();
+        BeanUtils.copyProperties(obj, goods);
+
+        Map<Long, EptGoodsExpand> mExpand = iEptGoodsExpandService.list(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goods.getGoodsId())).stream().collect(Collectors.toMap(EptGoodsExpand::getFieldId, t -> t, (t1, t2) -> t1));
+
+        LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0");
+        List<EptGoodsField> list = iEptGoodsFieldService.list(wrapper);
+        goods.setExpands(list.stream().map(t -> {
+            EptGoodsExpandVo vo = new EptGoodsExpandVo();
+            BeanUtils.copyProperties(t, vo);
+            if (mExpand.containsKey(t.getFieldId())) {
+                BeanUtils.copyProperties(mExpand.get(t.getFieldId()), vo);
+            }
+            return vo;
+        }).collect(Collectors.toList()));
+
+        return goods;
     }
 
     @Override
-    public List<EptGoodsVo> findGoods() {
-        // TODO Auto-generated method stub
-        return this.baseMapper.findGoods();
+    public String batchChangePrice(List<EptGoodsPriceUpdate> goodsList, boolean isUpdateSupport, String opera) {
+        if (goodsList == null || goodsList.size() == 0) {
+            throw new CustomException(MessageUtils.message("goods.excel.empty"));
+        }
+        List<EptGoodsPriceUpdate> vos = goodsList.stream().filter(t -> {
+            // 空值
+            if (t == null) return false;
+            // 条码空值
+            return !StringUtils.isBlank(t.getBarCode());
+        }).collect(Collectors.toList());
+
+        if (vos.size() == 0) {
+            throw new CustomException("goods.barcode.invalid");
+        }
+
+        StringBuilder failure = new StringBuilder();
+
+        int count = 0;
+
+        for (EptGoodsPriceUpdate t : vos) {
+            if (t.getRetailPrice() == null) {
+                failure.append("<br/>").append(MessageUtils.message("barcode.price.found", t.getBarCode())).append("、");
+                continue;
+            }
+            // 验证是否存在这个商品
+            LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
+            wrapper.eq(EptGoods::getBarCode, t.getBarCode());
+            EptGoods eptGoods = getOne(wrapper);
+            if (eptGoods == null) {
+                failure.append("<br/>").append(MessageUtils.message("barcode.goods.found", t.getBarCode())).append("、");
+                continue;
+            }
+            eptGoods.setRetailPrice(t.getRetailPrice());
+            eptGoods.setMemberPrice(t.getMemberPrice());
+            eptGoods.setSalePrice(t.getSalePrice());
+            if (!updateById(eptGoods)) {
+                failure.append("<br/>").append(MessageUtils.message("barcode.goods.change", eptGoods.getGoodsName())).append("、");
+            }
+            count++;
+        }
+
+        String message = failure.toString();
+        message = message.length() > 0 ? message.substring(0, message.length() - 1) : "";
+        if (count == 0) {
+            throw new CustomException(MessageUtils.message("goods.batch.change.price", message));
+        }
+        return MessageUtils.message("goods.batch.success.message", count, (vos.size() - count), vos.size(), message);
     }
 
     /**
@@ -71,7 +151,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
      * @param mFields 有效属性
      * @return
      */
-    private static List<EptGoodsExpand> map2GoodsExpand(long goodId, Map<String, String> expands, @NotNull Map<String, Long> mFields) {
+    private static List<EptGoodsExpand> map2GoodsExpand(long goodId, Map<String, String> expands, Map<String, Long> mFields) {
 
         List<EptGoodsExpand> expandList = new ArrayList<>();
 
@@ -90,6 +170,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
     @Override
     public String importGoods(List<EptGoodsImportTemplateVo> goodsList, boolean isUpdateSupport, String username) {
+
         if (goodsList == null || goodsList.size() == 0) {
             throw new CustomException(MessageUtils.message("goods.excel.empty"));
         }
@@ -192,88 +273,4 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         return MessageUtils.message("goods.excel.success.message", count, update, count + update, message);
     }
 
-    @Override
-    public String batchChangePrice(List<EptGoodsPriceTemplateVo> goodsList, Boolean isUpdateSupport, String operaName) {
-
-        if (goodsList == null || goodsList.size() == 0) {
-            throw new CustomException(MessageUtils.message("goods.excel.empty"));
-        }
-        List<EptGoodsPriceTemplateVo> vos = goodsList.stream().filter(t -> {
-            // 空值
-            if (t == null) return false;
-            // 条码空值
-            return !StringUtils.isBlank(t.getBarCode());
-        }).collect(Collectors.toList());
-
-        if (vos.size() == 0) {
-            throw new CustomException("goods.barcode.invalid");
-        }
-
-        StringBuilder failure = new StringBuilder();
-
-        int count = 0;
-
-        for (EptGoodsPriceTemplateVo t : vos) {
-            if (t.getRetailPrice() == null) {
-                failure.append("<br/>").append(MessageUtils.message("barcode.price.found", t.getBarCode())).append("、");
-                continue;
-            }
-            // 验证是否存在这个商品
-            LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
-            wrapper.eq(EptGoods::getBarCode, t.getBarCode());
-            EptGoods eptGoods = getOne(wrapper);
-            if (eptGoods == null) {
-                failure.append("<br/>").append(MessageUtils.message("barcode.goods.found", t.getBarCode())).append("、");
-                continue;
-            }
-            eptGoods.setRetailPrice(t.getRetailPrice());
-            eptGoods.setMemberPrice(t.getMemberPrice());
-            eptGoods.setSalePrice(t.getSalePrice());
-            if (!updateById(eptGoods)) {
-                failure.append("<br/>").append(MessageUtils.message("barcode.goods.change", eptGoods.getGoodsName())).append("、");
-            }
-            count++;
-        }
-
-        String message = failure.toString();
-        message = message.length() > 0 ? message.substring(0, message.length() - 1) : "";
-        if (count == 0) {
-            throw new CustomException(MessageUtils.message("goods.batch.change.price", message));
-        }
-        return MessageUtils.message("goods.batch.success.message", count, (vos.size() - count), vos.size(), message);
-    }
-
-    @Override
-    public boolean verifyBarCode(Long goodsId, String barCode) {
-        // TODO Auto-generated method stub
-        LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(EptGoods::getBarCode, barCode);
-        wrapper.ne((goodsId != null && goodsId > 0), EptGoods::getGoodsId, goodsId);
-        Integer count = baseMapper.selectCount(wrapper);
-        return count > 0;
-    }
-
-    @Override
-    public List<EptGoodsVo> findGoodsByTemplateId(Long templateId) {
-        // TODO Auto-generated method stub
-        List<EptGoodsVo> vos = this.baseMapper.findGoodsByTemplateId(templateId);
-        if (CollUtil.isNotEmpty(vos)) {
-            for (EptGoodsVo vo : vos) {
-                vo.setExpands(iEptGoodsExpandService.findExpandGoodsId(vo.getGoodsId(), false));
-            }
-        }
-        return vos;
-    }
-
-
-    /**
-     * @return 查找到的对应的商品对象
-     * @author zsj
-     * @DateTime 2021年11月24日
-     * @serverComment 根据条码获得商品信息
-     */
-    @Override
-    public EptGoodsVo findGoodsByBarcode(String barCode) {
-        return this.getBaseMapper().findGoodsByBarcode(barCode);
-    }
 }

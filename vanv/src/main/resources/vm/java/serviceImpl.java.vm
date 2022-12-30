@@ -1,28 +1,49 @@
 package ${packageName}.service.impl;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import ${packageName}.bo.${ClassName}Query;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.mapper.${ClassName}Mapper;
 import ${packageName}.vo.${ClassName}Vo;
 import ${packageName}.service.I${ClassName}Service;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
- *@authoer: vanvov
- *@createDate: ${DATE} ${TIME}
- *@description: ${functionName}Service业务层处理
+ * @description ${functionName}业务层处理
+ * @author ${author}
+ * @date ${datetime}
+ * @version 1.0
  */
 @Service
 public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${ClassName}> implements I${ClassName}Service {
     /**
      * ${functionName} 分页查询接口
-     * @param iPage 分页信息
-     * @param param 查询条件
+     * @param vo 查询条件
      */
     @Override
-    public IPage<${ClassName}Vo> listPage(IPage<${ClassName}Vo> iPage, ${ClassName}Query param) {
-        return this.baseMapper.listPage(iPage, param);
+    public IPage<${ClassName}Vo> mListPage(${ClassName}Vo vo) {
+        IPage<${ClassName}Vo> page = new Page<>();
+        if (vo == null) {
+            vo = new ${ClassName}Vo();
+        }
+        page.setCurrent(vo.getPageNum());
+        page.setSize(vo.getPageSize());
+        IPage<${ClassName}Vo> iPage = baseMapper.mListPage(page, vo);
+        return iPage == null ? page : iPage;
     }
+
+    /**
+     * @param vo 查询条件
+     */
+    @Override
+    public List<${ClassName}Vo> mList(${ClassName}Vo vo) {
+        if (vo == null) new ${ClassName}Vo();
+        List<${ClassName}Vo> list = baseMapper.mListPage(vo);
+        return list == null ? new ArrayList<>() : list;
+    }
+
 }

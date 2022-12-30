@@ -4,23 +4,23 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.vo.${ClassName}Vo;
-import ${packageName}.bo.${ClassName}Query;
 
-
-import java.util.Collection;
 import java.util.List;
 
 /**
- *@authoer: vanvov
- *@createDate: ${DATE} ${TIME}
- *@description: ${functionName}Service接口
+ * @description ${functionName}业务层接口
+ * @author ${author}
+ * @date ${datetime}
+ * @version 1.0
  */
 public interface I${ClassName}Service extends IService<${ClassName}> {
     /**
-     * ${functionName} 分页查询接口
-     * @param iPage 分页信息
-     * @param param 查询条件
+     * @param vo 查询条件
      */
-    IPage<${ClassName}Vo> listPage(IPage<${ClassName}Vo> iPage, ${ClassName}Query param);
+    IPage<${ClassName}Vo> mListPage(${ClassName}Vo vo);
 
+    /**
+     * @param vo 查询条件
+     */
+    List<${ClassName}Vo> mList(${ClassName}Vo vo);
 }

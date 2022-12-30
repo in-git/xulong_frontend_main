@@ -36,8 +36,6 @@ public class StationManageServiceImpl implements StationManageService {
 
     private final IEptPriceTagService priceTagService;
 
-    private final IEptTemplateService templateService;
-
     private final IEptResolutionService resolutionService;
 
     /**

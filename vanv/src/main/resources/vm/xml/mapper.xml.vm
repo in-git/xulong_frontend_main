@@ -1,23 +1,37 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="${packageName}.mapper.${ClassName}Mapper">
-
-    <resultMap type="${packageName}.domain.${ClassName}" id="${ClassName}Result">
+    <!-- 查询所有字段 -->
+    <resultMap id="BaseResultMap" type="${packageName}.domain.${ClassName}">
         #foreach ($column in $columns)
-            <result property="${column.javaField}" column="${column.columnName}"/>
+            #if($column.isPk==1)
+                <id property="${column.javaField}" column="${column.columnName}"/>
+            #else
+                <result property="${column.javaField}" column="${column.columnName}"/>
+            #end
         #end
     </resultMap>
-
+    <!-- 查询列表字段 -->
+    <resultMap id="VoResultMap" type="${packageName}.vo.${ClassName}Vo">
+        <id property="${pkColumn.javaField}" column="${pkColumn.columnName}"/>
+        #foreach ($column in $columns)
+            #if($column.isList)
+                <result property="${column.javaField}" column="${column.columnName}"/>
+            #end
+        #end
+    </resultMap>
+    <!-- 列表字段 -->
     <sql id="select${ClassName}Vo">
-            #foreach($column in $columns) $column.columnName#if($velocityCount != $columns.size()),#end#end
-
+            #foreach($column in $columns) $column.columnName #if($velocityCount != $columns.size()),#end#end
     </sql>
-
-    <select id="listPage" resultType="${packageName}.vo.${ClassName}Vo">
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="VoResultMap">
         select
         <include refid="select${ClassName}Vo"/>
         from ${tableName}
         <where>
+
+            ##循环查询条件
             #foreach($column in $columns)
                 #set($queryType=$column.queryType)
                 #set($javaField='ew.'+$column.javaField)
@@ -63,14 +77,10 @@
                     #end
                 #end
             #end
-            <if test="ew.params.isAsc!=null and ew.params.orderByColumn!=null">
-                order by ew.orderByColumn
-                <choose>
-                    <when test="ew.params.isAsc =='asc'">asc</when>
-                    <otherwise>desc</otherwise>
-                </choose>
-            </if>
         </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
+        </if>
     </select>
-
 </mapper>

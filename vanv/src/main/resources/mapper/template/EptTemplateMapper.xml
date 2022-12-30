@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
-        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vanvov.modules.template.mapper.EptTemplateMapper">
-
-    <resultMap type="com.vanvov.modules.template.domain.EptTemplate" id="EptTemplateResult">
-        <result property="templateId" column="template_id"/>
+    <!-- 查询所有字段 -->
+    <resultMap id="BaseResultMap" type="com.vanvov.modules.template.domain.EptTemplate">
+        <id property="templateId" column="template_id"/>
         <result property="templateCode" column="template_code"/>
         <result property="autoNum" column="auto_num"/>
         <result property="templateName" column="template_name"/>
@@ -14,84 +12,73 @@
         <result property="templateStatus" column="template_status"/>
         <result property="templateData" column="template_data"/>
         <result property="preview" column="preview"/>
+        <result property="scale" column="scale"/>
         <result property="createBy" column="create_by"/>
         <result property="createTime" column="create_time"/>
         <result property="updateBy" column="update_by"/>
         <result property="updateTime" column="update_time"/>
-        <result property="imgSrc" column="imgSrc"/>
     </resultMap>
+    <!-- 查询列表字段 -->
+    <resultMap id="VoResultMap" type="com.vanvov.modules.template.vo.EptTemplateVo">
+        <id property="templateId" column="template_id"/>
+        <result property="templateCode" column="template_code"/>
+        <result property="autoNum" column="auto_num"/>
+        <result property="templateName" column="template_name"/>
+        <result property="templateResolution" column="template_resolution"/>
+        <result property="templateColor" column="template_color"/>
+        <result property="templateStatus" column="template_status"/>
+        <result property="templateData" column="template_data"/>
+        <result property="preview" column="preview"/>
+        <result property="scale" column="scale"/>
+        <result property="imgSrc" column="preview"/>
 
+        <association property="useNum"
+                     javaType="java.lang.Integer"
+                     select="com.vanvov.modules.priceTag.mapper.EptPriceTagMapper.getUseNum"
+                     column="template_id=template_id"/>
+        <!--尺寸描述-->
+        <association property="resolution"
+                     javaType="com.vanvov.modules.resolution.vo.EptResolutionVo"
+                     select="com.vanvov.modules.resolution.mapper.EptResolutionMapper.getResolution"
+                     column="resolution_id=template_resolution"/>
+    </resultMap>
+    <!-- 列表字段 -->
     <sql id="selectEptTemplateVo">
-        p.template_id,p.template_code,p.template_name,p.template_resolution,p.template_color,
-        p.template_status,p.create_by,p.create_time,p.update_by,p.update_time,p.imgSrc
+        template_id
+        , template_code , auto_num , template_name , template_resolution , template_color , template_status , template_data , preview , `scale` , create_by , create_time , update_by , update_time
     </sql>
-
-    <select id="listPage" resultType="com.vanvov.modules.template.vo.EptTemplateVo">
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="VoResultMap">
         select
-        <include refid="selectEptTemplateVo"/>,
-        (select count(*) from ept_price_tag t where t.template_id = p.template_id) as use_num, r.width as resolution_width, r.height as resolution_height, r.description as resolution_desc
-        from ept_template p
-            left join ept_resolution r on p.template_resolution = r.resolution_id
+        template_id, template_code , template_name , template_resolution , template_color , template_status , preview
+        from ept_template
         <where>
-            <if test="qb.templateName != null  and qb.templateName != ''">
-                and (p.template_name like concat('%', #{qb.templateName}, '%') or p.template_code like concat('%',
-                #{qb.templateName}, '%'))
+            <if test="ew.templateCode != null  and ew.templateCode != ''">
+                and template_code = #{ew.templateCode}
             </if>
-            <if test="qb.templateResolution != null  and qb.templateResolution != ''">and p.template_resolution =
-                #{qb.templateResolution}
+            <if test="ew.templateName != null  and ew.templateName != ''">
+                and template_name like concat('%', #{ew.templateName}, '%')
             </if>
-            <if test="qb.templateColor != null  and qb.templateColor != ''">and p.template_color = #{qb.templateColor}
+            <if test="ew.templateResolution != null ">
+                and template_resolution = #{ew.templateResolution}
             </if>
-            <if test="qb.templateStatus != null  and qb.templateStatus != ''">and p.template_status =
-                #{qb.templateStatus}
+            <if test="ew.templateColor != null  and ew.templateColor != ''">
+                and template_color = #{ew.templateColor}
+            </if>
+            <if test="ew.templateStatus != null  and ew.templateStatus != ''">
+                and template_status = #{ew.templateStatus}
             </if>
         </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
+        </if>
     </select>
 
-    <!--以下：By zsj on Sep 23，2022 Fri-->
-
-    <select id="getDictValueByTypeLabel" resultType="String">
-        select dict_value from sys_dict_data
-        <where>
-            dict_type = #{dictType}
-            <if test="array !=null and array.length >0 ">
-                <foreach collection="array" open=" and locate(" close="" item="label" separator=" and locate(">
-                    #{label}, dict_label) > 0
-                </foreach>
-            </if>
-        </where>
+    <select id="getTemplateName" resultType="java.lang.String" useCache="true">
+        select template_name
+        from ept_template
+        where template_id = #{template_id}
     </select>
 
-    <resultMap type="com.vanvov.modules.template.vo.DictionaryVo" id="DictionaryResult">
-        <result property="dictValue" column="dict_value"/>
-        <result property="dictLabel" column="dict_label"/>
-    </resultMap>
-
-    <select id="getDictVoByMapping" resultMap="DictionaryResult">
-        select dict_value, dict_label from sys_dict_data
-        <where>
-            dict_type = #{dictType}
-            <choose>
-                <when test="isGetLabelByValue">
-                    and dict_value = #{array.[0]}
-                </when>
-                <otherwise>
-                    <if test="dictType == 'tag_resolution'.toString() and array != null and array.length > 0">
-                        <foreach collection="array" open=" and locate(" close="" item="label" separator=" and locate(">
-                            #{label}, dict_label) > 0
-                        </foreach>
-                    </if>
-                    <if test="dictType != 'tag_resolution'.toString() and array != null and array.length > 0">
-                        and dict_label = #{array.[0]}
-                    </if>
-                </otherwise>
-            </choose>
-        </where>
-    </select>
-
-    <!--以下：By zsj on Oct 02, 2022 Sun 17:04-->
-
-    <select id="getTagPricePhotos" resultType="com.vanvov.modules.template.vo.TagPhotoVo">
-        select tag_id, tag_code, goods_id, tag_resolution, tag_photo from ept_price_tag where (template_id = #{tplId}) and (goods_id is not null) and (tag_photo is not null) and (trim(tag_photo) != '')
-    </select>
 </mapper>

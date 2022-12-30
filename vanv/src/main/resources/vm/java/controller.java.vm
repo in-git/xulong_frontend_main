@@ -2,41 +2,43 @@ package ${packageName}.controller;
 
 import java.util.List;
 import java.util.Arrays;
+import java.io.FileOutputStream;
 
+import com.vanvov.common.config.VanvConfig;
 import lombok.RequiredArgsConstructor;
 
-import javax.validation.constraints.*;
-
+import org.springframework.beans.BeanUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.validation.annotation.Validated;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.enums.BusinessType;
 import ${packageName}.vo.${ClassName}Vo;
-import ${packageName}.bo.${ClassName}Query;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.service.I${ClassName}Service;
 import com.vanvov.common.exception.CustomException;
-import com.vanvov.common.utils.poi.ExcelUtil;
-import cn.hutool.core.bean.BeanUtil;
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
+import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
+
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
+import java.io.IOException;
+import java.util.UUID;
+
 /**
- * ${functionName}Controller
- *
+ * @description ${functionName}控制器
  * @author ${author}
  * @date ${datetime}
+ * @version 1.0
  */
-@Api(value = "${functionName}控制器" , tags = {"${functionName}管理" })
+
+@Api(value = "${functionName}控制器", tags = {"${functionName}管理"})
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 @RequestMapping("/${moduleName}/${businessName}")
 public class ${ClassName}Controller {
-
     private final I${ClassName}Service i${ClassName}Service;
 
     /**
@@ -45,13 +47,8 @@ public class ${ClassName}Controller {
     @ApiOperation("查询${functionName}")
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:list')")
     @GetMapping("/list")
-    public Object list(@Validated ${ClassName}Query param) {
-
-        IPage<${ClassName}Vo> iPage = new Page<>();
-        iPage.setCurrent(param.getPageNum() == null ? 1 : param.getPageNum());
-        iPage.setSize(param.getPageSize() == null ? 1000 : param.getPageSize());
-
-        return i${ClassName}Service.listPage(iPage, param);
+    public Object list(${ClassName}Vo param) {
+        return i${ClassName}Service.mListPage(param);
     }
 
     /**
@@ -60,13 +57,18 @@ public class ${ClassName}Controller {
     @ApiOperation("导出${functionName}")
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:export')")
     @GetMapping("/export")
-    public Object export(@Validated ${ClassName}Query param) {
-
-        IPage<${ClassName}Vo> page = i${ClassName}Service.listPage(new Page<>(), param);
-
-        ExcelUtil<${ClassName}Vo> util = new ExcelUtil<>(${ClassName}Vo.class);
-
-        return util.exportExcel(page.getRecords(), "${functionName}");
+    public Object export(${ClassName}Vo param) {
+        List<${ClassName}Vo> list = i${ClassName}Service.mList(param);
+        try {
+            byte[] bytes = EasyExcelUtils.exportExcel(list, ${ClassName}Vo.class, "${functionName}", null);
+            String name = "/" + UUID.randomUUID() + "_${functionName}.xlsx";
+            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
+            out.write(bytes);
+            out.close();
+            return name;
+        } catch (IOException e) {
+            throw new CustomException("仓库数据导出失败");
+        }
     }
 
     /**
@@ -76,13 +78,11 @@ public class ${ClassName}Controller {
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:query')")
     @GetMapping("/{${pkColumn.javaField}}")
     public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("${pkColumn.javaField}") ${pkColumn.javaType} ${pkColumn.javaField}) {
-
         ${ClassName} obj = i${ClassName}Service.getById(${pkColumn.javaField});
-
         if (obj == null) {
             throw new CustomException("没有查询到与[" + ${pkColumn.javaField} +"]相关的${functionName}");
         }
-        return BeanUtil.toBean(obj, ${ClassName}Vo.class);
+        return obj;
     }
 
     /**
@@ -90,17 +90,15 @@ public class ${ClassName}Controller {
      */
     @ApiOperation("新增${functionName}")
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:add')")
-    @Log(title = "${functionName}" , businessType = BusinessType.INSERT)
+    @Log(title = "${functionName}", businessType = BusinessType.INSERT)
     @PostMapping
-    public Object add(@Validated @RequestBody ${ClassName}Vo obj) {
-
-        ${ClassName} target = BeanUtil.toBean(obj, ${ClassName}. class);
-
+    public Object add(@RequestBody ${ClassName}Vo vo) {
+        ${ClassName} target = new ${ClassName}();
+        BeanUtils.copyProperties(vo, target);
         if (!i${ClassName}Service.save(target)) {
             throw new CustomException("${functionName}添加失败");
         }
-
-        return target;
+        return vo;
     }
 
     /**
@@ -108,17 +106,15 @@ public class ${ClassName}Controller {
      */
     @ApiOperation("修改${functionName}")
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:edit')")
-    @Log(title = "${functionName}" , businessType = BusinessType.UPDATE)
+    @Log(title = "${functionName}", businessType = BusinessType.UPDATE)
     @PutMapping
-    public Object edit(@Validated @RequestBody ${ClassName}Vo obj) {
-
-        ${ClassName} target = BeanUtil.toBean(obj, ${ClassName}. class);
-
+    public Object edit(@RequestBody ${ClassName}Vo vo) {
+        ${ClassName} target = new ${ClassName}();
+        BeanUtils.copyProperties(vo, target);
         if (!i${ClassName}Service.updateById(target)) {
             throw new CustomException("${functionName}修改失败");
         }
-
-        return target;
+        return vo;
     }
 
     /**
@@ -126,13 +122,12 @@ public class ${ClassName}Controller {
      */
     @ApiOperation("删除${functionName}")
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:remove')")
-    @Log(title = "${functionName}" , businessType = BusinessType.DELETE)
+    @Log(title = "${functionName}", businessType = BusinessType.DELETE)
     @DeleteMapping("/{${pkColumn.javaField}s}")
     public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable ${pkColumn.javaType}[] ${pkColumn.javaField}s) {
-
         if (!i${ClassName}Service.removeByIds(Arrays.asList(${pkColumn.javaField}s))) {
             throw new CustomException("${functionName}删除失败");
         }
-        return "${functionName}删除成功" ;
+        return "${functionName}删除成功";
     }
 }

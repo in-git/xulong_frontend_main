@@ -1,47 +1,44 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
-PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vanvov.modules.goods.expand.mapper.EptGoodsExpandMapper">
-
-    <resultMap type="com.vanvov.modules.goods.expand.domain.EptGoodsExpand" id="EptGoodsExpandResult">
-        <result property="expandId" column="expand_id"/>
+    <!-- 查询所有字段 -->
+    <resultMap id="BaseResultMap" type="com.vanvov.modules.goods.expand.domain.EptGoodsExpand">
+        <id property="expandId" column="expand_id"/>
         <result property="goodsId" column="goods_id"/>
         <result property="fieldId" column="field_id"/>
         <result property="value" column="value"/>
     </resultMap>
-
+    <!-- 查询列表字段 -->
+    <resultMap id="VoResultMap" type="com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo">
+        <id property="expandId" column="expand_id"/>
+        <result property="goodsId" column="goods_id"/>
+        <result property="fieldId" column="field_id"/>
+        <result property="value" column="value"/>
+    </resultMap>
+    <!-- 列表字段 -->
     <sql id="selectEptGoodsExpandVo">
-        p.expand_id,p.goods_id,p.field_id,p.value
-    </sql>
-
-    <select id="listPage" resultType="com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo">
-        select <include refid="selectEptGoodsExpandVo"/> from ept_goods_expand p
-        <where>
-            <if test="qb.goodsId != null "> and p.goods_id = #{qb.goodsId}</if>
-            <if test="qb.fieldId != null "> and p.field_id = #{qb.fieldId}</if>
-            <if test="qb.value != null  and qb.value != ''"> and p.value = #{qb.value}</if>
-        </where>
-    </select>
-
-    <select id="findExpandGoodsId" resultType="com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo">
+        expand_id
+        , goods_id , field_id , `value`     </sql>
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="VoResultMap">
         select
-            f.field_id, f.field_code, f.field_name, e.`value`, e.goods_id, f.`status`
-        from ept_goods_field f
-            left join ept_goods_expand e on f.field_id = e.field_id
+        <include refid="selectEptGoodsExpandVo"/>
+        from ept_goods_expand
         <where>
-             and f.is_del = 'Y' and f.`status` = '0' and e.goods_id = #{goodsId}
+
+            <if test="ew.goodsId != null ">
+                and goods_id = #{ew.goodsId}
+            </if>
+            <if test="ew.fieldId != null ">
+                and field_id = #{ew.fieldId}
+            </if>
+            <if test="ew.value != null  and ew.value != ''">
+                and value = #{ew.value}
+            </if>
         </where>
-        <if test="unionAll">
-            union all
-            select
-                f.field_id, f.field_code, f.field_name,'' as `value`, null as goods_id, f.`status`
-            from ept_goods_field f
-            <where>
-                and f.is_del = 'Y' and f.`status` = '0'
-                and not exists (select x.field_id from ept_goods_expand x where x.field_id = f.field_id and goods_id = #{goodsId})
-            </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
         </if>
     </select>
-
 </mapper>

@@ -3,8 +3,8 @@ package com.vanvov.modules.v2.common.mqtt.service;
 
 import com.alibaba.fastjson.JSONObject;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
-import com.vanvov.modules.priceTag.bo.EptPriceTagEditBo;
-import com.vanvov.modules.v2.common.mqtt.topic.BackstageTopic;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.v2.common.mqtt.topic.TagSend;
 
 /**
  * @authoer: HuangYongLang
@@ -18,7 +18,7 @@ public interface SendService {
      *
      * @param topic 下发价签更新数据
      */
-    void sendBackstage(BackstageTopic topic);
+    void sendQueue(TagSend topic);
 
     /**
      * 模板改动后触发的批量下发(批量下发模板绑定的价签)
@@ -32,7 +32,7 @@ public interface SendService {
      *
      * @param ep 价签信息
      */
-    void tagPriceUpdate(EptPriceTagEditBo ep);
+    void tagPriceUpdate(EptPriceTag ep);
 
     /**
      * 修改商品信息后触发的批量下发(批量下发商品绑定的价签)

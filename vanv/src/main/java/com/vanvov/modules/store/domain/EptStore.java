@@ -9,9 +9,10 @@ import lombok.experimental.Accessors;
 import java.io.Serializable;
 
 /**
- * @authoer: vanvov
- * @createDate: ${DATE} ${TIME}
- * @description: store对象 ept_store
+ * 门店对象 ept_store
+ *
+ * @author vanv
+ * @date 2022-12-27
  */
 @Data
 @NoArgsConstructor
@@ -20,6 +21,7 @@ import java.io.Serializable;
 public class EptStore implements Serializable {
 
     private static final long serialVersionUID = 1L;
+
 
     /**
      * ID
@@ -33,21 +35,6 @@ public class EptStore implements Serializable {
     private String storeName;
 
     /**
-     * 登陆地址
-     */
-    private String storeUrl;
-
-    /**
-     * 门店账号
-     */
-    private String storeAccount;
-
-    /**
-     * 门店密码
-     */
-    private String storePassword;
-
-    /**
      * 门店管理者
      */
     private String storeManager;
@@ -55,11 +42,16 @@ public class EptStore implements Serializable {
     /**
      * 联系电话
      */
-    private String storePhone;
+    private String telephone;
 
     /**
      * 门店设备数
      */
-    private String storeEquipmentCount;
+    private Integer equipmentCount;
+
+    /**
+     * 关联账号
+     */
+    private Long userId;
 
 }

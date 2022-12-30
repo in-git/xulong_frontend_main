@@ -1,52 +1,26 @@
 package com.vanvov.modules.goods.goods.mapper;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.vanvov.common.constant.Constants;
-import com.vanvov.common.core.page.BaseMapperPlus;
-import com.vanvov.modules.goods.goods.bo.EptGoodsQueryBo;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import org.apache.ibatis.annotations.Param;
-
 import java.util.List;
-
 /**
- * 商品信息Mapper接口
- *
+ * @description 商品Mapper接口
  * @author vanv
- * @date 2021-10-09
+ * @date 2022-12-23
+ * @version 1.0
  */
-public interface EptGoodsMapper extends BaseMapperPlus<EptGoods> {
-
-    Page<EptGoodsVo> listPage(Page<EptGoodsVo> page, @Param(Constants.QB) EptGoodsQueryBo bo);
-    
-    /**  
-    * @author mds 
-    * @DateTime 2021年10月13日 下午2:09:57 
-    * @serverComment 
-    *			查询所有商品信息
-    * @return         
-    */
-    List<EptGoodsVo> findGoods();
-
-    void updateTimesAdd(Long goodsId);
-    
-    /**  
-     * @author mds 
-     * @DateTime 2022年3月17日 下午5:09:43 
-     * @serverComment 
-     *			通过模板Id获取商品信息
-     * @param templateId
-     * @return         
+public interface EptGoodsMapper extends BaseMapper<EptGoods> {
+    /**
+     * @param page 分页信息
+     * @param vo 查询条件
      */
-     List<EptGoodsVo> findGoodsByTemplateId(Long templateId);
+    IPage<EptGoodsVo> mListPage(IPage<EptGoodsVo> page, @Param("ew") EptGoodsVo vo);
 
     /**
-     * @author zsj
-     * @DateTime 2021年11月24日 下午12:17
-     * @serverComment
-     *			根据条码获得商品信息
-     * @return 查找到的对应的商品对象
+     * @param vo 查询条件
      */
-    EptGoodsVo findGoodsByBarcode(String barCode);
+    List<EptGoodsVo> mListPage(@Param("ew") EptGoodsVo vo);
 }

@@ -1,61 +1,113 @@
 package com.vanvov.modules.station.vo;
 
-import com.vanvov.common.annotation.Excel;
-import com.fasterxml.jackson.annotation.JsonFormat;
-import java.util.Date;
+import com.alibaba.excel.annotation.ExcelIgnore;
+import com.alibaba.excel.annotation.ExcelProperty;
+import com.alibaba.excel.annotation.write.style.ColumnWidth;
+import com.alibaba.excel.annotation.write.style.ContentRowHeight;
+import com.alibaba.excel.annotation.write.style.HeadRowHeight;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.vanvov.common.converter.CustomDateConverter;
+import com.vanvov.modules.v2.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.v2.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+import java.io.Serializable;
+import java.util.Date;
 
 
 /**
- * 基站管理视图对象 mall_package
- *
  * @author vanv
- * @date 2021-10-08
+ * @version 1.0
+ * @description 基站视图对象
+ * @date 2022-12-23
  */
+@EqualsAndHashCode(callSuper = false)
+@HeadRowHeight(20)
+@ContentRowHeight(18)
+@ColumnWidth(25)
 @Data
-@ApiModel("基站管理视图对象")
-public class EptStationVo {
-	private static final long serialVersionUID = 1L;
+@ApiModel("基站视图对象")
+public class EptStationVo extends PramsVo implements Serializable {
 
-	/** Id */
-	@ApiModelProperty("Id")
-	private Long stationId;
+    private static final long serialVersionUID = 1L;
 
-	/** 基站编号 */
-	@Excel(name = "基站编号")
-	@ApiModelProperty("基站编号")
-	private String stationNum;
-	/** 基站名称 */
-	@Excel(name = "基站名称")
-	@ApiModelProperty("基站名称")
-	private String stationName;
-	/** 基站IP */
-	@Excel(name = "基站IP")
-	@ApiModelProperty("基站IP")
-	private String stationIp;
-	/** MAC地址 */
-	@Excel(name = "MAC地址")
-	@ApiModelProperty("MAC地址")
-	private String mac;
-	/** 状态（0在线 1离线） */
-	@Excel(name = "状态" , readConverterExp = "0=在线,1=离线")
-	@ApiModelProperty("状态（0在线 1离线）")
-	private String status;
-	/** 信号范围内价签 */
-	@Excel(name = "信号范围内价签")
-	@ApiModelProperty("信号范围内价签")
-	private Integer rangeTag;
-	/** 下发次数 */
-	@Excel(name = "下发次数")
-	@ApiModelProperty("下发次数")
-	private Integer sendTimes;
-	/** 创建时间 */
-	@Excel(name = "创建时间" , width = 30, dateFormat = "yyyy-MM-dd")
-	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-	@ApiModelProperty("创建时间")
-	private Date createTime;
+    /**
+     * Id
+     */
+    @ExcelIgnore
+    @ApiModelProperty("Id")
+    private Long stationId;
 
-	private Integer retainSend;
+    /**
+     * 基站编号
+     */
+    @ApiModelProperty("基站编号")
+    @FieldExecuteAttr(required = "基站编号不能为空")
+    @ExcelProperty("基站编号")
+    private String stationNum;
+
+    /**
+     * 基站名称
+     */
+    @ApiModelProperty("基站名称")
+    @FieldExecuteAttr(required = "基站名称不能为空")
+    @ExcelProperty("基站名称")
+    private String stationName;
+
+    /**
+     * 基站IP
+     */
+    @ApiModelProperty("基站IP")
+    @FieldExecuteAttr
+    @ExcelProperty("基站IP")
+    private String stationIp;
+
+    /**
+     * MAC地址
+     */
+    @ApiModelProperty("MAC地址")
+    @FieldExecuteAttr
+    @ExcelProperty("MAC地址")
+    private String mac;
+
+    /**
+     * 状态（0在线 1离线）
+     */
+    @ApiModelProperty("状态（0在线 1离线）")
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty("状态（0在线 1离线）")
+    private String status;
+
+    /**
+     * 信号范围内价签
+     */
+    @ApiModelProperty("信号范围内价签")
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty("信号范围内价签")
+    private Integer rangeTag;
+
+    /**
+     * 下发次数
+     */
+    @ApiModelProperty("下发次数")
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty("下发次数")
+    private Integer sendTimes;
+
+    /**
+     * 创建时间
+     */
+    @ApiModelProperty("创建时间")
+    @FieldExecuteAttr(value = 3)
+    @ColumnWidth(30)
+    @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
+    private Date createTime;
+
+
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private Integer retainSend;
 }

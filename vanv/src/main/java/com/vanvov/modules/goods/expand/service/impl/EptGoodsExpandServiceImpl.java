@@ -1,44 +1,49 @@
 package com.vanvov.modules.goods.expand.service.impl;
 
-    import cn.hutool.core.bean.BeanUtil;
-    import com.vanvov.common.utils.PageUtils;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.vanvov.common.core.page.TableDataInfo;
-import org.springframework.stereotype.Service;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.vanvov.modules.goods.expand.bo.EptGoodsExpandQueryBo;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.mapper.EptGoodsExpandMapper;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
+import org.springframework.stereotype.Service;
 
-    import java.util.ArrayList;
-    import java.util.List;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * 商品扩展信息Service业务层处理
- *
+ * @description 商品扩展属性业务层处理
  * @author vanv
- * @date 2021-10-18
+ * @date 2022-12-23
+ * @version 1.0
  */
 @Service
 public class EptGoodsExpandServiceImpl extends ServiceImpl<EptGoodsExpandMapper, EptGoodsExpand> implements IEptGoodsExpandService {
-
+    /**
+     * 商品扩展属性 分页查询接口
+     * @param vo 查询条件
+     */
     @Override
-    public TableDataInfo<EptGoodsExpandVo> queryPageList(EptGoodsExpandQueryBo bo) {
-        Page<EptGoodsExpandVo> result = this.baseMapper.listPage(PageUtils.buildPage(), bo);
-        return PageUtils.buildDataInfo(result);
+    public IPage<EptGoodsExpandVo> mListPage(EptGoodsExpandVo vo) {
+        IPage<EptGoodsExpandVo> page = new Page<>();
+        if (vo == null) {
+            vo = new EptGoodsExpandVo();
+        }
+        page.setCurrent(vo.getPageNum());
+        page.setSize(vo.getPageSize());
+        IPage<EptGoodsExpandVo> iPage = baseMapper.mListPage(page, vo);
+        return iPage == null ? page : iPage;
     }
 
+    /**
+     * @param vo 查询条件
+     */
     @Override
-    public List<EptGoodsExpandVo> queryList(EptGoodsExpandQueryBo bo) {
-        Page<EptGoodsExpandVo> result = this.baseMapper.listPage(PageUtils.buildExcelPage(), bo);
-        return result.getRecords();
-    }
-
-    @Override
-    public List<EptGoodsExpandVo> findExpandGoodsId(Long goodsId, boolean unionAll) {
-        return this.baseMapper.findExpandGoodsId(goodsId,unionAll);
+    public List<EptGoodsExpandVo> mList(EptGoodsExpandVo vo) {
+        if (vo == null) new EptGoodsExpandVo();
+        List<EptGoodsExpandVo> list = baseMapper.mListPage(vo);
+        return list == null ? new ArrayList<>() : list;
     }
 
 }

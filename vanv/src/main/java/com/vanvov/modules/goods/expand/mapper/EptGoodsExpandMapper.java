@@ -1,30 +1,26 @@
 package com.vanvov.modules.goods.expand.mapper;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.vanvov.common.constant.Constants;
-import com.vanvov.modules.goods.expand.bo.EptGoodsExpandQueryBo;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
-import com.vanvov.common.core.page.BaseMapperPlus;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import org.apache.ibatis.annotations.Param;
-
 import java.util.List;
-
 /**
- * 商品扩展信息Mapper接口
- *
+ * @description 商品扩展属性Mapper接口
  * @author vanv
- * @date 2021-10-18
+ * @date 2022-12-23
+ * @version 1.0
  */
-public interface EptGoodsExpandMapper extends BaseMapperPlus<EptGoodsExpand> {
-
-    Page<EptGoodsExpandVo> listPage(Page<EptGoodsExpandVo> page, @Param(Constants.QB) EptGoodsExpandQueryBo bo);
+public interface EptGoodsExpandMapper extends BaseMapper<EptGoodsExpand> {
+    /**
+     * @param page 分页信息
+     * @param vo 查询条件
+     */
+    IPage<EptGoodsExpandVo> mListPage(IPage<EptGoodsExpandVo> page, @Param("ew") EptGoodsExpandVo vo);
 
     /**
-     * 查询商品扩展字段
-     * @param goodsId 商品Id
-     * @param unionAll 是否查询新增字段
-     * @return
+     * @param vo 查询条件
      */
-    List<EptGoodsExpandVo> findExpandGoodsId(@Param("goodsId")Long goodsId, @Param("unionAll")boolean unionAll);
+    List<EptGoodsExpandVo> mListPage(@Param("ew") EptGoodsExpandVo vo);
 }

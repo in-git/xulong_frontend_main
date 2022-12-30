@@ -1,21 +1,27 @@
 package com.vanvov.modules.station.service.impl;
 
-import cn.hutool.core.date.DateTime;
-import cn.hutool.core.date.DateUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
-import com.vanvov.modules.station.mapper.IndexMapper;
+import com.vanvov.common.enums.QueueStatus;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.modules.sendqueue.domain.EptSendQueue;
+import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
+import com.vanvov.modules.station.domain.EptStation;
+import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.station.service.IndexService;
-import com.vanvov.modules.station.vo.EChartsLineVO;
-import com.vanvov.modules.station.vo.StatisticsVO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 
 /**
  * @description: 首页统计
@@ -25,66 +31,103 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class IndexServiceImpl implements IndexService {
+    private final IEptSendQueueService sendQueueService;
 
-    private final IndexMapper indexMapper;
+    private final IEptPriceTagService tagService;
+
+    private final IEptStationService stationService;
 
     private final RedisCache redisCache;
 
+    /**
+     * 价签跳频
+     */
     @Override
-    public EChartsLineVO statPriceTagChange() {
-        DateTime now = DateTime.now();
-        List<DateTime> historys = this.get6day(now);
-        List<String> datas = new ArrayList<>();
-        for (DateTime history : historys) {
-            datas.add(this.getCacheStat(history, true));
+    public Map<String, List<String>> statPriceTagChange() {
+        LocalDate time = LocalDate.now();
+        List<String> times = new ArrayList<>();
+        List<String> dataList = new ArrayList<>();
+        DateTimeFormatter pattern = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        for (int i = 0; i < 7; i++) {
+            String format = pattern.format(time.minusDays(6 - i));
+            String key = RedisKey.PRICE_TAG_CHANGE + format;
+            String val = null;
+            if (i < 6) {
+                val = redisCache.getCacheObject(key);
+            }
+            if (val == null) {
+                LambdaQueryWrapper<EptSendQueue> wrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getQueueId);
+                wrapper.eq(EptSendQueue::getStatus, QueueStatus.UPDATED.getValue()).between(EptSendQueue::getDoneTime, format + " 00:00:00", format + " 23:59:59");
+                List<EptSendQueue> list = sendQueueService.list(wrapper);
+                if (list == null || list.size() == 0) {
+                    val = "0";
+                } else {
+                    val = String.valueOf(list.size());
+                }
+                if (i < 6) {
+                    redisCache.setCacheObject(key, val, 8, TimeUnit.DAYS);
+                }
+            }
+            times.add(format);
+            dataList.add(val);
         }
-        datas.add(this.getCacheStat(now, false));
-
-        EChartsLineVO vo = new EChartsLineVO();
-        List<String> times = historys.stream().map(x -> DateUtil.formatDate(x)).collect(Collectors.toList());
-        times.add(DateUtil.formatDate(now));
-        vo.setTimes(times);
-        vo.setDatas(datas);
+        Map<String, List<String>> vo = new HashMap<>();
+        vo.put("times", times);
+        vo.put("datas", dataList);
         return vo;
     }
 
-    private String getCacheStat(DateTime time, boolean cache) {
-        String val = null;
-        String timeStr = null;
-        if (cache) {
-            timeStr = DateUtil.formatDate(time);
-            val = redisCache.getCacheObject(RedisKey.PRICE_TAG_CHANGE + timeStr);
+    /**
+     * 下发队列统计
+     */
+    @Override
+    public Map<String, Long> statPullList() {
+        LambdaQueryWrapper<EptSendQueue> wrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getStatus);
+        List<EptSendQueue> list = sendQueueService.list(wrapper);
+        Map<String, Long> vo = new HashMap<>();
+        if (list == null || list.size() == 0) {
+            vo.put("v1", 0L);
+            vo.put("v2", 0L);
+            vo.put("v3", 0L);
+            return vo;
         }
-        if (val == null) {
-            val = indexMapper.statPriceTagChange(DateUtil.beginOfDay(time), DateUtil.endOfDay(time));
-            if (val != null && cache) {
-                redisCache.setCacheObject(RedisKey.PRICE_TAG_CHANGE + timeStr, val,
-                        8, TimeUnit.DAYS);
-            }
-        }
-        return val;
+        vo.put("v1", list.stream().filter(t -> "1".equals(t.getStatus())).count());
+        vo.put("v2", list.stream().filter(t -> "3".equals(t.getStatus())).count());
+        vo.put("v3", list.stream().filter(t -> "4".equals(t.getStatus())).count());
+        return vo;
     }
 
-    private List<DateTime> get6day(DateTime now) {
-        List<DateTime> res = new ArrayList<>();
-        for (int i=6; i>0; i--) {
-            res.add(DateUtil.offsetDay(now, -1 * i));
+    /**
+     * 价签状态统计
+     */
+    @Override
+    public Map<String, Long> statPriceTagStatus() {
+        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<EptPriceTag>().select(EptPriceTag::getStatus);
+        List<EptPriceTag> list = tagService.list(wrapper);
+        Map<String, Long> vo = new HashMap<>();
+        if (list == null || list.size() == 0) {
+            vo.put("v1", 0L);
+            vo.put("v2", 0L);
+            return vo;
         }
-        return res;
+        vo.put("v1", list.stream().filter(t -> "0".equals(t.getStatus())).count());
+        vo.put("v2", list.stream().filter(t -> "1".equals(t.getStatus())).count());
+        return vo;
     }
 
     @Override
-    public StatisticsVO statPullList() {
-        return indexMapper.statPullList();
-    }
+    public Map<String, Long> statStationStatus() {
+        LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<EptStation>().select(EptStation::getStatus);
+        List<EptStation> list = stationService.list(wrapper);
 
-    @Override
-    public StatisticsVO statPriceTagStatus() {
-        return indexMapper.statPriceTagStatus();
-    }
-
-    @Override
-    public StatisticsVO statStationStatus() {
-        return indexMapper.statStationStatus();
+        Map<String, Long> vo = new HashMap<>();
+        if (list == null || list.size() == 0) {
+            vo.put("v1", 0L);
+            vo.put("v2", 0L);
+            return vo;
+        }
+        vo.put("v1", list.stream().filter(t -> "0".equals(t.getStatus())).count());
+        vo.put("v2", list.stream().filter(t -> "1".equals(t.getStatus())).count());
+        return vo;
     }
 }

@@ -1,39 +1,26 @@
 package com.vanvov.modules.goods.expand.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
-import com.vanvov.modules.goods.expand.bo.EptGoodsExpandQueryBo;
-import com.vanvov.modules.goods.expand.bo.EptGoodsExpandAddBo;
-import com.vanvov.modules.goods.expand.bo.EptGoodsExpandEditBo;
-import com.vanvov.common.core.page.IServicePlus;
-import com.vanvov.common.core.page.TableDataInfo;
 
-import java.util.Collection;
 import java.util.List;
 
 /**
- * 商品扩展信息Service接口
- *
+ * @description 商品扩展属性业务层接口
  * @author vanv
- * @date 2021-10-18
+ * @date 2022-12-23
+ * @version 1.0
  */
-public interface IEptGoodsExpandService extends IServicePlus<EptGoodsExpand> {
+public interface IEptGoodsExpandService extends IService<EptGoodsExpand> {
+    /**
+     * @param vo 查询条件
+     */
+    IPage<EptGoodsExpandVo> mListPage(EptGoodsExpandVo vo);
 
     /**
-     * 查询列表
+     * @param vo 查询条件
      */
-    TableDataInfo<EptGoodsExpandVo> queryPageList(EptGoodsExpandQueryBo bo);
-    /**
-     * 查询列表
-     */
-    List<EptGoodsExpandVo> queryList(EptGoodsExpandQueryBo bo);
-
-    /**
-     * 查询商品扩展字段
-     * @param goodsId 商品Id
-     * @param unionAll 是否查询新增字段
-     * @return
-     */
-    List<EptGoodsExpandVo> findExpandGoodsId(Long goodsId, boolean unionAll);
-
+    List<EptGoodsExpandVo> mList(EptGoodsExpandVo vo);
 }

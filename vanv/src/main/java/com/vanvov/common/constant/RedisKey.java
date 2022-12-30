@@ -11,38 +11,38 @@ public class RedisKey {
 
     private static final String PREFIX = YmlUtil.getPrefix();
 
-	/**
-	 * 验证码 redis key
-	 */
-	public static final String CAPTCHA_CODE_KEY = PREFIX + "captcha_codes:";
+    /**
+     * 验证码 redis key
+     */
+    public static final String CAPTCHA_CODE_KEY = PREFIX + "captcha_codes:";
 
-	/**
-	 * 登录用户 redis key
-	 */
-	public static final String LOGIN_TOKEN_KEY = PREFIX + "login_tokens:";
+    /**
+     * 登录用户 redis key
+     */
+    public static final String LOGIN_TOKEN_KEY = PREFIX + "login_tokens:";
 
-	/**
-	 * 防重提交 redis key
-	 */
-	public static final String REPEAT_SUBMIT_KEY = PREFIX + "repeat_submit:";
+    /**
+     * 防重提交 redis key
+     */
+    public static final String REPEAT_SUBMIT_KEY = PREFIX + "repeat_submit:";
 
-	/**
-	 * 参数管理 cache key
-	 */
-	public static final String SYS_CONFIG_KEY = PREFIX + "sys_config:";
+    /**
+     * 参数管理 cache key
+     */
+    public static final String SYS_CONFIG_KEY = PREFIX + "sys_config:";
 
-	/**
-	 * 字典管理 cache key
-	 */
-	public static final String SYS_DICT_KEY = PREFIX + "sys_dict:";
+    /**
+     * 字典管理 cache key
+     */
+    public static final String SYS_DICT_KEY = PREFIX + "sys_dict:";
 
-	/**
-	 * 价签变化 cache key
-	 */
-	public static final String PRICE_TAG_CHANGE = PREFIX + "price_tag_change:";
+    /**
+     * 价签变化 cache key
+     */
+    public static final String PRICE_TAG_CHANGE = PREFIX + "price_tag_change:";
 
-	/**
-	 * 没注册的基站上报信息
-	 */
-	public static final String STATION_NEWS = PREFIX + "station_news:";
+    /**
+     * 没注册的基站上报信息
+     */
+    public static final String STATION_NEWS = PREFIX + "station_news:";
 }

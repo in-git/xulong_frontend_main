@@ -1,52 +1,104 @@
 package ${packageName}.vo;
 
-import com.vanvov.common.annotation.Excel;
-import com.fasterxml.jackson.annotation.JsonFormat;
+import java.io.Serializable;
+import java.util.Date;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.alibaba.excel.annotation.ExcelIgnore;
     #foreach ($import in $importList1)
     import ${import};
     #end
+import com.vanvov.modules.v2.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.v2.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import com.alibaba.excel.annotation.ExcelProperty;
+import com.alibaba.excel.annotation.write.style.ColumnWidth;
+import com.alibaba.excel.annotation.write.style.ContentRowHeight;
+import com.alibaba.excel.annotation.write.style.HeadRowHeight;
+import com.vanvov.common.converter.CustomDateConverter;
+import com.vanvov.common.converter.CustomLocalDateConverter;
+import com.vanvov.common.converter.CustomLocalDateTimeConverter;
+import lombok.EqualsAndHashCode;
 import lombok.Data;
-import java.io.Serializable;
+
 
 /**
- *@authoer: vanvov
- *@createDate: ${DATE} ${TIME}
- *@description: ${functionName}视图对象
+ * @description ${functionName}视图对象
+ * @author ${author}
+ * @date ${datetime}
+ * @version 1.0
  */
+@EqualsAndHashCode(callSuper = false)
+@HeadRowHeight(20)
+@ContentRowHeight(18)
+@ColumnWidth(25)
 @Data
 @ApiModel("${functionName}视图对象")
-public class ${ClassName}Vo implements Serializable {
+public class ${ClassName}Vo extends PramsVo implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     /** $pkColumn.columnComment */
+    @ExcelIgnore
     @ApiModelProperty("$pkColumn.columnComment")
     private ${pkColumn.javaType} ${pkColumn.javaField};
 
     #foreach ($column in $columns)
         #if($column.isList)
-            /** $column.columnComment */
-            #set($parentheseIndex=$column.columnComment.indexOf("（"))
-            #if($parentheseIndex != -1)
-                #set($comment=$column.columnComment.substring(0, $parentheseIndex))
-            #else
+            #if($column.columnType != 'json')
+                ## 字段都可展示 【1查询 2新增 4修改 1 + 2 = 3 | 1 + 4 = 5 | 1 + 2 + 4 = 7 全部权限】
+                #set($opera = 1)
+                /** $column.columnComment */
+            @ApiModelProperty("${column.columnComment}")
+                ##增
+                #if($column.isInsert && $column.isPk!=1)
+                    #set($opera = $opera + 2)
+                #end
+                ##改
+                #if($column.isEdit || $column.isPk==1)
+                    #set($opera = $opera + 4)
+                #end
+                ## excle导出列名,默认为注解
                 #set($comment=$column.columnComment)
+                ## 去除注解上的括号说明
+                #if($column.columnComment.indexOf("（")!=-1)
+                    #set($comment=$column.columnComment.substring(0, $column.columnComment.indexOf("（")))
+                #end
+                #if($column.columnComment.indexOf("(")!=-1)
+                    #set($comment=$column.columnComment.substring(0, $column.columnComment.indexOf("(")))
+                #end
+                #if($opera == 7)
+                    #if($column.isRequired == 1)
+                    @FieldExecuteAttr(required = "${comment}不能为空")
+                    #else
+                    @FieldExecuteAttr
+                    #end
+                #else
+                    #if($column.isRequired == 1)
+                    @FieldExecuteAttr(value = $opera, required = "${comment}不能为空")
+                    #else
+                    @FieldExecuteAttr(value = $opera)
+                    #end
+                #end
+                ## 数据类型判断
+                #if($column.javaType =='Date')
+                @ColumnWidth(30)
+                @ExcelProperty(value = "${comment}", converter = CustomDateConverter.class)
+                #elseif($column.javaType =='LocalDate')
+                @ColumnWidth(30)
+                @ExcelProperty(value = "${comment}", converter = CustomLocalDateConverter.class)
+                #elseif($column.javaType =='LocalDateTime')
+                @ColumnWidth(35)
+                @ExcelProperty(value = "${comment}", converter = CustomLocalDateTimeConverter.class)
+                #elseif($column.javaType =='BigDecimal')
+                @NumberFormat(#[["##.##"]]#)
+                #else
+                @ExcelProperty("${column.columnComment}")
+                #end
             #end
-            #if($parentheseIndex != -1)
-            @Excel(name = "${comment}" , readConverterExp = "$column.readConverterExp()")
-            #elseif($column.javaType == 'Date' || $column.javaType == 'LocalDate' || $column.javaType =='LocalDateTime')
-            @Excel(name = "${comment}" , width = 30, dateFormat = "yyyy-MM-dd")
-            @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-            #elseif($column.javaType == 'Time')
-            @JsonFormat(pattern = "HH:mm:ss")
-            #else
-            @Excel(name = "${comment}")
-            #end
-        @ApiModelProperty("$column.columnComment")
         private $column.javaType $column.javaField;
+
         #end
     #end
-
 }

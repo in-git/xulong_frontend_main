@@ -56,33 +56,6 @@ public class EptSysController {
 
         EasyExcel.read(file.getInputStream()).sheet(0).registerReadListener(new AnalysisEventListener<Map<Integer, String>>() {
             @Override
-            public void invokeHeadMap(Map<Integer, String> t, AnalysisContext context) {
-                // 处理表头
-                for (int i = 1; i < t.size(); i++) {
-
-                    if (StringUtils.isNotBlank(t.get(i))) {
-                        String column;
-                        String key = t.get(i);
-                        // 使用标准名或生成的名
-                        if (iso.containsKey(key)) {
-                            column = iso.get(key);
-                        } else {
-                            column = String.format("lg_%d", i + 1);
-                        }
-                        isoIndex.put(i, column);
-                        Map<String, String> tMap = new HashMap<>();
-                        tMap.put("key", column);
-                        tMap.put("value", t.get(i));
-                        tMap.put("resource", config.getUrlInIP() + Constants.RESOURCE_PREFIX + "/" + Constants.LANGUAGE_MAP_NAME + "/" + column + FORMAT);
-
-                        mLang.add(tMap);
-                        res.put(column, new HashMap<>());
-                    }
-
-                }
-            }
-
-            @Override
             public void invoke(Map<Integer, String> t, AnalysisContext context) {
                 // 共列
                 int size = t.size();
@@ -110,7 +83,7 @@ public class EptSysController {
                         lang.put(module, mModule);
                     }
                     // 中文做key
-                    mModule.put(t.get(2), t.get(i));
+                    mModule.put(t.get(1), t.get(i));
                 }
             }
 
@@ -130,8 +103,36 @@ public class EptSysController {
                 out.write(JSON.toJSONBytes(mLang, SerializerFeature.WriteMapNullValue, SerializerFeature.WriteNullStringAsEmpty));
                 out.close();
             }
+
+            @Override
+            public void invokeHeadMap(Map<Integer, String> t, AnalysisContext context) {
+                // 处理表头
+                for (int i = 1; i < t.size(); i++) {
+
+                    if (StringUtils.isNotBlank(t.get(i))) {
+                        String column;
+                        String key = t.get(i);
+                        // 使用标准名或生成的名
+                        if (iso.containsKey(key)) {
+                            column = iso.get(key);
+                        } else {
+                            column = String.format("lg_%d", i + 1);
+                        }
+                        isoIndex.put(i, column);
+                        Map<String, String> tMap = new HashMap<>();
+                        tMap.put("key", column);
+                        tMap.put("value", t.get(i));
+                        tMap.put("resource", config.getUrlInIP() + Constants.RESOURCE_PREFIX + "/" + Constants.LANGUAGE_MAP_NAME + "/" + column + FORMAT);
+
+                        mLang.add(tMap);
+                        res.put(column, new HashMap<>());
+                    }
+
+                }
+            }
         }).doReadSync();
 
         return mLang;
     }
+
 }

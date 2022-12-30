@@ -1,26 +1,21 @@
 package com.vanvov.modules.goods.field.controller;
 
-import cn.hutool.core.bean.BeanUtil;
-import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.annotation.Log;
-import com.vanvov.common.core.controller.BaseController;
-import com.vanvov.common.core.domain.AjaxResult;
-import com.vanvov.common.core.page.TableDataInfo;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.enums.BusinessType;
-import com.vanvov.common.utils.poi.ExcelUtil;
+import com.vanvov.common.exception.CustomException;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
-import com.vanvov.modules.goods.field.bo.EptGoodsFieldAddBo;
-import com.vanvov.modules.goods.field.bo.EptGoodsFieldEditBo;
-import com.vanvov.modules.goods.field.bo.EptGoodsFieldQueryBo;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.goods.field.vo.EptGoodsFieldVo;
-import com.vanvov.modules.goods.goods.service.IEptGoodsService;
+import com.vanvov.modules.v2.common.annotation.SuccessHandle;
+import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -28,45 +23,57 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
 /**
- * 商品字段Controller
- *
  * @author vanv
- * @date 2021-10-09
+ * @version 1.0
+ * @description 商品字段业务层处理
+ * @date 2022-12-23
  */
+
 @Api(value = "商品字段控制器", tags = {"商品字段管理"})
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 @RequestMapping("/goods/field")
-public class EptGoodsFieldController extends BaseController {
+public class EptGoodsFieldController {
 
     private final IEptGoodsFieldService iEptGoodsFieldService;
+
     private final IEptGoodsExpandService iEptGoodsExpandService;
 
     /**
-     * 查询商品字段列表
+     * 查询商品字段
      */
-    @ApiOperation("查询商品字段列表")
+    @ApiOperation("查询商品字段")
     @PreAuthorize("@ss.hasPermi('goods:field:list')")
     @GetMapping("/list")
-    public TableDataInfo<EptGoodsFieldVo> list(@Validated EptGoodsFieldQueryBo bo) {
-        return iEptGoodsFieldService.queryPageList(bo);
+    public Object list(EptGoodsFieldVo param) {
+        return iEptGoodsFieldService.mListPage(param);
     }
 
     /**
-     * 导出商品字段列表
+     * 导出商品字段
      */
-    @ApiOperation("导出商品字段列表")
+    @ApiOperation("导出商品字段")
     @PreAuthorize("@ss.hasPermi('goods:field:export')")
-    @Log(title = "商品字段", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
-    public AjaxResult<EptGoodsFieldVo> export(@Validated EptGoodsFieldQueryBo bo) {
-        List<EptGoodsFieldVo> list = iEptGoodsFieldService.queryList(bo);
-        ExcelUtil<EptGoodsFieldVo> util = new ExcelUtil<EptGoodsFieldVo>(EptGoodsFieldVo.class);
-        return util.exportExcel(list, "商品字段");
+    public Object export(EptGoodsFieldVo param) {
+        List<EptGoodsFieldVo> list = iEptGoodsFieldService.mList(param);
+        try {
+            byte[] bytes = EasyExcelUtils.exportExcel(list, EptGoodsFieldVo.class, "商品字段", null);
+            String name = "/" + UUID.randomUUID() + "_商品字段.xlsx" ;
+            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
+            out.write(bytes);
+            out.close();
+            return name;
+        } catch (IOException e) {
+            throw new CustomException("仓库数据导出失败");
+        }
     }
 
     /**
@@ -75,10 +82,12 @@ public class EptGoodsFieldController extends BaseController {
     @ApiOperation("获取商品字段详细信息")
     @PreAuthorize("@ss.hasPermi('goods:field:query')")
     @GetMapping("/{fieldId}")
-    public AjaxResult<EptGoodsFieldVo> getInfo(@NotNull(message = "主键不能为空")
-                                                  @PathVariable("fieldId") Long fieldId) {
-        EptGoodsField info = iEptGoodsFieldService.getById(fieldId);
-        return AjaxResult.success(BeanUtil.toBean(info, EptGoodsFieldVo.class));
+    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("fieldId") Long fieldId) {
+        EptGoodsField obj = iEptGoodsFieldService.getById(fieldId);
+        if (obj == null) {
+            throw new CustomException("没有查询到与[" + fieldId + "]相关的商品字段");
+        }
+        return obj;
     }
 
     /**
@@ -86,11 +95,14 @@ public class EptGoodsFieldController extends BaseController {
      */
     @ApiOperation("新增商品字段")
     @PreAuthorize("@ss.hasPermi('goods:field:add')")
-    @Log(title = "商品字段", businessType = BusinessType.INSERT)
-    @PostMapping()
-    public AjaxResult<Void> add(@Validated @RequestBody EptGoodsFieldAddBo bo) {
-        EptGoodsField add = BeanUtil.toBean(bo, EptGoodsField.class);
-        return toAjax(iEptGoodsFieldService.save(add));
+    @PostMapping
+    public Object add(@RequestBody EptGoodsFieldVo vo) {
+        EptGoodsField target = new EptGoodsField();
+        BeanUtils.copyProperties(vo, target);
+        if (!iEptGoodsFieldService.save(target)) {
+            throw new CustomException("商品字段添加失败");
+        }
+        return vo;
     }
 
     /**
@@ -98,11 +110,14 @@ public class EptGoodsFieldController extends BaseController {
      */
     @ApiOperation("修改商品字段")
     @PreAuthorize("@ss.hasPermi('goods:field:edit')")
-    @Log(title = "商品字段", businessType = BusinessType.UPDATE)
-    @PutMapping()
-    public AjaxResult<Void> edit(@Validated @RequestBody EptGoodsFieldEditBo bo) {
-        EptGoodsField update = BeanUtil.toBean(bo, EptGoodsField.class);
-        return toAjax(iEptGoodsFieldService.updateById(update));
+    @PutMapping
+    public Object edit(@RequestBody EptGoodsFieldVo vo) {
+        EptGoodsField target = new EptGoodsField();
+        BeanUtils.copyProperties(vo, target);
+        if (!iEptGoodsFieldService.updateById(target)) {
+            throw new CustomException("商品字段修改失败");
+        }
+        return vo;
     }
 
     /**
@@ -110,42 +125,42 @@ public class EptGoodsFieldController extends BaseController {
      */
     @ApiOperation("删除商品字段")
     @PreAuthorize("@ss.hasPermi('goods:field:remove')")
-    @Log(title = "商品字段" , businessType = BusinessType.DELETE)
+    @Log(title = "商品字段", businessType = BusinessType.DELETE)
     @DeleteMapping("/{fieldIds}")
-    public AjaxResult<Void> remove(@NotEmpty(message = "主键不能为空")@PathVariable Long[] fieldIds) {
-        List<Long> listIds = Arrays.asList(fieldIds);
-        //删除
-        LambdaQueryWrapper<EptGoodsExpand> wrapper = new LambdaQueryWrapper<>();
-        wrapper.in(EptGoodsExpand::getFieldId, listIds);
-        iEptGoodsExpandService.remove(wrapper);
-        return toAjax(iEptGoodsFieldService.removeByIds(listIds));
+    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] fieldIds) {
+        if (!iEptGoodsFieldService.removeByIds(Arrays.asList(fieldIds))) {
+            throw new CustomException("商品字段删除失败");
+        }
+        return "商品字段删除成功" ;
     }
 
     /**
-     * 修改商品字段
+     * 修改商品字段状态
      */
+    @SuccessHandle
     @ApiOperation("修改商品字段状态")
     @PreAuthorize("@ss.hasPermi('goods:field:edit')")
     @Log(title = "商品字段", businessType = BusinessType.UPDATE)
     @PutMapping("/changeStatus")
-    public AjaxResult<Void> changeStatus(@Validated @RequestBody EptGoodsField update) {
+    public Object changeStatus(@Validated @RequestBody EptGoodsField obj) {
         //当停用时删除所有使用此字段的商品扩展字段
-        if(StrUtil.equals("1",  update.getStatus())){
-            LambdaQueryWrapper<EptGoodsExpand> wrapper = new LambdaQueryWrapper<>();
-            wrapper.eq(EptGoodsExpand::getFieldId, update.getFieldId());
+        if ("1".equals(obj.getStatus())) {
+            LambdaQueryWrapper<EptGoodsExpand> wrapper = new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getFieldId, obj.getFieldId());
             iEptGoodsExpandService.remove(wrapper);
         }
-        return toAjax(iEptGoodsFieldService.updateById(update));
+        return iEptGoodsFieldService.updateById(obj);
     }
 
     /**
-     * 验证字段代码唯一
+     * 验证输入的字段名称是否存在
+     *
+     * @param vo 字段信息
      */
     @ApiOperation("验证字段代码唯一")
     @PreAuthorize("@ss.hasPermi('goods:field:edit')")
-    @Log(title = "商品字段", businessType = BusinessType.OTHER)
     @GetMapping("/verifyFieldCode")
-    public AjaxResult<Boolean> verifyFieldCode(@Validated EptGoodsFieldEditBo bo) {
-        return AjaxResult.success(iEptGoodsFieldService.verifyFieldCode(bo.getFieldId(), bo.getFieldCode()));
+    public Object exist(@Validated EptGoodsFieldVo vo) {
+        LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().ne(vo.getFieldId() != null, EptGoodsField::getFieldId, vo.getFieldId()).eq(EptGoodsField::getFieldCode, vo.getFieldCode());
+        return iEptGoodsFieldService.count(wrapper) > 0;
     }
 }

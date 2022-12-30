@@ -1,50 +1,46 @@
 package com.vanvov.modules.station.controller;
 
-import cn.hutool.core.bean.BeanUtil;
 import com.vanvov.common.annotation.Log;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
-import com.vanvov.common.core.controller.BaseController;
-import com.vanvov.common.core.domain.AjaxResult;
-import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.BusinessType;
-import com.vanvov.common.utils.poi.ExcelUtil;
+import com.vanvov.common.enums.QueueStatus;
+import com.vanvov.common.exception.CustomException;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
-import com.vanvov.modules.sendqueue.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
-import com.vanvov.modules.station.bo.EptStationAddBo;
-import com.vanvov.modules.station.bo.EptStationEditBo;
-import com.vanvov.modules.station.bo.EptStationQueryBo;
-import com.vanvov.modules.station.bo.StationInfo;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.station.vo.EptStationVo;
+import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
 /**
- * 基站管理Controller
- *
  * @author vanv
- * @date 2021-10-08
+ * @version 1.0
+ * @description 基站控制器
+ * @date 2022-12-23
  */
-@Api(value = "基站管理控制器", tags = {"基站管理管理"})
+
+@Api(value = "基站控制器", tags = {"基站管理"})
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 @RequestMapping("/station/station")
-public class EptStationController extends BaseController {
-
+public class EptStationController {
     private final IEptStationService iEptStationService;
 
     private final RedisCache redisCache;
@@ -52,101 +48,119 @@ public class EptStationController extends BaseController {
     private final IEptSendQueueService sendQueueService;
 
     /**
-     * 查询基站管理列表
+     * 查询基站
      */
-    @ApiOperation("查询基站管理列表")
+    @ApiOperation("查询基站")
     @PreAuthorize("@ss.hasPermi('station:station:list')")
     @GetMapping("/list")
-    public TableDataInfo<EptStationVo> list(@Validated EptStationQueryBo bo) {
-        TableDataInfo<EptStationVo> list = iEptStationService.queryPageList(bo);
-        Integer count = sendQueueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.TODO.getVal()).count();
-        list.getRows().forEach(x -> x.setRetainSend(count));
-        return list;
+    public Object list(EptStationVo param) {
+        return iEptStationService.mListPage(param);
     }
 
     /**
-     * 导出基站管理列表
+     * 导出基站
      */
-    @ApiOperation("导出基站管理列表")
+    @ApiOperation("导出基站")
     @PreAuthorize("@ss.hasPermi('station:station:export')")
-    @Log(title = "基站管理", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
-    public AjaxResult<EptStationVo> export(@Validated EptStationQueryBo bo) {
-        List<EptStationVo> list = iEptStationService.queryList(bo);
-        ExcelUtil<EptStationVo> util = new ExcelUtil<EptStationVo>(EptStationVo.class);
-        return util.exportExcel(list, "基站管理");
+    public Object export(EptStationVo param) {
+        List<EptStationVo> list = iEptStationService.mList(param);
+        try {
+            byte[] bytes = EasyExcelUtils.exportExcel(list, EptStationVo.class, "基站", null);
+            String name = "/" + UUID.randomUUID() + "_基站.xlsx";
+            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
+            out.write(bytes);
+            out.close();
+            return name;
+        } catch (IOException e) {
+            throw new CustomException("仓库数据导出失败");
+        }
     }
 
     /**
-     * 获取基站管理详细信息
+     * 获取基站详细信息
      */
-    @ApiOperation("获取基站管理详细信息")
+    @ApiOperation("获取基站详细信息")
     @PreAuthorize("@ss.hasPermi('station:station:query')")
     @GetMapping("/{stationId}")
-    public AjaxResult<EptStationVo> getInfo(@NotNull(message = "主键不能为空")
-                                                  @PathVariable("stationId") Long stationId) {
-        EptStation info = iEptStationService.getById(stationId);
-        return AjaxResult.success(BeanUtil.toBean(info, EptStationVo.class));
-    }
-
-    /**
-     * 新增基站管理
-     */
-    @ApiOperation("新增基站管理")
-    @PreAuthorize("@ss.hasPermi('station:station:add')")
-    @Log(title = "基站管理", businessType = BusinessType.INSERT)
-    @PostMapping()
-    public AjaxResult<Void> add(@Validated @RequestBody EptStationAddBo bo) {
-        EptStation add = BeanUtil.toBean(bo, EptStation.class);
-        Object value = redisCache.getCacheMapValue(RedisKey.STATION_NEWS, bo.getStationNum());
-        if (value != null) {
-            add.setStatus("0");
-            redisCache.deleteMapField(RedisKey.STATION_NEWS, bo.getStationNum());
+    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("stationId") Long stationId) {
+        EptStation obj = iEptStationService.getById(stationId);
+        if (obj == null) {
+            throw new CustomException("没有查询到与[" + stationId + "]相关的基站");
         }
-        return toAjax(iEptStationService.save(add));
+        return obj;
     }
 
     /**
-     * 修改基站管理
+     * 新增基站
      */
-    @ApiOperation("修改基站管理")
+    @ApiOperation("新增基站")
+    @PreAuthorize("@ss.hasPermi('station:station:add')")
+    @PostMapping
+    public Object add(@RequestBody EptStationVo vo) {
+        EptStation target = new EptStation();
+        BeanUtils.copyProperties(vo, target);
+        Object value = redisCache.getCacheMapValue(RedisKey.STATION_NEWS, target.getStationNum());
+        if (value != null) {
+            target.setStatus("0");
+            redisCache.deleteMapField(RedisKey.STATION_NEWS, target.getStationNum());
+        }
+        if (!iEptStationService.save(target)) {
+            throw new CustomException("基站添加失败");
+        }
+        return target;
+    }
+
+    /**
+     * 修改基站
+     */
+    @ApiOperation("修改基站")
     @PreAuthorize("@ss.hasPermi('station:station:edit')")
-    @Log(title = "基站管理", businessType = BusinessType.UPDATE)
-    @PutMapping()
-    public AjaxResult<Void> edit(@Validated @RequestBody EptStationEditBo bo) {
-        EptStation update = BeanUtil.toBean(bo, EptStation.class);
-        return toAjax(iEptStationService.updateById(update));
+    @PutMapping
+    public Object edit(@RequestBody EptStationVo vo) {
+        EptStation target = new EptStation();
+        BeanUtils.copyProperties(vo, target);
+        if (!iEptStationService.updateById(target)) {
+            throw new CustomException("基站修改失败");
+        }
+        return target;
     }
 
     /**
-     * 删除基站管理
+     * 删除基站
      */
-    @ApiOperation("删除基站管理")
+    @ApiOperation("删除基站")
     @PreAuthorize("@ss.hasPermi('station:station:remove')")
-    @Log(title = "基站管理" , businessType = BusinessType.DELETE)
+    @Log(title = "基站", businessType = BusinessType.DELETE)
     @DeleteMapping("/{stationIds}")
-    public AjaxResult<Void> remove(@NotEmpty(message = "主键不能为空")
-                                       @PathVariable Long[] stationIds) {
-        return toAjax(iEptStationService.removeByIds(Arrays.asList(stationIds)));
+    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] stationIds) {
+        if (!iEptStationService.removeByIds(Arrays.asList(stationIds))) {
+            throw new CustomException("基站删除失败");
+        }
+        return "基站删除成功";
     }
 
+    /**
+     * 检测重复编号
+     */
     @PostMapping("/exist")
-    public AjaxResult<Boolean> exist(@RequestBody EptStation bo) {
-        Integer count = iEptStationService.lambdaQuery().eq(EptStation::getStationNum, bo.getStationNum())
-                .ne(bo.getStationId() != null, EptStation::getStationId, bo.getStationId()).count();
-        return AjaxResult.success(count > 0);
+    public Object exist(@RequestBody EptStation vo) {
+        Integer count = iEptStationService.lambdaQuery().eq(EptStation::getStationNum, vo.getStationNum()).ne(vo.getStationId() != null, EptStation::getStationId, vo.getStationId()).count();
+        return count > 0;
     }
 
     @GetMapping("/news")
-    public AjaxResult<List<StationInfo>> news() {
-        List<StationInfo> res = iEptStationService.listNews();
-        return AjaxResult.success(res);
+    public Object news() {
+        return iEptStationService.listNews();
     }
 
+    /**
+     * 清除为发送任务
+     */
     @PostMapping("/cleanSendQueue")
-    public AjaxResult<Void> cleanSendQueue() {
-        sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getVal())
-                .eq(EptSendQueue::getStatus, QueueStatus.TODO.getVal()).update();
-        return AjaxResult.success();
+    public Object cleanSendQueue() {
+        sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).eq(EptSendQueue::getStatus, QueueStatus.TODO.getValue()).update();
+        return "SUCCESS";
     }
+
 }

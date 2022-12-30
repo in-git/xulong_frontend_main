@@ -28,7 +28,7 @@ public class ResultHandleAspect {
     }
 
     @Around(value = "point()")
-    public Object doAfter(ProceedingJoinPoint jp) throws Throwable {
+    public Object doAround(ProceedingJoinPoint jp) throws Throwable {
 
         Object proceed = jp.proceed();
         SuccessHandle annotation = ((MethodSignature) jp.getSignature()).getMethod().getAnnotation(SuccessHandle.class);

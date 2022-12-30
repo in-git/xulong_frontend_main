@@ -1,31 +1,26 @@
 package com.vanvov.modules.resolution.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
-import com.vanvov.modules.resolution.bo.EptResolutionQueryBo;
-import com.vanvov.modules.resolution.bo.EptResolutionAddBo;
-import com.vanvov.modules.resolution.bo.EptResolutionEditBo;
-import com.vanvov.common.core.page.IServicePlus;
-import com.vanvov.common.core.page.TableDataInfo;
 
-import java.util.Collection;
 import java.util.List;
 
 /**
- * resolutionService接口
- *
- * @author 文龙
- * @date 2022-10-14
+ * @description 尺寸业务层接口
+ * @author vanv
+ * @date 2022-12-23
+ * @version 1.0
  */
-public interface IEptResolutionService extends IServicePlus<EptResolution> {
+public interface IEptResolutionService extends IService<EptResolution> {
+    /**
+     * @param vo 查询条件
+     */
+    IPage<EptResolutionVo> mListPage(EptResolutionVo vo);
 
     /**
-     * 查询列表
+     * @param vo 查询条件
      */
-    TableDataInfo<EptResolutionVo> queryPageList(EptResolutionQueryBo bo);
-    /**
-     * 查询列表
-     */
-    List<EptResolutionVo> queryList(EptResolutionQueryBo bo);
-
+    List<EptResolutionVo> mList(EptResolutionVo vo);
 }
