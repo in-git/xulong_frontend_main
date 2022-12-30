@@ -345,7 +345,7 @@ export default {
     });
     this.getList();
     this.listResolution();
-    this.t = this.$t("templateManagement");
+    this.t = this.$t("模板模块");
   },
   methods: {
     /* 获取所有尺寸 */

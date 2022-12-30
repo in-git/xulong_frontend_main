@@ -58,7 +58,7 @@ public class EptSysController {
             @Override
             public void invokeHeadMap(Map<Integer, String> t, AnalysisContext context) {
                 // 处理表头
-                for (int i = 2; i < t.size(); i++) {
+                for (int i = 1; i < t.size(); i++) {
 
                     if (StringUtils.isNotBlank(t.get(i))) {
                         String column;
@@ -87,7 +87,7 @@ public class EptSysController {
                 // 共列
                 int size = t.size();
                 // 从中文开始读取
-                for (int i = 2; i < size; i++) {
+                for (int i = 1; i < size; i++) {
                     // 以列作为键名
                     String column;
                     if (isoIndex.containsKey(i)) {
