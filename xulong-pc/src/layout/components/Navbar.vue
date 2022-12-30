@@ -66,10 +66,6 @@
       <div>
         <fileUpload path="/v2/sys/api/language" :fileType="['xls']"/>
       </div>
-      <span slot="footer">
-        <el-button @click="translateFile.show = false">Cancel</el-button>
-        <el-button type="primary" @click="">OK</el-button>
-      </span>
     </el-dialog>
   </div>
 </template>
