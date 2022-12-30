@@ -42,9 +42,7 @@ export default {
     this.initPullList();
     this.initPriceTagStatus();
     this.initStationStatus();
-      console.log(  this.$t("系统主页") );
     this.t = this.$t("系统主页");
-
   },
   methods: {
     initPriceTagChange() {

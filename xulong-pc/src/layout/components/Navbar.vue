@@ -16,13 +16,13 @@
 
     <div class="right-menu flex gc-4">
       <div class="relative">
-        <el-button type="text" @click="translateFile.show = true"
-          >更新翻译</el-button
-        >
+        <el-button type="text" @click="translateFile.show = true">
+          {{ t["更新翻译"] }}
+        </el-button>
       </div>
       <el-dropdown trigger="click">
         <div class="cursor-pointer mr-4">
-          <span>语言选择</span>
+          <span>{{ t["语言选择"] }}</span>
           <i class="el-icon-arrow-down el-icon--right"></i>
         </div>
         <el-dropdown-menu slot="dropdown">
@@ -45,13 +45,13 @@
         </div>
         <el-dropdown-menu slot="dropdown">
           <router-link to="/user/profile">
-            <el-dropdown-item>个人中心</el-dropdown-item>
+            <el-dropdown-item>{{ t["个人中心"] }}</el-dropdown-item>
           </router-link>
           <el-dropdown-item @click.native="setting = true">
-            <span>布局设置</span>
+            <span>{{ t["布局设置"] }}</span>
           </el-dropdown-item>
           <el-dropdown-item divided @click.native="logout">
-            <span>退出登录</span>
+            <span>{{ t["退出登录"] }}</span>
           </el-dropdown-item>
         </el-dropdown-menu>
       </el-dropdown>
@@ -64,7 +64,7 @@
       @close="translateFile.show = false"
     >
       <div>
-        <fileUpload path="/v2/sys/api/language" :fileType="['xls']"/>
+        <fileUpload path="/v2/sys/api/language" :fileType="['xls']" />
       </div>
     </el-dialog>
   </div>
@@ -100,9 +100,11 @@ export default {
       translateFile: {
         show: false,
       },
+      t: null,
     };
   },
   created() {
+    this.t = this.$t("系统主页");
     getVersion().then((res) => {
       this.version = res.data;
     });
