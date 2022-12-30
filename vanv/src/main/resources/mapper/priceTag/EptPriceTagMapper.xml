@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper
-PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vanvov.modules.priceTag.mapper.EptPriceTagMapper">
 
     <resultMap type="com.vanvov.modules.priceTag.domain.EptPriceTag" id="EptPriceTagResult">
@@ -37,8 +37,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <!--添加：关联基站、获取名称功能（及其相关属性/逻辑） by zsj on Nov 16，2022 Wed 8:26-->
     <select id="listPage" resultType="com.vanvov.modules.priceTag.vo.EptPriceTagVo">
-        select 
-        	<include refid="selectEptPriceTagVo"/>,g.goods_name, t.template_name, r.width as resolution_width, r.height as resolution_height, r.description as resolution_desc, s.station_name, s.station_num
+        select
+        <include refid="selectEptPriceTagVo"/>,g.goods_name, t.template_name, r.width as resolution_width, r.height as
+        resolution_height, r.description as resolution_desc, s.station_name, s.station_num
         from ept_price_tag p
         left join ept_goods g on p.goods_id = g.goods_id
         left join ept_template t on p.template_id = t.template_id
@@ -48,9 +49,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="qb.tagCode != null  and qb.tagCode != ''">
                 and p.tag_code like concat('%', #{qb.tagCode}, '%')
             </if>
-            <if test="qb.tagResolution != null and qb.tagResolution != ''"> and p.tag_resolution = #{qb.tagResolution}</if>
-            <if test="qb.status != null and qb.status != ''"> and p.status = #{qb.status}</if>
-            <if test="qb.stationId != null and qb.stationId != ''"> and p.station_id = #{qb.stationId}</if>
+            <if test="qb.tagResolution != null and qb.tagResolution != ''">and p.tag_resolution = #{qb.tagResolution}
+            </if>
+            <if test="qb.status != null and qb.status != ''">and p.status = #{qb.status}</if>
+            <if test="qb.stationId != null and qb.stationId != ''">and p.station_id = #{qb.stationId}</if>
         </where>
         <if test="qb.orderByColumn != null and qb.orderByColumn != ''">
             order by #{qb.orderByColumn} ASC
@@ -77,9 +79,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <update id="updateTagStatus">
         update ept_price_tag set mac = case
         <foreach collection="list" item="item" index="index">
-             when substring(tag_code, locate(#{item.tagCode}, tag_code)) = #{item.tagCode} then mac = #{item.mac}
+            when substring(tag_code, locate(#{item.tagCode}, tag_code)) = #{item.tagCode} then mac = #{item.mac}
         </foreach>
-        end, `status` = 0, last_online_time = now() where substring(tag_code, GREATEST(-1 * char_length(tag_code), -10)) in
+        end, `status` = 0, last_online_time = now() where substring(tag_code, GREATEST(-1 * char_length(tag_code), -10))
+        in
         <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
             #{item.tagCode}
         </foreach>
@@ -96,6 +99,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <!--更新价签刷新的时间和总次数（将上述功能合二为一，By zsj on Nov 15, 2022 Tue 15:26）-->
     <update id="refreshTimeAndTimes">
-        update ept_price_tag set last_update_time = now(), refresh_times = IFNULL(refresh_times, 0) + 1 where tag_code = #{tagCode}
+        update ept_price_tag set last_update_time = now(), refresh_times = IFNULL(refresh_times, 0) + 1 where tag_code =
+        #{tagCode}
     </update>
 </mapper>
