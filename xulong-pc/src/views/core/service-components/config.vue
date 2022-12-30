@@ -4,11 +4,12 @@
       <div
         v-for="(v, k) in navList"
         :key="k"
-        v-text="v"
         class="text-nowrap cursor-pointer flex-1 text-center g-1"
         :class="{ active: k == configPageType }"
         @click="setPage(k)"
-      ></div>
+      >
+        {{ t[v] }}
+      </div>
     </div>
     <!--  -->
     <div class="py-4">
@@ -37,6 +38,7 @@ export default {
     return {
       navList: ["模板属性", "属性配置", "图层配置"],
       active: 0,
+      t: undefined,
     };
   },
   computed: {
@@ -46,6 +48,9 @@ export default {
     setPage(type) {
       setPageType.call(this, type);
     },
+  },
+  created() {
+    this.t = this.$t("模板模块");
   },
 };
 </script>

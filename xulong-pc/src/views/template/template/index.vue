@@ -22,11 +22,12 @@
           icon="el-icon-search"
           size="mini"
           @click="handleQuery"
-          >{{ t["搜索"] }}</el-button
         >
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery"
-          >重置</el-button
-        >
+          {{ t["搜索"] }}
+        </el-button>
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">
+          {{ t["重置"] }}
+        </el-button>
       </el-form-item>
     </el-form>
 
@@ -39,8 +40,9 @@
           size="mini"
           @click="$router.push('/core')"
           v-hasPermi="['template:template:add']"
-          >新增</el-button
         >
+          {{ t["新增"] }}
+        </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -51,8 +53,9 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['template:template:edit']"
-          >修改</el-button
         >
+          {{ t["修改"] }}
+        </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -75,7 +78,8 @@
           :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['template:template:export']"
-          >导出
+        >
+          {{ t["导出"] }}
         </el-button>
       </el-col>
       <right-toolbar
@@ -136,7 +140,7 @@
       />
       <!-- <el-table-column label="模板状态" align="center" prop="templateStatus" v-if="columns[5].visible" /> -->
       <el-table-column
-        label="模板缩略图"
+        :label="t['模板缩略图']"
         align="center"
         prop="templateData"
         v-if="columns[7].visible"
@@ -152,7 +156,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label=" "
+        label="操作"
         align="center"
         class-name="small-padding fixed-width"
       >
@@ -163,14 +167,14 @@
             icon="el-icon-delete"
             @click="handleDelete(scope)"
             v-hasPermi="['template:template:remove']"
-            >{{t['删除']}}</el-button
+            >{{ t["删除"] }}</el-button
           >
           <el-button
             size="mini"
             type="text"
             icon="el-icon-platform-eleme"
             @click="updateTemplateData(scope.row)"
-            >绘制</el-button
+            >{{ t["绘制"] }}</el-button
           >
         </template>
       </el-table-column>
@@ -220,7 +224,7 @@
         <el-form-item label="创建者" prop="createBy">
           <el-input v-model="form.createBy" placeholder="请输入创建者" />
         </el-form-item>
-        <el-form-item label="创建时间" prop="createTime">
+        <!-- <el-form-item label="创建时间" prop="createTime">
           <el-date-picker
             clearable
             size="small"
@@ -229,7 +233,7 @@
             value-format="yyyy-MM-dd HH:mm:ss"
             placeholder="选择创建时间"
           ></el-date-picker>
-        </el-form-item>
+        </el-form-item> -->
         <el-form-item label="更新者" prop="updateBy">
           <el-input v-model="form.updateBy" placeholder="请输入更新者" />
         </el-form-item>
@@ -333,9 +337,11 @@ export default {
       tagResolutionOptions: [],
       tagColorOptions: [],
       resolutionList: [],
+      t: null,
     };
   },
   created() {
+    this.t = this.$t("模板模块");
     this.getDicts("tag_color").then((response) => {
       this.tagColorOptions = response.data;
     });

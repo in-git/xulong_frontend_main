@@ -2,7 +2,7 @@
   <div class="absolute preview-mask">
     <div class="inner flex flex-col justify-between">
       <div class="flex justify-between align-center">
-        <div class="text-16 text-bold text-primary">预览图片</div>
+        <div class="text-16 text-bold text-primary">预览图片{{ t["预览图片"] }}</div>
         <!-- 关闭 -->
         <div>
           <el-button circle @click="closeThisPage">
@@ -12,15 +12,17 @@
       </div>
       <ul class="flex justify-between info-list mt-4">
         <li>
-          <span class="text-nowrap text-gray">模板名称</span>
+          <span class="text-nowrap text-gray">{{ t["模板名称"] }}</span>
           <el-input type="text" placeholder="模板名称" v-model="stage.name" />
         </li>
         <li>
-          <span class="text-nowrap text-gray">模板尺寸</span>
+          <span class="text-nowrap text-gray">模板尺寸{{ t["模板尺寸"] }}</span>
           <span class="text-bold">{{ stage.w }}x{{ stage.h }}</span>
         </li>
         <li>
-          <span class="text-nowrap text-gray">模板颜色</span>
+          <span class="text-nowrap text-gray"
+            >模板颜色 {{ t["模板颜色"] }}
+          </span>
           <span class="text-bold">{{ stage.deviceColor }}</span>
         </li>
         <li>
@@ -28,7 +30,7 @@
           <span v-if="count > 0" class="text-bold">
             {{ count }}
           </span>
-          <span v-else class="text-bold">未绑定</span>
+          <span v-else class="text-bold">{{ t["未绑定"] }}</span>
         </li>
       </ul>
       <!-- 图片 -->
@@ -72,9 +74,11 @@ export default {
   data() {
     return {
       count: 0,
+      t: undefined,
     };
   },
-  mounted() {
+  created() {
+    this.t = this.$t("模板模块");
     this.countEPTsUnderTpl();
   },
   methods: {

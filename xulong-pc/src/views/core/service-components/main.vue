@@ -391,6 +391,7 @@ export default {
       activeId: false,
       /*  */
       dragMode: false,
+      t:undefined
     };
   },
   mounted() {

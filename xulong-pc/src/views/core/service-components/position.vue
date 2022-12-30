@@ -8,13 +8,13 @@
       <!-- 宽高 -->
       <position-slot>
         <input-text
-          :title="w.title"
+          :title="t[w.title]"
           v-model="w.value"
           :attr="w.attr"
           :id="id"
         ></input-text>
         <input-text
-          :title="h.title"
+          :title="t[h.title]"
           v-model="h.value"
           :attr="h.attr"
           :id="id"
@@ -52,7 +52,7 @@
           <div v-for="(v, k) in configList" :key="k" class="flex">
             <div class="text-gray flex align-center">
               <div class="mr-2">
-                <span v-text="v.text">拖拽</span>
+                <span>{{ t[v.text] }}</span>
               </div>
               <el-checkbox v-model="v.value" @change="set(v)"></el-checkbox>
             </div>
@@ -82,6 +82,9 @@ export default {
     ConfigPanel,
     SliderSwitch,
     BaseContainer,
+  },
+  created() {
+    this.t = this.$t("模板模块");
   },
   data() {
     return {

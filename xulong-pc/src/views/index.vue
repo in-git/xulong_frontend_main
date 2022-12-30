@@ -44,13 +44,6 @@ export default {
     this.initStationStatus();
     this.t = this.$t("系统主页");
   },
-  watch: {
-    $i18n: {
-      handler() {
-        console.log("change");
-      },
-    },
-  },
   methods: {
     initPriceTagChange() {
       let chartDom = document.getElementById("price-tag-change");
