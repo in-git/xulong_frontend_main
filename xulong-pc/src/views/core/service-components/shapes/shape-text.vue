@@ -7,11 +7,11 @@
       @toggle="collapse.baseConfig = !collapse.baseConfig"
       class="mb-4"
     >
-      <config-panel title="文字内容" align="top">
+      <config-panel :title="t['文字内容']" align="top">
         <el-input v-model="text" type="textarea" resize="none" />
       </config-panel>
       <div class="flex px-4">
-        <config-panel title="大小" align="center" dense class="mr-4">
+        <config-panel :title="t['大小']" align="center" dense class="mr-4">
           <el-select v-model="fontSize" placeholder="请选择">
             <el-option
               v-for="item in fontSzieList"
@@ -22,7 +22,7 @@
             </el-option>
           </el-select>
         </config-panel>
-        <config-panel title="字体" align="center" dense>
+        <config-panel :title="t['字体']" align="center" dense>
           <el-select v-model="fontFamily" placeholder="请选择">
             <el-option
               v-for="item in fontFamilyList"
@@ -34,17 +34,17 @@
           </el-select>
         </config-panel>
       </div>
-      <config-panel title="字体颜色">
+      <config-panel :title="t['字体颜色']">
         <color-picker
           :color.sync="textColor"
           :active="textColor"
         ></color-picker>
       </config-panel>
-      <config-panel title="背景颜色">
+      <config-panel :title="t['背景颜色']">
         <color-picker :color.sync="bgcolor" :active="bgcolor"></color-picker>
       </config-panel>
 
-      <config-panel title="字体装饰" align="center">
+      <config-panel align="center" :title="t['字体装饰']">
         <ul class="flex justify-between font-style px-4">
           <li
             class="flex align-center cursor-pointer justify-center"
@@ -58,18 +58,18 @@
         </ul>
       </config-panel>
 
-      <config-panel title="自动宽高">
+      <config-panel :title="t['自动宽高']">
         <el-button class="w-100" size="mini" @click="verify">校准</el-button>
       </config-panel>
 
-      <config-panel title="自动换行">
+      <config-panel :title="t['自动换行']">
         <slider-switch
           :list="wrap.list"
           :active.sync="wrap.value"
         ></slider-switch>
       </config-panel>
 
-      <config-panel title="文本对齐" align="top" class="mt-2">
+      <config-panel :title="t['文本对齐']" align="top" class="mt-2">
         <flex-position
           :position.sync="position"
           :active="position"
@@ -217,7 +217,8 @@ export default {
       };
     },
   },
-  mounted() {
+  created() {
+    this.t = this.$t("模板模块");
     Array.from({ length: 60 }, (v, i) => i + 1).forEach((item) => {
       this.fontSzieList.push({
         value: 11 + item,

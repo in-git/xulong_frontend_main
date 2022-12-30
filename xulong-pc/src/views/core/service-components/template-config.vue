@@ -24,14 +24,14 @@
       <div class="cursor-pointer" @click="goto('price-template/resolution')">
         <div class="flex-2 text-blue">
           <i class="el-icon-edit mr-2"></i>
-          <span>尺寸管理</span>
+          <span>{{ t["尺寸管理"] }}</span>
         </div>
       </div>
     </config-panel>
     <config-panel :title="t['适配价签颜色']" :inline="true">
       <div class="flex justify-right">
         <slider-switch
-          :list="deviceColorList"
+          :list="comDeviceColorList"
           :active.sync="templateColor"
         ></slider-switch>
       </div>
@@ -129,6 +129,12 @@ export default {
     },
   },
   computed: {
+    comDeviceColorList() {
+      return this.deviceColorList.filter((item) => {
+        item.text = this.t[item.text];
+        return item;
+      });
+    },
     ...mapGetters(["stage"]),
     /* 展开/收起功能 */
     comStageList() {
@@ -162,8 +168,10 @@ export default {
       immediate: true,
     },
   },
-  mounted() {
+  created() {
     this.t = this.$t("模板模块");
+  },
+  mounted() {
     /* 判断是更新|新增 */
     var templateId = this.$route.query.id;
     this.listResolution();

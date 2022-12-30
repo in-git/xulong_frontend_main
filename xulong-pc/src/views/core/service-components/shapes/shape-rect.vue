@@ -6,28 +6,17 @@
       @toggle="panel.base = !panel.base"
       class="mb-4"
     >
-      <config-panel title="背景颜色">
+      <config-panel :title="t['背景颜色']">
         <color-picker :color.sync="bgcolor" :active="bgcolor"></color-picker>
       </config-panel>
 
-      <config-panel title="是否有边框">
+      <config-panel :title="t['是否有边框']">
         <slider-switch
           :list="booleanList"
           :active.sync="hasBorder"
         ></slider-switch>
       </config-panel>
     </config-collapse>
-
-    <!-- 文本配置 -->
-    <!-- <config-collapse
-      title="文本配置"
-      :active="panel.text"
-      @toggle="panel.text = !panel.text"
-    >
-      <config-panel title="文字位置" :align="'top'">
-        <flex-position :position.sync="position" :active="position" />
-      </config-panel>
-    </config-collapse> -->
   </div>
 </template>
 
@@ -71,7 +60,8 @@ export default {
       },
     };
   },
-  mounted() {
+  created() {
+    this.t = this.$t("模板模块");
     var currentObject = getById.call(this, this.id);
     this.bgcolor = currentObject.bgcolor;
     this.hasBorder = currentObject.hasBorder;

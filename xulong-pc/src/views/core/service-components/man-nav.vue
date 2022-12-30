@@ -2,7 +2,7 @@
   <div class="_main_nav_ px-2 bg-white text-bold flex justify-between">
     <div class="flex flex-s">
       <i class="el-icon-set-up text-gray text-18 mr-1"> </i>
-      <span class="text-14">旭龙模板制作中心</span>
+      <span class="text-14">{{t['旭龙模板制作中心']}}</span>
     </div>
 
     <div class="action text-light">
@@ -125,7 +125,7 @@ export default {
       t: undefined,
     };
   },
-  mounted() {
+  created() {
     this.t = this.$t("模板模块");
   },
   methods: {

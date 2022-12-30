@@ -3,11 +3,8 @@
     <div
       class="_pannel_nav_ text-bold text-12 flex justify-between bg-white px-4"
     >
-    <div>
-        <el-tooltip
-          effect="dark"
-          content="返回上一页"
-        >
+      <div>
+        <el-tooltip effect="dark" content="返回上一页">
           <el-button
             size="mini"
             circle
@@ -19,7 +16,6 @@
         </el-tooltip>
       </div>
       <div>图形模板</div>
-   
     </div>
     <ul class="dropdown pt-4">
       <li
@@ -35,7 +31,7 @@
         >
           <div class="pl-4">
             <i :class="v.icon"></i>
-            <span class="ml-2" v-text="v.title"></span>
+            <span class="ml-2" v-text="t[v.title]"></span>
           </div>
           <div>
             <el-button
@@ -47,9 +43,9 @@
           </div>
         </div>
 
-        <!-- 
+        <!--
           ***********
-          下拉内容区域 
+          下拉内容区域
           ***********
           -->
         <div v-show="v.show">
@@ -69,7 +65,7 @@
                 <el-tooltip
                   class="item"
                   effect="dark"
-                  :content="item.config.desc"
+                  :content="t[item.config.desc]"
                   placement="top"
                 >
                   <img
@@ -140,6 +136,7 @@ export default {
         status: undefined,
         totalPage: 0,
       },
+      t: undefined,
     };
   },
   methods: {
@@ -264,7 +261,6 @@ export default {
           for (const key in this.config) {
             if (!el.config.hasOwnProperty(key)) {
               el.config[key] = this.config[key];
-         
             }
           }
           return el;
@@ -274,8 +270,9 @@ export default {
       return res;
     },
   },
-  mounted() {
+  created() {
     this.listField(this.queryParams);
+    this.t = this.$t("模板模块");
   },
 };
 </script>

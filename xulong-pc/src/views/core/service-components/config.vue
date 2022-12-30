@@ -4,11 +4,12 @@
       <div
         v-for="(v, k) in navList"
         :key="k"
-        v-text="v"
         class="text-nowrap cursor-pointer flex-1 text-center g-1"
         :class="{ active: k == configPageType }"
         @click="setPage(k)"
-      ></div>
+      >
+        {{ t[v] }}
+      </div>
     </div>
     <!--  -->
     <div class="py-4">
@@ -48,7 +49,7 @@ export default {
       setPageType.call(this, type);
     },
   },
-  mounted() {
+  created() {
     this.t = this.$t("模板模块");
   },
 };
