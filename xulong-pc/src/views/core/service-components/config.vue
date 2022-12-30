@@ -37,6 +37,7 @@ export default {
     return {
       navList: ["模板属性", "属性配置", "图层配置"],
       active: 0,
+      t: undefined,
     };
   },
   computed: {
@@ -46,6 +47,9 @@ export default {
     setPage(type) {
       setPageType.call(this, type);
     },
+  },
+  mounted() {
+    this.t = this.$t("模板模块");
   },
 };
 </script>

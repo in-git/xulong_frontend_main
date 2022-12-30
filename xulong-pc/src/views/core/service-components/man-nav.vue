@@ -27,7 +27,7 @@
         </li>
         <li class="mr-4">
           <el-button type="text" @click.stop.prevent="showExport" class="py-0">
-            <span class="text-12 text-gray"> 导出模板</span>
+            <span class="text-12 text-gray"> {{ t["导出模板"] }}</span>
             <i class="text-gray el-icon-download"></i>
           </el-button>
         </li>
@@ -44,7 +44,7 @@
               @click="createImage"
               class="preview-btn"
             >
-              预览
+              {{ t["预览"] }}
             </el-button>
           </el-tooltip>
         </li>
@@ -122,7 +122,11 @@ export default {
           },
         },
       ],
+      t: undefined,
     };
+  },
+  mounted() {
+    this.t = this.$t("模板模块");
   },
   methods: {
     selectGoods() {

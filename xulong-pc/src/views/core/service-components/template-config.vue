@@ -1,10 +1,10 @@
 <template>
   <div v-loading.fullscreen.lock="fullscreenLoading">
-    <config-panel :title="'模板名称'">
+    <config-panel :title="t['模板名称']">
       <el-input v-model="comStageName" placeholder="输入模板名称"></el-input>
     </config-panel>
 
-    <config-panel :title="'选择模板尺寸'" :align="'top'" class="mt-4">
+    <config-panel :title="t['选择模板尺寸']" :align="'top'" class="mt-4">
       <ul>
         <li
           class="text-center mb-4 cursor-pointer"
@@ -28,7 +28,7 @@
         </div>
       </div>
     </config-panel>
-    <config-panel title="适配价签颜色" :inline="true">
+    <config-panel :title="t['适配价签颜色']" :inline="true">
       <div class="flex justify-right">
         <slider-switch
           :list="deviceColorList"
@@ -37,8 +37,8 @@
       </div>
     </config-panel>
     <div class="px-4 w-100 mt-8">
-      <el-button size="mini" type="primary" class="w-100" @click="openPreview"
-        >下发
+      <el-button size="mini" type="primary" class="w-100" @click="openPreview">
+        {{ t["下发"] }}
       </el-button>
     </div>
   </div>
@@ -78,6 +78,7 @@ export default {
       templateColor: "黑白红",
       mode: false,
       fullscreenLoading: false,
+      t: undefined,
     };
   },
   methods: {
@@ -96,7 +97,6 @@ export default {
     /* 选择列表 */
     selectItem(v, k) {
       this.active = k;
-
       for (const key in v) {
         setStage.call(this, {
           [key]: v[key],
@@ -163,6 +163,7 @@ export default {
     },
   },
   mounted() {
+    this.t = this.$t("模板模块");
     /* 判断是更新|新增 */
     var templateId = this.$route.query.id;
     this.listResolution();
