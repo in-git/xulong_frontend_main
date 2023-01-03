@@ -395,9 +395,9 @@ export default {
       listTemplate(this.queryParams).then((response) => {
         console.log(response.rows);
         this.templateList = response.rows.filter((item) => {
-          item.templateColor = this.tagColorFormat({
-            tagColor: item.templateColor,
-          });
+          // item.templateColor = this.tagColorFormat({
+          //   tagColor: item.templateColor,
+          // });
           item.resolution = this.resolutionFormat({
             tagResolution: item.resolution,
           });
