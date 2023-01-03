@@ -141,9 +141,14 @@ export default {
           label: "黑白黄",
         },
       ],
+      t: null,
+      tc: null
     };
   },
   created() {
+    this.t = this.$t("价签管理");
+    this.tc = this.$t("公共模块");
+
     this.listResolution();
     this.getStationList();
     this.getList();

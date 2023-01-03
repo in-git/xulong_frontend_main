@@ -23,6 +23,7 @@ export default {
       setItem("lang", "zh");
       lang = "zh";
       this.$i18n.locale = "zh";
+      window.location.reload()
     } else {
       this.$i18n.locale = lang;
     }

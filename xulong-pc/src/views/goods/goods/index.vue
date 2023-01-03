@@ -19,7 +19,7 @@
       <el-form-item label="" prop="barCode">
         <el-input
           v-model="queryParams.barCode"
-          placeholder="请输入条形码"
+          :placeholder="t['请输入条形码']"
           clearable
           size="small"
           @keyup.enter.native="handleQuery"
@@ -49,11 +49,11 @@
           icon="el-icon-search"
           size="mini"
           @click="handleQuery"
-          >搜索</el-button
+          >{{ tc["搜索"] }}</el-button
         >
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery"
-          >重置</el-button
-        >
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">{{
+          tc["重置"]
+        }}</el-button>
       </el-form-item>
     </el-form>
 
@@ -66,7 +66,7 @@
           size="mini"
           @click="handleAdd"
           v-hasPermi="['goods:goods:add']"
-          >新增</el-button
+          >{{ tc["新增"] }}</el-button
         >
       </el-col>
       <el-col :span="1.5">
@@ -78,7 +78,7 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['goods:goods:edit']"
-          >修改</el-button
+          >{{ tc["修改"] }}</el-button
         >
       </el-col>
       <el-col :span="1.5">
@@ -90,7 +90,7 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['goods:goods:remove']"
-          >删除</el-button
+          >{{ tc["删除"] }}</el-button
         >
       </el-col>
       <el-col :span="1.5">
@@ -101,7 +101,7 @@
           size="mini"
           @click="handleImport"
           v-hasPermi="['goods:goods:import']"
-          >导入</el-button
+          >{{ tc["导入"] }}</el-button
         >
       </el-col>
       <el-col :span="1.5">
@@ -113,7 +113,7 @@
           :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['goods:goods:export']"
-          >导出</el-button
+          >{{ tc["导出"] }}</el-button
         >
       </el-col>
       <el-col :span="1.5">
@@ -124,7 +124,7 @@
           size="mini"
           @click="handlePrice"
           v-hasPermi="['goods:goods:batchChangePrice']"
-          >批量改价</el-button
+          >{{ tc["批量改价"] }}</el-button
         >
       </el-col>
       <right-toolbar
@@ -142,61 +142,61 @@
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" :index="tableIndex" width="50" />
       <el-table-column
-        label="商品Id"
+        :label="t['商品Id']"
         align="center"
         prop="goodsId"
         v-if="columns[0].visible"
       />
       <el-table-column
-        label="商品名称"
+        :label="t['商品名称']"
         align="center"
         prop="goodsName"
         v-if="columns[1].visible"
       />
       <el-table-column
-        label="条形码"
+        :label="t['条形码']"
         align="center"
         prop="barCode"
         v-if="columns[2].visible"
       />
       <el-table-column
-        label="计价单位"
+        :label="t['计价单位']"
         align="center"
         prop="salesUnit"
         v-if="columns[3].visible"
       />
       <el-table-column
-        label="零售价"
+        :label="t['零售价']"
         align="center"
         prop="retailPrice"
         v-if="columns[4].visible"
       />
       <el-table-column
-        label="会员价"
+        :label="t['会员价']"
         align="center"
         prop="memberPrice"
         v-if="columns[5].visible"
       />
       <el-table-column
-        label="促销价"
+        :label="t['促销价']"
         align="center"
         prop="salePrice"
         v-if="columns[6].visible"
       />
       <el-table-column
-        label="二维码URL"
+        :label="t['二维码URL']"
         align="center"
         prop="qrcodeUrl"
         v-if="columns[7].visible"
       />
       <el-table-column
-        label="刷新次数"
+        :label="t['刷新次数']"
         align="center"
         prop="refreshTimes"
         v-if="columns[8].visible"
       />
       <el-table-column
-        label="创建时间"
+        :label="t['创建时间']"
         align="center"
         prop="createTime"
         width="180"
@@ -207,7 +207,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="操作"
+        :label="t['操作']"
         align="center"
         class-name="small-padding fixed-width"
       >
@@ -218,7 +218,7 @@
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['goods:goods:edit']"
-            >修改</el-button
+            >{{ tc['修改'] }}</el-button
           >
           <el-button
             size="mini"
@@ -226,7 +226,7 @@
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['goods:goods:remove']"
-            >删除</el-button
+            >{{ tc['删除'] }}</el-button
           >
         </template>
       </el-table-column>
@@ -539,9 +539,13 @@ export default {
         // 上传的地址
         url: process.env.VUE_APP_BASE_API + "/goods/goods/importGoods",
       },
+      t: null, //当前页面内容
+      tc: null, //公共内容
     };
   },
   created() {
+    this.t = this.$t("商品信息");
+    this.tc = this.$t("公共模块");
     this.getList();
   },
   methods: {
@@ -555,7 +559,7 @@ export default {
       this.loading = true;
       listGoods(this.queryParams).then((response) => {
         this.goodsList = response.rows;
-        console.log( this.goodsList );
+        console.log(this.goodsList);
         this.total = response.total;
         this.loading = false;
       });
@@ -708,7 +712,7 @@ export default {
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      const expandList = []
+      const expandList = [];
       this.$confirm("是否确认导出所有商品信息数据项?", "警告", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",

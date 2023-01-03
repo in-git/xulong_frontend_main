@@ -23,10 +23,10 @@
           icon="el-icon-search"
           size="mini"
           @click="handleQuery"
-          >搜索</el-button
+          >{{ tc["搜索"] }}</el-button
         >
         <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">
-          重置
+          {{ tc["重置"] }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -40,7 +40,7 @@
           size="mini"
           @click="handleAdd"
           v-hasPermi="['priceTag:priceTag:add']"
-          >新增</el-button
+          >{{ tc["新增"] }}</el-button
         >
       </el-col>
       <el-col :span="1.5">
@@ -50,7 +50,7 @@
           size="mini"
           @click="batchUpload.show = true"
           v-hasPermi="['priceTag:priceTag:add']"
-          >批量新增</el-button
+          >{{ tc["批量新增"] }}</el-button
         >
       </el-col>
 
@@ -63,7 +63,7 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['priceTag:priceTag:edit']"
-          >修改</el-button
+          >{{ tc["修改"] }}</el-button
         >
       </el-col>
       <el-col :span="1.5">
@@ -75,7 +75,7 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['priceTag:priceTag:remove']"
-          >删除</el-button
+          >{{ tc["删除"] }}</el-button
         >
       </el-col>
       <el-col :span="1.5">
@@ -87,7 +87,7 @@
           :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['priceTag:priceTag:export']"
-          >导出</el-button
+          >{{ tc["导出"] }}</el-button
         >
       </el-col>
       <right-toolbar
@@ -107,13 +107,13 @@
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" :index="tableIndex" width="50" />
       <el-table-column
-        label="价签Id"
+        :label="t['价签Id']"
         align="center"
         prop="tagId"
         v-if="columns[0].visible"
       />
       <el-table-column
-        label="基站编码"
+        :label="t['基站编码']"
         align="center"
         prop="stationName"
         v-if="columns[15].visible"
@@ -125,14 +125,14 @@
       </el-table-column>
 
       <el-table-column
-        label="价签编码"
+        :label="t['价签编码']"
         align="center"
         prop="tagCode"
         sortable
         v-if="columns[1].visible"
       />
       <el-table-column
-        label="商品"
+        :label="t['商品']"
         align="center"
         prop="goodsId"
         v-if="columns[2].visible"
@@ -143,7 +143,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="模板"
+        :label="t['模板']"
         align="center"
         prop="templateId"
         v-if="columns[3].visible"
@@ -154,13 +154,13 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="MAC地址"
+        :label="t['MAC地址']"
         align="center"
         prop="mac"
         v-if="columns[4].visible"
       />
       <el-table-column
-        label="价签分辨率"
+        :label="t['价签分辨率']"
         align="center"
         prop="tagResolution"
         v-if="columns[5].visible"
@@ -172,7 +172,7 @@
       </el-table-column>
 
       <el-table-column
-        label="价签颜色"
+        :label="t['价签颜色']"
         align="center"
         prop="tagColor"
         :formatter="tagColorFormat"
@@ -183,7 +183,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="绑定时间"
+        :label="t['绑定时间']"
         align="center"
         prop="bindingTime"
         width="180"
@@ -197,7 +197,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="最近更新时间"
+        :label="t['最近更新时间']"
         align="center"
         prop="lastUpdateTime"
         width="180"
@@ -211,7 +211,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="最后在线时间"
+        :label="t['最后在线时间']"
         align="center"
         prop="lastOnlineTime"
         width="180"
@@ -225,14 +225,14 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="价签状态"
+        :label="t['价签状态']"
         align="center"
         prop="status"
         :formatter="statusFormat"
         v-if="columns[10].visible"
       />
       <el-table-column
-        label="价签图片url"
+        :label="t['价签图片url']"
         align="center"
         prop="imgSrc"
         v-if="columns[12].visible"
@@ -260,7 +260,7 @@
         v-if="columns[14].visible"
       />
       <el-table-column
-        label="操作"
+        :label="t['操作']"
         align="center"
         class-name="small-padding fixed-width"
       >
@@ -271,7 +271,7 @@
             icon="el-icon-edit"
             @click="$router.push('/price-template/tag-device')"
           >
-            绑定下发
+            {{ t["绑定下发"] }}
           </el-button>
           <el-button
             size="mini"
@@ -279,7 +279,8 @@
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['priceTag:priceTag:edit']"
-            >修改</el-button
+          >
+            {{ tc["修改"] }}</el-button
           >
           <el-button
             size="mini"
@@ -288,7 +289,7 @@
             @click="handleDelete(scope.row)"
             v-hasPermi="['priceTag:priceTag:remove']"
           >
-            删除
+            {{ tc["删除"] }}
           </el-button>
         </template>
       </el-table-column>
@@ -311,7 +312,7 @@
         <el-form-item label="价签分辨率" prop="tagResolution">
           <el-select
             v-model="form.tagResolution"
-            placeholder="请选择价签分辨率"
+            :placeholder="t['请选择价签分辨率']"
             clearable
             size="small"
           >

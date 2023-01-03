@@ -10,7 +10,7 @@
       <el-form-item label="" prop="tagCode">
         <el-input
           v-model="queryParams.tagCode"
-          placeholder="请输入价签ID"
+          :placeholder="t['请输入价签ID']"
           clearable
           size="small"
           @keyup.enter.native="handleQuery"
@@ -19,7 +19,7 @@
       <el-form-item label="" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择刷新状态"
+          :placeholder="t['请选择刷新状态']"
           clearable
           size="small"
         >
@@ -37,11 +37,11 @@
           icon="el-icon-search"
           size="mini"
           @click="handleQuery"
-          >搜索</el-button
+          >{{ tc["搜索"] }}</el-button
         >
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery"
-          >重置</el-button
-        >
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">{{
+          tc["重置"]
+        }}</el-button>
       </el-form-item>
     </el-form>
 
@@ -54,7 +54,7 @@
           size="mini"
           @click="handleAdd"
           v-hasPermi="['sendqueue:sendqueue:add']"
-          >新增</el-button
+          >{{ tc["新增"] }}</el-button
         >
       </el-col>
       <el-col :span="1.5" v-if="false">
@@ -66,7 +66,7 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['sendqueue:sendqueue:edit']"
-          >修改</el-button
+          >{{ tc["修改"] }}</el-button
         >
       </el-col>
       <el-col :span="1.5">
@@ -78,7 +78,7 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['sendqueue:sendqueue:remove']"
-          >删除</el-button
+          >{{ tc["删除"] }}</el-button
         >
       </el-col>
       <el-col :span="1.5" v-if="false">
@@ -90,7 +90,7 @@
           :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['sendqueue:sendqueue:export']"
-          >导出</el-button
+          >{{ tc["导出"] }}</el-button
         >
       </el-col>
       <right-toolbar
@@ -104,7 +104,7 @@
       :data="sendqueueList"
       @selection-change="handleSelectionChange"
     >
-      <el-table-column type="selection" width="55" align="center"/>
+      <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" :index="tableIndex" width="50" />
       <el-table-column
         label="Id"
@@ -113,7 +113,7 @@
         v-if="columns[0].visible"
       />
       <el-table-column
-        label="价签ID"
+        :label="t['价签ID']"
         align="center"
         prop="tagCode"
         v-if="columns[1].visible"
@@ -123,7 +123,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="价签尺寸"
+        :label="t['价签尺寸']"
         align="center"
         prop="resolutionDesc"
         v-if="columns[2].visible"
@@ -133,31 +133,31 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="商品名称"
+        :label="t['商品名称']"
         align="center"
         prop="goodsName"
         v-if="columns[3].visible"
       />
       <el-table-column
-        label="条形码"
+        :label="t['条形码']"
         align="center"
         prop="barCode"
         v-if="columns[4].visible"
       />
       <el-table-column
-        label="零售价"
+        :label="t['零售价']"
         align="center"
         prop="retailPrice"
         v-if="columns[5].visible"
       />
       <el-table-column
-        label="基站编号"
+        :label="t['基站编号']"
         align="center"
         prop="stationNum"
         v-if="columns[6].visible"
       />
       <el-table-column
-        label="下发时间"
+        :label="t['下发时间']"
         align="center"
         prop="sendTime"
         width="180"
@@ -168,7 +168,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="完成时间"
+        :label="t['完成时间']"
         align="center"
         prop="doneTime"
         width="180"
@@ -179,7 +179,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="刷新状态"
+        :label="t['刷新状态']"
         align="center"
         prop="status"
         v-if="columns[9].visible"
@@ -189,7 +189,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="操作"
+        :label="t['操作']"
         align="center"
         class-name="small-padding fixed-width"
       >
@@ -329,6 +329,8 @@ export default {
   components: {},
   data() {
     return {
+      t: null,//当前页面内容
+      tc: null, //公共内容
       // 遮罩层
       loading: true,
       // 导出遮罩层
@@ -380,6 +382,9 @@ export default {
     };
   },
   created() {
+    this.t = this.$t("下发队列");
+    this.tc = this.$t("公共模块");
+    console.log(this.t);
     this.queryParams.status = this.$route.query && this.$route.query.status;
     this.getList();
 

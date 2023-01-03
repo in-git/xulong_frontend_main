@@ -1,10 +1,16 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form
+      :model="queryParams"
+      ref="queryForm"
+      :inline="true"
+      v-show="showSearch"
+      label-width="68px"
+    >
       <el-form-item label="" prop="fieldCode">
         <el-input
           v-model="queryParams.fieldCode"
-          placeholder="请输入字段代码"
+          :placeholder="t['请输入字段代码']"
           clearable
           size="small"
           @keyup.enter.native="handleQuery"
@@ -13,14 +19,19 @@
       <el-form-item label="" prop="fieldName">
         <el-input
           v-model="queryParams.fieldName"
-          placeholder="请输入字段名"
+          :placeholder="t['请输入字段名']"
           clearable
           size="small"
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
       <el-form-item label="" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择使用状态" clearable size="small">
+        <el-select
+          v-model="queryParams.status"
+          :placeholder="t['请选择使用状态']"
+          clearable
+          size="small"
+        >
           <el-option
             v-for="dict in enableDisableOptions"
             :key="dict.dictValue"
@@ -30,8 +41,16 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
+        <el-button
+          type="primary"
+          icon="el-icon-search"
+          size="mini"
+          @click="handleQuery"
+          >{{ tc["搜索"] }}</el-button
+        >
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">{{
+          tc["重置"]
+        }}</el-button>
       </el-form-item>
     </el-form>
 
@@ -44,7 +63,8 @@
           size="mini"
           @click="handleAdd"
           v-hasPermi="['goods:field:add']"
-        >新增</el-button>
+          >{{ tc["新增"] }}</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -55,7 +75,8 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['goods:field:edit']"
-        >修改</el-button>
+          >{{ tc["修改"] }}</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -66,18 +87,47 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['goods:field:remove']"
-        >删除</el-button>
+          >{{ tc["删除"] }}</el-button
+        >
       </el-col>
-      <right-toolbar :showSearch.sync="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <right-toolbar
+        :showSearch.sync="showSearch"
+        @queryTable="getList"
+        :columns="columns"
+      ></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="fieldList" @selection-change="handleSelectionChange">
+    <el-table
+      v-loading="loading"
+      :data="fieldList"
+      @selection-change="handleSelectionChange"
+    >
       <el-table-column type="selection" width="50" align="center" />
-	  <el-table-column type="index" :index="tableIndex" width="30"/>
-      <el-table-column label="Id" align="center" prop="fieldId" v-if="columns[0].visible"/>
-      <el-table-column label="字段代码" align="center" prop="fieldCode" v-if="columns[1].visible"/>
-      <el-table-column label="字段名" align="center" prop="fieldName" v-if="columns[2].visible"/>
-      <el-table-column label="使用状态" align="center" prop="status" v-if="columns[3].visible">
+      <el-table-column type="index" :index="tableIndex" width="30" />
+      <el-table-column
+        label="Id"
+        align="center"
+        prop="fieldId"
+        v-if="columns[0].visible"
+      />
+      <el-table-column
+        :label="t['字段代码']"
+        align="center"
+        prop="fieldCode"
+        v-if="columns[1].visible"
+      />
+      <el-table-column
+        :label="t['字段名']"
+        align="center"
+        prop="fieldName"
+        v-if="columns[2].visible"
+      />
+      <el-table-column
+        :label="t['使用状态']"
+        align="center"
+        prop="status"
+        v-if="columns[3].visible"
+      >
         <template slot-scope="scope">
           <el-switch
             v-model="scope.row.status"
@@ -88,9 +138,24 @@
           ></el-switch>
         </template>
       </el-table-column>
-      <el-table-column label="可删除" align="center" :formatter="yesnoFormat" prop="isDel" v-if="columns[4].visible"/>
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[5].visible"/>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column
+        :label="t['可删除']"
+        align="center"
+        :formatter="yesnoFormat"
+        prop="isDel"
+        v-if="columns[4].visible"
+      />
+      <el-table-column
+        :label="t['备注']"
+        align="center"
+        prop="remark"
+        v-if="columns[5].visible"
+      />
+      <el-table-column
+        :label="t['操作']"
+        align="center"
+        class-name="small-padding fixed-width"
+      >
         <template slot-scope="scope">
           <el-button
             size="mini"
@@ -99,7 +164,8 @@
             :disabled="scope.row.isDel != 'Y'"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['goods:field:edit']"
-          >修改</el-button>
+            >{{ tc["修改"] }}</el-button
+          >
           <el-button
             size="mini"
             type="text"
@@ -107,13 +173,14 @@
             :disabled="scope.row.isDel != 'Y'"
             @click="handleDelete(scope.row)"
             v-hasPermi="['goods:field:remove']"
-          >删除</el-button>
+            >{{ tc["删除"] }}</el-button
+          >
         </template>
       </el-table-column>
     </el-table>
 
     <pagination
-      v-show="total>0"
+      v-show="total > 0"
       :total="total"
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
@@ -124,13 +191,25 @@
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="字段代码" prop="fieldCode">
-          <el-input v-model="form.fieldCode" placeholder="请输入字段代码" size="small"/>
+          <el-input
+            v-model="form.fieldCode"
+            :placeholder="t['请输入字段代码']"
+            size="small"
+          />
         </el-form-item>
         <el-form-item label="字段名" prop="fieldName">
-          <el-input v-model="form.fieldName" placeholder="请输入字段名" size="small"/>
+          <el-input
+            v-model="form.fieldName"
+            :placeholder="t['请输入字段名']"
+            size="small"
+          />
         </el-form-item>
         <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入内容" />
+          <el-input
+            v-model="form.remark"
+            type="textarea"
+            placeholder="请输入内容"
+          />
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -142,36 +221,43 @@
 </template>
 
 <script>
-import { listField, getField, delField, addField, updateField, verifyFieldCode, changeStatus} from "@/api/goods/field";
+import {
+  listField,
+  getField,
+  delField,
+  addField,
+  updateField,
+  verifyFieldCode,
+  changeStatus,
+} from "@/api/goods/field";
 
 export default {
   name: "Field",
-  components: {
-  },
+  components: {},
   data() {
     //字段唯一校验
     let validateFieldCode = (rule, value, callback) => {
       let fieldId = this.form.fieldId;
       let regExp = /^[0-9a-zA-Z_]{1,}$/;
       if (regExp.test(value) === false) {
-        return callback(new Error('字段代码必须由字母数字下划线组成'));
+        return callback(new Error("字段代码必须由字母数字下划线组成"));
       }
       //查询字段代码是否重复
-      verifyFieldCode(fieldId, value).then(res => {
+      verifyFieldCode(fieldId, value).then((res) => {
         if (res.code == 200) {
-          if(res.data){
-            callback('字段代码已经存在')
-          }else{
-            callback()
+          if (res.data) {
+            callback("字段代码已经存在");
+          } else {
+            callback();
           }
-        }else{
+        } else {
           this.$notify.error({
-            title: '失败',
+            title: "失败",
             message: "字段代码查询重复失败！",
-            duration: 2000
+            duration: 2000,
           });
         }
-      })
+      });
     };
     return {
       // 遮罩层
@@ -203,8 +289,8 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
-          isAsc: 'desc',
-          orderByColumn: 'field_id',
+        isAsc: "desc",
+        orderByColumn: "field_id",
         fieldCode: undefined,
         fieldName: undefined,
         status: undefined,
@@ -216,7 +302,7 @@ export default {
         { key: 2, label: `字段名`, visible: true },
         { key: 3, label: `帐号状态`, visible: true },
         { key: 4, label: `可删除`, visible: true },
-        { key: 5, label: `备注`, visible: true }
+        { key: 5, label: `备注`, visible: true },
       ],
       // 表单参数
       form: {},
@@ -224,33 +310,37 @@ export default {
       rules: {
         fieldCode: [
           { required: true, message: "字段代码不能为空", trigger: "blur" },
-          { required: true, trigger: 'blur', validator: validateFieldCode }
+          { required: true, trigger: "blur", validator: validateFieldCode },
         ],
         fieldName: [
-          { required: true, message: "字段名称不能为空", trigger: "blur" }
+          { required: true, message: "字段名称不能为空", trigger: "blur" },
         ],
-      }
+      },
+      t: null, //当前页面内容
+      tc: null, //公共内容
     };
   },
   created() {
+    this.t = this.$t("商品字段");
+    this.tc = this.$t("公共模块");
     this.getList();
-    this.getDicts("sys_yes_no").then(response => {
+    this.getDicts("sys_yes_no").then((response) => {
       this.yesnoOptions = response.data;
     });
-    this.getDicts("enable_disable").then(response => {
+    this.getDicts("enable_disable").then((response) => {
       this.enableDisableOptions = response.data;
     });
   },
   methods: {
     tableIndex(index) {
-        let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
-        let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值
-        return index + 1 + (curPage - 1) * limitPage;
+      let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
+      let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值
+      return index + 1 + (curPage - 1) * limitPage;
     },
     /** 查询商品字段列表 */
     getList() {
       this.loading = true;
-      listField(this.queryParams).then(response => {
+      listField(this.queryParams).then((response) => {
         this.fieldList = response.rows;
         this.total = response.total;
         this.loading = false;
@@ -259,18 +349,26 @@ export default {
     // 状态修改
     handleStatusChange(row) {
       let text = row.status === "0" ? "启用" : "停用";
-      let textTip = row.status === "0" ? "" : "停用后会影响使用该字段的商品信息显示。";
-      this.$confirm('确认要' + text + '"' + row.fieldName + '"字段吗？'+textTip, "警告", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning"
-      }).then(function() {
-        return changeStatus(row.fieldId, row.status);
-      }).then(() => {
-        this.msgSuccess(text + "成功");
-      }).catch(function() {
-        row.status = row.status === "0" ? "1" : "0";
-      });
+      let textTip =
+        row.status === "0" ? "" : "停用后会影响使用该字段的商品信息显示。";
+      this.$confirm(
+        "确认要" + text + '"' + row.fieldName + '"字段吗？' + textTip,
+        "警告",
+        {
+          confirmButtonText: "确定",
+          cancelButtonText: "取消",
+          type: "warning",
+        }
+      )
+        .then(function () {
+          return changeStatus(row.fieldId, row.status);
+        })
+        .then(() => {
+          this.msgSuccess(text + "成功");
+        })
+        .catch(function () {
+          row.status = row.status === "0" ? "1" : "0";
+        });
     },
     // 菜单状态字典翻译
     yesnoFormat(row, column) {
@@ -293,7 +391,7 @@ export default {
         createTime: undefined,
         updateBy: undefined,
         updateTime: undefined,
-        remark: undefined
+        remark: undefined,
       };
       this.resetForm("form");
     },
@@ -311,20 +409,20 @@ export default {
     handleSelectionChange(selection) {
       let idDel = true;
       let fieldNames = [];
-      this.ids = selection.map(item => {
-        if("N" == item.isDel){
+      this.ids = selection.map((item) => {
+        if ("N" == item.isDel) {
           idDel = false;
         }
-        fieldNames.push(item.fieldName)
+        fieldNames.push(item.fieldName);
         return item.fieldId;
       });
-      this.fieldNames = fieldNames
-      if(idDel){
-        this.single = selection.length!==1
-        this.multiple = !selection.length
-      }else{
-        this.single = true
-        this.multiple = true
+      this.fieldNames = fieldNames;
+      if (idDel) {
+        this.single = selection.length !== 1;
+        this.multiple = !selection.length;
+      } else {
+        this.single = true;
+        this.multiple = true;
       }
     },
     /** 新增按钮操作 */
@@ -336,8 +434,8 @@ export default {
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
-      const fieldId = row.fieldId || this.ids
-      getField(fieldId).then(response => {
+      const fieldId = row.fieldId || this.ids;
+      getField(fieldId).then((response) => {
         this.form = response.data;
         this.open = true;
         this.title = "修改商品字段";
@@ -345,16 +443,16 @@ export default {
     },
     /** 提交按钮 */
     submitForm() {
-      this.$refs["form"].validate(valid => {
+      this.$refs["form"].validate((valid) => {
         if (valid) {
           if (this.form.fieldId != null) {
-            updateField(this.form).then(response => {
+            updateField(this.form).then((response) => {
               this.msgSuccess("修改成功");
               this.open = false;
               this.getList();
             });
           } else {
-            addField(this.form).then(response => {
+            addField(this.form).then((response) => {
               this.msgSuccess("新增成功");
               this.open = false;
               this.getList();
@@ -367,17 +465,25 @@ export default {
     handleDelete(row) {
       const fieldIds = row.fieldId || this.ids;
       let fieldNames = row.fieldName || this.fieldNames;
-      this.$confirm('是否确认删除商品字段名称为“' + fieldNames + '”的数据项？删除后会影响使用该字段的商品信息显示。', "警告", {
+      this.$confirm(
+        "是否确认删除商品字段名称为“" +
+          fieldNames +
+          "”的数据项？删除后会影响使用该字段的商品信息显示。",
+        "警告",
+        {
           confirmButtonText: "确定",
           cancelButtonText: "取消",
-          type: "warning"
-        }).then(function() {
+          type: "warning",
+        }
+      )
+        .then(function () {
           return delField(fieldIds);
-        }).then(() => {
+        })
+        .then(() => {
           this.getList();
           this.msgSuccess("删除成功");
-        })
+        });
     },
-  }
+  },
 };
 </script>
