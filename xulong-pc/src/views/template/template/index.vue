@@ -23,10 +23,10 @@
           size="mini"
           @click="handleQuery"
         >
-          {{ t["搜索"] }}
+          {{ tc["搜索"] }}
         </el-button>
         <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">
-          {{ t["重置"] }}
+          {{ tc["重置"] }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -41,7 +41,7 @@
           @click="$router.push('/core')"
           v-hasPermi="['template:template:add']"
         >
-          {{ t["新增"] }}
+          {{ tc["新增"] }}
         </el-button>
       </el-col>
       <el-col :span="1.5">
@@ -54,7 +54,7 @@
           @click="handleUpdate"
           v-hasPermi="['template:template:edit']"
         >
-          {{ t["修改"] }}
+          {{ tc["修改"] }}
         </el-button>
       </el-col>
       <el-col :span="1.5">
@@ -66,7 +66,7 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['template:template:remove']"
-          >{{ t["删除"] }}
+          >{{ tc["删除"] }}
         </el-button>
       </el-col>
       <el-col :span="1.5">
@@ -79,7 +79,7 @@
           @click="handleExport"
           v-hasPermi="['template:template:export']"
         >
-          {{ t["导出"] }}
+          {{ tc["导出"] }}
         </el-button>
       </el-col>
       <right-toolbar
@@ -167,7 +167,7 @@
             icon="el-icon-delete"
             @click="handleDelete(scope)"
             v-hasPermi="['template:template:remove']"
-            >{{ t["删除"] }}</el-button
+            >{{ tc["删除"] }}</el-button
           >
           <el-button
             size="mini"
@@ -338,10 +338,12 @@ export default {
       tagColorOptions: [],
       resolutionList: [],
       t: null,
+      tc: null,
     };
   },
   created() {
     this.t = this.$t("模板模块");
+    this.tc = this.$t("公共模块");
     this.getDicts("tag_color").then((response) => {
       this.tagColorOptions = response.data;
     });
@@ -488,7 +490,7 @@ export default {
         '是否确认删除模板管理编号为"' + ids + '"的数据项?',
         "警告",
         {
-          confirmButtonText: "确定",
+          confirmButtonText: this.t["确定"],
           cancelButtonText: this.t["取消"],
           type: "warning",
         }
