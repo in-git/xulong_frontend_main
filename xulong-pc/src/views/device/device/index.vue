@@ -11,15 +11,15 @@
             @click="$router.push('/price-template/priceTag')"
           >
             <i class="el-icon-plus"></i>
-            <span>添加价签</span>
+            <span>{{ t["添加价签"] }}</span>
           </el-button>
           <div>
             <el-button plain size="mini" @click="batchBinding.show = true">
-              批量绑定[excel]
+              {{ t["批量绑定"] }}
             </el-button>
 
             <el-button size="mini" @click="help.show = true">
-              打开帮助
+              {{ t["打开帮助"] }}
             </el-button>
           </div>
         </div>
@@ -33,7 +33,7 @@
                 @click="refresh"
                 icon="el-icon-refresh"
               >
-                <span>刷新价签</span>
+                <span> {{ t["刷新价签"] }} </span>
               </el-button>
             </el-tooltip>
 
@@ -43,7 +43,7 @@
               @click="showFilter"
               icon="el-icon-sort"
             >
-              筛选
+              {{ t["筛选"] }}
             </el-button>
 
             <div class="filter absolute p-4" v-if="filter.show">
@@ -69,7 +69,7 @@
                   ></i>
                 </li>
               </ul>
-              <div class="f-title text-bold">价签尺寸筛选</div>
+              <div class="f-title text-bold">{{ t["价签尺寸筛选"] }}</div>
               <ul class="flex flex-wrap gc-1">
                 <li
                   v-for="(item, k) in resolutionList"
@@ -101,7 +101,9 @@
             placeholder="根据价签ID进行搜索"
             @change="search"
           ></el-input>
-          <el-button type="primary" size="mini" @click="search">搜索</el-button>
+          <el-button type="primary" size="mini" @click="search">
+            {{ tc["搜索"] }}
+          </el-button>
         </div>
       </div>
     </base-container>
@@ -113,8 +115,8 @@
       </span>
       <el-tooltip effect="dark" content="快捷键ctrl+a" placement="top-start">
         <div class="ml-4 flex align-center">
-          <span v-if="isSelectAll"> 反选</span>
-          <span v-else>全选</span>
+          <span v-if="isSelectAll"> {{ t["反选"] }} </span>
+          <span v-else>{{ t["全选"] }}</span>
 
           <el-switch
             class="ml-2"
@@ -123,10 +125,10 @@
           ></el-switch>
         </div>
       </el-tooltip>
-      <el-button size="mini" @click="loadAll">加载所有</el-button>
+      <el-button size="mini" @click="loadAll">{{ t["加载所有"] }}</el-button>
       <div>
         <el-button type="info" size="mini" @click="updateDevice.show = true">
-          升级硬件
+          {{ t["升级硬件"] }}
         </el-button>
       </div>
       <div v-if="getChecked().length > 1" class="flex align-center">
@@ -135,15 +137,15 @@
           <span class="text-blue">{{ getChecked().length }}</span>
           <span>项</span>
         </div>
-        <el-button size="mini" type="text" @click="light.show = true"
-          >批量闪灯</el-button
-        >
+        <el-button size="mini" type="text" @click="light.show = true">{{
+          t["批量闪灯"]
+        }}</el-button>
         <el-button
           @click="deleteCheckedItems"
           type="text"
           class="text-center w-100 text-red"
         >
-          批量删除
+          {{ t["批量删除"] }}
         </el-button>
       </div>
     </div>
@@ -208,30 +210,32 @@
               <div class="px-4 flex flex-col gr-2 justify-between">
                 <el-divider class="my-2"></el-divider>
                 <div class="flex info">
-                  <div>绑定商品:</div>
+                  <div>{{ t["绑定商品"] }}</div>
                   <div class="text-gray info" v-if="v.goodsName">
                     {{ v.goodsName }}
                   </div>
-                  <div v-else class="text-red">未绑定</div>
+                  <div v-else class="text-red">{{ t["未绑定"] }}</div>
                 </div>
                 <div class="flex info">
-                  <div>是否在线:</div>
-                  <div class="text-green" v-if="v.status == 0">在线</div>
-                  <div v-else class="info">不在线</div>
+                  <div>{{ t["是否在线"] }}</div>
+                  <div class="text-green" v-if="v.status == 0">
+                    {{ t["在线"] }}
+                  </div>
+                  <div v-else class="info">{{ t["不在线"] }}</div>
                 </div>
                 <div class="flex info">
-                  <div>绑定模板:</div>
+                  <div>{{ t["绑定模板"] }}</div>
                   <div class="text-gray" v-if="v.templateName">
                     {{ v.templateName }}
                   </div>
-                  <div v-else>未绑定模板</div>
+                  <div v-else>{{ t["未绑定模板"] }}</div>
                 </div>
                 <div class="flex info">
-                  <div>所属基站:</div>
+                  <div>{{ t["所属基站"] }}</div>
                   <div class="text-gray" v-if="v.stationName">
                     {{ v.stationName }}
                   </div>
-                  <div v-else>未绑定基站</div>
+                  <div v-else>{{ t["未绑定基站"] }}</div>
                 </div>
               </div>
               <div class="actions py-1 mt-2 px-4 flex justify-between">
@@ -241,11 +245,11 @@
                     type="text"
                     circle
                     @click="lightShow(v)"
-                    >闪灯
+                    >{{ t["闪灯"] }}
                   </el-button>
                 </div>
                 <el-button type="primary" size="mini" @click="openBindView(v)">
-                  绑定
+                  {{ t["绑定"] }}
                 </el-button>
               </div>
             </div>
@@ -271,11 +275,11 @@
         <div class="flex justify-between nav py-4 px-4 align-center">
           <div class="text-16 text-bold">
             <i class="el-icon-aim mr-2"></i>
-            <span>绑定商品</span>
+            <span>{{ t["绑定商品"] }}</span>
           </div>
           <div class="flex align-center">
             <div class="flex align-center">
-              <span class="px-4">价签ID</span>
+              <span class="px-4">{{ t["价签ID"] }}</span>
               <x-text
                 :text="binding.data.tagCode"
                 class="binding-tag px-6 py-1 text-center"
@@ -283,14 +287,14 @@
               ></x-text>
             </div>
             <div>
-              <span class="px-4">分辨率</span>
+              <span class="px-4">{{ t["分辨率"] }}</span>
               <span
                 class="binding-tag px-6 py-1"
                 v-text="comResolution(binding.data)"
               ></span>
             </div>
             <div>
-              <span class="px-4">颜色</span>
+              <span class="px-4">{{ t["颜色"] }}</span>
               <span
                 class="binding-tag px-6 py-1"
                 v-text="binding.data.tagColor"
@@ -312,7 +316,7 @@
         <div class="flex-1 flex binding-view">
           <div class="flex-2 p-4 bg-white">
             <div class="flex justify-between">
-              <div class="text-bold">绑定商品</div>
+              <div class="text-bold">{{ t["绑定商品"] }}</div>
             </div>
 
             <div class="flex justify-between align-center mt-4">
@@ -323,7 +327,7 @@
                   v-text="binding.data.goodsName"
                 ></span>
                 <div v-else class="text-gray flex align-center">
-                  <span class="text-gray mr-2">暂未绑定</span>
+                  <span class="text-gray mr-2">{{ t["暂未绑定"] }}</span>
                 </div>
               </div>
 
@@ -336,15 +340,15 @@
                   size="mini"
                   class="px-2 py-1"
                 >
-                  绑定
+                  {{ t["绑定"] }}
                 </el-button>
               </div>
             </div>
             <el-divider class="my-4"></el-divider>
 
             <div>
-              <span class="text-bold mr-2"
-                >模板列表[{{ this.template.list.length }}]
+              <span class="text-bold mr-2">
+                {{ t["模板列表"] }}{{ this.template.list.length }}
               </span>
               <span
                 style="color: #ff006e"
@@ -380,7 +384,7 @@
             <div v-else class="text-center">
               <img src="@/assets/images/empty-cat.svg" alt="cat" width="200" />
               <div class="text-gray mt-4">
-                <div class="mb-2">需要先选择商品</div>
+                <div class="mb-2">{{ t["需要先选择商品"] }}</div>
                 <el-button
                   icon="el-icon-edit"
                   @click="showGoodsTable"
@@ -388,7 +392,7 @@
                   class="px-2 py-1"
                   type="primary"
                 >
-                  绑定商品
+                  {{ t["绑定商品"] }}
                 </el-button>
               </div>
             </div>
@@ -398,7 +402,7 @@
               class="text-center no-template flex flex-s mt-8"
             >
               <div>
-                <div class="text-bold mb-4">没有找到匹配的模板</div>
+                <div class="text-bold mb-4">{{ t["没有找到匹配的模板"] }}</div>
                 <div>
                   <el-button
                     @click="router('/core')"
@@ -406,7 +410,7 @@
                     class="px-2 py-1"
                     type="success"
                   >
-                    立即创建
+                    {{ t["立即创建"] }}
                   </el-button>
                 </div>
               </div>
@@ -422,14 +426,14 @@
                 v-if="modeOfView == 'unbinding'"
               >
                 <img src="@/assets/images/empty-cat.svg" alt="empty-cat" />
-                <div class="my-4">目前没有绑定商品</div>
+                <div class="my-4">{{ t["目前没有绑定商品"] }}</div>
                 <el-button
                   type="primary"
                   class="px-4"
                   size="mini"
                   @click="showGoodsTable"
                 >
-                  立即绑定
+                  {{ t["立即绑定"] }}
                 </el-button>
               </div>
 
@@ -492,7 +496,7 @@
                     width="100"
                   />
                   <div class="mt-4 text-16 text-black text-bold">
-                    在左侧选择模板进行预览
+                    {{ t["在左侧选择模板进行预览"] }}
                   </div>
                 </div>
               </div>
@@ -507,7 +511,7 @@
                 @click="saveAndSend"
                 :disabled="!binding.data.goodsId || !binding.data.templateId"
               >
-                保存&下发
+                {{ t["保存下发"] }}
               </el-button>
             </div>
           </div>
@@ -556,7 +560,7 @@
 
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" type="primary" @click="sendLightSign">
-          确 定
+          {{ tc["确定"] }}
         </el-button>
       </span>
     </el-dialog>

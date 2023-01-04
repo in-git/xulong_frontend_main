@@ -338,10 +338,12 @@ export default {
       tagColorOptions: [],
       resolutionList: [],
       t: null,
+      tc: null,
     };
   },
   created() {
     this.t = this.$t("模板模块");
+    this.tc = this.$t("公共模块");
     this.getDicts("tag_color").then((response) => {
       this.tagColorOptions = response.data;
     });
@@ -488,7 +490,7 @@ export default {
         '是否确认删除模板管理编号为"' + ids + '"的数据项?',
         "警告",
         {
-          confirmButtonText: "确定",
+          confirmButtonText: this.t["确定"],
           cancelButtonText: this.t["取消"],
           type: "warning",
         }
