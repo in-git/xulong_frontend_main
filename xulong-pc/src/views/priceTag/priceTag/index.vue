@@ -7,7 +7,7 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="价签ID" prop="tagCode">
+      <el-form-item :label="t['价签ID']" prop="tagCode">
         <el-input
           v-model="queryParams.tagCode"
           placeholder="请输入价签编码"
@@ -149,8 +149,8 @@
         v-if="columns[3].visible"
       >
         <template slot-scope="scope">
-          <span v-if="scope.row.templateId">已绑定</span>
-          <span v-else class="text-red"> 未绑定 </span>
+          <span v-if="scope.row.templateId">{{ t["已绑定"] }}</span>
+          <span v-else class="text-red"> {{ t["未绑定"] }} </span>
         </template>
       </el-table-column>
       <el-table-column
@@ -306,7 +306,7 @@
     <!-- 添加或修改价签管理对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="140px">
-        <el-form-item label="价签ID" prop="tagCode">
+        <el-form-item :label="t['价签ID']" prop="tagCode">
           <el-input v-model="form.tagCode" placeholder="请输入价签编码" />
         </el-form-item>
         <el-form-item label="价签分辨率" prop="tagResolution">
@@ -324,10 +324,10 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="价签颜色" prop="tagColor">
+        <el-form-item :label="t['价签颜色']" prop="tagColor">
           <el-select
             v-model="form.tagColor"
-            placeholder="请选择价签颜色"
+            :placeholder="t['请选择价签颜色']"
             clearable
             size="small"
           >
@@ -339,10 +339,10 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="选取基站" prop="stationId">
+        <el-form-item :label="t['选取基站']" prop="stationId">
           <el-select
             v-model="form.stationId"
-            placeholder="选取基站"
+            :placeholder="t['选取基站']"
             clearable
             size="small"
           >
@@ -364,16 +364,18 @@
             ></el-option>
           </el-select>
         </el-form-item> -->
-        <el-form-item label="备注" prop="remark">
+        <el-form-item :label="t['备注']" prop="remark">
           <el-input
             v-model="form.remark"
             type="textarea"
-            placeholder="请输入内容"
+            :placeholder="t['请输入内容']"
           />
         </el-form-item>
       </el-form>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">确 定 </el-button>
+        <el-button type="primary" @click="submitForm">
+          {{ tc["确定"] }}
+        </el-button>
       </span>
     </el-dialog>
 

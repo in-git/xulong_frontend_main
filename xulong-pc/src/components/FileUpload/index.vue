@@ -15,27 +15,30 @@
       :data="data"
     >
       <div class="flex flex-col">
-
         <el-image
           :src="require('@/assets/images/folder.svg')"
           fit="fill"
           :lazy="true"
           style="height: 140px"
         ></el-image>
-              <!-- 上传按钮 -->
-              <el-button size="mini" type="primary">选取文件</el-button>
+        <!-- 上传按钮 -->
+        <el-button size="mini" type="primary">{{ tc["选取文件"] }}</el-button>
       </div>
 
       <!-- 上传提示 -->
       <div class="el-upload__tip mt-4" slot="tip" v-if="showTip">
-        请上传
-        <template v-if="fileSize">
-          大小不超过 <b style="color: #f56c6c">{{ fileSize }}MB</b>
-        </template>
-        <template v-if="fileType">
-          格式为 <b style="color: #f56c6c">{{ fileType.join("/") }}</b>
-        </template>
-        的文件
+        <div>
+          大小限制：
+          <template v-if="fileSize">
+            <b style="color: #f56c6c">{{ fileSize }}MB</b>
+          </template>
+        </div>
+        <div>
+          格式限制
+          <template v-if="fileType">
+            <b style="color: #f56c6c">{{ fileType.join("/") }}</b>
+          </template>
+        </div>
       </div>
     </el-upload>
     <div>
@@ -45,7 +48,7 @@
         @click.stop="downloadTemplate"
         v-if="$listeners['downloadTemplate']"
       >
-        下载模板
+        {{ tc["下载模板"] }}
       </el-button>
     </div>
     <!-- 文件列表 -->
@@ -107,6 +110,7 @@ export default {
   },
   data() {
     return {
+      tc: null,
       // uploadFileUrl: process.env.VUE_APP_BASE_API + "/common/upload", // 上传的图片服务器地址
       uploadFileUrl: process.env.VUE_APP_BASE_API + this.path, // 上传的图片服务器地址
       headers: {
@@ -209,6 +213,7 @@ export default {
   },
   created() {
     this.fileList = this.list;
+    this.tc = this.$t("公共模块");
   },
   name: "FileUpload",
 };

@@ -190,31 +190,33 @@
     <!-- 添加或修改商品字段对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="字段代码" prop="fieldCode">
+        <el-form-item :label="t['字段代码']" prop="fieldCode">
           <el-input
             v-model="form.fieldCode"
             :placeholder="t['请输入字段代码']"
             size="small"
           />
         </el-form-item>
-        <el-form-item label="字段名" prop="fieldName">
+        <el-form-item :label="t['字段名']" prop="fieldName">
           <el-input
             v-model="form.fieldName"
             :placeholder="t['请输入字段名']"
             size="small"
           />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
+        <el-form-item :label="t['备注']" prop="remark">
           <el-input
             v-model="form.remark"
             type="textarea"
-            placeholder="请输入内容"
+            :placeholder="t['请输入内容']"
           />
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
+        <el-button type="primary" @click="submitForm">{{
+          tc["确定"]
+        }}</el-button>
+        <el-button @click="cancel">{{ tc["取消"] }}</el-button>
       </div>
     </el-dialog>
   </div>
@@ -429,7 +431,7 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
-      this.title = "添加商品字段";
+      this.title = this.t["添加商品字段"];
     },
     /** 修改按钮操作 */
     handleUpdate(row) {
@@ -438,7 +440,7 @@ export default {
       getField(fieldId).then((response) => {
         this.form = response.data;
         this.open = true;
-        this.title = "修改商品字段";
+        this.title = this.t["修改商品字段"];
       });
     },
     /** 提交按钮 */

@@ -1,7 +1,7 @@
 <template>
   <div class="device text-12 p-2" v-hotkey="keymap">
     <base-container>
-      <div class="text-bold text-24">价签设备管理</div>
+      <div class="text-bold text-24">{{ t["价签设备管理"] }}</div>
 
       <div class="flex mt-4 justify-between">
         <div class="flex align-center gc-4">
@@ -18,9 +18,9 @@
               {{ t["批量绑定"] }}
             </el-button>
 
-            <el-button size="mini" @click="help.show = true">
+            <!-- <el-button size="mini" @click="help.show = true">
               {{ t["打开帮助"] }}
-            </el-button>
+            </el-button> -->
           </div>
         </div>
 
@@ -49,7 +49,7 @@
             <div class="filter absolute p-4" v-if="filter.show">
               <!--  -->
               <div class="f-title flex justify-between align-center">
-                <div class="text-bold">按绑定状态筛选</div>
+                <div class="text-bold">{{ t["按绑定状态筛选"] }}</div>
                 <div @click="closeFilter" class="cursor-pointer">
                   <i class="el-icon-circle-close text-16 text-gray"></i>
                 </div>
@@ -62,7 +62,7 @@
                   :class="{ active: filter.active === k }"
                   @click="execFilterAction(v, k)"
                 >
-                  <span v-text="v.text"></span>
+                  <span>{{ t[v.text] }}</span>
                   <i
                     class="el-icon-check text-white"
                     v-if="filter.active === k"
@@ -85,9 +85,9 @@
                       item.width +
                       "x" +
                       item.height +
-                      "(" +
+                      "[" +
                       item.description +
-                      ")"
+                      "]"
                     }}
                   </el-tag>
                 </li>
@@ -98,7 +98,7 @@
             v-model="tagCode"
             size="mini"
             class="mr-2"
-            placeholder="根据价签ID进行搜索"
+            :placeholder="t['根据价签ID进行搜索']"
             @change="search"
           ></el-input>
           <el-button type="primary" size="mini" @click="search">
@@ -256,14 +256,14 @@
           </li>
         </ul>
         <div v-else class="w-50 m-auto text-center">
-          <empty :desc="'暂时没有发现价签'"></empty>
+          <empty :desc="t['暂时没有发现价签']"></empty>
           <el-button
             type="primary"
             size="mini"
             class="mt-4"
             @click="router('/price-template/priceTag')"
           >
-            <span>添加一个</span>
+            <span>{{ t["添加一个"] }}</span>
           </el-button>
         </div>
       </div>
@@ -566,7 +566,7 @@
     </el-dialog>
 
     <el-dialog
-      title="批量绑定"
+      :title="t['批量绑定']"
       :visible.sync="batchBinding.show"
       width="30%"
       center
@@ -579,7 +579,7 @@
     </el-dialog>
 
     <el-dialog
-      title="升级硬件"
+      :title="t['升级硬件']"
       :visible.sync="updateDevice.show"
       width="30%"
       center
@@ -591,7 +591,7 @@
         @downloadTemplate="downloadBindedTemplate"
       />
     </el-dialog>
-    <DeviceHelp v-if="help.show" />
+    <!-- <DeviceHelp v-if="help.show" /> -->
   </div>
 </template>
 
