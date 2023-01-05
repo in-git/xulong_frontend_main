@@ -29,8 +29,8 @@ export default {
       );
     };
     return {
-      stationNum:"",
-      isShowBinding:false,
+      stationNum: "",
+      isShowBinding: false,
       // 遮罩层
       loading: true,
       // 导出遮罩层
@@ -99,9 +99,14 @@ export default {
       },
       searching: false,
       searchTimes: 0,
+      t: null,
+      tc: null,
     };
   },
   created() {
+    this.t = this.$t("基站管理");
+    this.tc = this.$t("公共模块");
+    console.log(this.tc['搜索']);
     this.queryParams.status = this.$route.query && this.$route.query.status;
     this.getList();
     this.getDicts("online_status").then((response) => {

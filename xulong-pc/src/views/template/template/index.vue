@@ -156,7 +156,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        :label="t['操作']"
+        :label="tc['操作']"
         align="center"
         class-name="small-padding fixed-width"
       >
@@ -342,7 +342,7 @@ export default {
     };
   },
   created() {
-    this.t = this.$t("模板模块");
+    this.t = this.$t("模板管理");
     this.tc = this.$t("公共模块");
     this.getDicts("tag_color").then((response) => {
       this.tagColorOptions = response.data;
@@ -353,7 +353,6 @@ export default {
     });
     this.getList();
     this.listResolution();
-    this.t = this.$t("模板模块");
   },
   methods: {
     /* 获取所有尺寸 */
