@@ -17,12 +17,11 @@ export default {
     var host = process.env.VUE_APP_BASE_HOST;
     var prefix = process.env.VUE_APP_BASE_API;/* 路径前缀 */
     var mapUrl = `${host}${prefix}/profile/language/language.json`;
+    console.log(mapUrl);
     var { data } = await get(mapUrl);
     setLangMap.call(this, data);
     if (!lang) {
-      setItem("lang", "zh");
-      lang = "zh";
-      this.$i18n.locale = "zh";
+      setItem("lang", `${host}${prefix}/profile/language/zh.json`);
       window.location.reload()
     } else {
       this.$i18n.locale = lang;
