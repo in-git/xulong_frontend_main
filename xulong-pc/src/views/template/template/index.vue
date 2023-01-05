@@ -85,7 +85,7 @@
       <right-toolbar
         :showSearch.sync="showSearch"
         @queryTable="getList"
-        :columns="columns"
+        :columns="comColumns"
       ></right-toolbar>
     </el-row>
 
@@ -269,7 +269,6 @@ import {
 
 export default {
   name: "Template",
-  components: {},
   data() {
     return {
       // 遮罩层
@@ -518,6 +517,15 @@ export default {
           this.download(response.msg);
           this.exportLoading = false;
         });
+    },
+  },
+  computed: {
+    comColumns() {
+      return this.columns.filter((item) => {
+        item.label = this.t[item.label];
+        console.log( item.label);
+        return item;
+      });
     },
   },
 };

@@ -1,19 +1,50 @@
 <template>
   <div class="top-right-btn">
     <el-row>
-      <el-tooltip class="item" effect="dark" :content="showSearch ? '隐藏搜索' : '显示搜索'" placement="top">
-        <el-button size="mini" circle icon="el-icon-search" @click="toggleSearch()" />
+      <el-tooltip
+        class="item"
+        effect="dark"
+        :content="showSearch ? tc['隐藏'] : tc['显示']"
+        placement="top"
+      >
+        <el-button
+          size="mini"
+          circle
+          icon="el-icon-search"
+          @click="toggleSearch()"
+        />
       </el-tooltip>
-      <el-tooltip class="item" effect="dark" content="刷新" placement="top">
-        <el-button size="mini" circle icon="el-icon-refresh" @click="refresh()" />
+      <el-tooltip
+        class="item"
+        effect="dark"
+        :content="tc['刷新']"
+        placement="top"
+      >
+        <el-button
+          size="mini"
+          circle
+          icon="el-icon-refresh"
+          @click="refresh()"
+        />
       </el-tooltip>
-      <el-tooltip class="item" effect="dark" content="显隐列" placement="top" v-if="columns">
-        <el-button size="mini" circle icon="el-icon-menu" @click="showColumn()" />
+      <el-tooltip
+        class="item"
+        effect="dark"
+        :content="tc['显隐列']"
+        placement="top"
+        v-if="columns"
+      >
+        <el-button
+          size="mini"
+          circle
+          icon="el-icon-menu"
+          @click="showColumn()"
+        />
       </el-tooltip>
     </el-row>
     <el-dialog :title="title" :visible.sync="open" width="550px" append-to-body>
       <el-transfer
-        :titles="['显示', '隐藏']"
+        :titles="[tc['显示'], tc['隐藏']]"
         v-model="value"
         :data="columns"
         @change="dataChange"
@@ -32,6 +63,7 @@ export default {
       title: "显示/隐藏",
       // 是否显示弹出层
       open: false,
+      tc: null,
     };
   },
   props: {
@@ -44,6 +76,7 @@ export default {
     },
   },
   created() {
+    this.tc = this.$t("公共模块");
     // 显隐列初始默认隐藏列
     for (let item in this.columns) {
       if (this.columns[item].visible === false) {
