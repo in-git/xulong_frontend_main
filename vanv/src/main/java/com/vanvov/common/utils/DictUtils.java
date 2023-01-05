@@ -3,7 +3,6 @@ package com.vanvov.common.utils;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.StrUtil;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.entity.SysDictData;
 import com.vanvov.common.core.redis.RedisCache;
@@ -97,7 +96,7 @@ public class DictUtils
                 {
                     if (value.equals(dict.getDictValue()))
                     {
-                        propertyString.append(dict.getDictLabel() + separator);
+                        propertyString.append(dict.getDictLabel()).append(separator);
                         break;
                     }
                 }

@@ -5,6 +5,8 @@ import com.alibaba.excel.annotation.ExcelProperty;
 import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.v2.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.v2.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
@@ -13,6 +15,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.io.Serializable;
+import java.util.Date;
 
 
 /**
@@ -21,6 +24,7 @@ import java.io.Serializable;
  * @description 门店视图对象
  * @date 2022-12-27
  */
+
 @EqualsAndHashCode(callSuper = false)
 @HeadRowHeight(20)
 @ContentRowHeight(18)
@@ -32,11 +36,19 @@ public class EptStoreVo extends PramsVo implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
-     * ID
+     * 门店ID
      */
     @ExcelIgnore
-    @ApiModelProperty("ID")
+    @ApiModelProperty("门店ID")
     private Long id;
+
+    /**
+     * 总店ID
+     */
+    @ApiModelProperty("总店ID")
+    @FieldExecuteAttr
+    @ExcelProperty("总店ID")
+    private Long parentId;
 
     /**
      * 门店名称
@@ -71,26 +83,38 @@ public class EptStoreVo extends PramsVo implements Serializable {
     private Integer equipmentCount;
 
     /**
-     * 关联账号
+     * 创建时间
      */
-    @ApiModelProperty("关联账号")
-    @FieldExecuteAttr(value = 5)
-    @ExcelProperty("关联账号")
-    private Long userId;
+    @ApiModelProperty("创建时间")
+    @FieldExecuteAttr(value = 1)
+    @ColumnWidth(30)
+    @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
+    private Date createTime;
+
+    /**
+     * 更新时间
+     */
+    @ApiModelProperty("更新时间")
+    @FieldExecuteAttr(value = 1)
+    @ColumnWidth(30)
+    @ExcelProperty(value = "更新时间", converter = CustomDateConverter.class)
+    private Date updateTime;
 
     /**
      * 账号
      */
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ApiModelProperty("账号")
-    @FieldExecuteAttr
-    @ExcelProperty("关联账号")
+    @FieldExecuteAttr(2)
+    @ExcelProperty("账号")
     private String username;
 
     /**
      * 密码
      */
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ApiModelProperty("密码")
-    @FieldExecuteAttr
+    @FieldExecuteAttr(2)
     @ExcelProperty("密码")
     private String password;
 

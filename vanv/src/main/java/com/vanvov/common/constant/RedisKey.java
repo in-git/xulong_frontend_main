@@ -45,4 +45,8 @@ public class RedisKey {
      * 没注册的基站上报信息
      */
     public static final String STATION_NEWS = PREFIX + "station_news:";
+    /**
+     * 模板数据
+     */
+    public static final String TEMPLATE_JSON = "template_json:";
 }

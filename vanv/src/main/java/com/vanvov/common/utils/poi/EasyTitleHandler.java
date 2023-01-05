@@ -45,6 +45,7 @@ public class EasyTitleHandler implements SheetWriteHandler {
         DataValidationHelper helper = sheet.getDataValidationHelper();
 
         dropDownMap.forEach((celIndex, strings) -> {
+            strings = strings.length == 0 ? new String[]{""} : strings;
             // 区间设置
             CellRangeAddressList cellRangeAddressList = new CellRangeAddressList(1, rowSize, celIndex, celIndex);
             // 下拉内容

@@ -1,9 +1,8 @@
 package com.vanvov.modules.goods.goods.service;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.service.IService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
+import com.vanvov.modules.v2.common.service.ICommonService;
 import com.vanvov.modules.v2.excel.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.v2.excel.vo.EptGoodsPriceUpdate;
 
@@ -15,22 +14,17 @@ import java.util.List;
  * @description 商品业务层接口
  * @date 2022-12-23
  */
-public interface IEptGoodsService extends IService<EptGoods> {
-    /**
-     * @param vo 查询条件
-     */
-    IPage<EptGoodsVo> mListPage(EptGoodsVo vo);
-
-    /**
-     * @param vo 查询条件
-     */
-    List<EptGoodsVo> mList(EptGoodsVo vo);
-
+public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
     /**
      * @param obj 商品本地信息
      * @return
      */
     EptGoodsVo getGoods(EptGoods obj);
+
+    /**
+     * @param vo 批量更新价签
+     */
+    void batchPush(EptGoodsVo vo);
 
     /**
      * 批量修改价格

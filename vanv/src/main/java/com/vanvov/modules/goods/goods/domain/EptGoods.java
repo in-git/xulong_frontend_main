@@ -6,7 +6,6 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.experimental.Accessors;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -20,7 +19,6 @@ import java.util.Date;
  */
 @Data
 @NoArgsConstructor
-@Accessors(chain = true)
 @TableName("ept_goods")
 public class EptGoods implements Serializable {
 
@@ -77,6 +75,11 @@ public class EptGoods implements Serializable {
      * 商品图片(多张用分号隔开)
      */
     private String goodsPhoto;
+
+    /**
+     * 门店
+     */
+    private Long deptId;
 
     /**
      * 创建者

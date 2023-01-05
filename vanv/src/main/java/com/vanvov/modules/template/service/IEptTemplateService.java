@@ -1,26 +1,32 @@
 package com.vanvov.modules.template.service;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.alibaba.fastjson.JSONObject;
 import com.vanvov.modules.template.domain.EptTemplate;
+import com.vanvov.modules.template.json.EptTemplateJson;
 import com.vanvov.modules.template.vo.EptTemplateVo;
-
-import java.util.List;
+import com.vanvov.modules.v2.common.service.ICommonService;
 
 /**
- * @description 模版业务层接口
  * @author vanv
- * @date 2022-12-23
  * @version 1.0
+ * @description 模版业务层接口
+ * @date 2022-12-23
  */
-public interface IEptTemplateService extends IService<EptTemplate> {
+public interface IEptTemplateService extends ICommonService<EptTemplate, EptTemplateVo> {
     /**
-     * @param vo 查询条件
+     * 保存模板
+     *
+     * @param vo 多门店参数
+     * @param jo 模板数据
      */
-    IPage<EptTemplateVo> mListPage(EptTemplateVo vo);
+    EptTemplate saveTemplate(EptTemplateVo vo, JSONObject jo);
 
     /**
-     * @param vo 查询条件
+     * 批量下发
+     *
+     * @param template 模板
+     * @param json     模板数据
      */
-    List<EptTemplateVo> mList(EptTemplateVo vo);
+    void batchPush(EptTemplate template, EptTemplateJson json);
+
 }

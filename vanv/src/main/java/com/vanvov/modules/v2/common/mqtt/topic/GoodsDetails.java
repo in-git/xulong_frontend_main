@@ -1,6 +1,9 @@
 package com.vanvov.modules.v2.common.mqtt.topic;
 
-import lombok.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 
 import java.util.List;
 import java.util.Map;
@@ -12,8 +15,6 @@ import java.util.Map;
  * @date 2022/12/15
  */
 
-@EqualsAndHashCode(callSuper = true)
-@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -63,21 +64,14 @@ public class GoodsDetails extends Topic {
      */
     private List<GoodsTags> tags;
 
-    @Override
-    public void setAction(String action) {
-        super.setAction(action);
-    }
-
-    @Override
-    public String getAction() {
-        return "goodsInfoRsp";
+    public GoodsDetails() {
+        super("goodsInfoRsp");
     }
 
     @Override
     public String sendAddr() {
-        return "/epts/s2c/" + getStationNum() + "/goods/info";
+        return "/epts/s2c/" + stationNum + "/goods/info";
     }
-
 
     @NoArgsConstructor
     @Getter

@@ -118,6 +118,13 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     private String goodsPhoto;
 
     /**
+     * 门店
+     */
+    @ApiModelProperty("所属门店")
+    @ExcelProperty("所属门店")
+    private Long deptId;
+
+    /**
      * 创建时间
      */
     @ApiModelProperty("创建时间")
@@ -131,5 +138,4 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.READ_WRITE)
     private List<EptGoodsExpandVo> expands;
-
 }

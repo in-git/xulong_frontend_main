@@ -5,8 +5,8 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.mapper.EptGoodsExpandMapper;
-import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
+import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;

@@ -1,5 +1,8 @@
 package com.vanvov.modules.v2.common.mqtt.topic;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.io.Serializable;
 
 /**
@@ -9,40 +12,24 @@ import java.io.Serializable;
  */
 public abstract class Topic implements Serializable {
     /**
-     * 操作类型
+     * 操作标识
      */
-    private String action;
+    @Getter
+    @Setter
+    protected String action;
     /**
      * 基站编号
      */
-    private String stationNum;
+    @Getter
+    @Setter
+    protected String stationNum;
 
-    public void setAction(String action) {
+    protected Topic(String action) {
         this.action = action;
-    }
-
-    public String getAction() {
-        return action;
-    }
-
-    public String getStationNum() {
-        return stationNum;
-    }
-
-    public void setStationNum(String stationNum) {
-        this.stationNum = stationNum;
     }
 
     /**
      * @return mqtt接口地址
      */
     public abstract String sendAddr();
-
-    @Override
-    public String toString() {
-        return "Topic{" +
-                "action='" + action + '\'' +
-                ", stationNum='" + stationNum + '\'' +
-                '}';
-    }
 }

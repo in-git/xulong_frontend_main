@@ -93,9 +93,7 @@ public class ${ClassName}Controller {
     @Log(title = "${functionName}", businessType = BusinessType.INSERT)
     @PostMapping
     public Object add(@RequestBody ${ClassName}Vo vo) {
-        ${ClassName} target = new ${ClassName}();
-        BeanUtils.copyProperties(vo, target);
-        if (!i${ClassName}Service.save(target)) {
+        if (!i${ClassName}Service.addVo(vo,${ClassName}. class)){
             throw new CustomException("${functionName}添加失败");
         }
         return vo;
@@ -109,9 +107,7 @@ public class ${ClassName}Controller {
     @Log(title = "${functionName}", businessType = BusinessType.UPDATE)
     @PutMapping
     public Object edit(@RequestBody ${ClassName}Vo vo) {
-        ${ClassName} target = new ${ClassName}();
-        BeanUtils.copyProperties(vo, target);
-        if (!i${ClassName}Service.updateById(target)) {
+        if (!i${ClassName}Service.editVo(vo,${ClassName}. class)){
             throw new CustomException("${functionName}修改失败");
         }
         return vo;

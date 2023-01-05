@@ -1,9 +1,9 @@
 package com.vanvov.modules.goods.expand.domain;
 
-import com.baomidou.mybatisplus.annotation.*;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.experimental.Accessors;
 
 import java.io.Serializable;
 
@@ -15,7 +15,6 @@ import java.io.Serializable;
  */
 @Data
 @NoArgsConstructor
-@Accessors(chain = true)
 @TableName("ept_goods_expand")
 public class EptGoodsExpand implements Serializable{
 

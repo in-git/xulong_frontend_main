@@ -5,17 +5,16 @@ import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
-import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.v2.station.vo.StationTagsVo;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang.StringUtils;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -74,7 +73,7 @@ public class StationManageServiceImpl implements StationManageService {
 
             StationTagsVo target = new StationTagsVo();
 
-            BeanUtils.copyProperties(t, target);
+            CglibBeanCopierUtils.copyProperties(t, target);
 
             target.setResolution(map.get(t.getTagResolution()));
 

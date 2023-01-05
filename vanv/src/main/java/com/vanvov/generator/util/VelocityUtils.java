@@ -134,7 +134,7 @@ public class VelocityUtils {
         templates.add("vm/java/controller.java.vm");
 
         templates.add("vm/sql/sql.vm");
-        /*templates.add("vm/js/api.js.vm");
+        templates.add("vm/js/api.js.vm");
         if (GenConstants.TPL_CRUD.equals(tplCategory)) {
             templates.add("vm/vue/index.vue.vm");
         } else if (GenConstants.TPL_TREE.equals(tplCategory)) {
@@ -142,7 +142,7 @@ public class VelocityUtils {
         } else if (GenConstants.TPL_SUB.equals(tplCategory)) {
             templates.add("vm/vue/index.vue.vm");
             templates.add("vm/java/sub-domain.java.vm");
-        }*/
+        }
         return templates;
     }
 

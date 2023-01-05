@@ -6,36 +6,26 @@
 
     <resultMap type="SysUser" id="SysUserResult">
         <id property="userId" column="user_id"/>
-        <result property="deptId" column="dept_id"/>
         <result property="userName" column="user_name"/>
         <result property="nickName" column="nick_name"/>
         <result property="email" column="email"/>
-        <result property="position" column="position"/>
-        <result property="phonenumber" column="phonenumber"/>
+        <result property="telephone" column="telephone"/>
         <result property="sex" column="sex"/>
         <result property="avatar" column="avatar"/>
         <result property="password" column="password"/>
         <result property="status" column="status"/>
-        <result property="delFlag" column="del_flag"/>
+        <result property="deptId" column="dept_id"/>
         <result property="loginIp" column="login_ip"/>
         <result property="loginDate" column="login_date"/>
         <result property="createBy" column="create_by"/>
         <result property="createTime" column="create_time"/>
         <result property="updateBy" column="update_by"/>
         <result property="updateTime" column="update_time"/>
-        <result property="remark" column="remark"/>
-        <association property="dept" column="dept_id" javaType="SysDept" resultMap="deptResult"/>
+
         <collection property="roles" javaType="java.util.List" resultMap="RoleResult"/>
+
     </resultMap>
 
-    <resultMap id="deptResult" type="SysDept">
-        <id property="deptId" column="dept_id"/>
-        <result property="parentId" column="parent_id"/>
-        <result property="deptName" column="dept_name"/>
-        <result property="orderNum" column="order_num"/>
-        <result property="leader" column="leader"/>
-        <result property="status" column="dept_status"/>
-    </resultMap>
 
     <resultMap id="RoleResult" type="SysRole">
         <id property="roleId" column="role_id"/>
@@ -53,17 +43,14 @@
                u.nick_name,
                u.email,
                u.avatar,
-               u.phonenumber,
+               u.telephone,
                u.password,
-               u.position,
                u.sex,
                u.status,
-               u.del_flag,
                u.login_ip,
                u.login_date,
                u.create_by,
                u.create_time,
-               u.remark,
                d.dept_id,
                d.parent_id,
                d.dept_name,
@@ -83,20 +70,21 @@
     </sql>
 
     <select id="selectPageUserList" parameterType="SysUser" resultMap="SysUserResult">
-        select u.user_id, u.dept_id, u.nick_name, u.user_name, u.email, u.position, u.avatar, u.phonenumber, u.password, u.sex,
-        u.status, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark, d.dept_name, d.leader from
+        select u.user_id, u.dept_id, u.nick_name, u.user_name, u.email, u.avatar, u.telephone, u.password,
+        u.sex,
+        u.status, u.login_ip, u.login_date, u.create_by, u.create_time, d.dept_name, d.leader from
         sys_user u
         left join sys_dept d on u.dept_id = d.dept_id
-        where u.del_flag = '0' and u.user_id != 1
+        AND u.user_id != 1
         <if test="user.userName != null and user.userName != ''">
             AND (u.user_name like concat('%', #{user.userName}, '%') or
-            u.phonenumber like concat('%', #{user.userName}, '%') )
+            u.telephone like concat('%', #{user.userName}, '%') )
         </if>
         <if test="user.status != null and user.status != ''">
             AND u.status = #{user.status}
         </if>
-        <if test="user.phonenumber != null and user.phonenumber != ''">
-            AND u.phonenumber like concat('%', #{user.phonenumber}, '%')
+        <if test="user.telephone != null and user.telephone != ''">
+            AND u.telephone like concat('%', #{user.telephone}, '%')
         </if>
         <if test="user.params.beginTime != null and user.params.beginTime != ''"><!-- 开始时间检索 -->
             AND date_format(u.create_time,'%y%m%d') &gt;= date_format(#{user.params.beginTime},'%y%m%d')
@@ -105,7 +93,8 @@
             AND date_format(u.create_time,'%y%m%d') &lt;= date_format(#{user.params.endTime},'%y%m%d')
         </if>
         <if test="user.deptId != null and user.deptId != 0">
-            AND (u.dept_id = #{user.deptId} OR u.dept_id IN ( SELECT t.dept_id FROM sys_dept t WHERE find_in_set(#{user.deptId},
+            AND (u.dept_id = #{user.deptId} OR u.dept_id IN ( SELECT t.dept_id FROM sys_dept t WHERE
+            find_in_set(#{user.deptId},
             ancestors) ))
         </if>
         <!-- 数据范围过滤
@@ -113,20 +102,20 @@
     </select>
 
     <select id="selectUserList" parameterType="SysUser" resultMap="SysUserResult">
-        select u.user_id, u.dept_id, u.nick_name, u.user_name, u.email, u.position, u.avatar, u.phonenumber, u.password, u.sex,
-        u.status, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark, d.dept_name, d.leader from
+        select u.user_id, u.dept_id, u.nick_name, u.user_name, u.email, u.avatar, u.telephone, u.password,
+        u.sex,
+        u.status, u.login_ip, u.login_date, u.create_by, u.create_time, d.dept_name, d.leader from
         sys_user u
         left join sys_dept d on u.dept_id = d.dept_id
-        where u.del_flag = '0'
         <if test="userName != null and userName != ''">
             AND (u.user_name like concat('%', #{userName}, '%') or
-            u.phonenumber like concat('%', #{userName}, '%') )
+            u.telephone like concat('%', #{userName}, '%') )
         </if>
         <if test="status != null and status != ''">
             AND u.status = #{status}
         </if>
-        <if test="phonenumber != null and phonenumber != ''">
-            AND u.phonenumber like concat('%', #{phonenumber}, '%')
+        <if test="telephone != null and telephone != ''">
+            AND u.telephone like concat('%', #{telephone}, '%')
         </if>
         <if test="params.beginTime != null and params.beginTime != ''"><!-- 开始时间检索 -->
             AND date_format(u.create_time,'%y%m%d') &gt;= date_format(#{params.beginTime},'%y%m%d')

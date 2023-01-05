@@ -1,18 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="${packageName}.mapper.${ClassName}Mapper">
-    <!-- 查询所有字段 -->
-    <resultMap id="BaseResultMap" type="${packageName}.domain.${ClassName}">
-        #foreach ($column in $columns)
-            #if($column.isPk==1)
-                <id property="${column.javaField}" column="${column.columnName}"/>
-            #else
-                <result property="${column.javaField}" column="${column.columnName}"/>
-            #end
-        #end
-    </resultMap>
     <!-- 查询列表字段 -->
-    <resultMap id="VoResultMap" type="${packageName}.vo.${ClassName}Vo">
+    <resultMap id="${ClassName}Result" type="${packageName}.vo.${ClassName}Vo">
         <id property="${pkColumn.javaField}" column="${pkColumn.columnName}"/>
         #foreach ($column in $columns)
             #if($column.isList)
@@ -21,16 +11,15 @@
         #end
     </resultMap>
     <!-- 列表字段 -->
-    <sql id="select${ClassName}Vo">
+    <sql id="${ClassName}_Column_List">
             #foreach($column in $columns) $column.columnName #if($velocityCount != $columns.size()),#end#end
     </sql>
     <!-- 列表查询-->
-    <select id="mListPage" resultMap="VoResultMap">
+    <select id="mListPage" resultMap="${ClassName}Result">
         select
-        <include refid="select${ClassName}Vo"/>
+        <include refid="${ClassName}_Column_List"/>
         from ${tableName}
         <where>
-
             ##循环查询条件
             #foreach($column in $columns)
                 #set($queryType=$column.queryType)

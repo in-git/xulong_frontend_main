@@ -6,7 +6,6 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.experimental.Accessors;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -20,7 +19,6 @@ import java.util.Date;
  */
 @Data
 @NoArgsConstructor
-@Accessors(chain = true)
 @TableName("ept_send_queue")
 public class EptSendQueue implements Serializable {
 
@@ -94,9 +92,9 @@ public class EptSendQueue implements Serializable {
     private Long tagResolution;
 
     /**
-     * 下发的数据
+     * 门店
      */
-    private String sendJson;
+    private Long deptId;
 
     /**
      * 创建者

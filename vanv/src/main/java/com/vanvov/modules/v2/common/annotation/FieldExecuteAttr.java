@@ -5,7 +5,7 @@ import java.lang.annotation.*;
 /**
  * @author: HuangYongLang
  * @Date: 2022/12/20
- * @Description: 数据字段的注解，根据值来判断增删改情况
+ * @Description: 数据字段的注解，根据值来判断增删改数据的填充情况
  * @Version: 1.0
  */
 @Target(ElementType.FIELD)
@@ -17,5 +17,5 @@ public @interface FieldExecuteAttr {
      */
     int value() default 7;
 
-    String required() default "" ;
+    String required() default "";
 }

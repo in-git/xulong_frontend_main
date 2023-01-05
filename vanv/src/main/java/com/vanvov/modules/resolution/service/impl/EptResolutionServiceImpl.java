@@ -7,7 +7,7 @@ import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.mapper.EptResolutionMapper;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
-import com.vanvov.modules.v2.common.annotation.GenPageValue;
+import com.vanvov.modules.v2.common.annotation.GenParamValue;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -26,7 +26,7 @@ public class EptResolutionServiceImpl extends ServiceImpl<EptResolutionMapper, E
      *
      * @param vo 查询条件
      */
-    @GenPageValue
+    @GenParamValue
     @Override
     public IPage<EptResolutionVo> mListPage(EptResolutionVo vo) {
         IPage<EptResolutionVo> page = new Page<>();

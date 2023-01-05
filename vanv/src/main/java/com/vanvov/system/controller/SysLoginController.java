@@ -1,7 +1,6 @@
 package com.vanvov.system.controller;
 
 import com.vanvov.common.constant.Constants;
-import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.entity.SysMenu;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.domain.model.LoginBody;
@@ -10,7 +9,9 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.SysLoginService;
 import com.vanvov.framework.web.service.SysPermissionService;
 import com.vanvov.framework.web.service.TokenService;
+import com.vanvov.modules.v2.common.annotation.SuccessHandle;
 import com.vanvov.system.service.ISysMenuService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -27,20 +28,16 @@ import java.util.Set;
  *
  * @author vanv
  */
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
-public class SysLoginController
-{
-    @Autowired
-    private SysLoginService loginService;
+public class SysLoginController {
+    private final SysLoginService loginService;
 
-    @Autowired
-    private ISysMenuService menuService;
+    private final ISysMenuService menuService;
 
-    @Autowired
-    private SysPermissionService permissionService;
+    private final SysPermissionService permissionService;
 
-    @Autowired
-    private TokenService tokenService;
+    private final TokenService tokenService;
 
     /**
      * 登录方法
@@ -48,15 +45,14 @@ public class SysLoginController
      * @param loginBody 登录信息
      * @return 结果
      */
+    @SuccessHandle
     @PostMapping("/login")
-    public AjaxResult login(@RequestBody LoginBody loginBody)
-    {
-		Map<String,Object> ajax = new HashMap<>();
+    public Object login(@RequestBody LoginBody loginBody) {
+        Map<String, Object> ajax = new HashMap<>();
         // 生成令牌
-        String token = loginService.login(loginBody.getUsername(), loginBody.getPassword(), loginBody.getCode(),
-                loginBody.getUuid());
+        String token = loginService.login(loginBody.getUsername(), loginBody.getPassword(), loginBody.getCode(), loginBody.getUuid());
         ajax.put(Constants.TOKEN, token);
-        return AjaxResult.success(ajax);
+        return ajax;
     }
 
     /**
@@ -64,20 +60,20 @@ public class SysLoginController
      *
      * @return 用户信息
      */
+    @SuccessHandle
     @GetMapping("getInfo")
-    public AjaxResult getInfo()
-    {
+    public Object getInfo() {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         SysUser user = loginUser.getUser();
         // 角色集合
         Set<String> roles = permissionService.getRolePermission(user);
         // 权限集合
         Set<String> permissions = permissionService.getMenuPermission(user);
-		Map<String,Object> ajax = new HashMap<>();
+        Map<String, Object> ajax = new HashMap<>();
         ajax.put("user", user);
         ajax.put("roles", roles);
         ajax.put("permissions", permissions);
-        return AjaxResult.success(ajax);
+        return ajax;
     }
 
     /**
@@ -85,13 +81,13 @@ public class SysLoginController
      *
      * @return 路由信息
      */
+    @SuccessHandle
     @GetMapping("getRouters")
-    public AjaxResult getRouters()
-    {
+    public Object getRouters() {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         // 用户信息
         SysUser user = loginUser.getUser();
         List<SysMenu> menus = menuService.selectMenuTreeByUserId(user.getUserId());
-        return AjaxResult.success(menuService.buildMenus(menus));
+        return menuService.buildMenus(menus);
     }
 }

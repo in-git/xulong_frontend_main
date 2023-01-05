@@ -1,10 +1,11 @@
 package com.vanvov.framework.manager;
 
+import com.vanvov.common.utils.Threads;
+import com.vanvov.common.utils.spring.SpringUtils;
+
 import java.util.TimerTask;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-import com.vanvov.common.utils.Threads;
-import com.vanvov.common.utils.spring.SpringUtils;
 
 /**
  * 异步任务管理器

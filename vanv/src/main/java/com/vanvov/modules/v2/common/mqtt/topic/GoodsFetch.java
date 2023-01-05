@@ -1,6 +1,9 @@
 package com.vanvov.modules.v2.common.mqtt.topic;
 
-import lombok.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 
 import java.util.List;
 
@@ -10,8 +13,6 @@ import java.util.List;
  * @description 回应设备商品列表
  * @date 2022/12/15
  */
-@EqualsAndHashCode(callSuper = true)
-@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -19,19 +20,13 @@ public class GoodsFetch extends Topic {
 
     private List<Goods> goods;
 
-    @Override
-    public void setAction(String action) {
-        super.setAction(action);
-    }
-
-    @Override
-    public String getAction() {
-        return "goodsListRsp";
+    public GoodsFetch() {
+        super("goodsListRsp");
     }
 
     @Override
     public String sendAddr() {
-        return "/epts/s2c/" + getStationNum() + "/goods/list";
+        return "/epts/s2c/" + stationNum + "/goods/list";
     }
 
     @NoArgsConstructor

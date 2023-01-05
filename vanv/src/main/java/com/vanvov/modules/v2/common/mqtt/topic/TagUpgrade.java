@@ -1,6 +1,9 @@
 package com.vanvov.modules.v2.common.mqtt.topic;
 
-import lombok.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 
 import java.util.List;
 
@@ -10,8 +13,6 @@ import java.util.List;
  * @description 价签升级下发
  * @date 2022/12/15
  */
-@EqualsAndHashCode(callSuper = true)
-@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -25,14 +26,8 @@ public class TagUpgrade extends Topic {
      */
     private List<TagsCode> tags;
 
-    @Override
-    public void setAction(String action) {
-        super.setAction(action);
-    }
-
-    @Override
-    public String getAction() {
-        return "eptUpgrade";
+    public TagUpgrade() {
+        super("eptUpgrade");
     }
 
     @Override

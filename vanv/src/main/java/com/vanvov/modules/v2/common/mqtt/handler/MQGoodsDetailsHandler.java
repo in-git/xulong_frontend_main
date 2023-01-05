@@ -4,6 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
@@ -18,7 +19,6 @@ import com.vanvov.mqtt.service.MqttMessageHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -61,9 +61,7 @@ public class MQGoodsDetailsHandler implements MqttMessageHandler {
             return;
         }
 
-        GoodsDetails details = new GoodsDetails();
-
-        BeanUtils.copyProperties(goods, details);
+        GoodsDetails details = CglibBeanCopierUtils.copyProperties(goods, GoodsDetails.class);
         // 秒级时间戳
         details.setUpdateTime((new Date().getTime()) / 1000);
 

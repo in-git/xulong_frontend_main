@@ -11,7 +11,7 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.mapper.EptStationMapper;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.station.vo.EptStationVo;
-import com.vanvov.modules.v2.common.annotation.GenPageValue;
+import com.vanvov.modules.v2.common.annotation.GenParamValue;
 import com.vanvov.modules.v2.common.mqtt.domain.MQStationInfo;
 import com.vanvov.system.service.ISysConfigService;
 import lombok.RequiredArgsConstructor;
@@ -43,7 +43,7 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
      *
      * @param vo 查询条件
      */
-    @GenPageValue
+    @GenParamValue(scope = true)
     @Override
     public IPage<EptStationVo> mListPage(EptStationVo vo) {
         IPage<EptStationVo> page = new Page<>();
@@ -59,6 +59,7 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
     /**
      * @param vo 查询条件
      */
+    @GenParamValue(scope = true)
     @Override
     public List<EptStationVo> mList(EptStationVo vo) {
         if (vo == null) new EptStationVo();

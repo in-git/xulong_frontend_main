@@ -19,7 +19,7 @@ import java.io.Serializable;
  * @author vanv
  * @version 1.0
  * @description 尺寸视图对象
- * @date 2022-12-23
+ * @date 2022-12-29
  */
 @EqualsAndHashCode(callSuper = false)
 @HeadRowHeight(20)
@@ -85,4 +85,5 @@ public class EptResolutionVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(required = "是否需要翻转不能为空")
     @ExcelProperty("是否需要翻转（0：无须；1：需要）")
     private Integer toRotate;
+
 }

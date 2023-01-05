@@ -1,10 +1,9 @@
 package com.vanvov.modules.station.service;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.service.IService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.vo.EptStationVo;
 import com.vanvov.modules.v2.common.mqtt.domain.MQStationInfo;
+import com.vanvov.modules.v2.common.service.ICommonService;
 
 import java.util.List;
 
@@ -14,17 +13,7 @@ import java.util.List;
  * @description 基站业务层接口
  * @date 2022-12-23
  */
-public interface IEptStationService extends IService<EptStation> {
-    /**
-     * @param vo 查询条件
-     */
-    IPage<EptStationVo> mListPage(EptStationVo vo);
-
-    /**
-     * @param vo 查询条件
-     */
-    List<EptStationVo> mList(EptStationVo vo);
-
+public interface IEptStationService extends ICommonService<EptStation, EptStationVo> {
     /**
      * 基站缓存
      */

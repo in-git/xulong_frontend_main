@@ -2,7 +2,7 @@
 spring:
   datasource:
     type: com.alibaba.druid.pool.DruidDataSource
-    driverClassName: com.mysql.cj.jdbc.Driver #com.p6spy.engine.spy.P6SpyDriver #
+    driverClassName: com.p6spy.engine.spy.P6SpyDriver #com.mysql.cj.jdbc.Driver #com.p6spy.engine.spy.P6SpyDriver
     druid:
       # 主库数据源
       master:
@@ -50,9 +50,8 @@ spring:
           enabled: true
           # 慢SQL记录
           log-slow-sql: true
-          # Nov 01, 2022 Tue 10:37
           # 1000
-          slow-sql-millis: 3000
+          slow-sql-millis: 1000
           merge-sql: true
         wall:
           config:

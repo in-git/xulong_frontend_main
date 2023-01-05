@@ -8,12 +8,12 @@ import com.vanvov.common.exception.CustomException;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
+import com.vanvov.modules.v2.common.annotation.GenParamValue;
 import com.vanvov.modules.v2.common.annotation.SuccessHandle;
 import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -63,7 +63,7 @@ public class EptSendQueueController {
         List<EptSendQueueVo> list = iEptSendQueueService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptSendQueueVo.class, "下发队列", null);
-            String name = "/" + UUID.randomUUID() + "_下发队列.xlsx" ;
+            String name = "/" + UUID.randomUUID() + "_下发队列.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
@@ -90,13 +90,12 @@ public class EptSendQueueController {
     /**
      * 新增下发队列
      */
+    @GenParamValue(scope = true)
     @ApiOperation("新增下发队列")
     @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:add')")
     @PostMapping
     public Object add(@RequestBody EptSendQueueVo vo) {
-        EptSendQueue target = new EptSendQueue();
-        BeanUtils.copyProperties(vo, target);
-        if (!iEptSendQueueService.save(target)) {
+        if (!iEptSendQueueService.addVo(vo, EptSendQueue.class)) {
             throw new CustomException("下发队列添加失败");
         }
         return vo;
@@ -109,12 +108,10 @@ public class EptSendQueueController {
     @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:edit')")
     @PutMapping
     public Object edit(@RequestBody EptSendQueueVo vo) {
-        EptSendQueue target = new EptSendQueue();
-        BeanUtils.copyProperties(vo, target);
-        if (!iEptSendQueueService.updateById(target)) {
+        if (!iEptSendQueueService.editVo(vo, EptSendQueue.class)) {
             throw new CustomException("下发队列修改失败");
         }
-        return target;
+        return vo;
     }
 
     /**
