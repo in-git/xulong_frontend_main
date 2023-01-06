@@ -347,7 +347,7 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const jobLogIds = this.ids;
-      this.$confirm("是否确认删除", "警告", {
+      this.$confirm(this.tc["是否确认删除"], "警告", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",

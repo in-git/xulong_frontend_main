@@ -414,13 +414,13 @@ export default {
         if (valid) {
           if (this.form.id != null) {
             updateStore(this.form).then((response) => {
-              this.msgSuccess("修改成功");
+              this.msgSuccess(this.tc["修改成功"]);
               this.open = false;
               this.getList();
             });
           } else {
             addStore(this.form).then((response) => {
-              this.msgSuccess("新增成功");
+              this.msgSuccess(this.tc["新增成功"]);
               this.open = false;
               this.getList();
             });
@@ -431,7 +431,7 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
-      this.$confirm('是否确认删除', "警告", {
+      this.$confirm(this.tc["是否确认删除"], "警告", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",

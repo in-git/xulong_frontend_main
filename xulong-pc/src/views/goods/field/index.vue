@@ -449,13 +449,13 @@ export default {
         if (valid) {
           if (this.form.fieldId != null) {
             updateField(this.form).then((response) => {
-              this.msgSuccess("修改成功");
+              this.msgSuccess(this.tc["修改成功"]);
               this.open = false;
               this.getList();
             });
           } else {
             addField(this.form).then((response) => {
-              this.msgSuccess("新增成功");
+              this.msgSuccess(this.tc["新增成功"]);
               this.open = false;
               this.getList();
             });
@@ -467,7 +467,7 @@ export default {
     handleDelete(row) {
       const fieldIds = row.fieldId || this.ids;
       let fieldNames = row.fieldName || this.fieldNames;
-      this.$confirm("是否确认删除", "警告", {
+      this.$confirm(this.tc["是否确认删除"], "警告", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",

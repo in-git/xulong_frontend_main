@@ -331,13 +331,13 @@ export default {
         if (valid) {
           if (this.form.resolutionId != null) {
             updateResolution(this.form).then((response) => {
-              this.msgSuccess("修改成功");
+              this.msgSuccess(this.tc["修改成功"]);
               this.open = false;
               this.getList();
             });
           } else {
             addResolution(this.form).then((response) => {
-              this.msgSuccess("新增成功");
+              this.msgSuccess(this.tc["新增成功"]);
               this.open = false;
               this.getList();
             });
@@ -349,7 +349,7 @@ export default {
     handleDelete(row) {
       const resolutionIds = row.resolutionId || this.ids;
       this.$confirm(
-        '是否确认删除',
+        this.tc["是否确认删除"],
         "警告",
         {
           confirmButtonText: "确定",

@@ -197,7 +197,7 @@ export default {
         } else {
           this.getList();
           clearInterval(stop);
-          this.msgSuccess("新增成功");
+          this.msgSuccess(this.tc["新增成功"]);
         }
       }, 50);
     },
@@ -323,13 +323,13 @@ export default {
           this.form.eptResolutionList = this.eptResolutionList;
           if (this.form.tagId != null) {
             updatePriceTag(this.form).then((response) => {
-              this.msgSuccess("修改成功");
+              this.msgSuccess(this.tc["修改成功"]);
               this.open = false;
               this.getList();
             });
           } else {
             addPriceTag(this.form).then((response) => {
-              this.msgSuccess("新增成功");
+              this.msgSuccess(this.tc["新增成功"]);
               this.open = false;
               this.getList();
             });
@@ -341,7 +341,7 @@ export default {
     handleDelete(row) {
       const tagIds = row.tagId || this.ids;
       this.$confirm(
-        '是否确认删除',
+        this.tc["是否确认删除"],
         "警告",
         {
           confirmButtonText: "确定",
