@@ -297,8 +297,7 @@
               <span class="px-4">{{ t["颜色"] }}</span>
               <span
                 class="binding-tag px-6 py-1"
-                v-text="binding.data.tagColor"
-              ></span>
+              >{{ t[binding.data.tagColor] }}</span>
             </div>
 
             <div class="ml-8">

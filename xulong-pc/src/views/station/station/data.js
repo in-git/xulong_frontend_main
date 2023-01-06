@@ -292,4 +292,13 @@ export default {
       });
     },
   },
+  computed: {
+    comColumns() {
+      return this.columns.filter((item) => {
+        item.label = this.t[item.label];
+
+        return item;
+      });
+    },
+  },
 };

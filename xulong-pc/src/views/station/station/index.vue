@@ -96,7 +96,7 @@
       <right-toolbar
         :showSearch.sync="showSearch"
         @queryTable="getList"
-        :columns="columns"
+        :columns="comColumns"
       ></right-toolbar>
     </el-row>
 

@@ -93,7 +93,7 @@
       <right-toolbar
         :showSearch.sync="showSearch"
         @queryTable="getList"
-        :columns="columns"
+        :columns="comColumns"
       ></right-toolbar>
     </el-row>
 
@@ -485,6 +485,15 @@ export default {
           this.getList();
           this.msgSuccess("删除成功");
         });
+    },
+  },
+  computed: {
+    comColumns() {
+      return this.columns.filter((item) => {
+        item.label = this.t[item.label];
+
+        return item;
+      });
     },
   },
 };
