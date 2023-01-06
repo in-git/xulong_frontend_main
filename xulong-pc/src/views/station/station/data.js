@@ -214,7 +214,7 @@ export default {
       const stationIds = row.stationId || this.ids;
       this.$confirm(
         this.tc["是否确认删除"],
-        "警告",
+        this.tc["警告"],
         {
           confirmButtonText: "确定",
           cancelButtonText: "取消",
@@ -231,7 +231,7 @@ export default {
     },
     handleClean(row) {
       const stationIds = row.stationId || this.ids;
-      this.$confirm("是否确认清空下发数据?", "警告", {
+      this.$confirm("是否确认清空下发数据?", this.tc["警告"], {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -247,7 +247,7 @@ export default {
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      this.$confirm(this.t["是否确认导出所有基站管理数据项?"], "警告", {
+      this.$confirm(this.t["是否确认导出所有基站管理数据项?"], this.tc["警告"], {
         confirmButtonText: this.tc['确定'],
         cancelButtonText: this.tc['取消'],
         type: "warning",

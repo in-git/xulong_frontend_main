@@ -691,7 +691,7 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const goodsIds = row.goodsId || this.ids;
-      this.$confirm(this.tc["是否确认删除"], "警告", {
+      this.$confirm(this.tc["是否确认删除"], this.tc["警告"], {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -709,7 +709,7 @@ export default {
     handleExport() {
       const queryParams = this.queryParams;
       const expandList = [];
-      this.$confirm("是否确认导出所有商品信息数据项?", "警告", {
+      this.$confirm("是否确认导出所有商品信息数据项?", this.tc["警告"], {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",

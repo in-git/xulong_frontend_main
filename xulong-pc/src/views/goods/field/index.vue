@@ -355,7 +355,7 @@ export default {
         row.status === "0" ? "" : "停用后会影响使用该字段的商品信息显示。";
       this.$confirm(
         "确认要" + text + '"' + row.fieldName + '"字段吗？' + textTip,
-        "警告",
+        this.tc["警告"],
         {
           confirmButtonText: "确定",
           cancelButtonText: "取消",
@@ -467,7 +467,7 @@ export default {
     handleDelete(row) {
       const fieldIds = row.fieldId || this.ids;
       let fieldNames = row.fieldName || this.fieldNames;
-      this.$confirm(this.tc["是否确认删除"], "警告", {
+      this.$confirm(this.tc["是否确认删除"], this.tc["警告"], {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",

@@ -384,7 +384,7 @@ export default {
     },
     /** 删除按钮操作 */
     handleDelete(row) {
-      this.$confirm(this.tc["是否确认删除"], "警告", {
+      this.$confirm(this.tc["是否确认删除"], this.tc["警告"], {
           confirmButtonText: "确定",
           cancelButtonText: "取消",
           type: "warning"
