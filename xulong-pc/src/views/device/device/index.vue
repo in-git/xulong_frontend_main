@@ -534,7 +534,7 @@
             :key="k"
             @click="menuAction(v)"
           >
-            <div class="text" v-text="v.text"></div>
+            <div class="text" v-text="t[v.text]"></div>
           </li>
         </ul>
       </div>
