@@ -6,7 +6,6 @@ import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.annotation.DataSource;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.constant.UserConstants;
 import com.vanvov.common.core.page.TableDataInfo;
@@ -20,7 +19,6 @@ import com.vanvov.system.service.ISysConfigService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.PostConstruct;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;

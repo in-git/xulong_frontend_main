@@ -193,7 +193,7 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const infoIds = row.infoId || this.ids;
-      this.$confirm('是否确认删除访问编号为"' + infoIds + '"的数据项?', "警告", {
+      this.$confirm(this.tc["是否确认删除"], this.tc["警告"], {
           confirmButtonText: "确定",
           cancelButtonText: "取消",
           type: "warning"
@@ -201,12 +201,12 @@ export default {
           return delLogininfor(infoIds);
         }).then(() => {
           this.getList();
-          this.msgSuccess("删除成功");
+          this.msgSuccess(this.tc["删除成功"]);
         })
     },
     /** 清空按钮操作 */
     handleClean() {
-        this.$confirm('是否确认清空所有登录日志数据项?', "警告", {
+        this.$confirm('是否确认清空所有登录日志数据项?', this.tc["警告"], {
           confirmButtonText: "确定",
           cancelButtonText: "取消",
           type: "warning"
@@ -220,7 +220,7 @@ export default {
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      this.$confirm('是否确认导出所有操作日志数据项?', "警告", {
+      this.$confirm('是否确认导出所有操作日志数据项?', this.tc["警告"], {
           confirmButtonText: "确定",
           cancelButtonText: "取消",
           type: "warning"

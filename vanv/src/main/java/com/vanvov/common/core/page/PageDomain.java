@@ -1,7 +1,8 @@
 package com.vanvov.common.core.page;
 
 import cn.hutool.core.util.StrUtil;
-import lombok.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 /**

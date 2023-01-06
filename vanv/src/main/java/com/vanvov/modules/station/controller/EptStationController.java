@@ -7,16 +7,17 @@ import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.station.vo.EptStationVo;
+import com.vanvov.modules.v2.common.annotation.GenParamValue;
 import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -94,12 +95,13 @@ public class EptStationController {
     /**
      * 新增基站
      */
+    @GenParamValue(scope = true)
     @ApiOperation("新增基站")
     @PreAuthorize("@ss.hasPermi('station:station:add')")
     @PostMapping
     public Object add(@RequestBody EptStationVo vo) {
         EptStation target = new EptStation();
-        BeanUtils.copyProperties(vo, target);
+        CglibBeanCopierUtils.copyProperties(vo, target);
         Object value = redisCache.getCacheMapValue(RedisKey.STATION_NEWS, target.getStationNum());
         if (value != null) {
             target.setStatus("0");
@@ -118,12 +120,10 @@ public class EptStationController {
     @PreAuthorize("@ss.hasPermi('station:station:edit')")
     @PutMapping
     public Object edit(@RequestBody EptStationVo vo) {
-        EptStation target = new EptStation();
-        BeanUtils.copyProperties(vo, target);
-        if (!iEptStationService.updateById(target)) {
+        if (!iEptStationService.editVo(vo, EptStation.class)) {
             throw new CustomException("基站修改失败");
         }
-        return target;
+        return vo;
     }
 
     /**
@@ -145,8 +145,7 @@ public class EptStationController {
      */
     @PostMapping("/exist")
     public Object exist(@RequestBody EptStation vo) {
-        Integer count = iEptStationService.lambdaQuery().eq(EptStation::getStationNum, vo.getStationNum()).ne(vo.getStationId() != null, EptStation::getStationId, vo.getStationId()).count();
-        return count > 0;
+        return (iEptStationService.lambdaQuery().eq(EptStation::getStationNum, vo.getStationNum()).ne(vo.getStationId() != null, EptStation::getStationId, vo.getStationId()).count()) > 0;
     }
 
     @GetMapping("/news")

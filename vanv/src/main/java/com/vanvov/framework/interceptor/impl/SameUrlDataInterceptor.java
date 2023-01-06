@@ -2,7 +2,6 @@ package com.vanvov.framework.interceptor.impl;
 
 import cn.hutool.core.lang.Validator;
 import com.alibaba.fastjson.JSONObject;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.filter.RepeatedlyRequestWrapper;

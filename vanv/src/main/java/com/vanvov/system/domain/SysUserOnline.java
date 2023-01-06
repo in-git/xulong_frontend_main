@@ -1,6 +1,7 @@
 package com.vanvov.system.domain;
 
-import lombok.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 /**
@@ -17,11 +18,6 @@ public class SysUserOnline {
      * 会话编号
      */
     private String tokenId;
-
-    /**
-     * 部门名称
-     */
-    private String deptName;
 
     /**
      * 用户名称

@@ -1,7 +1,6 @@
 package com.vanvov.modules.v2.common.aspectj;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.modules.v2.common.annotation.SuccessHandle;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -16,7 +15,7 @@ import java.util.Map;
 /**
  * @authoer: HuangYongLang
  * @createDate: 2022/11/25 20:42
- * @description: 包装响应结果
+ * @description: 包装响应结果(过渡使用)
  */
 @Aspect
 @Component
@@ -32,28 +31,32 @@ public class ResultHandleAspect {
 
         Object proceed = jp.proceed();
         SuccessHandle annotation = ((MethodSignature) jp.getSignature()).getMethod().getAnnotation(SuccessHandle.class);
+
+        Map<String, Object> resp = new HashMap<>();
+        resp.put("code", 200);
         // 数据放在消息体
         if (annotation.value() == 0) {
-            return AjaxResult.success("SUCCESS", proceed);
+            resp.put("msg", "SUCCESS");
+            resp.put("data", proceed);
+            return resp;
         }
         // 已字符串形式返回
         if (annotation.value() == 1) {
-            return AjaxResult.success((String) proceed);
+            resp.put("msg", proceed);
+            return resp;
         }
         // 解析分页查询结果
-        Map<String, Object> success = new HashMap<>();
-        success.put("code", 200);
         if (proceed == null) {
-            success.put("msg", "没有查询到相关的数据");
-            success.put("total", 0);
-            success.put("rows", "[]");
-            return success;
+            resp.put("msg", "没有查询到相关的数据");
+            resp.put("total", 0);
+            resp.put("rows", "[]");
+            return resp;
         }
         //noinspection unchecked
         IPage<Object> object = (IPage<Object>) proceed;
-        success.put("msg", "查询成功");
-        success.put("total", (int) object.getTotal());
-        success.put("rows", object.getRecords());
-        return success;
+        resp.put("msg", "查询成功");
+        resp.put("total", (int) object.getTotal());
+        resp.put("rows", object.getRecords());
+        return resp;
     }
 }

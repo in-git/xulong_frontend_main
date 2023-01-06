@@ -1,10 +1,8 @@
 package com.vanvov.common.utils.file;
 
-import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.IdUtil;
-import cn.hutool.core.util.StrUtil;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.file.FileNameLengthLimitExceededException;
@@ -14,8 +12,6 @@ import com.vanvov.common.utils.DateUtils;
 import org.apache.commons.io.FilenameUtils;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -96,13 +92,13 @@ public class FileUploadUtils {
 
         fileName = fileName == null ? extractFilename(file) : fileName;
         // 创建目录
-        File mkdir = FileUtil.mkdir(String.format("%s/%s" , baseDir, subPath == null ? DateUtils.datePath() : subPath));
+        File mkdir = FileUtil.mkdir(String.format("%s/%s", baseDir, subPath == null ? DateUtils.datePath() : subPath));
         try (FileOutputStream out = new FileOutputStream(new File(mkdir.getCanonicalPath(), fileName))) {
             out.write(file.getBytes());
             out.flush();
         }
         // 返回访问路径
-        return String.format("%s/%s/%s" , Constants.RESOURCE_PREFIX, subPath, fileName);
+        return String.format("%s/%s/%s", Constants.RESOURCE_PREFIX, subPath, fileName);
     }
 
     /**
@@ -113,22 +109,6 @@ public class FileUploadUtils {
         return IdUtil.fastUUID() + "." + extension;
     }
 
-    public static File getAbsoluteFile(String uploadDir, String fileName) throws IOException {
-        File desc = new File(uploadDir + File.separator + fileName);
-
-        if (!desc.exists()) {
-            if (!desc.getParentFile().exists()) {
-                desc.getParentFile().mkdirs();
-            }
-        }
-        return desc;
-    }
-
-    public static String getPathFileName(String uploadDir, String fileName) throws IOException {
-        int dirLastIndex = VanvConfig.getProfile().length() + 1;
-        String currentDir = StrUtil.subSuf(uploadDir, dirLastIndex);
-        return Constants.RESOURCE_PREFIX + "/" + currentDir + "/" + fileName;
-    }
 
     /**
      * 文件大小校验
@@ -190,74 +170,9 @@ public class FileUploadUtils {
     public static String getExtension(MultipartFile file) {
         String extension = FilenameUtils.getExtension(file.getOriginalFilename());
         if (Validator.isEmpty(extension)) {
-            extension = MimeTypeUtils.getExtension(file.getContentType());
+            extension = MimeTypeUtils.getExtension(Objects.requireNonNull(file.getContentType()));
         }
         return extension;
     }
 
-    /**
-     * @param baseDir 文件路径
-     * @param base64  图片内容
-     * @return 文件名称
-     * @throws IOException
-     * @author mds
-     * @DateTime 2022年3月15日 下午5:30:39
-     * @serverComment
-     */
-    public static String uploadBase64(String baseDir, String base64, String prex) throws IOException {
-        if (StrUtil.isBlank(base64) || !base64.startsWith("data:image")) {
-            return "" ;
-        }
-        String[] arr = base64.split("#");
-        StringBuffer urls = new StringBuffer();
-        try {
-            for (String str : arr) {
-                str = str.substring(str.indexOf(",") + 1);
-                BufferedImage image = ImgUtil.copyImage(ImgUtil.toImage(str), BufferedImage.TYPE_BYTE_BINARY);
-                String fileName = DateUtils.datePath() + "/" + IdUtil.fastUUID() + ".bmp" ;
-                ImageIO.write(image, "bmp" , getAbsoluteFile(baseDir, fileName));
-                String url = prex + getPathFileName(baseDir, fileName);
-                urls.append(url).append("#");
-            }
-        } catch (IOException e) {
-            throw new IOException(e.getMessage(), e);
-        }
-        return urls.substring(0, urls.length() - 1);
-    }
-
-    /**
-     * @param baseDir 文件路径
-     * @param base64  图片内容
-     * @return 文件名称
-     * @throws IOException
-     * @author zsj
-     * @DateTime 2022年10月17日 下午16:03
-     * @remark 新增需求（Oct 17, 2022 Mon）：价签图片文件名称改为使用价签id
-     */
-    public static String uploadBase64(String baseDir, String base64, String prex, Long tagId) throws IOException {
-        if (StrUtil.isBlank(base64) || !base64.startsWith("data:image")) {
-            return "" ;
-        }
-
-        String[] arr = base64.split("#");
-        StringBuffer urls = new StringBuffer();
-
-        try {
-            int iCounter = 1;
-
-            for (String str : arr) {
-                str = str.substring(str.indexOf(",") + 1);
-                BufferedImage image = ImgUtil.copyImage(ImgUtil.toImage(str), BufferedImage.TYPE_BYTE_BINARY); //图像所有数据会转成黑白色（即单色）
-                String fileName = DateUtils.datePath() + "/" + tagId.toString() + "_" + iCounter + ".bmp" ;
-                ImageIO.write(image, "bmp" , getAbsoluteFile(baseDir, fileName));
-                String url = prex + getPathFileName(baseDir, fileName);
-                urls.append(url).append("#");
-                iCounter++;
-            }
-        } catch (IOException e) {
-            throw new IOException(e.getMessage(), e);
-        }
-
-        return urls.substring(0, urls.length() - 1);
-    }
 }

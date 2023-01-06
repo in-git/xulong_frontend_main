@@ -79,7 +79,7 @@ export const clearStage = function (list) {
     this.$message.info("画布中没有内容,不需要清空");
     return;
   }
-  this.$alert("将会清空画布", "警告", {
+  this.$alert("将会清空画布", this.tc["警告"], {
     confirmButtonText: "确定",
     type: "warning",
   })

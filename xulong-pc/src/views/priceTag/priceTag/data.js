@@ -197,7 +197,7 @@ export default {
         } else {
           this.getList();
           clearInterval(stop);
-          this.msgSuccess("新增成功");
+          this.msgSuccess(this.tc["新增成功"]);
         }
       }, 50);
     },
@@ -323,13 +323,13 @@ export default {
           this.form.eptResolutionList = this.eptResolutionList;
           if (this.form.tagId != null) {
             updatePriceTag(this.form).then((response) => {
-              this.msgSuccess("修改成功");
+              this.msgSuccess(this.tc["修改成功"]);
               this.open = false;
               this.getList();
             });
           } else {
             addPriceTag(this.form).then((response) => {
-              this.msgSuccess("新增成功");
+              this.msgSuccess(this.tc["新增成功"]);
               this.open = false;
               this.getList();
             });
@@ -341,8 +341,8 @@ export default {
     handleDelete(row) {
       const tagIds = row.tagId || this.ids;
       this.$confirm(
-        '是否确认删除价签管理编号为"' + tagIds + '"的数据项?',
-        "警告",
+        this.tc["是否确认删除"],
+        this.tc["警告"],
         {
           confirmButtonText: "确定",
           cancelButtonText: "取消",
@@ -354,7 +354,7 @@ export default {
         })
         .then(() => {
           this.getList();
-          this.msgSuccess("删除成功");
+          this.msgSuccess(this.tc["删除成功"]);
         });
     },
     /** resolution序号 */
@@ -396,7 +396,7 @@ export default {
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      this.$confirm("是否确认导出所有价签管理数据项?", "警告", {
+      this.$confirm("是否确认导出所有价签管理数据项?", this.tc["警告"], {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",

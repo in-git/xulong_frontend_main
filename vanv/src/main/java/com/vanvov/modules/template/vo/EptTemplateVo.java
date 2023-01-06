@@ -5,7 +5,6 @@ import com.alibaba.excel.annotation.ExcelProperty;
 import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import com.vanvov.modules.v2.common.annotation.FieldExecuteAttr;
@@ -112,6 +111,12 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     @ExcelProperty("缩放比例")
     private Float scale;
 
+    /**
+     * 门店
+     */
+    @ApiModelProperty("所属门店")
+    @ExcelProperty("所属门店")
+    private Long deptId;
 
     @ApiModelProperty("模板图片地址")
     @ExcelIgnore
@@ -120,15 +125,8 @@ public class EptTemplateVo extends PramsVo implements Serializable {
 
     @ApiModelProperty("价签尺寸信息")
     @ExcelIgnore
-    @JsonIgnore
     private EptResolutionVo resolution;
 
-    @ApiModelProperty("模板使用数")
-    @ExcelProperty("模板使用数")
-    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private Integer useNum;
-
-    // 以下为兼容旧数据格式
     @ApiModelProperty("模板的描述")
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)

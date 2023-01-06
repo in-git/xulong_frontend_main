@@ -76,16 +76,8 @@ export default {
       },
       colorList: [
         {
-          value: "黑",
-          label: "black",
-        },
-        {
-          value: "白",
-          label: "white",
-        },
-        {
-          value: "红",
-          label: "red",
+          value: "blue",
+          label: "蓝色",
         },
       ],
       /* 搜索的关键字 */

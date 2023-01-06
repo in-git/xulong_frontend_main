@@ -368,13 +368,13 @@ export default {
         if (valid) {
           if (this.form.menuId != undefined) {
             updateMenu(this.form).then(response => {
-              this.msgSuccess("修改成功");
+              this.msgSuccess(this.tc["修改成功"]);
               this.open = false;
               this.getList();
             });
           } else {
             addMenu(this.form).then(response => {
-              this.msgSuccess("新增成功");
+              this.msgSuccess(this.tc["新增成功"]);
               this.open = false;
               this.getList();
             });
@@ -384,7 +384,7 @@ export default {
     },
     /** 删除按钮操作 */
     handleDelete(row) {
-      this.$confirm('是否确认删除名称为"' + row.menuName + '"的数据项?', "警告", {
+      this.$confirm(this.tc["是否确认删除"], this.tc["警告"], {
           confirmButtonText: "确定",
           cancelButtonText: "取消",
           type: "warning"
@@ -392,7 +392,7 @@ export default {
           return delMenu(row.menuId);
         }).then(() => {
           this.getList();
-          this.msgSuccess("删除成功");
+          this.msgSuccess(this.tc["删除成功"]);
         })
     }
   }

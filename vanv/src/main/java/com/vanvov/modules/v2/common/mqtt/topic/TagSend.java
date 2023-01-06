@@ -1,8 +1,8 @@
 package com.vanvov.modules.v2.common.mqtt.topic;
 
-import com.alibaba.fastjson.annotation.JSONField;
-import com.vanvov.modules.goods.goods.domain.EptGoods;
-import lombok.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 
 /**
  * @authoer: HuangYongLang
@@ -10,8 +10,6 @@ import lombok.*;
  * @description: 价签队列任务下发
  */
 
-@EqualsAndHashCode(callSuper = true)
-@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -32,32 +30,13 @@ public class TagSend extends Topic {
      * 任务执行流水号标识
      */
     private int packetSn;
-    /**
-     * 商品ID
-     */
-    private long goodId;
-    /**
-     * 商品信息
-     */
-    @JSONField(serialize = false)
-    private EptGoods goods;
-    /**
-     * 尺寸
-     */
-    private long tagResolution;
 
-    @Override
-    public void setAction(String action) {
-        super.setAction(action);
-    }
-
-    @Override
-    public String getAction() {
-        return "priceTagUpdate";
+    public TagSend() {
+        super("priceTagUpdate");
     }
 
     @Override
     public String sendAddr() {
-        return "/epts/s2c/" + getStationNum() + "/priceTag/update";
+        return "/epts/s2c/" + stationNum + "/priceTag/update";
     }
 }

@@ -1,6 +1,7 @@
 package com.vanvov.system.domain.vo;
 
-import lombok.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 /**

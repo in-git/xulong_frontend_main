@@ -82,6 +82,13 @@ public class EptStationVo extends PramsVo implements Serializable {
     private String status;
 
     /**
+     * 门店
+     */
+    @ApiModelProperty("所属门店")
+    @ExcelProperty("所属门店")
+    private Long deptId;
+
+    /**
      * 信号范围内价签
      */
     @ApiModelProperty("信号范围内价签")

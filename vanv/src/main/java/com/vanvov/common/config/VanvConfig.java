@@ -86,8 +86,25 @@ public class VanvConfig {
         return getProfile() + "/upgrade";
     }
 
+    /**
+     * 语言包路径
+     */
     public static String getLanguagePath() {
         return getProfile() + "/language";
+    }
+
+    /**
+     * 模板预览
+     */
+    public static String getTemplateImagePath() {
+        return getUploadPath() + "/template";
+    }
+
+    /**
+     * 价签预览
+     */
+    public static String getTemplateTagPath() {
+        return getUploadPath() + "/tag";
     }
 
 }

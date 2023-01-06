@@ -3,7 +3,8 @@ package com.vanvov.common.core.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.vanvov.common.core.domain.entity.SysDept;
 import com.vanvov.common.core.domain.entity.SysMenu;
-import lombok.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;

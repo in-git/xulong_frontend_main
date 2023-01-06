@@ -8,7 +8,7 @@ import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
-import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
@@ -17,15 +17,14 @@ import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
+import com.vanvov.modules.v2.common.annotation.GenParamValue;
 import com.vanvov.modules.v2.common.annotation.SuccessHandle;
-import com.vanvov.modules.v2.common.mqtt.service.SendService;
 import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
 import com.vanvov.modules.v2.excel.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.v2.excel.vo.EptGoodsPriceUpdate;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
@@ -106,23 +105,25 @@ public class EptGoodsController {
     /**
      * 新增商品
      */
+    @GenParamValue(scope = true)
     @Transactional(rollbackFor = Exception.class)
     @ApiOperation("新增商品")
     @PreAuthorize("@ss.hasPermi('goods:goods:add')")
     @PostMapping
     public Object add(@RequestBody EptGoodsVo vo) {
-        EptGoods target = new EptGoods();
-        BeanUtils.copyProperties(vo, target);
-        if (!iEptGoodsService.save(target)) {
+        if (!iEptGoodsService.addVo(vo, EptGoods.class)) {
             throw new CustomException("商品添加失败");
         }
+
         List<EptGoodsExpand> expands = vo.getExpands().stream().map(t -> {
-            t.setGoodsId(target.getGoodsId());
+            t.setGoodsId(vo.getGoodsId());
             EptGoodsExpand expand = new EptGoodsExpand();
-            BeanUtils.copyProperties(t, expand);
+            CglibBeanCopierUtils.copyProperties(t, expand);
             return expand;
         }).collect(Collectors.toList());
+
         iEptGoodsExpandService.saveBatch(expands);
+
         return vo;
     }
 
@@ -134,21 +135,19 @@ public class EptGoodsController {
     @PreAuthorize("@ss.hasPermi('goods:goods:edit')")
     @PutMapping
     public Object edit(@RequestBody EptGoodsVo vo) {
-        EptGoods target = new EptGoods();
-        BeanUtils.copyProperties(vo, target);
-        if (!iEptGoodsService.updateById(target)) {
+        if (!iEptGoodsService.editVo(vo, EptGoods.class)) {
             throw new CustomException("商品修改失败");
         }
-        iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, target.getGoodsId()));
+        iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, vo.getGoodsId()));
         List<EptGoodsExpand> expands = vo.getExpands().stream().map(t -> {
-            t.setGoodsId(target.getGoodsId());
+            t.setGoodsId(vo.getGoodsId());
             EptGoodsExpand expand = new EptGoodsExpand();
-            BeanUtils.copyProperties(t, expand);
+            CglibBeanCopierUtils.copyProperties(t, expand);
             return expand;
         }).collect(Collectors.toList());
         iEptGoodsExpandService.saveBatch(expands);
-        // todo 待迁移
-        SpringUtils.getBean(SendService.class).goodsUpdate(target);
+        // 批量更新关联的价签
+        iEptGoodsService.batchPush(vo);
         return vo;
     }
 
@@ -256,7 +255,6 @@ public class EptGoodsController {
      * @param updateSupport 是否支持更新操作
      * @param type          导入数据类型 import:导入商品信息 price:批量改价
      * @author mds
-     * @DateTime 2021年10月12日 上午11:33:32
      * 商品数据导入、批量改价
      */
     @ApiOperation("商品数据导入、批量改价")

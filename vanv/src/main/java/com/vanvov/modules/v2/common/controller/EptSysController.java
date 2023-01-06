@@ -6,8 +6,8 @@ import com.alibaba.excel.event.AnalysisEventListener;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.config.VanvServerConfig;
 import com.vanvov.common.constant.Constants;
-import com.vanvov.framework.config.ServerConfig;
 import com.vanvov.modules.v2.common.annotation.SuccessHandle;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -38,9 +38,9 @@ import java.util.Map;
 public class EptSysController {
     private final static String FORMAT = ".json";
 
-    private final ServerConfig config;
-
     public final LanguageISO languageISO;
+
+    private final VanvServerConfig config;
 
     @SuccessHandle
     @PostMapping("language")
@@ -53,6 +53,8 @@ public class EptSysController {
         Map<String, Map<String, Map<String, String>>> res = new HashMap<>();
         // 语言映射
         List<Map<String, String>> mLang = new ArrayList<>();
+
+        String preURL = config.getHttpPreURL() + Constants.RESOURCE_PREFIX;
 
         EasyExcel.read(file.getInputStream()).sheet(0).registerReadListener(new AnalysisEventListener<Map<Integer, String>>() {
             @Override
@@ -91,7 +93,6 @@ public class EptSysController {
             @Override
             public void doAfterAllAnalysed(AnalysisContext analysisContext) {
                 String dir = VanvConfig.getLanguagePath();
-                //#https://zhuanlan.zhihu.com/p/94703855
                 BufferedOutputStream out;
                 for (Map.Entry<String, Map<String, Map<String, String>>> entry : res.entrySet()) {
                     out = new BufferedOutputStream(new FileOutputStream(String.format("%s/%s%s", dir, entry.getKey(), FORMAT)));
@@ -122,7 +123,7 @@ public class EptSysController {
                         Map<String, String> tMap = new HashMap<>();
                         tMap.put("key", column);
                         tMap.put("value", t.get(i));
-                        tMap.put("resource", config.getUrlInIP() + Constants.RESOURCE_PREFIX + "/" + Constants.LANGUAGE_MAP_NAME + "/" + column + FORMAT);
+                        tMap.put("resource", preURL + "/" + Constants.LANGUAGE_MAP_NAME + "/" + column + FORMAT);
 
                         mLang.add(tMap);
                         res.put(column, new HashMap<>());

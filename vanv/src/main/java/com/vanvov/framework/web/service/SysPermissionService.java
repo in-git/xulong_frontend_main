@@ -1,12 +1,13 @@
 package com.vanvov.framework.web.service;
 
-import java.util.HashSet;
-import java.util.Set;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.system.service.ISysMenuService;
 import com.vanvov.system.service.ISysRoleService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * 用户权限处理

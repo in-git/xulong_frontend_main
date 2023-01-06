@@ -1,26 +1,30 @@
 package com.vanvov.modules.store.service;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.service.IService;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.vo.EptStoreVo;
+import com.vanvov.modules.v2.common.service.ICommonService;
 
 import java.util.List;
 
 /**
- * @description 门店业务层接口
  * @author vanv
- * @date 2022-12-27
  * @version 1.0
+ * @description 门店业务层接口
+ * @date 2022-12-27
  */
-public interface IEptStoreService extends IService<EptStore> {
+public interface IEptStoreService extends ICommonService<EptStore, EptStoreVo> {
     /**
-     * @param vo 查询条件
+     * 创建门店与门店账号
+     *
+     * @param vo 门店与账号
      */
-    IPage<EptStoreVo> mListPage(EptStoreVo vo);
+    EptStoreVo createStoreAccount(EptStoreVo vo);
 
     /**
-     * @param vo 查询条件
+     * 销毁门店与相关门店账号
+     *
+     * @param ids 门店与账号
      */
-    List<EptStoreVo> mList(EptStoreVo vo);
+    boolean destroyStoreAccount(List<Long> ids);
+
 }

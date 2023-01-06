@@ -138,14 +138,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     private String status;
 
     /**
-     * 价签图片（base64）
-     */
-    @ApiModelProperty("价签图片（base64）")
-    @FieldExecuteAttr(value = 1)
-    @ExcelProperty("价签图片（base64）")
-    private String tagPhoto;
-
-    /**
      * 此基站连接该价签的信号强度值（0-100）
      */
     @ApiModelProperty("此基站连接该价签的信号强度值（0-100）")
@@ -208,6 +200,13 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(value = 1)
     @NumberFormat("##.##")
     private BigDecimal centigrade;
+
+    /**
+     * 门店
+     */
+    @ApiModelProperty("所属门店")
+    @ExcelProperty("所属门店")
+    private Long deptId;
 
     @ApiModelProperty("基站信息")
     @ExcelIgnore

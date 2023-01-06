@@ -15,7 +15,6 @@ import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -66,7 +65,7 @@ public class EptGoodsFieldController {
         List<EptGoodsFieldVo> list = iEptGoodsFieldService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptGoodsFieldVo.class, "商品字段", null);
-            String name = "/" + UUID.randomUUID() + "_商品字段.xlsx" ;
+            String name = "/" + UUID.randomUUID() + "_商品字段.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
@@ -97,9 +96,7 @@ public class EptGoodsFieldController {
     @PreAuthorize("@ss.hasPermi('goods:field:add')")
     @PostMapping
     public Object add(@RequestBody EptGoodsFieldVo vo) {
-        EptGoodsField target = new EptGoodsField();
-        BeanUtils.copyProperties(vo, target);
-        if (!iEptGoodsFieldService.save(target)) {
+        if (!iEptGoodsFieldService.addVo(vo, EptGoodsField.class)) {
             throw new CustomException("商品字段添加失败");
         }
         return vo;
@@ -112,9 +109,7 @@ public class EptGoodsFieldController {
     @PreAuthorize("@ss.hasPermi('goods:field:edit')")
     @PutMapping
     public Object edit(@RequestBody EptGoodsFieldVo vo) {
-        EptGoodsField target = new EptGoodsField();
-        BeanUtils.copyProperties(vo, target);
-        if (!iEptGoodsFieldService.updateById(target)) {
+        if (!iEptGoodsFieldService.editVo(vo, EptGoodsField.class)) {
             throw new CustomException("商品字段修改失败");
         }
         return vo;
@@ -131,7 +126,7 @@ public class EptGoodsFieldController {
         if (!iEptGoodsFieldService.removeByIds(Arrays.asList(fieldIds))) {
             throw new CustomException("商品字段删除失败");
         }
-        return "商品字段删除成功" ;
+        return "商品字段删除成功";
     }
 
     /**

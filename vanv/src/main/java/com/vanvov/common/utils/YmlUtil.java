@@ -1,11 +1,11 @@
 package com.vanvov.common.utils;
 
+import org.yaml.snakeyaml.Yaml;
+
 import java.io.InputStream;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-
-import org.yaml.snakeyaml.Yaml;
 
 /**
  * yml配置读取工具

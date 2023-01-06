@@ -341,7 +341,7 @@ export default {
     };
   },
   created() {
-    this.t = this.$t("模板管理");
+    this.t = this.$t("模板模块");
     this.tc = this.$t("公共模块");
     this.getDicts("tag_color").then((response) => {
       this.tagColorOptions = response.data;
@@ -467,13 +467,13 @@ export default {
         if (valid) {
           if (this.form.templateId != null) {
             updateTemplate(this.form).then((response) => {
-              this.msgSuccess("修改成功");
+              this.msgSuccess(this.tc["修改成功"]);
               this.open = false;
               this.getList();
             });
           } else {
             addTemplate(this.form).then((response) => {
-              this.msgSuccess("新增成功");
+              this.msgSuccess(this.tc["新增成功"]);
               this.open = false;
               this.getList();
             });
@@ -485,8 +485,8 @@ export default {
     handleDelete(scope, col) {
       var ids = !scope.row ? this.ids : scope.row.templateId;
       this.$confirm(
-        '是否确认删除模板管理编号为"' + ids + '"的数据项?',
-        "警告",
+        this.tc["是否确认删除"],
+        this.tc["警告"],
         {
           confirmButtonText: this.t["确定"],
           cancelButtonText: this.t["取消"],
@@ -498,13 +498,13 @@ export default {
         })
         .then(() => {
           this.getList();
-          this.msgSuccess("删除成功");
+          this.msgSuccess(this.tc["删除成功"]);
         });
     },
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      this.$confirm("是否确认导出所有模板管理数据项?", "警告", {
+      this.$confirm("是否确认导出所有模板管理数据项?", this.tc["警告"], {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -523,7 +523,6 @@ export default {
     comColumns() {
       return this.columns.filter((item) => {
         item.label = this.t[item.label];
-        console.log( item.label);
         return item;
       });
     },

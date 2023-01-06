@@ -519,7 +519,7 @@ export default {
       let text = row.status === "0" ? "启用" : "停用";
       this.$confirm(
         '确认要"' + text + '""' + row.roleName + '"角色吗?',
-        "警告",
+        this.tc["警告"],
         {
           confirmButtonText: "确定",
           cancelButtonText: "取消",
@@ -673,14 +673,14 @@ export default {
           if (this.form.roleId != undefined) {
             this.form.menuIds = this.getMenuAllCheckedKeys();
             updateRole(this.form).then((response) => {
-              this.msgSuccess("修改成功");
+              this.msgSuccess(this.tc["修改成功"]);
               this.open = false;
               this.getList();
             });
           } else {
             this.form.menuIds = this.getMenuAllCheckedKeys();
             addRole(this.form).then((response) => {
-              this.msgSuccess("新增成功");
+              this.msgSuccess(this.tc["新增成功"]);
               this.open = false;
               this.getList();
             });
@@ -693,7 +693,7 @@ export default {
       if (this.form.roleId != undefined) {
         this.form.deptIds = this.getDeptAllCheckedKeys();
         dataScope(this.form).then((response) => {
-          this.msgSuccess("修改成功");
+          this.msgSuccess(this.tc["修改成功"]);
           this.openDataScope = false;
           this.getList();
         });
@@ -703,8 +703,8 @@ export default {
     handleDelete(row) {
       const roleIds = row.roleId || this.ids;
       this.$confirm(
-        '是否确认删除角色编号为"' + roleIds + '"的数据项?',
-        "警告",
+        this.tc["是否确认删除"],
+        this.tc["警告"],
         {
           confirmButtonText: "确定",
           cancelButtonText: "取消",
@@ -716,13 +716,13 @@ export default {
         })
         .then(() => {
           this.getList();
-          this.msgSuccess("删除成功");
+          this.msgSuccess(this.tc["删除成功"]);
         });
     },
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      this.$confirm("是否确认导出所有角色数据项?", "警告", {
+      this.$confirm("是否确认导出所有角色数据项?", this.tc["警告"], {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",

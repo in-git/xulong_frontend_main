@@ -1,23 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vanvov.modules.template.mapper.EptTemplateMapper">
-    <!-- 查询所有字段 -->
-    <resultMap id="BaseResultMap" type="com.vanvov.modules.template.domain.EptTemplate">
-        <id property="templateId" column="template_id"/>
-        <result property="templateCode" column="template_code"/>
-        <result property="autoNum" column="auto_num"/>
-        <result property="templateName" column="template_name"/>
-        <result property="templateResolution" column="template_resolution"/>
-        <result property="templateColor" column="template_color"/>
-        <result property="templateStatus" column="template_status"/>
-        <result property="templateData" column="template_data"/>
-        <result property="preview" column="preview"/>
-        <result property="scale" column="scale"/>
-        <result property="createBy" column="create_by"/>
-        <result property="createTime" column="create_time"/>
-        <result property="updateBy" column="update_by"/>
-        <result property="updateTime" column="update_time"/>
-    </resultMap>
+
     <!-- 查询列表字段 -->
     <resultMap id="VoResultMap" type="com.vanvov.modules.template.vo.EptTemplateVo">
         <id property="templateId" column="template_id"/>
@@ -31,12 +15,8 @@
         <result property="preview" column="preview"/>
         <result property="scale" column="scale"/>
         <result property="imgSrc" column="preview"/>
-
-        <association property="useNum"
-                     javaType="java.lang.Integer"
-                     select="com.vanvov.modules.priceTag.mapper.EptPriceTagMapper.getUseNum"
-                     column="template_id=template_id"/>
-        <!--尺寸描述-->
+        <result property="deptId" column="dept_id"/>
+        <!-- 尺寸 -->
         <association property="resolution"
                      javaType="com.vanvov.modules.resolution.vo.EptResolutionVo"
                      select="com.vanvov.modules.resolution.mapper.EptResolutionMapper.getResolution"
@@ -45,12 +25,11 @@
     <!-- 列表字段 -->
     <sql id="selectEptTemplateVo">
         template_id
-        , template_code , auto_num , template_name , template_resolution , template_color , template_status , template_data , preview , `scale` , create_by , create_time , update_by , update_time
+        , template_code , auto_num , template_name , template_resolution , template_color , template_status , template_data , preview , `scale` , dept_id , create_by , create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
-        select
-        template_id, template_code , template_name , template_resolution , template_color , template_status , preview
+        select template_id, template_name , template_resolution , template_color , template_status, preview , dept_id
         from ept_template
         <where>
             <if test="ew.templateCode != null  and ew.templateCode != ''">
@@ -67,6 +46,20 @@
             </if>
             <if test="ew.templateStatus != null  and ew.templateStatus != ''">
                 and template_status = #{ew.templateStatus}
+            </if>
+            <if test="ew.deptIds != null">
+                and dept_id
+                <choose>
+                    <when test="ew.deptIds.length &gt; 1">
+                        in
+                        <foreach collection="ew.deptIds" item="pid" separator="," open="(" close=")">
+                            #{pid}
+                        </foreach>
+                    </when>
+                    <otherwise>
+                        = #{ew.deptIds[0]}
+                    </otherwise>
+                </choose>
             </if>
         </where>
         <if test="ew.orderByColumn!=null">

@@ -1,12 +1,17 @@
 package com.vanvov.modules.goods.goods.service.impl;
 
-import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.google.zxing.WriterException;
+import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.common.utils.file.ImageDrawUtils;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
@@ -16,18 +21,27 @@ import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
-import com.vanvov.modules.v2.common.annotation.GenPageValue;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
+import com.vanvov.modules.template.json.EptCanvas;
+import com.vanvov.modules.template.json.EptTemplateBytes;
+import com.vanvov.modules.template.json.EptTemplateJson;
+import com.vanvov.modules.v2.common.annotation.GenParamValue;
+import com.vanvov.modules.v2.common.mqtt.service.SendService;
+import com.vanvov.modules.v2.common.utils.GoodsUtils;
 import com.vanvov.modules.v2.excel.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.v2.excel.vo.EptGoodsPriceUpdate;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 /**
@@ -44,12 +58,22 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
     private final IEptGoodsExpandService iEptGoodsExpandService;
 
+    private final EptPriceTagMapper priceTagMapper;
+
+    private final TokenService tokenService;
+
+    private final SendService sendService;
+
+    private final GoodsUtils goodsUtils;
+
+    private final ScheduledExecutorService executorService;
+
     /**
      * 商品 分页查询接口
      *
      * @param vo 查询条件
      */
-    @GenPageValue
+    @GenParamValue(scope = true)
     @Override
     public IPage<EptGoodsVo> mListPage(EptGoodsVo vo) {
         IPage<EptGoodsVo> page = new Page<>();
@@ -65,6 +89,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     /**
      * @param vo 查询条件
      */
+    @GenParamValue(scope = true)
     @Override
     public List<EptGoodsVo> mList(EptGoodsVo vo) {
         if (vo == null) new EptGoodsVo();
@@ -75,7 +100,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     @Override
     public EptGoodsVo getGoods(EptGoods obj) {
         EptGoodsVo goods = new EptGoodsVo();
-        BeanUtils.copyProperties(obj, goods);
+        CglibBeanCopierUtils.copyProperties(obj, goods);
 
         Map<Long, EptGoodsExpand> mExpand = iEptGoodsExpandService.list(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goods.getGoodsId())).stream().collect(Collectors.toMap(EptGoodsExpand::getFieldId, t -> t, (t1, t2) -> t1));
 
@@ -83,14 +108,75 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         List<EptGoodsField> list = iEptGoodsFieldService.list(wrapper);
         goods.setExpands(list.stream().map(t -> {
             EptGoodsExpandVo vo = new EptGoodsExpandVo();
-            BeanUtils.copyProperties(t, vo);
+            CglibBeanCopierUtils.copyProperties(t, vo);
             if (mExpand.containsKey(t.getFieldId())) {
-                BeanUtils.copyProperties(mExpand.get(t.getFieldId()), vo);
+                CglibBeanCopierUtils.copyProperties(mExpand.get(t.getFieldId()), vo);
             }
             return vo;
         }).collect(Collectors.toList()));
 
         return goods;
+    }
+
+    /**
+     * @param vo 批量更新价签
+     */
+    @Override
+    public void batchPush(EptGoodsVo vo) {
+        List<EptPriceTag> tags = priceTagMapper.selectList(new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getGoodsId, vo.getGoodsId()));
+        if (tags == null || tags.size() == 0) {
+            log.warn("没有查询到与商品[" + vo.getGoodsName() + "]绑定的价签");
+            return;
+        }
+        Map<Long, String> mStation = sendService.stationsMap(tags);
+        if (mStation.isEmpty()) return;
+        // 商品数据
+        EptGoods eptGoods = CglibBeanCopierUtils.copyProperties(vo, EptGoods.class);
+        Map<String, Object> obj = goodsUtils.goodsExpands(eptGoods);
+        for (EptPriceTag tag : tags) {
+            executorService.schedule(() -> {
+                EptTemplateJson json = sendService.readCacheTemplate(tag.getTemplateId());
+                if (json == null) {
+                    log.warn("价签[" + tag.getTagCode() + "]没有查询到模板数据");
+                    return;
+                }
+                // 绘制静态部分
+                EptCanvas canvas = json.getStage();
+                // 画布
+                BufferedImage image = ImageDrawUtils.drawCanvas(canvas.getWidth(), canvas.getHeight());
+                // 静态组件
+                List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawPubShape(json.getTemplateList(), canvas.getDeviceColor());
+                // 绘制动态部分
+                try {
+                    templateBytes.addAll(ImageDrawUtils.drawPrivateShape(json.getTemplateList(), canvas.getDeviceColor(), obj));
+                } catch (WriterException e) {
+                    log.error("模板渲染出错，请联系管理员", e);
+                    return;
+                }
+                // 渲染模板
+                ImageDrawUtils.drawBytesToCanvas(image, templateBytes);
+                // 图片
+                String src = sendService.tagFile(tag.getTagId(), image);
+                tag.setImgSrc(src);
+                if (priceTagMapper.updateById(tag) == 0) {
+                    log.error("价签[" + tag.getTagCode() + "]信息更新错误");
+                    return;
+                }
+                // 查询基站
+                String num = mStation.get(tag.getStationId());
+                if (StringUtils.isBlank(num)) {
+                    log.warn("价签未绑定基站");
+                    return;
+                }
+                // 翻转角度
+                int degree = sendService.degree(tag.getTagResolution());
+
+                String str = sendService.tagBitFile(tag.getTagId(), image, degree, canvas.getDeviceColor());
+
+                sendService.sendTagImage(eptGoods, tag, num, str);
+
+            }, 100, TimeUnit.MILLISECONDS);
+        }
     }
 
     @Override
@@ -212,6 +298,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             String message = failure.toString();
             throw new CustomException(MessageUtils.message("goods.excel.error.message", goodsList.size(), message.substring(0, message.length() - 1)));
         }
+        // 门店
+        SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
         // 有效的扩展字段
         Map<String, Long> mFields = iEptGoodsFieldService.list(new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getStatus, "0")).stream().collect(Collectors.toMap(EptGoodsField::getFieldName, EptGoodsField::getFieldId, (v1, v2) -> v1));
         // 执行成功数量
@@ -219,11 +307,12 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         // 写入操作
         for (EptGoodsImportTemplateVo vo : list) {
 
-            EptGoods goods = BeanUtil.toBean(vo, EptGoods.class);
+            EptGoods goods = CglibBeanCopierUtils.copyProperties(vo, EptGoods.class);
 
             EptGoods eptGoods = mGoods.get(vo.getBarCode());
             // 做新增操作
             if (eptGoods == null) {
+                goods.setDeptId(sysUser.getDeptId());
                 // 新增
                 goods.setCreateBy(username);
                 if (!save(goods)) {

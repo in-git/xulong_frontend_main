@@ -1,6 +1,7 @@
 package com.vanvov.modules.v2.common.vo;
 
 import com.alibaba.excel.annotation.ExcelIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.Setter;
@@ -51,4 +52,11 @@ public class PramsVo {
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private Map<String, Object> params = new HashMap<>();
+
+    /**
+     * 根据门店查询数据的参数
+     */
+    @ExcelIgnore
+    @JsonIgnore
+    private Long[] deptIds;
 }

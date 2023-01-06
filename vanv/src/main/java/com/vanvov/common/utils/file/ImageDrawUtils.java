@@ -1,12 +1,6 @@
 package com.vanvov.common.utils.file;
 
 import cn.hutool.core.img.ImgUtil;
-import cn.hutool.core.io.FileUtil;
-import cn.hutool.core.util.IdUtil;
-import cn.hutool.core.util.StrUtil;
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
-import com.alibaba.fastjson.TypeReference;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.EncodeHintType;
 import com.google.zxing.Writer;
@@ -17,12 +11,10 @@ import com.google.zxing.common.BitMatrix;
 import com.google.zxing.oned.Code128Writer;
 import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
-import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
-import com.vanvov.common.utils.DateUtils;
-import com.vanvov.modules.template.domain.EmbeddedRegion;
 import com.vanvov.modules.template.json.*;
+import com.vanvov.modules.v2.common.utils.FileUtils;
+import com.vanvov.modules.v2.common.utils.StrUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
@@ -32,13 +24,11 @@ import java.awt.*;
 import java.awt.font.TextAttribute;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
-import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.text.AttributedString;
 import java.util.List;
 import java.util.*;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -125,23 +115,24 @@ public class ImageDrawUtils {
                 RGBTriple currentPixel = image[y][x];
                 byte index = findNearestColor(currentPixel, palette);
                 bytes[y][x] = index;
-
+                // RGB 三通道
                 for (int i = 0; i < 3; i++) {
+                    // 当前像素颜色通道与目标颜色通道的差值
                     int error = (currentPixel.channels[i] & 0xff) - (palette[index].channels[i] & 0xff);
-                    if (x + 1 < image[0].length) {
+                    // 第y行x+1列
+                    if (x + 1 < image[y].length) {
                         image[y][x + 1].channels[i] = plus_truncate_uchar(image[y][x + 1].channels[i], (error * 7) >> 4);
-                    }
-                    if (y + 1 < image.length) {
-                        if (x - 1 > 0) {
-                            image[y + 1][x - 1].channels[i] = plus_truncate_uchar(image[y + 1][x - 1].channels[i], (error * 3) >> 4);
-                        }
-                        image[y + 1][x].channels[i] = plus_truncate_uchar(image[y + 1][x].channels[i], (error * 5) >> 4);
-                        if (x + 1 < image[0].length) {
-                            image[y + 1][x + 1].channels[i] = plus_truncate_uchar(image[y + 1][x + 1].channels[i], (error) >> 4);
+                        // y+1行
+                        if (y + 1 < image.length) {
+                            image[y + 1][x].channels[i] = plus_truncate_uchar(image[y + 1][x].channels[i], (error * 4) >> 4);
+                            image[y + 1][x + 1].channels[i] = plus_truncate_uchar(image[y + 1][x + 1].channels[i], error >> 4);
+                            if (x - 1 > 0) {
+                                image[y + 1][x - 1].channels[i] = plus_truncate_uchar(image[y + 1][x - 1].channels[i], (error * 3) >> 4);
+                                image[y][x - 1].channels[i] = plus_truncate_uchar(image[y][x - 1].channels[i], (error * 7) >> 4);
+                            }
                         }
                     }
                 }
-
             }
         }
         return bytes;
@@ -191,18 +182,21 @@ public class ImageDrawUtils {
 
 
     /**
-     * @param a
-     * @param b
+     * @param a R/G/B 单通道颜色值
+     * @param b 偏移量
      * @return
      */
     private static byte plus_truncate_uchar(byte a, int b) {
+        // 黑色
         if ((a & 0xff) + b < 0) {
             return 0;
-        } else if ((a & 0xff) + b > 255) {
-            return (byte) 255;
-        } else {
-            return (byte) (a + b);
         }
+        // 白色
+        if ((a & 0xff) + b > 255) {
+            return (byte) 0xff;
+        }
+        // 0 < rgb < 255
+        return (byte) (a + b);
     }
 
     /**
@@ -235,7 +229,7 @@ public class ImageDrawUtils {
      * @param type  颜色 0灰色  1黑白 2红白  3 黄白
      * @return 二值化后的图
      */
-    public static BufferedImage extractImagePixels(BufferedImage image, int type) {
+    private static BufferedImage extractImagePixels(BufferedImage image, int type) {
         int width = image.getWidth();
         int height = image.getHeight();
 
@@ -286,42 +280,8 @@ public class ImageDrawUtils {
 
             }
         }
-
-        // 降噪
-/*        if (type == 1) {
-            for (int i = 3; i < width; i += 3) {
-                for (int j = 3; j < height; j += 3) {
-                    // 黑点个数
-                    int count = 0;
-                    // 计算黑点个数
-                    for (int x = i - 3; (x < i + 3) && (x < width); x++) {
-                        for (int y = j - 3; (y < j + 3) && (y < height); y++) {
-                            int pixel = cache.getRGB(x, y);
-                            int rx = (pixel >> 16) & 0xff;
-                            int gx = (pixel >> 8) & 0xff;
-                            int bx = pixel & 0xff;
-                            // 黑点
-                            if (findNearestColor(new RGBTriple(rx, gx, bx), new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255)}) == 0)
-                                count++;
-                        }
-                    }
-
-                    for (int x = i - 3; (x < i + 3) && (x < width); x++) {
-                        for (int y = j - 3; (y < j + 3) && (y < height); y++) {
-
-                            if (count < 3) {
-                                cache.setRGB(x, y, (255 << 24) | (255 << 16) | (255 << 8) | 255);
-                            }
-
-                        }
-                    }
-
-                }
-            }
-        }*/
         return cache;
     }
-
 
     /**
      * 颜色转换
@@ -505,6 +465,108 @@ public class ImageDrawUtils {
     }
 
     /**
+     * @param g2d        绘制对象
+     * @param attr       文本属性
+     * @param font       字体
+     * @param textColor  文本颜色
+     * @param bgColor    背景色
+     * @param decoration 划线
+     * @param offsetX    横坐标偏移量
+     * @param offsetY    纵坐标偏移量
+     */
+    private static void drawText(Graphics2D g2d, AttributedString attr, Font font, Color textColor, Color bgColor, String decoration, int offsetX, int offsetY) {
+
+        attr.addAttribute(TextAttribute.FONT, font);
+        attr.addAttribute(TextAttribute.FOREGROUND, textColor);
+        attr.addAttribute(TextAttribute.BACKGROUND, bgColor);
+
+        if ("underline".equalsIgnoreCase(decoration)) {
+            attr.addAttribute(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+        }
+        if ("line-through".equalsIgnoreCase(decoration)) {
+            attr.addAttribute(TextAttribute.STRIKETHROUGH, TextAttribute.STRIKETHROUGH_ON);
+        }
+        // 消除文字锯齿
+        //g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        // 消除画图锯
+        g2d.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_DEFAULT);
+        // 绘制文本
+        g2d.drawString(attr.getIterator(), offsetX, offsetY);
+    }
+
+    /**
+     * 横坐标偏移量计算
+     *
+     * @param flex   对齐方式
+     * @param width  宽度
+     * @param tWidth 文本宽度
+     */
+    private static int offsetX(String flex, int width, int tWidth) {
+        switch (flex) {
+            // 左对齐
+            case "flex-q":
+            case "flex-a":
+            case "flex-z":
+                return 0;
+            // 中对齐
+            case "flex-w":
+            case "flex-s":
+            case "flex-x":
+                return (width - tWidth) / 2;
+            // 右对齐
+            default:
+                return width - tWidth;
+        }
+    }
+
+    /**
+     * 纵坐标偏移量计算
+     *
+     * @param flex     对齐方式
+     * @param height   高度
+     * @param fontSize 字体大小
+     */
+    private static int offsetY(String flex, int height, int fontSize) {
+        switch (flex) {
+            // 上对齐
+            case "flex-q":
+            case "flex-w":
+            case "flex-e":
+                return fontSize + 1;
+            // 中对齐
+            case "flex-a":
+            case "flex-s":
+            case "flex-d":
+                return (height + fontSize) / 2;
+            // 下对齐
+            default:
+                return height - 1;
+        }
+    }
+
+    /**
+     * @param flex 纵向对齐方式
+     * @return 0上 1中 2下
+     */
+    private static int flexY(String flex) {
+        switch (flex) {
+            // 上对齐
+            case "flex-q":
+            case "flex-w":
+            case "flex-e":
+                return 0;
+            // 中对齐
+            case "flex-z":
+            case "flex-x":
+            case "flex-c":
+                return 2;
+            // 下对齐
+            default:
+                return 1;
+        }
+    }
+
+    /**
      * @param element 文本组件信息
      * @link <a href="https://www.jianshu.com/p/9c6e86672618">...</a>
      */
@@ -519,16 +581,16 @@ public class ImageDrawUtils {
         // 默认字体大小
         int fontSize = 12;
         // 字号必须为整数
-        if (Pattern.matches("[0-9]+", element.getFontSize())) {
+        if (StrUtils.isInteger(element.getFontSize())) {
             int integer = Integer.parseInt(element.getFontSize());
             fontSize = integer == 0 ? 12 : integer;
         }
-        int width = element.getWidth();
-        int height = element.getHeight();
-
+        // 画布宽度，最小一个字符宽度
+        int width = Math.max(element.getWidth(), fontSize);
+        // 画布高度，最小一个字符高度
+        int height = Math.max(element.getHeight(), fontSize);
+        // 画布
         BufferedImage buffer = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
-        //underline、line-through
-        String decoration = element.getDecoration();
 
         int fontStyle = Font.PLAIN;
         if ("italic".equalsIgnoreCase(element.getFontStyle())) {
@@ -538,31 +600,77 @@ public class ImageDrawUtils {
             fontStyle += Font.BOLD;
         }
 
+        // 九宫格对齐方式
+        String flex = element.getPosition();
+        // 中划线/下划线
+        String line = element.getDecoration();
+        // 字体
         Font font = new Font(StringUtils.isBlank(element.getFontFamily()) ? DEFAULT_TEXT_FONT_FAMILY : element.getFontFamily(), fontStyle, fontSize);
-        // 给文本设置样式
-        AttributedString attr = new AttributedString(text);
-        attr.addAttribute(TextAttribute.FONT, font);
-        attr.addAttribute(TextAttribute.FOREGROUND, textColor);
-        attr.addAttribute(TextAttribute.BACKGROUND, bgColor);
 
-        if ("underline".equalsIgnoreCase(decoration)) {
-            attr.addAttribute(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
-        }
-        if ("line-through".equalsIgnoreCase(decoration)) {
-            attr.addAttribute(TextAttribute.STRIKETHROUGH, TextAttribute.STRIKETHROUGH_ON);
-        }
         Graphics2D g2d = buffer.createGraphics();
+        // 设置背景色
+        g2d.setColor(bgColor);
         g2d.fillRect(0, 0, width, height);
         // 度量字体
         FontMetrics metrics = g2d.getFontMetrics(font);
-        
-        int t = metrics.stringWidth(text);
-        // 消除文字锯齿
-        g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-        // 消除画图锯
-        g2d.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_DEFAULT);
-
-        g2d.drawString(attr.getIterator(), (width - t) / 2, height / 2 + 3);
+        // 字符串总宽度
+        int tWidth = metrics.stringWidth(text);
+        // 绘制偏移量
+        int offsetX, offsetY;
+        // 在画布范围内或不换行
+        if (tWidth <= width || !element.isWrap()) {
+            AttributedString attr = new AttributedString(text);
+            // 横轴偏移量
+            offsetX = offsetX(flex, width, tWidth);
+            // 纵轴偏移量
+            offsetY = offsetY(flex, height, fontSize);
+            // 绘制文本
+            drawText(g2d, attr, font, textColor, bgColor, line, offsetX, offsetY);
+        } else {
+            int tSize = 0, index = 0;
+            // 换行全部左对齐
+            offsetX = 0;
+            List<String> stringList = new ArrayList<>();
+            // 文本换行计算
+            for (int i = 0; i < text.length(); i++) {
+                // 默认字间距 + 字符宽度(单字节算半个字符)
+                int cacheSize = 1 + (text.charAt(i) < 0x80 ? fontSize / 2 : fontSize);
+                tSize += cacheSize;
+                if (tSize < width) {
+                    if ((i + 1) != text.length()) continue;
+                    // 最后一行
+                    stringList.add(text.substring(index));
+                }
+                // 换行
+                if (tSize >= width) {
+                    stringList.add(text.substring(index, i + (tSize > width ? 0 : 1)));
+                    index = i + (tSize > width ? 0 : 1);
+                    tSize = cacheSize;
+                }
+            }
+            // 总行数
+            int size = stringList.size();
+            // 对齐方式
+            int flexY = flexY(flex);
+            // 中对齐
+            if (flexY == 1) {
+                // fixme 文本行间距与字间距偏移量
+                // 中间位置
+                int offset = offsetY(flex, height, fontSize);
+                float center = size / 2f;
+                for (int i = 0; i < size; i++) {
+                    AttributedString attr = new AttributedString(stringList.get(i));
+                    offsetY = offset - (int) ((center - i) * fontSize);
+                    drawText(g2d, attr, font, textColor, bgColor, line, offsetX, offsetY);
+                }
+            } else {
+                for (int i = 0; i < size; i++) {
+                    AttributedString attr = new AttributedString(stringList.get(flexY == 0 ? i : (size - 1 - i)));
+                    offsetY = offsetY(flex, height, fontSize) + ((flexY == 0 ? i : -i) * fontSize);
+                    drawText(g2d, attr, font, textColor, bgColor, line, offsetX, offsetY);
+                }
+            }
+        }
         g2d.dispose();
         return buffer;
     }
@@ -575,22 +683,14 @@ public class ImageDrawUtils {
      */
     private static List<EptTemplateBytes> drawElements(List<EptElement> elements, String deviceColor) throws WriterException {
         List<EptTemplateBytes> eptTemplateBytes = new ArrayList<>();
-        EptTemplateBytes templateByte;
         for (EptElement element : elements) {
-            // 可绘制的图形
+            // 支持绘制的图形
             String type = element.getType();
-
-            templateByte = new EptTemplateBytes();
-            templateByte.setX(element.getX());
-            templateByte.setY(element.getY());
-            templateByte.setZ(element.getZ());
             // 文本
             if ("text".equalsIgnoreCase(type) || "d-text".equalsIgnoreCase(type)) {
                 if (element.getText() == null || element.getText().length() == 0) continue;
                 BufferedImage image = drawText(element);
-                if (image == null) continue;
-                templateByte.setBuffer(image);
-                eptTemplateBytes.add(templateByte);
+                eptTemplateBytes.add(new EptTemplateBytes(element, image));
                 continue;
             }
             // 条码
@@ -600,9 +700,8 @@ public class ImageDrawUtils {
                 eptBarCode.setWidth(element.getWidth());
                 eptBarCode.setHeight(element.getHeight());
 
-                BufferedImage barCode = drawBarCode(element.getBarCode());
-                templateByte.setBuffer(barCode);
-                eptTemplateBytes.add(templateByte);
+                BufferedImage barCode = drawBarCode(eptBarCode);
+                eptTemplateBytes.add(new EptTemplateBytes(element, barCode));
                 continue;
             }
             // 二维码
@@ -612,40 +711,57 @@ public class ImageDrawUtils {
                 eptQrCode.setSize(element.getWidth());
 
                 BufferedImage qrCode = drawQRCode(eptQrCode);
-                templateByte.setBuffer(qrCode);
-                eptTemplateBytes.add(templateByte);
+                eptTemplateBytes.add(new EptTemplateBytes(element, qrCode));
                 continue;
             }
             // 矩形
             if ("rect".equalsIgnoreCase(type)) {
                 BufferedImage shape = drawShape(element);
-                templateByte.setBuffer(shape);
-                eptTemplateBytes.add(templateByte);
+                eptTemplateBytes.add(new EptTemplateBytes(element, shape));
                 continue;
             }
             // 图片
             if ("image".equalsIgnoreCase(type)) {
                 BufferedImage image = drawImage(element, deviceColor);
-                if (image == null) continue;
-                templateByte.setBuffer(image);
-                eptTemplateBytes.add(templateByte);
+                eptTemplateBytes.add(new EptTemplateBytes(element, image));
             }
         }
-        return eptTemplateBytes;
+        return eptTemplateBytes.stream().filter(t -> t.getBuffer() != null).collect(Collectors.toList());
     }
 
     /**
-     * @param json    模板数据
-     * @param preview 绘制预览
+     * 将图形绘制到画布中
+     *
+     * @param buffer        画布
+     * @param templateBytes 绘制图形
      */
+    public static void drawBytesToCanvas(BufferedImage buffer, List<EptTemplateBytes> templateBytes) {
+        Graphics2D g2d = buffer.createGraphics();
+        // 按图层排序在绘制，防止错位
+        templateBytes.stream().sorted(Comparator.comparingInt(EptTemplateBytes::getZ)).forEach(t -> g2d.drawImage(t.getBuffer(), t.getX(), t.getY(), null));
+        // 关闭绘制对象
+        g2d.dispose();
+    }
 
-    public static BufferedImage drawElements(@NotNull(message = "template json not be null") EptTemplateJson json, boolean preview) {
-        EptCanvas canvas = json.getStage();
-        if (canvas == null) {
-            throw new CustomException("JSON not found canvas data！");
+    /**
+     * @param bytes         画布数据
+     * @param templateBytes 绘制图形
+     */
+    public static BufferedImage drawBytesToCanvas(byte[] bytes, List<EptTemplateBytes> templateBytes) throws IOException {
+        try (ByteArrayInputStream input = new ByteArrayInputStream(bytes)) {
+            BufferedImage buffer = ImageIO.read(input);
+            drawBytesToCanvas(buffer, templateBytes);
+            return buffer;
         }
-        int width = canvas.getWidth();
-        int height = canvas.getHeight();
+    }
+
+    /**
+     * 绘制画布
+     *
+     * @param width  画布宽度
+     * @param height 画布高度
+     */
+    public static BufferedImage drawCanvas(int width, int height) {
         // 画布
         BufferedImage buffer = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         // 画笔
@@ -654,288 +770,121 @@ public class ImageDrawUtils {
         g2d.setColor(Color.WHITE);
         // 矩形画布
         g2d.fillRect(0, 0, width, height);
-        // 没有图形需要绘制
-        List<EptElement> elementList = json.getTemplateList();
-        if (elementList == null || elementList.size() == 0) {
-            log.warn("not found any element!");
-            g2d.dispose();
-            return buffer;
-        }
-        // 预览绘制
-        elementList = elementList.stream().filter(t -> {
+        // 关闭绘制对象
+        g2d.dispose();
+        // 返回画布
+        return buffer;
+    }
+
+    /**
+     * 绘制动态部分
+     *
+     * @param elementList 绘制形状集合
+     * @param deviceColor 目标设备颜色
+     * @param obj         填充数据
+     */
+    public static List<EptTemplateBytes> drawPrivateShape(List<EptElement> elementList, String deviceColor, Map<String, Object> obj) throws WriterException {
+        // 过滤出静态部分
+        elementList = Optional.ofNullable(elementList).orElse(Collections.emptyList()).stream().filter(t -> {
             String type = t.getType();
-            // 为设定的行为不绘制
+            // 未设定的类型
             if (StringUtils.isBlank(type)) return false;
-            // 预览绘制或静态绘制
-            return !type.startsWith("d-") || preview;
+            // 绘制动态图形
+            return type.startsWith("d-");
+        }).peek(t -> {
+            String value = " ";
+            String name = t.getFieldName();
+            if (obj.containsKey(name)) {
+                value = String.valueOf(Optional.ofNullable(obj.get(name)).orElse(" "));
+            }
+            String type = t.getType();
+            if ("d-barcode".equalsIgnoreCase(type)) {
+                t.getBarCode().setBarText(value);
+                return;
+            }
+            if ("d-qrcode".equalsIgnoreCase(type)) {
+                t.getQrCode().setContext(value);
+                return;
+            }
+            String text = t.getText();
+            // 替换商品内容
+            t.setText(text.replaceAll("\\{\\{.+}}", value));
         }).collect(Collectors.toList());
 
-        if (elementList.size() == 0) {
-            log.warn("not found any element or static element!");
-            g2d.dispose();
-            return buffer;
+        return drawElements(elementList, deviceColor);
+    }
+
+    /**
+     * 绘制静态部分
+     *
+     * @param elementList 绘制形状集合
+     * @param deviceColor 目标设备颜色
+     */
+    public static List<EptTemplateBytes> drawPubShape(List<EptElement> elementList, String deviceColor) {
+        // 过滤出静态部分
+        elementList = Optional.ofNullable(elementList).orElse(Collections.emptyList()).stream().filter(t -> {
+            String type = t.getType();
+            // 未设定的类型
+            if (StringUtils.isBlank(type)) return false;
+            // 绘制静态图形
+            return !type.startsWith("d-");
+        }).collect(Collectors.toList());
+        try {
+            return drawElements(elementList, deviceColor);
+        } catch (WriterException e) {
+            throw new CustomException("json write to image error!", e);
         }
+    }
+
+    /**
+     * @param json 模板数据
+     */
+    public static BufferedImage drawPreview(@NotNull(message = "template json not be null") EptTemplateJson json) {
+        // 画布属性
+        EptCanvas canvas = json.getStage();
+        if (canvas == null) {
+            throw new CustomException("stage not be null");
+        }
+        // 画布
+        BufferedImage buffer = drawCanvas(canvas.getWidth(), canvas.getHeight());
+
+        List<EptElement> elementList = Optional.ofNullable(json.getTemplateList()).orElse(Collections.emptyList());
         // 设备颜色
         String deviceColor = canvas.getDeviceColor();
         try {
             List<EptTemplateBytes> templateBytes = drawElements(elementList, deviceColor);
-            // 按图层排序在绘制，防止错位
-            templateBytes.stream().sorted(Comparator.comparingInt(EptTemplateBytes::getZ)).forEach(t -> g2d.drawImage(t.getBuffer(), t.getX(), t.getY(), null));
+            if (templateBytes.size() == 0) {
+                log.warn(canvas.getName() + " not canvas any shape");
+            } else {
+                drawBytesToCanvas(buffer, templateBytes);
+            }
         } catch (WriterException e) {
             throw new CustomException("json write to image error!", e);
-        } finally {
-            g2d.dispose();
         }
         return buffer;
     }
 
     /**
-     * @param templates 模板数据
-     * @param goods     商品数据
-     * @param image     临时图片
-     */
-    public static void json2image(List<EmbeddedRegion> templates, Map<String, Object> goods, BufferedImage image) throws IllegalAccessException, NoSuchFieldException, IOException, WriterException {
-        // 静态信息
-        if (image == null) {
-            throw new CustomException("请传入静态绘制信息");
-        }
-        // 没有动态属性需要绘制
-        if (templates == null || templates.isEmpty()) return;
-        //没有额外的动态属性值
-        if (goods == null) return;
-        // 拷贝一份操作
-        List<EmbeddedRegion> templateList = JSON.parseArray(JSON.toJSONString(templates), EmbeddedRegion.class);
-
-        Graphics2D g2d = image.createGraphics();
-
-        String shapeType;
-        for (EmbeddedRegion template : templateList) {
-            shapeType = template.getShapeClass();
-            // 条形码
-            if ("d-barcode".equalsIgnoreCase(shapeType)) {
-                String code = (String) goods.get(template.getFieldCode());
-                template.setText(StrUtil.isNotEmpty(code) ? code : "http://www.xl-scan.cn/");
-
-                EptBarCode eptBarCode = JSON.parseObject(template.getJsonBarcode().toJSONString(), EptBarCode.class);
-                eptBarCode.setWidth(template.getWidth());
-                eptBarCode.setHeight(template.getHeight());
-                eptBarCode.setBarText(template.getText());
-
-                BufferedImage barCode = drawBarCode(eptBarCode);
-
-                g2d.drawImage(barCode, template.getOffsetX(), template.getOffsetY(), null);
-                continue;
-            }
-            //  二维码
-            if ("d-qrcode".equalsIgnoreCase(shapeType)) {
-                String url = (String) goods.get(template.getFieldCode());
-                template.setText(StrUtil.isNotEmpty(url) ? url : "http://www.xl-scan.cn/");
-
-                EptQrCode eptQrCode = JSON.parseObject(template.getJsonQrcode().toJSONString(), EptQrCode.class);
-                eptQrCode.setSize(template.getWidth());
-                eptQrCode.setContext(template.getText());
-
-                BufferedImage qrCode = drawQRCode(eptQrCode);
-                g2d.drawImage(qrCode, template.getOffsetX(), template.getOffsetY(), null);
-                continue;
-            }
-            if ("d-text".equalsIgnoreCase(shapeType)) {
-                String text = template.getText();
-                //todo
-                if (!goods.isEmpty()) {
-                    String name = template.getFieldCode();
-                    String value = " ";
-                    if (goods.containsKey(name)) {
-                        Object obj = goods.get(name);
-                        value = obj == null ? " " : String.valueOf(obj);
-                    }
-                    // 替换商品内容
-                    text = text.replaceAll("\\{\\{.+}}", value);
-                }
-                template.setText(text);
-                ImageBackendingUtils.textDraw(image, template);
-            }
-        }
-        g2d.dispose();
-    }
-
-    /**
-     * @param object 绘图JSON对象
-     * @return 动态属性
-     */
-    public static List<EmbeddedRegion> json2templates(JSONObject object) {
-
-        if (object == null || object.isEmpty()) {
-            return new ArrayList<>();
-        }
-
-        if (!object.containsKey("templateList")) {
-            return new ArrayList<>();
-        }
-        //  读取图形信息
-        List<EmbeddedRegion> templates = object.getObject("templateList", new TypeReference<List<EmbeddedRegion>>() {
-        });
-
-        templates = templates.stream().sorted(Comparator.comparingInt(EmbeddedRegion::getZOrder)).collect(Collectors.toList());
-
-        return templates.stream().filter(t -> "d-text".equalsIgnoreCase(t.getShapeClass()) || "d-qrcode".equalsIgnoreCase(t.getShapeClass()) || "d-barcode".equalsIgnoreCase(t.getShapeClass())).collect(Collectors.toList());
-    }
-
-    /**
-     * 根据json描述绘制图片
-     *
-     * @param object  模板信息
-     * @param dynamic 是否生成动态模板[默认值]
-     * @return 返回图片信息
-     * @author HuangYongLang
-     * @date 2022/11/23
-     */
-    public static BufferedImage json2image(JSONObject object, boolean dynamic) throws NoSuchFieldException, IllegalAccessException, IOException, WriterException {
-        if (object == null || object.isEmpty()) {
-            throw new CustomException("接收到的JSON为空");
-        }
-        if (!(object.containsKey("stage") && object.containsKey("templateList"))) {
-            throw new CustomException("JSON中没有绘制信息");
-        }
-
-        JSONObject stage = object.getJSONObject("stage");
-
-        int width = stage.getIntValue("w");
-        int height = stage.getIntValue("h");
-        // 设备颜色
-        String deviceColor = stage.getString("deviceColor");
-        //  创建画布
-        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_BGR);
-        //  创建画笔
-        Graphics2D g2d = image.createGraphics();
-        //  填充底色
-        g2d.setColor(Color.WHITE);
-        g2d.fillRect(0, 0, width, height);
-        //  读取图形信息
-        List<EmbeddedRegion> templates = object.getObject("templateList", new TypeReference<List<EmbeddedRegion>>() {
-        });
-
-        templates = templates.stream().sorted(Comparator.comparingInt(EmbeddedRegion::getZOrder)).collect(Collectors.toList());
-
-        String shapeType;
-        for (EmbeddedRegion template : templates) {
-            shapeType = template.getShapeClass();
-            // 矩形
-            if ("rect".equalsIgnoreCase(shapeType)) {
-                ImageBackendingUtils.shapeDraw(image, template);
-                continue;
-            }
-            // 文本
-            if ("text".equalsIgnoreCase(shapeType)) {
-                ImageBackendingUtils.textDraw(image, template);
-                continue;
-            }
-            // 静态条形码
-            if ("barcode".equalsIgnoreCase(shapeType)) {
-                template.setText("http://www.xl-scan.cn/");
-                EptBarCode eptBarCode = JSON.parseObject(template.getJsonBarcode().toJSONString(), EptBarCode.class);
-                eptBarCode.setWidth(template.getWidth());
-                eptBarCode.setHeight(template.getHeight());
-                BufferedImage barCode = drawBarCode(eptBarCode);
-                g2d.drawImage(barCode, template.getOffsetX(), template.getOffsetY(), null);
-                continue;
-            }
-            //  静态二维码
-            if ("qrcode".equalsIgnoreCase(shapeType)) {
-                template.setText("http://www.xl-scan.cn/");
-                EptQrCode eptQrCode = JSON.parseObject(template.getJsonQrcode().toJSONString(), EptQrCode.class);
-                eptQrCode.setSize(template.getWidth());
-                BufferedImage qrCode = drawQRCode(eptQrCode);
-                g2d.drawImage(qrCode, template.getOffsetX(), template.getOffsetY(), null);
-                continue;
-            }
-            // 图片
-            if ("image".equalsIgnoreCase(shapeType)) {
-                //  base64转字节
-                BufferedImage read = drawImageByBase64(template.getBase64());
-                if (read == null) continue;
-
-                //  图片分层
-                BufferedImage buffered = new BufferedImage(read.getWidth(), read.getHeight(), BufferedImage.TYPE_INT_BGR);
-                if ("黑白红".equals(deviceColor)) {
-                    floydSteinberg(read, buffered, PALETTE_BWR);
-                } else {
-                    floydSteinberg(read, buffered, "黑白黄".equals(deviceColor) ? PALETTE_BWY : PALETTE_BW);
-                }
-
-                //缩放图片
-                Image img = buffered.getScaledInstance(template.getWidth(), template.getHeight(), Image.SCALE_SMOOTH);
-                //  将图片绘制到画布中
-                g2d.drawImage(img, template.getOffsetX(), template.getOffsetY(), null);
-            }
-        }
-
-        if (dynamic) {
-            List<EmbeddedRegion> collect = templates.stream().filter(t -> "d-text".equalsIgnoreCase(t.getShapeClass()) || "d-qrcode".equalsIgnoreCase(t.getShapeClass()) || "d-barcode".equalsIgnoreCase(t.getShapeClass())).collect(Collectors.toList());
-            json2image(collect, new HashMap<>(), image);
-        }
-
-        // 释放画笔
-        g2d.dispose();
-        return image;
-    }
-
-
-    /**
-     * @param image  图片信息
-     * @param type   图片类型
-     * @param degree 翻转度数
+     * @param image    图片信息
+     * @param colorStr 颜色
+     * @param degree   翻转度数
+     * @param name     文件名
+     * @param path     文件路径
+     * @param cropPath 截断路径
      * @return 图片访问路径
      */
-    public static String imageToUrl(BufferedImage image, String type, String ip, int degree, String name) {
-        type = StrUtil.isEmpty(type) ? IMAGE_FORMAT : type;
-        String pre = VanvConfig.getProfile();
-
-        StringBuilder builder = new StringBuilder();
-        try {
-            // 翻转
-            image = (BufferedImage) ImgUtil.rotate(image, degree);
-            // 抖动处理
-            floydSteinberg(image, image, PALETTE_BWR);
-            //  黑白
-            BufferedImage bw = extractImagePixels(image, 1);
-            //  红白
-            BufferedImage rw = extractImagePixels(image, 2);
-            // 文件目录
-            String dir = String.format("%s/%s/", VanvConfig.getUploadPath(), DateUtils.datePath());
-            FileUtil.mkdir(dir);
-
-            // 文件名
-            String firstName = name == null ? IdUtil.fastUUID() : name;
-            for (int i = 0; i < 2; i++) {
-                String fileName = String.format("%s_%d.%s", firstName, i + 1, type);
-                File file = FileUtil.touch(dir, fileName);
-                ImageIO.write(i == 0 ? bw : rw, type, file);
-                builder.append(ip).append(Constants.RESOURCE_PREFIX).append(dir.replace(pre, "")).append(fileName).append("#");
-            }
-            // 移除末尾的#号
-            return builder.substring(0, builder.length() - 1);
-
-        } catch (IOException e) {
-            throw new CustomException("图片写入拆分错误");
+    public static String[] extractImage2bit(BufferedImage image, String colorStr, int degree, Object name, String path, String cropPath) {
+        // 翻转
+        image = (BufferedImage) ImgUtil.rotate(image, degree);
+        // 抖动处理
+        floydSteinberg(image, image, PALETTE_BWR);
+        String[] strings = new String[2];
+        // 拆成两张图
+        for (int i = 0; i < 2; i++) {
+            BufferedImage cache = extractImagePixels(image, i + 1);
+            String str = FileUtils.createImage(path, String.format("%s_%d", name, i + 1), IMAGE_FORMAT, cache, cropPath);
+            strings[i] = str;
         }
+        return strings;
     }
-
-
-    /**
-     * @param image 图片信息
-     * @return
-     * @Description 保存图片
-     * @author HuangYongLang
-     * @date 2022/11/23
-     */
-    public static String imageToUrl(BufferedImage image) throws IOException {
-        String datePath = DateUtils.datePath();
-        String url = String.format("/upload/%s/%s.bmp", datePath, IdUtil.fastUUID());
-        // 创建目录
-        FileUtil.mkdir(String.format("%s/%s", VanvConfig.getUploadPath(), datePath));
-        ImageIO.write(image, "bmp", new File(String.format("%s%s", VanvConfig.getProfile(), url)));
-        return String.format("/profile%s", url);
-    }
-
 }

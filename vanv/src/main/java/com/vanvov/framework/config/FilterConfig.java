@@ -1,6 +1,5 @@
 package com.vanvov.framework.config;
 
-import cn.hutool.core.util.StrUtil;
 import com.vanvov.common.filter.RepeatableFilter;
 import com.vanvov.common.filter.XssFilter;
 import com.vanvov.framework.config.properties.XssProperties;
@@ -30,7 +29,7 @@ public class FilterConfig {
         FilterRegistrationBean registration = new FilterRegistrationBean();
         registration.setDispatcherTypes(DispatcherType.REQUEST);
         registration.setFilter(new XssFilter());
-        registration.addUrlPatterns(StrUtil.split(xssProperties.getUrlPatterns(), ","));
+        registration.addUrlPatterns(xssProperties.getUrlPatterns().split( ","));
         registration.setName("xssFilter");
         registration.setOrder(FilterRegistrationBean.HIGHEST_PRECEDENCE);
         Map<String, String> initParameters = new HashMap<String, String>();

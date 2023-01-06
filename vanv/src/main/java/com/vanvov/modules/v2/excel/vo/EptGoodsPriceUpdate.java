@@ -1,6 +1,9 @@
 package com.vanvov.modules.v2.excel.vo;
 
 import com.alibaba.excel.annotation.ExcelProperty;
+import com.alibaba.excel.annotation.write.style.ColumnWidth;
+import com.alibaba.excel.annotation.write.style.ContentRowHeight;
+import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -13,6 +16,9 @@ import java.math.BigDecimal;
  * @Description:
  * @Version: 1.0
  */
+@HeadRowHeight(20)
+@ContentRowHeight(18)
+@ColumnWidth(25)
 @Getter
 @Setter
 public class EptGoodsPriceUpdate implements Serializable {

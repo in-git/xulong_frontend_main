@@ -1,24 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vanvov.modules.goods.goods.mapper.EptGoodsMapper">
-    <!-- 查询所有字段 -->
-    <resultMap id="BaseResultMap" type="com.vanvov.modules.goods.goods.domain.EptGoods">
-        <id property="goodsId" column="goods_id"/>
-        <result property="goodsName" column="goods_name"/>
-        <result property="barCode" column="bar_code"/>
-        <result property="salesUnit" column="sales_unit"/>
-        <result property="retailPrice" column="retail_price"/>
-        <result property="memberPrice" column="member_price"/>
-        <result property="salePrice" column="sale_price"/>
-        <result property="qrcodeUrl" column="qrcode_url"/>
-        <result property="refreshTimes" column="refresh_times"/>
-        <result property="goodsPhoto" column="goods_photo"/>
-        <result property="delFlag" column="del_flag"/>
-        <result property="createBy" column="create_by"/>
-        <result property="createTime" column="create_time"/>
-        <result property="updateBy" column="update_by"/>
-        <result property="updateTime" column="update_time"/>
-    </resultMap>
     <!-- 查询列表字段 -->
     <resultMap id="VoResultMap" type="com.vanvov.modules.goods.goods.vo.EptGoodsVo">
         <id property="goodsId" column="goods_id"/>
@@ -31,12 +13,13 @@
         <result property="qrcodeUrl" column="qrcode_url"/>
         <result property="refreshTimes" column="refresh_times"/>
         <result property="goodsPhoto" column="goods_photo"/>
+        <result property="deptId" column="dept_id"/>
         <result property="createTime" column="create_time"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="selectEptGoodsVo">
         goods_id
-        , goods_name , bar_code , sales_unit , retail_price , member_price , sale_price , qrcode_url , refresh_times , goods_photo , del_flag , create_by , create_time , update_by , update_time     </sql>
+        , goods_name , bar_code , sales_unit , retail_price , member_price , sale_price , qrcode_url , refresh_times , goods_photo , dept_id ,  create_by , create_time , update_by , update_time     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
         select
@@ -49,7 +32,20 @@
             <if test="ew.barCode != null  and ew.barCode != ''">
                 and bar_code = #{ew.barCode}
             </if>
-
+            <if test="ew.deptIds != null">
+                and dept_id
+                <choose>
+                    <when test="ew.deptIds.length &gt; 1">
+                        in
+                        <foreach collection="ew.deptIds" item="pid" separator="," open="(" close=")">
+                            #{pid}
+                        </foreach>
+                    </when>
+                    <otherwise>
+                        = #{ew.deptIds[0]}
+                    </otherwise>
+                </choose>
+            </if>
         </where>
         <if test="ew.orderByColumn!=null">
             order by ${ew.orderByColumn}

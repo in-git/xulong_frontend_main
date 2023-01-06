@@ -1,36 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vanvov.modules.priceTag.mapper.EptPriceTagMapper">
-    <!-- 查询所有字段 -->
-    <resultMap id="BaseResultMap" type="com.vanvov.modules.priceTag.domain.EptPriceTag">
-        <id property="tagId" column="tag_id"/>
-        <result property="tagCode" column="tag_code"/>
-        <result property="goodsId" column="goods_id"/>
-        <result property="templateId" column="template_id"/>
-        <result property="mac" column="mac"/>
-        <result property="tagResolution" column="tag_resolution"/>
-        <result property="stationId" column="station_id"/>
-        <result property="tagColor" column="tag_color"/>
-        <result property="tagModel" column="tag_model"/>
-        <result property="bindingTime" column="binding_time"/>
-        <result property="lastUpdateTime" column="last_update_time"/>
-        <result property="lastOnlineTime" column="last_online_time"/>
-        <result property="status" column="status"/>
-        <result property="createBy" column="create_by"/>
-        <result property="tagPhoto" column="tag_photo"/>
-        <result property="createTime" column="create_time"/>
-        <result property="updateBy" column="update_by"/>
-        <result property="updateTime" column="update_time"/>
-        <result property="rssi" column="rssi"/>
-        <result property="remark" column="remark"/>
-        <result property="refreshTimes" column="refresh_times"/>
-        <result property="currentFwcode" column="current_fwcode"/>
-        <result property="imgSrc" column="img_src"/>
-        <result property="requestedFwcode" column="requested_fwcode"/>
-        <result property="soc" column="soc"/>
-        <result property="upgradeResult" column="upgrade_result"/>
-        <result property="centigrade" column="centigrade"/>
-    </resultMap>
     <!-- 查询列表字段 -->
     <resultMap id="VoResultMap" type="com.vanvov.modules.priceTag.vo.EptPriceTagVo">
         <id property="tagId" column="tag_id"/>
@@ -45,7 +15,6 @@
         <result property="lastUpdateTime" column="last_update_time"/>
         <result property="lastOnlineTime" column="last_online_time"/>
         <result property="status" column="status"/>
-        <result property="tagPhoto" column="tag_photo"/>
         <result property="rssi" column="rssi"/>
         <result property="refreshTimes" column="refresh_times"/>
         <result property="currentFwcode" column="current_fwcode"/>
@@ -54,6 +23,7 @@
         <result property="soc" column="soc"/>
         <result property="upgradeResult" column="upgrade_result"/>
         <result property="centigrade" column="centigrade"/>
+        <result property="deptId" column="dept_id"/>
         <!-- 基站 -->
         <association property="stationVo"
                      javaType="com.vanvov.modules.station.vo.EptStationVo"
@@ -79,7 +49,7 @@
     <!-- 列表字段 -->
     <sql id="selectEptPriceTagVo">
         tag_id
-        , tag_code , goods_id , template_id , mac , tag_resolution , station_id , tag_color , tag_model , binding_time , last_update_time , last_online_time , status , create_by , tag_photo , create_time , update_by , update_time , rssi , remark , refresh_times , current_fwcode , img_src , requested_fwcode , soc , upgrade_result , centigrade     </sql>
+        , tag_code , goods_id , template_id , mac , tag_resolution , station_id , tag_color , tag_model , binding_time , last_update_time , last_online_time , status , create_by ,  create_time , update_by , update_time , rssi , remark , refresh_times , current_fwcode , img_src , requested_fwcode , soc , dept_id , upgrade_result , centigrade     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
         select
@@ -111,6 +81,20 @@
             <if test="ew.soc != null ">
                 and soc = #{ew.soc}
             </if>
+            <if test="ew.deptIds != null">
+                and dept_id
+                <choose>
+                    <when test="ew.deptIds.length &gt; 1">
+                        in
+                        <foreach collection="ew.deptIds" item="pid" separator="," open="(" close=")">
+                            #{pid}
+                        </foreach>
+                    </when>
+                    <otherwise>
+                        = #{ew.deptIds[0]}
+                    </otherwise>
+                </choose>
+            </if>
         </where>
         <if test="ew.orderByColumn!=null">
             order by ${ew.orderByColumn}
@@ -119,9 +103,8 @@
     </select>
 
     <select id="getUseNum" resultType="java.lang.Integer">
-        select COUNT(1)
+        select COUNT(tag_id)
         from ept_price_tag
         where template_id = #{template_id}
     </select>
 </mapper>
-

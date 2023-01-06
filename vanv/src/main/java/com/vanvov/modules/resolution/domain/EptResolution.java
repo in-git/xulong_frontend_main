@@ -15,11 +15,11 @@ import java.util.Date;
  * 尺寸对象 ept_resolution
  *
  * @author vanv
- * @date 2022-12-23
+ * @date 2022-12-29
  */
 @Data
+@Accessors
 @NoArgsConstructor
-@Accessors(chain = true)
 @TableName("ept_resolution")
 public class EptResolution implements Serializable {
 
@@ -53,6 +53,16 @@ public class EptResolution implements Serializable {
     private Long dpi;
 
     /**
+     * 缩放尺寸
+     */
+    private String scale;
+
+    /**
+     * 是否需要翻转（0：无须；1：需要）
+     */
+    private Integer toRotate;
+
+    /**
      * 创建者
      */
     @TableField(fill = FieldFill.INSERT)
@@ -65,11 +75,6 @@ public class EptResolution implements Serializable {
     private Date createTime;
 
     /**
-     * 缩放尺寸
-     */
-    private String scale;
-
-    /**
      * 更新者
      */
     @TableField(fill = FieldFill.INSERT_UPDATE)
@@ -80,10 +85,5 @@ public class EptResolution implements Serializable {
      */
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date updateTime;
-
-    /**
-     * 是否需要翻转（0：无须；1：需要）
-     */
-    private Integer toRotate;
 
 }

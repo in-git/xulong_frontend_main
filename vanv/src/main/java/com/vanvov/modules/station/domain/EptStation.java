@@ -6,7 +6,6 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.experimental.Accessors;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -19,7 +18,6 @@ import java.util.Date;
  */
 @Data
 @NoArgsConstructor
-@Accessors(chain = true)
 @TableName("ept_station")
 public class EptStation implements Serializable {
 
@@ -56,6 +54,11 @@ public class EptStation implements Serializable {
      * 状态（0在线 1离线）
      */
     private String status;
+
+    /**
+     * 门店
+     */
+    private Long deptId;
 
     /**
      * 信号范围内价签

@@ -12,8 +12,9 @@ import com.vanvov.common.exception.user.CaptchaExpireException;
 import com.vanvov.common.exception.user.UserException;
 import com.vanvov.common.exception.user.UserPasswordNotMatchException;
 import com.vanvov.common.utils.MessageUtils;
-import lombok.extern.slf4j.Slf4j;
 import org.mybatis.spring.MyBatisSystemException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.InvalidPropertyException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -34,7 +35,9 @@ import org.springframework.web.servlet.NoHandlerFoundException;
 
 import javax.validation.ConstraintViolationException;
 import java.nio.file.AccessDeniedException;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @authoer: HuangYongLang
@@ -42,62 +45,78 @@ import java.util.List;
  * @description: 全局异常处理器
  */
 
-@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler({Exception.class})
-    public Object handler(Exception e) {
+    public Map<String, Object> handler(Exception e) {
 
+        Map<String, Object> rep = new HashMap<>();
+        //设置状态码
+        rep.put("code", 500);
         // 自定义异常
         if (e instanceof UserException | e instanceof CaptchaException | e instanceof CaptchaExpireException | e instanceof UserPasswordNotMatchException) {
-            return e.getMessage() == null ? MessageUtils.message("sys.unknown.error") : e.getMessage();
+            rep.put("msg", e.getMessage() == null ? MessageUtils.message("sys.unknown.error") : e.getMessage());
+            return rep;
         }
         if (e instanceof MultipartException) {
-            return "file upload error,the file must be not null";
+            rep.put("msg", "file upload error,the file must be not null");
+            return rep;
         }
         // 记录日志
-        log.error("Global:", e);
+        log.error("GlobalExceptionHandler:", e);
+
         if (e instanceof CustomException | e instanceof FileNameLengthLimitExceededException | e instanceof FileSizeLimitExceededException) {
-            return e.getMessage() == null ? MessageUtils.message("sys.file.error") : e.getMessage();
+            rep.put("msg", e.getMessage() == null ? MessageUtils.message("sys.file.error") : e.getMessage());
+            return rep;
         }
 
         if (e instanceof TaskException | e instanceof BaseException) {
-            return e.getMessage() == null ? MessageUtils.message("sys.unknown.error") : e.getMessage();
+            rep.put("msg", e.getMessage() == null ? MessageUtils.message("sys.unknown.error") : e.getMessage());
+            return rep;
         }
 
         if (e instanceof HttpRequestMethodNotSupportedException) {
             String method = ((HttpRequestMethodNotSupportedException) e).getMethod();
-            return MessageUtils.message("request.method.not.support", method);
+            rep.put("msg", MessageUtils.message("request.method.not.support", method));
+            return rep;
         }
 
         if (e instanceof HttpMediaTypeNotAcceptableException | e instanceof HttpMediaTypeNotSupportedException) {
-            return MessageUtils.message("request.media.type.invalid");
+            rep.put("msg", MessageUtils.message("request.media.type.invalid"));
+            return rep;
         }
 
         if (e instanceof UsernameNotFoundException) {
-            return MessageUtils.message("user.username.match");
+            rep.put("msg", MessageUtils.message("user.username.match"));
+            return rep;
         }
 
         if (e instanceof AccountExpiredException) {
-            return MessageUtils.message("user.auth.expired");
+            rep.put("msg", MessageUtils.message("user.auth.expired"));
+            return rep;
         }
 
         if (e instanceof AccessDeniedException) {
-            return MessageUtils.message("user.access.denied");
+            rep.put("msg", MessageUtils.message("user.access.denied"));
+            return rep;
         }
 
         // 请求body
         if (e instanceof HttpMessageNotReadableException) {
-            return MessageUtils.message("request.miss");
+            rep.put("msg", MessageUtils.message("request.miss"));
+            return rep;
         }
 
         if (e instanceof MissingServletRequestParameterException) {
-            return MessageUtils.message("request.param.empty", ((MissingServletRequestParameterException) e).getParameterName());
+            rep.put("msg", MessageUtils.message("request.param.empty", ((MissingServletRequestParameterException) e).getParameterName()));
+            return rep;
         }
 
         if (e instanceof InvalidPropertyException | e instanceof IllegalArgumentException) {
-            return MessageUtils.message("request.param.invalid");
+            rep.put("msg", MessageUtils.message("request.param.invalid"));
+            return rep;
         }
 
         // 自定义验证
@@ -107,7 +126,8 @@ public class GlobalExceptionHandler {
                 List<ObjectError> errors = ((BindException) e).getAllErrors();
                 message = errors.get(0) == null ? MessageUtils.message("request.param.invalid") : errors.get(0).getDefaultMessage();
             }
-            return message;
+            rep.put("msg", message);
+            return rep;
         }
 
         if (e instanceof MethodArgumentNotValidException) {
@@ -115,33 +135,41 @@ public class GlobalExceptionHandler {
             String message = MessageUtils.message("request.param.invalid");
             if (error.hasErrors()) {
                 List<ObjectError> errors = error.getAllErrors();
-                return (errors.size() > 0) ? errors.get(0).getDefaultMessage() : message;
+                rep.put("msg", (errors.size() > 0) ? errors.get(0).getDefaultMessage() : message);
+                return rep;
             }
-            return message;
+            rep.put("msg", message);
+            return rep;
         }
 
         if (e instanceof ConstraintViolationException) {
-            return ((ConstraintViolationException) e).getConstraintViolations().iterator().next().getMessage();
+            rep.put("msg", ((ConstraintViolationException) e).getConstraintViolations().iterator().next().getMessage());
+            return rep;
         }
 
         if (e instanceof InvalidExtensionException) {
-            return e.getMessage();
+            rep.put("msg", e.getMessage());
+            return rep;
         }
 
         if (e instanceof NoHandlerFoundException) {
-            return MessageUtils.message("sys.dir.exist");
+            rep.put("msg", MessageUtils.message("sys.dir.exist"));
+            return rep;
         }
 
         // 数据库
         if (e instanceof DuplicateKeyException) {
-            return MessageUtils.message("db.primary.key.repeat");
+            rep.put("msg", MessageUtils.message("db.primary.key.repeat"));
+            return rep;
         }
 
         if (e instanceof MyBatisSystemException | e instanceof MysqlDataTruncation) {
-            return MessageUtils.message("db.opera.error");
+            rep.put("msg", MessageUtils.message("db.opera.error"));
+            return rep;
         }
         // 未知
-        return MessageUtils.message("sys.unknown.error");
+        rep.put("msg", MessageUtils.message("sys.unknown.error"));
+        return rep;
     }
 
 }

@@ -1,11 +1,8 @@
 package ${packageName}.service;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.service.IService;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.vo.${ClassName}Vo;
-
-import java.util.List;
+import com.vanvov.modules.v2.common.service.ICommonService;
 
 /**
  * @description ${functionName}业务层接口
@@ -13,14 +10,6 @@ import java.util.List;
  * @date ${datetime}
  * @version 1.0
  */
-public interface I${ClassName}Service extends IService<${ClassName}> {
-    /**
-     * @param vo 查询条件
-     */
-    IPage<${ClassName}Vo> mListPage(${ClassName}Vo vo);
+public interface I${ClassName}Service extends ICommonService<${ClassName}, ${ClassName}Vo> {
 
-    /**
-     * @param vo 查询条件
-     */
-    List<${ClassName}Vo> mList(${ClassName}Vo vo);
 }

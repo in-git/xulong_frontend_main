@@ -309,7 +309,7 @@
         <el-form-item :label="t['价签ID']" prop="tagCode">
           <el-input v-model="form.tagCode" placeholder="请输入价签编码" />
         </el-form-item>
-        <el-form-item label="价签分辨率" prop="tagResolution">
+        <el-form-item :label="t['价签分辨率']" prop="tagResolution">
           <el-select
             v-model="form.tagResolution"
             :placeholder="t['请选择价签分辨率']"

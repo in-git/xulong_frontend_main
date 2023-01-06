@@ -17,8 +17,8 @@ import ${import};
  * @date ${datetime}
  */
 @Data
+@Accessors
 @NoArgsConstructor
-@Accessors(chain = true)
 @TableName("${tableName}")
 public class ${ClassName} implements Serializable{
 

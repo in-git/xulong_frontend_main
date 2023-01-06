@@ -113,7 +113,7 @@ public class EptElement {
     private String position;
 
     /**
-     * 定位方式 underline、line-through
+     * 下划线/中划线 underline、line-through
      */
     @JSONField(name = "decoration")
     @JsonProperty("decoration")

@@ -28,13 +28,13 @@
       <!-- 上传提示 -->
       <div class="el-upload__tip mt-4" slot="tip" v-if="showTip">
         <div>
-          大小限制
+          {{ tc["大小限制"] }}
           <template v-if="fileSize">
             <b style="color: #f56c6c">{{ fileSize }}MB</b>
           </template>
         </div>
         <div>
-          格式限制
+          {{ tc["格式限制"] }}
           <template v-if="fileType">
             <b style="color: #f56c6c">{{ fileType.join("/") }}</b>
           </template>

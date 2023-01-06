@@ -2,6 +2,7 @@ package com.vanvov.quartz.task;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
+import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -32,6 +33,8 @@ public class SysTaskJob {
 
     private final IEptSendQueueService queueService;
 
+    private final RedisCache redisCache;
+
     private final MqttService mqttService;
 
     /**
@@ -61,27 +64,28 @@ public class SysTaskJob {
      * 定时发送未完成的下发任务重新下发
      */
     public synchronized void resend() {
-        LocalDateTime before = LocalDateTime.now().minusHours(7);
-        List<EptSendQueue> queues = queueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.TODO.getValue()).ge(EptSendQueue::getSendTime, before).list();
+        List<EptSendQueue> queues = queueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.TODO.getValue()).list();
         if (queues == null || queues.size() == 0) return;
         // 过滤无效的数据
         queues.stream().filter(t -> t != null && t.getQueueId() != null).forEach(t -> {
-            TagSend topic = null;
-            try {
-                topic = JSON.parseObject(t.getSendJson(), TagSend.class);
-            } catch (Exception e) {
-                // 无法解析JSON，设置为已删除
-                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).set(EptSendQueue::getUpdateBy, "SYSTEM").eq(EptSendQueue::getQueueId, t.getQueueId());
-            }
-            if (topic == null) return;
-            // 记录重发次数
-            Integer retryTimes = t.getRetryTimes();
-            retryTimes = retryTimes == null ? 0 : retryTimes;
-            // 发送失败
-            if (!mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue)))
+            String key = String.valueOf(t.getQueueId());
+            TagSend topic = redisCache.getCacheObject(key);
+            if (topic == null) {
+                // 没有对应的下发数据,标记为为已删除
+                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).set(EptSendQueue::getUpdateBy, "SYSTEM").eq(EptSendQueue::getQueueId, t.getQueueId()).update();
                 return;
+            }
+            // 重发次数
+            int retryTimes = t.getRetryTimes() == null ? 1 : (t.getRetryTimes() + 1);
+            // 发送失败
+            if (!mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
+                queueService.lambdaUpdate().set(EptSendQueue::getRetryTimes, retryTimes).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+                return;
+            }
             // 更新为已发送
-            queueService.lambdaUpdate().set(EptSendQueue::getRetryTimes, retryTimes).set(EptSendQueue::getStatus, QueueStatus.UPDATING).set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getUpdateBy, "SYSTEM").eq(EptSendQueue::getQueueId, t.getQueueId());
+            queueService.lambdaUpdate().set(EptSendQueue::getRetryTimes, retryTimes).set(EptSendQueue::getStatus, QueueStatus.UPDATING).set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getUpdateBy, "SYSTEM").eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+            // 删除redis数据
+            redisCache.deleteObject(key);
         });
     }
 }

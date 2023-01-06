@@ -43,15 +43,19 @@ public class StartManager implements CommandLineRunner {
 
         FileUtil.mkdir(VanvConfig.getProfile());
 
-		FileUtil.mkdir(VanvConfig.getAvatarPath());
+        FileUtil.mkdir(VanvConfig.getAvatarPath());
 
-		FileUtil.mkdir(VanvConfig.getUploadPath());
+        FileUtil.mkdir(VanvConfig.getUploadPath());
 
-		FileUtil.mkdir(VanvConfig.getDownloadPath());
+        FileUtil.mkdir(VanvConfig.getDownloadPath());
 
-		FileUtil.mkdir(VanvConfig.getUpgradePath());
+        FileUtil.mkdir(VanvConfig.getUpgradePath());
 
-		FileUtil.mkdir(VanvConfig.getLanguagePath());
+        FileUtil.mkdir(VanvConfig.getLanguagePath());
+
+        FileUtil.mkdir(VanvConfig.getTemplateImagePath());
+
+        FileUtil.mkdir(VanvConfig.getTemplateTagPath());
     }
 
 }

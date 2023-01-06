@@ -6,7 +6,6 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.experimental.Accessors;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -20,7 +19,6 @@ import java.util.Date;
  */
 @Data
 @NoArgsConstructor
-@Accessors(chain = true)
 @TableName("ept_price_tag")
 public class EptPriceTag implements Serializable {
 
@@ -100,11 +98,6 @@ public class EptPriceTag implements Serializable {
     private String createBy;
 
     /**
-     * 价签图片（base64）
-     */
-    private String tagPhoto;
-
-    /**
      * 创建时间
      */
     @TableField(fill = FieldFill.INSERT)
@@ -166,5 +159,10 @@ public class EptPriceTag implements Serializable {
      * 摄氏温度
      */
     private BigDecimal centigrade;
+
+    /**
+     * 门店
+     */
+    private Long deptId;
 
 }
