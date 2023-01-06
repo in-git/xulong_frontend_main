@@ -10,7 +10,7 @@ import javax.validation.constraints.NotNull;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -32,7 +32,6 @@ public final class EasyExcelUtils {
         Map<String, WriteCellStyle> styles = EasyExcelStyle.getStyles();
         // 这个策略是 头是头的样式 内容是内容的样式 其他的策略可以自己实现
         HorizontalCellStyleStrategy horizontalCellStyleStrategy = new HorizontalCellStyleStrategy(styles.get("header"), styles.get("data"));
-
         try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             EasyExcel.write(out, tClass).registerWriteHandler(horizontalCellStyleStrategy).registerWriteHandler(new EasyTitleHandler(downList)).sheet(sheetName).doWrite(data);
             return out.toByteArray();
@@ -50,7 +49,7 @@ public final class EasyExcelUtils {
         // 这个策略是 头是头的样式 内容是内容的样式 其他的策略可以自己实现
         HorizontalCellStyleStrategy horizontalCellStyleStrategy = new HorizontalCellStyleStrategy(styles.get("header"), styles.get("data"));
         try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-            EasyExcel.write(out).registerWriteHandler(horizontalCellStyleStrategy).head(header).sheet(sheetName).doWrite(new ArrayList<>());
+            EasyExcel.write(out).registerWriteHandler(horizontalCellStyleStrategy).head(header).sheet(sheetName).doWrite(Collections.emptyList());
             return out.toByteArray();
         }
     }
@@ -61,7 +60,7 @@ public final class EasyExcelUtils {
      * @return list
      */
     public static <T> List<T> parseExcel(byte[] bytes, @NotNull Class<T> tClass) throws IOException {
-        if (bytes == null || bytes.length == 0) return new ArrayList<>();
+        if (bytes == null || bytes.length == 0) return Collections.emptyList();
         try (ByteArrayInputStream in = new ByteArrayInputStream(bytes)) {
             return EasyExcel.read(in).head(tClass).sheet().doReadSync();
         }

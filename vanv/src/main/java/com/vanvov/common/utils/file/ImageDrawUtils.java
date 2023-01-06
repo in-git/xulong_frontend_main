@@ -608,6 +608,8 @@ public class ImageDrawUtils {
         Font font = new Font(StringUtils.isBlank(element.getFontFamily()) ? DEFAULT_TEXT_FONT_FAMILY : element.getFontFamily(), fontStyle, fontSize);
 
         Graphics2D g2d = buffer.createGraphics();
+        // 设置背景色
+        g2d.setColor(bgColor);
         g2d.fillRect(0, 0, width, height);
         // 度量字体
         FontMetrics metrics = g2d.getFontMetrics(font);

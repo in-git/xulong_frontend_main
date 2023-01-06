@@ -170,7 +170,7 @@ public class SendServiceImpl implements SendService {
     @Override
     public String tagFile(Long id, BufferedImage image) {
         // 相对路径
-        String relativePath = FileUtils.createImage(VanvConfig.getUploadPath(), id, ImageDrawUtils.IMAGE_FORMAT, image, VanvConfig.getProfile());
+        String relativePath = FileUtils.createImage(VanvConfig.getTemplateTagPath(), id, ImageDrawUtils.IMAGE_FORMAT, image, VanvConfig.getProfile());
         // 拼接前缀
         return config.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath;
     }
@@ -184,7 +184,7 @@ public class SendServiceImpl implements SendService {
     @Override
     public String tagBitFile(Long id, BufferedImage image, int degree, String color) {
         String pre = config.getHttpPreURL() + Constants.RESOURCE_PREFIX;
-        String[] strings = ImageDrawUtils.extractImage2bit(image, color, degree, id, VanvConfig.getUploadPath(), VanvConfig.getProfile());
+        String[] strings = ImageDrawUtils.extractImage2bit(image, color, degree, id, VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
         StringBuilder builder = new StringBuilder();
         for (String str : strings) {
             builder.append(pre).append(str).append("#");
