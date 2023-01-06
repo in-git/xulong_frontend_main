@@ -2,7 +2,7 @@
   <div class="image-box flex flex-s">
     <div class="inner p-4 border-2 flex flex-col gr-4">
       <div class="nav-head flex justify-between">
-        <span>选择图片</span>
+        <span>{{ t["选择图片"] }}</span>
         <div>
           <el-button
             @click="closeImageBox"
@@ -142,7 +142,7 @@ export default {
         const obj = getById.call(this, this.id);
         obj.src = base64;
         this.closeImageBox();
-        this.$bus.$emit("upload",true)
+        this.$bus.$emit("upload", true);
       };
     },
   },

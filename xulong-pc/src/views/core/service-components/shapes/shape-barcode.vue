@@ -1,25 +1,28 @@
 <template>
   <div>
     <config-collapse
-      title="专有配置"
+      :title="t['专有配置']"
       :active="panel.exclusive"
       @toggle="panel.exclusive = !panel.exclusive"
       class="mb-4"
     >
-      <config-panel title="文本">
-        <el-input v-model="config.bartext" placeholder="输入条形码文本"></el-input>
+      <config-panel :title="t['文本']">
+        <el-input
+          v-model="config.bartext"
+          :placeholder="t['输入条形码文本']"
+        ></el-input>
       </config-panel>
-      <config-panel title="显示文字">
+      <config-panel :title="t['显示文字']">
         <slider-switch :list="booleanList" :active.sync="config.showText">
         </slider-switch>
       </config-panel>
-      <config-panel title="背景颜色">
+      <config-panel :title="t['背景颜色']">
         <color-picker
           :color.sync="config.bgcolor"
           :active="config.bgcolor"
         ></color-picker>
       </config-panel>
-      <config-panel title="线条颜色">
+      <config-panel :title="t['线条颜色']">
         <color-picker
           :color.sync="config.lineColor"
           :active="config.lineColor"
@@ -39,7 +42,7 @@ import { setById } from "../../mixin/store";
 import SliderSwitch from "../../components/slider-switch.vue";
 import { booleanList } from "../../data/common";
 import { getById } from "../../mixin/store.utils";
-import { previewBarCode } from '@/api/template/template';
+import { previewBarCode } from "@/api/template/template";
 export default {
   components: { empty, ConfigCollapse, ConfigPanel, ColorPicker, SliderSwitch },
   data() {
@@ -57,6 +60,8 @@ export default {
         maring: 0,
       },
       booleanList,
+      t: undefined,
+      tc: undefined,
     };
   },
   computed: {
@@ -107,6 +112,10 @@ export default {
         src: "",
       });
     },
+  },
+  created() {
+    this.t = this.$t("模板模块");
+    this.tc = this.$t("公共模块");
   },
 };
 </script>

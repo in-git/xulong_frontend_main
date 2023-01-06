@@ -1,21 +1,24 @@
 <template>
   <div>
     <config-collapse
-      title="专有配置"
+      :title="t['专有配置']"
       :active="panel.exclusive"
       @toggle="panel.exclusive = !panel.exclusive"
       class="mb-4"
     >
-      <config-panel title="文本">
-        <el-input v-model="config.text" placeholder="输入二维码文本"></el-input>
+      <config-panel :title="t['文本']">
+        <el-input
+          v-model="config.text"
+          :placeholder="t['输入二维码文本']"
+        ></el-input>
       </config-panel>
-      <config-panel title="背景颜色">
+      <config-panel :title="t['背景颜色']">
         <color-picker
           :color.sync="config.bgcolor"
           :active="config.bgcolor"
         ></color-picker>
       </config-panel>
-      <config-panel title="线条颜色">
+      <config-panel :title="t['线条颜色']">
         <color-picker
           :color.sync="config.textColor"
           :active="config.textColor"
@@ -50,7 +53,13 @@ export default {
       panel: {
         exclusive: true,
       },
+      t: null,
+      tc: null,
     };
+  },
+  created() {
+    this.t = this.$t("模板模块");
+    this.tc = this.$t("公共模块");
   },
   watch: {
     id: {

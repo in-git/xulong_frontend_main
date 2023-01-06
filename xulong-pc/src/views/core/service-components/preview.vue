@@ -2,7 +2,7 @@
   <div class="absolute preview-mask">
     <div class="inner flex flex-col justify-between">
       <div class="flex justify-between align-center">
-        <div class="text-16 text-bold text-primary">预览图片{{ t["预览图片"] }}</div>
+        <div class="text-16 text-bold text-primary">{{ t["预览图片"] }}</div>
         <!-- 关闭 -->
         <div>
           <el-button circle @click="closeThisPage">
@@ -13,20 +13,22 @@
       <ul class="flex justify-between info-list mt-4">
         <li>
           <span class="text-nowrap text-gray">{{ t["模板名称"] }}</span>
-          <el-input type="text" placeholder="模板名称" v-model="stage.name" />
+          <el-input
+            type="text"
+            :placeholder="t['模板名称']"
+            v-model="stage.name"
+          />
         </li>
         <li>
-          <span class="text-nowrap text-gray">模板尺寸{{ t["模板尺寸"] }}</span>
+          <span class="text-nowrap text-gray">{{ t["模板尺寸"] }}</span>
           <span class="text-bold">{{ stage.w }}x{{ stage.h }}</span>
         </li>
         <li>
-          <span class="text-nowrap text-gray"
-            >模板颜色 {{ t["模板颜色"] }}
-          </span>
-          <span class="text-bold">{{ stage.deviceColor }}</span>
+          <span class="text-nowrap text-gray"> {{ t["模板颜色"] }} </span>
+          <span class="text-bold">{{ tc[stage.deviceColor] }}</span>
         </li>
         <li>
-          <span class="text-nowrap text-gray">已绑定价签个数</span>
+          <span class="text-nowrap text-gray">{{ t["已绑定价签个数"] }}</span>
           <span v-if="count > 0" class="text-bold">
             {{ count }}
           </span>
@@ -53,11 +55,11 @@
           v-if="!stage.mode || count == 0"
         >
           <i class="el-icon-files"></i>
-          <span>保存</span>
+          <span>{{ t["保存"] }}</span>
         </el-button>
         <el-button type="primary" @click="batchUpdateByTpl" size="mini" v-else>
           <i class="el-icon-files"></i>
-          <span>批量更新</span>
+          <span>{{ t["批量更新"] }}</span>
         </el-button>
       </div>
     </div>
@@ -75,10 +77,12 @@ export default {
     return {
       count: 0,
       t: undefined,
+      tc: undefined,
     };
   },
   created() {
     this.t = this.$t("模板模块");
+    this.tc = this.$t("公共模块");
     this.countEPTsUnderTpl();
   },
   methods: {

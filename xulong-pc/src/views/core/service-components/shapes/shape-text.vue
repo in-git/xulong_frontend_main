@@ -2,7 +2,7 @@
   <div>
     <!-- 折叠面板 -->
     <config-collapse
-      :title="'字体配置'"
+      :title="t['字体配置']"
       :active="collapse.baseConfig"
       @toggle="collapse.baseConfig = !collapse.baseConfig"
       class="mb-4"
@@ -59,7 +59,9 @@
       </config-panel>
 
       <config-panel :title="t['自动宽高']">
-        <el-button class="w-100" size="mini" @click="verify">校准</el-button>
+        <el-button class="w-100" size="mini" @click="verify">
+          {{ t["校准"] }}
+        </el-button>
       </config-panel>
 
       <config-panel :title="t['自动换行']">
@@ -108,6 +110,8 @@ export default {
   },
   data() {
     return {
+      t: null,
+      tc: null,
       text: "",
       /* 激活字体样式选择 */
       fontStyleList: [
@@ -219,6 +223,7 @@ export default {
   },
   created() {
     this.t = this.$t("模板模块");
+    this.tc = this.$t("公共模块");
     Array.from({ length: 60 }, (v, i) => i + 1).forEach((item) => {
       this.fontSzieList.push({
         value: 11 + item,

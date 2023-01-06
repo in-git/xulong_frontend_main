@@ -15,7 +15,7 @@
           </el-button>
         </el-tooltip>
       </div>
-      <div>图形模板</div>
+      <div>{{ t['图形模板'] }}</div>
     </div>
     <ul class="dropdown pt-4">
       <li

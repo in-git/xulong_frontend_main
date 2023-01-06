@@ -1,7 +1,7 @@
 <template>
   <div>
     <config-collapse
-      title="专有配置"
+      :title="t['专有配置']"
       :active="panel.base"
       @toggle="panel.base = !panel.base"
       class="mb-4"
