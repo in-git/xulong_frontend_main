@@ -341,7 +341,7 @@ export default {
     };
   },
   created() {
-    this.t = this.$t("模板管理");
+    this.t = this.$t("模板模块");
     this.tc = this.$t("公共模块");
     this.getDicts("tag_color").then((response) => {
       this.tagColorOptions = response.data;
@@ -523,7 +523,6 @@ export default {
     comColumns() {
       return this.columns.filter((item) => {
         item.label = this.t[item.label];
-        console.log( item.label);
         return item;
       });
     },
