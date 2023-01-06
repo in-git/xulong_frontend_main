@@ -2,7 +2,7 @@
   <div>
     <config-collapse
       @toggle="active = !active"
-      title="基础配置"
+      :title="t['基础配置']"
       :active="active"
     >
       <!-- 宽高 -->
@@ -21,7 +21,7 @@
         ></input-text>
 
         <template v-slot:plugin>
-          <el-tooltip content="锁定宽高比" placement="top-start">
+          <el-tooltip :content="t['锁定宽高比']" placement="top-start">
             <el-button type="text" size="mini" @click="lockAspectRatio">
               <i
                 class="el-icon-lock"

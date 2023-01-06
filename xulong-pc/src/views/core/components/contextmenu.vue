@@ -14,7 +14,7 @@
       >
         <div>
           <!-- <i class="mr-4 text-16" :class="item.icon"></i> -->
-          <span v-text="item.text"></span>
+          <span v-text="t[item.text]"></span>
         </div>
         <div v-if="item.isChecked">
           <i class="el-icon-check"></i>
@@ -29,6 +29,16 @@ import { mapGetters } from "vuex";
 import drag from "./drag.vue";
 export default {
   components: { drag },
+  created() {
+    this.t = this.$t("模板模块");
+    this.tc = this.$t("公共模块");
+  },
+  data() {
+    return {
+      t: undefined,
+      tc: undefined,
+    };
+  },
   props: {
     list: {
       type: Array,

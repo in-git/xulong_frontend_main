@@ -24,7 +24,7 @@
           <el-tooltip
             class="item"
             effect="dark"
-            :content="item.desc"
+            :content="t[item.desc]"
             placement="top-start"
           >
             <i :class="[item.icon, `text-${item.color}`]" class="text-22"></i>
@@ -41,8 +41,10 @@ import { clearStage, setRedo, setStage, setUndo, zoom } from "../mixin/store";
 export default {
   data() {
     return {
+      t: undefined,
+      tc: undefined,
       dragCavnas: {
-        desc: "拖拽画布[长按空格拖拽]",
+        desc: "拖拽画布",
         src: require("../image/hand.svg"),
         active: require("../image/hand-active.svg"),
         unActive: require("../image/hand.svg"),
@@ -90,22 +92,26 @@ export default {
           desc: "清空画布",
           color: "red",
           disabled: false,
-          action:  ()=> {
+          action: () => {
             clearStage.call(this);
           },
         },
-        {
-          icon: "el-icon-s-tools",
-          desc: "设置",
-          color: "blue",
-          disabled: false,
-          action: function () {},
-        },
+        // {
+        //   icon: "el-icon-s-tools",
+        //   desc: "设置",
+        //   color: "blue",
+        //   disabled: false,
+        //   action: function () {},
+        // },
       ],
     };
   },
+  created() {
+    this.t = this.$t("模板模块");
+    this.tc = this.$t("公共模块");
+  },
   computed: {
-    ...mapGetters(["stage", "status","templateList"]),
+    ...mapGetters(["stage", "status", "templateList"]),
   },
   methods: {
     /* 允许拖拽canvas */

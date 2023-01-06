@@ -1,20 +1,20 @@
 <template>
   <div>
     <div v-if="!showConfig">
-      <empty desc="请将图片拖入中间的主窗体"></empty>
+      <empty :desc="t['请将图片拖入中间的主窗体']"></empty>
     </div>
     <div v-else>
-      <ConfigPanel title="图形配置">
+      <ConfigPanel :title="t['图形配置']">
         <el-switch
           v-model="comparison"
-          active-text=" 算法优化"
-          inactive-text="原图"
+          :active-text="t['算法优化']"
+          :inactive-text="t['原图']"
         >
         </el-switch>
       </ConfigPanel>
 
-      <ConfigPanel title="操作">
-        <el-tooltip content="下载优化图" placement="right">
+      <ConfigPanel :title="tc['操作']">
+        <el-tooltip :content="t['下载优化图']" placement="right">
           <el-button
             size="mini"
             icon="el-icon-download"
@@ -23,7 +23,7 @@
             @click="downloadDitheredSrc"
           ></el-button>
         </el-tooltip>
-        <el-tooltip content="复制BASE64" placement="right">
+        <el-tooltip :content="t['复制BASE64']" placement="right">
           <el-button
             size="mini"
             icon="el-icon-camera-solid"
@@ -31,7 +31,7 @@
             @click="copyBase64"
           ></el-button>
         </el-tooltip>
-        <el-tooltip content="下载原图" placement="bottom">
+        <el-tooltip :content="t['下载原图']" placement="bottom">
           <el-button
             size="mini"
             icon="el-icon-download"
@@ -41,7 +41,7 @@
         </el-tooltip>
         <el-tooltip
           effect="dark"
-          content="删除图片和缓存，不删组件"
+          :content="t['删除图片和缓存,不删组件']"
           placement="right"
         >
           <el-button
@@ -54,16 +54,18 @@
         </el-tooltip>
       </ConfigPanel>
 
-      <ConfigPanel title="本地转换">
-        <el-tooltip content="仅本地预览">
-          <el-button size="mini" type="text" @click="toBlack">黑白</el-button>
+      <ConfigPanel :title="t['本地转换']">
+        <el-tooltip :content="t['仅本地预览']">
+          <el-button size="mini" type="text" @click="toBlack">
+            {{ tc["黑白"] }}
+          </el-button>
         </el-tooltip>
-        <el-button size="mini" @click="resetImage">原图</el-button>
+        <el-button size="mini" @click="resetImage">{{ t["原图"] }}</el-button>
       </ConfigPanel>
     </div>
-    <ConfigPanel title="图库">
+    <ConfigPanel :title="t['图库']">
       <el-button size="mini" type="primary" @click="showImageBox">
-        打开图库
+        {{ t["打开图库"] }}
       </el-button>
     </ConfigPanel>
     <ConfigPanel title="base64" :align="'top'">
@@ -76,7 +78,7 @@
         >
         </el-input>
       </div>
-      <el-button class="mt-2" @click="toImage">转换</el-button>
+      <el-button class="mt-2" @click="toImage">{{ t["转换"] }}</el-button>
     </ConfigPanel>
 
     <canvas id="image-canvas" hidden></canvas>
@@ -102,14 +104,10 @@ export default {
       filterType: "",
       /* 原图对比 */
       comparison: false,
-      filterList: [
-        {
-          label: "黑白",
-          value: "黑白",
-        },
-      ],
       sourceImage: "",
       base64: "",
+      t: null,
+      tc: null,
     };
   },
   mounted() {
@@ -126,6 +124,10 @@ export default {
       this.comparison = false;
     });
   },
+  created() {
+    this.t = this.$t("模板模块");
+    this.tc = this.$t("公共模块");
+  },
   methods: {
     /* 复制base64 */
     copyBase64() {
@@ -137,7 +139,7 @@ export default {
     toImage() {
       var currentObject = getById.call(this, this.id);
       currentObject.src = this.base64;
-      this.showConfig=!this.showConfig
+      this.showConfig = !this.showConfig;
     },
     /* 复原图片 */
     resetImage() {
