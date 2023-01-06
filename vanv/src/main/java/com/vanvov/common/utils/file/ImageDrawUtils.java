@@ -12,6 +12,7 @@ import com.google.zxing.oned.Code128Writer;
 import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.template.json.*;
 import com.vanvov.modules.v2.common.utils.FileUtils;
 import com.vanvov.modules.v2.common.utils.StrUtils;
@@ -292,7 +293,8 @@ public class ImageDrawUtils {
     public static Color str2color(String colorStr) {
         // 透明色
         if (colorStr == null || "transparent".equalsIgnoreCase(colorStr)) {
-            return new Color(255, 255, 255, 0);
+            // return new Color(255, 255, 255, 0); // 透明色无法使用，改为白色
+            return Color.WHITE;
         }
         try {
             Field field = Color.class.getField(colorStr);
@@ -784,14 +786,18 @@ public class ImageDrawUtils {
      * @param obj         填充数据
      */
     public static List<EptTemplateBytes> drawPrivateShape(List<EptElement> elementList, String deviceColor, Map<String, Object> obj) throws WriterException {
+        if (elementList == null) return Collections.emptyList();
+
+        List<EptElement> list = new ArrayList<>();
         // 过滤出静态部分
-        elementList = Optional.ofNullable(elementList).orElse(Collections.emptyList()).stream().filter(t -> {
+        elementList.stream().filter(t -> {
             String type = t.getType();
             // 未设定的类型
             if (StringUtils.isBlank(type)) return false;
             // 绘制动态图形
             return type.startsWith("d-");
-        }).peek(t -> {
+        }).forEach(t -> {
+            EptElement element = CglibBeanCopierUtils.copyProperties(t, EptElement.class);
             String value = " ";
             String name = t.getFieldName();
             if (obj.containsKey(name)) {
@@ -799,19 +805,18 @@ public class ImageDrawUtils {
             }
             String type = t.getType();
             if ("d-barcode".equalsIgnoreCase(type)) {
-                t.getBarCode().setBarText(value);
-                return;
+                element.getBarCode().setBarText(value);
+            } else if ("d-qrcode".equalsIgnoreCase(type)) {
+                element.getQrCode().setContext(value);
+            } else {
+                String text = t.getText();
+                // 替换商品内容
+                element.setText(text.replaceAll("\\{\\{.+}}", value));
             }
-            if ("d-qrcode".equalsIgnoreCase(type)) {
-                t.getQrCode().setContext(value);
-                return;
-            }
-            String text = t.getText();
-            // 替换商品内容
-            t.setText(text.replaceAll("\\{\\{.+}}", value));
-        }).collect(Collectors.toList());
+            list.add(element);
+        });
 
-        return drawElements(elementList, deviceColor);
+        return drawElements(list, deviceColor);
     }
 
     /**
@@ -821,8 +826,10 @@ public class ImageDrawUtils {
      * @param deviceColor 目标设备颜色
      */
     public static List<EptTemplateBytes> drawPubShape(List<EptElement> elementList, String deviceColor) {
+        if (elementList == null) return Collections.emptyList();
+
         // 过滤出静态部分
-        elementList = Optional.ofNullable(elementList).orElse(Collections.emptyList()).stream().filter(t -> {
+        elementList = elementList.stream().filter(t -> {
             String type = t.getType();
             // 未设定的类型
             if (StringUtils.isBlank(type)) return false;
