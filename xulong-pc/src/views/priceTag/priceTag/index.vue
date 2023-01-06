@@ -50,7 +50,7 @@
           size="mini"
           @click="batchUpload.show = true"
           v-hasPermi="['priceTag:priceTag:add']"
-          >{{ tc["批量新增"] }}</el-button
+          >{{ t["批量新增"] }}</el-button
         >
       </el-col>
 
@@ -93,7 +93,7 @@
       <right-toolbar
         :showSearch.sync="showSearch"
         @queryTable="getList"
-        :columns="columns"
+        :columns="comColumns"
       ></right-toolbar>
     </el-row>
 

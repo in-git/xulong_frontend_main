@@ -130,7 +130,7 @@
       <right-toolbar
         :showSearch.sync="showSearch"
         @queryTable="getList"
-        :columns="columns"
+        :columns="comColumns"
       ></right-toolbar>
     </el-row>
 
@@ -218,7 +218,7 @@
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['goods:goods:edit']"
-            >{{ tc['修改'] }}</el-button
+            >{{ tc["修改"] }}</el-button
           >
           <el-button
             size="mini"
@@ -226,7 +226,7 @@
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['goods:goods:remove']"
-            >{{ tc['删除'] }}</el-button
+            >{{ tc["删除"] }}</el-button
           >
         </template>
       </el-table-column>
@@ -819,6 +819,14 @@ export default {
         title: "提示",
         message: "商品图片只能上传一张",
         duration: 3000,
+      });
+    },
+  },
+  computed: {
+    comColumns() {
+      return this.columns.filter((item) => {
+        item.label = this.t[item.label];
+        return item;
       });
     },
   },

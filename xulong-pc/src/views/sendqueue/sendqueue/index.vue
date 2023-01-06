@@ -96,7 +96,7 @@
       <right-toolbar
         :showSearch.sync="showSearch"
         @queryTable="getList"
-        :columns="columns"
+        :columns="comColumns"
       ></right-toolbar>
     </el-row>
     <el-table
@@ -216,7 +216,7 @@
     />
 
     <!-- 添加或修改下发队列对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
+    <!-- <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="价签编码" prop="tagCode">
           <el-input v-model="form.tagCode" placeholder="请输入价签编码" />
@@ -309,7 +309,7 @@
         <el-button type="primary" @click="submitForm">确 定</el-button>
         <el-button @click="cancel">取 消</el-button>
       </div>
-    </el-dialog>
+    </el-dialog> -->
   </div>
 </template>
 
@@ -329,7 +329,7 @@ export default {
   components: {},
   data() {
     return {
-      t: null,//当前页面内容
+      t: null, //当前页面内容
       tc: null, //公共内容
       // 遮罩层
       loading: true,
@@ -555,6 +555,14 @@ export default {
           this.msgSuccess("操作成功");
           this.getList();
         });
+      });
+    },
+  },
+  computed: {
+    comColumns() {
+      return this.columns.filter((item) => {
+        item.label = this.t[item.label];
+        return item;
       });
     },
   },

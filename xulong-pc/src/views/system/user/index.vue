@@ -193,7 +193,7 @@
             :show-overflow-tooltip="true"
           />
           <el-table-column
-            label="手机号(账号)"
+            :label="t['手机号']"
             align="center"
             key="userName"
             prop="userName"
@@ -285,12 +285,12 @@
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-row>
           <el-col :span="12">
-            <el-form-item label="姓名" prop="nickName">
+            <el-form-item :label="t['姓名']" prop="nickName">
               <el-input v-model="form.nickName" placeholder="请输入姓名" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="职位" prop="position">
+            <el-form-item :label="t['职位']" prop="position">
               <el-input v-model="form.position" placeholder="请输入职位" />
             </el-form-item>
             <!--<el-form-item label="归属组织" prop="deptId">
@@ -300,10 +300,10 @@
         </el-row>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="邮箱" prop="email">
+            <el-form-item :label="t['邮箱']" prop="email">
               <el-input
                 v-model="form.email"
-                placeholder="请输入邮箱"
+                :placeholder="t['请输入邮箱']"
                 maxlength="50"
               />
             </el-form-item>
@@ -311,12 +311,12 @@
           <el-col :span="12">
             <el-form-item
               v-if="form.userId == undefined"
-              label="手机号"
+              :label="t['手机号']"
               prop="userName"
             >
               <el-input
                 v-model="form.userName"
-                placeholder="请输入手机号码"
+                :placeholder="t['请输入手机号码']"
                 maxlength="11"
               />
             </el-form-item>
@@ -331,12 +331,12 @@
           <el-col :span="12">
             <el-form-item
               v-if="form.userId == undefined"
-              label="密码"
+              :label="t['密码']"
               prop="password"
             >
               <el-input
                 v-model="form.password"
-                placeholder="请输入用户密码"
+                :placeholder="t['请输入用户密码']"
                 type="password"
               />
             </el-form-item>
@@ -356,7 +356,7 @@
             </el-form-item>
           </el-col>-->
           <el-col :span="12">
-            <el-form-item label="状态">
+            <el-form-item :label="t['状态']">
               <el-radio-group v-model="form.status">
                 <el-radio
                   v-for="dict in statusOptions"
@@ -370,11 +370,11 @@
         </el-row>
         <el-row>
           <el-col :span="24">
-            <el-form-item label="角色">
+            <el-form-item :label="t['角色']">
               <el-select
                 v-model="form.roleIds"
                 multiple
-                placeholder="请选择"
+                :placeholder="t['请选择']"
                 style="width: 100%"
               >
                 <el-option
@@ -390,19 +390,19 @@
         </el-row>
         <el-row>
           <el-col :span="24">
-            <el-form-item label="备注">
+            <el-form-item :label="t['备注']">
               <el-input
                 v-model="form.remark"
                 type="textarea"
-                placeholder="请输入内容"
+                :placeholder="t['请输入内容']"
               ></el-input>
             </el-form-item>
           </el-col>
         </el-row>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
+        <el-button type="primary" @click="submitForm">{{ tc['确定'] }}</el-button>
+        <el-button @click="cancel">{{ tc['取消'] }}</el-button>
       </div>
     </el-dialog>
 
