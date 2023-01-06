@@ -485,7 +485,7 @@ export default {
     handleDelete(scope, col) {
       var ids = !scope.row ? this.ids : scope.row.templateId;
       this.$confirm(
-        '是否确认删除模板管理编号为"' + ids + '"的数据项?',
+        '是否确认删除',
         "警告",
         {
           confirmButtonText: this.t["确定"],

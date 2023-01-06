@@ -509,7 +509,7 @@ export default {
     handleDelete(row) {
       const queueIds = row.queueId || this.ids;
       this.$confirm(
-        '是否确认删除下发队列编号为"' + queueIds + '"的数据项?',
+        '是否确认删除',
         "警告",
         {
           confirmButtonText: "确定",

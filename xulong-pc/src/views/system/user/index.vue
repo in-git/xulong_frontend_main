@@ -753,7 +753,7 @@ export default {
     handleDelete(row) {
       const userIds = row.userId || this.ids;
       this.$confirm(
-        '是否确认删除用户编号为"' + userIds + '"的数据项?',
+        '是否确认删除',
         "警告",
         {
           confirmButtonText: "确定",

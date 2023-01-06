@@ -703,7 +703,7 @@ export default {
     handleDelete(row) {
       const roleIds = row.roleId || this.ids;
       this.$confirm(
-        '是否确认删除角色编号为"' + roleIds + '"的数据项?',
+        '是否确认删除',
         "警告",
         {
           confirmButtonText: "确定",

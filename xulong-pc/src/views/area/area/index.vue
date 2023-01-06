@@ -372,7 +372,7 @@ export default {
     handleDelete(row) {
       const areaIds = row.areaId || this.ids;
       this.$confirm(
-        '是否确认删除area编号为"' + areaIds + '"的数据项?',
+        '是否确认删除',
         "警告",
         {
           confirmButtonText: "确定",

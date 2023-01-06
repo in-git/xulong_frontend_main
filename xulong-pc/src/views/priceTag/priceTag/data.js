@@ -341,7 +341,7 @@ export default {
     handleDelete(row) {
       const tagIds = row.tagId || this.ids;
       this.$confirm(
-        '是否确认删除价签管理编号为"' + tagIds + '"的数据项?',
+        '是否确认删除',
         "警告",
         {
           confirmButtonText: "确定",

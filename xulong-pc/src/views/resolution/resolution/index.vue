@@ -349,7 +349,7 @@ export default {
     handleDelete(row) {
       const resolutionIds = row.resolutionId || this.ids;
       this.$confirm(
-        '是否确认删除resolution编号为"' + resolutionIds + '"的数据项?',
+        '是否确认删除',
         "警告",
         {
           confirmButtonText: "确定",

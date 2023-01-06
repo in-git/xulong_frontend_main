@@ -295,9 +295,9 @@
             </div>
             <div>
               <span class="px-4">{{ t["颜色"] }}</span>
-              <span
-                class="binding-tag px-6 py-1"
-              >{{ t[binding.data.tagColor] }}</span>
+              <span class="binding-tag px-6 py-1">
+                {{ tc[binding.data.tagColor] }}
+              </span>
             </div>
 
             <div class="ml-8">
@@ -447,7 +447,7 @@
                   >
                     <el-table-column
                       prop="goodsName"
-                      label="商品名字"
+                      :label="t['商品名字']"
                       width="180"
                     >
                       <template slot-scope="scope">
@@ -457,11 +457,15 @@
                         <div v-else>没有商品名</div>
                       </template>
                     </el-table-column>
-                    <el-table-column prop="salePrice" label="售价" width="180">
+                    <el-table-column
+                      prop="salePrice"
+                      :label="t['售价']"
+                      width="180"
+                    >
                     </el-table-column>
-                    <el-table-column prop="createTime" label="创建时间">
+                    <el-table-column prop="createTime" :label="t['创建时间']">
                     </el-table-column>
-                    <el-table-column prop="memberPrice" label="会员价">
+                    <el-table-column prop="memberPrice" :label="t['会员价']">
                     </el-table-column>
                   </el-table>
                 </ul>
@@ -539,17 +543,22 @@
     <x-help :tips="'本页帮助'"></x-help>
 
     <!-- 闪灯 -->
-    <el-dialog title="闪灯配置" :visible.sync="light.show" width="30%" center>
+    <el-dialog
+      :title="t['闪灯配置']"
+      :visible.sync="light.show"
+      width="30%"
+      center
+    >
       <el-form label-width="80px" :model="light">
-        <el-form-item label="闪灯次数">
+        <el-form-item :label="t['闪灯次数']">
           <el-input v-model="light.count"></el-input>
         </el-form-item>
-        <el-form-item label="闪灯颜色">
-          <el-select v-model="light.color" placeholder="请选择">
+        <el-form-item :label="t['闪灯颜色']">
+          <el-select v-model="light.color" :placeholder="t['请选择']">
             <el-option
               v-for="item in colorList"
               :key="item.value"
-              :label="item.value"
+              :label="tc[item.value]"
               :value="item.label"
             >
             </el-option>

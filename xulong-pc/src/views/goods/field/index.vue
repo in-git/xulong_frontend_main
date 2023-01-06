@@ -467,17 +467,11 @@ export default {
     handleDelete(row) {
       const fieldIds = row.fieldId || this.ids;
       let fieldNames = row.fieldName || this.fieldNames;
-      this.$confirm(
-        "是否确认删除商品字段名称为“" +
-          fieldNames +
-          "”的数据项？删除后会影响使用该字段的商品信息显示。",
-        "警告",
-        {
-          confirmButtonText: "确定",
-          cancelButtonText: "取消",
-          type: "warning",
-        }
-      )
+      this.$confirm("是否确认删除", "警告", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
         .then(function () {
           return delField(fieldIds);
         })
