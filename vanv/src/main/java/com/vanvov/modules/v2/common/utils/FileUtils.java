@@ -182,7 +182,7 @@ public final class FileUtils extends FileUtil {
         } catch (IOException e) {
             throw new CustomException("create preview file error", e);
         }
-        return file.getPath().substring(cropPath == null ? 0 : cropPath.length());
+        return file.getPath().replace("\\", "/").substring(cropPath == null ? 0 : cropPath.length());
     }
 
 }

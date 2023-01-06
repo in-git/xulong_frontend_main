@@ -94,10 +94,17 @@ public class VanvConfig {
     }
 
     /**
-     * 模板文件路径
+     * 模板预览
      */
     public static String getTemplateImagePath() {
-        return getProfile() + "/template/png";
+        return getUploadPath() + "/template";
+    }
+
+    /**
+     * 价签预览
+     */
+    public static String getTemplateTagPath() {
+        return getUploadPath() + "/tag";
     }
 
 }

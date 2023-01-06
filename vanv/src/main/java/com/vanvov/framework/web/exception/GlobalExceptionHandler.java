@@ -12,8 +12,9 @@ import com.vanvov.common.exception.user.CaptchaExpireException;
 import com.vanvov.common.exception.user.UserException;
 import com.vanvov.common.exception.user.UserPasswordNotMatchException;
 import com.vanvov.common.utils.MessageUtils;
-import lombok.extern.slf4j.Slf4j;
 import org.mybatis.spring.MyBatisSystemException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.InvalidPropertyException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -44,9 +45,9 @@ import java.util.Map;
  * @description: 全局异常处理器
  */
 
-@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler({Exception.class})
     public Map<String, Object> handler(Exception e) {
@@ -64,7 +65,8 @@ public class GlobalExceptionHandler {
             return rep;
         }
         // 记录日志
-        log.error("Global:", e);
+        log.error("GlobalExceptionHandler:", e);
+
         if (e instanceof CustomException | e instanceof FileNameLengthLimitExceededException | e instanceof FileSizeLimitExceededException) {
             rep.put("msg", e.getMessage() == null ? MessageUtils.message("sys.file.error") : e.getMessage());
             return rep;
