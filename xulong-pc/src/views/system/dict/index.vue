@@ -343,7 +343,7 @@ export default {
           return delType(dictIds);
         }).then(() => {
           this.getList();
-          this.msgSuccess("删除成功");
+          this.msgSuccess(this.tc["删除成功"]);
         })
     },
     /** 导出按钮操作 */

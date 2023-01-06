@@ -392,7 +392,7 @@ export default {
           return delMenu(row.menuId);
         }).then(() => {
           this.getList();
-          this.msgSuccess("删除成功");
+          this.msgSuccess(this.tc["删除成功"]);
         })
     }
   }
