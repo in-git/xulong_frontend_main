@@ -1,97 +1,63 @@
 package com.vanvov.common.exception;
 
-import cn.hutool.core.lang.Validator;
 import com.vanvov.common.utils.MessageUtils;
+import lombok.Getter;
+
+import java.util.Optional;
 
 /**
  * 基础异常
  *
  * @author vanv
  */
-public class BaseException extends RuntimeException
-{
+public class BaseException extends RuntimeException {
     private static final long serialVersionUID = 1L;
+    /**
+     * 模块名称
+     */
+    @Getter
+    private final String module;
 
     /**
-     * 所属模块
+     * i18n
      */
-    private String module;
-
-    /**
-     * 错误码
-     */
-    private String code;
+    private final String i18n;
 
     /**
      * 错误码对应的参数
      */
-    private Object[] args;
+    private final Object[] args;
 
     /**
      * 错误消息
      */
-    private String defaultMessage;
+    private final String defaultMessage;
 
-    public BaseException(String module, String code, Object[] args, String defaultMessage)
-    {
+    public BaseException(String module, String i18n, Object[] args, String defaultMessage) {
         this.module = module;
-        this.code = code;
+        this.i18n = i18n;
         this.args = args;
         this.defaultMessage = defaultMessage;
     }
 
-    public BaseException(String module, String code, Object[] args)
-    {
-        this(module, code, args, null);
+    public BaseException(String module, String i18n, Object[] args) {
+        this(module, i18n, args, null);
     }
 
-    public BaseException(String module, String defaultMessage)
-    {
+    public BaseException(String module, String defaultMessage) {
         this(module, null, null, defaultMessage);
     }
 
-    public BaseException(String code, Object[] args)
-    {
-        this(null, code, args, null);
+    public BaseException(String i18n, Object[] args) {
+        this(null, i18n, args, null);
     }
 
-    public BaseException(String defaultMessage)
-    {
+    public BaseException(String defaultMessage) {
         this(null, null, null, defaultMessage);
     }
 
     @Override
-    public String getMessage()
-    {
-        String message = null;
-        if (!Validator.isEmpty(code))
-        {
-            message = MessageUtils.message(code, args);
-        }
-        if (message == null)
-        {
-            message = defaultMessage;
-        }
-        return message;
-    }
-
-    public String getModule()
-    {
-        return module;
-    }
-
-    public String getCode()
-    {
-        return code;
-    }
-
-    public Object[] getArgs()
-    {
-        return args;
-    }
-
-    public String getDefaultMessage()
-    {
-        return defaultMessage;
+    public String getMessage() {
+        return Optional.ofNullable(i18n).map(t -> MessageUtils.message(t, args)).orElse(defaultMessage);
     }
 }

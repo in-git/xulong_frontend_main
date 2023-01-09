@@ -3,6 +3,7 @@ package com.vanvov.system.service.impl;
 import cn.hutool.core.lang.Validator;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.annotation.DataScope;
 import com.vanvov.common.constant.UserConstants;
@@ -12,6 +13,8 @@ import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.PageUtils;
 import com.vanvov.common.utils.SecurityUtils;
+import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.system.domain.SysUserRole;
 import com.vanvov.system.mapper.SysRoleMapper;
 import com.vanvov.system.mapper.SysUserMapper;
@@ -44,10 +47,16 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
     private final ISysConfigService configService;
 
+    private final TokenService tokenService;
+
+
     @Override
     @DataScope(deptAlias = "d", userAlias = "u")
     public TableDataInfo<SysUser> selectPageUserList(SysUser user) {
-        return PageUtils.buildDataInfo(baseMapper.selectPageUserList(PageUtils.buildPage(), user));
+        Page<SysUser> page = PageUtils.buildPage();
+        SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
+        user.setDeptId(sysUser.getDeptId());
+        return PageUtils.buildDataInfo(baseMapper.selectUserList(page, user));
     }
 
     /**
@@ -93,7 +102,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Override
     public String selectUserRoleGroup(String userName) {
         List<SysRole> list = roleMapper.selectRolesByUserName(userName);
-        StringBuffer idsStr = new StringBuffer();
+        StringBuilder idsStr = new StringBuilder();
         for (SysRole role : list) {
             idsStr.append(role.getRoleName()).append(",");
         }
@@ -122,15 +131,14 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
      * 校验用户名称是否唯一
      *
      * @param user 用户信息
-     * @return
      */
     @Override
     public String checkPhoneUnique(SysUser user) {
-        Long userId = Validator.isNull(user.getUserId()) ? -1L : user.getUserId();
+        long userId = Validator.isNull(user.getUserId()) ? -1L : user.getUserId();
         SysUser info = getOne(new LambdaQueryWrapper<SysUser>()
                 .select(SysUser::getUserId, SysUser::getTelephone)
                 .eq(SysUser::getTelephone, user.getTelephone()).last("limit 1"));
-        if (Validator.isNotNull(info) && info.getUserId().longValue() != userId.longValue()) {
+        if (Validator.isNotNull(info) && info.getUserId() != userId) {
             return UserConstants.NOT_UNIQUE;
         }
         return UserConstants.UNIQUE;
@@ -140,15 +148,14 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
      * 校验email是否唯一
      *
      * @param user 用户信息
-     * @return
      */
     @Override
     public String checkEmailUnique(SysUser user) {
-        Long userId = Validator.isNull(user.getUserId()) ? -1L : user.getUserId();
+        long userId = Validator.isNull(user.getUserId()) ? -1L : user.getUserId();
         SysUser info = getOne(new LambdaQueryWrapper<SysUser>()
                 .select(SysUser::getUserId, SysUser::getEmail)
                 .eq(SysUser::getEmail, user.getEmail()).last("limit 1"));
-        if (Validator.isNotNull(info) && info.getUserId().longValue() != userId.longValue()) {
+        if (Validator.isNotNull(info) && info.getUserId() != userId) {
             return UserConstants.NOT_UNIQUE;
         }
         return UserConstants.UNIQUE;

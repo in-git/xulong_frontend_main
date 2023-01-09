@@ -7,13 +7,11 @@ import com.vanvov.common.exception.BaseException;
  *
  * @author vanv
  */
-public class FileException extends BaseException
-{
+public class FileException extends BaseException {
     private static final long serialVersionUID = 1L;
 
-    public FileException(String code, Object[] args)
-    {
-        super("file", code, args, null);
+    public FileException(String i18n, Object[] args) {
+        super("file", i18n, args, null);
     }
 
 }

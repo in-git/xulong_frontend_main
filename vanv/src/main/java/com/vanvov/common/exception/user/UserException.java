@@ -7,12 +7,10 @@ import com.vanvov.common.exception.BaseException;
  *
  * @author vanv
  */
-public class UserException extends BaseException
-{
+public class UserException extends BaseException {
     private static final long serialVersionUID = 1L;
 
-    public UserException(String code, Object[] args)
-    {
-        super("user", code, args, null);
+    public UserException(String i18n, Object[] args) {
+        super("user", i18n, args, null);
     }
 }

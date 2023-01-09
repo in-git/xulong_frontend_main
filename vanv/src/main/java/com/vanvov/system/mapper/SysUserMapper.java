@@ -1,5 +1,6 @@
 package com.vanvov.system.mapper;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.page.BaseMapperPlus;
@@ -14,7 +15,7 @@ import java.util.List;
  */
 public interface SysUserMapper extends BaseMapperPlus<SysUser> {
 
-    Page<SysUser> selectPageUserList(@Param("page") Page<SysUser> page, @Param("user") SysUser user);
+    Page<SysUser> selectUserList(IPage<SysUser> page, @Param("ew") SysUser user);
 
     /**
      * 根据条件分页查询用户列表
@@ -22,7 +23,7 @@ public interface SysUserMapper extends BaseMapperPlus<SysUser> {
      * @param sysUser 用户信息
      * @return 用户信息集合信息
      */
-    List<SysUser> selectUserList(SysUser sysUser);
+    List<SysUser> selectUserList(@Param("ew") SysUser sysUser);
 
     /**
      * 通过用户名查询用户
