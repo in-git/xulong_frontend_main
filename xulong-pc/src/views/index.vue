@@ -29,7 +29,6 @@ import {
 } from "@/api/index";
 
 import * as echarts from "echarts";
-import { get } from "axios";
 export default {
   name: "index",
   data() {

@@ -65,13 +65,15 @@ export default {
       codeUrl: "",
       cookiePassword: "",
       loginForm: {
-        username: "super_xl",
-        password: "yQUukZiRveNrIvjP",
+        // username: "super_xl",
+        // password: "yQUukZiRveNrIvjP",
+        username: "",
+        password: "",
         rememberMe: false,
         code: "",
         uuid: ""
       },
- 
+
       loginRules: {
         username: [
           { required: true, trigger: "blur", message: "用户名不能为空" }
