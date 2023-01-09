@@ -65,7 +65,7 @@
 #end
       <el-form-item>
         <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">{{ tc['搜索'] }}</el-button>
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">this.tc['重置']</el-button>
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">{{ this.tc['重置'] }}</el-button>
       </el-form-item>
     </el-form>
 
@@ -78,7 +78,7 @@
           size="mini"
           @click="handleAdd"
           v-hasPermi="['${moduleName}:${businessName}:add']"
-        >新增</el-button>
+        > {{tc['新增']}}</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -89,7 +89,7 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['${moduleName}:${businessName}:edit']"
-        >修改</el-button>
+        >{{tc['修改']}}</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -145,7 +145,7 @@
 #set($i1 = $i1 + 1)
 #end
 #end
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column :label="tc['操作']" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
             size="mini"
@@ -276,10 +276,10 @@
         <el-divider content-position="center">${subTable.functionName}信息</el-divider>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" icon="el-icon-plus" size="mini" @click="handleAdd${subClassName}">添加</el-button>
+            <el-button type="primary" icon="el-icon-plus" size="mini" @click="handleAdd${subClassName}">{{tc['添加']}}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" icon="el-icon-delete" size="mini" @click="handleDelete${subClassName}">删除</el-button>
+            <el-button type="danger" icon="el-icon-delete" size="mini" @click="handleDelete${subClassName}">{{tc['删除']}}</el-button>
           </el-col>
         </el-row>
         <el-table :data="${subclassName}List" :row-class-name="row${subClassName}Index" @selection-change="handle${subClassName}SelectionChange" ref="${subclassName}">

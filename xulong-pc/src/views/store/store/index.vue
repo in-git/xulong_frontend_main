@@ -38,8 +38,8 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
+        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">{{ tc['搜索'] }}</el-button>
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">{{ this.tc['重置'] }}</el-button>
       </el-form-item>
     </el-form>
 
@@ -74,7 +74,7 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['store:store:remove']"
-        >删除</el-button>
+        >{{tc['删除']}}</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -85,7 +85,7 @@
 		  :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['store:store:export']"
-        >导出</el-button>
+        >{{tc['导出']}}</el-button>
       </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -108,14 +108,14 @@
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['store:store:edit']"
-          >修改</el-button>
+          >{{tc['修改']}}</el-button>
           <el-button
             size="mini"
             type="text"
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['store:store:remove']"
-          >删除</el-button>
+          >{{tc['删除']}}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -145,7 +145,7 @@
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">确 定</el-button>
+        <el-button type="primary" @click="submitForm">{{ tc['确定'] }}</el-button>
         <el-button @click="cancel">取 消</el-button>
       </div>
     </el-dialog>
@@ -161,6 +161,10 @@ export default {
   },
   data() {
     return {
+      // 当前模块翻译
+      t:null,
+      //公共模块翻译
+      tc:null,
       // 遮罩层
       loading: true,
       // 导出遮罩层
@@ -214,6 +218,9 @@ export default {
   },
   created() {
     this.getList();
+    this.t = this.$t("当前模块")//此处需要修改
+    this.tc = this.$t("公共模块")
+    console.log(this.$tc("菜单"));
   },
   methods: {
     tableIndex(index) {
@@ -239,8 +246,8 @@ export default {
     reset() {
       this.form = {
         id: undefined,
-        parentId: undefined,
         storeName: undefined,
+        parentId: undefined,
         storeManager: undefined,
         telephone: undefined,
         equipmentCount: undefined,
@@ -287,13 +294,13 @@ export default {
         if (valid) {
           if (this.form.id != null) {
             updateStore(this.form).then(response => {
-              this.msgSuccess("修改成功");
+              this.msgSuccess(this.tc["修改成功"]);
               this.open = false;
               this.getList();
             });
           } else {
             addStore(this.form).then(response => {
-              this.msgSuccess("新增成功");
+              this.msgSuccess(this.tc["新增成功"]);
               this.open = false;
               this.getList();
             });
@@ -304,23 +311,23 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
-      this.$confirm('是否确认删除门店编号为"' + ids + '"的数据项?', "警告", {
-          confirmButtonText: "确定",
-          cancelButtonText: "取消",
+      this.$confirm(this.tc["是否确认删除"], this.tc["警告"], {
+          confirmButtonText:  this.tc["确定"],
+          cancelButtonText: this.tc["取消"],
           type: "warning"
         }).then(function() {
           return delStore(ids);
         }).then(() => {
           this.getList();
-          this.msgSuccess("删除成功");
+          this.msgSuccess( this.tc["删除成功"]);
         })
     },
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
       this.$confirm('是否确认导出所有门店数据项?', "警告", {
-          confirmButtonText: "确定",
-          cancelButtonText: "取消",
+          confirmButtonText:this.tc["确定"],
+          cancelButtonText: this.tc["取消"],
           type: "warning"
         }).then(() => {
           this.exportLoading = true;
