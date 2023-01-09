@@ -26,7 +26,6 @@
 
     </resultMap>
 
-
     <resultMap id="RoleResult" type="SysRole">
         <id property="roleId" column="role_id"/>
         <result property="roleName" column="role_name"/>
@@ -36,8 +35,43 @@
         <result property="status" column="role_status"/>
     </resultMap>
 
+    <sql id="selectSysUserVo">
+        user_id
+        ,user_name,nick_name,email,telephone,sex,avatar,password,status,dept_id,login_ip,login_date,create_by,create_time,update_by,update_time
+    </sql>
+
+    <select id="selectUserList" parameterType="SysUser" resultMap="SysUserResult">
+        SELECT
+        <include refid="selectSysUserVo"/>
+        FROM
+        sys_user
+        <where>
+            user_id != 1
+            <if test="ew.deptId != null and ew.deptId != 0">
+                AND dept_id = (SELECT id FROM ept_store WHERE parent_id = #{ew.deptId})
+            </if>
+            <if test="ew.userName != null and ewuserName != ''">
+                AND (user_name LIKE concat('%', #{ew.userName}, '%') OR
+                telephone LIKE concat('%', #{ew.userName}, '%') )
+            </if>
+            <if test="ew.status != null and ew.status != ''">
+                AND status = #{ew.status}
+            </if>
+            <if test="ew.telephone != null and ew.telephone != ''">
+                AND telephone like concat('%', #{ew.telephone}, '%')
+            </if>
+            <if test="ew.params.beginTime != null and ew.params.beginTime != ''">
+                AND date_format(create_time,'%y%m%d') &gt;= date_format(#{ew.params.beginTime},'%y%m%d')
+            </if>
+            <if test="ew.params.endTime != null and ew.params.endTime != ''">
+                AND date_format(create_time,'%y%m%d') &lt;= date_format(#{ew.params.endTime},'%y%m%d')
+            </if>
+        </where>
+    </select>
+
+
     <sql id="selectUserVo">
-        select u.user_id,
+        SELECT u.user_id,
                u.dept_id,
                u.user_name,
                u.nick_name,
@@ -51,89 +85,21 @@
                u.login_date,
                u.create_by,
                u.create_time,
-               d.dept_id,
-               d.parent_id,
-               d.dept_name,
-               d.order_num,
-               d.leader,
-               d.status as dept_status,
                r.role_id,
                r.role_name,
                r.role_key,
                r.role_sort,
                r.data_scope,
-               r.status as role_status
-        from sys_user u
-                 left join sys_dept d on u.dept_id = d.dept_id
-                 left join sys_user_role ur on u.user_id = ur.user_id
-                 left join sys_role r on r.role_id = ur.role_id
+               r.status AS role_status
+        FROM sys_user u
+                 LEFT JOIN sys_user_role oN u.user_id = sys_user_role.user_id
+                 LEFT JOIN sys_role r ON r.role_id = sys_user_role.role_id
     </sql>
 
-    <select id="selectPageUserList" parameterType="SysUser" resultMap="SysUserResult">
-        select u.user_id, u.dept_id, u.nick_name, u.user_name, u.email, u.avatar, u.telephone, u.password,
-        u.sex,
-        u.status, u.login_ip, u.login_date, u.create_by, u.create_time, d.dept_name, d.leader from
-        sys_user u
-        left join sys_dept d on u.dept_id = d.dept_id
-        AND u.user_id != 1
-        <if test="user.userName != null and user.userName != ''">
-            AND (u.user_name like concat('%', #{user.userName}, '%') or
-            u.telephone like concat('%', #{user.userName}, '%') )
-        </if>
-        <if test="user.status != null and user.status != ''">
-            AND u.status = #{user.status}
-        </if>
-        <if test="user.telephone != null and user.telephone != ''">
-            AND u.telephone like concat('%', #{user.telephone}, '%')
-        </if>
-        <if test="user.params.beginTime != null and user.params.beginTime != ''"><!-- 开始时间检索 -->
-            AND date_format(u.create_time,'%y%m%d') &gt;= date_format(#{user.params.beginTime},'%y%m%d')
-        </if>
-        <if test="user.params.endTime != null and user.params.endTime != ''"><!-- 结束时间检索 -->
-            AND date_format(u.create_time,'%y%m%d') &lt;= date_format(#{user.params.endTime},'%y%m%d')
-        </if>
-        <if test="user.deptId != null and user.deptId != 0">
-            AND (u.dept_id = #{user.deptId} OR u.dept_id IN ( SELECT t.dept_id FROM sys_dept t WHERE
-            find_in_set(#{user.deptId},
-            ancestors) ))
-        </if>
-        <!-- 数据范围过滤
-        ${user.params.dataScope} -->
-    </select>
-
-    <select id="selectUserList" parameterType="SysUser" resultMap="SysUserResult">
-        select u.user_id, u.dept_id, u.nick_name, u.user_name, u.email, u.avatar, u.telephone, u.password,
-        u.sex,
-        u.status, u.login_ip, u.login_date, u.create_by, u.create_time, d.dept_name, d.leader from
-        sys_user u
-        left join sys_dept d on u.dept_id = d.dept_id
-        <if test="userName != null and userName != ''">
-            AND (u.user_name like concat('%', #{userName}, '%') or
-            u.telephone like concat('%', #{userName}, '%') )
-        </if>
-        <if test="status != null and status != ''">
-            AND u.status = #{status}
-        </if>
-        <if test="telephone != null and telephone != ''">
-            AND u.telephone like concat('%', #{telephone}, '%')
-        </if>
-        <if test="params.beginTime != null and params.beginTime != ''"><!-- 开始时间检索 -->
-            AND date_format(u.create_time,'%y%m%d') &gt;= date_format(#{params.beginTime},'%y%m%d')
-        </if>
-        <if test="params.endTime != null and params.endTime != ''"><!-- 结束时间检索 -->
-            AND date_format(u.create_time,'%y%m%d') &lt;= date_format(#{params.endTime},'%y%m%d')
-        </if>
-        <if test="deptId != null and deptId != 0">
-            AND (u.dept_id = #{deptId} OR u.dept_id IN ( SELECT t.dept_id FROM sys_dept t WHERE find_in_set(#{deptId},
-            ancestors) ))
-        </if>
-        <!-- 数据范围过滤
-        ${params.dataScope} -->
-    </select>
 
     <select id="selectUserByUserName" parameterType="String" resultMap="SysUserResult">
         <include refid="selectUserVo"/>
-        where u.user_name = #{userName}
+        where user_name = #{userName}
     </select>
 
     <select id="selectUserById" parameterType="Long" resultMap="SysUserResult">
