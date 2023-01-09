@@ -41,7 +41,7 @@
             <el-button
               type="primary"
               size="mini"
-              @click="createImage"
+              @click.stop="createImage"
               class="preview-btn"
             >
               {{ t["预览"] }}
@@ -129,9 +129,9 @@ export default {
     this.t = this.$t("模板模块");
   },
   methods: {
-    selectGoods() {
-      console.log("选择商品");
-    },
+    // selectGoods() {
+    //   console.log("选择商品");
+    // },
     /* 导出文件 */
     exportFile(fileName, content) {
       const urlObject = window.URL || window.webkitURL || window;
@@ -182,12 +182,11 @@ export default {
         }
       });
     },
-    "preview.show"(value) {
-      if (value) {
-        this.createImage();
-      }
-      //
-    },
+    // "preview.show"(value) {
+    //   if (value) {
+    //     this.createImage();
+    //   }
+    // },
   },
 };
 </script>
