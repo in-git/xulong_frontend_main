@@ -54,3 +54,4 @@ xulong-app/unpackage/
 xulong-app/node_modules
 node-test/
 xulong-getway/plan-b/express/node_modules/
+*.zip

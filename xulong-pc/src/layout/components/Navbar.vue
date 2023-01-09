@@ -17,7 +17,7 @@
     <div class="right-menu flex gc-4">
       <div class="relative">
         <el-button type="text" @click="translateFile.show = true">
-          {{ t["更新翻译"] }}
+          更新翻译
         </el-button>
       </div>
       <el-dropdown trigger="click">
