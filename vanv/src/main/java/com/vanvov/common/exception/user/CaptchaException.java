@@ -1,7 +1,5 @@
 package com.vanvov.common.exception.user;
 
-import com.vanvov.common.utils.MessageUtils;
-
 /**
  * 验证码错误异常类
  *
