@@ -1,12 +1,13 @@
 package com.vanvov.common.utils.ip;
 
-import cn.hutool.core.util.StrUtil;
-import com.alibaba.fastjson.JSONObject;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
+import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.http.HttpUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * 获取地址类
@@ -14,34 +15,48 @@ import org.slf4j.LoggerFactory;
  * @author vanv
  */
 public class AddressUtils {
-    private static final Logger log = LoggerFactory.getLogger(AddressUtils.class);
+    /**
+     * 获取内网IP
+     */
+    public static String getHostIp() {
+        try {
+            return InetAddress.getLocalHost().getHostAddress();
+        } catch (UnknownHostException ignored) {
+            return "127.0.0.1";
+        }
+    }
 
-    // IP地址查询
-    public static final String IP_URL = "http://whois.pconline.com.cn/ipJson.jsp";
+    /**
+     * 获取公网IP
+     */
+    public static String getHostIPv4() {
+        String str = HttpUtils.get("https://www.taobao.com/help/getip.php", "");
+        String pattern = "[0-9.]{7,15}";
+        Pattern compile = Pattern.compile(pattern);
+        Matcher matcher = compile.matcher(str);
+        if (!matcher.find()) {
+            throw new CustomException("无法获取到当前主机的公网IP");
+        }
+        return matcher.group();
+    }
 
-    // 未知地址
-    public static final String UNKNOWN = "XX XX";
-
+    /**
+     * 获取IP地址地理位置
+     *
+     * @param ip IP地址
+     */
     public static String getRealAddressByIP(String ip) {
-        // 内网不查询
-        if (IpUtils.internalIp(ip)) {
-            return "内网IP";
-        }
+        if (IpUtils.internalIp(ip)) return "内网IP";
+        // 开启查询IP地理位置
         if (VanvConfig.isAddressEnabled()) {
-            try {
-                String rspStr = HttpUtils.sendGet(IP_URL, "ip=" + ip + "&json=true", Constants.GBK);
-                if (StrUtil.isEmpty(rspStr)) {
-                    log.error("获取地理位置异常 {}", ip);
-                    return UNKNOWN;
-                }
-                JSONObject obj = JSONObject.parseObject(rspStr);
-                String region = obj.getString("pro");
-                String city = obj.getString("city");
-                return String.format("%s %s", region, city);
-            } catch (Exception e) {
-                log.error("获取地理位置异常 {}", ip);
+            String str = HttpUtils.get("https://whois.pconline.com.cn/ipJson.jsp", "ip=" + ip, "GB2312");
+            Pattern compile = Pattern.compile("(?<=addr[\":]{3})[\\u4e00-\\u9fa5\\w.]+");
+            Matcher matcher = compile.matcher(str);
+            if (matcher.find()) {
+                return matcher.group();
             }
+            return "未知";
         }
-        return UNKNOWN;
+        return "无";
     }
 }

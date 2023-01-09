@@ -145,7 +145,6 @@ public class EptElement {
      */
     @JSONField(name = "borderWidth")
     @JsonProperty("borderWidth")
-
     private int borderWidth;
 
     /**

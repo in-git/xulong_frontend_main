@@ -154,14 +154,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     private Integer refreshTimes;
 
     /**
-     * 价签固件的当前版本（更新自价签心跳包）
-     */
-    @ApiModelProperty("价签固件的当前版本（更新自价签心跳包）")
-    @FieldExecuteAttr(value = 1)
-    @ExcelProperty("价签固件的当前版本（更新自价签心跳包）")
-    private String currentFwcode;
-
-    /**
      * 价签图片url
      */
     @ApiModelProperty("价签图片url")
@@ -170,28 +162,12 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     private String imgSrc;
 
     /**
-     * 上次请求升级到的固件版本
-     */
-    @ApiModelProperty("上次请求升级到的固件版本")
-    @FieldExecuteAttr(value = 1)
-    @ExcelProperty("上次请求升级到的固件版本")
-    private String requestedFwcode;
-
-    /**
      * 剩余电量
      */
     @ApiModelProperty("剩余电量")
     @FieldExecuteAttr(value = 1)
     @NumberFormat("##.##")
     private BigDecimal soc;
-
-    /**
-     * 固件升级的结果（0：成功；1：失败）
-     */
-    @ApiModelProperty("固件升级的结果（0：成功；1：失败）")
-    @FieldExecuteAttr(value = 1)
-    @ExcelProperty("固件升级的结果（0：成功；1：失败）")
-    private Integer upgradeResult;
 
     /**
      * 摄氏温度

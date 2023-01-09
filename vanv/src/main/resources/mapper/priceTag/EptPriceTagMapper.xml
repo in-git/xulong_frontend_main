@@ -49,7 +49,7 @@
     <!-- 列表字段 -->
     <sql id="selectEptPriceTagVo">
         tag_id
-        , tag_code , goods_id , template_id , mac , tag_resolution , station_id , tag_color , tag_model , binding_time , last_update_time , last_online_time , status , create_by ,  create_time , update_by , update_time , rssi , remark , refresh_times , current_fwcode , img_src , requested_fwcode , soc , dept_id , upgrade_result , centigrade     </sql>
+        , tag_code , goods_id , template_id , mac , tag_resolution , station_id , tag_color , tag_model , binding_time , last_update_time , last_online_time , status , create_by ,  create_time , update_by , update_time , rssi , remark , refresh_times ,  img_src ,  soc , dept_id ,  centigrade     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
         select

@@ -6,9 +6,9 @@ import com.alibaba.excel.event.AnalysisEventListener;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.config.VanvServerConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.modules.v2.common.annotation.SuccessHandle;
+import com.vanvov.modules.v2.common.utils.FileUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.apache.commons.lang3.StringUtils;
@@ -19,8 +19,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.constraints.NotNull;
 import java.io.BufferedOutputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -36,11 +36,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/v2/sys/api")
 public class EptSysController {
-    private final static String FORMAT = ".json";
-
     public final LanguageISO languageISO;
-
-    private final VanvServerConfig config;
 
     @SuccessHandle
     @PostMapping("language")
@@ -54,7 +50,7 @@ public class EptSysController {
         // 语言映射
         List<Map<String, String>> mLang = new ArrayList<>();
 
-        String preURL = config.getHttpPreURL() + Constants.RESOURCE_PREFIX;
+        String preURL = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
 
         EasyExcel.read(file.getInputStream()).sheet(0).registerReadListener(new AnalysisEventListener<Map<Integer, String>>() {
             @Override
@@ -95,12 +91,11 @@ public class EptSysController {
                 String dir = VanvConfig.getLanguagePath();
                 BufferedOutputStream out;
                 for (Map.Entry<String, Map<String, Map<String, String>>> entry : res.entrySet()) {
-                    out = new BufferedOutputStream(new FileOutputStream(String.format("%s/%s%s", dir, entry.getKey(), FORMAT)));
+                    out = new BufferedOutputStream(Files.newOutputStream(FileUtils.createFile(dir, entry.getKey(), "json").toPath()));
                     out.write(JSON.toJSONBytes(entry.getValue(), SerializerFeature.PrettyFormat));
                     out.close();
                 }
-
-                out = new BufferedOutputStream(new FileOutputStream(dir + "/" + Constants.LANGUAGE_MAP_NAME + FORMAT));
+                out = new BufferedOutputStream(Files.newOutputStream(FileUtils.createFile(dir, Constants.LANGUAGE_MAP_NAME, "json").toPath()));
                 out.write(JSON.toJSONBytes(mLang, SerializerFeature.WriteMapNullValue, SerializerFeature.WriteNullStringAsEmpty));
                 out.close();
             }
@@ -114,7 +109,7 @@ public class EptSysController {
                         String column;
                         String key = t.get(i);
                         // 使用标准名或生成的名
-                        if (iso.containsKey(key)) {
+                        if (iso.containsKey(key) || iso.containsKey(key.toLowerCase())) {
                             column = iso.get(key);
                         } else {
                             column = String.format("lg_%d", i + 1);
@@ -123,12 +118,11 @@ public class EptSysController {
                         Map<String, String> tMap = new HashMap<>();
                         tMap.put("key", column);
                         tMap.put("value", t.get(i));
-                        tMap.put("resource", preURL + "/" + Constants.LANGUAGE_MAP_NAME + "/" + column + FORMAT);
+                        tMap.put("resource", String.format("%s/%s/%s.json", preURL, Constants.LANGUAGE_MAP_NAME, column));
 
                         mLang.add(tMap);
                         res.put(column, new HashMap<>());
                     }
-
                 }
             }
         }).doReadSync();

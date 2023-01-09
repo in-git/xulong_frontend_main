@@ -49,14 +49,6 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     private String templateCode;
 
     /**
-     * 自动编号
-     */
-    @ApiModelProperty("自动编号")
-    @FieldExecuteAttr(required = "自动编号不能为空")
-    @ExcelProperty("自动编号")
-    private Integer autoNum;
-
-    /**
      * 模板名称
      */
     @ApiModelProperty("模板名称")
@@ -96,12 +88,12 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     private String templateData;
 
     /**
-     * 模板预览图(base64)
+     * 模板图片地址
      */
-    @ApiModelProperty("模板预览图(base64)")
+    @ApiModelProperty("模板图片地址")
     @FieldExecuteAttr
-    @ExcelProperty("模板预览图(base64)")
-    private String preview;
+    @ExcelProperty("模板图片地址")
+    private String imgSrc;
 
     /**
      * 缩放比例
@@ -118,10 +110,6 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     @ExcelProperty("所属门店")
     private Long deptId;
 
-    @ApiModelProperty("模板图片地址")
-    @ExcelIgnore
-    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private String imgSrc;
 
     @ApiModelProperty("价签尺寸信息")
     @ExcelIgnore

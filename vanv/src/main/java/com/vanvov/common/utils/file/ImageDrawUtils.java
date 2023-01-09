@@ -16,8 +16,9 @@ import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.template.json.*;
 import com.vanvov.modules.v2.common.utils.FileUtils;
 import com.vanvov.modules.v2.common.utils.StrUtils;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.imageio.ImageIO;
 import javax.validation.constraints.NotNull;
@@ -27,9 +28,11 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.lang.reflect.Field;
+import java.nio.charset.StandardCharsets;
 import java.text.AttributedString;
 import java.util.List;
 import java.util.*;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -37,8 +40,8 @@ import java.util.stream.Collectors;
  * @createDate: 2022/11/24 8:49
  * @description:
  */
-@Slf4j
 public class ImageDrawUtils {
+    private static final Logger log = LoggerFactory.getLogger(ImageDrawUtils.class);
     /**
      * 图片格式
      */
@@ -63,12 +66,32 @@ public class ImageDrawUtils {
      * 黑白黄屏
      */
     public final static int PALETTE_BWY = 2;
+    /**
+     * 系统已知的字体
+     */
+    public static volatile Set<String> sysFonts;
+
+    /**
+     * 初始化系统字体列表
+     */
+    public static void initSysFonts() {
+        // 缓存系统中的字体
+        if (sysFonts == null) {
+            synchronized (ImageDrawUtils.class) {
+                if (sysFonts == null) {
+                    // 系统环境
+                    GraphicsEnvironment environment = GraphicsEnvironment.getLocalGraphicsEnvironment();
+                    // 系统字体
+                    sysFonts = Arrays.stream(environment.getAvailableFontFamilyNames()).collect(Collectors.toSet());
+                }
+            }
+        }
+    }
 
     /**
      * 二值化颜色类
      *
      * @author duxuefu
-     * @date 2019-09-16
      */
     public static class RGBTriple {
 
@@ -185,7 +208,6 @@ public class ImageDrawUtils {
     /**
      * @param a R/G/B 单通道颜色值
      * @param b 偏移量
-     * @return
      */
     private static byte plus_truncate_uchar(byte a, int b) {
         // 黑色
@@ -201,9 +223,8 @@ public class ImageDrawUtils {
     }
 
     /**
-     * @param color
-     * @param palette
-     * @return
+     * @param color   颜色
+     * @param palette 查找颜色
      */
     private static byte findNearestColor(RGBTriple color, RGBTriple[] palette) {
         // 方差
@@ -293,8 +314,7 @@ public class ImageDrawUtils {
     public static Color str2color(String colorStr) {
         // 透明色
         if (colorStr == null || "transparent".equalsIgnoreCase(colorStr)) {
-            // return new Color(255, 255, 255, 0); // 透明色无法使用，改为白色
-            return Color.WHITE;
+            return new Color(0, 0, 0, 0);
         }
         try {
             Field field = Color.class.getField(colorStr);
@@ -335,12 +355,35 @@ public class ImageDrawUtils {
     }
 
     /**
+     * 绘制透明背景
+     *
+     * @param width  宽度
+     * @param height 高度
+     */
+    public static BufferedImage createAlphaBufferImage(int width, int height) {
+        // 创建图片
+        BufferedImage buffer = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        // 获取绘制对象
+        Graphics2D g2d = buffer.createGraphics();
+        // 转换透明背景
+        buffer = g2d.getDeviceConfiguration().createCompatibleImage(width, height, Transparency.TRANSLUCENT);
+        // 释放绘制对象
+        g2d.dispose();
+        return buffer;
+    }
+
+    /**
      * 绘制形状
      *
      * @param element 图形参数
      */
     private static BufferedImage drawShape(EptElement element) {
-        BufferedImage shape = new BufferedImage(element.getWidth(), element.getHeight(), BufferedImage.TYPE_INT_RGB);
+        // 宽度
+        int width = element.getWidth();
+        // 高度
+        int height = element.getHeight();
+        // 透明底色画板
+        BufferedImage shape = createAlphaBufferImage(width, height);
         // 背景色
         Color bgColor = str2color(element.getBgColor());
         // 边框宽度
@@ -349,22 +392,25 @@ public class ImageDrawUtils {
         Color borderColor = str2color(element.getBorderColor());
         // 圆角
         int radius = element.getBorderRadius();
-
+        // 描边
+        BasicStroke stroke = new BasicStroke(borderWidth);
+        // 绘制对象
         Graphics2D g2d = shape.createGraphics();
-        // 设置背景色
-        g2d.setBackground(bgColor);
-        // 填充
-        g2d.fillRect(0, 0, element.getWidth(), element.getHeight());
-        // 设置画笔颜色
-        g2d.setColor(borderColor);
-        if ("rect".equalsIgnoreCase(element.getType())) {
-            // 绘制外矩形
-            g2d.fillRoundRect(0, 0, element.getWidth(), element.getHeight(), radius, radius);
-            g2d.drawRoundRect(borderWidth, borderWidth < element.getWidth() ? borderWidth : 0, element.getWidth() - borderWidth * 2, element.getHeight() - borderWidth * 2, radius, radius);
-            // 设置内矩形颜色
-            g2d.setColor(Color.WHITE);
-            g2d.fillRoundRect(borderWidth, borderWidth < element.getWidth() ? borderWidth : 0, element.getWidth() - borderWidth * 2, element.getHeight() - borderWidth * 2, radius, radius);
+        // 设置填充色
+        g2d.setColor(bgColor);
+        // 形状
+        String type = element.getType();
+        // 矩形
+        if ("rect".equalsIgnoreCase(type)) {
+            // 填充背景色
+            g2d.fillRoundRect(0, 0, width, height, radius, radius);
+            if (element.isHasBorder()) {
+                g2d.setColor(borderColor);
+                g2d.setStroke(stroke);
+                g2d.drawRoundRect(0, 0, width - borderWidth, height - borderWidth, radius, radius);
+            }
         }
+        // 释放绘制对象
         g2d.dispose();
 
         return shape;
@@ -383,17 +429,17 @@ public class ImageDrawUtils {
     private static BufferedImage drawQRCode(String content, int width, int height, int margin, Color qrColor, Color bgColor) throws WriterException {
 
         QRCodeWriter qrCodeWriter = new QRCodeWriter();
-        // 定义二维码参数
+        // 二维码参数
         Map<EncodeHintType, Object> hints = new HashMap<>();
-        // 设置编码
-        hints.put(EncodeHintType.CHARACTER_SET, "UTF8");
-        // 设置容错等级
+        // 编码
+        hints.put(EncodeHintType.CHARACTER_SET, StandardCharsets.UTF_8);
+        // 容错等级
         hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.H);
-        // 设置边距，默认为5
+        // 边距
         hints.put(EncodeHintType.MARGIN, margin);
-
+        // 设置参数
         BitMatrix bitMatrix = qrCodeWriter.encode(content, BarcodeFormat.QR_CODE, width, height, hints);
-        // 指定二维码的前景色、背景色
+        // 前景色、背景色
         MatrixToImageConfig matrixToImgCfg = new MatrixToImageConfig(qrColor.getRGB(), bgColor.getRGB());
 
         return MatrixToImageWriter.toBufferedImage(bitMatrix, matrixToImgCfg);
@@ -418,18 +464,16 @@ public class ImageDrawUtils {
      * @param bgColor  背景色
      */
     private static BufferedImage drawBarCode(String context, int width, int height, int margin, Color barColor, Color bgColor) throws WriterException {
-
         Writer writer = new Code128Writer();
-        // 定义二维码参数
+        // 条码参数
         Map<EncodeHintType, Object> hints = new HashMap<>();
-        // 设置编码
-        hints.put(EncodeHintType.CHARACTER_SET, "UTF8");
-        // 设置边距，默认为5
+        // 编码
+        hints.put(EncodeHintType.CHARACTER_SET, StandardCharsets.UTF_8);
+        // 边距
         hints.put(EncodeHintType.MARGIN, margin);
-
+        // 设置参数
         BitMatrix bitMatrix = writer.encode(context, BarcodeFormat.CODE_128, width, height, hints);
-
-        // 指定条形码前景色、背景色
+        // 前景色、背景色
         MatrixToImageConfig imageConfig = new MatrixToImageConfig(barColor.getRGB(), bgColor.getRGB());
 
         return MatrixToImageWriter.toBufferedImage(bitMatrix, imageConfig);
@@ -439,8 +483,7 @@ public class ImageDrawUtils {
      * @param json 条码属性
      */
     public static BufferedImage drawBarCode(@NotNull(message = "bar_code json unable null") EptBarCode json) throws WriterException {
-        String barText = json.getBarText();
-        barText = StringUtils.isBlank(barText) ? "http://www.xl-scan.cn/" : barText;
+        String barText = Optional.ofNullable(json.getBarText()).filter(t -> Pattern.compile("\\w+").matcher(t).matches()).orElse("D0C0");
         return drawBarCode(barText, json.getWidth(), json.getHeight(), json.getMargin(), str2color(json.getLineColor()), str2color(json.getBgColor()));
     }
 
@@ -456,9 +499,10 @@ public class ImageDrawUtils {
             if (buffer == null) return null;
             // 抖动
             int targetColor = "黑白红".equals(deviceColor) ? PALETTE_BWR : ("黑白黄".equals(deviceColor) ? PALETTE_BWY : PALETTE_BW);
-            floydSteinberg(buffer, buffer, targetColor);
+            BufferedImage newBuffer = new BufferedImage(buffer.getWidth(), buffer.getHeight(), BufferedImage.TYPE_INT_RGB);
+            floydSteinberg(buffer, newBuffer, targetColor);
             // 缩放
-            Image scaled = buffer.getScaledInstance(element.getWidth(), element.getHeight(), Image.SCALE_SMOOTH);
+            Image scaled = newBuffer.getScaledInstance(element.getWidth(), element.getHeight(), Image.SCALE_SMOOTH);
             return ImgUtil.toBufferedImage(scaled);
         } catch (IOException e) {
             log.error("base64转图片错误:", e);
@@ -477,7 +521,6 @@ public class ImageDrawUtils {
      * @param offsetY    纵坐标偏移量
      */
     private static void drawText(Graphics2D g2d, AttributedString attr, Font font, Color textColor, Color bgColor, String decoration, int offsetX, int offsetY) {
-
         attr.addAttribute(TextAttribute.FONT, font);
         attr.addAttribute(TextAttribute.FOREGROUND, textColor);
         attr.addAttribute(TextAttribute.BACKGROUND, bgColor);
@@ -489,7 +532,7 @@ public class ImageDrawUtils {
             attr.addAttribute(TextAttribute.STRIKETHROUGH, TextAttribute.STRIKETHROUGH_ON);
         }
         // 消除文字锯齿
-        //g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         // 消除画图锯
         g2d.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_DEFAULT);
         // 绘制文本
@@ -574,44 +617,38 @@ public class ImageDrawUtils {
      */
     private static BufferedImage drawText(EptElement element) {
         if (StringUtils.isBlank(element.getText())) return null;
-        // 文本
+        // 文本内容
         String text = element.getText();
         // 文本颜色
         Color textColor = str2color(element.getTextColor());
-        //背景色
+        // 背景色
         Color bgColor = str2color(element.getBgColor());
-        // 默认字体大小
-        int fontSize = 12;
-        // 字号必须为整数
-        if (StrUtils.isInteger(element.getFontSize())) {
-            int integer = Integer.parseInt(element.getFontSize());
-            fontSize = integer == 0 ? 12 : integer;
-        }
+        // 默认12像素
+        int fontSize = Optional.ofNullable(element.getFontSize()).filter(StrUtils::isInteger).map(Integer::parseInt).orElse(12);
         // 画布宽度，最小一个字符宽度
         int width = Math.max(element.getWidth(), fontSize);
         // 画布高度，最小一个字符高度
         int height = Math.max(element.getHeight(), fontSize);
-        // 画布
-        BufferedImage buffer = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
-
-        int fontStyle = Font.PLAIN;
+        // 透明画布
+        BufferedImage buffer = createAlphaBufferImage(width, height);
+        // 常规或粗体
+        int fontStyle = element.isBold() ? Font.BOLD : Font.PLAIN;
+        // 斜体
         if ("italic".equalsIgnoreCase(element.getFontStyle())) {
             fontStyle = Font.ITALIC;
         }
-        if (element.isBold()) {
-            fontStyle += Font.BOLD;
-        }
-
-        // 九宫格对齐方式
+        // 九宫格对齐方式【qwe|asd|zxc]
         String flex = element.getPosition();
         // 中划线/下划线
         String line = element.getDecoration();
         // 字体
-        Font font = new Font(StringUtils.isBlank(element.getFontFamily()) ? DEFAULT_TEXT_FONT_FAMILY : element.getFontFamily(), fontStyle, fontSize);
-
+        String family = element.getFontFamily();
+        // 设置渲染字体
+        Font font = new Font(sysFonts.contains(family) ? family : DEFAULT_TEXT_FONT_FAMILY, fontStyle, fontSize);
         Graphics2D g2d = buffer.createGraphics();
         // 设置背景色
         g2d.setColor(bgColor);
+        // 填充背景色
         g2d.fillRect(0, 0, width, height);
         // 度量字体
         FontMetrics metrics = g2d.getFontMetrics(font);
@@ -628,52 +665,58 @@ public class ImageDrawUtils {
             offsetY = offsetY(flex, height, fontSize);
             // 绘制文本
             drawText(g2d, attr, font, textColor, bgColor, line, offsetX, offsetY);
-        } else {
-            int tSize = 0, index = 0;
-            // 换行全部左对齐
-            offsetX = 0;
-            List<String> stringList = new ArrayList<>();
-            // 文本换行计算
-            for (int i = 0; i < text.length(); i++) {
-                // 默认字间距 + 字符宽度(单字节算半个字符)
-                int cacheSize = 1 + (text.charAt(i) < 0x80 ? fontSize / 2 : fontSize);
-                tSize += cacheSize;
-                if (tSize < width) {
-                    if ((i + 1) != text.length()) continue;
-                    // 最后一行
-                    stringList.add(text.substring(index));
-                }
-                // 换行
-                if (tSize >= width) {
-                    stringList.add(text.substring(index, i + (tSize > width ? 0 : 1)));
-                    index = i + (tSize > width ? 0 : 1);
-                    tSize = cacheSize;
-                }
+
+            g2d.dispose();
+
+            return buffer;
+        }
+        // 换行绘制
+        int tSize = 0, index = 0;
+        // 换行全部左对齐
+        offsetX = 0;
+        List<String> stringList = new ArrayList<>();
+        // 文本换行计算
+        for (int i = 0; i < text.length(); i++) {
+            // 默认字间距 + 字符宽度(单字节算半个字符)
+            int cacheSize = 1 + ((text.charAt(i) < 0x80) ? fontSize / 2 : fontSize);
+            tSize += cacheSize;
+            if (tSize < width) {
+                if ((i + 1) != text.length()) continue;
+                // 最后一行
+                stringList.add(text.substring(index));
             }
-            // 总行数
-            int size = stringList.size();
-            // 对齐方式
-            int flexY = flexY(flex);
-            // 中对齐
-            if (flexY == 1) {
-                // fixme 文本行间距与字间距偏移量
-                // 中间位置
-                int offset = offsetY(flex, height, fontSize);
-                float center = size / 2f;
-                for (int i = 0; i < size; i++) {
-                    AttributedString attr = new AttributedString(stringList.get(i));
-                    offsetY = offset - (int) ((center - i) * fontSize);
-                    drawText(g2d, attr, font, textColor, bgColor, line, offsetX, offsetY);
-                }
-            } else {
-                for (int i = 0; i < size; i++) {
-                    AttributedString attr = new AttributedString(stringList.get(flexY == 0 ? i : (size - 1 - i)));
-                    offsetY = offsetY(flex, height, fontSize) + ((flexY == 0 ? i : -i) * fontSize);
-                    drawText(g2d, attr, font, textColor, bgColor, line, offsetX, offsetY);
-                }
+            // 换行
+            if (tSize >= width) {
+                stringList.add(text.substring(index, i + (tSize > width ? 0 : 1)));
+                index = i + (tSize > width ? 0 : 1);
+                tSize = cacheSize;
             }
         }
+        // 总行数
+        int size = stringList.size();
+        // 对齐方式
+        int flexY = flexY(flex);
+        // 中对齐
+        if (flexY == 1) {
+            // fixme 缺少间距与行间距
+            // 中间位置
+            int offset = offsetY(flex, height, fontSize);
+            float center = size / 2f;
+            for (int i = 0; i < size; i++) {
+                AttributedString attr = new AttributedString(stringList.get(i));
+                offsetY = offset - (int) ((center - i) * fontSize);
+                drawText(g2d, attr, font, textColor, bgColor, line, offsetX, offsetY);
+            }
+        } else {
+            for (int i = 0; i < size; i++) {
+                AttributedString attr = new AttributedString(stringList.get(flexY == 0 ? i : (size - 1 - i)));
+                offsetY = offsetY(flex, height, fontSize) + ((flexY == 0 ? i : -i) * fontSize);
+                drawText(g2d, attr, font, textColor, bgColor, line, offsetX, offsetY);
+            }
+        }
+
         g2d.dispose();
+
         return buffer;
     }
 

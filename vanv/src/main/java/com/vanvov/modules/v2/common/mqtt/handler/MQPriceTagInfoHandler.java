@@ -125,7 +125,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
             }
             // 固件版本
             if ("2".equals(t.getFlag())) {
-                Optional.ofNullable(t.getFwCode()).ifPresent(fw -> priceTagService.lambdaUpdate().set(EptPriceTag::getCurrentFwcode, fw).eq(EptPriceTag::getTagId, id).update());
+                log.debug("固件参数: {}", jo);
                 return;
             }
             // 屏参数（尺寸+IC+颜色+温度）

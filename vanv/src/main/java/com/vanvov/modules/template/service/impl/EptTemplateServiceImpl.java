@@ -8,7 +8,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.config.VanvServerConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.file.ImageDrawUtils;
@@ -59,9 +58,6 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     private final SendService sendService;
 
     private final GoodsUtils goodsUtils;
-
-    private final VanvServerConfig serverConfig;
-
 
     /**
      * 模版 分页查询接口
@@ -139,8 +135,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         // 生成预览图
         BufferedImage cache = ImageDrawUtils.drawPreview(value);
         String relativePath = FileUtils.createImage(VanvConfig.getTemplateImagePath(), id, "png", cache, VanvConfig.getProfile());
-        template.setPreview(serverConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath);
-
+        template.setImgSrc(VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath);
         if (!saveOrUpdate(template)) {
             throw new CustomException("模板添加/更新失败");
         }
