@@ -2,7 +2,7 @@
   <div class="_main_nav_ px-2 bg-white text-bold flex justify-between">
     <div class="flex flex-s">
       <i class="el-icon-set-up text-gray text-18 mr-1"> </i>
-      <span class="text-14">{{t['旭龙模板制作中心']}}</span>
+      <span class="text-14">{{ t["旭龙模板制作中心"] }}</span>
     </div>
 
     <div class="action text-light">
@@ -10,7 +10,7 @@
         <li class="flex flex-s mr-8">
           <img src="../image/app.svg" alt="app" width="30" />
         </li>
-        <li class="mr-4">
+        <!-- <li class="mr-4">
           <div>
             <el-dropdown>
               <div class="text-12 text-primary cursor-pointer">
@@ -24,7 +24,7 @@
               </el-dropdown-menu>
             </el-dropdown>
           </div>
-        </li>
+        </li> -->
         <li class="mr-4">
           <el-button type="text" @click.stop.prevent="showExport" class="py-0">
             <span class="text-12 text-gray"> {{ t["导出模板"] }}</span>
