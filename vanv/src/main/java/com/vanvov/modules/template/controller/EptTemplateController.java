@@ -37,6 +37,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 /**
@@ -56,6 +58,8 @@ public class EptTemplateController {
     private final RedisCache redisCache;
 
     private final SendService sendService;
+
+    private final ScheduledExecutorService executorService;
 
     /**
      * 查询模版
@@ -98,7 +102,8 @@ public class EptTemplateController {
         if (obj == null) {
             throw new CustomException("没有查询到与[" + templateId + "]相关的模版");
         }
-        sendService.cacheTemplate(templateId, JSON.parseObject(obj.getTemplateData()));
+        // 异步缓存
+        executorService.schedule(() -> sendService.cacheTemplate(templateId, JSON.parseObject(obj.getTemplateData())), 500, TimeUnit.MILLISECONDS);
         return obj;
     }
 

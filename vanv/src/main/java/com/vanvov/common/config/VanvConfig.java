@@ -1,10 +1,15 @@
 package com.vanvov.common.config;
 
+import com.vanvov.common.constant.Constants;
+import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.utils.ip.AddressUtils;
+import com.vanvov.common.utils.spring.SpringUtils;
 import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
 /**
@@ -33,12 +38,6 @@ public class VanvConfig {
      * 版权年份
      */
     private String copyrightYear;
-
-    /**
-     * 实例演示开关
-     */
-    private boolean demoEnabled;
-
     /**
      * 上传路径
      */
@@ -50,12 +49,47 @@ public class VanvConfig {
     @Getter
     private static boolean addressEnabled;
 
+    private static volatile String ipv4;
+
     public void setProfile(String profile) {
         VanvConfig.profile = profile;
     }
 
     public void setAddressEnabled(boolean addressEnabled) {
         VanvConfig.addressEnabled = addressEnabled;
+    }
+
+    /**
+     * 访问前缀
+     */
+    public static String getHttpPreURL() {
+        // 访问协议
+        String proto = "false".equals(System.getProperty("proxySSL", "false")) ? Constants.HTTP : Constants.HTTPS;
+        // 内网运行
+        if ("false".equals(System.getProperty("ipv4", "false"))) {
+            Environment environment = SpringUtils.getBean(Environment.class);
+            String port = environment.getProperty("local.server.port");
+            String context = environment.getProperty("server.servlet.context-path");
+            ipv4 = proto + AddressUtils.getHostIp() + ":" + port + context;
+        } else {
+            if (ipv4 == null) {
+                synchronized (VanvConfig.class) {
+                    if (ipv4 == null) {
+                        // 代理端口
+                        String port = System.getProperty("proxyPort", "8080");
+                        try {
+                            ipv4 = proto + AddressUtils.getHostIPv4() + ":" + port;
+                        } catch (CustomException e) {
+                            Environment environment = SpringUtils.getBean(Environment.class);
+                            port = environment.getProperty("local.server.port");
+                            String context = environment.getProperty("server.servlet.context-path");
+                            return proto + AddressUtils.getHostIp() + ":" + port + context;
+                        }
+                    }
+                }
+            }
+        }
+        return ipv4;
     }
 
     /**

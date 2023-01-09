@@ -5,7 +5,6 @@ import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.config.VanvServerConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
@@ -61,9 +60,6 @@ public class SendServiceImpl implements SendService {
     private final MqttService mqttService;
 
     private final RedisCache redisCache;
-
-    private final VanvServerConfig config;
-
 
     /**
      * @param goods 商品信息
@@ -172,7 +168,7 @@ public class SendServiceImpl implements SendService {
         // 相对路径
         String relativePath = FileUtils.createImage(VanvConfig.getTemplateTagPath(), id, ImageDrawUtils.IMAGE_FORMAT, image, VanvConfig.getProfile());
         // 拼接前缀
-        return config.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath;
+        return VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath;
     }
 
     /**
@@ -183,7 +179,7 @@ public class SendServiceImpl implements SendService {
      */
     @Override
     public String tagBitFile(Long id, BufferedImage image, int degree, String color) {
-        String pre = config.getHttpPreURL() + Constants.RESOURCE_PREFIX;
+        String pre = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
         String[] strings = ImageDrawUtils.extractImage2bit(image, color, degree, id, VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
         StringBuilder builder = new StringBuilder();
         for (String str : strings) {

@@ -36,11 +36,6 @@ public class EptTemplate implements Serializable {
     private String templateCode;
 
     /**
-     * 自动编号
-     */
-    private Integer autoNum;
-
-    /**
      * 模板名称
      */
     private String templateName;
@@ -66,9 +61,9 @@ public class EptTemplate implements Serializable {
     private String templateData;
 
     /**
-     * 模板预览图(base64)
+     * 模板图片地址
      */
-    private String preview;
+    private String imgSrc;
 
     /**
      * 缩放比例

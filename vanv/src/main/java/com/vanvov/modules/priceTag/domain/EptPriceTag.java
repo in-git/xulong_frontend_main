@@ -131,29 +131,14 @@ public class EptPriceTag implements Serializable {
     private Integer refreshTimes;
 
     /**
-     * 价签固件的当前版本（更新自价签心跳包）
-     */
-    private String currentFwcode;
-
-    /**
      * 价签图片url
      */
     private String imgSrc;
 
     /**
-     * 上次请求升级到的固件版本
-     */
-    private String requestedFwcode;
-
-    /**
      * 剩余电量
      */
     private BigDecimal soc;
-
-    /**
-     * 固件升级的结果（0：成功；1：失败）
-     */
-    private Integer upgradeResult;
 
     /**
      * 摄氏温度

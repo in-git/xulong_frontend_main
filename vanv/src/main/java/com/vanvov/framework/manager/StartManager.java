@@ -2,6 +2,7 @@ package com.vanvov.framework.manager;
 
 import cn.hutool.core.io.FileUtil;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.utils.file.ImageDrawUtils;
 import com.vanvov.mqtt.client.MqttService;
 import com.vanvov.quartz.service.ISysJobService;
 import com.vanvov.system.service.ISysConfigService;
@@ -39,7 +40,9 @@ public class StartManager implements CommandLineRunner {
 
         mqttService.init();
 
-        // 创建相关文件目录
+        ImageDrawUtils.initSysFonts();
+
+        // 初始化文件目录
 
         FileUtil.mkdir(VanvConfig.getProfile());
 

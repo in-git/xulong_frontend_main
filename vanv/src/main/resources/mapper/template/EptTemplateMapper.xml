@@ -6,15 +6,13 @@
     <resultMap id="VoResultMap" type="com.vanvov.modules.template.vo.EptTemplateVo">
         <id property="templateId" column="template_id"/>
         <result property="templateCode" column="template_code"/>
-        <result property="autoNum" column="auto_num"/>
         <result property="templateName" column="template_name"/>
         <result property="templateResolution" column="template_resolution"/>
         <result property="templateColor" column="template_color"/>
         <result property="templateStatus" column="template_status"/>
         <result property="templateData" column="template_data"/>
-        <result property="preview" column="preview"/>
+        <result property="imgSrc" column="img_src"/>
         <result property="scale" column="scale"/>
-        <result property="imgSrc" column="preview"/>
         <result property="deptId" column="dept_id"/>
         <!-- 尺寸 -->
         <association property="resolution"
@@ -25,11 +23,11 @@
     <!-- 列表字段 -->
     <sql id="selectEptTemplateVo">
         template_id
-        , template_code , auto_num , template_name , template_resolution , template_color , template_status , template_data , preview , `scale` , dept_id , create_by , create_time , update_by , update_time
+        , template_code ,  template_name , template_resolution , template_color , template_status , template_data , img_src , `scale` , dept_id , create_by , create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
-        select template_id, template_name , template_resolution , template_color , template_status, preview , dept_id
+        select template_id, template_name , template_resolution , template_color , template_status, img_src , dept_id
         from ept_template
         <where>
             <if test="ew.templateCode != null  and ew.templateCode != ''">
