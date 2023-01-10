@@ -1,43 +1,36 @@
 package com.vanvov.common.exception;
 
 /**
- * 自定义异常
- *
- * @author vanv
+ * @author HuangYongLang
+ * @version 1.0
+ * @description 自定义异常
+ * @date 2023/1/10
  */
-public class CustomException extends RuntimeException
-{
-    private static final long serialVersionUID = 1L;
+public class CustomException extends RuntimeException {
+    private final String module;
 
-    private Integer code;
-
-    private final String message;
-
-    public CustomException(String message)
-    {
-        this.message = message;
-    }
-
-    public CustomException(String message, Integer code)
-    {
-        this.message = message;
-        this.code = code;
-    }
-
-    public CustomException(String message, Throwable e)
-    {
+    public CustomException(String module, String message, Throwable e) {
         super(message, e);
-        this.message = message;
+        this.module = module;
     }
+
+    public CustomException(String message, Throwable e) {
+        this(null, message, e);
+    }
+
+    public CustomException(String module, String message) {
+        super(message);
+        this.module = module;
+    }
+
+    public CustomException(String message) {
+        this(null, message);
+    }
+
 
     @Override
-    public String getMessage()
-    {
-        return message;
-    }
-
-    public Integer getCode()
-    {
-        return code;
+    public String getMessage() {
+        if (module == null || module.length() == 0) return super.getMessage();
+        return module + ":" + super.getMessage();
     }
 }

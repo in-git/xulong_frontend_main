@@ -57,7 +57,7 @@ public class EptGoodsExpandController {
         List<EptGoodsExpandVo> list = iEptGoodsExpandService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptGoodsExpandVo.class, "商品扩展属性", null);
-            String name = "/" + UUID.randomUUID() + "_商品扩展属性.xlsx";
+            String name =  UUID.randomUUID() + "_商品扩展属性.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();

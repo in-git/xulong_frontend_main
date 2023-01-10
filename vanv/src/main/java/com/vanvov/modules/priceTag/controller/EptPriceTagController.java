@@ -10,6 +10,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.exception.file.InvalidExtensionException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
@@ -115,7 +116,7 @@ public class EptPriceTagController {
         List<EptPriceTagVo> list = iEptPriceTagService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptPriceTagVo.class, "价签", null);
-            String name = "/" + UUID.randomUUID() + "_价签.xlsx";
+            String name = UUID.randomUUID() + "_价签.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
@@ -315,7 +316,7 @@ public class EptPriceTagController {
                 FileUtils.writeFile(VanvConfig.getUpgradePath(), LocalDateTimeUtil.format(LocalDate.now(), "yyyyMMdd"), "bin", file.getBytes());
                 return "SUCCESS";
             } catch (IOException | InvalidExtensionException e) {
-                throw new CustomException("升级文件上传错误", e);
+                throw new CustomI18nException("upload.file.error", e);
             }
         }
         if ("import".equals(type)) {

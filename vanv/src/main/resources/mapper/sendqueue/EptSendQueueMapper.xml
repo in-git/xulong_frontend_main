@@ -42,19 +42,8 @@
             <if test="ew.status != null  and ew.status != ''">
                 and status = #{ew.status}
             </if>
-            <if test="ew.deptIds != null">
-                and dept_id
-                <choose>
-                    <when test="ew.deptIds.length &gt; 1">
-                        in
-                        <foreach collection="ew.deptIds" item="pid" separator="," open="(" close=")">
-                            #{pid}
-                        </foreach>
-                    </when>
-                    <otherwise>
-                        = #{ew.deptIds[0]}
-                    </otherwise>
-                </choose>
+            <if test="ew.deptId != 0">
+                and dept_id in (select id from ept_store where id = #{ew.deptId} or parent_id = #{ew.deptId})
             </if>
         </where>
         <if test="ew.orderByColumn!=null">

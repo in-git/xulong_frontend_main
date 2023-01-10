@@ -68,7 +68,7 @@ public class EptStationController {
         List<EptStationVo> list = iEptStationService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptStationVo.class, "基站", null);
-            String name = "/" + UUID.randomUUID() + "_基站.xlsx";
+            String name =  UUID.randomUUID() + "_基站.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();

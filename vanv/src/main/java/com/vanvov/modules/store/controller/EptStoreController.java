@@ -57,7 +57,7 @@ public class EptStoreController {
         List<EptStoreVo> list = iEptStoreService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptStoreVo.class, "门店", null);
-            String name = "/" + UUID.randomUUID() + "_门店.xlsx";
+            String name = UUID.randomUUID() + "_门店.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();

@@ -23,8 +23,8 @@
         from ept_store
         <where>
 
-            <if test="ew.id != null ">
-                and id = #{ew.id}
+            <if test="ew.id != 0">
+                and id in (select id from ept_store where id = #{ew.id} or parent_id = #{ew.id})
             </if>
 
             <if test="ew.storeName != null  and ew.storeName != ''">

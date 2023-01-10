@@ -78,7 +78,7 @@ public class EptGoodsController {
         List<EptGoodsVo> list = iEptGoodsService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptGoodsVo.class, "商品", null);
-            String name = "/" + UUID.randomUUID() + "_商品.xlsx";
+            String name = UUID.randomUUID() + "_商品.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
@@ -214,7 +214,7 @@ public class EptGoodsController {
     public Object downPriceTemplate() {
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(null, EptGoodsPriceUpdate.class, "商品批量改价模板", null);
-            String name = "/" + UUID.randomUUID() + "_商品批量改价模板.xlsx";
+            String name = UUID.randomUUID() + "_商品批量改价模板.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
@@ -240,7 +240,7 @@ public class EptGoodsController {
             header.addAll(fields);
 
             byte[] bytes = EasyExcelUtils.exportExcel("商品批量导入模板", header);
-            String name = "/" + UUID.randomUUID() + "_商品批量导入模板.xlsx";
+            String name = UUID.randomUUID() + "_商品批量导入模板.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();

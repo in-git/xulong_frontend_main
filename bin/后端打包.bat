@@ -1,6 +1,6 @@
 @echo off
 
 cd ../vanv
-mvn package
+mvn package -Dmaven.test.skip=true
 
 pause

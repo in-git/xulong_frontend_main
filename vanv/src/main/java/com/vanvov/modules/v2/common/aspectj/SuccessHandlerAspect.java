@@ -2,6 +2,7 @@ package com.vanvov.modules.v2.common.aspectj;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.v2.common.annotation.FieldExecuteAttr;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -55,32 +56,26 @@ public class SuccessHandlerAspect {
     @Around(value = "list()")
     public Object doList(ProceedingJoinPoint jp) throws Throwable {
         log.debug("=====================================================");
-        // 开始时间
+        // 开始执行
         long start = System.currentTimeMillis();
-
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         HttpServletRequest request = Objects.requireNonNull(attributes).getRequest();
-
-        log.debug("请求来源：" + request.getRemoteAddr());
-        log.debug("请求URL：" + request.getRequestURL().toString());
-        log.debug("请求方式：" + request.getMethod());
-        log.debug("响应方法：" + jp.getSignature().getDeclaringTypeName() + "." + jp.getSignature().getName());
-        log.debug("请求参数：" + Arrays.toString(jp.getArgs()));
-        log.debug("连接点的方法签名对象：" + jp.getSignature());
-
+        log.debug("Remote：{} {} URL:{}   ", request.getRemoteAddr(), request.getMethod(), request.getRequestURL());
+        log.debug("响应方法：{}", jp.getSignature());
+        log.debug("请求参数：{}", Arrays.toString(jp.getArgs()));
         // 解析分页查询结果
-        Map<String, Object> success = new HashMap<>();
-        success.put("code", 200);
+        Map<String, Object> map = new HashMap<>();
+        map.put("code", 200);
+        IPage<Object> object;
         //noinspection unchecked
-        IPage<Object> object = (IPage<Object>) jp.proceed();
-        success.put("msg", "查询成功");
-        success.put("total", (int) object.getTotal());
-        success.put("rows", object.getRecords());
-
-        // 执行结束时间
+        object = (IPage<Object>) jp.proceed();
+        map.put("msg", "查询成功");
+        map.put("total", (int) object.getTotal());
+        map.put("rows", object.getRecords());
+        // 执行结束
         log.debug("查询总耗时: {} ms", (System.currentTimeMillis() - start));
         log.debug("------------------------------------------------------");
-        return success;
+        return map;
     }
 
 
@@ -88,7 +83,7 @@ public class SuccessHandlerAspect {
     public Object doEdit(ProceedingJoinPoint jp) throws Throwable {
         Object[] args = jp.getArgs();
         if (args == null || args.length == 0 || args[0] == null) {
-            throw new CustomException("请求参数不能为空");
+            throw new CustomI18nException("request.param.empty");
         }
         String name = jp.getSignature().getName();
         Class<?> tClass = args[0].getClass();

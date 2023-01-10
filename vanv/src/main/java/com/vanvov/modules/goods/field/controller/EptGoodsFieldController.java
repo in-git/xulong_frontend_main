@@ -65,7 +65,7 @@ public class EptGoodsFieldController {
         List<EptGoodsFieldVo> list = iEptGoodsFieldService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptGoodsFieldVo.class, "商品字段", null);
-            String name = "/" + UUID.randomUUID() + "_商品字段.xlsx";
+            String name =  UUID.randomUUID() + "_商品字段.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();

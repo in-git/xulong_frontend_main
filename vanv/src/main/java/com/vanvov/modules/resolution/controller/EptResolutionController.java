@@ -57,7 +57,7 @@ public class EptResolutionController {
         List<EptResolutionVo> list = iEptResolutionService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptResolutionVo.class, "尺寸", null);
-            String name = "/" + UUID.randomUUID() + "_尺寸.xlsx";
+            String name =  UUID.randomUUID() + "_尺寸.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();

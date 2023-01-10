@@ -3,7 +3,6 @@ package com.vanvov.system.service.impl;
 import cn.hutool.core.lang.Validator;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.annotation.DataScope;
 import com.vanvov.common.constant.UserConstants;
@@ -13,8 +12,6 @@ import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.PageUtils;
 import com.vanvov.common.utils.SecurityUtils;
-import com.vanvov.common.utils.ServletUtils;
-import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.system.domain.SysUserRole;
 import com.vanvov.system.mapper.SysRoleMapper;
 import com.vanvov.system.mapper.SysUserMapper;
@@ -40,23 +37,16 @@ import java.util.List;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> implements ISysUserService {
-
     private final SysRoleMapper roleMapper;
 
     private final SysUserRoleMapper userRoleMapper;
 
     private final ISysConfigService configService;
 
-    private final TokenService tokenService;
-
-
     @Override
     @DataScope(deptAlias = "d", userAlias = "u")
     public TableDataInfo<SysUser> selectPageUserList(SysUser user) {
-        Page<SysUser> page = PageUtils.buildPage();
-        SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
-        user.setDeptId(sysUser.getDeptId());
-        return PageUtils.buildDataInfo(baseMapper.selectUserList(page, user));
+        return PageUtils.buildDataInfo(baseMapper.selectUserList(PageUtils.buildPage(), user));
     }
 
     /**
@@ -182,6 +172,8 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Override
     @Transactional
     public int insertUser(SysUser user) {
+        // 主控账号
+        user.setDeptId(0L);
         // 新增用户信息
         int rows = baseMapper.insert(user);
         // 新增用户与角色管理
@@ -354,20 +346,20 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
                     user.setCreateBy(operName);
                     this.insertUser(user);
                     successNum++;
-                    successMsg.append("<br/>" + successNum + "、账号 " + user.getUserName() + " 导入成功");
+                    successMsg.append("<br/>").append(successNum).append("、账号 ").append(user.getUserName()).append(" 导入成功");
                 } else if (isUpdateSupport) {
                     user.setUpdateBy(operName);
                     this.updateUser(user);
                     successNum++;
-                    successMsg.append("<br/>" + successNum + "、账号 " + user.getUserName() + " 更新成功");
+                    successMsg.append("<br/>").append(successNum).append("、账号 ").append(user.getUserName()).append(" 更新成功");
                 } else {
                     failureNum++;
-                    failureMsg.append("<br/>" + failureNum + "、账号 " + user.getUserName() + " 已存在");
+                    failureMsg.append("<br/>").append(failureNum).append("、账号 ").append(user.getUserName()).append(" 已存在");
                 }
             } catch (Exception e) {
                 failureNum++;
                 String msg = "<br/>" + failureNum + "、账号 " + user.getUserName() + " 导入失败：";
-                failureMsg.append(msg + e.getMessage());
+                failureMsg.append(msg).append(e.getMessage());
                 log.error(msg, e);
             }
         }

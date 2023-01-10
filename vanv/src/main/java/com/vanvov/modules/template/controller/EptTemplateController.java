@@ -81,7 +81,7 @@ public class EptTemplateController {
         List<EptTemplateVo> list = iEptTemplateService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptTemplateVo.class, "模版", null);
-            String name = "/" + UUID.randomUUID() + "_模版.xlsx";
+            String name =  UUID.randomUUID() + "_模版.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();

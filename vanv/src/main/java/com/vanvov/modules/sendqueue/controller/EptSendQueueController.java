@@ -63,7 +63,7 @@ public class EptSendQueueController {
         List<EptSendQueueVo> list = iEptSendQueueService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptSendQueueVo.class, "下发队列", null);
-            String name = "/" + UUID.randomUUID() + "_下发队列.xlsx";
+            String name =  UUID.randomUUID() + "_下发队列.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
