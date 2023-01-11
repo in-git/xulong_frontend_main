@@ -28,7 +28,7 @@ import javax.servlet.http.HttpServletResponse;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Configuration
 public class LogoutSuccessHandlerImpl implements LogoutSuccessHandler {
-    private TokenService tokenService;
+    private final TokenService tokenService;
 
     /**
      * 退出处理
