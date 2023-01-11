@@ -2,6 +2,7 @@ package com.vanvov.modules.v2.common.utils;
 
 import cn.hutool.core.io.FileUtil;
 import com.vanvov.common.exception.CustomException;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -44,11 +45,15 @@ public final class FileUtils extends FileUtil {
     /**
      * @return 文件后缀名
      */
+    public static String suffixName(MultipartFile file) {
+        return file == null ? null : suffixName(file.getOriginalFilename());
+    }
+
+    /**
+     * @return 文件后缀名
+     */
     public static String suffixName(File file) {
-
-        if (file == null || file.getName().length() == 0) return null;
-
-        return suffixName(file.getName());
+        return file == null ? null : suffixName(file.getName());
     }
 
 
@@ -85,7 +90,7 @@ public final class FileUtils extends FileUtil {
      *
      * @param path 路径
      */
-    public static String checkPath(String path) {
+    public static String correctPath(String path) {
         if (path == null) return "";
         path = path.endsWith("/") ? path : (path + "/");
         return path;
@@ -96,10 +101,23 @@ public final class FileUtils extends FileUtil {
      *
      * @param format 格式
      */
-    public static String checkFormat(String format) {
+    public static String correctFormat(String format) {
         if (format == null) return "";
         format = format.startsWith(".") ? format : ("." + format);
         return format;
+    }
+
+
+    /**
+     * 截断路径
+     *
+     * @param path     全路径
+     * @param cropPath 去除路径
+     * @return 相对路径
+     */
+    public static String relativePath(String path, String cropPath) {
+        if (path == null) return "";
+        return path.replace("\\", "/").substring(cropPath == null ? 0 : cropPath.length());
     }
 
     /**
@@ -111,7 +129,7 @@ public final class FileUtils extends FileUtil {
      */
     public static StringBuilder readFile(String path, Object name, String format) throws IOException {
         StringBuilder builder = new StringBuilder();
-        try (BufferedInputStream in = new BufferedInputStream(Files.newInputStream(Paths.get(checkPath(path) + name + checkFormat(format))))) {
+        try (BufferedInputStream in = new BufferedInputStream(Files.newInputStream(Paths.get(correctPath(path) + name + correctFormat(format))))) {
             int length = 2048;
             int offset = 0;
             byte[] bytes = new byte[length];
@@ -120,7 +138,7 @@ public final class FileUtils extends FileUtil {
                 offset = length;
             }
             if (builder.length() == 0) {
-                throw new CustomException("file size is zero");
+                throw new CustomException("can't read the file,it's size is zero");
             }
             return builder;
         }
@@ -135,10 +153,10 @@ public final class FileUtils extends FileUtil {
      * @param bytes  数据
      */
     public static void writeFile(String path, Object name, String format, byte[] bytes) {
-        try (BufferedOutputStream out = new BufferedOutputStream(Files.newOutputStream(Paths.get(checkPath(path) + name + checkFormat(format))))) {
+        try (BufferedOutputStream out = new BufferedOutputStream(Files.newOutputStream(Paths.get(correctPath(path) + name + correctFormat(format))))) {
             out.write(bytes);
         } catch (IOException e) {
-            throw new CustomException("template file save error", e);
+            throw new CustomException("can't write zero bytes to file", e);
         }
     }
 
@@ -149,8 +167,8 @@ public final class FileUtils extends FileUtil {
      * @param name   文件名
      * @param format 文件格式
      */
-    public static File createFile(String path, Object name, String format) {
-        return new File(checkPath(path) + name + checkFormat(format));
+    public static File touchFile(String path, Object name, String format) {
+        return new File(correctPath(path) + name + correctFormat(format));
     }
 
     /**
@@ -160,29 +178,28 @@ public final class FileUtils extends FileUtil {
      * @param name   文件名
      * @param format 文件格式
      */
-    public static void deleteFile(String path, Object name, String format) {
-        path = path.endsWith("/") ? path : (path + "/");
-        format = format.startsWith(".") ? format : ("." + format);
-        File file = new File(path + name + format);
+    public static void removeFile(String path, Object name, String format) {
+        File file = new File(correctPath(path) + name + correctFormat(format));
         if (file.exists() && file.isFile()) {
             //noinspection ResultOfMethodCallIgnored
             file.delete();
         }
     }
 
+
     /**
      * @param path   文件路径
      * @param name   文件名
      * @param format 文件格式
      */
-    public static String createImage(String path, Object name, String format, BufferedImage image, String cropPath) {
-        File file = createFile(path, name, format);
+    public static String bufferImageToFile(String path, Object name, String format, BufferedImage image, String cropPath) {
+        File file = touchFile(path, name, format);
         try {
             ImageIO.write(image, format, file);
         } catch (IOException e) {
-            throw new CustomException("create preview file error", e);
+            throw new CustomException("image bytes to  file error", e);
         }
-        return file.getPath().replace("\\", "/").substring(cropPath == null ? 0 : cropPath.length());
+        return relativePath(file.getPath(), cropPath);
     }
 
 }

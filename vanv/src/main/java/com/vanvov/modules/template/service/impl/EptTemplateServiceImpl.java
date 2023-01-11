@@ -135,7 +135,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         template.setTemplateId(id);
         // 生成预览图
         BufferedImage cache = ImageDrawUtils.drawPreview(value);
-        String relativePath = FileUtils.createImage(VanvConfig.getTemplateImagePath(), id, "png", cache, VanvConfig.getProfile());
+        String relativePath = FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), id, "png", cache, VanvConfig.getProfile());
         template.setImgSrc(VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath);
         if (!saveOrUpdate(template)) {
             throw new CustomException("模板添加/更新失败");

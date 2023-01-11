@@ -45,9 +45,17 @@
             <if test="ew.templateStatus != null  and ew.templateStatus != ''">
                 and template_status = #{ew.templateStatus}
             </if>
-            <if test="ew.deptId != 0">
+            <!--<if test="ew.deptId != 0">
                 and dept_id in (select id from ept_store where id = #{ew.deptId} or parent_id = #{ew.deptId})
-            </if>
+            </if>-->
+            <choose>
+                <when test="ew.deptId == null or ew.deptId ==0">
+                    and dept_id = 0
+                </when>
+                <otherwise>
+                    and dept_id = #{ew.deptId}
+                </otherwise>
+            </choose>
         </where>
         <if test="ew.orderByColumn!=null">
             order by ${ew.orderByColumn}

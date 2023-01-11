@@ -32,8 +32,8 @@
         <feign-okhttp.version>11.0</feign-okhttp.version>
         <mqtt.version>1.2.5</mqtt.version>
         <zxing.version>3.5.1</zxing.version>
+        <imageio-jpeg.version>3.9.4</imageio-jpeg.version>
         <easyexcel.version>3.1.4</easyexcel.version>
-        <rxjava.version>3.1.5</rxjava.version>
         <p6spy.version>3.9.1</p6spy.version>
     </properties>
 
@@ -279,13 +279,13 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
-
+        <!-- MQTT 客户端-->
         <dependency>
             <groupId>org.eclipse.paho</groupId>
             <artifactId>org.eclipse.paho.client.mqttv3</artifactId>
             <version>${mqtt.version}</version>
         </dependency>
-
+        <!-- 二维码/条码 -->
         <dependency>
             <groupId>com.google.zxing</groupId>
             <artifactId>core</artifactId>
@@ -297,20 +297,19 @@
             <artifactId>javase</artifactId>
             <version>${zxing.version}</version>
         </dependency>
-
-        <!-- 2022/12/08 -->
+        <!-- 处理图片转换bug-->
+        <dependency>
+            <groupId>com.twelvemonkeys.imageio</groupId>
+            <artifactId>imageio-jpeg</artifactId>
+            <version>${imageio-jpeg.version}</version>
+        </dependency>
+        <!-- Excel表格处理-->
         <dependency>
             <groupId>com.alibaba</groupId>
             <artifactId>easyexcel</artifactId>
             <version>${easyexcel.version}</version>
         </dependency>
-
-        <dependency>
-            <groupId>io.reactivex.rxjava3</groupId>
-            <artifactId>rxjava</artifactId>
-            <version>${rxjava.version}</version>
-        </dependency>
-
+        <!-- 数据库监控-->
         <dependency>
             <groupId>p6spy</groupId>
             <artifactId>p6spy</artifactId>

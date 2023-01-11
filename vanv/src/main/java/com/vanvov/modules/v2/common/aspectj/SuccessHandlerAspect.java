@@ -55,13 +55,13 @@ public class SuccessHandlerAspect {
 
     @Around(value = "list()")
     public Object doList(ProceedingJoinPoint jp) throws Throwable {
-        log.debug("=====================================================");
+        log.info("=====================================================");
         // 开始执行
         long start = System.currentTimeMillis();
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         HttpServletRequest request = Objects.requireNonNull(attributes).getRequest();
-        log.debug("Remote：{} {} URL:{}   ", request.getRemoteAddr(), request.getMethod(), request.getRequestURL());
-        log.debug("响应方法：{}", jp.getSignature());
+        log.info("Remote：{} {} URL:{}   ", request.getRemoteAddr(), request.getMethod(), request.getRequestURL());
+        log.info("响应方法：{}", jp.getSignature());
         log.debug("请求参数：{}", Arrays.toString(jp.getArgs()));
         // 解析分页查询结果
         Map<String, Object> map = new HashMap<>();
@@ -73,8 +73,8 @@ public class SuccessHandlerAspect {
         map.put("total", (int) object.getTotal());
         map.put("rows", object.getRecords());
         // 执行结束
-        log.debug("查询总耗时: {} ms", (System.currentTimeMillis() - start));
-        log.debug("------------------------------------------------------");
+        log.info("查询总耗时: {} ms", (System.currentTimeMillis() - start));
+        log.info("------------------------------------------------------");
         return map;
     }
 

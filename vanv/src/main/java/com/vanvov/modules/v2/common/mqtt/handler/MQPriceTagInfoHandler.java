@@ -1,6 +1,7 @@
 package com.vanvov.modules.v2.common.mqtt.handler;
 
 import com.alibaba.fastjson.JSONObject;
+import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
@@ -41,6 +42,8 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
 
     private final IEptPriceTagService priceTagService;
 
+    private final RedisCache redisCache;
+
     /**
      * @param tagCode 价签编码
      * @return 包含mysql 内置函数的 SQL语句
@@ -72,7 +75,9 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
             // 没有 [+1] 表示没更新
             return integer == (queue.getPacketSn() + 1);
         }).peek(t -> {
-            // 设置已更新状态
+            // 更新成功移除缓存
+            redisCache.deleteObject(String.valueOf(t.getQueueId()));
+            // 设置状态为已更新
             t.setStatus(QueueStatus.UPDATED.getValue());
             // 设置完成时间
             t.setDoneTime(new Date());
@@ -107,11 +112,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
             if (tmp == null) return;
             final long id = tmp.getTagId();
             // 更新价签在线状态
-            priceTagService.lambdaUpdate()
-                    .set(EptPriceTag::getStatus, OnlineStatus.ON_LINE.getValue())
-                    .set(EptPriceTag::getLastOnlineTime, LocalDateTime.now())
-                    .eq(EptPriceTag::getTagId, id)
-                    .update();
+            priceTagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.ON_LINE.getValue()).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id).update();
 
             // 电量+温度+功率+速率
             if ("1".equals(t.getFlag())) {
