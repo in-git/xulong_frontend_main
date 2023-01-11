@@ -122,7 +122,7 @@ public class EptPriceTagController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("仓库数据导出失败");
+            throw new CustomException("价签数据导出失败");
         }
     }
 
@@ -135,7 +135,7 @@ public class EptPriceTagController {
     public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("tagId") Long tagId) {
         EptPriceTag obj = iEptPriceTagService.getById(tagId);
         if (obj == null) {
-            throw new CustomException("没有查询到与[" + tagId + "]相关的价签");
+            throw new CustomI18nException("notfound.data.with", tagId);
         }
         return obj;
     }
@@ -219,7 +219,7 @@ public class EptPriceTagController {
 
         EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).one();
         if (tag == null) {
-            throw new CustomException("没用查询到与[" + tagCode + "]相关的价签");
+            throw new CustomI18nException("notfound.data.with", tagCode);
         }
 
         EptPriceTagVo vo = CglibBeanCopierUtils.copyProperties(tag, EptPriceTagVo.class);
@@ -241,10 +241,10 @@ public class EptPriceTagController {
     public Object tplGoodsEPTTie(@NotNull(message = "模板标识参数必需") @RequestParam("templateId") Long tplId, @NotNull(message = "商品标识参数必需") @RequestParam("goodsId") Long goodsId) {
         EptTemplateJson json = sendService.readCacheTemplate(tplId);
         if (json == null) {
-            throw new CustomException("无效的模板数据");
+            throw new CustomI18nException("request.param.invalid");
         }
         EptGoods eptGoods = iEptGoodsService.getById(goodsId);
-        if (eptGoods == null) throw new CustomException("请先选定绑定商品后再执行操作");
+        if (eptGoods == null) throw new CustomI18nException("other.tag.goods.unbind");
 
         Map<String, Object> obj = goodsUtils.goodsExpands(eptGoods);
 
@@ -259,7 +259,7 @@ public class EptPriceTagController {
             ImageDrawUtils.drawBytesToCanvas(image, templateBytes);
             return ImgUtil.toBase64DataUri(image, "png");
         } catch (WriterException e) {
-            throw new CustomException("模板绘制错误，请联系管理员");
+            throw new CustomI18nException("other.template.render.err", e);
         }
     }
 
@@ -296,7 +296,7 @@ public class EptPriceTagController {
             return excelCommonService.exportExcelData(null, EptPriceTagInsertVo.class, "价签批量新增模板", map);
         }
 
-        throw new CustomException("未定义的操作[" + type + "]");
+        throw new CustomI18nException("other.undef.opera", type);
     }
 
     /**
@@ -354,7 +354,7 @@ public class EptPriceTagController {
                 if (tagList.size() == 0) return true;
 
                 if (!iEptPriceTagService.saveOrUpdateBatch(tagList)) {
-                    throw new CustomException(MessageUtils.message("poi.export.price.parse.error"));
+                    throw new CustomException(MessageUtils.message("poi.read.batch.parse.err"));
                 }
                 return true;
             }).apply(file.getBytes());
@@ -367,7 +367,7 @@ public class EptPriceTagController {
             return "批量绑定任务已下发";
         }
 
-        throw new CustomException("未定义的操作[" + type + "]");
+        throw new CustomI18nException("other.undef.opera", type);
     }
 
     @SuccessHandle(1)
@@ -386,11 +386,11 @@ public class EptPriceTagController {
     public Object tagLight(int color, int times, String tagCode) {
         EptPriceTag tag = iEptPriceTagService.lambdaQuery().last("WHERE (IF(LENGTH(tag_code)>10,SUBSTRING(tag_code,9),tag_code) = '" + tagCode + "')").one();
         if (tag == null) {
-            throw new CustomException("没用查询到与[" + tagCode + "】相关的价签");
+            throw new CustomI18nException("notfound.data.with", tagCode);
         }
         EptStation station = iEptStationService.getById(tag.getStationId());
         if (station == null) {
-            throw new CustomException("找不到与价签[" + tagCode + "]相关的基站");
+            throw new CustomI18nException("tag.notfound.station", tagCode);
         }
 
         FlashLight light = new FlashLight();

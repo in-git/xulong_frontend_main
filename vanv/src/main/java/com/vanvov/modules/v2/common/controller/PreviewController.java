@@ -26,7 +26,7 @@ public class PreviewController {
     @PostMapping("/floyd")
     public Object floydView(@RequestBody JSONObject data) {
         if (data == null || data.isEmpty() || StringUtils.isBlank(data.getString("str"))) {
-            throw new CustomException("上传数据为空");
+            throw new CustomException("upload data not be null");
         }
         BufferedImage image = ImageDrawUtils.drawImageByBase64(data.getString("str"));
 

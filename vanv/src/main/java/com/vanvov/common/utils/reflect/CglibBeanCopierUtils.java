@@ -1,6 +1,6 @@
 package com.vanvov.common.utils.reflect;
 
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import org.springframework.cglib.beans.BeanCopier;
 
 import java.lang.reflect.InvocationTargetException;
@@ -48,7 +48,7 @@ public final class CglibBeanCopierUtils {
         try {
             t1 = t.getDeclaredConstructor().newInstance();
         } catch (InstantiationException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
-            throw new CustomException(t.getSimpleName() + "实例化错误", e);
+            throw new CustomI18nException("utils.cglib.init.err", e, t.getSimpleName());
         }
         copyProperties(source, t1);
         return t1;

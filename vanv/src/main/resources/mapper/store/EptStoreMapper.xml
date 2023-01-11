@@ -11,6 +11,11 @@
         <result property="equipmentCount" column="equipment_count"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
+
+        <association property="user"
+                     javaType="java.util.HashMap"
+                     select="com.vanvov.system.mapper.SysUserMapper.selectUserTopDept"
+                     column="deptId=id"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptStore_Column_List">
@@ -24,7 +29,7 @@
         <where>
 
             <if test="ew.id != 0">
-                and id in (select id from ept_store where id = #{ew.id} or parent_id = #{ew.id})
+                and id in (select id from ept_store where parent_id = #{ew.id})
             </if>
 
             <if test="ew.storeName != null  and ew.storeName != ''">

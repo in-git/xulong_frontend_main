@@ -4,6 +4,7 @@ import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
@@ -57,13 +58,13 @@ public class EptGoodsExpandController {
         List<EptGoodsExpandVo> list = iEptGoodsExpandService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptGoodsExpandVo.class, "商品扩展属性", null);
-            String name =  UUID.randomUUID() + "_商品扩展属性.xlsx";
+            String name = UUID.randomUUID() + "_商品扩展属性.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("仓库数据导出失败");
+            throw new CustomException("商品属性数据导出失败");
         }
     }
 
@@ -76,7 +77,7 @@ public class EptGoodsExpandController {
     public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("expandId") Long expandId) {
         EptGoodsExpand obj = iEptGoodsExpandService.getById(expandId);
         if (obj == null) {
-            throw new CustomException("没有查询到与[" + expandId + "]相关的商品扩展属性");
+            throw new CustomI18nException("notfound.data.with", expandId);
         }
         return obj;
     }

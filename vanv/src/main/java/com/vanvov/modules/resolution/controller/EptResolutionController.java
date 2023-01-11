@@ -4,6 +4,7 @@ import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
@@ -57,13 +58,13 @@ public class EptResolutionController {
         List<EptResolutionVo> list = iEptResolutionService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptResolutionVo.class, "尺寸", null);
-            String name =  UUID.randomUUID() + "_尺寸.xlsx";
+            String name = UUID.randomUUID() + "_尺寸.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("仓库数据导出失败");
+            throw new CustomException("尺寸数据导出失败");
         }
     }
 
@@ -76,7 +77,7 @@ public class EptResolutionController {
     public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("resolutionId") Long resolutionId) {
         EptResolution obj = iEptResolutionService.getById(resolutionId);
         if (obj == null) {
-            throw new CustomException("没有查询到与[" + resolutionId + "]相关的尺寸");
+            throw new CustomI18nException("notfound.data.with", resolutionId);
         }
         return obj;
     }

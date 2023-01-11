@@ -10,6 +10,7 @@ import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.file.ImageDrawUtils;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.json.EptBarCode;
@@ -81,13 +82,13 @@ public class EptTemplateController {
         List<EptTemplateVo> list = iEptTemplateService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptTemplateVo.class, "模版", null);
-            String name =  UUID.randomUUID() + "_模版.xlsx";
+            String name = UUID.randomUUID() + "_模版.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("仓库数据导出失败");
+            throw new CustomException("模板数据导出失败");
         }
     }
 
@@ -100,7 +101,7 @@ public class EptTemplateController {
     public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("templateId") Long templateId) {
         EptTemplate obj = iEptTemplateService.getById(templateId);
         if (obj == null) {
-            throw new CustomException("没有查询到与[" + templateId + "]相关的模版");
+            throw new CustomI18nException("notfound.data.with", templateId);
         }
         // 异步缓存
         executorService.schedule(() -> sendService.cacheTemplate(templateId, JSON.parseObject(obj.getTemplateData())), 500, TimeUnit.MILLISECONDS);
@@ -177,7 +178,7 @@ public class EptTemplateController {
         try {
             bufferedImage = ImageDrawUtils.drawBarCode(json);
         } catch (WriterException e) {
-            throw new CustomException("条形码绘制失败", e);
+            throw new CustomI18nException("template.draw.barcode.err", e);
         }
         return ImgUtil.toBase64DataUri(bufferedImage, ImgUtil.IMAGE_TYPE_PNG);
     }
@@ -195,7 +196,7 @@ public class EptTemplateController {
         try {
             bufferedImage = ImageDrawUtils.drawQRCode(json);
         } catch (WriterException e) {
-            throw new CustomException("二维码绘制失败", e);
+            throw new CustomI18nException("template.draw.qrcode.err", e);
         }
         return ImgUtil.toBase64DataUri(bufferedImage, ImgUtil.IMAGE_TYPE_PNG);
     }

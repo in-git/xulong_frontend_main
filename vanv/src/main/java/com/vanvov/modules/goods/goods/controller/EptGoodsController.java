@@ -6,6 +6,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
@@ -84,7 +85,7 @@ public class EptGoodsController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("仓库数据导出失败");
+            throw new CustomException("商品数据导出失败");
         }
     }
 
@@ -97,7 +98,7 @@ public class EptGoodsController {
     public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("goodsId") Long goodsId) {
         EptGoods obj = iEptGoodsService.getById(goodsId);
         if (obj == null) {
-            throw new CustomException("没有查询到与[" + goodsId + "]相关的商品");
+            throw new CustomI18nException("notfound.data.with", goodsId);
         }
         return iEptGoodsService.getGoods(obj);
     }
@@ -199,7 +200,7 @@ public class EptGoodsController {
     public Object findGoodsByBarcode(@NotNull(message = "不能忽略指定条形码") String barCode) {
         EptGoods goods = iEptGoodsService.getOne(new LambdaQueryWrapper<EptGoods>().eq(EptGoods::getBarCode, barCode));
         if (goods == null) {
-            throw new CustomException("没用查询到与[" + barCode + "]相关的商品");
+            throw new CustomI18nException("notfound.data.with", barCode);
         }
         return iEptGoodsService.getGoods(goods);
     }
@@ -220,7 +221,7 @@ public class EptGoodsController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("商品批量改价模板导出失败");
+            throw new CustomI18nException("goods.batch.price.template");
         }
     }
 
@@ -246,7 +247,7 @@ public class EptGoodsController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("商品批量导入模板导出失败");
+            throw new CustomI18nException("goods.batch.template");
         }
     }
 

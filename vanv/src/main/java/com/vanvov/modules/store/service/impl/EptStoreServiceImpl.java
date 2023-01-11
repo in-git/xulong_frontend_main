@@ -79,7 +79,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
     @Override
     public EptStoreVo createStoreAccount(EptStoreVo vo) {
         if (StringUtils.isAnyBlank(vo.getStoreName(), vo.getUsername(), vo.getPassword())) {
-            throw new CustomI18nException("store.create.param.invalid");
+            throw new CustomI18nException("other.store.param.invalid");
         }
         // 判断账号是否存在
         if (userService.count(new LambdaQueryWrapper<SysUser>().eq(SysUser::getUserName, vo.getUsername())) > 0) {
@@ -97,7 +97,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         } else if (set.stream().anyMatch("major"::equals)) {
             EptStore store = getBaseMapper().selectOne(new LambdaQueryWrapper<EptStore>().eq(EptStore::getId, sysUser.getDeptId()));
             if (store == null) {
-                throw new CustomI18nException("store.account.not", vo.getUsername());
+                throw new CustomI18nException("notfound.data.with", vo.getUsername());
             }
             // 设置关联总店
             vo.setParentId(store.getId());
@@ -119,7 +119,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         user.setUserName(vo.getUsername());
         user.setNickName(vo.getStoreManager());
         user.setPassword(SecurityUtils.encryptPassword(vo.getPassword()));
-        if (!userService.saveOrUpdate(user)) {
+        if (!userService.save(user)) {
             throw new CustomException("门店账号创建失败");
         }
         // 设置为分店账号
@@ -129,6 +129,27 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         }
 
         return vo;
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    @Override
+    public boolean updateStoreAccount(EptStoreVo vo) {
+        SysUser user = userService.lambdaQuery().eq(SysUser::getUserId, vo.getUserId()).one();
+        if (user != null) {
+            user.setUserName(vo.getUsername());
+            // equals password
+            if (!user.getPassword().equals(vo.getPassword())) {
+                user.setPassword(SecurityUtils.encryptPassword(vo.getPassword()));
+            }
+            if (!userService.updateById(user)) {
+                throw new CustomException("store account update failed");
+            }
+        }
+        if (!editVo(vo, EptStore.class)) {
+            throw new CustomException("store update failed!");
+        }
+
+        return true;
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -152,7 +173,6 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
             // 删除账号
             userService.removeByIds(longs);
         }
-
         // 删除门店数据
         if (!removeByIds(ids)) {
             throw new CustomException("门店删除失败");

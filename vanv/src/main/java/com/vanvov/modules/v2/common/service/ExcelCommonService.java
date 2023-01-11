@@ -36,20 +36,19 @@ public final class ExcelCommonService {
             out.write(bytes);
             out.flush();
         } catch (IOException e) {
-            throw new CustomI18nException("excel.export.error", e);
+            throw new CustomI18nException("poi.sheet.write.err", e, sheetName);
         }
         return name;
     }
 
     /**
      * @param bytes 文件流数据
-     * @return
      */
     public <T> List<T> parseExcelData(byte[] bytes, @NotNull Class<T> tClass, @NotNull String name) {
         try {
             return EasyExcelUtils.parseExcel(bytes, tClass);
         } catch (IOException e) {
-            throw new CustomI18nException("excel.parse.error", e);
+            throw new CustomI18nException("poi.sheet.read.err", name, e);
         }
     }
 

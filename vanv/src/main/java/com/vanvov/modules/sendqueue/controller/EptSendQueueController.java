@@ -5,6 +5,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
@@ -63,13 +64,13 @@ public class EptSendQueueController {
         List<EptSendQueueVo> list = iEptSendQueueService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptSendQueueVo.class, "下发队列", null);
-            String name =  UUID.randomUUID() + "_下发队列.xlsx";
+            String name = UUID.randomUUID() + "_下发队列.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("仓库数据导出失败");
+            throw new CustomException("下发队列数据导出失败");
         }
     }
 
@@ -82,7 +83,7 @@ public class EptSendQueueController {
     public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("queueId") Long queueId) {
         EptSendQueue obj = iEptSendQueueService.getById(queueId);
         if (obj == null) {
-            throw new CustomException("没有查询到与[" + queueId + "]相关的下发队列");
+            throw new CustomI18nException("notfound.data.with", queueId);
         }
         return obj;
     }

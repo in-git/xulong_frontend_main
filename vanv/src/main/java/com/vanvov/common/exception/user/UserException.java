@@ -11,6 +11,6 @@ public class UserException extends CustomI18nException {
     private static final long serialVersionUID = 1L;
 
     public UserException(String i18n, Object[] args) {
-        super("USER", i18n, args);
+        super(i18n, args);
     }
 }

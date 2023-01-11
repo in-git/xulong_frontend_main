@@ -4,7 +4,8 @@ import cn.hutool.core.lang.Validator;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.enums.UserStatus;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.system.service.ISysUserService;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
@@ -33,11 +34,11 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         SysUser user = userService.selectUserByUserName(username);
         if (Validator.isNull(user)) {
             log.info("登录用户：{} 不存在.", username);
-            throw new UsernameNotFoundException("登录用户：" + username + " 不存在");
+            throw new UsernameNotFoundException(MessageUtils.message("user.login.not.exists", username));
         }
         if (UserStatus.DISABLE.getCode().equals(user.getStatus())) {
             log.info("登录用户：{} 已被停用.", username);
-            throw new CustomException("对不起，您的账号：" + username + " 已停用");
+            throw new CustomI18nException("user.password.active");
         }
         return createLoginUser(user);
     }

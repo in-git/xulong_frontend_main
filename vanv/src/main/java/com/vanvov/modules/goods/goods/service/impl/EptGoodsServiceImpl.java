@@ -182,7 +182,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     @Override
     public String batchChangePrice(List<EptGoodsPriceUpdate> goodsList, boolean isUpdateSupport, String opera) {
         if (goodsList == null || goodsList.size() == 0) {
-            throw new CustomException(MessageUtils.message("goods.excel.empty"));
+            throw new CustomException(MessageUtils.message("poi.read.invalid"));
         }
         List<EptGoodsPriceUpdate> vos = goodsList.stream().filter(t -> {
             // 空值
@@ -192,7 +192,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }).collect(Collectors.toList());
 
         if (vos.size() == 0) {
-            throw new CustomException("goods.barcode.invalid");
+            throw new CustomException("goods.batch.price.barcode.notnull");
         }
 
         StringBuilder failure = new StringBuilder();
@@ -201,7 +201,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
         for (EptGoodsPriceUpdate t : vos) {
             if (t.getRetailPrice() == null) {
-                failure.append("<br/>").append(MessageUtils.message("barcode.price.found", t.getBarCode())).append("、");
+                failure.append("<br/>").append(MessageUtils.message("goods.batch.price.notfound", t.getBarCode())).append("、");
                 continue;
             }
             // 验证是否存在这个商品
@@ -209,14 +209,14 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             wrapper.eq(EptGoods::getBarCode, t.getBarCode());
             EptGoods eptGoods = getOne(wrapper);
             if (eptGoods == null) {
-                failure.append("<br/>").append(MessageUtils.message("barcode.goods.found", t.getBarCode())).append("、");
+                failure.append("<br/>").append(MessageUtils.message("goods.batch.price.notfound.goods", t.getBarCode())).append("、");
                 continue;
             }
             eptGoods.setRetailPrice(t.getRetailPrice());
             eptGoods.setMemberPrice(t.getMemberPrice());
             eptGoods.setSalePrice(t.getSalePrice());
             if (!updateById(eptGoods)) {
-                failure.append("<br/>").append(MessageUtils.message("barcode.goods.change", eptGoods.getGoodsName())).append("、");
+                failure.append("<br/>").append(MessageUtils.message("goods.batch.price.detail", eptGoods.getGoodsName())).append("、");
             }
             count++;
         }
@@ -224,9 +224,9 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         String message = failure.toString();
         message = message.length() > 0 ? message.substring(0, message.length() - 1) : "";
         if (count == 0) {
-            throw new CustomException(MessageUtils.message("goods.batch.change.price", message));
+            throw new CustomException(MessageUtils.message("goods.batch.price.err", message));
         }
-        return MessageUtils.message("goods.batch.success.message", count, (vos.size() - count), vos.size(), message);
+        return MessageUtils.message("goods.batch.price.success", count, (vos.size() - count), vos.size(), message);
     }
 
     /**
@@ -258,7 +258,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     public String importGoods(List<EptGoodsImportTemplateVo> goodsList, boolean isUpdateSupport, String username) {
 
         if (goodsList == null || goodsList.size() == 0) {
-            throw new CustomException(MessageUtils.message("goods.excel.empty"));
+            throw new CustomException(MessageUtils.message("poi.read.invalid"));
         }
         // 查询出已存在的商品
         Map<String, EptGoods> mGoods = list().stream().collect(Collectors.toMap(EptGoods::getBarCode, t -> t, (v1, v2) -> v1));
@@ -272,12 +272,12 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
             // 没有条码
             if (StringUtils.isBlank(t.getBarCode())) {
-                failure.append("<br/>").append(MessageUtils.message("goods.barcode.found", t.getGoodsName())).append("、");
+                failure.append("<br/>").append(MessageUtils.message("goods.batch.notfound.barcode", t.getGoodsName())).append("、");
                 return false;
             }
             // 没有价格
             if (t.getRetailPrice() == null) {
-                failure.append("<br/>").append(MessageUtils.message("goods.retail.price.found", t.getGoodsName())).append("、");
+                failure.append("<br/>").append(MessageUtils.message("goods.batch.notfound.retail.price", t.getGoodsName())).append("、");
                 return false;
             }
             if (t.getMemberPrice() == null) {
@@ -288,7 +288,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
             //有条码但不允许更新操作
             if (!isUpdateSupport && mGoods.containsKey(t.getBarCode())) {
-                failure.append("<br/>").append(MessageUtils.message("goods.excel.exist", t.getGoodsName())).append("、");
+                failure.append("<br/>").append(MessageUtils.message("input.exists.data", t.getGoodsName())).append("、");
                 return false;
             }
             return true;
@@ -296,7 +296,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
         if (list.size() == 0) {
             String message = failure.toString();
-            throw new CustomException(MessageUtils.message("goods.excel.error.message", goodsList.size(), message.substring(0, message.length() - 1)));
+            throw new CustomException(MessageUtils.message("goods.batch.err", goodsList.size(), message.substring(0, message.length() - 1)));
         }
         // 门店
         SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
@@ -316,7 +316,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 // 新增
                 goods.setCreateBy(username);
                 if (!save(goods)) {
-                    failure.append(MessageUtils.message("goods.excel.insert.fail", vo.getGoodsName())).append("、");
+                    failure.append(MessageUtils.message("input.insert.err", vo.getGoodsName())).append("、");
                     continue;
                 }
 
@@ -326,7 +326,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 if (vo.getExpands() != null) {
                     List<EptGoodsExpand> expandList = map2GoodsExpand(goods.getGoodsId(), vo.getExpands(), mFields);
                     if (!iEptGoodsExpandService.saveBatch(expandList)) {
-                        failure.append(MessageUtils.message("goods.expand.fail", goods.getGoodsName())).append("、");
+                        failure.append(MessageUtils.message("goods.batch.expand.fail", goods.getGoodsName())).append("、");
                     }
                 }
                 continue;
@@ -336,7 +336,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             goods.setGoodsId(eptGoods.getGoodsId());
             goods.setUpdateBy(username);
             if (!updateById(goods)) {
-                failure.append(MessageUtils.message("goods.excel.update.fail", vo.getGoodsName())).append("、");
+                failure.append(MessageUtils.message("input.update.err", vo.getGoodsName())).append("、");
             }
 
             update++;
@@ -347,7 +347,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goods.getGoodsId()));
                 List<EptGoodsExpand> expandList = map2GoodsExpand(goods.getGoodsId(), vo.getExpands(), mFields);
                 if (!iEptGoodsExpandService.saveBatch(expandList)) {
-                    failure.append(MessageUtils.message("goods.expand.fail", eptGoods.getGoodsName()));
+                    failure.append(MessageUtils.message("goods.batch.expand.fail", eptGoods.getGoodsName()));
                 }
             }
         }
@@ -356,10 +356,10 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         message = message.length() > 0 ? message.substring(0, message.length() - 1) : "";
 
         if ((list.size() - count - update) > 0) {
-            throw new CustomException(MessageUtils.message("goods.excel.error.message", message));
+            throw new CustomException(MessageUtils.message("goods.batch.err", message));
         }
 
-        return MessageUtils.message("goods.excel.success.message", count, update, count + update, message);
+        return MessageUtils.message("goods.batch.success", count, update, count + update, message);
     }
 
 }

@@ -1,7 +1,7 @@
 package com.vanvov.common.utils.ip;
 
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.http.HttpUtils;
 
 import java.net.InetAddress;
@@ -35,7 +35,7 @@ public class AddressUtils {
         Pattern compile = Pattern.compile(pattern);
         Matcher matcher = compile.matcher(str);
         if (!matcher.find()) {
-            throw new CustomException("无法获取到当前主机的公网IP");
+            throw new CustomI18nException("utils.ipv4.pub.err");
         }
         return matcher.group();
     }

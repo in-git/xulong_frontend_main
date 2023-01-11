@@ -11,6 +11,6 @@ public class FileException extends CustomI18nException {
     private static final long serialVersionUID = 1L;
 
     public FileException(String i18n, Object[] args) {
-        super("FILE", i18n, args);
+        super(i18n, args);
     }
 }

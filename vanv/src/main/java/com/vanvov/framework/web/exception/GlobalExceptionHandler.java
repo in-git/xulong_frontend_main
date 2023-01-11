@@ -154,12 +154,12 @@ public class GlobalExceptionHandler {
 
         // 数据库
         if (e instanceof DuplicateKeyException) {
-            rep.put("msg", MessageUtils.message("sql.primary.key.repeat"));
+            rep.put("msg", MessageUtils.message("sql.unique.key.repeat"));
             return rep;
         }
 
         if (e instanceof MyBatisSystemException | e instanceof MysqlDataTruncation) {
-            rep.put("msg", MessageUtils.message("sql.opera.error"));
+            rep.put("msg", MessageUtils.message("sql.execute.err"));
             return rep;
         }
         // 未知

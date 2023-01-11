@@ -16,6 +16,7 @@ import lombok.EqualsAndHashCode;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.Map;
 
 
 /**
@@ -105,7 +106,7 @@ public class EptStoreVo extends PramsVo implements Serializable {
      */
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ApiModelProperty("账号")
-    @FieldExecuteAttr(2)
+    @FieldExecuteAttr(required = "username not be null")
     @ExcelProperty("账号")
     private String username;
 
@@ -114,8 +115,21 @@ public class EptStoreVo extends PramsVo implements Serializable {
      */
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ApiModelProperty("密码")
-    @FieldExecuteAttr(2)
+    @FieldExecuteAttr(required = "password not be null")
     @ExcelProperty("密码")
     private String password;
 
+    /**
+     * userId
+     */
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @ApiModelProperty("userId")
+    @FieldExecuteAttr(5)
+    @ExcelProperty("userId")
+    private Long userId;
+    /**
+     * 账号信息
+     */
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private Map<String, Object> user;
 }

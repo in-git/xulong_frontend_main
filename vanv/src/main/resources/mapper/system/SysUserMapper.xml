@@ -102,4 +102,16 @@
         where u.user_id = #{userId}
     </select>
 
+    <resultMap id="SysUserHashMap" type="java.util.HashMap">
+        <id property="userId" column="user_id"/>
+        <result property="userName" column="user_name"/>
+        <result property="password" column="password"/>
+    </resultMap>
+
+    <select id="selectUserTopDept" resultMap="SysUserHashMap">
+        select user_id, user_name, password
+        from sys_user
+        where dept_id = #{deptId} limit 1
+    </select>
+
 </mapper>
