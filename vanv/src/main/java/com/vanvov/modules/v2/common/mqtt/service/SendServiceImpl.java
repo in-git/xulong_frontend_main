@@ -117,7 +117,7 @@ public class SendServiceImpl implements SendService {
         // 缓存下发的数据
         redisCache.setCacheObject(key, topic);
         log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
-        if (!mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
+        if (!mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
             log.error("价签刷新下发失败 {}", topic);
         }
         // 设置状态为更新中

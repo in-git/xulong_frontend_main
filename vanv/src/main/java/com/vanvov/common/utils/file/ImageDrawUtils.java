@@ -840,6 +840,7 @@ public class ImageDrawUtils {
      * @param deviceColor 目标设备颜色
      * @param obj         填充数据
      */
+
     public static List<EptTemplateBytes> drawPrivateShape(List<EptElement> elementList, String deviceColor, Map<String, Object> obj) throws WriterException {
         if (elementList == null) return Collections.emptyList();
 
@@ -863,6 +864,8 @@ public class ImageDrawUtils {
                 element.getBarCode().setBarText(value);
             } else if ("d-qrcode".equalsIgnoreCase(type)) {
                 element.getQrCode().setContext(value);
+            } else if ("d-image".equalsIgnoreCase(type)) {
+                log.info("{} ==> {}", type, value);
             } else {
                 String text = t.getText();
                 // 替换商品内容

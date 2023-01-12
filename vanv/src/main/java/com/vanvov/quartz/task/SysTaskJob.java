@@ -12,6 +12,7 @@ import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.v2.common.mqtt.topic.TagSend;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -24,7 +25,7 @@ import java.util.List;
  * @description 定时任务
  * @date 2022/12/15
  */
-
+@Slf4j
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Component("sysTask")
 public class SysTaskJob {
@@ -92,6 +93,7 @@ public class SysTaskJob {
             }
             // 重发次数
             int retryTimes = t.getRetryTimes() == null ? 1 : (t.getRetryTimes() + 1);
+            log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
             // 发送失败
             if (!mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
                 queueService.lambdaUpdate().set(EptSendQueue::getRetryTimes, retryTimes).eq(EptSendQueue::getQueueId, t.getQueueId()).update();

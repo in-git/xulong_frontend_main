@@ -3,6 +3,7 @@ package com.vanvov.modules.priceTag.controller;
 import cn.hutool.core.date.LocalDateTimeUtil;
 import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
@@ -48,6 +49,7 @@ import com.vanvov.mqtt.client.MqttService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -70,7 +72,7 @@ import java.util.stream.Collectors;
  * @description 价签控制器
  * @date 2022-12-25
  */
-
+@Slf4j
 @Api(value = "价签控制器", tags = {"价签管理"})
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
@@ -400,7 +402,7 @@ public class EptPriceTagController {
         light.setFlashTimes(times);
         light.setPacketSn(StrUtils.shortId());
         light.setTagCode(StrUtils.subAfterStr(tag.getTagCode(), 10));
-
+        log.info("主题：{}  内容:{}", light.sendAddr(), JSON.toJSONString(light, SerializerFeature.NotWriteDefaultValue));
         mqttService.send(light.sendAddr(), JSON.toJSONBytes(light));
 
         return "SUCCESS";
