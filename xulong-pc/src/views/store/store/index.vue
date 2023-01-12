@@ -221,7 +221,11 @@
           <el-input v-model="form.username" placeholder="请输入用户名" />
         </el-form-item>
         <el-form-item :label="tc['密码']" prop="password">
-          <el-input v-model="form.password" show-password placeholder="请输入密码" />
+          <el-input
+            v-model="form.password"
+            show-password
+            placeholder="请输入密码"
+          />
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -342,6 +346,7 @@ export default {
         updateTime: undefined,
         username: undefined,
         password: undefined,
+        user: undefined,
       };
       this.resetForm("form");
     },
@@ -371,12 +376,13 @@ export default {
     handleUpdate(row) {
       this.reset();
       const id = row.id || this.ids;
+      console.log(id);
       getStore(id).then((response) => {
         this.form = response.data;
-        // this.form.username = response.data.use.username
         this.open = true;
         this.form.username = row.user.userName;
-        // this.form.password = row.user.password;
+        this.form.userId = row.user.userId;
+        this.form.password = row.user.password;
         this.title = "修改门店";
       });
     },
