@@ -133,11 +133,13 @@ export default {
   },
   methods: {
     translate({ resource }) {
-      setItem("lang", resource);
+      console.log(resource);
+
       get(resource).then(res=>{
+        setItem("lang", resource);
         setItem("langPackage",JSON.stringify(res.data))
+        location.reload();
       })
-      location.reload();
     },
     toggleSideBar() {
       this.$store.dispatch("app/toggleSideBar");
