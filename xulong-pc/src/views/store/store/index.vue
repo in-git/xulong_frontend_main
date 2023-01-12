@@ -382,7 +382,7 @@ export default {
         this.open = true;
         this.form.username = row.user.userName;
         this.form.userId = row.user.userId;
-        this.form.password = row.user.password;
+        // this.form.password = row.user.password;
         this.title = "修改门店";
       });
     },

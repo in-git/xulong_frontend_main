@@ -221,7 +221,7 @@
     <!-- 添加或修改基站管理对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <!--      <el-button v-if="form.stationId == undefined" type="primary" size="small" :loading="searching" @click="toSearch">区域网搜索</el-button>-->
-      <el-table
+      <!-- <el-table
         v-if="form.stationId == undefined"
         ref="singleTable"
         :data="tableData"
@@ -235,8 +235,9 @@
         </el-table-column>
         <el-table-column property="stationIp" label="IP" width="120">
         </el-table-column>
-        <el-table-column property="mac" label="硬件编号"> </el-table-column>
-      </el-table>
+        <el-table-column property="mac" :label="t['硬件编号']">
+        </el-table-column>
+      </el-table> -->
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item :label="t['基站ID']" prop="stationNum">
           <el-input
