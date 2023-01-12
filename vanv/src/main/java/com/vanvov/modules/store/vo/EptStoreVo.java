@@ -115,7 +115,7 @@ public class EptStoreVo extends PramsVo implements Serializable {
      */
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ApiModelProperty("密码")
-    @FieldExecuteAttr(required = "password not be null")
+    @FieldExecuteAttr
     @ExcelProperty("密码")
     private String password;
 

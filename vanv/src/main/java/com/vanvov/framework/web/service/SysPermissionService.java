@@ -3,6 +3,7 @@ package com.vanvov.framework.web.service;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.system.service.ISysMenuService;
 import com.vanvov.system.service.ISysRoleService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -14,14 +15,12 @@ import java.util.Set;
  *
  * @author vanv
  */
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Component
-public class SysPermissionService
-{
-    @Autowired
-    private ISysRoleService roleService;
+public class SysPermissionService {
+    private final ISysRoleService roleService;
 
-    @Autowired
-    private ISysMenuService menuService;
+    private final ISysMenuService menuService;
 
     /**
      * 获取角色数据权限
@@ -29,16 +28,12 @@ public class SysPermissionService
      * @param user 用户信息
      * @return 角色权限信息
      */
-    public Set<String> getRolePermission(SysUser user)
-    {
-        Set<String> roles = new HashSet<String>();
+    public Set<String> getRolePermission(SysUser user) {
+        Set<String> roles = new HashSet<>();
         // 管理员拥有所有权限
-        if (user.isAdmin())
-        {
+        if (user.isAdmin()) {
             roles.add("admin");
-        }
-        else
-        {
+        } else {
             roles.addAll(roleService.selectRolePermissionByUserId(user.getUserId()));
         }
         return roles;
@@ -50,16 +45,12 @@ public class SysPermissionService
      * @param user 用户信息
      * @return 菜单权限信息
      */
-    public Set<String> getMenuPermission(SysUser user)
-    {
-        Set<String> perms = new HashSet<String>();
+    public Set<String> getMenuPermission(SysUser user) {
+        Set<String> perms = new HashSet<>();
         // 管理员拥有所有权限
-        if (user.isAdmin())
-        {
+        if (user.isAdmin()) {
             perms.add("*:*:*");
-        }
-        else
-        {
+        } else {
             perms.addAll(menuService.selectMenuPermsByUserId(user.getUserId()));
         }
         return perms;

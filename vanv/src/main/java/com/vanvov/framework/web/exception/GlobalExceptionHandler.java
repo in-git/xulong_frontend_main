@@ -51,6 +51,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler({Exception.class})
     public Map<String, Object> handler(Exception e) {
+        // 记录日志
+        log.error("Ex:", e);
 
         Map<String, Object> rep = new HashMap<>();
         //设置状态码
@@ -64,8 +66,6 @@ public class GlobalExceptionHandler {
             rep.put("msg", "file upload error,the file must be not null");
             return rep;
         }
-        // 记录日志
-        log.error("GlobalExceptionHandler:", e);
 
         if (e instanceof TaskException) {
             rep.put("msg", e.getMessage() == null ? MessageUtils.message("sys.unknown.error") : e.getMessage());

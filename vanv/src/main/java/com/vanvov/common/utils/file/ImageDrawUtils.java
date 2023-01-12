@@ -510,9 +510,11 @@ public class ImageDrawUtils {
             // 原图
             BufferedImage buffer = ImageIO.read(new ByteArrayInputStream(bytes));
             if (buffer == null) return null;
-            // 2023/01/11 移除抖动
+            // 抖动
+            BufferedImage newBuffer = new BufferedImage(buffer.getWidth(), buffer.getHeight(), BufferedImage.TYPE_INT_RGB);
+            floydSteinberg(buffer, newBuffer, targetPalette(deviceColor));
             // 缩放
-            Image scaled = buffer.getScaledInstance(element.getWidth(), element.getHeight(), Image.SCALE_SMOOTH);
+            Image scaled = newBuffer.getScaledInstance(element.getWidth(), element.getHeight(), Image.SCALE_SMOOTH);
             return ImgUtil.toBufferedImage(scaled);
         } catch (IOException e) {
             log.error("base64转图片错误:", e);
@@ -936,9 +938,9 @@ public class ImageDrawUtils {
     public static String[] extractImage2bit(BufferedImage image, String colorStr, int degree, Object name, String path, String cropPath) {
         // 翻转
         image = (BufferedImage) ImgUtil.rotate(image, degree);
-        // 抖动处理
+        // 抖动处理再拆图
         int type = targetPalette(colorStr);
-        //fixme 移除抖动，待观测结果 floydSteinberg(image, image, type);
+        floydSteinberg(image, image, type);
         String[] strings = new String[2];
         // 拆成两张图
         for (int i = 0; i < 2; i++) {

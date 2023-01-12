@@ -5,6 +5,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.io.Serializable;
+
 /**
  * @author HuangYongLang
  * @version 1.0
@@ -15,7 +17,7 @@ import lombok.ToString;
 @Getter
 @Setter
 @ToString
-public abstract class MQBody {
+public abstract class MQBody implements Serializable {
     /**
      * 操作类型
      */
