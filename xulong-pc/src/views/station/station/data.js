@@ -106,7 +106,6 @@ export default {
   created() {
     this.t = this.$t("基站管理");
     this.tc = this.$t("公共模块");
-    console.log(this.tc['搜索']);
     this.queryParams.status = this.$route.query && this.$route.query.status;
     this.getList();
     this.getDicts("online_status").then((response) => {

@@ -21,7 +21,6 @@ export default {
     }
 
     if (title) {
-      // console.log(title, "title");
       vnodes.push(<span slot="title">{title}</span>);
     }
     return vnodes;

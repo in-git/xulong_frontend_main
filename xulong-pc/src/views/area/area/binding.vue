@@ -150,7 +150,6 @@ export default {
       this.$parent.closeBindingVue();
     },
     tagCurrentChange(pageNum) {
-      console.log(pageNum);
       this.tagListForm.tagQuery.pageNum = pageNum;
       this.getPriceTagList();
     },
@@ -180,10 +179,6 @@ export default {
         );
         this.priceTagList = res.rows;
       });
-    },
-    /* 价签表格选择变化的时候触发 */
-    priceTagSelectionChange(val) {
-      console.log(val);
     },
   },
   mounted() {

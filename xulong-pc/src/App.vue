@@ -17,7 +17,6 @@ export default {
     var host = process.env.VUE_APP_BASE_HOST;
     var prefix = process.env.VUE_APP_BASE_API;/* 路径前缀 */
     var mapUrl = `${host}${prefix}/profile/language/language.json`;
-    console.log(mapUrl);
     var { data } = await get(mapUrl);
     setLangMap.call(this, data);
     if (!lang) {

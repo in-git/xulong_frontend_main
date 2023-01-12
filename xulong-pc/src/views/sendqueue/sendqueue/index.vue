@@ -384,7 +384,6 @@ export default {
   created() {
     this.t = this.$t("下发队列");
     this.tc = this.$t("公共模块");
-    console.log(this.t);
     this.queryParams.status = this.$route.query && this.$route.query.status;
     this.getList();
 
@@ -409,7 +408,6 @@ export default {
         this.sendqueueList = response.rows.filter((data) => {
           return data;
         });
-        console.log(this.sendqueueList);
         this.total = response.total;
         this.loading = false;
       });

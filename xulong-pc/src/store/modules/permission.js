@@ -80,7 +80,6 @@ function filterAsyncRouter(asyncRouterMap, lastRouter = false, type = false) {
 }
 
 function filterChildren(childrenMap, lastRouter = false) {
-  // console.log(childrenMap);
   var children = []
   childrenMap.forEach((el, index) => {
     if (el.children && el.children.length) {

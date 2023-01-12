@@ -78,8 +78,8 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['store:store:edit']"
-          >{{ tc["修改"] }}</el-button
-        >
+          >{{ tc["修改"] }}
+        </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -102,8 +102,8 @@
           :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['store:store:export']"
-          >{{ tc["导出"] }}</el-button
-        >
+          >{{ tc["导出"] }}
+        </el-button>
       </el-col>
       <right-toolbar
         :showSearch.sync="showSearch"
@@ -173,8 +173,8 @@
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['store:store:edit']"
-            >{{ tc["修改"] }}</el-button
-          >
+            >{{ tc["修改"] }}
+          </el-button>
           <el-button
             size="mini"
             type="text"
@@ -217,18 +217,18 @@
             type="pasword"
           />
         </el-form-item> -->
-        <el-form-item label="用户名" prop="username">
+        <el-form-item :label="tc['用户名']" prop="username">
           <el-input v-model="form.username" placeholder="请输入用户名" />
         </el-form-item>
-        <el-form-item label="密码" prop="password">
+        <el-form-item :label="tc['密码']" prop="password">
           <el-input v-model="form.password" placeholder="请输入密码" />
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">{{
-          tc["确定"]
-        }}</el-button>
-        <el-button @click="cancel">取 消</el-button>
+        <el-button type="primary" @click="submitForm">
+          {{ tc["确定"] }}
+        </el-button>
+        <el-button @click="cancel">{{ tc["取消"] }}</el-button>
       </div>
     </el-dialog>
   </div>
@@ -308,7 +308,6 @@ export default {
     this.getList();
     this.t = this.$t("当前模块"); //此处需要修改
     this.tc = this.$t("公共模块");
-    console.log(this.$tc("菜单"));
   },
   methods: {
     tableIndex(index) {
@@ -374,7 +373,10 @@ export default {
       const id = row.id || this.ids;
       getStore(id).then((response) => {
         this.form = response.data;
+        // this.form.username = response.data.use.username
         this.open = true;
+        this.form.username = row.user.userName;
+        // this.form.password = row.user.password;
         this.title = "修改门店";
       });
     },
@@ -417,7 +419,7 @@ export default {
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      this.$confirm("是否确认导出所有门店数据项?", "警告", {
+      this.$confirm("是否确认导出", "警告", {
         confirmButtonText: this.tc["确定"],
         cancelButtonText: this.tc["取消"],
         type: "warning",
