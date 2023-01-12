@@ -117,7 +117,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         // 设置门店关联
         user.setDeptId(vo.getId());
         user.setUserName(vo.getUsername());
-        user.setNickName(vo.getStoreManager());
+        user.setNickName(StringUtils.isBlank(vo.getStoreManager()) ? vo.getStoreName() : vo.getStoreManager());
         user.setPassword(SecurityUtils.encryptPassword(vo.getPassword()));
         if (!userService.save(user)) {
             throw new CustomException("门店账号创建失败");

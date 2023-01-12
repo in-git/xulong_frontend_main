@@ -17,6 +17,7 @@ import com.vanvov.modules.v2.common.utils.FileUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -43,6 +44,7 @@ import java.util.*;
 public class EptSysController {
     public final LanguageISO languageISO;
 
+    @PreAuthorize("hasRole('admin')")
     @SuccessHandle
     @PostMapping("language")
     public Object language(@NotNull(message = "file unable null") MultipartFile file) throws IOException {
