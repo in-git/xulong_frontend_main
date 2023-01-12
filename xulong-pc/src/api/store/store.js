@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-// 查询store列表
+// 查询门店列表
 export function listStore(query) {
   return request({
     url: '/store/store/list',
@@ -9,7 +9,7 @@ export function listStore(query) {
   })
 }
 
-// 查询store详细
+// 查询门店详细
 export function getStore(id) {
   return request({
     url: '/store/store/' + id,
@@ -17,7 +17,7 @@ export function getStore(id) {
   })
 }
 
-// 新增store
+// 新增门店
 export function addStore(data) {
   return request({
     url: '/store/store',
@@ -26,7 +26,7 @@ export function addStore(data) {
   })
 }
 
-// 修改store
+// 修改门店
 export function updateStore(data) {
   return request({
     url: '/store/store',
@@ -35,7 +35,7 @@ export function updateStore(data) {
   })
 }
 
-// 删除store
+// 删除门店
 export function delStore(id) {
   return request({
     url: '/store/store/' + id,
@@ -43,7 +43,7 @@ export function delStore(id) {
   })
 }
 
-// 导出store
+// 导出门店
 export function exportStore(query) {
   return request({
     url: '/store/store/export',

@@ -608,7 +608,7 @@ import xHelp from "@/components/Help/index.vue";
 import data from "./device";
 import "in-less";
 import FileUpload from "@/components/FileUpload/index.vue";
-import DeviceHelp from "./DeviceHelp.vue";
+// import DeviceHelp from "./DeviceHelp.vue";
 export default {
   components: { xHelp, FileUpload, DeviceHelp },
   mixins: [data],

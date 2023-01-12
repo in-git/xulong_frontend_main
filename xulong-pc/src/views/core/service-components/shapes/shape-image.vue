@@ -72,7 +72,7 @@
       <div>
         <el-input
           type="textarea"
-          placeholder="请输入内容"
+          :placeholder="t['请输入内容']"
           :autosize="{ minRows: 2, maxRows: 4 }"
           v-model="base64"
         >

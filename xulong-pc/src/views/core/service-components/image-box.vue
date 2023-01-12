@@ -66,7 +66,6 @@ const getType = (requireContext) => {
   ];
   return requireContext.keys().map((item) => {
     item = item.replace(/\.\//, "").split("/");
-
     var type = item[0];
     typeNameList.find((e) => {
       if (e.type === type) {
@@ -105,6 +104,10 @@ typeList = typeList.filter((item) => {
   return item;
 });
 export default {
+  created(){
+    this.t=this.$t("模板模块")
+    this.tc=this.$tc("公共模块")
+  },
   data() {
     return {
       origin: window.location.origin + "//static/",
@@ -115,6 +118,8 @@ export default {
         list: navList,
         type: "fruit",
       },
+      t:null,
+      tc:null,
     };
   },
   methods: {

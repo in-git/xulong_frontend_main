@@ -37,16 +37,16 @@ export default {
       dialogVisible: true,
       activeName: "0",
       list: [
-        {
-          title: "鼠标右键",
-          desc: "可以快速解绑商品,删除价签,绑定",
-          img: require("../assets/contextmenu.gif"),
-        },
-        {
-          title: "基础操作",
-          desc: "双击快速进入绑定界面",
-          img: require("../assets/base.gif"),
-        },
+        // {
+        //   title: "鼠标右键",
+        //   desc: "可以快速解绑商品,删除价签,绑定",
+        //   img: require("../assets/contextmenu.gif"),
+        // },
+        // {
+        //   title: "基础操作",
+        //   desc: "双击快速进入绑定界面",
+        //   img: require("../assets/base.gif"),
+        // },
       ],
     };
   },
