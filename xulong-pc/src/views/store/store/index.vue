@@ -221,7 +221,7 @@
           <el-input v-model="form.username" placeholder="请输入用户名" />
         </el-form-item>
         <el-form-item :label="tc['密码']" prop="password">
-          <el-input v-model="form.password" placeholder="请输入密码" />
+          <el-input v-model="form.password" show-password placeholder="请输入密码" />
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
