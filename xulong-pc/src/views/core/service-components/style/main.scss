@@ -90,12 +90,12 @@ $nav-height: 50px;
 
 /* 元素选中的外框 */
 .subitem-active {
-  border: 1px solid var(--primary) !important;
+  outline: 1px solid var(--primary) !important;
 }
 
 .subitem-class {
   position: absolute;
-  outline: 1px solid transparent;
+  border: 1px solid transparent;
 
   /* !避免失焦造成大小改变 */
   .rect {
@@ -105,7 +105,7 @@ $nav-height: 50px;
 
   .text {
     // white-space: nowrap;
-    overflow:visible;
+    overflow: visible;
     word-wrap: break-word;
   }
 
