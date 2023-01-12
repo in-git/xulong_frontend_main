@@ -126,25 +126,25 @@
         v-if="columns[0].visible"
       />
       <el-table-column
-        :label="tc['门店名称']"
+        :label="t['门店名称']"
         align="center"
         prop="storeName"
         v-if="columns[1].visible"
       />
       <el-table-column
-        :label="tc['门店管理者']"
+        :label="t['门店管理者']"
         align="center"
         prop="storeManager"
         v-if="columns[2].visible"
       />
       <el-table-column
-        :label="tc['联系电话']"
+        :label="t['联系电话']"
         align="center"
         prop="telephone"
         v-if="columns[3].visible"
       />
       <el-table-column
-        :label="tc['门店设备数']"
+        :label="t['门店设备数']"
         align="center"
         prop="equipmentCount"
         v-if="columns[4].visible"
