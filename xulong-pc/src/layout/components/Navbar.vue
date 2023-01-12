@@ -83,6 +83,8 @@ import { langList } from "../../i18n";
 import { setItem } from "../../utils/storage";
 
 import fileUpload from "../../components/FileUpload/index";
+
+import{get} from"axios"
 export default {
   components: {
     Breadcrumb,
@@ -132,6 +134,9 @@ export default {
   methods: {
     translate({ resource }) {
       setItem("lang", resource);
+      get(resource).then(res=>{
+        setItem("langPackage",JSON.stringify(res.data))
+      })
       location.reload();
     },
     toggleSideBar() {
