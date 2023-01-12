@@ -1,6 +1,12 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form
+      :model="queryParams"
+      ref="queryForm"
+      :inline="true"
+      v-show="showSearch"
+      label-width="68px"
+    >
       <el-form-item label="门店名称" prop="storeName">
         <el-input
           v-model="queryParams.storeName"
@@ -28,18 +34,26 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="门店设备数" prop="equipmentCount">
+      <!-- <el-form-item label="门店设备数" prop="equipmentCount">
         <el-input
-          v-model="queryParams.equipmentCount"
+          v-model.number="queryParams.equipmentCount"
           placeholder="请输入门店设备数"
           clearable
           size="small"
           @keyup.enter.native="handleQuery"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item>
-        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">{{ tc['搜索'] }}</el-button>
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">{{ this.tc['重置'] }}</el-button>
+        <el-button
+          type="primary"
+          icon="el-icon-search"
+          size="mini"
+          @click="handleQuery"
+          >{{ tc["搜索"] }}</el-button
+        >
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">{{
+          this.tc["重置"]
+        }}</el-button>
       </el-form-item>
     </el-form>
 
@@ -52,7 +66,8 @@
           size="mini"
           @click="handleAdd"
           v-hasPermi="['store:store:add']"
-        >新增</el-button>
+          >{{ tc["新增"] }}</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -63,7 +78,8 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['store:store:edit']"
-        >修改</el-button>
+          >{{ tc["修改"] }}</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -74,7 +90,8 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['store:store:remove']"
-        >{{tc['删除']}}</el-button>
+          >{{ tc["删除"] }}</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -82,25 +99,73 @@
           plain
           icon="el-icon-download"
           size="mini"
-		  :loading="exportLoading"
+          :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['store:store:export']"
-        >{{tc['导出']}}</el-button>
+          >{{ tc["导出"] }}</el-button
+        >
       </el-col>
-      <right-toolbar :showSearch.sync="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <right-toolbar
+        :showSearch.sync="showSearch"
+        @queryTable="getList"
+        :columns="columns"
+      ></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="storeList" @selection-change="handleSelectionChange">
+    <el-table
+      v-loading="loading"
+      :data="storeList"
+      @selection-change="handleSelectionChange"
+    >
       <el-table-column type="selection" width="55" align="center" />
-	  <el-table-column type="index" :index="tableIndex" width="50"/>
-      <el-table-column label="门店ID" align="center" prop="id" v-if="columns[0].visible"/>
-      <el-table-column label="门店名称" align="center" prop="storeName" v-if="columns[1].visible"/>
-      <el-table-column label="门店管理者" align="center" prop="storeManager" v-if="columns[2].visible"/>
-      <el-table-column label="联系电话" align="center" prop="telephone" v-if="columns[3].visible"/>
-      <el-table-column label="门店设备数" align="center" prop="equipmentCount" v-if="columns[4].visible"/>
-      <el-table-column label="创建时间" align="center" prop="createTime" v-if="columns[5].visible"/>
-      <el-table-column label="更新时间" align="center" prop="updateTime" v-if="columns[6].visible"/>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column type="index" :index="tableIndex" width="50" />
+      <el-table-column
+        label="门店ID"
+        align="center"
+        prop="id"
+        v-if="columns[0].visible"
+      />
+      <el-table-column
+        label="门店名称"
+        align="center"
+        prop="storeName"
+        v-if="columns[1].visible"
+      />
+      <el-table-column
+        label="门店管理者"
+        align="center"
+        prop="storeManager"
+        v-if="columns[2].visible"
+      />
+      <el-table-column
+        label="联系电话"
+        align="center"
+        prop="telephone"
+        v-if="columns[3].visible"
+      />
+      <el-table-column
+        label="门店设备数"
+        align="center"
+        prop="equipmentCount"
+        v-if="columns[4].visible"
+      />
+      <el-table-column
+        label="创建时间"
+        align="center"
+        prop="createTime"
+        v-if="columns[5].visible"
+      />
+      <el-table-column
+        label="更新时间"
+        align="center"
+        prop="updateTime"
+        v-if="columns[6].visible"
+      />
+      <el-table-column
+        label="操作"
+        align="center"
+        class-name="small-padding fixed-width"
+      >
         <template slot-scope="scope">
           <el-button
             size="mini"
@@ -108,20 +173,22 @@
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['store:store:edit']"
-          >{{tc['修改']}}</el-button>
+            >{{ tc["修改"] }}</el-button
+          >
           <el-button
             size="mini"
             type="text"
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['store:store:remove']"
-          >{{tc['删除']}}</el-button>
+            >{{ tc["删除"] }}</el-button
+          >
         </template>
       </el-table-column>
     </el-table>
 
     <pagination
-      v-show="total>0"
+      v-show="total > 0"
       :total="total"
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
@@ -135,17 +202,32 @@
           <el-input v-model="form.storeName" placeholder="请输入门店名称" />
         </el-form-item>
         <el-form-item label="门店管理者" prop="storeManager">
-          <el-input v-model="form.storeManager" placeholder="请输入门店管理者" />
+          <el-input
+            v-model="form.storeManager"
+            placeholder="请输入门店管理者"
+          />
         </el-form-item>
         <el-form-item label="联系电话" prop="telephone">
           <el-input v-model="form.telephone" placeholder="请输入联系电话" />
         </el-form-item>
-        <el-form-item label="门店设备数" prop="equipmentCount">
-          <el-input v-model="form.equipmentCount" placeholder="请输入门店设备数" />
+        <!-- <el-form-item label="门店设备数" prop="equipmentCount">
+          <el-input
+            v-model.number="form.equipmentCount"
+            placeholder="请输入门店设备数"
+            type="pasword"
+          />
+        </el-form-item> -->
+        <el-form-item label="用户名" prop="username">
+          <el-input v-model="form.username" placeholder="请输入用户名" />
+        </el-form-item>
+        <el-form-item label="密码" prop="password">
+          <el-input v-model="form.password" placeholder="请输入密码" />
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">{{ tc['确定'] }}</el-button>
+        <el-button type="primary" @click="submitForm">{{
+          tc["确定"]
+        }}</el-button>
         <el-button @click="cancel">取 消</el-button>
       </div>
     </el-dialog>
@@ -153,18 +235,24 @@
 </template>
 
 <script>
-import { listStore, getStore, delStore, addStore, updateStore, exportStore } from "@/api/store/store";
+import {
+  listStore,
+  getStore,
+  delStore,
+  addStore,
+  updateStore,
+  exportStore,
+} from "@/api/store/store";
 
 export default {
   name: "Store",
-  components: {
-  },
+  components: {},
   data() {
     return {
       // 当前模块翻译
-      t:null,
+      t: null,
       //公共模块翻译
-      tc:null,
+      tc: null,
       // 遮罩层
       loading: true,
       // 导出遮罩层
@@ -189,8 +277,8 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
-          isAsc: 'desc',
-          orderByColumn: 'id',
+        isAsc: "desc",
+        orderByColumn: "id",
         storeName: undefined,
         storeManager: undefined,
         telephone: undefined,
@@ -204,34 +292,34 @@ export default {
         { key: 3, label: `联系电话`, visible: true },
         { key: 4, label: `门店设备数`, visible: true },
         { key: 5, label: `创建时间`, visible: true },
-        { key: 6, label: `更新时间`, visible: true }
+        { key: 6, label: `更新时间`, visible: true },
       ],
       // 表单参数
       form: {},
       // 表单校验
       rules: {
         storeName: [
-          { required: true, message: "门店名称不能为空", trigger: "blur" }
+          { required: true, message: "门店名称不能为空", trigger: "blur" },
         ],
-      }
+      },
     };
   },
   created() {
     this.getList();
-    this.t = this.$t("当前模块")//此处需要修改
-    this.tc = this.$t("公共模块")
+    this.t = this.$t("当前模块"); //此处需要修改
+    this.tc = this.$t("公共模块");
     console.log(this.$tc("菜单"));
   },
   methods: {
     tableIndex(index) {
-        let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
-        let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值
-        return index + 1 + (curPage - 1) * limitPage;
+      let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
+      let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值
+      return index + 1 + (curPage - 1) * limitPage;
     },
     /** 查询门店列表 */
     getList() {
       this.loading = true;
-      listStore(this.queryParams).then(response => {
+      listStore(this.queryParams).then((response) => {
         this.storeList = response.rows;
         this.total = response.total;
         this.loading = false;
@@ -252,7 +340,9 @@ export default {
         telephone: undefined,
         equipmentCount: undefined,
         createTime: undefined,
-        updateTime: undefined
+        updateTime: undefined,
+        username: undefined,
+        password: undefined,
       };
       this.resetForm("form");
     },
@@ -268,9 +358,9 @@ export default {
     },
     // 多选框选中数据
     handleSelectionChange(selection) {
-      this.ids = selection.map(item => item.id)
-      this.single = selection.length!==1
-      this.multiple = !selection.length
+      this.ids = selection.map((item) => item.id);
+      this.single = selection.length !== 1;
+      this.multiple = !selection.length;
     },
     /** 新增按钮操作 */
     handleAdd() {
@@ -281,8 +371,8 @@ export default {
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
-      const id = row.id || this.ids
-      getStore(id).then(response => {
+      const id = row.id || this.ids;
+      getStore(id).then((response) => {
         this.form = response.data;
         this.open = true;
         this.title = "修改门店";
@@ -290,16 +380,16 @@ export default {
     },
     /** 提交按钮 */
     submitForm() {
-      this.$refs["form"].validate(valid => {
+      this.$refs["form"].validate((valid) => {
         if (valid) {
           if (this.form.id != null) {
-            updateStore(this.form).then(response => {
+            updateStore(this.form).then((response) => {
               this.msgSuccess(this.tc["修改成功"]);
               this.open = false;
               this.getList();
             });
           } else {
-            addStore(this.form).then(response => {
+            addStore(this.form).then((response) => {
               this.msgSuccess(this.tc["新增成功"]);
               this.open = false;
               this.getList();
@@ -312,31 +402,35 @@ export default {
     handleDelete(row) {
       const ids = row.id || this.ids;
       this.$confirm(this.tc["是否确认删除"], this.tc["警告"], {
-          confirmButtonText:  this.tc["确定"],
-          cancelButtonText: this.tc["取消"],
-          type: "warning"
-        }).then(function() {
+        confirmButtonText: this.tc["确定"],
+        cancelButtonText: this.tc["取消"],
+        type: "warning",
+      })
+        .then(function () {
           return delStore(ids);
-        }).then(() => {
-          this.getList();
-          this.msgSuccess( this.tc["删除成功"]);
         })
+        .then(() => {
+          this.getList();
+          this.msgSuccess(this.tc["删除成功"]);
+        });
     },
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      this.$confirm('是否确认导出所有门店数据项?', "警告", {
-          confirmButtonText:this.tc["确定"],
-          cancelButtonText: this.tc["取消"],
-          type: "warning"
-        }).then(() => {
+      this.$confirm("是否确认导出所有门店数据项?", "警告", {
+        confirmButtonText: this.tc["确定"],
+        cancelButtonText: this.tc["取消"],
+        type: "warning",
+      })
+        .then(() => {
           this.exportLoading = true;
           return exportStore(queryParams);
-        }).then(response => {
+        })
+        .then((response) => {
           this.download(response.msg);
           this.exportLoading = false;
-        })
-    }
-  }
+        });
+    },
+  },
 };
 </script>
