@@ -111,9 +111,9 @@ export default {
     },
     /* 添加模板 */
     saveTpl() {
-      setStage.call(this, {
-        imgSrc: this.preview.src,
-      });
+      // setStage.call(this, {
+      //   imgSrc: this.preview.src,
+      // });
       this.templateList.forEach((item) => {
         if (item.type === "image" && item.cache) {
           item.cache = {
