@@ -27,11 +27,26 @@ import java.util.zip.ZipOutputStream;
  */
 public final class FileUtils extends FileUtil {
     /**
+     * @return 获取文件名
+     */
+    public static String prefixName(String fullName) {
+        if (fullName == null || fullName.length() == 0) return "";
+        Matcher matcher = Pattern.compile("(.*\\.)([a-zA-Z0-9]+)$").matcher(fullName);
+
+        if (!matcher.find()) return null;
+
+        if (matcher.groupCount() > 1) return matcher.group(1);
+
+        return fullName;
+
+    }
+
+    /**
      * @return 文件扩展名
      */
     public static String suffixName(String fullName) {
 
-        if (fullName == null || fullName.length() == 0) return null;
+        if (fullName == null || fullName.length() == 0) return "";
 
         Matcher matcher = Pattern.compile("(.*\\.)([a-zA-Z0-9]+)$").matcher(fullName);
 
@@ -39,21 +54,21 @@ public final class FileUtils extends FileUtil {
 
         if (matcher.groupCount() > 1) return matcher.group(2);
 
-        return null;
+        return "";
     }
 
     /**
      * @return 文件后缀名
      */
     public static String suffixName(MultipartFile file) {
-        return file == null ? null : suffixName(file.getOriginalFilename());
+        return file == null ? "" : suffixName(file.getOriginalFilename());
     }
 
     /**
      * @return 文件后缀名
      */
     public static String suffixName(File file) {
-        return file == null ? null : suffixName(file.getName());
+        return file == null ? "" : suffixName(file.getName());
     }
 
 

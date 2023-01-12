@@ -68,28 +68,28 @@
 
     <sql id="selectUserVo">
         SELECT u.user_id,
-               u.dept_id,
-               u.user_name,
-               u.nick_name,
-               u.email,
-               u.avatar,
-               u.telephone,
-               u.password,
-               u.sex,
-               u.status,
-               u.login_ip,
-               u.login_date,
-               u.create_by,
-               u.create_time,
-               r.role_id,
-               r.role_name,
-               r.role_key,
-               r.role_sort,
-               r.data_scope,
-               r.status AS role_status
+        u.dept_id,
+        u.user_name,
+        u.nick_name,
+        u.email,
+        u.avatar,
+        u.telephone,
+        u.password,
+        u.sex,
+        u.status,
+        u.login_ip,
+        u.login_date,
+        u.create_by,
+        u.create_time,
+        r.role_id,
+        r.role_name,
+        r.role_key,
+        r.role_sort,
+        r.data_scope,
+        r.status AS role_status
         FROM sys_user u
-                 LEFT JOIN sys_user_role oN u.user_id = sys_user_role.user_id
-                 LEFT JOIN sys_role r ON r.role_id = sys_user_role.role_id
+        LEFT JOIN sys_user_role oN u.user_id = sys_user_role.user_id
+        LEFT JOIN sys_role r ON r.role_id = sys_user_role.role_id
     </sql>
 
     <select id="selectUserByUserName" parameterType="String" resultMap="SysUserResult">
@@ -105,11 +105,10 @@
     <resultMap id="SysUserHashMap" type="java.util.HashMap">
         <id property="userId" column="user_id"/>
         <result property="userName" column="user_name"/>
-        <result property="password" column="password"/>
     </resultMap>
 
     <select id="selectUserTopDept" resultMap="SysUserHashMap">
-        select user_id, user_name, password
+        select user_id, user_name
         from sys_user
         where dept_id = #{deptId} limit 1
     </select>

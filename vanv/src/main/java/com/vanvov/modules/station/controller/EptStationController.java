@@ -27,6 +27,7 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.Serializable;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
@@ -158,8 +159,10 @@ public class EptStationController {
      * 清除为发送任务
      */
     @PostMapping("/cleanSendQueue")
-    public Object cleanSendQueue() {
-        sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).eq(EptSendQueue::getStatus, QueueStatus.TODO.getValue()).update();
+    public Object cleanSendQueue(@RequestBody Serializable id) {
+        EptStation one = iEptStationService.lambdaQuery().select(EptStation::getStationNum).eq(EptStation::getStationId, id).one();
+        if (one == null) return "Not found station[" + id + "]";
+        sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).eq(EptSendQueue::getStationNum, one.getStationNum()).eq(EptSendQueue::getStatus, QueueStatus.TODO.getValue()).update();
         return "SUCCESS";
     }
 

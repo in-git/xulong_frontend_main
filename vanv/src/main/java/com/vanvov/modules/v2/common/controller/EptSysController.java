@@ -1,6 +1,7 @@
 package com.vanvov.modules.v2.common.controller;
 
 import cn.hutool.core.img.ImgUtil;
+import cn.hutool.core.lang.UUID;
 import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.context.AnalysisContext;
 import com.alibaba.excel.event.AnalysisEventListener;
@@ -44,7 +45,7 @@ import java.util.*;
 public class EptSysController {
     public final LanguageISO languageISO;
 
-    @PreAuthorize("hasRole('admin')")
+    @PreAuthorize("@ss.hasPermi('admin')")
     @SuccessHandle
     @PostMapping("language")
     public Object language(@NotNull(message = "file unable null") MultipartFile file) throws IOException {
@@ -147,9 +148,10 @@ public class EptSysController {
     public Object uploadFile(@NotNull MultipartFile file) {
         // 文件名称
         String format = FileUtils.suffixName(file);
-        File temp = FileUtils.touchFile(VanvConfig.getCommonPath(), file.getName(), format);
+        UUID name = UUID.randomUUID();
+        File temp = FileUtils.touchFile(VanvConfig.getCommonPath(), name, format);
         try {
-            file.transferTo(temp);
+            FileUtils.writeFile(temp.getParent(), name, format, file.getBytes());
             String relativePath = FileUtils.relativePath(temp.getPath(), VanvConfig.getProfile());
             return VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath;
         } catch (IOException e) {
