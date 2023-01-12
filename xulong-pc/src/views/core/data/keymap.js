@@ -76,7 +76,6 @@ export function keyMap() {
         input.addEventListener("paste", (e) => {
           const clipboardData =
             e?.clipboardData || e.originalEvent?.clipboardData;
-          console.log(clipboardData);
         });
         input.focus();
         document.execCommand("paste");

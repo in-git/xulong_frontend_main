@@ -97,7 +97,7 @@ export default {
         stage: this.stage,
       };
       editTpl(data).then((res) => {
-        console.log(res);
+        // console.log(res);
       });
     },
     countEPTsUnderTpl() {

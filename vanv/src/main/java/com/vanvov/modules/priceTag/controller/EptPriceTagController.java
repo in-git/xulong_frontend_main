@@ -10,6 +10,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.exception.file.InvalidExtensionException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
@@ -22,6 +23,8 @@ import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.modules.priceTag.vo.EptPriceTagBindVo;
+import com.vanvov.modules.priceTag.vo.EptPriceTagInsertVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
@@ -41,9 +44,6 @@ import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
 import com.vanvov.modules.v2.common.utils.FileUtils;
 import com.vanvov.modules.v2.common.utils.GoodsUtils;
 import com.vanvov.modules.v2.common.utils.StrUtils;
-import com.vanvov.modules.v2.excel.LambdaExecute;
-import com.vanvov.modules.v2.excel.vo.EptPriceTagBindVo;
-import com.vanvov.modules.v2.excel.vo.EptPriceTagInsertVo;
 import com.vanvov.mqtt.client.MqttService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -61,6 +61,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
@@ -115,13 +116,13 @@ public class EptPriceTagController {
         List<EptPriceTagVo> list = iEptPriceTagService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptPriceTagVo.class, "价签", null);
-            String name = "/" + UUID.randomUUID() + "_价签.xlsx";
+            String name = UUID.randomUUID() + "_价签.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("仓库数据导出失败");
+            throw new CustomException("价签数据导出失败");
         }
     }
 
@@ -134,7 +135,7 @@ public class EptPriceTagController {
     public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("tagId") Long tagId) {
         EptPriceTag obj = iEptPriceTagService.getById(tagId);
         if (obj == null) {
-            throw new CustomException("没有查询到与[" + tagId + "]相关的价签");
+            throw new CustomI18nException("notfound.data.with", tagId);
         }
         return obj;
     }
@@ -218,7 +219,7 @@ public class EptPriceTagController {
 
         EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).one();
         if (tag == null) {
-            throw new CustomException("没用查询到与[" + tagCode + "]相关的价签");
+            throw new CustomI18nException("notfound.data.with", tagCode);
         }
 
         EptPriceTagVo vo = CglibBeanCopierUtils.copyProperties(tag, EptPriceTagVo.class);
@@ -240,10 +241,10 @@ public class EptPriceTagController {
     public Object tplGoodsEPTTie(@NotNull(message = "模板标识参数必需") @RequestParam("templateId") Long tplId, @NotNull(message = "商品标识参数必需") @RequestParam("goodsId") Long goodsId) {
         EptTemplateJson json = sendService.readCacheTemplate(tplId);
         if (json == null) {
-            throw new CustomException("无效的模板数据");
+            throw new CustomI18nException("request.param.invalid");
         }
         EptGoods eptGoods = iEptGoodsService.getById(goodsId);
-        if (eptGoods == null) throw new CustomException("请先选定绑定商品后再执行操作");
+        if (eptGoods == null) throw new CustomI18nException("other.tag.goods.unbind");
 
         Map<String, Object> obj = goodsUtils.goodsExpands(eptGoods);
 
@@ -258,7 +259,7 @@ public class EptPriceTagController {
             ImageDrawUtils.drawBytesToCanvas(image, templateBytes);
             return ImgUtil.toBase64DataUri(image, "png");
         } catch (WriterException e) {
-            throw new CustomException("模板绘制错误，请联系管理员");
+            throw new CustomI18nException("other.template.render.err", e);
         }
     }
 
@@ -271,38 +272,31 @@ public class EptPriceTagController {
     @SuccessHandle(value = 1)
     @GetMapping("/template")
     public Object template(@NotNull String type) {
-
         SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
 
         if ("bind".equals(type)) {
-            return LambdaExecute.download(() -> {
-                String[] objects = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getDeptId, sysUser.getDeptId())).stream().map(EptTemplate::getTemplateName).toArray(String[]::new);
+            String[] objects = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getDeptId, sysUser.getDeptId())).stream().map(EptTemplate::getTemplateName).toArray(String[]::new);
 
-                Map<Integer, String[]> map = new HashMap<>();
-                map.put(0, objects);
-
-                return excelCommonService.exportExcelData(null, EptPriceTagBindVo.class, "价签批量绑定模板", map);
-            });
+            Map<Integer, String[]> map = new HashMap<>();
+            map.put(0, objects);
+            return excelCommonService.exportExcelData(null, EptPriceTagBindVo.class, "价签批量绑定模板", map);
         }
 
         if ("import".equals(type)) {
-            return LambdaExecute.download(() -> {
-                String[] station = iEptStationService.list(new LambdaQueryWrapper<EptStation>().eq(EptStation::getDeptId, sysUser.getDeptId())).stream().map(EptStation::getStationNum).toArray(String[]::new);
+            String[] station = iEptStationService.list(new LambdaQueryWrapper<EptStation>().eq(EptStation::getDeptId, sysUser.getDeptId())).stream().map(EptStation::getStationNum).toArray(String[]::new);
 
-                String[] resolution = iEptResolutionService.list().stream().map(t -> String.format("%s(%d*%d)", t.getDescription(), t.getWidth(), t.getHeight())).toArray(String[]::new);
+            String[] resolution = iEptResolutionService.list().stream().map(t -> String.format("%s(%d*%d)", t.getDescription(), t.getWidth(), t.getHeight())).toArray(String[]::new);
 
-                String[] color = new String[]{"黑白红", "黑白黄", "黑白"};
+            String[] color = new String[]{"黑白红", "黑白黄", "黑白"};
 
-                Map<Integer, String[]> map = new HashMap<>();
-                map.put(0, station);
-                map.put(2, resolution);
-                map.put(3, color);
-
-                return excelCommonService.exportExcelData(null, EptPriceTagInsertVo.class, "价签批量新增模板", map);
-            });
+            Map<Integer, String[]> map = new HashMap<>();
+            map.put(0, station);
+            map.put(2, resolution);
+            map.put(3, color);
+            return excelCommonService.exportExcelData(null, EptPriceTagInsertVo.class, "价签批量新增模板", map);
         }
 
-        throw new CustomException("未定义的操作[" + type + "]");
+        throw new CustomI18nException("other.undef.opera", type);
     }
 
     /**
@@ -322,13 +316,13 @@ public class EptPriceTagController {
                 FileUtils.writeFile(VanvConfig.getUpgradePath(), LocalDateTimeUtil.format(LocalDate.now(), "yyyyMMdd"), "bin", file.getBytes());
                 return "SUCCESS";
             } catch (IOException | InvalidExtensionException e) {
-                throw new CustomException("升级文件上传错误", e);
+                throw new CustomI18nException("upload.file.error", e);
             }
         }
         if ("import".equals(type)) {
             SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
 
-            LambdaExecute.parse(bytes -> {
+            ((Function<byte[], Boolean>) bytes -> {
                 List<EptPriceTagInsertVo> list = excelCommonService.parseExcelData(bytes, EptPriceTagInsertVo.class, "价签批量新增");
                 if (list.size() == 0) return true;
                 // 已有价签
@@ -360,11 +354,10 @@ public class EptPriceTagController {
                 if (tagList.size() == 0) return true;
 
                 if (!iEptPriceTagService.saveOrUpdateBatch(tagList)) {
-                    throw new CustomException(MessageUtils.message("poi.export.price.parse.error"));
+                    throw new CustomException(MessageUtils.message("poi.read.batch.parse.err"));
                 }
                 return true;
-
-            }, file.getBytes());
+            }).apply(file.getBytes());
 
             return "数据已全部导入成功";
         }
@@ -374,7 +367,7 @@ public class EptPriceTagController {
             return "批量绑定任务已下发";
         }
 
-        throw new CustomException("未定义的操作[" + type + "]");
+        throw new CustomI18nException("other.undef.opera", type);
     }
 
     @SuccessHandle(1)
@@ -393,11 +386,11 @@ public class EptPriceTagController {
     public Object tagLight(int color, int times, String tagCode) {
         EptPriceTag tag = iEptPriceTagService.lambdaQuery().last("WHERE (IF(LENGTH(tag_code)>10,SUBSTRING(tag_code,9),tag_code) = '" + tagCode + "')").one();
         if (tag == null) {
-            throw new CustomException("没用查询到与[" + tagCode + "】相关的价签");
+            throw new CustomI18nException("notfound.data.with", tagCode);
         }
         EptStation station = iEptStationService.getById(tag.getStationId());
         if (station == null) {
-            throw new CustomException("找不到与价签[" + tagCode + "]相关的基站");
+            throw new CustomI18nException("tag.notfound.station", tagCode);
         }
 
         FlashLight light = new FlashLight();

@@ -1,4 +1,4 @@
-package com.vanvov.modules.v2.excel.vo;
+package com.vanvov.modules.goods.goods.vo;
 
 import com.vanvov.common.annotation.Excel;
 import io.swagger.annotations.ApiModel;

@@ -57,7 +57,22 @@ public class SysTaskJob {
     public synchronized void overdue(Integer minute) {
         // 默认10分钟
         LocalDateTime safe = LocalDateTime.now().minusMinutes((minute > 0 ? minute : 10));
-        queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.OVERDUE.getValue()).eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).lt(EptSendQueue::getSendTime, safe).update();
+        List<EptSendQueue> queues = queueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).lt(EptSendQueue::getSendTime, safe).list();
+        if (queues == null || queues.size() == 0) return;
+        queues.stream().filter(t -> t != null && t.getQueueId() != null).forEach(t -> {
+            // 更新状态为已超时
+            queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.OVERDUE.getValue()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+            // 超时推送
+            String key = String.valueOf(t.getQueueId());
+            TagSend topic = redisCache.getCacheObject(key);
+            if (topic == null) {
+                return;
+            }
+            // 标识超时
+            topic.setStatus((byte) 1);
+            // 发送失败
+            mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue));
+        });
     }
 
     /**
@@ -84,8 +99,6 @@ public class SysTaskJob {
             }
             // 更新为已发送
             queueService.lambdaUpdate().set(EptSendQueue::getRetryTimes, retryTimes).set(EptSendQueue::getStatus, QueueStatus.UPDATING).set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getUpdateBy, "SYSTEM").eq(EptSendQueue::getQueueId, t.getQueueId()).update();
-            // 删除redis数据
-            redisCache.deleteObject(key);
         });
     }
 }

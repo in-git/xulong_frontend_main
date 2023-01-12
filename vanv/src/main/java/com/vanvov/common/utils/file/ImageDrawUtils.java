@@ -89,6 +89,19 @@ public class ImageDrawUtils {
     }
 
     /**
+     * @param color 颜色
+     * @return 设备类型
+     */
+    public static int targetPalette(String color) {
+
+        if ("黑白红".equals(color)) return PALETTE_BWR;
+
+        if ("黑白黄".equals(color)) return PALETTE_BWY;
+
+        return PALETTE_BW;
+    }
+
+    /**
      * 二值化颜色类
      *
      * @author duxuefu
@@ -497,12 +510,9 @@ public class ImageDrawUtils {
             // 原图
             BufferedImage buffer = ImageIO.read(new ByteArrayInputStream(bytes));
             if (buffer == null) return null;
-            // 抖动
-            int targetColor = "黑白红".equals(deviceColor) ? PALETTE_BWR : ("黑白黄".equals(deviceColor) ? PALETTE_BWY : PALETTE_BW);
-            BufferedImage newBuffer = new BufferedImage(buffer.getWidth(), buffer.getHeight(), BufferedImage.TYPE_INT_RGB);
-            floydSteinberg(buffer, newBuffer, targetColor);
+            // 2023/01/11 移除抖动
             // 缩放
-            Image scaled = newBuffer.getScaledInstance(element.getWidth(), element.getHeight(), Image.SCALE_SMOOTH);
+            Image scaled = buffer.getScaledInstance(element.getWidth(), element.getHeight(), Image.SCALE_SMOOTH);
             return ImgUtil.toBufferedImage(scaled);
         } catch (IOException e) {
             log.error("base64转图片错误:", e);
@@ -927,13 +937,18 @@ public class ImageDrawUtils {
         // 翻转
         image = (BufferedImage) ImgUtil.rotate(image, degree);
         // 抖动处理
-        floydSteinberg(image, image, PALETTE_BWR);
+        int type = targetPalette(colorStr);
+        //fixme 移除抖动，待观测结果 floydSteinberg(image, image, type);
         String[] strings = new String[2];
         // 拆成两张图
         for (int i = 0; i < 2; i++) {
-            BufferedImage cache = extractImagePixels(image, i + 1);
-            String str = FileUtils.createImage(path, String.format("%s_%d", name, i + 1), IMAGE_FORMAT, cache, cropPath);
+            BufferedImage cache = extractImagePixels(image, type * i + 1);
+            String str = FileUtils.bufferImageToFile(path, String.format("%s_%d", name, i + 1), IMAGE_FORMAT, cache, cropPath);
             strings[i] = str;
+            if (type == 0) {
+                strings[i + 1] = str;
+                break;
+            }
         }
         return strings;
     }

@@ -1,7 +1,7 @@
 package com.vanvov.modules.v2.common.service;
 
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
 import org.springframework.stereotype.Component;
 
@@ -36,20 +36,19 @@ public final class ExcelCommonService {
             out.write(bytes);
             out.flush();
         } catch (IOException e) {
-            throw new CustomException("[" + sheetName + "]导出错误", e);
+            throw new CustomI18nException("poi.sheet.write.err", e, sheetName);
         }
         return name;
     }
 
     /**
      * @param bytes 文件流数据
-     * @return
      */
     public <T> List<T> parseExcelData(byte[] bytes, @NotNull Class<T> tClass, @NotNull String name) {
         try {
             return EasyExcelUtils.parseExcel(bytes, tClass);
         } catch (IOException e) {
-            throw new CustomException("[" + name + "]文件解析错误", e);
+            throw new CustomI18nException("poi.sheet.read.err", name, e);
         }
     }
 

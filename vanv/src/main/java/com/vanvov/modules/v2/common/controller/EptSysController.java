@@ -1,30 +1,36 @@
 package com.vanvov.modules.v2.common.controller;
 
+import cn.hutool.core.img.ImgUtil;
 import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.context.AnalysisContext;
 import com.alibaba.excel.event.AnalysisEventListener;
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
+import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.file.ImageDrawUtils;
 import com.vanvov.modules.v2.common.annotation.SuccessHandle;
 import com.vanvov.modules.v2.common.utils.FileUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.constraints.NotNull;
+import java.awt.image.BufferedImage;
 import java.io.BufferedOutputStream;
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * @author HuangYongLang
@@ -38,6 +44,7 @@ import java.util.Map;
 public class EptSysController {
     public final LanguageISO languageISO;
 
+    @PreAuthorize("hasRole('admin')")
     @SuccessHandle
     @PostMapping("language")
     public Object language(@NotNull(message = "file unable null") MultipartFile file) throws IOException {
@@ -91,11 +98,11 @@ public class EptSysController {
                 String dir = VanvConfig.getLanguagePath();
                 BufferedOutputStream out;
                 for (Map.Entry<String, Map<String, Map<String, String>>> entry : res.entrySet()) {
-                    out = new BufferedOutputStream(Files.newOutputStream(FileUtils.createFile(dir, entry.getKey(), "json").toPath()));
+                    out = new BufferedOutputStream(Files.newOutputStream(FileUtils.touchFile(dir, entry.getKey(), "json").toPath()));
                     out.write(JSON.toJSONBytes(entry.getValue(), SerializerFeature.PrettyFormat));
                     out.close();
                 }
-                out = new BufferedOutputStream(Files.newOutputStream(FileUtils.createFile(dir, Constants.LANGUAGE_MAP_NAME, "json").toPath()));
+                out = new BufferedOutputStream(Files.newOutputStream(FileUtils.touchFile(dir, Constants.LANGUAGE_MAP_NAME, "json").toPath()));
                 out.write(JSON.toJSONBytes(mLang, SerializerFeature.WriteMapNullValue, SerializerFeature.WriteNullStringAsEmpty));
                 out.close();
             }
@@ -128,6 +135,46 @@ public class EptSysController {
         }).doReadSync();
 
         return mLang;
+    }
+
+    /**
+     * 通用上传接口
+     *
+     * @param file 文件
+     */
+    @SuccessHandle
+    @PostMapping("upload")
+    public Object uploadFile(@NotNull MultipartFile file) {
+        // 文件名称
+        String format = FileUtils.suffixName(file);
+        File temp = FileUtils.touchFile(VanvConfig.getCommonPath(), file.getName(), format);
+        try {
+            file.transferTo(temp);
+            String relativePath = FileUtils.relativePath(temp.getPath(), VanvConfig.getProfile());
+            return VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath;
+        } catch (IOException e) {
+            throw new CustomI18nException("upload.file.error", e);
+        }
+    }
+
+    /**
+     * 图像抖动
+     *
+     * @param data json
+     */
+    @SuccessHandle
+    @PostMapping("floyd")
+    public Object floydView(@RequestBody JSONObject data) {
+        if (data == null || data.isEmpty() || StringUtils.isBlank(data.getString("str"))) {
+            throw new CustomException("upload data not be null");
+        }
+        BufferedImage image = ImageDrawUtils.drawImageByBase64(data.getString("str"));
+
+        BufferedImage buffer = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
+        Integer color = Optional.ofNullable(data.getString("color")).map(ImageDrawUtils::targetPalette).orElse(ImageDrawUtils.PALETTE_BWR);
+        ImageDrawUtils.floydSteinberg(image, buffer, color);
+
+        return ImgUtil.toBase64DataUri(buffer, "bmp");
     }
 
 }

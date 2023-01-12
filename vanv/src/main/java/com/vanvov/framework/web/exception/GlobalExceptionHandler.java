@@ -1,8 +1,8 @@
 package com.vanvov.framework.web.exception;
 
 import com.mysql.cj.jdbc.exceptions.MysqlDataTruncation;
-import com.vanvov.common.exception.BaseException;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.exception.file.FileNameLengthLimitExceededException;
 import com.vanvov.common.exception.file.FileSizeLimitExceededException;
 import com.vanvov.common.exception.file.InvalidExtensionException;
@@ -18,6 +18,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.InvalidPropertyException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AccountExpiredException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.validation.BindException;
@@ -34,7 +35,6 @@ import org.springframework.web.multipart.MultipartException;
 import org.springframework.web.servlet.NoHandlerFoundException;
 
 import javax.validation.ConstraintViolationException;
-import java.nio.file.AccessDeniedException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -56,8 +56,8 @@ public class GlobalExceptionHandler {
         //设置状态码
         rep.put("code", 500);
         // 自定义异常
-        if (e instanceof UserException | e instanceof CaptchaException | e instanceof CaptchaExpireException | e instanceof UserPasswordNotMatchException) {
-            rep.put("msg", e.getMessage() == null ? MessageUtils.message("sys.unknown.error") : e.getMessage());
+        if (e instanceof FileNameLengthLimitExceededException | e instanceof FileSizeLimitExceededException | e instanceof CaptchaException | e instanceof CaptchaExpireException | e instanceof UserPasswordNotMatchException | e instanceof UserException | e instanceof CustomI18nException | e instanceof CustomException) {
+            rep.put("msg", e.getMessage());
             return rep;
         }
         if (e instanceof MultipartException) {
@@ -67,12 +67,7 @@ public class GlobalExceptionHandler {
         // 记录日志
         log.error("GlobalExceptionHandler:", e);
 
-        if (e instanceof CustomException | e instanceof FileNameLengthLimitExceededException | e instanceof FileSizeLimitExceededException) {
-            rep.put("msg", e.getMessage() == null ? MessageUtils.message("sys.file.error") : e.getMessage());
-            return rep;
-        }
-
-        if (e instanceof TaskException | e instanceof BaseException) {
+        if (e instanceof TaskException) {
             rep.put("msg", e.getMessage() == null ? MessageUtils.message("sys.unknown.error") : e.getMessage());
             return rep;
         }
@@ -89,7 +84,7 @@ public class GlobalExceptionHandler {
         }
 
         if (e instanceof UsernameNotFoundException) {
-            rep.put("msg", MessageUtils.message("user.username.match"));
+            rep.put("msg", MessageUtils.message("user.password.not.match"));
             return rep;
         }
 
@@ -105,7 +100,7 @@ public class GlobalExceptionHandler {
 
         // 请求body
         if (e instanceof HttpMessageNotReadableException) {
-            rep.put("msg", MessageUtils.message("request.miss"));
+            rep.put("msg", MessageUtils.message("request.not.readable"));
             return rep;
         }
 
@@ -159,12 +154,12 @@ public class GlobalExceptionHandler {
 
         // 数据库
         if (e instanceof DuplicateKeyException) {
-            rep.put("msg", MessageUtils.message("db.primary.key.repeat"));
+            rep.put("msg", MessageUtils.message("sql.unique.key.repeat"));
             return rep;
         }
 
         if (e instanceof MyBatisSystemException | e instanceof MysqlDataTruncation) {
-            rep.put("msg", MessageUtils.message("db.opera.error"));
+            rep.put("msg", MessageUtils.message("sql.execute.err"));
             return rep;
         }
         // 未知

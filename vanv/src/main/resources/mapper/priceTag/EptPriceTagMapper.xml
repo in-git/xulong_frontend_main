@@ -81,20 +81,17 @@
             <if test="ew.soc != null ">
                 and soc = #{ew.soc}
             </if>
-            <if test="ew.deptIds != null">
-                and dept_id
-                <choose>
-                    <when test="ew.deptIds.length &gt; 1">
-                        in
-                        <foreach collection="ew.deptIds" item="pid" separator="," open="(" close=")">
-                            #{pid}
-                        </foreach>
-                    </when>
-                    <otherwise>
-                        = #{ew.deptIds[0]}
-                    </otherwise>
-                </choose>
-            </if>
+            <!--<if test="ew.deptId != 0">
+                and dept_id in (select id from ept_store where id = #{ew.deptId} or parent_id = #{ew.deptId})
+            </if>-->
+            <choose>
+                <when test="ew.deptId == null or ew.deptId ==0">
+                    and dept_id = 0
+                </when>
+                <otherwise>
+                    and dept_id = #{ew.deptId}
+                </otherwise>
+            </choose>
         </where>
         <if test="ew.orderByColumn!=null">
             order by ${ew.orderByColumn}

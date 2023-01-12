@@ -5,6 +5,7 @@ import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
@@ -65,13 +66,13 @@ public class EptGoodsFieldController {
         List<EptGoodsFieldVo> list = iEptGoodsFieldService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptGoodsFieldVo.class, "商品字段", null);
-            String name = "/" + UUID.randomUUID() + "_商品字段.xlsx";
+            String name = UUID.randomUUID() + "_商品字段.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("仓库数据导出失败");
+            throw new CustomException("商品字段数据导出失败");
         }
     }
 
@@ -84,7 +85,7 @@ public class EptGoodsFieldController {
     public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("fieldId") Long fieldId) {
         EptGoodsField obj = iEptGoodsFieldService.getById(fieldId);
         if (obj == null) {
-            throw new CustomException("没有查询到与[" + fieldId + "]相关的商品字段");
+            throw new CustomI18nException("notfound.data.with", fieldId);
         }
         return obj;
     }

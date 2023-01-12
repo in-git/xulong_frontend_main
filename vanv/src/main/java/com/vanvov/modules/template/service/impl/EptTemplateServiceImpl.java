@@ -10,6 +10,7 @@ import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.file.ImageDrawUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -126,7 +127,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         if (id == null) {
             // 模板名称已存在
             if (lambdaQuery().eq(EptTemplate::getTemplateName, stage.getName()).count() > 0) {
-                throw new CustomException("模板名称已存在[" + stage.getName() + "]");
+                throw new CustomI18nException("input.exists.data", stage.getName());
             }
             id = StrUtils.snowId();
             template.setTemplateStatus("0");
@@ -134,7 +135,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         template.setTemplateId(id);
         // 生成预览图
         BufferedImage cache = ImageDrawUtils.drawPreview(value);
-        String relativePath = FileUtils.createImage(VanvConfig.getTemplateImagePath(), id, "png", cache, VanvConfig.getProfile());
+        String relativePath = FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), id, "png", cache, VanvConfig.getProfile());
         template.setImgSrc(VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath);
         if (!saveOrUpdate(template)) {
             throw new CustomException("模板添加/更新失败");
@@ -177,7 +178,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             ImageIO.write(buffer, "bmp", out);
             bytes = out.toByteArray();
         } catch (IOException e) {
-            throw new CustomException("静态模板转换byte错误", e);
+            throw new CustomI18nException("template.draw.to.bytes.err", e);
         }
 
         // 启用多线程执行
@@ -208,7 +209,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                         return;
                     }
                 } catch (IOException | WriterException e) {
-                    throw new CustomException("动态模板绘制错误", e);
+                    throw new CustomI18nException("other.template.render.err", e);
                 }
 
                 if (!mStation.containsKey(tag.getStationId())) {

@@ -6,6 +6,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
@@ -16,12 +17,12 @@ import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
+import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
+import com.vanvov.modules.goods.goods.vo.EptGoodsPriceUpdate;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.modules.v2.common.annotation.GenParamValue;
 import com.vanvov.modules.v2.common.annotation.SuccessHandle;
 import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
-import com.vanvov.modules.v2.excel.vo.EptGoodsImportTemplateVo;
-import com.vanvov.modules.v2.excel.vo.EptGoodsPriceUpdate;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -78,13 +79,13 @@ public class EptGoodsController {
         List<EptGoodsVo> list = iEptGoodsService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptGoodsVo.class, "商品", null);
-            String name = "/" + UUID.randomUUID() + "_商品.xlsx";
+            String name = UUID.randomUUID() + "_商品.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("仓库数据导出失败");
+            throw new CustomException("商品数据导出失败");
         }
     }
 
@@ -97,7 +98,7 @@ public class EptGoodsController {
     public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("goodsId") Long goodsId) {
         EptGoods obj = iEptGoodsService.getById(goodsId);
         if (obj == null) {
-            throw new CustomException("没有查询到与[" + goodsId + "]相关的商品");
+            throw new CustomI18nException("notfound.data.with", goodsId);
         }
         return iEptGoodsService.getGoods(obj);
     }
@@ -199,7 +200,7 @@ public class EptGoodsController {
     public Object findGoodsByBarcode(@NotNull(message = "不能忽略指定条形码") String barCode) {
         EptGoods goods = iEptGoodsService.getOne(new LambdaQueryWrapper<EptGoods>().eq(EptGoods::getBarCode, barCode));
         if (goods == null) {
-            throw new CustomException("没用查询到与[" + barCode + "]相关的商品");
+            throw new CustomI18nException("notfound.data.with", barCode);
         }
         return iEptGoodsService.getGoods(goods);
     }
@@ -214,13 +215,13 @@ public class EptGoodsController {
     public Object downPriceTemplate() {
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(null, EptGoodsPriceUpdate.class, "商品批量改价模板", null);
-            String name = "/" + UUID.randomUUID() + "_商品批量改价模板.xlsx";
+            String name = UUID.randomUUID() + "_商品批量改价模板.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("商品批量改价模板导出失败");
+            throw new CustomI18nException("goods.batch.price.template");
         }
     }
 
@@ -240,13 +241,13 @@ public class EptGoodsController {
             header.addAll(fields);
 
             byte[] bytes = EasyExcelUtils.exportExcel("商品批量导入模板", header);
-            String name = "/" + UUID.randomUUID() + "_商品批量导入模板.xlsx";
+            String name = UUID.randomUUID() + "_商品批量导入模板.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("商品批量导入模板导出失败");
+            throw new CustomI18nException("goods.batch.template");
         }
     }
 

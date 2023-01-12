@@ -213,7 +213,6 @@ export default {
         /* 组装价签尺寸列表 */
         var rows = res.rows;
         var { height, width, description } = res.rows[0];
-        console.log(res.rows[0]);
         // this.form.tagResolution=res.rows[0]
         // height + "x" + width + "(" + description + ")"
         for (const key in rows) {

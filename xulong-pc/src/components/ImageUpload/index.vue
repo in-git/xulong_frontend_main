@@ -82,7 +82,6 @@ export default {
       this.loading.close();
     },
     handleBeforeUpload() {
-      console.log("上传", this.uploadImgUrl);
       // this.loading = this.$loading({
       //   lock: true,
       //   text: "上传中",

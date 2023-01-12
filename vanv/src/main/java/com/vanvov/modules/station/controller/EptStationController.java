@@ -7,6 +7,7 @@ import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
@@ -68,13 +69,13 @@ public class EptStationController {
         List<EptStationVo> list = iEptStationService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptStationVo.class, "基站", null);
-            String name = "/" + UUID.randomUUID() + "_基站.xlsx";
+            String name = UUID.randomUUID() + "_基站.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("仓库数据导出失败");
+            throw new CustomException("基站数据导出失败");
         }
     }
 
@@ -87,7 +88,7 @@ public class EptStationController {
     public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("stationId") Long stationId) {
         EptStation obj = iEptStationService.getById(stationId);
         if (obj == null) {
-            throw new CustomException("没有查询到与[" + stationId + "]相关的基站");
+            throw new CustomI18nException("notfound.data.with", stationId);
         }
         return obj;
     }

@@ -4,7 +4,8 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
@@ -49,7 +50,7 @@ public class StationManageServiceImpl implements StationManageService {
     public Map<String, Object> list(int pageNum, int pageSize, String isAsc, String orderByColumn, String stationNum) {
         EptStation station = findStation(stationNum);
         if (station == null) {
-            throw new CustomException("没有找到编号为[" + stationNum + "]的基站");
+            throw new CustomI18nException("station.notfound.num", stationNum);
         }
 
         boolean asc = "asc".equalsIgnoreCase(isAsc);
@@ -64,7 +65,7 @@ public class StationManageServiceImpl implements StationManageService {
         IPage<EptPriceTag> iPage = priceTagService.page(page, queryWrapper);
 
         if (iPage == null || (iPage.getSize() == 0)) {
-            throw new CustomException("没有找到基站[" + station.getStationName() + "]相关的价签");
+            throw new CustomI18nException("station.notfound.tag", station.getStationName());
         }
 
         Map<Long, EptResolution> map = resolutionList();
@@ -99,16 +100,14 @@ public class StationManageServiceImpl implements StationManageService {
      */
     @Override
     public EptStation findStation(String stationNum) {
-
         if (StringUtils.isEmpty(stationNum)) {
-            throw new CustomException("基站编号不能为空");
+            throw new CustomI18nException("station.num.invalid");
         }
-
         QueryWrapper<EptStation> wrapper = new QueryWrapper<>();
         wrapper.eq("station_num", stationNum);
         EptStation station = stationService.getOne(wrapper);
         if (station == null) {
-            throw new CustomException("没有找到编号为[" + stationNum + "]的基站");
+            throw new CustomI18nException("station.notfound.num", stationNum);
         }
         return station;
     }
@@ -121,14 +120,14 @@ public class StationManageServiceImpl implements StationManageService {
     public EptPriceTag findPriceTag(String tagCode) {
 
         if (StringUtils.isEmpty(tagCode)) {
-            throw new CustomException("价签编号不能为空");
+            throw new CustomI18nException("station.tag.invalid");
         }
 
         QueryWrapper<EptPriceTag> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("tag_code", tagCode);
         EptPriceTag tag = priceTagService.getOne(queryWrapper);
         if (tag == null) {
-            throw new CustomException("没有找到编号为[" + tagCode + "]的价签");
+            throw new CustomI18nException("station.tag.code.notfound", tagCode);
         }
         return tag;
     }
@@ -149,9 +148,9 @@ public class StationManageServiceImpl implements StationManageService {
         wrapper.eq("tag_id", tag.getTagId()).eq("station_id", station.getStationId()).set("station_id", 0);
 
         if (!priceTagService.update(wrapper)) {
-            throw new CustomException("价签[" + tag.getTagCode() + "]解绑失败,请检查价签是否归属当前基站");
+            throw new CustomI18nException("station.tag.unbind.err", tag.getTagCode());
         }
-        return "价签[" + tag.getTagCode() + "]解绑成功";
+        return MessageUtils.message("station.tag.unbind.success", tagCode);
     }
 
     /**
@@ -170,7 +169,7 @@ public class StationManageServiceImpl implements StationManageService {
         wrapper.eq("tag_id", tag.getTagId()).set("station_id", station.getStationId());
 
         if (!priceTagService.update(wrapper)) {
-            throw new CustomException("价签[" + tag.getTagCode() + "]绑定失败");
+            throw new CustomI18nException("station.tag.bind.err");
         }
 
         tag.setStationId(station.getStationId());

@@ -385,12 +385,12 @@ export default {
     },
     saveAndSend() {
       saveAndSend(this.binding.data)
-        .then((res) => {
-          console.log(res);
-        })
-        .catch((err) => {
-          console.log(err);
-        });
+        // .then((res) => {
+        //   console.log(res);
+        // })
+        // .catch((err) => {
+        //   console.log(err);
+        // });
       this.closeBindingView();
       this.$message.success("成功下发");
     },
@@ -573,9 +573,6 @@ export default {
                   this.listPriceTag();
                 }
               })
-              .catch((err) => {
-                console.log("删除失败");
-              });
             // if (checkedList.length === count) {
             //   this.$message({
             //     type: "success",

@@ -1,4 +1,4 @@
-package com.vanvov.modules.v2.excel.vo;
+package com.vanvov.modules.goods.goods.vo;
 
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.alibaba.excel.annotation.write.style.ColumnWidth;

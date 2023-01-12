@@ -129,7 +129,6 @@ export default {
     selectType(item, key) {
       this.active = key;
       this.currentItem = getImageBytype(item.type);
-      console.log(this.currentItem);
     },
     selectImage(item) {
       var img = new Image();

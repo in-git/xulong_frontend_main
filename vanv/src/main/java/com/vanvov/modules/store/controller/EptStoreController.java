@@ -4,6 +4,7 @@ import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.modules.store.vo.EptStoreVo;
@@ -57,13 +58,13 @@ public class EptStoreController {
         List<EptStoreVo> list = iEptStoreService.mList(param);
         try {
             byte[] bytes = EasyExcelUtils.exportExcel(list, EptStoreVo.class, "门店", null);
-            String name = "/" + UUID.randomUUID() + "_门店.xlsx";
+            String name = UUID.randomUUID() + "_门店.xlsx";
             FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
             out.write(bytes);
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("仓库数据导出失败");
+            throw new CustomException("门店数据导出失败");
         }
     }
 
@@ -76,7 +77,7 @@ public class EptStoreController {
     public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("id") Long id) {
         EptStore obj = iEptStoreService.getById(id);
         if (obj == null) {
-            throw new CustomException("没有查询到与[" + id + "]相关的门店");
+            throw new CustomI18nException("notfound.data.with", id);
         }
         return obj;
     }
@@ -100,7 +101,7 @@ public class EptStoreController {
     @Log(title = "门店", businessType = BusinessType.UPDATE)
     @PutMapping
     public Object edit(@RequestBody EptStoreVo vo) {
-        if (!iEptStoreService.editVo(vo, EptStore.class)) {
+        if (!iEptStoreService.updateStoreAccount(vo)) {
             throw new CustomException("门店修改失败");
         }
         return vo;

@@ -26,4 +26,9 @@ public @interface GenParamValue {
      * 所查询的数据是否有范围限制(门店限制)
      */
     boolean scope() default false;
+
+    /**
+     * 门店主键
+     */
+    boolean pk() default false;
 }

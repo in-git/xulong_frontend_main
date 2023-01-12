@@ -30,6 +30,10 @@ public class TagSend extends Topic {
      * 任务执行流水号标识
      */
     private int packetSn;
+    /**
+     * 0正常 1超时
+     */
+    private byte status;
 
     public TagSend() {
         super("priceTagUpdate");

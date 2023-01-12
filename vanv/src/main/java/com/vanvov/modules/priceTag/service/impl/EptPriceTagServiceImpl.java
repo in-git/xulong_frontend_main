@@ -4,13 +4,14 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.google.zxing.WriterException;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.file.ImageDrawUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.modules.priceTag.vo.EptPriceTagBindVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
@@ -23,8 +24,6 @@ import com.vanvov.modules.v2.common.annotation.GenParamValue;
 import com.vanvov.modules.v2.common.mqtt.service.SendService;
 import com.vanvov.modules.v2.common.service.ExcelCommonService;
 import com.vanvov.modules.v2.common.utils.GoodsUtils;
-import com.vanvov.modules.v2.excel.LambdaExecute;
-import com.vanvov.modules.v2.excel.vo.EptPriceTagBindVo;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +33,7 @@ import java.awt.image.BufferedImage;
 import java.util.*;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
@@ -96,15 +96,15 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     public void bindPush(EptPriceTagVo vo) {
         EptPriceTag tag = getById(vo.getTagId());
         if (tag == null) {
-            throw new CustomException("无法查询到此价签相关的信息");
+            throw new CustomI18nException("notfound.data.with", vo.getTagId());
         }
         EptGoods eptGoods = goodsService.getById(vo.getGoodsId());
         if (eptGoods == null) {
-            throw new CustomException("未查询到与价签[" + tag.getTagCode() + "]绑定的商品信息");
+            throw new CustomI18nException("tag.notfound.goods", vo.getTagCode());
         }
         EptTemplateJson json = sendService.readCacheTemplate(vo.getTemplateId());
         if (json == null) {
-            throw new CustomException("未查询到与价签[" + tag.getTagCode() + "]绑定的模板西悉尼");
+            throw new CustomI18nException("tag.notfound.template", vo.getTagCode());
         }
         Map<String, Object> obj = goodsUtils.goodsExpands(eptGoods);
         // 绘制静态部分
@@ -117,7 +117,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         try {
             templateBytes.addAll(ImageDrawUtils.drawPrivateShape(json.getTemplateList(), canvas.getDeviceColor(), obj));
         } catch (WriterException e) {
-            throw new CustomException("模板渲染出错，请联系管理员", e);
+            throw new CustomI18nException("other.template.render.err", e);
         }
         // 渲染模板
         ImageDrawUtils.drawBytesToCanvas(image, templateBytes);
@@ -129,12 +129,12 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 绑定时间
         tag.setBindingTime(new Date());
         if (!this.updateById(tag)) {
-            throw new CustomException("价签[" + tag.getTagCode() + "]信息更新错误");
+            throw new CustomI18nException("input.update.err", tag.getTagCode());
         }
         // 查询基站
         EptStation station = stationService.getById(tag.getStationId());
         if (station == null || StringUtils.isBlank(station.getStationNum())) {
-            throw new CustomException("价签未绑定基站");
+            throw new CustomI18nException("tag.unbind.station", tag.getTagCode());
         }
         // 翻转角度
         int degree = sendService.degree(tag.getTagResolution());
@@ -145,17 +145,20 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     }
 
     /**
-     * @param bytes 字节流
+     * @param mByte 字节流
      */
     @Override
-    public void bachBindPush(byte[] bytes) {
-        LambdaExecute.parse(mBytes -> {
-            List<EptPriceTagBindVo> list = excelCommonService.parseExcelData(mBytes, EptPriceTagBindVo.class, "价签批量绑定").stream().filter(t -> StringUtils.isNotBlank(t.getTagCode())).distinct().collect(Collectors.toList());
+    public void bachBindPush(byte[] mByte) {
+
+        final IEptPriceTagService service = this;
+
+        ((Function<byte[], Boolean>) bytes -> {
+            List<EptPriceTagBindVo> list = excelCommonService.parseExcelData(bytes, EptPriceTagBindVo.class, "价签批量绑定").stream().filter(t -> StringUtils.isNotBlank(t.getTagCode())).distinct().collect(Collectors.toList());
             // 没有数据
             if (list.size() == 0) return true;
             // 查询价签
             List<String> priceTags = list.stream().map(EptPriceTagBindVo::getTagCode).collect(Collectors.toList());
-            List<EptPriceTag> eptPriceTags = this.lambdaQuery().in(priceTags.size() > 1, EptPriceTag::getTagCode, priceTags).eq(priceTags.size() == 1, EptPriceTag::getTagCode, priceTags.get(0)).list();
+            List<EptPriceTag> eptPriceTags = service.lambdaQuery().in(priceTags.size() > 1, EptPriceTag::getTagCode, priceTags).eq(priceTags.size() == 1, EptPriceTag::getTagCode, priceTags.get(0)).list();
             // 没有任何价签
             if (eptPriceTags == null || eptPriceTags.size() == 0) return true;
 
@@ -198,7 +201,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 tag.setTagResolution(template.getTemplateResolution());
                 // 绑定时间
                 tag.setBindingTime(new Date());
-                if (!this.updateById(tag)) {
+                if (!service.updateById(tag)) {
                     log.error("价签[" + t.getTagCode() + "]绑定失败 商品[" + t.getGoodLineCode() + "] 模板[" + t.getTemplateName() + "]");
                     return;
                 }
@@ -227,14 +230,14 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                     // 图片
                     String src = sendService.tagFile(tag.getTagId(), image);
                     tag.setImgSrc(src);
-                    if (!this.updateById(tag)) {
+                    if (!service.updateById(tag)) {
                         log.error("价签[" + tag.getTagCode() + "]信息更新错误");
                         return;
                     }
                     // 查询基站
                     EptStation station = stationService.getById(tag.getStationId());
                     if (station == null || StringUtils.isBlank(station.getStationNum())) {
-                        throw new CustomException("价签未绑定基站");
+                        throw new CustomI18nException("tag.unbind.station", tag.getTagCode());
                     }
                     // 翻转角度
                     int degree = sendService.degree(tag.getTagResolution());
@@ -248,6 +251,6 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             });
 
             return true;
-        }, bytes);
+        }).apply(mByte);
     }
 }

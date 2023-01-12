@@ -141,4 +141,11 @@ public class VanvConfig {
         return getUploadPath() + "/tag";
     }
 
+    /**
+     * 通用上传
+     */
+    public static String getCommonPath() {
+        return getUploadPath() + "/common";
+    }
+
 }

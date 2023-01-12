@@ -59,6 +59,8 @@ public class StartManager implements CommandLineRunner {
         FileUtil.mkdir(VanvConfig.getTemplateImagePath());
 
         FileUtil.mkdir(VanvConfig.getTemplateTagPath());
+
+        FileUtil.mkdir(VanvConfig.getCommonPath());
     }
 
 }

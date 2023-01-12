@@ -82,14 +82,12 @@ export default {
       immediate: true,
     },
     "config.bgcolor"() {
-      console.log("run");
       this.previewQrCode();
     },
     "config.textColor"() {
       this.previewQrCode();
     },
     "config.text"() {
-      console.log("run");
       this.previewQrCode();
     },
   },

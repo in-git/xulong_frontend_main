@@ -6,7 +6,7 @@ import com.alibaba.excel.enums.CellDataTypeEnum;
 import com.alibaba.excel.metadata.GlobalConfiguration;
 import com.alibaba.excel.metadata.data.WriteCellData;
 import com.alibaba.excel.metadata.property.ExcelContentProperty;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -40,12 +40,12 @@ public class CustomDateConverter implements Converter<Date> {
         try {
             return SIMPLE_DATE_FORMAT.parse(value);
         } catch (ParseException e) {
-            throw new CustomException("日期格式输入有误[" + value + "]");
+            throw new CustomI18nException("datetime.format.error", value);
         }
     }
 
     @Override
-    public WriteCellData<?> convertToExcelData(Date value, ExcelContentProperty contentProperty, GlobalConfiguration globalConfiguration) throws Exception {
+    public WriteCellData<?> convertToExcelData(Date value, ExcelContentProperty contentProperty, GlobalConfiguration globalConfiguration) {
         return new WriteCellData<>(SIMPLE_DATE_FORMAT.format(value));
     }
 }

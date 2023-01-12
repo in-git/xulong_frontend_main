@@ -112,14 +112,15 @@ public class SendServiceImpl implements SendService {
         topic.setTagCode(StrUtils.subAfterStr(tag.getTagCode(), 10));
         // 下发图片
         topic.setImageStr(img);
-
+        // 发送标识
+        topic.setStatus((byte) 0);
+        // 缓存下发的数据
+        redisCache.setCacheObject(key, topic);
         log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
         if (!mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
             log.error("价签刷新下发失败 {}", topic);
-            // 存储下发失败的数据
-            redisCache.setCacheObject(key, topic);
         }
-        // 设置已推送状态
+        // 设置状态为更新中
         queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).eq(EptSendQueue::getQueueId, queueId).update();
     }
 
@@ -166,7 +167,7 @@ public class SendServiceImpl implements SendService {
     @Override
     public String tagFile(Long id, BufferedImage image) {
         // 相对路径
-        String relativePath = FileUtils.createImage(VanvConfig.getTemplateTagPath(), id, ImageDrawUtils.IMAGE_FORMAT, image, VanvConfig.getProfile());
+        String relativePath = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), id, ImageDrawUtils.IMAGE_FORMAT, image, VanvConfig.getProfile());
         // 拼接前缀
         return VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath;
     }

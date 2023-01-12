@@ -11,7 +11,7 @@ import com.vanvov.common.annotation.Excels;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.entity.SysDictData;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.DateUtils;
 import com.vanvov.common.utils.DictUtils;
 import com.vanvov.common.utils.file.FileTypeUtils;
@@ -364,7 +364,7 @@ public class ExcelUtil<T> {
             return filename;
         } catch (IOException e) {
             log.error("导出Excel异常{}", e.getMessage());
-            throw new CustomException("导出Excel失败，请联系网站管理员！");
+            throw new CustomI18nException("poi.sheet.write.err", e, sheetName);
         } finally {
             if (wb != null) {
                 try {
@@ -408,7 +408,7 @@ public class ExcelUtil<T> {
             return AjaxResult.success(filename);
         } catch (Exception e) {
             log.error("导出Excel异常{}", e.getMessage());
-            throw new CustomException("导出Excel失败，请联系网站管理员！");
+            throw new CustomI18nException("poi.sheet.write.err", e, sheetName);
         } finally {
             if (wb != null) {
                 try {
