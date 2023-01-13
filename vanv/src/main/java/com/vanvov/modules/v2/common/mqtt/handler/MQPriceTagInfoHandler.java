@@ -108,9 +108,9 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
 
         // 处理其他信号
         object.getTags().forEach(t -> {
-            EptPriceTag tmp = priceTagService.lambdaQuery().select(EptPriceTag::getTagId).last(tagSQL(t.getTagCode())).one();
-            if (tmp == null) return;
-            final long id = tmp.getTagId();
+            List<EptPriceTag> tmp = priceTagService.lambdaQuery().select(EptPriceTag::getTagId).last(tagSQL(t.getTagCode())).list();
+            if (tmp == null || tmp.size() == 0) return;
+            final long id = tmp.get(0).getTagId();
             // 更新价签在线状态
             priceTagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.ON_LINE.getValue()).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id).update();
 
