@@ -73,13 +73,11 @@ export default {
       this.$emit("input", "");
     },
     handleUploadSuccess(res) {
-      console.log(res);
       if (!res.data) {
         this.$message.warning("上传失败");
         return;
       }
-      this.$emit("input", res.data.url);
-      this.loading.close();
+      this.$emit("input", res.data);
     },
     handleBeforeUpload() {
       // this.loading = this.$loading({
@@ -93,7 +91,6 @@ export default {
         type: "error",
         message: "上传失败",
       });
-      this.loading.close();
     },
   },
 };

@@ -49,11 +49,11 @@
           icon="el-icon-search"
           size="mini"
           @click="handleQuery"
-          >{{ tc["搜索"] }}
-        </el-button>
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery"
-          >{{ tc["重置"] }}
-        </el-button>
+          >{{ tc["搜索"] }}</el-button
+        >
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">{{
+          tc["重置"]
+        }}</el-button>
       </el-form-item>
     </el-form>
 
@@ -66,8 +66,8 @@
           size="mini"
           @click="handleAdd"
           v-hasPermi="['goods:goods:add']"
-          >{{ tc["新增"] }}
-        </el-button>
+          >{{ tc["新增"] }}</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -78,8 +78,8 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['goods:goods:edit']"
-          >{{ tc["修改"] }}
-        </el-button>
+          >{{ tc["修改"] }}</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -90,8 +90,8 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['goods:goods:remove']"
-          >{{ tc["删除"] }}
-        </el-button>
+          >{{ tc["删除"] }}</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -101,8 +101,8 @@
           size="mini"
           @click="handleImport"
           v-hasPermi="['goods:goods:import']"
-          >{{ tc["导入"] }}
-        </el-button>
+          >{{ tc["导入"] }}</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -113,8 +113,8 @@
           :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['goods:goods:export']"
-          >{{ tc["导出"] }}
-        </el-button>
+          >{{ tc["导出"] }}</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -244,20 +244,8 @@
     <el-dialog :title="title" :visible.sync="open" width="600px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="85px">
         <el-form-item label="商品图片" prop="remark">
-          <!-- <imageUpload v-model="form.goodsPhoto" /> -->
-          <div class="upload text-center cursor-pointer flex flex-s">
-            <input
-              accept="image/png, image/jpeg, image/jpg"
-              @change="fileChange"
-              ref="file"
-              type="file"
-            />
-            <div>
-              <i class="el-icon-folder-add text-36" v-if="!form.goodsPhoto">
-              </i>
-              <img :src="form.goodsPhoto" alt="" v-else class="w-100"/>
-            </div>
-          </div>
+          <imageUpload v-model="form.goodsPhoto" @input="handleUploaderChange"/>
+          <!-- <input type="file"  accept="image/png, image/jpeg, image/jpg"/> -->
         </el-form-item>
 
         <el-row>
@@ -562,16 +550,6 @@ export default {
     this.getList();
   },
   methods: {
-    /* 接收到文件 */
-    fileChange() {
-      var fileInput = this.$refs.file;
-      var reader = new FileReader();
-      reader.readAsDataURL(fileInput.files[0]);
-      reader.onload = () => {
-        this.form.goodsPhoto = reader.result;
-        console.log(this.form.goodsPhoto);
-      };
-    },
     tableIndex(index) {
       let curPage = this.queryParams.pageNum; //单前页码，具体看组件取值
       let limitPage = this.queryParams.pageSize; //每页条数，具体是组件取值
@@ -814,15 +792,9 @@ export default {
       this.dialogVisible = true;
     },
     //添加文件、上传成功和上传失败时都会被调用
-    handleUploaderChange(file) {
+    handleUploaderChange(path) {
       //const isLt2M = file.size / 1024 < 64;
-      const self = this;
-      let reader = new FileReader();
-      reader.readAsDataURL(file.raw);
-      reader.onload = function (event) {
-        let img_base64 = this.result;
-        self.form.goodsPhoto = img_base64;
-      };
+      this.form.goodsPhoto = path;
     },
 
     //删除图片
@@ -850,24 +822,4 @@ export default {
   },
 };
 </script>
-<style lang="scss" scoped>
-/*a  upload */
-.upload {
-  width: 100px;
-  height: 100px;
-  border: 1px solid #eee;
-  padding: 8px;
-  position: relative;
-
-  input[type="file"] {
-    opacity: 0;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    z-index: 10;
-    cursor: pointer;
-  }
-}
-</style>
+<style lang="scss"></style>
