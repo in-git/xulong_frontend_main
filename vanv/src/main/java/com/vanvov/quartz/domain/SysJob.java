@@ -42,7 +42,7 @@ public class SysJob implements Serializable {
      * 任务名称
      */
     @NotBlank(message = "任务名称不能为空")
-    @Size(min = 0, max = 64, message = "任务名称不能超过64个字符")
+    @Size(max = 64, message = "任务名称不能超过64个字符")
     @Excel(name = "任务名称")
     private String jobName;
 
@@ -56,7 +56,7 @@ public class SysJob implements Serializable {
      * 调用目标字符串
      */
     @NotBlank(message = "调用目标字符串不能为空")
-    @Size(min = 0, max = 500, message = "调用目标字符串长度不能超过500个字符")
+    @Size(max = 500, message = "调用目标字符串长度不能超过500个字符")
     @Excel(name = "调用目标字符串")
     private String invokeTarget;
 
@@ -64,7 +64,7 @@ public class SysJob implements Serializable {
      * cron执行表达式
      */
     @NotBlank(message = "Cron执行表达式不能为空")
-    @Size(min = 0, max = 255, message = "Cron执行表达式不能超过255个字符")
+    @Size(max = 255, message = "Cron执行表达式不能超过255个字符")
     @Excel(name = "执行表达式 ")
     private String cronExpression;
 
@@ -130,5 +130,4 @@ public class SysJob implements Serializable {
         }
         return null;
     }
-
 }

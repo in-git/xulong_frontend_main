@@ -11,6 +11,7 @@ import java.io.Serializable;
  * @description: 消息主题公共部分
  */
 public abstract class Topic implements Serializable {
+    private static final long serialVersionUID = 1L;
     /**
      * 操作标识
      */

@@ -69,7 +69,7 @@ public class SendServiceImpl implements SendService {
      */
     @Override
     public synchronized void sendTagImage(EptGoods goods, EptPriceTag tag, String num, String img) {
-        if (goods == null || tag == null) {
+        if (/*true || */goods == null || tag == null) {
             return;
         }
         EptSendQueue queue = new EptSendQueue();

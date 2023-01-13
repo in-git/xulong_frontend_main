@@ -48,5 +48,6 @@ public class RedisKey {
     /**
      * 模板数据
      */
-    public static final String TEMPLATE_JSON = "template_json:";
+    public static final String TEMPLATE_JSON = PREFIX + "template_json:";
+
 }

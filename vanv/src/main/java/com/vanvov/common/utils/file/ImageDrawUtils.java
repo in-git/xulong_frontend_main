@@ -11,6 +11,7 @@ import com.google.zxing.common.BitMatrix;
 import com.google.zxing.oned.Code128Writer;
 import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
+import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.template.json.*;
@@ -28,6 +29,7 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.lang.reflect.Field;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.text.AttributedString;
 import java.util.List;
@@ -501,25 +503,56 @@ public class ImageDrawUtils {
     }
 
     /**
-     * @param element 图像信息
+     * 抖动并缩放图片
+     *
+     * @param read        待处理的图片
+     * @param width       缩放后的宽度
+     * @param height      缩放后的高度
+     * @param deviceColor 抖动颜色
      */
-    private static BufferedImage drawImage(EptElement element, String deviceColor) {
+    private static BufferedImage floydScaledImage(BufferedImage read, int width, int height, String deviceColor) throws IOException {
+        if (read == null) return null;
+        // 抖动
+        BufferedImage buffer = new BufferedImage(read.getWidth(), read.getHeight(), BufferedImage.TYPE_INT_RGB);
+        floydSteinberg(read, buffer, targetPalette(deviceColor));
+        // 缩放
+        Image scaled = buffer.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+        return ImgUtil.toBufferedImage(scaled);
+    }
+
+    /**
+     * @param element     图像信息
+     * @param deviceColor 抖动颜色
+     */
+    private static BufferedImage drawBase64Image(EptElement element, String deviceColor) {
         try {
-            byte[] bytes = baseStr2bytes(element.getBase64());
+            byte[] bytes = baseStr2bytes(element.getImg());
             if (bytes.length == 0) return null;
             // 原图
-            BufferedImage buffer = ImageIO.read(new ByteArrayInputStream(bytes));
-            if (buffer == null) return null;
-            // 抖动
-            BufferedImage newBuffer = new BufferedImage(buffer.getWidth(), buffer.getHeight(), BufferedImage.TYPE_INT_RGB);
-            floydSteinberg(buffer, newBuffer, targetPalette(deviceColor));
-            // 缩放
-            Image scaled = newBuffer.getScaledInstance(element.getWidth(), element.getHeight(), Image.SCALE_SMOOTH);
-            return ImgUtil.toBufferedImage(scaled);
+            BufferedImage read = ImageIO.read(new ByteArrayInputStream(bytes));
+            return floydScaledImage(read, element.getWidth(), element.getHeight(), deviceColor);
         } catch (IOException e) {
-            log.error("base64转图片错误:", e);
+            log.error("base64 can't to image:", e);
             return null;
         }
+    }
+
+    /**
+     * @param element     图像信息
+     * @param deviceColor 抖动颜色
+     */
+    private static BufferedImage drawRemoteImage(EptElement element, String deviceColor) {
+        String img = element.getImg();
+        if (StringUtils.isNotBlank(img) && (img.startsWith(Constants.HTTP) || img.startsWith(Constants.HTTPS))) {
+            try {
+                BufferedImage read = ImageIO.read(new URL(img));
+                return floydScaledImage(read, element.getWidth(), element.getHeight(), deviceColor);
+            } catch (IOException e) {
+                log.error("remote image can't be parse:" + img, e);
+                return null;
+            }
+        }
+        return null;
     }
 
     /**
@@ -779,7 +812,13 @@ public class ImageDrawUtils {
             }
             // 图片
             if ("image".equalsIgnoreCase(type)) {
-                BufferedImage image = drawImage(element, deviceColor);
+                BufferedImage image = drawBase64Image(element, deviceColor);
+                eptTemplateBytes.add(new EptTemplateBytes(element, image));
+                continue;
+            }
+            // 动态图片
+            if ("d-image".equalsIgnoreCase(type)) {
+                BufferedImage image = drawRemoteImage(element, deviceColor);
                 eptTemplateBytes.add(new EptTemplateBytes(element, image));
             }
         }
@@ -865,7 +904,10 @@ public class ImageDrawUtils {
             } else if ("d-qrcode".equalsIgnoreCase(type)) {
                 element.getQrCode().setContext(value);
             } else if ("d-image".equalsIgnoreCase(type)) {
-                log.info("{} ==> {}", type, value);
+                System.out.println("obj = " + obj);
+                // 测试动态图片String str = "https://img2.baidu.com/it/u=1979633876,2912484447&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500";
+                Object photo = obj.get("goodsPhoto");
+                element.setImg(photo == null ? null : String.valueOf(photo));
             } else {
                 String text = t.getText();
                 // 替换商品内容

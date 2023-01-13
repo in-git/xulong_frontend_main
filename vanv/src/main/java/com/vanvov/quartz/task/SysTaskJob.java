@@ -10,6 +10,7 @@ import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.v2.common.mqtt.topic.TagSend;
+import com.vanvov.modules.v2.common.utils.StrUtils;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -102,5 +103,13 @@ public class SysTaskJob {
             // 更新为已发送
             queueService.lambdaUpdate().set(EptSendQueue::getRetryTimes, retryTimes).set(EptSendQueue::getStatus, QueueStatus.UPDATING).set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getUpdateBy, "SYSTEM").eq(EptSendQueue::getQueueId, t.getQueueId()).update();
         });
+    }
+
+    public synchronized void func() {
+        String str = "{\"action\":\"priceTagUpdate\",\"imageStr\":\"http://47.104.145.175:8080/profile/upload/tag/1611268056350777346_1.bmp#http://47.104.145.175:8080/profile/upload/tag/1611268056350777346_2.bmp\",\"packetSn\":60935,\"queueId\":\"1613481917989130240\",\"stationNum\":\"999\",\"status\":0,\"tagCode\":\"12\"}\n";
+        TagSend topic = JSON.parseObject(str, TagSend.class);
+        topic.setQueueId(String.valueOf(StrUtils.snowId()));
+        log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
+        mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue));
     }
 }
