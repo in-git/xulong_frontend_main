@@ -295,14 +295,16 @@ export default {
     },
     /* 滚动到底部触发翻页 */
     scrollToBottom() {
-      window.addEventListener("scroll", () => {
-        const scrollTop = document.scrollingElement.scrollTop;
-        const clientHeight = document.scrollingElement.clientHeight;
-        const scrollHeight = document.scrollingElement.scrollHeight;
+      window.addEventListener("scroll", (e) => {
+        console.log(e.target.scrollTop);
+        const scrollTop = e.target.scrollTop;
+        const clientHeight = e.target.clientHeight;
+        const scrollHeight = e.target.scrollHeight;
         if (scrollTop + clientHeight === scrollHeight) {
+          console.log("触发");
           this.nextPage();
         }
-      });
+      },true);
     },
     /* 根据价签尺寸筛选 */
     filterBySize(item, k) {
