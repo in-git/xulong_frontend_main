@@ -9,6 +9,7 @@
       name="file"
       :show-file-list="true"
       :headers="headers"
+      :limit="limit"
       style="display: inline-block; vertical-align: top"
     >
       <el-image v-if="!value" :src="value">
@@ -67,6 +68,9 @@ export default {
       type: String,
       default: "",
     },
+    limit:{
+      type:Number|String
+    }
   },
   methods: {
     removeImage() {

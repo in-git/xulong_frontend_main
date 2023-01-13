@@ -244,7 +244,11 @@
     <el-dialog :title="title" :visible.sync="open" width="600px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="85px">
         <el-form-item label="商品图片" prop="remark">
-          <imageUpload v-model="form.goodsPhoto" @input="handleUploaderChange"/>
+          <imageUpload
+            :limit="1"
+            v-model="form.goodsPhoto"
+            @input="handleUploaderChange"
+          />
           <!-- <input type="file"  accept="image/png, image/jpeg, image/jpg"/> -->
         </el-form-item>
 
@@ -655,9 +659,10 @@ export default {
       getGoods(goodsId).then((response) => {
         this.arrTrans(2, response.data.expands);
         this.form = response.data;
-        if (this.form.goodsPhoto) {
-          this.fileList = [{ url: this.form.goodsPhoto }];
-        }
+        console.log(this.form);
+        // if (this.form.goodsPhoto) {
+        //   this.fileList = [{ url: this.form.goodsPhoto }];
+        // }
         this.open = true;
         this.title = "修改商品信息";
       });
