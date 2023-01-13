@@ -904,7 +904,6 @@ public class ImageDrawUtils {
             } else if ("d-qrcode".equalsIgnoreCase(type)) {
                 element.getQrCode().setContext(value);
             } else if ("d-image".equalsIgnoreCase(type)) {
-                System.out.println("obj = " + obj);
                 // 测试动态图片String str = "https://img2.baidu.com/it/u=1979633876,2912484447&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500";
                 Object photo = obj.get("goodsPhoto");
                 element.setImg(photo == null ? null : String.valueOf(photo));

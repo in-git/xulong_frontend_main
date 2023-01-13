@@ -204,17 +204,7 @@ public class EptElement {
     /**
      * 图片
      */
-    @Deprecated
-    @JSONField(name = "src")
-    @JsonProperty("src")
-    private String base64;
-
-    /**
-     * 图片
-     */
     @JSONField(name = "src")
     @JsonProperty("src")
     private String img;
-
-
 }
