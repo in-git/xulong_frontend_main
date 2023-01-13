@@ -16,6 +16,7 @@ import org.mybatis.spring.MyBatisSystemException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.InvalidPropertyException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
@@ -158,7 +159,7 @@ public class GlobalExceptionHandler {
             return rep;
         }
 
-        if (e instanceof MyBatisSystemException | e instanceof MysqlDataTruncation) {
+        if (e instanceof MyBatisSystemException | e instanceof MysqlDataTruncation || e instanceof DataIntegrityViolationException) {
             rep.put("msg", MessageUtils.message("sql.execute.err"));
             return rep;
         }
