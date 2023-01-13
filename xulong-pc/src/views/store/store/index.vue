@@ -181,8 +181,8 @@
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['store:store:remove']"
-            >{{ tc["删除"] }}</el-button
-          >
+            >{{ tc["删除"] }}
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -220,8 +220,8 @@
             type="pasword"
           />
         </el-form-item> -->
-        <el-form-item :label="tc['用户名']" prop="username">
-          <el-input v-model="form.username" placeholder="请输入用户名" />
+        <el-form-item :label="t['用户名']" prop="username">
+          <el-input v-model="form.username" :placeholder="t['请输入用户名']" />
         </el-form-item>
         <el-form-item :label="tc['密码']" prop="password">
           <el-input
