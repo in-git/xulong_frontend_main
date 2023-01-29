@@ -149,7 +149,7 @@
         v-if="columns[3].visible"
       >
         <template slot-scope="scope">
-          <span v-if="scope.row.templateId">{{ t["已绑定"] }}</span>
+          <span v-if="scope.row.templateId">{{ scope.row.templateName }}</span>
           <span v-else class="text-red"> {{ t["未绑定"] }} </span>
         </template>
       </el-table-column>
