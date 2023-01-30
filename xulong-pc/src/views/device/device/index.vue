@@ -468,6 +468,17 @@
                     <el-table-column prop="memberPrice" :label="t['会员价']">
                     </el-table-column>
                   </el-table>
+
+                  <el-pagination
+                    :page-size="10"
+                    :pager-count="11"
+                    layout="prev, pager, next"
+                    :total="binding.goods.total"
+                    @current-change="goodsSizeChange"
+                    @prev-click="goodsPrevClick"
+                    @next-click="goodsNextClick"
+                  >
+                  </el-pagination>
                 </ul>
               </div>
 
