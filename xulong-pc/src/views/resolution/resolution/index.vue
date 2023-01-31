@@ -228,6 +228,8 @@ export default {
         scale: undefined,
         toRotate: undefined,
       },
+      t:null,
+      tc:null,
       // 列信息
       columns: [
         { key: 0, label: `主键`, visible: false },
@@ -255,6 +257,8 @@ export default {
   },
   created() {
     this.getList();
+    this.t=this.$t("尺寸管理")
+    this.tc=this.$t("公共模块")
   },
   methods: {
     tableIndex(index) {

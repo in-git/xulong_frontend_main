@@ -124,7 +124,7 @@
           size="mini"
           @click="handlePrice"
           v-hasPermi="['goods:goods:batchChangePrice']"
-          >{{ tc["批量改价"] }}</el-button
+          >{{ t["批量改价"] }}</el-button
         >
       </el-col>
       <right-toolbar
@@ -753,7 +753,7 @@ export default {
     /** 批量改价*/
     handlePrice() {
       this.upload.utype = "price";
-      this.upload.title = "批量改价";
+      this.upload.title = this.t["批量改价"];
       this.upload.open = true;
     },
 
