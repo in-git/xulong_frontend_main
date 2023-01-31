@@ -379,7 +379,6 @@ export default {
     handleUpdate(row) {
       this.reset();
       const id = row.id || this.ids;
-      console.log(id);
       getStore(id).then((response) => {
         this.form = response.data;
         this.open = true;

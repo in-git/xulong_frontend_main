@@ -133,8 +133,6 @@ export default {
   },
   methods: {
     translate({ resource }) {
-      console.log(resource);
-
       get(resource).then(res=>{
         setItem("lang", resource);
         setItem("langPackage",JSON.stringify(res.data))

@@ -458,7 +458,6 @@ export default {
     /* 改变条数 */
     goodsSizeChange(pageNum){
       this.binding.goods.pageNum=pageNum;
-      console.log("change");
       this.listGoods()
     },
     /* 查询商品列表 */

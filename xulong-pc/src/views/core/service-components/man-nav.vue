@@ -130,7 +130,6 @@ export default {
   },
   methods: {
     // selectGoods() {
-    //   console.log("选择商品");
     // },
     /* 导出文件 */
     exportFile(fileName, content) {

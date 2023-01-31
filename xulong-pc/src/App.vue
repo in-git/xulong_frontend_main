@@ -22,11 +22,9 @@ export default {
     if (!lang) {
       let zh = `${host}${prefix}/profile/language/zh.json`
       setItem("lang",zh );
-      console.log("run");
       get(zh).then((res) => {
         var langData = res.data
         setItem("langPackage", JSON.stringify(langData));
-        console.log("run",langData);
         setSourceLanguage.call(this, lang, langData);
       });
       window.location.reload();
