@@ -262,6 +262,8 @@ public class EptPriceTagController {
             return ImgUtil.toBase64DataUri(image, "png");
         } catch (WriterException e) {
             throw new CustomI18nException("other.template.render.err", e);
+        } finally {
+            System.gc();
         }
     }
 

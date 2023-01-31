@@ -118,6 +118,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             templateBytes.addAll(ImageDrawUtils.drawPrivateShape(json.getTemplateList(), canvas.getDeviceColor(), obj));
         } catch (WriterException e) {
             throw new CustomI18nException("other.template.render.err", e);
+        } finally {
+            System.gc();
         }
         // 渲染模板
         ImageDrawUtils.drawBytesToCanvas(image, templateBytes);
@@ -224,6 +226,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                     } catch (WriterException e) {
                         log.error("模板渲染出错，请联系管理员", e);
                         return;
+                    } finally {
+                        System.gc();
                     }
                     // 渲染模板
                     ImageDrawUtils.drawBytesToCanvas(image, templateBytes);

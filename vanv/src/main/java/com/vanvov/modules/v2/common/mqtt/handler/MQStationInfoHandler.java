@@ -14,6 +14,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 /**
@@ -48,6 +49,7 @@ public class MQStationInfoHandler implements MqttMessageHandler {
                 .set(EptStation::getStationIp, object.getStationIp())
                 .set(EptStation::getMac, object.getMac())
                 .set(EptStation::getStatus, OnlineStatus.ON_LINE.getValue())
+                .set(EptStation::getUpdateTime, LocalDateTime.now())
                 .eq(EptStation::getStationNum, object.getStationNum())
                 .update();
     }

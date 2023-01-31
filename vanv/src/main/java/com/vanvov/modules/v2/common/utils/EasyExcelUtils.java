@@ -1,10 +1,14 @@
 package com.vanvov.modules.v2.common.utils;
 
 import com.alibaba.excel.EasyExcel;
+import com.alibaba.excel.write.handler.CellWriteHandler;
+import com.alibaba.excel.write.handler.context.CellWriteHandlerContext;
 import com.alibaba.excel.write.metadata.style.WriteCellStyle;
 import com.alibaba.excel.write.style.HorizontalCellStyleStrategy;
 import com.vanvov.common.utils.poi.EasyExcelStyle;
 import com.vanvov.common.utils.poi.EasyTitleHandler;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Sheet;
 
 import javax.validation.constraints.NotNull;
 import java.io.ByteArrayInputStream;
@@ -28,7 +32,6 @@ public final class EasyExcelUtils {
      * @return 字节流
      */
     public static <T> byte[] exportExcel(List<T> data, @NotNull Class<T> tClass, String sheetName, Map<Integer, String[]> downList) throws IOException {
-
         Map<String, WriteCellStyle> styles = EasyExcelStyle.getStyles();
         // 这个策略是 头是头的样式 内容是内容的样式 其他的策略可以自己实现
         HorizontalCellStyleStrategy horizontalCellStyleStrategy = new HorizontalCellStyleStrategy(styles.get("header"), styles.get("data"));
@@ -49,7 +52,18 @@ public final class EasyExcelUtils {
         // 这个策略是 头是头的样式 内容是内容的样式 其他的策略可以自己实现
         HorizontalCellStyleStrategy horizontalCellStyleStrategy = new HorizontalCellStyleStrategy(styles.get("header"), styles.get("data"));
         try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-            EasyExcel.write(out).registerWriteHandler(horizontalCellStyleStrategy).head(header).sheet(sheetName).doWrite(Collections.emptyList());
+            EasyExcel.write(out).registerWriteHandler(horizontalCellStyleStrategy).registerWriteHandler(new CellWriteHandler() {
+                @Override
+                public void afterCellDispose(CellWriteHandlerContext context) {
+                    // 当前事件会在 数据设置到poi的cell里面才会回调
+                    if (context.getHead()) {
+                        Cell cell = context.getCell();
+                        Sheet sheet = context.getWriteSheetHolder().getSheet();
+                        // 设置动态列默认宽度
+                        sheet.setColumnWidth(cell.getColumnIndex(), 4000);
+                    }
+                }
+            }).head(header).sheet(sheetName).doWrite(Collections.emptyList());
             return out.toByteArray();
         }
     }

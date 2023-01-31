@@ -86,9 +86,12 @@ spring:
   thymeleaf:
     # 将系统模板放置到最前面 否则会与 springboot-admin 页面冲突
     template-resolver-order: 1
+  # https://www.cnblogs.com/itplay/p/10974701.html
   flyway:
-    # 如果启动的时候需要flyway管理sql脚本的话，将enabled设置为true
-    enabled: true
+    # 启用或禁用 flyway
+    enabled: false
+    # 禁止flyway执行 清空数据库操作
+    clean-disabled: true
     # 如果数据库不是空表，需要设置成 true，否则启动报错
     baseline-on-migrate: true
     # 验证错误时 是否自动清除数据库 高危操作!

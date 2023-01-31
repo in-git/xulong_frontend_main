@@ -210,6 +210,8 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                     }
                 } catch (IOException | WriterException e) {
                     throw new CustomI18nException("other.template.render.err", e);
+                } finally {
+                    System.gc();
                 }
 
                 if (!mStation.containsKey(tag.getStationId())) {

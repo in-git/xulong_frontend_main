@@ -13,10 +13,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Field;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -31,7 +28,7 @@ public class GoodsUtils {
 
     private List<String> strings;
 
-    private volatile Map<String, Long> fields;
+    private Map<String, Long> fields;
 
     private final IEptGoodsFieldService goodsFieldService;
 
@@ -59,7 +56,13 @@ public class GoodsUtils {
             fields = goodsFieldService.list().stream().filter(t -> StringUtils.isNotBlank(t.getFieldCode())).collect(Collectors.toMap(EptGoodsField::getFieldCode, EptGoodsField::getFieldId, (v1, v2) -> v1));
         }
         return fields;
+    }
 
+    /**
+     * 修改了商品字段,置空商品扩展属性
+     */
+    public void upgradeFields() {
+        fields = Collections.emptyMap();
     }
 
     /**
