@@ -281,7 +281,13 @@
     </el-row>
 
     <!-- 添加或修改参数配置对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="600px" append-to-body>
+    <el-dialog
+      :title="title"
+      :visible.sync="open"
+      width="600px"
+      append-to-body
+      :close-on-click-modal="false"
+    >
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-row>
           <el-col :span="12">
@@ -401,8 +407,10 @@
         </el-row>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">{{ tc['确定'] }}</el-button>
-        <el-button @click="cancel">{{ tc['取消'] }}</el-button>
+        <el-button type="primary" @click="submitForm">{{
+          tc["确定"]
+        }}</el-button>
+        <el-button @click="cancel">{{ tc["取消"] }}</el-button>
       </div>
     </el-dialog>
 
@@ -752,15 +760,11 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const userIds = row.userId || this.ids;
-      this.$confirm(
-        this.tc["是否确认删除"],
-        this.tc["警告"],
-        {
-          confirmButtonText: "确定",
-          cancelButtonText: "取消",
-          type: "warning",
-        }
-      )
+      this.$confirm(this.tc["是否确认删除"], this.tc["警告"], {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
         .then(function () {
           return delUser(userIds);
         })

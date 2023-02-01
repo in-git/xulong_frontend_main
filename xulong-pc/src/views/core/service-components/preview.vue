@@ -55,7 +55,7 @@
           v-if="!stage.mode || count == 0"
         >
           <i class="el-icon-files"></i>
-          <span>{{ tc["保存"] }}</span>
+          <span>{{ t["保存"] }}</span>
         </el-button>
         <el-button type="primary" @click="batchUpdateByTpl" size="mini" v-else>
           <i class="el-icon-files"></i>

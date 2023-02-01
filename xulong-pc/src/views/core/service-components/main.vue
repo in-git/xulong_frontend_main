@@ -238,7 +238,7 @@
                   'fixed',
                 ]"
                 class="w-100 h-100"
-                 :style="textStyle(item)"
+                :style="textStyle(item)"
               ></div>
               <textarea
                 v-else
@@ -341,7 +341,6 @@
     <image-box v-if="imageBox.show" />
 
     <!-- 迷你工具箱 -->
-
   </div>
 </template>
 
@@ -391,7 +390,7 @@ export default {
       activeId: false,
       /*  */
       dragMode: false,
-      t:undefined
+      t: undefined,
     };
   },
   mounted() {
@@ -571,12 +570,30 @@ export default {
                 }
               }
               var { w: sw, h: sh } = this.stage;
-              image.config.src = base64;
-              image.config.w = 100;
-              image.config.id = uuid();
-              image.config.y = sh / 2 - 50;
-              image.config.x = sw / 2 - 50;
-              add.call(this, image.config);
+              var canvas = document.createElement("canvas");
+              document.body.append(canvas);
+              canvas.id = "anycanvas";
+              canvas.hidden = "true";
+              var canvas = document.querySelector("#anycanvas");
+              const ctx = canvas.getContext("2d");
+              var tempImage = new Image();
+              tempImage.src = base64;
+              tempImage.onload = () => {
+                if (tempImage.width > 1000) {
+                  this.$message.warning(
+                    "你选择的图片像素过大，渲染需要花费很长时间，建议更换图片"
+                  );
+                }
+                var { width, height } = tempImage;
+                var ratio = width / height;
+                image.config.src = base64;
+                image.config.w = 50;
+                image.config.h = 50 / ratio;
+                image.config.id = uuid();
+                image.config.y = sh / 2 - 50 / ratio;
+                image.config.x = sw / 2 - 50 / ratio;
+                add.call(this, image.config);
+              };
             }
             /* 如果选择组件 */
             if (this.id) {

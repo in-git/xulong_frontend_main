@@ -129,12 +129,8 @@ export default {
     this.t = this.$t("模板模块");
   },
   methods: {
-    // selectGoods() {
-    // },
-    /* 导出文件 */
     exportFile(fileName, content) {
       const urlObject = window.URL || window.webkitURL || window;
-
       const link = document.createElement("a");
       link.href = urlObject.createObjectURL(new Blob([content]));
       link.download = fileName;

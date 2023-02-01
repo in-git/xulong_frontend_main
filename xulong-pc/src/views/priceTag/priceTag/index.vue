@@ -304,7 +304,13 @@
     />
 
     <!-- 添加或修改价签管理对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
+    <el-dialog
+      :title="title"
+      :visible.sync="open"
+      width="500px"
+      append-to-body
+      :close-on-click-modal="false"
+    >
       <el-form ref="form" :model="form" :rules="rules" label-width="140px">
         <el-form-item :label="t['价签ID']" prop="tagCode">
           <el-input v-model="form.tagCode" placeholder="请输入价签编码" />

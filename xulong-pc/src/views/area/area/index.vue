@@ -162,10 +162,7 @@
             v-hasPermi="['area:area:remove']"
             >删除</el-button
           >
-          <el-button
-            size="mini"
-            type="text"
-            @click="showBinding"
+          <el-button size="mini" type="text" @click="showBinding"
             >区域管理</el-button
           >
         </template>
@@ -181,7 +178,13 @@
     />
 
     <!-- 添加或修改area对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
+    <el-dialog
+      :title="title"
+      :visible.sync="open"
+      width="500px"
+      append-to-body
+      :close-on-click-modal="false"
+    >
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="区域名称" prop="areaName">
           <el-input v-model="form.areaName" placeholder="请输入区域名称" />
@@ -276,8 +279,8 @@ export default {
     this.getList();
   },
   methods: {
-    showBinding(){
-      this.isShowBinding=true
+    showBinding() {
+      this.isShowBinding = true;
     },
     closeBindingVue() {
       this.isShowBinding = false;
@@ -371,15 +374,11 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const areaIds = row.areaId || this.ids;
-      this.$confirm(
-        this.tc["是否确认删除"],
-        this.tc["警告"],
-        {
-          confirmButtonText: "确定",
-          cancelButtonText: "取消",
-          type: "warning",
-        }
-      )
+      this.$confirm(this.tc["是否确认删除"], this.tc["警告"], {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
         .then(function () {
           return delArea(areaIds);
         })
