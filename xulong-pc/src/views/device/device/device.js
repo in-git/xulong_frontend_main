@@ -16,6 +16,7 @@ import { listResolution } from "@/api/resolution/resolution";
 import { copyText } from "@/utils";
 import { mapGetters } from "vuex";
 import { getToken } from "@/utils/auth";
+import { light } from '../../../api/priceTag/priceTag';
 export default {
   mounted() {
     this.listPriceTag();
@@ -70,14 +71,19 @@ export default {
       },
       light: {
         show: false,
-        count: 1,
-        color: "red",
+        times: 1,
+        color: 0,
         list: [] /* 闪灯接口 */,
+        tagCode: ""
       },
       colorList: [
         {
-          value: "blue",
+          value: 0,
           label: "蓝色",
+        },
+        {
+          value: 1,
+          label: "红色",
         },
       ],
       /* 搜索的关键字 */
@@ -257,9 +263,17 @@ export default {
     /* 发送闪灯信号 */
     sendLightSign() {
       this.light.show = false;
+      var { times, color, tagCode } = this.light
+      light({ times, color, tagCode }).then(res => {
+        if (res.code === 200) {
+          this.$message.success(res.msg)
+        }
+      })
     },
-    lightShow() {
+    lightShow(v) {
+      console.log(this.light);
       this.light.show = true;
+      this.light.tagCode = v.tagCode
     },
     /* 复制文本 */
     copy(text) {
@@ -456,8 +470,8 @@ export default {
       }
     },
     /* 改变条数 */
-    goodsSizeChange(pageNum){
-      this.binding.goods.pageNum=pageNum;
+    goodsSizeChange(pageNum) {
+      this.binding.goods.pageNum = pageNum;
       this.listGoods()
     },
     /* 查询商品列表 */

@@ -562,15 +562,14 @@
     >
       <el-form label-width="80px" :model="light">
         <el-form-item :label="t['闪灯次数']">
-          <el-input v-model="light.count"></el-input>
+          <el-input v-model="light.times"></el-input>
         </el-form-item>
         <el-form-item :label="t['闪灯颜色']">
           <el-select v-model="light.color" :placeholder="t['请选择']">
             <el-option
               v-for="item in colorList"
-              :key="item.value"
-              :label="tc[item.value]"
-              :value="item.label"
+              :label="item.label"
+              :value="item.value"
             >
             </el-option>
           </el-select>
