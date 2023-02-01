@@ -54,13 +54,13 @@
     <!-- 导出模板 -->
     <drag v-if="exportPanel.show" :x="exportPanel.x" :y="exportPanel.y">
       <div class="export-panel">
-        <div class="text-gray">导出内容</div>
+        <div class="text-gray">{{ t["导出参数"] }}</div>
         <div
           class="flex justify-between"
           v-for="(item, key) in exportList"
           :key="key"
         >
-          <div v-text="item.text"></div>
+          <div>{{ t[item.text] }}</div>
           <div>
             <el-button
               type="plain"
@@ -70,7 +70,7 @@
                 closePanel();
               "
             >
-              导出
+              {{ tc["导出"] }}
             </el-button>
           </div>
         </div>
@@ -123,10 +123,12 @@ export default {
         },
       ],
       t: undefined,
+      tc: undefined,
     };
   },
   created() {
     this.t = this.$t("模板模块");
+    this.tc = this.$t("公共模块");
   },
   methods: {
     exportFile(fileName, content) {

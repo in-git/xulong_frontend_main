@@ -51,24 +51,24 @@ export default {
         canDrag: false,
       },
       list: [
-        {
-          icon: "el-icon-refresh-left",
-          desc: "撤销",
-          color: "gray",
-          disabled: true,
-          action: () => {
-            setUndo.call(this);
-          },
-        },
-        {
-          icon: "el-icon-refresh-right",
-          desc: "反撤销",
-          color: "gray",
-          disabled: true,
-          action: () => {
-            setRedo.call(this);
-          },
-        },
+        // {
+        //   icon: "el-icon-refresh-left",
+        //   desc: "撤销",
+        //   color: "gray",
+        //   disabled: true,
+        //   action: () => {
+        //     setUndo.call(this);
+        //   },
+        // },
+        // {
+        //   icon: "el-icon-refresh-right",
+        //   desc: "反撤销",
+        //   color: "gray",
+        //   disabled: true,
+        //   action: () => {
+        //     setRedo.call(this);
+        //   },
+        // },
         {
           icon: "el-icon-zoom-in",
           desc: "放大",

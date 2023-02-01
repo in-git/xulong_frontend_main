@@ -64,7 +64,11 @@
       @close="translateFile.show = false"
     >
       <div>
-        <fileUpload path="/v2/sys/api/language" :fileType="['xls']" />
+        <fileUpload
+          path="/v2/sys/api/language"
+          :fileType="['xls']"
+          @input="uploadSuccess"
+        />
       </div>
     </el-dialog>
   </div>
@@ -84,7 +88,7 @@ import { setItem } from "../../utils/storage";
 
 import fileUpload from "../../components/FileUpload/index";
 
-import{get} from"axios"
+import { get } from "axios";
 export default {
   components: {
     Breadcrumb,
@@ -132,12 +136,18 @@ export default {
     ...mapGetters(["langMap"]),
   },
   methods: {
+    uploadSuccess() {
+      console.log("上传成功");
+      location.reload();
+      window.localStorage.removeItem("lang")
+      window.localStorage.removeItem("langPackage")
+    },
     translate({ resource }) {
-      get(resource).then(res=>{
+      get(resource).then((res) => {
         setItem("lang", resource);
-        setItem("langPackage",JSON.stringify(res.data))
+        setItem("langPackage", JSON.stringify(res.data));
         location.reload();
-      })
+      });
     },
     toggleSideBar() {
       this.$store.dispatch("app/toggleSideBar");
