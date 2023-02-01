@@ -35,6 +35,7 @@
         <imageio-jpeg.version>3.9.4</imageio-jpeg.version>
         <easyexcel.version>3.2.0</easyexcel.version>
         <p6spy.version>3.9.1</p6spy.version>
+        <contiperf.version>2.3.4</contiperf.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -117,6 +118,14 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>
             <optional>true</optional> <!-- 表示依赖不会传递 -->
+        </dependency>
+
+        <!-- 并发测试 -->
+        <dependency>
+            <groupId>org.databene</groupId>
+            <artifactId>contiperf</artifactId>
+            <version>${contiperf.version}</version>
+            <scope>test</scope>
         </dependency>
 
         <dependency>

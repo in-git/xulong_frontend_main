@@ -254,10 +254,10 @@ public class EptPriceTagController {
         // 绘制画板
         BufferedImage image = ImageDrawUtils.drawCanvas(canvas.getWidth(), canvas.getHeight());
         // 渲染静态模板
-        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawPubShape(json.getTemplateList(), canvas.getDeviceColor());
+        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawPubShape(json.getTemplateList(), canvas);
         // 绘制动态属性
         try {
-            templateBytes.addAll(ImageDrawUtils.drawPrivateShape(json.getTemplateList(), canvas.getDeviceColor(), obj));
+            templateBytes.addAll(ImageDrawUtils.drawPrivateShape(json.getTemplateList(), canvas, obj));
             ImageDrawUtils.drawBytesToCanvas(image, templateBytes);
             return ImgUtil.toBase64DataUri(image, "png");
         } catch (WriterException e) {
