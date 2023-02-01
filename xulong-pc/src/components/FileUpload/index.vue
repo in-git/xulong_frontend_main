@@ -192,7 +192,7 @@ export default {
       if (res.code === 200) {
         this.$message.success("上传成功");
         this.fileList = [];
-        if (res.data.url) this.$emit("input", res.data.url);
+        this.$emit("input", res.data.url);
       } else {
         this.$message.warning("导入失败");
       }

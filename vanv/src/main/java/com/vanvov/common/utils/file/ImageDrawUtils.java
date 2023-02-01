@@ -11,12 +11,16 @@ import com.google.zxing.common.BitMatrix;
 import com.google.zxing.oned.Code128Writer;
 import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
+import com.google.zxing.qrcode.decoder.Version;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.template.json.*;
 import com.vanvov.modules.v2.common.utils.FileUtils;
 import com.vanvov.modules.v2.common.utils.StrUtils;
+import javassist.ClassPool;
+import javassist.CtClass;
+import javassist.CtMethod;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -72,6 +76,10 @@ public class ImageDrawUtils {
      * 系统已知的字体
      */
     public static volatile Set<String> sysFonts;
+    /**
+     * 控制二维码绘制
+     */
+    public static volatile boolean rewrite = true;
 
     /**
      * 初始化系统字体列表
@@ -432,6 +440,58 @@ public class ImageDrawUtils {
     }
 
     /**
+     * @see com.google.zxing.qrcode.encoder.Encoder
+     */
+    public static Version chooseVersion(int numInputBits, ErrorCorrectionLevel ecLevel) throws WriterException {
+        // In the following comments, we use numbers of Version 7-H.
+        for (int versionNum = 1; versionNum <= 40; versionNum++) {
+            Version version = Version.getVersionForNumber(versionNum);
+            // numBytes = 196
+            int numBytes = version.getTotalCodewords();
+            // getNumECBytes = 130
+            Version.ECBlocks ecBlocks = version.getECBlocksForLevel(ecLevel);
+            int numEcBytes = ecBlocks.getTotalECCodewords();
+            // getNumDataBytes = 196 - 130 = 66
+            int numDataBytes = numBytes - numEcBytes;
+            int totalInputBytes = (numInputBits + 7) / 8;
+            if (numDataBytes >= totalInputBytes) {
+                // hack 逻辑，优先选择 37*37 74*74 的版本
+                if (versionNum <= 5) {
+                    return Version.getVersionForNumber(5);
+                }
+                if (versionNum <= 14) {
+                    return Version.getVersionForNumber(14);
+                }
+                return version;
+            }
+        }
+        throw new WriterException("Data too big");
+    }
+
+    /**
+     * 动态修改二维码绘制点阵版本
+     */
+    private static void qrcodeVersionChooseHack() throws Exception {
+        if (rewrite) {
+            synchronized (ImageDrawUtils.class) {
+                if (rewrite) {
+                    ClassPool pool = ClassPool.getDefault();
+                    CtClass ctClass = pool.get("com.google.zxing.qrcode.encoder.Encoder");
+
+                    CtMethod cm = ctClass.getDeclaredMethod("chooseVersion");
+                    ctClass.removeMethod(cm);
+                    String method = "   private static com.google.zxing.qrcode.decoder.Version chooseVersion(int numInputBits, com.google.zxing.qrcode.decoder.ErrorCorrectionLevel ecLevel) throws com.google.zxing.WriterException {\n" + "       return com.vanvov.common.utils.file.ImageDrawUtils.chooseVersion(numInputBits,ecLevel);" + "   }";
+                    CtMethod make = CtMethod.make(method, ctClass);
+                    ctClass.addMethod(make);
+
+                    ctClass.toClass();
+                    rewrite = false;
+                }
+            }
+        }
+    }
+
+    /**
      * 生成二维码
      *
      * @param content 内容
@@ -452,6 +512,12 @@ public class ImageDrawUtils {
         hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.H);
         // 边距
         hints.put(EncodeHintType.MARGIN, margin);
+
+        try {
+            qrcodeVersionChooseHack();
+        } catch (Exception e) {
+            throw new CustomException("qrcodeVersionChooseHack error ", e);
+        }
         // 设置参数
         BitMatrix bitMatrix = qrCodeWriter.encode(content, BarcodeFormat.QR_CODE, width, height, hints);
         // 前景色、背景色
@@ -503,34 +569,69 @@ public class ImageDrawUtils {
     }
 
     /**
+     * Image转BufferedImage
+     *
+     * @param image Image对象
+     */
+    private static BufferedImage imageTobufferedImage(Image image) {
+        if (image instanceof BufferedImage) return (BufferedImage) image;
+
+        int width = image.getWidth(null);
+        int height = image.getHeight(null);
+        BufferedImage cache = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g2d = cache.createGraphics();
+        g2d.setBackground(Color.WHITE);
+        g2d.fillRect(0, 0, width, height);
+        g2d.drawImage(image, 0, 0, null);
+        g2d.dispose();
+
+        return cache;
+    }
+
+    /**
      * 抖动并缩放图片
      *
      * @param read        待处理的图片
      * @param width       缩放后的宽度
      * @param height      缩放后的高度
      * @param deviceColor 抖动颜色
+     * @param maxWidth    图片最大宽/高
      */
-    private static BufferedImage floydScaledImage(BufferedImage read, int width, int height, String deviceColor) throws IOException {
+    private static BufferedImage floydScaledImage(BufferedImage read, int width, int height, String deviceColor, int maxWidth) throws IOException {
         if (read == null) return null;
+        long t1 = System.currentTimeMillis();
+        int readWidth = read.getWidth();
+        int readHeight = read.getHeight();
+        BufferedImage source;
+        // 对于过大的图片进行缩小
+        if (readWidth > maxWidth || readHeight > maxWidth) {
+            float scale = maxWidth / (float) (Math.min(readWidth, readHeight));
+            Image image = read.getScaledInstance((int) (readWidth * scale), (int) (readHeight * scale), Image.SCALE_SMOOTH);
+            source = imageTobufferedImage(image);
+        } else {
+            source = read;
+        }
         // 抖动
-        BufferedImage buffer = new BufferedImage(read.getWidth(), read.getHeight(), BufferedImage.TYPE_INT_RGB);
-        floydSteinberg(read, buffer, targetPalette(deviceColor));
+        BufferedImage buffer = new BufferedImage(source.getWidth(), source.getHeight(), BufferedImage.TYPE_INT_RGB);
+        floydSteinberg(source, buffer, targetPalette(deviceColor));
+        log.info("抖动耗时:{} w:{} h:{}", System.currentTimeMillis() - t1, source.getWidth(), source.getHeight());
         // 缩放
         Image scaled = buffer.getScaledInstance(width, height, Image.SCALE_SMOOTH);
-        return ImgUtil.toBufferedImage(scaled);
+        return imageTobufferedImage(scaled);
     }
 
     /**
      * @param element     图像信息
      * @param deviceColor 抖动颜色
+     * @param maxWidth    图片最大宽/高
      */
-    private static BufferedImage drawBase64Image(EptElement element, String deviceColor) {
+    private static BufferedImage drawBase64Image(EptElement element, String deviceColor, int maxWidth) {
         try {
             byte[] bytes = baseStr2bytes(element.getImg());
             if (bytes.length == 0) return null;
             // 原图
             BufferedImage read = ImageIO.read(new ByteArrayInputStream(bytes));
-            return floydScaledImage(read, element.getWidth(), element.getHeight(), deviceColor);
+            return floydScaledImage(read, element.getWidth(), element.getHeight(), deviceColor, maxWidth);
         } catch (IOException e) {
             log.error("base64 can't to image:", e);
             return null;
@@ -540,13 +641,14 @@ public class ImageDrawUtils {
     /**
      * @param element     图像信息
      * @param deviceColor 抖动颜色
+     * @param maxWidth    图片最大宽/高
      */
-    private static BufferedImage drawRemoteImage(EptElement element, String deviceColor) {
+    private static BufferedImage drawRemoteImage(EptElement element, String deviceColor, int maxWidth) {
         String img = element.getImg();
         if (StringUtils.isNotBlank(img) && (img.startsWith(Constants.HTTP) || img.startsWith(Constants.HTTPS))) {
             try {
                 BufferedImage read = ImageIO.read(new URL(img));
-                return floydScaledImage(read, element.getWidth(), element.getHeight(), deviceColor);
+                return floydScaledImage(read, element.getWidth(), element.getHeight(), deviceColor, maxWidth);
             } catch (IOException e) {
                 log.error("remote image can't be parse:" + img, e);
                 return null;
@@ -771,7 +873,7 @@ public class ImageDrawUtils {
      * @param elements 待绘制的元素
      * @return 绘制后的数据字节
      */
-    private static List<EptTemplateBytes> drawElements(List<EptElement> elements, String deviceColor) throws WriterException {
+    private static List<EptTemplateBytes> drawElements(List<EptElement> elements, String deviceColor, int maxWidth) throws WriterException {
         List<EptTemplateBytes> eptTemplateBytes = new ArrayList<>();
         for (EptElement element : elements) {
             // 支持绘制的图形
@@ -812,13 +914,13 @@ public class ImageDrawUtils {
             }
             // 图片
             if ("image".equalsIgnoreCase(type)) {
-                BufferedImage image = drawBase64Image(element, deviceColor);
+                BufferedImage image = drawBase64Image(element, deviceColor, maxWidth);
                 eptTemplateBytes.add(new EptTemplateBytes(element, image));
                 continue;
             }
             // 动态图片
             if ("d-image".equalsIgnoreCase(type)) {
-                BufferedImage image = drawRemoteImage(element, deviceColor);
+                BufferedImage image = drawRemoteImage(element, deviceColor, maxWidth);
                 eptTemplateBytes.add(new EptTemplateBytes(element, image));
             }
         }
@@ -876,11 +978,11 @@ public class ImageDrawUtils {
      * 绘制动态部分
      *
      * @param elementList 绘制形状集合
-     * @param deviceColor 目标设备颜色
+     * @param canvas      模版属性
      * @param obj         填充数据
      */
 
-    public static List<EptTemplateBytes> drawPrivateShape(List<EptElement> elementList, String deviceColor, Map<String, Object> obj) throws WriterException {
+    public static List<EptTemplateBytes> drawPrivateShape(List<EptElement> elementList, EptCanvas canvas, Map<String, Object> obj) throws WriterException {
         if (elementList == null) return Collections.emptyList();
 
         List<EptElement> list = new ArrayList<>();
@@ -915,16 +1017,16 @@ public class ImageDrawUtils {
             list.add(element);
         });
 
-        return drawElements(list, deviceColor);
+        return drawElements(list, canvas.getDeviceColor(), canvas.getWidth() > canvas.getHeight() ? canvas.getWidth() : canvas.getHeight());
     }
 
     /**
      * 绘制静态部分
      *
      * @param elementList 绘制形状集合
-     * @param deviceColor 目标设备颜色
+     * @param canvas      模版属性
      */
-    public static List<EptTemplateBytes> drawPubShape(List<EptElement> elementList, String deviceColor) {
+    public static List<EptTemplateBytes> drawPubShape(List<EptElement> elementList, EptCanvas canvas) {
         if (elementList == null) return Collections.emptyList();
 
         // 过滤出静态部分
@@ -936,11 +1038,10 @@ public class ImageDrawUtils {
             return !type.startsWith("d-");
         }).collect(Collectors.toList());
         try {
-            return drawElements(elementList, deviceColor);
+            return drawElements(elementList, canvas.getDeviceColor(), canvas.getWidth() > canvas.getHeight() ? canvas.getWidth() : canvas.getHeight());
         } catch (WriterException e) {
-            throw new CustomException("json write to image error!", e);
-        }finally {
             System.gc();
+            throw new CustomException("json write to image error!", e);
         }
     }
 
@@ -955,12 +1056,11 @@ public class ImageDrawUtils {
         }
         // 画布
         BufferedImage buffer = drawCanvas(canvas.getWidth(), canvas.getHeight());
-
         List<EptElement> elementList = Optional.ofNullable(json.getTemplateList()).orElse(Collections.emptyList());
         // 设备颜色
         String deviceColor = canvas.getDeviceColor();
         try {
-            List<EptTemplateBytes> templateBytes = drawElements(elementList, deviceColor);
+            List<EptTemplateBytes> templateBytes = drawElements(elementList, deviceColor, canvas.getWidth() > canvas.getHeight() ? canvas.getWidth() : canvas.getHeight());
             if (templateBytes.size() == 0) {
                 log.warn(canvas.getName() + " not canvas any shape");
             } else {
@@ -968,6 +1068,8 @@ public class ImageDrawUtils {
             }
         } catch (WriterException e) {
             throw new CustomException("json write to image error!", e);
+        } finally {
+            System.gc();
         }
         return buffer;
     }

@@ -168,7 +168,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         // 画布
         BufferedImage buffer = ImageDrawUtils.drawCanvas(canvas.getWidth(), canvas.getHeight());
         // 静态组件
-        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawPubShape(json.getTemplateList(), canvas.getDeviceColor());
+        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawPubShape(json.getTemplateList(), canvas);
         // 翻转角度
         final int degree = sendService.degree(canvas.getResolutionId());
         // 转byte数组复用
@@ -180,7 +180,6 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         } catch (IOException e) {
             throw new CustomI18nException("template.draw.to.bytes.err", e);
         }
-
         // 启用多线程执行
         for (EptPriceTag tag : tags) {
             if (!mGoods.containsKey(tag.getGoodsId())) {
@@ -196,7 +195,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 try {
                     Map<String, Object> obj = goodsUtils.goodsExpands(eptGoods);
                     // 绘制动态部分
-                    templateBytesList.addAll(ImageDrawUtils.drawPrivateShape(json.getTemplateList(), canvas.getDeviceColor(), obj));
+                    templateBytesList.addAll(ImageDrawUtils.drawPrivateShape(json.getTemplateList(), canvas, obj));
                     // 渲染模板
                     image = ImageDrawUtils.drawBytesToCanvas(bytes, templateBytesList);
                     // 图片
