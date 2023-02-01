@@ -9,11 +9,11 @@ import com.google.zxing.client.j2se.MatrixToImageConfig;
 import com.google.zxing.client.j2se.MatrixToImageWriter;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.oned.Code128Writer;
-import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import com.google.zxing.qrcode.decoder.Version;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.utils.QRCodeFullWriter;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.template.json.*;
 import com.vanvov.modules.v2.common.utils.FileUtils;
@@ -503,7 +503,7 @@ public class ImageDrawUtils {
      */
     private static BufferedImage drawQRCode(String content, int width, int height, int margin, Color qrColor, Color bgColor) throws WriterException {
 
-        QRCodeWriter qrCodeWriter = new QRCodeWriter();
+        QRCodeFullWriter qrCodeWriter = new QRCodeFullWriter();
         // 二维码参数
         Map<EncodeHintType, Object> hints = new HashMap<>();
         // 编码
@@ -512,18 +512,14 @@ public class ImageDrawUtils {
         hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.H);
         // 边距
         hints.put(EncodeHintType.MARGIN, margin);
-
-        try {
-            qrcodeVersionChooseHack();
-        } catch (Exception e) {
-            throw new CustomException("qrcodeVersionChooseHack error ", e);
-        }
         // 设置参数
         BitMatrix bitMatrix = qrCodeWriter.encode(content, BarcodeFormat.QR_CODE, width, height, hints);
         // 前景色、背景色
         MatrixToImageConfig matrixToImgCfg = new MatrixToImageConfig(qrColor.getRGB(), bgColor.getRGB());
-
-        return MatrixToImageWriter.toBufferedImage(bitMatrix, matrixToImgCfg);
+        // 原二维码
+        BufferedImage cache = MatrixToImageWriter.toBufferedImage(bitMatrix, matrixToImgCfg);
+        // 缩放
+        return imageTobufferedImage(cache.getScaledInstance(width, height, Image.SCALE_SMOOTH));
     }
 
     /**
