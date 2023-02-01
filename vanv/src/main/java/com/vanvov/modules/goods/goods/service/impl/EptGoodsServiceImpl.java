@@ -152,6 +152,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 } catch (WriterException e) {
                     log.error("模板渲染出错，请联系管理员", e);
                     return;
+                } finally {
+                    System.gc();
                 }
                 // 渲染模板
                 ImageDrawUtils.drawBytesToCanvas(image, templateBytes);

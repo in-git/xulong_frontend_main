@@ -939,6 +939,8 @@ public class ImageDrawUtils {
             return drawElements(elementList, deviceColor);
         } catch (WriterException e) {
             throw new CustomException("json write to image error!", e);
+        }finally {
+            System.gc();
         }
     }
 

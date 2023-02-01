@@ -9,12 +9,15 @@ import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
+import com.vanvov.modules.station.domain.EptStation;
+import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.v2.common.mqtt.topic.TagSend;
 import com.vanvov.modules.v2.common.utils.StrUtils;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -30,7 +33,7 @@ import java.util.List;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Component("sysTask")
 public class SysTaskJob {
-
+    private final IEptStationService stationService;
     private final IEptPriceTagService tagService;
 
     private final IEptSendQueueService queueService;
@@ -40,7 +43,7 @@ public class SysTaskJob {
     private final MqttService mqttService;
 
     /**
-     * 价签在线时间小于 N分钟前为离线
+     * 价签/基站在线时间小于 N分钟前为离线
      *
      * @param minute 分钟
      */
@@ -49,6 +52,8 @@ public class SysTaskJob {
         LocalDateTime safe = LocalDateTime.now().minusMinutes((minute > 0 ? minute : 30));
         // 正在更新中状态并且时间比 safe 还早
         tagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.OFF_LINE.getValue()).lt(EptPriceTag::getLastOnlineTime, safe).update();
+        // 当前为在线状态并且时间比 safe 还早
+        stationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.OFF_LINE.getValue()).lt(EptStation::getUpdateTime, safe).eq(EptStation::getStatus, OnlineStatus.ON_LINE.getValue()).update();
     }
 
     /**
@@ -101,15 +106,32 @@ public class SysTaskJob {
                 return;
             }
             // 更新为已发送
-            queueService.lambdaUpdate().set(EptSendQueue::getRetryTimes, retryTimes).set(EptSendQueue::getStatus, QueueStatus.UPDATING).set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getUpdateBy, "SYSTEM").eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+            queueService.lambdaUpdate().set(EptSendQueue::getRetryTimes, retryTimes).set(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getUpdateBy, "SYSTEM").eq(EptSendQueue::getQueueId, t.getQueueId()).update();
         });
     }
 
     public synchronized void func() {
-        String str = "{\"action\":\"priceTagUpdate\",\"imageStr\":\"http://47.104.145.175:8080/profile/upload/tag/1611268056350777346_1.bmp#http://47.104.145.175:8080/profile/upload/tag/1611268056350777346_2.bmp\",\"packetSn\":60935,\"queueId\":\"1613481917989130240\",\"stationNum\":\"999\",\"status\":0,\"tagCode\":\"12\"}\n";
+        String[] tags = new String[]{"220729002032068171", "220729002032068173", "220729002032068174", "220729002032068175", "220729002032068180", "220729002032068181", "220729002032068184", "220729002032068187", "220729002032068189", "220729002032068190", "220729002032068192"};
+        String str = "{\"action\":\"priceTagUpdate\",\"imageStr\":\"http://47.104.145.175:8080/profile/upload/tag/1613467838465998849_1.bmp#http://47.104.145.175:8080/profile/upload/tag/1613467838465998849_2.bmp\",\"packetSn\":9527,\"stationNum\":\"888\",\"status\":0}";
+
         TagSend topic = JSON.parseObject(str, TagSend.class);
-        topic.setQueueId(String.valueOf(StrUtils.snowId()));
-        log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
-        mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue));
+        RedisTemplate redisTemplate = redisCache.redisTemplate;
+        for (String s : tags) {
+            String tagCode = StrUtils.subAfterStr(s, 10);
+            topic.setTagCode(tagCode);
+            topic.setQueueId(String.valueOf(StrUtils.snowId()));
+            log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
+            if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
+                String key = "test_" + topic.getStationNum() + "_" + tagCode;
+
+                if (!redisTemplate.hasKey(key)) {
+                    log.info("价签:{} 加入redis统计", tagCode);
+                    redisTemplate.opsForValue().set(key, 1);
+                    redisTemplate.opsForValue().set("test_count_" + tagCode, 0);
+                } else {
+                    redisTemplate.opsForValue().increment(key, 1);
+                }
+            }
+        }
     }
 }

@@ -114,9 +114,10 @@ public class SendServiceImpl implements SendService {
         topic.setImageStr(img);
         // 发送标识
         topic.setStatus((byte) 0);
+        log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
         // 缓存下发的数据
         redisCache.setCacheObject(key, topic);
-        log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
+
         if (!mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
             log.error("价签刷新下发失败 {}", topic);
         }

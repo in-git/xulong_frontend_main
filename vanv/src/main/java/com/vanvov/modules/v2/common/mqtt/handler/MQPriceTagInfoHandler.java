@@ -17,6 +17,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -90,6 +91,24 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         queueService.updateBatchById(list);
     }
 
+    /**
+     * 价签发送计数
+     */
+    private void tagCount(MQPriceTagInfo object) {
+        String prefix = "test_" + object.getStationNum() + "_";
+        RedisTemplate redisTemplate = redisCache.redisTemplate;
+        for (MQPriceTagInfo.TagInfo t : object.getTags()) {
+            if (redisTemplate.hasKey(prefix + t.getTagCode()) && 9528 == t.getPacketSn()) {
+                int total = (int) redisTemplate.opsForValue().get(prefix + t.getTagCode());
+                int count = (int) redisTemplate.opsForValue().get("test_count_" + t.getTagCode());
+                if (count < total) {
+                    redisTemplate.opsForValue().increment("test_count_" + t.getTagCode(), 1);
+                    log.info("{} send:{} recv:{}", t.getTagCode(), total, count + 1);
+                }
+            }
+        }
+    }
+
     @Override
     public void process(JSONObject jo) {
         MQPriceTagInfo object = jo.toJavaObject(MQPriceTagInfo.class);
@@ -102,7 +121,8 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
             log.warn("缺少基站的编码：{}", object);
             return;
         }
-
+        // 价签计数
+        tagCount(object);
         // 更新下发队列状态
         sendQueueChange(object);
 
