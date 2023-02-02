@@ -303,9 +303,9 @@ public class ImageDrawUtils {
                     cache.setRGB(i, j, gray);
                     continue;
                 }
-                // 黑白
+                // 黑色
                 if (type == 1) {
-                    byte near = findNearestColor(new RGBTriple(rx, gx, bx), new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255)});
+                    byte near = findNearestColor(new RGBTriple(rx, gx, bx), new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 0, 0)});
                     if (near == 0) {
                         cache.setRGB(i, j, 0);
                     } else {
