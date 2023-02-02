@@ -388,7 +388,7 @@ public class EptPriceTagController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
     @GetMapping("/light")
     public Object tagLight(int color, int times, String tagCode) {
-        EptPriceTag tag = iEptPriceTagService.lambdaQuery().last("WHERE (IF(LENGTH(tag_code)>10,SUBSTRING(tag_code,9),tag_code) = '" + tagCode + "')").one();
+        EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).one();
         if (tag == null) {
             throw new CustomI18nException("notfound.data.with", tagCode);
         }
