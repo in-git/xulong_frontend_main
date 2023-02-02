@@ -9,18 +9,14 @@ import com.google.zxing.client.j2se.MatrixToImageConfig;
 import com.google.zxing.client.j2se.MatrixToImageWriter;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.oned.Code128Writer;
-import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
-import com.google.zxing.qrcode.decoder.Version;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.utils.QRCodeFullWriter;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.template.json.*;
 import com.vanvov.modules.v2.common.utils.FileUtils;
 import com.vanvov.modules.v2.common.utils.StrUtils;
-import javassist.ClassPool;
-import javassist.CtClass;
-import javassist.CtMethod;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -303,9 +299,9 @@ public class ImageDrawUtils {
                     cache.setRGB(i, j, gray);
                     continue;
                 }
-                // 黑白
+                // 黑色
                 if (type == 1) {
-                    byte near = findNearestColor(new RGBTriple(rx, gx, bx), new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255)});
+                    byte near = findNearestColor(new RGBTriple(rx, gx, bx), new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 0, 0)});
                     if (near == 0) {
                         cache.setRGB(i, j, 0);
                     } else {
@@ -440,58 +436,6 @@ public class ImageDrawUtils {
     }
 
     /**
-     * @see com.google.zxing.qrcode.encoder.Encoder
-     */
-    public static Version chooseVersion(int numInputBits, ErrorCorrectionLevel ecLevel) throws WriterException {
-        // In the following comments, we use numbers of Version 7-H.
-        for (int versionNum = 1; versionNum <= 40; versionNum++) {
-            Version version = Version.getVersionForNumber(versionNum);
-            // numBytes = 196
-            int numBytes = version.getTotalCodewords();
-            // getNumECBytes = 130
-            Version.ECBlocks ecBlocks = version.getECBlocksForLevel(ecLevel);
-            int numEcBytes = ecBlocks.getTotalECCodewords();
-            // getNumDataBytes = 196 - 130 = 66
-            int numDataBytes = numBytes - numEcBytes;
-            int totalInputBytes = (numInputBits + 7) / 8;
-            if (numDataBytes >= totalInputBytes) {
-                // hack 逻辑，优先选择 37*37 74*74 的版本
-                if (versionNum <= 5) {
-                    return Version.getVersionForNumber(5);
-                }
-                if (versionNum <= 14) {
-                    return Version.getVersionForNumber(14);
-                }
-                return version;
-            }
-        }
-        throw new WriterException("Data too big");
-    }
-
-    /**
-     * 动态修改二维码绘制点阵版本
-     */
-    private static void qrcodeVersionChooseHack() throws Exception {
-        if (rewrite) {
-            synchronized (ImageDrawUtils.class) {
-                if (rewrite) {
-                    ClassPool pool = ClassPool.getDefault();
-                    CtClass ctClass = pool.get("com.google.zxing.qrcode.encoder.Encoder");
-
-                    CtMethod cm = ctClass.getDeclaredMethod("chooseVersion");
-                    ctClass.removeMethod(cm);
-                    String method = "   private static com.google.zxing.qrcode.decoder.Version chooseVersion(int numInputBits, com.google.zxing.qrcode.decoder.ErrorCorrectionLevel ecLevel) throws com.google.zxing.WriterException {\n" + "       return com.vanvov.common.utils.file.ImageDrawUtils.chooseVersion(numInputBits,ecLevel);" + "   }";
-                    CtMethod make = CtMethod.make(method, ctClass);
-                    ctClass.addMethod(make);
-
-                    ctClass.toClass();
-                    rewrite = false;
-                }
-            }
-        }
-    }
-
-    /**
      * 生成二维码
      *
      * @param content 内容
@@ -502,8 +446,7 @@ public class ImageDrawUtils {
      * @param bgColor 背景色
      */
     private static BufferedImage drawQRCode(String content, int width, int height, int margin, Color qrColor, Color bgColor) throws WriterException {
-
-        QRCodeWriter qrCodeWriter = new QRCodeWriter();
+        QRCodeFullWriter qrCodeWriter = new QRCodeFullWriter();
         // 二维码参数
         Map<EncodeHintType, Object> hints = new HashMap<>();
         // 编码
@@ -512,18 +455,15 @@ public class ImageDrawUtils {
         hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.H);
         // 边距
         hints.put(EncodeHintType.MARGIN, margin);
-
-        try {
-            qrcodeVersionChooseHack();
-        } catch (Exception e) {
-            throw new CustomException("qrcodeVersionChooseHack error ", e);
-        }
         // 设置参数
         BitMatrix bitMatrix = qrCodeWriter.encode(content, BarcodeFormat.QR_CODE, width, height, hints);
         // 前景色、背景色
         MatrixToImageConfig matrixToImgCfg = new MatrixToImageConfig(qrColor.getRGB(), bgColor.getRGB());
 
-        return MatrixToImageWriter.toBufferedImage(bitMatrix, matrixToImgCfg);
+        BufferedImage cache = MatrixToImageWriter.toBufferedImage(bitMatrix, matrixToImgCfg);
+        // 缩放二维码
+        Image image = cache.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+        return imageTobufferedImage(image);
     }
 
     /**
@@ -599,6 +539,7 @@ public class ImageDrawUtils {
      */
     private static BufferedImage floydScaledImage(BufferedImage read, int width, int height, String deviceColor, int maxWidth) throws IOException {
         if (read == null) return null;
+
         long t1 = System.currentTimeMillis();
         int readWidth = read.getWidth();
         int readHeight = read.getHeight();
