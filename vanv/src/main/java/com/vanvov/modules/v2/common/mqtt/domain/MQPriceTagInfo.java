@@ -51,18 +51,21 @@ public class MQPriceTagInfo extends MQBody {
          */
         private String flag;
         /**
-         * 固件（版本）编码
+         * 电量
          */
-        private String fwCode;
+        private String value0;
         /**
-         * 剩余电量
+         * 温度
          */
-        private Integer soc;
+        private Integer value1;
         /**
-         * （摄氏）温度
+         * 功率
          */
-        private Float centigrade;
-
+        private Float value2;
+        /**
+         * 速率
+         */
+        private Float value3;
     }
 
 }

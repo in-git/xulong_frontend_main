@@ -111,6 +111,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
 
     @Override
     public void process(JSONObject jo) {
+
         MQPriceTagInfo object = jo.toJavaObject(MQPriceTagInfo.class);
         String count = object.getRangeTag();
         if (StringUtils.isBlank(count)) {
@@ -125,7 +126,6 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         tagCount(object);
         // 更新下发队列状态
         sendQueueChange(object);
-
         // 处理其他信号
         object.getTags().forEach(t -> {
             List<EptPriceTag> tmp = priceTagService.lambdaQuery().select(EptPriceTag::getTagId).last(tagSQL(t.getTagCode())).list();
@@ -136,12 +136,14 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
 
             // 电量+温度+功率+速率
             if ("1".equals(t.getFlag())) {
-                // 温度
-                Optional.ofNullable(t.getCentigrade()).ifPresent(centigrade -> priceTagService.lambdaUpdate().set(EptPriceTag::getCentigrade, centigrade).eq(EptPriceTag::getTagId, id).update());
                 // 电量
-                Optional.ofNullable(t.getSoc()).ifPresent(soc -> priceTagService.lambdaUpdate().set(EptPriceTag::getSoc, soc).eq(EptPriceTag::getTagId, id).update());
-
-                // todo 功率、速率
+                Optional.ofNullable(t.getValue0()).ifPresent(soc -> priceTagService.lambdaUpdate().set(EptPriceTag::getSoc, soc).eq(EptPriceTag::getTagId, id).update());
+                // 温度
+                Optional.ofNullable(t.getValue1()).ifPresent(centigrade -> priceTagService.lambdaUpdate().set(EptPriceTag::getCentigrade, centigrade).eq(EptPriceTag::getTagId, id).update());
+                // 功率
+                Optional.ofNullable(t.getValue2()).ifPresent(power -> priceTagService.lambdaUpdate().set(EptPriceTag::getPower, power).eq(EptPriceTag::getTagId, id).update());
+                // 速率
+                Optional.ofNullable(t.getValue3()).ifPresent(rate -> priceTagService.lambdaUpdate().set(EptPriceTag::getRate, rate).eq(EptPriceTag::getTagId, id).update());
                 return;
             }
             // 固件版本
