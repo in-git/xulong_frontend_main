@@ -237,6 +237,13 @@
                   </div>
                   <div v-else>{{ t["未绑定基站"] }}</div>
                 </div>
+                <div class="flex info">
+                  <div>{{ t['信号'] }}</div>
+                  <div class="text-gray" v-if="v.stationName">
+                    {{ v.rssi }}
+                  </div>
+                  <div v-else>{{ t["未绑定基站"] }}</div>
+                </div>
               </div>
               <div class="actions py-1 mt-2 px-4 flex justify-between">
                 <div>

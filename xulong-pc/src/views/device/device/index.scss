@@ -72,11 +72,10 @@ $primary: #1890ff;
       outline: 1px solid $primary;
 
       div {
-        color: $primary ;
+        color: $primary;
       }
     }
   }
-
 
   .nav {
     background-color: white;
@@ -195,7 +194,7 @@ $primary: #1890ff;
     border: 1px solid $primary !important;
     border: none;
     transform: translateY(-2px);
-    transition: .1s;
+    transition: 0.1s;
 
     .tag-photo {
       filter: none;
@@ -211,14 +210,12 @@ $primary: #1890ff;
       }
 
       justify-content: space-between;
-
     }
 
     .actions {
       background-color: #f8f8f8;
     }
   }
-
 }
 
 .edit {
@@ -265,7 +262,6 @@ div.progress {
   color: #999;
 }
 
-
 .mini-button ::v-deep button {
   padding: 0;
 }
@@ -289,7 +285,7 @@ div.progress {
 /* 价签图片 */
 .tag-photo {
   background-color: #f8f8f8;
-  min-height: 100px;
+  height: 100px;
   border-radius: 2px;
   border-bottom-right-radius: 0;
   border-bottom-left-radius: 0;
@@ -297,6 +293,7 @@ div.progress {
   background-repeat: no-repeat;
   background-size: 80%;
   background-position: center;
+
   // filter: blur(2px) brightness(96%) opacity(.1);
   // box-shadow: 0 2px 5px #bbbbbb96;
 
@@ -362,7 +359,6 @@ div.progress {
   height: 100%;
 }
 
-
 .filter {
   --hh: 310px;
   bottom: calc(-36px - var(--hh));
@@ -381,7 +377,7 @@ div.progress {
 
   .f-title {
     @extend %hh;
-    color: #333
+    color: #333;
   }
 
   li {
