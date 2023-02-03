@@ -124,10 +124,12 @@ export default {
     selectItem(v, k) {
       this.active = k;
       this.setParentInfo();
-      setStage.call(this, {
-        w: v.w,
-        h: v.h,
-      });
+      for (const key in v) {
+        setStage.call(this, {
+          [key]: v[key],
+          [key]: v[key],
+        });
+      }
       stageToCenter.call(this);
     },
     /*获取尺寸列表 */
@@ -144,7 +146,7 @@ export default {
           };
           this.stageList.push(item);
         }
-        var defaultKey = 1; /* 没有绑定的默认值 */
+        var defaultKey = 0; /* 没有绑定的默认值 */
         this.selectItem(this.stageList[defaultKey], defaultKey);
       });
     },
