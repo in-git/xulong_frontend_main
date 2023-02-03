@@ -104,8 +104,8 @@ export default [
       src: "",
       /* 描述信息 */
       desc: "图片",
-      /* 
-       模式 
+      /*
+       模式
        true:处理完成后,显示canvas
        false:初始状态
       */
@@ -113,9 +113,9 @@ export default [
       /* 商品图片地址 */
       goodsImageSrc: "",
       /* 最小宽度 */
-      minWidth: 50,
+      minWidth: 10,
       /* 最小高度 */
-      minHeight: 50,
+      minHeight: 10,
       /* 快捷键 */
       shortcutKey: "",
       /* 是否具有边框 */

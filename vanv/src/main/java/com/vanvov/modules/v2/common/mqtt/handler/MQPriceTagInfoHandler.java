@@ -17,6 +17,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -90,8 +91,27 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         queueService.updateBatchById(list);
     }
 
+    /**
+     * 价签发送计数
+     */
+    private void tagCount(MQPriceTagInfo object) {
+        String prefix = "test_" + object.getStationNum() + "_";
+        RedisTemplate redisTemplate = redisCache.redisTemplate;
+        for (MQPriceTagInfo.TagInfo t : object.getTags()) {
+            if (redisTemplate.hasKey(prefix + t.getTagCode()) && 9528 == t.getPacketSn()) {
+                int total = (int) redisTemplate.opsForValue().get(prefix + t.getTagCode());
+                int count = (int) redisTemplate.opsForValue().get("test_count_" + t.getTagCode());
+                if (count < total) {
+                    redisTemplate.opsForValue().increment("test_count_" + t.getTagCode(), 1);
+                    log.info("{} send:{} recv:{}", t.getTagCode(), total, count + 1);
+                }
+            }
+        }
+    }
+
     @Override
     public void process(JSONObject jo) {
+
         MQPriceTagInfo object = jo.toJavaObject(MQPriceTagInfo.class);
         String count = object.getRangeTag();
         if (StringUtils.isBlank(count)) {
@@ -102,26 +122,28 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
             log.warn("缺少基站的编码：{}", object);
             return;
         }
-
+        // 价签计数
+        tagCount(object);
         // 更新下发队列状态
         sendQueueChange(object);
-
         // 处理其他信号
         object.getTags().forEach(t -> {
-            EptPriceTag tmp = priceTagService.lambdaQuery().select(EptPriceTag::getTagId).last(tagSQL(t.getTagCode())).one();
-            if (tmp == null) return;
-            final long id = tmp.getTagId();
+            List<EptPriceTag> tmp = priceTagService.lambdaQuery().select(EptPriceTag::getTagId).last(tagSQL(t.getTagCode())).list();
+            if (tmp == null || tmp.size() == 0) return;
+            final long id = tmp.get(0).getTagId();
             // 更新价签在线状态
             priceTagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.ON_LINE.getValue()).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id).update();
 
             // 电量+温度+功率+速率
             if ("1".equals(t.getFlag())) {
-                // 温度
-                Optional.ofNullable(t.getCentigrade()).ifPresent(centigrade -> priceTagService.lambdaUpdate().set(EptPriceTag::getCentigrade, centigrade).eq(EptPriceTag::getTagId, id).update());
                 // 电量
-                Optional.ofNullable(t.getSoc()).ifPresent(soc -> priceTagService.lambdaUpdate().set(EptPriceTag::getSoc, soc).eq(EptPriceTag::getTagId, id).update());
-
-                // todo 功率、速率
+                Optional.ofNullable(t.getValue0()).ifPresent(soc -> priceTagService.lambdaUpdate().set(EptPriceTag::getSoc, soc).eq(EptPriceTag::getTagId, id).update());
+                // 温度
+                Optional.ofNullable(t.getValue1()).ifPresent(centigrade -> priceTagService.lambdaUpdate().set(EptPriceTag::getCentigrade, centigrade).eq(EptPriceTag::getTagId, id).update());
+                // 功率
+                Optional.ofNullable(t.getValue2()).ifPresent(power -> priceTagService.lambdaUpdate().set(EptPriceTag::getPower, power).eq(EptPriceTag::getTagId, id).update());
+                // 速率
+                Optional.ofNullable(t.getValue3()).ifPresent(rate -> priceTagService.lambdaUpdate().set(EptPriceTag::getRate, rate).eq(EptPriceTag::getTagId, id).update());
                 return;
             }
             // 固件版本

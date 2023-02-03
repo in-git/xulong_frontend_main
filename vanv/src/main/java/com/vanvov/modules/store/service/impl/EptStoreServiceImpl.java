@@ -2,6 +2,7 @@ package com.vanvov.modules.store.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.core.domain.entity.SysRole;
@@ -134,21 +135,17 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
     @Transactional(rollbackFor = Exception.class)
     @Override
     public boolean updateStoreAccount(EptStoreVo vo) {
-        SysUser user = userService.lambdaQuery().eq(SysUser::getUserId, vo.getUserId()).one();
-        if (user != null) {
-            user.setUserName(vo.getUsername());
-            // equals password
-            if (!user.getPassword().equals(vo.getPassword())) {
-                user.setPassword(SecurityUtils.encryptPassword(vo.getPassword()));
-            }
-            if (!userService.updateById(user)) {
-                throw new CustomException("store account update failed");
+        // 更新账号或密码
+        if (StringUtils.isNotBlank(vo.getUsername()) || StringUtils.isNotBlank(vo.getPassword())) {
+            LambdaUpdateChainWrapper<SysUser> update = userService.lambdaUpdate().set(StringUtils.isNotBlank(vo.getUsername()), SysUser::getUserName, vo.getUsername()).set(StringUtils.isNotBlank(vo.getPassword()), SysUser::getPassword, SecurityUtils.encryptPassword(vo.getPassword())).eq(SysUser::getUserId, vo.getUserId());
+
+            if (!update.update()) {
+                throw new CustomException("can't update password!");
             }
         }
         if (!editVo(vo, EptStore.class)) {
             throw new CustomException("store update failed!");
         }
-
         return true;
     }
 

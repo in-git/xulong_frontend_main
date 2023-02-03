@@ -7,28 +7,28 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="门店名称" prop="storeName">
+      <el-form-item :label="t['门店名称']" prop="storeName">
         <el-input
           v-model="queryParams.storeName"
-          placeholder="请输入门店名称"
+          :placeholder="t['请输入门店名称']"
           clearable
           size="small"
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="门店管理者" prop="storeManager">
+      <el-form-item :label="tc['门店管理者']" prop="storeManager">
         <el-input
           v-model="queryParams.storeManager"
-          placeholder="请输入门店管理者"
+          :placeholder="t['请输入门店管理者']"
           clearable
           size="small"
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="联系电话" prop="telephone">
+      <el-form-item :label="t['联系电话']" prop="telephone">
         <el-input
           v-model="queryParams.telephone"
-          placeholder="请输入联系电话"
+          :placeholder="t['请输入联系电话']"
           clearable
           size="small"
           @keyup.enter.native="handleQuery"
@@ -51,9 +51,9 @@
           @click="handleQuery"
           >{{ tc["搜索"] }}</el-button
         >
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">{{
-          this.tc["重置"]
-        }}</el-button>
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">
+          {{ this.tc["重置"] }}
+        </el-button>
       </el-form-item>
     </el-form>
 
@@ -120,49 +120,49 @@
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" :index="tableIndex" width="50" />
       <el-table-column
-        label="门店ID"
+        :label="tc['门店ID']"
         align="center"
         prop="id"
         v-if="columns[0].visible"
       />
       <el-table-column
-        label="门店名称"
+        :label="t['门店名称']"
         align="center"
         prop="storeName"
         v-if="columns[1].visible"
       />
       <el-table-column
-        label="门店管理者"
+        :label="t['门店管理者']"
         align="center"
         prop="storeManager"
         v-if="columns[2].visible"
       />
       <el-table-column
-        label="联系电话"
+        :label="t['联系电话']"
         align="center"
         prop="telephone"
         v-if="columns[3].visible"
       />
       <el-table-column
-        label="门店设备数"
+        :label="t['门店设备数']"
         align="center"
         prop="equipmentCount"
         v-if="columns[4].visible"
       />
       <el-table-column
-        label="创建时间"
+        :label="tc['创建时间']"
         align="center"
         prop="createTime"
         v-if="columns[5].visible"
       />
       <el-table-column
-        label="更新时间"
+        :label="tc['更新时间']"
         align="center"
         prop="updateTime"
         v-if="columns[6].visible"
       />
       <el-table-column
-        label="操作"
+        :label="tc['操作']"
         align="center"
         class-name="small-padding fixed-width"
       >
@@ -181,8 +181,8 @@
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['store:store:remove']"
-            >{{ tc["删除"] }}</el-button
-          >
+            >{{ tc["删除"] }}
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -198,16 +198,19 @@
     <!-- 添加或修改门店对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="门店名称" prop="storeName">
-          <el-input v-model="form.storeName" placeholder="请输入门店名称" />
-        </el-form-item>
-        <el-form-item label="门店管理者" prop="storeManager">
+        <el-form-item :label="t['门店名称']" prop="storeName">
           <el-input
-            v-model="form.storeManager"
-            placeholder="请输入门店管理者"
+            v-model="form.storeName"
+            :placeholder="t['请输入门店名称']"
           />
         </el-form-item>
-        <el-form-item label="联系电话" prop="telephone">
+        <el-form-item :label="t['门店管理者']" prop="storeManager">
+          <el-input
+            v-model="form.storeManager"
+            :placeholder="t['请输入门店管理者']"
+          />
+        </el-form-item>
+        <el-form-item :label="t['联系电话']" prop="telephone">
           <el-input v-model="form.telephone" placeholder="请输入联系电话" />
         </el-form-item>
         <!-- <el-form-item label="门店设备数" prop="equipmentCount">
@@ -217,11 +220,15 @@
             type="pasword"
           />
         </el-form-item> -->
-        <el-form-item :label="tc['用户名']" prop="username">
-          <el-input v-model="form.username" placeholder="请输入用户名" />
+        <el-form-item :label="t['用户名']" prop="username">
+          <el-input v-model="form.username" :placeholder="t['请输入用户名']" />
         </el-form-item>
         <el-form-item :label="tc['密码']" prop="password">
-          <el-input v-model="form.password" show-password placeholder="请输入密码" />
+          <el-input
+            v-model="form.password"
+            show-password
+            :placeholder="t['请输入密码']"
+          />
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -306,7 +313,7 @@ export default {
   },
   created() {
     this.getList();
-    this.t = this.$t("当前模块"); //此处需要修改
+    this.t = this.$t("门店管理");
     this.tc = this.$t("公共模块");
   },
   methods: {
@@ -342,6 +349,7 @@ export default {
         updateTime: undefined,
         username: undefined,
         password: undefined,
+        user: undefined,
       };
       this.resetForm("form");
     },
@@ -373,9 +381,9 @@ export default {
       const id = row.id || this.ids;
       getStore(id).then((response) => {
         this.form = response.data;
-        // this.form.username = response.data.use.username
         this.open = true;
         this.form.username = row.user.userName;
+        this.form.userId = row.user.userId;
         // this.form.password = row.user.password;
         this.title = "修改门店";
       });

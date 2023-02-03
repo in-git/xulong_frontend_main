@@ -173,7 +173,6 @@ export default {
     /* 获取价签列表 */
     getPriceTagList() {
       listPriceTag(this.tagListForm.tagQuery).then((res) => {
-        console.log(res.total);
         this.tagListForm.tagQuery.total = Math.floor(
           res.total / this.tagListForm.tagQuery.pageSize
         );

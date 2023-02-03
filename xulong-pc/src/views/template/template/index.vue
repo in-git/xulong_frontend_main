@@ -189,7 +189,13 @@
     />
 
     <!-- 添加或修改模板管理对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
+    <el-dialog
+      :title="title"
+      :visible.sync="open"
+      width="500px"
+      append-to-body
+      :close-on-click-modal="false"
+    >
       <el-form ref="form" :model="form" :rules="rules" label-width="120px">
         <el-form-item label="更新时间" prop="templateId">
           <el-input v-model="form.templateId" placeholder="请输入更新时间" />
@@ -483,15 +489,11 @@ export default {
     /** 删除按钮操作 */
     handleDelete(scope, col) {
       var ids = !scope.row ? this.ids : scope.row.templateId;
-      this.$confirm(
-        this.tc["是否确认删除"],
-        this.tc["警告"],
-        {
-          confirmButtonText: this.t["确定"],
-          cancelButtonText: this.t["取消"],
-          type: "warning",
-        }
-      )
+      this.$confirm(this.tc["是否确认删除"], this.tc["警告"], {
+        confirmButtonText: this.t["确定"],
+        cancelButtonText: this.t["取消"],
+        type: "warning",
+      })
         .then(function () {
           return delTemplate(ids);
         })

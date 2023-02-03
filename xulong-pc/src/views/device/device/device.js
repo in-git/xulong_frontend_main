@@ -16,6 +16,7 @@ import { listResolution } from "@/api/resolution/resolution";
 import { copyText } from "@/utils";
 import { mapGetters } from "vuex";
 import { getToken } from "@/utils/auth";
+import { light } from '../../../api/priceTag/priceTag';
 export default {
   mounted() {
     this.listPriceTag();
@@ -70,14 +71,19 @@ export default {
       },
       light: {
         show: false,
-        count: 1,
-        color: "red",
+        times: 1,
+        color: 0,
         list: [] /* 闪灯接口 */,
+        tagCode: ""
       },
       colorList: [
         {
-          value: "blue",
+          value: 0,
           label: "蓝色",
+        },
+        {
+          value: 1,
+          label: "红色",
         },
       ],
       /* 搜索的关键字 */
@@ -143,6 +149,11 @@ export default {
         /* 预览图 */
         preview: "",
         imageLoading: true,
+        goods: {
+          total: 0,
+          pageSize: 10,
+          pageNum: 1,
+        },
       },
       /* 模板相关配置 */
       template: {
@@ -252,9 +263,17 @@ export default {
     /* 发送闪灯信号 */
     sendLightSign() {
       this.light.show = false;
+      var { times, color, tagCode } = this.light
+      light({ times, color, tagCode }).then(res => {
+        if (res.code === 200) {
+          this.$message.success(res.msg)
+        }
+      })
     },
-    lightShow() {
+    lightShow(v) {
+      console.log(this.light);
       this.light.show = true;
+      this.light.tagCode = v.tagCode
     },
     /* 复制文本 */
     copy(text) {
@@ -295,14 +314,14 @@ export default {
     },
     /* 滚动到底部触发翻页 */
     scrollToBottom() {
-      window.addEventListener("scroll", () => {
-        const scrollTop = document.scrollingElement.scrollTop;
-        const clientHeight = document.scrollingElement.clientHeight;
-        const scrollHeight = document.scrollingElement.scrollHeight;
+      window.addEventListener("scroll", (e) => {
+        const scrollTop = e.target.scrollTop;
+        const clientHeight = e.target.clientHeight;
+        const scrollHeight = e.target.scrollHeight;
         if (scrollTop + clientHeight === scrollHeight) {
           this.nextPage();
         }
-      });
+      }, true);
     },
     /* 根据价签尺寸筛选 */
     filterBySize(item, k) {
@@ -371,7 +390,6 @@ export default {
     },
     /* 选择模板列表的某一项 */
     clickTplPreviewWithGoods(v) {
-      // this.showPreviewImage();
       this.binding.data.templateId = v.templateId;
       this.binding.imageLoading = true;
       clickTplPreviewWithGoods({
@@ -385,12 +403,6 @@ export default {
     },
     saveAndSend() {
       saveAndSend(this.binding.data)
-        // .then((res) => {
-        //   console.log(res);
-        // })
-        // .catch((err) => {
-        //   console.log(err);
-        // });
       this.closeBindingView();
       this.$message.success("成功下发");
     },
@@ -400,8 +412,6 @@ export default {
       updatePriceTag(this.binding.data).then((res) => {
         if (res.code === 200) {
           this.showBinding();
-          // this.devicedList = [];
-          // this.listPriceTag();
           this.binding.data.goodsId = row.goodsId;
           if (this.binding.data) {
             this.binding.data.goodsName = row.goodsName;
@@ -442,11 +452,34 @@ export default {
         }
       });
     },
+
+    /* 上一页 */
+    goodsPrevClick() {
+
+      if (this.binding.goods.pageNum > 1) {
+        this.binding.goods.pageNum--
+        this.listGoods()
+      }
+    },
+    /* 下一页 */
+    goodsNextClick() {
+      var maxPage = this.binding.goods.total / 10
+      if (this.binding.goods.pageNum < maxPage) {
+        this.binding.goods.pageNum++
+        this.listGoods()
+      }
+    },
+    /* 改变条数 */
+    goodsSizeChange(pageNum) {
+      this.binding.goods.pageNum = pageNum;
+      this.listGoods()
+    },
     /* 查询商品列表 */
     listGoods() {
-      listGoods().then((res) => {
+      listGoods(this.binding.goods).then((res) => {
         this.goodsList = [];
         this.goodsList = res.rows;
+        this.binding.goods.total = res.total
       });
     },
     /* 检查所有的设备是否被全部选中 */
@@ -573,12 +606,6 @@ export default {
                   this.listPriceTag();
                 }
               })
-            // if (checkedList.length === count) {
-            //   this.$message({
-            //     type: "success",
-            //     message: `成功删除`,
-            //   });
-            // }
           });
         })
         .catch(() => {

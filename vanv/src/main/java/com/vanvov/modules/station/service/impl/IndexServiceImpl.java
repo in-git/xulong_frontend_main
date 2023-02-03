@@ -128,9 +128,9 @@ public class IndexServiceImpl implements IndexService {
             vo.put("v3", 0L);
             return vo;
         }
-        vo.put("v1", list.stream().filter(t -> "1".equals(t.getStatus())).count());
-        vo.put("v2", list.stream().filter(t -> "3".equals(t.getStatus())).count());
-        vo.put("v3", list.stream().filter(t -> "4".equals(t.getStatus())).count());
+        vo.put("v1", list.stream().filter(t -> t != null && "1".equals(t.getStatus())).count());
+        vo.put("v2", list.stream().filter(t -> t != null && "3".equals(t.getStatus())).count());
+        vo.put("v3", list.stream().filter(t -> t != null && "4".equals(t.getStatus())).count());
         return vo;
     }
 
@@ -148,8 +148,8 @@ public class IndexServiceImpl implements IndexService {
             vo.put("v2", 0L);
             return vo;
         }
-        vo.put("v1", list.stream().filter(t -> "0".equals(t.getStatus())).count());
-        vo.put("v2", list.stream().filter(t -> "1".equals(t.getStatus())).count());
+        vo.put("v1", list.stream().filter(t -> t != null && "0".equals(t.getStatus())).count());
+        vo.put("v2", list.stream().filter(t -> t != null && "1".equals(t.getStatus())).count());
         return vo;
     }
 
@@ -168,8 +168,8 @@ public class IndexServiceImpl implements IndexService {
             vo.put("v2", 0L);
             return vo;
         }
-        vo.put("v1", list.stream().filter(t -> "0".equals(t.getStatus())).count());
-        vo.put("v2", list.stream().filter(t -> "1".equals(t.getStatus())).count());
+        vo.put("v1", list.stream().filter(t -> t != null && "0".equals(t.getStatus())).count());
+        vo.put("v2", list.stream().filter(t -> t != null && "1".equals(t.getStatus())).count());
         return vo;
     }
 }

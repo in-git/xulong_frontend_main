@@ -124,7 +124,7 @@
           size="mini"
           @click="handlePrice"
           v-hasPermi="['goods:goods:batchChangePrice']"
-          >{{ tc["批量改价"] }}</el-button
+          >{{ t["批量改价"] }}</el-button
         >
       </el-col>
       <right-toolbar
@@ -241,10 +241,21 @@
     />
 
     <!-- 添加或修改商品信息对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="600px" append-to-body>
+    <el-dialog
+      :title="title"
+      :visible.sync="open"
+      width="600px"
+      append-to-body
+      :close-on-click-modal="false"
+    >
       <el-form ref="form" :model="form" :rules="rules" label-width="85px">
         <el-form-item label="商品图片" prop="remark">
-          <imageUpload v-model="form.goodsPhoto" />
+          <imageUpload
+            :limit="1"
+            v-model="form.goodsPhoto"
+            @input="handleUploaderChange"
+          />
+          <!-- <input type="file"  accept="image/png, image/jpeg, image/jpg"/> -->
         </el-form-item>
 
         <el-row>
@@ -654,9 +665,10 @@ export default {
       getGoods(goodsId).then((response) => {
         this.arrTrans(2, response.data.expands);
         this.form = response.data;
-        if (this.form.goodsPhoto) {
-          this.fileList = [{ url: this.form.goodsPhoto }];
-        }
+        console.log(this.form);
+        // if (this.form.goodsPhoto) {
+        //   this.fileList = [{ url: this.form.goodsPhoto }];
+        // }
         this.open = true;
         this.title = "修改商品信息";
       });
@@ -747,7 +759,7 @@ export default {
     /** 批量改价*/
     handlePrice() {
       this.upload.utype = "price";
-      this.upload.title = "批量改价";
+      this.upload.title = this.t["批量改价"];
       this.upload.open = true;
     },
 
@@ -791,15 +803,9 @@ export default {
       this.dialogVisible = true;
     },
     //添加文件、上传成功和上传失败时都会被调用
-    handleUploaderChange(file) {
+    handleUploaderChange(path) {
       //const isLt2M = file.size / 1024 < 64;
-      const self = this;
-      let reader = new FileReader();
-      reader.readAsDataURL(file.raw);
-      reader.onload = function (event) {
-        let img_base64 = this.result;
-        self.form.goodsPhoto = img_base64;
-      };
+      this.form.goodsPhoto = path;
     },
 
     //删除图片
@@ -827,3 +833,4 @@ export default {
   },
 };
 </script>
+<style lang="scss"></style>

@@ -43,8 +43,8 @@ const state = {
     desc: "",
     /* 预览图 */
     imgSrc: "",
-    /* 
-      更新模式|新增模式 
+    /*
+      更新模式|新增模式
       更新:true
       新增:false
     */
@@ -69,7 +69,7 @@ const state = {
     y: 0,
     show: false,
   },
- 
+
 };
 /* 设置属性 */
 function setAttr(state, { keyName, config }) {

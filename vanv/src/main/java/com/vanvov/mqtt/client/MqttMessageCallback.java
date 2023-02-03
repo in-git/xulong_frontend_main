@@ -45,7 +45,7 @@ public class MqttMessageCallback implements MqttCallbackExtended {
 
         String msg = new String(payload);
 
-        //log.debug("topic:{}; message:{}", topic, msg);
+        log.debug("topic:{}; message:{}", topic, msg);
 
         JSONObject object = JSON.parseObject(msg);
 

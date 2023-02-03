@@ -55,7 +55,7 @@
           v-if="!stage.mode || count == 0"
         >
           <i class="el-icon-files"></i>
-          <span>{{ tc["保存"] }}</span>
+          <span>{{ t["保存"] }}</span>
         </el-button>
         <el-button type="primary" @click="batchUpdateByTpl" size="mini" v-else>
           <i class="el-icon-files"></i>
@@ -111,9 +111,9 @@ export default {
     },
     /* 添加模板 */
     saveTpl() {
-      setStage.call(this, {
-        imgSrc: this.preview.src,
-      });
+      // setStage.call(this, {
+      //   imgSrc: this.preview.src,
+      // });
       this.templateList.forEach((item) => {
         if (item.type === "image" && item.cache) {
           item.cache = {

@@ -14,6 +14,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 /**
@@ -36,8 +37,8 @@ public class MQStationInfoHandler implements MqttMessageHandler {
             log.warn("基站编号丢失 {}", jo);
             return;
         }
-        EptStation eptStation = stationService.lambdaQuery().eq(EptStation::getStationNum, object.getStationNum()).oneOpt().orElse(null);
-        if (eptStation == null) {
+        int count = stationService.lambdaQuery().eq(EptStation::getStationNum, object.getStationNum()).count();
+        if (count == 0) {
             log.warn("基站[" + object.getStationNum() + "]不存在或更新错误", object);
             object.setTime(new Date());
             redisCache.setCacheMapValue(RedisKey.STATION_NEWS, object.getStationNum(), object);
@@ -48,6 +49,7 @@ public class MQStationInfoHandler implements MqttMessageHandler {
                 .set(EptStation::getStationIp, object.getStationIp())
                 .set(EptStation::getMac, object.getMac())
                 .set(EptStation::getStatus, OnlineStatus.ON_LINE.getValue())
+                .set(EptStation::getUpdateTime, LocalDateTime.now())
                 .eq(EptStation::getStationNum, object.getStationNum())
                 .update();
     }

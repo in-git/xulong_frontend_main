@@ -9,9 +9,10 @@ import com.google.zxing.client.j2se.MatrixToImageConfig;
 import com.google.zxing.client.j2se.MatrixToImageWriter;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.oned.Code128Writer;
-import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
+import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.utils.QRCodeFullWriter;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.template.json.*;
 import com.vanvov.modules.v2.common.utils.FileUtils;
@@ -28,6 +29,7 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.lang.reflect.Field;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.text.AttributedString;
 import java.util.List;
@@ -70,6 +72,10 @@ public class ImageDrawUtils {
      * 系统已知的字体
      */
     public static volatile Set<String> sysFonts;
+    /**
+     * 控制二维码绘制
+     */
+    public static volatile boolean rewrite = true;
 
     /**
      * 初始化系统字体列表
@@ -293,9 +299,9 @@ public class ImageDrawUtils {
                     cache.setRGB(i, j, gray);
                     continue;
                 }
-                // 黑白
+                // 黑色
                 if (type == 1) {
-                    byte near = findNearestColor(new RGBTriple(rx, gx, bx), new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255)});
+                    byte near = findNearestColor(new RGBTriple(rx, gx, bx), new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 0, 0)});
                     if (near == 0) {
                         cache.setRGB(i, j, 0);
                     } else {
@@ -440,8 +446,7 @@ public class ImageDrawUtils {
      * @param bgColor 背景色
      */
     private static BufferedImage drawQRCode(String content, int width, int height, int margin, Color qrColor, Color bgColor) throws WriterException {
-
-        QRCodeWriter qrCodeWriter = new QRCodeWriter();
+        QRCodeFullWriter qrCodeWriter = new QRCodeFullWriter();
         // 二维码参数
         Map<EncodeHintType, Object> hints = new HashMap<>();
         // 编码
@@ -455,7 +460,10 @@ public class ImageDrawUtils {
         // 前景色、背景色
         MatrixToImageConfig matrixToImgCfg = new MatrixToImageConfig(qrColor.getRGB(), bgColor.getRGB());
 
-        return MatrixToImageWriter.toBufferedImage(bitMatrix, matrixToImgCfg);
+        BufferedImage cache = MatrixToImageWriter.toBufferedImage(bitMatrix, matrixToImgCfg);
+        // 缩放二维码
+        Image image = cache.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+        return imageTobufferedImage(image);
     }
 
     /**
@@ -501,23 +509,93 @@ public class ImageDrawUtils {
     }
 
     /**
-     * @param element 图像信息
+     * Image转BufferedImage
+     *
+     * @param image Image对象
      */
-    private static BufferedImage drawImage(EptElement element, String deviceColor) {
+    private static BufferedImage imageTobufferedImage(Image image) {
+        if (image instanceof BufferedImage) return (BufferedImage) image;
+
+        int width = image.getWidth(null);
+        int height = image.getHeight(null);
+        BufferedImage cache = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g2d = cache.createGraphics();
+        g2d.setBackground(Color.WHITE);
+        g2d.fillRect(0, 0, width, height);
+        g2d.drawImage(image, 0, 0, null);
+        g2d.dispose();
+
+        return cache;
+    }
+
+    /**
+     * 抖动并缩放图片
+     *
+     * @param read        待处理的图片
+     * @param width       缩放后的宽度
+     * @param height      缩放后的高度
+     * @param deviceColor 抖动颜色
+     * @param maxWidth    图片最大宽/高
+     */
+    private static BufferedImage floydScaledImage(BufferedImage read, int width, int height, String deviceColor, int maxWidth) throws IOException {
+        if (read == null) return null;
+
+        long t1 = System.currentTimeMillis();
+        int readWidth = read.getWidth();
+        int readHeight = read.getHeight();
+        BufferedImage source;
+        // 对于过大的图片进行缩小
+        if (readWidth > maxWidth || readHeight > maxWidth) {
+            float scale = maxWidth / (float) (Math.min(readWidth, readHeight));
+            Image image = read.getScaledInstance((int) (readWidth * scale), (int) (readHeight * scale), Image.SCALE_SMOOTH);
+            source = imageTobufferedImage(image);
+        } else {
+            source = read;
+        }
+        // 抖动
+        BufferedImage buffer = new BufferedImage(source.getWidth(), source.getHeight(), BufferedImage.TYPE_INT_RGB);
+        floydSteinberg(source, buffer, targetPalette(deviceColor));
+        log.info("抖动耗时:{} w:{} h:{}", System.currentTimeMillis() - t1, source.getWidth(), source.getHeight());
+        // 缩放
+        Image scaled = buffer.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+        return imageTobufferedImage(scaled);
+    }
+
+    /**
+     * @param element     图像信息
+     * @param deviceColor 抖动颜色
+     * @param maxWidth    图片最大宽/高
+     */
+    private static BufferedImage drawBase64Image(EptElement element, String deviceColor, int maxWidth) {
         try {
-            byte[] bytes = baseStr2bytes(element.getBase64());
+            byte[] bytes = baseStr2bytes(element.getImg());
             if (bytes.length == 0) return null;
             // 原图
-            BufferedImage buffer = ImageIO.read(new ByteArrayInputStream(bytes));
-            if (buffer == null) return null;
-            // 2023/01/11 移除抖动
-            // 缩放
-            Image scaled = buffer.getScaledInstance(element.getWidth(), element.getHeight(), Image.SCALE_SMOOTH);
-            return ImgUtil.toBufferedImage(scaled);
+            BufferedImage read = ImageIO.read(new ByteArrayInputStream(bytes));
+            return floydScaledImage(read, element.getWidth(), element.getHeight(), deviceColor, maxWidth);
         } catch (IOException e) {
-            log.error("base64转图片错误:", e);
+            log.error("base64 can't to image:", e);
             return null;
         }
+    }
+
+    /**
+     * @param element     图像信息
+     * @param deviceColor 抖动颜色
+     * @param maxWidth    图片最大宽/高
+     */
+    private static BufferedImage drawRemoteImage(EptElement element, String deviceColor, int maxWidth) {
+        String img = element.getImg();
+        if (StringUtils.isNotBlank(img) && (img.startsWith(Constants.HTTP) || img.startsWith(Constants.HTTPS))) {
+            try {
+                BufferedImage read = ImageIO.read(new URL(img));
+                return floydScaledImage(read, element.getWidth(), element.getHeight(), deviceColor, maxWidth);
+            } catch (IOException e) {
+                log.error("remote image can't be parse:" + img, e);
+                return null;
+            }
+        }
+        return null;
     }
 
     /**
@@ -736,7 +814,7 @@ public class ImageDrawUtils {
      * @param elements 待绘制的元素
      * @return 绘制后的数据字节
      */
-    private static List<EptTemplateBytes> drawElements(List<EptElement> elements, String deviceColor) throws WriterException {
+    private static List<EptTemplateBytes> drawElements(List<EptElement> elements, String deviceColor, int maxWidth) throws WriterException {
         List<EptTemplateBytes> eptTemplateBytes = new ArrayList<>();
         for (EptElement element : elements) {
             // 支持绘制的图形
@@ -777,7 +855,13 @@ public class ImageDrawUtils {
             }
             // 图片
             if ("image".equalsIgnoreCase(type)) {
-                BufferedImage image = drawImage(element, deviceColor);
+                BufferedImage image = drawBase64Image(element, deviceColor, maxWidth);
+                eptTemplateBytes.add(new EptTemplateBytes(element, image));
+                continue;
+            }
+            // 动态图片
+            if ("d-image".equalsIgnoreCase(type)) {
+                BufferedImage image = drawRemoteImage(element, deviceColor, maxWidth);
                 eptTemplateBytes.add(new EptTemplateBytes(element, image));
             }
         }
@@ -835,10 +919,11 @@ public class ImageDrawUtils {
      * 绘制动态部分
      *
      * @param elementList 绘制形状集合
-     * @param deviceColor 目标设备颜色
+     * @param canvas      模版属性
      * @param obj         填充数据
      */
-    public static List<EptTemplateBytes> drawPrivateShape(List<EptElement> elementList, String deviceColor, Map<String, Object> obj) throws WriterException {
+
+    public static List<EptTemplateBytes> drawPrivateShape(List<EptElement> elementList, EptCanvas canvas, Map<String, Object> obj) throws WriterException {
         if (elementList == null) return Collections.emptyList();
 
         List<EptElement> list = new ArrayList<>();
@@ -861,6 +946,10 @@ public class ImageDrawUtils {
                 element.getBarCode().setBarText(value);
             } else if ("d-qrcode".equalsIgnoreCase(type)) {
                 element.getQrCode().setContext(value);
+            } else if ("d-image".equalsIgnoreCase(type)) {
+                // 测试动态图片String str = "https://img2.baidu.com/it/u=1979633876,2912484447&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500";
+                Object photo = obj.get("goodsPhoto");
+                element.setImg(photo == null ? null : String.valueOf(photo));
             } else {
                 String text = t.getText();
                 // 替换商品内容
@@ -869,16 +958,16 @@ public class ImageDrawUtils {
             list.add(element);
         });
 
-        return drawElements(list, deviceColor);
+        return drawElements(list, canvas.getDeviceColor(), canvas.getWidth() > canvas.getHeight() ? canvas.getWidth() : canvas.getHeight());
     }
 
     /**
      * 绘制静态部分
      *
      * @param elementList 绘制形状集合
-     * @param deviceColor 目标设备颜色
+     * @param canvas      模版属性
      */
-    public static List<EptTemplateBytes> drawPubShape(List<EptElement> elementList, String deviceColor) {
+    public static List<EptTemplateBytes> drawPubShape(List<EptElement> elementList, EptCanvas canvas) {
         if (elementList == null) return Collections.emptyList();
 
         // 过滤出静态部分
@@ -890,8 +979,9 @@ public class ImageDrawUtils {
             return !type.startsWith("d-");
         }).collect(Collectors.toList());
         try {
-            return drawElements(elementList, deviceColor);
+            return drawElements(elementList, canvas.getDeviceColor(), canvas.getWidth() > canvas.getHeight() ? canvas.getWidth() : canvas.getHeight());
         } catch (WriterException e) {
+            System.gc();
             throw new CustomException("json write to image error!", e);
         }
     }
@@ -907,12 +997,11 @@ public class ImageDrawUtils {
         }
         // 画布
         BufferedImage buffer = drawCanvas(canvas.getWidth(), canvas.getHeight());
-
         List<EptElement> elementList = Optional.ofNullable(json.getTemplateList()).orElse(Collections.emptyList());
         // 设备颜色
         String deviceColor = canvas.getDeviceColor();
         try {
-            List<EptTemplateBytes> templateBytes = drawElements(elementList, deviceColor);
+            List<EptTemplateBytes> templateBytes = drawElements(elementList, deviceColor, canvas.getWidth() > canvas.getHeight() ? canvas.getWidth() : canvas.getHeight());
             if (templateBytes.size() == 0) {
                 log.warn(canvas.getName() + " not canvas any shape");
             } else {
@@ -920,6 +1009,8 @@ public class ImageDrawUtils {
             }
         } catch (WriterException e) {
             throw new CustomException("json write to image error!", e);
+        } finally {
+            System.gc();
         }
         return buffer;
     }
@@ -936,9 +1027,9 @@ public class ImageDrawUtils {
     public static String[] extractImage2bit(BufferedImage image, String colorStr, int degree, Object name, String path, String cropPath) {
         // 翻转
         image = (BufferedImage) ImgUtil.rotate(image, degree);
-        // 抖动处理
+        // 抖动处理再拆图
         int type = targetPalette(colorStr);
-        //fixme 移除抖动，待观测结果 floydSteinberg(image, image, type);
+        floydSteinberg(image, image, type);
         String[] strings = new String[2];
         // 拆成两张图
         for (int i = 0; i < 2; i++) {

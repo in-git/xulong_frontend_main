@@ -206,5 +206,5 @@ public class EptElement {
      */
     @JSONField(name = "src")
     @JsonProperty("src")
-    private String base64;
+    private String img;
 }

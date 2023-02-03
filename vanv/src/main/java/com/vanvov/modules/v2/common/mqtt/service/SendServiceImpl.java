@@ -69,7 +69,7 @@ public class SendServiceImpl implements SendService {
      */
     @Override
     public synchronized void sendTagImage(EptGoods goods, EptPriceTag tag, String num, String img) {
-        if (goods == null || tag == null) {
+        if (/*true || */goods == null || tag == null) {
             return;
         }
         EptSendQueue queue = new EptSendQueue();
@@ -114,10 +114,11 @@ public class SendServiceImpl implements SendService {
         topic.setImageStr(img);
         // 发送标识
         topic.setStatus((byte) 0);
+        log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
         // 缓存下发的数据
         redisCache.setCacheObject(key, topic);
-        log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
-        if (!mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
+
+        if (!mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
             log.error("价签刷新下发失败 {}", topic);
         }
         // 设置状态为更新中

@@ -87,6 +87,14 @@ export function downloadTemplate(query) {
     params: query,
   });
 }
+// 批量绑定模板接口
+export function light(query) {
+  return request({
+    url: "priceTag/priceTag/light",
+    method: "get",
+    params: query,
+  });
+}
 
 // 查询模板绑定的id:templateId
 export function countEPTsUnderTpl(query) {

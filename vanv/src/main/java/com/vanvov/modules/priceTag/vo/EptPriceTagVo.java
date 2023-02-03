@@ -178,6 +178,21 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     private BigDecimal centigrade;
 
     /**
+     * 功率
+     */
+    @ApiModelProperty("功率")
+    @FieldExecuteAttr(value = 1)
+    @NumberFormat("##.##")
+    private BigDecimal power;
+
+    /**
+     * 速率
+     */
+    @ApiModelProperty("速率")
+    @FieldExecuteAttr(value = 1)
+    @NumberFormat("##.##")
+    private BigDecimal rate;
+    /**
      * 门店
      */
     @ApiModelProperty("所属门店")

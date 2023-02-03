@@ -13,6 +13,7 @@ import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.goods.field.vo.EptGoodsFieldVo;
 import com.vanvov.modules.v2.common.annotation.SuccessHandle;
 import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
+import com.vanvov.modules.v2.common.utils.GoodsUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -41,10 +42,11 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/goods/field")
 public class EptGoodsFieldController {
-
     private final IEptGoodsFieldService iEptGoodsFieldService;
 
     private final IEptGoodsExpandService iEptGoodsExpandService;
+
+    private final GoodsUtils goodsUtils;
 
     /**
      * 查询商品字段
@@ -100,6 +102,8 @@ public class EptGoodsFieldController {
         if (!iEptGoodsFieldService.addVo(vo, EptGoodsField.class)) {
             throw new CustomException("商品字段添加失败");
         }
+        // 重置商品扩展属性
+        goodsUtils.upgradeFields();
         return vo;
     }
 
@@ -113,6 +117,8 @@ public class EptGoodsFieldController {
         if (!iEptGoodsFieldService.editVo(vo, EptGoodsField.class)) {
             throw new CustomException("商品字段修改失败");
         }
+        // 重置商品扩展属性
+        goodsUtils.upgradeFields();
         return vo;
     }
 

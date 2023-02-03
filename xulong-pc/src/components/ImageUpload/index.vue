@@ -9,6 +9,7 @@
       name="file"
       :show-file-list="true"
       :headers="headers"
+      :limit="limit"
       style="display: inline-block; vertical-align: top"
     >
       <el-image v-if="!value" :src="value">
@@ -67,19 +68,20 @@ export default {
       type: String,
       default: "",
     },
+    limit:{
+      type:Number|String
+    }
   },
   methods: {
     removeImage() {
       this.$emit("input", "");
     },
     handleUploadSuccess(res) {
-      console.log(res);
       if (!res.data) {
         this.$message.warning("上传失败");
         return;
       }
-      this.$emit("input", res.data.url);
-      this.loading.close();
+      this.$emit("input", res.data);
     },
     handleBeforeUpload() {
       // this.loading = this.$loading({
@@ -93,7 +95,6 @@ export default {
         type: "error",
         message: "上传失败",
       });
-      this.loading.close();
     },
   },
 };

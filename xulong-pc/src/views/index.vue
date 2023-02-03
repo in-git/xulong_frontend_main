@@ -112,18 +112,18 @@ export default {
       chart.on("click", (event) => {
         let pie = event.seriesName;
         let index = event.dataIndex;
-        if (pie == "下发队列") {
+        if (pie == this.t["下发队列"]) {
           const datas = [1, 3, 4];
           this.$router.push({
             path: "/sendqueue",
             query: { status: datas[index] },
           });
-        } else if (pie == "价签状态") {
+        } else if (pie == this.t["价签状态"]) {
           this.$router.push({
             path: "/price-template/priceTag",
             query: { status: index },
           });
-        } else if (pie == "基站状态") {
+        } else if (pie ==this.t["基站状态"]) {
           this.$router.push({ path: "/station", query: { status: index } });
         }
       });

@@ -120,7 +120,7 @@
       >
         <template slot-scope="scope">
           <span v-if="scope.row.stationName">{{ scope.row.stationName }}</span>
-          <span v-else class="text-red">未绑定基站</span>
+          <span v-else class="text-red">{{ t['未绑定基站'] }}</span>
         </template>
       </el-table-column>
 
@@ -138,8 +138,8 @@
         v-if="columns[2].visible"
       >
         <template slot-scope="scope">
-          <span v-if="scope.row.goodsId">已绑定</span>
-          <span v-else class="text-red">未绑定</span>
+          <span v-if="scope.row.goodsId">{{ t["已绑定"] }}</span>
+          <span v-else class="text-red">{{ t["未绑定"] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -149,7 +149,7 @@
         v-if="columns[3].visible"
       >
         <template slot-scope="scope">
-          <span v-if="scope.row.templateId">{{ t["已绑定"] }}</span>
+          <span v-if="scope.row.templateId">{{ scope.row.templateName }}</span>
           <span v-else class="text-red"> {{ t["未绑定"] }} </span>
         </template>
       </el-table-column>
@@ -244,7 +244,7 @@
             v-if="scope.row.imgSrc"
           >
           </el-image>
-          <span v-else>没有图片</span>
+          <span v-else>{{ t['没有图片'] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -304,7 +304,13 @@
     />
 
     <!-- 添加或修改价签管理对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
+    <el-dialog
+      :title="title"
+      :visible.sync="open"
+      width="500px"
+      append-to-body
+      :close-on-click-modal="false"
+    >
       <el-form ref="form" :model="form" :rules="rules" label-width="140px">
         <el-form-item :label="t['价签ID']" prop="tagCode">
           <el-input v-model="form.tagCode" placeholder="请输入价签编码" />

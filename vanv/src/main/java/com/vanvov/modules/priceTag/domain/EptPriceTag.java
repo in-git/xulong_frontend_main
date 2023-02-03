@@ -146,6 +146,16 @@ public class EptPriceTag implements Serializable {
     private BigDecimal centigrade;
 
     /**
+     * 功率
+     */
+    private BigDecimal power;
+
+    /**
+     * 速率
+     */
+    private BigDecimal rate;
+
+    /**
      * 门店
      */
     private Long deptId;

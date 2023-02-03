@@ -468,6 +468,17 @@
                     <el-table-column prop="memberPrice" :label="t['会员价']">
                     </el-table-column>
                   </el-table>
+
+                  <el-pagination
+                    :page-size="10"
+                    :pager-count="11"
+                    layout="prev, pager, next"
+                    :total="binding.goods.total"
+                    @current-change="goodsSizeChange"
+                    @prev-click="goodsPrevClick"
+                    @next-click="goodsNextClick"
+                  >
+                  </el-pagination>
                 </ul>
               </div>
 
@@ -551,15 +562,14 @@
     >
       <el-form label-width="80px" :model="light">
         <el-form-item :label="t['闪灯次数']">
-          <el-input v-model="light.count"></el-input>
+          <el-input v-model="light.times"></el-input>
         </el-form-item>
         <el-form-item :label="t['闪灯颜色']">
           <el-select v-model="light.color" :placeholder="t['请选择']">
             <el-option
               v-for="item in colorList"
-              :key="item.value"
-              :label="tc[item.value]"
-              :value="item.label"
+              :label="item.label"
+              :value="item.value"
             >
             </el-option>
           </el-select>
@@ -599,7 +609,6 @@
         @downloadTemplate="downloadBindedTemplate"
       />
     </el-dialog>
-    <!-- <DeviceHelp v-if="help.show" /> -->
   </div>
 </template>
 
@@ -608,9 +617,8 @@ import xHelp from "@/components/Help/index.vue";
 import data from "./device";
 import "in-less";
 import FileUpload from "@/components/FileUpload/index.vue";
-// import DeviceHelp from "./DeviceHelp.vue";
 export default {
-  components: { xHelp, FileUpload, DeviceHelp },
+  components: { xHelp, FileUpload },
   mixins: [data],
 };
 </script>

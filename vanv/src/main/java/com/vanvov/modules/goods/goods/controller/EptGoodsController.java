@@ -115,15 +115,15 @@ public class EptGoodsController {
         if (!iEptGoodsService.addVo(vo, EptGoods.class)) {
             throw new CustomException("商品添加失败");
         }
-
-        List<EptGoodsExpand> expands = vo.getExpands().stream().map(t -> {
-            t.setGoodsId(vo.getGoodsId());
-            EptGoodsExpand expand = new EptGoodsExpand();
-            CglibBeanCopierUtils.copyProperties(t, expand);
-            return expand;
-        }).collect(Collectors.toList());
-
-        iEptGoodsExpandService.saveBatch(expands);
+        if (vo.getExpands() != null) {
+            List<EptGoodsExpand> expands = vo.getExpands().stream().map(t -> {
+                t.setGoodsId(vo.getGoodsId());
+                EptGoodsExpand expand = new EptGoodsExpand();
+                CglibBeanCopierUtils.copyProperties(t, expand);
+                return expand;
+            }).collect(Collectors.toList());
+            iEptGoodsExpandService.saveBatch(expands);
+        }
 
         return vo;
     }
@@ -140,13 +140,15 @@ public class EptGoodsController {
             throw new CustomException("商品修改失败");
         }
         iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, vo.getGoodsId()));
-        List<EptGoodsExpand> expands = vo.getExpands().stream().map(t -> {
-            t.setGoodsId(vo.getGoodsId());
-            EptGoodsExpand expand = new EptGoodsExpand();
-            CglibBeanCopierUtils.copyProperties(t, expand);
-            return expand;
-        }).collect(Collectors.toList());
-        iEptGoodsExpandService.saveBatch(expands);
+        if (vo.getExpands() != null) {
+            List<EptGoodsExpand> expands = vo.getExpands().stream().map(t -> {
+                t.setGoodsId(vo.getGoodsId());
+                EptGoodsExpand expand = new EptGoodsExpand();
+                CglibBeanCopierUtils.copyProperties(t, expand);
+                return expand;
+            }).collect(Collectors.toList());
+            iEptGoodsExpandService.saveBatch(expands);
+        }
         // 批量更新关联的价签
         iEptGoodsService.batchPush(vo);
         return vo;

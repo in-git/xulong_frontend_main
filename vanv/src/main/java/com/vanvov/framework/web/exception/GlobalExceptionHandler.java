@@ -16,6 +16,7 @@ import org.mybatis.spring.MyBatisSystemException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.InvalidPropertyException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
@@ -51,6 +52,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler({Exception.class})
     public Map<String, Object> handler(Exception e) {
+        // 记录日志
+        log.error("Ex:", e);
 
         Map<String, Object> rep = new HashMap<>();
         //设置状态码
@@ -64,8 +67,6 @@ public class GlobalExceptionHandler {
             rep.put("msg", "file upload error,the file must be not null");
             return rep;
         }
-        // 记录日志
-        log.error("GlobalExceptionHandler:", e);
 
         if (e instanceof TaskException) {
             rep.put("msg", e.getMessage() == null ? MessageUtils.message("sys.unknown.error") : e.getMessage());
@@ -158,7 +159,7 @@ public class GlobalExceptionHandler {
             return rep;
         }
 
-        if (e instanceof MyBatisSystemException | e instanceof MysqlDataTruncation) {
+        if (e instanceof MyBatisSystemException | e instanceof MysqlDataTruncation || e instanceof DataIntegrityViolationException) {
             rep.put("msg", MessageUtils.message("sql.execute.err"));
             return rep;
         }
