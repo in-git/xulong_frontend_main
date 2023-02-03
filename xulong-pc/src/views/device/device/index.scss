@@ -292,6 +292,7 @@ div.progress {
   position: relative;
   background-repeat: no-repeat;
   background-size: 80%;
+  overflow: hidden;
   background-position: center;
 
   // filter: blur(2px) brightness(96%) opacity(.1);
