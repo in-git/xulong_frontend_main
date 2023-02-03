@@ -33,7 +33,7 @@ export const add = function (shape) {
     () => this.$store.commit("template/remove", shape),
     shape
   );
-  setPageType.call(this,1)
+  setPageType.call(this, 1)
 };
 
 export const setRedo = function () {
@@ -74,7 +74,7 @@ export const setShapeConfig = function (config) {
   this.$store.commit("template/setShapeConfig", config);
 };
 /* 清空画布 */
-export const clearStage = function (list) {
+export const clearStage = function () {
   if (this.templateList.length === 0) {
     this.$message.info("画布中没有内容,不需要清空");
     return;
@@ -84,22 +84,8 @@ export const clearStage = function (list) {
     type: "warning",
   })
     .then(() => {
-      undoRedoManager.execute(
-        () => {
-          this.$store.commit("template/clearStage", []);
-        },
-        () => {
-          this.$store.commit("template/setTemplateList", list);
-        },
-        list
-      );
-      setId.call(this, null);
-      this.$message({
-        type: "success",
-        message: `清除成功`,
-      });
+      this.$store.commit("template/clearStage", []);
     })
-    .catch((err) => {});
 };
 /* 删除激活的图形 */
 export const deleteCurrentShape = function () {

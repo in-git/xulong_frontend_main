@@ -25,10 +25,10 @@ const store = new Vuex.Store({
   },
   getters,
   plugins: [
-    persistedState({
-      storage: window.localStorage,
-      paths: ["app"],
-    }),
+    // persistedState({
+    //   storage: window.localStorage,
+    //   paths: ["app"],
+    // }),
   ],
 });
 

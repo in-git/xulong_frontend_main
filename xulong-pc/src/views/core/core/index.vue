@@ -31,7 +31,6 @@ export default {
     window.addEventListener("blur", this.reset);
     window.addEventListener("mouseup", this.mouseup);
   },
-
   methods: {
     mouseup(event) {
       this.$store.commit("templateAddon/setMouseup", event);

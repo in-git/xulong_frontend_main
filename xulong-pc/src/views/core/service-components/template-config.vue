@@ -50,7 +50,12 @@ import { mapGetters } from "vuex";
 import BaseContainer from "../components/base-container.vue";
 import ConfigPanel from "../components/config-panel.vue";
 import SliderSwitch from "../components/slider-switch.vue";
-import { setStage, setTemplateList, stageToCenter } from "../mixin/store";
+import {
+  clearStage,
+  setStage,
+  setTemplateList,
+  stageToCenter,
+} from "../mixin/store";
 import { listResolution } from "@/api/resolution/resolution";
 import { openPreview } from "../mixin/addon.store";
 
@@ -79,6 +84,7 @@ export default {
       mode: false,
       fullscreenLoading: false,
       t: undefined,
+      tc: undefined,
     };
   },
   methods: {
@@ -86,7 +92,7 @@ export default {
       openPreview.call(this);
     },
     selectSize(v, k) {
-      this.$confirm("切换尺寸可能会导致当前部分组件异常, 是否继续?", "提示", {
+      this.$confirm("切换尺寸将会清空所有数据?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -102,8 +108,9 @@ export default {
           [key]: v[key],
           name: this.stage.name,
         });
-        stageToCenter.call(this);
       }
+      stageToCenter.call(this);
+      console.log(this.stage);
     },
     /*获取尺寸列表 */
     listResolution() {
@@ -135,7 +142,7 @@ export default {
         return item;
       });
     },
-    ...mapGetters(["stage"]),
+    ...mapGetters(["stage", "templateList"]),
     /* 展开/收起功能 */
     comStageList() {
       return this.stageList;
@@ -170,6 +177,7 @@ export default {
   },
   created() {
     this.t = this.$t("模板模块");
+    this.tc = this.$t("公共模块");
   },
   mounted() {
     /* 判断是更新|新增 */
