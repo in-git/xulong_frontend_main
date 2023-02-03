@@ -119,4 +119,8 @@ public class QRCodeFullWriter implements Writer {
             throw new IllegalArgumentException("Requested dimensions are too small: " + width + 'x' + height);
         }
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 543453b40097b76d31985e82d3c493912f036b24

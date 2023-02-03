@@ -50,7 +50,13 @@ import { mapGetters } from "vuex";
 import BaseContainer from "../components/base-container.vue";
 import ConfigPanel from "../components/config-panel.vue";
 import SliderSwitch from "../components/slider-switch.vue";
-import { setStage, setTemplateList, stageToCenter } from "../mixin/store";
+import {
+  clearStage,
+  setStage,
+  setTemplateList,
+  stageToCenter,
+  resetStage,
+} from "../mixin/store";
 import { listResolution } from "@/api/resolution/resolution";
 import { openPreview } from "../mixin/addon.store";
 
@@ -79,31 +85,50 @@ export default {
       mode: false,
       fullscreenLoading: false,
       t: undefined,
+      tc: undefined,
     };
   },
   methods: {
     openPreview() {
       openPreview.call(this);
     },
+    setParentInfo() {
+      const stage = this.$refs.stage;
+      let w = stage.offsetWidth;
+      let h = stage.offsetHeight;
+      setStage.call(this, {
+        pw: w,
+        ph: h,
+      });
+    },
     selectSize(v, k) {
-      this.$confirm("切换尺寸可能会导致当前部分组件异常, 是否继续?", "提示", {
+      this.$confirm("切换尺寸将会清空所有数据?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
       }).then(() => {
+        clearStage.call(this);
         this.selectItem(v, k);
+      });
+    },
+    setParentInfo() {
+      var stageEl = document.getElementById("stage");
+      let w = stageEl.offsetWidth;
+      let h = stageEl.offsetHeight;
+      setStage.call(this, {
+        pw: w,
+        ph: h,
       });
     },
     /* 选择列表 */
     selectItem(v, k) {
       this.active = k;
-      for (const key in v) {
-        setStage.call(this, {
-          [key]: v[key],
-          name: this.stage.name,
-        });
-        stageToCenter.call(this);
-      }
+      this.setParentInfo();
+      setStage.call(this, {
+        w: v.w,
+        h: v.h,
+      });
+      stageToCenter.call(this);
     },
     /*获取尺寸列表 */
     listResolution() {
@@ -135,7 +160,7 @@ export default {
         return item;
       });
     },
-    ...mapGetters(["stage"]),
+    ...mapGetters(["stage", "templateList"]),
     /* 展开/收起功能 */
     comStageList() {
       return this.stageList;
@@ -170,6 +195,7 @@ export default {
   },
   created() {
     this.t = this.$t("模板模块");
+    this.tc = this.$t("公共模块");
   },
   mounted() {
     /* 判断是更新|新增 */

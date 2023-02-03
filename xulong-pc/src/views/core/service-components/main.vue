@@ -1,5 +1,5 @@
 <template>
-  <div class="core-main flex-1 relative mx-2">
+  <div class="core-main flex-1 relative mx-2" >
     <man-nav></man-nav>
 
     <!-- 主画板 -->
@@ -10,7 +10,7 @@
       @mousedown="stageMousedown"
     >
       <div
-        ref="stage"
+        id="stage"
         class="w-100 h-100 stage-container"
         @drop="stageDrop"
         @dragover.prevent="stageDragover"

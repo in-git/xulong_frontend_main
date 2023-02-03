@@ -259,9 +259,9 @@ export default {
     },
     /* 设置父元素宽高 */
     setParentInfo() {
-      const stage = this.$refs.stage;
-      let w = stage.offsetWidth;
-      let h = stage.offsetHeight;
+      var stageEl = document.getElementById("stage")
+      let w = stageEl.offsetWidth;
+      let h = stageEl.offsetHeight;
       setStage.call(this, {
         pw: w,
         ph: h,

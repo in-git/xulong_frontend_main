@@ -120,7 +120,7 @@
       >
         <template slot-scope="scope">
           <span v-if="scope.row.stationName">{{ scope.row.stationName }}</span>
-          <span v-else class="text-red">未绑定基站</span>
+          <span v-else class="text-red">{{ t['未绑定基站'] }}</span>
         </template>
       </el-table-column>
 
@@ -138,8 +138,8 @@
         v-if="columns[2].visible"
       >
         <template slot-scope="scope">
-          <span v-if="scope.row.goodsId">已绑定</span>
-          <span v-else class="text-red">未绑定</span>
+          <span v-if="scope.row.goodsId">{{ t["已绑定"] }}</span>
+          <span v-else class="text-red">{{ t["未绑定"] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -244,7 +244,7 @@
             v-if="scope.row.imgSrc"
           >
           </el-image>
-          <span v-else>没有图片</span>
+          <span v-else>{{ t['没有图片'] }}</span>
         </template>
       </el-table-column>
       <el-table-column
