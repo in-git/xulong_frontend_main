@@ -238,9 +238,9 @@
                   <div v-else>{{ t["未绑定基站"] }}</div>
                 </div>
                 <div class="flex info">
-                  <div>{{ t['信号'] }}</div>
+                  <div>{{ t["信号"] }}</div>
                   <div class="text-gray" v-if="v.stationName">
-                    {{ v.rssi }}
+                    <el-progress :percentage="v.rssi"></el-progress>
                   </div>
                   <div v-else>{{ t["未绑定基站"] }}</div>
                 </div>
