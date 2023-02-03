@@ -55,6 +55,7 @@ import {
   setStage,
   setTemplateList,
   stageToCenter,
+  resetStage,
 } from "../mixin/store";
 import { listResolution } from "@/api/resolution/resolution";
 import { openPreview } from "../mixin/addon.store";
@@ -91,26 +92,43 @@ export default {
     openPreview() {
       openPreview.call(this);
     },
+    setParentInfo() {
+      const stage = this.$refs.stage;
+      let w = stage.offsetWidth;
+      let h = stage.offsetHeight;
+      setStage.call(this, {
+        pw: w,
+        ph: h,
+      });
+    },
     selectSize(v, k) {
       this.$confirm("切换尺寸将会清空所有数据?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
       }).then(() => {
+        clearStage.call(this);
         this.selectItem(v, k);
+      });
+    },
+    setParentInfo() {
+      var stageEl = document.getElementById("stage");
+      let w = stageEl.offsetWidth;
+      let h = stageEl.offsetHeight;
+      setStage.call(this, {
+        pw: w,
+        ph: h,
       });
     },
     /* 选择列表 */
     selectItem(v, k) {
       this.active = k;
-      for (const key in v) {
-        setStage.call(this, {
-          [key]: v[key],
-          name: this.stage.name,
-        });
-      }
+      this.setParentInfo();
+      setStage.call(this, {
+        w: v.w,
+        h: v.h,
+      });
       stageToCenter.call(this);
-      console.log(this.stage);
     },
     /*获取尺寸列表 */
     listResolution() {

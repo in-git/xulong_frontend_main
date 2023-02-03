@@ -87,6 +87,9 @@ export const clearStage = function () {
       this.$store.commit("template/clearStage", []);
     })
 };
+export const forceClearStage= function(){
+  this.$store.commit("template/clearStage", []);
+}
 /* 删除激活的图形 */
 export const deleteCurrentShape = function () {
   var item = getById.call(this, this.id);

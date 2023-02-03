@@ -10,7 +10,7 @@
       @mousedown="stageMousedown"
     >
       <div
-        ref="stage"
+        id="stage"
         class="w-100 h-100 stage-container"
         @drop="stageDrop"
         @dragover.prevent="stageDragover"

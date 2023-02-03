@@ -15,7 +15,7 @@ import "./theme.css";
 import pannel from "../service-components/panel.vue";
 import Main from "../service-components/main.vue";
 import Config from "../service-components/config.vue";
-import { setShapeConfig } from "../mixin/store";
+import { clearStage, setShapeConfig, forceClearStage } from "../mixin/store";
 import { mapGetters } from "vuex";
 import Contextmenu from "../components/contextmenu.vue";
 import keyMapMixin from "../data/keymap";
@@ -30,6 +30,7 @@ export default {
     window.addEventListener("keyup", this.reset);
     window.addEventListener("blur", this.reset);
     window.addEventListener("mouseup", this.mouseup);
+    forceClearStage.call(this)
   },
   methods: {
     mouseup(event) {
