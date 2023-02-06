@@ -1,0 +1,40 @@
+<template>
+  <div>
+    <x-container title="快速绑定">
+      <div class="dispacth box flex flex-s">
+        <div class="button px-2 py-1">扫描价签</div>
+        <div class="device" v-if="deviceConfig.show">扫描的结果</div>
+      </div>
+      <div class="dispacth box flex flex-s">
+        <div class="button px-2 py-1">扫描商品</div>
+        <div class="device" v-if="deviceConfig.show">扫描的结果</div>
+      </div>
+      <div>选择模板</div>
+    </x-container>
+  </div>
+</template>
+
+<script setup>
+import { ref } from "vue";
+const deviceConfig = ref({
+  show: false,
+});
+const goodsConfig = ref({
+  show: false,
+});
+</script>
+
+<style lang="scss" scoped>
+.button {
+  border: 1px solid #eee;
+  background-color: white;
+}
+.box {
+  height: 200px;
+  width: 100%;
+}
+.dispacth {
+  border: 1px solid #eee;
+  margin-top: 8px;
+}
+</style>

@@ -558,7 +558,7 @@
       </div>
     </drag>
     <!-- 帮助 -->
-    <x-help :tips="'本页帮助'"></x-help>
+    <!-- <x-help :tips="'本页帮助'"></x-help> -->
 
     <!-- 闪灯 -->
     <el-dialog
