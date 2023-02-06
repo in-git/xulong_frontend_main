@@ -104,18 +104,6 @@ public class EptPriceTag implements Serializable {
     private Date createTime;
 
     /**
-     * 更新者
-     */
-    @TableField(fill = FieldFill.INSERT_UPDATE)
-    private String updateBy;
-
-    /**
-     * 更新时间
-     */
-    @TableField(fill = FieldFill.INSERT_UPDATE)
-    private Date updateTime;
-
-    /**
      * 此基站连接该价签的信号强度值（0-100）
      */
     private Integer rssi;

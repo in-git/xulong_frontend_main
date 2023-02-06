@@ -10,7 +10,8 @@ import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomException;
-import com.vanvov.common.utils.file.ImageDrawUtils;
+import com.vanvov.common.utils.paint.ImageDrawUtils;
+import com.vanvov.common.utils.paint.SnakeRGB;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -100,7 +101,7 @@ public class SendServiceImpl implements SendService {
             return;
         }
         // 构建下发数据
-        TagSend topic = new TagSend();
+        TagSend topic = new TagSend(tag.getTagCode());
         // 任务ID
         String key = String.valueOf(queueId);
         topic.setQueueId(key);
@@ -108,10 +109,9 @@ public class SendServiceImpl implements SendService {
         topic.setPacketSn(queue.getPacketSn());
         // 基站编号
         topic.setStationNum(num);
-        // 截取断价签编码
-        topic.setTagCode(StrUtils.subAfterStr(tag.getTagCode(), 10));
         // 下发图片
         topic.setImageStr(img);
+        //topic.setImageStr("http://192.168.0.166:9020/epts-api/profile/upload/tag/1620957525960474625_1.bmp#http://192.168.0.166:9020/epts-api/profile/upload/tag/1620957525960474625_2.bmp");
         // 发送标识
         topic.setStatus((byte) 0);
         log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
@@ -168,23 +168,30 @@ public class SendServiceImpl implements SendService {
     @Override
     public String tagFile(Long id, BufferedImage image) {
         // 相对路径
-        String relativePath = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), id, ImageDrawUtils.IMAGE_FORMAT, image, VanvConfig.getProfile());
+        String relativePath = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), id, "png", image, VanvConfig.getProfile());
         // 拼接前缀
         return VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath;
     }
 
     /**
      * @param id     价签ID
-     * @param image  图片
+     * @param image  拆分原图
+     * @param color  颜色
      * @param degree 旋转角度
-     * @param color  目标设备颜色
      */
     @Override
-    public String tagBitFile(Long id, BufferedImage image, int degree, String color) {
+    public String tagBitFile(Long id, BufferedImage image, String color, int degree) {
         String pre = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
-        String[] strings = ImageDrawUtils.extractImage2bit(image, color, degree, id, VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
+        SnakeRGB.SnakeColor snakeColor = SnakeRGB.str2snakeColor(color);
+        int type = snakeColor.ordinal();
+        int[] target = new int[2];
+        for (int i = 0; i < 2; i++) {
+            target[i] = type * i + 1;
+        }
         StringBuilder builder = new StringBuilder();
-        for (String str : strings) {
+        BufferedImage[] images = SnakeRGB.extractPixels(image, target, degree);
+        for (int i = 0; i < images.length; i++) {
+            String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), String.format("%s_%d", id, i + 1), ImageDrawUtils.IMAGE_FORMAT, images[i], VanvConfig.getProfile());
             builder.append(pre).append(str).append("#");
         }
         // 移除末尾的#号
@@ -219,5 +226,4 @@ public class SendServiceImpl implements SendService {
         }
         return object.toJavaObject(EptTemplateJson.class);
     }
-
 }

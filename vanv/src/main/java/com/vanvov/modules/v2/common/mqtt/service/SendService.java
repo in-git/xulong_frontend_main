@@ -60,11 +60,11 @@ public interface SendService {
      * 存储价签二值化图片
      *
      * @param id     价签ID
-     * @param image  图片
+     * @param image  图片源
+     * @param color  颜色
      * @param degree 旋转角度
-     * @param color  目标设备颜色
      */
-    String tagBitFile(Long id, BufferedImage image, int degree, String color);
+    String tagBitFile(Long id, BufferedImage image, String color, int degree);
 
     /**
      * 缓存模板

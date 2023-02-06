@@ -1,6 +1,5 @@
 package com.vanvov.modules.priceTag.controller;
 
-import cn.hutool.core.date.LocalDateTimeUtil;
 import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
@@ -8,6 +7,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.Constants;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
@@ -16,8 +16,9 @@ import com.vanvov.common.exception.file.InvalidExtensionException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.file.FileUploadUtils;
-import com.vanvov.common.utils.file.ImageDrawUtils;
 import com.vanvov.common.utils.file.MimeTypeUtils;
+import com.vanvov.common.utils.paint.ImageDrawUtils;
+import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
@@ -40,6 +41,7 @@ import com.vanvov.modules.v2.common.annotation.GenParamValue;
 import com.vanvov.modules.v2.common.annotation.SuccessHandle;
 import com.vanvov.modules.v2.common.mqtt.service.SendService;
 import com.vanvov.modules.v2.common.mqtt.topic.FlashLight;
+import com.vanvov.modules.v2.common.mqtt.topic.TagUpgrade;
 import com.vanvov.modules.v2.common.service.ExcelCommonService;
 import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
 import com.vanvov.modules.v2.common.utils.FileUtils;
@@ -61,7 +63,6 @@ import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.time.LocalDate;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -252,13 +253,13 @@ public class EptPriceTagController {
 
         EptCanvas canvas = json.getStage();
         // 绘制画板
-        BufferedImage image = ImageDrawUtils.drawCanvas(canvas.getWidth(), canvas.getHeight());
+        BufferedImage image = ImageUtils.createWhiteBufferImage(canvas.getWidth(), canvas.getHeight());
         // 渲染静态模板
-        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawPubShape(json.getTemplateList(), canvas);
+        List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList());
         // 绘制动态属性
         try {
-            templateBytes.addAll(ImageDrawUtils.drawPrivateShape(json.getTemplateList(), canvas, obj));
-            ImageDrawUtils.drawBytesToCanvas(image, templateBytes);
+            templateBytes.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj));
+            ImageDrawUtils.drawBytesToCanvas(canvas, image, templateBytes);
             return ImgUtil.toBase64DataUri(image, "png");
         } catch (WriterException e) {
             throw new CustomI18nException("other.template.render.err", e);
@@ -317,7 +318,7 @@ public class EptPriceTagController {
         if ("firmware".equals(type)) {
             try {
                 FileUploadUtils.assertAllowed(file, MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION);
-                FileUtils.writeFile(VanvConfig.getUpgradePath(), LocalDateTimeUtil.format(LocalDate.now(), "yyyyMMdd"), "bin", file.getBytes());
+                FileUtils.writeFile(VanvConfig.getUpgradePath(), "202302060950"/*LocalDateTimeUtil.format(LocalDate.now(), "yyyyMMdd")*/, "bin", file.getBytes());
                 return "SUCCESS";
             } catch (IOException | InvalidExtensionException e) {
                 throw new CustomI18nException("upload.file.error", e);
@@ -386,7 +387,7 @@ public class EptPriceTagController {
     @SuccessHandle(1)
     @ApiOperation("价签闪灯")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
-    @GetMapping("/light")
+    //@GetMapping("/light")
     public Object tagLight(int color, int times, String tagCode) {
         EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).one();
         if (tag == null) {
@@ -397,16 +398,34 @@ public class EptPriceTagController {
             throw new CustomI18nException("tag.notfound.station", tagCode);
         }
 
-        FlashLight light = new FlashLight();
+        FlashLight light = new FlashLight(tag.getTagCode());
         light.setStationNum(station.getStationNum());
         light.setQueueId("" + StrUtils.snowId());
         light.setColorLight(color);
         light.setFlashTimes(times);
         light.setPacketSn(StrUtils.shortId());
-        light.setTagCode(StrUtils.subAfterStr(tag.getTagCode(), 10));
         log.info("主题：{}  内容:{}", light.sendAddr(), JSON.toJSONString(light, SerializerFeature.NotWriteDefaultValue));
         mqttService.send(light.sendAddr(), JSON.toJSONBytes(light));
 
         return "SUCCESS";
+    }
+
+    @SuccessHandle(1)
+    @GetMapping("/light")
+    public Object tagUpgrade(String tagCode) {
+        String pre = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
+        TagUpgrade upgrade = new TagUpgrade();
+        upgrade.setStationNum("888");
+        upgrade.setBinUrl(pre + "/upgrade/202302060950.bin");
+        upgrade.setEptScreenSize("2.9");
+        upgrade.setFwCode("1.0.1");
+        List<TagUpgrade.TagsCode> tags = new ArrayList<>();
+        tags.add(new TagUpgrade.TagsCode(tagCode));
+        upgrade.setTags(tags);
+        log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, SerializerFeature.NotWriteDefaultValue));
+        if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, SerializerFeature.NotWriteDefaultValue))) {
+            return "SUCCESS";
+        }
+        return "ERROR";
     }
 }

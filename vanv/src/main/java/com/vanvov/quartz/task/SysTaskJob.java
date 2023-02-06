@@ -1,6 +1,8 @@
 package com.vanvov.quartz.task;
 
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson.TypeReference;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.OnlineStatus;
@@ -16,11 +18,17 @@ import com.vanvov.modules.v2.common.utils.StrUtils;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -94,7 +102,7 @@ public class SysTaskJob {
             TagSend topic = redisCache.getCacheObject(key);
             if (topic == null) {
                 // 没有对应的下发数据,标记为为已删除
-                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).set(EptSendQueue::getUpdateBy, "SYSTEM").eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
                 return;
             }
             // 重发次数
@@ -106,30 +114,66 @@ public class SysTaskJob {
                 return;
             }
             // 更新为已发送
-            queueService.lambdaUpdate().set(EptSendQueue::getRetryTimes, retryTimes).set(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getUpdateBy, "SYSTEM").eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+            queueService.lambdaUpdate().set(EptSendQueue::getRetryTimes, retryTimes).set(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).set(EptSendQueue::getSendTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
         });
     }
 
-    public synchronized void func() {
-        String[] tags = new String[]{"220729002032068171", "220729002032068173", "220729002032068174", "220729002032068175", "220729002032068180", "220729002032068181", "220729002032068184", "220729002032068187", "220729002032068189", "220729002032068190", "220729002032068192"};
-        String str = "{\"action\":\"priceTagUpdate\",\"imageStr\":\"http://47.104.145.175:8080/profile/upload/tag/1613467838465998849_1.bmp#http://47.104.145.175:8080/profile/upload/tag/1613467838465998849_2.bmp\",\"packetSn\":9527,\"stationNum\":\"888\",\"status\":0}";
 
-        TagSend topic = JSON.parseObject(str, TagSend.class);
-        RedisTemplate redisTemplate = redisCache.redisTemplate;
-        for (String s : tags) {
-            String tagCode = StrUtils.subAfterStr(s, 10);
-            topic.setTagCode(tagCode);
-            topic.setQueueId(String.valueOf(StrUtils.snowId()));
-            log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
-            if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
-                String key = "test_" + topic.getStationNum() + "_" + tagCode;
+    private final HashMap<String, JSONObject> files = new HashMap<>();
 
-                if (!redisTemplate.hasKey(key)) {
-                    log.info("价签:{} 加入redis统计", tagCode);
-                    redisTemplate.opsForValue().set(key, 1);
-                    redisTemplate.opsForValue().set("test_count_" + tagCode, 0);
-                } else {
-                    redisTemplate.opsForValue().increment(key, 1);
+    /**
+     * @param file 读取文件路径
+     */
+    public synchronized void func(String file) {
+        if (StringUtils.isBlank(file)) return;
+
+        if (!files.containsKey(file)) {
+            try (InputStream in = (file.equalsIgnoreCase("cache")) ? getClass().getClassLoader().getResourceAsStream("cache.json") : Files.newInputStream(Paths.get(file))) {
+                if (in == null) throw new IOException("inputStream is null");
+
+                byte[] bytes = new byte[1024];
+                int len;
+                StringBuilder builder = new StringBuilder();
+                while ((len = in.read(bytes)) != -1) {
+                    builder.append(new String(bytes, 0, len));
+                }
+                String str = builder.toString();
+                JSONObject object = JSON.parseObject(str);
+                files.put(file, object);
+            } catch (IOException e) {
+                files.put(file, null);
+            }
+        }
+
+        if (files.containsKey(file) && files.get(file) != null) {
+            JSONObject object = files.get(file);
+
+            String photo = object.getString("photo");
+
+            String num = object.getString("num");
+            List<String> id = object.getObject("id", new TypeReference<List<String>>() {});
+
+            RedisTemplate redisTemplate = redisCache.redisTemplate;
+            TagSend topic;
+            for (String s : id) {
+                topic = new TagSend(s);
+                topic.setQueueId(String.valueOf(StrUtils.snowId()));
+                topic.setPacketSn(9527);
+                topic.setImageStr(photo);
+                topic.setStatus((byte) 0);
+                topic.setStationNum(num);
+                log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
+                if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
+                    String tagCode = topic.getTagCode();
+
+                    String key = "test_" + topic.getStationNum() + "_" + tagCode;
+                    if (!redisTemplate.hasKey(key)) {
+                        log.info("价签:{} 加入redis统计", tagCode);
+                        redisTemplate.opsForValue().set(key, 1);
+                        redisTemplate.opsForValue().set("test_count_" + tagCode, 0);
+                    } else {
+                        redisTemplate.opsForValue().increment(key, 1);
+                    }
                 }
             }
         }

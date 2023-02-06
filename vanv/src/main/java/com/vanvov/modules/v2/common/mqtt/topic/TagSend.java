@@ -1,5 +1,6 @@
 package com.vanvov.modules.v2.common.mqtt.topic;
 
+import com.vanvov.modules.v2.common.utils.StrUtils;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -35,8 +36,9 @@ public class TagSend extends Topic {
      */
     private byte status;
 
-    public TagSend() {
+    public TagSend(String tagCode) {
         super("priceTagUpdate");
+        this.tagCode = StrUtils.subAfterStr(tagCode, 10);
     }
 
     @Override

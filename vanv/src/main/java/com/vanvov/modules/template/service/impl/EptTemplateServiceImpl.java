@@ -11,7 +11,8 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.common.utils.file.ImageDrawUtils;
+import com.vanvov.common.utils.paint.ImageDrawUtils;
+import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
@@ -130,7 +131,6 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 throw new CustomI18nException("input.exists.data", stage.getName());
             }
             id = StrUtils.snowId();
-            template.setTemplateStatus("0");
         }
         template.setTemplateId(id);
         // 生成预览图
@@ -166,9 +166,9 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         // 绘制静态部分
         EptCanvas canvas = json.getStage();
         // 画布
-        BufferedImage buffer = ImageDrawUtils.drawCanvas(canvas.getWidth(), canvas.getHeight());
+        BufferedImage buffer = ImageUtils.createWhiteBufferImage(canvas.getWidth(), canvas.getHeight());
         // 静态组件
-        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawPubShape(json.getTemplateList(), canvas);
+        List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList());
         // 翻转角度
         final int degree = sendService.degree(canvas.getResolutionId());
         // 转byte数组复用
@@ -195,9 +195,9 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 try {
                     Map<String, Object> obj = goodsUtils.goodsExpands(eptGoods);
                     // 绘制动态部分
-                    templateBytesList.addAll(ImageDrawUtils.drawPrivateShape(json.getTemplateList(), canvas, obj));
+                    templateBytesList.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj));
                     // 渲染模板
-                    image = ImageDrawUtils.drawBytesToCanvas(bytes, templateBytesList);
+                    image = ImageDrawUtils.drawBytesToCanvas(canvas, bytes, templateBytesList);
                     // 图片
                     String src = sendService.tagFile(tag.getTagId(), image);
                     // 设置价签预览图
@@ -224,7 +224,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                     return;
                 }
 
-                String str = sendService.tagBitFile(tag.getTagId(), image, degree, canvas.getDeviceColor());
+                String str = sendService.tagBitFile(tag.getTagId(), image, canvas.getDeviceColor(), degree);
 
                 sendService.sendTagImage(eptGoods, tag, num, str);
 
