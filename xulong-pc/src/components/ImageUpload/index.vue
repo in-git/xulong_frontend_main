@@ -109,7 +109,6 @@ export default {
     top: 0;
     width: 100%;
     background-color: rgba(0, 0, 0, 0.5);
-    transition: all 0.3s;
   }
   &:hover .mask {
     opacity: 1;

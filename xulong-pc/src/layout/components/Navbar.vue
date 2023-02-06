@@ -221,8 +221,6 @@ export default {
 
       &.hover-effect {
         cursor: pointer;
-        transition: background 0.3s;
-
         &:hover {
           background: rgba(0, 0, 0, 0.025);
         }

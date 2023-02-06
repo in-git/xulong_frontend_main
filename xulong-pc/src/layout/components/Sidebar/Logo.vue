@@ -43,9 +43,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.sidebarLogoFade-enter-active {
-  transition: opacity 1.5s;
-}
+// .sidebarLogoFade-enter-active {
+//   transition: opacity 1.5s;
+// }
 
 .sidebarLogoFade-enter,
 .sidebarLogoFade-leave-to {

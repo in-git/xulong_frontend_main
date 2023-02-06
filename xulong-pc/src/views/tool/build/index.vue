@@ -536,7 +536,6 @@ $lighterBlue: #409EFF;
     display: inline-block;
     width: 48%;
     margin: 1%;
-    transition: transform 0ms !important;
   }
 }
 .components-draggable{
