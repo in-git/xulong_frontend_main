@@ -1,6 +1,5 @@
 package com.vanvov.modules.priceTag.controller;
 
-import cn.hutool.core.date.LocalDateTimeUtil;
 import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
@@ -64,7 +63,6 @@ import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.time.LocalDate;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -320,7 +318,7 @@ public class EptPriceTagController {
         if ("firmware".equals(type)) {
             try {
                 FileUploadUtils.assertAllowed(file, MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION);
-                FileUtils.writeFile(VanvConfig.getUpgradePath(), LocalDateTimeUtil.format(LocalDate.now(), "yyyyMMdd"), "bin", file.getBytes());
+                FileUtils.writeFile(VanvConfig.getUpgradePath(), "202302060950"/*LocalDateTimeUtil.format(LocalDate.now(), "yyyyMMdd")*/, "bin", file.getBytes());
                 return "SUCCESS";
             } catch (IOException | InvalidExtensionException e) {
                 throw new CustomI18nException("upload.file.error", e);
