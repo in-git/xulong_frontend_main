@@ -11,7 +11,8 @@ import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.common.utils.file.ImageDrawUtils;
+import com.vanvov.common.utils.paint.ImageDrawUtils;
+import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.json.EptBarCode;
 import com.vanvov.modules.template.json.EptQrCode;
@@ -176,7 +177,7 @@ public class EptTemplateController {
     public Object previewBarCode(@NotEmpty(message = "条形码定义数据不能为空") @RequestBody EptBarCode json) {
         BufferedImage bufferedImage;
         try {
-            bufferedImage = ImageDrawUtils.drawBarCode(json);
+            bufferedImage = ImageUtils.drawBarCode(json);
         } catch (WriterException e) {
             throw new CustomI18nException("template.draw.barcode.err", e);
         }
@@ -194,7 +195,7 @@ public class EptTemplateController {
     public Object previewQrCode(@NotEmpty(message = "二维码定义数据不能为空") @RequestBody EptQrCode json) {
         BufferedImage bufferedImage;
         try {
-            bufferedImage = ImageDrawUtils.drawQRCode(json);
+            bufferedImage = ImageUtils.drawQRCode(json);
         } catch (WriterException e) {
             throw new CustomI18nException("template.draw.qrcode.err", e);
         }

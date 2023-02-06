@@ -12,7 +12,8 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.common.utils.file.ImageDrawUtils;
+import com.vanvov.common.utils.paint.ImageUtils;
+import com.vanvov.common.utils.paint.SnakeRGB;
 import com.vanvov.modules.v2.common.annotation.SuccessHandle;
 import com.vanvov.modules.v2.common.utils.FileUtils;
 import lombok.RequiredArgsConstructor;
@@ -170,11 +171,11 @@ public class EptSysController {
         if (data == null || data.isEmpty() || StringUtils.isBlank(data.getString("str"))) {
             throw new CustomException("upload data not be null");
         }
-        BufferedImage image = ImageDrawUtils.drawImageByBase64(data.getString("str"));
+        BufferedImage image = ImageUtils.readBufferedImage(data.getString("str"));
 
         BufferedImage buffer = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
-        Integer color = Optional.ofNullable(data.getString("color")).map(ImageDrawUtils::targetPalette).orElse(ImageDrawUtils.PALETTE_BWR);
-        ImageDrawUtils.floydSteinberg(image, buffer, color);
+        SnakeRGB.SnakeColor color = Optional.ofNullable(data.getString("color")).map(SnakeRGB::str2snakeColor).orElse(SnakeRGB.SnakeColor.BLACK_WITHE);
+        SnakeRGB.floydSteinberg(image, buffer, color);
 
         return ImgUtil.toBase64DataUri(buffer, "bmp");
     }

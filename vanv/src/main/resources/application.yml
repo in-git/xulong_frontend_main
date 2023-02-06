@@ -5,7 +5,7 @@ vanv:
   # 版本
   version: ${system.version}
   # 版权年份
-  copyrightYear: 2021
+  copyrightYear: 2022
   # 文件路径，使用jvm系统变量，兼容windows和linux
   # （微信）morphy：无须事先创建，（若不存在）代码会自动创建（对于Win平台，会从运行时的驱动器的根开始创建）
   profile: /home/epts
@@ -89,7 +89,7 @@ spring:
   # https://www.cnblogs.com/itplay/p/10974701.html
   flyway:
     # 启用或禁用 flyway
-    enabled: false
+    enabled: true
     # 禁止flyway执行 清空数据库操作
     clean-disabled: true
     # 如果数据库不是空表，需要设置成 true，否则启动报错

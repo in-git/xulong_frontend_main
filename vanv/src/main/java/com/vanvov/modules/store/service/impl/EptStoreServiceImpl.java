@@ -137,7 +137,11 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
     public boolean updateStoreAccount(EptStoreVo vo) {
         // 更新账号或密码
         if (StringUtils.isNotBlank(vo.getUsername()) || StringUtils.isNotBlank(vo.getPassword())) {
-            LambdaUpdateChainWrapper<SysUser> update = userService.lambdaUpdate().set(StringUtils.isNotBlank(vo.getUsername()), SysUser::getUserName, vo.getUsername()).set(StringUtils.isNotBlank(vo.getPassword()), SysUser::getPassword, SecurityUtils.encryptPassword(vo.getPassword())).eq(SysUser::getUserId, vo.getUserId());
+            String encrypt = "";
+            if (StringUtils.isNotBlank(vo.getPassword())) {
+                encrypt = SecurityUtils.encryptPassword(vo.getPassword());
+            }
+            LambdaUpdateChainWrapper<SysUser> update = userService.lambdaUpdate().set(StringUtils.isNotBlank(vo.getUsername()), SysUser::getUserName, vo.getUsername()).set(StringUtils.isNotBlank(encrypt), SysUser::getPassword, encrypt).eq(SysUser::getUserId, vo.getUserId());
 
             if (!update.update()) {
                 throw new CustomException("can't update password!");

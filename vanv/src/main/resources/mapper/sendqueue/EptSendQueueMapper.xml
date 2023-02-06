@@ -26,7 +26,9 @@
     <!-- 列表字段 -->
     <sql id="selectEptSendQueueVo">
         queue_id
-        , tag_code , goods_id , goods_name , bar_code , retail_price , station_num , send_time , done_time , packet_sn , dept_id,status , retry_times , tag_resolution  , create_by , create_time , update_by , update_time     </sql>
+        , tag_code , goods_id , goods_name , bar_code , retail_price , station_num , send_time , done_time , packet_sn ,
+        dept_id,status , retry_times , tag_resolution , create_by , create_time
+    </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
         select
@@ -65,6 +67,6 @@
         select COUNT(queue_id)
         from ept_send_queue
         where status = '0'
-          and station_num = #{station_num}
+        and station_num = #{station_num}
     </select>
 </mapper>

@@ -1,4 +1,4 @@
-package com.vanvov.common.utils;
+package com.vanvov.common.utils.paint;
 
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.EncodeHintType;
@@ -60,7 +60,7 @@ public class QRCodeFullWriter implements Writer {
 
                     CtMethod cm = ctClass.getDeclaredMethod("chooseVersion");
                     ctClass.removeMethod(cm);
-                    String method = "private static com.google.zxing.qrcode.decoder.Version chooseVersion(int numInputBits, com.google.zxing.qrcode.decoder.ErrorCorrectionLevel ecLevel) throws com.google.zxing.WriterException { return com.vanvov.common.utils.QRCodeFullWriter.chooseVersion(numInputBits,ecLevel); }";
+                    String method = "private static com.google.zxing.qrcode.decoder.Version chooseVersion(int numInputBits, com.google.zxing.qrcode.decoder.ErrorCorrectionLevel ecLevel) throws com.google.zxing.WriterException { return com.vanvov.common.utils.draw.QRCodeFullWriter.chooseVersion(numInputBits,ecLevel); }";
                     CtMethod make = CtMethod.make(method, ctClass);
                     ctClass.addMethod(make);
 
@@ -119,8 +119,4 @@ public class QRCodeFullWriter implements Writer {
             throw new IllegalArgumentException("Requested dimensions are too small: " + width + 'x' + height);
         }
     }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 543453b40097b76d31985e82d3c493912f036b24

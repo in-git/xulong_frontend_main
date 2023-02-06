@@ -5,7 +5,8 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.google.zxing.WriterException;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.common.utils.file.ImageDrawUtils;
+import com.vanvov.common.utils.paint.ImageDrawUtils;
+import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -110,18 +111,18 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 绘制静态部分
         EptCanvas canvas = json.getStage();
         // 画布
-        BufferedImage image = ImageDrawUtils.drawCanvas(canvas.getWidth(), canvas.getHeight());
+        BufferedImage image = ImageUtils.createWhiteBufferImage(canvas.getWidth(), canvas.getHeight());
         // 静态组件
-        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawPubShape(json.getTemplateList(), canvas);
+        List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList());
         try {
             // 绘制动态部分
-            templateBytes.addAll(ImageDrawUtils.drawPrivateShape(json.getTemplateList(), canvas, obj));
+            templateBytes.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj));
         } catch (WriterException e) {
             System.gc();
             throw new CustomI18nException("other.template.render.err", e);
         }
         // 渲染模板
-        ImageDrawUtils.drawBytesToCanvas(image, templateBytes);
+        ImageDrawUtils.drawBytesToCanvas(canvas, image, templateBytes);
         // 图片
         String src = sendService.tagFile(tag.getTagId(), image);
         tag.setImgSrc(src);
@@ -140,7 +141,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 翻转角度
         int degree = sendService.degree(tag.getTagResolution());
 
-        String str = sendService.tagBitFile(tag.getTagId(), image, degree, canvas.getDeviceColor());
+        String str = sendService.tagBitFile(tag.getTagId(), image, canvas.getDeviceColor(), degree);
 
         sendService.sendTagImage(eptGoods, tag, station.getStationNum(), str);
     }
@@ -216,19 +217,19 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                     // 绘制静态部分
                     EptCanvas canvas = json.getStage();
                     // 画布
-                    BufferedImage image = ImageDrawUtils.drawCanvas(canvas.getWidth(), canvas.getHeight());
+                    BufferedImage image = ImageUtils.createWhiteBufferImage(canvas.getWidth(), canvas.getHeight());
                     // 静态组件
-                    List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawPubShape(json.getTemplateList(), canvas);
+                    List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList());
                     try {
                         // 绘制动态部分
-                        templateBytes.addAll(ImageDrawUtils.drawPrivateShape(json.getTemplateList(), canvas, obj));
+                        templateBytes.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj));
                     } catch (WriterException e) {
                         System.gc();
                         log.error("模板渲染出错，请联系管理员", e);
                         return;
                     }
                     // 渲染模板
-                    ImageDrawUtils.drawBytesToCanvas(image, templateBytes);
+                    ImageDrawUtils.drawBytesToCanvas(canvas, image, templateBytes);
                     // 图片
                     String src = sendService.tagFile(tag.getTagId(), image);
                     tag.setImgSrc(src);
@@ -244,7 +245,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                     // 翻转角度
                     int degree = sendService.degree(tag.getTagResolution());
 
-                    String str = sendService.tagBitFile(tag.getTagId(), image, degree, canvas.getDeviceColor());
+                    String str = sendService.tagBitFile(tag.getTagId(), image, canvas.getDeviceColor(), degree);
 
                     sendService.sendTagImage(eptGoods, tag, station.getStationNum(), str);
 
