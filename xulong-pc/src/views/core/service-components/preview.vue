@@ -72,6 +72,7 @@ import { saveTpl, editTpl, batchUpdateByTpl } from "@/api/template/template";
 import { mapGetters } from "vuex";
 import { togglePreview } from "../mixin/addon.store";
 import { setStage } from "../mixin/store";
+import { uuid } from '../mixin/utils';
 export default {
   data() {
     return {
@@ -111,9 +112,6 @@ export default {
     },
     /* 添加模板 */
     saveTpl() {
-      // setStage.call(this, {
-      //   imgSrc: this.preview.src,
-      // });
       this.templateList.forEach((item) => {
         if (item.type === "image" && item.cache) {
           item.cache = {
@@ -132,9 +130,14 @@ export default {
           if (res.code === 200) {
             this.closeThisPage();
             this.$message.success("添加成功");
+            console.log(this);
+            setStage.call(this,{
+              id:uuid()
+            })
           }
         })
-        .catch(() => {
+        .catch((e) => {
+          console.log(e);
           this.$message.error("保存出错");
         });
     },
