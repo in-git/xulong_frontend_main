@@ -207,7 +207,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        :label="t['操作']"
+        :label="tc['操作']"
         align="center"
         class-name="small-padding fixed-width"
       >

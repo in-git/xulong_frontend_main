@@ -109,11 +109,10 @@
     </base-container>
     <div class="flex mb-4 gc-4 align-center">
       <span class="ml-4 my-2">
-        <span>共计</span>
+        <span>{{ t["数量"] }}</span>
         <el-tag v-text="queryParams.total"></el-tag>
-        <span>个价签</span>
       </span>
-      <el-tooltip effect="dark" content="快捷键ctrl+a" placement="top-start">
+      <el-tooltip effect="dark" :content="t['快捷键ctrl+a']" placement="top-start">
         <div class="ml-4 flex align-center">
           <span v-if="isSelectAll"> {{ t["反选"] }} </span>
           <span v-else>{{ t["全选"] }}</span>

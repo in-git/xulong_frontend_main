@@ -148,7 +148,7 @@ export default {
   created() {
     this.t = this.$t("价签管理");
     this.tc = this.$t("公共模块");
-
+    console.log(this.t['未绑定基站']);
     this.listResolution();
     this.getStationList();
     this.getList();
@@ -414,7 +414,8 @@ export default {
     comColumns() {
       return this.columns.filter((item) => {
         item.label = this.t[item.label];
-        return item;
+        if (!!item.label)
+          return item;
       });
     },
   },
