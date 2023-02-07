@@ -192,6 +192,14 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(value = 1)
     @NumberFormat("##.##")
     private BigDecimal rate;
+
+    /**
+     * 固件版本
+     */
+    @ApiModelProperty("固件版本")
+    @FieldExecuteAttr(value = 1)
+    @NumberFormat("##.##")
+    private String fwVersion;
     /**
      * 门店
      */

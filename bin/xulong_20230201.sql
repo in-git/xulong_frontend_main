@@ -1,8 +1,8 @@
 -- MySQL dump 10.19  Distrib 10.3.36-MariaDB, for debian-linux-gnu (x86_64)
 --
--- Host: localhost    Database: xulong_dev
+-- Host: 192.168.0.31    Database: xulong_dev
 -- ------------------------------------------------------
--- Server version	10.3.36-MariaDB-0+deb10u2
+-- Server version	5.7.22
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -14,6 +14,26 @@
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `ept_firmware`
+--
+
+DROP TABLE IF EXISTS `ept_firmware`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `ept_firmware` (
+  `firmware_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `file_name` varchar(100) NOT NULL COMMENT '固件名称',
+  `resolution_id` bigint(20) NOT NULL COMMENT '尺寸ID',
+  `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`firmware_id`),
+  UNIQUE KEY `ept_firmware_version_un` (`file_name`),
+  KEY `ept_firmware_version_FK` (`resolution_id`),
+  CONSTRAINT `ept_firmware_version_FK` FOREIGN KEY (`resolution_id`) REFERENCES `ept_resolution` (`resolution_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='固件版本';
+/*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Table structure for table `ept_goods`
@@ -35,9 +55,9 @@ CREATE TABLE `ept_goods` (
   `goods_photo` varchar(200) DEFAULT NULL COMMENT '商品图片(多张用分号隔开)',
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_by` varchar(64) DEFAULT NULL COMMENT '更新者',
-  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`goods_id`) USING BTREE,
   UNIQUE KEY `AK_bar_code` (`dept_id`,`bar_code`) USING BTREE,
   KEY `ept_goods_name_index` (`goods_name`)
@@ -77,9 +97,9 @@ CREATE TABLE `ept_goods_field` (
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
   `remark` varchar(100) DEFAULT NULL COMMENT '备注',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_by` varchar(64) DEFAULT NULL COMMENT '更新者',
-  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`field_id`) USING BTREE,
   UNIQUE KEY `AK_field_code` (`field_code`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='商品字段管理';
@@ -96,13 +116,13 @@ CREATE TABLE `ept_price_tag` (
   `tag_id` bigint(20) NOT NULL COMMENT '价签Id',
   `tag_code` varchar(18) NOT NULL COMMENT '价签code',
   `goods_id` bigint(20) DEFAULT NULL COMMENT '商品Id',
-  `template_id` bigint(20) DEFAULT NULL COMMENT '模板Id',
   `station_id` bigint(20) NOT NULL COMMENT '所属基站/网关',
+  `template_id` bigint(20) DEFAULT NULL COMMENT '模板Id',
   `mac` varchar(50) DEFAULT NULL COMMENT 'MAC地址',
   `tag_resolution` bigint(20) NOT NULL COMMENT '分辨率（尺寸）',
   `tag_color` varchar(15) NOT NULL COMMENT '价签颜色',
   `tag_model` varchar(20) DEFAULT NULL COMMENT '价签型号',
-  `rssi` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT '信号强度（0-100）',
+  `rssi` tinyint(3) unsigned NOT NULL DEFAULT '0' COMMENT '信号强度（0-100）',
   `binding_time` datetime DEFAULT NULL COMMENT '绑定时间',
   `last_update_time` datetime DEFAULT NULL COMMENT '最近刷新时间',
   `last_online_time` datetime DEFAULT NULL COMMENT '最后在线时间',
@@ -113,10 +133,11 @@ CREATE TABLE `ept_price_tag` (
   `soc` float(5,2) DEFAULT NULL COMMENT '剩余电量',
   `power` float(5,2) DEFAULT NULL COMMENT '功率',
   `rate` float(5,2) DEFAULT NULL COMMENT '速率',
+  `fw_version` varchar(20) DEFAULT NULL COMMENT '固件版本',
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
   `remark` varchar(50) DEFAULT NULL COMMENT '备注',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   PRIMARY KEY (`tag_id`) USING BTREE,
   UNIQUE KEY `AK_tag_code` (`tag_code`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='价签管理';
@@ -131,18 +152,18 @@ DROP TABLE IF EXISTS `ept_resolution`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `ept_resolution` (
   `resolution_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
-  `width` smallint(10) NOT NULL DEFAULT 0 COMMENT '宽度',
-  `height` smallint(10) NOT NULL DEFAULT 0 COMMENT '高度',
+  `width` smallint(10) NOT NULL DEFAULT '0' COMMENT '宽度',
+  `height` smallint(10) NOT NULL DEFAULT '0' COMMENT '高度',
   `scale` float(5,2) DEFAULT NULL COMMENT '缩放比例（%）',
   `dpi` smallint(6) DEFAULT NULL COMMENT '价签DPI',
   `description` varchar(50) DEFAULT NULL COMMENT '尺寸描述',
-  `to_rotate` tinyint(1) NOT NULL DEFAULT 0 COMMENT '是否需要翻转（0：无须；1：需要）',
+  `to_rotate` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否需要翻转（0：无须；1：需要）',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_by` varchar(64) DEFAULT NULL COMMENT '更新者',
-  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`resolution_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1620348894927826947 DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -169,7 +190,7 @@ CREATE TABLE `ept_send_queue` (
   `err_reason` varchar(50) DEFAULT NULL COMMENT '下发异常原因',
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   PRIMARY KEY (`queue_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='下发队列';
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -192,9 +213,9 @@ CREATE TABLE `ept_station` (
   `send_times` int(11) DEFAULT NULL COMMENT '下发次数',
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_by` varchar(64) DEFAULT NULL COMMENT '更新者',
-  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`station_id`) USING BTREE,
   UNIQUE KEY `AK_station_num` (`dept_id`,`station_num`) USING BTREE,
   UNIQUE KEY `AK_station_mac` (`mac`) USING BTREE
@@ -210,13 +231,13 @@ DROP TABLE IF EXISTS `ept_store`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `ept_store` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `parent_id` bigint(20) NOT NULL DEFAULT 0 COMMENT '总店ID',
+  `parent_id` bigint(20) NOT NULL DEFAULT '0' COMMENT '总店ID',
   `store_name` varchar(100) NOT NULL DEFAULT '' COMMENT '门店名称',
   `store_manager` varchar(20) NOT NULL DEFAULT '' COMMENT '管理人员',
   `telephone` varchar(11) NOT NULL DEFAULT '' COMMENT '联系电话',
-  `equipment_count` int(11) NOT NULL DEFAULT 0 COMMENT '门店设备数',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
-  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  `equipment_count` int(11) NOT NULL DEFAULT '0' COMMENT '门店设备数',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
   UNIQUE KEY `AK_store_name` (`store_name`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1608743793750626306 DEFAULT CHARSET=utf8mb4 COMMENT='门店';
@@ -234,14 +255,14 @@ CREATE TABLE `ept_template` (
   `template_name` varchar(20) NOT NULL COMMENT '模板名称',
   `template_resolution` bigint(20) NOT NULL COMMENT '价签分辨率（尺寸）',
   `template_color` varchar(5) NOT NULL COMMENT '价签颜色',
-  `template_data` longtext DEFAULT NULL COMMENT '模板绘制数据',
-  `scale` float(5,2) DEFAULT 1.00 COMMENT '缩放比例',
+  `template_data` longtext COMMENT '模板绘制数据',
+  `scale` float(5,2) DEFAULT '1.00' COMMENT '缩放比例',
   `img_src` varchar(150) DEFAULT NULL COMMENT '模板图片(URL)',
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_by` varchar(64) DEFAULT NULL COMMENT '更新者',
-  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`template_id`) USING BTREE,
   UNIQUE KEY `AK_template_name` (`template_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='模板管理表';
@@ -262,7 +283,7 @@ CREATE TABLE `flyway_schema_history` (
   `script` varchar(1000) NOT NULL,
   `checksum` int(11) DEFAULT NULL,
   `installed_by` varchar(100) NOT NULL,
-  `installed_on` timestamp NOT NULL DEFAULT current_timestamp(),
+  `installed_on` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `execution_time` int(11) NOT NULL,
   `success` tinyint(1) NOT NULL,
   PRIMARY KEY (`installed_rank`),
@@ -294,11 +315,11 @@ CREATE TABLE `gen_table` (
   `gen_path` varchar(200) DEFAULT '/' COMMENT '生成路径（不填默认项目路径）',
   `options` varchar(1000) DEFAULT NULL COMMENT '其它生成选项',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_by` varchar(64) DEFAULT NULL COMMENT '更新者',
-  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`table_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='代码生成业务';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='代码生成业务';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -328,11 +349,11 @@ CREATE TABLE `gen_table_column` (
   `dict_type` varchar(200) DEFAULT '' COMMENT '字典类型',
   `sort` int(11) DEFAULT NULL COMMENT '排序',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_by` varchar(64) DEFAULT NULL COMMENT '更新者',
-  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`column_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=133 DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='代码生成业务表字段';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='代码生成业务表字段';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -346,7 +367,7 @@ CREATE TABLE `qrtz_blob_triggers` (
   `sched_name` varchar(120) NOT NULL,
   `trigger_name` varchar(200) NOT NULL,
   `trigger_group` varchar(200) NOT NULL,
-  `blob_data` blob DEFAULT NULL,
+  `blob_data` blob,
   PRIMARY KEY (`sched_name`,`trigger_name`,`trigger_group`) USING BTREE,
   CONSTRAINT `qrtz_blob_triggers_ibfk_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC;
@@ -427,7 +448,7 @@ CREATE TABLE `qrtz_job_details` (
   `is_nonconcurrent` varchar(1) NOT NULL,
   `is_update_data` varchar(1) NOT NULL,
   `requests_recovery` varchar(1) NOT NULL,
-  `job_data` blob DEFAULT NULL,
+  `job_data` blob,
   PRIMARY KEY (`sched_name`,`job_name`,`job_group`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -545,7 +566,7 @@ CREATE TABLE `qrtz_triggers` (
   `end_time` bigint(20) DEFAULT NULL,
   `calendar_name` varchar(200) DEFAULT NULL,
   `misfire_instr` smallint(6) DEFAULT NULL,
-  `job_data` blob DEFAULT NULL,
+  `job_data` blob,
   PRIMARY KEY (`sched_name`,`trigger_name`,`trigger_group`) USING BTREE,
   KEY `sched_name` (`sched_name`,`job_name`,`job_group`) USING BTREE,
   CONSTRAINT `qrtz_triggers_ibfk_1` FOREIGN KEY (`sched_name`, `job_name`, `job_group`) REFERENCES `qrtz_job_details` (`sched_name`, `job_name`, `job_group`)
@@ -566,9 +587,9 @@ CREATE TABLE `sys_config` (
   `config_value` varchar(100) DEFAULT '' COMMENT '参数键值',
   `config_type` char(1) DEFAULT 'N' COMMENT '系统内置（Y是 N否）',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_by` varchar(64) DEFAULT NULL COMMENT '更新者',
-  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `remark` varchar(100) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`config_id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='参数配置表';
@@ -583,18 +604,18 @@ DROP TABLE IF EXISTS `sys_dept`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `sys_dept` (
   `dept_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '机构id',
-  `parent_id` bigint(20) DEFAULT 0 COMMENT '父机构id',
+  `parent_id` bigint(20) DEFAULT '0' COMMENT '父机构id',
   `ancestors` varchar(50) DEFAULT '' COMMENT '祖级列表',
   `dept_name` varchar(30) DEFAULT '' COMMENT '机构名称',
-  `order_num` int(11) DEFAULT 0 COMMENT '显示顺序',
+  `order_num` int(11) DEFAULT '0' COMMENT '显示顺序',
   `leader` varchar(20) DEFAULT NULL COMMENT '负责人',
   `phone` varchar(11) DEFAULT NULL COMMENT '联系电话',
   `email` varchar(50) DEFAULT NULL COMMENT '邮箱',
   `status` char(1) DEFAULT '0' COMMENT '机构状态（0正常 1停用）',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_by` varchar(64) DEFAULT NULL COMMENT '更新者',
-  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`dept_id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='机构表';
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -608,7 +629,7 @@ DROP TABLE IF EXISTS `sys_dict_data`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `sys_dict_data` (
   `dict_code` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '字典编码',
-  `dict_sort` int(11) DEFAULT 0 COMMENT '字典排序',
+  `dict_sort` int(11) DEFAULT '0' COMMENT '字典排序',
   `dict_label` varchar(100) DEFAULT '' COMMENT '字典标签',
   `dict_value` varchar(100) DEFAULT '' COMMENT '字典键值',
   `dict_type` varchar(100) DEFAULT '' COMMENT '字典类型',
@@ -617,9 +638,9 @@ CREATE TABLE `sys_dict_data` (
   `is_default` char(1) DEFAULT 'N' COMMENT '是否默认（Y是 N否）',
   `status` char(1) DEFAULT '0' COMMENT '状态（0正常 1停用）',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_by` varchar(64) DEFAULT NULL COMMENT '更新者',
-  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `remark` varchar(100) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`dict_code`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='字典数据表';
@@ -638,9 +659,9 @@ CREATE TABLE `sys_dict_type` (
   `dict_type` varchar(100) DEFAULT '' COMMENT '字典类型',
   `status` char(1) DEFAULT '0' COMMENT '状态（0正常 1停用）',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_by` varchar(64) DEFAULT NULL COMMENT '更新者',
-  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `remark` varchar(100) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`dict_id`) USING BTREE,
   UNIQUE KEY `dict_type` (`dict_type`) USING BTREE
@@ -664,12 +685,12 @@ CREATE TABLE `sys_job` (
   `concurrent` char(1) DEFAULT '1' COMMENT '是否并发执行（0允许 1禁止）',
   `status` char(1) DEFAULT '0' COMMENT '状态（0正常 1暂停）',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_by` varchar(64) DEFAULT NULL COMMENT '更新者',
-  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `remark` varchar(100) DEFAULT '' COMMENT '备注信息',
   PRIMARY KEY (`job_id`,`job_name`,`job_group`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=106 DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='定时任务调度表';
+) ENGINE=InnoDB AUTO_INCREMENT=105 DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='定时任务调度表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -684,9 +705,9 @@ CREATE TABLE `sys_job_log` (
   `job_name` varchar(64) NOT NULL COMMENT '任务名称',
   `job_group` varchar(64) NOT NULL COMMENT '任务组名',
   `invoke_target` varchar(100) NOT NULL COMMENT '调用目标字符串',
-  `job_message` text DEFAULT NULL COMMENT '日志信息',
+  `job_message` text COMMENT '日志信息',
   `status` char(1) DEFAULT '0' COMMENT '执行状态（0正常 1失败）',
-  `exception_info` text DEFAULT NULL COMMENT '异常信息',
+  `exception_info` text COMMENT '异常信息',
   `create_time` datetime DEFAULT NULL COMMENT '创建时间',
   PRIMARY KEY (`job_log_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='定时任务调度日志表';
@@ -710,7 +731,7 @@ CREATE TABLE `sys_logininfor` (
   `msg` varchar(255) DEFAULT '' COMMENT '提示消息',
   `login_time` datetime DEFAULT NULL COMMENT '访问时间',
   PRIMARY KEY (`info_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='系统访问记录';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='系统访问记录';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -723,21 +744,21 @@ DROP TABLE IF EXISTS `sys_menu`;
 CREATE TABLE `sys_menu` (
   `menu_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '菜单ID',
   `menu_name` varchar(50) NOT NULL COMMENT '菜单名称',
-  `parent_id` bigint(20) DEFAULT 0 COMMENT '父菜单ID',
-  `order_num` int(11) DEFAULT 0 COMMENT '显示顺序',
+  `parent_id` bigint(20) DEFAULT '0' COMMENT '父菜单ID',
+  `order_num` int(11) DEFAULT '0' COMMENT '显示顺序',
   `path` varchar(200) DEFAULT '' COMMENT '路由地址',
   `component` varchar(255) DEFAULT NULL COMMENT '组件路径',
-  `is_frame` int(11) DEFAULT 1 COMMENT '是否为外链（0是 1否）',
-  `is_cache` int(11) DEFAULT 0 COMMENT '是否缓存（0缓存 1不缓存）',
+  `is_frame` int(11) DEFAULT '1' COMMENT '是否为外链（0是 1否）',
+  `is_cache` int(11) DEFAULT '0' COMMENT '是否缓存（0缓存 1不缓存）',
   `menu_type` char(1) DEFAULT '' COMMENT '菜单类型（M目录 C菜单 F按钮）',
   `visible` char(1) DEFAULT '0' COMMENT '菜单状态（0显示 1隐藏）',
   `status` char(1) DEFAULT '0' COMMENT '菜单状态（0正常 1停用）',
   `perms` varchar(100) DEFAULT NULL COMMENT '权限标识',
   `icon` varchar(100) DEFAULT '#' COMMENT '菜单图标',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_by` varchar(64) DEFAULT NULL COMMENT '更新者',
-  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `remark` varchar(100) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`menu_id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=2116 DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='菜单权限表';
@@ -753,22 +774,22 @@ DROP TABLE IF EXISTS `sys_oper_log`;
 CREATE TABLE `sys_oper_log` (
   `oper_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '日志主键',
   `title` varchar(50) DEFAULT '' COMMENT '模块标题',
-  `business_type` int(11) DEFAULT 0 COMMENT '业务类型（0其它 1新增 2修改 3删除）',
+  `business_type` int(11) DEFAULT '0' COMMENT '业务类型（0其它 1新增 2修改 3删除）',
   `method` varchar(100) DEFAULT '' COMMENT '方法名称',
   `request_method` varchar(10) DEFAULT '' COMMENT '请求方式',
-  `operator_type` int(11) DEFAULT 0 COMMENT '操作类别（0其它 1后台用户 2手机端用户）',
+  `operator_type` int(11) DEFAULT '0' COMMENT '操作类别（0其它 1后台用户 2手机端用户）',
   `oper_name` varchar(50) DEFAULT '' COMMENT '操作人员',
   `dept_name` varchar(50) DEFAULT '' COMMENT '机构名称',
   `oper_url` varchar(255) DEFAULT '' COMMENT '请求URL',
   `oper_ip` varchar(128) DEFAULT '' COMMENT '主机地址',
   `oper_location` varchar(255) DEFAULT '' COMMENT '操作地点',
-  `oper_param` longtext DEFAULT NULL COMMENT '请求参数',
-  `json_result` longtext DEFAULT NULL COMMENT '返回参数',
-  `status` int(11) DEFAULT 0 COMMENT '操作状态（0正常 1异常）',
+  `oper_param` longtext COMMENT '请求参数',
+  `json_result` longtext COMMENT '返回参数',
+  `status` int(11) DEFAULT '0' COMMENT '操作状态（0正常 1异常）',
   `error_msg` varchar(255) DEFAULT '' COMMENT '错误消息',
   `oper_time` datetime DEFAULT NULL COMMENT '操作时间',
   PRIMARY KEY (`oper_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COMMENT='操作日志记录';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='操作日志记录';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -784,13 +805,13 @@ CREATE TABLE `sys_role` (
   `role_key` varchar(100) NOT NULL COMMENT '角色权限字符串',
   `role_sort` int(11) NOT NULL COMMENT '显示顺序',
   `data_scope` char(1) DEFAULT '1' COMMENT '数据范围（1：全部数据权限 2：自定数据权限 3：本机构数据权限 4：本机构及以下数据权限）',
-  `menu_check_strictly` tinyint(1) DEFAULT 1 COMMENT '菜单树选择项是否关联显示',
-  `dept_check_strictly` tinyint(1) DEFAULT 1 COMMENT '机构树选择项是否关联显示',
+  `menu_check_strictly` tinyint(1) DEFAULT '1' COMMENT '菜单树选择项是否关联显示',
+  `dept_check_strictly` tinyint(1) DEFAULT '1' COMMENT '机构树选择项是否关联显示',
   `status` char(1) NOT NULL COMMENT '角色状态（0正常 1停用）',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
-  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_by` varchar(64) DEFAULT NULL COMMENT '更新者',
-  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `remark` varchar(100) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`role_id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=103 DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='角色信息表';
@@ -842,7 +863,7 @@ CREATE TABLE `sys_user` (
   `avatar` varchar(100) DEFAULT '' COMMENT '头像地址',
   `password` varchar(100) DEFAULT '' COMMENT '密码',
   `status` char(1) DEFAULT '0' COMMENT '帐号状态（0正常 1停用）',
-  `dept_id` bigint(20) DEFAULT 0 COMMENT '门店ID',
+  `dept_id` bigint(20) DEFAULT '0' COMMENT '门店ID',
   `login_ip` varchar(128) DEFAULT '' COMMENT '最后登录IP',
   `login_date` datetime DEFAULT NULL COMMENT '最后登录时间',
   `create_by` varchar(64) DEFAULT '' COMMENT '创建者',
@@ -878,4 +899,4 @@ CREATE TABLE `sys_user_role` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2023-02-03 23:36:51
+-- Dump completed on 2023-02-07  8:43:19

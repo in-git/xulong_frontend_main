@@ -142,6 +142,10 @@ public class EptPriceTag implements Serializable {
      * 速率
      */
     private BigDecimal rate;
+    /**
+     * 固件版本
+     */
+    private String fwVersion;
 
     /**
      * 门店

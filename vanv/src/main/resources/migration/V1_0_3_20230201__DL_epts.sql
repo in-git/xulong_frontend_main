@@ -66,28 +66,29 @@ CREATE TABLE `ept_goods_field` (
 DROP TABLE IF EXISTS `ept_price_tag`;
 CREATE TABLE `ept_price_tag` (
   `tag_id` bigint(20) NOT NULL COMMENT '价签Id',
-  `tag_code` varchar(18)  NOT NULL COMMENT '价签code',
+  `tag_code` varchar(18) NOT NULL COMMENT '价签code',
   `goods_id` bigint(20) DEFAULT NULL COMMENT '商品Id',
-  `template_id` bigint(20) DEFAULT NULL COMMENT '模板Id',
   `station_id` bigint(20) NOT NULL COMMENT '所属基站/网关',
-  `mac` varchar(50)  DEFAULT NULL COMMENT 'MAC地址',
+  `template_id` bigint(20) DEFAULT NULL COMMENT '模板Id',
+  `mac` varchar(50) DEFAULT NULL COMMENT 'MAC地址',
   `tag_resolution` bigint(20) NOT NULL COMMENT '分辨率（尺寸）',
-  `tag_color` varchar(15)  NOT NULL COMMENT '价签颜色',
+  `tag_color` varchar(15) NOT NULL COMMENT '价签颜色',
   `tag_model` varchar(20) DEFAULT NULL COMMENT '价签型号',
   `rssi` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT '信号强度（0-100）',
   `binding_time` datetime DEFAULT NULL COMMENT '绑定时间',
   `last_update_time` datetime DEFAULT NULL COMMENT '最近刷新时间',
   `last_online_time` datetime DEFAULT NULL COMMENT '最后在线时间',
-  `status` char(1)  DEFAULT '1' COMMENT '状态（0在线 1离线）',
-  `img_src` varchar(200)  DEFAULT NULL COMMENT '价签预览图片(URL)',
+  `status` char(1) DEFAULT '1' COMMENT '状态（0在线 1离线）',
+  `img_src` varchar(200) DEFAULT NULL COMMENT '价签预览图片(URL)',
   `refresh_times` int(11) DEFAULT NULL COMMENT '刷新次数',
   `centigrade` float(5,2) DEFAULT NULL COMMENT '摄氏温度',
   `soc` float(5,2) DEFAULT NULL COMMENT '剩余电量',
   `power` float(5,2) DEFAULT NULL COMMENT '功率',
   `rate` float(5,2) DEFAULT NULL COMMENT '速率',
+  `fw_version` varchar(20) DEFAULT NULL COMMENT '固件版本',
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
-  `remark` varchar(50)  DEFAULT NULL COMMENT '备注',
-  `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',
+  `remark` varchar(50) DEFAULT NULL COMMENT '备注',
+  `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
   `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
   PRIMARY KEY (`tag_id`) USING BTREE,
   UNIQUE KEY `AK_tag_code` (`tag_code`) USING BTREE
@@ -202,3 +203,18 @@ CREATE TABLE `ept_template` (
   PRIMARY KEY (`template_id`) USING BTREE,
   UNIQUE KEY `AK_template_name` (`template_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='模板管理表';
+
+--
+-- Table structure for table `ept_firmware_version`
+--
+CREATE TABLE `ept_firmware` (
+  `firmware_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `file_name` varchar(100) NOT NULL COMMENT '固件名称',
+  `resolution_id` bigint(20) NOT NULL COMMENT '尺寸ID',
+  `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',
+  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  PRIMARY KEY (`firmware_id`),
+  UNIQUE KEY `ept_firmware_version_un` (`file_name`),
+  KEY `ept_firmware_version_FK` (`resolution_id`),
+  CONSTRAINT `ept_firmware_version_FK` FOREIGN KEY (`resolution_id`) REFERENCES `ept_resolution` (`resolution_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='固件版本';

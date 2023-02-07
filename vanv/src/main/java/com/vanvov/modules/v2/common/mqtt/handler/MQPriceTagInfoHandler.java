@@ -132,7 +132,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
             if (tmp == null || tmp.size() == 0) return;
             final long id = tmp.get(0).getTagId();
             // 更新价签在线状态
-            priceTagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.ON_LINE.getValue()).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id).update();
+            priceTagService.lambdaUpdate().set(EptPriceTag::getRssi, t.getRssi()).set(EptPriceTag::getStatus, OnlineStatus.ON_LINE.getValue()).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id).update();
 
             // 电量+温度+功率+速率
             if ("1".equals(t.getFlag())) {

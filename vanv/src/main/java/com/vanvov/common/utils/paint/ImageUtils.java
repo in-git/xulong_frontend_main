@@ -359,6 +359,7 @@ public final class ImageUtils {
      */
     public static BufferedImage drawText(EptElement element) {
         if (StringUtils.isBlank(element.getText())) return null;
+
         // 文本内容
         String text = element.getText();
         // 文本颜色
@@ -475,7 +476,6 @@ public final class ImageUtils {
                 img = img.startsWith("data:image") ? img.substring(img.indexOf(",") + 1) : img;
                 byte[] bytes = Base64.getDecoder().decode(img);
                 if (img.length() == 0) throw new CustomException("bytes size is zero!");
-
                 return ImageIO.read(new ByteArrayInputStream(bytes));
             }
         } catch (IOException e) {

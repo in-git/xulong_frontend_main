@@ -4,7 +4,6 @@ import com.google.zxing.WriterException;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.template.json.*;
-import lombok.SneakyThrows;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,7 +42,6 @@ public class ImageDrawUtils {
      * @param width  缩放宽度
      * @param height 缩放高度
      */
-    @SneakyThrows
     public static BufferedImage imageScale(BufferedImage image, int width, int height) {
         if (image == null) return null;
 
@@ -62,6 +60,27 @@ public class ImageDrawUtils {
     }
 
     /**
+     * 查找单色数量
+     *
+     * @param image 图片
+     */
+    public static int solidColor(BufferedImage image) {
+        int count = 0;
+        for (int i = 0; i < image.getWidth(); i++) {
+            for (int j = 0; j < image.getHeight(); j++) {
+                int rgb = image.getRGB(i, j);
+                int r = (rgb & 0xff0000) >> 16;
+                int g = (rgb & 0xff00) >> 8;
+                int b = (rgb & 0xff);
+                if (r < 30 && g < 30 && b < 30) count++;
+                else if (r > 225 && ((g > 225 && b > 225) || (g < 30 && b < 30))) count++;
+                else if (r > 225 && g > 225 & b < 30) count++;
+            }
+        }
+        return count;
+    }
+
+    /**
      * 绘制子元素
      *
      * @param elements 待绘制的元素
@@ -76,6 +95,7 @@ public class ImageDrawUtils {
             if ("text".equalsIgnoreCase(type) || "d-text".equalsIgnoreCase(type)) {
                 if (element.getText() == null || element.getText().length() == 0) continue;
                 BufferedImage text = ImageUtils.drawText(element);
+                if (text == null) continue;
                 eptTemplateBytes.add(new EptTemplateBytes(element, text));
                 continue;
             }
@@ -87,6 +107,7 @@ public class ImageDrawUtils {
                 eptBarCode.setHeight(element.getHeight());
 
                 BufferedImage barCode = ImageUtils.drawBarCode(eptBarCode);
+                if (barCode == null) continue;
                 eptTemplateBytes.add(new EptTemplateBytes(element, barCode));
                 continue;
             }
@@ -97,6 +118,7 @@ public class ImageDrawUtils {
                 eptQrCode.setSize(element.getWidth());
 
                 BufferedImage qrCode = ImageUtils.drawQRCode(eptQrCode);
+                if (qrCode == null) continue;
                 eptTemplateBytes.add(new EptTemplateBytes(element, qrCode));
                 continue;
             }
@@ -110,14 +132,16 @@ public class ImageDrawUtils {
             if ("image".equalsIgnoreCase(type) || "d-image".equalsIgnoreCase(type)) {
                 try {
                     BufferedImage image = ImageUtils.readBufferedImage(element.getImg());
-                    eptTemplateBytes.add(new EptTemplateBytes(element, image));
+                    if (image != null) {
+                        eptTemplateBytes.add(new EptTemplateBytes(element, image));
+                    }
                 } catch (CustomException e) {
                     log.error("element:", e);
                 }
             }
 
         }
-        return eptTemplateBytes.stream().filter(t -> t.getBuffer() != null).collect(Collectors.toList());
+        return eptTemplateBytes;
     }
 
     /**
@@ -212,11 +236,19 @@ public class ImageDrawUtils {
             // 抖动
             if (t.isSnake()) {
                 long t1 = System.currentTimeMillis();
-                BufferedImage cache = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
-                SnakeRGB.SnakeColor color = SnakeRGB.str2snakeColor(deviceColor);
-                SnakeRGB.floydSteinberg(image, cache, color);
-                log.info("抖动耗时:{} w:{} h:{}", System.currentTimeMillis() - t1, cache.getWidth(), cache.getHeight());
-                g2d.drawImage(cache, offsetX, offsetY, null);
+                int i = solidColor(image);
+                float percent = i / (float) (width * height);
+                // 不需要抖动
+                if (percent > 0.75f) {
+                    g2d.drawImage(image, offsetX, offsetY, null);
+                    log.info("{}% 无需抖动耗时:{} w:{} h:{}", percent * 100, System.currentTimeMillis() - t1, width, height);
+                } else {
+                    BufferedImage cache = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+                    SnakeRGB.SnakeColor color = SnakeRGB.str2snakeColor(deviceColor);
+                    SnakeRGB.floydSteinberg(image, cache, color);
+                    g2d.drawImage(cache, offsetX, offsetY, null);
+                    log.info("{}% 抖动耗时:{} w:{} h:{}", percent * 100, System.currentTimeMillis() - t1, width, height);
+                }
             } else {
                 g2d.drawImage(image, offsetX, offsetY, null);
             }
