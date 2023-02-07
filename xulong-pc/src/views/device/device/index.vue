@@ -112,7 +112,11 @@
         <span>{{ t["数量"] }}</span>
         <el-tag v-text="queryParams.total"></el-tag>
       </span>
-      <el-tooltip effect="dark" :content="t['快捷键ctrl+a']" placement="top-start">
+      <el-tooltip
+        effect="dark"
+        :content="t['快捷键ctrl+a']"
+        placement="top-start"
+      >
         <div class="ml-4 flex align-center">
           <span v-if="isSelectAll"> {{ t["反选"] }} </span>
           <span v-else>{{ t["全选"] }}</span>
@@ -234,14 +238,17 @@
                   <div class="text-gray" v-if="v.stationName">
                     {{ v.stationName }}
                   </div>
-                  <div v-else>{{ t["未绑定基站"] }}</div>
+                  <div v-else class="text-gray">{{ t["未绑定基站"] }}</div>
                 </div>
                 <div class="flex info">
                   <div>{{ t["信号"] }}</div>
                   <div class="text-gray" v-if="v.stationName">
-                    <el-progress :percentage="v.rssi"></el-progress>
+                    {{ v.rssi }}
+                    <el-progress
+                      :percentage="v.rssi ? v.rssi : 0"
+                    ></el-progress>
                   </div>
-                  <div v-else>{{ t["未绑定基站"] }}</div>
+                  <div v-else class="text-gray">{{ t["没有信号"] }}</div>
                 </div>
               </div>
               <div class="actions py-1 mt-2 px-4 flex justify-between">

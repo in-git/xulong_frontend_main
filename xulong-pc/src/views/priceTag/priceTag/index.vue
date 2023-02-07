@@ -193,7 +193,7 @@
           <span v-if="scope.row.bindingTime">
             {{ parseTime(scope.row.bindingTime) }}
           </span>
-          <span v-else>空</span>
+          <span v-else>{{ tc['空值'] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -207,7 +207,7 @@
           <span v-if="scope.row.lastUpdateTime">{{
             parseTime(scope.row.lastUpdateTime)
           }}</span>
-          <span v-else>空</span>
+          <span v-else>{{ tc['空值'] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -221,7 +221,7 @@
           <span v-if="scope.row.lastOnlineTime">
             {{ parseTime(scope.row.lastOnlineTime) }}
           </span>
-          <span v-else>空</span>
+          <span v-else>{{ tc['空值'] }}</span>
         </template>
       </el-table-column>
       <el-table-column

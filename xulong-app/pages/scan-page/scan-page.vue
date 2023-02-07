@@ -13,13 +13,29 @@
 
         <!-- 扫描的结果 -->
         <div class="device w-100 h-100" v-else>
-          <div class="image">
+          <div class="image" v-if="!!deviceConfig.details.imgSrc">
             <img :src="deviceConfig.details.imgSrc" alt="" />
           </div>
-          <ul>
+
+          <ul class="my-4 info-list">
+            <li>价签信息</li>
             <li class="flex justify-between">
               <div>商品名</div>
-              <div>{{ deviceConfig.details.goodsName }}</div>
+              <div class="text-gray">{{ deviceConfig.details.goodsName }}</div>
+            </li>
+            <li class="flex justify-between">
+              <div>电量</div>
+              <div>
+                <span v-if="!deviceConfig.details.power">空</span>
+                <span class="text-gray">{{ deviceConfig.details.power }}</span>
+              </div>
+            </li>
+            <li class="flex justify-between">
+              <div>信号</div>
+              <div>
+                <span v-if="!deviceConfig.details.power">空</span>
+                <span class="text-gray">{{ deviceConfig.details.rssi }}</span>
+              </div>
             </li>
           </ul>
         </div>
@@ -86,6 +102,10 @@ listTemplate().then((res) => {
 const goodsConfig = ref({
   show: false,
 });
+/**
+ * 描述:扫描价签
+ *
+ */
 const scanDevice = () => {
   deviceConfig.value.show = true;
   var tagInfo = {
@@ -93,12 +113,23 @@ const scanDevice = () => {
   };
   getTagInfoByCode(tagInfo).then((res) => {
     deviceConfig.value.details = res.data;
-    // console.log(res.data.imgSrc);
+    console.log(res.data);
     // deviceConfig.value.details.imgSrc = res.data.imgSrc;
   });
 };
+
+/**
+ * 描述:扫描商品
+ *
+ */
 const scanGoods = () => {
   console.log("扫描商品");
+  let params = {
+    barCode:2020
+  }
+  findGoodsByBarcode(2020).then((res) => {
+    console.log("res", res);
+  });
 };
 </script>
 
@@ -108,14 +139,13 @@ const scanGoods = () => {
   background-color: white;
 }
 .box {
-  min-height: 200px;
   width: 100%;
   font-size: 14px;
 }
 .dispacth {
   border: 1px solid #eee;
-  margin-top: 8px;
-  height: 200px;
+  min-height: 200px;
+
   .device {
     background-position: center;
     background-size: cover !important;
@@ -133,10 +163,26 @@ select {
   width: 100%;
   line-height: 32px;
   height: 32px;
-  height: 24px;
 }
-
+.text-gray {
+  color: gray;
+}
 * {
   box-sizing: border-box;
+}
+.info-list {
+  li {
+    padding: 8px 16px;
+    background-color: white;
+    & div:last-child {
+      color: gray;
+    }
+  }
+}
+
+.button-block {
+  width: 100%;
+  height: 32px;
+  line-height: 32px;
 }
 </style>
