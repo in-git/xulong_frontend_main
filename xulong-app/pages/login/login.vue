@@ -46,7 +46,6 @@ export default {
             });
             return;
           }
-		  console.log(res.data);
           if (!res.data) {
             return;
           }

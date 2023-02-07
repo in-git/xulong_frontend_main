@@ -16,7 +16,7 @@
           <div class="image" v-if="!!deviceConfig.details.imgSrc">
             <img :src="deviceConfig.details.imgSrc" alt="" />
           </div>
-
+          <!-- 商品信息 -->
           <ul class="my-4 info-list">
             <li>价签信息</li>
             <li class="flex justify-between">
@@ -34,18 +34,54 @@
               <div>信号</div>
               <div>
                 <span v-if="!deviceConfig.details.power">空</span>
-                <span class="text-gray">{{ deviceConfig.details.rssi }}</span>
+                <span class="text-gray" v-else>{{
+                  deviceConfig.details.rssi
+                }}</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="button-block danger" @click="deviceConfig.show = false">
+            重新扫描
+          </div>
+        </div>
+      </div>
+      <br />
+      <div
+        class="dispacth box"
+        :class="[!goodsConfig.show ? 'flex flex-s' : '']"
+      >
+        <div v-if="!goodsConfig.show" class="h-100 text-center">
+          <div class="button px-2 py-1 h-100" @click="scanGoods">扫描商品</div>
+        </div>
+        <div class="device w-100 h-100" v-else>
+          <ul class="my-4 info-list">
+            <li>商品信息</li>
+            <li class="flex justify-between">
+              <div>商品名</div>
+              <div class="text-gray">{{ goodsConfig.details.goodsName }}</div>
+            </li>
+            <li class="flex justify-between">
+              <div>会员价</div>
+              <div class="text-gray">{{ goodsConfig.details.memberPrice }}</div>
+            </li>
+            <li class="flex justify-between">
+              <div>零售价</div>
+              <div class="text-gray">{{ goodsConfig.details.retailPrice }}</div>
+            </li>
+            <li class="flex justify-between">
+              <div>促销价</div>
+              <div class="text-gray">
+                <div v-if="!!goodsConfig.details.salePrice">
+                  {{ goodsConfig.details.salePrice }}
+                </div>
+                <div v-else>空</div>
               </div>
             </li>
           </ul>
         </div>
       </div>
-      <br />
-      <div class="dispacth box flex flex-s">
-        <div class="button px-2 py-1" @click="scanGoods">扫描商品</div>
-        <div class="device" v-if="goodsConfig.show">扫描的结果</div>
-      </div>
-      <div class="flex flex-col gr-2">
+      <div class="flex flex-col gr-2 template">
         <div>选择模板</div>
         <div>
           <select @change="onTemplateChange">
@@ -58,6 +94,8 @@
           </select>
         </div>
       </div>
+
+      <div class="button-block primary mt-4" @click="save">下发</div>
     </x-container>
   </div>
 </template>
@@ -73,7 +111,61 @@ import {
   saveAndSend,
   updatePriceTag,
 } from "../../http/api";
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
+
+const save = () => {
+  saveAndSend({
+    ...deviceConfig.value.details,
+  });
+};
+
+/**
+ * 描述:初始化
+ *
+ */
+onMounted(() => {
+  barcodeModel.initScan((ret) => {});
+  globalEvent.addEventListener("iDataBarcodeEvent", function (e) {
+    if (mode.value) {
+      getTagInfoByCode({
+        tagCode: e.barcode,
+      }).then((res) => {
+        if (!res.data) {
+          deviceConfig.value.show = false;
+        } else {
+          deviceConfig.value.details = res.data;
+          deviceConfig.value.show = true;
+        }
+      });
+    } else {
+      findGoodsByBarcode({
+        barCode: e.barcode,
+      }).then((res) => {
+        console.log("res", res);
+        if (!res.data) {
+          uni.showToast({
+            title: "没有找到相关信息",
+          });
+          goodsConfig.value.show = false;
+        } else {
+          goodsConfig.value.show = true;
+          goodsConfig.value.details = res.data;
+        }
+      });
+    }
+  });
+});
+/* 用其他库发起扫描请求，只能在设备上调试 */
+var barcodeModel = uni.requireNativePlugin("iData-BarcodePlugin-BarcodeModule");
+
+/* 全局监听结果 */
+var globalEvent = uni.requireNativePlugin("globalEvent");
+/**
+ * 描述：设备的属性
+ *
+ */
+/* 用来区分商品和价签 */
+const mode = ref(false);
 const deviceConfig = ref({
   show: false,
   details: {
@@ -101,21 +193,16 @@ listTemplate().then((res) => {
 
 const goodsConfig = ref({
   show: false,
+  details: {},
 });
 /**
  * 描述:扫描价签
  *
  */
 const scanDevice = () => {
-  deviceConfig.value.show = true;
-  var tagInfo = {
-    tagCode: "1024",
-  };
-  getTagInfoByCode(tagInfo).then((res) => {
-    deviceConfig.value.details = res.data;
-    console.log(res.data);
-    // deviceConfig.value.details.imgSrc = res.data.imgSrc;
-  });
+  // 这里不用调用
+  barcodeModel.scanStart(() => {});
+  mode.value = true;
 };
 
 /**
@@ -123,13 +210,8 @@ const scanDevice = () => {
  *
  */
 const scanGoods = () => {
-  console.log("扫描商品");
-  let params = {
-    barCode:2020
-  }
-  findGoodsByBarcode(2020).then((res) => {
-    console.log("res", res);
-  });
+  barcodeModel.scanStart(() => {});
+  mode.value = false;
 };
 </script>
 
@@ -137,6 +219,8 @@ const scanGoods = () => {
 .button {
   border: 1px solid #eee;
   background-color: white;
+  max-width: 200px;
+  display: inline-block;
 }
 .box {
   width: 100%;
@@ -184,5 +268,17 @@ select {
   width: 100%;
   height: 32px;
   line-height: 32px;
+  text-align: center;
+
+  color: white;
+}
+.primary {
+  background-color: #00a3e4;
+}
+.danger {
+  background-color: #ff006e;
+}
+.template {
+  min-height: 120px;
 }
 </style>
