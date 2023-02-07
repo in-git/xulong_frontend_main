@@ -20,7 +20,7 @@
 							</view>
 						</uni-col>
 						<uni-col :span="16">
-							
+
 							<view class="flex flex-1 gc-2 justify-between">
 								<view>
 									<view class="flex flex-1">
@@ -55,7 +55,7 @@
 									<view class="button light" @click="goto('goods-light',item)">闪灯</view>
 								</view>
 							</view>
-							
+
 						</uni-col>
 					</uni-row>
 
@@ -120,7 +120,7 @@
 		.info {
 			padding: 10rpx;
 			flex: 2;
-			font-size: 24rpx;
+			font-size: 14px;
 			display: flex;
 			justify-content: space-between;
 			flex-direction: column;
@@ -171,7 +171,7 @@
 	}
 
 	.text-small {
-		font-size: 16rpx;
+		font-size: 14px;
 	}
 
 	.text-bold {

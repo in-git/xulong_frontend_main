@@ -89,7 +89,7 @@ export default {
   font-weight: bold;
   text-align: center;
   color: #333;
-  font-size: 32rpx;
+  font-size: 14px;
 }
 
 .desc {
@@ -102,7 +102,7 @@ export default {
 .input {
   input {
     background-color: white;
-    font-size: 24rpx;
+    font-size: 14px;
     line-height: 72rpx;
     height: 72rpx;
     margin-top: 40rpx;
@@ -116,9 +116,9 @@ export default {
   background-color: #00a3e4;
   color: white;
   border-radius: 5rpx;
-  padding: 24rpx;
+  padding: 14px;
   cursor: pointer;
-  font-size: 24rpx;
+  font-size: 14px;
 }
 
 .setting {

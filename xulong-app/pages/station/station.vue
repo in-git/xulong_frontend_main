@@ -89,12 +89,12 @@
 		.data {
 			text-align: center;
 			display: inline-block;
-			font-size: 40rpx;
+			font-size: 14px;
 			color: #00A3E4;
 		}
 
 		.desc {
-			font-size: 16rpx;
+			font-size: 14px;
 		}
 
 		.line {

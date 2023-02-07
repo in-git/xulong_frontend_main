@@ -160,7 +160,7 @@
 	select {
 		border: none !important;
 		background-color: transparent;
-		font-size: 20rpx;
+		font-size: 14px;
 		padding: 0 20rpx;
 		border-radius: 0;
 	}
@@ -189,7 +189,7 @@
 
 	.title-tips {
 		color: gray;
-		font-size: 24rpx;
+		font-size: 14px;
 		margin: 20rpx 0;
 	}
 
@@ -214,7 +214,7 @@
 
 		.info {
 			padding: 0 40rpx;
-			font-size: 32rpx;
+			font-size: 14px;
 			display: flex;
 			margin-top: 20rpx;
 			align-items: center;
@@ -232,7 +232,7 @@
 			.size,
 			.desc {
 				color: #00A3E4;
-				font-size: 24rpx;
+				font-size: 14px;
 				margin-left: 20rpx;
 			}
 		}
@@ -242,7 +242,7 @@
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
-			font-size: 24rpx;
+			font-size: 14px;
 			margin: 40rpx 0;
 			color: gray;
 		}

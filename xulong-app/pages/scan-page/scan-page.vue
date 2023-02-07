@@ -2,6 +2,7 @@
   <div>
     <x-container title="快速绑定">
       <div class="dispacth box flex flex-s">
+        <!-- 扫描价签 -->
         <div
           class="button px-2 py-1"
           @click="scanDevice"
@@ -9,17 +10,21 @@
         >
           扫描价签
         </div>
-        <div
-          class="device w-100 h-100"
-          :style="{ background: `url(${deviceConfig.details.imgSrc})` }"
-          v-else
-        >
-          <div class="device-info p-3 h-100 text-white">
-            <div>设备信息</div>
+
+        <!-- 扫描的结果 -->
+        <div class="device w-100 h-100" v-else>
+          <div class="image">
+            <img :src="deviceConfig.details.imgSrc" alt="" />
           </div>
+          <ul>
+            <li class="flex justify-between">
+              <div>商品名</div>
+              <div>{{ deviceConfig.details.goodsName }}</div>
+            </li>
+          </ul>
         </div>
       </div>
-      <br>
+      <br />
       <div class="dispacth box flex flex-s">
         <div class="button px-2 py-1" @click="scanGoods">扫描商品</div>
         <div class="device" v-if="goodsConfig.show">扫描的结果</div>
@@ -56,7 +61,7 @@ import { ref } from "vue";
 const deviceConfig = ref({
   show: false,
   details: {
-    src: "",
+    imgSrc: "",
     goodsName: "",
   },
 });
@@ -65,13 +70,6 @@ const templateConfig = ref({
   templateOptions: [],
 });
 
-var tagInfo = {
-  tagCode: "1024",
-};
-getTagInfoByCode(tagInfo).then((res) => {
-  console.log(res);
-  deviceConfig.value.details = res.data;
-});
 const onTemplateChange = () => {
   console.log("模板发生改变");
 };
@@ -90,7 +88,14 @@ const goodsConfig = ref({
 });
 const scanDevice = () => {
   deviceConfig.value.show = true;
-  console.log("扫描设备");
+  var tagInfo = {
+    tagCode: "1024",
+  };
+  getTagInfoByCode(tagInfo).then((res) => {
+    deviceConfig.value.details = res.data;
+    // console.log(res.data.imgSrc);
+    // deviceConfig.value.details.imgSrc = res.data.imgSrc;
+  });
 };
 const scanGoods = () => {
   console.log("扫描商品");
@@ -103,27 +108,35 @@ const scanGoods = () => {
   background-color: white;
 }
 .box {
-  height: 200px;
+  min-height: 200px;
   width: 100%;
+  font-size: 14px;
 }
 .dispacth {
   border: 1px solid #eee;
   margin-top: 8px;
-}
-select {
-  width: 200px;
-  line-height: 24px;
-  height: 24px;
-}
-.device {
-  background-position: center;
-  background-size: cover !important;
-  background-repeat: no-repeat;
-  .device-info {
-    background-color: #80808057;
+  height: 200px;
+  .device {
+    background-position: center;
+    background-size: cover !important;
+    background-repeat: no-repeat;
+    .device-info {
+      background-color: #80808057;
+    }
+    img {
+      height: 200px;
+      width: 100%;
+    }
   }
 }
-*{
+select {
+  width: 100%;
+  line-height: 32px;
+  height: 32px;
+  height: 24px;
+}
+
+* {
   box-sizing: border-box;
 }
 </style>

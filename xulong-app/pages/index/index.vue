@@ -26,7 +26,7 @@
 					url: '/pages/login/login'
 				});
 			}
-		}	
+		}
 	}
 </script>
 
@@ -57,13 +57,13 @@
 		text-align: center;
 		margin-top: 50rpx;
 		color: #333;
-		font-size: 32rpx;
+		font-size: 14px;
 	}
 
 	.desc {
 		color: #999;
 		margin-top: 60rpx;
-		font-size: 24rpx;
+		font-size: 14px;
 	}
 
 	.enter {
@@ -73,7 +73,7 @@
 		color: white;
 		border-radius: 5rpx;
 		cursor: pointer;
-		font-size: 24rpx;
-		padding: 24rpx;
+		font-size: 14px;
+		padding: 14px;
 	}
 </style>

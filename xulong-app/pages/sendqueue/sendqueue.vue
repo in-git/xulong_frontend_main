@@ -85,6 +85,6 @@
 
 	.card-time {
 		color: #aaa;
-		font-size: 14rpx;
+		font-size: 14px;
 	}
 </style>
