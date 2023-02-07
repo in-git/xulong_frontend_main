@@ -248,13 +248,13 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="剩余电量"
+        :label="t['剩余电量']"
         align="center"
         prop="soc"
         v-if="columns[13].visible"
       />
       <el-table-column
-        label="摄氏温度"
+        :label="t['摄氏温度']"
         align="center"
         prop="centigrade"
         v-if="columns[14].visible"

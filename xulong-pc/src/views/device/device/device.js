@@ -271,7 +271,6 @@ export default {
       })
     },
     lightShow(v) {
-      console.log(this.light);
       this.light.show = true;
       this.light.tagCode = v.tagCode
     },

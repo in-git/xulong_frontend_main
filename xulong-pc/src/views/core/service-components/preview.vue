@@ -130,14 +130,12 @@ export default {
           if (res.code === 200) {
             this.closeThisPage();
             this.$message.success("添加成功");
-            console.log(this);
             setStage.call(this,{
               id:uuid()
             })
           }
         })
         .catch((e) => {
-          console.log(e);
           this.$message.error("保存出错");
         });
     },

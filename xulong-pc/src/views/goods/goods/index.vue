@@ -665,7 +665,6 @@ export default {
       getGoods(goodsId).then((response) => {
         this.arrTrans(2, response.data.expands);
         this.form = response.data;
-        console.log(this.form);
         // if (this.form.goodsPhoto) {
         //   this.fileList = [{ url: this.form.goodsPhoto }];
         // }

@@ -137,10 +137,9 @@ export default {
   },
   methods: {
     uploadSuccess() {
-      console.log("上传成功");
+      window.localStorage.setItem("lang","")
+      window.localStorage.setItem("langPackage","")
       location.reload();
-      window.localStorage.removeItem("lang")
-      window.localStorage.removeItem("langPackage")
     },
     translate({ resource }) {
       get(resource).then((res) => {

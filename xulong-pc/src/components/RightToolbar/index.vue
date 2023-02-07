@@ -79,6 +79,7 @@ export default {
     this.tc = this.$t("公共模块");
     // 显隐列初始默认隐藏列
     for (let item in this.columns) {
+
       if (this.columns[item].visible === false) {
         this.value.push(parseInt(item));
       }
