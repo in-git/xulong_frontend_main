@@ -5,11 +5,13 @@
     <resultMap id="EptFirmwareResult" type="com.vanvov.modules.firmware.vo.EptFirmwareVo">
         <id property="firmwareId" column="firmware_id"/>
         <result property="fileName" column="file_name"/>
+        <result property="fwVersion" column="fw_version"/>
         <result property="resolutionId" column="resolution_id"/>
+        <result property="deptId" column="dept_id"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptFirmware_Column_List">
-        firmware_id , file_name , resolution_id , create_by , create_time
+        firmware_id , file_name , fw_version , resolution_id , dept_id , create_by , create_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="EptFirmwareResult">
@@ -20,8 +22,14 @@
             <if test="ew.fileName != null  and ew.fileName != ''">
                 and file_name like concat('%', #{ew.fileName}, '%')
             </if>
+            <if test="ew.fwVersion != null  and ew.fwVersion != ''">
+                and fw_version = #{ew.firmwareVersion}
+            </if>
             <if test="ew.resolutionId != null ">
                 and resolution_id = #{ew.resolutionId}
+            </if>
+            <if test="ew.deptId != null ">
+                and dept_id = #{ew.deptId}
             </if>
         </where>
         <if test="ew.orderByColumn!=null">

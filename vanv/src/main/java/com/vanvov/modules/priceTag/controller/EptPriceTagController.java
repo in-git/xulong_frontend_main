@@ -392,7 +392,7 @@ public class EptPriceTagController {
         if (StringUtils.isBlank(filename)) {
             throw new CustomException("not found upgrade file name!");
         }
-        String regex = "(?<=ESL)(\\d+-[\\d.]+)";
+        String regex = "(?<=ESL)(\\d+-[\\d.]+\\d)";
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(filename);
         if (!matcher.find()) {
@@ -420,13 +420,16 @@ public class EptPriceTagController {
         if (id == -1) {
             throw new CustomException("not found which resolution of file!");
         }
+        final String fwVersion = strings[1];
         String rename = "ESL" + group;
         // 存储文件
         String format = Optional.ofNullable(FileUtils.suffixName(filename)).orElse("bin");
         String fileName = rename + "." + format;
         EptFirmware firmware = iEptFirmwareService.lambdaQuery().eq(EptFirmware::getFileName, fileName).oneOpt().orElse(new EptFirmware());
         firmware.setFileName(fileName);
+        firmware.setFwVersion(fwVersion);
         firmware.setResolutionId(id);
+        // fixme deptId
         FileUtils.writeFile(VanvConfig.getUpgradePath(), rename, format, file.getBytes());
         if (!iEptFirmwareService.saveOrUpdate(firmware)) {
             throw new CustomException("can't not save upgrade file version message to database!");
@@ -437,7 +440,6 @@ public class EptPriceTagController {
         int sum = 0;
         // 文件下载地址
         String download = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.relativePath(VanvConfig.getUpgradePath(), VanvConfig.getProfile()) + "/" + firmware.getFileName();
-        final String fwVersion = strings[1];
         for (Map.Entry<Long, List<EptPriceTag>> entry : mMap.entrySet()) {
             String num = Optional.ofNullable(iEptStationService.getById(entry.getKey())).map(EptStation::getStationNum).orElse(null);
             if (StringUtils.isBlank(num)) continue;

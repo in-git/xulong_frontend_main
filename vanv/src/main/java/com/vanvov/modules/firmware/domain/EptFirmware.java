@@ -38,9 +38,19 @@ public class EptFirmware implements Serializable {
     private String fileName;
 
     /**
+     * 固件版本
+     */
+    private String fwVersion;
+
+    /**
      * 尺寸ID
      */
     private Long resolutionId;
+
+    /**
+     * 门店ID
+     */
+    private Long deptId;
 
     /**
      * 创建者

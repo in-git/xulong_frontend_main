@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -43,24 +44,29 @@ public class EptResolution implements Serializable {
     private Integer height;
 
     /**
+     * 缩放比例（%）
+     */
+    private BigDecimal scale;
+
+    /**
+     * 价签DPI
+     */
+    private Integer dpi;
+
+    /**
      * 尺寸描述
      */
     private String description;
 
     /**
-     * 价签DPI
-     */
-    private Long dpi;
-
-    /**
-     * 缩放尺寸
-     */
-    private String scale;
-
-    /**
      * 是否需要翻转（0：无须；1：需要）
      */
     private Integer toRotate;
+
+    /**
+     * 门店ID
+     */
+    private Long deptId;
 
     /**
      * 创建者

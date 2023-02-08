@@ -30,7 +30,6 @@ import java.io.Serializable;
 public class EptFirmwareVo extends PramsVo implements Serializable {
 
     private static final long serialVersionUID = 1L;
-
     /**
      * ID
      */
@@ -47,11 +46,27 @@ public class EptFirmwareVo extends PramsVo implements Serializable {
     private String fileName;
 
     /**
+     * 固件版本
+     */
+    @ApiModelProperty("固件版本")
+    @FieldExecuteAttr(required = "固件版本不能为空")
+    @ExcelProperty("固件版本")
+    private String fwVersion;
+
+    /**
      * 尺寸ID
      */
     @ApiModelProperty("尺寸ID")
     @FieldExecuteAttr(required = "尺寸ID不能为空")
     @ExcelProperty("尺寸ID")
     private Long resolutionId;
+
+    /**
+     * 门店ID
+     */
+    @ApiModelProperty("门店ID")
+    @FieldExecuteAttr
+    @ExcelProperty("门店ID")
+    private Long deptId;
 
 }

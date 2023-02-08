@@ -86,4 +86,10 @@ public class EptResolutionVo extends PramsVo implements Serializable {
     @ExcelProperty("是否需要翻转（0：无须；1：需要）")
     private Integer toRotate;
 
+    /**
+     * 门店ID
+     */
+    @ApiModelProperty("门店ID")
+    @ExcelProperty("门店ID")
+    private Long deptId;
 }

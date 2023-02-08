@@ -53,7 +53,7 @@ public class MQPriceTagInfo extends MQBody {
         /**
          * 电量
          */
-        private String value0;
+        private Integer value0;
         /**
          * 温度
          */

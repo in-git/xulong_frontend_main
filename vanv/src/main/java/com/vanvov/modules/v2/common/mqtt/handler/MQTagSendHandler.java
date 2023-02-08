@@ -30,6 +30,6 @@ public class MQTagSendHandler implements MqttMessageHandler {
         EptSendQueue queue = sendQueueService.getById(jo.getLong("queueId"));
         if (queue == null) return;
         // 更新基站下发次数
-        stationService.lambdaUpdate().setSql("send_times = IFNULL(send_times,0) + 1").eq(EptStation::getStationNum, jo.getString("stationNum"));
+        stationService.lambdaUpdate().setSql("send_times = IFNULL(send_times,0) + 1").eq(EptStation::getStationNum, jo.getString("stationNum")).update();
     }
 }

@@ -89,13 +89,16 @@ public class SendServiceImpl implements SendService {
         queue.setGoodsId(goods.getGoodsId());
         // 下发商品名称
         queue.setGoodsName(goods.getGoodsName());
+        // 商品零售价
+        queue.setRetailPrice(goods.getRetailPrice());
         // 下发的门店
         queue.setDeptId(goods.getDeptId());
+        // 基站ID
+
         // 下发基站
         queue.setStationNum(num);
         // 下发尺寸
         queue.setTagResolution(tag.getTagResolution());
-
         if (!queueService.save(queue)) {
             log.error("价签刷新下发任务存储失败 {} : {}", tag.getTagCode(), goods.getGoodsName());
             return;

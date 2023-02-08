@@ -10,11 +10,14 @@
         <result property="dpi" column="dpi"/>
         <result property="scale" column="scale"/>
         <result property="toRotate" column="to_rotate"/>
+        <result property="deptId" column="dept_id"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptResolution_Column_List">
         resolution_id
-        , width , height , description , dpi , scale , to_rotate , create_by , create_time , update_by , update_time     </sql>
+        , width , height , description , dpi , scale , to_rotate , dept_id , create_by , create_time , update_by ,
+        update_time
+    </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="EptResolutionResult">
         select
@@ -38,6 +41,9 @@
             </if>
             <if test="ew.toRotate != null ">
                 and to_rotate = #{ew.toRotate}
+            </if>
+            <if test="ew.deptId != null ">
+                and dept_id = #{ew.deptId}
             </if>
         </where>
         <if test="ew.orderByColumn!=null">
