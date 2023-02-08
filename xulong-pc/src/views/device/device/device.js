@@ -40,6 +40,7 @@ export default {
   },
   data() {
     return {
+      updateDialog:false,
       t: null,
       tc: null,
       help: {
@@ -151,7 +152,7 @@ export default {
         imageLoading: true,
         goods: {
           total: 0,
-          pageSize: 10,
+          pageSize: 100,
           pageNum: 1,
         },
       },
@@ -454,7 +455,6 @@ export default {
 
     /* 上一页 */
     goodsPrevClick() {
-
       if (this.binding.goods.pageNum > 1) {
         this.binding.goods.pageNum--
         this.listGoods()
@@ -468,14 +468,10 @@ export default {
         this.listGoods()
       }
     },
-    /* 改变条数 */
-    goodsSizeChange(pageNum) {
-      this.binding.goods.pageNum = pageNum;
-      this.listGoods()
-    },
     /* 查询商品列表 */
     listGoods() {
       listGoods(this.binding.goods).then((res) => {
+        console.log(res);
         this.goodsList = [];
         this.goodsList = res.rows;
         this.binding.goods.total = res.total

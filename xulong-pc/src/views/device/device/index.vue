@@ -243,7 +243,6 @@
                 <div class="flex info">
                   <div>{{ t["信号"] }}</div>
                   <div class="text-gray" v-if="v.stationName">
-                    {{ v.rssi }}
                     <el-progress
                       :percentage="v.rssi ? v.rssi : 0"
                     ></el-progress>
@@ -259,6 +258,13 @@
                     circle
                     @click="lightShow(v)"
                     >{{ t["闪灯"] }}
+                  </el-button>
+                  <el-button
+                    size="mini"
+                    type="text"
+                    circle
+                    @click="updateDialog=true"
+                    >{{ t["升级硬件"] }}
                   </el-button>
                 </div>
                 <el-button type="primary" size="mini" @click="openBindView(v)">
@@ -483,15 +489,14 @@
                   </el-table>
 
                   <el-pagination
-                    :page-size="10"
-                    :pager-count="11"
-                    layout="prev, pager, next"
+                    :page-size="binding.goods.pageSize"
+                    layout="prev, next"
                     :total="binding.goods.total"
-                    @current-change="goodsSizeChange"
                     @prev-click="goodsPrevClick"
                     @next-click="goodsNextClick"
                   >
-                  </el-pagination>
+                  </el-pagination
+                  >'
                 </ul>
               </div>
 
@@ -595,7 +600,7 @@
         </el-button>
       </span>
     </el-dialog>
-
+<!-- 批量绑定 -->
     <el-dialog
       :title="t['批量绑定']"
       :visible.sync="batchBinding.show"
@@ -608,7 +613,7 @@
         @downloadTemplate="upgrade"
       ></FileUpload>
     </el-dialog>
-
+    <!-- 升级硬件 -->
     <el-dialog
       :title="t['升级硬件']"
       :visible.sync="updateDevice.show"
@@ -622,6 +627,22 @@
         @downloadTemplate="downloadBindedTemplate"
       />
     </el-dialog>
+
+    <el-dialog
+      :title="t['升级硬件']"
+      :visible.sync="updateDialog"
+      width="30%"
+      center
+    >
+      <FileUpload
+        path="/priceTag/priceTag/upload"
+        :fileType="['bin']"
+        :data="{ type: 'firmware' }"
+        @downloadTemplate="downloadBindedTemplate"
+      />
+    </el-dialog>
+
+
   </div>
 </template>
 

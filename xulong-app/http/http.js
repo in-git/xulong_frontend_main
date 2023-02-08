@@ -2,6 +2,7 @@ import deepMerge from "../utils/deepClone.js";
 import validate from "../utils/test.js";
 
 const baseUrl = "http://192.168.0.166:9020/epts-api";
+// const baseUrl = "http://47.104.145.175/:9020/epts-api";
 class Request {
 	// 设置全局默认配置
 	setConfig(customConfig) {
@@ -16,7 +17,6 @@ class Request {
 			this.interceptor.request &&
 			typeof this.interceptor.request === "function"
 		) {
-			let tmpConfig = {};
 			let interceptorRequest = this.interceptor.request(options);
 			if (interceptorRequest === false) {
 				// 返回一个处于pending状态中的Promise，来取消原promise，避免进入then()回调

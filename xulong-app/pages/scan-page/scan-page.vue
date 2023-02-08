@@ -48,7 +48,7 @@
       </div>
       <br />
       <div
-        class="dispacth box"
+        class="dispacth box my-4"
         :class="[!goodsConfig.show ? 'flex flex-s' : '']"
       >
         <div v-if="!goodsConfig.show" class="h-100 text-center">
@@ -79,43 +79,74 @@
               </div>
             </li>
           </ul>
+          <div class="button-block danger" @click="goodsConfig.show = false">
+            重新扫描
+          </div>
         </div>
       </div>
-      <div class="flex flex-col gr-2 template">
+      <div
+        class="flex flex-col gr-2 template"
+        v-if="deviceConfig.show && goodsConfig.show"
+      >
         <div>选择模板</div>
         <div>
-          <select @change="onTemplateChange">
-            <option
-              v-for="item in templateConfig.templateOptions"
-              :value="item.value"
-            >
-              {{ item.text }}
-            </option>
-          </select>
+          <uni-data-select
+            v-model="templateConfig.templateId"
+            :localdata="templateConfig.templateOptions"
+            @change="onTemplateChange"
+          ></uni-data-select>
         </div>
       </div>
-
-      <div class="button-block primary mt-4" @click="save">下发</div>
+      <div class="box" v-if="!!comSrc">
+        {{ comSrc }}
+        <img :src="comSrc" class="w-100" />
+      </div>
+      <div
+        class="button-block primary mt-4"
+        @click="save"
+        v-if="
+          goodsConfig.isRender && deviceConfig.isRender && templateConfig.templateId
+        "
+      >
+        下发
+      </div>
     </x-container>
   </div>
 </template>
 
 <script setup>
 import {
-  clickTplPreviewWithGoods,
   findGoodsByBarcode,
-  getGoods,
-  getPriceTag,
   getTagInfoByCode,
   listTemplate,
   saveAndSend,
   updatePriceTag,
 } from "../../http/api";
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
 
+const comSrc = computed(() => {
+  if (!templateConfig.value.templateId) {
+    return;
+  }
+  return getTemplateInfo().imgSrc;
+});
+
+const getTemplateInfo= ()=>{
+ return templateConfig.value.source.find((e) => {
+    return e.templateId ===  templateConfig.value.templateId;
+  });
+}
 const save = () => {
+  deviceConfig.value.details.templateId =getTemplateInfo()
+  deviceConfig.value.details.goodsId = goodsConfig.value.details.goodsId;
   saveAndSend({
     ...deviceConfig.value.details,
+  });
+  uni.showToast({
+    title: "下发成功",
+  });
+  uni.navigateTo({
+    url: "/pages/home/home",
   });
 };
 
@@ -127,29 +158,44 @@ onMounted(() => {
   barcodeModel.initScan((ret) => {});
   globalEvent.addEventListener("iDataBarcodeEvent", function (e) {
     if (mode.value) {
-      getTagInfoByCode({
+      let queryParams = {
         tagCode: e.barcode,
-      }).then((res) => {
+      };
+      getTagInfoByCode(queryParams).then((res) => {
+        console.log(res);
         if (!res.data) {
           deviceConfig.value.show = false;
+          uni.showToast({
+            title: "没有发现价签",
+          });
         } else {
           deviceConfig.value.details = res.data;
           deviceConfig.value.show = true;
+          deviceConfig.value.isRender = true;
+          let queryParams = {
+            pageNum: 1,
+            pageSize: 30,
+            isAsc: "desc",
+          };
+          getTemplate(queryParams);
         }
-      });
+      }).catch(err=>{
+        console.log(err);
+        uni.showToast({
+            title: "没有发现价签",
+          });
+      })
     } else {
       findGoodsByBarcode({
         barCode: e.barcode,
       }).then((res) => {
-        console.log("res", res);
         if (!res.data) {
-          uni.showToast({
-            title: "没有找到相关信息",
-          });
           goodsConfig.value.show = false;
         } else {
           goodsConfig.value.show = true;
           goodsConfig.value.details = res.data;
+          /* 已经扫描 */
+          goodsConfig.value.isRender = true;
         }
       });
     }
@@ -166,34 +212,56 @@ var globalEvent = uni.requireNativePlugin("globalEvent");
  */
 /* 用来区分商品和价签 */
 const mode = ref(false);
+
+// 设备信息
 const deviceConfig = ref({
   show: false,
+  /* 是否渲染 */
+  isRender: false,
   details: {
     imgSrc: "",
     goodsName: "",
   },
 });
 const templateConfig = ref({
-  current: "",
+  templateId: null,
   templateOptions: [],
+  // 模板原始数据
+  source: [],
 });
-
+// 选择模板触发
 const onTemplateChange = () => {
-  console.log("模板发生改变");
+  // console.log(deviceConfig.value);
 };
-listTemplate().then((res) => {
-  var templateList = res.rows;
-  templateList.forEach((templateItem) => {
-    templateConfig.value.templateOptions.push({
-      value: templateItem.templateId,
-      text: templateItem.templateName,
+
+/**
+ * 描述:请求模板数据
+ *
+ */
+
+function getTemplate(queryParams) {
+  listTemplate(queryParams).then((res) => {
+    var templateList = res.rows;
+    templateList.forEach((templateItem) => {
+      if (
+        deviceConfig.value.details.tagResolution ===
+        templateItem.resolution.resolutionId
+      ) {
+        templateConfig.value.source.push(templateItem);
+        templateConfig.value.templateOptions.push({
+          value: templateItem.templateId,
+          text: templateItem.templateName,
+        });
+      }
     });
   });
-});
+}
 
 const goodsConfig = ref({
   show: false,
   details: {},
+  /* 是否渲染 */
+  isRender: false,
 });
 /**
  * 描述:扫描价签
