@@ -141,7 +141,7 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
     @ApiModelProperty("价签尺寸")
     @FieldExecuteAttr(value = 1)
     @ExcelProperty("价签尺寸")
-    private Long tagResolution;
+    private Long resolutionId;
 
     /**
      * 门店

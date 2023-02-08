@@ -61,12 +61,8 @@ public class EptResolution implements Serializable {
     /**
      * 是否需要翻转（0：无须；1：需要）
      */
+    @TableField("rotate")
     private Integer toRotate;
-
-    /**
-     * 门店ID
-     */
-    private Long deptId;
 
     /**
      * 创建者
@@ -91,5 +87,4 @@ public class EptResolution implements Serializable {
      */
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date updateTime;
-
 }

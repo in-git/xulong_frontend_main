@@ -8,7 +8,7 @@
         <result property="goodsId" column="goods_id"/>
         <result property="templateId" column="template_id"/>
         <result property="mac" column="mac"/>
-        <result property="tagResolution" column="tag_resolution"/>
+        <result property="tagResolution" column="resolution_id"/>
         <result property="stationId" column="station_id"/>
         <result property="tagColor" column="tag_color"/>
         <result property="bindingTime" column="binding_time"/>
@@ -34,7 +34,7 @@
         <association property="resolution"
                      javaType="com.vanvov.modules.resolution.vo.EptResolutionVo"
                      select="com.vanvov.modules.resolution.mapper.EptResolutionMapper.getResolution"
-                     column="resolution_id=tag_resolution"/>
+                     column="resolution_id=resolution_id"/>
         <!--商品-->
         <association property="goodsName"
                      javaType="java.lang.String"
@@ -50,7 +50,7 @@
     <!-- 列表字段 -->
     <sql id="selectEptPriceTagVo">
         tag_id
-        , tag_code , goods_id , template_id , mac , tag_resolution , station_id , tag_color , tag_model , binding_time ,
+        , tag_code , goods_id , template_id , mac , resolution_id , station_id , tag_color , tag_model , binding_time ,
         last_update_time , last_online_time , status , create_by , create_time , rssi , remark , refresh_times , img_src
         , soc , power, rate , fw_version, dept_id , centigrade
     </sql>
@@ -71,7 +71,7 @@
                 and template_id = #{ew.templateId}
             </if>
             <if test="ew.tagResolution != null ">
-                and tag_resolution = #{ew.tagResolution}
+                and resolution_id = #{ew.tagResolution}
             </if>
             <if test="ew.stationId != null ">
                 and station_id = #{ew.stationId}

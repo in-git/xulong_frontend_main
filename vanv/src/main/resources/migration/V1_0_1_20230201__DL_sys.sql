@@ -2,7 +2,6 @@
 -- Table structure for table `sys_config`
 --
 
-DROP TABLE IF EXISTS `sys_config`;
 CREATE TABLE `sys_config` (
   `config_id` int(11) NOT NULL AUTO_INCREMENT COMMENT '参数主键',
   `config_name` varchar(100) DEFAULT '' COMMENT '参数名称',
@@ -20,7 +19,6 @@ CREATE TABLE `sys_config` (
 -- Table structure for table `sys_dept`
 --
 
-DROP TABLE IF EXISTS `sys_dept`;
 CREATE TABLE `sys_dept` (
   `dept_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '机构id',
   `parent_id` bigint(20) DEFAULT 0 COMMENT '父机构id',
@@ -41,7 +39,6 @@ CREATE TABLE `sys_dept` (
 -- Table structure for table `sys_dict_data`
 --
 
-DROP TABLE IF EXISTS `sys_dict_data`;
 CREATE TABLE `sys_dict_data` (
   `dict_code` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '字典编码',
   `dict_sort` int(11) DEFAULT 0 COMMENT '字典排序',
@@ -63,7 +60,6 @@ CREATE TABLE `sys_dict_data` (
 -- Table structure for table `sys_dict_type`
 --
 
-DROP TABLE IF EXISTS `sys_dict_type`;
 CREATE TABLE `sys_dict_type` (
   `dict_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '字典主键',
   `dict_name` varchar(100) DEFAULT '' COMMENT '字典名称',
@@ -81,7 +77,6 @@ CREATE TABLE `sys_dict_type` (
 -- Table structure for table `sys_job`
 --
 
-DROP TABLE IF EXISTS `sys_job`;
 CREATE TABLE `sys_job` (
   `job_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '任务ID',
   `job_name` varchar(64) NOT NULL DEFAULT '' COMMENT '任务名称',
@@ -102,7 +97,6 @@ CREATE TABLE `sys_job` (
 -- Table structure for table `sys_job_log`
 --
 
-DROP TABLE IF EXISTS `sys_job_log`;
 CREATE TABLE `sys_job_log` (
   `job_log_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '任务日志ID',
   `job_name` varchar(64) NOT NULL COMMENT '任务名称',
@@ -118,7 +112,6 @@ CREATE TABLE `sys_job_log` (
 -- Table structure for table `sys_logininfor`
 --
 
-DROP TABLE IF EXISTS `sys_logininfor`;
 CREATE TABLE `sys_logininfor` (
   `info_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '访问ID',
   `user_name` varchar(50) DEFAULT '' COMMENT '用户账号',
@@ -135,7 +128,6 @@ CREATE TABLE `sys_logininfor` (
 -- Table structure for table `sys_menu`
 --
 
-DROP TABLE IF EXISTS `sys_menu`;
 CREATE TABLE `sys_menu` (
   `menu_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '菜单ID',
   `menu_name` varchar(50) NOT NULL COMMENT '菜单名称',
@@ -161,7 +153,6 @@ CREATE TABLE `sys_menu` (
 -- Table structure for table `sys_oper_log`
 --
 
-DROP TABLE IF EXISTS `sys_oper_log`;
 CREATE TABLE `sys_oper_log` (
   `oper_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '日志主键',
   `title` varchar(50) DEFAULT '' COMMENT '模块标题',
@@ -185,7 +176,6 @@ CREATE TABLE `sys_oper_log` (
 -- Table structure for table `sys_role`
 --
 
-DROP TABLE IF EXISTS `sys_role`;
 CREATE TABLE `sys_role` (
   `role_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '角色ID',
   `role_name` varchar(30) NOT NULL COMMENT '角色名称',
@@ -206,7 +196,6 @@ CREATE TABLE `sys_role` (
 -- Table structure for table `sys_role_dept`
 --
 
-DROP TABLE IF EXISTS `sys_role_dept`;
 CREATE TABLE `sys_role_dept` (
   `role_id` bigint(20) NOT NULL COMMENT '角色ID',
   `dept_id` bigint(20) NOT NULL COMMENT '机构ID',
@@ -216,7 +205,6 @@ CREATE TABLE `sys_role_dept` (
 -- Table structure for table `sys_role_menu`
 --
 
-DROP TABLE IF EXISTS `sys_role_menu`;
 CREATE TABLE `sys_role_menu` (
   `role_id` bigint(20) NOT NULL COMMENT '角色ID',
   `menu_id` bigint(20) NOT NULL COMMENT '菜单ID',
@@ -226,7 +214,6 @@ CREATE TABLE `sys_role_menu` (
 -- Table structure for table `sys_user`
 --
 
-DROP TABLE IF EXISTS `sys_user`;
 CREATE TABLE `sys_user` (
   `user_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '用户ID',
   `user_name` varchar(30) NOT NULL COMMENT '用户账号',
@@ -253,7 +240,6 @@ CREATE TABLE `sys_user` (
 -- Table structure for table `sys_user_role`
 --
 
-DROP TABLE IF EXISTS `sys_user_role`;
 CREATE TABLE `sys_user_role` (
   `user_id` bigint(20) NOT NULL COMMENT '用户ID',
   `role_id` bigint(20) NOT NULL COMMENT '角色ID',
@@ -264,7 +250,6 @@ CREATE TABLE `sys_user_role` (
 -- Table structure for table `gen_table`
 --
 
-DROP TABLE IF EXISTS `gen_table`;
 CREATE TABLE `gen_table` (
   `table_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '编号',
   `table_name` varchar(200) DEFAULT '' COMMENT '表名称',
@@ -292,7 +277,6 @@ CREATE TABLE `gen_table` (
 -- Table structure for table `gen_table_column`
 --
 
-DROP TABLE IF EXISTS `gen_table_column`;
 CREATE TABLE `gen_table_column` (
   `column_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '编号',
   `table_id` varchar(64) DEFAULT NULL COMMENT '归属表编号',

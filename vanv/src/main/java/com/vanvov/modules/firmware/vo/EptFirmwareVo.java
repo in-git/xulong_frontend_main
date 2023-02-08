@@ -5,6 +5,7 @@ import com.alibaba.excel.annotation.ExcelProperty;
 import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
+import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.v2.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.v2.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
@@ -13,6 +14,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.io.Serializable;
+import java.util.Date;
 
 
 /**
@@ -30,28 +32,13 @@ import java.io.Serializable;
 public class EptFirmwareVo extends PramsVo implements Serializable {
 
     private static final long serialVersionUID = 1L;
+
     /**
      * ID
      */
     @ExcelIgnore
     @ApiModelProperty("ID")
-    private Long firmwareId;
-
-    /**
-     * 固件名称
-     */
-    @ApiModelProperty("固件名称")
-    @FieldExecuteAttr(required = "固件名称不能为空")
-    @ExcelProperty("固件名称")
-    private String fileName;
-
-    /**
-     * 固件版本
-     */
-    @ApiModelProperty("固件版本")
-    @FieldExecuteAttr(required = "固件版本不能为空")
-    @ExcelProperty("固件版本")
-    private String fwVersion;
+    private Long id;
 
     /**
      * 尺寸ID
@@ -62,11 +49,52 @@ public class EptFirmwareVo extends PramsVo implements Serializable {
     private Long resolutionId;
 
     /**
-     * 门店ID
+     * 固件版本
      */
-    @ApiModelProperty("门店ID")
-    @FieldExecuteAttr
-    @ExcelProperty("门店ID")
-    private Long deptId;
+    @ApiModelProperty("固件版本")
+    @FieldExecuteAttr(required = "固件版本不能为空")
+    @ExcelProperty("固件版本")
+    private String fwVersion;
 
+    /**
+     * 文件路径
+     */
+    @ApiModelProperty("文件路径")
+    @FieldExecuteAttr(required = "文件路径不能为空")
+    @ExcelProperty("文件路径")
+    private String fwFile;
+
+    /**
+     * 创建者
+     */
+    @ApiModelProperty("创建者")
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty("创建者")
+    private String createBy;
+
+    /**
+     * 创建时间
+     */
+    @ApiModelProperty("创建时间")
+    @FieldExecuteAttr(value = 1)
+    @ColumnWidth(30)
+    @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
+    private Date createTime;
+
+    /**
+     * 更新者
+     */
+    @ApiModelProperty("更新者")
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty("更新者")
+    private String updateBy;
+
+    /**
+     * 更新时间
+     */
+    @ApiModelProperty("更新时间")
+    @FieldExecuteAttr(value = 1)
+    @ColumnWidth(30)
+    @ExcelProperty(value = "更新时间", converter = CustomDateConverter.class)
+    private Date updateTime;
 }

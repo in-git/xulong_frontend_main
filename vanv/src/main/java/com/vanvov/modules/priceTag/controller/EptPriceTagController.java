@@ -7,21 +7,16 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
-import com.vanvov.common.utils.file.FileUploadUtils;
-import com.vanvov.common.utils.file.MimeTypeUtils;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
-import com.vanvov.modules.firmware.domain.EptFirmware;
-import com.vanvov.modules.firmware.service.IEptFirmwareService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -42,10 +37,8 @@ import com.vanvov.modules.v2.common.annotation.GenParamValue;
 import com.vanvov.modules.v2.common.annotation.SuccessHandle;
 import com.vanvov.modules.v2.common.mqtt.service.SendService;
 import com.vanvov.modules.v2.common.mqtt.topic.FlashLight;
-import com.vanvov.modules.v2.common.mqtt.topic.TagUpgrade;
 import com.vanvov.modules.v2.common.service.ExcelCommonService;
 import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
-import com.vanvov.modules.v2.common.utils.FileUtils;
 import com.vanvov.modules.v2.common.utils.GoodsUtils;
 import com.vanvov.modules.v2.common.utils.StrUtils;
 import com.vanvov.mqtt.client.MqttService;
@@ -67,8 +60,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.*;
 import java.util.function.Function;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -92,8 +83,6 @@ public class EptPriceTagController {
     private final IEptTemplateService iEptTemplateService;
 
     private final IEptGoodsService iEptGoodsService;
-
-    private final IEptFirmwareService iEptFirmwareService;
 
     private final SendService sendService;
 
@@ -230,8 +219,8 @@ public class EptPriceTagController {
         if (tag == null) {
             throw new CustomI18nException("notfound.data.with", tagCode);
         }
-
         EptPriceTagVo vo = CglibBeanCopierUtils.copyProperties(tag, EptPriceTagVo.class);
+
         if (vo.getGoodsId() != null) {
             iEptGoodsService.lambdaQuery().select(EptGoods::getGoodsName).eq(EptGoods::getGoodsId, vo.getGoodsId()).oneOpt().ifPresent(t -> vo.setGoodsName(t.getGoodsName()));
         }
@@ -321,11 +310,6 @@ public class EptPriceTagController {
     @PreAuthorize("@ss.hasAnyPermi('priceTag:priceTag:import')")
     @PostMapping("/upload")
     public Object uploadFile(@NotNull MultipartFile file, @NotNull String type) {
-        // todo 新版本将废弃，交由下方upgrade处理升级逻辑
-        if ("firmware".equals(type)) {
-            FileUploadUtils.assertAllowed(file, MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION);
-            return upgrade(file, null, null);
-        }
         if ("import".equals(type)) {
             SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
 
@@ -368,97 +352,11 @@ public class EptPriceTagController {
 
             return "数据已全部导入成功";
         }
-
         if ("bind".equals(type)) {
             iEptPriceTagService.bachBindPush(file.getBytes());
             return "批量绑定任务已下发";
         }
         throw new CustomI18nException("other.undef.opera", type);
-    }
-
-
-    /**
-     * @param file    固件升级
-     * @param id      尺寸ID
-     * @param version 固件版本号
-     */
-    @SneakyThrows
-    @ApiOperation("固件升级")
-    @SuccessHandle(1)
-    @PreAuthorize("@ss.hasAnyPermi('priceTag:priceTag:import')")
-    //@PostMapping("/upgrade")
-    public Object upgrade(@NotNull MultipartFile file, @NotNull Long id, @NotNull String version) {
-        String filename = file.getOriginalFilename();
-        if (StringUtils.isBlank(filename)) {
-            throw new CustomException("not found upgrade file name!");
-        }
-        String regex = "(?<=ESL)(\\d+-[\\d.]+\\d)";
-        Pattern pattern = Pattern.compile(regex);
-        Matcher matcher = pattern.matcher(filename);
-        if (!matcher.find()) {
-            throw new CustomException("can't not parse file name:" + filename + "（eg:ESL29-1.0.1)");
-        }
-        String group = matcher.group();
-        String[] strings = group.split("-");
-        if (strings.length < 2) {
-            throw new CustomException("lack resolution or version:" + Arrays.toString(strings) + "（eg:ESL29-1.0.1)");
-        }
-        // 查询尺寸对应的价签
-        String string = strings[0];
-        String endstring = string.substring(1);
-        String size = string.charAt(0) + (endstring.length() > 0 ? (".") : "") + endstring;
-        id = -1L;
-        regex = "^" + size + "\\D+";
-        pattern = Pattern.compile(regex);
-        for (EptResolution t : iEptResolutionService.list()) {
-            matcher = pattern.matcher(t.getDescription());
-            if (matcher.matches()) {
-                id = t.getResolutionId();
-                break;
-            }
-        }
-        if (id == -1) {
-            throw new CustomException("not found which resolution of file!");
-        }
-        final String fwVersion = strings[1];
-        String rename = "ESL" + group;
-        // 存储文件
-        String format = Optional.ofNullable(FileUtils.suffixName(filename)).orElse("bin");
-        String fileName = rename + "." + format;
-        EptFirmware firmware = iEptFirmwareService.lambdaQuery().eq(EptFirmware::getFileName, fileName).oneOpt().orElse(new EptFirmware());
-        firmware.setFileName(fileName);
-        firmware.setFwVersion(fwVersion);
-        firmware.setResolutionId(id);
-        // fixme deptId
-        FileUtils.writeFile(VanvConfig.getUpgradePath(), rename, format, file.getBytes());
-        if (!iEptFirmwareService.saveOrUpdate(firmware)) {
-            throw new CustomException("can't not save upgrade file version message to database!");
-        }
-        List<EptPriceTag> list = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagResolution, id).list();
-        Map<Long, List<EptPriceTag>> mMap = list.stream().filter(t -> StringUtils.isNotBlank(t.getTagCode()) && !fileName.equals(t.getFwVersion())).collect(Collectors.groupingBy(EptPriceTag::getStationId));
-        List<EptPriceTag> tags = new ArrayList<>();
-        int sum = 0;
-        // 文件下载地址
-        String download = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.relativePath(VanvConfig.getUpgradePath(), VanvConfig.getProfile()) + "/" + firmware.getFileName();
-        for (Map.Entry<Long, List<EptPriceTag>> entry : mMap.entrySet()) {
-            String num = Optional.ofNullable(iEptStationService.getById(entry.getKey())).map(EptStation::getStationNum).orElse(null);
-            if (StringUtils.isBlank(num)) continue;
-            TagUpgrade upgrade = new TagUpgrade();
-            upgrade.setStationNum(num);
-            upgrade.setBinUrl(download);
-            upgrade.setEptScreenSize(size);
-            upgrade.setFwCode(fwVersion);
-            List<EptPriceTag> value = entry.getValue();
-            sum += value.size();
-            upgrade.setTags(value.stream().map(t -> new TagUpgrade.TagsCode(t.getTagCode())).collect(Collectors.toList()));
-            log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, SerializerFeature.NotWriteDefaultValue));
-            if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, SerializerFeature.NotWriteDefaultValue))) {
-                tags.addAll(value.stream().peek(t -> t.setFwVersion(fwVersion)).collect(Collectors.toList()));
-            }
-        }
-        // 更新版本
-        iEptPriceTagService.updateBatchById(tags);
-        return "TOTAL:" + sum + " UPGRADE:" + tags.size();
     }
 
     @SuccessHandle(1)

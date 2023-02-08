@@ -30,30 +30,20 @@ public final class FileUtils extends FileUtil {
      * @return 获取文件名
      */
     public static String prefixName(String fullName) {
-        if (fullName == null || fullName.length() == 0) return "";
-        Matcher matcher = Pattern.compile("(.*\\.)([a-zA-Z0-9]+)$").matcher(fullName);
-
-        if (!matcher.find()) return null;
-
-        if (matcher.groupCount() > 1) return matcher.group(1);
-
-        return fullName;
-
+        String suffixName = suffixName(fullName);
+        int length = suffixName.length();
+        if (length == 0) return fullName;
+        return fullName.substring(0, fullName.length() - length - 1);
     }
 
     /**
      * @return 文件扩展名
      */
     public static String suffixName(String fullName) {
-
         if (fullName == null || fullName.length() == 0) return "";
-
         Matcher matcher = Pattern.compile("(.*\\.)([a-zA-Z0-9]+)$").matcher(fullName);
-
-        if (!matcher.find()) return null;
-
+        if (!matcher.find()) return "";
         if (matcher.groupCount() > 1) return matcher.group(2);
-
         return "";
     }
 
