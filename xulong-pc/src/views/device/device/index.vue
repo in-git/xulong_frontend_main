@@ -258,6 +258,7 @@
                   <el-button
                     size="mini"
                     type="text"
+                    class="text-999"
                     circle
                     @click="lightShow(v)"
                     >{{ t["闪灯"] }}

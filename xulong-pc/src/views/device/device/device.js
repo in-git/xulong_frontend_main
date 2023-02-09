@@ -496,7 +496,7 @@ export default {
     },
     /* 选择&反选 */
     toggleChecked(item) {
-      item.checked = true;
+      item.checked = !item.checked ;
       this.isSelectAll = this.checkedDeviceIsActive();
     },
     /* 查询列表信息 */
@@ -516,7 +516,7 @@ export default {
     /* 获取对应尺寸的模板 */
     listTemplate(item) {
       listTemplate({
-        pageSize: 30,
+        pageSize: 100,
       }).then((res) => {
         this.template.list = [];
         this.template.active = -1;
