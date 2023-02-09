@@ -68,4 +68,9 @@ public class RedisKey {
      * 价签下发刷新次数
      */
     public static final String TAG_FLUSHED = PREFIX + "count_tag_flushed:";
+
+    /**
+     * 主题任务ID
+     */
+    public static final String TAG_FUNC_SN = PREFIX + "count_tag_sn:";
 }

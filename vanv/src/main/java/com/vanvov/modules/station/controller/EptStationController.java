@@ -163,7 +163,7 @@ public class EptStationController {
     public Object cleanSendQueue(@RequestBody Serializable id) {
         EptStation one = iEptStationService.lambdaQuery().select(EptStation::getStationNum).eq(EptStation::getStationId, id).one();
         if (one == null) return "Not found station[" + id + "]";
-        sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).eq(EptSendQueue::getStationNum, one.getStationNum()).eq(EptSendQueue::getStatus, QueueStatus.TODO.getValue()).update();
+        sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).eq(EptSendQueue::getStationNum, one.getStationNum()).eq(EptSendQueue::getStatus, QueueStatus.SENDING).update();
         return "SUCCESS";
     }
 

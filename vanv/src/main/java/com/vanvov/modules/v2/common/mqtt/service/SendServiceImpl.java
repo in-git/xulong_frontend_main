@@ -83,7 +83,7 @@ public class SendServiceImpl implements SendService {
         // 签编码
         queue.setTagCode(tag.getTagCode());
         // 设置待更新
-        queue.setStatus(QueueStatus.TODO.getValue());
+        queue.setStatus(QueueStatus.READY.getValue());
         // 下发条码
         queue.setBarCode(goods.getBarCode());
         // 下发商品ID
@@ -106,24 +106,28 @@ public class SendServiceImpl implements SendService {
         // 构建下发数据
         TagQueue topic = new TagQueue(tag.getTagCode());
         // 任务ID
-        String key = String.valueOf(queueId);
-        topic.setQueueId(key);
+        topic.setQueueId(String.valueOf(queueId));
         // 标识
         topic.setPacketSn(queue.getPacketSn());
         // 基站编号
         topic.setStationNum(num);
         // 下发图片
         topic.setImageStr(img);
-        //topic.setImageStr("http://192.168.0.166:9020/epts-api/profile/upload/tag/1620957525960474625_1.bmp#http://192.168.0.166:9020/epts-api/profile/upload/tag/1620957525960474625_2.bmp");
         // 发送标识
         topic.setStatus((byte) 0);
-        log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
-        redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + key, topic, 2, TimeUnit.HOURS);
-        if (!mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
-            log.error("价签刷新下发失败 {}", topic);
+
+        redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + queueId, topic, 1, TimeUnit.HOURS);
+        if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
+            // 设置状态为更新中
+            queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.SENDING.getValue()).eq(EptSendQueue::getQueueId, queueId).update();
+            log.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
+            String tagCode = topic.getTagCode();
+            if (redisCacheService.increment(RedisKey.TAG_COUNT + tagCode)) {
+                log.info("[TASK] 价签:{} 下发次数加入redis统计", tagCode);
+            }
+        } else {
+            log.error("[TASK] 价签刷新下发失败: {}", topic);
         }
-        // 设置状态为更新中
-        queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).eq(EptSendQueue::getQueueId, queueId).update();
     }
 
     /**

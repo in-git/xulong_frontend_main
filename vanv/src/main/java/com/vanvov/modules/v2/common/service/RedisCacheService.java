@@ -68,8 +68,8 @@ public class RedisCacheService {
     /**
      * 删除单个
      */
-    public boolean deleteObject(String key) {
-        return Boolean.TRUE.equals(redisTemplate.delete(key));
+    public void deleteObject(String key) {
+        redisTemplate.delete(key);
     }
 
     /**
@@ -78,5 +78,12 @@ public class RedisCacheService {
     public long deleteObject(Collection<String> keys) {
         Long delete = redisTemplate.delete(keys);
         return delete == null ? 0 : delete;
+    }
+
+    /**
+     * 判定键值是否存在
+     */
+    public boolean hasObjectKey(String key) {
+        return Boolean.TRUE.equals(redisTemplate.hasKey(key));
     }
 }

@@ -128,9 +128,9 @@ public class IndexServiceImpl implements IndexService {
             vo.put("v3", 0L);
             return vo;
         }
-        vo.put("v1", list.stream().filter(t -> t != null && "1".equals(t.getStatus())).count());
-        vo.put("v2", list.stream().filter(t -> t != null && "3".equals(t.getStatus())).count());
-        vo.put("v3", list.stream().filter(t -> t != null && "4".equals(t.getStatus())).count());
+        vo.put("v1", list.stream().filter(t -> t != null && QueueStatus.SENDING.getValue().equals(t.getStatus())).count());
+        vo.put("v2", list.stream().filter(t -> t != null && QueueStatus.UPDATED.getValue().equals(t.getStatus())).count());
+        vo.put("v3", list.stream().filter(t -> t != null && QueueStatus.OVERDUE.getValue().equals(t.getStatus())).count());
         return vo;
     }
 

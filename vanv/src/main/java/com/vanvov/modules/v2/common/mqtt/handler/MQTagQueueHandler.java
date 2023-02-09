@@ -2,10 +2,12 @@ package com.vanvov.modules.v2.common.mqtt.handler;
 
 import com.alibaba.fastjson.JSONObject;
 import com.vanvov.common.constant.RedisKey;
+import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
+import com.vanvov.modules.v2.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.v2.common.service.RedisCacheService;
 import com.vanvov.mqtt.service.MqttMessageHandler;
 import lombok.RequiredArgsConstructor;
@@ -23,19 +25,22 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service("eptUpdateReceived")
 public class MQTagQueueHandler implements MqttMessageHandler {
-    private final IEptSendQueueService sendQueueService;
     private final IEptStationService stationService;
+
+    private final IEptSendQueueService queueService;
 
     private final RedisCacheService redisCacheService;
 
     @Override
     public void process(JSONObject jo) {
-        // 基站已接收下发的数据
-        EptSendQueue queue = sendQueueService.getById(jo.getLong("queueId"));
+        // 查找redis中缓存的内容
+        TagQueue queue = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + jo.getLong("queueId"));
         if (queue == null) return;
+        // 成功推到网关的次数
+        redisCacheService.increment(RedisKey.TAG_FLUSHING + queue.getTagCode());
+        // 设置更新中状态
+        queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
         // 更新基站下发次数
         stationService.lambdaUpdate().setSql("send_times = IFNULL(send_times,0) + 1").eq(EptStation::getStationNum, jo.getString("stationNum")).update();
-
-        redisCacheService.increment(RedisKey.TAG_FLUSHING);
     }
 }
