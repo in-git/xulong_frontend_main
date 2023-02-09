@@ -239,7 +239,7 @@ public class ImageDrawUtils {
                 int i = solidColor(image);
                 float percent = i / (float) (width * height);
                 // 不需要抖动
-                if (percent > 0.75f) {
+                if (percent > 0.85f) {
                     g2d.drawImage(image, offsetX, offsetY, null);
                     log.info("{}% 无需抖动耗时:{} w:{} h:{}", percent * 100, System.currentTimeMillis() - t1, width, height);
                 } else {
