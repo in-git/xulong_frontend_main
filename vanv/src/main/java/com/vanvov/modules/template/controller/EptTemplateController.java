@@ -7,7 +7,6 @@ import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
-import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
@@ -21,7 +20,7 @@ import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 import com.vanvov.modules.v2.common.annotation.GenParamValue;
 import com.vanvov.modules.v2.common.annotation.SuccessHandle;
-import com.vanvov.modules.v2.common.mqtt.service.SendService;
+import com.vanvov.modules.v2.common.service.RedisCacheService;
 import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -57,9 +56,7 @@ import java.util.stream.Collectors;
 public class EptTemplateController {
     private final IEptTemplateService iEptTemplateService;
 
-    private final RedisCache redisCache;
-
-    private final SendService sendService;
+    private final RedisCacheService redisCacheService;
 
     private final ScheduledExecutorService executorService;
 
@@ -105,7 +102,7 @@ public class EptTemplateController {
             throw new CustomI18nException("notfound.data.with", templateId);
         }
         // 异步缓存
-        executorService.schedule(() -> sendService.cacheTemplate(templateId, JSON.parseObject(obj.getTemplateData())), 500, TimeUnit.MILLISECONDS);
+        executorService.schedule(() -> redisCacheService.setObjectCache(RedisKey.TEMPLATE_CACHE + templateId, JSON.parseObject(obj.getTemplateData())), 500, TimeUnit.MILLISECONDS);
         return obj;
     }
 
@@ -147,8 +144,8 @@ public class EptTemplateController {
         if (!iEptTemplateService.removeByIds(Arrays.asList(templateIds))) {
             throw new CustomException("模版删除失败");
         }
-        Set<String> strings = Arrays.stream(templateIds).map(t -> RedisKey.TEMPLATE_JSON + t).collect(Collectors.toSet());
-        redisCache.deleteObject(strings);
+        Set<String> strings = Arrays.stream(templateIds).map(t -> RedisKey.TEMPLATE_CACHE + t).collect(Collectors.toSet());
+        System.out.println("delete redis cache size: " + redisCacheService.deleteObject(strings));
         return "模版删除成功";
     }
 

@@ -9,6 +9,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
+import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
@@ -25,6 +26,7 @@ import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 import com.vanvov.modules.v2.common.annotation.GenParamValue;
 import com.vanvov.modules.v2.common.mqtt.service.SendService;
+import com.vanvov.modules.v2.common.service.RedisCacheService;
 import com.vanvov.modules.v2.common.utils.FileUtils;
 import com.vanvov.modules.v2.common.utils.GoodsUtils;
 import com.vanvov.modules.v2.common.utils.StrUtils;
@@ -58,6 +60,8 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     private final ScheduledExecutorService executorService;
 
     private final SendService sendService;
+
+    private final RedisCacheService redisCacheService;
 
     private final GoodsUtils goodsUtils;
 
@@ -141,7 +145,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             throw new CustomException("模板添加/更新失败");
         }
         // 存储模板数据
-        sendService.cacheTemplate(id, jo);
+        redisCacheService.setObjectCache(RedisKey.TEMPLATE_CACHE + id, jo);
         // 批量更新
         batchPush(template, value);
         return template;

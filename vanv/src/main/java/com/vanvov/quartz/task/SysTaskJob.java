@@ -4,7 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
 import com.alibaba.fastjson.serializer.SerializerFeature;
-import com.vanvov.common.core.redis.RedisCache;
+import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -13,14 +13,14 @@ import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
-import com.vanvov.modules.v2.common.mqtt.topic.TagSend;
+import com.vanvov.modules.v2.common.mqtt.topic.TagQueue;
+import com.vanvov.modules.v2.common.service.RedisCacheService;
 import com.vanvov.modules.v2.common.utils.StrUtils;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -30,6 +30,7 @@ import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 /**
  * @author HuangYongLang
@@ -46,7 +47,7 @@ public class SysTaskJob {
 
     private final IEptSendQueueService queueService;
 
-    private final RedisCache redisCache;
+    private final RedisCacheService redisCacheService;
 
     private final MqttService mqttService;
 
@@ -55,7 +56,7 @@ public class SysTaskJob {
      *
      * @param minute 分钟
      */
-    public synchronized void offline(Integer minute) {
+    public void offline(Integer minute) {
         // 默认30分钟
         LocalDateTime safe = LocalDateTime.now().minusMinutes((minute > 0 ? minute : 30));
         // 正在更新中状态并且时间比 safe 还早
@@ -69,7 +70,7 @@ public class SysTaskJob {
      *
      * @param minute 分钟
      */
-    public synchronized void overdue(Integer minute) {
+    public void overdue(Integer minute) {
         // 默认10分钟
         LocalDateTime safe = LocalDateTime.now().minusMinutes((minute > 0 ? minute : 10));
         List<EptSendQueue> queues = queueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).lt(EptSendQueue::getSendTime, safe).list();
@@ -79,7 +80,7 @@ public class SysTaskJob {
             queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.OVERDUE.getValue()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
             // 超时推送
             String key = String.valueOf(t.getQueueId());
-            TagSend topic = redisCache.getCacheObject(key);
+            TagQueue topic = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + key);
             if (topic == null) {
                 return;
             }
@@ -93,13 +94,13 @@ public class SysTaskJob {
     /**
      * 定时发送未完成的下发任务重新下发
      */
-    public synchronized void resend() {
+    public void resend() {
         List<EptSendQueue> queues = queueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.TODO.getValue()).list();
         if (queues == null || queues.size() == 0) return;
         // 过滤无效的数据
         queues.stream().filter(t -> t != null && t.getQueueId() != null).forEach(t -> {
             String key = String.valueOf(t.getQueueId());
-            TagSend topic = redisCache.getCacheObject(key);
+            TagQueue topic = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + key);
             if (topic == null) {
                 // 没有对应的下发数据,标记为为已删除
                 queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
@@ -107,7 +108,7 @@ public class SysTaskJob {
             }
             // 重发次数
             int retryTimes = t.getRetryTimes() == null ? 1 : (t.getRetryTimes() + 1);
-            log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
+            log.info("Job Retry:{} -> 主题：{}  内容:{}", retryTimes, topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
             // 发送失败
             if (!mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
                 queueService.lambdaUpdate().set(EptSendQueue::getRetryTimes, retryTimes).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
@@ -154,27 +155,21 @@ public class SysTaskJob {
             List<String> id = object.getObject("id", new TypeReference<List<String>>() {
             });
 
-            RedisTemplate redisTemplate = redisCache.redisTemplate;
-            TagSend topic;
+            TagQueue topic;
             for (String s : id) {
-                topic = new TagSend(s);
+                topic = new TagQueue(s);
                 topic.setQueueId(String.valueOf(StrUtils.snowId()));
-                topic.setPacketSn(9527);
+                topic.setPacketSn(1379);
                 topic.setImageStr(photo);
                 topic.setStatus((byte) 0);
                 topic.setStationNum(num);
-                log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
+                log.info("[FUNC] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
                 if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
                     String tagCode = topic.getTagCode();
-
-                    String key = "test_" + topic.getStationNum() + "_" + tagCode;
-                    if (!redisTemplate.hasKey(key)) {
+                    if (redisCacheService.increment(RedisKey.TAG_COUNT + tagCode)) {
                         log.info("价签:{} 加入redis统计", tagCode);
-                        redisTemplate.opsForValue().set(key, 1);
-                        redisTemplate.opsForValue().set("test_count_" + tagCode, 0);
-                    } else {
-                        redisTemplate.opsForValue().increment(key, 1);
                     }
+                    redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + topic.getTagCode(), topic, 2, TimeUnit.HOURS);
                 }
             }
         }

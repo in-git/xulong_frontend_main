@@ -2,7 +2,7 @@ package com.vanvov.modules.v2.common.mqtt.handler;
 
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
-import com.vanvov.common.core.redis.RedisCache;
+import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
@@ -14,12 +14,13 @@ import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.v2.common.mqtt.domain.MQPriceTagInfo;
+import com.vanvov.modules.v2.common.mqtt.topic.TagQueue;
+import com.vanvov.modules.v2.common.service.RedisCacheService;
 import com.vanvov.mqtt.service.MqttMessageHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -45,7 +46,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
 
     private final IEptStationService stationService;
 
-    private final RedisCache redisCache;
+    private final RedisCacheService redisCacheService;
 
     /**
      * 根据基站ID与价签code的正则表达式查询
@@ -70,20 +71,18 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
     /**
      * 价签发送计数
      *
-     * @param num  基站编号
      * @param tags 价签
      */
-    private void tagCount(String num, List<MQPriceTagInfo.TagInfo> tags) {
-        String prefix = "test_" + num + "_";
-        RedisTemplate redisTemplate = redisCache.redisTemplate;
+    private void tagCount(List<MQPriceTagInfo.TagInfo> tags) {
         for (MQPriceTagInfo.TagInfo t : tags) {
-            if (redisTemplate.hasKey(prefix + t.getTagCode()) && 9528 == t.getPacketSn()) {
-                int total = (int) redisTemplate.opsForValue().get(prefix + t.getTagCode());
-                int count = (int) redisTemplate.opsForValue().get("test_count_" + t.getTagCode());
-                if (count < total) {
-                    redisTemplate.opsForValue().increment("test_count_" + t.getTagCode(), 1);
-                    log.info("{} send:{} recv:{}", t.getTagCode(), total, count + 1);
-                }
+            TagQueue cache = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + t.getTagCode());
+            if (cache == null) continue;
+            if (cache.getPacketSn() == 1380) {
+                redisCacheService.increment(RedisKey.TAG_FLUSHED + t.getTagCode());
+                int count = redisCacheService.getObjectCache(RedisKey.TAG_COUNT + t.getTagCode());
+                int recv = redisCacheService.getObjectCache(RedisKey.TAG_FLUSHING + t.getTagCode());
+                int suc = redisCacheService.getObjectCache(RedisKey.TAG_FLUSHING + t.getTagCode());
+                log.info("{} send:{} recv:{} suc:{}", t.getTagCode(), count, recv, suc);
             }
         }
     }
@@ -99,25 +98,18 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         final String stationNum = object.getStationNum();
         int count = queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).eq(EptSendQueue::getStationNum, stationNum).count();
         // 没用待更新中的队列信息
-        if (count == 0) {
-            // 统计测试价签刷新次数
-            tagCount(stationNum, object.getTags());
-            return;
-        }
+        if (count == 0) return;
         object.getTags().forEach(t -> {
             // 查询队列中相关的内容
-            queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getPacketSn, EptSendQueue::getGoodsId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).apply(conditionSQL(stationNum, t.getTagCode())).oneOpt().ifPresent(queue -> {
-                // 更新完成
-                if (queue.getPacketSn() + 1 == t.getPacketSn()) {
-                    // 移除redis缓存
-                    redisCache.deleteObject(String.valueOf(queue.getQueueId()));
-                    // 设置队列为已更新
-                    queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED.getValue()).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
-                    // 商品刷新次数
-                    goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
-                    // 价签刷新次数
-                    priceTagService.lambdaUpdate().set(EptPriceTag::getLastUpdateTime, new Date()).setSql("refresh_times = IFNULL(refresh_times,0) + 1").apply(conditionSQL(num, t.getTagCode())).update();
-                }
+            queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getPacketSn, EptSendQueue::getGoodsId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).eq(EptSendQueue::getPacketSn, t.getPacketSn() - 1).apply(conditionSQL(stationNum, t.getTagCode())).oneOpt().ifPresent(queue -> {
+                // 移除redis缓存
+                redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
+                // 设置队列为已更新
+                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED.getValue()).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
+                // 商品刷新次数
+                goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
+                // 价签刷新次数
+                priceTagService.lambdaUpdate().set(EptPriceTag::getLastUpdateTime, new Date()).setSql("refresh_times = IFNULL(refresh_times,0) + 1").apply(conditionSQL(num, t.getTagCode())).update();
             });
         });
     }
@@ -192,5 +184,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         sendQueueChange(id, object);
         // 处理其他信号
         changeTagState(id, object.getTags());
+        // 统计价签刷新次数
+        tagCount(object.getTags());
     }
 }
