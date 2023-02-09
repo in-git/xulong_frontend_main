@@ -12,22 +12,35 @@
     </div>
 
     <div v-else-if="!version" class="flex flex-col gr-4">
-      <h4>选择版本号</h4>
-      <div class="flex gc-2">
+      <h4>
+        <el-button type="text" size="mini" @click="currentId = ''"
+          >返回
+        </el-button>
+        选择版本号
+      </h4>
+      <div class="flex gc-2 justify-between">
         <el-input-number v-model="temp.v1"></el-input-number>
         <el-input-number v-model="temp.v2"></el-input-number>
         <el-input-number v-model="temp.v3"></el-input-number>
       </div>
-
+      <div>
+        <span>预览</span>
+        <span class="ml-4 text-primary">{{ comVersion }}</span>
+      </div>
       <el-button @click="setVersion">确定</el-button>
     </div>
-    <FileUpload
-      v-else="currentId"
-      path="/firmware/firmware/upload"
-      :data="{ version, id: currentId }"
-      :fileType="['bin']"
-      @input="end"
-    ></FileUpload>
+
+    <div v-else="currentId && version">
+      <el-button type="text" size="mini" @click="version = ''"
+        >返回
+      </el-button>
+      <FileUpload
+        path="/firmware/firmware/upload"
+        :data="{ version, id: currentId }"
+        :fileType="['bin']"
+        @input="end"
+      ></FileUpload>
+    </div>
   </div>
 </template>
 
@@ -57,7 +70,9 @@ export default {
       this.currentId = row.resolutionId;
     },
     setVersion() {
-      this.version = [(this.temp.v1, this.temp.v2, this.temp.v3)].join(".");
+      this.version = JSON.parse(
+        JSON.stringify([this.temp.v1, this.temp.v2, this.temp.v3])
+      ).join(".");
     },
     end() {
       this.$emit("onSuccess", true);
@@ -65,6 +80,15 @@ export default {
   },
   components: {
     FileUpload,
+  },
+  computed: {
+    comVersion() {
+      // return [String(this.temp.v1),String(this.temp.v2),String(this.temp.v3)].join(".")
+
+      return [this.temp.v1, this.temp.v2, this.temp.v3]
+        .map((item) => item.toString())
+        .join(".");
+    },
   },
 };
 </script>
