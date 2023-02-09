@@ -54,6 +54,7 @@ const state = {
     /* 设备颜色 */
     deviceColor: "黑白红",
     id: "",
+    templateId:""
   },
   templateList: [],
 

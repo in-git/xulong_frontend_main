@@ -40,9 +40,12 @@ export default {
   },
   data() {
     return {
-      updateDialog:false,
+      updateDialog: false,
       t: null,
       tc: null,
+
+      /* 选中的元素列表, */
+      selectList: [],
       help: {
         /* 通过按钮控制帮助信息的显示 */
         show: false,
@@ -109,6 +112,13 @@ export default {
         y: 0,
         show: false,
         list: [
+          /* 打开绑定 */
+          {
+            text: "升级硬件",
+            action: () => {
+              this.updateDialog=true
+            },
+          },
           /* 打开绑定 */
           {
             text: "解绑商品",
@@ -236,6 +246,9 @@ export default {
     };
   },
   methods: {
+    showUpdateDialog(item) {
+      this.updateDialog = true;
+    },
     // 加载所有
     loadAll() {
       var total = this.queryParams.total;
@@ -485,7 +498,7 @@ export default {
     },
     /* 选择&反选 */
     toggleChecked(item) {
-      item.checked = !item.checked;
+      item.checked = true;
       this.isSelectAll = this.checkedDeviceIsActive();
     },
     /* 查询列表信息 */

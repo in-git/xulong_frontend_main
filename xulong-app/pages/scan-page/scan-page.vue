@@ -136,6 +136,7 @@ const getTemplateInfo= ()=>{
     return e.templateId ===  templateConfig.value.templateId;
   });
 }
+
 const save = () => {
   deviceConfig.value.details.templateId =getTemplateInfo()
   deviceConfig.value.details.goodsId = goodsConfig.value.details.goodsId;
