@@ -23,6 +23,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
@@ -101,7 +102,7 @@ public class EptStationController {
     @ApiOperation("新增基站")
     @PreAuthorize("@ss.hasPermi('station:station:add')")
     @PostMapping
-    public Object add(@RequestBody EptStationVo vo) {
+    public Object add(@RequestBody @Valid EptStationVo vo) {
         EptStation target = new EptStation();
         CglibBeanCopierUtils.copyProperties(vo, target);
         Object value = redisCache.getCacheMapValue(RedisKey.STATION_NEWS, target.getStationNum());
@@ -121,7 +122,7 @@ public class EptStationController {
     @ApiOperation("修改基站")
     @PreAuthorize("@ss.hasPermi('station:station:edit')")
     @PutMapping
-    public Object edit(@RequestBody EptStationVo vo) {
+    public Object edit(@RequestBody @Valid EptStationVo vo) {
         if (!iEptStationService.editVo(vo, EptStation.class)) {
             throw new CustomException("基站修改失败");
         }

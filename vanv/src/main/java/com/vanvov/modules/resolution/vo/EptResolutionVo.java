@@ -12,7 +12,9 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import javax.validation.constraints.Pattern;
 import java.io.Serializable;
+import java.math.BigDecimal;
 
 
 /**
@@ -57,6 +59,7 @@ public class EptResolutionVo extends PramsVo implements Serializable {
     /**
      * 尺寸描述
      */
+    @Pattern(regexp = "^(\\d+.)?\\d+[^.]*$", message = "Description incorrect format! it need start with number. (eg: 2.9寸)")
     @ApiModelProperty("尺寸描述")
     @FieldExecuteAttr
     @ExcelProperty("尺寸描述")
@@ -76,7 +79,7 @@ public class EptResolutionVo extends PramsVo implements Serializable {
     @ApiModelProperty("缩放尺寸")
     @FieldExecuteAttr(required = "缩放尺寸不能为空")
     @ExcelProperty("缩放尺寸")
-    private String scale;
+    private BigDecimal scale;
 
     /**
      * 是否需要翻转（0：无须；1：需要）

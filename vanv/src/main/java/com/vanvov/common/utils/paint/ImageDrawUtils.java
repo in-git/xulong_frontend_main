@@ -2,7 +2,6 @@ package com.vanvov.common.utils.paint;
 
 import com.google.zxing.WriterException;
 import com.vanvov.common.exception.CustomException;
-import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.template.json.*;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -86,7 +85,9 @@ public class ImageDrawUtils {
      * @param elements 待绘制的元素
      * @return 绘制后的数据字节
      */
-    private static List<EptTemplateBytes> drawElements(List<EptElement> elements) throws WriterException {
+    private static List<EptTemplateBytes> drawElements(List<EptElement> elements, EptCanvas canvas) throws WriterException {
+        // 最大允许的尺寸
+        int maxSize = (canvas.getWidth() > canvas.getHeight() ? canvas.getWidth() : canvas.getHeight()) * 2;
         List<EptTemplateBytes> eptTemplateBytes = new ArrayList<>();
         for (EptElement element : elements) {
             // 支持绘制的图形
@@ -133,7 +134,14 @@ public class ImageDrawUtils {
                 try {
                     BufferedImage image = ImageUtils.readBufferedImage(element.getImg());
                     if (image != null) {
-                        eptTemplateBytes.add(new EptTemplateBytes(element, image));
+                        int width = image.getWidth();
+                        int height = image.getHeight();
+                        if (width > maxSize || height > maxSize) {
+                            float rate = Math.min(width / (float) maxSize, height / (float) maxSize);
+                            eptTemplateBytes.add(new EptTemplateBytes(element, imageScale(image, (int) (width * rate), (int) (height * rate))));
+                        } else {
+                            eptTemplateBytes.add(new EptTemplateBytes(element, image));
+                        }
                     }
                 } catch (CustomException e) {
                     log.error("element:", e);
@@ -150,25 +158,25 @@ public class ImageDrawUtils {
      * @param elementList 绘制形状集合
      * @param obj         填充数据
      */
-    public static List<EptTemplateBytes> dynamicShape(List<EptElement> elementList, Map<String, Object> obj) throws WriterException {
+    public static List<EptTemplateBytes> dynamicShape(List<EptElement> elementList, Map<String, Object> obj, EptCanvas canvas) throws WriterException {
         if (elementList == null) return Collections.emptyList();
-
-        List<EptElement> list = new ArrayList<>();
         // 过滤出静态部分
-        elementList.stream().filter(t -> {
+        EptElement[] elements = elementList.stream().filter(t -> {
             String type = t.getType();
             // 未设定的类型
             if (StringUtils.isBlank(type)) return false;
             // 绘制动态图形
             return type.startsWith("d-");
-        }).forEach(t -> {
-            EptElement element = CglibBeanCopierUtils.copyProperties(t, EptElement.class);
+        }).toArray(EptElement[]::new);
+
+        List<EptElement> list = new ArrayList<>();
+        for (EptElement element : elements) {
             String value = " ";
-            String name = t.getFieldName();
+            String name = element.getFieldName();
             if (obj.containsKey(name)) {
                 value = String.valueOf(Optional.ofNullable(obj.get(name)).orElse(" "));
             }
-            String type = t.getType();
+            String type = element.getType();
             if ("d-barcode".equalsIgnoreCase(type)) {
                 element.getBarCode().setBarText((String) obj.get("barCode"));
             } else if ("d-qrcode".equalsIgnoreCase(type)) {
@@ -178,14 +186,13 @@ public class ImageDrawUtils {
                 Object photo = obj.get("goodsPhoto");
                 element.setImg(photo == null ? null : String.valueOf(photo));
             } else {
-                String text = t.getText();
+                String text = element.getText();
                 // 替换商品内容
                 element.setText(text.replaceAll("\\{\\{.+}}", value));
             }
             list.add(element);
-        });
-
-        return drawElements(list);
+        }
+        return drawElements(list, canvas);
     }
 
     /**
@@ -193,7 +200,7 @@ public class ImageDrawUtils {
      *
      * @param elementList 绘制形状集合
      */
-    public static List<EptTemplateBytes> shareShape(List<EptElement> elementList) {
+    public static List<EptTemplateBytes> shareShape(List<EptElement> elementList, EptCanvas canvas) {
         if (elementList == null) return Collections.emptyList();
 
         // 过滤出静态部分
@@ -205,7 +212,7 @@ public class ImageDrawUtils {
             return !type.startsWith("d-");
         }).collect(Collectors.toList());
         try {
-            return drawElements(elementList);
+            return drawElements(elementList, canvas);
         } catch (WriterException e) {
             System.gc();
             throw new CustomException("json write to image error!", e);
@@ -224,6 +231,22 @@ public class ImageDrawUtils {
         // 按图层排序在绘制，防止错位
         templateBytes.stream().sorted(Comparator.comparingInt(EptTemplateBytes::getZ)).forEach(t -> {
             BufferedImage image = t.getBuffer();
+            // 抖动
+            if (t.isSnake()) {
+                long t1 = System.currentTimeMillis();
+                int i = solidColor(image);
+                float percent = i / (float) (image.getWidth() * image.getHeight());
+                // 不需要抖动
+                if (percent > 0.85f) {
+                    log.info("{}% 无需抖动耗时:{} w:{} h:{}", percent * 100, System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
+                } else {
+                    BufferedImage cache = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
+                    SnakeRGB.SnakeColor color = SnakeRGB.str2snakeColor(deviceColor);
+                    SnakeRGB.floydSteinberg(image, cache, color);
+                    log.info("{}% 抖动耗时:{} w:{} h:{}", percent * 100, System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
+                    image = cache;
+                }
+            }
             int width = t.getWidth();
             int height = t.getHeight();
             // 缩放
@@ -233,25 +256,7 @@ public class ImageDrawUtils {
             // 坐标偏移量
             int offsetY = t.getY();
             int offsetX = t.getX();
-            // 抖动
-            if (t.isSnake()) {
-                long t1 = System.currentTimeMillis();
-                int i = solidColor(image);
-                float percent = i / (float) (width * height);
-                // 不需要抖动
-                if (percent > 0.85f) {
-                    g2d.drawImage(image, offsetX, offsetY, null);
-                    log.info("{}% 无需抖动耗时:{} w:{} h:{}", percent * 100, System.currentTimeMillis() - t1, width, height);
-                } else {
-                    BufferedImage cache = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
-                    SnakeRGB.SnakeColor color = SnakeRGB.str2snakeColor(deviceColor);
-                    SnakeRGB.floydSteinberg(image, cache, color);
-                    g2d.drawImage(cache, offsetX, offsetY, null);
-                    log.info("{}% 抖动耗时:{} w:{} h:{}", percent * 100, System.currentTimeMillis() - t1, width, height);
-                }
-            } else {
-                g2d.drawImage(image, offsetX, offsetY, null);
-            }
+            g2d.drawImage(image, offsetX, offsetY, null);
         });
         // 关闭绘制对象
         g2d.dispose();
@@ -282,7 +287,7 @@ public class ImageDrawUtils {
         BufferedImage buffer = ImageUtils.createWhiteBufferImage(canvas.getWidth(), canvas.getHeight());
         List<EptElement> elementList = Optional.ofNullable(json.getTemplateList()).orElse(Collections.emptyList());
         try {
-            List<EptTemplateBytes> templateBytes = drawElements(elementList);
+            List<EptTemplateBytes> templateBytes = drawElements(elementList, canvas);
             if (templateBytes.size() == 0) {
                 log.warn(canvas.getName() + " not canvas any shape");
             } else {

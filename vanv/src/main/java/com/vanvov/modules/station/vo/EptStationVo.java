@@ -14,6 +14,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import javax.validation.constraints.Pattern;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -60,6 +61,7 @@ public class EptStationVo extends PramsVo implements Serializable {
     /**
      * 基站IP
      */
+    @Pattern(regexp = "^[1-9][0-9]{0,2}(.[0-9]{1,3}){3}$", message = "IP incorrect format! (eg: 192.168.0.254)")
     @ApiModelProperty("基站IP")
     @FieldExecuteAttr
     @ExcelProperty("基站IP")
@@ -68,6 +70,7 @@ public class EptStationVo extends PramsVo implements Serializable {
     /**
      * MAC地址
      */
+    @Pattern(regexp = "^([0-9a-fA-F]{2}:)+[0-9a-fA-F]{2}$", message = "MAC incorrect format! (eg: A0:80:E8:95:E5)")
     @ApiModelProperty("MAC地址")
     @FieldExecuteAttr
     @ExcelProperty("MAC地址")

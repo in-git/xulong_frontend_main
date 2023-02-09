@@ -32,6 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
@@ -111,7 +112,7 @@ public class EptGoodsController {
     @ApiOperation("新增商品")
     @PreAuthorize("@ss.hasPermi('goods:goods:add')")
     @PostMapping
-    public Object add(@RequestBody EptGoodsVo vo) {
+    public Object add(@RequestBody @Valid EptGoodsVo vo) {
         if (!iEptGoodsService.addVo(vo, EptGoods.class)) {
             throw new CustomException("商品添加失败");
         }
@@ -135,7 +136,7 @@ public class EptGoodsController {
     @ApiOperation("修改商品")
     @PreAuthorize("@ss.hasPermi('goods:goods:edit')")
     @PutMapping
-    public Object edit(@RequestBody EptGoodsVo vo) {
+    public Object edit(@RequestBody @Valid EptGoodsVo vo) {
         if (!iEptGoodsService.editVo(vo, EptGoods.class)) {
             throw new CustomException("商品修改失败");
         }

@@ -12,6 +12,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import javax.validation.constraints.Pattern;
 import java.io.Serializable;
 
 
@@ -41,6 +42,7 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
     /**
      * 字段code
      */
+    @Pattern(regexp = "^[a-zA-Z]\\w+", message = "fieldCode need start with character and support number. (eg: username88)")
     @ApiModelProperty("字段code")
     @FieldExecuteAttr
     @ExcelProperty("字段code")

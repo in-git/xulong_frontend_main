@@ -172,7 +172,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         // 画布
         BufferedImage buffer = ImageUtils.createWhiteBufferImage(canvas.getWidth(), canvas.getHeight());
         // 静态组件
-        List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList());
+        List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList(), canvas);
         // 翻转角度
         final int degree = sendService.degree(canvas.getResolutionId());
         // 转byte数组复用
@@ -199,7 +199,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 try {
                     Map<String, Object> obj = goodsUtils.goodsExpands(eptGoods);
                     // 绘制动态部分
-                    templateBytesList.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj));
+                    templateBytesList.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj, canvas));
                     // 渲染模板
                     image = ImageDrawUtils.drawBytesToCanvas(canvas, bytes, templateBytesList);
                     // 图片

@@ -146,10 +146,10 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 // 画布
                 BufferedImage image = ImageUtils.createWhiteBufferImage(canvas.getWidth(), canvas.getHeight());
                 // 静态组件
-                List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList());
+                List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList(), canvas);
                 try {
                     // 绘制动态部分
-                    templateBytes.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj));
+                    templateBytes.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj, canvas));
                 } catch (WriterException e) {
                     System.gc();
                     log.error("模板渲染出错，请联系管理员", e);

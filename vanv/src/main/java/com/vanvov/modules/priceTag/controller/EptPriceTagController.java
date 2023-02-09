@@ -53,6 +53,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
@@ -145,7 +146,7 @@ public class EptPriceTagController {
     @ApiOperation("新增价签")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:add')")
     @PostMapping
-    public Object add(@RequestBody EptPriceTagVo vo) {
+    public Object add(@RequestBody @Valid EptPriceTagVo vo) {
         if (!iEptPriceTagService.addVo(vo, EptPriceTag.class)) {
             throw new CustomException("价签添加失败");
         }
@@ -158,7 +159,7 @@ public class EptPriceTagController {
     @ApiOperation("修改价签")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:edit')")
     @PutMapping
-    public Object edit(@RequestBody EptPriceTagVo vo) {
+    public Object edit(@RequestBody @Valid EptPriceTagVo vo) {
         if (!iEptPriceTagService.editVo(vo, EptPriceTag.class)) {
             throw new CustomException("价签修改失败");
         }
@@ -250,10 +251,10 @@ public class EptPriceTagController {
         // 绘制画板
         BufferedImage image = ImageUtils.createWhiteBufferImage(canvas.getWidth(), canvas.getHeight());
         // 渲染静态模板
-        List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList());
+        List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList(), canvas);
         // 绘制动态属性
         try {
-            templateBytes.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj));
+            templateBytes.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj, canvas));
             ImageDrawUtils.drawBytesToCanvas(canvas, image, templateBytes);
             return ImgUtil.toBase64DataUri(image, "png");
         } catch (WriterException e) {

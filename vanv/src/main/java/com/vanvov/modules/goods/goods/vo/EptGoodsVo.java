@@ -16,6 +16,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import javax.validation.constraints.Pattern;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -56,6 +57,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 条形码
      */
+    @Pattern(regexp = "^\\d{0,32}", message = "barcode only support integer!")
     @ApiModelProperty("条形码")
     @FieldExecuteAttr
     @ExcelProperty("条形码")

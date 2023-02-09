@@ -12,18 +12,18 @@ import lombok.Data;
 @Data
 public class LoginRsp {
 
-	/**
-	 * 组织的名字
-	 */
-	private String orgName;
+    /**
+     * 组织的名字
+     */
+    private String orgName;
 
-	/**
-	 * 令牌
-	 */
-	private String token;
+    /**
+     * 令牌
+     */
+    private String token;
 
-	/**
-	 * 用户名
-	 */
-	private String userName;
+    /**
+     * 用户名
+     */
+    private String userName;
 }

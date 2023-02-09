@@ -23,7 +23,7 @@ public class FeignTestController {
 
     private final FeignTestService feignTestService;
 
-	@AuthIgnore
+    @AuthIgnore
     @PostMapping("/login")
     public AjaxResult search(@RequestBody LoginReq req) {
         return feignTestService.login(req);

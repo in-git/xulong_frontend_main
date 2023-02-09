@@ -17,8 +17,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class FeignTestFallback implements FeignTestService {
 
-	@Override
-	public AjaxResult<LoginRsp> login(LoginReq req) {
-		return AjaxResult.error("发生错误", null);
-	}
+    @Override
+    public AjaxResult<LoginRsp> login(LoginReq req) {
+        return AjaxResult.error("发生错误", null);
+    }
 }
