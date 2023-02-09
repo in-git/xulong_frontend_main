@@ -1,5 +1,5 @@
 <template>
-  <div class="gc-4 upload flex">
+  <div class="gc-4 upload">
     <div class="flex-1">
       <h4 class="mb-4">已经选中的价签</h4>
       <el-table :data="selectList" height="400">
@@ -8,29 +8,8 @@
         <el-table-column prop="resolutionDesc" label="尺寸"> </el-table-column>
       </el-table>
     </div>
-    <div style="width: 300px">
-      <h4 class="my-2">输入版本号</h4>
-      <div class="flex gc-2 align-center">
-        <el-input-number
-          size="mini"
-          maxlength="1"
-          v-model="v1"
-        ></el-input-number>
-        <el-input-number
-          size="mini"
-          maxlength="1"
-          v-model="v2"
-        ></el-input-number>
-        <el-input-number
-          size="mini"
-          maxlength="1"
-          v-model="v3"
-        ></el-input-number>
-      </div>
-      <div class="my-4">预览 {{ v1 }}. {{ v2 }}.{{ v3 }}</div>
-      <div>
-        <el-button type="primary" class="w-100" @click="upload">上传</el-button>
-      </div>
+    <div>
+      <el-button type="primary" class="w-100" @click="upload">上传</el-button>
     </div>
   </div>
 </template>
