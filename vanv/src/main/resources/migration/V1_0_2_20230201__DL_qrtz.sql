@@ -2,7 +2,6 @@
 -- Table structure for table `qrtz_job_details`
 --
 
-DROP TABLE IF EXISTS `qrtz_job_details`;
 CREATE TABLE `qrtz_job_details` (
   `sched_name` varchar(120) NOT NULL,
   `job_name` varchar(200) NOT NULL,
@@ -21,7 +20,6 @@ CREATE TABLE `qrtz_job_details` (
 -- Table structure for table `qrtz_triggers`
 --
 
-DROP TABLE IF EXISTS `qrtz_triggers`;
 CREATE TABLE `qrtz_triggers` (
   `sched_name` varchar(120) NOT NULL,
   `trigger_name` varchar(200) NOT NULL,
@@ -48,7 +46,6 @@ CREATE TABLE `qrtz_triggers` (
 -- Table structure for table `qrtz_blob_triggers`
 --
 
-DROP TABLE IF EXISTS `qrtz_blob_triggers`;
 CREATE TABLE `qrtz_blob_triggers` (
   `sched_name` varchar(120) NOT NULL,
   `trigger_name` varchar(200) NOT NULL,
@@ -62,7 +59,6 @@ CREATE TABLE `qrtz_blob_triggers` (
 -- Table structure for table `qrtz_calendars`
 --
 
-DROP TABLE IF EXISTS `qrtz_calendars`;
 CREATE TABLE `qrtz_calendars` (
   `sched_name` varchar(120) NOT NULL,
   `calendar_name` varchar(200) NOT NULL,
@@ -74,7 +70,6 @@ CREATE TABLE `qrtz_calendars` (
 -- Table structure for table `qrtz_cron_triggers`
 --
 
-DROP TABLE IF EXISTS `qrtz_cron_triggers`;
 CREATE TABLE `qrtz_cron_triggers` (
   `sched_name` varchar(120) NOT NULL,
   `trigger_name` varchar(200) NOT NULL,
@@ -89,7 +84,6 @@ CREATE TABLE `qrtz_cron_triggers` (
 -- Table structure for table `qrtz_fired_triggers`
 --
 
-DROP TABLE IF EXISTS `qrtz_fired_triggers`;
 CREATE TABLE `qrtz_fired_triggers` (
   `sched_name` varchar(120) NOT NULL,
   `entry_id` varchar(95) NOT NULL,
@@ -111,7 +105,6 @@ CREATE TABLE `qrtz_fired_triggers` (
 -- Table structure for table `qrtz_locks`
 --
 
-DROP TABLE IF EXISTS `qrtz_locks`;
 CREATE TABLE `qrtz_locks` (
   `sched_name` varchar(120) NOT NULL,
   `lock_name` varchar(40) NOT NULL,
@@ -122,7 +115,6 @@ CREATE TABLE `qrtz_locks` (
 -- Table structure for table `qrtz_paused_trigger_grps`
 --
 
-DROP TABLE IF EXISTS `qrtz_paused_trigger_grps`;
 CREATE TABLE `qrtz_paused_trigger_grps` (
   `sched_name` varchar(120) NOT NULL,
   `trigger_group` varchar(200) NOT NULL,
@@ -133,7 +125,6 @@ CREATE TABLE `qrtz_paused_trigger_grps` (
 -- Table structure for table `qrtz_scheduler_state`
 --
 
-DROP TABLE IF EXISTS `qrtz_scheduler_state`;
 CREATE TABLE `qrtz_scheduler_state` (
   `sched_name` varchar(120) NOT NULL,
   `instance_name` varchar(200) NOT NULL,
@@ -146,7 +137,6 @@ CREATE TABLE `qrtz_scheduler_state` (
 -- Table structure for table `qrtz_simple_triggers`
 --
 
-DROP TABLE IF EXISTS `qrtz_simple_triggers`;
 CREATE TABLE `qrtz_simple_triggers` (
   `sched_name` varchar(120) NOT NULL,
   `trigger_name` varchar(200) NOT NULL,
@@ -162,7 +152,6 @@ CREATE TABLE `qrtz_simple_triggers` (
 -- Table structure for table `qrtz_simprop_triggers`
 --
 
-DROP TABLE IF EXISTS `qrtz_simprop_triggers`;
 CREATE TABLE `qrtz_simprop_triggers` (
   `sched_name` varchar(120) NOT NULL,
   `trigger_name` varchar(200) NOT NULL,

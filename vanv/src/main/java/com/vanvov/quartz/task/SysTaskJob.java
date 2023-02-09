@@ -151,7 +151,8 @@ public class SysTaskJob {
             String photo = object.getString("photo");
 
             String num = object.getString("num");
-            List<String> id = object.getObject("id", new TypeReference<List<String>>() {});
+            List<String> id = object.getObject("id", new TypeReference<List<String>>() {
+            });
 
             RedisTemplate redisTemplate = redisCache.redisTemplate;
             TagSend topic;

@@ -89,7 +89,7 @@ public class EptSendQueue implements Serializable {
     /**
      * 价签尺寸
      */
-    private Long tagResolution;
+    private Long resolutionId;
 
     /**
      * 门店

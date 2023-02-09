@@ -25,22 +25,11 @@ public class EptFirmware implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-
     /**
      * ID
      */
-    @TableId(value = "firmware_id")
-    private Long firmwareId;
-
-    /**
-     * 固件名称
-     */
-    private String fileName;
-
-    /**
-     * 固件版本
-     */
-    private String fwVersion;
+    @TableId(value = "id")
+    private Long id;
 
     /**
      * 尺寸ID
@@ -48,9 +37,14 @@ public class EptFirmware implements Serializable {
     private Long resolutionId;
 
     /**
-     * 门店ID
+     * 固件版本
      */
-    private Long deptId;
+    private String fwVersion;
+
+    /**
+     * 文件路径
+     */
+    private String fwFile;
 
     /**
      * 创建者
@@ -64,4 +58,15 @@ public class EptFirmware implements Serializable {
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
+    /**
+     * 更新者
+     */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
+    private String updateBy;
+
+    /**
+     * 更新时间
+     */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
+    private Date updateTime;
 }

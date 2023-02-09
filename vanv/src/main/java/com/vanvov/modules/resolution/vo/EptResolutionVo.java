@@ -68,7 +68,7 @@ public class EptResolutionVo extends PramsVo implements Serializable {
     @ApiModelProperty("价签DPI")
     @FieldExecuteAttr
     @ExcelProperty("价签DPI")
-    private Long dpi;
+    private Integer dpi;
 
     /**
      * 缩放尺寸
@@ -85,11 +85,4 @@ public class EptResolutionVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(required = "是否需要翻转不能为空")
     @ExcelProperty("是否需要翻转（0：无须；1：需要）")
     private Integer toRotate;
-
-    /**
-     * 门店ID
-     */
-    @ApiModelProperty("门店ID")
-    @ExcelProperty("门店ID")
-    private Long deptId;
 }
