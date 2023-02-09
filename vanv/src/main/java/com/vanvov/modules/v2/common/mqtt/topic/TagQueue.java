@@ -14,7 +14,7 @@ import lombok.ToString;
 @Getter
 @Setter
 @ToString
-public class TagSend extends Topic {
+public class TagQueue extends Topic {
     /**
      * 下发队列,执行完后回传
      */
@@ -36,7 +36,7 @@ public class TagSend extends Topic {
      */
     private byte status;
 
-    public TagSend(String tagCode) {
+    public TagQueue(String tagCode) {
         super("priceTagUpdate");
         this.tagCode = StrUtils.subAfterStr(tagCode, 10);
     }

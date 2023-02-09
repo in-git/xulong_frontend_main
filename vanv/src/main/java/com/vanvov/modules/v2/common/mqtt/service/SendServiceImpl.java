@@ -7,7 +7,6 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
-import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
@@ -24,7 +23,8 @@ import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.json.EptTemplateJson;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
-import com.vanvov.modules.v2.common.mqtt.topic.TagSend;
+import com.vanvov.modules.v2.common.mqtt.topic.TagQueue;
+import com.vanvov.modules.v2.common.service.RedisCacheService;
 import com.vanvov.modules.v2.common.utils.FileUtils;
 import com.vanvov.modules.v2.common.utils.StrUtils;
 import com.vanvov.mqtt.client.MqttService;
@@ -37,6 +37,7 @@ import java.awt.image.BufferedImage;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 /**
@@ -60,7 +61,7 @@ public class SendServiceImpl implements SendService {
 
     private final MqttService mqttService;
 
-    private final RedisCache redisCache;
+    private final RedisCacheService redisCacheService;
 
     /**
      * @param goods 商品信息
@@ -103,7 +104,7 @@ public class SendServiceImpl implements SendService {
             return;
         }
         // 构建下发数据
-        TagSend topic = new TagSend(tag.getTagCode());
+        TagQueue topic = new TagQueue(tag.getTagCode());
         // 任务ID
         String key = String.valueOf(queueId);
         topic.setQueueId(key);
@@ -117,9 +118,7 @@ public class SendServiceImpl implements SendService {
         // 发送标识
         topic.setStatus((byte) 0);
         log.info("主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
-        // 缓存下发的数据
-        redisCache.setCacheObject(key, topic);
-
+        redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + key, topic, 2, TimeUnit.HOURS);
         if (!mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
             log.error("价签刷新下发失败 {}", topic);
         }
@@ -200,31 +199,22 @@ public class SendServiceImpl implements SendService {
         return builder.substring(0, builder.length() - 1);
     }
 
-    /**
-     * @param templateId 模板Id
-     * @param jo         模板数据
-     */
-    @Override
-    public void cacheTemplate(Long templateId, JSONObject jo) {
-        // 存储到redis中
-        String key = RedisKey.TEMPLATE_JSON + templateId;
-        redisCache.setCacheObject(key, jo);
-    }
 
     /**
      * @param templateId 模板ID
      */
     @Override
     public EptTemplateJson readCacheTemplate(Long templateId) {
-        String key = RedisKey.TEMPLATE_JSON + templateId;
-        JSONObject object = redisCache.getCacheObject(key);
+        String key = RedisKey.TEMPLATE_CACHE + templateId;
+        JSONObject object = redisCacheService.getObjectCache(key);
         if (object == null) {
-            String str = Optional.ofNullable(templateMapper.selectById(templateId)).map(EptTemplate::getTemplateData).orElse("{}");
+            EptTemplate value = templateMapper.selectById(templateId);
+            String str = Optional.ofNullable(value).map(EptTemplate::getTemplateData).filter(t -> t.startsWith("{") && t.endsWith("}")).orElse("{}");
             object = JSON.parseObject(str);
             if (object.isEmpty()) {
                 throw new CustomException("not found template [" + templateId + "] data");
             }
-            cacheTemplate(templateId, object);
+            redisCacheService.setObjectCache(key, object);
         }
         return object.toJavaObject(EptTemplateJson.class);
     }

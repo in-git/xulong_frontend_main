@@ -67,7 +67,8 @@ public class RedisCache {
      * @return true=设置成功；false=设置失败
      */
     public boolean expire(final String key, final long timeout, final TimeUnit unit) {
-        return redisTemplate.expire(key, timeout, unit);
+        Boolean expire = redisTemplate.expire(key, timeout, unit);
+        return expire != null && expire;
     }
 
     /**
@@ -201,6 +202,10 @@ public class RedisCache {
         return redisTemplate.opsForHash().multiGet(key, hKeys);
     }
 
+    public void deleteMapField(String key, String field) {
+        redisTemplate.opsForHash().delete(key, field);
+    }
+
     /**
      * 获得缓存的基本对象列表
      *
@@ -209,9 +214,5 @@ public class RedisCache {
      */
     public Collection<String> keys(final String pattern) {
         return redisTemplate.keys(pattern);
-    }
-
-    public void deleteMapField(String key, String field) {
-        redisTemplate.opsForHash().delete(key, field);
     }
 }

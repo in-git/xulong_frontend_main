@@ -1,7 +1,6 @@
 package com.vanvov.modules.v2.common.mqtt.service;
 
 
-import com.alibaba.fastjson.JSONObject;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.template.json.EptTemplateJson;
@@ -65,14 +64,6 @@ public interface SendService {
      * @param degree 旋转角度
      */
     String tagBitFile(Long id, BufferedImage image, String color, int degree);
-
-    /**
-     * 缓存模板
-     *
-     * @param templateId 模板Id
-     * @param jo         模板数据
-     */
-    void cacheTemplate(Long templateId, JSONObject jo);
 
     /**
      * 读取模板数据
