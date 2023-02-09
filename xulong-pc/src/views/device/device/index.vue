@@ -129,16 +129,13 @@
         </div>
       </el-tooltip>
       <el-button size="mini" @click="loadAll">{{ t["加载所有"] }}</el-button>
-      <div>
-        <el-button type="info" size="mini" @click="updateDevice.show = true">
-          {{ t["升级硬件"] }}
-        </el-button>
-      </div>
-      <div v-if="getChecked().length > 1" class="flex align-center">
-        <div class="text-gray mr-4 text-10 text-nowrap">
-          <span>共选中</span>
+      <div v-if="getChecked().length > 1" class="flex align-center gc-4">
+        <div class="text-gray text-10 text-nowrap">
+          <span>{{ t["总数"] }}</span>
           <span class="text-blue">{{ getChecked().length }}</span>
-          <span>项</span>
+        </div>
+        <div>
+          <el-button type="text" @click="updateDialog=true">{{ t["批量升级"] }}</el-button>
         </div>
         <el-button size="mini" type="text" @click="light.show = true">{{
           t["批量闪灯"]
@@ -259,13 +256,6 @@
                     @click="lightShow(v)"
                     >{{ t["闪灯"] }}
                   </el-button>
-                  <el-button
-                    size="mini"
-                    type="text"
-                    circle
-                    @click="updateDialog=true"
-                    >{{ t["升级硬件"] }}
-                  </el-button>
                 </div>
                 <el-button type="primary" size="mini" @click="openBindView(v)">
                   {{ t["绑定"] }}
@@ -275,14 +265,14 @@
           </li>
         </ul>
         <div v-else class="w-50 m-auto text-center">
-          <empty :desc="t['暂时没有发现价签']"></empty>
+          <empty :desc="''"></empty>
           <el-button
             type="primary"
             size="mini"
             class="mt-4"
             @click="router('/price-template/priceTag')"
           >
-            <span>{{ t["添加一个"] }}</span>
+            <span>{{ tc["新增"] }}</span>
           </el-button>
         </div>
       </div>
@@ -600,7 +590,7 @@
         </el-button>
       </span>
     </el-dialog>
-<!-- 批量绑定 -->
+    <!-- 批量绑定 -->
     <el-dialog
       :title="t['批量绑定']"
       :visible.sync="batchBinding.show"
@@ -628,31 +618,23 @@
       />
     </el-dialog>
 
-    <el-dialog
-      :title="t['升级硬件']"
-      :visible.sync="updateDialog"
-      width="30%"
-      center
-    >
-      <FileUpload
-        path="/priceTag/priceTag/upload"
-        :fileType="['bin']"
-        :data="{ type: 'firmware' }"
-        @downloadTemplate="downloadBindedTemplate"
+    <el-dialog :visible.sync="updateDialog">
+      <UpdateSingle
+        @onClose="updateDialog = false"
+        :selectList="getChecked()"
       />
     </el-dialog>
-
-
   </div>
 </template>
 
 <script>
+import "in-less";
 import xHelp from "@/components/Help/index.vue";
 import data from "./device";
-import "in-less";
 import FileUpload from "@/components/FileUpload/index.vue";
+import UpdateSingle from "../components/update-single.vue";
 export default {
-  components: { xHelp, FileUpload },
+  components: { xHelp, FileUpload, UpdateSingle },
   mixins: [data],
 };
 </script>

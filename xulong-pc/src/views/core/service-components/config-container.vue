@@ -7,8 +7,6 @@
     </div>
     <!-- 没有组件的状态 -->
     <div v-else>
-      <!-- <img src="../image/empty.svg" class="w-60" alt="" />
-      <div class="text-gray text-bold mt-4">没有选择图形</div> -->
       <empty></empty>
     </div>
   </div>

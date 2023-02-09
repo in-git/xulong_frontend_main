@@ -79,6 +79,16 @@ export function upload(data) {
   });
 }
 
+/* 固件上传 */
+export function upgrade(data) {
+  console.log(data);
+  return request({
+    url: "/firmware/firmware/upgrade",
+    method: "post",
+    data,
+  });
+}
+
 // 批量绑定模板接口
 export function downloadTemplate(query) {
   return request({
