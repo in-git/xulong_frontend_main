@@ -53,9 +53,7 @@ export default {
         persistence: true,
       },
       /* 更新设备 */
-      updateDevice: {
-        show: false,
-      },
+      updateDevice:false,
       /* 批量绑定 */
       batchBinding: {
         show: false,

@@ -13,6 +13,10 @@
             <i class="el-icon-plus"></i>
             <span>{{ t["添加价签"] }}</span>
           </el-button>
+
+          <el-button type="info" size="mini" @click="updateDevice = true">
+            {{ t["升级硬件"] }}
+          </el-button>
           <div>
             <el-button plain size="mini" @click="batchBinding.show = true">
               {{ t["批量绑定"] }}
@@ -135,7 +139,9 @@
           <span class="text-blue">{{ getChecked().length }}</span>
         </div>
         <div>
-          <el-button type="text" @click="updateDialog=true">{{ t["批量升级"] }}</el-button>
+          <el-button type="text" @click="updateDialog = true">{{
+            t["批量升级"]
+          }}</el-button>
         </div>
         <el-button size="mini" type="text" @click="light.show = true">{{
           t["批量闪灯"]
@@ -606,16 +612,12 @@
     <!-- 升级硬件 -->
     <el-dialog
       :title="t['升级硬件']"
-      :visible.sync="updateDevice.show"
-      width="30%"
+      :visible.sync="updateDevice"
+      width="40%"
+      @onSuccess="updateDevice = false"
       center
     >
-      <FileUpload
-        path="/priceTag/priceTag/upload"
-        :fileType="['bin']"
-        :data="{ type: 'firmware' }"
-        @downloadTemplate="downloadBindedTemplate"
-      />
+      <UpdateFile />
     </el-dialog>
 
     <el-dialog :visible.sync="updateDialog">
@@ -633,8 +635,10 @@ import xHelp from "@/components/Help/index.vue";
 import data from "./device";
 import FileUpload from "@/components/FileUpload/index.vue";
 import UpdateSingle from "../components/update-single.vue";
+import UpdateFile from "../components/update-file.vue";
+
 export default {
-  components: { xHelp, FileUpload, UpdateSingle },
+  components: { xHelp, FileUpload, UpdateSingle, UpdateFile },
   mixins: [data],
 };
 </script>
