@@ -30,17 +30,16 @@ public class RedisCacheService {
      * @return true 首次添加
      */
     public boolean increment(String key, int step, int init) {
-        if (!Boolean.TRUE.equals(redisTemplate.hasKey(key))) {
-            redisTemplate.opsForValue().set(key, init);
-        } else {
+        if (Boolean.TRUE.equals(redisTemplate.hasKey(key))) {
             redisTemplate.opsForValue().increment(key, step);
-            return true;
+            return false;
         }
-        return false;
+        redisTemplate.opsForValue().set(key, init);
+        return true;
     }
 
     public boolean increment(String key) {
-        return increment(key, 0, 1);
+        return increment(key, 1, 1);
     }
 
     /**
