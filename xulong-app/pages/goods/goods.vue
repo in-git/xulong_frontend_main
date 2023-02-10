@@ -19,21 +19,32 @@
           </div>
 
           <div class="flex">
-            <div class="flex-1">
+            <div class="flex-1 flex flex-col gr-2">
               <div class="info-list flex">
-                <div class="text-666">会员价</div>
-                <div>{{ item.memberPrice }}</div>
+                <div class="text-999">会员价</div>
+                <div>
+                  <span class="price" v-if="item.memberPrice">{{ item.memberPrice }}</span>
+				  <span v-if="item.memberPrice">￥</span>
+				  <span v-else class="text-999">暂无信息</span>
+
+                </div>
+              </div>
+              <div class="info-list flex text-999">
+                <div class="text-999">零售价</div>
+                <div>
+                  <span class="price">{{ item.retailPrice }}</span>
+                  <span>￥</span>
+                </div>
               </div>
               <div class="info-list flex">
-                <div class="text-666">零售价</div>
-                <div>{{ item.retailPrice }}</div>
-              </div>
-              <div class="info-list flex">
-                <div class="text-666">促销价</div>
-                <div>{{ item.salePrice }}</div>
+                <div class="text-999">促销价</div>
+                <div>
+                  <span class="price">{{ item.salePrice }}</span>
+                  <span>￥</span>
+                </div>
               </div>
             </div>
-            <div>图片</div>
+            <div v-if="!!item.goodsPhoto">图片</div>
           </div>
         </li>
       </ul>
@@ -83,6 +94,7 @@ export default {
     border-radius: 10px;
     padding: 8px 16px;
     margin-bottom: 8px;
+    box-shadow: 0 2px 5px #c5c5c531;
   }
   .goods-header {
     line-height: 36px;
@@ -91,7 +103,8 @@ export default {
   }
   .info-list {
     line-height: 24px;
-    div:first-child {
+
+    & div:first-child {
       width: 100px;
     }
   }
@@ -106,6 +119,11 @@ export default {
   .btn-light {
     background-color: #00a3e4;
     color: white;
+  }
+  .price {
+    display: inline-block;
+    width: 40px;
+    color: #333;
   }
 }
 </style>
