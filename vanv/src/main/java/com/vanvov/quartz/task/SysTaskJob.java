@@ -77,11 +77,12 @@ public class SysTaskJob {
     public void overtime(Integer minute) {
         // 默认10分钟
         LocalDateTime safe = LocalDateTime.now().minusMinutes((minute > 0 ? minute : 10));
-        List<EptSendQueue> queues = queueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).lt(EptSendQueue::getSendTime, safe).list();
+        List<EptSendQueue> queues = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getStatus).lt(EptSendQueue::getSendTime, safe).and(ew -> ew.eq(EptSendQueue::getStatus, QueueStatus.READY.getValue()).or().eq(EptSendQueue::getStatus, QueueStatus.SENDING.getValue()).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue())).list();
         if (queues == null || queues.size() == 0) return;
         queues.stream().filter(t -> t != null && t.getQueueId() != null).forEach(t -> {
             // 更新状态为已超时
-            queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.OVERDUE.getValue()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+            String status = t.getStatus();
+            queueService.lambdaUpdate().set(EptSendQueue::getErrReason, QueueStatus.READY.getValue().equals(status) ? "can't be send topic to mqtt server" : "not found response in station").set(EptSendQueue::getStatus, QueueStatus.OVERDUE.getValue()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
             // 读取主题内容
             TagQueue topic = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + t.getQueueId());
             if (topic == null) return;

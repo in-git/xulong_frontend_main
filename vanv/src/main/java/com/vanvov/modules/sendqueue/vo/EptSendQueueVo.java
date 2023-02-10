@@ -150,6 +150,13 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
     @ExcelProperty("所属门店")
     private Long deptId;
 
+    /**
+     * 错误原因
+     */
+    @ApiModelProperty("错误原因")
+    @ExcelProperty("错误原因")
+    private String errReason;
+
     @ApiModelProperty("价签尺寸信息")
     @ExcelIgnore
     @JsonIgnore

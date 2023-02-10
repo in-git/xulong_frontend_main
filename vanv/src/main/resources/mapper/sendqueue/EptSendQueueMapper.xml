@@ -17,6 +17,7 @@
         <result property="retryTimes" column="retry_times"/>
         <result property="resolutionId" column="resolution_id"/>
         <result property="deptId" column="dept_id"/>
+        <result property="errReason" column="err_reason"/>
         <!--尺寸描述-->
         <association property="resolution"
                      javaType="com.vanvov.modules.resolution.vo.EptResolutionVo"
@@ -27,8 +28,7 @@
     <sql id="selectEptSendQueueVo">
         queue_id
         , tag_code , goods_id , goods_name , bar_code , retail_price , station_num , send_time , done_time
-        , packet_sn ,
-        dept_id,status , retry_times , resolution_id , create_by , create_time
+        , packet_sn , dept_id,status , retry_times , resolution_id , dept_id , err_reason , create_by , create_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">

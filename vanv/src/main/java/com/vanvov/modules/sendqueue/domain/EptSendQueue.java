@@ -97,6 +97,11 @@ public class EptSendQueue implements Serializable {
     private Long deptId;
 
     /**
+     * 错误原因
+     */
+    private String errReason;
+
+    /**
      * 创建者
      */
     @TableField(fill = FieldFill.INSERT)
