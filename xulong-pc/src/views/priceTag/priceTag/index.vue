@@ -175,11 +175,10 @@
         :label="t['价签颜色']"
         align="center"
         prop="tagColor"
-        :formatter="tagColorFormat"
         v-if="columns[6].visible"
       >
         <template slot-scope="scope">
-          <span>{{ scope.row.tagColor }}</span>
+          <span>{{ tc[scope.row.tagColor] }}</span>
         </template>
       </el-table-column>
       <el-table-column

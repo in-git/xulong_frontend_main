@@ -240,6 +240,7 @@ export default {
     },
     // 价签颜色字典翻译
     tagColorFormat(row, column) {
+      console.log(this.selectDictLabel(this.tagColorOptions, row.tagColor));
       return this.selectDictLabel(this.tagColorOptions, row.tagColor);
     },
     // 价签状态字典翻译

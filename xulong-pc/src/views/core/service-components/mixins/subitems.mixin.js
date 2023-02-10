@@ -14,7 +14,7 @@ export default {
       /* 子项右键菜单功能 */
       subItemContextmenuList: [
         {
-          text: "锁定-解锁",
+          text: "锁定/解锁",
           icon: "el-icon-lock",
           action: () => {
             var item = this.getItemById();
