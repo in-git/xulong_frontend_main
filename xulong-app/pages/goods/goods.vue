@@ -23,10 +23,11 @@
               <div class="info-list flex">
                 <div class="text-999">会员价</div>
                 <div>
-                  <span class="price" v-if="item.memberPrice">{{ item.memberPrice }}</span>
-				  <span v-if="item.memberPrice">￥</span>
-				  <span v-else class="text-999">暂无信息</span>
-
+                  <span class="price" v-if="item.memberPrice">{{
+                    item.memberPrice
+                  }}</span>
+                  <span v-if="item.memberPrice">￥</span>
+                  <span v-else class="text-999">暂无信息</span>
                 </div>
               </div>
               <div class="info-list flex text-999">
@@ -104,8 +105,12 @@ export default {
   .info-list {
     line-height: 24px;
 
+    justify-content: space-between;
     & div:first-child {
       width: 100px;
+    }
+    & div:last-child {
+		text-align: right;
     }
   }
   .goods-button {

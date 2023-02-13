@@ -86,7 +86,7 @@ ul {
   }
 }
 .user-info {
-  height: 240px;
+  height: 200px;
   background-color: #f8f8f8;
   .avatar {
     width: 100px;

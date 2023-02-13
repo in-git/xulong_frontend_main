@@ -20,7 +20,7 @@ import { login } from "../../http/api.js";
 export default {
   data() {
     return {
-      username: "gz001",
+      username: "super_xl",
     //   password: "yQUukZiRveNrIvj",
       password: "yQUukZiRveNrIvjP",
     };
@@ -103,9 +103,9 @@ export default {
     background-color: white;
     font-size: 14px;
     line-height: 72rpx;
-    height: 72rpx;
+    height: 32px;
     margin-top: 40rpx;
-    padding: 6rpx 24px;
+    padding: 6rpx 10px;
   }
 }
 
@@ -115,7 +115,8 @@ export default {
   background-color: #00a3e4;
   color: white;
   border-radius: 5rpx;
-  padding: 14px;
+  height: 32px;
+  line-height: 32px;
   cursor: pointer;
   font-size: 14px;
 }
