@@ -129,18 +129,19 @@ public class ImageDrawUtils {
                     if (image != null) {
                         // 抖动图片
                         long t1 = System.currentTimeMillis();
-                        float ratio = colorRatio(image);
+                        //float ratio = colorRatio(image);
+                        float ratio = 0.0f;
                         // 不需要抖动
-                        if (ratio > 0.85f) {
+                        /*if (ratio > 0.85f) {
                             eptTemplateBytes.add(new EptTemplateBytes(element, image));
                             log.info("{}% 无需抖动耗时:{}ms w:{} h:{}", ratio * 100, System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
-                        } else {
-                            BufferedImage cache = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
-                            SnakeRGB.SnakeColor color = SnakeRGB.str2snakeColor(deviceColor);
-                            SnakeRGB.floydSteinberg(image, cache, color);
-                            eptTemplateBytes.add(new EptTemplateBytes(element, cache));
-                            log.info("{}% 抖动耗时:{}ms w:{} h:{}", ratio * 100, System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
-                        }
+                        } else {*/
+                        BufferedImage cache = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
+                        SnakeRGB.SnakeColor color = SnakeRGB.str2snakeColor(deviceColor);
+                        SnakeRGB.floydSteinberg(image, cache, color);
+                        eptTemplateBytes.add(new EptTemplateBytes(element, cache));
+                        log.info("{}% 抖动耗时:{}ms w:{} h:{}", ratio * 100, System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
+                        //}
                     }
                 } catch (CustomException e) {
                     log.error("READ IMAGE:", e);

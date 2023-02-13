@@ -279,9 +279,9 @@ public final class ImageUtils {
             attr.addAttribute(TextAttribute.STRIKETHROUGH, TextAttribute.STRIKETHROUGH_ON);
         }
         // 消除文字锯齿
-        g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        //g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         // 消除画图锯
-        g2d.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_DEFAULT);
+        //g2d.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_DEFAULT);
         // 绘制文本
         g2d.drawString(attr.getIterator(), offsetX, offsetY);
     }
@@ -364,7 +364,6 @@ public final class ImageUtils {
      */
     public static BufferedImage drawText(EptElement element) {
         if (StringUtils.isBlank(element.getText())) return null;
-
         // 文本内容
         String text = element.getText();
         // 文本颜色
@@ -391,7 +390,6 @@ public final class ImageUtils {
         String line = element.getDecoration();
         // 字体
         String family = element.getFontFamily();
-        family = family.equalsIgnoreCase("Zfull") ? "Zfull-GB" : family;
         // 设置渲染字体
         Font font = new Font(sysFonts.contains(family) ? family : DEFAULT_TEXT_FONT_FAMILY, fontStyle, fontSize);
         Graphics2D g2d = buffer.createGraphics();

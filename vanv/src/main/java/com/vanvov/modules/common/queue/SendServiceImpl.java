@@ -29,7 +29,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.time.LocalDateTime;
 import java.util.Comparator;
@@ -148,14 +147,14 @@ public class SendServiceImpl implements SendService {
         final boolean rotate = degree != 0;
         // 颜色
         final SnakeRGB.SnakeColor snakeColor = SnakeRGB.str2snakeColor(color);
-        // 查找基色
+        // 查找色
         final SnakeRGB.RGBTriple[] triples = new SnakeRGB.RGBTriple[]{new SnakeRGB.RGBTriple(0, 0, 0), new SnakeRGB.RGBTriple(255, (snakeColor.ordinal() == 1) ? 0 : 255, 0)};
         // 白色
         final int white = (255 << 24) | (255 << 16) | (255 << 8) | 255;
-        // 透明画布
+        // 画布
         BufferedImage[] cache = new BufferedImage[2];
         for (int i = 0; i < cache.length; i++) {
-            cache[i] = ImageUtils.createAlphaBufferImage(rotate ? height : width, rotate ? width : height);
+            cache[i] = ImageUtils.createWhiteBufferImage(rotate ? height : width, rotate ? width : height, BufferedImage.TYPE_BYTE_BINARY);
         }
         bytes.stream().sorted(Comparator.comparingInt(EptTemplateBytes::getZ)).forEach(t -> {
             BufferedImage buffer = t.getBuffer();
@@ -223,7 +222,6 @@ public class SendServiceImpl implements SendService {
                         int gx = (rgb >> 8) & 0xff;
                         // 蓝色
                         int bx = rgb & 0xff;
-                        // 灰度 int avg = (rx + gx + bx) / 3; int gray = (ax << 24) | (avg << 16) | (avg << 8) | avg;
                         // 坐标偏移量
                         int offsetX = rotate ? (y + j) : (x + i);
                         int offsetY = rotate ? (width - i - 1 - x) : (y + j);
@@ -231,10 +229,10 @@ public class SendServiceImpl implements SendService {
                         byte near = SnakeRGB.findNearestColor(new SnakeRGB.RGBTriple(rx, gx, bx), triples);
                         for (int index = 0; index < 2; index++) {
                             if (offsetX >= cache[index].getWidth() || offsetY >= cache[index].getHeight()) continue;
-                            if (index == 0) {
-                                cache[index].setRGB(offsetX, offsetY, near == 0 ? rgb : white);// 提取黑色
-                            } else {
-                                cache[index].setRGB(offsetX, offsetY, near == 0 ? white : rgb);// 提取红/黄白
+                            if (index == 0 && near == 0) {
+                                cache[index].setRGB(offsetX, offsetY, rgb);// 提取黑色
+                            } else if (index == 1) {
+                                cache[index].setRGB(offsetX, offsetY, near == 0 ? white : rgb);// 提取红色/黄色
                             }
                         }
                     }
@@ -243,39 +241,15 @@ public class SendServiceImpl implements SendService {
         });
         String pre = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
         StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < cache.length; i++) {
-            BufferedImage image = cache[i];
-            // 画布
-            BufferedImage t = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_BYTE_BINARY);
-            // 画笔
-            Graphics2D g2d = t.createGraphics();
-            // 背景色
-            g2d.setColor(Color.WHITE);
-            // 填充画布
-            g2d.fillRect(0, 0, image.getWidth(), image.getHeight());
-            for (int x = 0; x < image.getWidth(); x++) {
-                for (int y = 0; y < image.getHeight(); y++) {
-                    int rgb = image.getRGB(x, y);
-                    // 透明/白色
-                    if (((rgb >> 24) & 0xff) == 0 || rgb == -1) continue;
-                    // 红色
-                    // int rx = (rgb >> 16) & 0xff;
-                    // 绿色
-                    // int gx = (rgb >> 8) & 0xff;
-                    // 蓝色
-                    // int bx = rgb & 0xff;
-                    // 灰度
-                    // int avg = (rx + gx + bx) / 3;
-                    t.setRGB(x, y, rgb);
-                }
+        int length = cache.length;
+        for (int i = 0; i < length; i++) {
+            String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), String.format("%s_%d", id, i + 1), ImageDrawUtils.IMAGE_FORMAT, cache[i], VanvConfig.getProfile());
+            builder.append(pre).append(str);
+            if (i < length - 1) {
+                builder.append("#");
             }
-            // 释放画笔
-            g2d.dispose();
-            String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), String.format("%s_%d", id, i + 1), ImageDrawUtils.IMAGE_FORMAT, t, VanvConfig.getProfile());
-            builder.append(pre).append(str).append("#");
         }
-        // 移除末尾的#号
-        return builder.substring(0, builder.length() - 1);
+        return builder.toString();
     }
 
     /**
