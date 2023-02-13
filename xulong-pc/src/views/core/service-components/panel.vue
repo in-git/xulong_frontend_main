@@ -187,7 +187,7 @@ export default {
               /* 字体大小 */
               fontSize: 12,
               /* 字体 */
-              fontFamily: "",
+              fontFamily: "微软雅黑",
               /* 字体粗细 */
               bold: false,
               /* 是否允许编辑 */
