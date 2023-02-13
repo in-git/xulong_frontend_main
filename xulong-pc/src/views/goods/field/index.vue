@@ -241,7 +241,6 @@ import {
 
 export default {
   name: "Field",
-  components: {},
   data() {
     //字段唯一校验
     let validateFieldCode = (rule, value, callback) => {

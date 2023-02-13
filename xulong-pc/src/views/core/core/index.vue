@@ -21,7 +21,7 @@ import Contextmenu from "../components/contextmenu.vue";
 import keyMapMixin from "../data/keymap";
 import Preview from "../service-components/preview.vue";
 import { getById } from "../mixin/store.utils";
-
+import "@/assets/font/style.css"
 export default {
   components: { pannel, Main, Config, Contextmenu, Preview },
   mixins: [keyMapMixin],

@@ -1,7 +1,7 @@
 <template>
 <x-container>
 	<view>
-		<uni-card title="基础卡片" extra="额外信息" margin="8px">
+		<uni-card title="闪灯"  margin="8px">
 			<uni-row class="demo-uni-row">
 				<uni-col :span="8">
 					<view>价签图片</view>
@@ -24,10 +24,10 @@
 				</uni-col>
 			</uni-row>
 		</uni-card>
-	
-	
+
+
 		<uni-card title="价签控制" class="unicard" margin="8px">
-	
+
 			<uni-forms :modelValue="formData">
 				<uni-forms-item label="颜色" name="color">
 					<uni-data-select v-model="formData.color" :localdata="colorList"></uni-data-select>
@@ -35,11 +35,11 @@
 				<uni-forms-item label="闪灯" name="name">
 					<uni-easyinput type="text" v-model="formData.count" placeholder="闪灯次数" />
 				</uni-forms-item>
-	
+
 			</uni-forms>
-	
+
 			<template #actions>
-	
+
 				<div class="text-right">
 					<button size="mini" type="primary">确定</button>
 					<button size="mini">保存</button>

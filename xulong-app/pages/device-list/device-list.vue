@@ -1,14 +1,14 @@
 <template>
   <x-container title="价签列表">
-    <div class="px-1 mt-2">
-      <ul class="price-tag gc-4 gr-4">
+    <div class="px-2 mt-2">
+      <ul class="price-tag gc-2 gr-2">
         <li v-for="item in data" @click="selectItem(item)">
           <div class="flex flex-col">
             <div v-if="!item.hiddenImage" class="has-image">
               <img
                 :src="item.imgSrc"
                 @error="item.hiddenImage = true"
-                class="w-100 flex-1"
+                class=" flex-1"
                 height="84"
               />
             </div>
@@ -20,7 +20,7 @@
             </div>
           </div>
           <div class="mt-2 px-1 border-bottom pb-1">
-            <div>{{ item.templateName }}</div>
+            <div>{{ item.tagCode }}</div>
           </div>
           <div class="text-12">
             <div class="text-999 flex justify-between mt-2 px-1">
@@ -31,7 +31,7 @@
               <span>模板名</span>
               <span>{{ item.templateName }}</span>
             </div>
-            <div class="text-999 flex justify-between mt-2 px-1">
+            <div class="text-999 flex justify-between mt-2 px-1 mb-1">
               <span>尺寸信息</span>
               <span>{{ item.resolutionDesc }}</span>
             </div>
@@ -39,6 +39,7 @@
         </li>
       </ul>
     </div>
+	<br>
   </x-container>
 </template>
 
@@ -148,8 +149,6 @@ export default {
   li {
     border-bottom: 1px solid #eee;
     background-color: white;
-    height: 200px;
-
     border-radius: 6px;
     overflow: hidden;
   }
@@ -161,6 +160,8 @@ export default {
   .has-image {
     position: relative;
     @extend %after;
+  }img{
+	object-fit: fill;
   }
 }
 .border-bottom {
