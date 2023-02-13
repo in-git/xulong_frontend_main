@@ -89,8 +89,8 @@ ul {
   height: 200px;
   background-color: #f8f8f8;
   .avatar {
-    width: 100px;
-    height: 100px;
+    width: 80px;
+    height: 80px;
     display: inline-block;
     background-color: #eee;
     border-radius: 50%;

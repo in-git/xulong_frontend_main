@@ -1,5 +1,5 @@
 <template>
-  <view class="x-container">
+  <view class="x-container ">
     <uni-nav-bar
       :left-icon="showLeftIcon ? 'left' : ''"
       right-icon="home"
@@ -43,7 +43,7 @@ export default {
 <style lang="scss" scoped>
 .x-container {
   min-height: 100vh;
-  background-color: #f8f8f8;
+  background-color: #e3e3e3;
   font-size: 24rpx;
   position: sticky;
   margin-top: 40rpx;

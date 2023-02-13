@@ -1,21 +1,10 @@
 <template>
   <x-container title="商品管理">
-    <div class="goods-list mt-4">
-      <ul>
-        <li v-for="item in list">
+    <div class="goods-list mt-2">
+      <ul class="px-2 gr-2 gc-2">
+        <li v-for="item in comData" class="text-12">
           <div class="goods-header flex justify-between">
             <span class="text-bold text-16"> {{ item.goodsName }}</span>
-            <div class="flex gc-2">
-              <div class="goods-button" @click="goto('goods-light', item)">
-                闪灯
-              </div>
-              <div
-                class="goods-button btn-light"
-                @click="goto('goods-price', item)"
-              >
-                改价
-              </div>
-            </div>
           </div>
 
           <div class="flex">
@@ -26,22 +15,30 @@
                   <span class="price" v-if="item.memberPrice">{{
                     item.memberPrice
                   }}</span>
-                  <span v-if="item.memberPrice">￥</span>
-                  <span v-else class="text-999">暂无信息</span>
                 </div>
               </div>
               <div class="info-list flex text-999">
                 <div class="text-999">零售价</div>
                 <div>
                   <span class="price">{{ item.retailPrice }}</span>
-                  <span>￥</span>
                 </div>
               </div>
               <div class="info-list flex">
                 <div class="text-999">促销价</div>
                 <div>
                   <span class="price">{{ item.salePrice }}</span>
-                  <span>￥</span>
+                </div>
+              </div>
+              <hr />
+              <div class="flex gc-2 justify-between">
+                <div class="goods-button" @click="goto('goods-light', item)">
+                  闪灯
+                </div>
+                <div
+                  class="goods-button btn-light"
+                  @click="goto('goods-price', item)"
+                >
+                  改价
                 </div>
               </div>
             </div>
@@ -80,8 +77,24 @@ export default {
       goodsList({
         pageSize: 100,
       }).then((res) => {
-        console.log(res.rows);
         this.list = res.rows;
+      });
+    },
+  },
+  computed: {
+    comData() {
+      return this.list.map((item, key) => {
+        var parmas = ["retailPrice", "salesUnit", "salePrice","memberPrice"];
+        console.log(item, key);
+        parmas.forEach((p) => {
+          if (!item[p]) {
+            item[p] = "暂无信息";
+          } else {
+            item[p] += "￥";
+          }
+        });
+
+        return item;
       });
     },
   },
@@ -90,16 +103,18 @@ export default {
 
 <style lang="scss" scoped>
 .goods-list {
+  ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
   li {
     background-color: white;
     border-radius: 10px;
     padding: 8px 16px;
-    margin-bottom: 8px;
     box-shadow: 0 2px 5px #c5c5c531;
   }
   .goods-header {
     line-height: 36px;
-    margin-bottom: 12px;
     border-bottom: 1px solid #eee;
   }
   .info-list {
@@ -110,7 +125,7 @@ export default {
       width: 100px;
     }
     & div:last-child {
-		text-align: right;
+      text-align: right;
     }
   }
   .goods-button {
@@ -128,7 +143,12 @@ export default {
   .price {
     display: inline-block;
     width: 40px;
-    color: #333;
+    color: #666;
+    white-space: nowrap;
+  }
+  hr{
+    border: none;
+    border-bottom: 1px solid #eee !important;
   }
 }
 </style>
