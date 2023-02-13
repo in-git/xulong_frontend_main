@@ -195,6 +195,10 @@ export default {
           value: "zfull",
           label: "zfull",
         },
+        {
+          value: "Arial",
+          label: "Arial",
+        },
       ],
       /* 字体 */
       fontFamily: "默认",
