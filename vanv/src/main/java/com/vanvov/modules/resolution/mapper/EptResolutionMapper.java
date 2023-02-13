@@ -2,7 +2,7 @@ package com.vanvov.modules.resolution.mapper;
 
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
-import com.vanvov.modules.v2.common.service.ICommonMapper;
+import com.vanvov.modules.common.service.ICommonMapper;
 
 /**
  * @author vanv

@@ -11,10 +11,10 @@ import com.google.zxing.oned.Code128Writer;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.template.json.EptBarCode;
 import com.vanvov.modules.template.json.EptElement;
 import com.vanvov.modules.template.json.EptQrCode;
-import com.vanvov.modules.v2.common.utils.StrUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -72,12 +72,13 @@ public final class ImageUtils {
     /**
      * 绘制透明背景画布
      *
-     * @param width  宽度
-     * @param height 高度
+     * @param width   宽度
+     * @param height  高度
+     * @param rgbType 颜色面板
      */
-    public static BufferedImage createAlphaBufferImage(int width, int height) {
+    public static BufferedImage createAlphaBufferImage(int width, int height, int rgbType) {
         // 画布
-        BufferedImage buffer = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        BufferedImage buffer = new BufferedImage(width, height, rgbType);
         // 画笔
         Graphics2D g2d = buffer.createGraphics();
         // 转换透明背景
@@ -85,6 +86,10 @@ public final class ImageUtils {
         // 释放画笔
         g2d.dispose();
         return buffer;
+    }
+
+    public static BufferedImage createAlphaBufferImage(int width, int height) {
+        return createAlphaBufferImage(width, height, BufferedImage.TYPE_INT_RGB);
     }
 
     /**
@@ -458,26 +463,58 @@ public final class ImageUtils {
                 drawText(g2d, attr, font, textColor, bgColor, line, offsetX, offsetY);
             }
         }
-
         g2d.dispose();
 
         return buffer;
     }
 
     /**
-     * @param img 图片
+     * 缩放图片
+     *
+     * @param image  原图
+     * @param width  缩放宽度
+     * @param height 缩放高度
      */
-    public static BufferedImage readBufferedImage(String img) {
-        if (StringUtils.isBlank(img)) throw new CustomException("image: data not be null!");
+    public static BufferedImage imageScale(BufferedImage image, int width, int height) {
+        if (image == null || (image.getWidth() == width && image.getHeight() == height)) return image;
+
+        BufferedImage cache = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        Image scale = image.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+        Graphics2D g2d = cache.createGraphics();
+        // 填充背景色
+        g2d.setBackground(Color.WHITE);
+        g2d.fillRect(0, 0, width, height);
+        // 绘制缩放的图像
+        g2d.drawImage(scale, 0, 0, null);
+        g2d.dispose();
+        return cache;
+    }
+
+    /**
+     * @param src 图片
+     */
+    public static BufferedImage readImageSrc(String src, final int maxSize) {
+        if (StringUtils.isBlank(src)) throw new CustomException("image: data not be null!");
         try {
-            if (img.startsWith(Constants.HTTP) || img.startsWith(Constants.HTTPS)) {
-                return ImageIO.read(new URL(img));
+            BufferedImage image;
+            if (src.startsWith(Constants.HTTP) || src.startsWith(Constants.HTTPS)) {
+                image = ImageIO.read(new URL(src));
             } else {
-                img = img.startsWith("data:image") ? img.substring(img.indexOf(",") + 1) : img;
-                byte[] bytes = Base64.getDecoder().decode(img);
-                if (img.length() == 0) throw new CustomException("bytes size is zero!");
-                return ImageIO.read(new ByteArrayInputStream(bytes));
+                src = src.startsWith("data:image") ? src.substring(src.indexOf(",") + 1) : src;
+                byte[] bytes = Base64.getDecoder().decode(src);
+                if (src.length() == 0) throw new CustomException("bytes size is zero!");
+                image = ImageIO.read(new ByteArrayInputStream(bytes));
             }
+            return Optional.ofNullable(image).map(t -> {
+                int width = t.getWidth();
+                int height = t.getHeight();
+                if (width > maxSize || height > maxSize) {
+                    float rate = Math.min(width / (float) maxSize, height / (float) maxSize);
+                    log.info("[READ IMAGE SRC]image scale {}", rate);
+                    return imageScale(image, (int) (width * rate), (int) (height * rate));
+                }
+                return t;
+            }).orElse(null);
         } catch (IOException e) {
             throw new CustomException("image: read data error!", e);
         }

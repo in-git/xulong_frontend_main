@@ -16,7 +16,7 @@ import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.mapper.EptStoreMapper;
 import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.modules.store.vo.EptStoreVo;
-import com.vanvov.modules.v2.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.system.domain.SysUserRole;
 import com.vanvov.system.mapper.SysUserRoleMapper;
 import com.vanvov.system.service.ISysUserService;

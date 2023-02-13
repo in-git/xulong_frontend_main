@@ -7,7 +7,7 @@ import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.mapper.EptSendQueueMapper;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
-import com.vanvov.modules.v2.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.GenParamValue;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;

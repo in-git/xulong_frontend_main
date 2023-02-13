@@ -53,7 +53,6 @@ public final class SnakeRGB {
         if ((a & 0xff) + b > 255) {
             return (byte) 0xff;
         }
-        // 0 < rgb < 255
         return (byte) (a + b);
     }
 
@@ -149,10 +148,10 @@ public final class SnakeRGB {
         RGBTriple[][] image = new RGBTriple[width][height];
         for (int i = 0; i < width; i++) {
             for (int j = 0; j < height; j++) {
-                int pixel = bufferedImage.getRGB(i, j);
-                int rx = (pixel & 0xff0000) >> 16;
-                int gx = (pixel & 0xff00) >> 8;
-                int bx = (pixel & 0xff);
+                int rgb = bufferedImage.getRGB(i, j);
+                int rx = (rgb & 0xff0000) >> 16;
+                int gx = (rgb & 0xff00) >> 8;
+                int bx = (rgb & 0xff);
                 RGBTriple rgbTriple = new RGBTriple(rx, gx, bx);
                 image[i][j] = rgbTriple;
             }
@@ -175,69 +174,5 @@ public final class SnakeRGB {
                 }
             }
         }
-    }
-
-    /**
-     * 图片分层
-     *
-     * @param buffer 源图
-     * @param target 拆图颜色 0灰色  1黑白 2红白  3 黄白
-     * @param degree 旋转
-     * @return 二值化后的图
-     */
-    public static BufferedImage[] extractPixels(BufferedImage buffer, int[] target, int degree) {
-        int width = buffer.getWidth();
-        int height = buffer.getHeight();
-        boolean flip = degree != 0;
-        BufferedImage[] cache = new BufferedImage[target.length];
-        for (int i = 0; i < cache.length; i++) {
-            if (flip) {
-                //noinspection SuspiciousNameCombination
-                cache[i] = new BufferedImage(height, width, BufferedImage.TYPE_BYTE_BINARY);
-            } else {
-                cache[i] = new BufferedImage(width, height, BufferedImage.TYPE_BYTE_BINARY);
-            }
-        }
-        // 白色
-        int white = (255 << 24) | (255 << 16) | (255 << 8) | 255;
-
-        for (int i = 0; i < width; i++) {
-            for (int j = 0; j < height; j++) {
-                // 颜色
-                int pixel = buffer.getRGB(i, j);
-                // 灰度
-                int ax = (pixel >> 24) & 0xff;
-                // 红色
-                int rx = (pixel >> 16) & 0xff;
-                // 绿色
-                int gx = (pixel >> 8) & 0xff;
-                // 蓝色
-                int bx = pixel & 0xff;
-
-                int avg = (rx + gx + bx) / 3;
-
-                int gray = (ax << 24) | (avg << 16) | (avg << 8) | avg;
-                int index = 0;
-                for (int type : target) {
-                    int x = flip ? j : i;
-                    int y = flip ? (width - i - 1) : j;
-                    if (type == 0) {// 灰色
-                        cache[index].setRGB(x, y, gray);
-                    } else if (type == 1) {// 黑色
-                        byte near = findNearestColor(new RGBTriple(rx, gx, bx), new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 0, 0)});
-                        cache[index].setRGB(x, y, near == 0 ? pixel : white);
-                    } else if (type == 2 || type == 3) {// 红白/黄白
-                        byte near = findNearestColor(new RGBTriple(rx, gx, bx), new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, (type == 2) ? 0 : 255, 0)});
-                        if (near == 0) {
-                            cache[index].setRGB(x, y, white);
-                        } else {
-                            cache[index].setRGB(x, y, pixel);
-                        }
-                    }
-                    index++;
-                }
-            }
-        }
-        return cache;
     }
 }

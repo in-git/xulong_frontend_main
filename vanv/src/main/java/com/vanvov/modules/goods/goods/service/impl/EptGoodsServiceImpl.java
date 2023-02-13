@@ -13,6 +13,10 @@ import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.queue.SendService;
+import com.vanvov.modules.common.utils.CommonUtils;
+import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
@@ -29,9 +33,6 @@ import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.template.json.EptCanvas;
 import com.vanvov.modules.template.json.EptTemplateBytes;
 import com.vanvov.modules.template.json.EptTemplateJson;
-import com.vanvov.modules.v2.common.annotation.GenParamValue;
-import com.vanvov.modules.v2.common.mqtt.service.SendService;
-import com.vanvov.modules.v2.common.utils.GoodsUtils;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,6 +67,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     private final SendService sendService;
 
     private final GoodsUtils goodsUtils;
+
+    private final CommonUtils commonUtils;
 
     private final ScheduledExecutorService executorService;
 
@@ -129,7 +132,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             log.warn("没有查询到与商品[" + vo.getGoodsName() + "]绑定的价签");
             return;
         }
-        Map<Long, String> mStation = sendService.stationsMap(tags);
+        Map<Long, String> mStation = commonUtils.stationsMap(tags);
         if (mStation.isEmpty()) return;
         // 商品数据
         EptGoods eptGoods = CglibBeanCopierUtils.copyProperties(vo, EptGoods.class);
@@ -156,7 +159,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                     return;
                 }
                 // 渲染模板
-                ImageDrawUtils.drawBytesToCanvas(canvas, image, templateBytes);
+                ImageDrawUtils.drawBytesToCanvas(image, templateBytes);
                 // 图片
                 String src = sendService.tagFile(tag.getTagId(), image);
                 tag.setImgSrc(src);
@@ -171,9 +174,9 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                     return;
                 }
                 // 翻转角度
-                int degree = sendService.degree(tag.getTagResolution());
+                int degree = commonUtils.degree(tag.getTagResolution());
 
-                String str = sendService.tagBitFile(tag.getTagId(), image, canvas.getDeviceColor(), degree);
+                String str = sendService.extractPixels(tag.getTagId(), templateBytes, canvas.getWidth(), canvas.getHeight(), degree, canvas.getDeviceColor());
 
                 sendService.sendTagImage(eptGoods, tag, num, str);
 

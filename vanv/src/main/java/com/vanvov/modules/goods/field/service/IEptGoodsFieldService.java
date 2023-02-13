@@ -2,7 +2,7 @@ package com.vanvov.modules.goods.field.service;
 
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.vo.EptGoodsFieldVo;
-import com.vanvov.modules.v2.common.service.ICommonService;
+import com.vanvov.modules.common.service.ICommonService;
 
 /**
  * @author vanv

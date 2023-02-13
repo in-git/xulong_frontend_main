@@ -2,7 +2,7 @@ package com.vanvov.modules.firmware.service;
 
 import com.vanvov.modules.firmware.domain.EptFirmware;
 import com.vanvov.modules.firmware.vo.EptFirmwareVo;
-import com.vanvov.modules.v2.common.service.ICommonService;
+import com.vanvov.modules.common.service.ICommonService;
 
 /**
  * @author vanv

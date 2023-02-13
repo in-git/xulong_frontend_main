@@ -17,6 +17,14 @@ import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.queue.SendService;
+import com.vanvov.modules.common.mqtt.topic.FlashLight;
+import com.vanvov.modules.common.service.ExcelCommonService;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.GoodsUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -33,14 +41,6 @@ import com.vanvov.modules.template.json.EptCanvas;
 import com.vanvov.modules.template.json.EptTemplateBytes;
 import com.vanvov.modules.template.json.EptTemplateJson;
 import com.vanvov.modules.template.service.IEptTemplateService;
-import com.vanvov.modules.v2.common.annotation.GenParamValue;
-import com.vanvov.modules.v2.common.annotation.SuccessHandle;
-import com.vanvov.modules.v2.common.mqtt.service.SendService;
-import com.vanvov.modules.v2.common.mqtt.topic.FlashLight;
-import com.vanvov.modules.v2.common.service.ExcelCommonService;
-import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
-import com.vanvov.modules.v2.common.utils.GoodsUtils;
-import com.vanvov.modules.v2.common.utils.StrUtils;
 import com.vanvov.mqtt.client.MqttService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -255,7 +255,7 @@ public class EptPriceTagController {
         // 绘制动态属性
         try {
             templateBytes.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj, canvas));
-            ImageDrawUtils.drawBytesToCanvas(canvas, image, templateBytes);
+            ImageDrawUtils.drawBytesToCanvas(image, templateBytes);
             return ImgUtil.toBase64DataUri(image, "png");
         } catch (WriterException e) {
             throw new CustomI18nException("other.template.render.err", e);

@@ -14,6 +14,13 @@ import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.queue.SendService;
+import com.vanvov.modules.common.service.RedisCacheService;
+import com.vanvov.modules.common.utils.CommonUtils;
+import com.vanvov.modules.common.utils.FileUtils;
+import com.vanvov.modules.common.utils.GoodsUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
@@ -24,12 +31,6 @@ import com.vanvov.modules.template.json.EptTemplateJson;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
-import com.vanvov.modules.v2.common.annotation.GenParamValue;
-import com.vanvov.modules.v2.common.mqtt.service.SendService;
-import com.vanvov.modules.v2.common.service.RedisCacheService;
-import com.vanvov.modules.v2.common.utils.FileUtils;
-import com.vanvov.modules.v2.common.utils.GoodsUtils;
-import com.vanvov.modules.v2.common.utils.StrUtils;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -64,6 +65,8 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     private final RedisCacheService redisCacheService;
 
     private final GoodsUtils goodsUtils;
+
+    private final CommonUtils commonUtils;
 
     /**
      * 模版 分页查询接口
@@ -162,10 +165,10 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         // 没有相关联的价签
         if (tags == null || tags.size() == 0) return;
         // 查询基站
-        Map<Long, String> mStation = sendService.stationsMap(tags);
+        Map<Long, String> mStation = commonUtils.stationsMap(tags);
         if (mStation.isEmpty()) return;
         // 查询商品
-        Map<Long, EptGoods> mGoods = sendService.goodsMap(tags);
+        Map<Long, EptGoods> mGoods = commonUtils.goodsMap(tags);
         if (mGoods.isEmpty()) return;
         // 绘制静态部分
         EptCanvas canvas = json.getStage();
@@ -174,7 +177,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         // 静态组件
         List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList(), canvas);
         // 翻转角度
-        final int degree = sendService.degree(canvas.getResolutionId());
+        final int degree = commonUtils.degree(canvas.getResolutionId());
         // 转byte数组复用
         byte[] bytes;
         try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
@@ -201,7 +204,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                     // 绘制动态部分
                     templateBytesList.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj, canvas));
                     // 渲染模板
-                    image = ImageDrawUtils.drawBytesToCanvas(canvas, bytes, templateBytesList);
+                    image = ImageDrawUtils.drawBytesToCanvas(bytes, templateBytesList);
                     // 图片
                     String src = sendService.tagFile(tag.getTagId(), image);
                     // 设置价签预览图
@@ -228,7 +231,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                     return;
                 }
 
-                String str = sendService.tagBitFile(tag.getTagId(), image, canvas.getDeviceColor(), degree);
+                String str = sendService.extractPixels(tag.getTagId(), templateBytesList, canvas.getWidth(), canvas.getHeight(), degree, canvas.getDeviceColor());
 
                 sendService.sendTagImage(eptGoods, tag, num, str);
 

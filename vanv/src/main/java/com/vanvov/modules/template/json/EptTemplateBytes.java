@@ -35,13 +35,9 @@ public class EptTemplateBytes {
      */
     private final int height;
     /**
-     * 抖动
+     * 类型
      */
-    private final boolean snake;
-    /**
-     * 缩放
-     */
-    private final boolean scale;
+    private final String type;
     /**
      * 绘制结果
      */
@@ -55,8 +51,7 @@ public class EptTemplateBytes {
         this.z = element.getZ();
         this.width = element.getWidth();
         this.height = element.getHeight();
-        this.snake = type.contains("image");
-        this.scale = type.contains("image") || type.contains("qrcode");
+        this.type = element.getType();
         this.buffer = buffer;
     }
 }

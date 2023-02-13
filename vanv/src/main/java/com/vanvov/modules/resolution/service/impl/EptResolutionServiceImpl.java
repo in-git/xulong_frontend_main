@@ -7,7 +7,7 @@ import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.mapper.EptResolutionMapper;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
-import com.vanvov.modules.v2.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.GenParamValue;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
