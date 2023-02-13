@@ -84,6 +84,7 @@ import { previewTpl } from "@/api/template/template";
 import { mapGetters } from "vuex";
 import drag from "../components/drag.vue";
 import { openPreview, setPreview } from "../mixin/addon.store";
+import { setStage } from '../mixin/store';
 export default {
   components: { drag },
   data() {
@@ -146,6 +147,10 @@ export default {
     },
     /* 预览 */
     createImage() {
+
+      setStage.call(this, {
+        id: this.$route.query.id ? this.$route.query.id : "",
+      });
       const data = {
         templateList: this.templateList,
         stage: this.stage,

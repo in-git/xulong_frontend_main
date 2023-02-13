@@ -196,7 +196,7 @@
             type="text"
             @click="showBinding(scope.row)"
             v-hasPermi="['station:station:remove']"
-            >{{ tc["管理基站"] }}</el-button
+            >{{ t["管理基站"] }}</el-button
           >
           <el-button
             size="mini"
@@ -232,7 +232,7 @@
         size="small"
         :loading="searching"
         @click="toSearch"
-        >区域网搜索</el-button
+        >{{ t['区域网搜索'] }}</el-button
       >
       <el-table
         v-if="form.stationId == undefined"

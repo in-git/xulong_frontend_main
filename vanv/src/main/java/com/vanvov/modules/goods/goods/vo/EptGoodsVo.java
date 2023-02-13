@@ -9,13 +9,14 @@ import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
-import com.vanvov.modules.v2.common.annotation.FieldExecuteAttr;
-import com.vanvov.modules.v2.common.vo.PramsVo;
+import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import javax.validation.constraints.Pattern;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -56,6 +57,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 条形码
      */
+    @Pattern(regexp = "^\\d{0,32}", message = "barcode only support integer!")
     @ApiModelProperty("条形码")
     @FieldExecuteAttr
     @ExcelProperty("条形码")

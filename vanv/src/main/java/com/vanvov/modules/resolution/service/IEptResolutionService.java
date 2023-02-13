@@ -2,7 +2,7 @@ package com.vanvov.modules.resolution.service;
 
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
-import com.vanvov.modules.v2.common.service.ICommonService;
+import com.vanvov.modules.common.service.ICommonService;
 
 /**
  * @author vanv

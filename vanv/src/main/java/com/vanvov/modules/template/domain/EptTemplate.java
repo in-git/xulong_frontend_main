@@ -31,11 +31,6 @@ public class EptTemplate implements Serializable {
     private Long templateId;
 
     /**
-     * 模板代码
-     */
-    private String templateCode;
-
-    /**
      * 模板名称
      */
     private String templateName;
@@ -43,17 +38,13 @@ public class EptTemplate implements Serializable {
     /**
      * 价签分辨率
      */
+    @TableField("resolution_id")
     private Long templateResolution;
 
     /**
      * 价签颜色
      */
     private String templateColor;
-
-    /**
-     * 模板状态（0：未绘制，1：已绘制）
-     */
-    private String templateStatus;
 
     /**
      * 模板绘制数据

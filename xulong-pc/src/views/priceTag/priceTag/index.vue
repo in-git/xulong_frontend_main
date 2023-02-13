@@ -175,11 +175,10 @@
         :label="t['价签颜色']"
         align="center"
         prop="tagColor"
-        :formatter="tagColorFormat"
         v-if="columns[6].visible"
       >
         <template slot-scope="scope">
-          <span>{{ scope.row.tagColor }}</span>
+          <span>{{ tc[scope.row.tagColor] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -193,7 +192,7 @@
           <span v-if="scope.row.bindingTime">
             {{ parseTime(scope.row.bindingTime) }}
           </span>
-          <span v-else>空</span>
+          <span v-else>{{ tc['空值'] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -207,7 +206,7 @@
           <span v-if="scope.row.lastUpdateTime">{{
             parseTime(scope.row.lastUpdateTime)
           }}</span>
-          <span v-else>空</span>
+          <span v-else>{{ tc['空值'] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -221,7 +220,7 @@
           <span v-if="scope.row.lastOnlineTime">
             {{ parseTime(scope.row.lastOnlineTime) }}
           </span>
-          <span v-else>空</span>
+          <span v-else>{{ tc['空值'] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -248,13 +247,13 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="剩余电量"
+        :label="t['剩余电量']"
         align="center"
         prop="soc"
         v-if="columns[13].visible"
       />
       <el-table-column
-        label="摄氏温度"
+        :label="t['摄氏温度']"
         align="center"
         prop="centigrade"
         v-if="columns[14].visible"

@@ -2,7 +2,7 @@ package com.vanvov.modules.priceTag.mapper;
 
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
-import com.vanvov.modules.v2.common.service.ICommonMapper;
+import com.vanvov.modules.common.service.ICommonMapper;
 
 /**
  * @author vanv

@@ -16,22 +16,30 @@ import java.io.Serializable;
 @Data
 @NoArgsConstructor
 @TableName("ept_goods_expand")
-public class EptGoodsExpand implements Serializable{
+public class EptGoodsExpand implements Serializable {
 
-private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
 
-/** 主键 */
-                    @TableId(value = "expand_id")
+    /**
+     * 主键
+     */
+    @TableId(value = "expand_id")
     private Long expandId;
 
-/** 商品Id */
-                private Long goodsId;
+    /**
+     * 商品Id
+     */
+    private Long goodsId;
 
-/** 商品字段Id */
-                private Long fieldId;
+    /**
+     * 商品字段Id
+     */
+    private Long fieldId;
 
-/** 扩展字段值 */
-                private String value;
+    /**
+     * 扩展字段值
+     */
+    private String value;
 
 }

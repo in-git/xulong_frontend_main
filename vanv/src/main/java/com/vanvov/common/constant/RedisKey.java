@@ -46,8 +46,31 @@ public class RedisKey {
      */
     public static final String STATION_NEWS = PREFIX + "station_news:";
     /**
-     * 模板数据
+     * 模版数据
      */
-    public static final String TEMPLATE_JSON = PREFIX + "template_json:";
+    public static final String TEMPLATE_CACHE = PREFIX + "template_cache:";
+    /**
+     * 下发队列
+     */
+    public static final String QUEUE_CACHE = PREFIX + "queue_cache:";
 
+    /**
+     * 价签消息推送次数
+     */
+    public static final String TAG_COUNT = PREFIX + "count_tag:";
+
+    /**
+     * 价签推送成功次数
+     */
+    public static final String TAG_FLUSHING = PREFIX + "count_tag_flushing:";
+
+    /**
+     * 价签下发刷新次数
+     */
+    public static final String TAG_FLUSHED = PREFIX + "count_tag_flushed:";
+
+    /**
+     * 主题任务ID
+     */
+    public static final String TAG_FUNC_SN = PREFIX + "count_tag_sn:";
 }

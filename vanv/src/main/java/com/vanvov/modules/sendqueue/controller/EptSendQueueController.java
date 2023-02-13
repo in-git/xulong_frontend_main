@@ -9,9 +9,9 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
-import com.vanvov.modules.v2.common.annotation.GenParamValue;
-import com.vanvov.modules.v2.common.annotation.SuccessHandle;
-import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -139,7 +139,7 @@ public class EptSendQueueController {
     @PutMapping("/reissue/{queueId}")
     public Object reissue(@NotEmpty(message = "主键不能为空") @PathVariable Long queueId) {
         EptSendQueue sendQueue = iEptSendQueueService.getById(queueId);
-        sendQueue.setStatus(QueueStatus.TODO.getValue());
+        sendQueue.setStatus(QueueStatus.SENDING.getValue());
         return iEptSendQueueService.updateById(sendQueue);
     }
 }

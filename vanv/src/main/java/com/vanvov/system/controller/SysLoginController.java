@@ -9,7 +9,7 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.SysLoginService;
 import com.vanvov.framework.web.service.SysPermissionService;
 import com.vanvov.framework.web.service.TokenService;
-import com.vanvov.modules.v2.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.system.service.ISysMenuService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;

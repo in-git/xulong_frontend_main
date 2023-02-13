@@ -5,7 +5,13 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.google.zxing.WriterException;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.common.utils.file.ImageDrawUtils;
+import com.vanvov.common.utils.paint.ImageDrawUtils;
+import com.vanvov.common.utils.paint.ImageUtils;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.queue.SendService;
+import com.vanvov.modules.common.service.ExcelCommonService;
+import com.vanvov.modules.common.utils.CommonUtils;
+import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -20,10 +26,6 @@ import com.vanvov.modules.template.json.EptCanvas;
 import com.vanvov.modules.template.json.EptTemplateBytes;
 import com.vanvov.modules.template.json.EptTemplateJson;
 import com.vanvov.modules.template.service.IEptTemplateService;
-import com.vanvov.modules.v2.common.annotation.GenParamValue;
-import com.vanvov.modules.v2.common.mqtt.service.SendService;
-import com.vanvov.modules.v2.common.service.ExcelCommonService;
-import com.vanvov.modules.v2.common.utils.GoodsUtils;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,6 +57,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     private final SendService sendService;
 
     private final GoodsUtils goodsUtils;
+
+    private final CommonUtils commonUtils;
 
     private final ExcelCommonService excelCommonService;
 
@@ -110,12 +114,12 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 绘制静态部分
         EptCanvas canvas = json.getStage();
         // 画布
-        BufferedImage image = ImageDrawUtils.drawCanvas(canvas.getWidth(), canvas.getHeight());
+        BufferedImage image = ImageUtils.createWhiteBufferImage(canvas.getWidth(), canvas.getHeight());
         // 静态组件
-        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawPubShape(json.getTemplateList(), canvas);
+        List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList(), canvas);
         try {
             // 绘制动态部分
-            templateBytes.addAll(ImageDrawUtils.drawPrivateShape(json.getTemplateList(), canvas, obj));
+            templateBytes.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj, canvas));
         } catch (WriterException e) {
             System.gc();
             throw new CustomI18nException("other.template.render.err", e);
@@ -138,9 +142,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             throw new CustomI18nException("tag.unbind.station", tag.getTagCode());
         }
         // 翻转角度
-        int degree = sendService.degree(tag.getTagResolution());
+        int degree = commonUtils.degree(tag.getTagResolution());
 
-        String str = sendService.tagBitFile(tag.getTagId(), image, degree, canvas.getDeviceColor());
+        String str = sendService.extractPixels(tag.getTagId(), templateBytes, canvas.getWidth(), canvas.getHeight(), degree, canvas.getDeviceColor());
 
         sendService.sendTagImage(eptGoods, tag, station.getStationNum(), str);
     }
@@ -216,12 +220,12 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                     // 绘制静态部分
                     EptCanvas canvas = json.getStage();
                     // 画布
-                    BufferedImage image = ImageDrawUtils.drawCanvas(canvas.getWidth(), canvas.getHeight());
+                    BufferedImage image = ImageUtils.createWhiteBufferImage(canvas.getWidth(), canvas.getHeight());
                     // 静态组件
-                    List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawPubShape(json.getTemplateList(), canvas);
+                    List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList(), canvas);
                     try {
                         // 绘制动态部分
-                        templateBytes.addAll(ImageDrawUtils.drawPrivateShape(json.getTemplateList(), canvas, obj));
+                        templateBytes.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj, canvas));
                     } catch (WriterException e) {
                         System.gc();
                         log.error("模板渲染出错，请联系管理员", e);
@@ -242,9 +246,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                         throw new CustomI18nException("tag.unbind.station", tag.getTagCode());
                     }
                     // 翻转角度
-                    int degree = sendService.degree(tag.getTagResolution());
+                    int degree = commonUtils.degree(tag.getTagResolution());
 
-                    String str = sendService.tagBitFile(tag.getTagId(), image, degree, canvas.getDeviceColor());
+                    String str = sendService.extractPixels(tag.getTagId(), templateBytes, canvas.getWidth(), canvas.getHeight(), degree, canvas.getDeviceColor());
 
                     sendService.sendTagImage(eptGoods, tag, station.getStationNum(), str);
 

@@ -13,15 +13,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * @description 商品字段业务层处理
  * @author vanv
- * @date 2022-12-23
  * @version 1.0
+ * @description 商品字段业务层处理
+ * @date 2022-12-23
  */
 @Service
 public class EptGoodsFieldServiceImpl extends ServiceImpl<EptGoodsFieldMapper, EptGoodsField> implements IEptGoodsFieldService {
     /**
      * 商品字段 分页查询接口
+     *
      * @param vo 查询条件
      */
     @Override

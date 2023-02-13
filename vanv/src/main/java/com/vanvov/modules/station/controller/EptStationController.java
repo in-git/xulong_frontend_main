@@ -14,8 +14,8 @@ import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.station.vo.EptStationVo;
-import com.vanvov.modules.v2.common.annotation.GenParamValue;
-import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +23,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
@@ -101,7 +102,7 @@ public class EptStationController {
     @ApiOperation("新增基站")
     @PreAuthorize("@ss.hasPermi('station:station:add')")
     @PostMapping
-    public Object add(@RequestBody EptStationVo vo) {
+    public Object add(@RequestBody @Valid EptStationVo vo) {
         EptStation target = new EptStation();
         CglibBeanCopierUtils.copyProperties(vo, target);
         Object value = redisCache.getCacheMapValue(RedisKey.STATION_NEWS, target.getStationNum());
@@ -121,7 +122,7 @@ public class EptStationController {
     @ApiOperation("修改基站")
     @PreAuthorize("@ss.hasPermi('station:station:edit')")
     @PutMapping
-    public Object edit(@RequestBody EptStationVo vo) {
+    public Object edit(@RequestBody @Valid EptStationVo vo) {
         if (!iEptStationService.editVo(vo, EptStation.class)) {
             throw new CustomException("基站修改失败");
         }
@@ -162,7 +163,7 @@ public class EptStationController {
     public Object cleanSendQueue(@RequestBody Serializable id) {
         EptStation one = iEptStationService.lambdaQuery().select(EptStation::getStationNum).eq(EptStation::getStationId, id).one();
         if (one == null) return "Not found station[" + id + "]";
-        sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).eq(EptSendQueue::getStationNum, one.getStationNum()).eq(EptSendQueue::getStatus, QueueStatus.TODO.getValue()).update();
+        sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).eq(EptSendQueue::getStationNum, one.getStationNum()).eq(EptSendQueue::getStatus, QueueStatus.SENDING).update();
         return "SUCCESS";
     }
 

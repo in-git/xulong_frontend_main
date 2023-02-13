@@ -8,7 +8,7 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.modules.store.vo.EptStoreVo;
-import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;

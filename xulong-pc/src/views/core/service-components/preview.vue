@@ -72,6 +72,7 @@ import { saveTpl, editTpl, batchUpdateByTpl } from "@/api/template/template";
 import { mapGetters } from "vuex";
 import { togglePreview } from "../mixin/addon.store";
 import { setStage } from "../mixin/store";
+import { uuid } from "../mixin/utils";
 export default {
   data() {
     return {
@@ -111,9 +112,6 @@ export default {
     },
     /* 添加模板 */
     saveTpl() {
-      // setStage.call(this, {
-      //   imgSrc: this.preview.src,
-      // });
       this.templateList.forEach((item) => {
         if (item.type === "image" && item.cache) {
           item.cache = {
@@ -123,29 +121,29 @@ export default {
           };
         }
       });
-      var data = {
-        templateList: this.templateList,
-        stage: this.stage,
-      };
-      saveTpl(data)
+      var id = this.$route.query.id ? this.$route.query.id : "";
+      setStage.call(this, {
+        id,
+      });
+      saveTpl({ stage: this.stage, templateList: this.templateList })
         .then((res) => {
           if (res.code === 200) {
             this.closeThisPage();
             this.$message.success("添加成功");
+            setStage.call(this, {
+              id: uuid(),
+            });
           }
         })
-        .catch(() => {
+        .catch((e) => {
           this.$message.error("保存出错");
         });
     },
     batchUpdateByTpl() {
+      var id = this.$route.query.id ? this.$route.query.id : "";
       setStage.call(this, {
-        imgSrc: this.preview.src,
+        id,
       });
-      var data = {
-        templateList: this.templateList,
-        stage: this.stage,
-      };
       const h = this.$createElement;
 
       this.$notify({
@@ -153,7 +151,10 @@ export default {
         message: h("i", { style: "color: teal" }, "即将刷新页面"),
       });
       /* 不再等待后端执行结果 */
-      batchUpdateByTpl(data);
+      batchUpdateByTpl({
+        stage: this.stage,
+        templateList: this.templateList,
+      });
       setTimeout(() => {
         window.location.reload();
       }, 1000);

@@ -20,9 +20,9 @@ import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsPriceUpdate;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
-import com.vanvov.modules.v2.common.annotation.GenParamValue;
-import com.vanvov.modules.v2.common.annotation.SuccessHandle;
-import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -32,6 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
@@ -111,7 +112,7 @@ public class EptGoodsController {
     @ApiOperation("新增商品")
     @PreAuthorize("@ss.hasPermi('goods:goods:add')")
     @PostMapping
-    public Object add(@RequestBody EptGoodsVo vo) {
+    public Object add(@RequestBody @Valid EptGoodsVo vo) {
         if (!iEptGoodsService.addVo(vo, EptGoods.class)) {
             throw new CustomException("商品添加失败");
         }
@@ -135,7 +136,7 @@ public class EptGoodsController {
     @ApiOperation("修改商品")
     @PreAuthorize("@ss.hasPermi('goods:goods:edit')")
     @PutMapping
-    public Object edit(@RequestBody EptGoodsVo vo) {
+    public Object edit(@RequestBody @Valid EptGoodsVo vo) {
         if (!iEptGoodsService.editVo(vo, EptGoods.class)) {
             throw new CustomException("商品修改失败");
         }

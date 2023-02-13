@@ -10,8 +10,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
-import com.vanvov.modules.v2.common.annotation.FieldExecuteAttr;
-import com.vanvov.modules.v2.common.vo.PramsVo;
+import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -141,7 +141,7 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
     @ApiModelProperty("价签尺寸")
     @FieldExecuteAttr(value = 1)
     @ExcelProperty("价签尺寸")
-    private Long tagResolution;
+    private Long resolutionId;
 
     /**
      * 门店
@@ -149,6 +149,13 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
     @ApiModelProperty("所属门店")
     @ExcelProperty("所属门店")
     private Long deptId;
+
+    /**
+     * 错误原因
+     */
+    @ApiModelProperty("错误原因")
+    @ExcelProperty("错误原因")
+    private String errReason;
 
     @ApiModelProperty("价签尺寸信息")
     @ExcelIgnore

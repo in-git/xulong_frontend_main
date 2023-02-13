@@ -13,15 +13,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * @description 商品扩展属性业务层处理
  * @author vanv
- * @date 2022-12-23
  * @version 1.0
+ * @description 商品扩展属性业务层处理
+ * @date 2022-12-23
  */
 @Service
 public class EptGoodsExpandServiceImpl extends ServiceImpl<EptGoodsExpandMapper, EptGoodsExpand> implements IEptGoodsExpandService {
     /**
      * 商品扩展属性 分页查询接口
+     *
      * @param vo 查询条件
      */
     @Override

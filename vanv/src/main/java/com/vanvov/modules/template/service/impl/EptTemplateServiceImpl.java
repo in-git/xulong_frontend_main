@@ -9,9 +9,18 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
+import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.common.utils.file.ImageDrawUtils;
+import com.vanvov.common.utils.paint.ImageDrawUtils;
+import com.vanvov.common.utils.paint.ImageUtils;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.queue.SendService;
+import com.vanvov.modules.common.service.RedisCacheService;
+import com.vanvov.modules.common.utils.CommonUtils;
+import com.vanvov.modules.common.utils.FileUtils;
+import com.vanvov.modules.common.utils.GoodsUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
@@ -22,11 +31,6 @@ import com.vanvov.modules.template.json.EptTemplateJson;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
-import com.vanvov.modules.v2.common.annotation.GenParamValue;
-import com.vanvov.modules.v2.common.mqtt.service.SendService;
-import com.vanvov.modules.v2.common.utils.FileUtils;
-import com.vanvov.modules.v2.common.utils.GoodsUtils;
-import com.vanvov.modules.v2.common.utils.StrUtils;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,7 +62,11 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
     private final SendService sendService;
 
+    private final RedisCacheService redisCacheService;
+
     private final GoodsUtils goodsUtils;
+
+    private final CommonUtils commonUtils;
 
     /**
      * 模版 分页查询接口
@@ -130,7 +138,6 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 throw new CustomI18nException("input.exists.data", stage.getName());
             }
             id = StrUtils.snowId();
-            template.setTemplateStatus("0");
         }
         template.setTemplateId(id);
         // 生成预览图
@@ -141,7 +148,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             throw new CustomException("模板添加/更新失败");
         }
         // 存储模板数据
-        sendService.cacheTemplate(id, jo);
+        redisCacheService.setObjectCache(RedisKey.TEMPLATE_CACHE + id, jo);
         // 批量更新
         batchPush(template, value);
         return template;
@@ -158,19 +165,19 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         // 没有相关联的价签
         if (tags == null || tags.size() == 0) return;
         // 查询基站
-        Map<Long, String> mStation = sendService.stationsMap(tags);
+        Map<Long, String> mStation = commonUtils.stationsMap(tags);
         if (mStation.isEmpty()) return;
         // 查询商品
-        Map<Long, EptGoods> mGoods = sendService.goodsMap(tags);
+        Map<Long, EptGoods> mGoods = commonUtils.goodsMap(tags);
         if (mGoods.isEmpty()) return;
         // 绘制静态部分
         EptCanvas canvas = json.getStage();
         // 画布
-        BufferedImage buffer = ImageDrawUtils.drawCanvas(canvas.getWidth(), canvas.getHeight());
+        BufferedImage buffer = ImageUtils.createWhiteBufferImage(canvas.getWidth(), canvas.getHeight());
         // 静态组件
-        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawPubShape(json.getTemplateList(), canvas);
+        List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList(), canvas);
         // 翻转角度
-        final int degree = sendService.degree(canvas.getResolutionId());
+        final int degree = commonUtils.degree(canvas.getResolutionId());
         // 转byte数组复用
         byte[] bytes;
         try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
@@ -195,7 +202,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 try {
                     Map<String, Object> obj = goodsUtils.goodsExpands(eptGoods);
                     // 绘制动态部分
-                    templateBytesList.addAll(ImageDrawUtils.drawPrivateShape(json.getTemplateList(), canvas, obj));
+                    templateBytesList.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj, canvas));
                     // 渲染模板
                     image = ImageDrawUtils.drawBytesToCanvas(bytes, templateBytesList);
                     // 图片
@@ -224,7 +231,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                     return;
                 }
 
-                String str = sendService.tagBitFile(tag.getTagId(), image, degree, canvas.getDeviceColor());
+                String str = sendService.extractPixels(tag.getTagId(), templateBytesList, canvas.getWidth(), canvas.getHeight(), degree, canvas.getDeviceColor());
 
                 sendService.sendTagImage(eptGoods, tag, num, str);
 

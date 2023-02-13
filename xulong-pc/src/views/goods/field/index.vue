@@ -472,7 +472,6 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const fieldIds = row.fieldId || this.ids;
-      let fieldNames = row.fieldName || this.fieldNames;
       this.$confirm(this.tc["是否确认删除"], this.tc["警告"], {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
@@ -491,7 +490,6 @@ export default {
     comColumns() {
       return this.columns.filter((item) => {
         item.label = this.t[item.label];
-
         return item;
       });
     },

@@ -52,11 +52,6 @@ public class EptStore implements Serializable {
     private String telephone;
 
     /**
-     * 门店设备数
-     */
-    private Integer equipmentCount;
-
-    /**
      * 创建时间
      */
     @TableField(fill = FieldFill.INSERT)

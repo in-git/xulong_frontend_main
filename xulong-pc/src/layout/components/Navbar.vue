@@ -137,10 +137,9 @@ export default {
   },
   methods: {
     uploadSuccess() {
-      console.log("上传成功");
+      window.localStorage.setItem("lang","")
+      window.localStorage.setItem("langPackage","")
       location.reload();
-      window.localStorage.removeItem("lang")
-      window.localStorage.removeItem("langPackage")
     },
     translate({ resource }) {
       get(resource).then((res) => {
@@ -221,8 +220,6 @@ export default {
 
       &.hover-effect {
         cursor: pointer;
-        transition: background 0.3s;
-
         &:hover {
           background: rgba(0, 0, 0, 0.025);
         }

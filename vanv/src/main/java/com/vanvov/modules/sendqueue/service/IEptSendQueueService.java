@@ -2,7 +2,7 @@ package com.vanvov.modules.sendqueue.service;
 
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
-import com.vanvov.modules.v2.common.service.ICommonService;
+import com.vanvov.modules.common.service.ICommonService;
 
 /**
  * @author vanv

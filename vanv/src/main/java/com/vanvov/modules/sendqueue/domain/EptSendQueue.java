@@ -89,12 +89,17 @@ public class EptSendQueue implements Serializable {
     /**
      * 价签尺寸
      */
-    private Long tagResolution;
+    private Long resolutionId;
 
     /**
      * 门店
      */
     private Long deptId;
+
+    /**
+     * 错误原因
+     */
+    private String errReason;
 
     /**
      * 创建者
@@ -107,17 +112,5 @@ public class EptSendQueue implements Serializable {
      */
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
-
-    /**
-     * 更新者
-     */
-    @TableField(fill = FieldFill.INSERT_UPDATE)
-    private String updateBy;
-
-    /**
-     * 更新时间
-     */
-    @TableField(fill = FieldFill.INSERT_UPDATE)
-    private Date updateTime;
 
 }

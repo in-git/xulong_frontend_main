@@ -2,7 +2,7 @@ package com.vanvov.modules.store.service;
 
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.vo.EptStoreVo;
-import com.vanvov.modules.v2.common.service.ICommonService;
+import com.vanvov.modules.common.service.ICommonService;
 
 import java.util.List;
 

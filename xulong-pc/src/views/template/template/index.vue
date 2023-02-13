@@ -103,12 +103,6 @@
         v-if="columns[0].visible"
       />
       <el-table-column
-        label="主键"
-        align="center"
-        prop="templateId"
-        v-if="columns[1].visible"
-      />
-      <el-table-column
         :label="t['模板名称']"
         align="center"
         prop="templateName"

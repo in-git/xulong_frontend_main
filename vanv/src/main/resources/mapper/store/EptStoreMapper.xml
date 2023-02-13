@@ -8,7 +8,6 @@
         <result property="storeName" column="store_name"/>
         <result property="storeManager" column="store_manager"/>
         <result property="telephone" column="telephone"/>
-        <result property="equipmentCount" column="equipment_count"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
 
@@ -20,7 +19,8 @@
     <!-- 列表字段 -->
     <sql id="EptStore_Column_List">
         id
-        , parent_id , store_name , store_manager , telephone , equipment_count , create_time , update_time     </sql>
+        , parent_id , store_name , store_manager , telephone , create_time , update_time
+    </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="EptStoreResult">
         select

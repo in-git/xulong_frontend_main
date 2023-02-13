@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.modules.firmware.mapper.EptFirmwareMapper">
+    <!-- 查询列表字段 -->
+    <resultMap id="EptFirmwareResult" type="com.vanvov.modules.firmware.vo.EptFirmwareVo">
+        <id property="id" column="id"/>
+        <result property="resolutionId" column="resolution_id"/>
+        <result property="fwVersion" column="fw_version"/>
+        <result property="fwFile" column="fw_file"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+    <!-- 列表字段 -->
+    <sql id="EptFirmware_Column_List">
+        id , resolution_id , fw_version , fw_file , create_by , create_time , update_by , update_time
+    </sql>
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="EptFirmwareResult">
+        select
+        <include refid="EptFirmware_Column_List"/>
+        from ept_firmware
+        <where>
+            <if test="ew.resolutionId != null ">
+                and resolution_id = #{ew.resolutionId}
+            </if>
+            <if test="ew.fwVersion != null  and ew.fwVersion != ''">
+                and fw_version = #{ew.fwVersion}
+            </if>
+            <if test="ew.fwFile != null  and ew.fwFile != ''">
+                and fw_file = #{ew.fwFile}
+            </if>
+        </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
+        </if>
+    </select>
+</mapper>

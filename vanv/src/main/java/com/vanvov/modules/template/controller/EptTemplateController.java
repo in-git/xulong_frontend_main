@@ -7,21 +7,21 @@ import com.google.zxing.WriterException;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
-import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.common.utils.file.ImageDrawUtils;
+import com.vanvov.common.utils.paint.ImageDrawUtils;
+import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.json.EptBarCode;
 import com.vanvov.modules.template.json.EptQrCode;
 import com.vanvov.modules.template.json.EptTemplateJson;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
-import com.vanvov.modules.v2.common.annotation.GenParamValue;
-import com.vanvov.modules.v2.common.annotation.SuccessHandle;
-import com.vanvov.modules.v2.common.mqtt.service.SendService;
-import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.service.RedisCacheService;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -56,9 +56,7 @@ import java.util.stream.Collectors;
 public class EptTemplateController {
     private final IEptTemplateService iEptTemplateService;
 
-    private final RedisCache redisCache;
-
-    private final SendService sendService;
+    private final RedisCacheService redisCacheService;
 
     private final ScheduledExecutorService executorService;
 
@@ -104,7 +102,7 @@ public class EptTemplateController {
             throw new CustomI18nException("notfound.data.with", templateId);
         }
         // 异步缓存
-        executorService.schedule(() -> sendService.cacheTemplate(templateId, JSON.parseObject(obj.getTemplateData())), 500, TimeUnit.MILLISECONDS);
+        executorService.schedule(() -> redisCacheService.setObjectCache(RedisKey.TEMPLATE_CACHE + templateId, JSON.parseObject(obj.getTemplateData())), 500, TimeUnit.MILLISECONDS);
         return obj;
     }
 
@@ -146,8 +144,8 @@ public class EptTemplateController {
         if (!iEptTemplateService.removeByIds(Arrays.asList(templateIds))) {
             throw new CustomException("模版删除失败");
         }
-        Set<String> strings = Arrays.stream(templateIds).map(t -> RedisKey.TEMPLATE_JSON + t).collect(Collectors.toSet());
-        redisCache.deleteObject(strings);
+        Set<String> strings = Arrays.stream(templateIds).map(t -> RedisKey.TEMPLATE_CACHE + t).collect(Collectors.toSet());
+        System.out.println("delete redis cache size: " + redisCacheService.deleteObject(strings));
         return "模版删除成功";
     }
 
@@ -176,7 +174,7 @@ public class EptTemplateController {
     public Object previewBarCode(@NotEmpty(message = "条形码定义数据不能为空") @RequestBody EptBarCode json) {
         BufferedImage bufferedImage;
         try {
-            bufferedImage = ImageDrawUtils.drawBarCode(json);
+            bufferedImage = ImageUtils.drawBarCode(json);
         } catch (WriterException e) {
             throw new CustomI18nException("template.draw.barcode.err", e);
         }
@@ -194,7 +192,7 @@ public class EptTemplateController {
     public Object previewQrCode(@NotEmpty(message = "二维码定义数据不能为空") @RequestBody EptQrCode json) {
         BufferedImage bufferedImage;
         try {
-            bufferedImage = ImageDrawUtils.drawQRCode(json);
+            bufferedImage = ImageUtils.drawQRCode(json);
         } catch (WriterException e) {
             throw new CustomI18nException("template.draw.qrcode.err", e);
         }

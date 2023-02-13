@@ -207,7 +207,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        :label="t['操作']"
+        :label="tc['操作']"
         align="center"
         class-name="small-padding fixed-width"
       >
@@ -665,7 +665,6 @@ export default {
       getGoods(goodsId).then((response) => {
         this.arrTrans(2, response.data.expands);
         this.form = response.data;
-        console.log(this.form);
         // if (this.form.goodsPhoto) {
         //   this.fileList = [{ url: this.form.goodsPhoto }];
         // }

@@ -54,6 +54,7 @@ public class EptPriceTag implements Serializable {
     /**
      * 价签分辨率
      */
+    @TableField("resolution_id")
     private Long tagResolution;
 
     /**
@@ -90,30 +91,6 @@ public class EptPriceTag implements Serializable {
      * 价签状态（0在线 1离线）
      */
     private String status;
-
-    /**
-     * 创建者
-     */
-    @TableField(fill = FieldFill.INSERT)
-    private String createBy;
-
-    /**
-     * 创建时间
-     */
-    @TableField(fill = FieldFill.INSERT)
-    private Date createTime;
-
-    /**
-     * 更新者
-     */
-    @TableField(fill = FieldFill.INSERT_UPDATE)
-    private String updateBy;
-
-    /**
-     * 更新时间
-     */
-    @TableField(fill = FieldFill.INSERT_UPDATE)
-    private Date updateTime;
 
     /**
      * 此基站连接该价签的信号强度值（0-100）
@@ -154,10 +131,24 @@ public class EptPriceTag implements Serializable {
      * 速率
      */
     private BigDecimal rate;
+    /**
+     * 固件版本
+     */
+    private String fwVersion;
 
     /**
      * 门店
      */
     private Long deptId;
+    /**
+     * 创建者
+     */
+    @TableField(fill = FieldFill.INSERT)
+    private String createBy;
 
+    /**
+     * 创建时间
+     */
+    @TableField(fill = FieldFill.INSERT)
+    private Date createTime;
 }

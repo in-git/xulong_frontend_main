@@ -15,18 +15,21 @@
         <result property="packetSn" column="packet_sn"/>
         <result property="status" column="status"/>
         <result property="retryTimes" column="retry_times"/>
-        <result property="tagResolution" column="tag_resolution"/>
+        <result property="resolutionId" column="resolution_id"/>
         <result property="deptId" column="dept_id"/>
+        <result property="errReason" column="err_reason"/>
         <!--尺寸描述-->
         <association property="resolution"
                      javaType="com.vanvov.modules.resolution.vo.EptResolutionVo"
                      select="com.vanvov.modules.resolution.mapper.EptResolutionMapper.getResolution"
-                     column="resolution_id=tag_resolution"/>
+                     column="resolution_id=resolution_id"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="selectEptSendQueueVo">
         queue_id
-        , tag_code , goods_id , goods_name , bar_code , retail_price , station_num , send_time , done_time , packet_sn , dept_id,status , retry_times , tag_resolution  , create_by , create_time , update_by , update_time     </sql>
+        , tag_code , goods_id , goods_name , bar_code , retail_price , station_num , send_time , done_time
+        , packet_sn , dept_id,status , retry_times , resolution_id , dept_id , err_reason , create_by , create_time
+    </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
         select
@@ -65,6 +68,6 @@
         select COUNT(queue_id)
         from ept_send_queue
         where status = '0'
-          and station_num = #{station_num}
+        and station_num = #{station_num}
     </select>
 </mapper>

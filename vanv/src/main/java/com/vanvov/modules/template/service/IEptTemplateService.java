@@ -4,7 +4,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.json.EptTemplateJson;
 import com.vanvov.modules.template.vo.EptTemplateVo;
-import com.vanvov.modules.v2.common.service.ICommonService;
+import com.vanvov.modules.common.service.ICommonService;
 
 /**
  * @author vanv

@@ -13,6 +13,10 @@
             <i class="el-icon-plus"></i>
             <span>{{ t["添加价签"] }}</span>
           </el-button>
+
+          <el-button type="info" size="mini" @click="updateDevice = true">
+            {{ t["升级硬件"] }}
+          </el-button>
           <div>
             <el-button plain size="mini" @click="batchBinding.show = true">
               {{ t["批量绑定"] }}
@@ -109,11 +113,14 @@
     </base-container>
     <div class="flex mb-4 gc-4 align-center">
       <span class="ml-4 my-2">
-        <span>共计</span>
+        <span>{{ t["数量"] }}</span>
         <el-tag v-text="queryParams.total"></el-tag>
-        <span>个价签</span>
       </span>
-      <el-tooltip effect="dark" content="快捷键ctrl+a" placement="top-start">
+      <el-tooltip
+        effect="dark"
+        :content="t['快捷键ctrl+a']"
+        placement="top-start"
+      >
         <div class="ml-4 flex align-center">
           <span v-if="isSelectAll"> {{ t["反选"] }} </span>
           <span v-else>{{ t["全选"] }}</span>
@@ -126,16 +133,15 @@
         </div>
       </el-tooltip>
       <el-button size="mini" @click="loadAll">{{ t["加载所有"] }}</el-button>
-      <div>
-        <el-button type="info" size="mini" @click="updateDevice.show = true">
-          {{ t["升级硬件"] }}
-        </el-button>
-      </div>
-      <div v-if="getChecked().length > 1" class="flex align-center">
-        <div class="text-gray mr-4 text-10 text-nowrap">
-          <span>共选中</span>
+      <div v-if="getChecked().length > 1" class="flex align-center gc-4">
+        <div class="text-gray text-10 text-nowrap">
+          <span>{{ t["总数"] }}</span>
           <span class="text-blue">{{ getChecked().length }}</span>
-          <span>项</span>
+        </div>
+        <div>
+          <el-button type="text" @click="updateDialog = true">{{
+            t["批量升级"]
+          }}</el-button>
         </div>
         <el-button size="mini" type="text" @click="light.show = true">{{
           t["批量闪灯"]
@@ -235,7 +241,16 @@
                   <div class="text-gray" v-if="v.stationName">
                     {{ v.stationName }}
                   </div>
-                  <div v-else>{{ t["未绑定基站"] }}</div>
+                  <div v-else class="text-gray">{{ t["未绑定基站"] }}</div>
+                </div>
+                <div class="flex info">
+                  <div>{{ t["信号"] }}</div>
+                  <div class="text-gray" v-if="v.stationName">
+                    <el-progress
+                      :percentage="v.rssi ? v.rssi : 0"
+                    ></el-progress>
+                  </div>
+                  <div v-else class="text-gray">{{ t["没有信号"] }}</div>
                 </div>
               </div>
               <div class="actions py-1 mt-2 px-4 flex justify-between">
@@ -243,6 +258,7 @@
                   <el-button
                     size="mini"
                     type="text"
+                    class="text-999"
                     circle
                     @click="lightShow(v)"
                     >{{ t["闪灯"] }}
@@ -256,14 +272,14 @@
           </li>
         </ul>
         <div v-else class="w-50 m-auto text-center">
-          <empty :desc="t['暂时没有发现价签']"></empty>
+          <empty :desc="''"></empty>
           <el-button
             type="primary"
             size="mini"
             class="mt-4"
             @click="router('/price-template/priceTag')"
           >
-            <span>{{ t["添加一个"] }}</span>
+            <span>{{ tc["新增"] }}</span>
           </el-button>
         </div>
       </div>
@@ -470,15 +486,14 @@
                   </el-table>
 
                   <el-pagination
-                    :page-size="10"
-                    :pager-count="11"
-                    layout="prev, pager, next"
+                    :page-size="binding.goods.pageSize"
+                    layout="prev, next"
                     :total="binding.goods.total"
-                    @current-change="goodsSizeChange"
                     @prev-click="goodsPrevClick"
                     @next-click="goodsNextClick"
                   >
-                  </el-pagination>
+                  </el-pagination
+                  >'
                 </ul>
               </div>
 
@@ -551,7 +566,7 @@
       </div>
     </drag>
     <!-- 帮助 -->
-    <x-help :tips="'本页帮助'"></x-help>
+    <!-- <x-help :tips="'本页帮助'"></x-help> -->
 
     <!-- 闪灯 -->
     <el-dialog
@@ -582,7 +597,7 @@
         </el-button>
       </span>
     </el-dialog>
-
+    <!-- 批量绑定 -->
     <el-dialog
       :title="t['批量绑定']"
       :visible.sync="batchBinding.show"
@@ -595,30 +610,36 @@
         @downloadTemplate="upgrade"
       ></FileUpload>
     </el-dialog>
-
+    <!-- 升级硬件 -->
     <el-dialog
       :title="t['升级硬件']"
-      :visible.sync="updateDevice.show"
-      width="30%"
+      :visible.sync="updateDevice"
+      width="40%"
+      @onSuccess="updateDevice = false"
       center
     >
-      <FileUpload
-        path="/priceTag/priceTag/upload"
-        :fileType="['bin']"
-        :data="{ type: 'firmware' }"
-        @downloadTemplate="downloadBindedTemplate"
+      <UpdateFile />
+    </el-dialog>
+
+    <el-dialog :visible.sync="updateDialog">
+      <UpdateSingle
+        @onClose="updateDialog = false"
+        :selectList="getChecked()"
       />
     </el-dialog>
   </div>
 </template>
 
 <script>
+import "in-less";
 import xHelp from "@/components/Help/index.vue";
 import data from "./device";
-import "in-less";
 import FileUpload from "@/components/FileUpload/index.vue";
+import UpdateSingle from "../components/update-single.vue";
+import UpdateFile from "../components/update-file.vue";
+
 export default {
-  components: { xHelp, FileUpload },
+  components: { xHelp, FileUpload, UpdateSingle, UpdateFile },
   mixins: [data],
 };
 </script>

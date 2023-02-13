@@ -8,7 +8,7 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
-import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
@@ -89,7 +90,7 @@ public class EptResolutionController {
     @PreAuthorize("@ss.hasPermi('resolution:resolution:add')")
     @Log(title = "尺寸", businessType = BusinessType.INSERT)
     @PostMapping
-    public Object add(@RequestBody EptResolutionVo vo) {
+    public Object add(@RequestBody @Valid EptResolutionVo vo) {
         if (!iEptResolutionService.addVo(vo, EptResolution.class)) {
             throw new CustomException("尺寸添加失败");
         }
@@ -103,7 +104,7 @@ public class EptResolutionController {
     @PreAuthorize("@ss.hasPermi('resolution:resolution:edit')")
     @Log(title = "尺寸", businessType = BusinessType.UPDATE)
     @PutMapping
-    public Object edit(@RequestBody EptResolutionVo vo) {
+    public Object edit(@RequestBody @Valid EptResolutionVo vo) {
         if (!iEptResolutionService.editVo(vo, EptResolution.class)) {
             throw new CustomException("尺寸修改失败");
         }

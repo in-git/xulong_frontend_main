@@ -5,42 +5,24 @@ import lombok.Getter;
 import lombok.ToString;
 
 /**
- * @author HuangYongLang
- * @version 1.0
- * @description
- * @date 2022/12/22
+ * @authoer: HuangYongLang
+ * @createDate: 2023/2/9 下午9:56
+ * @description:
  */
 @Getter
 @ToString
 public enum QueueStatus implements IEnum<String> {
-    /**
-     * 待更新
-     */
-    TODO("1"),
-
-    /**
-     * 更新中
-     */
-    UPDATING("2"),
-
-    /**
-     * 已更新
-     */
-    UPDATED("3"),
-
-    /**
-     * 已过期
-     */
-    OVERDUE("4"),
-
-    /**
-     * 已删除
-     */
-    DELETED("5");
-
+    READY("0", "准备就绪"), SENDING("1", "主题发送"), UPDATING("2", "正在更新"), UPDATED("3", "更新完成"), OVERDUE("4", "任务超时"), DELETED("5", "已被删除");
     private final String value;
+    private final String desc;
 
-    QueueStatus(String value) {
+    QueueStatus(String value, String desc) {
         this.value = value;
+        this.desc = desc;
+    }
+
+    @Override
+    public String getValue() {
+        return value;
     }
 }

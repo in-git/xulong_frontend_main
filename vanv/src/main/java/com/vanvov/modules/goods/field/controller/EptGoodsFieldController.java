@@ -11,9 +11,9 @@ import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.goods.field.vo.EptGoodsFieldVo;
-import com.vanvov.modules.v2.common.annotation.SuccessHandle;
-import com.vanvov.modules.v2.common.utils.EasyExcelUtils;
-import com.vanvov.modules.v2.common.utils.GoodsUtils;
+import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.GoodsUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +22,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
@@ -98,7 +99,7 @@ public class EptGoodsFieldController {
     @ApiOperation("新增商品字段")
     @PreAuthorize("@ss.hasPermi('goods:field:add')")
     @PostMapping
-    public Object add(@RequestBody EptGoodsFieldVo vo) {
+    public Object add(@RequestBody @Valid EptGoodsFieldVo vo) {
         if (!iEptGoodsFieldService.addVo(vo, EptGoodsField.class)) {
             throw new CustomException("商品字段添加失败");
         }
@@ -113,7 +114,7 @@ public class EptGoodsFieldController {
     @ApiOperation("修改商品字段")
     @PreAuthorize("@ss.hasPermi('goods:field:edit')")
     @PutMapping
-    public Object edit(@RequestBody EptGoodsFieldVo vo) {
+    public Object edit(@RequestBody @Valid EptGoodsFieldVo vo) {
         if (!iEptGoodsFieldService.editVo(vo, EptGoodsField.class)) {
             throw new CustomException("商品字段修改失败");
         }

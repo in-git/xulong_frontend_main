@@ -9,22 +9,22 @@
           icon="el-icon-back"
           circle
         ></el-button>
-        <span class="ml-4">选择价签</span>
+        <span class="ml-4">{{ t['选择价签'] }}</span>
       </div>
 
       <el-button @click="tagListForm.show = true" size="small">
-        添加价签
+        {{ t['添加价签'] }}
       </el-button>
     </div>
     <el-table :data="tagList.list" style="width: 100%">
-      <el-table-column align="center" prop="tagCode" label="价签编码">
+      <el-table-column align="center" prop="tagCode" :label="t['价签编码']">
       </el-table-column>
-      <el-table-column align="center" prop="tagColor" label="颜色">
+      <el-table-column align="center" prop="tagColor" :label="t['颜色']">
       </el-table-column>
-      <el-table-column align="center" prop="templateName" label="操作">
+      <el-table-column align="center" prop="templateName" :label="t['操作']">
         <template slot-scope="scope">
           <el-button type="text" @click="deleteStation(scope.row)" size="small">
-            删除
+            {{ tc['删除'] }}
           </el-button>
         </template>
       </el-table-column>
@@ -41,20 +41,20 @@
     <el-dialog
       :visible.sync="tagListForm.show"
       width="1000px"
-      title="选择价签"
+      :title="t['选择价签']"
       append-to-body
     >
       <el-card>
         <el-table :data="priceTagList" style="width: 100%">
-          <el-table-column prop="tagCode" label="价签编码" align="center">
+          <el-table-column prop="tagCode" :label="['价签编码']" align="center">
           </el-table-column>
           <el-table-column
             prop="resolutionDesc"
             align="center"
-            label="价签尺寸"
+            :label="t['价签尺寸']"
           >
           </el-table-column>
-          <el-table-column prop="tagColor" label="颜色" align="center">
+          <el-table-column prop="tagColor" :label="t['颜色']" align="center">
           </el-table-column>
           <el-table-column align="right">
             <!-- eslint-disable -->
@@ -70,7 +70,7 @@
             </template>
             <template slot-scope="scope">
               <el-button size="mini" @click="addTag(scope.row)">
-                绑定价签
+                {{ t['绑定价签'] }}
               </el-button>
             </template>
           </el-table-column>
@@ -85,8 +85,8 @@
       </el-card>
 
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary">确 定</el-button>
-        <el-button @click="tagListForm.show = false">取 消</el-button>
+        <el-button type="primary">{{ tc['确定'] }}</el-button>
+        <el-button @click="tagListForm.show = false"> {{ tc['取消'] }}</el-button>
       </div>
     </el-dialog>
   </div>
@@ -104,6 +104,8 @@ export default {
   },
   data() {
     return {
+      t:null,
+      tc:null,
       keywords: "",
       /* 区域下的所有价签 */
       tagList: {
@@ -233,6 +235,10 @@ export default {
     this.getPriceTagList();
     this.manageList();
   },
+  created(){
+    this.t=this.$t("基站管理")
+    this.tc=this.$t("公共模块")
+  }
 };
 </script>
 

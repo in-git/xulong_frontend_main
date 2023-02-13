@@ -160,11 +160,6 @@ public class GenTable implements Serializable {
     private Date updateTime;
 
     /**
-     * 备注
-     */
-    private String remark;
-
-    /**
      * 请求参数
      */
     @TableField(exist = false)

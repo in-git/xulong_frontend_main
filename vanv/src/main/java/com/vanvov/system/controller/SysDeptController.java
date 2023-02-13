@@ -6,7 +6,7 @@ import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.entity.SysDept;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.SecurityUtils;
-import com.vanvov.modules.v2.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.system.service.ISysDeptService;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.ArrayUtils;

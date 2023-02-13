@@ -1,9 +1,9 @@
 import Request from "./http.js"
-export const login = function(data) {
+export const login = function (data) {
 	return Request.post("login", data)
 }
 /* 商品列表 */
-export const goodsList = function(query) {
+export const goodsList = function (query) {
 	return Request.get("goods/goods/list", query)
 }
 
@@ -69,4 +69,13 @@ export function getGoods(goodsId) {
 // 根据商品ID获取商品信息
 export function findGoodsByBarcode(barCode) {
 	return Request.get('/goods/goods/findGoodsByBarcode', barCode)
+}
+
+/* 清除数据 */
+export function cleanSendQueue(stationId) {
+	return Request.post("/station/station/cleanSendQueue",stationId)
+}
+/* 清除数据 */
+export function delStation(stationId) {
+	return Request.delete("/station/station/" + stationId)
 }

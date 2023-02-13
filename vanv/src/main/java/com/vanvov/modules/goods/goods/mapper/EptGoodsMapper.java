@@ -2,7 +2,7 @@ package com.vanvov.modules.goods.goods.mapper;
 
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
-import com.vanvov.modules.v2.common.service.ICommonMapper;
+import com.vanvov.modules.common.service.ICommonMapper;
 
 /**
  * @author vanv

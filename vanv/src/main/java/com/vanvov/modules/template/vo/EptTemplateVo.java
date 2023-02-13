@@ -7,8 +7,8 @@ import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
-import com.vanvov.modules.v2.common.annotation.FieldExecuteAttr;
-import com.vanvov.modules.v2.common.vo.PramsVo;
+import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -41,14 +41,6 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     private Long templateId;
 
     /**
-     * 模板代码
-     */
-    @ApiModelProperty("模板代码")
-    @FieldExecuteAttr
-    @ExcelProperty("模板代码")
-    private String templateCode;
-
-    /**
      * 模板名称
      */
     @ApiModelProperty("模板名称")
@@ -71,14 +63,6 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(required = "价签颜色不能为空")
     @ExcelProperty("价签颜色")
     private String templateColor;
-
-    /**
-     * 模板状态（0：未绘制，1：已绘制）
-     */
-    @ApiModelProperty("模板状态（0：未绘制，1：已绘制）")
-    @FieldExecuteAttr
-    @ExcelProperty("模板状态（0：未绘制，1：已绘制）")
-    private String templateStatus;
 
     /**
      * 模版JSON数据

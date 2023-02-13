@@ -13,9 +13,9 @@ import org.springframework.web.bind.annotation.RequestBody;
  *
  * @author Lion Li
  */
-@FeignClient(name = "sas",url = "http://192.168.1.184/sas_alone/comInterface",fallback = FeignTestFallback.class)
+@FeignClient(name = "sas", url = "http://192.168.1.184/sas_alone/comInterface", fallback = FeignTestFallback.class)
 public interface FeignTestService {
 
     @PostMapping("/login")
-	AjaxResult<LoginRsp> login(@RequestBody LoginReq req);
+    AjaxResult<LoginRsp> login(@RequestBody LoginReq req);
 }

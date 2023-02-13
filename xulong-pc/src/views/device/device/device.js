@@ -40,8 +40,12 @@ export default {
   },
   data() {
     return {
+      updateDialog: false,
       t: null,
       tc: null,
+
+      /* 选中的元素列表, */
+      selectList: [],
       help: {
         /* 通过按钮控制帮助信息的显示 */
         show: false,
@@ -49,9 +53,7 @@ export default {
         persistence: true,
       },
       /* 更新设备 */
-      updateDevice: {
-        show: false,
-      },
+      updateDevice:false,
       /* 批量绑定 */
       batchBinding: {
         show: false,
@@ -110,6 +112,13 @@ export default {
         list: [
           /* 打开绑定 */
           {
+            text: "升级硬件",
+            action: () => {
+              this.updateDialog=true
+            },
+          },
+          /* 打开绑定 */
+          {
             text: "解绑商品",
             action: () => {
               this.unbindGoods();
@@ -151,7 +160,7 @@ export default {
         imageLoading: true,
         goods: {
           total: 0,
-          pageSize: 10,
+          pageSize: 100,
           pageNum: 1,
         },
       },
@@ -235,6 +244,9 @@ export default {
     };
   },
   methods: {
+    showUpdateDialog(item) {
+      this.updateDialog = true;
+    },
     // 加载所有
     loadAll() {
       var total = this.queryParams.total;
@@ -271,7 +283,6 @@ export default {
       })
     },
     lightShow(v) {
-      console.log(this.light);
       this.light.show = true;
       this.light.tagCode = v.tagCode
     },
@@ -455,7 +466,6 @@ export default {
 
     /* 上一页 */
     goodsPrevClick() {
-
       if (this.binding.goods.pageNum > 1) {
         this.binding.goods.pageNum--
         this.listGoods()
@@ -469,14 +479,10 @@ export default {
         this.listGoods()
       }
     },
-    /* 改变条数 */
-    goodsSizeChange(pageNum) {
-      this.binding.goods.pageNum = pageNum;
-      this.listGoods()
-    },
     /* 查询商品列表 */
     listGoods() {
       listGoods(this.binding.goods).then((res) => {
+        console.log(res);
         this.goodsList = [];
         this.goodsList = res.rows;
         this.binding.goods.total = res.total
@@ -490,7 +496,7 @@ export default {
     },
     /* 选择&反选 */
     toggleChecked(item) {
-      item.checked = !item.checked;
+      item.checked = !item.checked ;
       this.isSelectAll = this.checkedDeviceIsActive();
     },
     /* 查询列表信息 */
@@ -510,7 +516,7 @@ export default {
     /* 获取对应尺寸的模板 */
     listTemplate(item) {
       listTemplate({
-        pageSize: 30,
+        pageSize: 100,
       }).then((res) => {
         this.template.list = [];
         this.template.active = -1;

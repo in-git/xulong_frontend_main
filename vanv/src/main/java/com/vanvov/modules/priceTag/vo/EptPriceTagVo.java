@@ -11,13 +11,14 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import com.vanvov.modules.station.vo.EptStationVo;
-import com.vanvov.modules.v2.common.annotation.FieldExecuteAttr;
-import com.vanvov.modules.v2.common.vo.PramsVo;
+import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import javax.validation.constraints.Pattern;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -49,6 +50,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 价签code
      */
+    @Pattern(regexp = "^[1-9][0-9]{17}$", message = "tagCode incorrect format, it consists of 18 numbers！ (eg: 220729002032068101)")
     @ApiModelProperty("价签code")
     @FieldExecuteAttr(required = "价签code不能为空")
     @ExcelProperty("价签code")
@@ -73,6 +75,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * MAC地址
      */
+    @Pattern(regexp = "^([0-9a-fA-F]{2}:)+[0-9a-fA-F]{2}$", message = "MAC incorrect format! (eg: A0:80:E8:95:E5)")
     @ApiModelProperty("MAC地址")
     @FieldExecuteAttr(value = 1)
     @ExcelProperty("MAC地址")
@@ -192,6 +195,14 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(value = 1)
     @NumberFormat("##.##")
     private BigDecimal rate;
+
+    /**
+     * 固件版本
+     */
+    @ApiModelProperty("固件版本")
+    @FieldExecuteAttr(value = 1)
+    @NumberFormat("##.##")
+    private String fwVersion;
     /**
      * 门店
      */

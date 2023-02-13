@@ -15,7 +15,6 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.DateUtils;
 import com.vanvov.common.utils.DictUtils;
 import com.vanvov.common.utils.file.FileTypeUtils;
-import com.vanvov.common.utils.file.ImageUtils;
 import com.vanvov.common.utils.reflect.ReflectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.poi.ss.usermodel.*;
@@ -567,7 +566,8 @@ public class ExcelUtil<T> {
                     cell.getRow().getRowNum() + 1);
             String imagePath = Convert.toStr(value);
             if (Validator.isNotEmpty(imagePath)) {
-                byte[] data = ImageUtils.getImage(imagePath);
+                //fixme byte[] data = ImageUtils.getImage(imagePath);
+                byte[] data = new byte[0];
                 getDrawingPatriarch(cell.getSheet()).createPicture(anchor,
                         cell.getSheet().getWorkbook().addPicture(data, getImageType(data)));
             }

@@ -90,21 +90,21 @@ export default {
       },
       // 列信息
       columns: [
-        { key: 0, label: `价签Id`, visible: false },
+        { key: 0, label: `价签Id`, visible: true },
         { key: 1, label: `价签编码`, visible: true },
         { key: 2, label: `商品Id`, visible: true },
         { key: 3, label: `模板Id`, visible: true },
-        { key: 4, label: `MAC地址`, visible: false },
+        { key: 4, label: `MAC地址`, visible: true },
         { key: 5, label: `价签分辨率`, visible: true },
         { key: 6, label: `价签颜色`, visible: true },
-        { key: 7, label: `绑定时间`, visible: false },
-        { key: 8, label: `最近更新时间`, visible: false },
-        { key: 9, label: `最后在线时间`, visible: false },
+        { key: 7, label: `绑定时间`, visible: true },
+        { key: 8, label: `最近更新时间`, visible: true },
+        { key: 9, label: `最后在线时间`, visible: true },
         { key: 10, label: `价签状态`, visible: true },
         { key: 11, label: `价签图片`, visible: true },
         { key: 12, label: `价签图片url`, visible: true },
-        { key: 13, label: `剩余电量`, visible: false },
-        { key: 14, label: `摄氏温度`, visible: false },
+        { key: 13, label: `剩余电量`, visible: true },
+        { key: 14, label: `摄氏温度`, visible: true },
         { key: 15, label: `基站ID`, visible: true },
       ],
       // 表单参数
@@ -148,7 +148,6 @@ export default {
   created() {
     this.t = this.$t("价签管理");
     this.tc = this.$t("公共模块");
-
     this.listResolution();
     this.getStationList();
     this.getList();
@@ -241,6 +240,7 @@ export default {
     },
     // 价签颜色字典翻译
     tagColorFormat(row, column) {
+      console.log(this.selectDictLabel(this.tagColorOptions, row.tagColor));
       return this.selectDictLabel(this.tagColorOptions, row.tagColor);
     },
     // 价签状态字典翻译

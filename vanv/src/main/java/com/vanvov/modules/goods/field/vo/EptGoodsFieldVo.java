@@ -5,13 +5,14 @@ import com.alibaba.excel.annotation.ExcelProperty;
 import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
-import com.vanvov.modules.v2.common.annotation.FieldExecuteAttr;
-import com.vanvov.modules.v2.common.vo.PramsVo;
+import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import javax.validation.constraints.Pattern;
 import java.io.Serializable;
 
 
@@ -41,6 +42,7 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
     /**
      * 字段code
      */
+    @Pattern(regexp = "^[a-zA-Z]\\w+", message = "fieldCode need start with character and support number. (eg: username88)")
     @ApiModelProperty("字段code")
     @FieldExecuteAttr
     @ExcelProperty("字段code")

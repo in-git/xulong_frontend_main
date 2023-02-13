@@ -150,7 +150,6 @@ export default {
 <style lang="scss" scoped>
 .header-search {
   font-size: 0 !important;
-
   .search-icon {
     cursor: pointer;
     font-size: 18px;
@@ -159,7 +158,6 @@ export default {
 
   .header-search-select {
     font-size: 18px;
-    transition: width 0.2s;
     width: 0;
     overflow: hidden;
     background: transparent;
