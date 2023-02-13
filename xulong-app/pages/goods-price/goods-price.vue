@@ -1,7 +1,7 @@
 <template>
   <view>
     <x-container title="商品改价">
-      <uni-card title="基础卡片" extra="额外信息" margin="8px">
+      <uni-card title="基础卡片" margin="8px">
         <uni-row class="demo-uni-row">
           <uni-col :span="8">
             <view>价签图片</view>

@@ -8,7 +8,7 @@
           </div>
 
           <div class="flex">
-            <div class="flex-1 flex flex-col gr-2">
+            <div class="flex-1 flex flex-col gr-1">
               <div class="info-list flex">
                 <div class="text-999">会员价</div>
                 <div>
@@ -30,7 +30,7 @@
                 </div>
               </div>
               <hr />
-              <div class="flex gc-2 justify-between">
+              <div class="flex justify-between">
                 <div class="goods-button" @click="goto('goods-light', item)">
                   闪灯
                 </div>
@@ -84,7 +84,7 @@ export default {
   computed: {
     comData() {
       return this.list.map((item, key) => {
-        var parmas = ["retailPrice", "salesUnit", "salePrice","memberPrice"];
+        var parmas = ["retailPrice", "salesUnit", "salePrice", "memberPrice"];
         console.log(item, key);
         parmas.forEach((p) => {
           if (!item[p]) {
@@ -110,23 +110,16 @@ export default {
   li {
     background-color: white;
     border-radius: 10px;
-    padding: 8px 16px;
+    padding: 8px;
     box-shadow: 0 2px 5px #c5c5c531;
   }
   .goods-header {
-    line-height: 36px;
+    line-height: 24px;
     border-bottom: 1px solid #eee;
   }
   .info-list {
     line-height: 24px;
-
     justify-content: space-between;
-    & div:first-child {
-      width: 100px;
-    }
-    & div:last-child {
-      text-align: right;
-    }
   }
   .goods-button {
     background-color: #eee;
@@ -142,11 +135,10 @@ export default {
   }
   .price {
     display: inline-block;
-    width: 40px;
     color: #666;
     white-space: nowrap;
   }
-  hr{
+  hr {
     border: none;
     border-bottom: 1px solid #eee !important;
   }
