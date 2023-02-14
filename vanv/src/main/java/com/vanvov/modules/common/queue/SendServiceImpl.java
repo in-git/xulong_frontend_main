@@ -10,7 +10,7 @@ import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
-import com.vanvov.common.utils.paint.SnakeRGB;
+import com.vanvov.common.utils.paint.ShakeRGB;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
@@ -146,9 +146,9 @@ public class SendServiceImpl implements SendService {
         // 翻转
         final boolean rotate = degree != 0;
         // 颜色
-        final SnakeRGB.SnakeColor snakeColor = SnakeRGB.str2snakeColor(color);
+        final ShakeRGB.ShakeColor shakeColor = ShakeRGB.findShakeColor(color);
         // 查找色
-        final SnakeRGB.RGBTriple[] triples = new SnakeRGB.RGBTriple[]{new SnakeRGB.RGBTriple(0, 0, 0), new SnakeRGB.RGBTriple(255, (snakeColor.ordinal() == 1) ? 0 : 255, 0)};
+        final ShakeRGB.RGBTriple[] triples = new ShakeRGB.RGBTriple[]{new ShakeRGB.RGBTriple(0, 0, 0), new ShakeRGB.RGBTriple(255, (shakeColor.ordinal() == 1) ? 0 : 255, 0)};
         // 白色
         final int white = (255 << 24) | (255 << 16) | (255 << 8) | 255;
         // 画布
@@ -158,82 +158,33 @@ public class SendServiceImpl implements SendService {
         }
         bytes.stream().sorted(Comparator.comparingInt(EptTemplateBytes::getZ)).forEach(t -> {
             BufferedImage buffer = t.getBuffer();
-            String type = t.getType();
             int tWidth = buffer.getWidth();
             int tHeight = buffer.getHeight();
             // 坐标偏移量
             int x = t.getX(), y = t.getY();
 
-            if (type.contains("image")) {
-                BufferedImage[] temp = new BufferedImage[2];
-                for (int i = 0; i < temp.length; i++) {
-                    temp[i] = ImageUtils.createAlphaBufferImage(tWidth, tHeight);
-                }
-                for (int i = 0; i < tWidth; i++) {
-                    for (int j = 0; j < tHeight; j++) {
-                        int rgb = buffer.getRGB(i, j);
-                        // 透明
-                        if (((rgb >> 24) & 0xff) == 0) continue;
-                        // 红色
-                        int rx = (rgb >> 16) & 0xff;
-                        // 绿色
-                        int gx = (rgb >> 8) & 0xff;
-                        // 蓝色
-                        int bx = rgb & 0xff;
-                        // 颜色近似值
-                        byte near = SnakeRGB.findNearestColor(new SnakeRGB.RGBTriple(rx, gx, bx), triples);
-                        for (int index = 0; index < 2; index++) {
-                            if (index == 0) {
-                                temp[index].setRGB(i, j, near == 0 ? rgb : white);// 提取黑色
-                            } else {
-                                temp[index].setRGB(i, j, near == 0 ? white : rgb);// 提取红/黄白
-                            }
-                        }
-                    }
-                }
-                for (int index = 0; index < temp.length; index++) {
-                    // 缩放
-                    temp[index] = ImageUtils.imageScale(temp[index], t.getWidth(), t.getHeight());
-                    float ratio = ImageDrawUtils.colorRatio(temp[index]);
-                    if (ratio < 0.85) {
-                        long t1 = System.currentTimeMillis();
-                        SnakeRGB.floydSteinberg(temp[index], temp[index], index == 0 ? SnakeRGB.SnakeColor.BLACK_WITHE : snakeColor);
-                        log.info("[QUEUE] {}% 抖动耗时:{}ms w:{} h:{}", ratio * 100, System.currentTimeMillis() - t1, temp[index].getWidth(), temp[index].getHeight());
-                    }
-                    for (int i = 0; i < t.getWidth(); i++) {
-                        for (int j = 0; j < t.getHeight(); j++) {
-                            int offsetX = rotate ? (y + j) : (x + i);
-                            int offsetY = rotate ? (width - i - 1 - x) : (y + j);
-                            if (offsetX >= cache[index].getWidth() || offsetY >= cache[index].getHeight()) continue;
-                            int rgb = temp[index].getRGB(i, j);
-                            cache[index].setRGB(offsetX, offsetY, rgb);
-                        }
-                    }
-                }
-            } else {
-                for (int i = 0; i < tWidth; i++) {
-                    for (int j = 0; j < tHeight; j++) {
-                        int rgb = buffer.getRGB(i, j);
-                        // 透明
-                        if (((rgb >> 24) & 0xff) == 0) continue;
-                        // 红色
-                        int rx = (rgb >> 16) & 0xff;
-                        // 绿色
-                        int gx = (rgb >> 8) & 0xff;
-                        // 蓝色
-                        int bx = rgb & 0xff;
-                        // 坐标偏移量
-                        int offsetX = rotate ? (y + j) : (x + i);
-                        int offsetY = rotate ? (width - i - 1 - x) : (y + j);
-                        // 颜色近似值
-                        byte near = SnakeRGB.findNearestColor(new SnakeRGB.RGBTriple(rx, gx, bx), triples);
-                        for (int index = 0; index < 2; index++) {
-                            if (offsetX >= cache[index].getWidth() || offsetY >= cache[index].getHeight()) continue;
-                            if (index == 0 && near == 0) {
-                                cache[index].setRGB(offsetX, offsetY, rgb);// 提取黑色
-                            } else if (index == 1) {
-                                cache[index].setRGB(offsetX, offsetY, near == 0 ? white : rgb);// 提取红色/黄色
-                            }
+            for (int i = 0; i < tWidth; i++) {
+                for (int j = 0; j < tHeight; j++) {
+                    int rgb = buffer.getRGB(i, j);
+                    // 透明
+                    if (((rgb >> 24) & 0xff) == 0) continue;
+                    // 红色
+                    int rx = (rgb >> 16) & 0xff;
+                    // 绿色
+                    int gx = (rgb >> 8) & 0xff;
+                    // 蓝色
+                    int bx = rgb & 0xff;
+                    // 坐标偏移量
+                    int offsetX = rotate ? (y + j) : (x + i);
+                    int offsetY = rotate ? (width - i - 1 - x) : (y + j);
+                    // 颜色近似值
+                    byte near = ShakeRGB.findNearestColor(new ShakeRGB.RGBTriple(rx, gx, bx), triples);
+                    for (int index = 0; index < cache.length; index++) {
+                        if (offsetX >= cache[index].getWidth() || offsetY >= cache[index].getHeight()) continue;
+                        if (index == 0 && near == 0) {
+                            cache[index].setRGB(offsetX, offsetY, rgb);// 提取黑色
+                        } else if (index == 1) {
+                            cache[index].setRGB(offsetX, offsetY, near == 0 ? white : rgb);// 提取红色/黄色
                         }
                     }
                 }

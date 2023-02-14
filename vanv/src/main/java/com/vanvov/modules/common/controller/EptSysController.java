@@ -12,7 +12,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageUtils;
-import com.vanvov.common.utils.paint.SnakeRGB;
+import com.vanvov.common.utils.paint.ShakeRGB;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.FileUtils;
 import lombok.RequiredArgsConstructor;
@@ -179,9 +179,9 @@ public class EptSysController {
         // 最大允许的
         BufferedImage image = ImageUtils.readImageSrc(data.getString("str"), 800);
         // 抖动颜色
-        SnakeRGB.SnakeColor color = SnakeRGB.str2snakeColor(data.getString("color"));
+        ShakeRGB.ShakeColor color = ShakeRGB.findShakeColor(data.getString("color"));
         BufferedImage cache = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
-        SnakeRGB.floydSteinberg(image, cache, color);
+        ShakeRGB.floydSteinberg(image, cache, color);
         return ImgUtil.toBase64DataUri(cache, "bmp");
     }
 }

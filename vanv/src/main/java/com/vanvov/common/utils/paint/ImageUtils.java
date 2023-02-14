@@ -475,7 +475,6 @@ public final class ImageUtils {
      */
     public static BufferedImage imageScale(BufferedImage image, int width, int height) {
         if (image == null || (image.getWidth() == width && image.getHeight() == height)) return image;
-
         BufferedImage cache = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         Image scale = image.getScaledInstance(width, height, Image.SCALE_SMOOTH);
         Graphics2D g2d = cache.createGraphics();
@@ -485,6 +484,7 @@ public final class ImageUtils {
         // 绘制缩放的图像
         g2d.drawImage(scale, 0, 0, null);
         g2d.dispose();
+        log.info("[SCALE] complete! w: {} -> {}    h: {} -> {}", image.getWidth(), width, image.getHeight(), height);
         return cache;
     }
 
@@ -507,7 +507,7 @@ public final class ImageUtils {
                 int width = t.getWidth();
                 int height = t.getHeight();
                 if (width > maxSize || height > maxSize) {
-                    float rate = Math.min(width / (float) maxSize, height / (float) maxSize);
+                    float rate = Math.max(width / (float) maxSize, height / (float) maxSize);
                     log.info("[READ IMAGE SRC]image scale {}", rate);
                     return imageScale(image, (int) (width * rate), (int) (height * rate));
                 }

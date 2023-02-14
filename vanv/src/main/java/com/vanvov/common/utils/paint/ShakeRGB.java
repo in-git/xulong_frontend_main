@@ -7,8 +7,8 @@ import java.awt.image.BufferedImage;
  * @createDate: 2023/2/4 下午11:15
  * @description: 像素级处理
  */
-public final class SnakeRGB {
-    public enum SnakeColor {
+public final class ShakeRGB {
+    public enum ShakeColor {
         /**
          * 抖动的颜色: 黑白、黑白红、黑白黄
          */
@@ -16,28 +16,43 @@ public final class SnakeRGB {
     }
 
     /**
-     * 二值化颜色类
+     * @param color 颜色
+     */
+    public static ShakeColor findShakeColor(String color) {
+
+        if ("黑白红".equals(color)) return ShakeColor.BLACK_WITHE_RED;
+
+        if ("黑白黄".equals(color)) return ShakeColor.BLACK_WITHE_YELLOW;
+
+        return ShakeColor.BLACK_WITHE;
+    }
+
+    /**
+     * 二值化调色板
      *
      * @author duxuefu
      */
     public static class RGBTriple {
         private final byte[] channels;
 
-        public RGBTriple(int R, int G, int B) {
-            channels = new byte[]{(byte) R, (byte) G, (byte) B};
+        public RGBTriple(int r, int g, int b) {
+            channels = new byte[]{(byte) r, (byte) g, (byte) b};
         }
     }
 
     /**
-     * @param color 颜色
+     * 取二值化屏幕类型
+     *
+     * @param color 抖动颜色
      */
-    public static SnakeColor str2snakeColor(String color) {
-
-        if ("黑白红".equals(color)) return SnakeColor.BLACK_WITHE_RED;
-
-        if ("黑白黄".equals(color)) return SnakeColor.BLACK_WITHE_YELLOW;
-
-        return SnakeColor.BLACK_WITHE;
+    public static RGBTriple[] getPalette(ShakeColor color) {
+        if (color == ShakeColor.BLACK_WITHE_RED) {
+            return new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255), new RGBTriple(255, 0, 0)};
+        }
+        if (color == ShakeColor.BLACK_WITHE_YELLOW) {
+            return new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255), new RGBTriple(255, 255, 0)};
+        }
+        return new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255)};
     }
 
     /**
@@ -46,53 +61,35 @@ public final class SnakeRGB {
      */
     private static byte plus_truncate_uchar(byte a, int b) {
         // 黑色
-        if ((a & 0xff) + b < 0) {
-            return 0;
-        }
+        if ((a & 0xff) + b < 0) return 0;
         // 白色
-        if ((a & 0xff) + b > 255) {
-            return (byte) 0xff;
-        }
+        if ((a & 0xff) + b > 255) return (byte) 0xff;
+        // 其他颜色
         return (byte) (a + b);
     }
 
     /**
-     * 取二值化屏幕类型
+     * 根据最小方差匹配颜色
      *
-     * @param color 抖动颜色
-     */
-    public static RGBTriple[] getPalette(SnakeColor color) {
-        //黑白红价签
-        if (color == SnakeColor.BLACK_WITHE_RED) {
-            return new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255), new RGBTriple(255, 0, 0)};
-        }
-        //黑白黄价签
-        if (color == SnakeColor.BLACK_WITHE_YELLOW) {
-            return new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255), new RGBTriple(255, 255, 0)};
-        }
-        //黑白价签
-        return new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255)};
-    }
-
-    /**
      * @param color   颜色
-     * @param palette 查找颜色
+     * @param palette 调色板
      */
     public static byte findNearestColor(RGBTriple color, RGBTriple[] palette) {
-        // 方差
-        int minDistanceSquared = 255 * 255 + 255 * 255 + 255 * 255 + 1;
-        byte bestIndex = 0;
+        // 最小平方差
+        int mindistancesquared = 255 * 255 + 255 * 255 + 255 * 255 + 1;
+        // 面板索引
+        byte bestindex = 0;
         for (byte i = 0; i < palette.length; i++) {
-            int Rdiff = (color.channels[0] & 0xff) - (palette[i].channels[0] & 0xff);
-            int Gdiff = (color.channels[1] & 0xff) - (palette[i].channels[1] & 0xff);
-            int Bdiff = (color.channels[2] & 0xff) - (palette[i].channels[2] & 0xff);
-            int distanceSquared = Rdiff * Rdiff + Gdiff * Gdiff + Bdiff * Bdiff;
-            if (distanceSquared < minDistanceSquared) {
-                minDistanceSquared = distanceSquared;
-                bestIndex = i;
+            int rdiff = (color.channels[0] & 0xff) - (palette[i].channels[0] & 0xff);
+            int gdiff = (color.channels[1] & 0xff) - (palette[i].channels[1] & 0xff);
+            int bdiff = (color.channels[2] & 0xff) - (palette[i].channels[2] & 0xff);
+            int distanceSquared = rdiff * rdiff + gdiff * gdiff + bdiff * bdiff;
+            if (distanceSquared < mindistancesquared) {
+                mindistancesquared = distanceSquared;
+                bestindex = i;
             }
         }
-        return bestIndex;
+        return bestindex;
     }
 
     /**
@@ -115,10 +112,8 @@ public final class SnakeRGB {
                 for (int i = 0; i < 3; i++) {
                     // 当前像素颜色通道与目标颜色通道的差值
                     int error = (currentPixel.channels[i] & 0xff) - (palette[index].channels[i] & 0xff);
-                    // 第y行x+1列
                     if (x + 1 < image[y].length) {
                         image[y][x + 1].channels[i] = plus_truncate_uchar(image[y][x + 1].channels[i], (error * 7) >> 4);
-                        // y+1行
                         if (y + 1 < image.length) {
                             image[y + 1][x].channels[i] = plus_truncate_uchar(image[y + 1][x].channels[i], (error * 4) >> 4);
                             image[y + 1][x + 1].channels[i] = plus_truncate_uchar(image[y + 1][x + 1].channels[i], error >> 4);
@@ -137,18 +132,17 @@ public final class SnakeRGB {
     /**
      * 转换图片
      *
-     * @param bufferedImage    原图
-     * @param newBufferedImage 二值化后图片
-     * @param color            抖动颜色
+     * @param input  原图
+     * @param output 二值化后图片
+     * @param color  抖动颜色
      */
-    public static void floydSteinberg(BufferedImage bufferedImage, BufferedImage newBufferedImage, SnakeColor color) {
-
-        int width = bufferedImage.getWidth();
-        int height = bufferedImage.getHeight();
+    public static void floydSteinberg(BufferedImage input, BufferedImage output, ShakeColor color) {
+        int width = input.getWidth();
+        int height = input.getHeight();
         RGBTriple[][] image = new RGBTriple[width][height];
         for (int i = 0; i < width; i++) {
             for (int j = 0; j < height; j++) {
-                int rgb = bufferedImage.getRGB(i, j);
+                int rgb = input.getRGB(i, j);
                 int rx = (rgb & 0xff0000) >> 16;
                 int gx = (rgb & 0xff00) >> 8;
                 int bx = (rgb & 0xff);
@@ -161,16 +155,16 @@ public final class SnakeRGB {
             for (int j = 0; j < to[i].length; j++) {
                 if (to[i][j] == 0) {
                     // 处理黑色
-                    newBufferedImage.setRGB(i, j, 0);
+                    output.setRGB(i, j, 255 << 24);
                 } else if (to[i][j] == 1) {
                     // 处理白色
-                    newBufferedImage.setRGB(i, j, (255 << 16) + (255 << 8) + 255);
-                } else if (to[i][j] == 2 && color == SnakeColor.BLACK_WITHE_RED) {
+                    output.setRGB(i, j, (255 << 24) + (255 << 16) + (255 << 8) + 255);
+                } else if (to[i][j] == 2 && color == ShakeColor.BLACK_WITHE_RED) {
                     // 处理红色
-                    newBufferedImage.setRGB(i, j, (255 << 16));
-                } else if (to[i][j] == 2 && color == SnakeColor.BLACK_WITHE_YELLOW) {
+                    output.setRGB(i, j, (255 << 24) + (255 << 16));
+                } else if (to[i][j] == 2 && color == ShakeColor.BLACK_WITHE_YELLOW) {
                     // 处理黄色
-                    newBufferedImage.setRGB(i, j, (255 << 16) + (255 << 8));
+                    output.setRGB(i, j, (255 << 24) + (255 << 16) + (255 << 8));
                 }
             }
         }
