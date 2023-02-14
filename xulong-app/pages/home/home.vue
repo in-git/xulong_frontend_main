@@ -80,9 +80,10 @@ ul {
   margin-top: 8px;
   li {
     background-color: white;
-    padding: 14px 8px;
+    padding:  12px 16px;
     font-size: 16px;
     margin-bottom: 8px;
+	border-radius: 4px;
   }
 }
 .user-info {

@@ -419,7 +419,7 @@ export default {
     // 刷新状态字典翻译
     refreshStatusFormat(row, column) {
       let txt = this.selectDictLabel(this.refreshStatusOptions, row.status);
-      if (txt == "已过期" || txt == "已超时") {
+      if (txt == this.t["已过期"] || this.t["已超时"]) {
         txt = `<span style="color:red">${txt}</span>`;
       }
       return txt;
@@ -506,15 +506,11 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const queueIds = row.queueId || this.ids;
-      this.$confirm(
-        this.tc["是否确认删除"],
-        this.tc["警告"],
-        {
-          confirmButtonText: "确定",
-          cancelButtonText: "取消",
-          type: "warning",
-        }
-      )
+      this.$confirm(this.tc["是否确认删除"], this.tc["警告"], {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
         .then(function () {
           return delSendqueue(queueIds);
         })

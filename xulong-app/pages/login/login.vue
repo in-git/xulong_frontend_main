@@ -20,7 +20,8 @@ import { login } from "../../http/api.js";
 export default {
   data() {
     return {
-      username: "super_xl",
+      // username: "super_xl",
+      username: "gz001",
     //   password: "yQUukZiRveNrIvj",
       password: "yQUukZiRveNrIvjP",
     };

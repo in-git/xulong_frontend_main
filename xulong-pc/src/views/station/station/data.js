@@ -29,6 +29,13 @@ export default {
       );
     };
     return {
+      statusList: {
+        0: "加入队列",
+        1: "待更新",
+        2: "更新中",
+        2: "已更新",
+        2: "已过期",
+      },
       stationNum: "",
       isShowBinding: false,
       // 遮罩层
@@ -136,6 +143,7 @@ export default {
     },
     // 状态字典翻译
     statusFormat(row, column) {
+      console.log(this.statusOptions, row.status);
       return this.selectDictLabel(this.statusOptions, row.status);
     },
     // 取消按钮

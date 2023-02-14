@@ -85,7 +85,6 @@ export default {
     comData() {
       return this.list.map((item, key) => {
         var parmas = ["retailPrice", "salesUnit", "salePrice", "memberPrice"];
-        console.log(item, key);
         parmas.forEach((p) => {
           if (!item[p]) {
             item[p] = "暂无信息";
