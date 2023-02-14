@@ -185,7 +185,8 @@
         v-if="columns[9].visible"
       >
         <template slot-scope="scope">
-          <span v-html="refreshStatusFormat(scope.row)"></span>
+          <!-- <span>{{ t[statusList[scope.row.status]] }}</span> -->
+          <span>{{  statusList[scope.row.status] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -329,6 +330,13 @@ export default {
   components: {},
   data() {
     return {
+      statusList: {
+        0: "加入队列",
+        1: "待更新",
+        2: "更新中",
+        3: "已更新",
+        4: "已过期",
+      },
       t: null, //当前页面内容
       tc: null, //公共内容
       // 遮罩层
