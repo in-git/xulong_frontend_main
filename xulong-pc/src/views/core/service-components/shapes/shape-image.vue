@@ -19,8 +19,15 @@
           ></el-button>
         </el-tooltip>
       </ConfigPanel>
-    </div>
 
+      <config-panel :title="t['是否抖动']" :inline="true">
+        <el-switch
+          v-model="keep"
+          :active-text="t['抖动']"
+          :inactive-text="t['不抖动']"
+        ></el-switch>
+      </config-panel>
+    </div>
   </div>
 </template>
 
@@ -32,8 +39,9 @@ import ConfigPanel from "../../components/config-panel.vue";
 import { closeImageBox, showImageBox } from "../../mixin/addon.store";
 import { dithered } from "@/api/tool/image";
 import { downloadFile, copyText } from "@/utils";
+import SliderSwitch from "../../components/slider-switch.vue";
 export default {
-  components: { empty, ConfigPanel },
+  components: { empty, ConfigPanel, SliderSwitch },
   computed: {
     ...mapGetters(["id", "templateList"]),
   },
@@ -41,18 +49,17 @@ export default {
     return {
       showConfig: false,
       filterType: "",
-      /* 原图对比 */
-      comparison: false,
       sourceImage: "",
       base64: "",
       t: null,
       tc: null,
+      keep: false,
     };
   },
   mounted() {
     var currentObject = getById.call(this, this.id);
     if (!currentObject) return;
-    currentObject.cache.source = currentObject.src;
+    this.showConfig = true;
   },
   created() {
     this.t = this.$t("模板模块");
@@ -64,15 +71,6 @@ export default {
       this.showConfig = false;
       var currentObject = getById.call(this, this.id);
       currentObject.src = "";
-      currentObject.cache = {
-        /* 源地址 */
-        source: "",
-        /* 优化后的地址 */
-        ditheredSrc: "",
-        mode: true,
-        /* 黑白图 */
-        wbImage: "",
-      };
     },
   },
   destroyed() {
@@ -81,11 +79,13 @@ export default {
   watch: {
     id: {
       handler() {
-        var currentObject = getById.call(this, this.id);
-        this.showConfig = currentObject.src.length > 0;
-        console.log("currentObject");
+        this.showConfig = true;
       },
       immediate: true,
+    },
+    keep() {
+      var currentObject = getById.call(this, this.id);
+      currentObject.keep = this.keep ? 0 : 1;
     },
   },
 };

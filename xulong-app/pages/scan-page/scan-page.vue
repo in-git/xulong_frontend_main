@@ -87,7 +87,7 @@ export default {
       }).then((res) => {
         var data = res.data;
         this.noInfo = false;
-        this.currentInfo.title = data.tagCode;
+        this.currentInfo.title = data.tagCode.slice(10,data.tagCode.length-1);
         this.currentInfo.desc = data.tagCode;
         this.currentInfo.imgSrc = data.tagCode;
       });

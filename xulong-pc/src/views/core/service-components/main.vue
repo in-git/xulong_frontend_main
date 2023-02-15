@@ -336,7 +336,7 @@
       :link="'http://192.168.0.31:9099/start.html'"
     ></x-help>
     <!-- 文件上传 -->
-    <input type="file" ref="staticImage" hidden />
+    <input type="file" ref="staticImage" hidden :key="id" />
 
     <image-box v-if="imageBox.show" />
 
