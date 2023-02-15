@@ -33,7 +33,7 @@
           @submit.native.prevent
           :inline="true"
           v-show="showSearch"
-          label-width="68px"
+          label-width="120px"
         >
           <el-form-item label="" prop="userName">
             <el-input

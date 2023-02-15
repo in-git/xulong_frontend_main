@@ -389,3 +389,8 @@ export default {
   },
 };
 </script>
+<style scoped>
+*{
+  white-space: nowrap;
+}
+</style>

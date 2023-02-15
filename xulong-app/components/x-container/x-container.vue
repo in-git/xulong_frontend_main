@@ -43,7 +43,7 @@ export default {
 <style lang="scss" scoped>
 .x-container {
   min-height: 100vh;
-  background-color: #e3e3e3;
+  background-color: #f8f8f8;
   font-size: 24rpx;
   position: sticky;
   margin-top: 40rpx;

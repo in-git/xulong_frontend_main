@@ -5,7 +5,7 @@
       ref="queryForm"
       :inline="true"
       v-show="showSearch"
-      label-width="68px"
+      label-width="120px"
     >
       <el-form-item :label="t['价签ID']" prop="tagCode">
         <el-input
@@ -422,3 +422,9 @@ import data from "./data";
 import "in-less";
 export default data;
 </script>
+<style scoped>
+*{
+  white-space: nowrap;
+  width: fit-content;
+}
+</style>
