@@ -1,14 +1,38 @@
 <template>
   <view>
     <x-container title="快速绑定">
-      <div class="indicate">
-        <div class="flex align-center">
-          <div class="_button_">绑定价签</div>
-          <uni-icons type="right"></uni-icons>
+      <div class="gc-2 py-2 px-2 indicate flex align-center">
+        <div
+          v-for="(item, key) in list"
+          class="flex align-center"
+          @click="selectItme(key)"
+        >
+          <div class="mr-2">
+            <div class="flex align-center">
+              <div class="_button_" :class="{ active: state == key }">
+                {{ item.title }}
+              </div>
+            </div>
+          </div>
+          <uni-icons type="right" v-if="key !== 2"></uni-icons>
         </div>
       </div>
+      <hr />
+
       <div class="px-2 mt-2">
-        <card title="标题" />
+        <div v-if="state == 0">
+          <card
+            :title="currentInfo.title"
+            :noInfo="noInfo"
+            :src="currentInfo.imgSrc"
+          />
+        </div>
+        <div v-if="state == 1">
+          <card title="商品信息" :noInfo="noInfo" />
+        </div>
+        <div v-if="state == 2">
+          <card title="选择模板" :noInfo="noInfo" />
+        </div>
       </div>
     </x-container>
   </view>
@@ -26,23 +50,54 @@ import {
   updatePriceTag,
 } from "../../http/api";
 import card from "./card.vue";
-// var barcodeModel = uni.requireNativePlugin("iData-BarcodePlugin-BarcodeModule");
-// const modal = uni.requireNativePlugin("modal");
-
+import { ref } from "vue";
+var barcodeModel = uni.requireNativePlugin("iData-BarcodePlugin-BarcodeModule");
+const modal = uni.requireNativePlugin("modal");
 export default {
   data() {
-    return {};
+    return {
+      state: 0,
+      list: [
+        {
+          title: "扫描价签",
+        },
+        {
+          title: "扫描商品",
+        },
+        {
+          title: "选择模板",
+        },
+      ],
+      noInfo: true,
+      currentInfo: {
+        title: "",
+        desc: "",
+        src: "",
+      },
+    };
   },
   onLoad() {
-    // barcodeModel.initScan((ret) => {});
+    barcodeModel.initScan((ret) => {});
   },
   mounted() {
-    // var globalEvent = uni.requireNativePlugin("globalEvent");
-    // globalEvent.addEventListener("iDataBarcodeEvent", (e) => {
-    //   console.log(e.barcode);
-    // });
+    var globalEvent = uni.requireNativePlugin("globalEvent");
+    globalEvent.addEventListener("iDataBarcodeEvent", (e) => {
+      getTagInfoByCode({
+        tagCode: e.barcode,
+      }).then((res) => {
+        var data = res.data;
+        this.noInfo = false;
+        this.currentInfo.title = data.tagCode;
+        this.currentInfo.desc = data.tagCode;
+        this.currentInfo.imgSrc = data.tagCode;
+      });
+    });
   },
-  methods: {},
+  methods: {
+    selectItme(key) {
+      this.state = key;
+    },
+  },
   components: {
     card,
   },
@@ -53,6 +108,16 @@ export default {
 ._button_ {
   width: 80px;
   text-align: center;
-  line-height: 36px;
+  line-height: 32px;
+}
+.active {
+  background-color: #222;
+  color: wheat;
+  border-radius: 16px;
+}
+hr {
+  background-color: #eee;
+}
+.indicate {
 }
 </style>

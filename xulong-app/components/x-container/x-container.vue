@@ -50,5 +50,8 @@ export default {
   font-size: 14px;
   top: 0;
   z-index: 100;
+  *{
+    box-sizing: border-box;
+  }
 }
 </style>
