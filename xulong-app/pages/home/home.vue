@@ -38,7 +38,6 @@ export default {
           text: "商品管理",
           router: "/pages/goods/goods",
         },
-
         {
           text: "基站管理",
           router: "/pages/station/station",

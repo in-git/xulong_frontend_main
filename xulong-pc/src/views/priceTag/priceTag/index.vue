@@ -223,13 +223,18 @@
           <span v-else>{{ tc['空值'] }}</span>
         </template>
       </el-table-column>
+
       <el-table-column
         :label="t['价签状态']"
         align="center"
         prop="status"
-        :formatter="statusFormat"
         v-if="columns[10].visible"
-      />
+      >
+        <template slot-scope="scope">
+          <span>{{ tc[statusList[scope.row.status]] }}</span>
+          <!-- <span>{{ tc[statusList[scope.row.status]] }}</span> -->
+        </template>
+      </el-table-column>
       <el-table-column
         :label="t['价签图片url']"
         align="center"
