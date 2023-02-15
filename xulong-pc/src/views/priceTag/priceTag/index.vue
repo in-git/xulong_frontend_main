@@ -163,7 +163,7 @@
         :label="t['固件版本']"
         align="center"
         prop="fwVersion "
-        v-if="columns[16].visible"
+        v-if="columns[15].visible"
       >
         <template slot-scope="scope">
           <span v-if="!!scope.row.fwVersion">{{ scope.row.fwVersion }}</span>
