@@ -5,10 +5,14 @@
         <span v-if="!noInfo">{{ title }}</span>
         <span v-else>---</span>
       </div>
-      <div class="rescan">重新扫描</div>
+      <div class="rescan" @click="$emit('onRescan')">重新扫描</div>
     </div>
-    <div class="card-image" v-if="!noInfo">
-      <img :src="src" alt="" />
+    <div class="card-image" v-if="!noInfo && !failureLoaded">
+      <img :src="src" alt="" @error="failureLoaded=!failureLoaded"/>
+    </div>
+
+    <div class="card-image flex flex-s text-999" v-else-if="failureLoaded">
+      加载失败
     </div>
     <div class="card-image flex flex-s text-999" v-else>请扫描条码或二维码</div>
     <div class="flex justify-between footer">
@@ -16,11 +20,18 @@
       <div class="text-12 text-999" v-else>----</div>
       <div>更多</div>
     </div>
+
+    <div class="confirm" v-if="!noInfo" @click="$emit('onComfirm')">确定</div>
   </div>
 </template>
 
 <script>
 export default {
+  data() {
+    return {
+      failureLoaded: false,
+    };
+  },
   props: {
     title: {
       type: String,
@@ -39,6 +50,7 @@ export default {
       default: false,
     },
   },
+  emits:["onRescan"]
 };
 </script>
 
@@ -66,6 +78,11 @@ $gray: #eee;
     background-color: white;
     border-radius: 16px;
   }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
 }
 .no-info {
   background-color: #eee;
@@ -82,5 +99,13 @@ $gray: #eee;
   .card-name {
     background-color: #666;
   }
+}
+.confirm{
+  background-color: white;
+  line-height: 32px;
+  text-align: center;
+  border-radius: 16px;
+  border: 1px solid $primary;
+  color: $primary;
 }
 </style>

@@ -120,7 +120,7 @@
       >
         <template slot-scope="scope">
           <span v-if="scope.row.stationName">{{ scope.row.stationName }}</span>
-          <span v-else class="text-red">{{ t['未绑定基站'] }}</span>
+          <span v-else class="text-red">{{ t["未绑定基站"] }}</span>
         </template>
       </el-table-column>
 
@@ -160,6 +160,17 @@
         v-if="columns[4].visible"
       />
       <el-table-column
+        :label="t['固件版本']"
+        align="center"
+        prop="fwVersion "
+        v-if="columns[16].visible"
+      >
+        <template slot-scope="scope">
+          <span v-if="!!scope.row.fwVersion">{{ scope.row.fwVersion }}</span>
+          <span class="text-999" v-else>{{ tc["空值"] }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column
         :label="t['价签分辨率']"
         align="center"
         prop="tagResolution"
@@ -192,7 +203,7 @@
           <span v-if="scope.row.bindingTime">
             {{ parseTime(scope.row.bindingTime) }}
           </span>
-          <span v-else>{{ tc['空值'] }}</span>
+          <span v-else>{{ tc["空值"] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -206,7 +217,7 @@
           <span v-if="scope.row.lastUpdateTime">{{
             parseTime(scope.row.lastUpdateTime)
           }}</span>
-          <span v-else>{{ tc['空值'] }}</span>
+          <span v-else>{{ tc["空值"] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -220,7 +231,7 @@
           <span v-if="scope.row.lastOnlineTime">
             {{ parseTime(scope.row.lastOnlineTime) }}
           </span>
-          <span v-else>{{ tc['空值'] }}</span>
+          <span v-else>{{ tc["空值"] }}</span>
         </template>
       </el-table-column>
 
@@ -248,7 +259,7 @@
             v-if="scope.row.imgSrc"
           >
           </el-image>
-          <span v-else>{{ t['没有图片'] }}</span>
+          <span v-else>{{ t["没有图片"] }}</span>
         </template>
       </el-table-column>
       <el-table-column

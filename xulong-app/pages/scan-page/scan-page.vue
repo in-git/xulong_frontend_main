@@ -22,13 +22,23 @@
       <div class="px-2 mt-2">
         <div v-if="state == 0">
           <card
-            :title="currentInfo.title"
-            :noInfo="noInfo"
-            :src="currentInfo.imgSrc"
+            :title="tagInfo.title"
+            :noInfo="tagInfo.noInfo"
+            :src="tagInfo.imgSrc"
+            :desc="tagInfo.desc"
+            @onRescan="onRescan('tagInfo')"
+            @onComfirm="onComfirm(1)"
           />
         </div>
         <div v-if="state == 1">
-          <card title="商品信息" :noInfo="noInfo" />
+          <card
+            :title="goodsInfo.title"
+            :noInfo="goodsInfo.noInfo"
+            :src="goodsInfo.imgSrc"
+            :desc="goodsInfo.desc"
+            @onRescan="onRescan('goodsInfo')"
+            @onComfirm="onComfirm(2)"
+          />
         </div>
         <div v-if="state == 2">
           <card title="选择模板" :noInfo="noInfo" />
@@ -68,11 +78,24 @@ export default {
           title: "选择模板",
         },
       ],
-      noInfo: true,
-      currentInfo: {
+
+      tagInfo: {
         title: "",
         desc: "",
         src: "",
+        noInfo: true,
+      },
+      goodsInfo: {
+        title: "",
+        desc: "",
+        src: "",
+        noInfo: true,
+      },
+      tempalteInfo: {
+        title: "",
+        desc: "",
+        src: "",
+        noInfo: true,
       },
     };
   },
@@ -82,20 +105,66 @@ export default {
   mounted() {
     var globalEvent = uni.requireNativePlugin("globalEvent");
     globalEvent.addEventListener("iDataBarcodeEvent", (e) => {
-      getTagInfoByCode({
-        tagCode: e.barcode,
-      }).then((res) => {
-        var data = res.data;
-        this.noInfo = false;
-        this.currentInfo.title = data.tagCode.slice(10,data.tagCode.length-1);
-        this.currentInfo.desc = data.tagCode;
-        this.currentInfo.imgSrc = data.tagCode;
-      });
+      switch (this.state) {
+        /* 价签 */
+        case 0:
+          getTagInfoByCode({
+            tagCode: e.barcode,
+          }).then((res) => {
+            var data = res.data;
+            this.tagInfo.noInfo = false;
+            this.tagInfo.title = data.tagCode.slice(
+              10,
+              data.tagCode.length - 1
+            );
+            this.tagInfo.imgSrc = data.imgSrc;
+            this.tagInfo.desc = data.goodsName || "未绑定";
+            this.tagInfo.tagCode = data.tagCode;
+          });
+          break;
+
+        /* 商品 */
+        case 1:
+          findGoodsByBarcode({
+            barCode: e.barcode,
+          }).then((res) => {
+            if (!res.data) {
+              uni.showToast({
+                title: "没有找到商品",
+              });
+              return;
+            }
+            var data = res.data;
+            this.goodsInfo.noInfo = false;
+            this.goodsInfo.imgSrc = data.goodsPhoto;
+            this.goodsInfo.title = data.goodsName || "未绑定";
+            this.goodsInfo.desc = "会员价：" + data.salePrice + "￥";
+          });
+          break;
+        /* 模板 */
+        case 3:
+          break;
+
+        default:
+          break;
+      }
     });
   },
   methods: {
     selectItme(key) {
       this.state = key;
+    },
+    onRescan(item) {
+      this[item]={
+        title: "",
+        desc: "",
+        src: "",
+        noInfo:true
+      }
+    },
+    onComfirm(state) {
+      this.state = state;
+      this.noInfo = true;
     },
   },
   components: {
