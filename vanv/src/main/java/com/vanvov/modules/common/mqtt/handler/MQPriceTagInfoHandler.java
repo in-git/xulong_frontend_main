@@ -25,7 +25,6 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * @description: 基站连接后按间隔 10s 周期上报
@@ -54,17 +53,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
      * @param tagCode 价签编码
      */
     private static String conditionSQL(Long id, String tagCode) {
-        return String.format(Locale.CHINA, "station_id = %d AND tag_code REGEXP '^([0-9]{8}){0,1}%s$'", id, tagCode);
-    }
-
-    /**
-     * 根据基站编码与价签code的正则表达式查询
-     *
-     * @param num     基站编号
-     * @param tagCode 价签编码
-     */
-    private static String conditionSQL(String num, String tagCode) {
-        return String.format(Locale.CHINA, "station_num = %s AND tag_code REGEXP '^([0-9]{8}){0,1}%s$'", num, tagCode);
+        return String.format("station_id = %d AND tag_code REGEXP '^([0-9]{8}){0,1}%s$'", id, tagCode);
     }
 
     /**
@@ -79,9 +68,10 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         int count = queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).eq(EptSendQueue::getStationNum, stationNum).count();
         // 没用待更新中的队列信息
         if (count == 0) return;
+        // 两个小时以内
         object.getTags().forEach(t -> {
             // 查询队列中相关的内容
-            queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getPacketSn, EptSendQueue::getGoodsId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).eq(EptSendQueue::getPacketSn, t.getPacketSn() - 1).apply(conditionSQL(stationNum, t.getTagCode())).oneOpt().ifPresent(queue -> {
+            queueService.lambdaQuery().exists("SELECT queue_id FROM ept_send_queue WHERE station_num = \"" + stationNum + "\" AND  status = \"" + QueueStatus.UPDATING.getValue() + "\"").select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getPacketSn, t.getPacketSn() - 1).apply(String.format("tag_code REGEXP '^([0-9]{8}){0,1}%s$'", t.getTagCode())).oneOpt().ifPresent(queue -> {
                 // 主动移除redis缓存
                 redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
                 // 设置为已更新
