@@ -77,7 +77,6 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
                     // 价签刷新次数
                     priceTagService.lambdaUpdate().set(EptPriceTag::getLastUpdateTime, new Date()).setSql("refresh_times = IFNULL(refresh_times,0) + 1").apply(conditionSQL(num, t.getTagCode())).update();
-                    redisCacheService.increment(RedisKey.TAG_FLUSHED + t.getTagCode());
                 }
             });
         });
@@ -126,8 +125,10 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     log.debug("硬件参数: {}", tags);
                 }
             });
+            String key = RedisKey.TAG_FUNC_SN + t.getTagCode() + (t.getPacketSn() - 1);
             // 统计价签刷新次数
-            if (redisCacheService.hasObjectKey(RedisKey.TAG_FUNC_SN + t.getTagCode() + (t.getPacketSn() - 1))) {
+            if (redisCacheService.hasObjectKey(key)) {
+                redisCacheService.deleteObject(key);
                 redisCacheService.increment(RedisKey.TAG_FLUSHED + t.getTagCode());
                 int count = redisCacheService.getObjectCache(RedisKey.TAG_COUNT + t.getTagCode());
                 int recv = redisCacheService.getObjectCache(RedisKey.TAG_FLUSHING + t.getTagCode());
