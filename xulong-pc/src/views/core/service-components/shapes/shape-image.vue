@@ -5,19 +5,13 @@
     </div>
     <div v-else>
       <ConfigPanel :title="t['图形配置']">
-        <el-tooltip
-          effect="dark"
-          :content="t['删除图片和缓存,不删组件']"
-          placement="right"
-        >
-          <el-button
-            circle
-            type="danger"
-            @click="deleteImageSrc"
-            size="mini"
-            icon="el-icon-delete"
-          ></el-button>
-        </el-tooltip>
+        <el-button
+          circle
+          type="danger"
+          @click="deleteImageSrc"
+          size="mini"
+          icon="el-icon-delete"
+        ></el-button>
       </ConfigPanel>
 
       <config-panel :title="t['是否抖动']" :inline="true">
@@ -37,7 +31,7 @@ import { getById } from "../../mixin/store.utils";
 import empty from "../../components/empty.vue";
 import ConfigPanel from "../../components/config-panel.vue";
 import SliderSwitch from "../../components/slider-switch.vue";
-import { setById } from "../../mixin/store";
+import { deleteById } from "../../mixin/store";
 export default {
   components: { empty, ConfigPanel, SliderSwitch },
   computed: {
@@ -67,8 +61,7 @@ export default {
     /* 删除图片，不删组件 */
     deleteImageSrc() {
       this.showConfig = false;
-      var currentObject = getById.call(this, this.id);
-      currentObject.src = "";
+      deleteById.call(this, this.id);
     },
   },
   destroyed() {
@@ -79,14 +72,13 @@ export default {
       handler() {
         this.showConfig = true;
         var currentObject = getById.call(this, this.id);
-        this.keep = currentObject.keep ;
+        this.keep = currentObject.keep;
       },
       immediate: true,
     },
     keep() {
-      setById.call(this, this.id, {
-        keep: this.keep ,
-      });
+      var currentObject = getById.call(this, this.id);
+      currentObject.keep = this.keep;
     },
   },
 };
