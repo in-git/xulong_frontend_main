@@ -2,30 +2,33 @@
   <div>
     <config-collapse
       :title="t['专有配置']"
-      :active="panel.exclusive"
-      @toggle="panel.exclusive = !panel.exclusive"
+      :active="panel"
+      @toggle="panel = !panel"
       class="mb-4"
     >
       <config-panel :title="t['文本']">
         <el-input
-          v-model="config.bartext"
+          v-model="currentObject.barcodeConfig.bartext"
           :placeholder="t['输入条形码文本']"
         ></el-input>
       </config-panel>
       <config-panel :title="t['显示文字']">
-        <slider-switch :list="booleanList" :active.sync="config.showText">
+        <slider-switch
+          :list="booleanList"
+          :active.sync="currentObject.barcodeConfig.showText"
+        >
         </slider-switch>
       </config-panel>
       <config-panel :title="t['背景颜色']">
         <color-picker
-          :color.sync="config.bgcolor"
-          :active="config.bgcolor"
+          :color.sync="currentObject.barcodeConfig.bgcolor"
+          :active="currentObject.barcodeConfig.bgcolor"
         ></color-picker>
       </config-panel>
       <config-panel :title="t['线条颜色']">
         <color-picker
-          :color.sync="config.lineColor"
-          :active="config.lineColor"
+          :color.sync="currentObject.barcodeConfig.lineColor"
+          :active="currentObject.barcodeConfig.lineColor"
         ></color-picker>
       </config-panel>
     </config-collapse>
@@ -47,9 +50,8 @@ export default {
   components: { empty, ConfigCollapse, ConfigPanel, ColorPicker, SliderSwitch },
   data() {
     return {
-      panel: {
-        exclusive: true,
-      },
+      currentObject: null,
+      panel: true,
       config: {
         bgcolor: "red",
         showText: true,
@@ -68,54 +70,36 @@ export default {
     ...mapGetters(["id", "templateList"]),
   },
   watch: {
-    id: {
+    "currentObject.barcodeConfig": {
       handler() {
-        const item = getById.call(this, this.id);
-        for (const key in this.config) {
-          this.config[key] = item.barcodeConfig[key];
-        }
-
-        this.preview();
-      },
-      immediate: true,
-    },
-    config: {
-      handler() {
-        setById.call(this, this.id, {
-          barcodeConfig: {
-            ...this.config,
-          },
-        });
         this.preview();
       },
       deep: true,
-      immediate: false,
+      immediate:true
     },
   },
   methods: {
     preview() {
-      previewBarCode(this.config).then((res) => {
-        const img = new Image();
-        img.src = res.data;
-        this.clear();
-        img.onload = () => {
-          setById.call(this, this.id, {
-            preview: res.data,
-            w: img.width,
-            h: img.height,
-          });
-        };
-      });
-    },
-    clear() {
-      setById.call(this, this.id, {
-        src: "",
-      });
+      previewBarCode(this.currentObject.barcodeConfig)
+        .then((res) => {
+          const img = new Image();
+          img.src = res.data;
+          this.currentObject.preview=""
+          img.onload = () => {
+            this.currentObject.preview = res.data;
+            this.currentObject.w = img.width;
+            this.currentObject.h = img.height;
+          };
+        })
+        .catch((err) => {
+          console.log(err);
+        });
     },
   },
   created() {
     this.t = this.$t("模板模块");
     this.tc = this.$t("公共模块");
+    this.currentObject = getById.call(this, this.id);
   },
 };
 </script>
