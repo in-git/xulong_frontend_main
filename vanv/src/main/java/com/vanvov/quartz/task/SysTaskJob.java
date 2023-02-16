@@ -89,7 +89,9 @@ public class SysTaskJob {
             // 标识超时
             topic.setStatus((byte) 1);
             // 发送超时消息
-            mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue));
+            if (QueueStatus.UPDATING.getValue().equals(t.getStatus())) {
+                mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue));
+            }
         });
     }
 
