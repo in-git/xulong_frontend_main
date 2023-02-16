@@ -77,7 +77,6 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
                     // 价签刷新次数
                     priceTagService.lambdaUpdate().set(EptPriceTag::getLastUpdateTime, new Date()).setSql("refresh_times = IFNULL(refresh_times,0) + 1").apply(conditionSQL(num, t.getTagCode())).update();
-                    redisCacheService.increment(RedisKey.TAG_FLUSHED + t.getTagCode());
                 }
             });
         });
