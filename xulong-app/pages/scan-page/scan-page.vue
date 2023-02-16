@@ -17,7 +17,8 @@
           <uni-icons type="right" v-if="key !== 2"></uni-icons>
         </div>
       </div>
-      <hr />
+
+      <hr class="my-2 mb-3"/>
 
       <div class="px-2 mt-2">
         <div v-if="state == 0">
@@ -280,6 +281,7 @@ export default {
 </script>
 
 <style lang="scss">
+$primary: #55abfa;
 $border-radius:4px;
 ._button_ {
   width: 80px;
@@ -287,12 +289,13 @@ $border-radius:4px;
   line-height: 32px;
 }
 .active {
-  background-color: #222;
+  background-color: $primary;
   color: wheat;
   border-radius: $border-radius;
 }
 hr {
-  background-color: #eee;
+  background-color: #f8f8f8;
+  border-bottom: 1px solid #eee;
 }
 ul.template-list {
   max-height: 70vh;

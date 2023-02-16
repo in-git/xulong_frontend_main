@@ -36,10 +36,8 @@ import { mapGetters } from "vuex";
 import { getById } from "../../mixin/store.utils";
 import empty from "../../components/empty.vue";
 import ConfigPanel from "../../components/config-panel.vue";
-import { closeImageBox, showImageBox } from "../../mixin/addon.store";
-import { dithered } from "@/api/tool/image";
-import { downloadFile, copyText } from "@/utils";
 import SliderSwitch from "../../components/slider-switch.vue";
+import { setById } from "../../mixin/store";
 export default {
   components: { empty, ConfigPanel, SliderSwitch },
   computed: {
@@ -53,7 +51,7 @@ export default {
       base64: "",
       t: null,
       tc: null,
-      keep: false,
+      keep: true,
     };
   },
   mounted() {
@@ -80,12 +78,15 @@ export default {
     id: {
       handler() {
         this.showConfig = true;
+        var currentObject = getById.call(this, this.id);
+        this.keep = currentObject.keep == 1;
       },
       immediate: true,
     },
     keep() {
-      var currentObject = getById.call(this, this.id);
-      currentObject.keep = this.keep ? 0 : 1;
+      setById.call(this, this.id, {
+        keep: this.keep ? 1 : 0,
+      });
     },
   },
 };

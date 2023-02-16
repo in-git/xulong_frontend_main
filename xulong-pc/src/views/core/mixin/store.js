@@ -102,6 +102,7 @@ export const deleteCurrentShape = function () {
 };
 /* 根据ID设置值 */
 export const setById = function (id, config) {
+  console.log(config);
   this.$store.commit("template/setById", { id, config });
 };
 /* 删除框选的图形 */

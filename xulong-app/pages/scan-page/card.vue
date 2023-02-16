@@ -3,7 +3,7 @@
     <div class="flex justify-between align-center">
       <div class="card-name px-1">
         <span v-if="!noInfo">{{ title }}</span>
-        <span v-else>---</span>
+        <span v-else>暂无信息</span>
       </div>
       <div class="rescan" @click="$emit('onRescan')" >重置</div>
     </div>
@@ -17,8 +17,7 @@
     <div class="card-image flex flex-s text-999" v-else>请扫描条码或二维码</div>
     <div class="flex justify-between footer">
       <div class="text-12 text-999" v-if="!noInfo">{{ desc }}</div>
-      <div class="text-12 text-999" v-else>----</div>
-      <div>更多</div>
+      <div class="text-12 text-999" v-else>暂无信息</div>
     </div>
     <div class="confirm" v-if="!noInfo" @click="$emit('onComfirm')">{{comfirmText}}</div>
   </div>
@@ -67,7 +66,7 @@ $border-radius:4px;
   background-color: lighten(#55abfa, 24%);
   .card-name {
     white-space: nowrap;
-    background-color: $primary;
+    background-color: white;
     min-width: 90px;
     max-width: 200px;
     overflow: hidden;
@@ -75,7 +74,7 @@ $border-radius:4px;
     text-align: center;
     line-height: 32px;
     border-radius: 4px;
-    color: white;
+    color: $primary;
   }
   .rescan {
     color: $danger;
@@ -104,15 +103,16 @@ $border-radius:4px;
     color: #9999;
   }
   .card-name {
-    background-color: #666;
+    background-color: #f8f8f8;
+    color: black;
   }
 }
 .confirm {
-  background-color: white;
   line-height: 32px;
   text-align: center;
   border-radius: $border-radius;
   border: 1px solid $primary;
-  color: $primary;
+  color: white;
+  background-color: $primary;
 }
 </style>
