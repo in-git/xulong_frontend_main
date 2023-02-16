@@ -36,13 +36,15 @@ import ConfigPanel from "../../components/config-panel.vue";
 import empty from "../../components/empty.vue";
 import { getById } from "../../mixin/store.utils";
 import { previewQrCode } from "@/api/template/template";
-
+let time = null;
 export default {
   components: { empty, ConfigCollapse, ConfigPanel, ColorPicker },
   data() {
     return {
-      currentObject: null,
-      panel:true,
+      currentObject: {
+        qrConfig: {},
+      },
+      panel: true,
       t: null,
       tc: null,
     };
@@ -55,7 +57,13 @@ export default {
   watch: {
     "currentObject.qrConfig": {
       handler() {
-        this.previewQrCode();
+        if (!this.currentObject.qrConfig) {
+          return;
+        }
+        clearTimeout(time);
+        time = setTimeout(() => {
+          this.previewQrCode();
+        }, 500);
       },
       deep: true,
     },
@@ -65,9 +73,15 @@ export default {
   },
   methods: {
     previewQrCode() {
-      previewQrCode(this.currentObject.qrConfig).then((res) => {
-        this.currentObject.preview = res.data;
-      });
+      const func = () => {
+        var t = Date.now();
+        console.log(t == time);
+        previewQrCode(this.currentObject.qrConfig).then((res) => {
+          this.currentObject.preview = res.data;
+        });
+      };
+
+      func();
     },
   },
 };

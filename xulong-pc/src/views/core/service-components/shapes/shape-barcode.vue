@@ -41,11 +41,11 @@ import ColorPicker from "../../components/color-picker.vue";
 import ConfigCollapse from "../../components/config-collapse.vue";
 import ConfigPanel from "../../components/config-panel.vue";
 import empty from "../../components/empty.vue";
-import { setById } from "../../mixin/store";
 import SliderSwitch from "../../components/slider-switch.vue";
 import { booleanList } from "../../data/common";
 import { getById } from "../../mixin/store.utils";
 import { previewBarCode } from "@/api/template/template";
+let time = null;
 export default {
   components: { empty, ConfigCollapse, ConfigPanel, ColorPicker, SliderSwitch },
   data() {
@@ -75,25 +75,30 @@ export default {
         this.preview();
       },
       deep: true,
-      immediate:true
+      immediate: true,
     },
   },
   methods: {
     preview() {
-      previewBarCode(this.currentObject.barcodeConfig)
-        .then((res) => {
-          const img = new Image();
-          img.src = res.data;
-          this.currentObject.preview=""
-          img.onload = () => {
-            this.currentObject.preview = res.data;
-            this.currentObject.w = img.width;
-            this.currentObject.h = img.height;
-          };
-        })
-        .catch((err) => {
-          console.log(err);
-        });
+      clearTimeout(time);
+      time = setTimeout(() => {
+
+        previewBarCode(this.currentObject.barcodeConfig)
+          .then((res) => {
+
+            const img = new Image();
+            img.src = res.data;
+            this.currentObject.preview = "";
+            img.onload = () => {
+              this.currentObject.preview = res.data;
+              // this.currentObject.w = img.width;
+              // this.currentObject.h = img.height;
+            };
+          })
+          .catch((err) => {
+            console.log(err);
+          });
+      },300);
     },
   },
   created() {
