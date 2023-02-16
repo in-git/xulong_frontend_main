@@ -52,7 +52,7 @@
             :resizable="item.resizable && !item.lock"
             :x="item.x"
             :y="item.y"
-            :grid="item.grid"
+            :grid="[1,1]"
             :z="item.z"
             :axis="item.axis"
             :minHeight="item.minHeight"
