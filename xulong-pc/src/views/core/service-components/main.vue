@@ -548,7 +548,7 @@ export default {
         var tempImage = new Image();
         tempImage.src = base64;
         tempImage.onload = () => {
-          var size = tempImage.width > this.stage.w;
+          var size = tempImage.width >800;
           if (size) {
             this.$message("图片过大");
           }

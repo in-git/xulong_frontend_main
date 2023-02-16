@@ -120,7 +120,7 @@ export default [
       shortcutKey: "",
       /* 是否具有边框 */
       hasBorder: false,
-      /* 算法处理后的图片,1:处理,0:不处理 */
+      /* 算法处理后的图片,true:处理,false:不处理 */
       keep: true
     },
   },
