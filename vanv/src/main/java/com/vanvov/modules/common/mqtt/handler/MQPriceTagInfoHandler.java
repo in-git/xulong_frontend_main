@@ -128,12 +128,12 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
             String key = RedisKey.TAG_FUNC_SN + t.getTagCode() + (t.getPacketSn() - 1);
             // 统计价签刷新次数
             if (redisCacheService.hasObjectKey(key)) {
-                redisCacheService.deleteObject(key);
                 redisCacheService.increment(RedisKey.TAG_FLUSHED + t.getTagCode());
                 int count = redisCacheService.getObjectCache(RedisKey.TAG_COUNT + t.getTagCode());
                 int recv = redisCacheService.getObjectCache(RedisKey.TAG_FLUSHING + t.getTagCode());
                 int end = redisCacheService.getObjectCache(RedisKey.TAG_FLUSHED + t.getTagCode());
                 log.info("[FUNC] {} send:{} recv:{} suc:{}", t.getTagCode(), count, recv, end);
+                redisCacheService.deleteObject(key);
             }
         });
     }

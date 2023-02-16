@@ -137,7 +137,7 @@ public class ModuleServiceImpl implements IModuleService {
                     int offsetX = rotate ? (y + j) : (x + i);
                     int offsetY = rotate ? (width - i - 1 - x) : (y + j);
                     // 效果图
-                    if (offsetX_0 <= width && offsetY_0 <= height) {
+                    if (offsetX_0 < width && offsetY_0 < height) {
                         if (near == 0) {
                             image.setRGB(offsetX_0, offsetY_0, black);// 提取黑色
                         } else if (near == 1) {
