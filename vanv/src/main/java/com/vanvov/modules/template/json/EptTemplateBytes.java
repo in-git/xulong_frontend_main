@@ -27,6 +27,10 @@ public class EptTemplateBytes {
      */
     private final int z;
     /**
+     * 类型
+     */
+    private final String type;
+    /**
      * 绘制结果
      */
     private final BufferedImage buffer;
@@ -35,6 +39,7 @@ public class EptTemplateBytes {
         this.x = element.getX();
         this.y = element.getY();
         this.z = element.getZ();
+        this.type = element.getType();
         this.buffer = buffer;
     }
 }

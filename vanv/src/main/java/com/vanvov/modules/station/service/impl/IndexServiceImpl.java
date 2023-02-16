@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.redis.RedisCache;
+import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.TokenService;
@@ -23,10 +24,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -95,7 +93,7 @@ public class IndexServiceImpl implements IndexService {
     /**
      * 设置关联的门店
      */
-    public <T, R> void settingDept(LambdaQueryWrapper<T> wrapper, SFunction<T, R> column) {
+    private <T, R> void settingDept(LambdaQueryWrapper<T> wrapper, SFunction<T, R> column) {
         // 判断用户角色
         SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
         List<Long> deptList = new ArrayList<>();
@@ -121,6 +119,7 @@ public class IndexServiceImpl implements IndexService {
         LambdaQueryWrapper<EptSendQueue> wrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getStatus);
         settingDept(wrapper, EptSendQueue::getDeptId);
         List<EptSendQueue> list = sendQueueService.list(wrapper);
+
         Map<String, Long> vo = new HashMap<>();
         if (list == null || list.size() == 0) {
             vo.put("v1", 0L);
@@ -128,9 +127,10 @@ public class IndexServiceImpl implements IndexService {
             vo.put("v3", 0L);
             return vo;
         }
-        vo.put("v1", list.stream().filter(t -> t != null && QueueStatus.SENDING.getValue().equals(t.getStatus())).count());
-        vo.put("v2", list.stream().filter(t -> t != null && QueueStatus.UPDATED.getValue().equals(t.getStatus())).count());
-        vo.put("v3", list.stream().filter(t -> t != null && QueueStatus.OVERDUE.getValue().equals(t.getStatus())).count());
+        List<String> strings = list.stream().filter(Objects::nonNull).map(EptSendQueue::getStatus).collect(Collectors.toList());
+        vo.put("v1", strings.stream().filter(t -> QueueStatus.READY.getValue().equals(t) || QueueStatus.SENDING.getValue().equals(t) || QueueStatus.UPDATING.getValue().equals(t)).count());
+        vo.put("v2", strings.stream().filter(QueueStatus.UPDATED.getValue()::equals).count());
+        vo.put("v3", strings.stream().filter(QueueStatus.OVERDUE.getValue()::equals).count());
         return vo;
     }
 
@@ -142,14 +142,16 @@ public class IndexServiceImpl implements IndexService {
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<EptPriceTag>().select(EptPriceTag::getStatus);
         settingDept(wrapper, EptPriceTag::getDeptId);
         List<EptPriceTag> list = tagService.list(wrapper);
+
         Map<String, Long> vo = new HashMap<>();
         if (list == null || list.size() == 0) {
             vo.put("v1", 0L);
             vo.put("v2", 0L);
             return vo;
         }
-        vo.put("v1", list.stream().filter(t -> t != null && "0".equals(t.getStatus())).count());
-        vo.put("v2", list.stream().filter(t -> t != null && "1".equals(t.getStatus())).count());
+        List<String> strings = list.stream().filter(Objects::nonNull).map(EptPriceTag::getStatus).collect(Collectors.toList());
+        vo.put("v1", strings.stream().filter(OnlineStatus.ON_LINE.getValue()::equals).count());
+        vo.put("v2", strings.stream().filter(OnlineStatus.OFF_LINE.getValue()::equals).count());
         return vo;
     }
 
@@ -168,8 +170,9 @@ public class IndexServiceImpl implements IndexService {
             vo.put("v2", 0L);
             return vo;
         }
-        vo.put("v1", list.stream().filter(t -> t != null && "0".equals(t.getStatus())).count());
-        vo.put("v2", list.stream().filter(t -> t != null && "1".equals(t.getStatus())).count());
+        List<String> strings = list.stream().filter(Objects::nonNull).map(EptStation::getStatus).collect(Collectors.toList());
+        vo.put("v1", strings.stream().filter(OnlineStatus.ON_LINE.getValue()::equals).count());
+        vo.put("v2", strings.stream().filter(OnlineStatus.OFF_LINE.getValue()::equals).count());
         return vo;
     }
 }

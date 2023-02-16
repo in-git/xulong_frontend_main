@@ -2,19 +2,20 @@ package com.vanvov.common.utils.paint;
 
 import com.google.zxing.WriterException;
 import com.vanvov.common.exception.CustomException;
-import com.vanvov.modules.template.json.*;
-import org.apache.commons.lang3.StringUtils;
+import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.template.json.EptBarCode;
+import com.vanvov.modules.template.json.EptElement;
+import com.vanvov.modules.template.json.EptQrCode;
+import com.vanvov.modules.template.json.EptTemplateBytes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.imageio.ImageIO;
-import javax.validation.constraints.NotNull;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.*;
+import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
@@ -22,7 +23,7 @@ import java.util.stream.Collectors;
  * @createDate: 2022/11/24 8:49
  * @description:
  */
-public class ImageDrawUtils {
+public final class ImageDrawUtils {
     private static final Logger log = LoggerFactory.getLogger(ImageDrawUtils.class);
     /**
      * 图片格式
@@ -83,18 +84,16 @@ public class ImageDrawUtils {
         return count / ((float) (image.getWidth() * image.getHeight()));
     }
 
+
     /**
      * 绘制子元素
      *
-     * @param elements 待绘制的元素
+     * @param elements    待绘制的元素
+     * @param maxSize     最大允许的尺寸
+     * @param deviceColor 颜色
      * @return 绘制后的数据字节
      */
-    private static List<EptTemplateBytes> drawElements(List<EptElement> elements, EptCanvas canvas) throws WriterException {
-        // 最大允许的尺寸
-        int maxSize = (canvas.getWidth() > canvas.getHeight() ? canvas.getWidth() : canvas.getHeight()) * 2;
-        // 抖动颜色
-        String deviceColor = canvas.getDeviceColor();
-
+    public static List<EptTemplateBytes> drawElements(List<EptElement> elements, int maxSize, String deviceColor) throws WriterException {
         List<EptTemplateBytes> eptTemplateBytes = new ArrayList<>();
         for (EptElement element : elements) {
             // 支持绘制的图形
@@ -146,17 +145,24 @@ public class ImageDrawUtils {
                         long t1 = System.currentTimeMillis();
                         // 缩放
                         image = ImageUtils.imageScale(image, element.getWidth(), element.getHeight());
-                        // 计算“纯色”比例,再抖动
-                        float ratio = colorRatio(image);
-                        if (ratio < 0.5f) {
-                            BufferedImage cache = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
-                            ShakeRGB.ShakeColor color = ShakeRGB.findShakeColor(deviceColor);
-                            ShakeRGB.floydSteinberg(image, cache, color);
-                            eptTemplateBytes.add(new EptTemplateBytes(element, cache));
-                            log.info("ratio {} 抖动耗时:{}ms w:{} h:{}", ratio, System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
-                        } else {
+
+                        // 静态图保持原图
+                        if (!element.isKeep() && "image".equalsIgnoreCase(type)) {
                             eptTemplateBytes.add(new EptTemplateBytes(element, image));
-                            log.info("ratio {} 耗时:{}ms w:{} h:{}", ratio, System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
+                            log.info("耗时:{}ms w:{} h:{}", System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
+                        } else {
+                            // 计算“纯色”比例,再抖动
+                            float ratio = colorRatio(image);
+                            if (ratio < 0.65f) {
+                                BufferedImage cache = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
+                                ShakeRGB.ShakeColor color = ShakeRGB.findShakeColor(deviceColor);
+                                ShakeRGB.floydSteinberg(image, cache, color);
+                                eptTemplateBytes.add(new EptTemplateBytes(element, cache));
+                                log.info("ratio {} 抖动耗时:{}ms w:{} h:{}", ratio, System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
+                            } else {
+                                eptTemplateBytes.add(new EptTemplateBytes(element, image));
+                                log.info("ratio {} 耗时:{}ms w:{} h:{}", ratio, System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
+                            }
                         }
                     }
                 } catch (CustomException e) {
@@ -168,24 +174,36 @@ public class ImageDrawUtils {
     }
 
     /**
+     * 绘制公共部分
+     *
+     * @param elementList 绘制姓曾几何
+     * @param maxSize     最大尺寸
+     * @param deviceColor 颜色
+     */
+    public static List<EptTemplateBytes> drawShareElements(List<EptElement> elementList, int maxSize, String deviceColor) throws WriterException {
+        if (elementList == null) return new ArrayList<>();
+
+        List<EptElement> list = elementList.stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(t -> !t.getType().contains("d-")).collect(Collectors.toList());
+        if (list.size() == 0) return new ArrayList<>();
+
+        return drawElements(list, maxSize, deviceColor);
+    }
+
+    /**
      * 绘制动态部分
      *
      * @param elementList 绘制形状集合
      * @param obj         填充数据
+     * @param maxSize     最大尺寸
+     * @param deviceColor 颜色
      */
-    public static List<EptTemplateBytes> dynamicShape(List<EptElement> elementList, Map<String, Object> obj, EptCanvas canvas) throws WriterException {
-        if (elementList == null) return Collections.emptyList();
-        // 过滤出静态部分
-        EptElement[] elements = elementList.stream().filter(t -> {
-            String type = t.getType();
-            // 未设定的类型
-            if (StringUtils.isBlank(type)) return false;
-            // 绘制动态图形
-            return type.startsWith("d-");
-        }).toArray(EptElement[]::new);
+    public static List<EptTemplateBytes> drawDynamicElements(List<EptElement> elementList, Map<String, Object> obj, int maxSize, String deviceColor) throws WriterException {
+        if (elementList == null) return new ArrayList<>();
+
+        elementList = elementList.stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(t -> t.getType().contains("d-")).collect(Collectors.toList());
 
         List<EptElement> list = new ArrayList<>();
-        for (EptElement element : elements) {
+        for (EptElement element : elementList) {
             String value = " ";
             String name = element.getFieldName();
             if (obj.containsKey(name)) {
@@ -218,83 +236,6 @@ public class ImageDrawUtils {
             }
             list.add(element);
         }
-        return drawElements(list, canvas);
-    }
-
-    /**
-     * 绘制共有部分
-     *
-     * @param elementList 绘制形状集合
-     */
-    public static List<EptTemplateBytes> shareShape(List<EptElement> elementList, EptCanvas canvas) {
-        if (elementList == null) return Collections.emptyList();
-
-        // 过滤出静态部分
-        elementList = elementList.stream().filter(t -> {
-            String type = t.getType();
-            // 未设定的类型
-            if (StringUtils.isBlank(type)) return false;
-            // 绘制静态图形
-            return !type.startsWith("d-");
-        }).collect(Collectors.toList());
-        try {
-            return drawElements(elementList, canvas);
-        } catch (WriterException e) {
-            System.gc();
-            throw new CustomException("json write to image error!", e);
-        }
-    }
-
-    /**
-     * 将图形绘制到画布中
-     *
-     * @param buffer        画布
-     * @param templateBytes 绘制图形
-     */
-    public static void drawBytesToCanvas(BufferedImage buffer, List<EptTemplateBytes> templateBytes) {
-        Graphics2D g2d = buffer.createGraphics();
-        // 按图层排序在绘制，防止错位
-        templateBytes.stream().sorted(Comparator.comparingInt(EptTemplateBytes::getZ)).forEach(t -> g2d.drawImage(t.getBuffer(), t.getX(), t.getY(), null));
-        // 关闭绘制对象
-        g2d.dispose();
-    }
-
-    /**
-     * @param bytes         画布数据
-     * @param templateBytes 绘制图形
-     */
-    public static BufferedImage drawBytesToCanvas(byte[] bytes, List<EptTemplateBytes> templateBytes) throws IOException {
-        try (ByteArrayInputStream input = new ByteArrayInputStream(bytes)) {
-            BufferedImage buffer = ImageIO.read(input);
-            drawBytesToCanvas(buffer, templateBytes);
-            return buffer;
-        }
-    }
-
-    /**
-     * @param json 模板数据
-     */
-    public static BufferedImage drawPreview(@NotNull(message = "template json not be null") EptTemplateJson json) {
-        // 画布属性
-        EptCanvas canvas = json.getStage();
-        if (canvas == null) {
-            throw new CustomException("stage not be null");
-        }
-        // 画布
-        BufferedImage buffer = ImageUtils.createWhiteBufferImage(canvas.getWidth(), canvas.getHeight());
-        List<EptElement> elementList = Optional.ofNullable(json.getTemplateList()).orElse(Collections.emptyList());
-        try {
-            List<EptTemplateBytes> templateBytes = drawElements(elementList, canvas);
-            if (templateBytes.size() == 0) {
-                log.warn(canvas.getName() + " not canvas any shape");
-            } else {
-                drawBytesToCanvas(buffer, templateBytes);
-            }
-        } catch (WriterException e) {
-            throw new CustomException("json write to image error!", e);
-        } finally {
-            System.gc();
-        }
-        return buffer;
+        return drawElements(list, maxSize, deviceColor);
     }
 }

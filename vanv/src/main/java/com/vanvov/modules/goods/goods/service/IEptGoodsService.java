@@ -1,10 +1,10 @@
 package com.vanvov.modules.goods.goods.service;
 
+import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsPriceUpdate;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
-import com.vanvov.modules.common.service.ICommonService;
 
 import java.util.List;
 
@@ -17,14 +17,8 @@ import java.util.List;
 public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
     /**
      * @param obj 商品本地信息
-     * @return
      */
     EptGoodsVo getGoods(EptGoods obj);
-
-    /**
-     * @param vo 批量更新价签
-     */
-    void batchPush(EptGoodsVo vo);
 
     /**
      * 批量修改价格

@@ -1,7 +1,5 @@
 package com.vanvov.modules.firmware.controller;
 
-import cn.hutool.core.date.DatePattern;
-import cn.hutool.core.date.LocalDateTimeUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.annotation.Log;
@@ -13,6 +11,10 @@ import com.vanvov.common.exception.file.InvalidExtensionException;
 import com.vanvov.common.utils.file.FileUploadUtils;
 import com.vanvov.common.utils.file.MimeTypeUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
+import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.mqtt.topic.TagUpgrade;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.firmware.domain.EptFirmware;
 import com.vanvov.modules.firmware.service.IEptFirmwareService;
 import com.vanvov.modules.firmware.vo.EptFirmwareVo;
@@ -23,10 +25,6 @@ import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
-import com.vanvov.modules.common.annotation.SuccessHandle;
-import com.vanvov.modules.common.mqtt.topic.TagUpgrade;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
-import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.mqtt.client.MqttService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -43,7 +41,6 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -158,14 +155,12 @@ public class EptFirmwareController {
     }
 
     /**
-     * @param file    固件
-     * @param id      尺寸ID
-     * @param version 版本号
+     * @param file 固件
      */
     @ApiOperation("固件上传")
     @SuccessHandle
     @PostMapping("/upload")
-    public Object upload(@NotNull MultipartFile file, @NotNull Long id, @NotNull String version) throws InvalidExtensionException {
+    public Object upload(@NotNull MultipartFile file) throws InvalidExtensionException {
         FileUploadUtils.assertAllowed(file, MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION);
 
         String filename = file.getOriginalFilename();
@@ -173,7 +168,7 @@ public class EptFirmwareController {
             throw new CustomException("not found upgrade file name!");
         }
         // 根据文件名解析尺寸版本
-        /*String regex = "(?<=ESL)(\\d+-[\\d.]+\\d)";
+        String regex = "(?<=ESL)(\\d+-[\\d.]+\\d)";
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(filename);
         if (!matcher.find()) {
@@ -184,14 +179,15 @@ public class EptFirmwareController {
         if (strings.length < 2) {
             throw new CustomException("lack resolution or version:" + Arrays.toString(strings) + "（eg:ESL29-1.0.1)");
         }
+        String version = strings[1];
         // 查询尺寸对应的价签
         String string = strings[0];
         String endstring = string.substring(1);
         String size = string.charAt(0) + (endstring.length() > 0 ? (".") : "") + endstring;
-        id = -1L;
+        Long id = -1L;
         regex = "^" + size + "\\D+";
         pattern = Pattern.compile(regex);
-        for (EptResolution t : iEptResolutionService.list()) {
+        for (EptResolution t : resolutionService.list()) {
             matcher = pattern.matcher(t.getDescription());
             // 全匹配
             if (matcher.matches()) {
@@ -202,31 +198,18 @@ public class EptFirmwareController {
         if (id == -1) {
             throw new CustomException("not found which resolution of file!");
         }
-        String rename = "ESL" + group;*/
-
-        // 判断版本号
-        Pattern pattern = Pattern.compile("^((\\d.)+)?\\d");
-        Matcher matcher = pattern.matcher(version);
-        if (!matcher.find()) {
-            throw new CustomException("please input valid of version.(eg:1.0.1)");
-        }
-        if (resolutionService.lambdaQuery().eq(EptResolution::getResolutionId, id).count() == 0) {
-            throw new CustomException("please input resolution id!");
-        }
-        version = matcher.group();
         EptFirmware firmware = iEptFirmwareService.lambdaQuery().eq(EptFirmware::getFwVersion, version).eq(EptFirmware::getResolutionId, id).oneOpt().orElse(new EptFirmware());
-        // 读取文件名
-        String rename = Optional.ofNullable(FileUtils.prefixName(filename)).orElse(LocalDateTimeUtil.format(LocalDateTime.now(), DatePattern.PURE_DATE_PATTERN));
         // 读取后缀
         String format = Optional.ofNullable(FileUtils.suffixName(filename)).orElse("bin");
+        String rename = FileUtils.prefixName(filename);
         filename = rename + "." + format;
-        firmware.setFwVersion(version);
         firmware.setResolutionId(id);
         // 存储文件
         try {
             FileUtils.writeFile(VanvConfig.getUpgradePath(), rename, format, file.getBytes());
             String download = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.relativePath(VanvConfig.getUpgradePath(), VanvConfig.getProfile()) + "/" + filename;
             firmware.setFwFile(download);
+            firmware.setFwVersion(version);
         } catch (IOException e) {
             throw new CustomException("file write to disk error!");
         }
@@ -248,7 +231,7 @@ public class EptFirmwareController {
         final Pattern pattern = Pattern.compile("[\\d.]+\\d");
         int count = 0;
         StringBuilder message = new StringBuilder();
-        // 对比升级/降级文件
+        // 对比升级文件
         for (Map.Entry<String, List<EptPriceTag>> entry : mMap.entrySet()) {
             // 对应尺寸的所有版本
             String key = entry.getKey();
@@ -279,7 +262,6 @@ public class EptFirmwareController {
             } else {
                 upgrade.setEptScreenSize(matcher.group());
             }
-            List<EptPriceTag> tagList = new ArrayList<>();
             List<TagUpgrade.TagsCode> upgradeList = new ArrayList<>();
             Integer[] v1 = Arrays.stream(firmware.getFwVersion().split("\\.")).map(Integer::parseInt).toArray(Integer[]::new);
             // 过滤出升级文件
@@ -289,7 +271,6 @@ public class EptFirmwareController {
                 // 升级
                 if (v2 == null) {
                     tag.setFwVersion(fwVersion);
-                    tagList.add(tag);
                     upgradeList.add(new TagUpgrade.TagsCode(tag.getTagCode()));
                 } else {
                     int check = 0;
@@ -304,7 +285,6 @@ public class EptFirmwareController {
                     }
                     if (check == 0 || check != length) {
                         tag.setFwVersion(fwVersion);
-                        tagList.add(tag);
                         upgradeList.add(new TagUpgrade.TagsCode(tag.getTagCode()));
                     }
                 }
@@ -312,11 +292,7 @@ public class EptFirmwareController {
             if (upgradeList.size() > 0) {
                 upgrade.setTags(upgradeList);
                 log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, SerializerFeature.NotWriteDefaultValue));
-                if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, SerializerFeature.NotWriteDefaultValue))) {
-                    count += tagList.size();
-                    // 更新版本号
-                    priceTagService.updateBatchById(tagList);
-                }
+                mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, SerializerFeature.NotWriteDefaultValue));
             }
         }
         String msg;

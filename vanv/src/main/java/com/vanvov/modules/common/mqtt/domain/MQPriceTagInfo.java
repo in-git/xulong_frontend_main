@@ -61,11 +61,11 @@ public class MQPriceTagInfo extends MQBody {
         /**
          * 功率
          */
-        private Float value2;
+        private Integer value2;
         /**
          * 速率
          */
-        private Float value3;
+        private Integer value3;
     }
 
 }

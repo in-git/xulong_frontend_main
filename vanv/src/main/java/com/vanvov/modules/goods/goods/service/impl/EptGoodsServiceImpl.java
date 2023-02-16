@@ -4,19 +4,13 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.google.zxing.WriterException;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
-import com.vanvov.common.utils.paint.ImageDrawUtils;
-import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
-import com.vanvov.modules.common.queue.SendService;
-import com.vanvov.modules.common.utils.CommonUtils;
-import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
@@ -28,22 +22,14 @@ import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsPriceUpdate;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
-import com.vanvov.modules.priceTag.domain.EptPriceTag;
-import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
-import com.vanvov.modules.template.json.EptCanvas;
-import com.vanvov.modules.template.json.EptTemplateBytes;
-import com.vanvov.modules.template.json.EptTemplateJson;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 /**
@@ -55,22 +41,11 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> implements IEptGoodsService {
-
     private final IEptGoodsFieldService iEptGoodsFieldService;
 
     private final IEptGoodsExpandService iEptGoodsExpandService;
 
-    private final EptPriceTagMapper priceTagMapper;
-
     private final TokenService tokenService;
-
-    private final SendService sendService;
-
-    private final GoodsUtils goodsUtils;
-
-    private final CommonUtils commonUtils;
-
-    private final ScheduledExecutorService executorService;
 
     /**
      * 商品 分页查询接口
@@ -120,68 +95,6 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }).collect(Collectors.toList()));
 
         return goods;
-    }
-
-    /**
-     * @param vo 批量更新价签
-     */
-    @Override
-    public void batchPush(EptGoodsVo vo) {
-        List<EptPriceTag> tags = priceTagMapper.selectList(new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getGoodsId, vo.getGoodsId()));
-        if (tags == null || tags.size() == 0) {
-            log.warn("没有查询到与商品[" + vo.getGoodsName() + "]绑定的价签");
-            return;
-        }
-        Map<Long, String> mStation = commonUtils.stationsMap(tags);
-        if (mStation.isEmpty()) return;
-        // 商品数据
-        EptGoods eptGoods = CglibBeanCopierUtils.copyProperties(vo, EptGoods.class);
-        Map<String, Object> obj = goodsUtils.goodsExpands(eptGoods);
-        for (EptPriceTag tag : tags) {
-            executorService.schedule(() -> {
-                EptTemplateJson json = sendService.readCacheTemplate(tag.getTemplateId());
-                if (json == null) {
-                    log.warn("价签[" + tag.getTagCode() + "]没有查询到模板数据");
-                    return;
-                }
-                // 绘制静态部分
-                EptCanvas canvas = json.getStage();
-                // 画布
-                BufferedImage image = ImageUtils.createWhiteBufferImage(canvas.getWidth(), canvas.getHeight());
-                // 静态组件
-                List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList(), canvas);
-                try {
-                    // 绘制动态部分
-                    templateBytes.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj, canvas));
-                } catch (WriterException e) {
-                    System.gc();
-                    log.error("模板渲染出错，请联系管理员", e);
-                    return;
-                }
-                // 渲染模板
-                ImageDrawUtils.drawBytesToCanvas(image, templateBytes);
-                // 图片
-                String src = sendService.tagFile(tag.getTagId(), image);
-                tag.setImgSrc(src);
-                if (priceTagMapper.updateById(tag) == 0) {
-                    log.error("价签[" + tag.getTagCode() + "]信息更新错误");
-                    return;
-                }
-                // 查询基站
-                String num = mStation.get(tag.getStationId());
-                if (StringUtils.isBlank(num)) {
-                    log.warn("价签未绑定基站");
-                    return;
-                }
-                // 翻转角度
-                int degree = commonUtils.degree(tag.getTagResolution());
-
-                String str = sendService.extractPixels(tag.getTagId(), templateBytes, canvas.getWidth(), canvas.getHeight(), degree, canvas.getDeviceColor());
-
-                sendService.sendTagImage(eptGoods, tag, num, str);
-
-            }, 100, TimeUnit.MILLISECONDS);
-        }
     }
 
     @Override
@@ -260,7 +173,6 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
     @Override
     public String importGoods(List<EptGoodsImportTemplateVo> goodsList, boolean isUpdateSupport, String username) {
-
         if (goodsList == null || goodsList.size() == 0) {
             throw new CustomException(MessageUtils.message("poi.read.invalid"));
         }
@@ -365,5 +277,4 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
         return MessageUtils.message("goods.batch.success", count, update, count + update, message);
     }
-
 }

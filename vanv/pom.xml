@@ -36,6 +36,7 @@
         <easyexcel.version>3.2.0</easyexcel.version>
         <p6spy.version>3.9.1</p6spy.version>
         <contiperf.version>2.3.4</contiperf.version>
+        <flatbuffers.version>23.1.21</flatbuffers.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -324,6 +325,12 @@
             <artifactId>p6spy</artifactId>
             <version>${p6spy.version}</version>
         </dependency>
+        <!-- 序列化 -->
+        <dependency>
+            <groupId>com.google.flatbuffers</groupId>
+            <artifactId>flatbuffers-java</artifactId>
+            <version>${flatbuffers.version}</version>
+        </dependency>
 
     </dependencies>
 
@@ -385,6 +392,14 @@
             <id>public</id>
             <name>aliyun nexus</name>
             <url>https://maven.aliyun.com/nexus/content/groups/public/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+        </repository>
+        <repository>
+            <id>springsource-milestones</id>
+            <name>SpringSource Milestones Proxy</name>
+            <url>https://oss.sonatype.org/content/repositories/springsource-milestones</url>
             <releases>
                 <enabled>true</enabled>
             </releases>

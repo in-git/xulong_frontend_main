@@ -1,10 +1,9 @@
 package com.vanvov.modules.template.service;
 
 import com.alibaba.fastjson.JSONObject;
-import com.vanvov.modules.template.domain.EptTemplate;
-import com.vanvov.modules.template.json.EptTemplateJson;
-import com.vanvov.modules.template.vo.EptTemplateVo;
 import com.vanvov.modules.common.service.ICommonService;
+import com.vanvov.modules.template.domain.EptTemplate;
+import com.vanvov.modules.template.vo.EptTemplateVo;
 
 /**
  * @author vanv
@@ -14,19 +13,10 @@ import com.vanvov.modules.common.service.ICommonService;
  */
 public interface IEptTemplateService extends ICommonService<EptTemplate, EptTemplateVo> {
     /**
-     * 保存模板
+     * 更新/保存模板
      *
-     * @param vo 多门店参数
+     * @param vo 注解获取门店参数
      * @param jo 模板数据
      */
     EptTemplate saveTemplate(EptTemplateVo vo, JSONObject jo);
-
-    /**
-     * 批量下发
-     *
-     * @param template 模板
-     * @param json     模板数据
-     */
-    void batchPush(EptTemplate template, EptTemplateJson json);
-
 }
