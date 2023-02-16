@@ -121,7 +121,7 @@ export default [
       /* 是否具有边框 */
       hasBorder: false,
       /* 算法处理后的图片,1:处理,0:不处理 */
-      keep: 1
+      keep: true
     },
   },
   /* 二维码 */

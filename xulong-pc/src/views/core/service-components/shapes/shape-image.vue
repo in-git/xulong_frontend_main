@@ -79,13 +79,13 @@ export default {
       handler() {
         this.showConfig = true;
         var currentObject = getById.call(this, this.id);
-        this.keep = currentObject.keep == 1;
+        this.keep = currentObject.keep ;
       },
       immediate: true,
     },
     keep() {
       setById.call(this, this.id, {
-        keep: this.keep ? 1 : 0,
+        keep: this.keep ,
       });
     },
   },

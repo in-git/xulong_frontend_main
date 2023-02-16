@@ -29,7 +29,8 @@ export default [
       shortcutKey: "",
       /* 是否具有边框 */
       hasBorder: false,
-      keep: 0
+      /* 是否抖动 */
+      keep: true
     },
   },
   /* 二维码 */
