@@ -2,26 +2,26 @@
   <div>
     <config-collapse
       :title="t['专有配置']"
-      :active="panel.exclusive"
-      @toggle="panel.exclusive = !panel.exclusive"
+      :active="panel"
+      @toggle="panel = !panel"
       class="mb-4"
     >
       <config-panel :title="t['文本']">
         <el-input
-          v-model="config.text"
+          v-model="currentObject.qrConfig.text"
           :placeholder="t['输入二维码文本']"
         ></el-input>
       </config-panel>
       <config-panel :title="t['背景颜色']">
         <color-picker
-          :color.sync="config.bgcolor"
-          :active="config.bgcolor"
+          :color.sync="currentObject.qrConfig.bgcolor"
+          :active="currentObject.qrConfig.bgcolor"
         ></color-picker>
       </config-panel>
       <config-panel :title="t['线条颜色']">
         <color-picker
-          :color.sync="config.textColor"
-          :active="config.textColor"
+          :color.sync="currentObject.qrConfig.textColor"
+          :active="currentObject.qrConfig.textColor"
         ></color-picker>
       </config-panel>
     </config-collapse>
@@ -34,7 +34,6 @@ import ColorPicker from "../../components/color-picker.vue";
 import ConfigCollapse from "../../components/config-collapse.vue";
 import ConfigPanel from "../../components/config-panel.vue";
 import empty from "../../components/empty.vue";
-import { setById } from "../../mixin/store";
 import { getById } from "../../mixin/store.utils";
 import { previewQrCode } from "@/api/template/template";
 
@@ -42,17 +41,8 @@ export default {
   components: { empty, ConfigCollapse, ConfigPanel, ColorPicker },
   data() {
     return {
-      config: {
-        text: "www.baidu.cn",
-        size: 100,
-        bgcolor: "white",
-        textColor: "black",
-        margin: 0,
-        errorCorrectionLevel: "H",
-      },
-      panel: {
-        exclusive: true,
-      },
+      currentObject: null,
+      panel:true,
       t: null,
       tc: null,
     };
@@ -60,35 +50,14 @@ export default {
   created() {
     this.t = this.$t("模板模块");
     this.tc = this.$t("公共模块");
+    this.currentObject = getById.call(this, this.id);
   },
   watch: {
-    id: {
+    "currentObject.qrConfig": {
       handler() {
-        const item = getById.call(this, this.id);
-        for (const key in this.config) {
-          this.config[key] = item.qrConfig[key];
-        }
-        if (!item.preview) {
-          setById.call(this, this.id, {
-            lockAspectRatio: true,
-            qrConfig: {
-              ...this.config,
-            },
-          });
-        }
-
         this.previewQrCode();
       },
-      immediate: true,
-    },
-    "config.bgcolor"() {
-      this.previewQrCode();
-    },
-    "config.textColor"() {
-      this.previewQrCode();
-    },
-    "config.text"() {
-      this.previewQrCode();
+      deep: true,
     },
   },
   computed: {
@@ -96,11 +65,8 @@ export default {
   },
   methods: {
     previewQrCode() {
-      previewQrCode(this.config).then((res) => {
-        setById.call(this, this.id, {
-          preview: res.data,
-          qrConfig: this.config,
-        });
+      previewQrCode(this.currentObject.qrConfig).then((res) => {
+        this.currentObject.preview = res.data;
       });
     },
   },
