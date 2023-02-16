@@ -1,18 +1,18 @@
 <template>
   <div class="card flex flex-col gr-3" :class="{ 'no-info': noInfo }">
     <div class="flex justify-between align-center">
-      <div class="card-name">
+      <div class="card-name px-1">
         <span v-if="!noInfo">{{ title }}</span>
         <span v-else>---</span>
       </div>
-      <div class="rescan" @click="$emit('onRescan')">重置</div>
+      <div class="rescan" @click="$emit('onRescan')" >重置</div>
     </div>
     <div class="card-image" v-if="!noInfo && !failureLoaded">
       <img :src="src" alt="" @error="failureLoaded = !failureLoaded" />
     </div>
 
     <div class="card-image flex flex-s text-999" v-else-if="failureLoaded">
-      加载失败或者没有该图片{{ src }}
+      加载失败或者没有该图片
     </div>
     <div class="card-image flex flex-s text-999" v-else>请扫描条码或二维码</div>
     <div class="flex justify-between footer">
@@ -60,16 +60,21 @@ export default {
 $primary: #55abfa;
 $danger: #ef64b7;
 $gray: #eee;
+$border-radius:4px;
 .card {
-  border-radius: 16px;
+  border-radius: 4px;
   padding: 16px;
   background-color: lighten(#55abfa, 24%);
   .card-name {
+    white-space: nowrap;
     background-color: $primary;
-    width: 120px;
+    min-width: 90px;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
     text-align: center;
     line-height: 32px;
-    border-radius: 16px;
+    border-radius: 4px;
     color: white;
   }
   .rescan {
@@ -78,7 +83,7 @@ $gray: #eee;
   .card-image {
     height: 120px;
     background-color: white;
-    border-radius: 16px;
+    border-radius: 4px;
   }
   img {
     width: 100%;
@@ -106,7 +111,7 @@ $gray: #eee;
   background-color: white;
   line-height: 32px;
   text-align: center;
-  border-radius: 16px;
+  border-radius: $border-radius;
   border: 1px solid $primary;
   color: $primary;
 }

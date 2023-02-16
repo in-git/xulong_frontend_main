@@ -48,7 +48,7 @@
             :desc="templateInfo.desc"
             v-if="templateInfo.id"
             comfirmText="保存下发"
-            @onRescan="onRescan('templateInfo')"
+            @onRescan="resetTemplate"
             @onComfirm="saveAndSend()"
           >
             <template #comfirm>
@@ -56,12 +56,18 @@
             </template>
           </card>
           <div v-else>
-            <div class="text-666">模板列表</div>
-            <ul class="template-list">
-              <li v-for="item in templateList" @click="selectTemplate(item)">
+            <div class="text-666">模板列表[{{ templateInfo.templateList.length }}]</div>
+            <ul class="template-list" v-if="!!templateInfo.templateList">
+              <li
+                v-for="item in templateInfo.templateList"
+                @click="selectTemplate(item)"
+              >
                 {{ item.templateName }}
               </li>
             </ul>
+            <div v-else class="no-template-list flex flex-s">
+              当前没有对应的模板
+            </div>
           </div>
         </div>
       </div>
@@ -73,12 +79,9 @@
 import {
   clickTplPreviewWithGoods,
   findGoodsByBarcode,
-  getGoods,
-  getPriceTag,
   getTagInfoByCode,
   listTemplate,
   saveAndSend,
-  updatePriceTag,
 } from "../../http/api";
 import card from "./card.vue";
 import { ref } from "vue";
@@ -137,23 +140,37 @@ export default {
         case 0:
           getTagInfoByCode({
             tagCode: e.barcode,
-          }).then((res) => {
-            var data = res.data;
-            this.tagInfo.noInfo = false;
-            this.tagInfo.detail = data;
-            this.tagInfo.title = data.tagCode.slice(
-              10,
-              data.tagCode.length - 1
-            );
-            this.tagInfo.imgSrc = data.imgSrc;
-            this.tagInfo.desc = data.goodsName || "未绑定";
-            this.tagInfo.tagCode = data.tagCode;
-            this.tagInfo.id = data.tagCode;
-            this.getlistTemplate({
-              resolutionId: data.resolutionId,
-              pageSize: 100,
+          })
+            .then((res) => {
+              var data = res.data;
+
+              this.tagInfo.noInfo = false;
+              this.tagInfo.detail = data;
+              this.tagInfo.title = data.tagCode.slice(
+                10,
+                data.tagCode.length - 1
+              );
+              this.tagInfo.imgSrc = data.imgSrc;
+              this.tagInfo.desc = data.goodsName || "未绑定";
+              this.tagInfo.tagCode = data.tagCode;
+              this.tagInfo.id = data.tagCode;
+              console.log(data);
+              this.getlistTemplate({
+                pageSize: 100,
+                templateResolution:data.tagResolution
+              });
+              uni.showToast({
+                title: "扫描价签成功",
+              });
+              this.state++;
+            })
+            .catch((err) => {
+              uni.showToast({
+                title: "请重新扫描",
+              });
+
+              this.tagInfo.noInfo = true;
             });
-          });
           break;
 
         /* 商品 */
@@ -168,12 +185,15 @@ export default {
               return;
             }
             var data = res.data;
-            console.log(data);
             this.goodsInfo.noInfo = false;
             this.goodsInfo.imgSrc = data.goodsPhoto;
             this.goodsInfo.id = data.goodsId;
             this.goodsInfo.title = data.goodsName || "未绑定";
             this.goodsInfo.desc = "会员价：" + data.salePrice + "￥";
+            uni.showToast({
+              title: "扫描商品成功",
+            });
+            this.state++;
           });
           break;
         /* 模板 */
@@ -188,23 +208,32 @@ export default {
   methods: {
     getlistTemplate(params) {
       listTemplate(params).then((res) => {
-        this.templateList = res.rows;
+        this.templateInfo.templateList = res.rows;
       });
     },
     selectItme(key) {
       this.state = key;
     },
     selectTemplate(item) {
-      this.templateInfo.noInfo = false;
-      this.templateInfo.title = item.templateName;
-      this.templateInfo.desc = item.resolutionDesc;
-      this.templateInfo.src = item.imgSrc;
+      /* 预览图片 */
       this.templateInfo.id = item.templateId;
+      this.tagInfo.detail.goodsId = this.goodsInfo.id;
+      this.tagInfo.detail.templateId = this.templateInfo.id;
+      clickTplPreviewWithGoods(this.tagInfo.detail).then((res) => {
+        this.templateInfo.noInfo = false;
+        this.templateInfo.title = item.templateName;
+        this.templateInfo.desc = item.resolutionDesc;
+        this.templateInfo.src = res.data;
+      });
     },
     onRescan(item) {
       for (const key in this[item]) {
         this[item][key] = "";
       }
+    },
+    resetTemplate() {
+      this.templateInfo.noInfo = false;
+      this.templateInfo.id = "";
     },
     onComfirm(state) {
       this.state = state;
@@ -213,14 +242,33 @@ export default {
     saveAndSend() {
       this.tagInfo.detail.goodsId = this.goodsInfo.id;
       this.tagInfo.detail.templateId = this.templateInfo.id;
+      if (!this.tagInfo.detail.goodsId) {
+        uni.showToast({
+          title: "没有绑定商品",
+        });
+        return;
+      }
+      if (!this.tagInfo.detail.templateId) {
+        uni.showToast({
+          title: "没有绑定模板",
+        });
+        return;
+      }
       saveAndSend({
         ...this.tagInfo.detail,
       }).then((res) => {
-        console.log("res", res);
-        if(res.code ===200){
+        if (res.code === 200) {
           uni.showToast({
-            title:"成功下发"
-          })
+            title: "成功下发",
+          });
+          uni.navigateTo({
+            url: "/pages/home/home",
+            fail() {
+              uni.showToast({
+                title: "错误",
+              });
+            },
+          });
         }
       });
     },
@@ -232,6 +280,7 @@ export default {
 </script>
 
 <style lang="scss">
+$border-radius:4px;
 ._button_ {
   width: 80px;
   text-align: center;
@@ -240,7 +289,7 @@ export default {
 .active {
   background-color: #222;
   color: wheat;
-  border-radius: 16px;
+  border-radius: $border-radius;
 }
 hr {
   background-color: #eee;
@@ -256,5 +305,9 @@ ul.template-list {
     border-bottom: 1px solid #eee;
     margin-bottom: 4px;
   }
+}
+.no-template-list {
+  background-color: #eee;
+  height: 300px;
 }
 </style>
