@@ -90,7 +90,9 @@ public class SysTaskJob {
             topic.setStatus((byte) 1);
             // 发送超时消息
             if (QueueStatus.UPDATING.getValue().equals(t.getStatus())) {
-                mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue));
+                if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
+                    log.error("Job TIMEOUT: {} 价签超时下发: {}", topic.getTagCode(), topic);
+                }
             }
         });
     }
