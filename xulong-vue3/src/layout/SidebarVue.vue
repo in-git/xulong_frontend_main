@@ -49,12 +49,13 @@ const mousedown = (e: MouseEvent) => {
   background-color: white;
   .left-divider {
     height: 100%;
-    background-color: black;
+    background-color: #eee;
     width: 4px;
     cursor: ew-resize;
     position: absolute;
     top: 0;
     left: 100%;
+    z-index: 10;
   }
 }
 </style>

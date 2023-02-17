@@ -33,7 +33,6 @@ const mousedown = (e: MouseEvent) => {
     if (!props.rightFlex) return;
     console.log(evt.x, window.innerWidth);
     if(evt.x >=window.innerWidth-200 || evt.x <window.innerWidth-500){
-      console.log("到边远了");
       return
     }
     emits("update:rightFlex", window.innerWidth - evt.x);
@@ -52,7 +51,7 @@ const mousedown = (e: MouseEvent) => {
   background-color: white;
   .right-divider {
     height: 100%;
-    background-color: black;
+    background-color: #eee;
     width: 4px;
     cursor: ew-resize;
     position: absolute;

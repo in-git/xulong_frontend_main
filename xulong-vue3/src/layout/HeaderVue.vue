@@ -19,12 +19,11 @@
           </li>
         </ul>
       </div>
-
-      <div class="flex-1 flex justify-between">
-        <div>
-          <x-icon name="pen" class="mr-1" size="14px"></x-icon>
-          <span>中间模板标题</span>
-        </div>
+      <div>
+        <x-icon name="pen" class="mr-1" size="14px"></x-icon>
+        <span>中间模板标题</span>
+      </div>
+      <div class="flex-1 flex justify-right">
         <div>右侧工具栏</div>
       </div>
     </div>
@@ -33,7 +32,7 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
-import {  ShapeTypeEnum } from "../interface/IShape";
+import { ShapeTypeEnum } from "../interface/IShape";
 type shapeType = {
   title: string;
   type: ShapeTypeEnum;
