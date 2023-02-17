@@ -1,0 +1,26 @@
+/**
+ * todo: 价签属性
+ *
+ * */
+/* 设备属性颜色 */
+export enum IDeviceColor {
+    BW = "黑白",
+    BWR = "黑白红",
+    WR = "白红",
+}
+/* 颜色合集 */
+export enum IColor {
+    WHITE = "white",
+    BLUE = "blue",
+    RED = "red",
+}
+export interface IStage {
+    /* 价签的宽度 */
+    w: number,
+    /* 价签的高度 */
+    h: number,
+    /* 模板ID */
+    id: string,
+    /* 背景颜色 */
+    backgroundColor: IColor
+}
