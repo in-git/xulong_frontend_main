@@ -7,44 +7,55 @@
     >
       <!-- 宽高 -->
       <position-slot>
-        <input-text :title="t['宽']" v-model="currentObject.w"></input-text>
-        <input-text :title="t['高']" v-model="currentObject.h"></input-text>
+        <input-text
+          :title="t[w.title]"
+          v-model="w.value"
+          :attr="w.attr"
+          :id="id"
+        ></input-text>
+        <input-text
+          :title="t[h.title]"
+          v-model="h.value"
+          :attr="h.attr"
+          :id="id"
+        ></input-text>
 
         <template v-slot:plugin>
           <el-tooltip :content="t['锁定宽高比']" placement="top-start">
-            <label for="isLockAspectRatio">
-              <input type="checkbox" v-model="currentObject.lockAspectRatio" />
-            </label>
+            <el-button type="text" size="mini" @click="lockAspectRatio">
+              <i
+                class="el-icon-lock"
+                :class="isLockAspectRatio ? 'text-red' : 'text-gray'"
+              ></i>
+            </el-button>
           </el-tooltip>
         </template>
       </position-slot>
 
       <position-slot>
-        <input-text title="x" v-model="currentObject.x"></input-text>
-        <input-text title="y" v-model="currentObject.y"></input-text>
+        <input-text
+          :title="x.title"
+          v-model="x.value"
+          :attr="x.attr"
+          :id="id"
+        ></input-text>
+        <input-text
+          :title="y.title"
+          v-model="y.value"
+          :attr="y.attr"
+          :id="id"
+        ></input-text>
       </position-slot>
 
       <base-container>
         <div class="flex justify-between">
+          <div v-for="(v, k) in configList" :key="k" class="flex">
           <div class="text-gray flex align-center">
             <div class="mr-2">
-              <span>{{ t["允许拖拽"] }}</span>
+                <span>{{ t[v.text] }}</span>
             </div>
-            <el-checkbox v-model="currentObject.draggable"></el-checkbox>
+              <el-checkbox v-model="v.value" @change="set(v)"></el-checkbox>
           </div>
-
-          <div class="text-gray flex align-center">
-            <div class="mr-2">
-              <span>{{ t["允许吸附"] }}</span>
-            </div>
-            <el-checkbox v-model="currentObject.snap"></el-checkbox>
-          </div>
-
-          <div class="text-gray flex align-center">
-            <div class="mr-2">
-              <span>{{ t["锁定"] }}</span>
-            </div>
-            <el-checkbox v-model="currentObject.lock"></el-checkbox>
           </div>
         </div>
       </base-container>
@@ -74,18 +85,64 @@ export default {
   },
   created() {
     this.t = this.$t("模板模块");
-    this.currentObject = getById.call(this, this.id);
   },
   data() {
     return {
-      currentObject: null,
       active: true,
+      w: {
+        title: "宽",
+        attr: "w",
+        value: "",
+      },
+      h: {
+        title: "高",
+        attr: "h",
+        value: "",
+      },
+      x: {
+        title: "x",
+        attr: "x",
+        value: "",
+      },
+      y: {
+        title: "y",
+        attr: "y",
+        value: "",
+      },
+      configList: [
+        {
+          value: true,
+          key: "draggable",
+          text: "允许拖拽",
+        },
+        {
+          value: true,
+          key: "snap",
+          text: "允许吸附",
+        },
+        {
+          value: false,
+          key: "lock",
+          text: "锁定",
+        },
+      ],
       booleanList,
       isLockAspectRatio: false,
     };
   },
   computed: {
     ...mapGetters(["id", "templateList"]),
+  },
+  watch: {
+    id: {
+      handler() {
+        this.setAttr();
+      },
+      immediate: true,
+    },
+    templateList() {
+      this.setAttr();
+    },
   },
   methods: {
     set(item) {
@@ -94,6 +151,39 @@ export default {
         [key]: value,
       });
     },
+    setAttr() {
+      var item = getById.call(this, this.id);
+      if (!item) return;
+      ["x", "y", "w", "h"].forEach((attr) => {
+        this[attr].value = parseInt(item[attr]);
+      });
+      for (const key in this.configList) {
+        this.configList[key].value = item[this.configList[key].key];
+      }
+    },
+    initBaseConfig() {
+      var item = getById.call(this, this.id);
+      for (const key in this.baseConfig) {
+        this.baseConfig[key] = item[key];
+      }
+    },
+    setBaseConfig() {
+      for (const key in this.baseConfig) {
+        setById.call(this, this.id, {
+          key: this.baseConfig[key],
+        });
+      }
+    },
+    lockAspectRatio() {
+      var item = getById.call(this, this.id);
+      this.isLockAspectRatio = !this.isLockAspectRatio;
+      setById.call(this, this.id, {
+        lockAspectRatio: !item.lockAspectRatio,
+      });
+    },
+  },
+  mounted() {
+    this.initBaseConfig();
   },
 };
 </script>

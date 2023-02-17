@@ -8,11 +8,11 @@
       class="mb-4"
     >
       <config-panel :title="t['文字内容']" align="top">
-        <el-input v-model="currentObject.text" type="textarea" resize="none" />
+        <el-input v-model="text" type="textarea" resize="none" />
       </config-panel>
       <div class="flex px-4">
         <config-panel :title="t['大小']" align="center" dense class="mr-4">
-          <el-select v-model="currentObject.fontSize" placeholder="请选择">
+          <el-select v-model="fontSize" placeholder="请选择">
             <el-option
               v-for="item in fontSzieList"
               :key="item.value"
@@ -23,7 +23,7 @@
           </el-select>
         </config-panel>
         <config-panel :title="t['字体']" align="center" dense>
-          <el-select v-model="currentObject.fontFamily" placeholder="请选择">
+          <el-select v-model="fontFamily" placeholder="请选择">
             <el-option
               v-for="item in fontFamilyList"
               :key="item.value"
@@ -36,15 +36,12 @@
       </div>
       <config-panel :title="t['字体颜色']">
         <color-picker
-          :color.sync="currentObject.textColor"
-          :active="currentObject.textColor"
+          :color.sync="textColor"
+          :active="textColor"
         ></color-picker>
       </config-panel>
       <config-panel :title="t['背景颜色']">
-        <color-picker
-          :color.sync="currentObject.bgcolor"
-          :active="currentObject.bgcolor"
-        ></color-picker>
+        <color-picker :color.sync="bgcolor" :active="bgcolor"></color-picker>
       </config-panel>
 
       <config-panel align="center" :title="t['字体装饰']">
@@ -70,7 +67,7 @@
       <config-panel :title="t['自动换行']">
         <slider-switch
           :list="wrap.list"
-          :active.sync="currentObject.wrap"
+          :active.sync="wrap.value"
         ></slider-switch>
       </config-panel>
 
@@ -175,6 +172,9 @@ export default {
       ],
       fontSize: 12,
       fontSzieList: [],
+      textColor: "black",
+      bgcolor: "white",
+
       wrap: {
         value: true,
         list: booleanList,
@@ -204,7 +204,7 @@ export default {
       fontFamily: "微软雅黑",
       /* 位置 */
       position: "",
-      currentObject: null,
+
       /*  */
       measureConfig: {
         fontSize: 12,
@@ -228,7 +228,6 @@ export default {
   created() {
     this.t = this.$t("模板模块");
     this.tc = this.$t("公共模块");
-    this.currentObject = getById.call(this, this.id);
     Array.from({ length: 60 }, (v, i) => i + 1).forEach((item) => {
       this.fontSzieList.push({
         value: 11 + item,
@@ -265,7 +264,16 @@ export default {
     id: {
       handler(id) {
         var item = getById.call(this, id);
-        var { textPosition, bold, fontStyle } = item;
+        var {
+          text,
+          textPosition,
+          bgcolor,
+          textColor,
+          fontSize,
+          wrap,
+          bold,
+          fontStyle,
+        } = item;
         /* 解决装饰线 */
         if (item.decoration == "line-through") {
           this.fontStyleList[2].active = true;
@@ -275,9 +283,49 @@ export default {
         this.fontStyleList[0].active = bold;
         this.fontStyleList[3].active = fontStyle !== "normal";
 
+        /* 初始化参数 */
+        this.text = text;
+        this.fontSize = fontSize;
+        this.wrap.value = wrap === "initial";
         this.position = textPosition;
+        this.bgcolor = bgcolor;
+        this.textColor = textColor;
+        this.text = text;
       },
       immediate: true,
+    },
+    /* 当字体发生改变时 */
+    fontSize(fontSize) {
+      this.setAttr({
+        fontSize,
+      });
+      // this.verify();
+    },
+    /* 文字颜色 */
+    textColor(color) {
+      this.setAttr({
+        textColor: color,
+      });
+    },
+    fontFamily(fontFamily) {
+      this.setAttr({
+        fontFamily,
+      });
+    },
+    bgcolor(color) {
+      this.setAttr({
+        bgcolor: color,
+        color,
+      });
+    },
+    "wrap.value"(value) {
+      this.setAttr({
+        wrap: value,
+      });
+    },
+    text(text) {
+      this.setAttr({ text });
+      // this.verify();
     },
     /* 字体位置 */
     position(position) {
