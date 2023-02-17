@@ -1,10 +1,10 @@
 <template>
   <x-container title="旭龙物联" :showLeftIcon="false">
     <div class="user-info p-6 flex justify-center">
-      <div class="text-center flex flex-col gr-4 align-center">
+      <div class="text-center flex flex-col align-center gr-4">
         <div class="avatar"></div>
-        <div class="text-bold text-20">{{ userInfo.nickName }}</div>
-        <div class="text-12">
+        <div class="text-bold text-20 py-2 flex align-center">
+          {{ userInfo.nickName }}
           <uni-tag
             :text="item.roleName"
             v-for="item in userInfo.roles"
@@ -14,7 +14,7 @@
         <div class="text-12 text-666">登陆IP:{{ userInfo.loginIp }}</div>
       </div>
     </div>
-    <ul class=" px-1">
+    <ul class="px-1">
       <li
         v-for="item in navList"
         class="flex justify-between"
@@ -79,14 +79,14 @@ ul {
   margin-top: 8px;
   li {
     background-color: white;
-    padding:  12px 16px;
+    padding: 12px 16px;
     font-size: 16px;
     margin-bottom: 8px;
-	border-radius: 4px;
+    border-radius: 4px;
   }
 }
 .user-info {
-  height: 160px;
+  height: 130px;
   background-color: #f8f8f8;
   .avatar {
     width: 60px;

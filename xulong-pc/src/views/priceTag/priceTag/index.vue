@@ -319,13 +319,8 @@
     />
 
     <!-- 添加或修改价签管理对话框 -->
-    <el-dialog
-      :title="title"
-      :visible.sync="open"
-      width="500px"
-      append-to-body
-      :close-on-click-modal="false"
-    >
+    <!-- 添加或修改resolution对话框 -->
+    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="140px">
         <el-form-item :label="t['价签ID']" prop="tagCode">
           <el-input v-model="form.tagCode" placeholder="请输入价签编码" />
@@ -423,8 +418,7 @@ import "in-less";
 export default data;
 </script>
 <style scoped>
-*{
+* {
   white-space: nowrap;
-  width: fit-content;
 }
 </style>
