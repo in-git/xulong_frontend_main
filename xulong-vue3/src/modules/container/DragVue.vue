@@ -30,11 +30,27 @@
 <script setup lang="ts">
 import "vue3-draggable-resizable/dist/Vue3DraggableResizable.css";
 import Vue3DraggableResizable from "vue3-draggable-resizable";
-import { ref } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import { IShapeEvent } from "../../interface/IShape";
 import { shapeList } from "@/store/shapes";
 
 let config = ref<IShapeEvent>();
+
+/**
+ * todo: 鼠标按下事件，准备拖拽生成图形
+ *
+ * */
+const mousedown = ()=>{
+
+}
+onMounted(()=>{
+  addEventListener("mousedown",mousedown)
+})
+
+onUnmounted(()=>{
+  addEventListener("mousedown",mousedown)
+})
+
 </script>
 
 <style></style>
