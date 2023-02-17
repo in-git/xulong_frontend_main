@@ -3,5 +3,8 @@ body,
 *,
 *::after,
 *::before {
-    box-sizing: border-box;
+    box-sizing: border-box !important;
+}
+ul {
+    margin-bottom: 0 !important;
 }

@@ -14,12 +14,15 @@ import { computed } from "vue";
  * */
 const props = defineProps({
   name: String,
-  fontSize: String,
+  size: String,
+  color: String,
+  nonActiveColor: String,
 });
 
 const style = computed(() => {
   return {
-    fontSize: props.fontSize,
+    fontSize: props.size,
+    color: props.color,
   };
 });
 </script>

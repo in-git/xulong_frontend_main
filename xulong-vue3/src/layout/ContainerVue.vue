@@ -1,13 +1,13 @@
 <template>
-  <div class="container-vue flex flex-col gr-1">
+  <div class="container-vue flex flex-col">
     <HeaderVue />
-    <div class="flex px-3 gc-1 flex-1">
+    <div class="flex px-3 flex-1">
       <SidebarVue />
       <!-- 分隔线 -->
-      <div class="left-devider"></div>
+      <div class="left-divider"></div>
       <ContentVue class="flex-1" />
       <!-- 分隔线 -->
-      <div class="right-devider"></div>
+      <div class="right-divider"></div>
       <PropsVue />
     </div>
   </div>
@@ -26,5 +26,11 @@ import PropsVue from "./PropsVue.vue";
   height: 100vh;
   overflow: hidden;
   background-color: #f8f8f8;
+  .left-divider,
+  .right-divider {
+    height: 100%;
+    background-color: black;
+    flex-basis: 4px;
+  }
 }
 </style>
