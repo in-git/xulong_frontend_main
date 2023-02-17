@@ -22,5 +22,6 @@ export interface IStage {
     /* 模板ID */
     id: string,
     /* 背景颜色 */
-    backgroundColor: IColor
+    backgroundColor: IColor,
+    scale:number
 }

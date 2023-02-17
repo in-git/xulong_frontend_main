@@ -1,6 +1,6 @@
 <template>
   <div class="layout-content w-100" @mousedown="mousedown" ref="parentDom">
-    <div :left="offset.left" :top="offset.top" :style="style">
+    <div :left="offset.left" :top="offset.top" :style="style" class="canvas">
       <DragVue></DragVue>
     </div>
   </div>
@@ -9,18 +9,23 @@
 <script setup lang="ts">
 import { stageConfig } from "@/store/stage";
 import { range } from "@/utils/utils";
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref } from "vue";
 import DragVue from "../modules/container/DragVue.vue";
 
 /**
  * todo: 鼠标按下,实现整个画布的拖拽逻辑
  *
  * */
+
 const offset = ref({
   left: 0,
+  /* 偏移量 */
   top: 0,
+  /* 子组件最大能拖拽到的值 */
   maxWidth: 0,
-  minWidth: 0,
+  /* 偏移原点 */
+  ox: 0,
+  oy: 0,
 });
 /**
  * todo: 当键盘按下的时候才能拖拽
@@ -29,16 +34,46 @@ const offset = ref({
 
 const canDrag = ref(false);
 const parentDom = ref();
+const keydown = (e: KeyboardEvent) => {
+  if (e.key == " ") {
+    canDrag.value = true;
+  }
+};
+const keyup = (e: KeyboardEvent) => {
+  if (e.key == " ") {
+    canDrag.value = false;
+  }
+};
 
+/**
+ * todo: 滚动放大
+ *
+ * */
+const wheel = (e: WheelEvent) => {
+  e.preventDefault();
+
+  if (e.deltaY > 0) {
+    stageConfig.value.scale += 0.01;
+  } else {
+    stageConfig.value.scale -= 0.01;
+  }
+
+  offset.value.ox = e.x;
+  offset.value.oy = e.y;
+};
+
+/* 初始化居中，监听键盘事件 */
 onMounted(() => {
   setChildCenter();
-  const keydown = (e: KeyboardEvent) => {
-    if (e.key == " ") {
-      console.log("tre");
-      canDrag.value = true;
-    }
-  };
   window.addEventListener("keydown", keydown);
+  window.addEventListener("keyup", keyup);
+  window.addEventListener("wheel", wheel, { passive: false });
+});
+/* 移除事件 */
+onUnmounted(() => {
+  window.removeEventListener("keydown", keydown);
+  window.removeEventListener("keydown", keyup);
+  window.removeEventListener("wheel", wheel);
 });
 /**
  * todo: 设置子元素居中
@@ -46,7 +81,6 @@ onMounted(() => {
  * */
 const setChildCenter = () => {
   var parent = parentDom.value as HTMLDivElement;
-
   if (!parent) return;
   var parentRect = parent.getBoundingClientRect();
   offset.value.left = parentRect.width / 2 - stageConfig.value.w / 2;
@@ -66,8 +100,6 @@ const mousedown = (event: MouseEvent) => {
       0,
       offset.value.maxWidth - stageConfig.value.w
     );
-    // offset.value.left = evt.x - ox;
-    // offset.value.top = evt.y - oy;
   };
   const mouseup = (evt: MouseEvent) => {
     window.removeEventListener("mouseup", mouseup);
@@ -77,11 +109,19 @@ const mousedown = (event: MouseEvent) => {
   window.addEventListener("mouseup", mouseup);
 };
 
+
+
+/**
+ * todo: 核心样式
+ *
+ * */
 const style = computed(() => {
   return {
     width: stageConfig.value.w + "px",
     height: stageConfig.value.h + "px",
-    transform: `translate(${offset.value.left}px,${offset.value.top}px)`,
+    transform: `translate(
+      ${offset.value.left}px,${offset.value.top}px)
+    scale(${stageConfig.value.scale})`,
     backgroundColor: stageConfig.value.backgroundColor,
   };
 });
@@ -91,6 +131,10 @@ const style = computed(() => {
 .layout-content {
   background-color: #f8f8f8;
   min-width: 750px;
+  overflow: hidden;
   width: 100%;
+}
+.canvas {
+  box-shadow: 0 0 25px #acacac27;
 }
 </style>

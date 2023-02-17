@@ -5,5 +5,6 @@ export const stageConfig = ref<IStage>({
     w: 240,
     h: 128,
     id: nanoid(),
-    "backgroundColor": IColor.WHITE
+    "backgroundColor": IColor.WHITE,
+    scale:1
 })
