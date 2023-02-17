@@ -1,8 +1,8 @@
 package com.vanvov.modules.priceTag.service;
 
+import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
-import com.vanvov.modules.common.service.ICommonService;
 
 /**
  * @author vanv
@@ -16,12 +16,12 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      *
      * @param vo 操作的价签
      */
-    void bindPush(EptPriceTagVo vo);
+    void bind(EptPriceTagVo vo);
 
     /**
      * 批量绑定价签
      *
      * @param bytes 字节流
      */
-    void bachBindPush(byte[] bytes);
+    int bachBind(byte[] bytes);
 }

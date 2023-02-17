@@ -11,6 +11,10 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.service.IModuleService;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
@@ -20,9 +24,6 @@ import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsPriceUpdate;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
-import com.vanvov.modules.common.annotation.GenParamValue;
-import com.vanvov.modules.common.annotation.SuccessHandle;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -59,6 +60,8 @@ public class EptGoodsController {
     private final IEptGoodsExpandService iEptGoodsExpandService;
 
     private final TokenService tokenService;
+
+    private final IModuleService iModuleService;
 
     /**
      * 查询商品
@@ -150,8 +153,8 @@ public class EptGoodsController {
             }).collect(Collectors.toList());
             iEptGoodsExpandService.saveBatch(expands);
         }
-        // 批量更新关联的价签
-        iEptGoodsService.batchPush(vo);
+        // 更新商品批量下发
+        iModuleService.goodsQueue(CglibBeanCopierUtils.copyProperties(vo, EptGoods.class));
         return vo;
     }
 

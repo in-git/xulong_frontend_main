@@ -25,7 +25,6 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * @description: 基站连接后按间隔 10s 周期上报
@@ -54,17 +53,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
      * @param tagCode 价签编码
      */
     private static String conditionSQL(Long id, String tagCode) {
-        return String.format(Locale.CHINA, "station_id = %d AND tag_code REGEXP '^([0-9]{8}){0,1}%s$'", id, tagCode);
-    }
-
-    /**
-     * 根据基站编码与价签code的正则表达式查询
-     *
-     * @param num     基站编号
-     * @param tagCode 价签编码
-     */
-    private static String conditionSQL(String num, String tagCode) {
-        return String.format(Locale.CHINA, "station_num = %s AND tag_code REGEXP '^([0-9]{8}){0,1}%s$'", num, tagCode);
+        return String.format("station_id = %d AND tag_code REGEXP '^([0-9]{8}){0,1}%s$'", id, tagCode);
     }
 
     /**
@@ -76,25 +65,19 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
     private void sendQueueChange(Long num, MQPriceTagInfo object) {
         // 查询出与此基站相关且正在更新中的价签下发队列
         final String stationNum = object.getStationNum();
-        int count = queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).eq(EptSendQueue::getStationNum, stationNum).count();
-        // 没用待更新中的队列信息
-        if (count == 0) return;
+        // 更新状态
         object.getTags().forEach(t -> {
             // 查询队列中相关的内容
-            queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getPacketSn, EptSendQueue::getGoodsId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).eq(EptSendQueue::getPacketSn, t.getPacketSn() - 1).apply(conditionSQL(stationNum, t.getTagCode())).oneOpt().ifPresent(queue -> {
-                // 主动移除redis缓存
-                redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
+            queueService.lambdaQuery().exists("SELECT queue_id FROM ept_send_queue WHERE station_num = \"" + stationNum + "\" AND  status = \"" + QueueStatus.UPDATING.getValue() + "\"").select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getPacketSn, t.getPacketSn() - 1).apply(String.format("tag_code REGEXP '^([0-9]{8}){0,1}%s$'", t.getTagCode())).oneOpt().ifPresent(queue -> {
                 // 设置为已更新
-                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED.getValue()).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
-                // 商品刷新次数
-                goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
-                // 价签刷新次数
-                priceTagService.lambdaUpdate().set(EptPriceTag::getLastUpdateTime, new Date()).setSql("refresh_times = IFNULL(refresh_times,0) + 1").apply(conditionSQL(num, t.getTagCode())).update();
-                redisCacheService.increment(RedisKey.TAG_FLUSHED + t.getTagCode());
-                int sum = redisCacheService.getObjectCache(RedisKey.TAG_COUNT + t.getTagCode());
-                int recv = redisCacheService.getObjectCache(RedisKey.TAG_FLUSHING + t.getTagCode());
-                int end = redisCacheService.getObjectCache(RedisKey.TAG_FLUSHED + t.getTagCode());
-                log.info("{} send:{} recv:{} suc:{}", t.getTagCode(), sum, recv, end);
+                if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED.getValue()).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
+                    // 主动移除redis缓存
+                    redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
+                    // 商品刷新次数
+                    goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
+                    // 价签刷新次数
+                    priceTagService.lambdaUpdate().set(EptPriceTag::getLastUpdateTime, new Date()).setSql("refresh_times = IFNULL(refresh_times,0) + 1").apply(conditionSQL(num, t.getTagCode())).update();
+                }
             });
         });
     }
@@ -119,15 +102,17 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     // 温度
                     Integer centigrade = t.getValue1();
                     // 功率
-                    Float power = t.getValue2();
+                    Integer power = t.getValue2();
                     // 速率
-                    Float rate = t.getValue3();
+                    Integer rate = t.getValue3();
                     wrapper.set(soc != null, EptPriceTag::getSoc, soc).set(centigrade != null, EptPriceTag::getCentigrade, centigrade).set(power != null, EptPriceTag::getPower, power).set(rate != null, EptPriceTag::getRate, rate).update();
                     return;
                 }
                 // 固件版本
                 if ("2".equals(t.getFlag())) {
-                    log.debug("固件参数: {}", tags);
+                    if (t.getValue0() > 0) return;
+                    String fwVersion = String.format("%d.%d.%d", t.getValue1(), t.getValue2(), t.getValue3());
+                    wrapper.set(EptPriceTag::getFwVersion, fwVersion).update();
                     return;
                 }
                 // 屏参数（尺寸+IC+颜色+温度）
@@ -140,13 +125,15 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     log.debug("硬件参数: {}", tags);
                 }
             });
+            String key = RedisKey.TAG_FUNC_SN + t.getTagCode() + (t.getPacketSn() - 1);
             // 统计价签刷新次数
-            if (redisCacheService.hasObjectKey(RedisKey.TAG_FUNC_SN + t.getTagCode() + (t.getPacketSn() - 1))) {
+            if (redisCacheService.hasObjectKey(key)) {
                 redisCacheService.increment(RedisKey.TAG_FLUSHED + t.getTagCode());
                 int count = redisCacheService.getObjectCache(RedisKey.TAG_COUNT + t.getTagCode());
                 int recv = redisCacheService.getObjectCache(RedisKey.TAG_FLUSHING + t.getTagCode());
                 int end = redisCacheService.getObjectCache(RedisKey.TAG_FLUSHED + t.getTagCode());
-                log.info("{} send:{} recv:{} suc:{}", t.getTagCode(), count, recv, end);
+                log.info("[FUNC] {} send:{} recv:{} suc:{}", t.getTagCode(), count, recv, end);
+                redisCacheService.deleteObject(key);
             }
         });
     }

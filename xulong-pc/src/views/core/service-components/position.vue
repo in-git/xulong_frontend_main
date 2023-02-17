@@ -50,12 +50,12 @@
       <base-container>
         <div class="flex justify-between">
           <div v-for="(v, k) in configList" :key="k" class="flex">
-            <div class="text-gray flex align-center">
-              <div class="mr-2">
+          <div class="text-gray flex align-center">
+            <div class="mr-2">
                 <span>{{ t[v.text] }}</span>
-              </div>
-              <el-checkbox v-model="v.value" @change="set(v)"></el-checkbox>
             </div>
+              <el-checkbox v-model="v.value" @change="set(v)"></el-checkbox>
+          </div>
           </div>
         </div>
       </base-container>

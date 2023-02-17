@@ -12,7 +12,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageUtils;
-import com.vanvov.common.utils.paint.SnakeRGB;
+import com.vanvov.common.utils.paint.ShakeRGB;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.FileUtils;
 import lombok.RequiredArgsConstructor;
@@ -32,10 +32,7 @@ import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * @author HuangYongLang
@@ -173,15 +170,20 @@ public class EptSysController {
     @PostMapping("floyd")
     public Object floydView(@RequestBody JSONObject data) {
         if (data == null || data.isEmpty() || StringUtils.isBlank(data.getString("str"))) {
-            log.error("[FLOYD] upload data not be null");
+            log.error("upload data not be null");
             return "#";
         }
-        // 最大允许的
+        // 最大允许的大小
         BufferedImage image = ImageUtils.readImageSrc(data.getString("str"), 800);
         // 抖动颜色
-        SnakeRGB.SnakeColor color = SnakeRGB.str2snakeColor(data.getString("color"));
-        BufferedImage cache = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
-        SnakeRGB.floydSteinberg(image, cache, color);
+        ShakeRGB.ShakeColor color = ShakeRGB.findShakeColor(data.getString("color"));
+        int width = Optional.ofNullable(data.getInteger("width")).orElse(image.getWidth());
+        int height = Optional.ofNullable(data.getInteger("height")).orElse(image.getHeight());
+        // 图片缩放
+        image = ImageUtils.imageScale(image, width, height);
+        // 抖动
+        BufferedImage cache = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        ShakeRGB.floydSteinberg(image, cache, color);
         return ImgUtil.toBase64DataUri(cache, "bmp");
     }
 }

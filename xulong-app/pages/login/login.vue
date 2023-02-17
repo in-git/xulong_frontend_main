@@ -1,18 +1,18 @@
 <template>
-  <view class="container">
-    <view class="title"> 旭龙物联 </view>
-    <view class="desc">
-      <view> 欢迎来到旭龙物联价签 </view>
-      <view> 管理系统 </view>
-    </view>
-    <view class="input input-account">
+  <div class="container">
+    <div class="title"> 旭龙物联 </div>
+    <div class="desc">
+      <div> 欢迎来到旭龙物联价签 </div>
+      <div> 管理系统 </div>
+    </div>
+    <div class="input input-account">
       <input type="text" placeholder="请输入账号" v-model="username" />
       <input type="password" placeholder="请输入密码" v-model="password" />
-    </view>
-    <view class="login" @click="login"> 登陆 </view>
-    <view class="setting"> 设置门店登陆地址 </view>
-    <view @click="goHome">进入主页</view>
-  </view>
+    </div>
+    <div class="login" @click="login"> 登陆 </div>
+    <div class="setting"> 设置门店登陆地址 </div>
+    <div @click="goHome">进入主页</div>
+  </div>
 </template>
 
 <script>
@@ -20,7 +20,8 @@ import { login } from "../../http/api.js";
 export default {
   data() {
     return {
-      username: "super_xl",
+      // username: "super_xl",
+      username: "gz001",
     //   password: "yQUukZiRveNrIvj",
       password: "yQUukZiRveNrIvjP",
     };
@@ -29,6 +30,7 @@ export default {
   methods: {
     login() {
       const token = uni.getStorageSync("token");
+	  console.log(token,"token");
       if (token) {
         uni.navigateTo({
           url: "/pages/home/home",
@@ -54,7 +56,7 @@ export default {
 		  this.goHome()
         })
         .catch((err) => {
-          console.log(err.data);
+          console.log(err);
           uni.showToast({
             title: "错误",
           });
@@ -81,7 +83,7 @@ export default {
   height: 100vh;
   overflow: hidden;
   box-sizing: border-box;
-  font-size: 16rpx;
+  font-size: 14px;
 }
 
 .title {
@@ -95,7 +97,7 @@ export default {
   margin-top: 60rpx;
   color: #666;
   text-align: center;
-  font-size: 16rpx;
+  font-size: 14px;
 }
 
 .input {
@@ -110,11 +112,11 @@ export default {
 }
 
 .login {
-  margin-top: 50rpx;
+  margin-top: 16px;
   text-align: center;
   background-color: #00a3e4;
   color: white;
-  border-radius: 5rpx;
+  border-radius: 4px;
   height: 32px;
   line-height: 32px;
   cursor: pointer;
@@ -124,6 +126,6 @@ export default {
 .setting {
   text-align: center;
   color: #666;
-  margin-top: 40rpx;
+  margin-top: 16px;
 }
 </style>

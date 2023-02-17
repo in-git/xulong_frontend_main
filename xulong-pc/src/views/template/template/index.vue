@@ -5,7 +5,7 @@
       ref="queryForm"
       :inline="true"
       v-show="showSearch"
-      label-width="68px"
+      label-width="120px"
     >
       <el-form-item :label="t['模板名称']" prop="templateName">
         <el-input
@@ -524,3 +524,8 @@ export default {
   },
 };
 </script>
+<style scoped>
+*{
+  white-space: nowrap;
+}
+</style>

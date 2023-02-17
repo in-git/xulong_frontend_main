@@ -5,7 +5,7 @@
       ref="queryForm"
       :inline="true"
       v-show="showSearch"
-      label-width="68px"
+      label-width="120px"
     >
       <el-form-item label="" prop="stationName">
         <el-input
@@ -141,9 +141,12 @@
         :label="t['状态']"
         align="center"
         prop="status"
-        :formatter="statusFormat"
         v-if="columns[5].visible"
-      />
+      >
+        <template slot-scope="scope">
+          <span>{{ tc[statusList[scope.row.status]] }}</span>
+        </template>
+      </el-table-column>
       <el-table-column
         :label="t['入库时间']"
         align="center"
@@ -232,7 +235,7 @@
         size="small"
         :loading="searching"
         @click="toSearch"
-        >{{ t['区域网搜索'] }}</el-button
+        >{{ t["区域网搜索"] }}</el-button
       >
       <el-table
         v-if="form.stationId == undefined"

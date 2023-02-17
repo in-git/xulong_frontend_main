@@ -14,14 +14,13 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
-import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
-import com.vanvov.modules.common.queue.SendService;
 import com.vanvov.modules.common.mqtt.topic.FlashLight;
 import com.vanvov.modules.common.service.ExcelCommonService;
+import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -38,6 +37,7 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.json.EptCanvas;
+import com.vanvov.modules.template.json.EptElement;
 import com.vanvov.modules.template.json.EptTemplateBytes;
 import com.vanvov.modules.template.json.EptTemplateJson;
 import com.vanvov.modules.template.service.IEptTemplateService;
@@ -56,7 +56,6 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.awt.image.BufferedImage;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.*;
@@ -85,7 +84,7 @@ public class EptPriceTagController {
 
     private final IEptGoodsService iEptGoodsService;
 
-    private final SendService sendService;
+    private final IModuleService iModuleService;
 
     private final GoodsUtils goodsUtils;
 
@@ -237,8 +236,8 @@ public class EptPriceTagController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @SuccessHandle
     @GetMapping("/clickTplPreviewWithGoods")
-    public Object tplGoodsEPTTie(@NotNull(message = "模板标识参数必需") @RequestParam("templateId") Long tplId, @NotNull(message = "商品标识参数必需") @RequestParam("goodsId") Long goodsId) {
-        EptTemplateJson json = sendService.readCacheTemplate(tplId);
+    public Object tplGoodsEPTTie(@NotNull(message = "模板标识参数必需") @RequestParam("templateId") Long tplId, @NotNull(message = "商品标识参数必需") @RequestParam("goodsId") Long goodsId) throws WriterException {
+        EptTemplateJson json = iModuleService.readCacheTemplate(tplId);
         if (json == null) {
             throw new CustomI18nException("request.param.invalid");
         }
@@ -248,20 +247,15 @@ public class EptPriceTagController {
         Map<String, Object> obj = goodsUtils.goodsExpands(eptGoods);
 
         EptCanvas canvas = json.getStage();
-        // 绘制画板
-        BufferedImage image = ImageUtils.createWhiteBufferImage(canvas.getWidth(), canvas.getHeight());
-        // 渲染静态模板
-        List<EptTemplateBytes> templateBytes = ImageDrawUtils.shareShape(json.getTemplateList(), canvas);
-        // 绘制动态属性
-        try {
-            templateBytes.addAll(ImageDrawUtils.dynamicShape(json.getTemplateList(), obj, canvas));
-            ImageDrawUtils.drawBytesToCanvas(image, templateBytes);
-            return ImgUtil.toBase64DataUri(image, "png");
-        } catch (WriterException e) {
-            throw new CustomI18nException("other.template.render.err", e);
-        } finally {
-            System.gc();
-        }
+        String deviceColor = canvas.getDeviceColor();
+        // 最大允许的尺寸
+        int maxSize = (canvas.getWidth() > canvas.getHeight() ? canvas.getWidth() : canvas.getHeight()) * 2;
+        List<EptElement> list = json.getTemplateList();
+
+        List<EptTemplateBytes> shareElements = ImageDrawUtils.drawShareElements(list, maxSize, deviceColor);
+        List<EptTemplateBytes> dynamicElements = ImageDrawUtils.drawDynamicElements(list, obj, maxSize, deviceColor);
+        shareElements.addAll(dynamicElements);
+        return iModuleService.tagEffect(shareElements, deviceColor, canvas.getWidth(), canvas.getHeight(), t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
     }
 
     /**
@@ -354,8 +348,8 @@ public class EptPriceTagController {
             return "数据已全部导入成功";
         }
         if ("bind".equals(type)) {
-            iEptPriceTagService.bachBindPush(file.getBytes());
-            return "批量绑定任务已下发";
+            int row = iEptPriceTagService.bachBind(file.getBytes());
+            return "batch bind success [" + row + "] row";
         }
         throw new CustomI18nException("other.undef.opera", type);
     }
@@ -365,7 +359,7 @@ public class EptPriceTagController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @PutMapping("/saveAndSend")
     public Object saveAndSend(@RequestBody EptPriceTagVo vo) {
-        iEptPriceTagService.bindPush(vo);
+        iEptPriceTagService.bind(vo);
         return "SUCCESS";
     }
 

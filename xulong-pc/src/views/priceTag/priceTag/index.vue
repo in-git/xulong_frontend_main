@@ -5,7 +5,7 @@
       ref="queryForm"
       :inline="true"
       v-show="showSearch"
-      label-width="68px"
+      label-width="120px"
     >
       <el-form-item :label="t['价签ID']" prop="tagCode">
         <el-input
@@ -120,7 +120,7 @@
       >
         <template slot-scope="scope">
           <span v-if="scope.row.stationName">{{ scope.row.stationName }}</span>
-          <span v-else class="text-red">{{ t['未绑定基站'] }}</span>
+          <span v-else class="text-red">{{ t["未绑定基站"] }}</span>
         </template>
       </el-table-column>
 
@@ -160,6 +160,17 @@
         v-if="columns[4].visible"
       />
       <el-table-column
+        :label="t['固件版本']"
+        align="center"
+        prop="fwVersion "
+        v-if="columns[15].visible"
+      >
+        <template slot-scope="scope">
+          <span v-if="!!scope.row.fwVersion">{{ scope.row.fwVersion }}</span>
+          <span class="text-999" v-else>{{ tc["空值"] }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column
         :label="t['价签分辨率']"
         align="center"
         prop="tagResolution"
@@ -192,7 +203,7 @@
           <span v-if="scope.row.bindingTime">
             {{ parseTime(scope.row.bindingTime) }}
           </span>
-          <span v-else>{{ tc['空值'] }}</span>
+          <span v-else>{{ tc["空值"] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -206,7 +217,7 @@
           <span v-if="scope.row.lastUpdateTime">{{
             parseTime(scope.row.lastUpdateTime)
           }}</span>
-          <span v-else>{{ tc['空值'] }}</span>
+          <span v-else>{{ tc["空值"] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -220,16 +231,21 @@
           <span v-if="scope.row.lastOnlineTime">
             {{ parseTime(scope.row.lastOnlineTime) }}
           </span>
-          <span v-else>{{ tc['空值'] }}</span>
+          <span v-else>{{ tc["空值"] }}</span>
         </template>
       </el-table-column>
+
       <el-table-column
         :label="t['价签状态']"
         align="center"
         prop="status"
-        :formatter="statusFormat"
         v-if="columns[10].visible"
-      />
+      >
+        <template slot-scope="scope">
+          <span>{{ tc[statusList[scope.row.status]] }}</span>
+          <!-- <span>{{ tc[statusList[scope.row.status]] }}</span> -->
+        </template>
+      </el-table-column>
       <el-table-column
         :label="t['价签图片url']"
         align="center"
@@ -243,7 +259,7 @@
             v-if="scope.row.imgSrc"
           >
           </el-image>
-          <span v-else>{{ t['没有图片'] }}</span>
+          <span v-else>{{ t["没有图片"] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -303,13 +319,8 @@
     />
 
     <!-- 添加或修改价签管理对话框 -->
-    <el-dialog
-      :title="title"
-      :visible.sync="open"
-      width="500px"
-      append-to-body
-      :close-on-click-modal="false"
-    >
+    <!-- 添加或修改resolution对话框 -->
+    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="140px">
         <el-form-item :label="t['价签ID']" prop="tagCode">
           <el-input v-model="form.tagCode" placeholder="请输入价签编码" />
@@ -406,3 +417,8 @@ import data from "./data";
 import "in-less";
 export default data;
 </script>
+<style scoped>
+* {
+  white-space: nowrap;
+}
+</style>

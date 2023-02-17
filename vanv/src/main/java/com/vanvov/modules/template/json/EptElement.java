@@ -207,4 +207,11 @@ public class EptElement {
     @JSONField(name = "src")
     @JsonProperty("src")
     private String img;
+
+    /**
+     * 保持原图
+     */
+    @JSONField(name = "keep")
+    @JsonProperty("keep")
+    private boolean keep;
 }

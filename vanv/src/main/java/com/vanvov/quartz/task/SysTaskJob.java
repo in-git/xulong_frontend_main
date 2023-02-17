@@ -81,15 +81,24 @@ public class SysTaskJob {
         if (queues == null || queues.size() == 0) return;
         queues.stream().filter(t -> t != null && t.getQueueId() != null).forEach(t -> {
             // 更新状态为已超时
-            String status = t.getStatus();
-            queueService.lambdaUpdate().set(EptSendQueue::getErrReason, QueueStatus.READY.getValue().equals(status) ? "can't be send topic to mqtt server" : "not found response in station").set(EptSendQueue::getStatus, QueueStatus.OVERDUE.getValue()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+            String tStatus = t.getStatus();
+            if (!queueService.lambdaUpdate().set(EptSendQueue::getErrReason, QueueStatus.READY.getValue().equals(tStatus) ? "can't be send topic to mqtt server" : "gateway not response").set(EptSendQueue::getStatus, QueueStatus.OVERDUE.getValue()).eq(EptSendQueue::getQueueId, t.getQueueId()).update()) {
+                return;
+            }
+            if (tStatus.equals(QueueStatus.READY.getValue())) {
+                return;
+            }
             // 读取主题内容
             TagQueue topic = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + t.getQueueId());
-            if (topic == null) return;
+            if (topic == null) {
+                return;
+            }
             // 标识超时
             topic.setStatus((byte) 1);
             // 发送超时消息
-            mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue));
+            if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
+                log.info("Job TIMEOUT: {} 价签超时下发: {}", topic.getTagCode(), topic);
+            }
         });
     }
 

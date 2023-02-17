@@ -1,358 +1,316 @@
 <template>
-  <div>
+  <view>
     <x-container title="快速绑定">
-      <div class="dispacth box flex flex-s">
-        <!-- 扫描价签 -->
+      <div class="gc-2 py-2 px-2 indicate flex align-center">
         <div
-          class="button px-2 py-1"
-          @click="scanDevice"
-          v-if="!deviceConfig.show"
+          v-for="(item, key) in list"
+          class="flex align-center"
+          @click="selectItme(key)"
         >
-          扫描价签
+          <div class="mr-2">
+            <div class="flex align-center">
+              <div class="_button_" :class="{ active: state == key }">
+                {{ item.title }}
+              </div>
+            </div>
+          </div>
+          <uni-icons type="right" v-if="key !== 2"></uni-icons>
         </div>
+      </div>
 
-        <!-- 扫描的结果 -->
-        <div class="device w-100 h-100" v-else>
-          <div class="image" v-if="!!deviceConfig.details.imgSrc">
-            <img :src="deviceConfig.details.imgSrc" alt="" />
-          </div>
-          <!-- 商品信息 -->
-          <ul class="my-4 info-list">
-            <li>价签信息</li>
-            <li class="flex justify-between">
-              <div>商品名</div>
-              <div class="text-gray">{{ deviceConfig.details.goodsName }}</div>
-            </li>
-            <li class="flex justify-between">
-              <div>电量</div>
-              <div>
-                <span v-if="!deviceConfig.details.power">空</span>
-                <span class="text-gray">{{ deviceConfig.details.power }}</span>
-              </div>
-            </li>
-            <li class="flex justify-between">
-              <div>信号</div>
-              <div>
-                <span v-if="!deviceConfig.details.power">空</span>
-                <span class="text-gray" v-else>{{
-                  deviceConfig.details.rssi
-                }}</span>
-              </div>
-            </li>
-          </ul>
+      <hr class="my-2 mb-3"/>
 
-          <div class="button-block danger" @click="deviceConfig.show = false">
-            重新扫描
+      <div class="px-2 mt-2">
+        <div v-if="state == 0">
+          <card
+            :title="tagInfo.title"
+            :noInfo="tagInfo.noInfo"
+            :src="tagInfo.imgSrc"
+            :desc="tagInfo.desc"
+            @onRescan="onRescan('tagInfo')"
+            @onComfirm="onComfirm(1)"
+          />
+        </div>
+        <div v-if="state == 1">
+          <card
+            :title="goodsInfo.title"
+            :noInfo="goodsInfo.noInfo"
+            :src="goodsInfo.imgSrc"
+            :desc="goodsInfo.desc"
+            @onRescan="onRescan('goodsInfo')"
+            @onComfirm="onComfirm(2)"
+          />
+        </div>
+        <div v-if="state == 2">
+          <card
+            :noInfo="templateInfo.noInfo"
+            :title="templateInfo.title"
+            :src="templateInfo.src"
+            :desc="templateInfo.desc"
+            v-if="templateInfo.id"
+            comfirmText="保存下发"
+            @onRescan="resetTemplate"
+            @onComfirm="saveAndSend()"
+          >
+            <template #comfirm>
+              <div class="confirm">保存下发</div>
+            </template>
+          </card>
+          <div v-else>
+            <div class="text-666">模板列表[{{ templateInfo.templateList.length }}]</div>
+            <ul class="template-list" v-if="!!templateInfo.templateList">
+              <li
+                v-for="item in templateInfo.templateList"
+                @click="selectTemplate(item)"
+              >
+                {{ item.templateName }}
+              </li>
+            </ul>
+            <div v-else class="no-template-list flex flex-s">
+              当前没有对应的模板
+            </div>
           </div>
         </div>
-      </div>
-      <br />
-      <div
-        class="dispacth box my-4"
-        :class="[!goodsConfig.show ? 'flex flex-s' : '']"
-      >
-        <div v-if="!goodsConfig.show" class="h-100 text-center">
-          <div class="button px-2 py-1 h-100" @click="scanGoods">扫描商品</div>
-        </div>
-        <div class="device w-100 h-100" v-else>
-          <ul class="my-4 info-list">
-            <li>商品信息</li>
-            <li class="flex justify-between">
-              <div>商品名</div>
-              <div class="text-gray">{{ goodsConfig.details.goodsName }}</div>
-            </li>
-            <li class="flex justify-between">
-              <div>会员价</div>
-              <div class="text-gray">{{ goodsConfig.details.memberPrice }}</div>
-            </li>
-            <li class="flex justify-between">
-              <div>零售价</div>
-              <div class="text-gray">{{ goodsConfig.details.retailPrice }}</div>
-            </li>
-            <li class="flex justify-between">
-              <div>促销价</div>
-              <div class="text-gray">
-                <div v-if="!!goodsConfig.details.salePrice">
-                  {{ goodsConfig.details.salePrice }}
-                </div>
-                <div v-else>空</div>
-              </div>
-            </li>
-          </ul>
-          <div class="button-block danger" @click="goodsConfig.show = false">
-            重新扫描
-          </div>
-        </div>
-      </div>
-      <div
-        class="flex flex-col gr-2 template"
-        v-if="deviceConfig.show && goodsConfig.show"
-      >
-        <div>选择模板</div>
-        <div>
-          <uni-data-select
-            v-model="templateConfig.templateId"
-            :localdata="templateConfig.templateOptions"
-            @change="onTemplateChange"
-          ></uni-data-select>
-        </div>
-      </div>
-      <div class="box" v-if="!!comSrc">
-        {{ comSrc }}
-        <img :src="comSrc" class="w-100" />
-      </div>
-      <div
-        class="button-block primary mt-4"
-        @click="save"
-        v-if="
-          goodsConfig.isRender &&
-          deviceConfig.isRender &&
-          templateConfig.templateId
-        "
-      >
-        下发
       </div>
     </x-container>
-  </div>
+  </view>
 </template>
 
-<script setup>
+<script>
 import {
+  clickTplPreviewWithGoods,
   findGoodsByBarcode,
   getTagInfoByCode,
   listTemplate,
   saveAndSend,
 } from "../../http/api";
-import { ref, onMounted, computed } from "vue";
-
-const comSrc = computed(() => {
-  if (!templateConfig.value.templateId) {
-    return;
-  }
-  return getTemplateInfo().imgSrc;
-});
-
-const getTemplateInfo = () => {
-  return templateConfig.value.source.find((e) => {
-    return e.templateId === templateConfig.value.templateId;
-  });
-};
-
-const save = () => {
-  deviceConfig.value.details.templateId = getTemplateInfo().templateId;
-  deviceConfig.value.details.goodsId = goodsConfig.value.details.goodsId;
-  saveAndSend({
-    ...deviceConfig.value.details,
-  }).then((res) => {
-    console.log(res);
-    uni.showToast({
-      title: "下发成功",
-    });
-    uni.navigateTo({
-      url: "/pages/home/home",
-    });
-  });
-};
-
-/**
- * 描述:初始化
- *
- */
-onMounted(() => {
-  barcodeModel.initScan((ret) => {});
-  globalEvent.addEventListener("iDataBarcodeEvent", function (e) {
-    if (mode.value) {
-      let queryParams = {
-        tagCode: e.barcode,
-      };
-      getTagInfoByCode(queryParams)
-        .then((res) => {
-          console.log(res);
-          if (!res.data) {
-            deviceConfig.value.show = false;
-            uni.showToast({
-              title: "没有发现价签",
-            });
-          } else {
-            deviceConfig.value.details = res.data;
-            deviceConfig.value.show = true;
-            deviceConfig.value.isRender = true;
-            let queryParams = {
-              pageNum: 1,
-              pageSize: 30,
-              isAsc: "desc",
-            };
-            getTemplate(queryParams);
-          }
-        })
-        .catch((err) => {
-          console.log(err);
-          uni.showToast({
-            title: "没有发现价签",
-          });
-        });
-    } else {
-      findGoodsByBarcode({
-        barCode: e.barcode,
-      }).then((res) => {
-        if (!res.data) {
-          goodsConfig.value.show = false;
-        } else {
-          goodsConfig.value.show = true;
-          goodsConfig.value.details = res.data;
-          /* 已经扫描 */
-          goodsConfig.value.isRender = true;
-        }
-      });
-    }
-  });
-});
-/* 用其他库发起扫描请求，只能在设备上调试 */
+import card from "./card.vue";
+import { ref } from "vue";
 var barcodeModel = uni.requireNativePlugin("iData-BarcodePlugin-BarcodeModule");
+const modal = uni.requireNativePlugin("modal");
+export default {
+  data() {
+    return {
+      state: 0,
+      list: [
+        {
+          title: "扫描价签",
+        },
+        {
+          title: "扫描商品",
+        },
+        {
+          title: "选择模板",
+        },
+      ],
 
-/* 全局监听结果 */
-var globalEvent = uni.requireNativePlugin("globalEvent");
-/**
- * 描述：设备的属性
- *
- */
-/* 用来区分商品和价签 */
-const mode = ref(false);
-
-// 设备信息
-const deviceConfig = ref({
-  show: false,
-  /* 是否渲染 */
-  isRender: false,
-  details: {
-    imgSrc: "",
-    goodsName: "",
+      tagInfo: {
+        title: "",
+        desc: "",
+        src: "",
+        id: "",
+        noInfo: true,
+        detail: {},
+      },
+      goodsInfo: {
+        title: "",
+        desc: "",
+        src: "",
+        id: "",
+        noInfo: true,
+      },
+      templateInfo: {
+        title: "",
+        desc: "",
+        src: "",
+        id: "",
+        noInfo: true,
+        templateList: [],
+        resolutionId: "",
+      },
+    };
   },
-});
-const templateConfig = ref({
-  templateId: null,
-  templateOptions: [],
-  // 模板原始数据
-  source: [],
-});
-// 选择模板触发
-const onTemplateChange = () => {
-  // console.log(deviceConfig.value);
-};
+  onLoad() {
+    barcodeModel.initScan((ret) => {});
+  },
+  mounted() {
+    var globalEvent = uni.requireNativePlugin("globalEvent");
+    globalEvent.addEventListener("iDataBarcodeEvent", (e) => {
+      switch (this.state) {
+        /* 价签 */
+        case 0:
+          getTagInfoByCode({
+            tagCode: e.barcode,
+          })
+            .then((res) => {
+              var data = res.data;
 
-/**
- * 描述:请求模板数据
- *
- */
+              this.tagInfo.noInfo = false;
+              this.tagInfo.detail = data;
+              this.tagInfo.title = data.tagCode.slice(
+                10,
+                data.tagCode.length - 1
+              );
+              this.tagInfo.imgSrc = data.imgSrc;
+              this.tagInfo.desc = data.goodsName || "未绑定";
+              this.tagInfo.tagCode = data.tagCode;
+              this.tagInfo.id = data.tagCode;
+              console.log(data);
+              this.getlistTemplate({
+                pageSize: 100,
+                templateResolution:data.tagResolution
+              });
+              uni.showToast({
+                title: "扫描价签成功",
+              });
+              this.state++;
+            })
+            .catch((err) => {
+              uni.showToast({
+                title: "请重新扫描",
+              });
 
-function getTemplate(queryParams) {
-  listTemplate(queryParams).then((res) => {
-    var templateList = res.rows;
-    templateList.forEach((templateItem) => {
-      if (
-        deviceConfig.value.details.tagResolution ===
-        templateItem.resolution.resolutionId
-      ) {
-        templateConfig.value.source.push(templateItem);
-        templateConfig.value.templateOptions.push({
-          value: templateItem.templateId,
-          text: templateItem.templateName,
-        });
+              this.tagInfo.noInfo = true;
+            });
+          break;
+
+        /* 商品 */
+        case 1:
+          findGoodsByBarcode({
+            barCode: e.barcode,
+          }).then((res) => {
+            if (!res.data) {
+              uni.showToast({
+                title: "没有找到商品",
+              });
+              return;
+            }
+            var data = res.data;
+            this.goodsInfo.noInfo = false;
+            this.goodsInfo.imgSrc = data.goodsPhoto;
+            this.goodsInfo.id = data.goodsId;
+            this.goodsInfo.title = data.goodsName || "未绑定";
+            this.goodsInfo.desc = "会员价：" + data.salePrice + "￥";
+            uni.showToast({
+              title: "扫描商品成功",
+            });
+            this.state++;
+          });
+          break;
+        /* 模板 */
+        case 3:
+          break;
+
+        default:
+          break;
       }
     });
-  });
-}
-
-const goodsConfig = ref({
-  show: false,
-  details: {},
-  /* 是否渲染 */
-  isRender: false,
-});
-/**
- * 描述:扫描价签
- *
- */
-const scanDevice = () => {
-  // 这里不用调用
-  barcodeModel.scanStart(() => {});
-  mode.value = true;
-};
-
-/**
- * 描述:扫描商品
- *
- */
-const scanGoods = () => {
-  barcodeModel.scanStart(() => {});
-  mode.value = false;
+  },
+  methods: {
+    getlistTemplate(params) {
+      listTemplate(params).then((res) => {
+        this.templateInfo.templateList = res.rows;
+      });
+    },
+    selectItme(key) {
+      this.state = key;
+    },
+    selectTemplate(item) {
+      /* 预览图片 */
+      this.templateInfo.id = item.templateId;
+      this.tagInfo.detail.goodsId = this.goodsInfo.id;
+      this.tagInfo.detail.templateId = this.templateInfo.id;
+      clickTplPreviewWithGoods(this.tagInfo.detail).then((res) => {
+        this.templateInfo.noInfo = false;
+        this.templateInfo.title = item.templateName;
+        this.templateInfo.desc = item.resolutionDesc;
+        this.templateInfo.src = res.data;
+      });
+    },
+    onRescan(item) {
+      for (const key in this[item]) {
+        this[item][key] = "";
+      }
+    },
+    resetTemplate() {
+      this.templateInfo.noInfo = false;
+      this.templateInfo.id = "";
+    },
+    onComfirm(state) {
+      this.state = state;
+      this.noInfo = true;
+    },
+    saveAndSend() {
+      this.tagInfo.detail.goodsId = this.goodsInfo.id;
+      this.tagInfo.detail.templateId = this.templateInfo.id;
+      if (!this.tagInfo.detail.goodsId) {
+        uni.showToast({
+          title: "没有绑定商品",
+        });
+        return;
+      }
+      if (!this.tagInfo.detail.templateId) {
+        uni.showToast({
+          title: "没有绑定模板",
+        });
+        return;
+      }
+      saveAndSend({
+        ...this.tagInfo.detail,
+      }).then((res) => {
+        if (res.code === 200) {
+          uni.showToast({
+            title: "成功下发",
+          });
+          uni.navigateTo({
+            url: "/pages/home/home",
+            fail() {
+              uni.showToast({
+                title: "错误",
+              });
+            },
+          });
+        }
+      });
+    },
+  },
+  components: {
+    card,
+  },
 };
 </script>
 
-<style lang="scss" scoped>
-.button {
-  border: 1px solid #eee;
-  background-color: white;
-  max-width: 200px;
-  display: inline-block;
-}
-.box {
-  width: 100%;
-  font-size: 14px;
-}
-.dispacth {
-  border: 1px solid #eee;
-  min-height: 200px;
-
-  .device {
-    background-position: center;
-    background-size: cover !important;
-    background-repeat: no-repeat;
-    .device-info {
-      background-color: #80808057;
-    }
-    img {
-      height: 200px;
-      width: 100%;
-    }
-  }
-}
-select {
-  width: 100%;
-  line-height: 32px;
-  height: 32px;
-}
-.text-gray {
-  color: gray;
-}
-* {
-  box-sizing: border-box;
-}
-.info-list {
-  li {
-    padding: 8px 16px;
-    background-color: white;
-    & div:last-child {
-      color: gray;
-    }
-  }
-}
-
-.button-block {
-  width: 100%;
-  height: 32px;
-  line-height: 32px;
+<style lang="scss">
+$primary: #55abfa;
+$border-radius:4px;
+._button_ {
+  width: 80px;
   text-align: center;
-
-  color: white;
+  line-height: 32px;
 }
-.primary {
-  background-color: #00a3e4;
+.active {
+  background-color: $primary;
+  color: wheat;
+  border-radius: $border-radius;
 }
-.danger {
-  background-color: #ff006e;
+hr {
+  background-color: #f8f8f8;
+  border-bottom: 1px solid #eee;
 }
-.template {
-  min-height: 120px;
+ul.template-list {
+  max-height: 70vh;
+  overflow-y: scroll;
+  background-color: white;
+  li {
+    line-height: 32px;
+    height: 32px;
+    padding: 4px 8px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 4px;
+  }
+}
+.no-template-list {
+  background-color: #eee;
+  height: 300px;
 }
 </style>

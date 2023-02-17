@@ -192,8 +192,8 @@ export default {
           label: "默认",
         },
         {
-          value: "zfull",
-          label: "zfull",
+          value: "Zfull-GB",
+          label: "Zfull-GB",
         },
         {
           value: "Arial",

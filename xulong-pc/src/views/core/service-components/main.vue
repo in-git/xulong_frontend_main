@@ -1,5 +1,5 @@
 <template>
-  <div class="core-main flex-1 relative mx-2" >
+  <div class="core-main flex-1 relative mx-2">
     <man-nav></man-nav>
 
     <!-- 主画板 -->
@@ -52,7 +52,7 @@
             :resizable="item.resizable && !item.lock"
             :x="item.x"
             :y="item.y"
-            :grid="item.grid"
+            :grid="[1,1]"
             :z="item.z"
             :axis="item.axis"
             :minHeight="item.minHeight"
@@ -336,7 +336,7 @@
       :link="'http://192.168.0.31:9099/start.html'"
     ></x-help>
     <!-- 文件上传 -->
-    <input type="file" ref="staticImage" hidden />
+    <input type="file" ref="staticImage" hidden :key="id" />
 
     <image-box v-if="imageBox.show" />
 
@@ -441,7 +441,6 @@ export default {
     uploadFile() {
       const staticImage = this.$refs.staticImage;
       staticImage.click();
-
       staticImage.oninput = () => {
         var files = staticImage.files;
         if (files.length > 1) {
@@ -454,9 +453,13 @@ export default {
             return;
           } else {
             var item = getById.call(this, this.id);
-            fileToBase64(file).then((imageBase64) => {
-              item.src = imageBase64;
-              this.$bus.$emit("upload");
+            fileToBase64(file).then((base64) => {
+              this.checkImage(base64).then((bool) => {
+                if (!bool) {
+                  item.src = base64;
+                  this.$bus.$emit("upload");
+                }
+              });
             });
             return;
           }
@@ -540,7 +543,19 @@ export default {
         transform: `scale(${this.scale})`,
       };
     },
-
+    checkImage(base64) {
+      return new Promise((res) => {
+        var tempImage = new Image();
+        tempImage.src = base64;
+        tempImage.onload = () => {
+          var size = tempImage.width >800;
+          if (size) {
+            this.$message("图片过大");
+          }
+          res(size);
+        };
+      });
+    },
     /*  */
     cancelEvent(event) {
       event.preventDefault();

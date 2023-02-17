@@ -49,7 +49,6 @@ export function listTemplate(query) {
 }
 // 保存下发
 export function saveAndSend(data) {
-	console.log(data);
 	return Request.put('/priceTag/priceTag/saveAndSend', data)
 }
 // 更新价签

@@ -3,12 +3,12 @@ package com.vanvov.modules.common.mqtt.handler;
 import com.alibaba.fastjson.JSONObject;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.QueueStatus;
+import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
-import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.mqtt.service.MqttMessageHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -39,7 +39,7 @@ public class MQTagQueueHandler implements MqttMessageHandler {
         // 成功推到网关的次数
         redisCacheService.increment(RedisKey.TAG_FLUSHING + queue.getTagCode());
         // 设置更新中状态
-        queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
+        queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).ne(EptSendQueue::getStatus, QueueStatus.OVERDUE.getValue()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
         // 更新基站下发次数
         stationService.lambdaUpdate().setSql("send_times = IFNULL(send_times,0) + 1").eq(EptStation::getStationNum, jo.getString("stationNum")).update();
     }

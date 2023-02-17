@@ -10,18 +10,18 @@ import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.service.IModuleService;
+import com.vanvov.modules.common.service.RedisCacheService;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.json.EptBarCode;
 import com.vanvov.modules.template.json.EptQrCode;
 import com.vanvov.modules.template.json.EptTemplateJson;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
-import com.vanvov.modules.common.annotation.GenParamValue;
-import com.vanvov.modules.common.annotation.SuccessHandle;
-import com.vanvov.modules.common.service.RedisCacheService;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -60,6 +60,8 @@ public class EptTemplateController {
 
     private final ScheduledExecutorService executorService;
 
+    private final IModuleService iModuleService;
+
     /**
      * 查询模版
      */
@@ -96,13 +98,13 @@ public class EptTemplateController {
     @ApiOperation("获取模版详细信息")
     @PreAuthorize("@ss.hasPermi('template:template:query')")
     @GetMapping("/{templateId}")
-    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("templateId") Long templateId) {
-        EptTemplate obj = iEptTemplateService.getById(templateId);
+    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("templateId") Long id) {
+        EptTemplate obj = iEptTemplateService.getById(id);
         if (obj == null) {
-            throw new CustomI18nException("notfound.data.with", templateId);
+            throw new CustomI18nException("notfound.data.with", id);
         }
         // 异步缓存
-        executorService.schedule(() -> redisCacheService.setObjectCache(RedisKey.TEMPLATE_CACHE + templateId, JSON.parseObject(obj.getTemplateData())), 500, TimeUnit.MILLISECONDS);
+        executorService.schedule(() -> redisCacheService.setObjectCache(RedisKey.TEMPLATE_CACHE + id, JSON.parseObject(obj.getTemplateData())), 500, TimeUnit.MILLISECONDS);
         return obj;
     }
 
@@ -140,7 +142,7 @@ public class EptTemplateController {
     @PreAuthorize("@ss.hasPermi('template:template:remove')")
     @Log(title = "模版", businessType = BusinessType.DELETE)
     @DeleteMapping("/{templateIds}")
-    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] templateIds) {
+    public Object remove(@NotEmpty(message = "template id not be null") @PathVariable Long[] templateIds) {
         if (!iEptTemplateService.removeByIds(Arrays.asList(templateIds))) {
             throw new CustomException("模版删除失败");
         }
@@ -158,9 +160,8 @@ public class EptTemplateController {
     @ApiOperation("模板预览")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @PostMapping("/previewTpl")
-    public Object previewTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody EptTemplateJson json) {
-        BufferedImage image = ImageDrawUtils.drawPreview(json);
-        return ImgUtil.toBase64DataUri(image, ImgUtil.IMAGE_TYPE_PNG);
+    public Object previewTemplate(@RequestBody EptTemplateJson json) {
+        return iModuleService.viewTemplate(json, t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
     }
 
     /**
@@ -206,7 +207,7 @@ public class EptTemplateController {
     @ApiOperation("保存模板")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @PostMapping("/saveTpl")
-    public Object saveTemplate(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jo) {
+    public Object saveTemplate(@NotEmpty(message = "template not be empty!") @RequestBody JSONObject jo) {
         return iEptTemplateService.saveTemplate(new EptTemplateVo(), jo);
     }
 
@@ -217,7 +218,7 @@ public class EptTemplateController {
     @ApiOperation("修改模板-批量更新")
     @PreAuthorize("@ss.hasPermi('template:template:edit')")
     @PutMapping("/batchUpdateByTpl")
-    public Object batchUpdateByTpl(@NotEmpty(message = "模板定义数据不能为空") @RequestBody JSONObject jo) {
+    public Object updateTemplate(@NotEmpty(message = "template not be empty!") @RequestBody JSONObject jo) {
         return iEptTemplateService.saveTemplate(new EptTemplateVo(), jo);
     }
 }

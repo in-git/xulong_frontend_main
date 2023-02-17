@@ -5,7 +5,7 @@
       ref="queryForm"
       :inline="true"
       v-show="showSearch"
-      label-width="68px"
+      label-width="120px"
     >
       <el-form-item label="" prop="tagCode">
         <el-input
@@ -185,7 +185,8 @@
         v-if="columns[9].visible"
       >
         <template slot-scope="scope">
-          <span v-html="refreshStatusFormat(scope.row)"></span>
+          <!-- <span>{{ tc[statusList[scope.row.status]] }}</span> -->
+          <span>{{  statusList[scope.row.status] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -329,6 +330,13 @@ export default {
   components: {},
   data() {
     return {
+      statusList: {
+        0: "加入队列",
+        1: "待更新",
+        2: "更新中",
+        3: "已更新",
+        4: "已过期",
+      },
       t: null, //当前页面内容
       tc: null, //公共内容
       // 遮罩层
@@ -419,7 +427,7 @@ export default {
     // 刷新状态字典翻译
     refreshStatusFormat(row, column) {
       let txt = this.selectDictLabel(this.refreshStatusOptions, row.status);
-      if (txt == "已过期" || txt == "已超时") {
+      if (txt == this.t["已过期"] || this.t["已超时"]) {
         txt = `<span style="color:red">${txt}</span>`;
       }
       return txt;
@@ -506,15 +514,11 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const queueIds = row.queueId || this.ids;
-      this.$confirm(
-        this.tc["是否确认删除"],
-        this.tc["警告"],
-        {
-          confirmButtonText: "确定",
-          cancelButtonText: "取消",
-          type: "warning",
-        }
-      )
+      this.$confirm(this.tc["是否确认删除"], this.tc["警告"], {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
         .then(function () {
           return delSendqueue(queueIds);
         })

@@ -8,7 +8,7 @@
               <img
                 :src="item.imgSrc"
                 @error="item.hiddenImage = true"
-                class=" flex-1"
+                class="flex-1"
                 height="84"
               />
             </div>
@@ -39,7 +39,7 @@
         </li>
       </ul>
     </div>
-	<br>
+    <br />
   </x-container>
 </template>
 
@@ -119,11 +119,11 @@ export default {
   },
   computed: {
     data() {
-      return this.list.map((item,key) => {
+      return this.list.map((item, key) => {
         item.hiddenImage = false;
-		if(!item.key){
-			item[key]='暂无数据'
-		}
+        if (!item.key) {
+          item[key] = "暂无数据";
+        }
         return item;
       });
     },
@@ -160,8 +160,9 @@ export default {
   .has-image {
     position: relative;
     @extend %after;
-  }img{
-	object-fit: fill;
+  }
+  img {
+    object-fit: fill;
   }
 }
 .border-bottom {

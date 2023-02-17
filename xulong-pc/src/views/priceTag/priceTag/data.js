@@ -17,6 +17,13 @@ export default {
   components: { XText, FileUpload },
   data() {
     return {
+      statusList: {
+        0: "加入队列",
+        1: "待更新",
+        2: "更新中",
+        3: "已更新",
+        4: "已过期",
+      },
       /* 批量上传 */
       batchUpload: {
         title: "批量添加",
@@ -87,6 +94,7 @@ export default {
         soc: undefined,
         centigrade: undefined,
         stationId: undefined,
+        fwVersion : undefined,
       },
       // 列信息
       columns: [
@@ -106,6 +114,7 @@ export default {
         { key: 13, label: `剩余电量`, visible: true },
         { key: 14, label: `摄氏温度`, visible: true },
         { key: 15, label: `基站ID`, visible: true },
+        { key: 16, label: `固件版本`, visible: true },
       ],
       // 表单参数
       form: {},
@@ -234,6 +243,7 @@ export default {
       this.loading = true;
       listPriceTag(this.queryParams).then((response) => {
         this.priceTagList = response.rows;
+        console.log(this.priceTagList);
         this.total = response.total;
         this.loading = false;
       });
@@ -256,6 +266,7 @@ export default {
     reset() {
       this.form = {
         tagId: undefined,
+        fwVersion : undefined,
         tagCode: undefined,
         goodsId: undefined,
         templateId: undefined,

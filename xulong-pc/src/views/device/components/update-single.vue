@@ -3,7 +3,7 @@
     <div class="flex-1">
       <h4 class="mb-4">已经选中的价签</h4>
       <el-table :data="selectList" height="400">
-        <el-table-column fixed prop="tagCode" label="价签ID"> </el-table-column>
+        <el-table-column fixed prop="tagId" label="价签ID"> </el-table-column>
         <el-table-column prop="stationNum" label="基站"> </el-table-column>
         <el-table-column prop="resolutionDesc" label="尺寸"> </el-table-column>
       </el-table>
@@ -30,12 +30,13 @@ export default {
   },
   props: ["selectList", "show"],
   created() {
+    console.log(this.selectList);
     this.t = this.$t("绑定下发");
   },
   methods: {
     upload() {
       upgrade({
-        tags: this.selectList.map((item) => item.tagCode),
+        tags: this.selectList.map((item) => item.tagId),
         type: [this.v1, this.v2, this.v3].join("."),
       })
         .then((res) => {

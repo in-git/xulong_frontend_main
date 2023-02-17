@@ -83,7 +83,7 @@ CREATE TABLE `ept_goods` (
   `goods_id` bigint(20) NOT NULL COMMENT '商品Id',
   `goods_name` varchar(50)  DEFAULT NULL COMMENT '商品名称',
   `bar_code` varchar(32)  DEFAULT NULL COMMENT '条形码',
-  `sales_unit` varchar(4)  DEFAULT NULL COMMENT '计价单位',
+  `sales_unit` varchar(10)  DEFAULT NULL COMMENT '计价单位',
   `retail_price` decimal(6,2) DEFAULT NULL COMMENT '零售价',
   `member_price` decimal(6,2) DEFAULT NULL COMMENT '会员价',
   `sale_price` decimal(6,2) DEFAULT NULL COMMENT '促销价',
