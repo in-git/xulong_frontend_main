@@ -6,18 +6,9 @@
           <x-icon name="house"></x-icon>
           <span>返回</span>
         </div>
-        <ul class="flex gc-1 x-button">
-          <li
-            v-for="item in shapeList"
-            :key="item.title"
-            @click="selectShape(item)"
-            class="relative"
-            :class="{ active: item.type == currentType }"
-            :title="item.title"
-          >
-            <x-icon color="white" size="18px" name="square"></x-icon>
-          </li>
-        </ul>
+
+        <!-- 顶部图形工具栏 -->
+        <ShapeTools />
       </div>
       <div>
         <x-icon name="pen" class="mr-1" size="14px"></x-icon>
@@ -31,29 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
-import { ShapeTypeEnum } from "../interface/IShape";
-type shapeType = {
-  title: string;
-  type: ShapeTypeEnum;
-  icon: string;
-};
-const currentType = ref();
-const shapeList = ref<Array<shapeType>>([
-  {
-    title: "矩形",
-    type: ShapeTypeEnum.rect,
-    icon: "rect",
-  },
-]);
-
-/**
- * todo: 选择矩形，圆形等
- *
- * */
-const selectShape = (item: shapeType) => {
-  currentType.value = item.type;
-};
+import ShapeTools from "@/modules/header/ShapeTools.vue";
 </script>
 
 <style lang="scss" scoped>
@@ -63,15 +32,5 @@ const selectShape = (item: shapeType) => {
   padding: 0 var(--module-gap-normal);
   background-color: #333;
   color: white;
-  ul {
-    li {
-      width: 48px;
-      height: 48px;
-      text-align: center;
-    }
-    li.active {
-      background-color: var(--primary);
-    }
-  }
 }
 </style>
