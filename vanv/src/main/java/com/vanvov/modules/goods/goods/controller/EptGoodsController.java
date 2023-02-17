@@ -24,6 +24,7 @@ import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsPriceUpdate;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -153,8 +154,9 @@ public class EptGoodsController {
             }).collect(Collectors.toList());
             iEptGoodsExpandService.saveBatch(expands);
         }
-        // 更新商品批量下发
-        iModuleService.goodsQueue(CglibBeanCopierUtils.copyProperties(vo, EptGoods.class));
+        // 查询相关联的价签
+        List<EptPriceTag> tags = iModuleService.relationTagList(EptPriceTag::getGoodsId, vo.getGoodsId());
+        iModuleService.batchGroupQueue(tags);
         return vo;
     }
 

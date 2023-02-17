@@ -15,6 +15,7 @@ import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.json.*;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
@@ -25,10 +26,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -121,9 +119,10 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         // 动态元素
         List<EptElement> elements = Optional.ofNullable(value.getTemplateList()).map(t -> t.stream().filter(t1 -> t1.getType().contains("d-")).collect(Collectors.toList())).orElse(Collections.emptyList());
         EptRenderCache renderCache = new EptRenderCache(eptTemplateBytes, elements, canvas.getWidth(), canvas.getHeight(), canvas.getDeviceColor(), template.getTemplateResolution());
-        // 渲染版本
-        //redisCacheService.setObjectCache(RedisKey.TEMPLATE_VERSION + id, System.currentTimeMillis());
-        iModuleService.templateQueue(renderCache, id);
+        // 通过模版查找待渲染的价签
+        List<EptPriceTag> tags = iModuleService.relationTagList(EptPriceTag::getTemplateId, id);
+        Map<Long, Map<String, Object>> goodsList = iModuleService.relationGoodsList(tags);
+        iModuleService.renderQueue(renderCache, tags, goodsList);
         return template;
     }
 }

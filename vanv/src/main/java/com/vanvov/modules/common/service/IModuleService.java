@@ -1,7 +1,7 @@
 package com.vanvov.modules.common.service;
 
 
-import com.vanvov.modules.goods.goods.domain.EptGoods;
+import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.template.json.EptRenderCache;
 import com.vanvov.modules.template.json.EptTemplateBytes;
@@ -15,7 +15,7 @@ import java.util.function.Function;
 /**
  * @authoer: HuangYongLang
  * @createDate: 2022/12/2 10:55
- * @description: 下发业务处理
+ * @description: 模块业务处理
  */
 public interface IModuleService {
     /**
@@ -58,42 +58,43 @@ public interface IModuleService {
     <T> T tagEffect(List<EptTemplateBytes> bytes, String color, int width, int height, Function<BufferedImage, T> func);
 
     /**
-     * 价签刷新下发
+     * @param column 条件列名
+     * @param val    参数值
+     */
+    List<EptPriceTag> relationTagList(SFunction<EptPriceTag, ?> column, Object val);
+
+    /**
+     * 根据价签查询商品
      *
-     * @param goods 商品信息
+     * @param tags 价签列表
+     */
+    Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags);
+
+    /**
+     * 下发队列
+     *
      * @param tag   价签信息
      * @param num   基站编号
+     * @param goods 商品信息
      * @param img   传输图像
      */
-    void sendQueue(EptGoods goods, EptPriceTag tag, String num, String img);
-
-
-    /**
-     * @param renderCache 渲染缓存
-     * @param tags        下发价签
-     * @param mGoods      相关桑皮
-     */
-    void templateQueue(EptRenderCache renderCache, List<EptPriceTag> tags, Map<Long, EptGoods> mGoods);
+    void sendQueue(EptPriceTag tag, Map<String, Object> goods, String num, String img);
 
     /**
-     * @param renderCache 渲染缓存
-     * @param id          模版id
-     */
-    void templateQueue(EptRenderCache renderCache, Long id);
-
-    /**
-     * 商品更新下发
+     * 下发前渲染
      *
-     * @param goods 相关商品
+     * @param renderCache 渲染缓存
+     * @param tags        价签
+     * @param mGoods      商品
      */
-    void goodsQueue(EptGoods goods);
+    void renderQueue(EptRenderCache renderCache, List<EptPriceTag> tags, Map<Long, Map<String, Object>> mGoods);
 
     /**
-     * 绑定下发
+     * 价签下发前
      *
      * @param tags 价签
      */
-    void bindQueue(List<EptPriceTag> tags);
+    void batchGroupQueue(List<EptPriceTag> tags);
 
     /**
      * 读取模板数据

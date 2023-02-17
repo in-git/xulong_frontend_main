@@ -19,13 +19,12 @@ import java.util.stream.Collectors;
 /**
  * @authoer: HuangYongLang
  * @createDate: 2022/12/1 12:29:01
- * @description: 商品处理
+ * @description: 商品字段处理
  */
 @Slf4j
 @RequiredArgsConstructor
 @Component
 public class GoodsUtils {
-
     private List<String> strings;
 
     private Map<String, Long> fields;
@@ -37,7 +36,7 @@ public class GoodsUtils {
     /**
      * 商品本体属性
      */
-    private List<String> goodsFields() {
+    public List<String> goodsFields() {
         if (strings == null || strings.isEmpty()) {
             synchronized (GoodsUtils.class) {
                 if (strings == null || strings.isEmpty()) {
@@ -51,7 +50,7 @@ public class GoodsUtils {
     /**
      * 商品本体属性与扩展属性
      */
-    private Map<String, Long> goodsExpandFields() {
+    public Map<String, Long> goodsExpandFields() {
         if (fields == null || fields.isEmpty()) {
             fields = goodsFieldService.list().stream().filter(t -> StringUtils.isNotBlank(t.getFieldCode())).collect(Collectors.toMap(EptGoodsField::getFieldCode, EptGoodsField::getFieldId, (v1, v2) -> v1));
         }
