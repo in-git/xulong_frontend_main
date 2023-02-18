@@ -1,4 +1,3 @@
-import { ShapeTypeEnum } from '@/interface/IShape';
 import { createRect, currentShapeType } from './../store/shapes';
 
 /**
@@ -9,14 +8,13 @@ var keydown = (e: KeyboardEvent) => {
     let keyMap: any = {
         /* 渲染矩形 */
         r() {
-            currentShapeType.value = ShapeTypeEnum.rect;
+            currentShapeType.value = 'rect';
             createRect()
         }
     }
     if (e.ctrlKey) {
         e.preventDefault()
         !!keyMap[e.key] && keyMap[e.key]()
-        currentShapeType
     }
     if (e.key === 'Escape') {
         /* 取消当前的选择图形 */

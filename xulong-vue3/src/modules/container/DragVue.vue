@@ -15,9 +15,6 @@ onMounted(() => {
     width: stageConfig.value.w,
     height: stageConfig.value.h,
   });
-  currentStage.value.on("dragmove", (e) => {
-    var target = e.target;
-  });
   currentLayer.value = new Konva.Layer();
   currentTransformer.value = new Konva.Transformer();
   currentStage.value.add(currentLayer.value);

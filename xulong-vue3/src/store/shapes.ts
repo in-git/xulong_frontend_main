@@ -1,12 +1,13 @@
 import { ref } from 'vue';
-import { IShapeProps } from '../interface/IShape';
 import Konva from "konva"
 import { Layer } from 'konva/lib/Layer';
 import { Transformer } from 'konva/lib/shapes/Transformer';
 import { Stage } from 'konva/lib/Stage';
+import { NodeConfig } from 'konva/lib/Node';
+import { rectConfig } from '@/store/shape.config';
 
 /* 核心列表 */
-export const shapeList = ref<Array<IShapeProps>>([])
+export const shapeList = ref<Array<NodeConfig>>([])
 
 
 /* 当前激活的绘图 */
@@ -30,16 +31,8 @@ export const cancleShapeType = () => {
  *
  * */
 export const createRect = () => {
-    var rect = new Konva.Rect({
-        x: 60,
-        y: 60,
-        width: 100,
-        height: 90,
-        fill: 'red',
-        name: 'rect',
-        draggable: true,
-    });
-    rect.on("mousedown",()=>{
+    var rect = new Konva.Rect(rectConfig);
+    rect.on("mousedown", () => {
         currentTransformer.value?.nodes([rect])
     })
     currentLayer.value?.add(rect)

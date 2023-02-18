@@ -37,4 +37,6 @@ export interface IStage {
     referenceLineVisible: boolean,
     /* 实时参考线的颜色 */
     referenceLineColor: string,
+    /* 画布旋转 */
+    rotate: number,
 }
