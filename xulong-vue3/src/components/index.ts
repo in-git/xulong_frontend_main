@@ -1,6 +1,6 @@
 import { App } from 'vue'
 import XIcon from "./icons/XIcon.vue"
-let components = [XIcon]
+let components = [XIcon,]
 /**
  * todo: 导出所有组件
  *

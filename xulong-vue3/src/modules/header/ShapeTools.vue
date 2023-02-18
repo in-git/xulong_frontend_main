@@ -72,13 +72,14 @@ const selectShape = (item: shapeType) => {
       position: absolute;
       top: calc(100% + 10px);
       width: 100px;
-      left: 0;
+      left: 50%;
       border-radius: var(--small-radius);
       color: white;
       background-color: #333;
       z-index: 10;
       line-height: 16px;
       display: none;
+      transform: translateX(-50%);
     }
   }
 }

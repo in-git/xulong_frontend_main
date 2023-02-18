@@ -1,7 +1,12 @@
 <template>
-  <div class="layout-content w-100" @mousedown="mousedown" ref="parentDom">
+  <div
+    class="layout-content w-100 relative"
+    @mousedown="mousedown"
+    ref="parentDom"
+    @wheel="wheel"
+  >
     <div :left="offset.left" :top="offset.top" :style="style" class="canvas">
-      <DragVue></DragVue>
+      <DragVue />
     </div>
   </div>
 </template>
@@ -53,9 +58,9 @@ const wheel = (e: WheelEvent) => {
   e.preventDefault();
 
   if (e.deltaY > 0) {
-    stageConfig.value.scale += 0.01;
+    stageConfig.value.scale += 0.05;
   } else {
-    stageConfig.value.scale -= 0.01;
+    stageConfig.value.scale -= 0.05;
   }
 
   offset.value.ox = e.x;
@@ -67,13 +72,11 @@ onMounted(() => {
   setChildCenter();
   window.addEventListener("keydown", keydown);
   window.addEventListener("keyup", keyup);
-  window.addEventListener("wheel", wheel, { passive: false });
 });
 /* 移除事件 */
 onUnmounted(() => {
   window.removeEventListener("keydown", keydown);
   window.removeEventListener("keydown", keyup);
-  window.removeEventListener("wheel", wheel);
 });
 /**
  * todo: 设置子元素居中
@@ -94,12 +97,13 @@ const mousedown = (event: MouseEvent) => {
   let ox = event.x - offset.value.left;
   let oy = event.y - offset.value.top;
   const mousemove = (evt: MouseEvent) => {
-    offset.value.top = range(evt.y - oy, 0, innerHeight - stageConfig.value.h);
-    offset.value.left = range(
-      evt.x - ox,
+    offset.value.top = range(
+      evt.y - oy,
       0,
-      offset.value.maxWidth - stageConfig.value.w
+      innerHeight - stageConfig.value.h - 48
     );
+    offset.value.left =
+      range(evt.x - ox, 0, offset.value.maxWidth - stageConfig.value.w)
   };
   const mouseup = (evt: MouseEvent) => {
     window.removeEventListener("mouseup", mouseup);
@@ -109,8 +113,6 @@ const mousedown = (event: MouseEvent) => {
   window.addEventListener("mouseup", mouseup);
 };
 
-
-
 /**
  * todo: 核心样式
  *
@@ -119,9 +121,9 @@ const style = computed(() => {
   return {
     width: stageConfig.value.w + "px",
     height: stageConfig.value.h + "px",
-    transform: `translate(
-      ${offset.value.left}px,${offset.value.top}px)
-    scale(${stageConfig.value.scale})`,
+    left: offset.value.left + "px",
+    top: offset.value.top + "px",
+    transform: `scale(${stageConfig.value.scale})`,
     backgroundColor: stageConfig.value.backgroundColor,
   };
 });
@@ -131,10 +133,12 @@ const style = computed(() => {
 .layout-content {
   background-color: #f8f8f8;
   min-width: 750px;
-  overflow: hidden;
+  // overflow: hidden;
   width: 100%;
 }
 .canvas {
   box-shadow: 0 0 25px #acacac27;
+  position: absolute;
+  z-index: 100;
 }
 </style>

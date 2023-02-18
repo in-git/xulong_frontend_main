@@ -1,5 +1,5 @@
 import { ShapeTypeEnum } from '@/interface/IShape';
-import { currentShapeType } from './../store/shapes';
+import { createRect, currentShapeType } from './../store/shapes';
 
 /**
  * todo:全局快捷键
@@ -9,7 +9,8 @@ var keydown = (e: KeyboardEvent) => {
     let keyMap: any = {
         /* 渲染矩形 */
         r() {
-            currentShapeType.value = ShapeTypeEnum.rect
+            currentShapeType.value = ShapeTypeEnum.rect;
+            createRect()
         }
     }
     if (e.ctrlKey) {

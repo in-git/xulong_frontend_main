@@ -6,7 +6,7 @@ export type handlesType = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br'
 export interface IShapeProps {
     type: ShapeTypeEnum,
     title: string,
-    id:string,
+    id: string,
     w: number,
     h: number,
     x: number,
@@ -53,14 +53,14 @@ export interface IShapeProps {
     /* 调整大小中显示的类 */
     classNameResizing: string,
 
-    /**
-     * todo: 事件
-     *
-     * */
+    [key: string]: any
 
 
 }
-
+/**
+ * todo: 事件
+ *
+ * */
 export interface IShapeEvent {
     /* 激活触发 */
     activated: Function,
