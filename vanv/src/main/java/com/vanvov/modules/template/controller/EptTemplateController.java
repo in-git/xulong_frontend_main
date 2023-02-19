@@ -4,10 +4,8 @@ import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.google.zxing.WriterException;
-import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
-import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageUtils;
@@ -140,7 +138,6 @@ public class EptTemplateController {
      */
     @ApiOperation("删除模版")
     @PreAuthorize("@ss.hasPermi('template:template:remove')")
-    @Log(title = "模版", businessType = BusinessType.DELETE)
     @DeleteMapping("/{templateIds}")
     public Object remove(@NotEmpty(message = "template id not be null") @PathVariable Long[] templateIds) {
         if (!iEptTemplateService.removeByIds(Arrays.asList(templateIds))) {
@@ -170,7 +167,6 @@ public class EptTemplateController {
     @SuccessHandle
     @ApiOperation("拖拽，生成、条形码")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理", businessType = BusinessType.OTHER)
     @PostMapping("/previewBarCode")
     public Object previewBarCode(@NotEmpty(message = "条形码定义数据不能为空") @RequestBody EptBarCode json) {
         BufferedImage bufferedImage;
@@ -188,7 +184,6 @@ public class EptTemplateController {
     @SuccessHandle
     @ApiOperation("拖拽，生成、预览二维码")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
-    @Log(title = "模板管理", businessType = BusinessType.OTHER)
     @PostMapping("/previewQrCode")
     public Object previewQrCode(@NotEmpty(message = "二维码定义数据不能为空") @RequestBody EptQrCode json) {
         BufferedImage bufferedImage;

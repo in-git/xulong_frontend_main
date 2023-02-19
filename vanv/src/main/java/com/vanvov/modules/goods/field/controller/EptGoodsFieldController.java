@@ -1,11 +1,9 @@
 package com.vanvov.modules.goods.field.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.annotation.SuccessHandle;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
@@ -23,11 +21,8 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
@@ -58,25 +53,6 @@ public class EptGoodsFieldController {
         return iEptGoodsFieldService.mListPage(param);
     }
 
-    /**
-     * 导出商品字段
-     */
-    @ApiOperation("导出商品字段")
-    @PreAuthorize("@ss.hasPermi('goods:field:export')")
-    @GetMapping("/export")
-    public Object export(EptGoodsFieldVo param) {
-        List<EptGoodsFieldVo> list = iEptGoodsFieldService.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, EptGoodsFieldVo.class, "商品字段", null);
-            String name = UUID.randomUUID() + "_商品字段.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
-            out.write(bytes);
-            out.close();
-            return name;
-        } catch (IOException e) {
-            throw new CustomException("商品字段数据导出失败");
-        }
-    }
 
     /**
      * 获取商品字段详细信息

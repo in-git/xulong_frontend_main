@@ -5,8 +5,7 @@ package com.vanvov.common.enums;
  *
  * @author vanv
  */
-public enum OperatorType
-{
+public enum OperatorType {
     /**
      * 其它
      */

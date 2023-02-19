@@ -13,8 +13,7 @@ import lombok.experimental.Accessors;
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
-public class LoginBody
-{
+public class LoginBody {
     /**
      * 用户名
      */

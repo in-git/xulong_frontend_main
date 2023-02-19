@@ -1,6 +1,6 @@
 package com.vanvov.modules.station.controller;
 
-import cn.hutool.json.JSONObject;
+import com.alibaba.fastjson.JSONObject;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.station.service.StationManageService;
 import lombok.RequiredArgsConstructor;
@@ -56,7 +56,7 @@ public class StationManageController {
     @PreAuthorize("@ss.hasPermi('station:station:edit')")
     @PostMapping("/bind")
     public Object bind(@RequestBody JSONObject obj) {
-        return stationService.bind(obj.getStr("stationNum"), obj.getStr("tagCode"));
+        return stationService.bind(obj.getString("stationNum"), obj.getString("tagCode"));
     }
 
 }

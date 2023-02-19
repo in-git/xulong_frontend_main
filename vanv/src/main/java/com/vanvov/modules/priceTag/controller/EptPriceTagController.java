@@ -5,10 +5,8 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.google.zxing.WriterException;
-import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.entity.SysUser;
-import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
@@ -170,7 +168,6 @@ public class EptPriceTagController {
      */
     @ApiOperation("删除价签")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:remove')")
-    @Log(title = "价签", businessType = BusinessType.DELETE)
     @DeleteMapping("/{tagIds}")
     public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] tagIds) {
         if (!iEptPriceTagService.removeByIds(Arrays.asList(tagIds))) {
@@ -186,8 +183,7 @@ public class EptPriceTagController {
      */
     @PostMapping("/exist")
     public Object exist(@RequestBody EptPriceTag tag) {
-        Integer count = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tag.getTagCode()).ne(tag.getTagId() != null, EptPriceTag::getTagId, tag.getTagId()).count();
-        return count > 0;
+        return iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tag.getTagCode()).ne(tag.getTagId() != null, EptPriceTag::getTagId, tag.getTagId()).count() > 0;
     }
 
     /**
@@ -245,7 +241,6 @@ public class EptPriceTagController {
         if (eptGoods == null) throw new CustomI18nException("other.tag.goods.unbind");
 
         Map<String, Object> obj = goodsUtils.goodsExpands(eptGoods);
-
         EptCanvas canvas = json.getStage();
         String deviceColor = canvas.getDeviceColor();
         // 最大允许的尺寸

@@ -220,7 +220,7 @@ public class ModuleServiceImpl implements IModuleService {
         EptCanvas canvas = value.getStage();
         if (canvas == null) throw new CustomException("template config not be null!");
         // 绘制元素
-        List<EptElement> elementList = Optional.ofNullable(value.getTemplateList()).orElse(Collections.emptyList());
+        List<EptElement> elementList = Optional.ofNullable(value.getTemplateList()).map(t -> t.stream().filter(t1 -> !t1.getType().equals("d-image")).collect(Collectors.toList())).orElse(Collections.emptyList());
         if (elementList.isEmpty()) return func.apply(Collections.emptyList());
         // 渲染各个子组件
         try {

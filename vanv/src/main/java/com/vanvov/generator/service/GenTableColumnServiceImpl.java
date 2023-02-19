@@ -26,7 +26,7 @@ public class GenTableColumnServiceImpl extends ServiceImpl<GenTableColumnMapper,
     @Override
     public List<GenTableColumn> selectGenTableColumnListByTableId(Long tableId) {
         return list(new LambdaQueryWrapper<GenTableColumn>()
-                .eq(GenTableColumn::getTableId,tableId)
+                .eq(GenTableColumn::getTableId, tableId)
                 .orderByAsc(GenTableColumn::getSort));
     }
 

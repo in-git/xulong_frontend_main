@@ -2,10 +2,8 @@ package com.vanvov.modules.firmware.controller;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
-import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
-import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.file.InvalidExtensionException;
 import com.vanvov.common.utils.file.FileUploadUtils;
@@ -117,7 +115,6 @@ public class EptFirmwareController {
      */
     @ApiOperation("新增固件版本")
     @PreAuthorize("@ss.hasPermi('firmware:firmware:add')")
-    @Log(title = "固件版本", businessType = BusinessType.INSERT)
     @PostMapping
     public Object add(@RequestBody EptFirmwareVo vo) {
         if (!iEptFirmwareService.addVo(vo, EptFirmware.class)) {
@@ -131,7 +128,6 @@ public class EptFirmwareController {
      */
     @ApiOperation("修改固件版本")
     @PreAuthorize("@ss.hasPermi('firmware:firmware:edit')")
-    @Log(title = "固件版本", businessType = BusinessType.UPDATE)
     @PutMapping
     public Object edit(@RequestBody EptFirmwareVo vo) {
         if (!iEptFirmwareService.editVo(vo, EptFirmware.class)) {
@@ -145,7 +141,6 @@ public class EptFirmwareController {
      */
     @ApiOperation("删除固件版本")
     @PreAuthorize("@ss.hasPermi('firmware:firmware:remove')")
-    @Log(title = "固件版本", businessType = BusinessType.DELETE)
     @DeleteMapping("/{firmwareIds}")
     public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] firmwareIds) {
         if (!iEptFirmwareService.removeByIds(Arrays.asList(firmwareIds))) {

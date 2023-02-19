@@ -1,10 +1,8 @@
 package com.vanvov.modules.goods.goods.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.model.LoginUser;
-import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.ServletUtils;
@@ -166,7 +164,6 @@ public class EptGoodsController {
     @Transactional(rollbackFor = Exception.class)
     @ApiOperation("删除商品")
     @PreAuthorize("@ss.hasPermi('goods:goods:remove')")
-    @Log(title = "商品", businessType = BusinessType.DELETE)
     @DeleteMapping("/{goodsIds}")
     public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] goodsIds) {
         if (!iEptGoodsService.removeByIds(Arrays.asList(goodsIds))) {

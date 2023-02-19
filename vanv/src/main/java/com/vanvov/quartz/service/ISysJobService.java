@@ -15,10 +15,10 @@ import java.util.List;
  */
 public interface ISysJobService extends IServicePlus<SysJob> {
 
-	/**
-	 * 系统初始，请勿调用
-	 */
-	void init() throws SchedulerException, TaskException;
+    /**
+     * 系统初始，请勿调用
+     */
+    void init() throws SchedulerException, TaskException;
 
     /**
      * 获取quartz调度器的计划任务

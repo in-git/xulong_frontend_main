@@ -1,14 +1,12 @@
 package com.vanvov.modules.resolution.controller;
 
-import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -88,7 +86,6 @@ public class EptResolutionController {
      */
     @ApiOperation("新增尺寸")
     @PreAuthorize("@ss.hasPermi('resolution:resolution:add')")
-    @Log(title = "尺寸", businessType = BusinessType.INSERT)
     @PostMapping
     public Object add(@RequestBody @Valid EptResolutionVo vo) {
         if (!iEptResolutionService.addVo(vo, EptResolution.class)) {
@@ -102,7 +99,6 @@ public class EptResolutionController {
      */
     @ApiOperation("修改尺寸")
     @PreAuthorize("@ss.hasPermi('resolution:resolution:edit')")
-    @Log(title = "尺寸", businessType = BusinessType.UPDATE)
     @PutMapping
     public Object edit(@RequestBody @Valid EptResolutionVo vo) {
         if (!iEptResolutionService.editVo(vo, EptResolution.class)) {
@@ -116,7 +112,6 @@ public class EptResolutionController {
      */
     @ApiOperation("删除尺寸")
     @PreAuthorize("@ss.hasPermi('resolution:resolution:remove')")
-    @Log(title = "尺寸", businessType = BusinessType.DELETE)
     @DeleteMapping("/{resolutionIds}")
     public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] resolutionIds) {
         if (!iEptResolutionService.removeByIds(Arrays.asList(resolutionIds))) {

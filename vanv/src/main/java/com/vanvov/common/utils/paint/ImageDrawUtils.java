@@ -199,7 +199,6 @@ public final class ImageDrawUtils {
      */
     public static List<EptTemplateBytes> drawDynamicElements(List<EptElement> elementList, Map<String, Object> obj, int maxSize, String deviceColor) throws WriterException {
         if (elementList == null) return new ArrayList<>();
-
         elementList = elementList.stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(t -> t.getType().contains("d-")).collect(Collectors.toList());
 
         List<EptElement> list = new ArrayList<>();

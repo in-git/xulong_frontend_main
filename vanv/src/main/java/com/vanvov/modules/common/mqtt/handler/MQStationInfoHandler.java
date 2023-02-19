@@ -37,7 +37,7 @@ public class MQStationInfoHandler implements MqttMessageHandler {
             log.warn("基站编号丢失 {}", jo);
             return;
         }
-        int count = stationService.lambdaQuery().eq(EptStation::getStationNum, object.getStationNum()).count();
+        long count = stationService.lambdaQuery().eq(EptStation::getStationNum, object.getStationNum()).count();
         if (count == 0) {
             log.warn("基站[" + object.getStationNum() + "]不存在或更新错误", object);
             object.setTime(new Date());

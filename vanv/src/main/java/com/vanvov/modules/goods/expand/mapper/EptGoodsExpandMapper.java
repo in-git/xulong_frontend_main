@@ -1,8 +1,8 @@
 package com.vanvov.modules.goods.expand.mapper;
 
+import com.vanvov.modules.common.service.ICommonMapper;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
-import com.vanvov.modules.common.service.ICommonMapper;
 
 /**
  * @author vanv

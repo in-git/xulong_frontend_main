@@ -1,17 +1,13 @@
 package com.vanvov.modules.sendqueue.controller;
 
-import com.vanvov.common.annotation.Log;
-import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
-import com.vanvov.modules.common.annotation.GenParamValue;
-import com.vanvov.modules.common.annotation.SuccessHandle;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -21,11 +17,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.Arrays;
-import java.util.List;
-import java.util.UUID;
 
 /**
  * @author vanv
@@ -52,26 +44,6 @@ public class EptSendQueueController {
         param.setOrderByColumn("send_time");
         param.setIsAsc("desc");
         return iEptSendQueueService.mListPage(param);
-    }
-
-    /**
-     * 导出下发队列
-     */
-    @ApiOperation("导出下发队列")
-    @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:export')")
-    @GetMapping("/export")
-    public Object export(EptSendQueueVo param) {
-        List<EptSendQueueVo> list = iEptSendQueueService.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, EptSendQueueVo.class, "下发队列", null);
-            String name = UUID.randomUUID() + "_下发队列.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
-            out.write(bytes);
-            out.close();
-            return name;
-        } catch (IOException e) {
-            throw new CustomException("下发队列数据导出失败");
-        }
     }
 
     /**
@@ -120,7 +92,6 @@ public class EptSendQueueController {
      */
     @ApiOperation("删除下发队列")
     @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:remove')")
-    @Log(title = "下发队列", businessType = BusinessType.DELETE)
     @DeleteMapping("/{queueIds}")
     public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] queueIds) {
         if (!iEptSendQueueService.removeByIds(Arrays.asList(queueIds))) {
@@ -135,7 +106,6 @@ public class EptSendQueueController {
     @SuccessHandle
     @ApiOperation("重新下发数据")
     @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:remove')")
-    @Log(title = "重新下发数据", businessType = BusinessType.UPDATE)
     @PutMapping("/reissue/{queueId}")
     public Object reissue(@NotEmpty(message = "主键不能为空") @PathVariable Long queueId) {
         EptSendQueue sendQueue = iEptSendQueueService.getById(queueId);

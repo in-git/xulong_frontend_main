@@ -21,6 +21,7 @@ import java.util.regex.Pattern;
 
 /**
  * 启动的时候，加载controller中不拦截的部分
+ *
  * @author vanv
  * @date 2019/12/24 15:56
  */
@@ -38,7 +39,7 @@ public class AuthIgnoreConfig implements InitializingBean {
     private List<String> ignoreUrls = new ArrayList<>();
 
     @Override
-    public void afterPropertiesSet(){
+    public void afterPropertiesSet() {
         RequestMappingHandlerMapping mapping = applicationContext.getBean(RequestMappingHandlerMapping.class);
         Map<RequestMappingInfo, HandlerMethod> map = mapping.getHandlerMethods();
         map.keySet().forEach(mappingInfo -> {

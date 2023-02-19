@@ -2,17 +2,17 @@ package com.vanvov.modules.priceTag.vo;
 
 import com.alibaba.excel.annotation.ExcelIgnore;
 import com.alibaba.excel.annotation.ExcelProperty;
-import com.alibaba.excel.annotation.format.NumberFormat;
 import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
+import com.alibaba.excel.annotation.write.style.ContentStyle;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
-import com.vanvov.modules.resolution.vo.EptResolutionVo;
-import com.vanvov.modules.station.vo.EptStationVo;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
+import com.vanvov.modules.resolution.vo.EptResolutionVo;
+import com.vanvov.modules.station.vo.EptStationVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -33,7 +33,7 @@ import java.util.Date;
 @EqualsAndHashCode(callSuper = false)
 @HeadRowHeight(20)
 @ContentRowHeight(18)
-@ColumnWidth(25)
+@ColumnWidth(10)
 @Data
 @ApiModel("价签视图对象")
 public class EptPriceTagVo extends PramsVo implements Serializable {
@@ -53,7 +53,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @Pattern(regexp = "^[1-9][0-9]{17}$", message = "tagCode incorrect format, it consists of 18 numbers！ (eg: 220729002032068101)")
     @ApiModelProperty("价签code")
     @FieldExecuteAttr(required = "价签code不能为空")
-    @ExcelProperty("价签code")
+    @ExcelProperty("价签编码")
     private String tagCode;
 
     /**
@@ -61,7 +61,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("商品Id")
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("商品Id")
+    @ExcelIgnore
     private Long goodsId;
 
     /**
@@ -69,7 +69,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("模板Id")
     @FieldExecuteAttr(value = 5)
-    @ExcelProperty("模板Id")
+    @ExcelIgnore
     private Long templateId;
 
     /**
@@ -86,7 +86,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("价签分辨率")
     @FieldExecuteAttr(required = "价签分辨率不能为空")
-    @ExcelProperty("价签分辨率")
+    @ExcelIgnore
     private Long tagResolution;
 
     /**
@@ -94,7 +94,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("所属基站/网关")
     @FieldExecuteAttr
-    @ExcelProperty("所属基站/网关")
+    @ExcelIgnore
     private Long stationId;
 
     /**
@@ -110,7 +110,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("绑定时间")
     @FieldExecuteAttr(value = 1)
-    @ColumnWidth(30)
     @ExcelProperty(value = "绑定时间", converter = CustomDateConverter.class)
     private Date bindingTime;
 
@@ -119,7 +118,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("最近更新时间")
     @FieldExecuteAttr(value = 1)
-    @ColumnWidth(30)
     @ExcelProperty(value = "最近更新时间", converter = CustomDateConverter.class)
     private Date lastUpdateTime;
 
@@ -128,7 +126,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("最后在线时间")
     @FieldExecuteAttr(value = 1)
-    @ColumnWidth(30)
     @ExcelProperty(value = "最后在线时间", converter = CustomDateConverter.class)
     private Date lastOnlineTime;
 
@@ -138,6 +135,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ApiModelProperty("价签状态（0在线 1离线）")
     @FieldExecuteAttr(value = 3)
     @ExcelProperty("价签状态（0在线 1离线）")
+    @ColumnWidth(15)
     private String status;
 
     /**
@@ -145,7 +143,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("此基站连接该价签的信号强度值（0-100）")
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("此基站连接该价签的信号强度值（0-100）")
+    @ExcelProperty("信号强度")
     private Integer rssi;
 
     /**
@@ -161,6 +159,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("价签图片url")
     @FieldExecuteAttr(value = 1)
+    @ColumnWidth(40)
     @ExcelProperty("价签图片url")
     private String imgSrc;
 
@@ -169,7 +168,8 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("剩余电量")
     @FieldExecuteAttr(value = 1)
-    @NumberFormat("##.##")
+    @ExcelProperty("电量(%)")
+    @ContentStyle(dataFormat = 2)
     private BigDecimal soc;
 
     /**
@@ -177,7 +177,8 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("摄氏温度")
     @FieldExecuteAttr(value = 1)
-    @NumberFormat("##.##")
+    @ExcelProperty("温度(℃)")
+    @ContentStyle(dataFormat = 2)
     private BigDecimal centigrade;
 
     /**
@@ -185,7 +186,8 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("功率")
     @FieldExecuteAttr(value = 1)
-    @NumberFormat("##.##")
+    @ExcelProperty("功率")
+    @ContentStyle(dataFormat = 2)
     private BigDecimal power;
 
     /**
@@ -193,7 +195,8 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("速率")
     @FieldExecuteAttr(value = 1)
-    @NumberFormat("##.##")
+    @ExcelProperty("速率")
+    @ContentStyle(dataFormat = 2)
     private BigDecimal rate;
 
     /**
@@ -201,13 +204,13 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("固件版本")
     @FieldExecuteAttr(value = 1)
-    @NumberFormat("##.##")
+    @ExcelProperty("固件版本")
     private String fwVersion;
     /**
      * 门店
      */
     @ApiModelProperty("所属门店")
-    @ExcelProperty("所属门店")
+    @ExcelIgnore
     private Long deptId;
 
     @ApiModelProperty("基站信息")
@@ -219,7 +222,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @JsonIgnore
     private EptResolutionVo resolution;
 
-    // 以下是为兼容旧接口格式
 
     @ApiModelProperty("基站名称")
     @ExcelProperty("基站名称")
@@ -231,21 +233,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String stationNum;
 
-    @ApiModelProperty("模板的描述")
-    @ExcelProperty("模板描述")
-    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private String resolutionDesc;
-
-    @ApiModelProperty("模板的宽度")
-    @ExcelProperty("模板宽度")
-    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private int resolutionWidth;
-
-    @ApiModelProperty("模板的高度")
-    @ExcelProperty("模板高度")
-    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private int resolutionHeight;
-
     @ApiModelProperty("商品名称")
     @ExcelProperty("商品名称")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
@@ -255,6 +242,21 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ExcelProperty("模版名称")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String templateName;
+
+    @ApiModelProperty("模板的描述")
+    @ExcelProperty("描述")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String resolutionDesc;
+
+    @ApiModelProperty("模板的宽度")
+    @ExcelProperty("宽度")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private int resolutionWidth;
+
+    @ApiModelProperty("模板的高度")
+    @ExcelProperty("高度")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private int resolutionHeight;
 
     public String getStationName() {
         return stationVo == null ? null : stationVo.getStationName();
@@ -276,5 +278,4 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     public int getResolutionHeight() {
         return resolution == null ? 0 : resolution.getHeight();
     }
-
 }

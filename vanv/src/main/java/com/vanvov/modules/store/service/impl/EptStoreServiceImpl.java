@@ -69,6 +69,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
     /**
      * @param vo 查询条件
      */
+    @GenParamValue(pk = true)
     @Override
     public List<EptStoreVo> mList(EptStoreVo vo) {
         if (vo == null) new EptStoreVo();

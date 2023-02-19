@@ -19,10 +19,10 @@ public class SwaggerProperties {
      * 验证码类型
      */
     private Boolean enabled;
-	/**
-	 * 设置请求的统一前缀
-	 */
-	private String pathMapping;
+    /**
+     * 设置请求的统一前缀
+     */
+    private String pathMapping;
     /**
      * 验证码类别
      */
@@ -36,28 +36,28 @@ public class SwaggerProperties {
      */
     private String version;
 
-	/**
-	 * 联系方式
-	 */
+    /**
+     * 联系方式
+     */
     private Contact contact;
 
     @Data
-	@NoArgsConstructor
-	public static class Contact{
+    @NoArgsConstructor
+    public static class Contact {
 
-		/**
-		 * 联系人
-		 **/
-		private String name;
-		/**
-		 * 联系人url
-		 **/
-		private String url;
-		/**
-		 * 联系人email
-		 **/
-		private String email;
+        /**
+         * 联系人
+         **/
+        private String name;
+        /**
+         * 联系人url
+         **/
+        private String url;
+        /**
+         * 联系人email
+         **/
+        private String email;
 
-	}
+    }
 
 }

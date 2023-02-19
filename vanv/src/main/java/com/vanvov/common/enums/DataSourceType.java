@@ -5,8 +5,7 @@ package com.vanvov.common.enums;
  *
  * @author vanv
  */
-public enum DataSourceType
-{
+public enum DataSourceType {
     /**
      * 主库
      */

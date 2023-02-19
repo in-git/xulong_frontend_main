@@ -1,14 +1,10 @@
 package com.vanvov.modules.goods.expand.controller;
 
-import com.vanvov.common.annotation.Log;
-import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -18,11 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.Arrays;
-import java.util.List;
-import java.util.UUID;
 
 /**
  * @author vanv
@@ -46,26 +38,6 @@ public class EptGoodsExpandController {
     @GetMapping("/list")
     public Object list(EptGoodsExpandVo param) {
         return iEptGoodsExpandService.mListPage(param);
-    }
-
-    /**
-     * 导出商品扩展属性
-     */
-    @ApiOperation("导出商品扩展属性")
-    @PreAuthorize("@ss.hasPermi('goods:expand:export')")
-    @GetMapping("/export")
-    public Object export(EptGoodsExpandVo param) {
-        List<EptGoodsExpandVo> list = iEptGoodsExpandService.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, EptGoodsExpandVo.class, "商品扩展属性", null);
-            String name = UUID.randomUUID() + "_商品扩展属性.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
-            out.write(bytes);
-            out.close();
-            return name;
-        } catch (IOException e) {
-            throw new CustomException("商品属性数据导出失败");
-        }
     }
 
     /**
@@ -113,7 +85,6 @@ public class EptGoodsExpandController {
      */
     @ApiOperation("删除商品扩展属性")
     @PreAuthorize("@ss.hasPermi('goods:expand:remove')")
-    @Log(title = "商品扩展属性", businessType = BusinessType.DELETE)
     @DeleteMapping("/{expandIds}")
     public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] expandIds) {
         if (!iEptGoodsExpandService.removeByIds(Arrays.asList(expandIds))) {

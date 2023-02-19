@@ -26,7 +26,7 @@
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
-        select template_id, template_name , resolution_id , template_color , img_src , dept_id
+        select template_id, template_name , resolution_id , template_color , img_src , `scale` , dept_id
         from ept_template
         <where>
             <if test="ew.templateName != null  and ew.templateName != ''">
