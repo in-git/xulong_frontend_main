@@ -1,5 +1,5 @@
 <template>
-  <div class="container-layout flex flex-col">
+  <div class="container-layout flex flex-col relative">
     <HeaderVue />
     <div class="flex w-100 h-100 flex-1 gc-1">
       <SidebarVue
@@ -12,6 +12,7 @@
         :style="{ width: rightFlex + 'px' }"
         v-model:rightFlex="rightFlex"
       />
+      <ContainerShortcut />
     </div>
   </div>
 </template>
@@ -22,6 +23,7 @@ import ContentVue from "../modules/container/ContentVue.vue";
 import SidebarVue from "./SidebarVue.vue";
 import PropsVue from "./PropsVue.vue";
 import { ref } from "vue";
+import ContainerShortcut from "@/modules/container/ContainerShortcut.vue";
 const leftFlex = ref(400);
 const rightFlex = ref(400);
 </script>

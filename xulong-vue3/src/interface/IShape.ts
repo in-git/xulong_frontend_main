@@ -6,8 +6,6 @@ export enum ShapeTypeEnum {
 
 export type handlesType = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br'
 export interface IShapeProps {
-    type: ShapeTypeEnum,
-    title: string,
     id: string,
     w: number,
     h: number,
@@ -75,5 +73,6 @@ export interface IShapeNavConfigProps {
     backgroundColor: IColor
     icon: string,
     title: string,
+    type:ShapeTypeEnum,
     children?: []
 }

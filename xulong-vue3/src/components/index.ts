@@ -1,6 +1,7 @@
 import { App } from 'vue'
-import XIcon from "./icons/XIcon.vue"
-let components = [XIcon,]
+import icon from "./icons/index.vue"
+import solidDiv from "./div/index.vue"
+let components = [icon,solidDiv]
 /**
  * todo: 导出所有组件
  *

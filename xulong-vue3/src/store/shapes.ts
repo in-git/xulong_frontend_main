@@ -19,3 +19,5 @@ export const createRect = () => {
     rectConfig.id = nanoid()
     shapeList.value.push({...rectConfig})
 }
+
+

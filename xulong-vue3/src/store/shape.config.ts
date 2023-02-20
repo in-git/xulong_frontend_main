@@ -12,16 +12,17 @@ export const rectNavConfig: IShapeNavConfigProps = {
     icon: "square",
     title: '矩形',
     showIcon: false,
-    backgroundColor: IColor.WHITE
+    backgroundColor: IColor.WHITE,
+    type: ShapeTypeEnum.rect,
 }
-/* 需要通过方法将其居中显示 */
-export let rectConfig: IShapeProps & IShapeNavConfigProps = {
+/* 通用属性 */
+export const shapeProps:IShapeProps = {
     x: 10,
     y: 10,
     w: 40,
     h: 40,
 
-    type: ShapeTypeEnum.rect,
+
     disableUserSelect: true,
     preventDeactivation: false,
 
@@ -44,5 +45,9 @@ export let rectConfig: IShapeProps & IShapeNavConfigProps = {
     classNameActive: '',
     classNameHandle: '',
     classNameResizing: '',
+}
+/* 需要通过方法将其居中显示 */
+export let rectConfig: IShapeProps & IShapeNavConfigProps = {
+    ...shapeProps,
     ...rectNavConfig
 }
