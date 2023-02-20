@@ -6,7 +6,7 @@ export const stageConfig = ref<IStage>({
     h: 128,
     id: nanoid(),
     "backgroundColor": IColor.WHITE,
-    scale: 1.5,
+    scale: 1,
     isAdsorption: false,
     adsorbParent: true,
     /* 自定义校准线-列，元素拖动到这里会发生吸附 */

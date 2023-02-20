@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import {  currentShapeType } from "@/store/shapes";
+import { currentShapeType } from "@/store/shapes";
 import { computed, ref } from "vue";
 type shapeType = {
   title: string;
@@ -34,7 +34,7 @@ const comType = computed(() => {
 const shapeList = ref<Array<shapeType>>([
   {
     title: "矩形",
-    type: 'rect',
+    type: "rect",
     icon: "rect",
     desc: "创建一个普通的矩形",
   },
@@ -64,7 +64,7 @@ const selectShape = (item: shapeType) => {
       }
     }
     li.active {
-      background-color: var(--primary);
+      background-color: $primary;
     }
     .tool-tips {
       text-align: left;
@@ -72,7 +72,7 @@ const selectShape = (item: shapeType) => {
       top: calc(100% + 10px);
       width: 100px;
       left: 50%;
-      border-radius: var(--small-radius);
+      border-radius:$radius-small;
       color: white;
       background-color: #333;
       z-index: 10;

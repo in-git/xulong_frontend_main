@@ -9,7 +9,6 @@ export interface IRect extends IShapeProps {
 }
 
 export interface ICircle extends IShapeProps {
-
     /* 圆的半径 */
     raduis: number
 }

@@ -33,5 +33,12 @@ export default defineConfig({
       },
     },
     sourcemap: false
+  },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        additionalData: '@use "@/assets/variable.scss" as *;'
+      }
+    }
   }
 });

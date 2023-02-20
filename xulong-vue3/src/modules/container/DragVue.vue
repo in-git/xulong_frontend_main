@@ -7,9 +7,9 @@
 </template>
 
 <script setup lang="ts">
-import {  ref } from "vue";
+import { ref } from "vue";
 import { DynoItem } from "dyno-item";
-import "dyno-item/dist/dyno-item.common.css";
+import "./drag.scss";
 import { stageConfig } from "@/store/stage";
 
 const w = ref(50);

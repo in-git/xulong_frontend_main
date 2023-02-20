@@ -3,7 +3,7 @@
     <!-- 分隔线 -->
     <div class="right-divider" @mousedown="mousedown"></div>
 
-    <div>实际内容</div>
+    <div class="text-primary">实际内容</div>
     <div>
       Lorem ipsum, dolor sit amet consectetur adipisicing elit. Fuga vero
       aperiam laudantium? Recusandae fugit nobis nihil, impedit, asperiores iste
@@ -32,8 +32,8 @@ const mousedown = (e: MouseEvent) => {
   const mousemove = (evt: MouseEvent) => {
     if (!props.rightFlex) return;
     console.log(evt.x, window.innerWidth);
-    if(evt.x >=window.innerWidth-200 || evt.x <window.innerWidth-500){
-      return
+    if (evt.x >= window.innerWidth - 200 || evt.x < window.innerWidth - 500) {
+      return;
     }
     emits("update:rightFlex", window.innerWidth - evt.x);
   };
