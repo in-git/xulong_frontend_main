@@ -1,0 +1,12 @@
+/**
+ * todo: 拖拽相关的样式
+ *
+ * */
+
+/* 正在拖拽过程中，因为用了offsetX，所以必须要清空事件 */
+.drag-dragging {
+    pointer-events: none;
+}
+.drag-parent{
+    position: absolute;
+}

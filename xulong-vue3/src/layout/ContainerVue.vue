@@ -1,13 +1,13 @@
 <template>
   <div class="container-layout flex flex-col">
     <HeaderVue />
-    <div class="flex px-3 w-100 h-100 flex-1">
+    <div class="flex w-100 h-100 flex-1 gc-1">
       <SidebarVue
         :style="{ width: leftFlex + 'px' }"
         v-model:leftFlex="leftFlex"
       />
       <!-- 内容区 -->
-      <ContentVue class="flex-1 px-2" />
+      <ContentVue class="flex-1" />
       <PropsVue
         :style="{ width: rightFlex + 'px' }"
         v-model:rightFlex="rightFlex"

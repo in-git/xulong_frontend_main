@@ -20,12 +20,11 @@
 </template>
 
 <script setup lang="ts">
-import { ShapeTypeEnum } from "@/interface/IShape";
-import { currentShapeType } from "@/store/shapes";
+import { createRect, currentShapeType } from "@/store/shapes";
 import { computed, ref } from "vue";
 type shapeType = {
   title: string;
-  type: ShapeTypeEnum;
+  type: string;
   icon: string;
   desc: string;
 };
@@ -35,7 +34,7 @@ const comType = computed(() => {
 const shapeList = ref<Array<shapeType>>([
   {
     title: "矩形",
-    type: ShapeTypeEnum.rect,
+    type: 'rect',
     icon: "rect",
     desc: "创建一个普通的矩形",
   },
@@ -46,6 +45,7 @@ const shapeList = ref<Array<shapeType>>([
  * */
 const selectShape = (item: shapeType) => {
   currentShapeType.value = item.type;
+  createRect()
 };
 </script>
 
@@ -72,13 +72,14 @@ const selectShape = (item: shapeType) => {
       position: absolute;
       top: calc(100% + 10px);
       width: 100px;
-      left: 0;
+      left: 50%;
       border-radius: var(--small-radius);
       color: white;
       background-color: #333;
       z-index: 10;
       line-height: 16px;
       display: none;
+      transform: translateX(-50%);
     }
   }
 }
