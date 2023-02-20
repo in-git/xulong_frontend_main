@@ -107,7 +107,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         // 渲染模板
         List<EptTemplateBytes> templateBytes = iModuleService.renderTemplate(value, t -> t);
         // 生成预览
-        String png = iModuleService.tagEffect(templateBytes, canvas.getDeviceColor(), canvas.getWidth(), canvas.getHeight(), t -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), id, "png", t, VanvConfig.getProfile()));
+        String png = iModuleService.tagEffect(templateBytes, canvas.getDeviceColor(), canvas.getWidth(), canvas.getHeight(), t -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
         template.setImgSrc(png);
         if (!saveOrUpdate(template)) {
             throw new CustomException("template opera fail");
