@@ -8,7 +8,6 @@
         </div>
 
         <!-- 顶部图形工具栏 -->
-        <ShapeTools />
       </div>
       <div>
         <x-icon name="pen" class="mr-1" size="14px"></x-icon>

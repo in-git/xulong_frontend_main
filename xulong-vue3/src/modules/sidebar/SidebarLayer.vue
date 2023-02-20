@@ -32,7 +32,8 @@ import { selectSet, shapeList } from "@/store/shapes";
  * todo: 选择图层时触发，点击需要激活对应的组件
  *
  * */
-const selectItem = (item: IShapeProps) => {
+type ShapConfigType = IShapeProps & { [key: string]: any };
+const selectItem = (item: ShapConfigType) => {
   selectSet.value.clear();
   selectSet.value.add(item.id);
 };
@@ -42,7 +43,7 @@ const selectItem = (item: IShapeProps) => {
  *       2.高亮当前图形
  *
  * */
-const mouseenter = (item: IShapeProps) => {
+const mouseenter = (item: ShapConfigType) => {
   item.showIcon = true;
 };
 </script>

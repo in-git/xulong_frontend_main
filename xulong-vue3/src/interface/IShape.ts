@@ -46,7 +46,7 @@ export interface IShapeProps {
     classNameHandle: string,
     /* 调整大小中显示的类 */
     classNameResizing: string,
-
+    [key:string]:any
 }
 
 export interface IShapeEvent {
