@@ -74,5 +74,8 @@ export interface IShapeNavConfigProps {
     icon: string,
     title: string,
     type:ShapeTypeEnum,
-    children?: []
+    children?: Array<IShapeNavConfigProps>,
+    hotkey:string,
+    showSubItems?:boolean,
+    event?:Function
 }

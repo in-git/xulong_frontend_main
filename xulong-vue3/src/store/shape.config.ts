@@ -1,4 +1,5 @@
-import { ref } from 'vue';
+import { createRect } from './shapes';
+import { reactive, ref } from 'vue';
 import { IColor } from './../interface/IStage';
 import { nanoid } from 'nanoid';
 import { IShapeNavConfigProps, IShapeProps, ShapeTypeEnum } from './../interface/IShape';
@@ -14,14 +15,28 @@ export const rectNavConfig: IShapeNavConfigProps = {
     showIcon: false,
     backgroundColor: IColor.WHITE,
     type: ShapeTypeEnum.rect,
+    hotkey: "CTRL + R",
+    showSubItems: false,
+    children: [
+        {
+            icon: "square",
+            title: '矩形',
+            showIcon: false,
+            backgroundColor: IColor.WHITE,
+            type: ShapeTypeEnum.rect,
+            hotkey: "CTRL + R",
+            event() {
+                createRect()
+            }
+        },
+    ]
 }
 /* 通用属性 */
-export const shapeProps:IShapeProps = {
+export const shapeProps: IShapeProps = {
     x: 10,
     y: 10,
     w: 40,
     h: 40,
-
 
     disableUserSelect: true,
     preventDeactivation: false,
@@ -51,3 +66,10 @@ export let rectConfig: IShapeProps & IShapeNavConfigProps = {
     ...shapeProps,
     ...rectNavConfig
 }
+
+
+
+
+export const allShapeNav = reactive([
+    rectNavConfig
+])

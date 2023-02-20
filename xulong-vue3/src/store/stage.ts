@@ -5,7 +5,7 @@ export const stageConfig = ref<IStage>({
     w: 240,
     h: 128,
     id: nanoid(),
-    "backgroundColor": IColor.WHITE,
+    backgroundColor: IColor.WHITE,
     scale: 1,
     isAdsorption: false,
     adsorbParent: true,
@@ -17,5 +17,5 @@ export const stageConfig = ref<IStage>({
     referenceLineVisible: true,
     /* 实时参考线的颜色 */
     referenceLineColor: "blue",
-    rotate:0
+    rotate: 0
 })

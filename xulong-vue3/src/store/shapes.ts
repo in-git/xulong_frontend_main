@@ -20,4 +20,3 @@ export const createRect = () => {
     shapeList.value.push({...rectConfig})
 }
 
-
