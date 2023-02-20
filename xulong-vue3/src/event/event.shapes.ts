@@ -1,4 +1,4 @@
-import { currentShapeType } from './../store/shapes';
+import { currentShapeType, createRect } from './../store/shapes';
 
 /**
  * todo:全局快捷键
@@ -9,6 +9,7 @@ var keydown = (e: KeyboardEvent) => {
         /* 渲染矩形 */
         r() {
             currentShapeType.value = 'rect';
+            createRect()
         }
     }
     if (e.ctrlKey) {

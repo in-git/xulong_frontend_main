@@ -2,19 +2,20 @@
   <div class="sidebar-layers">
     <ul>
       <li
-        v-for="item in layerList"
+        v-for="item in shapeList"
         class="flex justify-between px-4 cursor-pointer"
         :class="{ active: active.has(item.id) }"
         @click="selectItem(item)"
-        @mouseenter="item.showIcon = true"
+        @mouseenter="mouseenter(item)"
         @mouseleave="item.showIcon = false"
       >
         <div>
-          <x-icon :name="item.icon" ></x-icon>
+          <x-icon :name="item.icon"></x-icon>
           {{ item.type }}
         </div>
-        <div v-show="item.showIcon">
+        <div v-show="item.showIcon" class="flex gc-2">
           <x-icon name="eye" title="显示图层"></x-icon>
+          <x-icon name="trash" title="删除图层"></x-icon>
         </div>
       </li>
     </ul>
@@ -23,24 +24,12 @@
 
 <script setup lang="ts">
 import { IShapeProps } from "@/interface/IShape";
+import { shapeList } from "@/store/shapes";
 import { ref } from "vue";
 
 /* 从外部引入  */
 const active = ref(new Set());
 
-type _ShapeItem =
-  | IShapeProps
-  | {
-      [key: string]: any;
-    };
-const layerList = ref<_ShapeItem>([
-  {
-    type: "rect",
-    showIcon: false,
-    icon: "square",
-    id: 123,
-  },
-]);
 /**
  * todo: 选择图层时触发，点击需要激活对应的组件
  *
@@ -48,6 +37,15 @@ const layerList = ref<_ShapeItem>([
 const selectItem = (item: IShapeProps) => {
   active.value.clear();
   active.value.add(item.id);
+};
+
+/**
+ * todo: 1.鼠标移动进来激活操作
+ *       2.高亮当前图形
+ *
+ * */
+const mouseenter = (item: IShapeProps) => {
+  item.showIcon = true;
 };
 </script>
 

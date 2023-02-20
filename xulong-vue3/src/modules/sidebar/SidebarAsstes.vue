@@ -1,5 +1,5 @@
 <template>
-  <div>资源</div>
+  <div class="px-4">资源</div>
 </template>
 
 <script setup lang="ts"></script>

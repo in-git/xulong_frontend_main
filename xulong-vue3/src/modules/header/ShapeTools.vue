@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import { currentShapeType } from "@/store/shapes";
+import { createRect, currentShapeType } from "@/store/shapes";
 import { computed, ref } from "vue";
 type shapeType = {
   title: string;
@@ -45,6 +45,7 @@ const shapeList = ref<Array<shapeType>>([
  * */
 const selectShape = (item: shapeType) => {
   currentShapeType.value = item.type;
+  createRect();
 };
 </script>
 

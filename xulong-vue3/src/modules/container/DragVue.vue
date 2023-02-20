@@ -1,7 +1,24 @@
 <template>
   <div class="drag-parent relative w-100 h-100">
-    <DynoItem :parent="true" :w="w" :h="h" :scale="stageConfig.scale">
-      一些属性
+    <DynoItem
+      :w="item.w"
+      :h="item.h"
+      :scale="stageConfig.scale"
+      v-for="item in shapeList"
+      :x="item.x"
+      :y="item.y"
+      :parent="item.parent"
+      :id="item.id"
+      :z="item.z"
+      :disableUserSelect="item.disableUserSelect"
+      :active="item.active"
+      :preventDeactivation="item.preventDeactivation"
+      :draggable="item.draggable"
+      :resizable="item.resizable"
+      :minWidth="item.minWidth"
+      :lockAspectRatio="item.lockAspectRatio"
+    >
+      <div>根据不同的类型创建不同的图形</div>
     </DynoItem>
   </div>
 </template>
@@ -11,15 +28,9 @@ import { ref } from "vue";
 import { DynoItem } from "dyno-item";
 import "./drag.scss";
 import { stageConfig } from "@/store/stage";
-
-const w = ref(50);
-const h = ref(50);
+import { shapeList } from "@/store/shapes";
 </script>
 <script lang="ts">
-/**
- * todo:
- *
- * */
 export default {
   components: {
     DynoItem,

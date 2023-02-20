@@ -12,11 +12,19 @@ export interface IShapeProps {
     x: number,
     y: number,
     z: number,
+    axis: "x" | "y" | "both",
+    grid: [number, number],
+    /* 禁止用户选择里面的内容 */
+    disableUserSelect: boolean,
+    /* 点击外部关闭 */
+    preventDeactivation: boolean,
+    /* 显示的图标 */
+    icon: string,
     /* 初始化高度 */
     /* 最小宽度 */
-    minW: number,
+    minWidth: number,
     /* 最小宽度 */
-    minH: number,
+    minHeight: number,
     /* 是否为激活状态 */
     active: boolean,
     /* 是否允许拖拽 */
@@ -25,14 +33,6 @@ export interface IShapeProps {
     lockAspectRatio: boolean,
     /* 是否允许调整大小 */
     resizable: boolean,
-    /* 禁止在x轴上移动 */
-    disabledX: boolean,
-    /* 禁止在y轴上移动 */
-    disabledY: boolean,
-    /* 禁止修改宽度 */
-    disabledW: boolean,
-    /* 禁止修改高度 */
-    disabledH: boolean,
     /* 是否允许拖出框外 */
     parent: boolean,
     /* 控制手柄 */
@@ -49,6 +49,9 @@ export interface IShapeProps {
     classNameHandle: string,
     /* 调整大小中显示的类 */
     classNameResizing: string,
+
+    /* 是否显示图标 */
+    showIcon:boolean
 }
 
 export interface IShapeEvent {
