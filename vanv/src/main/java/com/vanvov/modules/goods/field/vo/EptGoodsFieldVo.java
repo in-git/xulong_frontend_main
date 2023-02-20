@@ -1,5 +1,6 @@
 package com.vanvov.modules.goods.field.vo;
 
+import com.alibaba.excel.annotation.ExcelIgnore;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
@@ -65,5 +66,9 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
     @ApiModelProperty("备注")
     @FieldExecuteAttr
     private String remark;
+
+    @ApiModelProperty("所属门店")
+    @ExcelIgnore
+    private Long deptId;
 
 }

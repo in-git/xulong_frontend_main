@@ -231,7 +231,6 @@ public class EptFirmwareController {
             // 对应尺寸的所有版本
             String key = entry.getKey();
             String[] strings = key.split("_");
-            //noinspection unchecked
             EptFirmware firmware = iEptFirmwareService.lambdaQuery().select(EptFirmware::getFwFile, EptFirmware::getFwVersion).eq(EptFirmware::getResolutionId, strings[1]).orderByDesc(EptFirmware::getFwVersion).last("limit 1").one();
             String desc = resolutionService.lambdaQuery().select(EptResolution::getDescription).eq(EptResolution::getResolutionId, strings[1]).oneOpt().map(EptResolution::getDescription).orElse("[Not Description]");
             // 没有对应的尺寸固件

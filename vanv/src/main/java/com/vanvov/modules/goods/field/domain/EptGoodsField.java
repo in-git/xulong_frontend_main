@@ -51,6 +51,11 @@ public class EptGoodsField implements Serializable {
     private String isDel;
 
     /**
+     * 门店
+     */
+    private Long deptId;
+
+    /**
      * 创建者
      */
     @TableField(fill = FieldFill.INSERT)

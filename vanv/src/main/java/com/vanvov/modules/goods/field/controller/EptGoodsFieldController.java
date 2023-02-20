@@ -3,6 +3,7 @@ package com.vanvov.modules.goods.field.controller;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
@@ -71,6 +72,7 @@ public class EptGoodsFieldController {
     /**
      * 新增商品字段
      */
+    @GenParamValue(scope = true)
     @ApiOperation("新增商品字段")
     @PreAuthorize("@ss.hasPermi('goods:field:add')")
     @PostMapping
@@ -79,7 +81,7 @@ public class EptGoodsFieldController {
             throw new CustomException("商品字段添加失败");
         }
         // 重置商品扩展属性
-        goodsUtils.upgradeFields();
+        goodsUtils.upgradeFields(vo.getDeptId());
         return vo;
     }
 
@@ -94,7 +96,7 @@ public class EptGoodsFieldController {
             throw new CustomException("商品字段修改失败");
         }
         // 重置商品扩展属性
-        goodsUtils.upgradeFields();
+        goodsUtils.upgradeFields(vo.getDeptId());
         return vo;
     }
 

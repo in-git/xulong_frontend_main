@@ -284,7 +284,7 @@ public class ModuleServiceImpl implements IModuleService {
         // 商品属性
         final List<String> strings = goodsUtils.goodsFields();
         // 商品扩展属性
-        final Map<String, Long> expandFields = goodsUtils.goodsExpandFields();
+        final Map<String, Long> expandFields = goodsUtils.goodsExpandFields(goods.get(0).getDeptId());
 
         return goods.stream().collect(Collectors.toMap(EptGoods::getGoodsId, eptGoods -> {
             Map<String, Object> obj = new HashMap<>();

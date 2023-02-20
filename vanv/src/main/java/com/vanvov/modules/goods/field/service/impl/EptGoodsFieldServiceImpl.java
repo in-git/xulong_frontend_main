@@ -3,6 +3,7 @@ package com.vanvov.modules.goods.field.service.impl;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.mapper.EptGoodsFieldMapper;
 import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
@@ -25,6 +26,7 @@ public class EptGoodsFieldServiceImpl extends ServiceImpl<EptGoodsFieldMapper, E
      *
      * @param vo 查询条件
      */
+    @GenParamValue(scope = true)
     @Override
     public IPage<EptGoodsFieldVo> mListPage(EptGoodsFieldVo vo) {
         IPage<EptGoodsFieldVo> page = new Page<>();
