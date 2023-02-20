@@ -10,7 +10,7 @@
         @mouseleave="item.showIcon = false"
       >
         <div>
-          <x-icon :name="item.icon"></x-icon>
+          <x-icon :name="item.icon" class="mr-2"></x-icon>
           {{ item.type }}
         </div>
         <div v-show="item.showIcon" class="flex gc-2">
@@ -24,7 +24,7 @@
 
 <script setup lang="ts">
 import { IShapeProps } from "@/interface/IShape";
-import { selectSet, shapeList } from "@/store/shapes";
+import { addIdInSet, selectSet, shapeList } from "@/store/shapes";
 
 /* 从外部引入  */
 
@@ -34,8 +34,7 @@ import { selectSet, shapeList } from "@/store/shapes";
  * */
 type ShapConfigType = IShapeProps & { [key: string]: any };
 const selectItem = (item: ShapConfigType) => {
-  selectSet.value.clear();
-  selectSet.value.add(item.id);
+  addIdInSet(item);
 };
 
 /**
@@ -55,12 +54,13 @@ const mouseenter = (item: ShapConfigType) => {
   li {
     line-height: 32px;
     border: 1px solid transparent;
+    margin-bottom: 1px;
     &:hover {
       border: 1px solid $primary;
     }
   }
   li.active {
-    background-color: $secondary;
+    background-color: rgb(229, 244, 255);
     border: 1px solid transparent;
   }
 }

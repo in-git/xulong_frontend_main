@@ -9,7 +9,6 @@ $gap-line: 24px;
 $line-height: 32px;
 $height: 32px;
 
-
 /* 小圆角，用于标签tag,按钮 */
 $radius-small: 4px;
 /* 中圆角 */
@@ -24,13 +23,7 @@ $radius-large: 12px;
 /* 主题色 */
 $primary: var(--primary);
 // $secondary: lighten(var($primary), 80%);
-$secondary: #e8e8fa;
+$secondary: var(--secondary);
 /* 副标题的颜色 */
 $subtitle: #999;
-
-.text-primary {
-    color: $primary;
-}
-.text-secondary {
-    color: $primary;
-}
+$blue:var(--blue)

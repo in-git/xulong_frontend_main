@@ -1,6 +1,6 @@
 <template>
   <div class="content-shortcut px-4">
-    <ul class="flex gc-4 justify-between align-center nav-ul" >
+    <ul class="flex gc-4 justify-between align-center nav-ul">
       <li
         v-for="item in allShapeNav"
         class="px-1"
@@ -8,14 +8,12 @@
         @click.self="selectNav(item)"
         @mouseenter="item.showSubItems = true"
         @mouseleave="item.showSubItems = false"
-
       >
         <!-- 子属性 -->
         <div class="sub-list" v-show="item.showSubItems">
           <div
             v-for="v in item.children"
             class="px-2 flex justify-between"
-
             @click="execEvent(v, item)"
           >
             <div>
@@ -98,13 +96,19 @@ const closeSubItems = (item: IShapeNavConfigProps) => {
   .sub-list {
     position: absolute;
     bottom: calc(100%);
-    background-color: #121211;
+    background-color: #1f1f1f;
     line-height: 42px;
     text-align: left;
     color: white;
+    overflow: hidden;
     border-radius: $radius-small;
     width: 200px;
     z-index: 10;
+    div {
+      &:hover {
+        background-color: #3d3d3d;
+      }
+    }
   }
 }
 </style>
