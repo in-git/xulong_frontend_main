@@ -1,3 +1,5 @@
+import { IColor } from './IStage'
+
 export enum ShapeTypeEnum {
     rect = "rect"
 }
@@ -18,9 +20,6 @@ export interface IShapeProps {
     disableUserSelect: boolean,
     /* 点击外部关闭 */
     preventDeactivation: boolean,
-    /* 显示的图标 */
-    icon: string,
-    /* 初始化高度 */
     /* 最小宽度 */
     minWidth: number,
     /* 最小宽度 */
@@ -50,8 +49,6 @@ export interface IShapeProps {
     /* 调整大小中显示的类 */
     classNameResizing: string,
 
-    /* 是否显示图标 */
-    showIcon:boolean
 }
 
 export interface IShapeEvent {
@@ -69,4 +66,14 @@ export interface IShapeEvent {
     resizeStart: Function,
     /* 调整大小结束时触发 */
     resizeEnd: Function,
+}
+
+/* 通用导航接口 */
+export interface IShapeNavConfigProps {
+    /* 是否显示图标 */
+    showIcon: boolean
+    backgroundColor: IColor
+    icon: string,
+    title: string,
+    children?: []
 }

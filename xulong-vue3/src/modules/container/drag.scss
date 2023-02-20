@@ -1,4 +1,5 @@
 $wh: 12px;
+$offset: 6px;
 .drag-cancel:hover {
     cursor: not-allowed;
 }
@@ -18,14 +19,18 @@ $wh: 12px;
     box-sizing: border-box;
 }
 
-.active {
+// .active {
+//     border: 1px solid $primary;
+// }
+
+/* 没有选中的组件，默认灰色 */
+.drag-item {
+    border: 1px solid #ddd;
+}
+/* 激活后的组件 */
+.drag-active{
     border: 1px solid $primary;
 }
-
-.dragging {
-    border: 1px dashed $primary !important;
-}
-
 .handle {
     box-sizing: border-box;
     position: absolute;
@@ -34,6 +39,7 @@ $wh: 12px;
     border: 1px solid $primary;
     background-color: $primary;
     z-index: 999;
+    border-radius: 50%;
 }
 /* 右上 */
 .handle-tl {
@@ -60,7 +66,7 @@ $wh: 12px;
 .handle-ml {
     top: 0;
     top: 6px;
-    height:  calc(100% - 12px);
+    height: calc(100% - 12px);
     width: 2px;
     left: -1px;
     background-color: transparent;

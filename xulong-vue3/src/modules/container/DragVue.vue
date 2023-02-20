@@ -17,8 +17,10 @@
       :resizable="item.resizable"
       :minWidth="item.minWidth"
       :lockAspectRatio="item.lockAspectRatio"
+      className="drag-item"
+      classNameActive="drag-active"
     >
-      <div>{{ item.type }}</div>
+      <div v-show="item.type === 'rect'"></div>
     </DynoItem>
   </div>
 </template>

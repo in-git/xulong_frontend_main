@@ -1,20 +1,30 @@
+import { ref } from 'vue';
+import { IColor } from './../interface/IStage';
 import { nanoid } from 'nanoid';
-import { IShapeProps, ShapeTypeEnum } from './../interface/IShape';
+import { IShapeNavConfigProps, IShapeProps, ShapeTypeEnum } from './../interface/IShape';
 /**
  * todo:获取属性
  *
  * */
+
+/* 导出用于创建导航的矩形图标 */
+export const rectNavConfig: IShapeNavConfigProps = {
+    icon: "square",
+    title: '矩形',
+    showIcon: false,
+    backgroundColor: IColor.WHITE
+}
 /* 需要通过方法将其居中显示 */
-export let rectConfig: IShapeProps = {
+export let rectConfig: IShapeProps & IShapeNavConfigProps = {
     x: 10,
     y: 10,
     w: 40,
     h: 40,
-    icon: "square",
+
     type: ShapeTypeEnum.rect,
     disableUserSelect: true,
-    preventDeactivation: true,
-    title: '',
+    preventDeactivation: false,
+
     axis: "both",
     grid: [1, 1],
     id: nanoid(),
@@ -26,12 +36,13 @@ export let rectConfig: IShapeProps = {
     lockAspectRatio: false,
     resizable: true,
     parent: true,
-    showIcon: false,
+
     handles: [],
     classNameDraggable: '',
     classNameResizable: '',
     classNameDragging: '',
     classNameActive: '',
     classNameHandle: '',
-    classNameResizing: ''
+    classNameResizing: '',
+    ...rectNavConfig
 }
