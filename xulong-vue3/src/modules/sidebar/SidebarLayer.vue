@@ -4,7 +4,7 @@
       <li
         v-for="item in shapeList"
         class="flex justify-between px-4 cursor-pointer"
-        :class="{ active: active.has(item.id) }"
+        :class="{ active: selectSet.has(item.id) }"
         @click="selectItem(item)"
         @mouseenter="mouseenter(item)"
         @mouseleave="item.showIcon = false"
@@ -24,19 +24,17 @@
 
 <script setup lang="ts">
 import { IShapeProps } from "@/interface/IShape";
-import { shapeList } from "@/store/shapes";
-import { ref } from "vue";
+import { selectSet, shapeList } from "@/store/shapes";
 
 /* 从外部引入  */
-const active = ref(new Set());
 
 /**
  * todo: 选择图层时触发，点击需要激活对应的组件
  *
  * */
 const selectItem = (item: IShapeProps) => {
-  active.value.clear();
-  active.value.add(item.id);
+  selectSet.value.clear();
+  selectSet.value.add(item.id);
 };
 
 /**

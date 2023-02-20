@@ -1,3 +1,4 @@
+import { nanoid } from 'nanoid';
 import { IShapeProps, ShapeTypeEnum } from './../interface/IShape';
 /**
  * todo:获取属性
@@ -16,7 +17,7 @@ export let rectConfig: IShapeProps = {
     title: '',
     axis: "both",
     grid: [1, 1],
-    id: '',
+    id: nanoid(),
     z: 0,
     minWidth: 0,
     minHeight: 0,

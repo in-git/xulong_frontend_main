@@ -18,7 +18,7 @@
       :minWidth="item.minWidth"
       :lockAspectRatio="item.lockAspectRatio"
     >
-      <div>根据不同的类型创建不同的图形</div>
+      <div>{{ item.type }}</div>
     </DynoItem>
   </div>
 </template>
