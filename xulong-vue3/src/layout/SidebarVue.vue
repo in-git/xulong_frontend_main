@@ -1,5 +1,5 @@
 <template>
-  <div class="layout-sidebar relative">
+  <div class="layout-sidebar relative pl-4">
     <!-- 分隔线 -->
     <div class="left-divider" @mousedown="mousedown"></div>
 

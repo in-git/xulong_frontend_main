@@ -15,7 +15,7 @@
 import { stageConfig } from "@/store/stage";
 import { range } from "@/utils/utils";
 import { computed, onMounted, onUnmounted, ref } from "vue";
-import DragVue from "../modules/container/DragVue.vue";
+import DragVue from "./DragVue.vue";
 
 /**
  * todo: 鼠标按下,实现整个画布的拖拽逻辑
@@ -97,13 +97,12 @@ const mousedown = (event: MouseEvent) => {
   let ox = event.x - offset.value.left;
   let oy = event.y - offset.value.top;
   const mousemove = (evt: MouseEvent) => {
-    offset.value.top = range(
-      evt.y - oy,
+    offset.value.top = range(evt.y - oy, 0, innerHeight - stageConfig.value.h);
+    offset.value.left = range(
+      evt.x - ox,
       0,
-      innerHeight - stageConfig.value.h - 48
+      offset.value.maxWidth - stageConfig.value.w
     );
-    offset.value.left =
-      range(evt.x - ox, 0, offset.value.maxWidth - stageConfig.value.w)
   };
   const mouseup = (evt: MouseEvent) => {
     window.removeEventListener("mouseup", mouseup);
@@ -121,9 +120,10 @@ const style = computed(() => {
   return {
     width: stageConfig.value.w + "px",
     height: stageConfig.value.h + "px",
-    left: offset.value.left + "px",
-    top: offset.value.top + "px",
-    transform: `scale(${stageConfig.value.scale})`,
+    left: offset.value.left / stageConfig.value.scale + "px",
+    top: offset.value.top / stageConfig.value.scale + "px",
+    zoom: stageConfig.value.scale,
+    // transform: `scale(${stageConfig.value.scale})`,
     backgroundColor: stageConfig.value.backgroundColor,
   };
 });
@@ -133,12 +133,11 @@ const style = computed(() => {
 .layout-content {
   background-color: #f8f8f8;
   min-width: 750px;
-  // overflow: hidden;
+  overflow: hidden;
   width: 100%;
 }
 .canvas {
   box-shadow: 0 0 25px #acacac27;
   position: absolute;
-  z-index: 100;
 }
 </style>

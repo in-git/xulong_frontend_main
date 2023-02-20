@@ -10,8 +10,8 @@
   },
   "dependencies": {
     "bootstrap-icons": "^1.10.3",
+    "dyno-item": "^0.0.9",
     "in-less": "^1.2.5",
-    "konva": "^8.4.2",
     "nanoid": "^4.0.1",
     "pinia": "^2.0.30",
     "pinia-plugin-persistedstate": "^3.0.2",

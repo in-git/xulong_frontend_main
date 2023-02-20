@@ -90,8 +90,8 @@
           :loading="exportLoading"
           @click="handleExport"
           v-hasPermi="['sendqueue:sendqueue:export']"
-          >{{ tc["导出"] }}</el-button
         >
+          {{ tc["导出"] }}</el-button>
       </el-col>
       <right-toolbar
         :showSearch.sync="showSearch"
@@ -186,7 +186,7 @@
       >
         <template slot-scope="scope">
           <!-- <span>{{ tc[statusList[scope.row.status]] }}</span> -->
-          <span>{{ tc[statusList[scope.row.status]]  }}</span>
+          <span>{{ tc[statusList[scope.row.status]] }}</span>
         </template>
       </el-table-column>
       <el-table-column

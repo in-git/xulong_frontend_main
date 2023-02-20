@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import HeaderVue from "./HeaderVue.vue";
-import ContentVue from "./ContentVue.vue";
+import ContentVue from "../modules/container/ContentVue.vue";
 import SidebarVue from "./SidebarVue.vue";
 import PropsVue from "./PropsVue.vue";
 import { ref } from "vue";

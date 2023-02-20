@@ -2,7 +2,7 @@
   <div class="layout-header">
     <div class="flex justify-between align-center">
       <div class="flex flex-1">
-        <div class="mr-4 flex gc-1 x-button px-3">
+        <div class="mr-4 flex gc-1 x-button px-4">
           <x-icon name="house"></x-icon>
           <span>返回</span>
         </div>
@@ -29,7 +29,6 @@ import ShapeTools from "@/modules/header/ShapeTools.vue";
 .layout-header {
   line-height: 48px;
   height: 48px;
-  padding: 0 var(--module-gap-normal);
   background-color: #333;
   color: white;
 }

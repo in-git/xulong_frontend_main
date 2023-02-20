@@ -1,38 +1,29 @@
 <template>
   <div class="drag-parent relative w-100 h-100">
-    <div id="container"></div>
+    <DynoItem :parent="true" :w="w" :h="h" :scale="stageConfig.scale">
+      一些属性
+    </DynoItem>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from "vue";
-import { currentLayer, currentStage, currentTransformer } from "@/store/shapes";
+import {  ref } from "vue";
+import { DynoItem } from "dyno-item";
+import "dyno-item/dist/dyno-item.common.css";
 import { stageConfig } from "@/store/stage";
-import Konva from "konva";
-onMounted(() => {
-  currentStage.value = new Konva.Stage({
-    container: "container",
-    width: stageConfig.value.w,
-    height: stageConfig.value.h,
-  });
-  currentLayer.value = new Konva.Layer();
-  currentTransformer.value = new Konva.Transformer();
-  currentStage.value.add(currentLayer.value);
-  currentLayer.value.add(currentTransformer.value);
-});
 
+const w = ref(50);
+const h = ref(50);
+</script>
+<script lang="ts">
 /**
- * todo: 鼠标按下事件，准备拖拽生成图形
+ * todo:
  *
  * */
-const mousedown = () => {};
-onMounted(() => {
-  addEventListener("mousedown", mousedown);
-});
-
-onUnmounted(() => {
-  addEventListener("mousedown", mousedown);
-});
+export default {
+  components: {
+    DynoItem,
+  },
+};
 </script>
-
 <style></style>
