@@ -186,7 +186,7 @@
       >
         <template slot-scope="scope">
           <!-- <span>{{ tc[statusList[scope.row.status]] }}</span> -->
-          <span>{{  statusList[scope.row.status] }}</span>
+          <span>{{ tc[statusList[scope.row.status]]  }}</span>
         </template>
       </el-table-column>
       <el-table-column
