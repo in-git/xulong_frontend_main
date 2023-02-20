@@ -1,11 +1,11 @@
 <template>
-  <div class="layout-sidebar relative pl-4">
+  <div class="layout-sidebar relative h-100">
     <!-- 分隔线 -->
     <div class="left-divider" @mousedown="mousedown"></div>
     <div class="sidebar-header">
       <div class="flex border-bottom">
         <div
-          class="px-2 cursor-pointer"
+          class="pr-2 cursor-pointer pl-4"
           v-for="item in navList"
           :class="{ active: item.active }"
           @click="selectNav(item)"
@@ -14,17 +14,13 @@
         </div>
       </div>
     </div>
-    <div>
-      <SidebarHeader></SidebarHeader>
-    </div>
-    <div>
-      <component :is="currentComponent"></component>
-    </div>
+
+    <!--动态组件  -->
+    <component class="mt-2 h-100" :is="currentComponent"></component>
   </div>
 </template>
 
 <script setup lang="ts">
-import SidebarHeader from "@/modules/sidebar/SidebarHeader.vue";
 import { ref, markRaw } from "vue";
 import SidebarLayer from "@/modules/sidebar/SidebarLayer.vue";
 import SidebarAsstes from "@/modules/sidebar/SidebarAsstes.vue";
