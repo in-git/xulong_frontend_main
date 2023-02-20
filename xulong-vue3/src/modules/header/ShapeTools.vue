@@ -72,7 +72,7 @@ const selectShape = (item: shapeType) => {
       top: calc(100% + 10px);
       width: 100px;
       left: 50%;
-      border-radius:$radius-small;
+      border-radius: $radius-small;
       color: white;
       background-color: #333;
       z-index: 10;

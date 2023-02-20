@@ -21,7 +21,7 @@ $radius-large: 12px;
 *
 * */
 /* 主题色 */
-$primary: #48cae4;
+$primary: var(--primary);
 // $secondary: lighten(var($primary), 80%);
 $secondary: #7fdbee;
 /* 副标题的颜色 */

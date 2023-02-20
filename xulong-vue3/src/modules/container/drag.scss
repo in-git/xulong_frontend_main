@@ -12,18 +12,18 @@ $wh: 12px;
 }
 
 .vdr {
-    border: 1px dashed lightgreen;
+    border: 1px solid $primary;
     touch-action: none;
     position: absolute;
     box-sizing: border-box;
 }
 
 .active {
-    border: 1px solid lime;
+    border: 1px solid $primary;
 }
 
 .dragging {
-    border: 1px dashed lime !important;
+    border: 1px dashed $primary !important;
 }
 
 .handle {
