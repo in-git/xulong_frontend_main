@@ -1,22 +1,10 @@
 <template>
   <div class="layout-sidebar relative h-100">
-    <!-- 分隔线 -->
     <div class="left-divider" @mousedown="mousedown"></div>
-    <div class="sidebar-header">
-      <div class="flex border-bottom">
-        <div
-          class="pr-2 cursor-pointer pl-4"
-          v-for="item in navList"
-          :class="{ active: item.active }"
-          @click="selectNav(item)"
-        >
-          {{ item.title }}
-        </div>
-      </div>
-    </div>
-
-    <!--动态组件  -->
-    <component class="mt-2 h-100" :is="currentComponent"></component>
+    <x-tabbar
+      :navList="navList"
+      v-model:component="currentComponent"
+    ></x-tabbar>
   </div>
 </template>
 
@@ -100,20 +88,6 @@ const mousedown = (e: MouseEvent) => {
     top: 0;
     left: 100%;
     z-index: 10;
-  }
-
-  .sidebar-header {
-    white-space: nowrap;
-    line-height: $line-height;
-
-    .border-bottom {
-      border-bottom: 1px solid #eee;
-    }
-  }
-  .active {
-    border: none;
-    border-bottom: 1px solid $primary;
-    font-weight: 600;
   }
 }
 </style>

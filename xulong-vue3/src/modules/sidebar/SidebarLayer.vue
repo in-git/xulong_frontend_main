@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import { IShapeProps } from "@/interface/IShape";
+import { IShapeProps } from "@/interface/shape/IShape";
 import { addIdInSet, selectSet, shapeList } from "@/store/shapes";
 
 /* 从外部引入  */

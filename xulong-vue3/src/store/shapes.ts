@@ -1,5 +1,5 @@
 import { nanoid } from 'nanoid';
-import { IShapeProps } from './../interface/IShape';
+import { IShapeProps } from '../interface/shape/IShape';
 import { ref } from 'vue';
 import { rectConfig, shapeProps } from './shape.config';
 

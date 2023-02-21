@@ -28,11 +28,9 @@ var keydown = (e: KeyboardEvent) => {
 
         /* 车系哦啊 */
         if (e.key === 'z') {
-            console.log("撤销");
             unredo.redo()
         }
         if (e.key === 'y') {
-            console.log("反撤销");
             unredo.undo()
         }
 

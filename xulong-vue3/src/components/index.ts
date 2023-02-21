@@ -1,7 +1,8 @@
 import { App } from 'vue'
 import icon from "./icons/index.vue"
-import solidDiv from "./div/index.vue"
-let components = [icon,solidDiv]
+import xdiv from "./div/index.vue"
+import tabbar from "./tabbar/index.vue"
+let components = [icon,xdiv,tabbar]
 /**
  * todo: 导出所有组件
  *

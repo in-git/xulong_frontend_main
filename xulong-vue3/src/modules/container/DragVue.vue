@@ -42,7 +42,7 @@ import { DynoItem } from "dyno-item";
 import "./drag.scss";
 import { stageConfig } from "@/store/stage";
 import { addIdInSet, currentShape, selectSet, shapeList } from "@/store/shapes";
-import { IShapeProps } from "@/interface/IShape";
+import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
 import { unredo } from '@/store/undo.redo';
 

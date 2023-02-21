@@ -1,5 +1,5 @@
-import { IShapeProps } from './IShape';
-import { IColor } from './IStage';
+import { IShapeProps } from '../shape/IShape';
+import { IColor } from '../shape/IStage';
 
 
 /* 矩形类 */

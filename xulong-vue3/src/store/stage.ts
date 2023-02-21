@@ -1,6 +1,6 @@
-import { IStage, IColor } from './../interface/IStage';
 import { ref } from 'vue';
 import { nanoid } from "nanoid"
+import { IStage, IColor } from '@/interface/shape/IStage';
 export const stageConfig = ref<IStage>({
     w: 240,
     h: 128,

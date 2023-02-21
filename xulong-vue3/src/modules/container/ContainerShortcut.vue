@@ -46,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import { IShapeNavConfigProps } from "@/interface/IShape";
+import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { allShapeNav } from "@/store/shape.config";
 /**
  * todo: 选择触发

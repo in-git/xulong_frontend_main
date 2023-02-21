@@ -1,7 +1,7 @@
 import { reactive, ref } from 'vue';
-import { IColor } from './../interface/IStage';
+import { IColor } from '../interface/shape/IStage';
 import { nanoid } from 'nanoid';
-import { IShapeNavConfigProps, IShapeProps, ShapeTypeEnum } from './../interface/IShape';
+import { IShapeNavConfigProps, IShapeProps, ShapeTypeEnum } from '../interface/shape/IShape';
 import { createRect } from './events/shape.create';
 /**
  * todo:获取属性
