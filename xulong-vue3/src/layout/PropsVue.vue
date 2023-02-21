@@ -63,6 +63,7 @@ const mousedown = (e: MouseEvent) => {
 <style lang="scss" scoped>
 .layout-props {
   background-color: white;
+
   .right-divider {
     height: 100%;
     background-color: #eee;

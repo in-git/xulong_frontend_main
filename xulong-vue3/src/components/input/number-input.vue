@@ -3,12 +3,12 @@
     <div class="inner px-2 justify-between">
       <label class="text-12" :for="id">{{ title }}</label>
       <input
-        type="text"
+        type="number"
         :id="id"
-        @input="onInput"
-        @change="$emit('onChange', value)"
-        v-model="value"
+        @change="onInput"
+        v-model.lazy="value"
         :disabled="disabled"
+        @keydown.enter="onInput"
       />
     </div>
   </div>
@@ -17,9 +17,9 @@
 <script setup lang="ts">
 import { nanoid } from "nanoid";
 import { onMounted, ref } from "vue";
-const emits = defineEmits(["update:value", "onInput", "onChange"]);
+const emits = defineEmits(["update:value", "onChange"]);
 const props = defineProps({
-  value: [String, Number],
+  value: Number,
   title: String,
   disabled: Boolean,
 });
@@ -34,7 +34,7 @@ onMounted(() => {
  *
  * */
 const onInput = () => {
-  emits("onInput", value.value);
+  emits("onChange", value.value);
   emits("update:value", value.value);
 };
 </script>
@@ -50,25 +50,31 @@ export default {
 
 <style lang="scss" scoped>
 .x-complex-input {
+  width: 100px;
   .inner {
     border: 1px solid transparent;
-    line-height: 32px;
+    line-height: $form-height;
     border-radius: $radius-small;
+    white-space: nowrap;
     &:hover {
       border: 1px solid #eee;
     }
   }
   label {
-    width: 30px;
     display: inline-block;
     color: #aaa;
+    width: 32px;
   }
   input {
+    background: none;
     border: none;
+    outline: none;
     width: $input-width;
     font-size: 12px;
+    padding: 0;
     &:active {
       border: none;
+      outline: none;
     }
   }
 }

@@ -21,7 +21,6 @@
 </template>
 
 <script setup lang="ts">
-import ShapeTools from "@/modules/header/ShapeTools.vue";
 </script>
 
 <style lang="scss" scoped>

@@ -1,6 +1,6 @@
 <template>
   <div class="x-checkbox align-center justify-between cursor-pointer px-2">
-    <label :for="id" class="mr-2"> {{ title }} </label>
+    <label :for="id" class="mr-2 text-999"> {{ title }} </label>
     <input type="checkbox" :id="id" v-model="value" @input="onChange"/>
   </div>
 </template>

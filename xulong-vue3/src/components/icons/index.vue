@@ -52,7 +52,7 @@ export default {
   width: 24px;
   background-color: transparent;
   height: 24px;
-  .rotate-45::before {
+  .rotate-45 i::before {
     transform: rotate(45deg);
   }
 }

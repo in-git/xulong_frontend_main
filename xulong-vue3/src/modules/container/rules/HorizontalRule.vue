@@ -24,7 +24,7 @@ const style = computed(() => {
   };
 });
 const comW = computed(() => {
-  if (props.width) return props.width / 10;
+  if (props.width) return Math.ceil(props.width / 10);
 });
 </script>
 

@@ -26,7 +26,7 @@ export default {
 };
 </script>
 <script setup lang="ts">
-import { INavType } from '@/interface/component/ITabbar';
+import { INavType } from "@/interface/component/ITabbar";
 import { onMounted, ref } from "vue";
 const emit = defineEmits(["update:component"]);
 const component = ref();
@@ -48,12 +48,10 @@ const selectNav = (item: INavType) => {
   emit("update:component");
   component.value = item.component;
 };
-
 </script>
 
 <style lang="scss" scoped>
 .sidebar-header {
-  white-space: nowrap;
   line-height: $line-height;
 
   .border-bottom {

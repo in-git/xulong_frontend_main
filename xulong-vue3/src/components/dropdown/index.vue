@@ -1,6 +1,9 @@
 <template>
-  <div class="x-dropdown cursor-pointer px-1 relative" v-clickoutside="close">
-    <div class="w-100 flex justify-between px-1 align-center" @click="show = true">
+  <div class="x-dropdown cursor-pointer relative" v-clickoutside="close">
+    <div
+      class="w-100 flex justify-between align-center drop-header px-2"
+      @click="show = true"
+    >
       <span class="text-12 text-333 dropdown-title">{{ comTitle }}</span>
       <x-icon name="caret-down-fill"></x-icon>
     </div>
@@ -34,7 +37,6 @@ const close = () => {
   show.value = false;
 };
 const comTitle = computed(() => {
-  console.log(props.value);
   if (!props.list || props.value === undefined) {
     return "未选择";
   }
@@ -64,11 +66,14 @@ export default {
 .x-dropdown {
   display: inline-block;
   color: #333;
-  width: 120px;
-  border: 1px solid transparent;
-  border-radius: $radius-small;
-  height: 32px;
-  line-height: 32px;
+  width: 100px;
+
+  // border-radius: $radius-small;
+  height: $form-height;
+  line-height: $form-height;
+  .drop-header {
+    border-bottom: 1px solid #ddd;
+  }
   .dropdown-title {
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -90,10 +95,6 @@ export default {
       }
     }
   }
-  &:hover {
-    border: 1px solid #eee;
-  }
-
   select {
     border: none;
     color: #333;

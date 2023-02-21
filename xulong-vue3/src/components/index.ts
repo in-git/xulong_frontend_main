@@ -4,7 +4,7 @@ import xdiv from "./div/index.vue"
 import tabbar from "./tabbar/index.vue"
 import collapse from "./collapse/index.vue"
 import listItem from "./list-item/index.vue"
-import complexInput from "./input/complex-input.vue"
+import complexInput from "./input/number-input.vue"
 import dropdown from "./dropdown/index.vue"
 import checkbox from "./checkbox/index.vue"
 export let components = [icon, xdiv, tabbar, collapse, listItem, complexInput, dropdown, checkbox]
