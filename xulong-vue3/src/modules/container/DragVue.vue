@@ -23,6 +23,7 @@
       @mouseup="mouseup"
       @dragging="dragging"
       @resizing="onResize"
+      v-show="item.show"
     >
       <div
         v-show="item.type === 'rect'"
@@ -77,18 +78,11 @@ const mouseup = () => {
  * todo: 调整大小触发
  *
  * */
-const onResize = (
-  left: number,
-  top: number,
-  width: number,
-  height: number
-) => {
-
+const onResize = (left: number, top: number, width: number, height: number) => {
   currentShape.value.x = left;
   currentShape.value.y = top;
   currentShape.value.w = width;
   currentShape.value.h = height;
-
 };
 </script>
 <script lang="ts">

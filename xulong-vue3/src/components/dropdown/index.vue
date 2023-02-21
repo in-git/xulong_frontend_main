@@ -1,6 +1,6 @@
 <template>
   <div class="x-dropdown cursor-pointer px-1 relative" v-clickoutside="close">
-    <div class="w-100 flex justify-between px-1" @click="show = true">
+    <div class="w-100 flex justify-between px-1 align-center" @click="show = true">
       <span class="text-12 text-333 dropdown-title">{{ comTitle }}</span>
       <x-icon name="caret-down-fill"></x-icon>
     </div>
@@ -79,6 +79,7 @@ export default {
     border: 1px solid #eee;
     width: 160%;
     left: 0%;
+    border-radius: $radius-small;
     top: calc(100% + 12px);
     li {
       color: white;

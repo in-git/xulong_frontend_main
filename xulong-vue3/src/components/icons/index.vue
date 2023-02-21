@@ -1,5 +1,8 @@
 <template>
-  <span class="components-icon">
+  <span
+    class="components-icon align-center justify-center"
+    :style="{ backgroundColor: bg }"
+  >
     <i :class="[`bi-${name}`, klass]" :style="style"></i>
   </span>
 </template>
@@ -16,11 +19,13 @@ const props = defineProps({
   name: String,
   size: String,
   color: String,
-  nonActiveColor: String,
-  bg: String,
+  bg: {
+    type: String,
+    default: "transparent",
+  },
   rotate: {
     default: "0DEG",
-    type: [String,Number],
+    type: [String, Number],
   },
 });
 
@@ -43,6 +48,10 @@ export default {
 </script>
 <style lang="scss" scoped>
 .components-icon {
+  display: inline-flex;
+  width: 24px;
+  background-color: transparent;
+  height: 24px;
   .rotate-45::before {
     transform: rotate(45deg);
   }

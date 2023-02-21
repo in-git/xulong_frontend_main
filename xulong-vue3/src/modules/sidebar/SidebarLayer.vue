@@ -3,7 +3,7 @@
     <ul>
       <li
         v-for="item in shapeList"
-        class="flex justify-between px-4 cursor-pointer"
+        class="flex justify-between px-4 cursor-pointer align-center"
         :class="{ active: selectSet.has(item.id) }"
         @click="selectItem(item)"
         @mouseenter="mouseenter(item)"
@@ -14,8 +14,16 @@
           {{ item.type }}{{ item.id }}
         </div>
         <div v-show="item.showIcon" class="flex gc-2">
-          <x-icon name="eye" title="显示图层"></x-icon>
-          <x-icon name="trash" title="删除图层" bg="#eee"></x-icon>
+          <x-icon
+            :name="item.show ? 'eye' : 'eye-slash'"
+            title="显示/隐藏图层"
+            @click="toggleById(item.id)"
+          ></x-icon>
+          <x-icon
+            name="trash"
+            title="删除图层"
+            @click="deleteShapeById(item.id)"
+          ></x-icon>
         </div>
       </li>
     </ul>
@@ -24,6 +32,7 @@
 
 <script setup lang="ts">
 import { IShapeProps } from "@/interface/shape/IShape";
+import { deleteShapeById, toggleById } from "@/store/events/shape.actions";
 import { addIdInSet, selectSet, shapeList } from "@/store/shapes";
 
 /* 从外部引入  */

@@ -1,7 +1,7 @@
 <template>
   <div>
     <x-collapse expand title="基本配置" class="px-4">
-      <x-list-item class="justify-between flex">
+      <x-list-item>
         <x-complex-input
           title="宽"
           v-model:value="stageConfig.w"
@@ -32,7 +32,6 @@ import { stageConfig } from "@/store/stage";
 import { ref } from "vue";
 const value = ref(0);
 
-const showRules = ref(false);
 const list = ref([
   {
     title: "尺寸A",

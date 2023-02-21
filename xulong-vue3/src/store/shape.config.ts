@@ -37,7 +37,7 @@ export const shapeProps: IShapeProps = {
     y: 10,
     w: 40,
     h: 40,
-
+    show: true,
     disableUserSelect: true,
     preventDeactivation: false,
 
