@@ -39,4 +39,5 @@ export interface IStage {
     referenceLineColor: string,
     /* 画布旋转 */
     rotate: number,
+    draggable:boolean
 }

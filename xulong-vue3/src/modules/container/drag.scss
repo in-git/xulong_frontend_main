@@ -17,6 +17,7 @@ $offset: 6px;
     touch-action: none;
     position: absolute;
     box-sizing: border-box;
+    margin: 0;
 }
 
 // .active {
@@ -26,9 +27,16 @@ $offset: 6px;
 /* 没有选中的组件，默认灰色 */
 .drag-item {
     border: 1px solid #ddd;
+
+    /* 包含边距总共一起的宽度 */
+
+    [data-shape] {
+        width: calc(100% - 2px);
+        height: calc(100% - 2px);
+    }
 }
 /* 激活后的组件 */
-.drag-active{
+.drag-active {
     border: 1px solid $primary;
 }
 .handle {
@@ -40,6 +48,7 @@ $offset: 6px;
     background-color: $primary;
     z-index: 999;
     border-radius: 50%;
+    margin: 0;
 }
 /* 右上 */
 .handle-tl {
@@ -78,7 +87,7 @@ $offset: 6px;
     height: calc(100% - 12px);
     top: 6px;
     width: 2px;
-    right: -1px;
+    right: -2px;
     cursor: e-resize;
     background-color: transparent;
     border: none;

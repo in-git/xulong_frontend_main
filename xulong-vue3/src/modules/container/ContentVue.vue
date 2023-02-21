@@ -17,11 +17,6 @@ import { range } from "@/utils/utils";
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import DragVue from "./DragVue.vue";
 
-/**
- * todo: 鼠标按下,实现整个画布的拖拽逻辑
- *
- * */
-
 const offset = ref({
   left: 0,
   /* 偏移量 */
@@ -37,16 +32,15 @@ const offset = ref({
  *
  * */
 
-const canDrag = ref(false);
 const parentDom = ref();
 const keydown = (e: KeyboardEvent) => {
   if (e.key == " ") {
-    canDrag.value = true;
+    stageConfig.value.draggable = true;
   }
 };
 const keyup = (e: KeyboardEvent) => {
   if (e.key == " ") {
-    canDrag.value = false;
+    stageConfig.value.draggable = false;
   }
 };
 
@@ -93,7 +87,7 @@ const setChildCenter = () => {
 
 /* 鼠标按下 */
 const mousedown = (event: MouseEvent) => {
-  if (!canDrag.value) return;
+  if (!stageConfig.value.draggable) return;
   let ox = event.x - offset.value.left;
   let oy = event.y - offset.value.top;
   const mousemove = (evt: MouseEvent) => {

@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
 import { IShapeProps } from './../interface/IShape';
 import { ref } from 'vue';
-import { rectConfig } from './shape.config';
+import { rectConfig, shapeProps } from './shape.config';
 
 /* 核心列表 */
 export const shapeList = ref<Array<IShapeProps>>([])
@@ -17,21 +17,17 @@ export const selectSet = ref(new Set<string>);
  *
  * */
 export const addIdInSet = (item: IShapeProps) => {
-    console.log(mutipleSelectMode.value);
-
     if (mutipleSelectMode.value) {
         selectSet.value.add(item.id)
     }
     else {
-        console.log("1111");
-
         selectSet.value.clear()
         selectSet.value.add(item.id)
     }
 }
 
 /* 当前激活的绘图 */
-export const currentShapeType = ref()
+export const currentShape = ref<IShapeProps>(shapeProps)
 
 
 /**
