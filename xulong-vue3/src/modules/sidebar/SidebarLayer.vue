@@ -15,7 +15,7 @@
         </div>
         <div v-show="item.showIcon" class="flex gc-2">
           <x-icon name="eye" title="显示图层"></x-icon>
-          <x-icon name="trash" title="删除图层"></x-icon>
+          <x-icon name="trash" title="删除图层" bg="#eee"></x-icon>
         </div>
       </li>
     </ul>

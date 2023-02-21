@@ -12,16 +12,11 @@
 import { ref, markRaw } from "vue";
 import SidebarLayer from "@/modules/sidebar/SidebarLayer.vue";
 import SidebarAsstes from "@/modules/sidebar/SidebarAsstes.vue";
+import { INavType } from "@/interface/component/ITabbar";
 /* 当前激活的选项 */
 var currentComponent = markRaw(SidebarLayer);
 
-type _NavType = {
-  title: string;
-  icon?: string;
-  component: any;
-  active: boolean;
-};
-const navList = ref<Array<_NavType>>([
+const navList = ref<Array<INavType>>([
   {
     title: "图层",
     component: markRaw(SidebarLayer),
@@ -41,7 +36,7 @@ const emits = defineEmits(["update:leftFlex"]);
  * todo: 点击选择时，切换组件和菜单
  *
  * */
-const selectNav = (item: _NavType) => {
+const selectNav = (item: INavType) => {
   navList.value.forEach((item) => (item.active = false));
   item.active = true;
   currentComponent = item.component;

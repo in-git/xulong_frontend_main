@@ -2,19 +2,29 @@
   <div class="layout-props relative">
     <!-- 分隔线 -->
     <div class="right-divider" @mousedown="mousedown"></div>
-
-    <div class="text-primary">实际内容</div>
-    <div>
-      Lorem ipsum, dolor sit amet consectetur adipisicing elit. Fuga vero
-      aperiam laudantium? Recusandae fugit nobis nihil, impedit, asperiores iste
-      eos veniam aliquid dolores voluptatem tenetur perspiciatis, eum optio
-      expedita laborum.
-    </div>
+    <x-tabbar :navList="navList" v-model:component="component"></x-tabbar>
   </div>
 </template>
 
 <script setup lang="ts">
+import { markRaw, ref } from "vue";
+import StageConfigVue from "@/modules/props/StageConfig.vue";
+import PropsConfig from "@/modules/props/PropsConfig.vue";
+import { INavType } from "@/interface/component/ITabbar";
 const emits = defineEmits(["update:rightFlex"]);
+const component = markRaw(StageConfigVue);
+const navList = ref<Array<INavType>>([
+  {
+    title: "画布配置",
+    component: markRaw(StageConfigVue),
+    active: true,
+  },
+  {
+    title: "组件配置",
+    component: markRaw(PropsConfig),
+    active: false,
+  },
+]);
 const props = defineProps({
   rightFlex: {
     type: Number,

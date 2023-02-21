@@ -26,12 +26,13 @@ export default {
 };
 </script>
 <script setup lang="ts">
+import { INavType } from '@/interface/component/ITabbar';
 import { onMounted, ref } from "vue";
 const emit = defineEmits(["update:component"]);
 const component = ref();
 const props = defineProps({
   navList: {
-    type: Array<_NavType>,
+    type: Array<INavType>,
     default: [],
   },
   component: {
@@ -41,18 +42,13 @@ const props = defineProps({
 onMounted(() => {
   component.value = props.component;
 });
-const selectNav = (item: _NavType) => {
+const selectNav = (item: INavType) => {
   props.navList.forEach((item) => (item.active = false));
   item.active = true;
   emit("update:component");
   component.value = item.component;
 };
-type _NavType = {
-  title: string;
-  icon?: string;
-  component: any;
-  active: boolean;
-};
+
 </script>
 
 <style lang="scss" scoped>
