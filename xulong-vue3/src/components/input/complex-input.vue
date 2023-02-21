@@ -65,7 +65,7 @@ export default {
   }
   input {
     border: none;
-    width: 40px;
+    width: $input-width;
     font-size: 12px;
     &:active {
       border: none;

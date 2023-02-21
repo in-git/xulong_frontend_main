@@ -1,5 +1,5 @@
 <template>
-  <div class="list-item">
+  <div class="list-item flex-wrap align-center">
     <slot></slot>
   </div>
 </template>
@@ -17,8 +17,9 @@ export default {
 
 <style lang="scss" scoped>
 .list-item {
-  height: 36px;
   line-height: 36px;
   font-size: 12px;
+  flex-wrap: wrap;
+  width: 100%;
 }
 </style>
