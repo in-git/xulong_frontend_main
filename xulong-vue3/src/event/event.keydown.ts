@@ -1,14 +1,54 @@
+import { stageConfig } from './../store/stage';
+import { currentShape } from './../store/shapes';
+import { deleteShapeById } from '@/store/events/shape.actions';
 import { createRect } from '@/store/events/shape.create';
 import { unredo } from '@/store/undo.redo';
 import { mutipleSelectMode, selectSet } from '../store/shapes';
 
 
-/* 创建组件的映射 */
-let keyMap: any = {
+/* 带ctrl的快捷键 */
+let ctrlMap: any = {
     /* 渲染矩形 */
     r() {
         createRect()
+    },
+    /* 撤销 */
+    z() {
+        unredo.redo()
+    },
+    /* 反撤销 */
+    y() {
+        unredo.undo()
+    },
+    /* 取消 */
+    Escape() {
+        selectSet.value.clear()
     }
+}
+
+/* 全局响应的快捷键 */
+let keyMap: any = {
+    Delete() {
+
+        deleteShapeById(currentShape.value.id)
+    },
+    /* 向上移动 */
+    ArrowUp() {
+        if (currentShape.value.y <= 0) return
+        currentShape.value.y--
+    },
+    ArrowRight() {
+        if (currentShape.value.x + currentShape.value.w >= stageConfig.value.w) return
+        currentShape.value.x++
+    },
+    ArrowLeft() {
+        if (currentShape.value.x <= 0) return
+        currentShape.value.x--
+    },
+    ArrowDown() {
+        if (currentShape.value.y + currentShape.value.h >= stageConfig.value.h) return
+        currentShape.value.y++
+    },
 }
 /**
  * todo:全局快捷键
@@ -16,29 +56,17 @@ let keyMap: any = {
  * */
 
 var keydown = (e: KeyboardEvent) => {
-
-
     if (e.ctrlKey) {   /* 多选模式 */
         if (!mutipleSelectMode.value) {
             mutipleSelectMode.value = !mutipleSelectMode.value;
         }
-
         e.preventDefault();
-        !!keyMap[e.key] && keyMap[e.key]();
-
-        /* 车系哦啊 */
-        if (e.key === 'z') {
-            unredo.redo()
-        }
-        if (e.key === 'y') {
-            unredo.undo()
-        }
+        !!ctrlMap[e.key] && ctrlMap[e.key]();
 
     }
-    if (e.key === 'Escape') {
-        /* 取消多选列表 */
-        selectSet.value.clear()
-    }
+    /* 直接响应的按键 */
+    !!keyMap[e.key] && keyMap[e.key]();
+
 
 }
 /**
