@@ -5,7 +5,14 @@
     ref="parentDom"
     @wheel="wheel"
   >
-    <div :left="offset.left" :top="offset.top" :style="style" class="canvas">
+    <div
+      :left="offset.left"
+      :top="offset.top"
+      :style="style"
+      class="canvas relative"
+    >
+      <HorizontalRule :width="stageConfig.w" />
+      <VerticalRule :height="stageConfig.h" />
       <DragVue />
     </div>
   </div>
@@ -16,6 +23,8 @@ import { stageConfig } from "@/store/stage";
 import { range } from "@/utils/utils";
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import DragVue from "./DragVue.vue";
+import HorizontalRule from "./rules/HorizontalRule.vue";
+import VerticalRule from "./rules/VerticalRule.vue";
 
 const offset = ref({
   left: 0,
@@ -131,7 +140,6 @@ const style = computed(() => {
   width: 100%;
 }
 .canvas {
-  box-shadow: 0 0 25px #acacac27;
   position: absolute;
 }
 </style>

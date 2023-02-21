@@ -6,7 +6,8 @@ import collapse from "./collapse/index.vue"
 import listItem from "./list-item/index.vue"
 import complexInput from "./input/complex-input.vue"
 import dropdown from "./dropdown/index.vue"
-let components = [icon, xdiv, tabbar, collapse, listItem, complexInput, dropdown]
+import checkbox from "./checkbox/index.vue"
+export let components = [icon, xdiv, tabbar, collapse, listItem, complexInput, dropdown, checkbox]
 
 /**
  * todo: 导出所有组件

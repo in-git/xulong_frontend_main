@@ -64,7 +64,7 @@ export default {
 .x-dropdown {
   display: inline-block;
   color: #333;
-  width: 90px;
+  width: 120px;
   border: 1px solid transparent;
   border-radius: $radius-small;
   height: 32px;

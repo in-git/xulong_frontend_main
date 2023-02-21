@@ -4,6 +4,7 @@
     <x-tabbar
       :navList="navList"
       v-model:component="currentComponent"
+      class="mt-2"
     ></x-tabbar>
   </div>
 </template>
