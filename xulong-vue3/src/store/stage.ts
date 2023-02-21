@@ -18,5 +18,6 @@ export const stageConfig = ref<IStage>({
     /* 实时参考线的颜色 */
     referenceLineColor: "blue",
     rotate: 0,
-    draggable:false
+    draggable: false,
+    showRule: true
 })

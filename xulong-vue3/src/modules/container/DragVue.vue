@@ -22,6 +22,7 @@
       @activated="activated(item)"
       @mouseup="mouseup"
       @dragging="dragging"
+      @resizing="onResize"
     >
       <div
         v-show="item.type === 'rect'"
@@ -44,7 +45,7 @@ import { stageConfig } from "@/store/stage";
 import { addIdInSet, currentShape, selectSet, shapeList } from "@/store/shapes";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
-import { unredo } from '@/store/undo.redo';
+import { computed } from "vue";
 
 /**
  * todo: 激活触发
@@ -70,6 +71,24 @@ const dragging = (x: number, y: number) => {
  * */
 const mouseup = () => {
   updateShape(currentShape.value);
+};
+
+/**
+ * todo: 调整大小触发
+ *
+ * */
+const onResize = (
+  left: number,
+  top: number,
+  width: number,
+  height: number
+) => {
+
+  currentShape.value.x = left;
+  currentShape.value.y = top;
+  currentShape.value.w = width;
+  currentShape.value.h = height;
+
 };
 </script>
 <script lang="ts">

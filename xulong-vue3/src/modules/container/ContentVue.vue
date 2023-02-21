@@ -11,8 +11,10 @@
       :style="style"
       class="canvas relative"
     >
-      <HorizontalRule :width="stageConfig.w" />
-      <VerticalRule :height="stageConfig.h" />
+      <div v-show="stageConfig.showRule">
+        <HorizontalRule :width="stageConfig.w" />
+        <VerticalRule :height="stageConfig.h" />
+      </div>
       <DragVue />
     </div>
   </div>
