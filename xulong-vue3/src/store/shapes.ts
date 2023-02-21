@@ -17,25 +17,12 @@ export const selectSet = ref(new Set<string>);
  *
  * */
 export const addIdInSet = (item: IShapeProps) => {
-    if (mutipleSelectMode.value) {
-        selectSet.value.add(item.id)
-    }
-    else {
+    if (!mutipleSelectMode.value) {
         selectSet.value.clear()
-        selectSet.value.add(item.id)
     }
+    selectSet.value.add(item.id)
 }
 
 /* 当前激活的绘图 */
 export const currentShape = ref<IShapeProps>(shapeProps)
-
-
-/**
- * todo: 创建一个矩形
- *
- * */
-export const createRect = () => {
-    rectConfig.id = nanoid()
-    shapeList.value.push({ ...rectConfig })
-}
 

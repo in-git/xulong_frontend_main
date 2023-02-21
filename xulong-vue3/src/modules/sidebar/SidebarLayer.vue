@@ -11,7 +11,7 @@
       >
         <div>
           <x-icon :name="item.icon" class="mr-2"></x-icon>
-          {{ item.type }}
+          {{ item.type }}{{ item.id }}
         </div>
         <div v-show="item.showIcon" class="flex gc-2">
           <x-icon name="eye" title="显示图层"></x-icon>

@@ -13,32 +13,38 @@
       :disableUserSelect="item.disableUserSelect"
       :active="selectSet.has(item.id)"
       :preventDeactivation="item.preventDeactivation"
-      :draggable="item.draggable&&!stageConfig.draggable"
+      :draggable="item.draggable && !stageConfig.draggable"
       :resizable="item.resizable"
       :minWidth="item.minWidth"
       :lockAspectRatio="item.lockAspectRatio"
       className="drag-item"
       classNameActive="drag-active"
       @activated="activated(item)"
+      @mouseup="mouseup"
+      @dragging="dragging"
     >
-      <div v-show="item.type === 'rect'" data-shape :style="{backgroundColor:item.backgroundColor}"></div>
+      <div
+        v-show="item.type === 'rect'"
+        data-shape
+        :style="{ backgroundColor: item.backgroundColor }"
+      ></div>
       <!-- position -->
-      <div class="shpae-position " v-show="item.id == currentShape.id" >
-        <div class="shape-width fixed">
-          w:{{ item.w }}
-        </div>
+      <div class="shpae-position" v-show="item.id == currentShape.id">
+        <div class="shape-width fixed">w:{{ item.w }}</div>
+        <div class="shape-height fixed">h:{{ item.h }}</div>
       </div>
     </DynoItem>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
 import { DynoItem } from "dyno-item";
 import "./drag.scss";
 import { stageConfig } from "@/store/stage";
 import { addIdInSet, currentShape, selectSet, shapeList } from "@/store/shapes";
 import { IShapeProps } from "@/interface/IShape";
+import { updateShape } from "@/store/events/shape.actions";
+import { unredo } from '@/store/undo.redo';
 
 /**
  * todo: 激活触发
@@ -49,6 +55,21 @@ const activated = (item: IShapeProps) => {
   var currentDom = document.getElementById(item.id);
   if (!currentDom) return;
   addIdInSet(item);
+};
+/**
+ * todo: 拖拽触发
+ *
+ * */
+const dragging = (x: number, y: number) => {
+  currentShape.value.x = x;
+  currentShape.value.y = y;
+};
+/**
+ * todo: 拖拽触发
+ *
+ * */
+const mouseup = () => {
+  updateShape(currentShape.value);
 };
 </script>
 <script lang="ts">
@@ -61,12 +82,26 @@ export default {
 <style lang="scss" scoped>
 .shpae-position {
   position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
   .shape-width {
     top: 100%;
     text-align: center;
     color: #999;
-    transform: scale(0.6) translateX(-50%);
+    width: 60px;
+    transform: translateX(-30px);
     left: 50%;
+    zoom: 0.5;
+  }
+  .shape-height {
+    left: calc(100% + 2px);
+    text-align: center;
+    color: #999;
+    writing-mode: vertical-rl;
+    top: 0;
+    height: 100%;
+    zoom: 0.5;
   }
 }
 </style>

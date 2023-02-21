@@ -1,21 +1,41 @@
-import { createRect, mutipleSelectMode, selectSet } from './../store/shapes';
+import { createRect } from '@/store/events/shape.create';
+import { unredo } from '@/store/undo.redo';
+import { mutipleSelectMode, selectSet } from '../store/shapes';
 
+
+/* 创建组件的映射 */
+let keyMap: any = {
+    /* 渲染矩形 */
+    r() {
+        createRect()
+    }
+}
 /**
  * todo:全局快捷键
  *
  * */
+
 var keydown = (e: KeyboardEvent) => {
-    let keyMap: any = {
-        /* 渲染矩形 */
-        r() {
-            createRect()
-        }
-    }
+
+
     if (e.ctrlKey) {   /* 多选模式 */
-        if (!mutipleSelectMode.value)
+        if (!mutipleSelectMode.value) {
             mutipleSelectMode.value = !mutipleSelectMode.value;
-        e.preventDefault()
-        !!keyMap[e.key] && keyMap[e.key]()
+        }
+
+        e.preventDefault();
+        !!keyMap[e.key] && keyMap[e.key]();
+
+        /* 车系哦啊 */
+        if (e.key === 'z') {
+            console.log("撤销");
+            unredo.redo()
+        }
+        if (e.key === 'y') {
+            console.log("反撤销");
+            unredo.undo()
+        }
+
     }
     if (e.key === 'Escape') {
         /* 取消多选列表 */
