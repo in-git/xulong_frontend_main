@@ -30,6 +30,7 @@
         :style="containerStyle"
         v-show="containerConfig.show"
         class="drag-container"
+        @mousedown="containerMousedown"
       ></div>
     </div>
   </div>
@@ -38,10 +39,10 @@
 <script setup lang="ts">
 import { IShapeProps } from "@/interface/shape/IShape";
 import { findShapeById } from "@/store/events/shape.actions";
-import { mutipleSelectMode, selectSet } from "@/store/shapes";
+import { currentShape, mutipleSelectMode, selectSet } from "@/store/shapes";
 import { stageConfig } from "@/store/stage";
 import { collide, range } from "@/utils/utils";
-import { computed, onMounted, onUnmounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
@@ -56,7 +57,6 @@ const offset = ref({
   ox: 0,
   oy: 0,
 });
-
 /**
  * todo:  框选区域
  *
@@ -95,15 +95,6 @@ const keyup = (e: KeyboardEvent) => {
   if (e.key == " ") {
     stageConfig.value.draggable = false;
   }
-};
-/**
- * todo: 当点击框选容器外部时，清除所有已选中的图形
- *
- * */
-const clearSet = () => {
-  console.log("run");
-
-  // containerConfig.value.show = false;
 };
 /**
  * todo: 滚动放大
@@ -146,23 +137,34 @@ const setChildCenter = () => {
   offset.value.maxWidth = parentRect.width;
 };
 
-/* 鼠标按下 */
+/**
+ * todo: 框选逻辑
+ *
+ * */
 const mousedown = (event: MouseEvent) => {
   let ox = event.x - offset.value.left;
   let oy = event.y - offset.value.top;
   var target = event.target as HTMLElement;
+  var isInTheDragBox = target.closest(".draggable");
+  var allowToSelect = target.closest(".drag-container");
   /* 如果是点在图形里面就取消框选 */
-
   if (!stageConfig.value.draggable) {
     /* 框选逻辑 */
     mutipleSelectMode.value = true; //打开多选,鼠标抬起关闭多选
-    selectionConfig.value.left = event.x;
-    selectionConfig.value.top = event.y;
-  }
 
+    /* 当没有点击到框选容器上，就关闭框选容器 */
+    if (!allowToSelect) {
+      containerConfig.value.show = false;
+      selectionConfig.value.left = event.x;
+      selectionConfig.value.top = event.y;
+      if (!isInTheDragBox) {
+        selectSet.value.clear();
+      }
+    }
+  }
+  /* 鼠标拖拽 */
   const mousemove = (evt: MouseEvent) => {
-    var isInTheDragBox = target.closest(".draggable");
-    var allowToSelect = target.closest(".drag-container");
+    /* 当鼠标不在组件中点击才能进行框选 */
     if (!isInTheDragBox && !allowToSelect && selectionConfig.value.width > 5) {
       selectionConfig.value.show = true;
     }
@@ -233,7 +235,8 @@ const mousedown = (event: MouseEvent) => {
         if (isCollision) {
           selectSet.value.add(id);
         } else {
-          selectSet.value.delete(id);
+          /* 保留位置 */
+          // selectSet.value.delete(id);
         }
       });
     }
@@ -252,21 +255,22 @@ const mousedown = (event: MouseEvent) => {
       if (!shape) return;
       attrList.push(shape);
     });
+    var { scale } = stageConfig.value;
     /* 获取所有的属性 */
     var minXSet = attrList.reduce((arr, item, key) => {
-      arr.push(item.x);
+      arr.push(item.x * scale);
       return arr;
     }, [] as any);
     var maxXSet = attrList.reduce((arr, item, key) => {
-      arr.push(item.x + item.w);
+      arr.push((item.x + item.w) * scale);
       return arr;
     }, [] as any);
     var minYSet = attrList.reduce((arr, item, key) => {
-      arr.push(item.y);
+      arr.push(item.y * scale);
       return arr;
     }, [] as any);
     var maxYSet = attrList.reduce((arr, item, key) => {
-      arr.push(item.y + item.h);
+      arr.push((item.y + item.h) * scale);
       return arr;
     }, [] as any);
     containerConfig.value.left = Math.min(...minXSet);
@@ -280,7 +284,6 @@ const mousedown = (event: MouseEvent) => {
     } else {
       containerConfig.value.show = false;
     }
-
     window.removeEventListener("mouseup", mouseup);
     window.removeEventListener("mousemove", mousemove);
   };
@@ -288,6 +291,67 @@ const mousedown = (event: MouseEvent) => {
   window.addEventListener("mouseup", mouseup);
 };
 
+/**
+ * todo: 框选容器被按下,准备拖拽
+ *
+ * */
+const containerMousedown = (event: MouseEvent) => {
+  var { w, h, scale } = stageConfig.value;
+  let x = containerConfig.value.left;
+  let y = containerConfig.value.top;
+  var beforeMove = Array.from(selectSet.value);
+  const mousemove = (evt: MouseEvent) => {
+    var ox = evt.x - event.x + x;
+    var oy = evt.y - event.y + y;
+    containerConfig.value.left = range(
+      ox,
+      0,
+      w * scale - containerConfig.value.width
+    );
+    containerConfig.value.top = range(
+      oy,
+      0,
+      h * scale - containerConfig.value.height
+    );
+
+    var items = Array.from(selectSet.value);
+
+    let _ox = evt.x - event.x;
+    items.forEach((id, index) => {
+      /* 当前选中的元素之一 */
+      var item = findShapeById(id);
+
+      /* 记录了之前的所有信息 */
+      var beforeSelf = findShapeById(beforeMove[index]);
+
+      if (!item || !beforeSelf) return;
+      console.log(beforeSelf.x, _ox);
+      // item.x = beforeSelf.x + _ox;
+      // console.log("A实际移动=", item.x);
+      // console.log("ox=", _ox);
+      // console.log("beforeSelf.x=", beforeSelf.x);
+    });
+  };
+
+  const mouseup = (evt: MouseEvent) => {
+    window.removeEventListener("mouseup", mouseup);
+    window.removeEventListener("mousemove", mousemove);
+  };
+  window.addEventListener("mousemove", mousemove);
+  window.addEventListener("mouseup", mouseup);
+};
+
+/**
+ * todo: watch监听属性
+ *
+ * */
+
+/* 监听框选内容 */
+watch(selectSet.value, (value) => {
+  if (value.size === 0) {
+    containerConfig.value.show = false;
+  }
+});
 /**
  * todo: 核心样式
  *

@@ -18,7 +18,7 @@ export class UndoManager {
     }
     undo() {
         if (this.index >= 50) {
-            this.history.slice(0, 1)
+            this.history.shift()
         }
         else if (this.index < this.history.length - 1) {
             this.index++

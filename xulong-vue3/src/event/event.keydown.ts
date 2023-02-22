@@ -29,8 +29,10 @@ let ctrlMap: any = {
 /* 全局响应的快捷键 */
 let keyMap: any = {
     Delete() {
-
-        deleteShapeById(currentShape.value.id)
+        Array.from(selectSet.value).forEach(id => {
+            deleteShapeById(id)
+        })
+        selectSet.value.clear()
     },
     /* 向上移动 */
     ArrowUp() {
