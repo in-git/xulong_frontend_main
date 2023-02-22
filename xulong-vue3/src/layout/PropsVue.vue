@@ -19,7 +19,7 @@ const emits = defineEmits(["update:rightFlex"]);
 const component = markRaw(StageConfigVue);
 const navList = ref<Array<INavType>>([
   {
-    title: "画布配置",
+    title: "常用配置",
     component: markRaw(StageConfigVue),
     active: true,
   },

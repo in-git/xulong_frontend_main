@@ -24,4 +24,14 @@ export const addIdInSet = (item: IShapeProps) => {
 
 /* 当前激活的绘图 */
 export const currentShape = ref<IShapeProps>(shapeProps)
+/* 是否显示控制手柄 */
+export const showHandler=ref(false)
 
+/* 框选后的容器的样式 */
+export const dragBoxConfig = ref({
+    left: 0,
+    top: 0,
+    width: 0,
+    height: 0,
+    show: false,
+  });

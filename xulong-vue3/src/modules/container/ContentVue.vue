@@ -28,7 +28,7 @@
       <!-- 拖拽容器，当框选中多个元素后显示 -->
       <div
         :style="containerStyle"
-        v-show="containerConfig.show"
+        v-show="dragBoxConfig.show"
         class="drag-container"
         @mousedown="containerMousedown"
       ></div>
@@ -39,10 +39,15 @@
 <script setup lang="ts">
 import { IShapeProps } from "@/interface/shape/IShape";
 import { findShapeById } from "@/store/events/shape.actions";
-import { mutipleSelectMode, selectSet } from "@/store/shapes";
+import {
+  dragBoxConfig,
+  mutipleSelectMode,
+  selectSet,
+  showHandler,
+} from "@/store/shapes";
 import { stageConfig } from "@/store/stage";
 import { collide, range } from "@/utils/utils";
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
@@ -63,14 +68,7 @@ const offset = ref({
  * */
 /* 框选的dom */
 const selection = ref();
-/* 框选后的容器的样式 */
-const containerConfig = ref({
-  left: 0,
-  top: 0,
-  width: 0,
-  height: 0,
-  show: false,
-});
+
 /* 框选样式 */
 const selectionConfig = ref({
   left: 0,
@@ -97,24 +95,37 @@ const keyup = (e: KeyboardEvent) => {
   }
 };
 /**
- * todo: 滚动放大
+ * todo: 1. 滚动放大
+ *       2. 控制手柄大小
  *
  * */
 const wheel = (e: WheelEvent) => {
   e.preventDefault();
-  containerConfig.value.show = false;
+  dragBoxConfig.value.show = false;
   if (e.deltaY > 0) {
     stageConfig.value.scale += 0.05;
   } else {
     stageConfig.value.scale -= 0.05;
   }
+  /* 缩放手柄 */
+  var handlers = document.querySelectorAll(".handle");
+  Array.from(handlers).forEach((dom) => {
+    var el = dom as HTMLElement;
+    console.log(el.style.width);
+    // var { width, height } = el.getBoundingClientRect();
 
+    // el.style.width = width * stageConfig.value.scale + "px";
+    // el.style.height = width * stageConfig.value.scale + "px";
+  });
   offset.value.ox = e.x;
   offset.value.oy = e.y;
 };
 
 /* 初始化居中，监听键盘事件 */
 onMounted(() => {
+  /* 设置父容器的基本信息 */
+  var parent = parentDom.value as HTMLDivElement;
+  if (!parent) return;
   setChildCenter();
   window.addEventListener("keydown", keydown);
   window.addEventListener("keyup", keyup);
@@ -134,6 +145,7 @@ const setChildCenter = () => {
   var parentRect = parent.getBoundingClientRect();
   offset.value.left = parentRect.width / 2 - stageConfig.value.w / 2;
   offset.value.top = parentRect.height / 2 - stageConfig.value.h / 2;
+
   offset.value.maxWidth = parentRect.width;
 };
 
@@ -142,6 +154,8 @@ const setChildCenter = () => {
  *
  * */
 const mousedown = (event: MouseEvent) => {
+  /* 释放手柄 */
+  showHandler.value = false;
   let ox = event.x - offset.value.left;
   let oy = event.y - offset.value.top;
   var target = event.target as HTMLElement;
@@ -154,7 +168,7 @@ const mousedown = (event: MouseEvent) => {
 
     /* 当没有点击到框选容器上，就关闭框选容器 */
     if (!allowToSelect) {
-      containerConfig.value.show = false;
+      dragBoxConfig.value.show = false;
       selectionConfig.value.left = event.x;
       selectionConfig.value.top = event.y;
       if (!isInTheDragBox) {
@@ -236,10 +250,10 @@ const mousedown = (event: MouseEvent) => {
         if (!current) return;
         if (isCollision) {
           selectSet.value.add(id);
-
-          current.lock = true;
+          // current.lock = true;
+          showHandler.value = true;
         } else {
-          current.lock = false;
+          // current.lock = false;
           /* 保留位置 */
           // selectSet.value.delete(id);
         }
@@ -278,16 +292,16 @@ const mousedown = (event: MouseEvent) => {
       arr.push((item.y + item.h) * scale);
       return arr;
     }, [] as any);
-    containerConfig.value.left = Math.min(...minXSet);
-    containerConfig.value.width = Math.max(...maxXSet) - Math.min(...minXSet);
-    containerConfig.value.top = Math.min(...minYSet);
-    containerConfig.value.height = Math.max(...maxYSet) - Math.min(...minYSet);
+    dragBoxConfig.value.left = Math.min(...minXSet);
+    dragBoxConfig.value.width = Math.max(...maxXSet) - Math.min(...minXSet);
+    dragBoxConfig.value.top = Math.min(...minYSet);
+    dragBoxConfig.value.height = Math.max(...maxYSet) - Math.min(...minYSet);
 
     /* 打开框选容器 */
     if (selectSet.value.size >= 2) {
-      containerConfig.value.show = true;
+      dragBoxConfig.value.show = true;
     } else {
-      containerConfig.value.show = false;
+      dragBoxConfig.value.show = false;
     }
     window.removeEventListener("mouseup", mouseup);
     window.removeEventListener("mousemove", mousemove);
@@ -304,7 +318,7 @@ const mousedown = (event: MouseEvent) => {
  * */
 const containerMousedown = (event: MouseEvent) => {
   var { w, h, scale } = stageConfig.value;
-  var { left, width, height, top } = containerConfig.value;
+  var { left, width, height, top } = dragBoxConfig.value;
   var offsetList = Array.from(selectSet.value).map((id) => {
     var item = findShapeById(id) as any;
     return {
@@ -320,12 +334,12 @@ const containerMousedown = (event: MouseEvent) => {
     var ox = mx + left;
     var oy = my + top;
 
-    containerConfig.value.left = range(
+    dragBoxConfig.value.left = range(
       ox,
       0,
       stageConfig.value.w * scale - width
     );
-    containerConfig.value.top = range(
+    dragBoxConfig.value.top = range(
       oy,
       0,
       stageConfig.value.h * scale - height
@@ -361,7 +375,7 @@ const containerMousedown = (event: MouseEvent) => {
 /* 监听框选内容 */
 watch(selectSet.value, (value) => {
   if (value.size === 0) {
-    containerConfig.value.show = false;
+    dragBoxConfig.value.show = false;
   }
 });
 /**
@@ -389,10 +403,10 @@ const selectionStyle = computed(() => {
 });
 const containerStyle = computed(() => {
   return {
-    left: containerConfig.value.left / stageConfig.value.scale + "px",
-    top: containerConfig.value.top / stageConfig.value.scale + "px",
-    width: containerConfig.value.width / stageConfig.value.scale + "px",
-    height: containerConfig.value.height / stageConfig.value.scale + "px",
+    left: dragBoxConfig.value.left / stageConfig.value.scale + "px",
+    top: dragBoxConfig.value.top / stageConfig.value.scale + "px",
+    width: dragBoxConfig.value.width / stageConfig.value.scale + "px",
+    height: dragBoxConfig.value.height / stageConfig.value.scale + "px",
   };
 });
 </script>

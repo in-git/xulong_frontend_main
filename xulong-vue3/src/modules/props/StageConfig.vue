@@ -1,6 +1,17 @@
 <template>
   <div>
-    <x-collapse expand title="基本配置" class="px-4">
+    <x-list-item class="px-4" :disabled="!dragBoxConfig.show" hasBorder>
+      <x-icon
+        :name="item.icon"
+        v-for="item in alignList"
+        @click="item.event()"
+        :title="item.desc"
+        class="cursor-pointer"
+      ></x-icon>
+    </x-list-item>
+
+    <!-- 对画布的配置 -->
+    <x-collapse expand title="画布配置" class="px-4">
       <x-list-item>
         <x-complex-input
           title="宽"
@@ -34,6 +45,8 @@
 </template>
 
 <script lang="ts" setup>
+import { findShapeById } from "@/store/events/shape.actions";
+import { dragBoxConfig, selectSet } from "@/store/shapes";
 import { stageConfig } from "@/store/stage";
 import { onMounted, ref } from "vue";
 const value = ref(0);
@@ -41,6 +54,7 @@ var w = ref(0);
 onMounted(() => {
   w.value = stageConfig.value.w;
 });
+
 /* 对输入的宽度进行校验 */
 const changeWidth = (value: number) => {
   if (value <= 100 || value > 1500) {
@@ -56,6 +70,62 @@ const list = ref([
   {
     title: "尺寸B",
     value: 1,
+  },
+]);
+
+const alignList = ref([
+  {
+    icon: "align-top",
+    desc: "顶部对齐",
+    event() {
+      var selectItems = Array.from(selectSet.value);
+      selectItems.forEach((id) => {
+        var current = findShapeById(id);
+        if (!current) return;
+        current.y = dragBoxConfig.value.top / stageConfig.value.scale;
+      });
+    },
+  },
+  {
+    icon: "align-bottom",
+    desc: "底部对齐",
+    event() {
+      var selectItems = Array.from(selectSet.value);
+      selectItems.forEach((id) => {
+        var current = findShapeById(id);
+        if (!current) return;
+        current.y =   dragBoxConfig.value.top / stageConfig.value.scale +
+          dragBoxConfig.value.height / stageConfig.value.scale -
+          current.h;
+      });
+    },
+  },
+  {
+    icon: "align-start",
+    desc: "左对齐",
+    event() {
+      var selectItems = Array.from(selectSet.value);
+      selectItems.forEach((id) => {
+        var current = findShapeById(id);
+        if (!current) return;
+        current.x = dragBoxConfig.value.left / stageConfig.value.scale;
+      });
+    },
+  },
+  {
+    icon: "align-end",
+    desc: "左对齐",
+    event() {
+      var selectItems = Array.from(selectSet.value);
+      selectItems.forEach((id) => {
+        var current = findShapeById(id);
+        if (!current) return;
+        current.x =
+          dragBoxConfig.value.left / stageConfig.value.scale +
+          dragBoxConfig.value.width / stageConfig.value.scale -
+          current.w;
+      });
+    },
   },
 ]);
 </script>

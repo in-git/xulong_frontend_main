@@ -25,7 +25,7 @@
       :data-id="item.id"
       :draggable="item.draggable && !stageConfig.draggable && !item.lock"
       :resizable="item.resizable && !item.lock"
-      :classNameHandle="item.lock ? 'hidden-handle' : 'handle'"
+      :classNameHandle="showHandler? 'hidden-handle' : 'handle'"
     >
       <div
         v-show="item.type === 'rect'"
@@ -45,10 +45,9 @@
 import { DynoItem } from "dyno-item";
 import "./drag.scss";
 import { stageConfig } from "@/store/stage";
-import { addIdInSet, currentShape, selectSet, shapeList } from "@/store/shapes";
+import { addIdInSet, currentShape, selectSet, shapeList, showHandler } from "@/store/shapes";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
-import { computed } from "vue";
 
 /**
  * todo: 激活触发

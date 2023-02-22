@@ -1,4 +1,4 @@
-import { ref } from 'vue';
+import { ref, reactive } from 'vue';
 import { nanoid } from "nanoid"
 import { IStage, IColor } from '@/interface/shape/IStage';
 export const stageConfig = ref<IStage>({
@@ -6,9 +6,9 @@ export const stageConfig = ref<IStage>({
     h: 128,
     id: nanoid(),
     backgroundColor: IColor.WHITE,
-    scale: 1,
+    scale: 1.6,
     rotate: 0,
     draggable: false,
     showRule: true,
-    customSize:false
+    customSize: false
 })

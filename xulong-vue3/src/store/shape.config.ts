@@ -69,7 +69,7 @@ export let rectConfig: IShapeProps & IShapeNavConfigProps = {
 
 
 
-
+/* 导出所有图形的导航,底部工具栏 */
 export const allShapeNav = reactive([
     rectNavConfig
 ])
