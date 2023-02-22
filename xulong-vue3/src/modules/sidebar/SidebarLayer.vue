@@ -3,17 +3,17 @@
     <ul>
       <li
         v-for="item in shapeList"
-        class="flex justify-between px-4 cursor-pointer align-center"
+        class="flex justify-between px-4 cursor-pointer align-center text-nowrap"
         :class="{ active: selectSet.has(item.id) }"
         @click="selectItem(item)"
         @mouseenter="mouseenter(item)"
         @mouseleave="item.showIcon = false"
       >
         <div>
-          <x-icon :name="item.icon" class="mr-2"></x-icon>
-          {{ item.type }}{{ item.id }}
+          <x-icon :name="item.icon" class="mr-1"></x-icon>
+          {{ item.type }}-{{ item.id.slice(0, 12) }}
         </div>
-        <div v-show="item.showIcon" class="flex gc-2">
+        <div v-show="item.showIcon" class="flex">
           <x-icon
             :name="item.show ? 'eye' : 'eye-slash'"
             title="显示/隐藏图层"
@@ -58,8 +58,10 @@ const mouseenter = (item: ShapConfigType) => {
 
 <style lang="scss" scoped>
 .sidebar-layers {
-  height: calc(100% - 90px);
-  overflow-y: auto;
+  ul {
+    height: calc(100vh - 72px);
+    overflow-y: auto;
+  }
   li {
     line-height: 32px;
     border: 1px solid transparent;
