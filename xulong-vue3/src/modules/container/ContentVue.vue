@@ -36,6 +36,8 @@
 </template>
 
 <script setup lang="ts">
+import { IShapeProps } from "@/interface/shape/IShape";
+import { findShapeById } from "@/store/events/shape.actions";
 import { mutipleSelectMode, selectSet } from "@/store/shapes";
 import { stageConfig } from "@/store/stage";
 import { collide, range } from "@/utils/utils";
@@ -94,7 +96,15 @@ const keyup = (e: KeyboardEvent) => {
     stageConfig.value.draggable = false;
   }
 };
+/**
+ * todo: 当点击框选容器外部时，清除所有已选中的图形
+ *
+ * */
+const clearSet = () => {
+  console.log("run");
 
+  // containerConfig.value.show = false;
+};
 /**
  * todo: 滚动放大
  *
@@ -152,8 +162,8 @@ const mousedown = (event: MouseEvent) => {
 
   const mousemove = (evt: MouseEvent) => {
     var isInTheDragBox = target.closest(".draggable");
-
-    if (!isInTheDragBox && selectionConfig.value.width > 5) {
+    var allowToSelect = target.closest(".drag-container");
+    if (!isInTheDragBox && !allowToSelect && selectionConfig.value.width > 5) {
       selectionConfig.value.show = true;
     }
     /* 整个画布拖拽的逻辑 */
@@ -217,11 +227,13 @@ const mousedown = (event: MouseEvent) => {
         };
         /* 碰撞检测，如果碰到了，就加入到选中的集合中 */
         var isCollision = collide(subRect, selectionRect);
+        /* 当检测到冲突 */
+        var id = dom.getAttribute("data-id");
+        if (!id) return;
         if (isCollision) {
-          var id = dom.getAttribute("data-id");
-          if (id) {
-            selectSet.value.add(id);
-          }
+          selectSet.value.add(id);
+        } else {
+          selectSet.value.delete(id);
         }
       });
     }
@@ -232,6 +244,43 @@ const mousedown = (event: MouseEvent) => {
     selectionConfig.value.height = 0;
     selectionConfig.value.show = false; /* 隐藏框选框 */
     mutipleSelectMode.value = false; /* 释放多选 */
+
+    var selectItems = Array.from(selectSet.value);
+    let attrList: Array<IShapeProps> = [];
+    selectItems.forEach((id) => {
+      var shape = findShapeById(id);
+      if (!shape) return;
+      attrList.push(shape);
+    });
+    /* 获取所有的属性 */
+    var minXSet = attrList.reduce((arr, item, key) => {
+      arr.push(item.x);
+      return arr;
+    }, [] as any);
+    var maxXSet = attrList.reduce((arr, item, key) => {
+      arr.push(item.x + item.w);
+      return arr;
+    }, [] as any);
+    var minYSet = attrList.reduce((arr, item, key) => {
+      arr.push(item.y);
+      return arr;
+    }, [] as any);
+    var maxYSet = attrList.reduce((arr, item, key) => {
+      arr.push(item.y + item.h);
+      return arr;
+    }, [] as any);
+    containerConfig.value.left = Math.min(...minXSet);
+    containerConfig.value.width = Math.max(...maxXSet) - Math.min(...minXSet);
+    containerConfig.value.top = Math.min(...minYSet);
+    containerConfig.value.height = Math.max(...maxYSet) - Math.min(...minYSet);
+
+    /* 打开框选容器 */
+    if (selectSet.value.size >= 2) {
+      containerConfig.value.show = true;
+    } else {
+      containerConfig.value.show = false;
+    }
+
     window.removeEventListener("mouseup", mouseup);
     window.removeEventListener("mousemove", mousemove);
   };
@@ -250,7 +299,6 @@ const style = computed(() => {
     left: offset.value.left / stageConfig.value.scale + "px",
     top: offset.value.top / stageConfig.value.scale + "px",
     zoom: stageConfig.value.scale,
-    // transform: `scale(${stageConfig.value.scale})`,
     backgroundColor: stageConfig.value.backgroundColor,
   };
 });
@@ -289,5 +337,8 @@ const containerStyle = computed(() => {
   border: 1px solid $primary;
   background-color: #006eff15;
   position: fixed;
+}
+.drag-container {
+  position: absolute;
 }
 </style>

@@ -31,16 +31,16 @@ export const updateShape = (item: IShapeProps) => {
 
 /* 隐藏图形 */
 export const toggleById = (id: string) => {
-    var shape = getById(id)
+    var shape = findShapeById(id)
     if (!shape) return
     shape.show = !shape.show
 }
 
 /**
- * todo:
+ * todo:根据ID寻找图形的属性
  *
  * */
-const getById = (id: string): IShapeProps | undefined => {
+export const findShapeById = (id: string): IShapeProps | undefined => {
     return shapeList.value.find(e => {
         if (e.id === id) {
             return e
