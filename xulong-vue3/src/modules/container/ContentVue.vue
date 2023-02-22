@@ -39,7 +39,12 @@
 <script setup lang="ts">
 import { IShapeProps } from "@/interface/shape/IShape";
 import { findShapeById } from "@/store/events/shape.actions";
-import { currentShape, mutipleSelectMode, selectSet } from "@/store/shapes";
+import {
+  currentShape,
+  mutipleSelectMode,
+  selectSet,
+  shapeList,
+} from "@/store/shapes";
 import { stageConfig } from "@/store/stage";
 import { collide, range } from "@/utils/utils";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
@@ -102,7 +107,7 @@ const keyup = (e: KeyboardEvent) => {
  * */
 const wheel = (e: WheelEvent) => {
   e.preventDefault();
-
+  containerConfig.value.show=false
   if (e.deltaY > 0) {
     stageConfig.value.scale += 0.05;
   } else {
@@ -293,47 +298,79 @@ const mousedown = (event: MouseEvent) => {
 
 /**
  * todo: 框选容器被按下,准备拖拽
+ * 提示：逻辑复杂,尽量别优化改动
+ *      变量不可解构,否则不能检测到动态改变的宽高
  *
  * */
 const containerMousedown = (event: MouseEvent) => {
   var { w, h, scale } = stageConfig.value;
-  let x = containerConfig.value.left;
-  let y = containerConfig.value.top;
-  var beforeMove = Array.from(selectSet.value);
+  var { left, width, height, top } = containerConfig.value;
+  var offsetList = Array.from(selectSet.value).map((id) => {
+    var item = findShapeById(id) as any;
+    return {
+      x: item.x,
+      y: item.y,
+      ox: item.x - left / scale,
+      oy: item.y - top / scale,
+    };
+  });
   const mousemove = (evt: MouseEvent) => {
-    var ox = evt.x - event.x + x;
-    var oy = evt.y - event.y + y;
+    let mx = evt.x - event.x;
+    let my = evt.y - event.y;
+    var ox = mx + left;
+    var oy = my + top;
+
     containerConfig.value.left = range(
       ox,
       0,
-      w * scale - containerConfig.value.width
+      stageConfig.value.w  * scale - width
     );
     containerConfig.value.top = range(
       oy,
       0,
-      h * scale - containerConfig.value.height
+      stageConfig.value.h * scale - height
     );
 
     var items = Array.from(selectSet.value);
+    /* 备份 */
+    // if (ox < 0) {
+    //   items.forEach((id, index) => {
+    //     var current = findShapeById(id);
+    //     if (!current) return;
+    //     current.x = offsetList[index].ox;
+    //   });
+    //   return;
+    // } else {
+    //   items.forEach((id, index) => {
+    //     var current = findShapeById(id);
+    //     if (!current) return;
+    //     current.x = mx / scale + offsetList[index].x;
+    //   });
+    // }
 
-    let _ox = evt.x - event.x;
     items.forEach((id, index) => {
-      /* 当前选中的元素之一 */
-      var item = findShapeById(id);
+      var current = findShapeById(id);
+      if (!current) return;
+      var cx = mx / scale + offsetList[index].x;
+      var cy = my / scale + offsetList[index].y;
+      var minx = offsetList[index].ox;
+      var miny = offsetList[index].oy;
+      current.x = range(cx, minx, w - width / scale + offsetList[index].ox);
+      current.y = range(cy, miny, h - height / scale + offsetList[index].oy);
 
-      /* 记录了之前的所有信息 */
-      var beforeSelf = findShapeById(beforeMove[index]);
-
-      if (!item || !beforeSelf) return;
-      console.log(beforeSelf.x, _ox);
-      // item.x = beforeSelf.x + _ox;
-      // console.log("A实际移动=", item.x);
-      // console.log("ox=", _ox);
-      // console.log("beforeSelf.x=", beforeSelf.x);
     });
+    /* 勿删，未完成之前 */
+    // items.forEach((id, index) => {
+    //   var current = findShapeById(id);
+    //   if (!current) return;
+    //   var cx = (evt.x - event.x) / scale + offsetList[index].x;
+    //   var cy = (evt.y - event.y) / scale + offsetList[index].y;
+    //   current.x = cx;
+    //   current.y = cy;
+    // });
   };
 
-  const mouseup = (evt: MouseEvent) => {
+  const mouseup = () => {
     window.removeEventListener("mouseup", mouseup);
     window.removeEventListener("mousemove", mousemove);
   };
