@@ -21,16 +21,24 @@
       <div
         class="selection"
         :style="selectionStyle"
-        v-bind="selectionConfig"
         v-show="selectionConfig.show"
+        ref="selection"
+      ></div>
+
+      <!-- 拖拽容器，当框选中多个元素后显示 -->
+      <div
+        :style="containerStyle"
+        v-show="containerConfig.show"
+        class="drag-container"
       ></div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { mutipleSelectMode, selectSet } from "@/store/shapes";
 import { stageConfig } from "@/store/stage";
-import { range } from "@/utils/utils";
+import { collide, range } from "@/utils/utils";
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
@@ -47,7 +55,21 @@ const offset = ref({
   oy: 0,
 });
 
-/* 框选区域 */
+/**
+ * todo:  框选区域
+ *
+ * */
+/* 框选的dom */
+const selection = ref();
+/* 框选后的容器的样式 */
+const containerConfig = ref({
+  left: 0,
+  top: 0,
+  width: 0,
+  height: 0,
+  show: false,
+});
+/* 框选样式 */
 const selectionConfig = ref({
   left: 0,
   top: 0,
@@ -55,6 +77,7 @@ const selectionConfig = ref({
   height: 0,
   show: false,
 });
+// ====end====
 /**
  * todo: 当键盘按下的时候才能拖拽
  *
@@ -119,15 +142,20 @@ const mousedown = (event: MouseEvent) => {
   let oy = event.y - offset.value.top;
   var target = event.target as HTMLElement;
   /* 如果是点在图形里面就取消框选 */
-  var isInTheDragBox = target.closest(".draggable");
-  if (!stageConfig.value.draggable && !isInTheDragBox) {
+
+  if (!stageConfig.value.draggable) {
     /* 框选逻辑 */
-    selectionConfig.value.show = true;
+    mutipleSelectMode.value = true; //打开多选,鼠标抬起关闭多选
     selectionConfig.value.left = event.x;
     selectionConfig.value.top = event.y;
   }
 
   const mousemove = (evt: MouseEvent) => {
+    var isInTheDragBox = target.closest(".draggable");
+
+    if (!isInTheDragBox && selectionConfig.value.width > 5) {
+      selectionConfig.value.show = true;
+    }
     /* 整个画布拖拽的逻辑 */
     if (stageConfig.value.draggable) {
       offset.value.top = range(
@@ -163,12 +191,47 @@ const mousedown = (event: MouseEvent) => {
         selectionConfig.value.top = evt.y;
         selectionConfig.value.height = Math.abs(evt.y - event.y);
       }
+
+      var list = document.querySelectorAll("[data-id]");
+      var selectionDom = selection.value as HTMLDivElement;
+      var { scale } = stageConfig.value;
+      Array.from(list).forEach((dom) => {
+        var { x, y, width, height } = dom.getBoundingClientRect();
+        var {
+          x: x1,
+          y: y1,
+          width: w1,
+          height: h1,
+        } = selectionDom.getBoundingClientRect();
+        var subRect = {
+          x: scale * x,
+          y: scale * y,
+          width: scale * width,
+          height: scale * height,
+        };
+        var selectionRect = {
+          x: scale * x1,
+          y: scale * y1,
+          width: scale * w1,
+          height: scale * h1,
+        };
+        /* 碰撞检测，如果碰到了，就加入到选中的集合中 */
+        var isCollision = collide(subRect, selectionRect);
+        if (isCollision) {
+          var id = dom.getAttribute("data-id");
+          if (id) {
+            selectSet.value.add(id);
+          }
+        }
+      });
     }
   };
   const mouseup = (evt: MouseEvent) => {
+    /* 清空宽高，不然下次点击会显示出来 */
     selectionConfig.value.width = 0;
     selectionConfig.value.height = 0;
-    selectionConfig.value.show = false;
+    selectionConfig.value.show = false; /* 隐藏框选框 */
+    mutipleSelectMode.value = false; /* 释放多选 */
     window.removeEventListener("mouseup", mouseup);
     window.removeEventListener("mousemove", mousemove);
   };
@@ -200,6 +263,14 @@ const selectionStyle = computed(() => {
     height: selectionConfig.value.height / stageConfig.value.scale + "px",
   };
 });
+const containerStyle = computed(() => {
+  return {
+    left: containerConfig.value.left / stageConfig.value.scale + "px",
+    top: containerConfig.value.top / stageConfig.value.scale + "px",
+    width: containerConfig.value.width / stageConfig.value.scale + "px",
+    height: containerConfig.value.height / stageConfig.value.scale + "px",
+  };
+});
 </script>
 
 <style lang="scss" scoped>
@@ -213,7 +284,8 @@ const selectionStyle = computed(() => {
   position: absolute;
 }
 // 框选样式
-.selection {
+.selection,
+.drag-container {
   border: 1px solid $primary;
   background-color: #006eff15;
   position: fixed;

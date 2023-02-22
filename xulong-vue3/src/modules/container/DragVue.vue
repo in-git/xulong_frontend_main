@@ -24,6 +24,7 @@
       @dragging="dragging"
       @resizing="onResize"
       v-show="item.show"
+      :data-id="item.id"
     >
       <div
         v-show="item.type === 'rect'"

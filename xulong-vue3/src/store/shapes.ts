@@ -1,7 +1,6 @@
-import { nanoid } from 'nanoid';
 import { IShapeProps } from '../interface/shape/IShape';
 import { ref } from 'vue';
-import { rectConfig, shapeProps } from './shape.config';
+import { shapeProps } from './shape.config';
 
 /* 核心列表 */
 export const shapeList = ref<Array<IShapeProps>>([])

@@ -173,3 +173,29 @@ export const formatDate = (time?: Date) => {
     sec;
   return newTime;
 }
+
+
+/**
+ * todo: 碰撞检测
+ *
+ * */
+type position = { x: number; width: number; y: number; height: number; }
+export const collide = function (rect1:position, rect2: position) {
+  var maxX, maxY, minX, minY;
+  maxX =
+    rect1.x + rect1.width >= rect2.x + rect2.width
+      ? rect1.x + rect1.width
+      : rect2.x + rect2.width;
+  maxY =
+    rect1.y + rect1.height >= rect2.y + rect2.height
+      ? rect1.y + rect1.height
+      : rect2.y + rect2.height;
+  minX = rect1.x <= rect2.x ? rect1.x : rect2.x;
+  minY = rect1.y <= rect2.y ? rect1.y : rect2.y;
+
+  if (maxX - minX <= rect1.width + rect2.width && maxY - minY <= rect1.height + rect2.height) {
+    return true;
+  } else {
+    return false;
+  }
+};
