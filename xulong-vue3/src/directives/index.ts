@@ -7,6 +7,7 @@ import { loading } from "./loading"
 import { clickoutside } from "./clickoutside"
 import { ellipsis } from "./ellipsis"
 import { tooltip } from "./tooltip"
+import "./directives.scss"
 export default {
     install(app: App) {
         copy(app)

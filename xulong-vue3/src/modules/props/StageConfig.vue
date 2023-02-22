@@ -15,6 +15,7 @@
         ></x-complex-input>
         <x-checkbox
           title="自定义"
+          v-tooltip.top="'使用自定义属性将无法预览'"
           v-model:value="stageConfig.customSize"
         ></x-checkbox>
         <!-- 是否显示标尺 -->

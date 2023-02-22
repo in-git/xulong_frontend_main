@@ -1,6 +1,5 @@
 import { filterBoolean } from './../utils/utils';
 import { App } from "vue";
-import { getTextWidth } from '@/utils/canvas.utils';
 export let tooltip = (app: App) => {
     app.directive('tooltip', {
         beforeMount(el: HTMLElement, binding) {
