@@ -1,0 +1,128 @@
+$wh: 12px;
+$offset: 6px;
+.drag-cancel:hover {
+    cursor: not-allowed;
+}
+
+.drag-handle,
+.drag-cancel {
+    padding: 6px;
+    margin: 6px;
+    background-color: #ccc;
+    border: 2px solid;
+}
+
+.vdr {
+    border: 1px solid $primary;
+    touch-action: none;
+    position: absolute;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+// .active {
+//     border: 1px solid $primary;
+// }
+
+/* 没有选中的组件，默认灰色 */
+.drag-item {
+    border: 1px solid #ddd;
+
+    /* 包含边距总共一起的宽度 */
+
+    [data-shape] {
+        width: calc(100% - 2px);
+        height: calc(100% - 2px);
+    }
+}
+/* 激活后的组件 */
+.drag-active {
+    border: 1px solid $primary;
+}
+.handle {
+    box-sizing: border-box;
+    position: absolute;
+    width: $wh;
+    height: $wh;
+    border: 1px solid $primary;
+    background-color: $primary;
+    z-index: 999;
+    border-radius: 50%;
+    margin: 0;
+}
+/* 右上 */
+.handle-tl {
+    top: -6px;
+    left: -6px;
+    cursor: nw-resize;
+}
+/* 上中 */
+.handle-tm {
+    width: 100%;
+    cursor: n-resize;
+    height: 2px;
+    left: 6px;
+    background-color: transparent;
+    border: none;
+}
+/* 右上 */
+.handle-tr {
+    top: -6px;
+    right: -6px;
+    cursor: ne-resize;
+}
+/* 中左 */
+.handle-ml {
+    top: 0;
+    top: 6px;
+    height: calc(100% - 12px);
+    width: 2px;
+    left: -1px;
+    background-color: transparent;
+    border: none;
+    cursor: w-resize;
+}
+/* 中右 */
+.handle-mr {
+    height: calc(100% - 12px);
+    top: 6px;
+    width: 2px;
+    right: -2px;
+    cursor: e-resize;
+    background-color: transparent;
+    border: none;
+}
+/* 下左 */
+.handle-bl {
+    bottom: -6px;
+    left: -6px;
+    cursor: sw-resize;
+}
+
+/* 下中 */
+.handle-bm {
+    bottom: -1px;
+    margin-left: -5px;
+    height: 2px;
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    cursor: s-resize;
+}
+/* 下右 */
+.handle-br {
+    bottom: -6px;
+    right: -6px;
+    cursor: se-resize;
+}
+
+@media only screen and (max-width: 768px) {
+    [class*="handle-"]:before {
+        content: "";
+        left: -6px;
+        right: -6px;
+        bottom: -6px;
+        top: -6px;
+        position: absolute;
+    }
+}

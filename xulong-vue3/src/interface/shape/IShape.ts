@@ -1,0 +1,83 @@
+import { IColor } from './IStage'
+
+export enum ShapeTypeEnum {
+    rect = "rect"
+}
+
+export type handlesType = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br'
+export interface IShapeProps {
+    id: string,
+    w: number,
+    h: number,
+    x: number,
+    y: number,
+    z: number,
+    axis: "x" | "y" | "both",
+    grid: [number, number],
+    /* 禁止用户选择里面的内容 */
+    disableUserSelect: boolean,
+    /* 点击外部关闭 */
+    preventDeactivation: boolean,
+    /* 最小宽度 */
+    minWidth: number,
+    /* 最小宽度 */
+    minHeight: number,
+    /* 是否为激活状态 */
+    active: boolean,
+    /* 是否允许拖拽 */
+    draggable: boolean,
+    /* 是否锁定大小 */
+    lockAspectRatio: boolean,
+    /* 是否允许调整大小 */
+    resizable: boolean,
+    /* 是否允许拖出框外 */
+    parent: boolean,
+    /* 控制手柄 */
+    handles: Array<handlesType>,
+    /* 组件类名，相当于class='**' */
+    classNameDraggable: string,
+    /* 在调整大小时，显示该样式 */
+    classNameResizable: string,
+    /* 在拖拽时，显示该样式 */
+    classNameDragging: string,
+    /* 组件在活跃的时候显示的类 */
+    classNameActive: string,
+    /* 缩放时手柄显示的类 */
+    classNameHandle: string,
+    /* 调整大小中显示的类 */
+    classNameResizing: string,
+    [key:string]:any,
+    /* 隐藏图形 */
+    show:boolean
+}
+
+export interface IShapeEvent {
+    /* 激活触发 */
+    activated: Function,
+    /* 失去焦点触发 */
+    deactivated: Function,
+    /* 拖拽开始时触发 */
+    dragStart: Function,
+    /* 拖拽过程中时触发 */
+    dragging: Function,
+    /* 拖拽结束时触发 */
+    dragEnd: Function,
+    /* 调整大小开始时触发 */
+    resizeStart: Function,
+    /* 调整大小结束时触发 */
+    resizeEnd: Function,
+}
+
+/* 通用导航接口 */
+export interface IShapeNavConfigProps {
+    /* 是否显示图标 */
+    showIcon: boolean
+    backgroundColor: IColor
+    icon: string,
+    title: string,
+    type:ShapeTypeEnum,
+    children?: Array<IShapeNavConfigProps>,
+    hotkey:string,
+    showSubItems?:boolean,
+    event?:Function
+}

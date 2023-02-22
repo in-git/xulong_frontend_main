@@ -1,6 +1,14 @@
 import { App } from 'vue'
-import XIcon from "./icons/XIcon.vue"
-let components = [XIcon]
+import icon from "./icons/index.vue"
+import xdiv from "./div/index.vue"
+import tabbar from "./tabbar/index.vue"
+import collapse from "./collapse/index.vue"
+import listItem from "./list-item/index.vue"
+import complexInput from "./input/number-input.vue"
+import dropdown from "./dropdown/index.vue"
+import checkbox from "./checkbox/index.vue"
+export let components = [icon, xdiv, tabbar, collapse, listItem, complexInput, dropdown, checkbox]
+
 /**
  * todo: 导出所有组件
  *

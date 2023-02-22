@@ -1,0 +1,76 @@
+<template>
+  <div class="sidebar-layers">
+    <ul>
+      <li
+        v-for="item in shapeList"
+        class="flex justify-between px-4 cursor-pointer align-center"
+        :class="{ active: selectSet.has(item.id) }"
+        @click="selectItem(item)"
+        @mouseenter="mouseenter(item)"
+        @mouseleave="item.showIcon = false"
+      >
+        <div>
+          <x-icon :name="item.icon" class="mr-2"></x-icon>
+          {{ item.type }}{{ item.id }}
+        </div>
+        <div v-show="item.showIcon" class="flex gc-2">
+          <x-icon
+            :name="item.show ? 'eye' : 'eye-slash'"
+            title="显示/隐藏图层"
+            @click="toggleById(item.id)"
+          ></x-icon>
+          <x-icon
+            name="trash"
+            title="删除图层"
+            @click="deleteShapeById(item.id)"
+          ></x-icon>
+        </div>
+      </li>
+    </ul>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { IShapeProps } from "@/interface/shape/IShape";
+import { deleteShapeById, toggleById } from "@/store/events/shape.actions";
+import { addIdInSet, selectSet, shapeList } from "@/store/shapes";
+
+/* 从外部引入  */
+
+/**
+ * todo: 选择图层时触发，点击需要激活对应的组件
+ *
+ * */
+type ShapConfigType = IShapeProps & { [key: string]: any };
+const selectItem = (item: ShapConfigType) => {
+  addIdInSet(item);
+};
+
+/**
+ * todo: 1.鼠标移动进来激活操作
+ *       2.高亮当前图形
+ *
+ * */
+const mouseenter = (item: ShapConfigType) => {
+  item.showIcon = true;
+};
+</script>
+
+<style lang="scss" scoped>
+.sidebar-layers {
+  height: calc(100% - 90px);
+  overflow-y: auto;
+  li {
+    line-height: 32px;
+    border: 1px solid transparent;
+    margin-bottom: 1px;
+    &:hover {
+      border: 1px solid $primary;
+    }
+  }
+  li.active {
+    background-color: rgb(229, 244, 255);
+    border: 1px solid transparent;
+  }
+}
+</style>

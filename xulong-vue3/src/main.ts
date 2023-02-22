@@ -6,6 +6,10 @@ import "./assets/root.scss"
 import "./assets/reset.scss"
 import "./assets/components.scss"
 import "bootstrap-icons/font/bootstrap-icons.css"
-import XComponents from "./components/index"
-app.use(XComponents)
+import "./event/index"
+
+import directives from "./directives/index"
+import MyComponents from "./components/index"
+app.use(MyComponents)
+app.use(directives)
 app.mount('#app')
