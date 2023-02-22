@@ -1,10 +1,10 @@
 <template>
   <div class="drag-parent relative w-100 h-100">
     <DynoItem
+      v-for="item in shapeList"
       :w="item.w"
       :h="item.h"
       :scale="stageConfig.scale"
-      v-for="item in shapeList"
       :x="item.x"
       :y="item.y"
       :parent="item.parent"
@@ -13,8 +13,6 @@
       :disableUserSelect="item.disableUserSelect"
       :active="selectSet.has(item.id)"
       :preventDeactivation="item.preventDeactivation"
-      :draggable="item.draggable && !stageConfig.draggable"
-      :resizable="item.resizable"
       :minWidth="item.minWidth"
       :lockAspectRatio="item.lockAspectRatio"
       className="drag-item"
@@ -25,6 +23,9 @@
       @resizing="onResize"
       v-show="item.show"
       :data-id="item.id"
+      :draggable="item.draggable && !stageConfig.draggable && !item.lock"
+      :resizable="item.resizable && !item.lock"
+      :classNameHandle="item.lock ? 'hidden-handle' : 'handle'"
     >
       <div
         v-show="item.type === 'rect'"

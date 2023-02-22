@@ -1,5 +1,5 @@
 import { stageConfig } from './../store/stage';
-import { currentShape } from './../store/shapes';
+import { currentShape, shapeList } from './../store/shapes';
 import { deleteShapeById } from '@/store/events/shape.actions';
 import { createRect } from '@/store/events/shape.create';
 import { unredo } from '@/store/undo.redo';
@@ -29,10 +29,14 @@ let ctrlMap: any = {
 /* 全局响应的快捷键 */
 let keyMap: any = {
     Delete() {
+
         Array.from(selectSet.value).forEach(id => {
-            deleteShapeById(id)
+            shapeList.value = shapeList.value.filter(item => {
+                return item.id !== id
+            })
         })
         selectSet.value.clear()
+        unredo.save()
     },
     /* 向上移动 */
     ArrowUp() {

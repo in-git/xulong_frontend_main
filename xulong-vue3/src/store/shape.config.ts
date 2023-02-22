@@ -40,7 +40,7 @@ export const shapeProps: IShapeProps = {
     show: true,
     disableUserSelect: true,
     preventDeactivation: false,
-
+    lock: false,
     axis: "both",
     grid: [1, 1],
     id: nanoid(),

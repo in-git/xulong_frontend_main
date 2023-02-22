@@ -10,6 +10,5 @@ import { addShape, deleteShapeById } from './shape.actions'
 export const createRect = () => {
     rectConfig.id = nanoid()
     addShape(JSON.parse(JSON.stringify(rectConfig)))
-
 }
 

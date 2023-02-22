@@ -39,12 +39,7 @@
 <script setup lang="ts">
 import { IShapeProps } from "@/interface/shape/IShape";
 import { findShapeById } from "@/store/events/shape.actions";
-import {
-  currentShape,
-  mutipleSelectMode,
-  selectSet,
-  shapeList,
-} from "@/store/shapes";
+import { mutipleSelectMode, selectSet } from "@/store/shapes";
 import { stageConfig } from "@/store/stage";
 import { collide, range } from "@/utils/utils";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
@@ -107,7 +102,7 @@ const keyup = (e: KeyboardEvent) => {
  * */
 const wheel = (e: WheelEvent) => {
   e.preventDefault();
-  containerConfig.value.show=false
+  containerConfig.value.show = false;
   if (e.deltaY > 0) {
     stageConfig.value.scale += 0.05;
   } else {
@@ -237,9 +232,14 @@ const mousedown = (event: MouseEvent) => {
         /* 当检测到冲突 */
         var id = dom.getAttribute("data-id");
         if (!id) return;
+        var current = findShapeById(id);
+        if (!current) return;
         if (isCollision) {
           selectSet.value.add(id);
+
+          current.lock = true;
         } else {
+          current.lock = false;
           /* 保留位置 */
           // selectSet.value.delete(id);
         }
@@ -323,7 +323,7 @@ const containerMousedown = (event: MouseEvent) => {
     containerConfig.value.left = range(
       ox,
       0,
-      stageConfig.value.w  * scale - width
+      stageConfig.value.w * scale - width
     );
     containerConfig.value.top = range(
       oy,
@@ -332,21 +332,6 @@ const containerMousedown = (event: MouseEvent) => {
     );
 
     var items = Array.from(selectSet.value);
-    /* 备份 */
-    // if (ox < 0) {
-    //   items.forEach((id, index) => {
-    //     var current = findShapeById(id);
-    //     if (!current) return;
-    //     current.x = offsetList[index].ox;
-    //   });
-    //   return;
-    // } else {
-    //   items.forEach((id, index) => {
-    //     var current = findShapeById(id);
-    //     if (!current) return;
-    //     current.x = mx / scale + offsetList[index].x;
-    //   });
-    // }
 
     items.forEach((id, index) => {
       var current = findShapeById(id);
@@ -357,17 +342,7 @@ const containerMousedown = (event: MouseEvent) => {
       var miny = offsetList[index].oy;
       current.x = range(cx, minx, w - width / scale + offsetList[index].ox);
       current.y = range(cy, miny, h - height / scale + offsetList[index].oy);
-
     });
-    /* 勿删，未完成之前 */
-    // items.forEach((id, index) => {
-    //   var current = findShapeById(id);
-    //   if (!current) return;
-    //   var cx = (evt.x - event.x) / scale + offsetList[index].x;
-    //   var cy = (evt.y - event.y) / scale + offsetList[index].y;
-    //   current.x = cx;
-    //   current.y = cy;
-    // });
   };
 
   const mouseup = () => {
@@ -435,7 +410,8 @@ const containerStyle = computed(() => {
 // 框选样式
 .selection,
 .drag-container {
-  border: 1px solid $primary;
+  border: none;
+  outline: 1px solid $primary;
   background-color: #006eff15;
   position: fixed;
 }

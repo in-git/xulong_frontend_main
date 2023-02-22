@@ -46,9 +46,11 @@ export interface IShapeProps {
     classNameHandle: string,
     /* 调整大小中显示的类 */
     classNameResizing: string,
-    [key:string]:any,
+    [key: string]: any,
     /* 隐藏图形 */
-    show:boolean
+    show: boolean,
+    /* 锁定图形，禁止任何操作 */
+    lock: boolean
 }
 
 export interface IShapeEvent {
@@ -75,9 +77,9 @@ export interface IShapeNavConfigProps {
     backgroundColor: IColor
     icon: string,
     title: string,
-    type:ShapeTypeEnum,
+    type: ShapeTypeEnum,
     children?: Array<IShapeNavConfigProps>,
-    hotkey:string,
-    showSubItems?:boolean,
-    event?:Function
+    hotkey: string,
+    showSubItems?: boolean,
+    event?: Function
 }
