@@ -82,6 +82,7 @@ export default {
 .disabled {
   cursor: not-allowed;
   color: #999;
+  user-select: none;
   * {
     cursor: not-allowed;
     color: #999;

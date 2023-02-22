@@ -134,7 +134,7 @@ export default {
     },
     /*获取尺寸列表 */
     listResolution() {
-      listResolution().then((res) => {
+    return  listResolution().then((res) => {
         for (const key in res.rows) {
           var row = res.rows[key];
           let item = {
@@ -146,8 +146,6 @@ export default {
           };
           this.stageList.push(item);
         }
-        var defaultKey = 0; /* 没有绑定的默认值 */
-        this.selectItem(this.stageList[defaultKey], defaultKey);
       });
     },
     /* 跳转 */
@@ -202,34 +200,43 @@ export default {
   mounted() {
     /* 判断是更新|新增 */
     var templateId = this.$route.query.id;
-    this.listResolution();
-    /* 如果模板数据 --不存在-- */
-    if (!templateId) {
-      this.stage.mode = false;
-      setStage.call(this, this.stage);
-      return;
-    } else {
-      this.fullscreenLoading = true;
-      /* 如果模板数据存在 */
-      getTemplate(templateId).then((res) => {
-        if (!res.data) {
-          this.$message.warning("模板数据不存在");
-        }
-        var data = res.data.templateData;
-        var { stage, templateList } = JSON.parse(data);
-        /* 将模式改成更新模式 */
-        stage.mode = true;
-        stage.id = templateId;
-        setStage.call(this, stage);
-        stageToCenter.call(this);
-        setTemplateList.call(this, templateList);
-        this.fullscreenLoading = false;
-        var index = this.stageList.findIndex((item) => {
-          return item.templateResolution === stage.templateResolution;
+    this.listResolution().then(() => {
+      /* 如果模板数据 --不存在-- */
+      if (!templateId) {
+        this.stage.mode = false;
+        setStage.call(this, this.stage);
+        var defaultKey = 0; /* 没有绑定的默认值 */
+        this.selectItem(this.stageList[defaultKey], defaultKey);
+        return;
+      } else {
+        this.fullscreenLoading = true;
+        /* 如果模板数据存在 */
+        getTemplate(templateId).then((res) => {
+          if (!res.data) {
+            this.$message.warning("模板数据不存在");
+          }
+          var data = JSON.parse(res.data.templateData);
+          var { stage, templateList } = data;
+          var index = this.stageList.findIndex((e) => {
+            if (stage.templateResolution == e.templateResolution) {
+              return e;
+            }
+          });
+          this.selectItem(this.stageList[index], index);
+          /* 将模式改成更新模式 */
+          stage.mode = true;
+          stage.id = templateId;
+          setStage.call(this, stage);
+          stageToCenter.call(this);
+          setTemplateList.call(this, templateList);
+          this.fullscreenLoading = false;
+          var index = this.stageList.findIndex((item) => {
+            return item.templateResolution === stage.templateResolution;
+          });
+          this.active = index;
         });
-        this.active = index;
-      });
-    }
+      }
+    });
   },
 };
 </script>
