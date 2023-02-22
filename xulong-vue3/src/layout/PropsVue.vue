@@ -45,7 +45,6 @@ const mousedown = (e: MouseEvent) => {
    * */
   const mousemove = (evt: MouseEvent) => {
     if (!props.rightFlex) return;
-    console.log(evt.x, window.innerWidth);
     if (evt.x >= window.innerWidth - 200 || evt.x < window.innerWidth - 500) {
       return;
     }

@@ -16,6 +16,14 @@
         <VerticalRule :height="stageConfig.h" />
       </div>
       <DragVue />
+
+      <!-- 框选区域 -->
+      <div
+        class="selection"
+        :style="selectionStyle"
+        v-bind="selectionConfig"
+        v-show="selectionConfig.show"
+      ></div>
     </div>
   </div>
 </template>
@@ -37,6 +45,18 @@ const offset = ref({
   /* 偏移原点 */
   ox: 0,
   oy: 0,
+});
+
+/* 框选区域 */
+const selectionConfig = ref({
+  left: 0,
+  top: 0,
+  width: 0,
+  height: 0,
+  show: false,
+  /* 记录鼠标按下的起点{x,y} */
+  startx: 0,
+  starty: 0,
 });
 /**
  * todo: 当键盘按下的时候才能拖拽
@@ -98,18 +118,52 @@ const setChildCenter = () => {
 
 /* 鼠标按下 */
 const mousedown = (event: MouseEvent) => {
-  if (!stageConfig.value.draggable) return;
   let ox = event.x - offset.value.left;
   let oy = event.y - offset.value.top;
+  var target = event.target as HTMLElement;
+  console.log(target);
+
+  if (!stageConfig.value.draggable) {
+    /* 框选逻辑 */
+    selectionConfig.value.show = true;
+    selectionConfig.value.left = event.x;
+    selectionConfig.value.top = event.y;
+
+    /* 记录起点 */
+    selectionConfig.value.startx = event.x;
+    selectionConfig.value.starty = event.y;
+  }
+
   const mousemove = (evt: MouseEvent) => {
-    offset.value.top = range(evt.y - oy, 0, innerHeight - stageConfig.value.h);
-    offset.value.left = range(
-      evt.x - ox,
-      0,
-      offset.value.maxWidth - stageConfig.value.w
-    );
+    /* 整个画布拖拽的逻辑 */
+    if (stageConfig.value.draggable) {
+      offset.value.top = range(
+        evt.y - oy,
+        0,
+        innerHeight - stageConfig.value.h
+      );
+      offset.value.left = range(
+        evt.x - ox,
+        0,
+        offset.value.maxWidth - stageConfig.value.w
+      );
+    } else {
+      /* 框选的逻辑 */
+      var offsetX = evt.x - event.x;
+      var offsetY = evt.y - event.y;
+      if (offsetX > 0) {
+        selectionConfig.value.width = evt.x - event.x;
+      }
+      if (offsetY > 0) {
+        selectionConfig.value.height = evt.y - event.y;
+      }
+    }
   };
   const mouseup = (evt: MouseEvent) => {
+    console.log("up");
+    selectionConfig.value.width = 0;
+    selectionConfig.value.height = 0;
+    selectionConfig.value.show = false;
     window.removeEventListener("mouseup", mouseup);
     window.removeEventListener("mousemove", mousemove);
   };
@@ -132,6 +186,15 @@ const style = computed(() => {
     backgroundColor: stageConfig.value.backgroundColor,
   };
 });
+
+const selectionStyle = computed(() => {
+  return {
+    left: selectionConfig.value.left / stageConfig.value.scale + "px",
+    top: selectionConfig.value.top / stageConfig.value.scale + "px",
+    width: selectionConfig.value.width / stageConfig.value.scale + "px",
+    height: selectionConfig.value.height / stageConfig.value.scale + "px",
+  };
+});
 </script>
 
 <style lang="scss" scoped>
@@ -143,5 +206,11 @@ const style = computed(() => {
 }
 .canvas {
   position: absolute;
+}
+// 框选样式
+.selection {
+  border: 1px solid $primary;
+  background-color: #006eff15;
+  position: fixed;
 }
 </style>
