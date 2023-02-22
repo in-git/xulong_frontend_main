@@ -54,9 +54,6 @@ const selectionConfig = ref({
   width: 0,
   height: 0,
   show: false,
-  /* 记录鼠标按下的起点{x,y} */
-  startx: 0,
-  starty: 0,
 });
 /**
  * todo: 当键盘按下的时候才能拖拽
@@ -121,17 +118,13 @@ const mousedown = (event: MouseEvent) => {
   let ox = event.x - offset.value.left;
   let oy = event.y - offset.value.top;
   var target = event.target as HTMLElement;
-  console.log(target);
-
-  if (!stageConfig.value.draggable) {
+  /* 如果是点在图形里面就取消框选 */
+  var isInTheDragBox = target.closest(".draggable");
+  if (!stageConfig.value.draggable && !isInTheDragBox) {
     /* 框选逻辑 */
     selectionConfig.value.show = true;
     selectionConfig.value.left = event.x;
     selectionConfig.value.top = event.y;
-
-    /* 记录起点 */
-    selectionConfig.value.startx = event.x;
-    selectionConfig.value.starty = event.y;
   }
 
   const mousemove = (evt: MouseEvent) => {
@@ -153,14 +146,26 @@ const mousedown = (event: MouseEvent) => {
       var offsetY = evt.y - event.y;
       if (offsetX > 0) {
         selectionConfig.value.width = evt.x - event.x;
+        selectionConfig.value.left = event.x;
+      } else {
+        selectionConfig.value.left = evt.x;
+        selectionConfig.value.width = Math.abs(evt.x - event.x);
       }
       if (offsetY > 0) {
+        /* 很关键的一步，当从上面滑动到下面时，坐标发生改变,需要把坐标重置到原点
+           利用闭包的特性，可以直接访问鼠标按下的坐标原点
+           x，y轴都需要同样的处理
+           否则高速移动出现坐标不一致
+        */
+        selectionConfig.value.top = event.y;
         selectionConfig.value.height = evt.y - event.y;
+      } else {
+        selectionConfig.value.top = evt.y;
+        selectionConfig.value.height = Math.abs(evt.y - event.y);
       }
     }
   };
   const mouseup = (evt: MouseEvent) => {
-    console.log("up");
     selectionConfig.value.width = 0;
     selectionConfig.value.height = 0;
     selectionConfig.value.show = false;
