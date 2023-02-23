@@ -29,11 +29,23 @@
           v-tooltip.top="'使用自定义属性将无法预览'"
           v-model:value="stageConfig.customSize"
         ></x-checkbox>
-      </x-list-item>
-
-      <x-list-item>
         <!-- 选择尺寸 -->
-        <x-dropdown :list="list" v-model:value="value"></x-dropdown>
+        <div class="px-2">
+          <span class="text-12 text-999">系统尺寸:</span>
+          <x-dropdown :list="list" v-model:value="size"></x-dropdown>
+        </div>
+        <div class="px-2">
+          <span class="text-12 text-999">背景颜色:</span>
+          <x-dropdown
+            :list="colorList"
+            v-model:value="stageConfig.backgroundColor"
+          ></x-dropdown>
+        </div>
+      </x-list-item>
+    </x-collapse>
+
+    <x-collapse expand title="辅助功能配置" class="px-4">
+      <x-list-item>
         <!-- 是否显示标尺 -->
         <x-checkbox
           title="标尺"
@@ -58,9 +70,11 @@
 import { findShapeById } from "@/store/events/shape.actions";
 import { dragBoxConfig, selectSet } from "@/store/shapes";
 import { stageConfig } from "@/store/stage";
+import { colorList } from "@/store/static/selection";
 import { onMounted, ref } from "vue";
-const value = ref(0);
+const size = ref(0);
 var w = ref(0);
+
 onMounted(() => {
   w.value = stageConfig.value.w;
 });
@@ -162,7 +176,8 @@ const alignList = ref([
         if (!current) return;
         current.y =
           dragBoxConfig.value.top / stageConfig.value.scale +
-          (dragBoxConfig.value.height / stageConfig.value.scale - current.h) / 2;
+          (dragBoxConfig.value.height / stageConfig.value.scale - current.h) /
+            2;
       });
     },
   },

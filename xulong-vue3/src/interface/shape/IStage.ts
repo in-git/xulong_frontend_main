@@ -13,6 +13,7 @@ export enum IColor {
     WHITE = "white",
     BLUE = "blue",
     RED = "red",
+    TRASNPARENT = "transparent",
 }
 export interface IStage {
     /* 价签的宽度 */

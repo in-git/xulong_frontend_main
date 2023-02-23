@@ -47,7 +47,7 @@ import {
 } from "@/store/shapes";
 import { stageConfig } from "@/store/stage";
 import { collide, range } from "@/utils/utils";
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
@@ -77,7 +77,6 @@ const selectionConfig = ref({
   height: 0,
   show: false,
 });
-// ====end====
 /**
  * todo: 当键盘按下的时候才能拖拽
  *
@@ -99,24 +98,40 @@ const keyup = (e: KeyboardEvent) => {
  *       2. 控制手柄大小
  *
  * */
+/**
+ * todo: 设置手柄大小
+ *
+ * */
+const setHandleScale = () => {
+  /* 缩放手柄 */
+  var handlers = document.querySelectorAll(".handle-tl , .handle-tr , .handle-bl,.handle-br");
+  Array.from(handlers).forEach((dom) => {
+    var el = dom as HTMLElement;
+    let size = 16;
+    if (16 / stageConfig.value.scale >= 12) {
+      size = 16;
+    } else {
+      size = 16 / stageConfig.value.scale;
+    }
+    el.style.width = size + "px";
+    el.style.height = size + "px";
+  });
+};
 const wheel = (e: WheelEvent) => {
   e.preventDefault();
   dragBoxConfig.value.show = false;
   if (e.deltaY > 0) {
-    stageConfig.value.scale += 0.05;
+    if (stageConfig.value.scale < 3) {
+      stageConfig.value.scale += 0.05;
+    } else {
+      stageConfig.value.scale = 3;
+    }
   } else {
-    stageConfig.value.scale -= 0.05;
+    if (stageConfig.value.scale > 0.5) {
+      stageConfig.value.scale -= 0.05;
+    }
   }
-  /* 缩放手柄 */
-  var handlers = document.querySelectorAll(".handle");
-  Array.from(handlers).forEach((dom) => {
-    var el = dom as HTMLElement;
-    console.log(el.style.width);
-    // var { width, height } = el.getBoundingClientRect();
-
-    // el.style.width = width * stageConfig.value.scale + "px";
-    // el.style.height = width * stageConfig.value.scale + "px";
-  });
+  setHandleScale();
   offset.value.ox = e.x;
   offset.value.oy = e.y;
 };
@@ -127,6 +142,7 @@ onMounted(() => {
   var parent = parentDom.value as HTMLDivElement;
   if (!parent) return;
   setChildCenter();
+  setHandleScale();
   window.addEventListener("keydown", keydown);
   window.addEventListener("keyup", keyup);
 });

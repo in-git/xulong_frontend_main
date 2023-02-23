@@ -4,7 +4,9 @@
       <ul class="px-2 gr-2 gc-2">
         <li v-for="item in comData" class="text-12">
           <div class="goods-header flex justify-between">
-            <span class="text-bold text-16"> {{ item.goodsName }}</span>
+            <span class="text-bold text-14 text-clip-1 text-nowrap">
+              {{ item.goodsName }}</span
+            >
           </div>
 
           <div class="flex">

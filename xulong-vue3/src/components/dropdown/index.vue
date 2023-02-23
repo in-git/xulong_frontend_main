@@ -67,7 +67,6 @@ export default {
   display: inline-block;
   color: #333;
   width: 100px;
-
   // border-radius: $radius-small;
   height: $form-height;
   line-height: $form-height;
@@ -108,6 +107,7 @@ export default {
 }
 .dropdown-list {
   position: absolute;
+  z-index: 10;
   left: 0;
   top: 100%;
 }

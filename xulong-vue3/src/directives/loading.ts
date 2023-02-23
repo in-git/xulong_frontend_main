@@ -3,7 +3,6 @@ import { App } from "vue";
 export let loading = (app: App) => {
     app.directive('loading', {
         beforeMount(el, binding) {
-            console.log("bingd", el);
             var icon = document.createElement('div')
             icon.innerHTML = "<i class='bx bx-loader bx-spin' ></i>"
             el.$instance = icon;

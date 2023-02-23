@@ -33,7 +33,7 @@
           <uni-forms-item label="会员价" name="name">
             <uni-easyinput
               type="text"
-              v-model="formData.memberPrice"
+              v-model:value="formData.memberPrice"
               placeholder="会员价"
             />
           </uni-forms-item>
@@ -64,22 +64,22 @@ export default {
   data() {
     return {
       formData: {
-        // count: 0,
-        // color: "red",
-        // barCode: "",
-        // createTime: "",
-        // goodsId: "0",
-        // goodsName: "",
-        // goodsPhoto: null,
-        // /* 会员价 */
-        // memberPrice: 0,
-        // qrcodeUrl: "",
-        // refreshTimes: "0",
-        // /* 零售价 */
-        // retailPrice: 0,
-        // salePrice: 0,
-        // salesUnit: "",
-        // tagId: null,
+        count: 0,
+        color: "red",
+        barCode: "",
+        createTime: "",
+        goodsId: "0",
+        goodsName: "",
+        goodsPhoto: null,
+        /* 会员价 */
+        memberPrice: 0,
+        qrcodeUrl: "",
+        refreshTimes: "0",
+        /* 零售价 */
+        retailPrice: 0,
+        salePrice: 0,
+        salesUnit: "",
+        tagId: null,
       },
     };
   },
@@ -100,7 +100,7 @@ export default {
         console.log(res);
         if (res.code === 200) {
           uni.showToast({
-            title: "修稿成功",
+            title: "修改成功",
           });
         }
       });
