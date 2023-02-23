@@ -1,5 +1,5 @@
 <template>
-  <div >
+  <div>
     <div class="sidebar-header">
       <div class="flex border-bottom">
         <div
@@ -7,9 +7,8 @@
           v-for="(item, k) in navList"
           :class="{ active: k == index }"
           @click="selectNav(item, k)"
-        >
-          {{ item.title }}
-        </div>
+          :key="k"
+        >{{ item.title }}</div>
       </div>
       <component class="mt-2 h-100" :is="component"></component>
     </div>
@@ -47,8 +46,6 @@ onMounted(() => {
   component.value = props.navList[props.index].component;
 });
 const selectNav = (item: INavType, k: number) => {
-  props.navList.forEach((item) => (item.active = false));
-  item.active = true;
   emit("update:index", k);
   component.value = item.component;
 };

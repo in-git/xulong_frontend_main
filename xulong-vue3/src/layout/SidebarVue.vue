@@ -5,6 +5,7 @@
       :navList="navList"
       v-model:component="currentComponent"
       class="mt-2"
+      v-model:index="index"
     ></x-tabbar>
   </div>
 </template>
@@ -14,6 +15,7 @@ import { ref, markRaw } from "vue";
 import SidebarLayer from "@/modules/sidebar/SidebarLayer.vue";
 import SidebarAsstes from "@/modules/sidebar/SidebarAsstes.vue";
 import { INavType } from "@/interface/component/ITabbar";
+var index= ref(0)
 /* 当前激活的选项 */
 var currentComponent = markRaw(SidebarLayer);
 

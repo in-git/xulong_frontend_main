@@ -2,12 +2,7 @@
   <div class="layout-props relative">
     <!-- 分隔线 -->
     <div class="right-divider" @mousedown="mousedown"></div>
-    <x-tabbar
-      class="mt-2"
-      :navList="navList"
-      :index="index"
-      :key="index"
-    ></x-tabbar>
+    <x-tabbar class="mt-2" :navList="navList" v-model:index="index" :key="index"></x-tabbar>
   </div>
 </template>
 

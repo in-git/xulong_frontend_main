@@ -1,6 +1,6 @@
 <template>
   <div class="h-100 image-container">
-    <div class="flex-1 flex gr-2 flex-col h-100 px-2">
+    <div class="flex-1 flex gr-1 flex-col h-100 px-2">
       <div class="w-100 py-2">
         <div class="flex justify-between">
           <div class="text-14">模板名</div>
