@@ -43,6 +43,7 @@
         text-align: center;
         z-index: 45;
         padding: 4px 12px;
+        line-height: 24px;
         border-radius: 4px;
         white-space: normal;
         display: none;
@@ -55,7 +56,7 @@
         }
     }
     .tooltip-top {
-        bottom: calc(100%);
+        bottom: calc(100% + 5px);
         left: 50%;
         transform: translateX(-50%);
     }

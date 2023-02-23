@@ -4,36 +4,20 @@
       <li
         v-for="item in allShapeNav"
         class="px-1"
-        :title="item.title"
+        v-tooltip.top="item.title"
         @click="selectNav(item)"
         @mouseenter="item.showSubItems = true"
         :key="item.title"
       >
-        <!-- 子属性 -->
-        <div class="sub-list" v-show="item.showSubItems">
-          <div
-            v-for="v in item.children"
-            class="px-2 flex justify-between"
-            @click="execEvent(v, item)"
-            :key="v.title"
-          >
-            <div>
-              <x-icon :name="item.icon" class="mr-2"></x-icon>
-              <span>{{ item.title }}</span>
-            </div>
-            <div class="text-999 text-12">{{ item.hotkey }}</div>
-          </div>
-        </div>
         <!-- 底部导航 -->
         <x-icon :name="item.icon" size="18px"></x-icon>
-        <x-icon name="chevron-compact-up" size="8px" color="#999" v-if="item.children" class="ml-1"></x-icon>
       </li>
       <x-div minH="20px" w="2px" h="100%" bg="#eee"></x-div>
       <li>
         <x-icon name="trash" size="18px" v-tooltip.top="'清空所有图形'"></x-icon>
       </li>
       <li>
-        <div class="save">预览</div>
+        <div class="save" @click="showPreview=true">预览</div>
       </li>
     </ul>
   </div>
@@ -41,7 +25,9 @@
 
 <script setup lang="ts">
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
+import { showPreview } from "@/layout/bus";
 import { allShapeNav } from "@/store/shape.config";
+
 /**
  * todo: 选择触发
  *
