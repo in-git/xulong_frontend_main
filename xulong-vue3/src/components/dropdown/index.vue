@@ -65,8 +65,9 @@ export default {
 <style lang="scss" scoped>
 .x-dropdown {
   display: inline-block;
-  color: #333;
+  color: #777;
   width: 100px;
+  font-size: 12px;
   // border-radius: $radius-small;
   height: $form-height;
   line-height: $form-height;

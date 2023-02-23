@@ -41,6 +41,7 @@ import { IShapeProps } from "@/interface/shape/IShape";
 import { findShapeById } from "@/store/events/shape.actions";
 import {
   dragBoxConfig,
+  mouseDirection,
   mutipleSelectMode,
   selectSet,
   showHandler,
@@ -104,14 +105,16 @@ const keyup = (e: KeyboardEvent) => {
  * */
 const setHandleScale = () => {
   /* 缩放手柄 */
-  var handlers = document.querySelectorAll(".handle-tl , .handle-tr , .handle-bl,.handle-br");
+  var handlers = document.querySelectorAll(
+    ".handle-tl , .handle-tr , .handle-bl,.handle-br"
+  );
   Array.from(handlers).forEach((dom) => {
     var el = dom as HTMLElement;
-    let size = 16;
-    if (16 / stageConfig.value.scale >= 12) {
-      size = 16;
+    let size = 12;
+    if (12 / stageConfig.value.scale >= 12) {
+      size = 12;
     } else {
-      size = 16 / stageConfig.value.scale;
+      size = 12 / stageConfig.value.scale;
     }
     el.style.width = size + "px";
     el.style.height = size + "px";
@@ -198,6 +201,15 @@ const mousedown = (event: MouseEvent) => {
     if (!isInTheDragBox && !allowToSelect && selectionConfig.value.width > 5) {
       selectionConfig.value.show = true;
     }
+
+    /* shift水平拖拽 */
+    if (Math.abs(evt.y - event.y) > 50) {
+      mouseDirection.value = true;
+    }
+    if (Math.abs(evt.x - event.x) > 50) {
+      mouseDirection.value = false;
+    }
+
     /* 整个画布拖拽的逻辑 */
     if (stageConfig.value.draggable) {
       offset.value.top = range(

@@ -33,7 +33,7 @@
           <uni-forms-item label="会员价" name="name">
             <uni-easyinput
               type="text"
-              v-model:value="formData.memberPrice"
+              v-model="formData.memberPrice"
               placeholder="会员价"
             />
           </uni-forms-item>
@@ -85,7 +85,7 @@ export default {
   },
   onLoad(option) {
     let data = JSON.parse(decodeURIComponent(option.data));
-    console.log(data);
+    console.log(data,"    {{ item.memberPrice }}    {{ item.memberPrice }}");
     this.formData = data;
   },
   methods: {
@@ -95,9 +95,7 @@ export default {
       });
     },
     updateGoods() {
-      console.log(this.formData);
       updateGoods(this.formData).then((res) => {
-        console.log(res);
         if (res.code === 200) {
           uni.showToast({
             title: "修改成功",

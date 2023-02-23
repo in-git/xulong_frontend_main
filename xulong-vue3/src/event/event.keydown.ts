@@ -1,5 +1,5 @@
 import { stageConfig } from './../store/stage';
-import { currentShape, shapeList } from './../store/shapes';
+import { currentShape, mouseDirection, shapeList } from './../store/shapes';
 import { deleteShapeById } from '@/store/events/shape.actions';
 import { createRect } from '@/store/events/shape.create';
 import { unredo } from '@/store/undo.redo';
@@ -10,6 +10,8 @@ import { mutipleSelectMode, selectSet } from '../store/shapes';
 let ctrlMap: any = {
     /* 渲染矩形 */
     r() {
+        console.log(1);
+
         createRect()
     },
     /* 撤销 */
@@ -25,7 +27,6 @@ let ctrlMap: any = {
         selectSet.value.clear()
     }
 }
-
 /* 全局响应的快捷键 */
 let keyMap: any = {
     Delete() {
@@ -35,7 +36,7 @@ let keyMap: any = {
             })
         })
         selectSet.value.clear()
-        currentShape.value.id=""
+        currentShape.value.id = ""
         unredo.save()
     },
     /* 向上移动 */
@@ -68,12 +69,14 @@ var keydown = (e: KeyboardEvent) => {
         }
         e.preventDefault();
         !!ctrlMap[e.key] && ctrlMap[e.key]();
-
     }
     /* 直接响应的按键 */
     !!keyMap[e.key] && keyMap[e.key]();
-
-
+    if (e.shiftKey&&mouseDirection.value) {
+        currentShape.value.axis = "y"
+    }else{
+        currentShape.value.axis = "x"
+    }
 }
 /**
  * todo: 键盘弹起释放事件
@@ -85,6 +88,7 @@ const keyup = (e: KeyboardEvent) => {
         /* 多选模式 */
         mutipleSelectMode.value = false
     }
+    currentShape.value.axis = "both"
 }
 /* 键盘按下的快捷键 */
 window.addEventListener("keydown", keydown)

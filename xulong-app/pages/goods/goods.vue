@@ -2,7 +2,7 @@
   <x-container title="商品管理">
     <div class="goods-list mt-2">
       <ul class="px-2 gr-2 gc-2">
-        <li v-for="item in comData" class="text-12">
+        <li v-for="(item, key) in list" class="text-12">
           <div class="goods-header flex justify-between">
             <span class="text-bold text-14 text-clip-1 text-nowrap">
               {{ item.goodsName }}</span
@@ -14,9 +14,10 @@
               <div class="info-list flex">
                 <div class="text-999">会员价</div>
                 <div>
-                  <span class="price" v-if="item.memberPrice">{{
-                    item.memberPrice
-                  }}</span>
+                  <span class="price" v-if="item.memberPrice">
+                    {{ item.memberPrice }}
+                  </span>
+                  <span v-else>空</span>
                 </div>
               </div>
               <div class="info-list flex text-999">
@@ -80,22 +81,6 @@ export default {
         pageSize: 100,
       }).then((res) => {
         this.list = res.rows;
-      });
-    },
-  },
-  computed: {
-    comData() {
-      return this.list.map((item, key) => {
-        var parmas = ["retailPrice", "salesUnit", "salePrice", "memberPrice"];
-        parmas.forEach((p) => {
-          if (!item[p]) {
-            item[p] = "暂无信息";
-          } else {
-            item[p] += "￥";
-          }
-        });
-
-        return item;
       });
     },
   },

@@ -29,11 +29,17 @@
           v-tooltip.top="'使用自定义属性将无法预览'"
           v-model:value="stageConfig.customSize"
         ></x-checkbox>
+      </x-list-item>
+
+      <x-list-item>
         <!-- 选择尺寸 -->
         <div class="px-2">
           <span class="text-12 text-999">系统尺寸:</span>
           <x-dropdown :list="list" v-model:value="size"></x-dropdown>
         </div>
+      </x-list-item>
+
+      <x-list-item>
         <div class="px-2">
           <span class="text-12 text-999">背景颜色:</span>
           <x-dropdown

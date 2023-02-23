@@ -10,16 +10,19 @@
       :parent="item.parent"
       :id="item.id"
       :z="item.z"
+      :axis="item.axis"
+      :minHeight="item.minHeight"
+      :minWidth="item.minHeight"
       :disableUserSelect="item.disableUserSelect"
       :active="selectSet.has(item.id)"
       :preventDeactivation="item.preventDeactivation"
-      :minWidth="item.minWidth"
       :lockAspectRatio="item.lockAspectRatio"
       className="drag-item"
       classNameActive="drag-active"
       @activated="activated(item)"
       @mouseup="mouseup"
       @dragging="dragging"
+
       @resizing="onResize"
       v-show="item.show"
       :data-id="item.id"
@@ -34,9 +37,13 @@
       ></div>
     </DynoItem>
     <!-- position -->
-    <PositionInfo v-show="stageConfig.showSize&&currentShape.id&&!dragBoxConfig.show"/>
+    <PositionInfo
+      v-show="stageConfig.showSize && currentShape.id && !dragBoxConfig.show"
+    />
     <!-- subline -->
-    <SublineVue v-show="stageConfig.showSubline&&currentShape.id&&!dragBoxConfig.show" />
+    <SublineVue
+      v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show"
+    />
   </div>
 </template>
 
@@ -45,7 +52,7 @@ import { DynoItem } from "dyno-item";
 import "./drag.scss";
 import { stageConfig } from "@/store/stage";
 import PositionInfo from "./PositionInfo.vue";
-import { dragBoxConfig } from '@/store/shapes';
+import { dragBoxConfig } from "@/store/shapes";
 import {
   addIdInSet,
   currentShape,
@@ -74,16 +81,6 @@ const activated = (item: IShapeProps) => {
 const dragging = (x: number, y: number) => {
   currentShape.value.x = x;
   currentShape.value.y = y;
-
-  /* 吸附 */
-  // shapeList.value.forEach((shape) => {
-  //   if (shape !== currentShape.value) {
-  //     if (Math.abs(shape.x - currentShape.value.x) < 10) {
-  //       var dom = document.getElementById(currentShape.value.id) as HTMLElement
-  //       dom.style.left=shape.x+'px'
-  //     }
-  //   }
-  // });
 };
 /**
  * todo: 拖拽触发

@@ -1,5 +1,5 @@
 import { IShapeProps } from '../interface/shape/IShape';
-import { ref } from 'vue';
+import { ref, reactive } from 'vue';
 import { shapeProps } from './shape.config';
 
 /* 核心列表 */
@@ -25,7 +25,7 @@ export const addIdInSet = (item: IShapeProps) => {
 /* 当前激活的绘图 */
 export const currentShape = ref<IShapeProps>(shapeProps)
 /* 是否显示控制手柄 */
-export const showHandler=ref(false)
+export const showHandler = ref(false)
 
 /* 框选后的容器的样式 */
 export const dragBoxConfig = ref({
@@ -34,4 +34,7 @@ export const dragBoxConfig = ref({
     width: 0,
     height: 0,
     show: false,
-  });
+});
+
+/* 鼠标方向:true水平,false:垂直 */
+export let mouseDirection =ref(false)

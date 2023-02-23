@@ -1,4 +1,4 @@
-import { shapeList } from './shapes';
+import { currentShape, shapeList } from './shapes';
 export class UndoManager {
     history: Array<any>
     index: number
@@ -15,6 +15,7 @@ export class UndoManager {
             this.index--
         }
         shapeList.value = this.history[this.index] || []
+        currentShape.value.id=""
     }
     undo() {
         if (this.index >= 50) {
@@ -24,6 +25,7 @@ export class UndoManager {
             this.index++
         }
         shapeList.value = this.history[this.index]
+        currentShape.value.id=""
     }
 }
 
