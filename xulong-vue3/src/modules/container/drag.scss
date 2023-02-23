@@ -28,10 +28,13 @@ $wh: 12px;
     border: 1px solid #000;
     outline: none;
     /* 包含边距总共一起的宽度 */
-
     [data-shape] {
-        width: calc(100% - 2px);
-        height: calc(100% - 2px);
+        position: absolute;
+        width: calc(100% );
+        height: calc(100% );
+        z-index: -1;
+        left: -1px;
+        top: -1px;
     }
 }
 /* 激活后的组件 */

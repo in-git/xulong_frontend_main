@@ -11,7 +11,7 @@ export enum IDeviceColor {
 /* 颜色合集 */
 export enum IColor {
     WHITE = "white",
-    BLUE = "blue",
+    BLACK = "black",
     RED = "red",
     TRASNPARENT = "transparent",
 }

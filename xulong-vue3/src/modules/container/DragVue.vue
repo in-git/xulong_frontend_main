@@ -17,12 +17,12 @@
       :active="selectSet.has(item.id)"
       :preventDeactivation="item.preventDeactivation"
       :lockAspectRatio="item.lockAspectRatio"
+      :grid="item.grid"
       className="drag-item"
       classNameActive="drag-active"
       @activated="activated(item)"
       @mouseup="mouseup"
       @dragging="dragging"
-
       @resizing="onResize"
       v-show="item.show"
       :data-id="item.id"

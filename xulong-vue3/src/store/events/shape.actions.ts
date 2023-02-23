@@ -1,3 +1,5 @@
+import { nanoid } from 'nanoid';
+import { copySet, currentShape } from './../shapes';
 import { IShapeProps } from '@/interface/shape/IShape';
 import { shapeList } from '../shapes'
 import { unredo } from '../undo.redo';
@@ -45,5 +47,18 @@ export const findShapeById = (id: string): IShapeProps | undefined => {
         if (e.id === id) {
             return e
         }
+    })
+}
+/* 复制一个组件 */
+export const copyShape = () => {
+    if (!currentShape.value.id) return
+    copySet.add(currentShape.value)
+}
+
+export const pasteShape = () => {
+    Array.from(copySet).forEach(shape => {
+        shape.id = nanoid()
+        var newShape = JSON.parse(JSON.stringify(shape))
+        addShape(newShape)
     })
 }

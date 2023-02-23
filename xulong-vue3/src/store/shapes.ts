@@ -37,4 +37,5 @@ export const dragBoxConfig = ref({
 });
 
 /* 鼠标方向:true水平,false:垂直 */
-export let mouseDirection =ref(false)
+export let mouseDirection = ref(false);
+export let copySet = reactive(new Set<IShapeProps>)

@@ -68,13 +68,6 @@ const execEvent = (
   parent.showSubItems = false;
 };
 
-/**
- * todo: 关闭子菜单
- *
- * */
-const closeSubItems = (item: IShapeNavConfigProps) => {
-  item.showSubItems = false;
-};
 </script>
 
 <style lang="scss" scoped>
