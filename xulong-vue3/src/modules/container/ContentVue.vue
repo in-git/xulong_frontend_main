@@ -142,8 +142,6 @@ const setChildCenter = () => {
   var parentRect = parent.getBoundingClientRect();
   offset.value.left = parentRect.width / 2 - stageConfig.value.w / 2;
   offset.value.top = parentRect.height / 2 - stageConfig.value.h / 2;
-
-  offset.value.maxWidth = parentRect.width;
 };
 
 /**
@@ -151,7 +149,7 @@ const setChildCenter = () => {
  *
  * */
 const mousedown = (event: MouseEvent) => {
-  toggleHandle(true)
+  toggleHandle(true);
   /* 释放手柄 */
   let ox = event.x - offset.value.left;
   let oy = event.y - offset.value.top;
@@ -178,7 +176,7 @@ const mousedown = (event: MouseEvent) => {
     /* 当鼠标不在组件中点击才能进行框选 */
     if (!isInTheDragBox && !allowToSelect && selectionConfig.value.width > 5) {
       selectionConfig.value.show = true;
-      toggleHandle(false)
+      toggleHandle(false);
     }
     var mx = Math.abs(evt.x - event.x);
     var my = Math.abs(evt.y - event.y);
@@ -191,16 +189,8 @@ const mousedown = (event: MouseEvent) => {
 
     /* 整个画布拖拽的逻辑 */
     if (stageConfig.value.draggable) {
-      offset.value.top = range(
-        evt.y - oy,
-        0,
-        innerHeight - stageConfig.value.h
-      );
-      offset.value.left = range(
-        evt.x - ox,
-        0,
-        offset.value.maxWidth - stageConfig.value.w
-      );
+      offset.value.top = evt.y - oy;
+      offset.value.left = evt.x - ox;
     } else {
       /* 框选的逻辑 */
       var offsetX = evt.x - event.x;
@@ -258,7 +248,6 @@ const mousedown = (event: MouseEvent) => {
         if (isCollision) {
           selectSet.value.add(id);
           // current.hiddenHandle = false;
-
         } else {
           /* 保留位置 */
           // selectSet.value.delete(id);

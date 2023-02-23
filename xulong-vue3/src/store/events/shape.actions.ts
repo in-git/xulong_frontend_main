@@ -68,7 +68,7 @@ export const pasteShape = () => {
 
 /* 获取最大的层级 */
 export const getMaxIndex = () => {
-    return shapeList.value.length + 1
+    return shapeList.value.length
 }
 
 /**
@@ -82,21 +82,27 @@ const findByZ = (z: number) => {
         }
     })
 }
-
+var exchangeZ = (z1: number, z2: number) => {
+    var current = findByZ(z1)
+    var last = findByZ(z2)
+    if (!current || !last) return
+    [current.z, last.z] = [last.z, current.z]
+    selectSet.value.clear()
+    resetShapeList()
+}
 
 /* 向上移动一层 */
-export const moveUpByZ = (z: number) => {
-    if (z == getMaxIndex()) return
-    var current = findByZ(z)
-    var last = findByZ(z + 1)
-    if (!current || !last) return
-    let temp = 0;
-    temp = current.z
-    current.z = last.z;
-    last.z = temp
-    selectSet.value.clear()
-    // resetShapeList()
+export const moveUp = (z: number) => {
+    exchangeZ(z, z + 1)
 }
+/* 向下移动一层 */
+export const moveDown = (z: number) => {
+    exchangeZ(z, z - 1)
+}
+/**
+ * todo: 交换层级
+ *
+ * */
 
 export const resetShapeList = () => {
     shapeList.value = shapeList.value.sort((a: IShapeProps, b: IShapeProps) => {

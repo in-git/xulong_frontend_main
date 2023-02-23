@@ -5,19 +5,25 @@
         v-for="item in comList"
         class="flex justify-between px-4 cursor-pointer align-center text-nowrap"
         :class="{ active: selectSet.has(item.id) }"
-        @click="selectItem(item)"
+        @mousedown="selectItem(item)"
         @mouseenter="mouseenter(item)"
         @mouseleave="item.showIcon = false"
       >
         <div>
           <x-icon :name="item.icon" class="mr-1"></x-icon>
-          {{ item.type }}-{{ item.z }}-{{ item.id.slice(0,5) }}
+          {{ item.type }}-{{ item.z }}-{{ item.id.slice(0, 5) }}
         </div>
         <div v-show="item.showIcon" class="flex">
           <x-icon
             name="arrow-bar-up"
-            title="置顶图层"
-            @click="moveUpByZ(item.z)"
+            title="上移一层"
+            @click="moveUp(item.z)"
+            :v-show="getMaxIndex() !== item.z"
+          ></x-icon>
+          <x-icon
+            name="arrow-bar-down"
+            title="下移一层"
+            @click="moveDown(item.z)"
           ></x-icon>
 
           <x-icon
@@ -38,9 +44,15 @@
 
 <script setup lang="ts">
 import { IShapeProps } from "@/interface/shape/IShape";
-import { deleteShapeById, moveUpByZ, toggleById } from "@/store/events/shape.actions";
+import {
+  deleteShapeById,
+  getMaxIndex,
+  moveDown,
+  moveUp,
+  toggleById,
+} from "@/store/events/shape.actions";
 import { addIdInSet, selectSet, shapeList } from "@/store/shapes";
-import { computed } from 'vue';
+import { computed } from "vue";
 
 /* 从外部引入  */
 
@@ -65,8 +77,8 @@ const mouseenter = (item: ShapConfigType) => {
 const comList = computed(() => {
   console.log("change");
 
-  return shapeList.value
-})
+  return shapeList.value;
+});
 </script>
 
 <style lang="scss" scoped>

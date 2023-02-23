@@ -8,6 +8,7 @@
 </template>
 
 <script setup lang="ts">
+import { filterBoolean } from "@/utils/utils";
 import { computed } from "vue";
 
 /**
@@ -27,6 +28,7 @@ const props = defineProps({
     default: "0DEG",
     type: [String, Number],
   },
+  disabled: Boolean,
 });
 
 const style = computed(() => {
@@ -38,7 +40,10 @@ const style = computed(() => {
 });
 
 const klass = computed(() => {
-  return [`rotate-${props.rotate}`];
+  return [
+    `rotate-${props.rotate}`,
+    filterBoolean(props.disabled, "icon-disabled"),
+  ];
 });
 </script>
 <script lang="ts">
@@ -55,5 +60,9 @@ export default {
   .rotate-45 i::before {
     transform: rotate(45deg);
   }
+}
+.icon-disabled {
+  pointer-events: none;
+  opacity: 0.5;
 }
 </style>
