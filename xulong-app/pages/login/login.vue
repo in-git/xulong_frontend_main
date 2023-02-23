@@ -23,7 +23,8 @@ export default {
       // username: "super_xl",
       username: "gz001",
     //   password: "yQUukZiRveNrIvj",
-      password: "yQUukZiRveNrIvjP",
+      password: "430490",
+      // password: "yQUukZiRveNrIvjP",
     };
   },
   mounted() {},

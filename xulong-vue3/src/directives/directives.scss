@@ -1,0 +1,79 @@
+/** src/directives/waves.css */
+.waves-ripple {
+    position: absolute;
+    border-radius: 100%;
+    background-color: rgba(0, 0, 0, 0.15);
+    background-clip: padding-box;
+    pointer-events: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-transform: scale(0);
+    -ms-transform: scale(0);
+    transform: scale(0);
+    opacity: 1;
+}
+
+.waves-ripple.z-active {
+    opacity: 0;
+    -webkit-transform: scale(2);
+    -ms-transform: scale(2);
+    transform: scale(2);
+    -webkit-transition: opacity 1.2s ease-out, -webkit-transform 0.6s ease-out;
+    transition: opacity 1.2s ease-out, -webkit-transform 0.6s ease-out;
+    transition: opacity 1.2s ease-out, transform 0.6s ease-out;
+    transition: opacity 1.2s ease-out, transform 0.6s ease-out, -webkit-transform 0.6s ease-out;
+}
+
+.v-tooltip-parent {
+    position: relative;
+    &:hover {
+        .v-tips {
+            display: block;
+        }
+    }
+    /* tips/css */
+
+    /* --width：来自canvas的计算属性 */
+    .v-tips {
+        --offset: 14px;
+        --padding: 24px;
+        position: absolute;
+        background-color: #121211;
+        color: #eee !important;
+        text-align: center;
+        z-index: 45;
+        padding: 4px 12px;
+        border-radius: 4px;
+        white-space: normal;
+        display: none;
+        white-space: nowrap;
+        font-size: 12px;
+        &:hover {
+            .tooltip-top {
+                display: block;
+            }
+        }
+    }
+    .tooltip-top {
+        bottom: calc(100%);
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .tooltip-left {
+        top: 0;
+        right: 100%;
+        height: fit-content;
+    }
+    .tooltip-right {
+        top: 0;
+        left: 100%;
+        height: fit-content;
+    }
+    .tooltip-bottom {
+        top: 100%;
+        left: calc(50% - 40px);
+        height: fit-content;
+    }
+}

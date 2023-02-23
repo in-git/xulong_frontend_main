@@ -460,6 +460,7 @@
                     style="width: 100%"
                     highlight-current-row
                     @current-change="selectGoods"
+                    height="580"
                   >
                     <el-table-column
                       prop="goodsName"

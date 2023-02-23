@@ -64,28 +64,28 @@ export default {
   data() {
     return {
       formData: {
-        // count: 0,
-        // color: "red",
-        // barCode: "",
-        // createTime: "",
-        // goodsId: "0",
-        // goodsName: "",
-        // goodsPhoto: null,
-        // /* 会员价 */
-        // memberPrice: 0,
-        // qrcodeUrl: "",
-        // refreshTimes: "0",
-        // /* 零售价 */
-        // retailPrice: 0,
-        // salePrice: 0,
-        // salesUnit: "",
-        // tagId: null,
+        count: 0,
+        color: "red",
+        barCode: "",
+        createTime: "",
+        goodsId: "0",
+        goodsName: "",
+        goodsPhoto: null,
+        /* 会员价 */
+        memberPrice: 0,
+        qrcodeUrl: "",
+        refreshTimes: "0",
+        /* 零售价 */
+        retailPrice: 0,
+        salePrice: 0,
+        salesUnit: "",
+        tagId: null,
       },
     };
   },
   onLoad(option) {
     let data = JSON.parse(decodeURIComponent(option.data));
-    console.log(data);
+    console.log(data,"    {{ item.memberPrice }}    {{ item.memberPrice }}");
     this.formData = data;
   },
   methods: {
@@ -95,12 +95,10 @@ export default {
       });
     },
     updateGoods() {
-      console.log(this.formData);
       updateGoods(this.formData).then((res) => {
-        console.log(res);
         if (res.code === 200) {
           uni.showToast({
-            title: "修稿成功",
+            title: "修改成功",
           });
         }
       });

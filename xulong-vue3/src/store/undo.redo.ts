@@ -1,4 +1,4 @@
-import { shapeList } from './shapes';
+import { currentShape, shapeList } from './shapes';
 export class UndoManager {
     history: Array<any>
     index: number
@@ -7,23 +7,36 @@ export class UndoManager {
         this.index = -1
     }
     save() {
-        this.history.push(JSON.parse(JSON.stringify(shapeList.value)))
-        this.index++
+        var record = JSON.stringify(shapeList.value)
+        var isExist = this.history.findIndex(item => {
+            if (record == item) {
+                return true
+            }
+        })
+        if (isExist > -1) {
+            return
+        } else {
+            this.history.push(record)
+            this.index++
+        }
+
     }
     redo() {
-        if (this.index >= 0) {
+        if (this.index > 0) {
             this.index--
         }
-        shapeList.value = this.history[this.index] || []
+        shapeList.value = JSON.parse(this.history[this.index]) || []
+        currentShape.value.id = ""
     }
     undo() {
         if (this.index >= 50) {
-            this.history.slice(0, 1)
+            this.history.shift()
         }
         else if (this.index < this.history.length - 1) {
             this.index++
         }
-        shapeList.value = this.history[this.index]
+        shapeList.value = JSON.parse(this.history[this.index])
+        currentShape.value.id = ""
     }
 }
 

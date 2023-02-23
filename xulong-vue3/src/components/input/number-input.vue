@@ -71,7 +71,7 @@ export default {
     outline: none;
     width: $input-width;
     font-size: 12px;
-    padding: 0;
+    padding: 0 8px;
     &:active {
       border: none;
       outline: none;
@@ -82,7 +82,6 @@ export default {
 .disabled {
   cursor: not-allowed;
   color: #999;
-  user-select: none;
   * {
     cursor: not-allowed;
     color: #999;

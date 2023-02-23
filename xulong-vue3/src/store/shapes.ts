@@ -1,7 +1,7 @@
-import { nanoid } from 'nanoid';
+import { resetShapeList } from './events/shape.actions';
 import { IShapeProps } from '../interface/shape/IShape';
-import { ref } from 'vue';
-import { rectConfig, shapeProps } from './shape.config';
+import { ref, reactive } from 'vue';
+import { shapeProps } from './shape.config';
 
 /* 核心列表 */
 export const shapeList = ref<Array<IShapeProps>>([])
@@ -21,8 +21,21 @@ export const addIdInSet = (item: IShapeProps) => {
         selectSet.value.clear()
     }
     selectSet.value.add(item.id)
+    resetShapeList()
 }
 
 /* 当前激活的绘图 */
 export const currentShape = ref<IShapeProps>(shapeProps)
 
+/* 框选后的容器的样式 */
+export const dragBoxConfig = ref({
+    left: 0,
+    top: 0,
+    width: 0,
+    height: 0,
+    show: false,
+});
+
+/* 鼠标方向:true水平,false:垂直 */
+export let mouseDirection = ref(false);
+export let copySet = ref();

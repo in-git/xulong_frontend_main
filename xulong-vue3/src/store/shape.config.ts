@@ -40,13 +40,13 @@ export const shapeProps: IShapeProps = {
     show: true,
     disableUserSelect: true,
     preventDeactivation: false,
-
+    lock: false,
     axis: "both",
     grid: [1, 1],
-    id: nanoid(),
+    id: "",
     z: 0,
-    minWidth: 0,
-    minHeight: 0,
+    minWidth: 1,
+    minHeight: 1,
     active: true,
     draggable: true,
     lockAspectRatio: false,
@@ -69,7 +69,7 @@ export let rectConfig: IShapeProps & IShapeNavConfigProps = {
 
 
 
-
+/* 导出所有图形的导航,底部工具栏 */
 export const allShapeNav = reactive([
     rectNavConfig
 ])

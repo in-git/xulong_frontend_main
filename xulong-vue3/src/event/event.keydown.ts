@@ -1,6 +1,6 @@
 import { stageConfig } from './../store/stage';
-import { currentShape } from './../store/shapes';
-import { deleteShapeById } from '@/store/events/shape.actions';
+import { currentShape, mouseDirection, shapeList } from './../store/shapes';
+import { copyShape, deleteShapeById, pasteShape } from '@/store/events/shape.actions';
 import { createRect } from '@/store/events/shape.create';
 import { unredo } from '@/store/undo.redo';
 import { mutipleSelectMode, selectSet } from '../store/shapes';
@@ -10,6 +10,8 @@ import { mutipleSelectMode, selectSet } from '../store/shapes';
 let ctrlMap: any = {
     /* 渲染矩形 */
     r() {
+        console.log(1);
+
         createRect()
     },
     /* 撤销 */
@@ -23,14 +25,25 @@ let ctrlMap: any = {
     /* 取消 */
     Escape() {
         selectSet.value.clear()
-    }
+    },
+    v(){
+        pasteShape()
+    },
+    c(){
+        copyShape()
+    },
 }
-
 /* 全局响应的快捷键 */
 let keyMap: any = {
     Delete() {
-
-        deleteShapeById(currentShape.value.id)
+        Array.from(selectSet.value).forEach(id => {
+            shapeList.value = shapeList.value.filter(item => {
+                return item.id !== id
+            })
+        })
+        selectSet.value.clear()
+        currentShape.value.id = ""
+        unredo.save()
     },
     /* 向上移动 */
     ArrowUp() {
@@ -62,12 +75,18 @@ var keydown = (e: KeyboardEvent) => {
         }
         e.preventDefault();
         !!ctrlMap[e.key] && ctrlMap[e.key]();
-
     }
     /* 直接响应的按键 */
     !!keyMap[e.key] && keyMap[e.key]();
 
-
+    if (e.altKey) {
+        // e.preventDefault()
+    }
+    if (e.shiftKey && mouseDirection.value) {
+        currentShape.value.axis = "y"
+    } else if(e.shiftKey) {
+        currentShape.value.axis = "x"
+    }
 }
 /**
  * todo: 键盘弹起释放事件
@@ -79,7 +98,11 @@ const keyup = (e: KeyboardEvent) => {
         /* 多选模式 */
         mutipleSelectMode.value = false
     }
+    currentShape.value.axis = "both"
 }
 /* 键盘按下的快捷键 */
 window.addEventListener("keydown", keydown)
 window.addEventListener("keyup", keyup)
+window.addEventListener("blur", () => {
+    currentShape.value.axis = "both"
+})

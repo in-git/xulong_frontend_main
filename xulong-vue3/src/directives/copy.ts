@@ -19,8 +19,7 @@ export let copy = (app: App) => {
                 // 调用onselect()方法
                 textarea.select();
                 // 把目标内容复制进剪贴板, 该API会返回一个Boolean
-                const res = document.execCommand('Copy');
-                res && console.log('复制成功，剪贴板内容：' + el.targetContent);
+                document.execCommand('Copy');
                 // 移除textarea标签
                 document.body.removeChild(textarea);
             })

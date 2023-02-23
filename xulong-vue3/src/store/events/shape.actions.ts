@@ -1,3 +1,5 @@
+import { nanoid } from 'nanoid';
+import { copySet, currentShape, selectSet } from './../shapes';
 import { IShapeProps } from '@/interface/shape/IShape';
 import { shapeList } from '../shapes'
 import { unredo } from '../undo.redo';
@@ -14,7 +16,7 @@ export const deleteShapeById = (id: string) => {
 }
 
 export const addShape = (item: IShapeProps) => {
-    shapeList.value.push(item)
+    shapeList.value.unshift(item)
     unredo.save()
 }
 
@@ -31,19 +33,86 @@ export const updateShape = (item: IShapeProps) => {
 
 /* 隐藏图形 */
 export const toggleById = (id: string) => {
-    var shape = getById(id)
+    var shape = findShapeById(id)
     if (!shape) return
     shape.show = !shape.show
 }
 
 /**
- * todo:
+ * todo:根据ID寻找图形的属性
  *
  * */
-const getById = (id: string): IShapeProps | undefined => {
+export const findShapeById = (id: string): IShapeProps | undefined => {
     return shapeList.value.find(e => {
         if (e.id === id) {
             return e
         }
     })
+}
+/* 复制一个组件 */
+export const copyShape = () => {
+    if (!currentShape.value.id) return
+    copySet.value = currentShape.value
+}
+
+
+/* 粘贴一个图形 */
+export const pasteShape = () => {
+    if (!copySet.value) return
+    var newShape = JSON.parse(JSON.stringify(copySet.value))
+    newShape.id = nanoid()
+    newShape.z = getMaxIndex()
+    var newShape = newShape
+    addShape(newShape)
+}
+
+/* 获取最大的层级 */
+export const getMaxIndex = () => {
+    return shapeList.value.length
+}
+
+/**
+ * todo: 根据层级查找对象
+ *
+ * */
+const findByZ = (z: number) => {
+    return shapeList.value.find(item => {
+        if (item.z === z) {
+            return true
+        }
+    })
+}
+var exchangeZ = (z1: number, z2: number) => {
+    var current = findByZ(z1)
+    var last = findByZ(z2)
+    if (!current || !last) return
+    [current.z, last.z] = [last.z, current.z]
+    selectSet.value.clear()
+    resetShapeList()
+}
+
+/* 向上移动一层 */
+export const moveUp = (z: number) => {
+    exchangeZ(z, z + 1)
+}
+/* 向下移动一层 */
+export const moveDown = (z: number) => {
+    exchangeZ(z, z - 1)
+}
+/**
+ * todo: 重置列表
+ *
+ * */
+export const resetShapeList = () => {
+    shapeList.value = shapeList.value.sort((a: IShapeProps, b: IShapeProps) => {
+        return b.z - a.z
+    })
+    unredo.save()
+}
+
+
+/* 删除所有图形 */
+export const deleteAllShapes = () => {
+    shapeList.value = []
+    unredo.save()
 }

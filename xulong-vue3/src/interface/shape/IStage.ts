@@ -11,8 +11,9 @@ export enum IDeviceColor {
 /* 颜色合集 */
 export enum IColor {
     WHITE = "white",
-    BLUE = "blue",
+    BLACK = "black",
     RED = "red",
+    TRASNPARENT = "transparent",
 }
 export interface IStage {
     /* 价签的宽度 */
@@ -31,5 +32,11 @@ export interface IStage {
     /* 显示标尺 */
     showRule:boolean,
     /* 使用自定义尺寸 */
-    customSize:boolean
+    customSize:boolean,
+    /* 是否显示辅助线 */
+    showSubline:boolean,
+    /* 是否显示宽度信息 */
+    showSize:boolean,
+    /* 镂空手柄 */
+    ghostHandle:boolean
 }
