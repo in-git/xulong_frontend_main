@@ -1,8 +1,17 @@
 <template>
   <div class="h-100 image-container">
-    <div class="flex-2 flex flex-col h-100">
-      <div class="flex-4 w-100">图片去</div>
-      <div class="flex-1">下</div>
+    <div class="flex-1 flex gr-2 flex-col h-100 px-2">
+      <div class="w-100 py-2">
+        <div class="flex justify-between">
+          <div class="text-14">模板名</div>
+          <div class="flex gc-4 text-999 ">
+            <div class="text-12">尺寸信息</div>
+            <div class="text-12">颜色信息</div>
+          </div>
+        </div>
+      </div>
+      <div class="image flex-1"></div>
+      <div class="preview-actions flex align-center">预览</div>
     </div>
   </div>
 </template>
@@ -12,7 +21,16 @@
 
 <style lang="scss" scoped>
 .image-container {
-  background-color: white;
+  background-color: #f8f8f8;
   color: black;
+  .image {
+    width: 100%;
+    min-height: 300px;
+    border: 1px solid #eee;
+    background-color: #eee;
+  }
+  .preview-actions {
+    height: 32px;
+  }
 }
 </style>

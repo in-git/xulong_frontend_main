@@ -1,17 +1,15 @@
 <template>
-  <div>
-    <div class="preview-container flex flex-s">
-      <div class="preview flex flex-col" v-draggable="true">
-        <div data-drag class="py-2 px-4 flex justify-between align-center header">
-          <div class="text-bold">预览界面</div>
-          <x-icon name="x-lg" class="cursor-pointer" @click="showPreview=false"></x-icon>
+  <div class="preview-container flex flex-s">
+    <div class="preview flex flex-col" v-draggable="true">
+      <div data-drag class="py-2 px-4 flex justify-between align-center header">
+        <div class="text-bold">预览界面</div>
+        <x-icon name="x-lg" class="cursor-pointer" @click="showPreview=false"></x-icon>
+      </div>
+      <div class="flex-1 h-100 flex gc-1">
+        <div class="h-100 border-right">
+          <goods-list></goods-list>
         </div>
-        <div class="flex-1 h-100 flex gc-1">
-          <div class="h-100 border-right">
-            <goods-list></goods-list>
-          </div>
-          <preview-content class="flex-1" />
-        </div>
+        <preview-content class="flex-1" />
       </div>
     </div>
   </div>
@@ -32,6 +30,7 @@ import { showPreview } from "./bus";
   height: 100vh;
   z-index: 30;
   color: white;
+  pointer-events: none;
   top: 0;
   left: 0;
   .header {
@@ -46,10 +45,11 @@ import { showPreview } from "./bus";
   }
 }
 .preview {
+  pointer-events: initial;
   overflow: hidden;
   position: absolute;
   width: 800px;
-  height: 600px;
+  height: 500px;
   border: 1px solid #eee;
   background-color: #eee;
   z-index: 60;
