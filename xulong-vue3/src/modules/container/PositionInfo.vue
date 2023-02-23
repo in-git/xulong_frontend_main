@@ -1,7 +1,7 @@
 <template>
   <div class="shpae-position" :style="style">
     <div class="shape-info px-2">
-      {{ Math.ceil(currentShape.w) }}x{{ currentShape.h }}
+      {{ Math.ceil(currentShape.w) }}x{{Math.ceil( currentShape.h) }}
     </div>
   </div>
 </template>

@@ -12,7 +12,7 @@
         :style="{ width: rightFlex + 'px' }"
         v-model:rightFlex="rightFlex"
       />
-      <ContainerShortcut />
+      <ShapeTools />
     </div>
   </div>
 </template>
@@ -23,7 +23,7 @@ import ContentVue from "../modules/container/ContentVue.vue";
 import SidebarVue from "./SidebarVue.vue";
 import PropsVue from "./PropsVue.vue";
 import { ref } from "vue";
-import ContainerShortcut from "@/modules/container/ContainerShortcut.vue";
+import ShapeTools from "@/modules/container/ShapeTools.vue";
 const leftFlex = ref(400);
 const rightFlex = ref(400);
 </script>

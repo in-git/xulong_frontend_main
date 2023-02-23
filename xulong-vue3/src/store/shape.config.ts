@@ -17,19 +17,9 @@ export const rectNavConfig: IShapeNavConfigProps = {
     type: ShapeTypeEnum.rect,
     hotkey: "CTRL + R",
     showSubItems: false,
-    children: [
-        {
-            icon: "square",
-            title: '矩形',
-            showIcon: false,
-            backgroundColor: IColor.WHITE,
-            type: ShapeTypeEnum.rect,
-            hotkey: "CTRL + R",
-            event() {
-                createRect()
-            }
-        },
-    ]
+    event() {
+        createRect()
+    }
 }
 /* 通用属性 */
 export const shapeProps: IShapeProps = {

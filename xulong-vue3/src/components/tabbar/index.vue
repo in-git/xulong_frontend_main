@@ -5,7 +5,7 @@
         <div
           class="pr-2 cursor-pointer pl-4"
           v-for="(item, k) in navList"
-          :class="{ active: item.active }"
+          :class="{ active: k == index }"
           @click="selectNav(item, k)"
         >
           {{ item.title }}
