@@ -5,7 +5,7 @@ import org.apache.commons.io.output.StringBuilderWriter;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jsoup.Jsoup;
-import org.jsoup.safety.Whitelist;
+import org.jsoup.safety.Safelist;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 
@@ -33,7 +33,7 @@ public class XssHttpServletRequestWrapper extends HttpServletRequestWrapper {
         String[] escapeValues = new String[length];
         for (int i = 0; i < length; i++) {
             // 防xss攻击和过滤前后空格
-            escapeValues[i] = Jsoup.clean(values[i], Whitelist.relaxed()).trim();
+            escapeValues[i] = Jsoup.clean(values[i], Safelist.relaxed()).trim();
         }
         return escapeValues;
     }
@@ -59,7 +59,7 @@ public class XssHttpServletRequestWrapper extends HttpServletRequestWrapper {
             String string = writer.getBuilder().toString();
             if (StringUtils.isBlank(string)) return super.getInputStream();
 
-            String json = Jsoup.clean(string, Whitelist.relaxed()).trim();
+            String json = Jsoup.clean(string, Safelist.relaxed()).trim();
             final ByteArrayInputStream bis = new ByteArrayInputStream(json.getBytes(StandardCharsets.UTF_8));
 
             return new ServletInputStream() {
