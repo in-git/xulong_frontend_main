@@ -45,7 +45,7 @@ import {
   mutipleSelectMode,
   selectSet,
 } from "@/store/shapes";
-import { setHandleScale, stageConfig } from "@/store/stage";
+import { setHandleScale, stageConfig, toggleHandle } from "@/store/stage";
 import { collide, range } from "@/utils/utils";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
@@ -151,6 +151,7 @@ const setChildCenter = () => {
  *
  * */
 const mousedown = (event: MouseEvent) => {
+  toggleHandle(true)
   /* 释放手柄 */
   let ox = event.x - offset.value.left;
   let oy = event.y - offset.value.top;
@@ -177,6 +178,7 @@ const mousedown = (event: MouseEvent) => {
     /* 当鼠标不在组件中点击才能进行框选 */
     if (!isInTheDragBox && !allowToSelect && selectionConfig.value.width > 5) {
       selectionConfig.value.show = true;
+      toggleHandle(false)
     }
     var mx = Math.abs(evt.x - event.x);
     var my = Math.abs(evt.y - event.y);
@@ -256,6 +258,7 @@ const mousedown = (event: MouseEvent) => {
         if (isCollision) {
           selectSet.value.add(id);
           // current.hiddenHandle = false;
+
         } else {
           /* 保留位置 */
           // selectSet.value.delete(id);

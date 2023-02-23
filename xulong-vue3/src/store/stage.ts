@@ -35,3 +35,13 @@ export const setHandleScale = () => {
         el.style.height = size + "px";
     });
 };
+export const toggleHandle = (flag: boolean) => {
+    /* 缩放手柄 */
+    var handlers = document.querySelectorAll(
+        ".handle-tl , .handle-tr , .handle-bl,.handle-br"
+    );
+    Array.from(handlers).forEach((dom) => {
+        var el = dom as HTMLElement;
+        el.style.opacity = flag ? "1" : "0"
+    });
+};
