@@ -44,7 +44,6 @@ import {
   mouseDirection,
   mutipleSelectMode,
   selectSet,
-  showHandler,
 } from "@/store/shapes";
 import { setHandleScale, stageConfig } from "@/store/stage";
 import { collide, range } from "@/utils/utils";
@@ -153,7 +152,6 @@ const setChildCenter = () => {
  * */
 const mousedown = (event: MouseEvent) => {
   /* 释放手柄 */
-  showHandler.value = false;
   let ox = event.x - offset.value.left;
   let oy = event.y - offset.value.top;
   var target = event.target as HTMLElement;
@@ -185,7 +183,7 @@ const mousedown = (event: MouseEvent) => {
     /* shift水平拖拽 */
     if (my > 10 && mx < 5) {
       mouseDirection.value = true;
-    } else if (mx > 10&&my<5) {
+    } else if (mx > 10 && my < 5) {
       mouseDirection.value = false;
     }
 
@@ -257,10 +255,8 @@ const mousedown = (event: MouseEvent) => {
         if (!current) return;
         if (isCollision) {
           selectSet.value.add(id);
-          // current.lock = true;
-          showHandler.value = true;
+          // current.hiddenHandle = false;
         } else {
-          // current.lock = false;
           /* 保留位置 */
           // selectSet.value.delete(id);
         }

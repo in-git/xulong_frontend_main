@@ -28,7 +28,6 @@
       :data-id="item.id"
       :draggable="item.draggable && !stageConfig.draggable && !item.lock"
       :resizable="item.resizable && !item.lock"
-      :classNameHandle="showHandler ? 'hidden-handle' : 'handle'"
     >
       <div
         v-show="item.type === 'rect'"
@@ -53,13 +52,7 @@ import "./drag.scss";
 import { setHandleScale, stageConfig } from "@/store/stage";
 import PositionInfo from "./PositionInfo.vue";
 import { dragBoxConfig } from "@/store/shapes";
-import {
-  addIdInSet,
-  currentShape,
-  selectSet,
-  shapeList,
-  showHandler,
-} from "@/store/shapes";
+import { addIdInSet, currentShape, selectSet, shapeList } from "@/store/shapes";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";

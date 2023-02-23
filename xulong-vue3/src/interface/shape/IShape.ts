@@ -50,7 +50,7 @@ export interface IShapeProps {
     /* 隐藏图形 */
     show: boolean,
     /* 锁定图形，禁止任何操作 */
-    lock: boolean
+    lock: boolean,
 }
 
 export interface IShapeEvent {
