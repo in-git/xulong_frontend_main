@@ -15,6 +15,19 @@ export const stageConfig = ref<IStage>({
     showSize: true,
     ghostHandle: false,
 })
+
+/* 属性显示的模式，用于切换组件属性和画布属性 */
+const COMPONENTS_MODE = false;
+const STAGE_MODE = true
+export const viewMode = ref(STAGE_MODE)
+/* 设成画布模式 */
+export const setStageMode = () => {
+    viewMode.value = STAGE_MODE;
+}
+/* 设成组件模式 */
+export const setComponentMode = () => {
+    viewMode.value = COMPONENTS_MODE;
+}
 /**
  * todo: 设置手柄大小
  *

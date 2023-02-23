@@ -75,8 +75,6 @@ const mouseenter = (item: ShapConfigType) => {
 };
 
 const comList = computed(() => {
-  console.log("change");
-
   return shapeList.value;
 });
 </script>

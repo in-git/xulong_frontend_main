@@ -15,7 +15,8 @@
         <HorizontalRule :width="stageConfig.w" />
         <VerticalRule :height="stageConfig.h" />
       </div>
-      <DragVue />
+
+      <DragVue :key="updateFlag" />
 
       <!-- 框选区域 -->
       <div
@@ -45,12 +46,14 @@ import {
   mutipleSelectMode,
   selectSet,
 } from "@/store/shapes";
-import { setHandleScale, stageConfig, toggleHandle } from "@/store/stage";
+import { setHandleScale, setStageMode, stageConfig, toggleHandle } from "@/store/stage";
 import { collide, range } from "@/utils/utils";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
+
+const updateFlag = ref(0);
 
 const offset = ref({
   left: 0,
@@ -170,6 +173,11 @@ const mousedown = (event: MouseEvent) => {
         selectSet.value.clear();
       }
     }
+  }else if(isInTheDragBox){
+    /* 当点击的不是组件，设成画布模式 */
+    console.log("true");
+
+    setStageMode()
   }
   /* 鼠标拖拽 */
   const mousemove = (evt: MouseEvent) => {
@@ -415,6 +423,21 @@ const containerStyle = computed(() => {
     height: dragBoxConfig.value.height / stageConfig.value.scale + "px",
   };
 });
+
+/**
+ * todo: watch区域
+ *
+ * */
+watch(
+  stageConfig,
+  () => {
+    updateFlag.value++;
+  },
+  {
+    deep: true,
+    immediate: true,
+  }
+);
 </script>
 
 <style lang="scss" scoped>

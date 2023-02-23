@@ -100,13 +100,19 @@ export const moveDown = (z: number) => {
     exchangeZ(z, z - 1)
 }
 /**
- * todo: 交换层级
+ * todo: 重置列表
  *
  * */
-
 export const resetShapeList = () => {
     shapeList.value = shapeList.value.sort((a: IShapeProps, b: IShapeProps) => {
         return b.z - a.z
     })
+    unredo.save()
+}
+
+
+/* 删除所有图形 */
+export const deleteAllShapes = () => {
+    shapeList.value = []
     unredo.save()
 }

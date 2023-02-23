@@ -11,10 +11,11 @@
 </template>
 
 <script setup lang="ts">
-import { markRaw, ref } from "vue";
+import { markRaw, ref, watch } from "vue";
 import StageConfigVue from "@/modules/props/StageConfig.vue";
 import PropsConfig from "@/modules/props/PropsConfig.vue";
 import { INavType } from "@/interface/component/ITabbar";
+import { viewMode } from "@/store/stage";
 const emits = defineEmits(["update:rightFlex"]);
 const component = markRaw(StageConfigVue);
 const navList = ref<Array<INavType>>([
@@ -57,6 +58,19 @@ const mousedown = (e: MouseEvent) => {
   window.addEventListener("mousemove", mousemove);
   window.addEventListener("mouseup", mouseup);
 };
+/**
+ * todo: watch
+ *
+ * */
+watch(
+  viewMode,
+  (value) => {
+    console.log(value);
+  },
+  {
+    immediate: true,
+  }
+);
 </script>
 
 <style lang="scss" scoped>

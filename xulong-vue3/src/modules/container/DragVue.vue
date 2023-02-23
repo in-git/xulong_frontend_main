@@ -49,7 +49,7 @@
 <script setup lang="ts">
 import { DynoItem } from "dyno-item";
 import "./drag.scss";
-import { setHandleScale, stageConfig } from "@/store/stage";
+import { setComponentMode, setHandleScale, stageConfig } from "@/store/stage";
 import PositionInfo from "./PositionInfo.vue";
 import { dragBoxConfig } from "@/store/shapes";
 import { addIdInSet, currentShape, selectSet, shapeList } from "@/store/shapes";
@@ -67,6 +67,8 @@ const activated = (item: IShapeProps) => {
   if (!currentDom) return;
   setHandleScale();
   addIdInSet(item);
+  /* 设置成组件模式 */
+  setComponentMode()
 };
 /**
  * todo: 拖拽触发
@@ -92,7 +94,8 @@ const onResize = (left: number, top: number, width: number, height: number) => {
   currentShape.value.x = left;
   currentShape.value.y = top;
   currentShape.value.w = width;
-  currentShape.value.h = height;
+  /* 这里可能存在问题 */
+  currentShape.value.h = height
 };
 </script>
 <script lang="ts">

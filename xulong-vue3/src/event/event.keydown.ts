@@ -30,7 +30,6 @@ let ctrlMap: any = {
         pasteShape()
     },
     c(){
-        console.log("粘贴");
         copyShape()
     },
 }
@@ -81,7 +80,7 @@ var keydown = (e: KeyboardEvent) => {
     !!keyMap[e.key] && keyMap[e.key]();
 
     if (e.altKey) {
-        e.preventDefault()
+        // e.preventDefault()
     }
     if (e.shiftKey && mouseDirection.value) {
         currentShape.value.axis = "y"
