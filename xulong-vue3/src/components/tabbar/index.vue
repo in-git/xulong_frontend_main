@@ -1,12 +1,12 @@
 <template>
-  <div>
+  <div >
     <div class="sidebar-header">
       <div class="flex border-bottom">
         <div
           class="pr-2 cursor-pointer pl-4"
-          v-for="item in navList"
+          v-for="(item, k) in navList"
           :class="{ active: item.active }"
-          @click="selectNav(item)"
+          @click="selectNav(item, k)"
         >
           {{ item.title }}
         </div>
@@ -28,7 +28,7 @@ export default {
 <script setup lang="ts">
 import { INavType } from "@/interface/component/ITabbar";
 import { onMounted, ref } from "vue";
-const emit = defineEmits(["update:component"]);
+const emit = defineEmits(["update:index"]);
 const component = ref();
 const props = defineProps({
   navList: {
@@ -38,14 +38,18 @@ const props = defineProps({
   component: {
     type: Object,
   },
+  index: {
+    type: Number,
+    default: 0,
+  },
 });
 onMounted(() => {
-  component.value = props.component;
+  component.value = props.navList[props.index].component;
 });
-const selectNav = (item: INavType) => {
+const selectNav = (item: INavType, k: number) => {
   props.navList.forEach((item) => (item.active = false));
   item.active = true;
-  emit("update:component");
+  emit("update:index", k);
   component.value = item.component;
 };
 </script>

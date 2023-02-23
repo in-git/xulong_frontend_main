@@ -13,17 +13,17 @@
     <!-- 对画布的配置 -->
     <x-collapse expand title="画布配置" class="px-4">
       <x-list-item>
-        <x-complex-input
+        <x-number-input
           title="宽"
           :disabled="!stageConfig.customSize"
           @onChange="changeWidth"
           :value="w"
-        ></x-complex-input>
-        <x-complex-input
+        ></x-number-input>
+        <x-number-input
           title="高"
           v-model:value="stageConfig.h"
           :disabled="!stageConfig.customSize"
-        ></x-complex-input>
+        ></x-number-input>
         <x-checkbox
           title="自定义"
           v-tooltip.top="'使用自定义属性将无法预览'"

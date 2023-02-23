@@ -1,14 +1,16 @@
 <template>
-  <div class="inline-block x-complex-input" :class="[{ disabled: disabled }]">
+  <div class="inline-block x-number-input" :class="[{ disabled: disabled }]">
     <div class="inner px-2 justify-between">
       <label class="text-12" :for="id">{{ title }}</label>
       <input
         type="number"
         :id="id"
         @change="onInput"
-        v-model.lazy="value"
+        v-model.lazy="newVal"
         :disabled="disabled"
         @keydown.enter="onInput"
+        :min="min"
+        :max="max"
       />
     </div>
   </div>
@@ -16,26 +18,37 @@
 
 <script setup lang="ts">
 import { nanoid } from "nanoid";
-import { onMounted, ref } from "vue";
+import { ref, watch } from "vue";
 const emits = defineEmits(["update:value", "onChange"]);
 const props = defineProps({
   value: Number,
   title: String,
   disabled: Boolean,
+  min: {
+    type: Number,
+    default: 0,
+  },
+  max: {
+    type: Number,
+    default: 1200,
+  },
 });
 const id = nanoid();
-const value = ref();
-
-onMounted(() => {
-  value.value = props.value;
-});
+var newVal = ref();
+watch(
+  props,
+  () => {
+    newVal.value = props.value;
+  },
+  { immediate: true }
+);
 /**
  * todo: 改变触发
  *
  * */
 const onInput = () => {
-  emits("onChange", value.value);
-  emits("update:value", value.value);
+  emits("onChange", newVal.value);
+  emits("update:value", newVal.value);
 };
 </script>
 <script lang="ts">
@@ -44,13 +57,12 @@ const onInput = () => {
  *
  * */
 export default {
-  name: "x-complex-input",
+  name: "x-number-input",
 };
 </script>
 
 <style lang="scss" scoped>
-.x-complex-input {
-  width: 100px;
+.x-number-input {
   .inner {
     border: 1px solid transparent;
     line-height: $form-height;
@@ -63,7 +75,7 @@ export default {
   label {
     display: inline-block;
     color: #aaa;
-    width: 32px;
+    width: 12px;
   }
   input {
     background: none;
@@ -71,7 +83,8 @@ export default {
     outline: none;
     width: $input-width;
     font-size: 12px;
-    padding: 0 8px;
+    padding: 0;
+    padding-left: 8px;
     &:active {
       border: none;
       outline: none;
