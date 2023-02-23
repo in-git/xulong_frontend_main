@@ -11,9 +11,15 @@
       >
         <div>
           <x-icon :name="item.icon" class="mr-1"></x-icon>
-          {{ item.type }}-{{ item.id.slice(0, 12) }}
+          {{ item.type }}-{{ item.z }}
         </div>
         <div v-show="item.showIcon" class="flex">
+          <x-icon
+            name="arrow-bar-up"
+            title="置顶图层"
+            @click="deleteShapeById(item.id)"
+          ></x-icon>
+
           <x-icon
             :name="item.show ? 'eye' : 'eye-slash'"
             title="显示/隐藏图层"

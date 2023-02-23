@@ -16,7 +16,7 @@ export const deleteShapeById = (id: string) => {
 }
 
 export const addShape = (item: IShapeProps) => {
-    shapeList.value.push(item)
+    shapeList.value.unshift(item)
     unredo.save()
 }
 
@@ -55,9 +55,15 @@ export const copyShape = () => {
     copySet.value=currentShape.value
 }
 
+
+/* 粘贴一个图形 */
 export const pasteShape = () => {
     var newShape = JSON.parse(JSON.stringify(copySet.value))
     newShape.id = nanoid()
     var newShape = newShape
     addShape(newShape)
+}
+/* 向上移动一层 */
+export const moveUp=()=>{
+
 }

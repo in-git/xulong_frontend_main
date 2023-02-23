@@ -433,8 +433,10 @@ const containerStyle = computed(() => {
   outline: 1px solid $primary;
   background-color: #006eff15;
   position: fixed;
+  z-index: 50;
 }
 .drag-container {
   position: absolute;
+  z-index: 50;
 }
 </style>

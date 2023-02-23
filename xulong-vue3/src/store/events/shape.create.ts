@@ -10,6 +10,7 @@ import { addShape, deleteShapeById } from './shape.actions'
  * */
 export const createRect = () => {
     rectConfig.id = nanoid()
+    rectConfig.z = shapeList.value.length + 1
     addShape(JSON.parse(JSON.stringify(rectConfig)))
 }
 
