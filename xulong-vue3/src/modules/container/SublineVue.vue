@@ -1,10 +1,10 @@
 <template>
   <div class="subline">
     <div class="horizontal" :style="horizontalStyle">
-      <span class="text-12">{{ currentShape.x }}</span>
+      <span class="text-12">{{ Math.ceil(currentShape.x) }}</span>
     </div>
     <div class="vertical" :style="verticalStyle">
-      <span>{{ currentShape.y }}</span>
+      <span>{{ Math.ceil(currentShape.y)}}</span>
     </div>
   </div>
 </template>

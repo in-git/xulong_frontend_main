@@ -34,9 +34,9 @@
       ></div>
     </DynoItem>
     <!-- position -->
-    <PositionInfo v-show="stageConfig.showSize&&currentShape.id"/>
+    <PositionInfo v-show="stageConfig.showSize&&currentShape.id&&!dragBoxConfig.show"/>
     <!-- subline -->
-    <SublineVue v-show="stageConfig.showSubline" />
+    <SublineVue v-show="stageConfig.showSubline&&currentShape.id&&!dragBoxConfig.show" />
   </div>
 </template>
 
@@ -45,6 +45,7 @@ import { DynoItem } from "dyno-item";
 import "./drag.scss";
 import { stageConfig } from "@/store/stage";
 import PositionInfo from "./PositionInfo.vue";
+import { dragBoxConfig } from '@/store/shapes';
 import {
   addIdInSet,
   currentShape,

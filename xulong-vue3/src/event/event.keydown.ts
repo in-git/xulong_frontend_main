@@ -29,7 +29,6 @@ let ctrlMap: any = {
 /* 全局响应的快捷键 */
 let keyMap: any = {
     Delete() {
-
         Array.from(selectSet.value).forEach(id => {
             shapeList.value = shapeList.value.filter(item => {
                 return item.id !== id

@@ -41,12 +41,12 @@
         ></x-checkbox>
         <!-- 显示宽度信息 -->
         <x-checkbox
-          title="宽度信息"
+          title="宽度"
           v-model:value="stageConfig.showSize"
         ></x-checkbox>
         <!-- 显示坐标信息 -->
         <x-checkbox
-          title="左上辅助线"
+          title="辅助线"
           v-model:value="stageConfig.showSubline"
         ></x-checkbox>
       </x-list-item>
@@ -135,6 +135,34 @@ const alignList = ref([
           dragBoxConfig.value.left / stageConfig.value.scale +
           dragBoxConfig.value.width / stageConfig.value.scale -
           current.w;
+      });
+    },
+  },
+  {
+    icon: "align-center",
+    desc: "水平居中",
+    event() {
+      var selectItems = Array.from(selectSet.value);
+      selectItems.forEach((id) => {
+        var current = findShapeById(id);
+        if (!current) return;
+        current.x =
+          dragBoxConfig.value.left / stageConfig.value.scale +
+          (dragBoxConfig.value.width / stageConfig.value.scale - current.w) / 2;
+      });
+    },
+  },
+  {
+    icon: "align-middle",
+    desc: "垂直居中",
+    event() {
+      var selectItems = Array.from(selectSet.value);
+      selectItems.forEach((id) => {
+        var current = findShapeById(id);
+        if (!current) return;
+        current.y =
+          dragBoxConfig.value.top / stageConfig.value.scale +
+          (dragBoxConfig.value.height / stageConfig.value.scale - current.h) / 2;
       });
     },
   },
