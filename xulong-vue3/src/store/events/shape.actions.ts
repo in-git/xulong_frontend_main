@@ -52,13 +52,12 @@ export const findShapeById = (id: string): IShapeProps | undefined => {
 /* 复制一个组件 */
 export const copyShape = () => {
     if (!currentShape.value.id) return
-    copySet.add(currentShape.value)
+    copySet.value=currentShape.value
 }
 
 export const pasteShape = () => {
-    Array.from(copySet).forEach(shape => {
-        shape.id = nanoid()
-        var newShape = JSON.parse(JSON.stringify(shape))
-        addShape(newShape)
-    })
+    var newShape = JSON.parse(JSON.stringify(copySet.value))
+    newShape.id = nanoid()
+    var newShape = newShape
+    addShape(newShape)
 }

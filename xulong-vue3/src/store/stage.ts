@@ -12,7 +12,8 @@ export const stageConfig = ref<IStage>({
     showRule: true,
     customSize: false,
     showSubline: false,
-    showSize: true
+    showSize: true,
+    ghostHandle: false,
 })
 /**
  * todo: 设置手柄大小
@@ -35,6 +36,9 @@ export const setHandleScale = () => {
         el.style.height = size + "px";
     });
 };
+
+
+/* 隐藏手柄，主要用于框选 */
 export const toggleHandle = (flag: boolean) => {
     /* 缩放手柄 */
     var handlers = document.querySelectorAll(
@@ -45,3 +49,16 @@ export const toggleHandle = (flag: boolean) => {
         el.style.opacity = flag ? "1" : "0"
     });
 };
+
+/* 镂空手柄 */
+export const setGhostHandle = (flag: boolean) => {
+    /* 缩放手柄 */
+    var handlers = document.querySelectorAll(
+        ".handle-tl , .handle-tr , .handle-bl,.handle-br"
+    );
+    Array.from(handlers).forEach((dom) => {
+        var el = dom as HTMLElement;
+        el.style.backgroundColor = flag ? 'transparent' : "var(--primary)"
+    });
+};
+

@@ -430,7 +430,7 @@ const containerStyle = computed(() => {
 // 框选样式
 .selection,
 .drag-container {
-  border: 1px solid $primary;
+  outline: 1px solid $primary;
   background-color: #006eff15;
   position: fixed;
 }

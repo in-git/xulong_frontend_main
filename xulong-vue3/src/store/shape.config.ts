@@ -13,7 +13,7 @@ export const rectNavConfig: IShapeNavConfigProps = {
     icon: "square",
     title: '矩形',
     showIcon: false,
-    backgroundColor: IColor.BLACK,
+    backgroundColor: IColor.WHITE,
     type: ShapeTypeEnum.rect,
     hotkey: "CTRL + R",
     showSubItems: false,

@@ -3,13 +3,13 @@ $wh: 12px;
     cursor: not-allowed;
 }
 
-// .drag-handle,
-// .drag-cancel {
-//     padding: 6px;
-//     margin: 6px;
-//     background-color: #ccc;
-//     border: 2px solid;
-// }
+.drag-handle,
+.drag-cancel {
+    padding: 6px;
+    margin: 6px;
+    background-color: #ccc;
+    border: 2px solid;
+}
 
 .vdr {
     border: 1px solid $primary;
@@ -25,21 +25,23 @@ $wh: 12px;
 
 /* 没有选中的组件，默认灰色 */
 .drag-item {
-    border: 1px solid #000;
-    outline: none;
+    outline: 1px solid #000;
+    *::-webkit-scrollbar {
+        display: none;
+    }
     /* 包含边距总共一起的宽度 */
     [data-shape] {
+        border: 1px solid transparent;
         position: absolute;
-        width: calc(100% );
-        height: calc(100% );
-        z-index: -1;
-        left: -1px;
+        width: calc(100%);
+        height: calc(100%);
         top: -1px;
+        left: -1px;
     }
 }
 /* 激活后的组件 */
 .drag-active {
-    border: 1px solid $primary;
+    outline: 1px solid $primary;
 }
 .handle {
     box-sizing: border-box;
@@ -130,4 +132,3 @@ $wh: 12px;
         position: absolute;
     }
 }
-

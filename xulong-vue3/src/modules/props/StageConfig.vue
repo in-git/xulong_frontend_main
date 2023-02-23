@@ -67,6 +67,11 @@
           title="辅助线"
           v-model:value="stageConfig.showSubline"
         ></x-checkbox>
+        <!-- 镂空手柄 -->
+        <x-checkbox
+          title="镂空手柄"
+          v-model:value="stageConfig.ghostHandle"
+        ></x-checkbox>
       </x-list-item>
     </x-collapse>
   </div>
@@ -75,9 +80,9 @@
 <script lang="ts" setup>
 import { findShapeById } from "@/store/events/shape.actions";
 import { dragBoxConfig, selectSet } from "@/store/shapes";
-import { stageConfig } from "@/store/stage";
+import { setGhostHandle, stageConfig } from "@/store/stage";
 import { colorList } from "@/store/static/selection";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 const size = ref(0);
 var w = ref(0);
 
@@ -188,6 +193,15 @@ const alignList = ref([
     },
   },
 ]);
+
+/**
+ * todo: watch属性
+ *
+ * */
+
+watch(stageConfig.value, () => {
+  setGhostHandle(stageConfig.value.ghostHandle);
+});
 </script>
 
 <style lang="scss" scoped></style>

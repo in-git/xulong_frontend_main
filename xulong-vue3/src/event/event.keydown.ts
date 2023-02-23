@@ -27,7 +27,6 @@ let ctrlMap: any = {
         selectSet.value.clear()
     },
     v(){
-        console.log("粘贴");
         pasteShape()
     },
     c(){
