@@ -34,7 +34,9 @@
       ></div>
     </DynoItem>
     <!-- position -->
-    <PositionInfo />
+    <PositionInfo v-show="stageConfig.showSize&&currentShape.id"/>
+    <!-- subline -->
+    <SublineVue v-show="stageConfig.showSubline" />
   </div>
 </template>
 
@@ -52,6 +54,7 @@ import {
 } from "@/store/shapes";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
+import SublineVue from "./SublineVue.vue";
 
 /**
  * todo: 激活触发
@@ -72,13 +75,14 @@ const dragging = (x: number, y: number) => {
   currentShape.value.y = y;
 
   /* 吸附 */
-  shapeList.value.forEach((shape) => {
-    if (shape !== currentShape.value) {
-      if (Math.abs(shape.x - currentShape.value.x) < 10) {
-        currentShape.value.x = shape.x;
-      }
-    }
-  });
+  // shapeList.value.forEach((shape) => {
+  //   if (shape !== currentShape.value) {
+  //     if (Math.abs(shape.x - currentShape.value.x) < 10) {
+  //       var dom = document.getElementById(currentShape.value.id) as HTMLElement
+  //       dom.style.left=shape.x+'px'
+  //     }
+  //   }
+  // });
 };
 /**
  * todo: 拖拽触发
@@ -103,6 +107,7 @@ const onResize = (left: number, top: number, width: number, height: number) => {
 export default {
   components: {
     DynoItem,
+    SublineVue,
   },
 };
 </script>

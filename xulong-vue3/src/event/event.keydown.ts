@@ -36,6 +36,7 @@ let keyMap: any = {
             })
         })
         selectSet.value.clear()
+        currentShape.value.id=""
         unredo.save()
     },
     /* 向上移动 */

@@ -29,16 +29,26 @@
           v-tooltip.top="'使用自定义属性将无法预览'"
           v-model:value="stageConfig.customSize"
         ></x-checkbox>
-        <!-- 是否显示标尺 -->
-        <x-checkbox
-          title="显示标尺"
-          v-model:value="stageConfig.showRule"
-        ></x-checkbox>
       </x-list-item>
 
       <x-list-item>
         <!-- 选择尺寸 -->
         <x-dropdown :list="list" v-model:value="value"></x-dropdown>
+        <!-- 是否显示标尺 -->
+        <x-checkbox
+          title="标尺"
+          v-model:value="stageConfig.showRule"
+        ></x-checkbox>
+        <!-- 显示宽度信息 -->
+        <x-checkbox
+          title="宽度信息"
+          v-model:value="stageConfig.showSize"
+        ></x-checkbox>
+        <!-- 显示坐标信息 -->
+        <x-checkbox
+          title="左上辅助线"
+          v-model:value="stageConfig.showSubline"
+        ></x-checkbox>
       </x-list-item>
     </x-collapse>
   </div>
@@ -94,7 +104,8 @@ const alignList = ref([
       selectItems.forEach((id) => {
         var current = findShapeById(id);
         if (!current) return;
-        current.y =   dragBoxConfig.value.top / stageConfig.value.scale +
+        current.y =
+          dragBoxConfig.value.top / stageConfig.value.scale +
           dragBoxConfig.value.height / stageConfig.value.scale -
           current.h;
       });

@@ -31,5 +31,9 @@ export interface IStage {
     /* 显示标尺 */
     showRule:boolean,
     /* 使用自定义尺寸 */
-    customSize:boolean
+    customSize:boolean,
+    /* 是否显示辅助线 */
+    showSubline:boolean,
+    /* 是否显示宽度信息 */
+    showSize:boolean
 }

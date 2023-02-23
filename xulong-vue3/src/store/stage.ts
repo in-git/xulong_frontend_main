@@ -10,5 +10,7 @@ export const stageConfig = ref<IStage>({
     rotate: 0,
     draggable: false,
     showRule: true,
-    customSize: false
+    customSize: false,
+    showSubline: false,
+    showSize:true
 })

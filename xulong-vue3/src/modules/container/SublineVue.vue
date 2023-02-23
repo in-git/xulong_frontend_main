@@ -1,0 +1,58 @@
+<template>
+  <div class="subline">
+    <div class="horizontal" :style="horizontalStyle">
+      <span class="text-12">{{ currentShape.x }}</span>
+    </div>
+    <div class="vertical" :style="verticalStyle">
+      <span>{{ currentShape.y }}</span>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { currentShape } from "@/store/shapes";
+import { computed } from "vue";
+
+const horizontalStyle = computed(() => {
+  return {
+    width: currentShape.value.x + "px",
+    top: currentShape.value.y + "px",
+    left: 0 + "px",
+  };
+});
+
+const verticalStyle = computed(() => {
+  return {
+    height: currentShape.value.y + "px",
+    top: 0 + "px",
+    left: currentShape.value.x + "px",
+  };
+});
+</script>
+
+<style lang="scss" scoped>
+.subline {
+  span {
+    zoom: 0.5;
+    color: #999;
+    position: absolute;
+    display: inline-block;
+  }
+  .horizontal {
+    height: 1px;
+    border-bottom: 1px dashed $primary;
+    position: absolute;
+    span {
+      left: 50%;
+    }
+  }
+  .vertical {
+    position: absolute;
+    width: 1px;
+    border-left: 1px dashed $primary;
+    span {
+      top: 50%;
+    }
+  }
+}
+</style>

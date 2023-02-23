@@ -43,7 +43,7 @@ export const shapeProps: IShapeProps = {
     lock: false,
     axis: "both",
     grid: [1, 1],
-    id: nanoid(),
+    id: "",
     z: 0,
     minWidth: 0,
     minHeight: 0,
