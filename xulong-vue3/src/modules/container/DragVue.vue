@@ -25,19 +25,16 @@
       :data-id="item.id"
       :draggable="item.draggable && !stageConfig.draggable && !item.lock"
       :resizable="item.resizable && !item.lock"
-      :classNameHandle="showHandler? 'hidden-handle' : 'handle'"
+      :classNameHandle="showHandler ? 'hidden-handle' : 'handle'"
     >
       <div
         v-show="item.type === 'rect'"
         data-shape
         :style="{ backgroundColor: item.backgroundColor }"
       ></div>
-      <!-- position -->
-      <div class="shpae-position" v-show="item.id == currentShape.id">
-        <div class="shape-width fixed">w:{{ item.w }}</div>
-        <div class="shape-height fixed">h:{{ item.h }}</div>
-      </div>
     </DynoItem>
+    <!-- position -->
+    <PositionInfo />
   </div>
 </template>
 
@@ -45,7 +42,14 @@
 import { DynoItem } from "dyno-item";
 import "./drag.scss";
 import { stageConfig } from "@/store/stage";
-import { addIdInSet, currentShape, selectSet, shapeList, showHandler } from "@/store/shapes";
+import PositionInfo from "./PositionInfo.vue";
+import {
+  addIdInSet,
+  currentShape,
+  selectSet,
+  shapeList,
+  showHandler,
+} from "@/store/shapes";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
 
@@ -66,6 +70,15 @@ const activated = (item: IShapeProps) => {
 const dragging = (x: number, y: number) => {
   currentShape.value.x = x;
   currentShape.value.y = y;
+
+  /* 吸附 */
+  shapeList.value.forEach((shape) => {
+    if (shape !== currentShape.value) {
+      if (Math.abs(shape.x - currentShape.value.x) < 10) {
+        currentShape.value.x = shape.x;
+      }
+    }
+  });
 };
 /**
  * todo: 拖拽触发
@@ -93,29 +106,4 @@ export default {
   },
 };
 </script>
-<style lang="scss" scoped>
-.shpae-position {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  pointer-events: none;
-  .shape-width {
-    top: 100%;
-    text-align: center;
-    color: #999;
-    width: 60px;
-    transform: translateX(-30px);
-    left: 50%;
-    zoom: 0.5;
-  }
-  .shape-height {
-    left: calc(100% + 2px);
-    text-align: center;
-    color: #999;
-    writing-mode: vertical-rl;
-    top: 0;
-    height: 100%;
-    zoom: 0.5;
-  }
-}
-</style>
+<style lang="scss" scoped></style>

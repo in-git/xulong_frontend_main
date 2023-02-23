@@ -2,7 +2,7 @@
   <div class="layout-header">
     <div class="flex justify-between align-center">
       <div class="flex flex-1">
-        <div class="mr-4 flex gc-1 x-button px-4">
+        <div class="mr-4 flex gc-1 x-button px-4 align-center">
           <x-icon name="house"></x-icon>
           <span>返回</span>
         </div>
