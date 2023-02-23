@@ -50,7 +50,7 @@
 <script setup lang="ts">
 import { DynoItem } from "dyno-item";
 import "./drag.scss";
-import { stageConfig } from "@/store/stage";
+import { setHandleScale, stageConfig } from "@/store/stage";
 import PositionInfo from "./PositionInfo.vue";
 import { dragBoxConfig } from "@/store/shapes";
 import {
@@ -72,6 +72,7 @@ const activated = (item: IShapeProps) => {
   currentShape.value = item;
   var currentDom = document.getElementById(item.id);
   if (!currentDom) return;
+  setHandleScale();
   addIdInSet(item);
 };
 /**

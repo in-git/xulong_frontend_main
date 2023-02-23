@@ -12,5 +12,26 @@ export const stageConfig = ref<IStage>({
     showRule: true,
     customSize: false,
     showSubline: false,
-    showSize:true
+    showSize: true
 })
+/**
+ * todo: 设置手柄大小
+ *
+ * */
+export const setHandleScale = () => {
+    /* 缩放手柄 */
+    var handlers = document.querySelectorAll(
+        ".handle-tl , .handle-tr , .handle-bl,.handle-br"
+    );
+    Array.from(handlers).forEach((dom) => {
+        var el = dom as HTMLElement;
+        let size = 12;
+        if (12 / stageConfig.value.scale >= 12) {
+            size = 12;
+        } else {
+            size = 12 / stageConfig.value.scale;
+        }
+        el.style.width = size + "px";
+        el.style.height = size + "px";
+    });
+};

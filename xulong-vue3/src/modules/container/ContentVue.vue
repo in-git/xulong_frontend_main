@@ -46,7 +46,7 @@ import {
   selectSet,
   showHandler,
 } from "@/store/shapes";
-import { stageConfig } from "@/store/stage";
+import { setHandleScale, stageConfig } from "@/store/stage";
 import { collide, range } from "@/utils/utils";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
@@ -99,27 +99,7 @@ const keyup = (e: KeyboardEvent) => {
  *       2. 控制手柄大小
  *
  * */
-/**
- * todo: 设置手柄大小
- *
- * */
-const setHandleScale = () => {
-  /* 缩放手柄 */
-  var handlers = document.querySelectorAll(
-    ".handle-tl , .handle-tr , .handle-bl,.handle-br"
-  );
-  Array.from(handlers).forEach((dom) => {
-    var el = dom as HTMLElement;
-    let size = 12;
-    if (12 / stageConfig.value.scale >= 12) {
-      size = 12;
-    } else {
-      size = 12 / stageConfig.value.scale;
-    }
-    el.style.width = size + "px";
-    el.style.height = size + "px";
-  });
-};
+
 const wheel = (e: WheelEvent) => {
   e.preventDefault();
   dragBoxConfig.value.show = false;
@@ -134,7 +114,6 @@ const wheel = (e: WheelEvent) => {
       stageConfig.value.scale -= 0.05;
     }
   }
-  setHandleScale();
   offset.value.ox = e.x;
   offset.value.oy = e.y;
 };
@@ -201,12 +180,12 @@ const mousedown = (event: MouseEvent) => {
     if (!isInTheDragBox && !allowToSelect && selectionConfig.value.width > 5) {
       selectionConfig.value.show = true;
     }
-
+    var mx = Math.abs(evt.x - event.x);
+    var my = Math.abs(evt.y - event.y);
     /* shift水平拖拽 */
-    if (Math.abs(evt.y - event.y) > 50) {
+    if (my > 10 && mx < 5) {
       mouseDirection.value = true;
-    }
-    if (Math.abs(evt.x - event.x) > 50) {
+    } else if (mx > 10&&my<5) {
       mouseDirection.value = false;
     }
 
