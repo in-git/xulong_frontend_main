@@ -1,3 +1,4 @@
+import { resetShapeList } from './events/shape.actions';
 import { IShapeProps } from '../interface/shape/IShape';
 import { ref, reactive } from 'vue';
 import { shapeProps } from './shape.config';
@@ -20,6 +21,7 @@ export const addIdInSet = (item: IShapeProps) => {
         selectSet.value.clear()
     }
     selectSet.value.add(item.id)
+    resetShapeList()
 }
 
 /* 当前激活的绘图 */
