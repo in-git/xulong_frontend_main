@@ -312,15 +312,14 @@ const mousedown = (event: MouseEvent) => {
  *
  * */
 const containerMousedown = (event: MouseEvent) => {
-  var { w, h, scale } = stageConfig.value;
   var { left, width, height, top } = dragBoxConfig.value;
   var offsetList = Array.from(selectSet.value).map((id) => {
     var item = findShapeById(id) as any;
     return {
       x: item.x,
       y: item.y,
-      ox: item.x - left / scale,
-      oy: item.y - top / scale,
+      ox: item.x - left / stageConfig.value.scale,
+      oy: item.y - top / stageConfig.value.scale,
     };
   });
   const mousemove = (evt: MouseEvent) => {
@@ -332,12 +331,12 @@ const containerMousedown = (event: MouseEvent) => {
     dragBoxConfig.value.left = range(
       ox,
       0,
-      stageConfig.value.w * scale - width
+      stageConfig.value.w * stageConfig.value.scale - width
     );
     dragBoxConfig.value.top = range(
       oy,
       0,
-      stageConfig.value.h * scale - height
+      stageConfig.value.h * stageConfig.value.scale - height
     );
 
     var items = Array.from(selectSet.value);
@@ -345,12 +344,24 @@ const containerMousedown = (event: MouseEvent) => {
     items.forEach((id, index) => {
       var current = findShapeById(id);
       if (!current) return;
-      var cx = mx / scale + offsetList[index].x;
-      var cy = my / scale + offsetList[index].y;
+      var cx = mx / stageConfig.value.scale + offsetList[index].x;
+      var cy = my / stageConfig.value.scale + offsetList[index].y;
       var minx = offsetList[index].ox;
       var miny = offsetList[index].oy;
-      current.x = range(cx, minx, w - width / scale + offsetList[index].ox);
-      current.y = range(cy, miny, h - height / scale + offsetList[index].oy);
+      current.x = range(
+        cx,
+        minx,
+        stageConfig.value.w -
+          width / stageConfig.value.scale +
+          offsetList[index].ox
+      );
+      current.y = range(
+        cy,
+        miny,
+        stageConfig.value.h -
+          height / stageConfig.value.scale +
+          offsetList[index].oy
+      );
     });
   };
 
@@ -415,6 +426,7 @@ const containerStyle = computed(() => {
 }
 .canvas {
   position: absolute;
+  box-shadow: 0 0 5px gray;
 }
 // 框选样式
 .selection,
