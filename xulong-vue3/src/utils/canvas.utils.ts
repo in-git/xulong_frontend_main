@@ -17,26 +17,27 @@ export const getTextWidth = (text: string, font: string = "12px 微软雅黑") =
  * todo:
  *
  * */
-const createDom = (text: string, fontSize: number = 12, fontFamily = "微软雅黑") => {
+const createDom = (text: string, fontSize: number = 12, fontFamily = "微软雅黑", whiteSpace = "wrap") => {
     var div = document.createElement("div");
     div.hidden = true
     div.innerHTML = text
     div.style.display = "inline-block"
     div.style.fontFamily = fontFamily
     div.style.lineHeight = "normal"
+    div.style.whiteSpace = whiteSpace
     div.style.fontSize = fontSize + 'px'
     document.body.append(div)
     return div
 }
-export const getTextDomRect = (text: string, fontSize: number = 12, fontFamily = "微软雅黑") => {
-    var div = createDom(text, fontSize, fontFamily)
+export const getTextDomRect = (text: string, fontSize: number = 12, fontFamily = "微软雅黑", whiteSpace = "initial") => {
+    var div = createDom(text, fontSize, fontFamily, whiteSpace)
     var domRect = div.getBoundingClientRect()
     div.remove()
     return domRect
 }
 
-export const getTextStyle = (text: string, fontSize: number = 12, fontFamily = "微软雅黑") => {
-    var div = createDom(text, fontSize, fontFamily)
+export const getTextStyle = (text: string, fontSize: number = 12, fontFamily = "微软雅黑", whiteSpace = "initial") => {
+    var div = createDom(text, fontSize, fontFamily, whiteSpace)
     var style = getComputedStyle(div)
     div.remove()
     return style

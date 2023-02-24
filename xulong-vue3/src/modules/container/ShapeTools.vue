@@ -32,7 +32,7 @@
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { showPreview } from "@/layout/bus";
 import { getUserInfo } from "@/store/utils/user";
-import { allShapeNav } from "./shape-tools/navList";
+import { allShapeNav } from "./shape-config/navList";
 /**
  * todo: 选择触发
  *

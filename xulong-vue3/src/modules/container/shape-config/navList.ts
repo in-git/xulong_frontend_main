@@ -1,4 +1,4 @@
-import { createText } from './../../../store/events/shape.create';
+import { createText } from '../../../store/events/shape.create';
 import { IShapeNavConfigProps, ShapeTypeEnum } from '@/interface/shape/IShape';
 import { createRect } from '@/store/events/shape.create';
 import { reactive } from 'vue';

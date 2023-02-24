@@ -35,7 +35,6 @@
       ></div>
     </div>
   </div>
-
 </template>
 
 <script setup lang="ts">
@@ -56,7 +55,6 @@ import {
 import { collide, range } from "@/utils/utils";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
-import LoginVue from "../../layout/LoginVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
 
@@ -164,7 +162,7 @@ const mousedown = (event: MouseEvent) => {
   let ox = event.x - offset.value.left;
   let oy = event.y - offset.value.top;
   var target = event.target as HTMLElement;
-  var isInTheDragBox = target.closest(".draggable");
+  var isInTheDragBox = target.closest("[data-shape]");
   var allowToSelect = target.closest(".drag-container");
   if (!isInTheDragBox) {
     /* 当点击的不是组件，设成画布模式 */
@@ -258,7 +256,6 @@ const mousedown = (event: MouseEvent) => {
         var id = dom.getAttribute("data-id");
         if (!id) return;
         var current = findShapeById(id);
-        ;
         if (isCollision) {
           selectSet.value.add(id);
           // current.hiddenHandle = false;
@@ -357,7 +354,6 @@ const containerMousedown = (event: MouseEvent) => {
 
     items.forEach((id, index) => {
       var current = findShapeById(id);
-      ;
       var cx = mx / stageConfig.value.scale + offsetList[index].x;
       var cy = my / stageConfig.value.scale + offsetList[index].y;
       var minx = offsetList[index].ox;

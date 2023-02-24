@@ -8,10 +8,13 @@
     outline: none !important;
     caret-color: $primary;
     padding-left: 1px;
+    border: none !important;
+    overflow: visible;
 }
 /* 没有选中的组件，默认灰色 */
 .drag-item {
     outline: 1px solid #000;
+
     *::-webkit-scrollbar {
         display: none;
     }

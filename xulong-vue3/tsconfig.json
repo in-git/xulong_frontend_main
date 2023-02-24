@@ -10,6 +10,7 @@
     "resolveJsonModule": true,
     "isolatedModules": false,
     "esModuleInterop": true,
+    "allowJs": true,
     "baseUrl": "./",
     "lib": [
       "esnext",
@@ -23,13 +24,16 @@
       "@/*": [
         "src/*"
       ],
-    }
+    },
   },
   "include": [
     "src/**/*.ts",
     "src/**/*.d.ts",
     "src/**/*.tsx",
     "src/**/*.vue"
+  ],
+  "exclude": [
+    "src/components/drag-vue/**"
   ],
   "references": [
     {

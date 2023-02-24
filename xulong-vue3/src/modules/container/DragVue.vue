@@ -33,19 +33,20 @@
     >
       <!-- 矩形 -->
       <div
-        v-show="item.type === 'rect'"
+        v-if="item.type === 'rect'"
         data-shape
         :style="{ backgroundColor: item.backgroundColor }"
       ></div>
 
       <div
-        v-show="item.type === 'text'"
+        v-if="item.type === 'text'"
         :style="getTextStyle(item)"
         data-shape="text"
         :contenteditable="item.edit"
         @blur="onTextBlur(item.id)"
+        @focus="onTextFocus(item.id)"
         @dblclick="item.edit = true"
-        @input="onTextInput(item.id)"
+        @keydown="onTextKeyDown(item.id)"
         tabindex="0"
       >
         {{ item.text }}
@@ -63,9 +64,8 @@
 </template>
 
 <script setup lang="ts">
-// @ts-ignore
-import { DynoItem } from "dyno-item";
-import { onTextBlur, onTextInput } from "./shape-events/text.events";
+import { DynoItem } from "@/components/drag-vue/index";
+import { getTextStyle, onTextBlur, onTextFocus, onTextKeyDown } from "./shape-config/text.events";
 
 import {
   setComponentMode,
@@ -84,7 +84,6 @@ import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";
 import { TextType } from "@/store/static/shape.config";
-
 /**
  * todo: 激活触发
  *
@@ -126,18 +125,6 @@ const onResize = (left: number, top: number, width: number, height: number) => {
   currentShape.value.h = height;
 };
 
-/**
- * todo: 组件样式
- *
- * */
-const getTextStyle = (item: IShapeProps) => {
-  return {
-    backgroundColor: item.backgroundColor,
-    fontSize: item.fontSize + "px",
-    color: item.fontColor + "px",
-    lineHeight: item.lineHeight + "px",
-  };
-};
 </script>
 <script lang="ts">
 export default {

@@ -64,7 +64,11 @@ export type TextType = {
     fontColor: IColor,
     /* 是否可编辑，初始化为true,方便用户输入 */
     edit: boolean,
-    lineHeight: number
+    /* 行高 */
+    lineHeight: number,
+    /* 超出隐藏 */
+    overflow: boolean,
+    wrap: boolean
 }
 
 export let textConfig: IShapeProps & TextType = {
@@ -75,9 +79,10 @@ export let textConfig: IShapeProps & TextType = {
     fontColor: IColor.BLACK,
     edit: true,
     lineHeight: 14,
-
+    overflow: false,
     /* 公共属性 */
     ...shapeProps,
+    wrap: false
 }
 
 
