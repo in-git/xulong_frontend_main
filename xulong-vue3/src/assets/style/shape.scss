@@ -1,3 +1,28 @@
-[data-text]{
+/* 文本 */
 
+[data-shape="text"] {
+    &:focus,
+    &:active {
+        outline: none;
+    }
+    outline: none !important;
+    caret-color: $primary;
+    padding-left: 1px;
+}
+/* 没有选中的组件，默认灰色 */
+.drag-item {
+    outline: 1px solid #000;
+    *::-webkit-scrollbar {
+        display: none;
+    }
+    /* 包含边距总共一起的宽度 */
+    [data-shape] {
+        border: 1px solid transparent;
+        position: absolute;
+        width: calc(100% + 1px);
+        height: calc(100% + 1px);
+        top: -1px;
+        left: -1px;
+        outline: none;
+    }
 }

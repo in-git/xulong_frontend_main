@@ -26,7 +26,9 @@
       @resizing="onResize"
       v-show="item.show"
       :data-id="item.id"
-      :draggable="item.draggable && !stageConfig.draggable && !item.lock"
+      :draggable="
+        item.draggable && !stageConfig.draggable && !item.lock && !item.edit
+      "
       :resizable="item.resizable && !item.lock"
     >
       <!-- 矩形 -->
@@ -41,6 +43,9 @@
         :style="getTextStyle(item)"
         data-shape="text"
         :contenteditable="item.edit"
+        @blur="onTextBlur(item.id)"
+        @dblclick="item.edit=true"
+        tabindex="-1"
       >
         {{ item.text }}
       </div>
@@ -58,6 +63,7 @@
 
 <script setup lang="ts">
 import { DynoItem } from "dyno-item";
+import { onTextBlur } from "./shape-events/TextEvents";
 import {
   setComponentMode,
   setHandleScale,
