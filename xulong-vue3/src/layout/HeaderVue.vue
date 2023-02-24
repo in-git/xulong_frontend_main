@@ -16,8 +16,8 @@
       <div class="flex-1 flex justify-right">
         <!-- 个人中心 -->
         <div class="pr-4 relative">
-          <div class="user flex flex-s cursor-pointer">
-            <x-icon name="person" size="16px" @click="displayUserInfo"></x-icon>
+          <div class="user flex flex-s cursor-pointer" @click="displayUserInfo">
+            <x-icon name="person" size="16px" ></x-icon>
           </div>
 
           <UserInfo v-model:show="showUserInfo" />

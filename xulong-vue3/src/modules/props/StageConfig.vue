@@ -21,18 +21,15 @@
         ></x-checkbox>
       </x-list-item>
 
-      <x-list-item class="flex">
-        <div class="px-2">
-          <span class="text-12 text-999">背景颜色:</span>
-          <x-dropdown
-            :list="colorList"
-            v-model:value="stageConfig.backgroundColor"
-          ></x-dropdown>
-        </div>
-      </x-list-item>
+      <x-dropdown
+        title="背景颜色"
+        :list="colorList"
+        class="px-2"
+        v-model:value="stageConfig.backgroundColor"
+      ></x-dropdown>
     </x-collapse>
 
-    <x-collapse  title="辅助功能配置" class="px-4">
+    <x-collapse title="辅助功能配置" class="px-4">
       <x-list-item>
         <!-- 是否显示标尺 -->
         <x-checkbox
@@ -59,8 +56,8 @@
 
     <x-collapse title="硬件配置" class="px-4">
       <div class="px-2">
-        <span class="text-12 text-999">设备颜色:</span>
         <x-dropdown
+          title="设备颜色"
           :list="deviceColorList"
           v-model:value="stageConfig.deviceColor"
         ></x-dropdown>
@@ -68,8 +65,11 @@
       <x-list-item>
         <!-- 选择尺寸 -->
         <div class="px-2">
-          <span class="text-12 text-999">系统尺寸:</span>
-          <x-dropdown :list="list" v-model:value="size"></x-dropdown>
+          <x-dropdown
+            title="系统尺寸"
+            :list="list"
+            v-model:value="size"
+          ></x-dropdown>
         </div>
       </x-list-item>
     </x-collapse>

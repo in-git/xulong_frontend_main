@@ -18,7 +18,7 @@
       :preventDeactivation="item.preventDeactivation"
       :lockAspectRatio="item.lockAspectRatio"
       :grid="item.grid"
-      className="drag-item"
+      :class="['drag-item',filterBoolean(item.hasBorder,'','no-border')]"
       classNameActive="drag-active"
       @activated="activated(item)"
       @mouseup="mouseup"
@@ -29,44 +29,50 @@
       :draggable="
         item.draggable && !stageConfig.draggable && !item.lock && !item.edit
       "
+      :key="item.id"
       :resizable="item.resizable && !item.lock"
     >
       <!-- 矩形 -->
       <div
-        v-show="item.type === 'rect'"
+        v-if="item.type === 'rect'"
         data-shape
         :style="{ backgroundColor: item.backgroundColor }"
       ></div>
-
+      <!-- 文字 -->
       <div
-        v-show="item.type === 'text'"
+        v-if="item.type === 'text'"
         :style="getTextStyle(item)"
         data-shape="text"
         :contenteditable="item.edit"
         @blur="onTextBlur(item.id)"
+        @focus="onTextFocus(item.id)"
         @dblclick="item.edit = true"
-        @input="onTextInput(item.id)"
+        @keydown="onTextKeyDown(item.id)"
         tabindex="0"
-      >
-        {{ item.text }}
+      >{{ item.text }}</div>
+      <!-- SVG -->
+      <div v-if="item.type === 'svg'" data-shape="svg" :style="svgStyle(item)">
+        <svg :style="svgStyle(item)">
+          <circle cx="10" cy="10" r="20" stroke-width="1" fill="black" />
+        </svg>
       </div>
     </DynoItem>
     <!-- position -->
-    <PositionInfo
-      v-show="stageConfig.showSize && currentShape.id && !dragBoxConfig.show"
-    />
+    <PositionInfo v-show="stageConfig.showSize && currentShape.id && !dragBoxConfig.show" />
     <!-- subline -->
-    <SublineVue
-      v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show"
-    />
+    <SublineVue v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show" />
   </div>
 </template>
 
 <script setup lang="ts">
-// @ts-ignore
-import { DynoItem } from "dyno-item";
-import { onTextBlur, onTextInput } from "./shape-events/text.events";
-
+import { DynoItem } from "@/components/drag-vue/index";
+import { svgStyle } from "./shape-config/svg.event";
+import {
+  getTextStyle,
+  onTextBlur,
+  onTextFocus,
+  onTextKeyDown,
+} from "./shape-config/text.events";
 import {
   setComponentMode,
   setHandleScale,
@@ -84,7 +90,7 @@ import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";
 import { TextType } from "@/store/static/shape.config";
-
+import { filterBoolean } from "@/utils/utils";
 /**
  * todo: 激活触发
  *
@@ -124,19 +130,6 @@ const onResize = (left: number, top: number, width: number, height: number) => {
   currentShape.value.w = width;
   /* 这里可能存在问题 */
   currentShape.value.h = height;
-};
-
-/**
- * todo: 组件样式
- *
- * */
-const getTextStyle = (item: IShapeProps) => {
-  return {
-    backgroundColor: item.backgroundColor,
-    fontSize: item.fontSize + "px",
-    color: item.fontColor + "px",
-    lineHeight: item.lineHeight + "px",
-  };
 };
 </script>
 <script lang="ts">

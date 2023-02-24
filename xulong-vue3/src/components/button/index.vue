@@ -1,5 +1,5 @@
 <template>
-  <div class="x-button px-4" :class="klass">
+  <div class="x-button px-2 inline-flex flex-s" :class="klass">
     <button>
       <slot></slot>
     </button>
@@ -20,6 +20,8 @@ const props = defineProps({
   dark: Boolean,
   disabled: Boolean,
   block: Boolean,
+  link: Boolean,
+  text: Boolean,
 });
 
 const klass = computed(() => {
@@ -29,6 +31,8 @@ const klass = computed(() => {
     filterBoolean(props.dark, "dark"),
     filterBoolean(props.disabled, "disabled"),
     filterBoolean(props.block, "block"),
+    filterBoolean(props.link, "link"),
+    filterBoolean(props.text, "text"),
   ];
 });
 </script>
@@ -51,11 +55,22 @@ export default {
   border-radius: 4px;
   border: 1px solid #eee;
   color: #333;
+  font-size: 12px;
+  vertical-align: middle;
   button {
     outline: none;
     background: none;
     border: none;
     cursor: pointer;
+    padding: 0;
+    line-height: 20px;
+    &:active {
+      border: none;
+    }
+    vertical-align: text-bottom;
+  }
+  &:hover {
+    background-color: inherit;
   }
 }
 
@@ -63,6 +78,9 @@ export default {
   background-color: $primary;
   button {
     color: white;
+  }
+  &:hover {
+    background-color: $primary;
   }
 }
 .dark {
@@ -72,9 +90,27 @@ export default {
   }
 }
 .disabled {
-  opacity: 0.8;
+  opacity: 0.6;
+  button{
+    cursor: not-allowed !important;
+  }
+
 }
 .block {
   width: 100%;
+}
+.link {
+  border: none;
+  padding: 0 !important;
+  button {
+    color: $primary;
+  }
+}
+.text {
+  border: none;
+  padding: 0 !important;
+  button {
+    color: #666;
+  }
 }
 </style>

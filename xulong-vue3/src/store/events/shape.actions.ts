@@ -12,6 +12,7 @@ export const deleteShapeById = (id: string) => {
     shapeList.value = shapeList.value.filter(item => {
         return item.id !== id
     })
+    currentShape.value.id = ""
     unredo.save()
 }
 

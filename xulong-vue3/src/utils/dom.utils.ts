@@ -1,3 +1,6 @@
+import { IShapeProps } from '@/interface/shape/IShape';
+import { TextType } from '@/store/static/shape.config';
+
 /**
  * 描述:测试文本宽度
  *  */
@@ -17,26 +20,27 @@ export const getTextWidth = (text: string, font: string = "12px 微软雅黑") =
  * todo:
  *
  * */
-const createDom = (text: string, fontSize: number = 12, fontFamily = "微软雅黑") => {
+const createDom = (config: TextType) => {
     var div = document.createElement("div");
     div.hidden = true
-    div.innerHTML = text
+    div.innerHTML = config.text
     div.style.display = "inline-block"
-    div.style.fontFamily = fontFamily
+    div.style.fontFamily = config.fontFamily
     div.style.lineHeight = "normal"
-    div.style.fontSize = fontSize + 'px'
+    div.style.whiteSpace = config.wrap ? 'nowrap' : "initial"
+    div.style.fontSize = config.fontSize + 'px'
     document.body.append(div)
     return div
 }
-export const getTextDomRect = (text: string, fontSize: number = 12, fontFamily = "微软雅黑") => {
-    var div = createDom(text, fontSize, fontFamily)
+export const getTextDomRect = (config: TextType) => {
+    var div = createDom(config)
     var domRect = div.getBoundingClientRect()
     div.remove()
     return domRect
 }
 
-export const getTextStyle = (text: string, fontSize: number = 12, fontFamily = "微软雅黑") => {
-    var div = createDom(text, fontSize, fontFamily)
+export const getTextStyle = (config: TextType) => {
+    var div = createDom(config)
     var style = getComputedStyle(div)
     div.remove()
     return style

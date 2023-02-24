@@ -1,14 +1,14 @@
 <template>
   <div class="x-checkbox align-center justify-between cursor-pointer px-2">
-    <label :for="id" class="mr-2 text-999"> {{ title }} </label>
-    <input type="checkbox" :id="id" v-model="value" @input="onChange"/>
+    <label :for="id" class="mr-2 text-999">{{ title }}</label>
+    <input type="checkbox" :id="id" v-model="value" @input="onChange" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { nanoid } from "nanoid";
 import { onMounted, ref } from "vue";
-const emits = defineEmits(["update:value"])
+const emits = defineEmits(["update:value", "onChange"]);
 const props = defineProps({
   title: String,
   value: Boolean,
@@ -23,9 +23,10 @@ onMounted(() => {
  * todo:
  *
  * */
-const onChange = ()=>{
-  emits("update:value",!value.value)
-}
+const onChange = () => {
+  emits("update:value", !value.value);
+  emits("onChange", !value.value);
+};
 </script>
 <script lang="ts">
 export default {

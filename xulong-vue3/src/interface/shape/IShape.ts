@@ -1,7 +1,8 @@
 import { IColor } from './IStage'
 
 export enum ShapeTypeEnum {
-    rect = "rect"
+    rect = "rect",
+    fonts = "fonts"
 }
 
 export type handlesType = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br'
@@ -51,6 +52,8 @@ export interface IShapeProps {
     show: boolean,
     /* 锁定图形，禁止任何操作 */
     lock: boolean,
+    /* 是否具有外边框 */
+    hasBorder: boolean
 }
 
 export interface IShapeEvent {

@@ -18,7 +18,9 @@ export enum IColor {
 /* 所有能创建的类型的集合 */
 export enum IType {
     RECT = "rect",
-    TEXT = "text"
+    TEXT = "text",
+    SVG = "svg",
+    NULL=""
 }
 export interface IStage {
     /* 价签的宽度 */

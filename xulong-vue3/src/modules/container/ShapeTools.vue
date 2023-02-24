@@ -25,6 +25,10 @@
         <div class="save" @click="preview">预览</div>
       </li>
     </ul>
+<!-- 各种图形 -->
+    <div>
+
+    </div>
   </div>
 </template>
 
@@ -32,7 +36,7 @@
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { showPreview } from "@/layout/bus";
 import { getUserInfo } from "@/store/utils/user";
-import { allShapeNav } from "./shape-tools/navList";
+import { allShapeNav } from "./shape-config/navList";
 /**
  * todo: 选择触发
  *
