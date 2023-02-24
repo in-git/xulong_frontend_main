@@ -47,7 +47,7 @@ import { ref } from "vue";
 import { showLogin } from "./bus";
 
 const user = ref({
-  username: "super_xl",
+  username: "gz001",
   password: "yQUukZiRveNrIvjP",
 });
 /**
@@ -61,11 +61,9 @@ const loginIn = async () => {
     clearToken();
   }
   var tokenResult = await login(user.value.username, user.value.password);
-  setToken(tokenResult.token);
+  setToken(tokenResult.data.token);
   var userInfo = await getUserProfile();
-  setUserInfo(userInfo.user);
-  console.log(userInfo.user);
-
+  setUserInfo(userInfo.data.user);
   showLogin.value = false;
 };
 </script>

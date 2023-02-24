@@ -26,8 +26,8 @@
     </div>
     <div class="text-12 link" @click="deleteUserInfo">清空本地账号数据</div>
 
-    <div class="close-login">
-      <x-icon name="x-lg" @click="onClose"></x-icon>
+    <div class="close-login" @click="onClose">
+      <x-icon name="x-lg" ></x-icon>
     </div>
   </div>
 </template>
@@ -65,8 +65,8 @@ const exit = () => {
   width: 280px;
   background-color: white;
   z-index: 40;
-  border: 1px solid #eee;
-  box-shadow: 0 0 25px rgba(128, 128, 128, 0.103);
+  border: 1px solid #ddd;
+  box-shadow: 0 0 25px #80808079;
   color: black;
   .avatar {
     width: 60px;
@@ -117,7 +117,7 @@ const exit = () => {
     text-align: center;
     line-height: 16px;
     height: 24px;
-    color: #ea4c89;
+    color: #777;
     cursor: pointer;
     opacity: 0.6;
   }

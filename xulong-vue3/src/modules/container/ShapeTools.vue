@@ -14,10 +14,14 @@
       </li>
       <x-div minH="20px" w="2px" h="100%" bg="#eee"></x-div>
       <li>
-        <x-icon name="trash" size="18px" v-tooltip.top="'清空所有图形'"></x-icon>
+        <x-icon
+          name="trash"
+          size="18px"
+          v-tooltip.top="'清空所有图形'"
+        ></x-icon>
       </li>
       <li>
-        <div class="save" @click="showPreview=true">预览</div>
+        <div class="save" @click="preview">预览</div>
       </li>
     </ul>
   </div>
@@ -27,6 +31,7 @@
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { showPreview } from "@/layout/bus";
 import { allShapeNav } from "@/store/static/shape.config";
+import { getUserInfo } from "@/store/utils/user";
 
 /**
  * todo: 选择触发
@@ -40,12 +45,14 @@ const selectNav = (item: IShapeNavConfigProps) => {
  * todo: 执行函数
  *
  * */
-const execEvent = (
-  item: IShapeNavConfigProps,
-  parent: IShapeNavConfigProps
-) => {
-  item.event && item.event();
-  parent.showSubItems = false;
+/**
+ * todo: 预览
+ *
+ * */
+const preview = () => {
+  if (getUserInfo()) {
+    showPreview.value = true;
+  }
 };
 </script>
 

@@ -13,7 +13,7 @@
         v-model:rightFlex="rightFlex"
       />
       <ShapeTools />
-      <PreviewVue v-show="showPreview" />
+      <PreviewVue v-if="showPreview" />
       <LoginVue v-show="showLogin"/>
     </div>
   </div>

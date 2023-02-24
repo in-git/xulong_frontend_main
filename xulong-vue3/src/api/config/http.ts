@@ -11,7 +11,7 @@ export class HttpServer {
   request(config: any): Promise<any> {
     return new Promise((resolve, reject) => {
       this.axios(config).then((res: AxiosResponse) => {
-        resolve(res.data);
+        resolve(res);
       }).catch((err: any) => {
         reject(err)
       });
