@@ -1,10 +1,9 @@
 <template>
-  <span
-    class="components-icon align-center justify-center"
-    :style="{ backgroundColor: bg }"
-  >
-    <i :class="[`bi-${name}`, klass]" :style="style"></i>
-  </span>
+  <div class="inline-flex icon-container flex-s" :class="outerKlass">
+    <span class="components-icon align-center justify-center">
+      <i :class="[`bi-${name}`, klass]" :style="style"></i>
+    </span>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -21,8 +20,8 @@ const props = defineProps({
   size: String,
   color: String,
   bg: {
-    type: String,
-    default: "transparent",
+    type: Boolean,
+    default: false,
   },
   rotate: {
     default: "0DEG",
@@ -38,7 +37,9 @@ const style = computed(() => {
     transform: `rotate(${props.rotate}deg)`,
   };
 });
-
+const outerKlass = computed(() => {
+  return [filterBoolean(props.bg, "has-bg")];
+});
 const klass = computed(() => {
   return [
     `rotate-${props.rotate}`,
@@ -52,17 +53,29 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-.components-icon {
-  display: inline-flex;
-  width: 24px;
-  background-color: transparent;
-  height: 24px;
-  .rotate-45 i::before {
-    transform: rotate(45deg);
+.has-bg {
+  border-radius: 2px;
+  overflow: hidden;
+  &:hover {
+    background-color: #eeeeeee7;
   }
 }
-.icon-disabled {
-  pointer-events: none;
-  opacity: 0.5;
+.icon-container {
+  line-height: v-bind(size);
+  width: v-bind(size);
+  height: v-bind(size);
+  .components-icon {
+    display: inline-flex;
+    width: 24px;
+    background-color: transparent;
+    height: 24px;
+    .rotate-45 i::before {
+      transform: rotate(45deg);
+    }
+  }
+  .icon-disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
 }
 </style>

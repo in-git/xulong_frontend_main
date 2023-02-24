@@ -7,6 +7,7 @@
         size="24px"
         class="cursor-pointer"
         :rotate="show ? 45 : 0"
+        bg
       ></x-icon>
     </div>
     <!--  -->
