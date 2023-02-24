@@ -258,7 +258,7 @@ const mousedown = (event: MouseEvent) => {
         var id = dom.getAttribute("data-id");
         if (!id) return;
         var current = findShapeById(id);
-        if (!current) return;
+        ;
         if (isCollision) {
           selectSet.value.add(id);
           // current.hiddenHandle = false;
@@ -357,7 +357,7 @@ const containerMousedown = (event: MouseEvent) => {
 
     items.forEach((id, index) => {
       var current = findShapeById(id);
-      if (!current) return;
+      ;
       var cx = mx / stageConfig.value.scale + offsetList[index].x;
       var cy = my / stageConfig.value.scale + offsetList[index].y;
       var minx = offsetList[index].ox;

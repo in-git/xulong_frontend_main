@@ -65,7 +65,7 @@
 <script setup lang="ts">
 // @ts-ignore
 import { DynoItem } from "dyno-item";
-import { onTextBlur, onTextInput } from "./shape-events/TextEvents";
+import { onTextBlur, onTextInput } from "./shape-events/text.events";
 
 import {
   setComponentMode,

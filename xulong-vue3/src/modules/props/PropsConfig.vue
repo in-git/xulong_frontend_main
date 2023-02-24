@@ -30,7 +30,7 @@ const alignList = ref([
       var selectItems = Array.from(selectSet.value);
       selectItems.forEach((id) => {
         var current = findShapeById(id);
-        if (!current) return;
+        ;
         current.y = dragBoxConfig.value.top / stageConfig.value.scale;
       });
     },
@@ -42,7 +42,7 @@ const alignList = ref([
       var selectItems = Array.from(selectSet.value);
       selectItems.forEach((id) => {
         var current = findShapeById(id);
-        if (!current) return;
+        ;
         current.y =
           dragBoxConfig.value.top / stageConfig.value.scale +
           dragBoxConfig.value.height / stageConfig.value.scale -
@@ -57,7 +57,7 @@ const alignList = ref([
       var selectItems = Array.from(selectSet.value);
       selectItems.forEach((id) => {
         var current = findShapeById(id);
-        if (!current) return;
+        ;
         current.x = dragBoxConfig.value.left / stageConfig.value.scale;
       });
     },
@@ -69,7 +69,7 @@ const alignList = ref([
       var selectItems = Array.from(selectSet.value);
       selectItems.forEach((id) => {
         var current = findShapeById(id);
-        if (!current) return;
+        ;
         current.x =
           dragBoxConfig.value.left / stageConfig.value.scale +
           dragBoxConfig.value.width / stageConfig.value.scale -
@@ -84,7 +84,7 @@ const alignList = ref([
       var selectItems = Array.from(selectSet.value);
       selectItems.forEach((id) => {
         var current = findShapeById(id);
-        if (!current) return;
+        ;
         current.x =
           dragBoxConfig.value.left / stageConfig.value.scale +
           (dragBoxConfig.value.width / stageConfig.value.scale - current.w) / 2;
@@ -98,7 +98,7 @@ const alignList = ref([
       var selectItems = Array.from(selectSet.value);
       selectItems.forEach((id) => {
         var current = findShapeById(id);
-        if (!current) return;
+        ;
         current.y =
           dragBoxConfig.value.top / stageConfig.value.scale +
           (dragBoxConfig.value.height / stageConfig.value.scale - current.h) /

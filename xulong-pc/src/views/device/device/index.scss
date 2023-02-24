@@ -106,7 +106,10 @@ $primary: #1890ff;
     min-width: 1200px;
   }
 
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: 1200px) {
+    *{
+      font-size: 12px;
+    }
     .inner {
       height: 100vh;
       top: 0;
