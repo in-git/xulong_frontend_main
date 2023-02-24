@@ -55,6 +55,7 @@ export let rectConfig: IShapeProps & RectType = {
  * todo: 文本专有属性
  *
  * */
+
 export type TextType = {
     text: string,
     backgroundColor: IColor,
@@ -68,7 +69,27 @@ export type TextType = {
     lineHeight: number,
     /* 超出隐藏 */
     overflow: boolean,
-    wrap: boolean
+    /* 是否换行 */
+    wrap: boolean,
+    /* 是否加粗 */
+    bold: boolean,
+    /* 文本位置 */
+    textPosition:
+    "flex-q" |
+    "flex-s" |
+    "flex-w" |
+    "flex-e" |
+    "flex-a" |
+    "flex-s" |
+    "flex-d" |
+    "flex-z" |
+    "flex-x" |
+    "flex-c" |
+    "",
+    /* 装饰线 */
+    decoration: "dashed" | "dotted" | "line-through" | "overline" | "underline" | "wavy" | "none",
+    /* 倾斜 */
+    fontStyle: "italic" | "normal" | "oblique"
 }
 
 export let textConfig: IShapeProps & TextType = {
@@ -79,10 +100,14 @@ export let textConfig: IShapeProps & TextType = {
     fontColor: IColor.BLACK,
     edit: true,
     lineHeight: 14,
-    overflow: false,
+    overflow: true,
     /* 公共属性 */
     ...shapeProps,
-    wrap: false
+    wrap: false,
+    fontStyle: "normal",
+    decoration: "none",
+    textPosition: "",
+    bold: false
 }
 
 

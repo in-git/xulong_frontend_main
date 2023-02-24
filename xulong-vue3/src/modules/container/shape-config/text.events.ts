@@ -10,12 +10,10 @@ import { dragBoxConfig } from '@/store/static/shapes';
  * */
 export const onTextBlur = (id: string) => {
     var current = findShapeById(id)
-    if(!current)return
+    if (!current) return
     var dom = document.getElementById(id) as HTMLElement
     current.edit = false
     current.text = dom.innerText
-    dragBoxConfig.value.show = false
-
 }
 
 /**
@@ -23,9 +21,9 @@ export const onTextBlur = (id: string) => {
  *
  * */
 export const onTextKeyDown = (id: string) => {
-    var current = findShapeById(id)
-    var dom = document.getElementById(id) as HTMLElement
-    current.text = dom.innerText
+    // var current = findShapeById(id)
+    // var dom = document.getElementById(id) as HTMLElement
+    // current.text = dom.innerText
 
 }
 
@@ -54,7 +52,8 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
         color: item.fontColor + "px",
         lineHeight: item.lineHeight + "px",
         overflow: filterBoolean(item.overflow, 'hidden'),
-        whiteSpace: item.wrap ? 'nowrap' : 'initial'
+        whiteSpace: item.wrap ? 'nowrap' : 'initial',
+        fontStyle: item.fontStyle
     };
 };
 
@@ -63,5 +62,5 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
  *
  * */
 export const onTextFocus = (id?: string) => {
-    dragBoxConfig.value.show = false
+    // dragBoxConfig.value.show = false
 }
