@@ -14,21 +14,38 @@
         <span>中间模板标题</span>
       </div>
       <div class="flex-1 flex justify-right">
-
         <!-- 个人中心 -->
-        <div class="pr-4">
+        <div class="pr-4 relative">
           <div class="user flex flex-s cursor-pointer">
-            <x-icon name="person" size="16px" @click="showLogin=true"></x-icon>
+            <x-icon name="person" size="16px" @click="displayUserInfo"></x-icon>
           </div>
+
+          <UserInfo v-model:show="showUserInfo" />
         </div>
       </div>
     </div>
   </div>
 </template>
 
-<script setup lang="ts">import { showLogin } from './bus';
+<script setup lang="ts">
+import UserInfo from "@/modules/header/UserInfo.vue";
+import { getToken } from "@/store/utils/system";
+import { ref } from "vue";
+import { showLogin } from "./bus";
+const showUserInfo = ref(false);
 
-
+/**
+ * todo: 打开用户信息,如果登陆了，就显示用户信息，否则提示登陆
+ *
+ * */
+const displayUserInfo = () => {
+  var isExist = getToken();
+  if (!!isExist) {
+    showUserInfo.value = true;
+  } else {
+    showLogin.value = true;
+  }
+};
 </script>
 
 <style lang="scss" scoped>

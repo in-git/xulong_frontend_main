@@ -1,0 +1,128 @@
+<template>
+  <div class="user-info" v-show="show">
+    <div class="px-4 pt-4 h-100 flex flex-col gr-2 text-center">
+      <div class="avatar"></div>
+      <div class="flex flex-col info align-center text-center gr-2">
+        <div class="text-bold text-16">{{ userInfo.nickName }}</div>
+        <div class="flex gc-1">
+          <div
+            class="tag"
+            v-for="item in userInfo.roles"
+            :class="{ primary: item.admin }"
+          >
+            {{ item.roleName }}
+          </div>
+        </div>
+      </div>
+      <div class="lh-24">
+        <div class="text-666 text-12">{{ userInfo.userName }}</div>
+        <div class="text-666 text-12">{{ userInfo.email }}</div>
+        <div class="text-666 text-12">{{ userInfo.telephone }}</div>
+      </div>
+    </div>
+    <div class="divider my-4"></div>
+    <div class="text-center">
+      <div class="logout">退出</div>
+    </div>
+    <div class="text-12 link">清空本地账号数据</div>
+
+    <div class="close-login">
+      <x-icon name="x-lg" @click="onClose"></x-icon>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { getUserInfo } from "@/store/utils/user";
+const userInfo = getUserInfo();
+const emits = defineEmits(["update:show"]);
+const props = defineProps({
+  show: Boolean,
+});
+/**
+ * todo: 关闭
+ *
+ * */
+const onClose = () => {
+  emits("update:show", false);
+};
+</script>
+
+<style lang="scss" scoped>
+.user-info {
+  position: absolute;
+  top: calc(100% + 16px);
+  border-radius: $radius-small;
+  right: 16px;
+  width: 280px;
+  background-color: white;
+  z-index: 40;
+  border: 1px solid #eee;
+  box-shadow: 0 0 25px rgba(128, 128, 128, 0.103);
+  color: black;
+  .avatar {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto;
+    background-color: #eee;
+    border-radius: 50%;
+  }
+  .info {
+    line-height: 32px;
+  }
+  .tag {
+    background-color: #666;
+    color: white;
+    display: inline-block;
+    line-height: initial;
+    width: fit-content;
+    font-size: 12px;
+    padding: 0 4px;
+    border-radius: 2px;
+  }
+  .primary {
+    background-color: $primary;
+    color: white;
+  }
+
+  .lh-32 {
+    line-height: 32px;
+  }
+  .lh-24 {
+    line-height: 24px;
+  }
+  .divider {
+    background-color: #eee;
+    height: 1px;
+    width: 100%;
+  }
+  .logout {
+    line-height: 28px;
+    background-color: #ea4c89;
+    color: white;
+    text-align: center;
+    width: 100%;
+    display: inline-block;
+    cursor: pointer;
+  }
+  .link {
+    text-align: center;
+    line-height: 16px;
+    height: 24px;
+    color: #ea4c89;
+    cursor: pointer;
+    opacity: 0.6;
+  }
+}
+.close-login {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  line-height: 24px;
+  cursor: pointer;
+  border-radius: 4px;
+  &:hover{
+    background-color: #eee;
+  }
+}
+</style>

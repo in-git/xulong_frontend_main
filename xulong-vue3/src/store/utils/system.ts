@@ -17,3 +17,12 @@ export const setToken = (token: string) => {
 export const getToken = () => {
     return storeToRefs(systemStore()).token.value
 }
+
+/**
+ * todo: 清空token
+ *
+ * */
+export const clearToken = ()=>{
+    var store = storeToRefs(systemStore())
+    store.token.value = ""
+}

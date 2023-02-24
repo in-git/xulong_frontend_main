@@ -40,8 +40,9 @@
 </template>
 
 <script setup lang="ts">
-import { login } from "@/api/service/user";
-import { setToken } from '@/store/utils/system';
+import { getUserProfile, login } from "@/api/service/user";
+import { clearToken, getToken, setToken } from "@/store/utils/system";
+import { setUserInfo } from "@/store/utils/user";
 import { ref } from "vue";
 import { showLogin } from "./bus";
 
@@ -50,16 +51,22 @@ const user = ref({
   password: "yQUukZiRveNrIvjP",
 });
 /**
- * todo: 登陆
+ * todo: 登陆,并获取用户信息
  *
  * */
-const loginIn = () => {
-  login(user.value.username, user.value.password).then((res) => {
-    console.log(res);
-    if(res.code===200){
-      setToken(res.data.token)
-    }
-  });
+const loginIn = async () => {
+  var hasToken = getToken();
+  if (!!hasToken) {
+    /* 清空 */
+    clearToken();
+  }
+  var tokenResult = await login(user.value.username, user.value.password);
+  setToken(tokenResult.token);
+  var userInfo = await getUserProfile();
+  setUserInfo(userInfo.user);
+  console.log(userInfo.user);
+
+  showLogin.value = false;
 };
 </script>
 

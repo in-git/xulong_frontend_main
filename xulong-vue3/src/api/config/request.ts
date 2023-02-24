@@ -7,10 +7,12 @@ import axios, { AxiosInstance } from "axios";
 export class Interceptors {
   instance: AxiosInstance;
   constructor() {
+
     this.instance = axios.create({
       baseURL: "http://192.168.0.166:9020/epts-api",
       timeout: 10000,
     });
+    this.init()
   }
   // 初始化拦截器
   init() {
@@ -20,6 +22,7 @@ export class Interceptors {
         if (getToken()) {
           config.headers.set("Authorization", 'Bearer ' + getToken())
         }
+
         return config;
       },
       (err) => {
@@ -32,21 +35,15 @@ export class Interceptors {
       (response) => {
 
         const res = response.data;
+        if (res.code !== 200) {
+          return res.msg
+        }
         if (!response.status.toString().startsWith("2") || res.code === -1) {
           // 如果状态码不是2开头或者接口code返回-1 则是返回错误信息
           console.error("系统错误,请检查API是否正常!");
           return;
         }
-        if (res.code !== 0) {
-          if (res.code === -3) {
-            console.error("登录过期");
-          } else {
-            if (res.msg) {
-              console.error(res.msg);
-            }
-          }
-          return Promise.resolve(res);
-        } else {
+        else {
           // 返回成功则把token存储一下
           const headers = response.headers;
           const token = headers.token;
