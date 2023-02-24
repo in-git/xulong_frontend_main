@@ -25,6 +25,10 @@
         <div class="save" @click="preview">预览</div>
       </li>
     </ul>
+<!-- 各种图形 -->
+    <div>
+
+    </div>
   </div>
 </template>
 

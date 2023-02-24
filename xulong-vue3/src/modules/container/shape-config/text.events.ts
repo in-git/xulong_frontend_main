@@ -14,6 +14,9 @@ export const onTextBlur = (id: string) => {
     var dom = document.getElementById(id) as HTMLElement
     current.edit = false
     current.text = dom.innerText
+    current.resizable = true
+    console.log('失焦');
+
 }
 
 /**
@@ -61,6 +64,8 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
  * todo: 当文本聚焦，禁止框选
  *
  * */
-export const onTextFocus = (id?: string) => {
+export const onTextFocus = (id: string) => {
     // dragBoxConfig.value.show = false
+    var current = findShapeById(id)
+    current.resizable = false
 }

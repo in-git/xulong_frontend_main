@@ -1,7 +1,8 @@
 import { resetShapeList } from '../events/shape.actions';
 import { IShapeProps } from '../../interface/shape/IShape';
 import { ref, reactive } from 'vue';
-import { shapeProps } from './shape.config';
+import { Shape } from './shape.factory';
+import { IType } from '@/interface/shape/IStage';
 
 /* 核心列表 */
 export const shapeList = ref<Array<IShapeProps>>([])
@@ -25,7 +26,7 @@ export const addIdInSet = (item: IShapeProps) => {
 }
 
 /* 当前激活的绘图 */
-export const currentShape = ref<IShapeProps>(shapeProps)
+export const currentShape = ref<IShapeProps>(new Shape(IType.NULL))
 
 /* 框选后的容器的样式 */
 export const dragBoxConfig = ref({

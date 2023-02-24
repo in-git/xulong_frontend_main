@@ -8,6 +8,7 @@
         @mousedown="selectItem(item)"
         @mouseenter="mouseenter(item)"
         @mouseleave="item.showIcon = false"
+        :key="item.id"
       >
         <div>
           <x-icon :name="item.icon" class="mr-1"></x-icon>

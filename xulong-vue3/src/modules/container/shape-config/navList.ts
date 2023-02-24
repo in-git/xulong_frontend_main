@@ -1,3 +1,4 @@
+import { createSVG } from './../../../store/events/shape.create';
 import { createText } from '../../../store/events/shape.create';
 import { IShapeNavConfigProps, ShapeTypeEnum } from '@/interface/shape/IShape';
 import { createRect } from '@/store/events/shape.create';
@@ -34,12 +35,22 @@ export const allShapeNav = reactive([
         icon: "fonts",
         title: '文本',
         showIcon: false,
-        type: ShapeTypeEnum.rect,
+        type: ShapeTypeEnum.fonts,
         hotkey: "CTRL + T",
         showSubItems: false,
         event() {
             createText()
         }
-
-    }
+    },
+    {
+        icon: "filetype-svg",
+        title: 'SVG',
+        showIcon: false,
+        type: ShapeTypeEnum.rect,
+        hotkey: "CTRL + Q",
+        showSubItems: false,
+        event() {
+            createSVG()
+        }
+    },
 ])

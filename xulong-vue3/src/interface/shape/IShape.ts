@@ -1,7 +1,8 @@
 import { IColor } from './IStage'
 
 export enum ShapeTypeEnum {
-    rect = "rect"
+    rect = "rect",
+    fonts = "fonts"
 }
 
 export type handlesType = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br'

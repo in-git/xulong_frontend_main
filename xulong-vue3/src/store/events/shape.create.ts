@@ -1,7 +1,7 @@
 import { IShapeProps } from '@/interface/shape/IShape';
 import { stageConfig } from '../static/stage';
 import { nanoid } from 'nanoid'
-import { rectConfig, textConfig } from '../static/shape.config'
+import { rectConfig, textConfig, svgConfig } from '../static/shape.config'
 import { addShape, getMaxIndex } from './shape.actions'
 import { IType } from '@/interface/shape/IStage';
 import { getTextDomRect, getTextStyle, getTextWidth } from '@/utils/canvas.utils';
@@ -25,7 +25,13 @@ export const createShape = (config: IShapeProps) => {
 /* 创建文本类型 */
 export const createText = () => {
     var rect = getTextDomRect("微软雅黑")
+    rectConfig.type = IType.RECT
     textConfig.h = rect.height
     textConfig.lineHeight = rect.height;
     createShape(textConfig)
+}
+/* 创建svg类型 */
+export const createSVG = () => {
+    svgConfig.type = IType.SVG
+    createShape(svgConfig)
 }

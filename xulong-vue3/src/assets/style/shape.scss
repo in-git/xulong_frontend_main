@@ -14,13 +14,14 @@
 /* 没有选中的组件，默认灰色 */
 .drag-item {
     outline: 1px solid #000;
-
+    border: none !important;
     *::-webkit-scrollbar {
         display: none;
     }
     /* 包含边距总共一起的宽度 */
     [data-shape] {
-        border: 1px solid transparent;
+        // border: 1px solid transparent;
+        border: none;
         position: absolute;
         width: 100%;
         height: 100%;

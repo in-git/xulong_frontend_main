@@ -18,7 +18,7 @@
       :preventDeactivation="item.preventDeactivation"
       :lockAspectRatio="item.lockAspectRatio"
       :grid="item.grid"
-      className="drag-item"
+      class="drag-item"
       classNameActive="drag-active"
       @activated="activated(item)"
       @mouseup="mouseup"
@@ -29,6 +29,7 @@
       :draggable="
         item.draggable && !stageConfig.draggable && !item.lock && !item.edit
       "
+      :key="item.id"
       :resizable="item.resizable && !item.lock"
     >
       <!-- 矩形 -->
@@ -37,7 +38,7 @@
         data-shape
         :style="{ backgroundColor: item.backgroundColor }"
       ></div>
-
+      <!-- 文字 -->
       <div
         v-if="item.type === 'text'"
         :style="getTextStyle(item)"
@@ -48,25 +49,30 @@
         @dblclick="item.edit = true"
         @keydown="onTextKeyDown(item.id)"
         tabindex="0"
-      >
-        {{ item.text }}
+      >{{ item.text }}</div>
+      <!-- SVG -->
+      <div v-if="item.type === 'svg'" data-shape="svg" :style="svgStyle(item)">
+        <svg :style="svgStyle(item)">
+          <circle cx="10" cy="10" r="20" stroke-width="1" fill="black" />
+        </svg>
       </div>
     </DynoItem>
     <!-- position -->
-    <PositionInfo
-      v-show="stageConfig.showSize && currentShape.id && !dragBoxConfig.show"
-    />
+    <PositionInfo v-show="stageConfig.showSize && currentShape.id && !dragBoxConfig.show" />
     <!-- subline -->
-    <SublineVue
-      v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show"
-    />
+    <SublineVue v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { DynoItem } from "@/components/drag-vue/index";
-import { getTextStyle, onTextBlur, onTextFocus, onTextKeyDown } from "./shape-config/text.events";
-
+import { svgStyle } from "./shape-config/svg.event";
+import {
+  getTextStyle,
+  onTextBlur,
+  onTextFocus,
+  onTextKeyDown,
+} from "./shape-config/text.events";
 import {
   setComponentMode,
   setHandleScale,
@@ -124,7 +130,6 @@ const onResize = (left: number, top: number, width: number, height: number) => {
   /* 这里可能存在问题 */
   currentShape.value.h = height;
 };
-
 </script>
 <script lang="ts">
 export default {
