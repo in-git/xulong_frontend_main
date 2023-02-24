@@ -1,6 +1,6 @@
-import { stageConfig } from './../stage';
+import { stageConfig } from '../static/stage';
 import { nanoid } from 'nanoid'
-import { rectConfig } from '../shape.config'
+import { rectConfig } from '../static/shape.config'
 import { addShape,  getMaxIndex } from './shape.actions'
 /**
  * todo: 创建一个矩形

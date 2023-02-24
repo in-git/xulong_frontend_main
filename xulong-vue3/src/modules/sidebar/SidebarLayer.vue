@@ -51,7 +51,7 @@ import {
   moveUp,
   toggleById,
 } from "@/store/events/shape.actions";
-import { addIdInSet, selectSet, shapeList } from "@/store/shapes";
+import { addIdInSet, selectSet, shapeList } from "@/store/static/shapes";
 import { computed } from "vue";
 
 /* 从外部引入  */

@@ -46,13 +46,13 @@ import {
   mouseDirection,
   mutipleSelectMode,
   selectSet,
-} from "@/store/shapes";
+} from "@/store/static/shapes";
 import {
   setHandleScale,
   setStageMode,
   stageConfig,
   toggleHandle,
-} from "@/store/stage";
+} from "@/store/static/stage";
 import { collide, range } from "@/utils/utils";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";

@@ -7,6 +7,7 @@ import "./assets/reset.scss"
 import "./assets/components.scss"
 import "bootstrap-icons/font/bootstrap-icons.css"
 import "./event/index"
+import "./api/service/index"
 
 import directives from "./directives/index"
 import MyComponents from "./components/index"

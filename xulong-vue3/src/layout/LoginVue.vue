@@ -105,7 +105,7 @@ import { showLogin } from "./bus";
   .logo {
     width: 100px;
     height: 100px;
-    background-color: #999;
+    background-color: #eee;
     margin: 0 auto;
     border-radius: 50%;
   }

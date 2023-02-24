@@ -77,7 +77,7 @@
 </template>
 
 <script lang="ts" setup>
-import { setGhostHandle, stageConfig } from "@/store/stage";
+import { setGhostHandle, stageConfig } from "@/store/static/stage";
 import { colorList, deviceColorList } from "@/store/static/selection";
 import { onMounted, ref, watch } from "vue";
 const size = ref(0);

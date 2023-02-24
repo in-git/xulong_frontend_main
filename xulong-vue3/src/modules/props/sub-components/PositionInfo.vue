@@ -26,7 +26,7 @@
 </template>
 
 <script setup lang="ts">
-import { currentShape } from "@/store/shapes";
+import { currentShape } from "@/store/static/shapes";
 </script>
 
 <style lang="scss" scoped></style>

@@ -49,10 +49,10 @@
 <script setup lang="ts">
 import { DynoItem } from "dyno-item";
 import "./drag.scss";
-import { setComponentMode, setHandleScale, stageConfig } from "@/store/stage";
+import { setComponentMode, setHandleScale, stageConfig } from "@/store/static/stage";
 import PositionInfo from "./PositionInfo.vue";
-import { dragBoxConfig } from "@/store/shapes";
-import { addIdInSet, currentShape, selectSet, shapeList } from "@/store/shapes";
+import { dragBoxConfig } from "@/store/static/shapes";
+import { addIdInSet, currentShape, selectSet, shapeList } from "@/store/static/shapes";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";

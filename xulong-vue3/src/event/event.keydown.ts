@@ -1,9 +1,9 @@
-import { stageConfig } from './../store/stage';
-import { currentShape, mouseDirection, shapeList } from './../store/shapes';
+import { stageConfig } from '../store/static/stage';
+import { currentShape, mouseDirection, shapeList } from '../store/static/shapes';
 import { copyShape, deleteShapeById, pasteShape } from '@/store/events/shape.actions';
 import { createRect } from '@/store/events/shape.create';
 import { unredo } from '@/store/undo.redo';
-import { mutipleSelectMode, selectSet } from '../store/shapes';
+import { mutipleSelectMode, selectSet } from '../store/static/shapes';
 
 
 /* 带ctrl的快捷键 */

@@ -19,9 +19,9 @@
 <script setup lang="ts">
 import PositionInfo from "./sub-components/PositionInfo.vue";
 import { findShapeById } from "@/store/events/shape.actions";
-import { currentShape, dragBoxConfig, selectSet } from "@/store/shapes";
+import { currentShape, dragBoxConfig, selectSet } from "@/store/static/shapes";
 import { ref } from "vue";
-import { stageConfig } from "@/store/stage";
+import { stageConfig } from "@/store/static/stage";
 const alignList = ref([
   {
     icon: "align-top",

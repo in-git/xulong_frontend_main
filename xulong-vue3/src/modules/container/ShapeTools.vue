@@ -26,7 +26,7 @@
 <script setup lang="ts">
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { showPreview } from "@/layout/bus";
-import { allShapeNav } from "@/store/shape.config";
+import { allShapeNav } from "@/store/static/shape.config";
 
 /**
  * todo: 选择触发

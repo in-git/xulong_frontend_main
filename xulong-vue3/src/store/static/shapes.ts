@@ -1,5 +1,5 @@
-import { resetShapeList } from './events/shape.actions';
-import { IShapeProps } from '../interface/shape/IShape';
+import { resetShapeList } from '../events/shape.actions';
+import { IShapeProps } from '../../interface/shape/IShape';
 import { ref, reactive } from 'vue';
 import { shapeProps } from './shape.config';
 

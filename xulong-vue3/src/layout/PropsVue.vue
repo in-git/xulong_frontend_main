@@ -11,7 +11,7 @@ import { markRaw, ref, watch } from "vue";
 import StageConfigVue from "@/modules/props/StageConfig.vue";
 import PropsConfig from "@/modules/props/PropsConfig.vue";
 import { INavType } from "@/interface/component/ITabbar";
-import { viewMode } from "@/store/stage";
+import { viewMode } from "@/store/static/stage";
 const emits = defineEmits(["update:rightFlex"]);
 const index = ref(0);
 const navList = ref<Array<INavType>>([
