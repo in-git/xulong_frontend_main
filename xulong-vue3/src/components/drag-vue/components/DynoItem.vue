@@ -342,7 +342,7 @@ export default /* #__PURE__ */ defineComponent({
     const handleStyle = computed(() => ({
       display: enabled.value ? "block" : "none",
     }));
-    const style :any= computed(() => ({
+    const style: any = computed(() => ({
       transform: `translate(${domRect.left}px, ${domRect.top}px)`,
       "-webkit-transition": "transform 0s ease-in-out",
       width: `${domRect.width}px`,
@@ -353,11 +353,11 @@ export default /* #__PURE__ */ defineComponent({
         ? userSelectNone
         : userSelectAuto),
     }));
-    const contentStyle:any = computed(() => ({
+    const contentStyle: any = computed(() => ({
       width: `${domRect.width}px`,
       height: `${domRect.height}px`,
       position: "absolute",
-      overflow: "auto",
+      // overflow: "auto",
       ...(dragging.value && props.disableUserSelect
         ? userSelectNone
         : userSelectAuto),

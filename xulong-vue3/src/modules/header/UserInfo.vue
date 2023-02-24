@@ -1,5 +1,5 @@
 <template>
-  <div class="user-info" v-show="show" v-draggable="true">
+  <div class="user-info" v-if="show&&!!userInfo" v-draggable="true">
     <div class="px-4 pt-4 h-100 flex flex-col gr-2 text-center" data-drag>
       <div class="avatar"></div>
       <div class="flex flex-col info align-center text-center gr-2">
