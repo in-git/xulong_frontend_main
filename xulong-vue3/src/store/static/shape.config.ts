@@ -1,25 +1,12 @@
-import { reactive, ref } from 'vue';
-import { IColor } from '../../interface/shape/IStage';
+import { IColor, IType } from '@/interface/shape/IStage';
 import { IShapeNavConfigProps, IShapeProps, ShapeTypeEnum } from '../../interface/shape/IShape';
-import { createRect } from '../events/shape.create';
 /**
  * todo:获取属性
  *
  * */
 
-/* 导出用于创建导航的矩形图标 */
-export const rectNavConfig: IShapeNavConfigProps = {
-    icon: "square",
-    title: '矩形',
-    showIcon: false,
-    backgroundColor: IColor.WHITE,
-    type: ShapeTypeEnum.rect,
-    hotkey: "CTRL + R",
-    showSubItems: false,
-    event() {
-        createRect()
-    }
-}
+
+
 /* 通用属性 */
 export const shapeProps: IShapeProps = {
     x: 10,
@@ -50,15 +37,34 @@ export const shapeProps: IShapeProps = {
     classNameHandle: '',
     classNameResizing: '',
 }
+
+/* 矩形的专属属性 */
+export type RectType = {
+    backgroundColor: IColor,
+    type: IType
+}
+/* 文本的专属属性 */
+export type TextType = {
+    text: string,
+    backgroundColor: IColor,
+    /* 字体大小 */
+    fontSize:number,
+    fontColor:IColor
+}
+
 /* 需要通过方法将其居中显示 */
-export let rectConfig: IShapeProps & IShapeNavConfigProps = {
+export let rectConfig: IShapeProps & RectType = {
+    backgroundColor: IColor.WHITE,
+    type: IType.RECT,
     ...shapeProps,
-    ...rectNavConfig
+}
+export let textConfig: IShapeProps & TextType = {
+    text: "",
+    backgroundColor: IColor.WHITE,
+    type: IType.TEXT,
+    fontSize:12,
+    fontColor:IColor.BLACK,
+    ...shapeProps,
 }
 
 
-
-/* 导出所有图形的导航,底部工具栏 */
-export const allShapeNav = reactive([
-    rectNavConfig
-])

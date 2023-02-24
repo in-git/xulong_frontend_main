@@ -1,3 +1,4 @@
+import { createText } from './../store/events/shape.create';
 import { stageConfig } from '../store/static/stage';
 import { currentShape, mouseDirection, shapeList } from '../store/static/shapes';
 import { copyShape, deleteShapeById, pasteShape } from '@/store/events/shape.actions';
@@ -12,6 +13,10 @@ let ctrlMap: any = {
     r() {
         createRect()
     },
+    t() {
+        console.log("t");
+        createText()
+    },
     /* 撤销 */
     z() {
         unredo.redo()
@@ -24,10 +29,10 @@ let ctrlMap: any = {
     Escape() {
         selectSet.value.clear()
     },
-    v(){
+    v() {
         pasteShape()
     },
-    c(){
+    c() {
         copyShape()
     },
 }
@@ -71,8 +76,10 @@ var keydown = (e: KeyboardEvent) => {
         if (!mutipleSelectMode.value) {
             mutipleSelectMode.value = !mutipleSelectMode.value;
         }
-        if(e.key!=='a')
-        e.preventDefault();
+        if (e.key !== 'a') {
+            e.preventDefault();
+        }
+
         !!ctrlMap[e.key] && ctrlMap[e.key]();
     }
     /* 直接响应的按键 */
@@ -83,7 +90,7 @@ var keydown = (e: KeyboardEvent) => {
     }
     if (e.shiftKey && mouseDirection.value) {
         currentShape.value.axis = "y"
-    } else if(e.shiftKey) {
+    } else if (e.shiftKey) {
         currentShape.value.axis = "x"
     }
 }

@@ -74,7 +74,6 @@ export interface IShapeEvent {
 export interface IShapeNavConfigProps {
     /* 是否显示图标 */
     showIcon: boolean
-    backgroundColor: IColor
     icon: string,
     title: string,
     type: ShapeTypeEnum,

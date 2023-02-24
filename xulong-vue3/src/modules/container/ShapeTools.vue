@@ -12,6 +12,7 @@
         <!-- 底部导航 -->
         <x-icon :name="item.icon" size="18px"></x-icon>
       </li>
+      <!-- 分割线 -->
       <x-div minH="20px" w="2px" h="100%" bg="#eee"></x-div>
       <li>
         <x-icon
@@ -30,9 +31,8 @@
 <script setup lang="ts">
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { showPreview } from "@/layout/bus";
-import { allShapeNav } from "@/store/static/shape.config";
 import { getUserInfo } from "@/store/utils/user";
-
+import { allShapeNav } from "./shape-tools/navList";
 /**
  * todo: 选择触发
  *

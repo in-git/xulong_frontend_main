@@ -29,11 +29,16 @@
       :draggable="item.draggable && !stageConfig.draggable && !item.lock"
       :resizable="item.resizable && !item.lock"
     >
+      <!-- 矩形 -->
       <div
         v-show="item.type === 'rect'"
         data-shape
         :style="{ backgroundColor: item.backgroundColor }"
       ></div>
+
+      <div v-show="item.type === 'text'" :style="getTextStyle(item)" data-shape>
+        文本类型
+      </div>
     </DynoItem>
     <!-- position -->
     <PositionInfo
@@ -49,13 +54,23 @@
 <script setup lang="ts">
 import { DynoItem } from "dyno-item";
 import "./drag.scss";
-import { setComponentMode, setHandleScale, stageConfig } from "@/store/static/stage";
+import {
+  setComponentMode,
+  setHandleScale,
+  stageConfig,
+} from "@/store/static/stage";
 import PositionInfo from "./PositionInfo.vue";
 import { dragBoxConfig } from "@/store/static/shapes";
-import { addIdInSet, currentShape, selectSet, shapeList } from "@/store/static/shapes";
+import {
+  addIdInSet,
+  currentShape,
+  selectSet,
+  shapeList,
+} from "@/store/static/shapes";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";
+import { TextType } from "@/store/static/shape.config";
 
 /**
  * todo: 激活触发
@@ -68,7 +83,7 @@ const activated = (item: IShapeProps) => {
   setHandleScale();
   addIdInSet(item);
   /* 设置成组件模式 */
-  setComponentMode()
+  setComponentMode();
 };
 /**
  * todo: 拖拽触发
@@ -95,7 +110,19 @@ const onResize = (left: number, top: number, width: number, height: number) => {
   currentShape.value.y = top;
   currentShape.value.w = width;
   /* 这里可能存在问题 */
-  currentShape.value.h = height
+  currentShape.value.h = height;
+};
+
+/**
+ * todo: 组件样式
+ *
+ * */
+const getTextStyle = (item: TextType|IShapeProps) => {
+  return {
+    backgroundColor: item.backgroundColor,
+    fontSize: item.fontSize + "px",
+    color: item.fontColor + "px",
+  };
 };
 </script>
 <script lang="ts">

@@ -15,6 +15,11 @@ export enum IColor {
     RED = "red",
     TRASNPARENT = "transparent",
 }
+/* 所有能创建的类型的集合 */
+export enum IType {
+    RECT = "rect",
+    TEXT = "text"
+}
 export interface IStage {
     /* 价签的宽度 */
     w: number,
@@ -28,16 +33,16 @@ export interface IStage {
     scale: number,
     /* 画布旋转 */
     rotate: number,
-    draggable:boolean,
+    draggable: boolean,
     /* 显示标尺 */
-    showRule:boolean,
+    showRule: boolean,
     /* 使用自定义尺寸 */
-    customSize:boolean,
+    customSize: boolean,
     /* 是否显示辅助线 */
-    showSubline:boolean,
+    showSubline: boolean,
     /* 是否显示宽度信息 */
-    showSize:boolean,
+    showSize: boolean,
     /* 镂空手柄 */
-    ghostHandle:boolean,
-    deviceColor:string
+    ghostHandle: boolean,
+    deviceColor: string
 }
