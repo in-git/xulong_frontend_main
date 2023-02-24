@@ -35,8 +35,7 @@
 import { decorationList, fontStyleList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
-import { showTextAdvance } from "../bus";
-
+import {showTextAdvance}from "../plugin/bus"
 function onChange() {
   unredo.save();
 }
@@ -44,13 +43,13 @@ function onChange() {
 
 <style lang="scss" scoped>
 .text-advance {
-  position: absolute;
-  right: 100%;
+  position: fixed;
   background-color: #333;
   width: 300px;
+  top: calc(40%);
+  right: 15%;
   border-radius: $radius-small;
   z-index: 40;
-  transform: translateY(-100%);
   font-size: 12px;
   box-shadow: 0 0 25px rgba(128, 128, 128, 0.397);
   .no-content {

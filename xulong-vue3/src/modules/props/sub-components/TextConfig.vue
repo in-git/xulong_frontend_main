@@ -51,7 +51,7 @@ import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
 import { getTextDomRect } from "@/utils/dom.utils";
 import { ref } from "vue";
-import { showTextAdvance } from "../bus";
+import {showTextAdvance}from "../../plugin/bus"
 function onChange() {
   unredo.save();
 }

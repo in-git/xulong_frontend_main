@@ -8,8 +8,7 @@
     <!-- 动态组件 -->
     <DynamicComponent />
 
-    <!-- 文本高级配置 -->
-    <TextAdvance v-if="showTextAdvance" />
+
   </div>
 </template>
 
@@ -18,8 +17,6 @@ import BaseInfo from "./sub-components/BaseInfo.vue";
 import { currentShape } from "@/store/static/shapes";
 import PositionAlign from "./sub-components/PositionAlign.vue";
 import DynamicComponent from "./sub-components/DynamicComponent.vue";
-import TextAdvance from "./config-plugin/TextAdvance.vue";
-import { showTextAdvance } from "./bus";
 </script>
 
 <style lang="scss" scoped></style>
