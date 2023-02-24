@@ -4,7 +4,7 @@ import { nanoid } from 'nanoid'
 import { rectConfig, textConfig, svgConfig } from '../static/shape.config'
 import { addShape, getMaxIndex } from './shape.actions'
 import { IType } from '@/interface/shape/IStage';
-import { getTextDomRect, getTextStyle, getTextWidth } from '@/utils/canvas.utils';
+import { getTextDomRect, getTextStyle, getTextWidth } from '@/utils/dom.utils';
 /**
  * todo: 创建一个矩形
  *

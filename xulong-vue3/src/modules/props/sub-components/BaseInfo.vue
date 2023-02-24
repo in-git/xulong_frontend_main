@@ -21,6 +21,7 @@
       <x-checkbox title="拖拽" v-model:value="currentShape.draggable"></x-checkbox>
       <x-checkbox title="调整" v-model:value="currentShape.resizable"></x-checkbox>
       <x-checkbox title="锁死" v-model:value="currentShape.lock"></x-checkbox>
+      <x-checkbox title="边框" v-model:value="currentShape.hasBorder"></x-checkbox>
       <x-checkbox title="出界" v-tooltip.top="'不建议关闭'" v-model:value="currentShape.parent"></x-checkbox>
     </x-list-item>
     <hr />

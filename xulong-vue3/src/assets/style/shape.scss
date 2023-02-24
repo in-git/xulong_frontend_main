@@ -7,7 +7,6 @@
     }
     outline: none !important;
     caret-color: $primary;
-    padding-left: 1px;
     border: none !important;
     overflow: visible;
 }
@@ -31,4 +30,8 @@
         // left: -1px;
         outline: none;
     }
+}
+.no-border {
+    border: none !important;
+    outline: none !important;
 }

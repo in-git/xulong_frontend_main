@@ -18,7 +18,7 @@
       :preventDeactivation="item.preventDeactivation"
       :lockAspectRatio="item.lockAspectRatio"
       :grid="item.grid"
-      class="drag-item"
+      :class="['drag-item',filterBoolean(item.hasBorder,'','no-border')]"
       classNameActive="drag-active"
       @activated="activated(item)"
       @mouseup="mouseup"
@@ -90,6 +90,7 @@ import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";
 import { TextType } from "@/store/static/shape.config";
+import { filterBoolean } from "@/utils/utils";
 /**
  * todo: 激活触发
  *

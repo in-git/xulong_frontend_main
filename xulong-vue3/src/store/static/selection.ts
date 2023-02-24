@@ -32,3 +32,14 @@ export const deviceColorList = ref([
         value: "黑白黄",
     },
 ])
+
+export const fontFamilyList = ref([
+    {
+        title: "微软雅黑",
+        value: "微软雅黑",
+    },
+    {
+        title: "zfull",
+        value: "zfull",
+    },
+])

@@ -30,6 +30,7 @@ export type TextType = {
     backgroundColor: IColor,
     /* 字体大小 */
     fontSize: number,
+    fontFamily:string,
     /* 字体颜色 */
     fontColor: IColor,
     /* 是否可编辑，初始化为true,方便用户输入 */
@@ -75,6 +76,7 @@ export let textConfig: IShapeProps & TextType = {
     decoration: "none",
     textPosition: "",
     bold: false,
+    fontFamily:"微软雅黑",
     ...new Shape(IType.TEXT),
 }
 

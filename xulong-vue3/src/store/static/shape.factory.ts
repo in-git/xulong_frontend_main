@@ -28,6 +28,8 @@ export class Shape {
     classNameActive: string;
     classNameHandle: string;
     classNameResizing: string;
+    hasBorder: boolean;
+
 
     constructor(type:IType) {
         this.x = 0
@@ -56,6 +58,7 @@ export class Shape {
         this.classNameActive = ''
         this.classNameHandle = ''
         this.classNameResizing = ''
+        this.hasBorder=true
         this.type = type
     }
 }

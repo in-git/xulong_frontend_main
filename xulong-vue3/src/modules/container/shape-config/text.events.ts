@@ -1,7 +1,7 @@
 import { filterBoolean } from './../../../utils/utils';
 import { IShapeProps } from '@/interface/shape/IShape';
 import { findShapeById } from '@/store/events/shape.actions';
-import { getTextDomRect } from '@/utils/canvas.utils';
+import { getTextDomRect } from '@/utils/dom.utils';
 import { CSSProperties } from 'vue';
 import { dragBoxConfig } from '@/store/static/shapes';
 /**
@@ -34,7 +34,6 @@ export const onTextKeyDown = (id: string) => {
  *
  * */
 const calcFont = (textConfig: IShapeProps) => {
-    console.log(textConfig.text, "textConfig.text");
     var rect = getTextDomRect(textConfig.text)
     if (rect.width > textConfig.w) {
         textConfig.w = rect.width
