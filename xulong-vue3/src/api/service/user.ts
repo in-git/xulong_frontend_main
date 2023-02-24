@@ -1,8 +1,16 @@
 import http from "../config/http";
-export function showDataBase(data?: any) {
+// 登录方法
+export function login(username:string, password:string) {
+    const data = {
+        username,
+        password,
+        // code,
+        // uuid
+      }
     return http.request({
-        url: "/show-database",
-        method: "get",
+        url: "/login",
+        method: "post",
         data
     })
 }
+

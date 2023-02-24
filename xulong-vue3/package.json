@@ -14,8 +14,8 @@
     "dyno-item": "^0.0.9",
     "in-less": "^1.2.5",
     "nanoid": "^4.0.1",
-    "pinia": "^2.0.30",
-    "pinia-plugin-persistedstate": "^3.0.2",
+    "pinia": "^2.0.32",
+    "pinia-plugin-persistedstate": "^3.1.0",
     "vue": "^3.2.41"
   },
   "devDependencies": {

@@ -1,6 +1,10 @@
 import { AxiosPromise, AxiosResponse } from "axios";
 import { Interceptors } from "./request";
-
+type ResultType = {
+  code: number,
+  msg: string,
+  data: any,
+}
 // 请求配置
 export class HttpServer {
   axios: any;
@@ -8,11 +12,10 @@ export class HttpServer {
   constructor() {
     this.axios = new Interceptors().getInterceptors();
   }
-  // 简单封装一下方法
-  request(config: any): AxiosPromise {
+  request(config: any): Promise<ResultType> {
     return new Promise((resolve, reject) => {
       this.axios(config).then((res: AxiosResponse) => {
-        resolve(res);
+        resolve(res.data);
       }).catch((err: any) => {
         reject(err)
       });

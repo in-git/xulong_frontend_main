@@ -14,18 +14,18 @@
         <div>
           <div class="text-bold text-14">用户名</div>
           <div class="mt-2">
-            <input type="text" />
+            <input type="text" v-model="user.username" />
           </div>
         </div>
         <div>
           <div class="text-bold text-14">密码</div>
           <div class="mt-2">
-            <input type="password" />
+            <input type="password" v-model="user.password" />
           </div>
         </div>
         <hr />
         <div>
-          <div class="login-button">登陆</div>
+          <div class="login-button" @click="loginIn">登陆</div>
         </div>
         <div class="flex justify-between align-center">
           <x-checkbox title="缓存账号"></x-checkbox>
@@ -40,7 +40,27 @@
 </template>
 
 <script setup lang="ts">
+import { login } from "@/api/service/user";
+import { setToken } from '@/store/utils/system';
+import { ref } from "vue";
 import { showLogin } from "./bus";
+
+const user = ref({
+  username: "super_xl",
+  password: "yQUukZiRveNrIvjP",
+});
+/**
+ * todo: 登陆
+ *
+ * */
+const loginIn = () => {
+  login(user.value.username, user.value.password).then((res) => {
+    console.log(res);
+    if(res.code===200){
+      setToken(res.data.token)
+    }
+  });
+};
 </script>
 
 <style lang="scss" scoped>

@@ -1,11 +1,14 @@
 // 首先引入axios和上一步封装的cookie方法
+import { systemStore } from '@/store/modules/system';
+import { getToken, setToken } from '@/store/utils/system';
 import axios, { AxiosInstance } from "axios";
+
 
 export class Interceptors {
   instance: AxiosInstance;
   constructor() {
     this.instance = axios.create({
-      baseURL: "http://192.168.0.166:9020/epts",
+      baseURL: "http://192.168.0.166:9020/epts-api",
       timeout: 10000,
     });
   }
@@ -14,8 +17,9 @@ export class Interceptors {
     // 请求接口拦截器
     this.instance.interceptors.request.use(
       (config) => {
-        // 判断一下是否有cookie 如果有的话则把cookie放入请求头中
-
+        if (getToken()) {
+          config.headers.set("Authorization", 'Bearer ' + getToken())
+        }
         return config;
       },
       (err) => {
@@ -26,6 +30,7 @@ export class Interceptors {
     // 响应拦截器
     this.instance.interceptors.response.use(
       (response) => {
+
         const res = response.data;
         if (!response.status.toString().startsWith("2") || res.code === -1) {
           // 如果状态码不是2开头或者接口code返回-1 则是返回错误信息
