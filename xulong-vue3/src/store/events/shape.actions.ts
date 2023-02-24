@@ -42,12 +42,12 @@ export const toggleById = (id: string) => {
  * todo:根据ID寻找图形的属性
  *
  * */
-export const findShapeById = (id: string): IShapeProps | undefined => {
+export const findShapeById = (id: string): IShapeProps => {
     return shapeList.value.find(e => {
         if (e.id === id) {
             return e
         }
-    })
+    }) as IShapeProps
 }
 /* 复制一个组件 */
 export const copyShape = () => {

@@ -44,8 +44,9 @@
         data-shape="text"
         :contenteditable="item.edit"
         @blur="onTextBlur(item.id)"
-        @dblclick="item.edit=true"
-        tabindex="-1"
+        @dblclick="item.edit = true"
+        @input="onTextInput(item.id)"
+        tabindex="0"
       >
         {{ item.text }}
       </div>
@@ -62,8 +63,10 @@
 </template>
 
 <script setup lang="ts">
+// @ts-ignore
 import { DynoItem } from "dyno-item";
-import { onTextBlur } from "./shape-events/TextEvents";
+import { onTextBlur, onTextInput } from "./shape-events/TextEvents";
+
 import {
   setComponentMode,
   setHandleScale,
@@ -127,11 +130,12 @@ const onResize = (left: number, top: number, width: number, height: number) => {
  * todo: 组件样式
  *
  * */
-const getTextStyle = (item: TextType | IShapeProps) => {
+const getTextStyle = (item: IShapeProps) => {
   return {
     backgroundColor: item.backgroundColor,
     fontSize: item.fontSize + "px",
     color: item.fontColor + "px",
+    lineHeight: item.lineHeight + "px",
   };
 };
 </script>

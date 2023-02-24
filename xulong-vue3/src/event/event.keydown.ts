@@ -14,7 +14,6 @@ let ctrlMap: any = {
         createRect()
     },
     t() {
-        console.log("t");
         createText()
     },
     /* 撤销 */
