@@ -8,7 +8,7 @@ import { mutipleSelectMode, selectSet } from '../store/static/shapes';
 
 
 /* 带ctrl的快捷键 */
-let ctrlMap: any = {
+let altMap: any = {
     /* 渲染矩形 */
     r() {
         createRect()
@@ -24,10 +24,7 @@ let ctrlMap: any = {
     y() {
         unredo.undo()
     },
-    /* 取消 */
-    Escape() {
-        selectSet.value.clear()
-    },
+
     v() {
         pasteShape()
     },
@@ -64,6 +61,10 @@ let keyMap: any = {
         if (currentShape.value.y + currentShape.value.h >= stageConfig.value.h) return
         currentShape.value.y++
     },
+    /* 取消 */
+    Escape() {
+        selectSet.value.clear()
+    },
 }
 /**
  * todo:全局快捷键
@@ -71,22 +72,15 @@ let keyMap: any = {
  * */
 
 var keydown = (e: KeyboardEvent) => {
-    if (e.ctrlKey) {   /* 多选模式 */
+    if (e.altKey) {   /* 多选模式 */
         if (!mutipleSelectMode.value) {
             mutipleSelectMode.value = !mutipleSelectMode.value;
         }
-        if (e.key !== 'a') {
-            e.preventDefault();
-        }
-
-        !!ctrlMap[e.key] && ctrlMap[e.key]();
+        e.preventDefault();
+        !!altMap[e.key] && altMap[e.key]();
     }
     /* 直接响应的按键 */
     !!keyMap[e.key] && keyMap[e.key]();
-
-    if (e.altKey) {
-        // e.preventDefault()
-    }
     if (e.shiftKey && mouseDirection.value) {
         currentShape.value.axis = "y"
     } else if (e.shiftKey) {

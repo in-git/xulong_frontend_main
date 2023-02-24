@@ -2,17 +2,17 @@
   <div class="flex justify-between w-100">
     <div class="text-12 text-999">{{ title }}</div>
     <div class="x-dropdown cursor-pointer relative" v-clickoutside="close">
-      <div
-        class="w-100 flex justify-between align-center drop-header px-2"
-        @click="show = true"
-      >
+      <div class="w-100 flex justify-between align-center drop-header px-2" @click="show = true">
         <span class="text-12 text-333 dropdown-title">{{ comTitle }}</span>
         <x-icon name="caret-down-fill"></x-icon>
       </div>
       <ul v-if="show" class="dropdown-list" v-show="!!list">
-        <li v-for="item in list" class="px-2" @click="onSelect(item)">
-          {{ item.title }}
-        </li>
+        <li
+          v-for="item in list"
+          class="px-2"
+          @click="onSelect(item)"
+          :key="item.title"
+        >{{ item.title }}</li>
       </ul>
     </div>
   </div>
@@ -86,7 +86,7 @@ export default {
     background-color: #111;
     border: 1px solid #eee;
     width: 160%;
-    left: 0%;
+    left: -40%;
     border-radius: $radius-small;
     top: calc(100% + 12px);
     li {

@@ -17,17 +17,33 @@
         ></x-switch-icon>
       </div>
     </x-list-item>
-
     <x-list-item>
       <x-checkbox title="拖拽" v-model:value="currentShape.draggable"></x-checkbox>
       <x-checkbox title="调整" v-model:value="currentShape.resizable"></x-checkbox>
       <x-checkbox title="锁死" v-model:value="currentShape.lock"></x-checkbox>
+      <x-checkbox title="出界" v-tooltip.top="'不建议关闭'" v-model:value="currentShape.parent"></x-checkbox>
     </x-list-item>
+    <hr>
+    <div class="px-2">
+        <x-button link v-tooltip.top="'更新这个组件的信息'" disabled>
+          组件更新
+          <x-icon name="cloud-upload"></x-icon>
+        </x-button>
+      </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { currentShape } from "@/store/static/shapes";
+import { watch } from "vue";
+
+watch(
+  currentShape,
+  () => {
+    console.log("change");
+  },
+  { deep: true }
+);
 </script>
 
 <style lang="scss" scoped></style>
