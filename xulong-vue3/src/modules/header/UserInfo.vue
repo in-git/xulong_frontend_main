@@ -1,6 +1,6 @@
 <template>
-  <div class="user-info" v-show="show">
-    <div class="px-4 pt-4 h-100 flex flex-col gr-2 text-center">
+  <div class="user-info" v-show="show" v-draggable="true">
+    <div class="px-4 pt-4 h-100 flex flex-col gr-2 text-center" data-drag>
       <div class="avatar"></div>
       <div class="flex flex-col info align-center text-center gr-2">
         <div class="text-bold text-16">{{ userInfo.nickName }}</div>
@@ -22,9 +22,9 @@
     </div>
     <div class="divider my-4"></div>
     <div class="text-center">
-      <div class="logout">退出</div>
+      <div class="logout" @click="exit">退出</div>
     </div>
-    <div class="text-12 link">清空本地账号数据</div>
+    <div class="text-12 link" @click="deleteUserInfo">清空本地账号数据</div>
 
     <div class="close-login">
       <x-icon name="x-lg" @click="onClose"></x-icon>
@@ -33,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-import { getUserInfo } from "@/store/utils/user";
+import { deleteUserInfo, getUserInfo } from "@/store/utils/user";
 const userInfo = getUserInfo();
 const emits = defineEmits(["update:show"]);
 const props = defineProps({
@@ -45,6 +45,14 @@ const props = defineProps({
  * */
 const onClose = () => {
   emits("update:show", false);
+};
+/**
+ * todo: 清空所有用户数据,并退出
+ *
+ * */
+const exit = () => {
+  deleteUserInfo();
+  onClose();
 };
 </script>
 
@@ -121,7 +129,7 @@ const onClose = () => {
   line-height: 24px;
   cursor: pointer;
   border-radius: 4px;
-  &:hover{
+  &:hover {
     background-color: #eee;
   }
 }

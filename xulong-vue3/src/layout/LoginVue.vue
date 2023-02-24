@@ -109,19 +109,19 @@ const loginIn = async () => {
       &:active,
       &:focus {
         background-color: white;
-        border: 1px solid #ea4c89;
+        border: 1px solid $primary;
       }
     }
     .login-button {
       line-height: 32px;
       width: 100%;
-      background-color: #ea4c89;
+      background-color: $primary;
       text-align: center;
       color: white;
       border-radius: $radius-small;
       cursor: pointer;
       &:hover {
-        background-color: #e96d9c;
+        background-color: $primary;
       }
     }
     .link {
