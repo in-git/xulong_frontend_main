@@ -43,14 +43,6 @@ export type RectType = {
     backgroundColor: IColor,
     type: IType
 }
-/* 文本的专属属性 */
-export type TextType = {
-    text: string,
-    backgroundColor: IColor,
-    /* 字体大小 */
-    fontSize:number,
-    fontColor:IColor
-}
 
 /* 需要通过方法将其居中显示 */
 export let rectConfig: IShapeProps & RectType = {
@@ -58,12 +50,31 @@ export let rectConfig: IShapeProps & RectType = {
     type: IType.RECT,
     ...shapeProps,
 }
+
+/**
+ * todo: 文本专有属性
+ *
+ * */
+export type TextType = {
+    text: string,
+    backgroundColor: IColor,
+    /* 字体大小 */
+    fontSize: number,
+    /* 字体颜色 */
+    fontColor: IColor,
+    /* 是否可编辑，初始化为true,方便用户输入 */
+    edit: boolean
+}
+
 export let textConfig: IShapeProps & TextType = {
     text: "",
     backgroundColor: IColor.WHITE,
     type: IType.TEXT,
-    fontSize:12,
-    fontColor:IColor.BLACK,
+    fontSize: 12,
+    fontColor: IColor.BLACK,
+    edit: true,
+
+    /* 公共属性 */
     ...shapeProps,
 }
 

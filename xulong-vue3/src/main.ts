@@ -1,8 +1,10 @@
 import "in-less"
-import "./assets/root.scss"
-import "./assets/reset.scss"
-import "./assets/components.scss"
-import "bootstrap-icons/font/bootstrap-icons.css"
+// import "./assets/root.scss"
+// import "./assets/reset.scss"
+// import "./assets/components.scss"
+// import "./assets/drag.scss";
+import "./assets/style/index.scss";
+
 import "./event/index"
 import "./api/service/index"
 

@@ -36,8 +36,13 @@
         :style="{ backgroundColor: item.backgroundColor }"
       ></div>
 
-      <div v-show="item.type === 'text'" :style="getTextStyle(item)" data-shape>
-        文本类型
+      <div
+        v-show="item.type === 'text'"
+        :style="getTextStyle(item)"
+        data-shape="text"
+        :contenteditable="item.edit"
+      >
+        {{ item.text }}
       </div>
     </DynoItem>
     <!-- position -->
@@ -53,7 +58,6 @@
 
 <script setup lang="ts">
 import { DynoItem } from "dyno-item";
-import "./drag.scss";
 import {
   setComponentMode,
   setHandleScale,
@@ -117,7 +121,7 @@ const onResize = (left: number, top: number, width: number, height: number) => {
  * todo: 组件样式
  *
  * */
-const getTextStyle = (item: TextType|IShapeProps) => {
+const getTextStyle = (item: TextType | IShapeProps) => {
   return {
     backgroundColor: item.backgroundColor,
     fontSize: item.fontSize + "px",
