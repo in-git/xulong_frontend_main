@@ -30,8 +30,8 @@ export class Shape {
     classNameResizing: string;
 
     constructor(type:IType) {
-        this.x = 10
-        this.y = 10
+        this.x = 0
+        this.y = 0
         this.w = 40
         this.h = 40
         this.show = true
@@ -57,6 +57,5 @@ export class Shape {
         this.classNameHandle = ''
         this.classNameResizing = ''
         this.type = type
-        return this
     }
 }

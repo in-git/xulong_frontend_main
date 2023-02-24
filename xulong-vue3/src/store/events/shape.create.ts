@@ -25,8 +25,9 @@ export const createShape = (config: IShapeProps) => {
 /* 创建文本类型 */
 export const createText = () => {
     var rect = getTextDomRect("微软雅黑")
-    rectConfig.type = IType.RECT
+    textConfig.type = IType.TEXT
     textConfig.h = rect.height
+    textConfig.w = 100
     textConfig.lineHeight = rect.height;
     createShape(textConfig)
 }

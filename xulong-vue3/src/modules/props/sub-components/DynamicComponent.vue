@@ -8,11 +8,16 @@
 import { currentShape } from "@/store/static/shapes";
 import { computed, markRaw, ref } from "vue";
 import RectConfigVue from "./RectConfig.vue";
+import TextConfig from './TextConfig.vue';
 const component = ref();
 const list = ref([
   {
     type: "rect",
     component: markRaw(RectConfigVue),
+  },
+  {
+    type: "text",
+    component: markRaw(TextConfig),
   },
 ]);
 const currentComponent = computed(() => {

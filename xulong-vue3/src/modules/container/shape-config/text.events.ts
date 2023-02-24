@@ -15,6 +15,7 @@ export const onTextBlur = (id: string) => {
     current.edit = false
     current.text = dom.innerText
 
+
 }
 
 /**
@@ -50,11 +51,12 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
     return {
         backgroundColor: item.backgroundColor,
         fontSize: item.fontSize + "px",
-        color: item.fontColor + "px",
+        color: item.fontColor,
         lineHeight: item.lineHeight + "px",
         overflow: filterBoolean(item.overflow, 'hidden'),
         whiteSpace: item.wrap ? 'nowrap' : 'initial',
-        fontStyle: item.fontStyle
+        fontStyle: item.fontStyle,
+        fontWeight: item.bold ? 600 : 400,
     };
 };
 

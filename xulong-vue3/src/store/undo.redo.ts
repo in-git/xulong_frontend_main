@@ -22,13 +22,15 @@ export class UndoManager {
 
     }
     redo() {
+        if (!this.history[this.index]) return
         if (this.index > 0) {
             this.index--
         }
-        shapeList.value = JSON.parse(this.history[this.index]) || []
+        shapeList.value = JSON.parse(this.history[this.index])
         currentShape.value.id = ""
     }
     undo() {
+        if (!this.history[this.index]) return
         if (this.index >= 50) {
             this.history.shift()
         }

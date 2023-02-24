@@ -75,7 +75,7 @@ export let textConfig: IShapeProps & TextType = {
     decoration: "none",
     textPosition: "",
     bold: false,
-    ...new Shape(IType.TEXT)
+    ...new Shape(IType.TEXT),
 }
 
 /**
