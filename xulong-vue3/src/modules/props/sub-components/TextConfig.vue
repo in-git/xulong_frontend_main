@@ -31,9 +31,10 @@
         <x-checkbox @onChange="onChange" title="超出换行" v-model:value="currentShape.wrap"></x-checkbox>
         <x-checkbox @onChange="onChange" title="加粗" v-model:value="currentShape.bold"></x-checkbox>
       </x-list-item>
+      <hr>
       <x-list-item class="px-2 flex justify-between align-center">
-        <x-button primary @click="textCheckout">单行校正</x-button>
-        <x-button text>
+        <x-button primary @click="textCheckout" :disabled="!currentShape.text">单行校正</x-button>
+        <x-button text @click="showTextAdvance=true">
           高级配置
           <x-icon name="arrow-right" color="var(--primary)"></x-icon>
         </x-button>
@@ -47,6 +48,7 @@ import { colorList, fontFamilyList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
 import { getTextDomRect } from "@/utils/dom.utils";
+import { showTextAdvance } from '../bus';
 function onChange() {
   unredo.save();
 }

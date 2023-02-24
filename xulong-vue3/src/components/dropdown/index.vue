@@ -1,7 +1,7 @@
 <template>
   <div class="flex justify-between w-100">
     <div class="text-12 text-999">{{ title }}</div>
-    <div class="x-dropdown cursor-pointer relative" v-clickoutside="close">
+    <div class="x-dropdown cursor-pointer relative" v-clickoutside="close" >
       <div class="w-100 flex justify-between align-center drop-header px-2" @click="show = true">
         <span class="text-12 text-333 dropdown-title">{{ comTitle }}</span>
         <x-icon name="caret-down-fill"></x-icon>

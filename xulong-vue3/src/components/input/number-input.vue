@@ -25,11 +25,11 @@ const props = defineProps({
   title: String,
   disabled: Boolean,
   min: {
-    type: Number,
+    type: [Number,String],
     default: 0,
   },
   max: {
-    type: Number,
+    type:  [Number,String],
     default: 1200,
   },
 });
@@ -75,7 +75,6 @@ export default {
   label {
     display: inline-block;
     color: #aaa;
-    width: 12px;
   }
   input {
     background: none;

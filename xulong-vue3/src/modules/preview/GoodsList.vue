@@ -10,6 +10,7 @@
         v-for="item in goodsList"
         :class="{ active: active == item }"
         @click="selectItem(item)"
+        :key="item"
       >
         {{ item.goodsName }}
       </li>

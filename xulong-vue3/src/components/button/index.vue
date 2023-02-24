@@ -1,6 +1,6 @@
 <template>
   <div class="x-button px-2 inline-flex flex-s" :class="klass">
-    <button>
+    <button :disabled="disabled">
       <slot></slot>
     </button>
   </div>

@@ -3,7 +3,6 @@ import { IShapeProps } from '@/interface/shape/IShape';
 import { findShapeById } from '@/store/events/shape.actions';
 import { getTextDomRect } from '@/utils/dom.utils';
 import { CSSProperties } from 'vue';
-import { dragBoxConfig } from '@/store/static/shapes';
 /**
  * todo: 字体组件失焦触发
  *
@@ -56,6 +55,7 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
         whiteSpace: item.wrap ? 'nowrap' : 'initial',
         fontStyle: item.fontStyle,
         fontWeight: item.bold ? 600 : 400,
+        textDecoration:item.decoration
     };
 };
 

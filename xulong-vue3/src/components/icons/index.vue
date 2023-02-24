@@ -19,6 +19,8 @@ const props = defineProps({
   name: String,
   size: String,
   color: String,
+  dark: Boolean,
+  light: Boolean,
   bg: {
     type: Boolean,
     default: false,
@@ -38,7 +40,11 @@ const style = computed(() => {
   };
 });
 const outerKlass = computed(() => {
-  return [filterBoolean(props.bg, "has-bg")];
+  return [
+    filterBoolean(props.bg, "has-bg"),
+    filterBoolean(props.dark, "dark"),
+    filterBoolean(props.light, "light"),
+  ];
 });
 const klass = computed(() => {
   return [
@@ -76,6 +82,17 @@ export default {
   .icon-disabled {
     pointer-events: none;
     opacity: 0.5;
+  }
+}
+.dark {
+  &:hover {
+    color: white;
+  }
+}
+.light {
+  font-size: 24px;
+  &:hover {
+    color: black;
   }
 }
 </style>
