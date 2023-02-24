@@ -21,7 +21,7 @@ import { nanoid } from "nanoid";
 import { ref, watch } from "vue";
 const emits = defineEmits(["update:value", "onChange"]);
 const props = defineProps({
-  value: Number,
+  value: [Number,String],
   title: String,
   disabled: Boolean,
   min: {

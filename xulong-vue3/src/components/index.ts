@@ -21,7 +21,8 @@ export let components = [
     checkbox,
     switchIcon,
     button,
-    buttonGroup]
+    buttonGroup
+]
 
 /**
  * todo: 导出所有组件

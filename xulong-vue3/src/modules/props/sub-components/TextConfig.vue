@@ -28,10 +28,12 @@
       ></x-dropdown>
       <x-list-item>
         <x-checkbox @onChange="onChange" title="超出隐藏" v-model:value="currentShape.overflow"></x-checkbox>
-        <x-checkbox @onChange="onChange" title="超出换行" v-model:value="currentShape.wrap"></x-checkbox>
+        <x-checkbox @onChange="onChange" title="换行" v-model:value="currentShape.wrap"></x-checkbox>
         <x-checkbox @onChange="onChange" title="加粗" v-model:value="currentShape.bold"></x-checkbox>
       </x-list-item>
-      <hr>
+
+      <x-button-group class="px-2" v-model:active="currentShape.fontSize" :data="sizeList"></x-button-group>
+      <hr />
       <x-list-item class="px-2 flex justify-between align-center">
         <x-button primary @click="textCheckout" :disabled="!currentShape.text">单行校正</x-button>
         <x-button text @click="showTextAdvance=true">
@@ -48,11 +50,25 @@ import { colorList, fontFamilyList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
 import { getTextDomRect } from "@/utils/dom.utils";
-import { showTextAdvance } from '../bus';
+import { ref } from "vue";
+import { showTextAdvance } from "../bus";
 function onChange() {
   unredo.save();
 }
-
+const sizeList = ref([
+  {
+    title: "大",
+    value: "20",
+  },
+  {
+    title: "中",
+    value: "14",
+  },
+  {
+    title: "小",
+    value: "12",
+  },
+]);
 function textCheckout() {
   var rect = getTextDomRect(currentShape.value as any);
   currentShape.value.w = rect.width;

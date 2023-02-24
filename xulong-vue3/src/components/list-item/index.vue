@@ -31,7 +31,7 @@ export default {
 
 <style lang="scss" scoped>
 .list-item {
-  line-height: 36px;
+  line-height: $item-height;
   font-size: 12px;
   flex-wrap: wrap;
   width: 100%;
