@@ -38,5 +38,6 @@ export interface IStage {
     /* 是否显示宽度信息 */
     showSize:boolean,
     /* 镂空手柄 */
-    ghostHandle:boolean
+    ghostHandle:boolean,
+    deviceColor:string
 }

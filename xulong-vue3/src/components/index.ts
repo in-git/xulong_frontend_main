@@ -8,7 +8,8 @@ import listItem from "./list-item/index.vue"
 import complexInput from "./input/number-input.vue"
 import dropdown from "./dropdown/index.vue"
 import checkbox from "./checkbox/index.vue"
-export let components = [icon, xdiv, tabbar, collapse, listItem, complexInput, dropdown, checkbox, switchIcon]
+import button from "./button/index.vue"
+export let components = [icon, xdiv, tabbar, collapse, listItem, complexInput, dropdown, checkbox, switchIcon,button]
 
 /**
  * todo: 导出所有组件

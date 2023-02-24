@@ -1,7 +1,5 @@
 <template>
   <div>
-
-
     <!-- 对画布的配置 -->
     <x-collapse expand title="画布配置" class="px-4">
       <x-list-item>
@@ -23,15 +21,7 @@
         ></x-checkbox>
       </x-list-item>
 
-      <x-list-item>
-        <!-- 选择尺寸 -->
-        <div class="px-2">
-          <span class="text-12 text-999">系统尺寸:</span>
-          <x-dropdown :list="list" v-model:value="size"></x-dropdown>
-        </div>
-      </x-list-item>
-
-      <x-list-item>
+      <x-list-item class="flex">
         <div class="px-2">
           <span class="text-12 text-999">背景颜色:</span>
           <x-dropdown
@@ -42,7 +32,7 @@
       </x-list-item>
     </x-collapse>
 
-    <x-collapse expand title="辅助功能配置" class="px-4">
+    <x-collapse  title="辅助功能配置" class="px-4">
       <x-list-item>
         <!-- 是否显示标尺 -->
         <x-checkbox
@@ -66,17 +56,32 @@
         ></x-checkbox>
       </x-list-item>
     </x-collapse>
+
+    <x-collapse title="硬件配置" class="px-4">
+      <div class="px-2">
+        <span class="text-12 text-999">设备颜色:</span>
+        <x-dropdown
+          :list="deviceColorList"
+          v-model:value="stageConfig.deviceColor"
+        ></x-dropdown>
+      </div>
+      <x-list-item>
+        <!-- 选择尺寸 -->
+        <div class="px-2">
+          <span class="text-12 text-999">系统尺寸:</span>
+          <x-dropdown :list="list" v-model:value="size"></x-dropdown>
+        </div>
+      </x-list-item>
+    </x-collapse>
   </div>
 </template>
 
 <script lang="ts" setup>
-
 import { setGhostHandle, stageConfig } from "@/store/stage";
-import { colorList } from "@/store/static/selection";
+import { colorList, deviceColorList } from "@/store/static/selection";
 import { onMounted, ref, watch } from "vue";
 const size = ref(0);
 var w = ref(0);
-
 onMounted(() => {
   w.value = stageConfig.value.w;
 });
@@ -98,7 +103,6 @@ const list = ref([
     value: 1,
   },
 ]);
-
 
 /**
  * todo: watch属性

@@ -13,7 +13,8 @@
         v-model:rightFlex="rightFlex"
       />
       <ShapeTools />
-      <PreviewVue v-show="showPreview"/>
+      <PreviewVue v-show="showPreview" />
+      <LoginVue />
     </div>
   </div>
 </template>
@@ -21,12 +22,13 @@
 <script setup lang="ts">
 import HeaderVue from "./HeaderVue.vue";
 import ContentVue from "../modules/container/ContentVue.vue";
-import PreviewVue from './PreviewVue.vue';
+import PreviewVue from "./PreviewVue.vue";
 import SidebarVue from "./SidebarVue.vue";
 import PropsVue from "./PropsVue.vue";
 import { ref } from "vue";
 import ShapeTools from "@/modules/container/ShapeTools.vue";
-import { showPreview } from './bus';
+import { showPreview } from "./bus";
+import LoginVue from "./LoginVue.vue";
 
 const leftFlex = ref(400);
 const rightFlex = ref(300);

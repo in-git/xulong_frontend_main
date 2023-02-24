@@ -35,6 +35,7 @@
       ></div>
     </div>
   </div>
+
 </template>
 
 <script setup lang="ts">
@@ -55,6 +56,7 @@ import {
 import { collide, range } from "@/utils/utils";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
+import LoginVue from "../../layout/LoginVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
 

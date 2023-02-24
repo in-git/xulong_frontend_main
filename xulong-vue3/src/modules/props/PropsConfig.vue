@@ -1,5 +1,5 @@
 <template>
-  <div class="px-4">
+  <div class="px-4" v-show="currentShape.id">
     <x-list-item :disabled="!dragBoxConfig.show" hasBorder>
       <x-icon
         :name="item.icon"
@@ -19,7 +19,7 @@
 <script setup lang="ts">
 import PositionInfo from "./sub-components/PositionInfo.vue";
 import { findShapeById } from "@/store/events/shape.actions";
-import { dragBoxConfig, selectSet } from "@/store/shapes";
+import { currentShape, dragBoxConfig, selectSet } from "@/store/shapes";
 import { ref } from "vue";
 import { stageConfig } from "@/store/stage";
 const alignList = ref([

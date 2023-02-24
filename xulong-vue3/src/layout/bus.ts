@@ -1,2 +1,6 @@
 import { ref } from 'vue';
-export const showPreview = ref(false)
+/* 是否显示预览页面 */
+export const showPreview = ref(false);
+
+/* 是否显示登录页面 */
+export const showLogin = ref(false);

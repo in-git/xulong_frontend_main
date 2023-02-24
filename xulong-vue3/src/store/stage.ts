@@ -14,6 +14,7 @@ export const stageConfig = ref<IStage>({
     showSubline: false,
     showSize: true,
     ghostHandle: false,
+    deviceColor: "黑白",
 })
 
 /* 属性显示的模式，用于切换组件属性和画布属性 */
