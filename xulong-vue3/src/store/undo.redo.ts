@@ -25,8 +25,11 @@ export class UndoManager {
         if (!this.history[this.index]) return
         if (this.index > 0) {
             this.index--
+        } else if (this.index === 0) {
+            shapeList.value = []
+            return
         }
-        shapeList.value = JSON.parse(this.history[this.index])
+        shapeList.value = JSON.parse(this.history[this.index] || [])
         currentShape.value.id = ""
     }
     undo() {
@@ -37,7 +40,7 @@ export class UndoManager {
         else if (this.index < this.history.length - 1) {
             this.index++
         }
-        shapeList.value = JSON.parse(this.history[this.index])
+        shapeList.value = JSON.parse(this.history[this.index] || [])
         currentShape.value.id = ""
     }
 }

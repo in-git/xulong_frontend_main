@@ -26,14 +26,10 @@
 import { colorList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
-import { watch, watchEffect } from "vue";
 
 function onChange() {
   unredo.save();
 }
-watchEffect(() => {
-  console.log("effect");
-});
 </script>
 
 <style lang="scss" scoped>

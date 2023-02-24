@@ -15,8 +15,8 @@ export const createRect = () => {
 }
 /* 创建公共类型 */
 export const createShape = (config: IShapeProps) => {
-    config.x = stageConfig.value.w / 2 - rectConfig.w / 2
-    config.y = stageConfig.value.h / 2 - rectConfig.h / 2
+    config.x = stageConfig.value.w / 2 - config.w / 2
+    config.y = stageConfig.value.h / 2 - config.h / 2
     config.id = nanoid()
     config.z = getMaxIndex() + 1
     addShape(JSON.parse(JSON.stringify(config)))

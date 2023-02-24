@@ -66,7 +66,7 @@ export let textConfig: IShapeProps & TextType = {
     backgroundColor: IColor.WHITE,
     fontSize: 12,
     fontColor: IColor.BLACK,
-    edit: true,
+    edit: false,
     lineHeight: 14,
     overflow: true,
     /* 公共属性 */

@@ -40,7 +40,6 @@ const enableUpdate = ref(false);
 watch(
   currentShape,
   () => {
-    console.log("run");
     enableUpdate.value = true;
   },
   { deep: true }
