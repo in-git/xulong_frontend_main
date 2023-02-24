@@ -13,30 +13,33 @@
     <description>后台管理系统</description>
 
     <properties>
-        <system.version>2022060801</system.version>
-        <spring-boot.version>2.3.11.RELEASE</spring-boot.version>
+        <system.version>20230220</system.version>
+        <spring-boot.version>2.7.8</spring-boot.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <java.version>1.8</java.version>
+        <java.version>11</java.version>
         <maven-jar-plugin.version>3.1.1</maven-jar-plugin.version>
-        <druid.version>1.2.15</druid.version>
+        <druid.version>1.2.16</druid.version>
         <knife4j.version>3.0.3</knife4j.version>
-        <swagger-annotations.version>1.6.8</swagger-annotations.version>
-        <fastjson.version>2.0.23</fastjson.version>
+        <swagger-annotations.version>1.6.9</swagger-annotations.version>
+        <fastjson.version>2.0.24</fastjson.version>
         <poi.version>5.2.3</poi.version>
         <velocity.version>1.7</velocity.version>
         <jwt.version>0.9.1</jwt.version>
-        <mybatis-plus.version>3.4.3</mybatis-plus.version>
-        <hutool.version>5.8.11</hutool.version>
-        <feign.version>2.2.6.RELEASE</feign.version>
-        <feign-okhttp.version>11.0</feign-okhttp.version>
+        <kaptcha.version>2.3.2</kaptcha.version>
+        <mybatis-plus.version>3.5.3.1</mybatis-plus.version>
+        <hutool.version>5.8.12</hutool.version>
+        <jsoup.version>1.15.4</jsoup.version>
+        <bitwalker.version>1.21</bitwalker.version>
+        <jetbrains.version>23.1.0</jetbrains.version>
+        <feign.version>3.1.5</feign.version>
+        <feign-okhttp.version>12.1</feign-okhttp.version>
         <mqtt.version>1.2.5</mqtt.version>
         <zxing.version>3.5.1</zxing.version>
-        <imageio-jpeg.version>3.9.4</imageio-jpeg.version>
-        <easyexcel.version>3.2.0</easyexcel.version>
+        <imageio.version>3.9.4</imageio.version>
+        <easyexcel.version>3.2.1</easyexcel.version>
         <p6spy.version>3.9.1</p6spy.version>
         <contiperf.version>2.3.4</contiperf.version>
-        <flatbuffers.version>23.1.21</flatbuffers.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -47,6 +50,14 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
                 <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- 图片解码 -->
+            <dependency>
+                <groupId>com.twelvemonkeys.imageio</groupId>
+                <artifactId>imageio</artifactId>
+                <version>${imageio.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -151,12 +162,19 @@
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
+            <version>8.0.32</version>
         </dependency>
 
         <!-- 数据库版本管理 -->
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-core</artifactId>
+            <version>9.15.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-mysql</artifactId>
+            <version>9.15.0</version>
         </dependency>
 
         <!-- Spring框架基本的核心工具 -->
@@ -206,7 +224,6 @@
             <artifactId>fastjson</artifactId>
             <version>${fastjson.version}</version>
         </dependency>
-
         <!-- excel工具 -->
         <dependency>
             <groupId>org.apache.poi</groupId>
@@ -244,7 +261,18 @@
             <groupId>javax.servlet</groupId>
             <artifactId>javax.servlet-api</artifactId>
         </dependency>
-
+        <!--验证码 -->
+        <dependency>
+            <groupId>com.github.penggle</groupId>
+            <artifactId>kaptcha</artifactId>
+            <version>${kaptcha.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>javax.servlet</groupId>
+                    <artifactId>javax.servlet-api</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-boot-starter</artifactId>
@@ -255,15 +283,35 @@
             <artifactId>mybatis-plus-extension</artifactId>
             <version>${mybatis-plus.version}</version>
         </dependency>
+
+        <!-- HTML解析器 -->
+        <dependency>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+            <version>${jsoup.version}</version>
+        </dependency>
+        <!-- 解析客户端操作系统、浏览器等 -->
+        <dependency>
+            <groupId>eu.bitwalker</groupId>
+            <artifactId>UserAgentUtils</artifactId>
+            <version>${bitwalker.version}</version>
+        </dependency>
+
         <dependency>
             <groupId>cn.hutool</groupId>
-            <artifactId>hutool-all</artifactId>
+            <artifactId>hutool-core</artifactId>
             <version>${hutool.version}</version>
         </dependency>
 
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.jetbrains</groupId>
+            <artifactId>annotations</artifactId>
+            <version>${jetbrains.version}</version>
         </dependency>
 
         <dependency>
@@ -289,6 +337,18 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- SpringBoot兼容JUnit4兼容引擎 -->
+        <dependency>
+            <groupId>org.junit.vintage</groupId>
+            <artifactId>junit-vintage-engine</artifactId>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.hamcrest</groupId>
+                    <artifactId>hamcrest-core</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
         <!-- MQTT 客户端-->
         <dependency>
             <groupId>org.eclipse.paho</groupId>
@@ -301,18 +361,12 @@
             <artifactId>core</artifactId>
             <version>${zxing.version}</version>
         </dependency>
-
         <dependency>
             <groupId>com.google.zxing</groupId>
             <artifactId>javase</artifactId>
             <version>${zxing.version}</version>
         </dependency>
-        <!-- 处理图片转换bug-->
-        <dependency>
-            <groupId>com.twelvemonkeys.imageio</groupId>
-            <artifactId>imageio-jpeg</artifactId>
-            <version>${imageio-jpeg.version}</version>
-        </dependency>
+
         <!-- Excel表格处理-->
         <dependency>
             <groupId>com.alibaba</groupId>
@@ -325,11 +379,25 @@
             <artifactId>p6spy</artifactId>
             <version>${p6spy.version}</version>
         </dependency>
-        <!-- 序列化 -->
+
+        <!-- 处理图片解析-->
         <dependency>
-            <groupId>com.google.flatbuffers</groupId>
-            <artifactId>flatbuffers-java</artifactId>
-            <version>${flatbuffers.version}</version>
+            <groupId>com.twelvemonkeys.imageio</groupId>
+            <artifactId>imageio-jpeg</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.twelvemonkeys.imageio</groupId>
+            <artifactId>imageio-tiff</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.twelvemonkeys.imageio</groupId>
+            <artifactId>imageio-webp</artifactId>
+            <version>${imageio.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.twelvemonkeys.imageio</groupId>
+            <artifactId>imageio-bmp</artifactId>
+            <version>${imageio.version}</version>
         </dependency>
 
     </dependencies>
@@ -396,14 +464,6 @@
                 <enabled>true</enabled>
             </releases>
         </repository>
-        <repository>
-            <id>springsource-milestones</id>
-            <name>SpringSource Milestones Proxy</name>
-            <url>https://oss.sonatype.org/content/repositories/springsource-milestones</url>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-        </repository>
     </repositories>
 
     <pluginRepositories>
@@ -433,7 +493,8 @@
         <profile>
             <id>test</id>
             <properties>
-                <profiles.active>dev</profiles.active>
+                <!-- 环境标识，需要与配置文件的名称相对应 -->
+                <profiles.active>test</profiles.active>
                 <logging.level>info</logging.level>
                 <server.port>9020</server.port>
             </properties>

@@ -1,17 +1,12 @@
 package com.vanvov.modules.sendqueue.vo;
 
 import com.alibaba.excel.annotation.ExcelIgnore;
-import com.alibaba.excel.annotation.ExcelProperty;
 import com.alibaba.excel.annotation.format.NumberFormat;
-import com.alibaba.excel.annotation.write.style.ColumnWidth;
-import com.alibaba.excel.annotation.write.style.ContentRowHeight;
-import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.vanvov.common.converter.CustomDateConverter;
-import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
+import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -29,15 +24,10 @@ import java.util.Date;
  * @date 2022-12-23
  */
 @EqualsAndHashCode(callSuper = false)
-@HeadRowHeight(20)
-@ContentRowHeight(18)
-@ColumnWidth(25)
 @Data
 @ApiModel("下发队列视图对象")
 public class EptSendQueueVo extends PramsVo implements Serializable {
-
     private static final long serialVersionUID = 1L;
-
     /**
      * Id
      */
@@ -50,7 +40,6 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("价签code")
     @FieldExecuteAttr
-    @ExcelProperty("价签code")
     private String tagCode;
 
     /**
@@ -58,7 +47,6 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("商品ID")
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("商品ID")
     private Long goodsId;
 
     /**
@@ -66,7 +54,6 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("商品名称")
     @FieldExecuteAttr
-    @ExcelProperty("商品名称")
     private String goodsName;
 
     /**
@@ -74,7 +61,6 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("条形码")
     @FieldExecuteAttr
-    @ExcelProperty("条形码")
     private String barCode;
 
     /**
@@ -90,7 +76,6 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("基站编号")
     @FieldExecuteAttr
-    @ExcelProperty("基站编号")
     private String stationNum;
 
     /**
@@ -98,8 +83,6 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("下发时间")
     @FieldExecuteAttr
-    @ColumnWidth(30)
-    @ExcelProperty(value = "下发时间", converter = CustomDateConverter.class)
     private Date sendTime;
 
     /**
@@ -107,8 +90,6 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("完成时间")
     @FieldExecuteAttr
-    @ColumnWidth(30)
-    @ExcelProperty(value = "完成时间", converter = CustomDateConverter.class)
     private Date doneTime;
 
     /**
@@ -116,7 +97,6 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("任务标识")
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("任务标识")
     private Integer packetSn;
 
     /**
@@ -124,7 +104,6 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("刷新状态(1待更新 2更新中 3已更新 4已过期)")
     @FieldExecuteAttr
-    @ExcelProperty("刷新状态(1待更新 2更新中 3已更新 4已过期)")
     private String status;
 
     /**
@@ -132,7 +111,6 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("重试次数")
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("重试次数")
     private Integer retryTimes;
 
     /**
@@ -140,21 +118,18 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("价签尺寸")
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("价签尺寸")
     private Long resolutionId;
 
     /**
      * 门店
      */
     @ApiModelProperty("所属门店")
-    @ExcelProperty("所属门店")
     private Long deptId;
 
     /**
      * 错误原因
      */
     @ApiModelProperty("错误原因")
-    @ExcelProperty("错误原因")
     private String errReason;
 
     @ApiModelProperty("价签尺寸信息")
@@ -162,7 +137,6 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
     @JsonIgnore
     private EptResolutionVo resolution;
 
-    // 兼容旧方式
     /**
      * 尺寸描述
      */

@@ -2,11 +2,7 @@
   <div class="layout-props relative">
     <!-- 分隔线 -->
     <div class="right-divider" @mousedown="mousedown"></div>
-    <x-tabbar
-      class="mt-2"
-      :navList="navList"
-      v-model:component="component"
-    ></x-tabbar>
+    <x-tabbar class="mt-2" :navList="navList" v-model:index="index" :key="index"></x-tabbar>
   </div>
 </template>
 
@@ -17,7 +13,7 @@ import PropsConfig from "@/modules/props/PropsConfig.vue";
 import { INavType } from "@/interface/component/ITabbar";
 import { viewMode } from "@/store/stage";
 const emits = defineEmits(["update:rightFlex"]);
-const component = markRaw(StageConfigVue);
+const index = ref(0);
 const navList = ref<Array<INavType>>([
   {
     title: "常用配置",
@@ -65,7 +61,7 @@ const mousedown = (e: MouseEvent) => {
 watch(
   viewMode,
   (value) => {
-    console.log(value);
+    index.value = value ? 0 : 1;
   },
   {
     immediate: true,

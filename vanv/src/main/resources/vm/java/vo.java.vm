@@ -16,23 +16,22 @@ import com.alibaba.excel.annotation.ExcelProperty;
 import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
+import com.vanvov.common.converter.CustomLongConverter;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.common.converter.CustomLocalDateConverter;
 import com.vanvov.common.converter.CustomLocalDateTimeConverter;
 import lombok.EqualsAndHashCode;
 import lombok.Data;
 
-
-/**
- * @description ${functionName}视图对象
- * @author ${author}
- * @date ${datetime}
- * @version 1.0
- */
+ /**
+  * @authoer: ${author}
+  * @createDate: ${DATE}
+  * @description: ${functionName}视图对象
+  */
 @EqualsAndHashCode(callSuper = false)
 @HeadRowHeight(20)
 @ContentRowHeight(18)
-@ColumnWidth(25)
+@ColumnWidth(10)
 @Data
 @ApiModel("${functionName}视图对象")
 public class ${ClassName}Vo extends PramsVo implements Serializable {
@@ -83,18 +82,18 @@ public class ${ClassName}Vo extends PramsVo implements Serializable {
                 #end
                 ## 数据类型判断
                 #if($column.javaType =='Date')
-                @ColumnWidth(30)
                 @ExcelProperty(value = "${comment}", converter = CustomDateConverter.class)
                 #elseif($column.javaType =='LocalDate')
-                @ColumnWidth(30)
                 @ExcelProperty(value = "${comment}", converter = CustomLocalDateConverter.class)
                 #elseif($column.javaType =='LocalDateTime')
-                @ColumnWidth(35)
                 @ExcelProperty(value = "${comment}", converter = CustomLocalDateTimeConverter.class)
-                #elseif($column.javaType =='BigDecimal')
-                @NumberFormat(#[["##.##"]]#)
+                #elseif($column.javaType =='Long')
+                @ExcelProperty(value = "${comment}", converter = CustomLongConverter.class)
                 #else
                 @ExcelProperty("${column.columnComment}")
+                    #if($column.javaType =='BigDecimal' || $column.javaType =='Double' || $column.javaType =='Float')
+                    @ContentStyle(dataFormat = 2)
+                    #end
                 #end
             #end
         private $column.javaType $column.javaField;

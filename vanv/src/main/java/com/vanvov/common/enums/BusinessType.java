@@ -5,8 +5,7 @@ package com.vanvov.common.enums;
  *
  * @author vanv
  */
-public enum BusinessType
-{
+public enum BusinessType {
     /**
      * 其它
      */

@@ -18,6 +18,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.InvalidPropertyException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AccountExpiredException;
@@ -57,7 +58,7 @@ public class GlobalExceptionHandler {
 
         Map<String, Object> rep = new HashMap<>();
         //设置状态码
-        rep.put("code", 500);
+        rep.put("code", HttpStatus.INTERNAL_SERVER_ERROR.value());
         // 自定义异常
         if (e instanceof FileNameLengthLimitExceededException | e instanceof FileSizeLimitExceededException | e instanceof CaptchaException | e instanceof CaptchaExpireException | e instanceof UserPasswordNotMatchException | e instanceof UserException | e instanceof CustomI18nException | e instanceof CustomException) {
             rep.put("msg", e.getMessage());

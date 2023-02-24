@@ -3,10 +3,7 @@ package com.vanvov.common.utils.poi;
 import com.alibaba.excel.write.handler.SheetWriteHandler;
 import com.alibaba.excel.write.metadata.holder.WriteSheetHolder;
 import com.alibaba.excel.write.metadata.holder.WriteWorkbookHolder;
-import org.apache.poi.ss.usermodel.DataValidation;
-import org.apache.poi.ss.usermodel.DataValidationConstraint;
-import org.apache.poi.ss.usermodel.DataValidationHelper;
-import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.ss.util.CellRangeAddressList;
 
 import java.util.HashMap;
@@ -40,18 +37,33 @@ public class EasyTitleHandler implements SheetWriteHandler {
 
     @Override
     public void afterSheetCreate(WriteWorkbookHolder writeWorkbookHolder, WriteSheetHolder writeSheetHolder) {
-
         Sheet sheet = writeSheetHolder.getSheet();
         DataValidationHelper helper = sheet.getDataValidationHelper();
+        //获取一个workbook
+        Workbook workbook = writeWorkbookHolder.getWorkbook();
 
         dropDownMap.forEach((celIndex, strings) -> {
             strings = strings.length == 0 ? new String[]{""} : strings;
             // 区间设置
             CellRangeAddressList cellRangeAddressList = new CellRangeAddressList(1, rowSize, celIndex, celIndex);
-            // 下拉内容
-            DataValidationConstraint constraint = helper.createExplicitListConstraint(strings);
-            DataValidation dataValidation = helper.createValidation(constraint, cellRangeAddressList);
-            sheet.addValidationData(dataValidation);
+            //定义sheet的名称
+            String hiddenName = "selected" + celIndex;
+            //1.创建一个隐藏的sheet 名称为 hidden
+            Sheet hidden = workbook.createSheet(hiddenName);
+            //2.循环赋值（为了防止下拉框的行数与隐藏域的行数相对应，将隐藏域加到结束行之后）
+            for (int i = 0, length = strings.length; i < length; i++) {
+                // 3:表示你开始的行数  3表示 你开始的列数
+                hidden.createRow(1 + i).createCell(celIndex).setCellValue(strings[i]);
+            }
+            Name category1Name = workbook.createName();
+            category1Name.setNameName(hiddenName);
+            //4 A1:A代表隐藏域创建第N列createCell(N)时。以A1列开始A行数据获取下拉数组
+            category1Name.setRefersToFormula(hiddenName + "!A1:A" + (strings.length + celIndex));
+            //5 将刚才设置的sheet引用到你的下拉列表中
+            DataValidationConstraint constraint = helper.createFormulaListConstraint(hiddenName);
+            DataValidation validation = helper.createValidation(constraint, cellRangeAddressList);
+            writeSheetHolder.getSheet().addValidationData(validation);
         });
     }
 }
+

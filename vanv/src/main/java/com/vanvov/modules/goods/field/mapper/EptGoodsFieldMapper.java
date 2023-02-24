@@ -1,8 +1,8 @@
 package com.vanvov.modules.goods.field.mapper;
 
+import com.vanvov.modules.common.service.ICommonMapper;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.vo.EptGoodsFieldVo;
-import com.vanvov.modules.common.service.ICommonMapper;
 
 /**
  * @author vanv

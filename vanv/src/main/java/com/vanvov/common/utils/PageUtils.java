@@ -1,7 +1,6 @@
 package com.vanvov.common.utils;
 
 import cn.hutool.core.util.StrUtil;
-import cn.hutool.http.HttpStatus;
 import com.baomidou.mybatisplus.core.metadata.OrderItem;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.vanvov.common.constant.Constants;
@@ -50,6 +49,7 @@ public class PageUtils {
 
     /**
      * 构建 plus 分页对象
+     *
      * @param <T> domain 实体
      * @param <K> vo 实体
      * @return 分页对象
@@ -73,6 +73,7 @@ public class PageUtils {
 
     /**
      * 构建 MP 普通分页对象
+     *
      * @param <T> domain 实体
      * @return 分页对象
      */
@@ -93,14 +94,14 @@ public class PageUtils {
         return page;
     }
 
-	public static <T> Page<T> buildExcelPage() {
-    	Page<T> page = buildPage();
-    	return page.setSize(Constants.EXCEL_MAX_ROW);
-	}
+    public static <T> Page<T> buildExcelPage() {
+        Page<T> page = buildPage();
+        return page.setSize(Constants.EXCEL_MAX_ROW);
+    }
 
     public static <T, K> TableDataInfo<K> buildDataInfo(PagePlus<T, K> page) {
         TableDataInfo<K> rspData = new TableDataInfo<>();
-        rspData.setCode(HttpStatus.HTTP_OK);
+        rspData.setCode(200);
         rspData.setMsg("查询成功");
         rspData.setRows(page.getRecordsVo());
         rspData.setTotal(page.getTotal());
@@ -109,7 +110,7 @@ public class PageUtils {
 
     public static <T> TableDataInfo<T> buildDataInfo(Page<T> page) {
         TableDataInfo<T> rspData = new TableDataInfo<>();
-        rspData.setCode(HttpStatus.HTTP_OK);
+        rspData.setCode(200);
         rspData.setMsg("查询成功");
         rspData.setRows(page.getRecords());
         rspData.setTotal(page.getTotal());
@@ -118,7 +119,7 @@ public class PageUtils {
 
     public static <T> TableDataInfo<T> buildDataInfo(List<T> list) {
         TableDataInfo<T> rspData = new TableDataInfo<>();
-        rspData.setCode(HttpStatus.HTTP_OK);
+        rspData.setCode(200);
         rspData.setMsg("查询成功");
         rspData.setRows(list);
         rspData.setTotal(list.size());

@@ -14,7 +14,11 @@
         <span>中间模板标题</span>
       </div>
       <div class="flex-1 flex justify-right">
-        <div>右侧工具栏</div>
+        <div class="pr-4">
+          <div class="user flex flex-s cursor-pointer">
+            <x-icon name="person" size="16px"></x-icon>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -29,5 +33,11 @@
   height: 48px;
   background-color: #333;
   color: white;
+  .user {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #eee;
+  }
 }
 </style>

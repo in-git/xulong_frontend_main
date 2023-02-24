@@ -6,6 +6,7 @@ import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.vanvov.common.converter.CustomLongConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
@@ -26,7 +27,7 @@ import java.io.Serializable;
 @EqualsAndHashCode(callSuper = false)
 @HeadRowHeight(20)
 @ContentRowHeight(18)
-@ColumnWidth(25)
+@ColumnWidth(10)
 @Data
 @ApiModel("模版视图对象")
 public class EptTemplateVo extends PramsVo implements Serializable {
@@ -53,7 +54,7 @@ public class EptTemplateVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("价签分辨率")
     @FieldExecuteAttr(required = "价签分辨率不能为空")
-    @ExcelProperty("价签分辨率")
+    @ExcelProperty(value = "价签分辨率", converter = CustomLongConverter.class)
     private Long templateResolution;
 
     /**
@@ -67,6 +68,7 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     /**
      * 模版JSON数据
      */
+    @ExcelIgnore
     @ApiModelProperty("模版JSON数据")
     @FieldExecuteAttr
     private String templateData;
@@ -77,6 +79,7 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     @ApiModelProperty("模板图片地址")
     @FieldExecuteAttr
     @ExcelProperty("模板图片地址")
+    @ColumnWidth(40)
     private String imgSrc;
 
     /**
@@ -91,7 +94,7 @@ public class EptTemplateVo extends PramsVo implements Serializable {
      * 门店
      */
     @ApiModelProperty("所属门店")
-    @ExcelProperty("所属门店")
+    @ExcelIgnore
     private Long deptId;
 
 

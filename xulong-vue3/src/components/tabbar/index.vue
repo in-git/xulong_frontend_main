@@ -4,12 +4,11 @@
       <div class="flex border-bottom">
         <div
           class="pr-2 cursor-pointer pl-4"
-          v-for="item in navList"
-          :class="{ active: item.active }"
-          @click="selectNav(item)"
-        >
-          {{ item.title }}
-        </div>
+          v-for="(item, k) in navList"
+          :class="{ active: k == index }"
+          @click="selectNav(item, k)"
+          :key="k"
+        >{{ item.title }}</div>
       </div>
       <component class="mt-2 h-100" :is="component"></component>
     </div>
@@ -28,7 +27,7 @@ export default {
 <script setup lang="ts">
 import { INavType } from "@/interface/component/ITabbar";
 import { onMounted, ref } from "vue";
-const emit = defineEmits(["update:component"]);
+const emit = defineEmits(["update:index"]);
 const component = ref();
 const props = defineProps({
   navList: {
@@ -38,14 +37,16 @@ const props = defineProps({
   component: {
     type: Object,
   },
+  index: {
+    type: Number,
+    default: 0,
+  },
 });
 onMounted(() => {
-  component.value = props.component;
+  component.value = props.navList[props.index].component;
 });
-const selectNav = (item: INavType) => {
-  props.navList.forEach((item) => (item.active = false));
-  item.active = true;
-  emit("update:component");
+const selectNav = (item: INavType, k: number) => {
+  emit("update:index", k);
   component.value = item.component;
 };
 </script>

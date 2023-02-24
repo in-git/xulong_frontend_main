@@ -1,10 +1,8 @@
 package com.vanvov.modules.goods.goods.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.model.LoginUser;
-import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.ServletUtils;
@@ -24,6 +22,7 @@ import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsPriceUpdate;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -153,8 +152,9 @@ public class EptGoodsController {
             }).collect(Collectors.toList());
             iEptGoodsExpandService.saveBatch(expands);
         }
-        // 更新商品批量下发
-        iModuleService.goodsQueue(CglibBeanCopierUtils.copyProperties(vo, EptGoods.class));
+        // 查询相关联的价签
+        List<EptPriceTag> tags = iModuleService.relationTagList(EptPriceTag::getGoodsId, vo.getGoodsId());
+        iModuleService.batchGroupQueue(tags);
         return vo;
     }
 
@@ -164,7 +164,6 @@ public class EptGoodsController {
     @Transactional(rollbackFor = Exception.class)
     @ApiOperation("删除商品")
     @PreAuthorize("@ss.hasPermi('goods:goods:remove')")
-    @Log(title = "商品", businessType = BusinessType.DELETE)
     @DeleteMapping("/{goodsIds}")
     public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] goodsIds) {
         if (!iEptGoodsService.removeByIds(Arrays.asList(goodsIds))) {

@@ -4,6 +4,7 @@ import com.alibaba.excel.annotation.ExcelIgnore;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
+import com.alibaba.excel.annotation.write.style.ContentStyle;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
@@ -26,7 +27,7 @@ import java.math.BigDecimal;
 @EqualsAndHashCode(callSuper = false)
 @HeadRowHeight(20)
 @ContentRowHeight(18)
-@ColumnWidth(25)
+@ColumnWidth(10)
 @Data
 @ApiModel("尺寸视图对象")
 public class EptResolutionVo extends PramsVo implements Serializable {
@@ -79,6 +80,7 @@ public class EptResolutionVo extends PramsVo implements Serializable {
     @ApiModelProperty("缩放尺寸")
     @FieldExecuteAttr(required = "缩放尺寸不能为空")
     @ExcelProperty("缩放尺寸")
+    @ContentStyle(dataFormat = 2)
     private BigDecimal scale;
 
     /**
@@ -87,5 +89,6 @@ public class EptResolutionVo extends PramsVo implements Serializable {
     @ApiModelProperty("是否需要翻转（0：无须；1：需要）")
     @FieldExecuteAttr(required = "是否需要翻转不能为空")
     @ExcelProperty("是否需要翻转（0：无须；1：需要）")
+    @ColumnWidth(20)
     private Integer toRotate;
 }

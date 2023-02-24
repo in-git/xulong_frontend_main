@@ -47,7 +47,8 @@ public final class CglibBeanCopierUtils {
         T t1;
         try {
             t1 = t.getDeclaredConstructor().newInstance();
-        } catch (InstantiationException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
+        } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
+                 NoSuchMethodException e) {
             throw new CustomI18nException("utils.cglib.init.err", e, t.getSimpleName());
         }
         copyProperties(source, t1);

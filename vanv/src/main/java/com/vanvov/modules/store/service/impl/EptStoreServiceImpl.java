@@ -12,11 +12,11 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.TokenService;
+import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.mapper.EptStoreMapper;
 import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.modules.store.vo.EptStoreVo;
-import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.system.domain.SysUserRole;
 import com.vanvov.system.mapper.SysUserRoleMapper;
 import com.vanvov.system.service.ISysUserService;
@@ -69,6 +69,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
     /**
      * @param vo 查询条件
      */
+    @GenParamValue(pk = true)
     @Override
     public List<EptStoreVo> mList(EptStoreVo vo) {
         if (vo == null) new EptStoreVo();

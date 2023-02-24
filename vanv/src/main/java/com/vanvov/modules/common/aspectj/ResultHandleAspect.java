@@ -8,6 +8,7 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
 import org.aspectj.lang.reflect.MethodSignature;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
@@ -54,7 +55,7 @@ public class ResultHandleAspect {
         SuccessHandle annotation = ((MethodSignature) jp.getSignature()).getMethod().getAnnotation(SuccessHandle.class);
 
         Map<String, Object> resp = new HashMap<>();
-        resp.put("code", 200);
+        resp.put("code", HttpStatus.OK.value());
         // 数据放在消息体
         if (annotation.value() == 0) {
             resp.put("msg", "SUCCESS");

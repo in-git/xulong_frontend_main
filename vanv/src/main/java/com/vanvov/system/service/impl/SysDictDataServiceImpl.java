@@ -33,7 +33,7 @@ public class SysDictDataServiceImpl extends ServiceImpl<SysDictDataMapper, SysDi
                 .like(StrUtil.isNotBlank(dictData.getDictLabel()), SysDictData::getDictLabel, dictData.getDictLabel())
                 .eq(StrUtil.isNotBlank(dictData.getStatus()), SysDictData::getStatus, dictData.getStatus())
                 .orderByAsc(SysDictData::getDictSort);
-        return PageUtils.buildDataInfo(page(PageUtils.buildPage(),lqw));
+        return PageUtils.buildDataInfo(page(PageUtils.buildPage(), lqw));
     }
 
     /**
@@ -86,13 +86,13 @@ public class SysDictDataServiceImpl extends ServiceImpl<SysDictDataMapper, SysDi
      */
     @Override
     public int deleteDictDataByIds(Long[] dictCodes) {
-		for (Long dictCode : dictCodes) {
-			SysDictData data = selectDictDataById(dictCode);
-			baseMapper.deleteById(dictCode);
-			List<SysDictData> dictDatas = baseMapper.selectDictDataByType(data.getDictType());
-			DictUtils.setDictCache(data.getDictType(), dictDatas);
-		}
-		return dictCodes.length;
+        for (Long dictCode : dictCodes) {
+            SysDictData data = selectDictDataById(dictCode);
+            baseMapper.deleteById(dictCode);
+            List<SysDictData> dictDatas = baseMapper.selectDictDataByType(data.getDictType());
+            DictUtils.setDictCache(data.getDictType(), dictDatas);
+        }
+        return dictCodes.length;
     }
 
     /**
@@ -103,12 +103,12 @@ public class SysDictDataServiceImpl extends ServiceImpl<SysDictDataMapper, SysDi
      */
     @Override
     public int insertDictData(SysDictData data) {
-		int row = baseMapper.insert(data);
-		if (row > 0) {
-			List<SysDictData> dictDatas = baseMapper.selectDictDataByType(data.getDictType());
-			DictUtils.setDictCache(data.getDictType(), dictDatas);
-		}
-		return row;
+        int row = baseMapper.insert(data);
+        if (row > 0) {
+            List<SysDictData> dictDatas = baseMapper.selectDictDataByType(data.getDictType());
+            DictUtils.setDictCache(data.getDictType(), dictDatas);
+        }
+        return row;
     }
 
     /**
@@ -119,12 +119,12 @@ public class SysDictDataServiceImpl extends ServiceImpl<SysDictDataMapper, SysDi
      */
     @Override
     public int updateDictData(SysDictData data) {
-		int row = baseMapper.updateById(data);
-		if (row > 0) {
-			List<SysDictData> dictDatas = baseMapper.selectDictDataByType(data.getDictType());
-			DictUtils.setDictCache(data.getDictType(), dictDatas);
-		}
-		return row;
+        int row = baseMapper.updateById(data);
+        if (row > 0) {
+            List<SysDictData> dictDatas = baseMapper.selectDictDataByType(data.getDictType());
+            DictUtils.setDictCache(data.getDictType(), dictDatas);
+        }
+        return row;
     }
 
     //不使用
@@ -144,7 +144,7 @@ public class SysDictDataServiceImpl extends ServiceImpl<SysDictDataMapper, SysDi
                 try {
                     Field f = handler.getClass().getDeclaredField("memberValues");
                     f.setAccessible(true);
-                    Map members = (Map)f.get(handler);
+                    Map members = (Map) f.get(handler);
                     members.put("combo", vals);
                 } catch (Exception e) {
                 }

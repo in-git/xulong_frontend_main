@@ -1,21 +1,19 @@
 package com.vanvov.modules.station.controller;
 
-import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
-import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.station.vo.EptStationVo;
-import com.vanvov.modules.common.annotation.GenParamValue;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -134,7 +132,6 @@ public class EptStationController {
      */
     @ApiOperation("删除基站")
     @PreAuthorize("@ss.hasPermi('station:station:remove')")
-    @Log(title = "基站", businessType = BusinessType.DELETE)
     @DeleteMapping("/{stationIds}")
     public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] stationIds) {
         if (!iEptStationService.removeByIds(Arrays.asList(stationIds))) {

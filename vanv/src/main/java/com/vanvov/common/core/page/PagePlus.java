@@ -12,7 +12,7 @@ import java.util.List;
 
 @Data
 @Accessors(chain = true)
-public class PagePlus<T,K> implements IPage<T> {
+public class PagePlus<T, K> implements IPage<T> {
 
     /**
      * domain实体列表
@@ -123,27 +123,27 @@ public class PagePlus<T,K> implements IPage<T> {
         return this.optimizeCountSql;
     }
 
-	@Override
-	public long getPages() {
-		// 解决 github issues/3208
-		return IPage.super.getPages();
-	}
+    @Override
+    public long getPages() {
+        // 解决 github issues/3208
+        return IPage.super.getPages();
+    }
 
-	public static <T,K> PagePlus<T,K> of(long current, long size) {
-		return of(current, size, 0);
-	}
+    public static <T, K> PagePlus<T, K> of(long current, long size) {
+        return of(current, size, 0);
+    }
 
-	public static <T,K> PagePlus<T,K> of(long current, long size, long total) {
-		return of(current, size, total, true);
-	}
+    public static <T, K> PagePlus<T, K> of(long current, long size, long total) {
+        return of(current, size, total, true);
+    }
 
-	public static <T,K> PagePlus<T,K> of(long current, long size, boolean searchCount) {
-		return of(current, size, 0, searchCount);
-	}
+    public static <T, K> PagePlus<T, K> of(long current, long size, boolean searchCount) {
+        return of(current, size, 0, searchCount);
+    }
 
-	public static <T,K> PagePlus<T,K> of(long current, long size, long total, boolean searchCount) {
-		return new PagePlus<>(current, size, total, searchCount);
-	}
+    public static <T, K> PagePlus<T, K> of(long current, long size, long total, boolean searchCount) {
+        return new PagePlus<>(current, size, total, searchCount);
+    }
 
 }
 

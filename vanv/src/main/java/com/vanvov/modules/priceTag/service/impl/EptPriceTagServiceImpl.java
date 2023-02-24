@@ -91,7 +91,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             throw new CustomException("tag bind error!");
         }
         List<EptPriceTag> tags = lambdaQuery().eq(EptPriceTag::getTagId, vo.getTagId()).list();
-        iModuleService.bindQueue(tags);
+        iModuleService.batchGroupQueue(tags);
     }
 
     /**
@@ -149,8 +149,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
         boolean result = updateBatchById(tags);
         // 批量绑定
-        if (result) iModuleService.bindQueue(tags);
-
+        if (result) {
+            iModuleService.batchGroupQueue(tags);
+        }
         return result ? tags.size() : 0;
     }
 }

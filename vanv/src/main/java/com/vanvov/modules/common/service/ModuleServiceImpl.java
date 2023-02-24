@@ -1,5 +1,6 @@
 package com.vanvov.modules.common.service;
 
+import cn.hutool.core.util.ReflectUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
@@ -15,15 +16,21 @@ import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
-import com.vanvov.modules.common.utils.CommonUtils;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
+import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
+import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
+import com.vanvov.modules.resolution.domain.EptResolution;
+import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
+import com.vanvov.modules.station.domain.EptStation;
+import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.json.*;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
@@ -31,12 +38,15 @@ import com.vanvov.mqtt.client.MqttService;
 import lombok.AllArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
+import java.io.Serializable;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.ScheduledExecutorService;
@@ -57,6 +67,14 @@ public class ModuleServiceImpl implements IModuleService {
 
     private final EptPriceTagMapper priceTagMapper;
 
+    private final EptGoodsMapper goodsMapper;
+
+    private final IEptGoodsExpandService goodsExpandService;
+
+    private final IEptStationService stationService;
+
+    private final IEptResolutionService resolutionService;
+
     private final IEptSendQueueService queueService;
 
     private final MqttService mqttService;
@@ -65,18 +83,33 @@ public class ModuleServiceImpl implements IModuleService {
 
     private final ScheduledExecutorService executorService;
 
-    private final CommonUtils commonUtils;
-
     private final GoodsUtils goodsUtils;
 
     /**
-     * @param column 条件列名
-     * @param val    参数值
+     * @param resolutionId 尺寸ID
+     * @return 价签下发旋转的角度
      */
-    private List<EptPriceTag> tagList(SFunction<EptPriceTag, ?> column, Object val) {
-        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getTagResolution).eq(column, val);
-        return priceTagMapper.selectList(wrapper);
+    private int degree(Serializable resolutionId) {
+        if (resolutionId != null) {
+            EptResolution resolution = resolutionService.getById(resolutionId);
+            return (resolution == null || resolution.getToRotate() == 0) ? 0 : ImageDrawUtils.IMAGE_DEGREE;
+        }
+        return 0;
+    }
+
+    /**
+     * 根据价签查询基站
+     *
+     * @param tags 价签列表
+     */
+    private Map<Long, EptStation> relationStationList(List<EptPriceTag> tags) {
+        if (tags == null || tags.size() == 0) return new HashMap<>();
+        // 所有基站的ID
+        List<Long> list = tags.stream().map(EptPriceTag::getStationId).distinct().collect(Collectors.toList());
+        // 查询基站
+        List<EptStation> stations = stationService.lambdaQuery().select(EptStation::getStationId, EptStation::getStationNum, EptStation::getMac).eq(list.size() == 1, EptStation::getStationId, list.get(0)).in(list.size() > 1, EptStation::getStationId, list).list();
+
+        return Optional.ofNullable(stations).map(t -> t.stream().collect(Collectors.toMap(EptStation::getStationId, t1 -> t1, (v1, v2) -> v1))).orElse(new HashMap<>());
     }
 
     /**
@@ -187,7 +220,7 @@ public class ModuleServiceImpl implements IModuleService {
         EptCanvas canvas = value.getStage();
         if (canvas == null) throw new CustomException("template config not be null!");
         // 绘制元素
-        List<EptElement> elementList = Optional.ofNullable(value.getTemplateList()).orElse(Collections.emptyList());
+        List<EptElement> elementList = Optional.ofNullable(value.getTemplateList()).map(t -> t.stream().filter(t1 -> !t1.getType().equals("d-image")).collect(Collectors.toList())).orElse(Collections.emptyList());
         if (elementList.isEmpty()) return func.apply(Collections.emptyList());
         // 渲染各个子组件
         try {
@@ -214,6 +247,67 @@ public class ModuleServiceImpl implements IModuleService {
         // 将各个子组件绘制到画布上
         BufferedImage cache = tagEffect(renderTemplate, canvas.getDeviceColor(), canvas.getWidth(), canvas.getHeight(), t -> t);
         return func.apply(cache);
+    }
+
+    /**
+     * @param column 条件列名
+     * @param val    参数值
+     */
+    @Override
+    public List<EptPriceTag> relationTagList(SFunction<EptPriceTag, ?> column, Object val) {
+        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getTagResolution).eq(column, val);
+        List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
+        return tags == null ? new ArrayList<>() : tags;
+    }
+
+    /**
+     * @param tags 价签列表
+     */
+    @Override
+    public Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags) {
+        if (tags == null || tags.size() == 0) return new HashMap<>();
+        // 所有商品的ID
+        List<Long> list = tags.stream().map(EptPriceTag::getGoodsId).distinct().collect(Collectors.toList());
+        // 查询商品
+        LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(list.size() == 1, EptGoods::getGoodsId, list.get(0)).in(list.size() > 1, EptGoods::getGoodsId, list);
+        List<EptGoods> goods = goodsMapper.selectList(wrapper);
+        if (goods == null || goods.size() == 0) {
+            log.info("[QUEUE] 没有相关的商品 {}", tags);
+            return null;
+        }
+        // 查询商品扩展属性
+        List<EptGoodsExpand> expands = goodsExpandService.lambdaQuery().eq(list.size() == 1, EptGoodsExpand::getGoodsId, list.get(0)).in(list.size() > 1, EptGoodsExpand::getGoodsId, list).list();
+        // 相关的扩展属性值
+        Map<Long, Map<Long, String>> mExpands = Optional.ofNullable(expands).map(object -> object.stream().collect(Collectors.groupingBy(EptGoodsExpand::getGoodsId)).entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, t -> t.getValue().stream().filter(t1 -> t1.getFieldId() != null).collect(Collectors.toMap(EptGoodsExpand::getFieldId, t1 -> StringUtils.isBlank(t1.getValue()) ? " " : t1.getValue(), (v1, v2) -> v1))))).orElse(new HashMap<>());
+        // 商品属性
+        final List<String> strings = goodsUtils.goodsFields();
+        // 商品扩展属性
+        final Map<String, Long> expandFields = goodsUtils.goodsExpandFields(goods.get(0).getDeptId());
+
+        return goods.stream().collect(Collectors.toMap(EptGoods::getGoodsId, eptGoods -> {
+            Map<String, Object> obj = new HashMap<>();
+            obj.put("goodsId", eptGoods.getGoodsId());
+            obj.put("deptId", eptGoods.getDeptId());
+            for (String t : strings) {
+                // 方法名
+                String method = String.format("get%s%s", t.toUpperCase().charAt(0), t.substring(1));
+                // 赋值
+                obj.put(t, ReflectUtil.invoke(eptGoods, method));
+            }
+            Map<Long, String> eptGoodsExpands = mExpands.get(eptGoods.getGoodsId());
+            // 此商品扩展属性有值
+            if (eptGoodsExpands != null) {
+                for (Map.Entry<String, Long> entry : expandFields.entrySet()) {
+                    // 匹配字段ID
+                    if (eptGoodsExpands.containsKey(entry.getValue())) {
+                        obj.put(entry.getKey(), eptGoodsExpands.get(entry.getValue()));
+                    }
+                }
+            }
+            return obj;
+        }, (v1, v2) -> v1));
     }
 
     /**
@@ -275,13 +369,13 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     /**
-     * @param goods 商品信息
      * @param tag   价签信息
+     * @param goods 商品信息
      * @param num   基站编号
      * @param img   传输图像
      */
     @Override
-    public synchronized void sendQueue(EptGoods goods, EptPriceTag tag, String num, String img) {
+    public void sendQueue(EptPriceTag tag, Map<String, Object> goods, String num, String img) {
         if (/*true || */goods == null || tag == null) {
             return;
         }
@@ -295,23 +389,23 @@ public class ModuleServiceImpl implements IModuleService {
         queue.setTagCode(tag.getTagCode());
         // 设置待更新
         queue.setStatus(QueueStatus.READY.getValue());
-        // 下发条码
-        queue.setBarCode(goods.getBarCode());
         // 下发商品ID
-        queue.setGoodsId(goods.getGoodsId());
+        queue.setGoodsId((Long) goods.get("goodsId"));
+        // 下发条码
+        queue.setBarCode((String) goods.get("barCode"));
         // 下发商品名称
-        queue.setGoodsName(goods.getGoodsName());
+        queue.setGoodsName((String) goods.get("goodsName"));
         // 商品零售价
-        queue.setRetailPrice(goods.getRetailPrice());
+        queue.setRetailPrice((BigDecimal) goods.get("retailPrice"));
         // 下发的门店
-        queue.setDeptId(goods.getDeptId());
+        queue.setDeptId((Long) goods.get("deptId"));
         // 下发基站
         queue.setStationNum(num);
         // 下发尺寸
         queue.setResolutionId(tag.getTagResolution());
 
         if (!queueService.save(queue)) {
-            log.error("价签刷新下发任务存储失败 {} : {}", tag.getTagCode(), goods.getGoodsName());
+            log.error("价签刷新下发任务存储失败 {} : {}", tag.getTagCode(), goods.get("goodsName"));
             return;
         }
         // 构建下发数据
@@ -343,35 +437,39 @@ public class ModuleServiceImpl implements IModuleService {
 
     /**
      * @param renderCache 渲染缓存
-     * @param tags        下发价签
-     * @param mGoods      相关桑皮
+     * @param tags        价签
+     * @param mGoods      商品
      */
     @Override
-    public void templateQueue(EptRenderCache renderCache, List<EptPriceTag> tags, Map<Long, EptGoods> mGoods) {
+    public void renderQueue(EptRenderCache renderCache, List<EptPriceTag> tags, Map<Long, Map<String, Object>> mGoods) {
         if (renderCache == null) {
             log.warn("[QUEUE] 渲染缓存为null");
             return;
         }
         if (tags == null || tags.size() == 0) {
-            log.warn("[QUEUE] 下发价签为空");
+            log.warn("[QUEUE] 下发价签列表为[]");
             return;
         }
-        if (mGoods == null || mGoods.size() == 0) {
-            log.warn("[QUEUE] 价签都未绑定商品");
+        if (mGoods == null) {
+            log.warn("[QUEUE] 绑定商品为null");
             return;
         }
-        // 最大允许的尺寸
         final int width = renderCache.getWidth();
         final int height = renderCache.getHeight();
+        // 最大允许的尺寸
         final int maxSize = Math.max(width, height) * 2;
         final String deviceColor = renderCache.getDeviceColor();
+        // 动态组件
         final List<EptElement> elements = renderCache.getElements();
+        // 静态组件
         final List<EptTemplateBytes> list = renderCache.getTemplateBytes();
-        final Map<Long, String> mStation = commonUtils.stationsMap(tags);
-        final int degree = commonUtils.degree(renderCache.getResolution());
+        // 查询基站
+        final Map<Long, EptStation> mStation = relationStationList(tags);
+        // 旋转角度
+        final int degree = degree(renderCache.getResolution());
+        // 异步渲染并下发
         executorService.schedule(() -> tags.stream().filter(t -> mGoods.containsKey(t.getGoodsId())).forEach(t -> {
-            EptGoods goods = mGoods.get(t.getGoodsId());
-            Map<String, Object> obj = goodsUtils.goodsExpands(goods);
+            Map<String, Object> obj = mGoods.get(t.getGoodsId());
             try {
                 List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawDynamicElements(elements, obj, maxSize, deviceColor);
                 templateBytes.addAll(list);
@@ -389,46 +487,32 @@ public class ModuleServiceImpl implements IModuleService {
                     log.error("[QUEUE] {} 价签未绑定基站", t.getTagCode());
                     return;
                 }
-                String num = mStation.get(t.getStationId());
-                sendQueue(goods, t, num, strings[1]);
+                String num = mStation.get(t.getStationId()).getStationNum();
+                sendQueue(t, obj, num, strings[1]);
             } catch (WriterException e) {
                 throw new CustomException("渲染价签错误");
             }
         }), 100, TimeUnit.MILLISECONDS);
     }
 
-    /**
-     * @param renderCache 渲染缓存
-     * @param id          模版id
-     */
-    @Override
-    public void templateQueue(EptRenderCache renderCache, Long id) {
-        List<EptPriceTag> tags = tagList(EptPriceTag::getTemplateId, id);
-        Map<Long, EptGoods> mGoods = commonUtils.goodsMap(tags);
-        templateQueue(renderCache, tags, mGoods);
-    }
 
     /**
-     * 分组渲染
-     *
-     * @param mGoods 商品数据
-     * @param group  价签
+     * @param tags 价签
      */
-    private void groupQueue(Map<Long, EptGoods> mGoods, Map<Long, List<EptPriceTag>> group) {
-        if (mGoods == null || mGoods.size() == 0) {
-            log.warn("[GROUP QUEUE] 商品为null");
+    @Override
+    public void batchGroupQueue(List<EptPriceTag> tags) {
+        if (tags == null || tags.size() == 0) {
+            log.warn("[BEFORE QUEUE] 没有传入价签");
             return;
         }
-        if (group == null || group.size() == 0) {
-            log.warn("[GROUP QUEUE] 价签为null");
-            return;
-        }
-        // 异步执行
         executorService.schedule(() -> {
+            // 价签分组
+            Map<Long, List<EptPriceTag>> group = tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
+            // 商品详情
+            Map<Long, Map<String, Object>> mGoods = relationGoodsList(tags);
             try {
                 for (Map.Entry<Long, List<EptPriceTag>> entry : group.entrySet()) {
                     Long id = entry.getKey();
-                    //todo
                     LambdaQueryWrapper<EptTemplate> wrapper = new LambdaQueryWrapper<EptTemplate>().select(EptTemplate::getTemplateData, EptTemplate::getTemplateResolution).eq(EptTemplate::getTemplateId, id);
                     EptTemplate template = templateMapper.selectOne(wrapper);
                     if (template == null) {
@@ -448,7 +532,7 @@ public class ModuleServiceImpl implements IModuleService {
                         elements = Optional.ofNullable(value.getTemplateList()).map(t -> t.stream().filter(t1 -> t1.getType().contains("d-")).collect(Collectors.toList())).orElse(Collections.emptyList());
                         EptRenderCache renderCache = new EptRenderCache(eptTemplateBytes, elements, canvas.getWidth(), canvas.getHeight(), canvas.getDeviceColor(), template.getTemplateResolution());
                         // 渲染
-                        templateQueue(renderCache, entry.getValue(), mGoods);
+                        renderQueue(renderCache, entry.getValue(), mGoods);
                     } catch (WriterException e) {
                         log.error("[GROUP QUEUE]: ", e);
                     }
@@ -456,37 +540,7 @@ public class ModuleServiceImpl implements IModuleService {
             } finally {
                 System.gc();
             }
-
         }, 100, TimeUnit.MILLISECONDS);
-    }
-
-    /**
-     * @param goods 相关商品
-     */
-    @Override
-    public void goodsQueue(EptGoods goods) {
-        if (goods == null) {
-            log.warn("[GOODS QUEUE] 商品为null");
-            return;
-        }
-        List<EptPriceTag> tags = tagList(EptPriceTag::getGoodsId, goods.getGoodsId());
-        Map<Long, EptGoods> mGoods = commonUtils.goodsMap(tags);
-        Map<Long, List<EptPriceTag>> group = tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
-        groupQueue(mGoods, group);
-    }
-
-    /**
-     * @param tags 价签
-     */
-    @Override
-    public void bindQueue(List<EptPriceTag> tags) {
-        if (tags == null || tags.size() == 0) {
-            log.warn("[BIND QUEUE] 价签为null");
-            return;
-        }
-        Map<Long, EptGoods> mGoods = commonUtils.goodsMap(tags);
-        Map<Long, List<EptPriceTag>> group = tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
-        groupQueue(mGoods, group);
     }
 
     /**

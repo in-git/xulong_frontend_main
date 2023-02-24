@@ -16,7 +16,7 @@ import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.station.service.StationManageService;
 import com.vanvov.modules.station.vo.EptStationTagsVo;
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -57,7 +57,7 @@ public class StationManageServiceImpl implements StationManageService {
         boolean asc = "asc".equalsIgnoreCase(isAsc);
 
         QueryWrapper<EptPriceTag> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq("station_id", station.getStationId()).orderBy(true, asc, orderByColumn);
+        queryWrapper.eq("station_id", station.getStationId()).orderBy(StringUtils.isNotBlank(orderByColumn), asc, orderByColumn);
 
         IPage<EptPriceTag> page = new Page<>();
         page.setSize(pageSize);

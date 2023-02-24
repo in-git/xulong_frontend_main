@@ -1,10 +1,5 @@
 package com.vanvov.modules.goods.expand.vo;
 
-import com.alibaba.excel.annotation.ExcelIgnore;
-import com.alibaba.excel.annotation.ExcelProperty;
-import com.alibaba.excel.annotation.write.style.ColumnWidth;
-import com.alibaba.excel.annotation.write.style.ContentRowHeight;
-import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
@@ -23,9 +18,6 @@ import java.io.Serializable;
  * @date 2022-12-23
  */
 @EqualsAndHashCode(callSuper = false)
-@HeadRowHeight(20)
-@ContentRowHeight(18)
-@ColumnWidth(25)
 @Data
 @ApiModel("商品扩展属性视图对象")
 public class EptGoodsExpandVo extends PramsVo implements Serializable {
@@ -35,7 +27,6 @@ public class EptGoodsExpandVo extends PramsVo implements Serializable {
     /**
      * 主键
      */
-    @ExcelIgnore
     @ApiModelProperty("主键")
     private Long expandId;
 
@@ -44,7 +35,6 @@ public class EptGoodsExpandVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("商品Id")
     @FieldExecuteAttr
-    @ExcelProperty("商品Id")
     private Long goodsId;
 
     /**
@@ -52,7 +42,6 @@ public class EptGoodsExpandVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("商品字段Id")
     @FieldExecuteAttr
-    @ExcelProperty("商品字段Id")
     private Long fieldId;
 
     /**
@@ -60,7 +49,6 @@ public class EptGoodsExpandVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("扩展字段值")
     @FieldExecuteAttr
-    @ExcelProperty("扩展字段值")
     private String value;
 
     /**
@@ -68,20 +56,17 @@ public class EptGoodsExpandVo extends PramsVo implements Serializable {
      */
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     @ApiModelProperty("扩展字段Code")
-    @ExcelProperty("扩展字段Code")
     private String fieldCode;
     /**
      * 扩展字段名称
      */
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     @ApiModelProperty("扩展字段名称")
-    @ExcelProperty("扩展字段名称")
     private String fieldName;
     /**
      * 扩展字段状态
      */
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     @ApiModelProperty("扩展字段状态")
-    @ExcelProperty("扩展字段状态")
     private String status;
 }

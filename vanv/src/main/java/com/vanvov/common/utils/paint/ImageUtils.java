@@ -204,7 +204,7 @@ public final class ImageUtils {
         // 编码
         hints.put(EncodeHintType.CHARACTER_SET, StandardCharsets.UTF_8);
         // 容错等级
-        hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.H);
+        hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.L);
         // 边距
         hints.put(EncodeHintType.MARGIN, margin);
         // 设置参数

@@ -9,6 +9,7 @@ import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
@@ -65,7 +66,7 @@ public class SuccessHandlerAspect {
         log.debug("请求参数：{}", Arrays.toString(jp.getArgs()));
         // 解析分页查询结果
         Map<String, Object> map = new HashMap<>();
-        map.put("code", 200);
+        map.put("code", HttpStatus.OK.value());
         IPage<Object> object;
         //noinspection unchecked
         object = (IPage<Object>) jp.proceed();
@@ -126,7 +127,7 @@ public class SuccessHandlerAspect {
         }
         // 解析分页查询结果
         Map<String, Object> success = new HashMap<>();
-        success.put("code", 200);
+        success.put("code", HttpStatus.OK.value());
         success.put("msg", "SUCCESS");
         success.put("data", jp.proceed());
         return success;
@@ -137,7 +138,7 @@ public class SuccessHandlerAspect {
     public Object doBody(ProceedingJoinPoint jp) throws Throwable {
         // 解析分页查询结果
         Map<String, Object> success = new HashMap<>();
-        success.put("code", 200);
+        success.put("code", HttpStatus.OK.value());
         success.put("msg", "SUCCESS");
         success.put("data", jp.proceed());
         return success;
@@ -148,7 +149,7 @@ public class SuccessHandlerAspect {
     public Object doMsg(ProceedingJoinPoint jp) throws Throwable {
         // 解析分页查询结果
         Map<String, Object> success = new HashMap<>();
-        success.put("code", 200);
+        success.put("code", HttpStatus.OK.value());
         success.put("msg", jp.proceed());
         return success;
     }

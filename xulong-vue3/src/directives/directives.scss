@@ -37,14 +37,13 @@
 
     /* --width：来自canvas的计算属性 */
     .v-tips {
-        --offset: 14px;
-        --padding: 24px;
         position: absolute;
         background-color: #121211;
         color: #eee !important;
         text-align: center;
         z-index: 45;
         padding: 4px 12px;
+        line-height: 24px;
         border-radius: 4px;
         white-space: normal;
         display: none;
@@ -57,7 +56,7 @@
         }
     }
     .tooltip-top {
-        bottom: calc(100%);
+        bottom: calc(100% + 5px);
         left: 50%;
         transform: translateX(-50%);
     }

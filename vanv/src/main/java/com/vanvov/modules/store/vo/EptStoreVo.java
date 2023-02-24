@@ -7,6 +7,7 @@ import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
+import com.vanvov.common.converter.CustomLongConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
@@ -29,7 +30,7 @@ import java.util.Map;
 @EqualsAndHashCode(callSuper = false)
 @HeadRowHeight(20)
 @ContentRowHeight(18)
-@ColumnWidth(25)
+@ColumnWidth(10)
 @Data
 @ApiModel("门店视图对象")
 public class EptStoreVo extends PramsVo implements Serializable {
@@ -39,8 +40,8 @@ public class EptStoreVo extends PramsVo implements Serializable {
     /**
      * 门店ID
      */
-    @ExcelIgnore
     @ApiModelProperty("门店ID")
+    @ExcelProperty(value = "门店ID", converter = CustomLongConverter.class)
     private Long id;
 
     /**
@@ -48,7 +49,7 @@ public class EptStoreVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("总店ID")
     @FieldExecuteAttr
-    @ExcelProperty("总店ID")
+    @ExcelProperty(value = "总店ID", converter = CustomLongConverter.class)
     private Long parentId;
 
     /**
@@ -88,7 +89,6 @@ public class EptStoreVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("创建时间")
     @FieldExecuteAttr(value = 1)
-    @ColumnWidth(30)
     @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
     private Date createTime;
 
@@ -97,7 +97,6 @@ public class EptStoreVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("更新时间")
     @FieldExecuteAttr(value = 1)
-    @ColumnWidth(30)
     @ExcelProperty(value = "更新时间", converter = CustomDateConverter.class)
     private Date updateTime;
 
@@ -107,7 +106,7 @@ public class EptStoreVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ApiModelProperty("账号")
     @FieldExecuteAttr(required = "username not be null")
-    @ExcelProperty("账号")
+    @ExcelIgnore
     private String username;
 
     /**
@@ -116,7 +115,7 @@ public class EptStoreVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ApiModelProperty("密码")
     @FieldExecuteAttr
-    @ExcelProperty("密码")
+    @ExcelIgnore
     private String password;
 
     /**
@@ -125,11 +124,12 @@ public class EptStoreVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ApiModelProperty("userId")
     @FieldExecuteAttr(5)
-    @ExcelProperty("userId")
+    @ExcelIgnore
     private Long userId;
     /**
      * 账号信息
      */
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    @ExcelIgnore
     private Map<String, Object> user;
 }

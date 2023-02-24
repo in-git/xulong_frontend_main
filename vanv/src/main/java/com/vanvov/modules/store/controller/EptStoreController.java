@@ -1,14 +1,12 @@
 package com.vanvov.modules.store.controller;
 
-import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.modules.store.vo.EptStoreVo;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -87,7 +85,6 @@ public class EptStoreController {
      */
     @ApiOperation("新增门店")
     @PreAuthorize("@ss.hasPermi('store:store:add')")
-    @Log(title = "门店", businessType = BusinessType.INSERT)
     @PostMapping
     public Object add(@RequestBody EptStoreVo vo) {
         return iEptStoreService.createStoreAccount(vo);
@@ -98,7 +95,6 @@ public class EptStoreController {
      */
     @ApiOperation("修改门店")
     @PreAuthorize("@ss.hasPermi('store:store:edit')")
-    @Log(title = "门店", businessType = BusinessType.UPDATE)
     @PutMapping
     public Object edit(@RequestBody EptStoreVo vo) {
         if (!iEptStoreService.updateStoreAccount(vo)) {
@@ -112,7 +108,6 @@ public class EptStoreController {
      */
     @ApiOperation("删除门店")
     @PreAuthorize("@ss.hasPermi('store:store:remove')")
-    @Log(title = "门店", businessType = BusinessType.DELETE)
     @DeleteMapping("/{ids}")
     public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] ids) {
         if (!iEptStoreService.destroyStoreAccount(Arrays.asList(ids))) {

@@ -28,7 +28,7 @@ import java.util.Date;
 @EqualsAndHashCode(callSuper = false)
 @HeadRowHeight(20)
 @ContentRowHeight(18)
-@ColumnWidth(25)
+@ColumnWidth(10)
 @Data
 @ApiModel("基站视图对象")
 public class EptStationVo extends PramsVo implements Serializable {
@@ -112,7 +112,6 @@ public class EptStationVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("创建时间")
     @FieldExecuteAttr(value = 3)
-    @ColumnWidth(30)
     @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
     private Date createTime;
 

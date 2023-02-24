@@ -60,7 +60,7 @@ public class QRCodeFullWriter implements Writer {
 
                     CtMethod cm = ctClass.getDeclaredMethod("chooseVersion");
                     ctClass.removeMethod(cm);
-                    String method = "private static com.google.zxing.qrcode.decoder.Version chooseVersion(int numInputBits, com.google.zxing.qrcode.decoder.ErrorCorrectionLevel ecLevel) throws com.google.zxing.WriterException { return com.vanvov.common.utils.draw.QRCodeFullWriter.chooseVersion(numInputBits,ecLevel); }";
+                    String method = "private static com.google.zxing.qrcode.decoder.Version chooseVersion(int numInputBits, com.google.zxing.qrcode.decoder.ErrorCorrectionLevel ecLevel) throws com.google.zxing.WriterException { return com.vanvov.common.utils.paint.QRCodeFullWriter.chooseVersion(numInputBits,ecLevel); }";
                     CtMethod make = CtMethod.make(method, ctClass);
                     ctClass.addMethod(make);
 
@@ -99,10 +99,9 @@ public class QRCodeFullWriter implements Writer {
             }
             // 矩阵大小
             int size = input.getWidth();
-
             // 计算二维码与提供尺寸的倍率关系
-            int multiple = 1/*Math.min(width / size, height / size)*/;
-            BitMatrix output = new BitMatrix(size, size);
+            int multiple = Math.max(width, size) / size;
+            BitMatrix output = new BitMatrix(size * multiple, size * multiple);
             int inputY = 0;
             for (int outputY = 0; inputY < size; outputY += multiple) {
                 int inputX = 0;

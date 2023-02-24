@@ -1,10 +1,6 @@
 package com.vanvov.modules.goods.field.vo;
 
 import com.alibaba.excel.annotation.ExcelIgnore;
-import com.alibaba.excel.annotation.ExcelProperty;
-import com.alibaba.excel.annotation.write.style.ColumnWidth;
-import com.alibaba.excel.annotation.write.style.ContentRowHeight;
-import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
@@ -23,9 +19,6 @@ import java.io.Serializable;
  * @date 2022-12-23
  */
 @EqualsAndHashCode(callSuper = false)
-@HeadRowHeight(20)
-@ContentRowHeight(18)
-@ColumnWidth(25)
 @Data
 @ApiModel("商品字段视图对象")
 public class EptGoodsFieldVo extends PramsVo implements Serializable {
@@ -35,7 +28,6 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
     /**
      * Id
      */
-    @ExcelIgnore
     @ApiModelProperty("Id")
     private Long fieldId;
 
@@ -45,7 +37,6 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
     @Pattern(regexp = "^[a-zA-Z]\\w+", message = "fieldCode need start with character and support number. (eg: username88)")
     @ApiModelProperty("字段code")
     @FieldExecuteAttr
-    @ExcelProperty("字段code")
     private String fieldCode;
 
     /**
@@ -53,7 +44,6 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("字段名")
     @FieldExecuteAttr
-    @ExcelProperty("字段名")
     private String fieldName;
 
     /**
@@ -61,7 +51,6 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("帐号状态（0正常 1停用）")
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("帐号状态（0正常 1停用）")
     private String status;
 
     /**
@@ -69,7 +58,6 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("可删除（N代表不可删 Y代表可删）")
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("可删除（N代表不可删 Y代表可删）")
     private String isDel;
 
     /**
@@ -77,7 +65,10 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("备注")
     @FieldExecuteAttr
-    @ExcelProperty("备注")
     private String remark;
+
+    @ApiModelProperty("所属门店")
+    @ExcelIgnore
+    private Long deptId;
 
 }

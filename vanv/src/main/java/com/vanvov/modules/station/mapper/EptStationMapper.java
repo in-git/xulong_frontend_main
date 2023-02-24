@@ -1,8 +1,8 @@
 package com.vanvov.modules.station.mapper;
 
+import com.vanvov.modules.common.service.ICommonMapper;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.vo.EptStationVo;
-import com.vanvov.modules.common.service.ICommonMapper;
 
 /**
  * @author vanv

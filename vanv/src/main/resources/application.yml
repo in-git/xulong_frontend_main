@@ -5,9 +5,8 @@ vanv:
   # 版本
   version: ${system.version}
   # 版权年份
-  copyrightYear: 2022
-  # 文件路径，使用jvm系统变量，兼容windows和linux
-  # （微信）morphy：无须事先创建，（若不存在）代码会自动创建（对于Win平台，会从运行时的驱动器的根开始创建）
+  copyrightYear: 2023
+  # 使用相对路径,兼容windows和linux
   profile: /home/epts
   # 获取ip地址开关
   addressEnabled: true
@@ -16,7 +15,7 @@ captcha:
   # 验证码开关
   enabled: false
   # 验证码类型：math-数字计算；char-字符验证
-  type: math
+  type: char
   # line 线段干扰 circle 圆圈干扰 shear 扭曲干扰
   category: circle
   # 数字验证码位数
@@ -63,6 +62,9 @@ logging:
 
 # Spring配置
 spring:
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER
   # 资源信息
   messages:
     # 国际化资源文件路径
@@ -94,7 +96,7 @@ spring:
     clean-disabled: true
     # 如果数据库不是空表，需要设置成 true，否则启动报错
     baseline-on-migrate: true
-    # 验证错误时 是否自动清除数据库 高危操作!
+    # 校验码错误时 是否自动清除数据库 高危操作!
     clean-on-validation-error: false
     ## sql 脚本的位置，默认为 classpath:db/migration。可手动指定
     locations: classpath:migration

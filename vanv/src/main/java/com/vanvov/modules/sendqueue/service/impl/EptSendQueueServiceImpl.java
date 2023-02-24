@@ -3,11 +3,11 @@ package com.vanvov.modules.sendqueue.service.impl;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.mapper.EptSendQueueMapper;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
-import com.vanvov.modules.common.annotation.GenParamValue;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;

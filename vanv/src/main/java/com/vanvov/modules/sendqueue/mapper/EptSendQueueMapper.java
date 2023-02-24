@@ -1,8 +1,8 @@
 package com.vanvov.modules.sendqueue.mapper;
 
+import com.vanvov.modules.common.service.ICommonMapper;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
-import com.vanvov.modules.common.service.ICommonMapper;
 
 /**
  * @author vanv

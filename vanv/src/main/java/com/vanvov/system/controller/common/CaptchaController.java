@@ -1,25 +1,19 @@
 package com.vanvov.system.controller.common;
 
-import cn.hutool.captcha.AbstractCaptcha;
-import cn.hutool.captcha.CircleCaptcha;
-import cn.hutool.captcha.LineCaptcha;
-import cn.hutool.captcha.ShearCaptcha;
-import cn.hutool.captcha.generator.CodeGenerator;
-import cn.hutool.captcha.generator.RandomGenerator;
-import cn.hutool.core.convert.Convert;
+import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.util.IdUtil;
-import cn.hutool.core.util.StrUtil;
+import com.google.code.kaptcha.Producer;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
-import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.redis.RedisCache;
-import com.vanvov.framework.captcha.UnsignedMathGenerator;
 import com.vanvov.framework.config.properties.CaptchaProperties;
+import com.vanvov.modules.common.annotation.SuccessHandle;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
+import java.awt.image.BufferedImage;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -31,92 +25,43 @@ import java.util.concurrent.TimeUnit;
  */
 @RestController
 public class CaptchaController {
+    @Autowired
+    private RedisCache redisCache;
 
-	// 圆圈干扰验证码
-	@Resource(name = "CircleCaptcha")
-	private CircleCaptcha circleCaptcha;
-	// 线段干扰的验证码
-	@Resource(name = "LineCaptcha")
-	private LineCaptcha lineCaptcha;
-	// 扭曲干扰验证码
-	@Resource(name = "ShearCaptcha")
-	private ShearCaptcha shearCaptcha;
+    @Autowired
+    private CaptchaProperties captchaProperties;
 
-	@Autowired
-	private RedisCache redisCache;
+    @Resource(name = "captchaProducer")
+    private Producer captchaProducer;
 
-	@Autowired
-	private CaptchaProperties captchaProperties;
+    @Resource(name = "captchaProducerMath")
+    private Producer captchaProducerMath;
 
-	/**
-	 * 生成验证码
-	 */
-	@GetMapping("/captchaImage")
-	public AjaxResult getCode() {
-		Map<String, Object> ajax = new HashMap<>();
-		Boolean enabled = captchaProperties.getEnabled();
-		ajax.put("enabled", enabled);
-		if (!enabled) {
-			return AjaxResult.success(ajax);
-		}
-		// 保存验证码信息
-		String uuid = IdUtil.simpleUUID();
-		String verifyKey = RedisKey.CAPTCHA_CODE_KEY + uuid;
-		String code = null;
-		// 生成验证码
-		CodeGenerator codeGenerator;
-		AbstractCaptcha captcha;
-		switch (captchaProperties.getType()) {
-			case "math":
-				codeGenerator = new UnsignedMathGenerator(captchaProperties.getNumberLength());
-				break;
-			case "char":
-				codeGenerator = new RandomGenerator(captchaProperties.getCharLength());
-				break;
-			default:
-				throw new IllegalArgumentException("验证码类型异常");
-		}
-		switch (captchaProperties.getCategory()) {
-			case "line":
-				captcha = lineCaptcha;
-				break;
-			case "circle":
-				captcha = circleCaptcha;
-				break;
-			case "shear":
-				captcha = shearCaptcha;
-				break;
-			default:
-				throw new IllegalArgumentException("验证码类别异常");
-		}
-		captcha.setGenerator(codeGenerator);
-		captcha.createCode();
-		if ("math".equals(captchaProperties.getType())) {
-			code = getCodeResult(captcha.getCode());
-		} else if ("char".equals(captchaProperties.getType())) {
-			code = captcha.getCode();
-		}
-		redisCache.setCacheObject(verifyKey, code, Constants.CAPTCHA_EXPIRATION, TimeUnit.MINUTES);
-		ajax.put("uuid", uuid);
-		ajax.put("img", captcha.getImageBase64());
-		return AjaxResult.success(ajax);
-	}
-
-	private String getCodeResult(String capStr) {
-		int numberLength = captchaProperties.getNumberLength();
-		int a = Convert.toInt(StrUtil.sub(capStr, 0, numberLength).trim());
-		char operator = capStr.charAt(numberLength);
-		int b = Convert.toInt(StrUtil.sub(capStr, numberLength + 1, numberLength + 1 + numberLength).trim());
-		switch (operator) {
-			case '*':
-				return a * b + "";
-			case '+':
-				return a + b + "";
-			case '-':
-				return a - b + "";
-			default:
-				return "";
-		}
-	}
-
+    /**
+     * 生成验证码
+     */
+    @SuccessHandle
+    @GetMapping("/captchaImage")
+    public Object getCode() {
+        Map<String, Object> ajax = new HashMap<>();
+        Boolean enabled = captchaProperties.getEnabled();
+        ajax.put("enabled", enabled);
+        if (!enabled) return ajax;
+        // 保存验证码信息
+        String uuid = IdUtil.simpleUUID();
+        String verifyKey = RedisKey.CAPTCHA_CODE_KEY + uuid;
+        ajax.put("uuid", uuid);
+        Producer producer;
+        // 生成验证码
+        if ("char".equalsIgnoreCase(captchaProperties.getType())) {
+            producer = captchaProducer;
+        } else {
+            producer = captchaProducerMath;
+        }
+        String text = producer.createText();
+        redisCache.setCacheObject(verifyKey, text, Constants.CAPTCHA_EXPIRATION, TimeUnit.MINUTES);
+        BufferedImage image = producer.createImage(text);
+        ajax.put("img", ImgUtil.toBase64DataUri(image, "jpeg"));
+        return ajax;
+    }
 }

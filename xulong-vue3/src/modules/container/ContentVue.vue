@@ -46,7 +46,12 @@ import {
   mutipleSelectMode,
   selectSet,
 } from "@/store/shapes";
-import { setHandleScale, setStageMode, stageConfig, toggleHandle } from "@/store/stage";
+import {
+  setHandleScale,
+  setStageMode,
+  stageConfig,
+  toggleHandle,
+} from "@/store/stage";
 import { collide, range } from "@/utils/utils";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
@@ -159,6 +164,10 @@ const mousedown = (event: MouseEvent) => {
   var target = event.target as HTMLElement;
   var isInTheDragBox = target.closest(".draggable");
   var allowToSelect = target.closest(".drag-container");
+  if (!isInTheDragBox) {
+    /* 当点击的不是组件，设成画布模式 */
+    setStageMode();
+  }
   /* 如果是点在图形里面就取消框选 */
   if (!stageConfig.value.draggable) {
     /* 框选逻辑 */
@@ -173,11 +182,6 @@ const mousedown = (event: MouseEvent) => {
         selectSet.value.clear();
       }
     }
-  }else if(isInTheDragBox){
-    /* 当点击的不是组件，设成画布模式 */
-    console.log("true");
-
-    setStageMode()
   }
   /* 鼠标拖拽 */
   const mousemove = (evt: MouseEvent) => {

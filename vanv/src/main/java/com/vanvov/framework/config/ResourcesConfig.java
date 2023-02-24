@@ -77,7 +77,8 @@ public class ResourcesConfig implements WebMvcConfigurer {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowCredentials(true);
         // 设置访问源地址
-        config.addAllowedOrigin("*");
+        //springBoot2.4之前 config.addAllowedOrigin("*");
+        config.setAllowedOriginPatterns(List.of(CorsConfiguration.ALL));
         // 设置访问源请求头
         config.addAllowedHeader("*");
         // 设置访问源请求方法

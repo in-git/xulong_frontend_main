@@ -5,6 +5,7 @@
       v-for="(item, key) in comW"
       :style="{ left: (item - 1) * 10 + 'px' }"
       :class="{ 'high-line': (item - 1) % 5 === 0 }"
+      :key="key"
     >
       <span v-if="(item - 1) % 5 === 0">{{ item - 1 }}</span>
     </div>

@@ -2,15 +2,15 @@ package com.vanvov.modules.goods.goods.vo;
 
 import com.alibaba.excel.annotation.ExcelIgnore;
 import com.alibaba.excel.annotation.ExcelProperty;
-import com.alibaba.excel.annotation.format.NumberFormat;
 import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
+import com.alibaba.excel.annotation.write.style.ContentStyle;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
-import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
+import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -32,7 +32,7 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = false)
 @HeadRowHeight(20)
 @ContentRowHeight(18)
-@ColumnWidth(25)
+@ColumnWidth(10)
 @Data
 @ApiModel("商品视图对象")
 public class EptGoodsVo extends PramsVo implements Serializable {
@@ -76,7 +76,8 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("零售价")
     @FieldExecuteAttr
-    @NumberFormat("##.##")
+    @ExcelProperty("零售价")
+    @ContentStyle(dataFormat = 2)
     private BigDecimal retailPrice;
 
     /**
@@ -84,7 +85,8 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("会员价")
     @FieldExecuteAttr
-    @NumberFormat("##.##")
+    @ExcelProperty("会员价")
+    @ContentStyle(dataFormat = 2)
     private BigDecimal memberPrice;
 
     /**
@@ -92,7 +94,8 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("促销价")
     @FieldExecuteAttr
-    @NumberFormat("##.##")
+    @ExcelProperty("促销价")
+    @ContentStyle(dataFormat = 2)
     private BigDecimal salePrice;
 
     /**
@@ -101,6 +104,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ApiModelProperty("二维码URL")
     @FieldExecuteAttr
     @ExcelProperty("二维码URL")
+    @ColumnWidth(25)
     private String qrcodeUrl;
 
     /**
@@ -116,14 +120,15 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("商品图片(多张用分号隔开)")
     @FieldExecuteAttr
-    @ExcelProperty("商品图片(多张用分号隔开)")
+    @ExcelProperty("商品图片")
+    @ColumnWidth(40)
     private String goodsPhoto;
 
     /**
      * 门店
      */
     @ApiModelProperty("所属门店")
-    @ExcelProperty("所属门店")
+    @ExcelIgnore
     private Long deptId;
 
     /**
@@ -131,7 +136,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("创建时间")
     @FieldExecuteAttr(value = 1)
-    @ColumnWidth(30)
     @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
     private Date createTime;
 
