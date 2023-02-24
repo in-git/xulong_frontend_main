@@ -24,7 +24,7 @@
       <x-checkbox title="出界" v-tooltip.top="'不建议关闭'" v-model:value="currentShape.parent"></x-checkbox>
     </x-list-item>
     <hr />
-    <div class="px-2">
+    <div class="px-2 flex align-center">
       <x-button link title="更新这个组件的信息" :disabled="!enableUpdate">
         组件更新
         <x-icon name="cloud-upload"></x-icon>

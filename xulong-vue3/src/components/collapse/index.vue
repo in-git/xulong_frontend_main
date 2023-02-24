@@ -2,13 +2,7 @@
   <div class="x-collapse pt-1 pb-2">
     <div class="flex justify-between header align-center" @click="show = !show">
       <span :class="[{ active: show }, 'text-12']">{{ title }}</span>
-      <x-icon
-        name="plus"
-        size="24px"
-        class="cursor-pointer"
-        :rotate="show ? 45 : 0"
-        bg
-      ></x-icon>
+      <x-icon name="plus" size="24px" class="cursor-pointer" :rotate="show ? 45 : 0" bg></x-icon>
     </div>
     <!--  -->
     <div v-if="show">

@@ -21,6 +21,7 @@ const props = defineProps({
   disabled: Boolean,
   block: Boolean,
   link: Boolean,
+  text: Boolean,
 });
 
 const klass = computed(() => {
@@ -31,6 +32,7 @@ const klass = computed(() => {
     filterBoolean(props.disabled, "disabled"),
     filterBoolean(props.block, "block"),
     filterBoolean(props.link, "link"),
+    filterBoolean(props.text, "text"),
   ];
 });
 </script>
@@ -53,6 +55,8 @@ export default {
   border-radius: 4px;
   border: 1px solid #eee;
   color: #333;
+  font-size: 12px;
+  vertical-align: middle;
   button {
     outline: none;
     background: none;
@@ -100,6 +104,13 @@ export default {
   padding: 0 !important;
   button {
     color: $primary;
+  }
+}
+.text {
+  border: none;
+  padding: 0 !important;
+  button {
+    color: #666;
   }
 }
 </style>
