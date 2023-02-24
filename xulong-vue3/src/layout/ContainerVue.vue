@@ -14,7 +14,7 @@
       />
       <ShapeTools />
       <PreviewVue v-show="showPreview" />
-      <LoginVue />
+      <LoginVue v-show="showLogin"/>
     </div>
   </div>
 </template>
@@ -27,7 +27,7 @@ import SidebarVue from "./SidebarVue.vue";
 import PropsVue from "./PropsVue.vue";
 import { ref } from "vue";
 import ShapeTools from "@/modules/container/ShapeTools.vue";
-import { showPreview } from "./bus";
+import { showPreview,showLogin } from "./bus";
 import LoginVue from "./LoginVue.vue";
 
 const leftFlex = ref(400);

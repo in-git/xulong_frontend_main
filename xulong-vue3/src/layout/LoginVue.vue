@@ -3,14 +3,45 @@
     <div class="w-100 h-100 flex flex-col">
       <h2 data-drag class="flex justify-between px-4 align-center">
         <div>登陆</div>
-        <x-icon name="x-lg" class="cursor-pointer"></x-icon>
+        <x-icon
+          name="x-lg"
+          class="cursor-pointer"
+          @click="showLogin = false"
+        ></x-icon>
       </h2>
-      <div class="login-content"></div>
+      <div class="login-content px-4 flex flex-col gr-4">
+        <div class="logo"></div>
+        <div>
+          <div class="text-bold text-14">用户名</div>
+          <div class="mt-2">
+            <input type="text" />
+          </div>
+        </div>
+        <div>
+          <div class="text-bold text-14">密码</div>
+          <div class="mt-2">
+            <input type="password" />
+          </div>
+        </div>
+        <hr />
+        <div>
+          <div class="login-button">登陆</div>
+        </div>
+        <div class="flex justify-between align-center">
+          <x-checkbox title="缓存账号"></x-checkbox>
+          <span class="text-12 link">联系管理员</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer flex flex-s">
+      <div class="line"></div>
     </div>
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { showLogin } from "./bus";
+</script>
 
 <style lang="scss" scoped>
 .login-page {
@@ -20,12 +51,18 @@
   border: 1px solid #eee;
   overflow: hidden;
   border-radius: $radius-small;
-  line-height: 42px;
   left: 50%;
   top: 50%;
   z-index: 52;
   transform: translate(-50%, -50%);
+  hr {
+    background-color: #eee;
+    height: 1px;
+    width: 100%;
+    border: none;
+  }
   h2 {
+    line-height: 42px;
     background-color: $dark;
     color: white;
     border-bottom: 1px solid #000;
@@ -33,6 +70,57 @@
   .login-content {
     flex: 1;
     background-color: white;
+    padding: 16px 0;
+    input {
+      border: transparent 1px solid;
+      background-color: #eee;
+      text-align: center;
+      width: 100%;
+      line-height: 32px;
+      color: #777;
+      border-radius: $radius-small;
+      &:active,
+      &:focus {
+        background-color: white;
+        border: 1px solid #ea4c89;
+      }
+    }
+    .login-button {
+      line-height: 32px;
+      width: 100%;
+      background-color: #ea4c89;
+      text-align: center;
+      color: white;
+      border-radius: $radius-small;
+      cursor: pointer;
+      &:hover {
+        background-color: #e96d9c;
+      }
+    }
+    .link {
+      color: $primary;
+      cursor: pointer;
+    }
+  }
+  .logo {
+    width: 100px;
+    height: 100px;
+    background-color: #999;
+    margin: 0 auto;
+    border-radius: 50%;
+  }
+  .footer {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    bottom: 0;
+    height: 32px;
+    .line {
+      background-color: $dark;
+      height: 4px;
+      width: 100px;
+      border-radius: 5px;
+    }
   }
 }
 </style>

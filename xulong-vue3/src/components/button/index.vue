@@ -19,6 +19,7 @@ const props = defineProps({
   primary: Boolean,
   dark: Boolean,
   disabled: Boolean,
+  block: Boolean,
 });
 
 const klass = computed(() => {
@@ -27,6 +28,7 @@ const klass = computed(() => {
     filterBoolean(props.primary, "primary"),
     filterBoolean(props.dark, "dark"),
     filterBoolean(props.disabled, "disabled"),
+    filterBoolean(props.block, "block"),
   ];
 });
 </script>
@@ -45,6 +47,7 @@ export default {
   line-height: 24px;
   height: 24px;
   display: inline-block;
+  text-align: center;
   border-radius: 4px;
   border: 1px solid #eee;
   color: #333;
@@ -70,5 +73,8 @@ export default {
 }
 .disabled {
   opacity: 0.8;
+}
+.block {
+  width: 100%;
 }
 </style>

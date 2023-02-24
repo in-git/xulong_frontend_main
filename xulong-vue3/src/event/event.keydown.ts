@@ -10,8 +10,6 @@ import { mutipleSelectMode, selectSet } from '../store/shapes';
 let ctrlMap: any = {
     /* 渲染矩形 */
     r() {
-        console.log(1);
-
         createRect()
     },
     /* 撤销 */
@@ -73,6 +71,7 @@ var keydown = (e: KeyboardEvent) => {
         if (!mutipleSelectMode.value) {
             mutipleSelectMode.value = !mutipleSelectMode.value;
         }
+        if(e.key!=='a')
         e.preventDefault();
         !!ctrlMap[e.key] && ctrlMap[e.key]();
     }
