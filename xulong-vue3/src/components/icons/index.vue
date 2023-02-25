@@ -22,6 +22,7 @@ const props = defineProps({
   dark: Boolean,
   light: Boolean,
   pointer: Boolean,
+  primary: Boolean,
   bg: {
     type: Boolean,
     default: false,
@@ -45,6 +46,7 @@ const outerKlass = computed(() => {
     filterBoolean(props.bg, "has-bg"),
     filterBoolean(props.dark, "dark"),
     filterBoolean(props.light, "light"),
+    filterBoolean(props.primary, "color-primary"),
     filterBoolean(props.pointer, "cursor-pointer"),
   ];
 });
@@ -89,6 +91,11 @@ export default {
 .dark {
   &:hover {
     color: white;
+  }
+}
+.color-primary {
+  i {
+    color: $primary;
   }
 }
 .light {

@@ -16,7 +16,7 @@
             @click="selectItem(item)"
           >
             <img :src="item.src"  />
-            <div class="text-12 text-888 mt-2">{{ item.title }}</div>
+            <div class="text-12 text-555 mt-2">{{ item.title }}</div>
           </li>
         </ul>
       </div>
@@ -64,7 +64,7 @@ function onClose() {
     object-fit: fill;
   }
   .svg-list {
-    height: calc(100% - 52px);
+    height: calc(100% - 8px);
     background-color: #f8f8f8;
     padding: 8px 12px;
   }

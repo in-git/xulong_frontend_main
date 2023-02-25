@@ -451,6 +451,6 @@ watch(
 }
 .drag-container {
   position: absolute;
-  z-index: 50;
+  z-index: 40;
 }
 </style>

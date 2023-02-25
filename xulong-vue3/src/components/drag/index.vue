@@ -1,7 +1,7 @@
 <template>
   <div class="x-drag h-100 w-100" v-draggable="true">
     <DragHeader class="px-2" v-bind="$attrs" :title="title"></DragHeader>
-    <div class="drag-content px-2 h-100">
+    <div class="drag-content">
       <slot></slot>
     </div>
   </div>
@@ -28,6 +28,7 @@ export default {
   .drag-content {
     border-bottom-left-radius: $radius-small;
     border-bottom-right-radius: $radius-small;
+    height: calc(100% - $header-height);
   }
 }
 </style>

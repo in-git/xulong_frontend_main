@@ -9,11 +9,7 @@
           @onChange="changeWidth"
           :value="w"
         ></x-number-input>
-        <x-number-input
-          title="高"
-          v-model:value="stageConfig.h"
-          :disabled="!stageConfig.customSize"
-        ></x-number-input>
+        <x-number-input title="高" v-model:value="stageConfig.h" :disabled="!stageConfig.customSize"></x-number-input>
         <x-checkbox
           title="自定义"
           v-tooltip.top="'使用自定义属性将无法预览'"
@@ -27,49 +23,30 @@
         class="px-2"
         v-model:value="stageConfig.backgroundColor"
       ></x-dropdown>
+
     </x-collapse>
 
     <x-collapse title="辅助功能配置" class="px-4">
       <x-list-item>
         <!-- 是否显示标尺 -->
-        <x-checkbox
-          title="标尺"
-          v-model:value="stageConfig.showRule"
-        ></x-checkbox>
+        <x-checkbox title="标尺" v-model:value="stageConfig.showRule"></x-checkbox>
         <!-- 显示宽度信息 -->
-        <x-checkbox
-          title="宽度"
-          v-model:value="stageConfig.showSize"
-        ></x-checkbox>
+        <x-checkbox title="宽度" v-model:value="stageConfig.showSize"></x-checkbox>
         <!-- 显示坐标信息 -->
-        <x-checkbox
-          title="辅助线"
-          v-model:value="stageConfig.showSubline"
-        ></x-checkbox>
+        <x-checkbox title="辅助线" v-model:value="stageConfig.showSubline"></x-checkbox>
         <!-- 镂空手柄 -->
-        <x-checkbox
-          title="镂空手柄"
-          v-model:value="stageConfig.ghostHandle"
-        ></x-checkbox>
+        <x-checkbox title="镂空手柄" v-model:value="stageConfig.ghostHandle"></x-checkbox>
       </x-list-item>
     </x-collapse>
 
     <x-collapse title="硬件配置" class="px-4">
       <div class="px-2">
-        <x-dropdown
-          title="设备颜色"
-          :list="deviceColorList"
-          v-model:value="stageConfig.deviceColor"
-        ></x-dropdown>
+        <x-dropdown title="设备颜色" :list="deviceColorList" v-model:value="stageConfig.deviceColor"></x-dropdown>
       </div>
       <x-list-item>
         <!-- 选择尺寸 -->
         <div class="px-2">
-          <x-dropdown
-            title="系统尺寸"
-            :list="list"
-            v-model:value="size"
-          ></x-dropdown>
+          <x-dropdown title="系统尺寸" :list="list" v-model:value="size"></x-dropdown>
         </div>
       </x-list-item>
     </x-collapse>
@@ -79,13 +56,19 @@
 <script lang="ts" setup>
 import { setGhostHandle, stageConfig } from "@/store/static/stage";
 import { colorList, deviceColorList } from "@/store/static/selection";
-import { onMounted, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 const size = ref(0);
+const isRotate = computed(() => {
+  return stageConfig.value.rotate == 90;
+});
 var w = ref(0);
 onMounted(() => {
   w.value = stageConfig.value.w;
 });
-
+/* 设置旋转 */
+function setRotate(deg: number) {
+  stageConfig.value.rotate = deg;
+}
 /* 对输入的宽度进行校验 */
 const changeWidth = (value: number) => {
   if (value <= 100 || value > 1500) {

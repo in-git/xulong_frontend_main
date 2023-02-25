@@ -13,7 +13,10 @@ var newVal = ref();
 var emits = defineEmits(["update:value", "onChange"]);
 var props = defineProps({
   title: String,
-  value: String,
+  value: {
+    type:String,
+
+  },
 });
 
 function onChange() {

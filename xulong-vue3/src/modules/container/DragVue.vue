@@ -1,5 +1,5 @@
 <template>
-  <div class="drag-parent relative w-100 h-100">
+  <div class="drag-parent relative w-100 h-100" >
     <DynoItem
       v-for="item in shapeList"
       :w="item.w"
@@ -92,7 +92,7 @@ import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";
 import { TextType } from "@/store/static/shape.config";
 import { filterBoolean } from "@/utils/utils";
-import { nextTick } from "vue";
+import { computed, nextTick } from "vue";
 /**
  * todo: 激活触发
  *
@@ -138,8 +138,8 @@ const onResize = (left: number, top: number, width: number, height: number) => {
   currentShape.value.w = width;
   /* 这里可能存在问题 */
   currentShape.value.h = height;
-
 };
+
 </script>
 <script lang="ts">
 export default {
