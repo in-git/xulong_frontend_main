@@ -1,6 +1,7 @@
 <template>
-  <div class="layout-content w-100 relative" @mousedown="mousedown" ref="parentDom" @wheel="wheel">
-    <div :left="offset.left" :top="offset.top" :style="style" class="canvas relative">
+  <div class="layout-content w-100 relative" @mousedown="mousedown" @wheel="wheel">
+    <div :style="style" class="canvas relative">
+      <!--  -->
       <div v-show="stageConfig.showRule">
         <HorizontalRule :width="stageConfig.w" />
         <VerticalRule :height="stageConfig.h" />
@@ -12,12 +13,8 @@
       <div class="selection" :style="selectionStyle" v-show="selectionConfig.show" ref="selection"></div>
 
       <!-- 拖拽容器，当框选中多个元素后显示 -->
-      <div
-        :style="containerStyle"
-        v-show="dragBoxConfig.show"
-        class="drag-container"
-        @mousedown="containerMousedown"
-      ></div>
+      <div :style="containerStyle" v-show="dragBoxConfig.show" class="drag-container" @mousedown="containerMousedown">
+      </div>
     </div>
   </div>
 </template>
@@ -32,6 +29,8 @@ import {
   selectSet,
 } from "@/store/static/shapes";
 import {
+  offsetDom,
+  setChildCenter,
   setHandleScale,
   setStageMode,
   stageConfig,
@@ -46,11 +45,9 @@ import VerticalRule from "./rules/VerticalRule.vue";
 const updateFlag = ref(0);
 
 const offset = ref({
-  left: 0,
-  /* 偏移量 */
-  top: 0,
-  /* 子组件最大能拖拽到的值 */
-  maxWidth: 0,
+  // left: 0,
+  // /* 偏移量 */
+  // top: 0,
   /* 偏移原点 */
   ox: 0,
   oy: 0,
@@ -75,7 +72,6 @@ const selectionConfig = ref({
  *
  * */
 
-const parentDom = ref();
 const keydown = (e: KeyboardEvent) => {
   if (e.key == " ") {
     stageConfig.value.draggable = true;
@@ -115,8 +111,6 @@ const wheel = (e: WheelEvent) => {
 /* 初始化居中，监听键盘事件 */
 onMounted(() => {
   /* 设置父容器的基本信息 */
-  var parent = parentDom.value as HTMLDivElement;
-  if (!parent) return;
   setChildCenter();
   setHandleScale();
   window.addEventListener("keydown", keydown);
@@ -131,13 +125,6 @@ onUnmounted(() => {
  * todo: 设置子元素居中
  *
  * */
-const setChildCenter = () => {
-  var parent = parentDom.value as HTMLDivElement;
-  if (!parent) return;
-  var parentRect = parent.getBoundingClientRect();
-  offset.value.left = parentRect.width / 2 - stageConfig.value.w / 2;
-  offset.value.top = parentRect.height / 2 - stageConfig.value.h / 2;
-};
 
 /**
  * todo: 框选逻辑
@@ -146,8 +133,8 @@ const setChildCenter = () => {
 const mousedown = (event: MouseEvent) => {
   toggleHandle(true);
   /* 释放手柄 */
-  let ox = event.x - offset.value.left;
-  let oy = event.y - offset.value.top;
+  let ox = event.x - offsetDom.value.left;
+  let oy = event.y - offsetDom.value.top;
   var target = event.target as HTMLElement;
   var isInTheDragBox = target.closest("[data-shape]");
   var allowToSelect = target.closest(".drag-container");
@@ -189,8 +176,8 @@ const mousedown = (event: MouseEvent) => {
 
     /* 整个画布拖拽的逻辑 */
     if (stageConfig.value.draggable) {
-      offset.value.top = evt.y - oy;
-      offset.value.left = evt.x - ox;
+      offsetDom.value.top = evt.y - oy;
+      offsetDom.value.left = evt.x - ox;
     } else {
       /* 框选的逻辑 */
       var offsetX = evt.x - event.x;
@@ -350,15 +337,15 @@ const containerMousedown = (event: MouseEvent) => {
         cx,
         minx,
         stageConfig.value.w -
-          width / stageConfig.value.scale +
-          offsetList[index].ox
+        width / stageConfig.value.scale +
+        offsetList[index].ox
       );
       current.y = range(
         cy,
         miny,
         stageConfig.value.h -
-          height / stageConfig.value.scale +
-          offsetList[index].oy
+        height / stageConfig.value.scale +
+        offsetList[index].oy
       );
     });
   };
@@ -390,8 +377,8 @@ const style = computed(() => {
   return {
     width: stageConfig.value.w + "px",
     height: stageConfig.value.h + "px",
-    left: offset.value.left / stageConfig.value.scale + "px",
-    top: offset.value.top / stageConfig.value.scale + "px",
+    left: offsetDom.value.left / stageConfig.value.scale + "px",
+    top: offsetDom.value.top / stageConfig.value.scale + "px",
     zoom: stageConfig.value.scale,
     backgroundColor: stageConfig.value.backgroundColor,
   };
@@ -437,10 +424,12 @@ watch(
   overflow: hidden;
   width: 100%;
 }
+
 .canvas {
   position: absolute;
   box-shadow: 0 0 5px gray;
 }
+
 // 框选样式
 .selection,
 .drag-container {
@@ -449,6 +438,7 @@ watch(
   position: fixed;
   z-index: 50;
 }
+
 .drag-container {
   position: absolute;
   z-index: 40;

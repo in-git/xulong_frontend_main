@@ -1,4 +1,4 @@
-import { ref, reactive } from 'vue';
+import { ref, reactive, nextTick } from 'vue';
 import { nanoid } from "nanoid"
 import { IStage, IColor } from '@/interface/shape/IStage';
 export const stageConfig = ref<IStage>({
@@ -75,4 +75,25 @@ export const setGhostHandle = (flag: boolean) => {
         el.style.backgroundColor = flag ? 'transparent' : "var(--primary)"
     });
 };
+/* 用于校正画布到中心位置 */
+export let offsetDom = ref({
+    left: 0,
+    top: 0,
+    dom: null
+})
+export const setChildCenter = () => {
+    nextTick(() => {
+        var parent = document.querySelector(".layout-content")
+        if (!parent) return;
+        var parentRect = parent.getBoundingClientRect();
+        offsetDom.value.left = parentRect.width / 2 - stageConfig.value.w / 2;
+        offsetDom.value.top = parentRect.height / 2 - stageConfig.value.h / 2;
+    })
+};
 
+
+export const setStageSize = (w: number, h: number, scale: number) => {
+    stageConfig.value.w = w
+    stageConfig.value.h  = h
+    stageConfig.value.scale = scale
+}
