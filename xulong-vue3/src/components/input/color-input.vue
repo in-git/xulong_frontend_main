@@ -44,6 +44,7 @@ export default {
   line-height: $item-height;
   border: 1px solid transparent;
   border-radius: $radius-small;
+  width: 100px;
   input {
     margin: 0;
     padding: 0;

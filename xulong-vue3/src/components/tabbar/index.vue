@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="sidebar-header">
+    <div class="sidebar-header ">
       <div class="flex border-bottom">
         <div
           class="pr-2 cursor-pointer pl-4"

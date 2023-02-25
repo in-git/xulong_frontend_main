@@ -39,9 +39,12 @@ export default {
   line-height: 32px;
   display: inline-flex;
   color: #333;
+
   label {
     vertical-align: baseline;
     font-size: 12px;
   }
+
+
 }
 </style>

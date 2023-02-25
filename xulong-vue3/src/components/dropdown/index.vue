@@ -67,6 +67,7 @@ export default {
   // border-radius: $radius-small;
   height: $item-height;
   line-height: $item-height;
+  border: 1px solid transparent;
   .drop-header {
     border-bottom: 1px solid #ddd;
   }
