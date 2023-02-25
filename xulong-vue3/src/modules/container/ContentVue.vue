@@ -106,6 +106,7 @@ const wheel = (e: WheelEvent) => {
   offset.value.ox = e.x;
   offset.value.oy = e.y;
   setHandleScale();
+  setChildCenter()
 };
 
 /* 初始化居中，监听键盘事件 */
@@ -121,10 +122,7 @@ onUnmounted(() => {
   window.removeEventListener("keydown", keydown);
   window.removeEventListener("keydown", keyup);
 });
-/**
- * todo: 设置子元素居中
- *
- * */
+
 
 /**
  * todo: 框选逻辑

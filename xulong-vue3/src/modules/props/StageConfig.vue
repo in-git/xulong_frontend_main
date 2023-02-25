@@ -10,6 +10,11 @@
 
       <x-dropdown title="背景颜色" :list="colorList" class="px-2" v-model:value="stageConfig.backgroundColor"></x-dropdown>
 
+      <x-list-item class="px-2">
+        <x-icon  @click="setPerfectScale" name="aspect-ratio" pointer v-tooltip.top="'尺寸自动适应'"></x-icon>
+        <x-icon  @click="stageConfig.scale=1" name="bounding-box-circles" pointer v-tooltip.top="'原比例'"></x-icon>
+        <x-icon  @click="setChildCenter" name="geo-alt" pointer v-tooltip.top="'画布位置还原'"></x-icon>
+      </x-list-item>
     </x-collapse>
 
     <x-collapse title="辅助功能配置" class="px-4">
@@ -40,11 +45,10 @@
 </template>
 
 <script lang="ts" setup>
-import { setGhostHandle, setStageSize, stageConfig } from "@/store/static/stage";
+import { setChildCenter, setGhostHandle, setPerfectScale, setStageSize, stageConfig } from "@/store/static/stage";
 import { colorList, deviceColorList, smartDevice } from "@/store/static/selection";
 import { computed, onMounted, ref, watch } from "vue";
 
-const size = ref(0);
 var w = ref(0);
 onMounted(() => {
   w.value = stageConfig.value.w;

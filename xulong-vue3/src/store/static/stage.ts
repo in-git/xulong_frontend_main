@@ -81,19 +81,38 @@ export let offsetDom = ref({
     top: 0,
     dom: null
 })
+
+/**
+ * todo: 设置子元素居中
+ *
+ * */
 export const setChildCenter = () => {
     nextTick(() => {
         var parent = document.querySelector(".layout-content")
         if (!parent) return;
         var parentRect = parent.getBoundingClientRect();
-        offsetDom.value.left = parentRect.width / 2 - stageConfig.value.w / 2;
-        offsetDom.value.top = parentRect.height / 2 - stageConfig.value.h / 2;
+        offsetDom.value.left = parentRect.width / 2 - stageConfig.value.w * stageConfig.value.scale / 2;
+        offsetDom.value.top = parentRect.height / 2 - stageConfig.value.h * stageConfig.value.scale / 2;
     })
 };
 
-
+/* 设置画布大小尺寸 */
 export const setStageSize = (w: number, h: number, scale: number) => {
     stageConfig.value.w = w
-    stageConfig.value.h  = h
+    stageConfig.value.h = h
     stageConfig.value.scale = scale
+    setChildCenter()
+}
+
+/* 计算合适的尺寸 */
+export const setPerfectScale = () => {
+    var parent = document.querySelector(".layout-content")
+    if (!parent) return;
+    var parentRect = parent.getBoundingClientRect();
+    var wRatio =  parentRect.width * .6;
+    var hRatio =  parentRect.height * .6
+    var perfectSize = stageConfig.value.w>stageConfig.value.h?wRatio:hRatio
+    let ratio = perfectSize / stageConfig.value.w
+    stageConfig.value.scale= ratio
+    setChildCenter()
 }

@@ -27,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-import { showPreview } from "@/layout/bus";
+import { showLogin, showPreview } from "@/layout/bus";
 import { getUserInfo } from "@/store/utils/user";
 import { markRaw, ref } from "vue";
 import { createCanvas, createSVG ,createText} from '@/store/events/shape.create';
@@ -52,6 +52,8 @@ const selectNav = (item: IShapeNavConfigProps) => {
 const preview = () => {
   if (getUserInfo()) {
     showPreview.value = true;
+  }else{
+    showLogin.value=true
   }
 };
 
