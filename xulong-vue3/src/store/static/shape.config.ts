@@ -63,7 +63,7 @@ export type TextType = {
 }
 
 export let textConfig: IShapeProps & TextType = {
-    text: "",
+    text: "文本输入",
     backgroundColor: IColor.WHITE,
     fontSize: 12,
     fontColor: IColor.BLACK,
@@ -86,8 +86,10 @@ export let textConfig: IShapeProps & TextType = {
  * */
 export interface SvgType {
     path: string,
+    src:string
 }
 export let svgConfig: IShapeProps & SvgType = {
     path: "",
+    src:"",
     ...new Shape(IType.SVG)
 }

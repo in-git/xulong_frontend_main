@@ -24,15 +24,17 @@ export const createShape = (config: IShapeProps) => {
 
 /* 创建文本类型 */
 export const createText = () => {
-    var rect = getTextDomRect("微软雅黑")
+    var rect = getTextDomRect(textConfig)
     textConfig.type = IType.TEXT
+    textConfig.w = rect.width
     textConfig.h = rect.height
-    textConfig.w = 100
     textConfig.lineHeight = rect.height;
     createShape(textConfig)
 }
 /* 创建svg类型 */
-export const createSVG = () => {
+export const createSVG = (src:string) => {
     svgConfig.type = IType.SVG
+    svgConfig.src=src
+    svgConfig.hasBorder=false
     createShape(svgConfig)
 }

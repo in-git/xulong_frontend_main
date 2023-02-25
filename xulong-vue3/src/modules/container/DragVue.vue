@@ -54,9 +54,7 @@
       >{{ item.text }}</div>
       <!-- SVG -->
       <div v-if="item.type === 'svg'" data-shape="svg" :style="svgStyle(item)">
-        <svg :style="svgStyle(item)">
-          <circle cx="10" cy="10" r="20" stroke-width="1" fill="black" />
-        </svg>
+        <img :src="item.src" :width="item.w" :height="item.h" />
       </div>
     </DynoItem>
     <!-- position -->
