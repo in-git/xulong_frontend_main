@@ -97,9 +97,7 @@ var keydown = (e: KeyboardEvent) => {
  *
  * */
 const keyup = (e: KeyboardEvent) => {
-    if (e.shiftKey) {
-        currentShape.value.lockAspectRatio = false
-    }
+    currentShape.value.lockAspectRatio = false
     /*ctrlKey键多选 */
     if (!e.ctrlKey && mutipleSelectMode.value) {
         /* 多选模式 */

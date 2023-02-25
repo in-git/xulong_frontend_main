@@ -24,6 +24,7 @@
       @mouseup="mouseup"
       @dragging="dragging"
       @resizing="onResize"
+      @mousedown="mousedown"
       v-show="item.show"
       :data-id="item.id"
       :draggable="
@@ -113,13 +114,16 @@ const dragging = (x: number, y: number) => {
   currentShape.value.y = y;
 };
 /**
- * todo: 拖拽触发
+ * todo: 鼠标抬起触发
  *
  * */
 const mouseup = () => {
+  currentShape.value.resizable=true
   updateShape(currentShape.value);
 };
-
+function mousedown(){
+  currentShape.value.resizable=false
+}
 /**
  * todo: 调整大小触发
  *
