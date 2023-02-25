@@ -9,6 +9,7 @@ import complexInput from "./input/number-input.vue"
 import dropdown from "./dropdown/index.vue"
 import checkbox from "./checkbox/index.vue"
 import button from "./button/index.vue"
+import colorInput from "./input/color-input.vue"
 import buttonGroup from "./button/button-group.vue"
 export let components = [
     icon,
@@ -21,7 +22,8 @@ export let components = [
     checkbox,
     switchIcon,
     button,
-    buttonGroup
+    buttonGroup,
+    colorInput
 ]
 
 /**

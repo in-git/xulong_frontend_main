@@ -81,7 +81,7 @@ export const decorationList = ref([
     },
 ])
 /**
- * todo:
+ * todo:字体样式
  *
  * */
 export const fontStyleList = ref([
@@ -96,5 +96,49 @@ export const fontStyleList = ref([
     {
         title: "oblique",
         value: "oblique",
+    },
+])
+
+/**
+ * todo: 九宫格位置
+ *
+ * */
+
+export const positionMap = ref([
+    {
+        title: "左上",
+        value: "flex-q",
+    },
+    {
+        title: "上中",
+        value: "flex-w",
+    },
+    {
+        title: "右上",
+        value: "flex-e",
+    },
+    {
+        title: "中左",
+        value: "flex-a",
+    },
+    {
+        title: "中",
+        value: "flex-s",
+    },
+    {
+        title: "中右",
+        value: "flex-d",
+    },
+    {
+        title: "下左",
+        value: "flex-z",
+    },
+    {
+        title: "下中",
+        value: "flex-x",
+    },
+    {
+        title: "下右",
+        value: "flex-c",
     },
 ])

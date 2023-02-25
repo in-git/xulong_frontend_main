@@ -23,7 +23,17 @@
           title="倾斜"
           v-model:value="currentShape.fontStyle"
         ></x-dropdown>
-        <x-number-input min="12" @onChange="onChange" title="字体大小" v-model:value="currentShape.fontSize"></x-number-input>
+        <hr />
+        <div>
+          <x-number-input
+            min="12"
+            @onChange="onChange"
+            title="大小"
+            v-model:value="currentShape.fontSize"
+          ></x-number-input>
+          <x-color-input title="颜色" v-model:value="currentShape.fontColor" />
+        </div>
+        <hr />
       </div>
       <!-- 当前不是字体组件 -->
       <div class="no-content flex-1 flex-s" v-else>仅对字体组件有效</div>
@@ -35,7 +45,7 @@
 import { decorationList, fontStyleList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
-import {showTextAdvance}from "../plugin/bus"
+import { showTextAdvance } from "../plugin/bus";
 function onChange() {
   unredo.save();
 }

@@ -62,6 +62,7 @@ export default {
     background: none;
     border: none;
     cursor: pointer;
+    font-size: 12px;
     padding: 0;
     line-height: 20px;
     &:active {

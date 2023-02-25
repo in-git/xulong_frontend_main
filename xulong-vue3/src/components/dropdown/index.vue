@@ -1,6 +1,6 @@
 <template>
   <div class="flex justify-between w-100">
-    <div class="text-12 text-999">{{ title }}</div>
+    <div class="text-12 text-999 flex flex-s">{{ title }}</div>
     <div class="x-dropdown cursor-pointer relative" v-clickoutside="close" >
       <div class="w-100 flex justify-between align-center drop-header px-2" @click="show = true">
         <span class="text-12 text-333 dropdown-title">{{ comTitle }}</span>
@@ -72,8 +72,8 @@ export default {
   width: 100px;
   font-size: 12px;
   // border-radius: $radius-small;
-  height: $form-height;
-  line-height: $form-height;
+  height: $item-height;
+  line-height: $item-height;
   .drop-header {
     border-bottom: 1px solid #ddd;
   }

@@ -63,9 +63,10 @@ export default {
 
 <style lang="scss" scoped>
 .x-number-input {
+  vertical-align:middle;
   .inner {
     border: 1px solid transparent;
-    line-height: $form-height;
+    line-height: $item-height;
     border-radius: $radius-small;
     white-space: nowrap;
     &:hover {
