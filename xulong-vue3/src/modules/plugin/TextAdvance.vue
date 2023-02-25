@@ -35,21 +35,31 @@
             title="倾斜"
             v-model:value="currentShape.fontStyle"
           ></x-dropdown>
-          <hr class="mt-4">
-          <div class="flex justify-between">
+          <div>
             <x-number-input
               min="12"
               @onChange="onChange"
               title="大小"
               v-model:value="currentShape.fontSize"
             ></x-number-input>
+          </div>
+          <div>
             <x-color-input
               title="颜色"
               v-model:value="currentShape.fontColor"
             />
           </div>
-        </div>
+          <hr class="mt-4" />
 
+          <div class="px-2 mt-2">
+            <div class="justify-between flex align-top">
+              <div class="text-12 text-999">字体位置</div>
+              <div>
+                <TextPosition v-model:value="currentShape.textPosition" />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
       <!-- 当前不是字体组件 -->
       <div class="no-content flex-1 flex-s" v-else>仅对字体组件有效</div>
@@ -63,6 +73,7 @@ import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
 import { ref } from "vue";
 import { showTextAdvance } from "../plugin/bus";
+import TextPosition from "./text-advance/TextPosition.vue";
 function onChange() {
   unredo.save();
 }
@@ -100,7 +111,7 @@ const tabList = ref([
   .type-content {
     background-color: #f8f8f8;
     min-height: 200px;
-    .tab-content{
+    .tab-content {
       height: calc(100% - 30px);
       overflow-y: auto;
     }

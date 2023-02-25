@@ -3,7 +3,7 @@
 <template>
   <div class="svg-panel" v-draggable="true">
     <x-drag title="SVG 图形" @onClose="onClose">
-      <div class="svg-list mt-2">
+      <div class="svg-list">
         <div class="mb-2 header">
           <x-icon name="list"></x-icon>
           <span class="text-12 text-999">基础图形列表</span>
@@ -64,7 +64,7 @@ function onClose() {
     object-fit: fill;
   }
   .svg-list {
-    height: calc(100% - 8px);
+    height: calc(100% );
     background-color: #f8f8f8;
     padding: 8px 12px;
   }

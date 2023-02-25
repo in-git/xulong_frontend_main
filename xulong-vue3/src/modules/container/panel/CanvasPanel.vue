@@ -40,6 +40,6 @@ const style = computed(() => {
 <style lang="scss" scoped>
 .canvas-panel {
   position: absolute;
-  z-index: 80;
+  z-index: 60;
 }
 </style>

@@ -1,5 +1,5 @@
 <template>
-  <div class="inline-flex flex-s px-2 gc-2 color-input">
+  <div class="inline-flex justify-between align-center px-2 gc-2 color-input">
     <label :for="id" class="text-12 text-999">{{title}}</label>
     <input type="color" v-model="newVal" :id="id" @change="onChange" />
   </div>

@@ -15,9 +15,6 @@
       <!-- 分割线 -->
       <x-div minH="20px" w="2px" h="100%" bg="#eee"></x-div>
       <li>
-        <x-icon name="trash" size="18px" v-tooltip.top="'清空所有图形'"></x-icon>
-      </li>
-      <li>
         <div class="save" @click="preview">预览</div>
       </li>
     </ul>
