@@ -85,7 +85,7 @@ export default {
     font-size: 12px;
     padding: 0;
     padding-left: 8px;
-    &:active {
+    &:hover {
       border: none;
       outline: none;
     }

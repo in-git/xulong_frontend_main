@@ -22,3 +22,15 @@ ul {
     background: #4e4e4e;
     border-radius: 2px;
 }
+input {
+    background: none;
+    border: none;
+    outline: none;
+    font-size: 12px;
+    padding: 0;
+    padding-left: 8px;
+    &:hover {
+        border: none;
+        outline: none;
+    }
+}

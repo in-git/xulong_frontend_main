@@ -15,6 +15,7 @@ import dragHeader from "./drag/header.vue"
 import dragBox from "./drag/index.vue"
 import tab from "./tabbar/tab.vue"
 import timeInput from "./input/time-input.vue"
+import dateInput from "./input/date-input.vue"
 export let components = [
     icon,
     xdiv,
@@ -31,6 +32,7 @@ export let components = [
     dragBox,
     tab,
     timeInput,
+    dateInput,
     dragHeader
 ]
 

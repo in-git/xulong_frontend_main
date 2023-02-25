@@ -21,6 +21,7 @@ export default {
 <style lang="scss" scoped>
 .x-time-input {
   width: 100%;
+  border: 1px solid transparent;
   input {
     padding: 0;
     margin: 0;
