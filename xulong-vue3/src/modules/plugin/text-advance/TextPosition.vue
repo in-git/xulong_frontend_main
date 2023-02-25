@@ -45,6 +45,9 @@ var props = defineProps({
     cursor: pointer;
     width: 100%;
     height: 100%;
+    &:hover {
+      background-color: #eee;
+    }
   }
   .pointer {
     width: 6px;
@@ -55,10 +58,10 @@ var props = defineProps({
     background-color: $primary;
     width: 12px;
     height: 12px;
-    border: 1px solid  $primary;
+    border: 1px solid $primary;
     border-radius: 50%;
-    .pointer{
-        background-color: $primary;
+    .pointer {
+      background-color: $primary;
     }
   }
 }

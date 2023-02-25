@@ -21,44 +21,9 @@
         <x-tab :data="tabList"></x-tab>
 
         <div class="tab-content">
-          <x-dropdown
-            class="px-2"
-            :list="decorationList"
-            @onChange="onChange"
-            title="装饰线"
-            v-model:value="currentShape.decoration"
-          ></x-dropdown>
-          <x-dropdown
-            class="px-2"
-            :list="fontStyleList"
-            @onChange="onChange"
-            title="倾斜"
-            v-model:value="currentShape.fontStyle"
-          ></x-dropdown>
-          <div>
-            <x-number-input
-              min="12"
-              @onChange="onChange"
-              title="大小"
-              v-model:value="currentShape.fontSize"
-            ></x-number-input>
-          </div>
-          <div>
-            <x-color-input
-              title="颜色"
-              v-model:value="currentShape.fontColor"
-            />
-          </div>
-          <hr class="mt-4" />
-
-          <div class="px-2 mt-2">
-            <div class="justify-between flex align-top">
-              <div class="text-12 text-999">字体位置</div>
-              <div>
-                <TextPosition v-model:value="currentShape.textPosition" />
-              </div>
-            </div>
-          </div>
+          <!-- 基础配置 -->
+          <TextBaseConfig />
+          <TextServiceConfig />
         </div>
       </div>
       <!-- 当前不是字体组件 -->
@@ -68,12 +33,13 @@
 </template>
 
 <script setup lang="ts">
-import { decorationList, fontStyleList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
 import { ref } from "vue";
 import { showTextAdvance } from "../plugin/bus";
-import TextPosition from "./text-advance/TextPosition.vue";
+import TextBaseConfig from "./text-advance/TextBaseConfig.vue";
+import TextServiceConfig from "./text-advance/TextServiceConfig.vue";
+
 function onChange() {
   unredo.save();
 }
@@ -84,7 +50,7 @@ const tabList = ref([
     href: "#base",
   },
   {
-    title: "业务设置",
+    title: "场景配置",
     href: "#base",
   },
 ]);

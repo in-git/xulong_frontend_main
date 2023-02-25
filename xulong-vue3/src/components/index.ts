@@ -14,6 +14,7 @@ import buttonGroup from "./button/button-group.vue"
 import dragHeader from "./drag/header.vue"
 import dragBox from "./drag/index.vue"
 import tab from "./tabbar/tab.vue"
+import timeInput from "./input/time-input.vue"
 export let components = [
     icon,
     xdiv,
@@ -29,6 +30,7 @@ export let components = [
     colorInput,
     dragBox,
     tab,
+    timeInput,
     dragHeader
 ]
 

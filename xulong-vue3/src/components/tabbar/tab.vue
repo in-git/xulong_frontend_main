@@ -43,10 +43,12 @@ export default {
     cursor: pointer;
     color: #999;
   }
-
+  .table-title {
+    border-bottom: 1px solid #eee;
+  }
   li.active {
     border-bottom: 1px solid $primary;
-    color:  $primary;
+    color: $primary;
   }
 }
 </style>
