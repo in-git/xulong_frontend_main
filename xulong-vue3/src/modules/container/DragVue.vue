@@ -1,5 +1,5 @@
 <template>
-  <div class="drag-parent relative w-100 h-100" >
+  <div class="drag-parent relative w-100 h-100">
     <DynoItem
       v-for="item in shapeList"
       :w="item.w"
@@ -57,17 +57,24 @@
       <div v-if="item.type === 'svg'" data-shape="svg" :style="svgStyle(item)">
         <img :src="item.src" :width="item.w" :height="item.h" />
       </div>
+      <!-- canvas -->
+      <div v-if="item.type === 'canvas'" data-shape="canvas">
+        <canvas :width="item.w" :height="item.h"></canvas>
+      </div>
     </DynoItem>
     <!-- position -->
     <PositionInfo v-show="stageConfig.showSize && currentShape.id && !dragBoxConfig.show" />
     <!-- subline -->
     <SublineVue v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show" />
+    <CanvasPanel v-if="showCanvasPanel" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { DynoItem } from "@/components/drag-vue/index";
 import { svgStyle } from "./shape-config/svg.event";
+import CanvasPanel from "./panel/CanvasPanel.vue";
+
 import {
   getTextStyle,
   onTextBlur,
@@ -93,6 +100,7 @@ import SublineVue from "./SublineVue.vue";
 import { TextType } from "@/store/static/shape.config";
 import { filterBoolean } from "@/utils/utils";
 import { computed, nextTick } from "vue";
+import { showCanvasPanel } from "./panel/bus";
 /**
  * todo: 激活触发
  *
@@ -139,7 +147,6 @@ const onResize = (left: number, top: number, width: number, height: number) => {
   /* 这里可能存在问题 */
   currentShape.value.h = height;
 };
-
 </script>
 <script lang="ts">
 export default {

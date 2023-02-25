@@ -22,7 +22,7 @@
       </li>
     </ul>
     <!-- 各种图形 -->
-    <component :is="shapeComponents" v-show="!!shapeComponents"></component>
+    <component :is="showShapeComponents" v-show="!!showShapeComponents"></component>
   </div>
 </template>
 
@@ -30,12 +30,12 @@
 import { showPreview } from "@/layout/bus";
 import { getUserInfo } from "@/store/utils/user";
 import { markRaw, ref } from "vue";
-import { createSVG ,createText} from '@/store/events/shape.create';
+import { createCanvas, createSVG ,createText} from '@/store/events/shape.create';
 import { IShapeNavConfigProps, ShapeTypeEnum } from '@/interface/shape/IShape';
 import { createRect } from '@/store/events/shape.create';
 import { reactive } from 'vue';
 import SvgPanelVue from './panel/SvgPanel.vue';
-import { shapeComponents } from './panel/bus';
+import { showCanvasPanel, showShapeComponents } from './panel/bus';
 
 /**
  * todo: 选择触发
@@ -86,8 +86,18 @@ const allShapeNav = reactive([
     hotkey: "CTRL + Q",
     showSubItems: false,
     event() {
-      // createSVG();
-      shapeComponents.value= markRaw(SvgPanelVue)
+      showShapeComponents.value= markRaw(SvgPanelVue)
+    },
+  },
+  {
+    icon: "pencil",
+    title: "手绘",
+    showIcon: false,
+    type: ShapeTypeEnum.rect,
+    hotkey: "CTRL + Q",
+    showSubItems: false,
+    event() {
+      showCanvasPanel.value=true
     },
   },
 ]);

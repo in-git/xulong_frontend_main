@@ -10,6 +10,9 @@
     border: none !important;
     overflow: visible;
 }
+[data-shape="canvas"] {
+    cursor: crosshair;
+}
 /* 没有选中的组件，默认灰色 */
 .drag-item {
     outline: 1px solid #000;

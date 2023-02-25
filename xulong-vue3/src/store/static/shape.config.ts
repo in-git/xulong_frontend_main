@@ -86,10 +86,29 @@ export let textConfig: IShapeProps & TextType = {
  * */
 export interface SvgType {
     path: string,
+    /* 将svg转成图片 */
     src:string
 }
 export let svgConfig: IShapeProps & SvgType = {
     path: "",
     src:"",
     ...new Shape(IType.SVG)
+}
+
+
+
+/**
+ * todo: canvas专有属性
+ *
+ * */
+
+export interface CanvasType  {
+
+    /* 生成图片的src */
+    src:string
+}
+
+export let canvasConfig: IShapeProps & CanvasType = {
+    src:"",
+    ...new Shape(IType.CANVAS)
 }
