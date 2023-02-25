@@ -60,6 +60,9 @@ export default {
   button {
     outline: none;
     background: none;
+    display: inline-block;
+    vertical-align: middle;
+    height: 100%;
     border: none;
     cursor: pointer;
     font-size: 12px;
@@ -69,9 +72,6 @@ export default {
       border: none;
     }
     vertical-align: text-bottom;
-  }
-  &:hover {
-    background-color: inherit;
   }
 }
 
@@ -92,10 +92,9 @@ export default {
 }
 .disabled {
   opacity: 0.6;
-  button{
+  button {
     cursor: not-allowed !important;
   }
-
 }
 .block {
   width: 100%;

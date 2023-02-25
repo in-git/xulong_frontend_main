@@ -12,7 +12,9 @@
       </div>
       <div class="image flex-1"></div>
       <div class="preview-actions flex align-center mb-2 justify-right">
-        <x-button dark>下发</x-button>
+        <x-button dark>
+          下发
+        </x-button>
       </div>
     </div>
   </div>

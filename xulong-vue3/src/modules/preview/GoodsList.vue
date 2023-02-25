@@ -43,15 +43,14 @@ const selectItem = (item: any) => {
 <style lang="scss" scoped>
 .goods-list {
   width: 300px;
-  height: calc(100% - 48px);
+  height: calc(100%);
   background-color: white;
   .list-container {
-    height: calc(100% - 42px);
     overflow-y: auto;
   }
   li {
-    line-height: 32px;
-    height: 32px;
+    line-height: $item-height;
+    height: $item-height;
     border-radius: 4px;
     cursor: pointer;
     &:hover {

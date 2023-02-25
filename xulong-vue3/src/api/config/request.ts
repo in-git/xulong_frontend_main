@@ -9,7 +9,8 @@ export class Interceptors {
   constructor() {
 
     this.instance = axios.create({
-      baseURL: "http://192.168.0.166:9020/epts-api",
+      baseURL: "http://47.104.145.175:9020/epts-api",
+      // baseURL: "http://192.168.0.166:9020/epts-api",
       timeout: 10000,
     });
     this.init()
