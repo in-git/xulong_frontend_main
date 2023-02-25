@@ -11,6 +11,8 @@ import checkbox from "./checkbox/index.vue"
 import button from "./button/index.vue"
 import colorInput from "./input/color-input.vue"
 import buttonGroup from "./button/button-group.vue"
+import dragHeader from "./drag/header.vue"
+import dragBox from "./drag/index.vue"
 export let components = [
     icon,
     xdiv,
@@ -23,7 +25,9 @@ export let components = [
     switchIcon,
     button,
     buttonGroup,
-    colorInput
+    colorInput,
+    dragBox,
+    dragHeader
 ]
 
 /**

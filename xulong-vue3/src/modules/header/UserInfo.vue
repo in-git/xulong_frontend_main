@@ -9,6 +9,7 @@
             class="tag"
             v-for="item in userInfo.roles"
             :class="{ primary: item.admin }"
+            :key="item"
           >
             {{ item.roleName }}
           </div>

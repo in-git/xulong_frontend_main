@@ -21,6 +21,7 @@ const props = defineProps({
   color: String,
   dark: Boolean,
   light: Boolean,
+  pointer: Boolean,
   bg: {
     type: Boolean,
     default: false,
@@ -44,6 +45,7 @@ const outerKlass = computed(() => {
     filterBoolean(props.bg, "has-bg"),
     filterBoolean(props.dark, "dark"),
     filterBoolean(props.light, "light"),
+    filterBoolean(props.pointer, "cursor-pointer"),
   ];
 });
 const klass = computed(() => {

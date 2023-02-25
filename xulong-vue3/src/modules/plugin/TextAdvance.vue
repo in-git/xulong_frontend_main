@@ -61,7 +61,7 @@ function onChange() {
   border-radius: $radius-small;
   z-index: 40;
   font-size: 12px;
-  box-shadow: 0 0 25px rgba(128, 128, 128, 0.397);
+  box-shadow: 0 0 25px #80808065;
   .no-content {
     min-height: 200px;
     background-color: #eee;
