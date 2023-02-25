@@ -1,16 +1,6 @@
 <template>
-  <div
-    class="layout-content w-100 relative"
-    @mousedown="mousedown"
-    ref="parentDom"
-    @wheel="wheel"
-  >
-    <div
-      :left="offset.left"
-      :top="offset.top"
-      :style="style"
-      class="canvas relative"
-    >
+  <div class="layout-content w-100 relative" @mousedown="mousedown" ref="parentDom" @wheel="wheel">
+    <div :left="offset.left" :top="offset.top" :style="style" class="canvas relative">
       <div v-show="stageConfig.showRule">
         <HorizontalRule :width="stageConfig.w" />
         <VerticalRule :height="stageConfig.h" />
@@ -19,12 +9,7 @@
       <DragVue :key="updateFlag" />
 
       <!-- 框选区域 -->
-      <div
-        class="selection"
-        :style="selectionStyle"
-        v-show="selectionConfig.show"
-        ref="selection"
-      ></div>
+      <div class="selection" :style="selectionStyle" v-show="selectionConfig.show" ref="selection"></div>
 
       <!-- 拖拽容器，当框选中多个元素后显示 -->
       <div
@@ -185,11 +170,6 @@ const mousedown = (event: MouseEvent) => {
   }
   /* 鼠标拖拽 */
   const mousemove = (evt: MouseEvent) => {
-    /* 当鼠标不在组件中点击才能进行框选 */
-    if (!isInTheDragBox && !allowToSelect && selectionConfig.value.width > 5) {
-      selectionConfig.value.show = true;
-      toggleHandle(false);
-    }
     var mx = Math.abs(evt.x - event.x);
     var my = Math.abs(evt.y - event.y);
     /* shift水平拖拽 */
@@ -197,6 +177,12 @@ const mousedown = (event: MouseEvent) => {
       mouseDirection.value = true;
     } else if (mx > 10 && my < 5) {
       mouseDirection.value = false;
+    }
+
+    /* 当鼠标不在组件中点击才能进行框选 */
+    if (!isInTheDragBox && !allowToSelect && selectionConfig.value.width > 5) {
+      selectionConfig.value.show = true;
+      toggleHandle(false);
     }
 
     /* 整个画布拖拽的逻辑 */

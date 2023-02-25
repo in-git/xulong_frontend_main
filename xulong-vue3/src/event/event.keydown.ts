@@ -83,15 +83,23 @@ var keydown = (e: KeyboardEvent) => {
     !!keyMap[e.key] && keyMap[e.key]();
     if (e.shiftKey && mouseDirection.value) {
         currentShape.value.axis = "y"
+
     } else if (e.shiftKey) {
         currentShape.value.axis = "x"
     }
+    if (e.shiftKey) {
+        currentShape.value.lockAspectRatio = true
+    }
+
 }
 /**
  * todo: 键盘弹起释放事件
  *
  * */
 const keyup = (e: KeyboardEvent) => {
+    if (e.shiftKey) {
+        currentShape.value.lockAspectRatio = false
+    }
     /*ctrlKey键多选 */
     if (!e.ctrlKey && mutipleSelectMode.value) {
         /* 多选模式 */
