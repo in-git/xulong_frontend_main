@@ -38,7 +38,7 @@ import {
   toggleHandle,
 } from "@/store/static/stage";
 import { collide, range } from "@/utils/utils";
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
@@ -94,6 +94,7 @@ const keyup = (e: KeyboardEvent) => {
 
 const wheel = (e: WheelEvent) => {
   e.preventDefault();
+
   dragBoxConfig.value.show = false;
   if (e.deltaY > 0) {
     if (stageConfig.value.scale < 3) {
@@ -108,6 +109,7 @@ const wheel = (e: WheelEvent) => {
   }
   offset.value.ox = e.x;
   offset.value.oy = e.y;
+  setHandleScale();
 };
 
 /* 初始化居中，监听键盘事件 */

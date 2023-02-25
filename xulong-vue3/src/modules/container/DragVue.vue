@@ -92,6 +92,7 @@ import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";
 import { TextType } from "@/store/static/shape.config";
 import { filterBoolean } from "@/utils/utils";
+import { nextTick } from "vue";
 /**
  * todo: 激活触发
  *
@@ -100,7 +101,6 @@ const activated = (item: IShapeProps) => {
   currentShape.value = item;
   var currentDom = document.getElementById(item.id);
   if (!currentDom) return;
-  setHandleScale();
   addIdInSet(item);
   /* 设置成组件模式 */
   setComponentMode();
@@ -118,11 +118,15 @@ const dragging = (x: number, y: number) => {
  *
  * */
 const mouseup = () => {
-  currentShape.value.resizable=true
+  currentShape.value.resizable = true;
+  nextTick(() => {
+    setHandleScale();
+  });
+
   updateShape(currentShape.value);
 };
-function mousedown(){
-  currentShape.value.resizable=false
+function mousedown() {
+  currentShape.value.resizable = false;
 }
 /**
  * todo: 调整大小触发
@@ -134,6 +138,7 @@ const onResize = (left: number, top: number, width: number, height: number) => {
   currentShape.value.w = width;
   /* 这里可能存在问题 */
   currentShape.value.h = height;
+
 };
 </script>
 <script lang="ts">
