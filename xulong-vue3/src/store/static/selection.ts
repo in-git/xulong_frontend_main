@@ -107,39 +107,39 @@ export const fontStyleList = ref([
 export const positionMap = ref([
     {
         title: "左上",
-        value: "flex-q",
+        value: "flex flex-q",
     },
     {
         title: "上中",
-        value: "flex-w",
+        value: "flex flex-w",
     },
     {
         title: "右上",
-        value: "flex-e",
+        value: "flex flex-e",
     },
     {
         title: "中左",
-        value: "flex-a",
+        value: "flex flex-a",
     },
     {
         title: "中",
-        value: "flex-s",
+        value: "flex flex-s",
     },
     {
         title: "中右",
-        value: "flex-d",
+        value: "flex flex-d",
     },
     {
         title: "下左",
-        value: "flex-z",
+        value: "flex flex-z",
     },
     {
         title: "下中",
-        value: "flex-x",
+        value: "flex flex-x",
     },
     {
         title: "下右",
-        value: "flex-c",
+        value: "flex flex-c",
     },
 ])
 

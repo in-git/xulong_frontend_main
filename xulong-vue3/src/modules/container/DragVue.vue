@@ -44,7 +44,6 @@
         v-if="item.type === 'text'"
         :style="getTextStyle(item)"
         data-shape="text"
-        class="flex"
         :class="[item.textPosition]"
         :contenteditable="item.edit"
         @blur="onTextBlur(item.id)"

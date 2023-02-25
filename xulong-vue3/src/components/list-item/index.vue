@@ -35,6 +35,7 @@ export default {
   font-size: 12px;
   flex-wrap: wrap;
   width: 100%;
+  border: 1px solid transparent;
 }
 .list-item-disabled {
   opacity: 0.5;

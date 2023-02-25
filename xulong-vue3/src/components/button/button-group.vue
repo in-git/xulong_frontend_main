@@ -1,6 +1,6 @@
 <template>
   <div class="x-button-group-container">
-    <div class="text-12 text-999">字体大小</div>
+    <div class="text-12 text-999">{{ title }}</div>
     <div class="x-button-group inline-flex">
       <div
         v-for="item,k in data"
@@ -19,6 +19,7 @@ const emits = defineEmits(["update:active", "onSelect"]);
 var props = defineProps({
   data: Array as any,
   active: [Number,String,Object],
+  title:String
 });
 
 function onSelect(item: any) {
