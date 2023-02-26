@@ -62,7 +62,7 @@
       ></x-button-group>
       <hr />
       <x-list-item class="px-2 flex justify-between align-center">
-        <x-button primary> 单行校正</x-button>
+        <x-button primary @click="textCheckout"> 单行校正</x-button>
         <x-button text @click="showTextAdvance = true">
           高级配置
           <x-icon name="arrow-right" color="var(--primary)"></x-icon>

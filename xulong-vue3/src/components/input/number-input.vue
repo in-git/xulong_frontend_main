@@ -76,6 +76,7 @@ export default {
   label {
     display: inline-block;
     color: #aaa;
+    min-width: 16px;
   }
   input {
     background: none;

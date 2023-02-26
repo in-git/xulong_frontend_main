@@ -51,7 +51,7 @@ function onClose() {
 <style lang="scss" scoped>
 .svg-panel {
   position: absolute;
-  width: 500px;
+  width: 200px;
   height: 340px;
   top: -360px;
   left: 50%;
