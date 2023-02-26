@@ -106,8 +106,7 @@ import { showCanvasPanel } from "./panel/bus";
  * */
 const activated = (item: IShapeProps) => {
   currentShape.value = item;
-  var currentDom = document.getElementById(item.id);
-  if (!currentDom) return;
+
   addIdInSet(item);
   /* 设置成组件模式 */
   setComponentMode();

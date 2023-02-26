@@ -40,13 +40,10 @@ export const setHandleScale = () => {
     );
     Array.from(handlers).forEach((dom) => {
         var el = dom as HTMLElement;
-        let size = 12;
-        if (12 / stageConfig.value.scale >= 12) {
-            size = 12;
-        } else {
-            size = 12 / stageConfig.value.scale;
-        }
-        el.style.width = size + "px";
+        let size = 12 /stageConfig.value.scale;
+        console.log(size);
+
+        el.style.width = size + "px ";
         el.style.height = size + "px";
     });
 };
