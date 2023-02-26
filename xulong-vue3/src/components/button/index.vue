@@ -1,5 +1,5 @@
 <template>
-  <div class="x-button px-2 inline-flex flex-s" :class="klass">
+  <div class="x-button px-2 inline-flex flex-s cursor-pointer" :class="klass">
     <button :disabled="disabled">
       <slot></slot>
     </button>
@@ -22,6 +22,7 @@ const props = defineProps({
   block: Boolean,
   link: Boolean,
   text: Boolean,
+  form: Boolean,
 });
 
 const klass = computed(() => {
@@ -33,6 +34,7 @@ const klass = computed(() => {
     filterBoolean(props.block, "block"),
     filterBoolean(props.link, "link"),
     filterBoolean(props.text, "text"),
+    filterBoolean(props.form, "form"),
   ];
 });
 </script>
@@ -112,5 +114,10 @@ export default {
   button {
     color: #666;
   }
+}
+.form{
+  height: $item-height;
+  line-height: $item-height;
+  padding:0 8px;
 }
 </style>

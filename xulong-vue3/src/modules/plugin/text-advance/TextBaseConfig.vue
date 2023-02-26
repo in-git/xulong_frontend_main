@@ -1,7 +1,7 @@
 <template>
   <div>
     <div id="base">
-      <h2 class="px-2 mt-4 mb-2">基础</h2>
+      <h2 class="px-2 mt-2 mb-2">基础</h2>
       <x-dropdown
         class="px-2"
         :list="decorationList"

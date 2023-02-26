@@ -18,7 +18,7 @@
         class="type-content flex-1 h-100 p-2"
         v-if="currentShape.type == 'text'"
       >
-        <x-tab :data="tabList"></x-tab>
+        <!-- <x-tab :data="tabList"></x-tab> -->
 
         <div class="tab-content">
           <!-- 基础配置 -->
@@ -44,16 +44,16 @@ function onChange() {
   unredo.save();
 }
 
-const tabList = ref([
-  {
-    title: "基础设置",
-    href: "#base",
-  },
-  {
-    title: "场景配置",
-    href: "#base",
-  },
-]);
+// const tabList = ref([
+//   {
+//     title: "基础设置",
+//     href: "#base",
+//   },
+//   {
+//     title: "场景配置",
+//     href: "#base",
+//   },
+// ]);
 </script>
 
 <style lang="scss" scoped>
