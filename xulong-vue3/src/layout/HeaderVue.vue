@@ -29,7 +29,7 @@
 
 <script setup lang="ts">
 import UserInfo from "@/modules/header/UserInfo.vue";
-import { getToken } from "@/store/utils/system";
+import { getToken } from "@/store/utils/user";
 import { ref } from "vue";
 import { getUserInfo } from "@/store/utils/user";
 import { showLogin } from "./bus";

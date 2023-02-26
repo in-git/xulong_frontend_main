@@ -1,6 +1,6 @@
 // 首先引入axios和上一步封装的cookie方法
 import { systemStore } from '@/store/modules/system';
-import { getToken, setToken } from '@/store/utils/system';
+import { getToken } from '@/store/utils/user';
 import axios, { AxiosInstance } from "axios";
 
 

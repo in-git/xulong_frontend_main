@@ -5,7 +5,7 @@
         <div
           draggable="true"
           class="pr-2 cursor-pointer pl-4"
-          v-for="(item, k) in parentData"
+          v-for="(item, k) in navList"
           :class="{ active: k == index }"
           @click="selectNav(item, k)"
           @dragstart="dragstart(item, k)"
@@ -31,11 +31,14 @@ export default {
 <script setup lang="ts">
 import { INavType } from "@/interface/component/ITabbar";
 import { defineAsyncComponent, markRaw, onMounted, ref } from "vue";
-
-var parentData = ref([] as Array<any>);
+/* 缓存传进来的值 */
 /* 确定删除 */
-var confirmDelete = ref(false);
-const emit = defineEmits(["update:index", "onDelete", "onAdd"]);
+const emit = defineEmits([
+  "update:index",
+  "onDelete",
+  "onAdd",
+  "update:navList",
+]);
 function cancelEvent(e: DragEvent) {
   e.preventDefault();
 }
@@ -45,24 +48,20 @@ function cancelEvent(e: DragEvent) {
  * */
 function dragstart(item: INavType, index: number) {
   const e = event as DragEvent;
-  e.dataTransfer?.setData("nav-data", JSON.stringify(item));
-
+  e.dataTransfer?.setData("nav-item", JSON.stringify(item));
   emit("onDelete", item, index);
 }
 
 /**
  * todo: 放下，执行添加操作
+ * 并且删除一个节点
  *
  * */
 function onDrop() {
   const e = event as DragEvent;
   if (!e.dataTransfer) return;
-  var data = JSON.parse(e.dataTransfer.getData("nav-data"));
-  parentData.value?.push(data);
-  emit("onAdd", data);
-  // parentData.value = parentData.value.filter((e) => {
-  //   return e != data;
-  // });
+  var item = JSON.parse(e.dataTransfer.getData("nav-item"));
+  emit("onAdd", item);
 }
 const component = ref();
 const props = defineProps({
@@ -83,7 +82,6 @@ onMounted(() => {
   component.value = markRaw(
     defineAsyncComponent(() => import("../../modules/" + componentPath))
   );
-  parentData.value = props.navList;
 });
 const selectNav = (item: INavType, k: number) => {
   emit("update:index", k);
@@ -97,6 +95,8 @@ const selectNav = (item: INavType, k: number) => {
 .sidebar-header {
   line-height: $line-height;
 
+  min-width: 180px;
+  white-space: nowrap;
   .border-bottom {
     border-bottom: 1px solid #eee;
   }
