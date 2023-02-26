@@ -41,8 +41,6 @@ export const setHandleScale = () => {
     Array.from(handlers).forEach((dom) => {
         var el = dom as HTMLElement;
         let size = 12 /stageConfig.value.scale;
-        console.log(size);
-
         el.style.width = size + "px ";
         el.style.height = size + "px";
     });

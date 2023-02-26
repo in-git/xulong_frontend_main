@@ -1,20 +1,33 @@
 <template>
-  <div class="layout-content w-100 relative" @mousedown="mousedown" @wheel="wheel">
+  <div
+    class="layout-content w-100 relative"
+    @mousedown="mousedown"
+    @wheel="wheel"
+  >
     <div :style="style" class="canvas relative">
       <!--  -->
       <div v-show="stageConfig.showRule">
         <HorizontalRule :width="stageConfig.w" />
         <VerticalRule :height="stageConfig.h" />
       </div>
-
+      <!-- 边界出问题了，来看这里 -->
       <DragVue :key="updateFlag" />
 
       <!-- 框选区域 -->
-      <div class="selection" :style="selectionStyle" v-show="selectionConfig.show" ref="selection"></div>
+      <div
+        class="selection"
+        :style="selectionStyle"
+        v-show="selectionConfig.show"
+        ref="selection"
+      ></div>
 
       <!-- 拖拽容器，当框选中多个元素后显示 -->
-      <div :style="containerStyle" v-show="dragBoxConfig.show" class="drag-container" @mousedown="containerMousedown">
-      </div>
+      <div
+        :style="containerStyle"
+        v-show="dragBoxConfig.show"
+        class="drag-container"
+        @mousedown="containerMousedown"
+      ></div>
     </div>
   </div>
 </template>
@@ -105,8 +118,8 @@ const wheel = (e: WheelEvent) => {
   }
   offset.value.ox = e.x;
   offset.value.oy = e.y;
-  setHandleScale();
-  setChildCenter()
+
+  setChildCenter();
 };
 
 /* 初始化居中，监听键盘事件 */
@@ -122,7 +135,6 @@ onUnmounted(() => {
   window.removeEventListener("keydown", keydown);
   window.removeEventListener("keydown", keyup);
 });
-
 
 /**
  * todo: 框选逻辑
@@ -335,15 +347,15 @@ const containerMousedown = (event: MouseEvent) => {
         cx,
         minx,
         stageConfig.value.w -
-        width / stageConfig.value.scale +
-        offsetList[index].ox
+          width / stageConfig.value.scale +
+          offsetList[index].ox
       );
       current.y = range(
         cy,
         miny,
         stageConfig.value.h -
-        height / stageConfig.value.scale +
-        offsetList[index].oy
+          height / stageConfig.value.scale +
+          offsetList[index].oy
       );
     });
   };
@@ -405,8 +417,9 @@ const containerStyle = computed(() => {
  * */
 watch(
   stageConfig,
-  () => {
+  (nval) => {
     updateFlag.value++;
+    setHandleScale();
   },
   {
     deep: true,

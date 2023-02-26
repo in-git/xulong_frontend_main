@@ -1,49 +1,31 @@
 <template>
   <div class="layout-sidebar relative h-100">
     <div class="left-divider" @mousedown="mousedown"></div>
-    <x-tabbar
-      :navList="navList"
-      v-model:component="currentComponent"
-      class="mt-2"
-      v-model:index="index"
-    ></x-tabbar>
+    <x-tabbar :navList="navList" class="mt-2" v-model:index="index"></x-tabbar>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, markRaw } from "vue";
-import SidebarLayer from "@/modules/sidebar/SidebarLayer.vue";
-import SidebarAsstes from "@/modules/sidebar/SidebarAsstes.vue";
-import { INavType } from "@/interface/component/ITabbar";
-var index= ref(0)
+var index = ref(0);
 /* 当前激活的选项 */
-var currentComponent = markRaw(SidebarLayer);
 
-const navList = ref<Array<INavType>>([
+const navList = ref([
   {
     title: "图层",
-    component: markRaw(SidebarLayer),
+    component: "sidebar/SidebarLayer.vue",
     icon: "layers",
     active: true,
   },
   {
     title: "资源",
-    component: markRaw(SidebarAsstes),
+    component: "sidebar/SidebarAsstes.vue",
     icon: "cloud",
     active: false,
   },
 ]);
 
 const emits = defineEmits(["update:leftFlex"]);
-/**
- * todo: 点击选择时，切换组件和菜单
- *
- * */
-const selectNav = (item: INavType) => {
-  navList.value.forEach((item) => (item.active = false));
-  item.active = true;
-  currentComponent = item.component;
-};
 const props = defineProps({
   leftFlex: {
     type: Number,
