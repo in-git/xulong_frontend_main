@@ -6,7 +6,7 @@
       <!-- 内容区 -->
       <ContentVue class="flex-1" />
       <PropsVue :style="{ width: rightFlex + 'px' }" v-model:rightFlex="rightFlex" />
-      <ShapeTools />
+      <!-- <ShapeTools /> -->
       <PreviewVue v-if="showPreview" />
       <LoginVue v-show="showLogin" />
       <PluginVue />
@@ -21,7 +21,6 @@ import PreviewVue from "./PreviewVue.vue";
 import SidebarVue from "./SidebarVue.vue";
 import PropsVue from "./PropsVue.vue";
 import { ref } from "vue";
-import ShapeTools from "@/modules/container/ShapeTools.vue";
 import { showPreview, showLogin } from "./bus";
 import LoginVue from "./LoginVue.vue";
 import PluginVue from "./PluginVue.vue";

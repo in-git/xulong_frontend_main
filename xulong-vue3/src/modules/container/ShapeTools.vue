@@ -19,7 +19,12 @@
       </li>
     </ul>
     <!-- 各种图形 -->
-    <component :is="showShapeComponents" v-show="!!showShapeComponents"></component>
+    <div data-shape>
+      <component
+        :is="showShapeComponents"
+        v-show="!!showShapeComponents"
+      ></component>
+    </div>
   </div>
 </template>
 
@@ -27,12 +32,16 @@
 import { showLogin, showPreview } from "@/layout/bus";
 import { getUserInfo } from "@/store/utils/user";
 import { markRaw, ref } from "vue";
-import { createCanvas, createSVG ,createText} from '@/store/events/shape.create';
-import { IShapeNavConfigProps, ShapeTypeEnum } from '@/interface/shape/IShape';
-import { createRect } from '@/store/events/shape.create';
-import { reactive } from 'vue';
-import SvgPanelVue from './panel/SvgPanel.vue';
-import { showCanvasPanel, showShapeComponents } from './panel/bus';
+import {
+  createCanvas,
+  createSVG,
+  createText,
+} from "@/store/events/shape.create";
+import { IShapeNavConfigProps, ShapeTypeEnum } from "@/interface/shape/IShape";
+import { createRect } from "@/store/events/shape.create";
+import { reactive } from "vue";
+import SvgPanelVue from "./panel/SvgPanel.vue";
+import { showCanvasPanel, showShapeComponents } from "./panel/bus";
 
 /**
  * todo: 选择触发
@@ -49,8 +58,8 @@ const selectNav = (item: IShapeNavConfigProps) => {
 const preview = () => {
   if (getUserInfo()) {
     showPreview.value = true;
-  }else{
-    showLogin.value=true
+  } else {
+    showLogin.value = true;
   }
 };
 
@@ -85,7 +94,7 @@ const allShapeNav = reactive([
     hotkey: "CTRL + Q",
     showSubItems: false,
     event() {
-      showShapeComponents.value= markRaw(SvgPanelVue)
+      showShapeComponents.value = markRaw(SvgPanelVue);
     },
   },
   {
@@ -96,7 +105,7 @@ const allShapeNav = reactive([
     hotkey: "CTRL + Q",
     showSubItems: false,
     event() {
-      showCanvasPanel.value=true
+      showCanvasPanel.value = true;
     },
   },
 ]);
@@ -119,23 +128,7 @@ const allShapeNav = reactive([
       text-align: center;
     }
   }
-  .sub-list {
-    position: absolute;
-    bottom: calc(100%);
-    background-color: #1f1f1f;
-    line-height: 42px;
-    text-align: left;
-    color: white;
-    overflow: hidden;
-    border-radius: $radius-small;
-    width: 200px;
-    z-index: 10;
-    div {
-      &:hover {
-        background-color: #3d3d3d;
-      }
-    }
-  }
+
   .save {
     background-color: $primary;
     color: white;
