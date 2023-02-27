@@ -1,8 +1,8 @@
 <template>
-  <div class="h-100 image-container">
+  <div class="h-100 image-container relative">
     <div class="flex-1 flex gr-1 flex-col h-100 px-2">
       <div class="w-100 py-2">
-        <div class="flex justify-between">
+        <div class="flex justify-between container-header py-2 px-4">
           <div class="text-14">模板名</div>
           <div class="flex gc-4 text-999">
             <div class="text-12">尺寸信息</div>
@@ -10,32 +10,52 @@
           </div>
         </div>
       </div>
-      <div class="image flex-1"></div>
-      <div class="preview-actions flex align-center mb-2 justify-right">
-        <x-button>
-          下发
-        </x-button>
+      <div class="image flex-1 px-4 mb-2">
+        <div class="preview-actions flex align-center justify-right gc-2">
+          <div>
+            <x-icon name="save" pointer bg></x-icon>
+          </div>
+          <div class="dispatch cursor-pointer">保存</div>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
-<script setup lang="ts">
-
-</script>
+<script setup lang="ts"></script>
 
 <style lang="scss" scoped>
 .image-container {
   background-color: #f8f8f8;
   color: black;
+  .container-header {
+    background-color: white;
+  }
+  .dispatch {
+    background-color: $primary;
+    width: 60px;
+    border-radius: 4px;
+    text-align: center;
+    color: white;
+    height: 24px;
+    line-height: 24px;
+  }
   .image {
     width: 100%;
-    min-height: 300px;
     border: 1px solid #eee;
     background-color: #eee;
   }
   .preview-actions {
-    height: 32px;
+    height: 36px;
+    line-height: 36px;
+    background-color: white;
+    width: 200px;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    padding: 0 20px;
+    transform: translateX(-50%);
+    border-radius: 20px;
   }
 }
 </style>
