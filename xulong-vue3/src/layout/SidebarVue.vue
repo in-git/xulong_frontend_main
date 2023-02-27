@@ -4,7 +4,6 @@
     <tabbar
       v-model:navList="comNavList"
       class="mt-2"
-      v-model:index="tabbarLeftIndex"
       @onChange="setLeftComponent"
       :component="tabbarLeftComponent"
       @onAdd="onAdd"
@@ -17,7 +16,6 @@ import { addLeftNav, getLeftNav } from "@/store/utils/system";
 import { ref, markRaw, computed, onMounted } from "vue";
 import tabbar from "@/modules/components/tabbar/index.vue";
 import {
-  tabbarLeftIndex,
   tabbarLeftComponent,
   setLeftComponent,
 } from "@/modules/components/tabbar/bus";
@@ -62,7 +60,7 @@ const mousedown = (e: MouseEvent) => {
  *
  * */
 const onAdd = (item: INavType) => {
-  addLeftNav(item)
+  addLeftNav(item);
 };
 const comNavList = computed(() => {
   return getLeftNav();

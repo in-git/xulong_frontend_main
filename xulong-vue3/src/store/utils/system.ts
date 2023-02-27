@@ -26,6 +26,7 @@ export const addRightNav = (item: INavType) => {
     if (canDelete) {
         right.value.push(item)
     }
+    /* 切换组件，将当前组件设为默认状态 */
 }
 
 /**

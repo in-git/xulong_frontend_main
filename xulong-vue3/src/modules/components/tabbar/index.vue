@@ -4,9 +4,9 @@
       <div class="flex border-bottom" @drop="onDrop" @dragover="cancelEvent">
         <div
           draggable="true"
-          class="pr-2 cursor-pointer pl-4"
+          class="px-4 cursor-pointer"
           v-for="(item, k) in navList"
-          :class="{ active: k == index }"
+          :class="{ active: item.component == component }"
           @click="selectNav(item, k)"
           @dragstart="dragstart(item, k)"
           :key="k"
@@ -20,6 +20,10 @@
 </template>
 
 <script setup lang="ts">
+/**
+ * todo: 有逻辑待处理,当拖拽完成后，需要将当前组件面板更新到剩下的那个组件
+ *
+ * */
 import { INavType } from "@/interface/component/ITabbar";
 import { defineAsyncComponent, markRaw, onMounted, onUpdated, ref } from "vue";
 import SidebarLayer from "@/modules/sidebar/SidebarLayer.vue";
@@ -70,13 +74,11 @@ function onDrop() {
   });
   console.log(isExist);
 
-  if (isExist>-1) {
-    console.log("拖拽自己");
+  if (isExist > -1) {
     return;
   }
   emit("onAdd", item);
 }
-const component: any = ref();
 const props = defineProps({
   navList: {
     type: Array<INavType>,
