@@ -20,6 +20,8 @@ export const stageConfig = ref<IStage>({
 /* 属性显示的模式，用于切换组件属性和画布属性 */
 const COMPONENTS_MODE = false;
 const STAGE_MODE = true
+/* 更新父容器，不然拖拽出bug */
+export const updateStage = ref(0)
 export const viewMode = ref(STAGE_MODE)
 /* 设成画布模式 */
 export const setStageMode = () => {
@@ -40,7 +42,7 @@ export const setHandleScale = () => {
     );
     Array.from(handlers).forEach((dom) => {
         var el = dom as HTMLElement;
-        let size = 12 /stageConfig.value.scale;
+        let size = 12 / stageConfig.value.scale;
         el.style.width = size + "px ";
         el.style.height = size + "px";
     });
@@ -97,6 +99,7 @@ export const setStageSize = (w: number, h: number, scale: number) => {
     stageConfig.value.h = h
     stageConfig.value.scale = scale
     setChildCenter()
+    updateStage.value++
 }
 
 /* 计算合适的尺寸 */
@@ -104,10 +107,10 @@ export const setPerfectScale = () => {
     var parent = document.querySelector(".layout-content")
     if (!parent) return;
     var parentRect = parent.getBoundingClientRect();
-    var wRatio =  parentRect.width * .6;
-    var hRatio =  parentRect.height * .6
-    var perfectSize = stageConfig.value.w>stageConfig.value.h?wRatio:hRatio
+    var wRatio = parentRect.width * .6;
+    var hRatio = parentRect.height * .6
+    var perfectSize = stageConfig.value.w > stageConfig.value.h ? wRatio : hRatio
     let ratio = perfectSize / stageConfig.value.w
-    stageConfig.value.scale= ratio
+    stageConfig.value.scale = ratio
     setChildCenter()
 }

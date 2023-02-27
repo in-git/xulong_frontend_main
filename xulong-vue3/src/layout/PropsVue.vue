@@ -78,7 +78,7 @@ const comNavList = computed(() => {
 <style lang="scss" scoped>
 .layout-props {
   background-color: white;
-
+min-width: 260px;
   .right-divider {
     height: 100%;
     background-color: #eee;

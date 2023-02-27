@@ -47,7 +47,7 @@
 <script lang="ts" setup>
 import { setChildCenter, setGhostHandle, setPerfectScale, setStageSize, stageConfig } from "@/store/static/stage";
 import { colorList, deviceColorList, smartDevice } from "@/store/static/selection";
-import { computed, onMounted, ref, watch } from "vue";
+import {  onMounted, ref, watch } from "vue";
 
 var w = ref(0);
 onMounted(() => {

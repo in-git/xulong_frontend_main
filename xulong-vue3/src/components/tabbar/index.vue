@@ -63,7 +63,7 @@ function onDrop() {
   var item = JSON.parse(e.dataTransfer.getData("nav-item"));
   emit("onAdd", item);
 }
-const component = ref();
+const component: any = ref();
 const props = defineProps({
   navList: {
     type: Array<INavType>,
@@ -78,10 +78,8 @@ const props = defineProps({
   },
 });
 onMounted(() => {
-  var componentPath = props.navList[props.index].component;
-  component.value = markRaw(
-    defineAsyncComponent(() => import("../../modules/" + componentPath))
-  );
+  var path = "../../modules/" + props.navList[props.index].component;
+  component.value = markRaw(defineAsyncComponent(() => import(path)));
 });
 const selectNav = (item: INavType, k: number) => {
   emit("update:index", k);

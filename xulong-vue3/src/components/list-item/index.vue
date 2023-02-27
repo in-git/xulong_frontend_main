@@ -1,5 +1,5 @@
 <template>
-  <div class="list-item flex-wrap align-center" :class="klass">
+  <div class="list-item align-center" :class="klass">
     <slot></slot>
   </div>
 </template>
@@ -33,8 +33,7 @@ export default {
 .list-item {
   line-height: $item-height;
   font-size: 12px;
-  flex-wrap: wrap;
-  width: 100%;
+  white-space:initial ;
   border: 1px solid transparent;
 }
 .list-item-disabled {

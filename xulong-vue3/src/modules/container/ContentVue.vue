@@ -11,7 +11,7 @@
         <VerticalRule :height="stageConfig.h" />
       </div>
       <!-- 边界出问题了，来看这里 -->
-      <DragVue :key="updateFlag" />
+      <DragVue :key="updateStage" />
 
       <!-- 框选区域 -->
       <div
@@ -48,14 +48,13 @@ import {
   setStageMode,
   stageConfig,
   toggleHandle,
+  updateStage,
 } from "@/store/static/stage";
 import { collide, range } from "@/utils/utils";
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
-
-const updateFlag = ref(0);
 
 const offset = ref({
   // left: 0,
@@ -119,7 +118,7 @@ const wheel = (e: WheelEvent) => {
   offset.value.ox = e.x;
   offset.value.oy = e.y;
 
-  setChildCenter();
+  // setChildCenter();
 };
 
 /* 初始化居中，监听键盘事件 */
@@ -417,8 +416,7 @@ const containerStyle = computed(() => {
  * */
 watch(
   stageConfig,
-  (nval) => {
-    updateFlag.value++;
+  () => {
     setHandleScale();
   },
   {
