@@ -10,4 +10,4 @@ declare module 'dyno-item' {
   const component: DefineComponent<{}, {}, any>
   export default component
 }
-declare var DynoItem: any
+declare const require: any

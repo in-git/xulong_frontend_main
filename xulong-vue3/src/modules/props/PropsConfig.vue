@@ -7,6 +7,8 @@
     </x-collapse>
     <!-- 动态组件 -->
     <DynamicComponent />
+
+
   </div>
 </template>
 

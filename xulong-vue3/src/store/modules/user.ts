@@ -3,7 +3,9 @@ import { defineStore } from "pinia";
 export const userStore = defineStore("user", {
     state: () => {
         return {
-            userInfo: null as any
+            userInfo: null as any,
+            /* 用户的token */
+            token: ""
         };
     },
     persist: true,

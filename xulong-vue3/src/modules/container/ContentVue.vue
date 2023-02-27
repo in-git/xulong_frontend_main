@@ -2,20 +2,15 @@
   <div
     class="layout-content w-100 relative"
     @mousedown="mousedown"
-    ref="parentDom"
     @wheel="wheel"
   >
-    <div
-      :left="offset.left"
-      :top="offset.top"
-      :style="style"
-      class="canvas relative"
-    >
+    <div :style="style" class="canvas relative">
+      <!--  -->
       <div v-show="stageConfig.showRule">
         <HorizontalRule :width="stageConfig.w" />
         <VerticalRule :height="stageConfig.h" />
       </div>
-
+      <!-- 边界出问题了，来看这里 -->
       <DragVue :key="updateFlag" />
 
       <!-- 框选区域 -->
@@ -47,13 +42,15 @@ import {
   selectSet,
 } from "@/store/static/shapes";
 import {
+  offsetDom,
+  setChildCenter,
   setHandleScale,
   setStageMode,
   stageConfig,
   toggleHandle,
 } from "@/store/static/stage";
 import { collide, range } from "@/utils/utils";
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
@@ -61,11 +58,9 @@ import VerticalRule from "./rules/VerticalRule.vue";
 const updateFlag = ref(0);
 
 const offset = ref({
-  left: 0,
-  /* 偏移量 */
-  top: 0,
-  /* 子组件最大能拖拽到的值 */
-  maxWidth: 0,
+  // left: 0,
+  // /* 偏移量 */
+  // top: 0,
   /* 偏移原点 */
   ox: 0,
   oy: 0,
@@ -90,7 +85,6 @@ const selectionConfig = ref({
  *
  * */
 
-const parentDom = ref();
 const keydown = (e: KeyboardEvent) => {
   if (e.key == " ") {
     stageConfig.value.draggable = true;
@@ -109,6 +103,7 @@ const keyup = (e: KeyboardEvent) => {
 
 const wheel = (e: WheelEvent) => {
   e.preventDefault();
+
   dragBoxConfig.value.show = false;
   if (e.deltaY > 0) {
     if (stageConfig.value.scale < 3) {
@@ -123,13 +118,13 @@ const wheel = (e: WheelEvent) => {
   }
   offset.value.ox = e.x;
   offset.value.oy = e.y;
+
+  setChildCenter();
 };
 
 /* 初始化居中，监听键盘事件 */
 onMounted(() => {
   /* 设置父容器的基本信息 */
-  var parent = parentDom.value as HTMLDivElement;
-  if (!parent) return;
   setChildCenter();
   setHandleScale();
   window.addEventListener("keydown", keydown);
@@ -140,17 +135,6 @@ onUnmounted(() => {
   window.removeEventListener("keydown", keydown);
   window.removeEventListener("keydown", keyup);
 });
-/**
- * todo: 设置子元素居中
- *
- * */
-const setChildCenter = () => {
-  var parent = parentDom.value as HTMLDivElement;
-  if (!parent) return;
-  var parentRect = parent.getBoundingClientRect();
-  offset.value.left = parentRect.width / 2 - stageConfig.value.w / 2;
-  offset.value.top = parentRect.height / 2 - stageConfig.value.h / 2;
-};
 
 /**
  * todo: 框选逻辑
@@ -159,8 +143,8 @@ const setChildCenter = () => {
 const mousedown = (event: MouseEvent) => {
   toggleHandle(true);
   /* 释放手柄 */
-  let ox = event.x - offset.value.left;
-  let oy = event.y - offset.value.top;
+  let ox = event.x - offsetDom.value.left;
+  let oy = event.y - offsetDom.value.top;
   var target = event.target as HTMLElement;
   var isInTheDragBox = target.closest("[data-shape]");
   var allowToSelect = target.closest(".drag-container");
@@ -185,11 +169,6 @@ const mousedown = (event: MouseEvent) => {
   }
   /* 鼠标拖拽 */
   const mousemove = (evt: MouseEvent) => {
-    /* 当鼠标不在组件中点击才能进行框选 */
-    if (!isInTheDragBox && !allowToSelect && selectionConfig.value.width > 5) {
-      selectionConfig.value.show = true;
-      toggleHandle(false);
-    }
     var mx = Math.abs(evt.x - event.x);
     var my = Math.abs(evt.y - event.y);
     /* shift水平拖拽 */
@@ -199,10 +178,16 @@ const mousedown = (event: MouseEvent) => {
       mouseDirection.value = false;
     }
 
+    /* 当鼠标不在组件中点击才能进行框选 */
+    if (!isInTheDragBox && !allowToSelect && selectionConfig.value.width > 5) {
+      selectionConfig.value.show = true;
+      toggleHandle(false);
+    }
+
     /* 整个画布拖拽的逻辑 */
     if (stageConfig.value.draggable) {
-      offset.value.top = evt.y - oy;
-      offset.value.left = evt.x - ox;
+      offsetDom.value.top = evt.y - oy;
+      offsetDom.value.left = evt.x - ox;
     } else {
       /* 框选的逻辑 */
       var offsetX = evt.x - event.x;
@@ -402,8 +387,8 @@ const style = computed(() => {
   return {
     width: stageConfig.value.w + "px",
     height: stageConfig.value.h + "px",
-    left: offset.value.left / stageConfig.value.scale + "px",
-    top: offset.value.top / stageConfig.value.scale + "px",
+    left: offsetDom.value.left / stageConfig.value.scale + "px",
+    top: offsetDom.value.top / stageConfig.value.scale + "px",
     zoom: stageConfig.value.scale,
     backgroundColor: stageConfig.value.backgroundColor,
   };
@@ -432,8 +417,9 @@ const containerStyle = computed(() => {
  * */
 watch(
   stageConfig,
-  () => {
+  (nval) => {
     updateFlag.value++;
+    setHandleScale();
   },
   {
     deep: true,
@@ -449,10 +435,12 @@ watch(
   overflow: hidden;
   width: 100%;
 }
+
 .canvas {
   position: absolute;
   box-shadow: 0 0 5px gray;
 }
+
 // 框选样式
 .selection,
 .drag-container {
@@ -461,8 +449,9 @@ watch(
   position: fixed;
   z-index: 50;
 }
+
 .drag-container {
   position: absolute;
-  z-index: 50;
+  z-index: 40;
 }
 </style>

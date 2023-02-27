@@ -41,7 +41,7 @@
 
 <script setup lang="ts">
 import { getUserProfile, login } from "@/api/service/user";
-import { clearToken, getToken, setToken } from "@/store/utils/system";
+import { clearToken, getToken, setToken } from "@/store/utils/user";
 import { setUserInfo } from "@/store/utils/user";
 import { ref } from "vue";
 import { showLogin } from "./bus";
@@ -97,11 +97,12 @@ const loginIn = async () => {
     background-color: white;
     padding: 16px 0;
     input {
+      padding: 0;
       border: transparent 1px solid;
       background-color: #eee;
       text-align: center;
       width: 100%;
-      line-height: 32px;
+      line-height: $item-height;
       color: #777;
       border-radius: $radius-small;
       &:active,
@@ -111,7 +112,7 @@ const loginIn = async () => {
       }
     }
     .login-button {
-      line-height: 32px;
+      line-height: $item-height;
       width: 100%;
       background-color: $primary;
       text-align: center;
@@ -128,8 +129,8 @@ const loginIn = async () => {
     }
   }
   .logo {
-    width: 100px;
-    height: 100px;
+    width: 80px;
+    height: 80px;
     background-color: #eee;
     margin: 0 auto;
     border-radius: 50%;

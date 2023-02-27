@@ -3,7 +3,11 @@
     <x-collapse expand title="专有配置">
       <x-list-item>
         <!-- 编辑区域 -->
-        <textarea placeholder="在这里输入文字" class="textarea mt-2" v-model="currentShape.text"></textarea>
+        <textarea
+          placeholder="在这里输入文字"
+          class="textarea mt-2"
+          v-model="currentShape.text"
+        ></textarea>
       </x-list-item>
       <x-dropdown
         class="px-2"
@@ -27,13 +31,39 @@
         v-model:value="currentShape.fontFamily"
       ></x-dropdown>
       <x-list-item>
-        <x-checkbox @onChange="onChange" title="超出隐藏" v-model:value="currentShape.overflow"></x-checkbox>
-        <x-checkbox @onChange="onChange" title="超出换行" v-model:value="currentShape.wrap"></x-checkbox>
-        <x-checkbox @onChange="onChange" title="加粗" v-model:value="currentShape.bold"></x-checkbox>
+        <x-checkbox
+          @onChange="onChange"
+          title="超出隐藏"
+          v-model:value="currentShape.overflow"
+        ></x-checkbox>
+        <x-checkbox
+          @onChange="onChange"
+          title="换行"
+          v-model:value="currentShape.wrap"
+        ></x-checkbox>
+        <x-checkbox
+          @onChange="onChange"
+          title="加粗"
+          v-model:value="currentShape.bold"
+        ></x-checkbox>
       </x-list-item>
+
+      <x-button-group
+        title="字体大小"
+        class="px-2"
+        v-model:active="currentShape.fontSize"
+        :data="sizeList"
+      ></x-button-group>
+      <x-button-group
+        title="对齐"
+        class="px-2"
+        v-model:active="currentShape.textPosition"
+        :data="positionMap"
+      ></x-button-group>
+      <hr />
       <x-list-item class="px-2 flex justify-between align-center">
-        <x-button primary @click="textCheckout">单行校正</x-button>
-        <x-button text>
+        <x-button primary @click="textCheckout"> 单行校正</x-button>
+        <x-button text @click="showTextAdvance = true">
           高级配置
           <x-icon name="arrow-right" color="var(--primary)"></x-icon>
         </x-button>
@@ -47,10 +77,40 @@ import { colorList, fontFamilyList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
 import { getTextDomRect } from "@/utils/dom.utils";
+import { ref } from "vue";
+import { showTextAdvance } from "../../plugin/bus";
 function onChange() {
   unredo.save();
 }
+const sizeList = ref([
+  {
+    title: "大",
+    value: "20",
+  },
+  {
+    title: "中",
+    value: "14",
+  },
+  {
+    title: "小",
+    value: "12",
+  },
+]);
 
+const positionMap = ref([
+  {
+    title: "左",
+    value: "text-left",
+  },
+  {
+    title: "中",
+    value: "text-center",
+  },
+  {
+    title: "右",
+    value: "text-right",
+  },
+]);
 function textCheckout() {
   var rect = getTextDomRect(currentShape.value as any);
   currentShape.value.w = rect.width;

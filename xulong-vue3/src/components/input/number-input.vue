@@ -21,15 +21,15 @@ import { nanoid } from "nanoid";
 import { ref, watch } from "vue";
 const emits = defineEmits(["update:value", "onChange"]);
 const props = defineProps({
-  value: Number,
+  value: [Number,String],
   title: String,
   disabled: Boolean,
   min: {
-    type: Number,
+    type: [Number,String],
     default: 0,
   },
   max: {
-    type: Number,
+    type:  [Number,String],
     default: 1200,
   },
 });
@@ -63,9 +63,10 @@ export default {
 
 <style lang="scss" scoped>
 .x-number-input {
+  vertical-align:middle;
   .inner {
     border: 1px solid transparent;
-    line-height: $form-height;
+    line-height: $item-height;
     border-radius: $radius-small;
     white-space: nowrap;
     &:hover {
@@ -75,7 +76,7 @@ export default {
   label {
     display: inline-block;
     color: #aaa;
-    width: 12px;
+    min-width: 16px;
   }
   input {
     background: none;
@@ -85,7 +86,7 @@ export default {
     font-size: 12px;
     padding: 0;
     padding-left: 8px;
-    &:active {
+    &:hover {
       border: none;
       outline: none;
     }

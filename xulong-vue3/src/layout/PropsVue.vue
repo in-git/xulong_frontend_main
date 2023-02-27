@@ -2,30 +2,24 @@
   <div class="layout-props relative">
     <!-- 分隔线 -->
     <div class="right-divider" @mousedown="mousedown"></div>
-    <x-tabbar class="mt-2" :navList="navList" v-model:index="index" :key="index"></x-tabbar>
+    <x-tabbar
+      class="mt-2"
+      :navList="comNavList"
+      v-model:index="index"
+      :key="index"
+      @onAdd="onAdd"
+    ></x-tabbar>
   </div>
 </template>
 
 <script setup lang="ts">
-import { markRaw, ref, watch } from "vue";
-import StageConfigVue from "@/modules/props/StageConfig.vue";
-import PropsConfig from "@/modules/props/PropsConfig.vue";
+import { computed, markRaw, ref, watch } from "vue";
 import { INavType } from "@/interface/component/ITabbar";
 import { viewMode } from "@/store/static/stage";
+import { addRightNav, getRightNav } from "@/store/utils/system";
 const emits = defineEmits(["update:rightFlex"]);
 const index = ref(0);
-const navList = ref<Array<INavType>>([
-  {
-    title: "常用配置",
-    component: markRaw(StageConfigVue),
-    active: true,
-  },
-  {
-    title: "组件配置",
-    component: markRaw(PropsConfig),
-    active: false,
-  },
-]);
+
 const props = defineProps({
   rightFlex: {
     type: Number,
@@ -55,6 +49,15 @@ const mousedown = (e: MouseEvent) => {
   window.addEventListener("mouseup", mouseup);
 };
 /**
+ * todo: 拖拽放下的时候，进行
+ *  1.从右边删除一个节点
+ *  2.将新的节点添加到现在这个位置
+ *
+ * */
+function onAdd(item: any) {
+  addRightNav(item);
+}
+/**
  * todo: watch
  *
  * */
@@ -67,6 +70,9 @@ watch(
     immediate: true,
   }
 );
+const comNavList = computed(() => {
+  return getRightNav();
+});
 </script>
 
 <style lang="scss" scoped>

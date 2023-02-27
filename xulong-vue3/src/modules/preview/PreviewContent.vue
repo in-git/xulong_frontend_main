@@ -12,13 +12,17 @@
       </div>
       <div class="image flex-1"></div>
       <div class="preview-actions flex align-center mb-2 justify-right">
-        <x-button dark>下发</x-button>
+        <x-button>
+          下发
+        </x-button>
       </div>
     </div>
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+
+</script>
 
 <style lang="scss" scoped>
 .image-container {

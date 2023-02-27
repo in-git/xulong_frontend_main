@@ -1,28 +1,43 @@
+import { INavType } from '@/interface/component/ITabbar'
 import { storeToRefs } from 'pinia'
 import { systemStore } from '../modules/system'
-
 /**
- * todo: 设置token
+ * todo: 获取左边的导航
  *
  * */
-export const setToken = (token: string) => {
-    var store = storeToRefs(systemStore())
-    store.token.value = token
+export const getLeftNav = () => {
+    return storeToRefs(systemStore()).leftNav.value
+}
+/**
+ * todo: 获取右边的导航
+ *
+ * */
+export const getRightNav = () => {
+    return storeToRefs(systemStore()).rightNav.value
+}
+export const addRightNav = (item: INavType) => {
+    var right = storeToRefs(systemStore()).rightNav
+    right.value.push(item)
+    delLeftNavById(item.id)
+}
+/**
+ * todo: 根据ID删除左边的导航，
+ *
+ * */
+export const delLeftNavById = (id: string) => {
+    var left = storeToRefs(systemStore()).leftNav
+    left.value = left.value.filter(e => {
+        return e.id !== id
+    })
 }
 
 /**
- * todo: 导出token
+ * todo: 根据ID删除右边的导航
  *
  * */
-export const getToken = () => {
-    return storeToRefs(systemStore()).token.value
-}
-
-/**
- * todo: 清空token
- *
- * */
-export const clearToken = ()=>{
-    var store = storeToRefs(systemStore())
-    store.token.value = ""
+export const delRightNavById = (id: string) => {
+    var right = storeToRefs(systemStore()).rightNav
+    right.value = right.value.filter(e => {
+        return e.id !== id
+    })
 }

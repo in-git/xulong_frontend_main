@@ -20,6 +20,7 @@ export enum IType {
     RECT = "rect",
     TEXT = "text",
     SVG = "svg",
+    CANVAS = "canvas",
     NULL=""
 }
 export interface IStage {

@@ -1,4 +1,6 @@
 import { ref } from 'vue';
+
+/* 组件遗憾色列表 */
 export const colorList = ref([
     {
         title: "白色",
@@ -17,7 +19,7 @@ export const colorList = ref([
         value: "transparent",
     },
 ])
-
+/* 设备颜色列表 */
 export const deviceColorList = ref([
     {
         title: "黑白",
@@ -32,7 +34,7 @@ export const deviceColorList = ref([
         value: "黑白黄",
     },
 ])
-
+/* 字体列表 */
 export const fontFamilyList = ref([
     {
         title: "微软雅黑",
@@ -41,5 +43,126 @@ export const fontFamilyList = ref([
     {
         title: "zfull",
         value: "zfull",
+    },
+])
+
+/**
+ * todo: 背景颜色列表
+ *
+ * */
+export const decorationList = ref([
+    {
+        title: "虚线",
+        value: "dashed",
+    },
+    {
+        title: "dotted",
+        value: "dotted",
+    },
+    {
+        title: "删除线",
+        value: "line-through",
+    },
+    {
+        title: "overline",
+        value: "overline",
+    },
+    {
+        title: "下划线",
+        value: "underline",
+    },
+    {
+        title: "波浪线",
+        value: "underline wavy",
+    },
+    {
+        title: "没有线",
+        value: "none",
+    },
+])
+/**
+ * todo:字体样式
+ *
+ * */
+export const fontStyleList = ref([
+    {
+        title: "倾斜",
+        value: "italic",
+    },
+    {
+        title: "正常",
+        value: "normal",
+    },
+    {
+        title: "oblique",
+        value: "oblique",
+    },
+])
+
+/**
+ * todo: 九宫格位置
+ *
+ * */
+
+export const positionMap = ref([
+    {
+        title: "左上",
+        value: "flex flex-q",
+    },
+    {
+        title: "上中",
+        value: "flex flex-w",
+    },
+    {
+        title: "右上",
+        value: "flex flex-e",
+    },
+    {
+        title: "中左",
+        value: "flex flex-a",
+    },
+    {
+        title: "中",
+        value: "flex flex-s",
+    },
+    {
+        title: "中右",
+        value: "flex flex-d",
+    },
+    {
+        title: "下左",
+        value: "flex flex-z",
+    },
+    {
+        title: "下中",
+        value: "flex flex-x",
+    },
+    {
+        title: "下右",
+        value: "flex flex-c",
+    },
+])
+
+export const smartDevice = ref([
+    {
+        title: "手机",
+        value: "",
+        w: 414,
+        h: 710,
+        scale: 1
+    },
+    {
+        title: "笔记本",
+        value: "",
+        w: 1220,
+        h: 710,
+        scale: .75
+    },
+    {
+        title: "台式电脑",
+        value: "",
+        w: 1920,
+        h: 976,
+        scale: .3
     },
 ])

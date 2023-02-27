@@ -24,6 +24,7 @@
       @mouseup="mouseup"
       @dragging="dragging"
       @resizing="onResize"
+      @mousedown="mousedown"
       v-show="item.show"
       :data-id="item.id"
       :draggable="
@@ -43,6 +44,7 @@
         v-if="item.type === 'text'"
         :style="getTextStyle(item)"
         data-shape="text"
+        :class="[item.textPosition]"
         :contenteditable="item.edit"
         @blur="onTextBlur(item.id)"
         @focus="onTextFocus(item.id)"
@@ -52,21 +54,26 @@
       >{{ item.text }}</div>
       <!-- SVG -->
       <div v-if="item.type === 'svg'" data-shape="svg" :style="svgStyle(item)">
-        <svg :style="svgStyle(item)">
-          <circle cx="10" cy="10" r="20" stroke-width="1" fill="black" />
-        </svg>
+        <img :src="item.src" :width="item.w" :height="item.h" />
+      </div>
+      <!-- canvas -->
+      <div v-if="item.type === 'canvas'" data-shape="canvas">
+        <canvas :width="item.w" :height="item.h"></canvas>
       </div>
     </DynoItem>
     <!-- position -->
     <PositionInfo v-show="stageConfig.showSize && currentShape.id && !dragBoxConfig.show" />
     <!-- subline -->
     <SublineVue v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show" />
+    <CanvasPanel v-if="showCanvasPanel" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { DynoItem } from "@/components/drag-vue/index";
 import { svgStyle } from "./shape-config/svg.event";
+import CanvasPanel from "./panel/CanvasPanel.vue";
+
 import {
   getTextStyle,
   onTextBlur,
@@ -91,15 +98,15 @@ import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";
 import { TextType } from "@/store/static/shape.config";
 import { filterBoolean } from "@/utils/utils";
+import { computed, nextTick } from "vue";
+import { showCanvasPanel } from "./panel/bus";
 /**
  * todo: 激活触发
  *
  * */
 const activated = (item: IShapeProps) => {
   currentShape.value = item;
-  var currentDom = document.getElementById(item.id);
-  if (!currentDom) return;
-  setHandleScale();
+
   addIdInSet(item);
   /* 设置成组件模式 */
   setComponentMode();
@@ -113,13 +120,20 @@ const dragging = (x: number, y: number) => {
   currentShape.value.y = y;
 };
 /**
- * todo: 拖拽触发
+ * todo: 鼠标抬起触发
  *
  * */
 const mouseup = () => {
+  currentShape.value.resizable = true;
+  nextTick(() => {
+    setHandleScale();
+  });
+
   updateShape(currentShape.value);
 };
-
+function mousedown() {
+  currentShape.value.resizable = false;
+}
 /**
  * todo: 调整大小触发
  *

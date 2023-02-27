@@ -1,6 +1,6 @@
 <template>
-  <div class="x-button px-2 inline-flex flex-s" :class="klass">
-    <button>
+  <div class="x-button px-2 inline-flex flex-s cursor-pointer" :class="klass">
+    <button :disabled="disabled">
       <slot></slot>
     </button>
   </div>
@@ -22,6 +22,7 @@ const props = defineProps({
   block: Boolean,
   link: Boolean,
   text: Boolean,
+  form: Boolean,
 });
 
 const klass = computed(() => {
@@ -33,6 +34,7 @@ const klass = computed(() => {
     filterBoolean(props.block, "block"),
     filterBoolean(props.link, "link"),
     filterBoolean(props.text, "text"),
+    filterBoolean(props.form, "form"),
   ];
 });
 </script>
@@ -60,17 +62,18 @@ export default {
   button {
     outline: none;
     background: none;
+    display: inline-block;
+    vertical-align: middle;
+    height: 100%;
     border: none;
     cursor: pointer;
+    font-size: 12px;
     padding: 0;
     line-height: 20px;
     &:active {
       border: none;
     }
     vertical-align: text-bottom;
-  }
-  &:hover {
-    background-color: inherit;
   }
 }
 
@@ -91,10 +94,9 @@ export default {
 }
 .disabled {
   opacity: 0.6;
-  button{
+  button {
     cursor: not-allowed !important;
   }
-
 }
 .block {
   width: 100%;
@@ -112,5 +114,10 @@ export default {
   button {
     color: #666;
   }
+}
+.form{
+  height: $item-height;
+  line-height: $item-height;
+  padding:0 8px;
 }
 </style>

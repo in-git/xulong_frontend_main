@@ -9,7 +9,34 @@ import complexInput from "./input/number-input.vue"
 import dropdown from "./dropdown/index.vue"
 import checkbox from "./checkbox/index.vue"
 import button from "./button/index.vue"
-export let components = [icon, xdiv, tabbar, collapse, listItem, complexInput, dropdown, checkbox, switchIcon,button]
+import colorInput from "./input/color-input.vue"
+import buttonGroup from "./button/button-group.vue"
+import dragHeader from "./drag/header.vue"
+import dragBox from "./drag/index.vue"
+import tab from "./tabbar/tab.vue"
+import timeInput from "./input/time-input.vue"
+import dateInput from "./input/date-input.vue"
+import input from "./input/index.vue"
+export let components = [
+    icon,
+    xdiv,
+    tabbar,
+    collapse,
+    listItem,
+    complexInput,
+    dropdown,
+    checkbox,
+    switchIcon,
+    button,
+    buttonGroup,
+    colorInput,
+    dragBox,
+    tab,
+    timeInput,
+    dateInput,
+    input,
+    dragHeader
+]
 
 /**
  * todo: 导出所有组件
