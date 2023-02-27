@@ -1,5 +1,5 @@
 <template>
-  <div class="user-info" v-if="show&&!!userInfo" v-draggable="true">
+  <div class="user-info" v-if="show && !!userInfo" v-draggable="true">
     <div class="px-4 pt-4 h-100 flex flex-col gr-2 text-center" data-drag>
       <div class="avatar"></div>
       <div class="flex flex-col info align-center text-center gr-2">
@@ -28,14 +28,17 @@
     <div class="text-12 link" @click="deleteUserInfo">清空本地账号数据</div>
 
     <div class="close-login" @click="onClose">
-      <x-icon name="x-lg" ></x-icon>
+      <x-icon name="x-lg"></x-icon>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { deleteUserInfo, getUserInfo } from "@/store/utils/user";
-const userInfo = getUserInfo();
+import { computed } from "vue";
+const userInfo = computed(() => {
+  return getUserInfo();
+});
 const emits = defineEmits(["update:show"]);
 const props = defineProps({
   show: Boolean,

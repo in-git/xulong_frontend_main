@@ -32,8 +32,7 @@ import UserInfo from "@/modules/header/UserInfo.vue";
 import { getToken } from "@/store/utils/user";
 import { ref } from "vue";
 import { getUserInfo } from "@/store/utils/user";
-import { showLogin } from "./bus";
-const showUserInfo = ref(false);
+import { showLogin, showUserInfo } from "./bus";
 /**
  * todo: 打开用户信息,如果登陆了，就显示用户信息，否则提示登陆
  *
@@ -45,7 +44,6 @@ const displayUserInfo = () => {
     showLogin.value = true;
   } else if (userInfo) {
     showUserInfo.value = true;
-    // showLogin.value = !showUserInfo.value;
   }
 };
 </script>

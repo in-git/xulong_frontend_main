@@ -3,9 +3,9 @@ import { App } from "vue";
 export let loading = (app: App) => {
     app.directive('loading', {
         beforeMount(el, binding) {
-            var icon = document.createElement('div')
-            icon.innerHTML = "<i class='bx bx-loader bx-spin' ></i>"
-            el.$instance = icon;
+            var div = document.createElement('div')
+            div.innerHTML = "<div>正在加载中....</div>"
+            el.$instance = div;
             binding.value && toggleLoading(el, binding);
         },
         updated(el, binding) {
@@ -41,7 +41,7 @@ export let loading = (app: App) => {
             right: 0,
             bottom: 0,
             'z-index': 1000,
-            'background-color': 'rgba(0, 0, 0, 0.3)',
+            'background-color': 'white',
             display: 'flex',
             'justify-content': 'center',
             'align-items': 'center',

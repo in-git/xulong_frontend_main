@@ -3,13 +3,13 @@
     <div class="w-100 h-100 flex flex-col">
       <h2 data-drag class="flex justify-between px-4 align-center">
         <div>登陆</div>
-        <x-icon
-          name="x-lg"
-          class="cursor-pointer"
-          @click="showLogin = false"
-        ></x-icon>
+        <x-icon name="x-lg" class="cursor-pointer" @click="closePage"></x-icon>
       </h2>
-      <div class="login-content px-4 flex flex-col gr-4" v-if="!success">
+      <div
+        class="login-content px-4 flex flex-col gr-4"
+        v-if="!hasToken"
+        v-loading="loading"
+      >
         <div class="logo"></div>
         <div>
           <div class="text-bold text-14">用户名</div>
@@ -25,7 +25,7 @@
         </div>
         <hr />
         <div>
-          <div class="login-button" @click="loginIn">登陆</div>
+          <div class="login-button button-primary" @click="loginIn">登陆</div>
         </div>
         <div class="flex justify-between align-center">
           <x-checkbox title="缓存账号"></x-checkbox>
@@ -39,12 +39,14 @@
             <x-icon name="check-circle" size="36px" color="#06d6a0"></x-icon>
             <div class="mt-2 text-999">登陆成功</div>
           </div>
-          <hr class="mb-4"/>
+          <hr class="my-8" />
           <div>
-            <x-button red>前往个人中心</x-button>
+            <div class="login-button success-button" @click="openUserInfo">
+              <x-icon name="person" />前往个人中心
+            </div>
           </div>
-          <div class="text-center">
-            <x-button text>预览界面</x-button>
+          <div class="text-center mt-4">
+            <x-button link>预览界面</x-button>
           </div>
         </div>
       </div>
@@ -60,9 +62,12 @@
 import { getUserProfile, login } from "@/api/service/user";
 import { clearToken, getToken, setToken } from "@/store/utils/user";
 import { setUserInfo } from "@/store/utils/user";
-import { ref } from "vue";
-import { showLogin } from "./bus";
-const success = ref(false);
+import { computed, ref } from "vue";
+import { showLogin, showUserInfo } from "./bus";
+var hasToken = computed(()=>{
+  return getToken()
+});
+const loading = ref(false);
 const user = ref({
   username: "gz001",
   password: "yQUukZiRveNrIvjP",
@@ -72,16 +77,29 @@ const user = ref({
  *
  * */
 const loginIn = async () => {
-  var hasToken = getToken();
-  if (!!hasToken) {
+  if (!!hasToken.value) {
     /* 清空 */
     clearToken();
   }
+  loading.value = true;
   var tokenResult = await login(user.value.username, user.value.password);
   setToken(tokenResult.data.token);
   var userInfo = await getUserProfile();
+  loading.value = false;
   setUserInfo(userInfo.data.user);
-  success.value = !success.value;
+};
+
+/* 打开用户中心 */
+const openUserInfo = ()=>{
+  showUserInfo.value=true
+  closePage()
+}
+/**
+ * todo:
+ *
+ * */
+const closePage = () => {
+  showLogin.value = false;
 };
 </script>
 
@@ -97,6 +115,25 @@ const loginIn = async () => {
   top: 50%;
   z-index: 52;
   transform: translate(-50%, -50%);
+  .login-button {
+    line-height: $item-height;
+    width: 100%;
+    text-align: center;
+    border-radius: $radius-small;
+    cursor: pointer;
+    color: white;
+  }
+  .success-button {
+    padding: 0 20px;
+    background-color: $red;
+  }
+  .button-primary {
+    background-color: $primary;
+
+    &:hover {
+      background-color: $primary;
+    }
+  }
   hr {
     background-color: #eee;
     height: 1px;
@@ -128,18 +165,7 @@ const loginIn = async () => {
         border: 1px solid $primary;
       }
     }
-    .login-button {
-      line-height: $item-height;
-      width: 100%;
-      background-color: $primary;
-      text-align: center;
-      color: white;
-      border-radius: $radius-small;
-      cursor: pointer;
-      &:hover {
-        background-color: $primary;
-      }
-    }
+
     .link {
       color: $primary;
       cursor: pointer;
