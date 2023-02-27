@@ -70,7 +70,6 @@ const comNavList = computed(() => {
 <style lang="scss" scoped>
 .layout-sidebar {
   background-color: white;
-
   .left-divider {
     height: 100%;
     background-color: #eee;
