@@ -4,7 +4,13 @@ export let loading = (app: App) => {
     app.directive('loading', {
         beforeMount(el, binding) {
             var div = document.createElement('div')
-            div.innerHTML = "<div>正在加载中....</div>"
+            div.innerHTML = `
+            <div class="v-loading">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            `
             el.$instance = div;
             binding.value && toggleLoading(el, binding);
         },
