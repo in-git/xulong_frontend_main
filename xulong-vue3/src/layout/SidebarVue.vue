@@ -1,18 +1,30 @@
 <template>
   <div class="layout-sidebar relative h-100">
     <div class="left-divider" @mousedown="mousedown"></div>
-    <x-tabbar
+    <tabbar
       v-model:navList="comNavList"
       class="mt-2"
-      v-model:index="index"
-    ></x-tabbar>
+      v-model:index="tabbarLeftIndex"
+      @onChange="setLeftComponent"
+      :component="tabbarLeftComponent"
+    ></tabbar>
   </div>
 </template>
 
 <script setup lang="ts">
 import { getLeftNav } from "@/store/utils/system";
-import { ref, markRaw, computed } from "vue";
-var index = ref(0);
+import { ref, markRaw, computed, onMounted } from "vue";
+import tabbar from "@/modules/components/tabbar/index.vue";
+import {
+  tabbarLeftIndex,
+  tabbarLeftComponent,
+  setLeftComponent,
+} from "@/modules/components/tabbar/bus";
+
+onMounted(() => {
+  setLeftComponent(0);
+});
+
 /* 当前激活的选项 */
 
 const emits = defineEmits(["update:leftFlex"]);
@@ -44,8 +56,8 @@ const mousedown = (e: MouseEvent) => {
   window.addEventListener("mouseup", mouseup);
 };
 
-const comNavList = computed(()=>{
-  return getLeftNav()
+const comNavList = computed(() => {
+  return getLeftNav();
 });
 </script>
 

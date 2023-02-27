@@ -2,7 +2,6 @@ import { App } from 'vue'
 import icon from "./icons/index.vue"
 import switchIcon from "./icons/switch-icon.vue"
 import xdiv from "./div/index.vue"
-import tabbar from "./tabbar/index.vue"
 import collapse from "./collapse/index.vue"
 import listItem from "./list-item/index.vue"
 import complexInput from "./input/number-input.vue"
@@ -20,7 +19,6 @@ import input from "./input/index.vue"
 export let components = [
     icon,
     xdiv,
-    tabbar,
     collapse,
     listItem,
     complexInput,
