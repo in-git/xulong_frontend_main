@@ -18,6 +18,11 @@
     background-position: center center;
     background-repeat: no-repeat;
 }
+.bgimage{
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
 /* 没有选中的组件，默认灰色 */
 .drag-item {
     outline: 1px solid #000;

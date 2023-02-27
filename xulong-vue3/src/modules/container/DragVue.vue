@@ -70,11 +70,19 @@
       </div> -->
       <!-- 二维码 -->
       <div v-if="item.type === 'qrcode'" data-shape="qrcode">
-        <img :src="item.src" :width="item.w" :height="item.h" alt="" />
+        <!-- <img :src="item.src" :width="item.w" :height="item.h" alt="" /> -->
+        <div
+          :style="{ backgroundImage: `url(${item.src})` }"
+          class="w-100 h-100 bgimage"
+        ></div>
       </div>
       <!-- 条形码 -->
       <div v-if="item.type === 'barcode'" data-shape="barcode">
-        <img :src="item.src" :width="item.w" :height="item.h" alt="" />
+        <!-- <img :src="item.src" :width="item.w" :height="item.h" alt="" /> -->
+        <div
+          :style="{ backgroundImage: `url(${item.src})` }"
+          class="w-100 h-100"
+        ></div>
       </div>
     </DynoItem>
     <!-- position -->

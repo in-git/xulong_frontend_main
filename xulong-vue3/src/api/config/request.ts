@@ -36,6 +36,10 @@ export class Interceptors {
       (response) => {
 
         const res = response.data;
+        console.log(res);
+        if (res.code === 401) {
+          alert("未登录,没有访问权限")
+        }
         if (res.code !== 200) {
           return res.msg
         }
