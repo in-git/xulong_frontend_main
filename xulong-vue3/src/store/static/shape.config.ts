@@ -125,7 +125,6 @@ export interface QrcodeType {
         errorCorrectionLevel: "H",
     }
 }
-
 export let qrcodeConfig: IShapeProps & QrcodeType = {
     src: "",
     qrconfig: {
@@ -135,6 +134,38 @@ export let qrcodeConfig: IShapeProps & QrcodeType = {
         textColor: IColor.BLACK,
         margin: 0,
         errorCorrectionLevel: "H",
+    },
+    ...new Shape(IType.QRCODE)
+}
+/**
+ * todo: 条形码开发
+ *
+ * */
+
+export interface BarcodeType {
+
+    /* 生成图片的src */
+    src: string,
+    barcodeConfig: {
+        bgcolor: IColor,
+        showText: boolean,
+        bartext: string,
+        lineColor: IColor,
+        w: number,
+        h: number,
+        margin: number,
+    }
+}
+export let barcodeConfig: IShapeProps & BarcodeType = {
+    src: "",
+    barcodeConfig: {
+        bgcolor: IColor.WHITE,
+        showText: false,
+        bartext: "text",
+        lineColor: IColor.BLACK,
+        w: 20,
+        h: 40,
+        margin: 0,
     },
     ...new Shape(IType.QRCODE)
 }

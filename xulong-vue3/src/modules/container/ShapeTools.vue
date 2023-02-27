@@ -25,6 +25,7 @@
 import { showLogin, showPreview } from "@/layout/bus";
 import { getUserInfo } from "@/store/utils/user";
 import {
+  createBarcode,
   createCanvas,
   createQrcode,
   createSVG,
@@ -80,11 +81,22 @@ const allShapeNav = reactive([
   //   },
   // },
   {
+    icon: "upc-scan",
+    title: "条形码",
+    showIcon: false,
+    type: IType.BARCODE,
+    hotkey: "CTRL + E",
+    showSubItems: false,
+    event() {
+      createBarcode();
+    },
+  },
+  {
     icon: "qr-code",
     title: "二维码",
     showIcon: false,
     type: IType.QRCODE,
-    hotkey: "CTRL + R",
+    hotkey: "CTRL + Q",
     showSubItems: false,
     event() {
       createQrcode();

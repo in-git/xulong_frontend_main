@@ -22,7 +22,8 @@ export enum IType {
     SVG = "svg",
     CANVAS = "canvas",
     QRCODE = "qrcode",
-    NULL=""
+    BARCODE = "barcode",
+    NULL = ""
 }
 export interface IStage {
     /* 价签的宽度 */
