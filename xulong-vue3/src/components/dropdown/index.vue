@@ -9,7 +9,7 @@
       <ul v-if="show" class="dropdown-list" v-show="!!list">
         <li
           v-for="item,key in list"
-          class="px-2"
+          class="px-4 text-12"
           @click="onSelect(item,key)"
           :key="item.title"
         >{{ item.title }}</li>
@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { ref } from "vue";
 const emits = defineEmits(["onChange", "update:value"]);
 const show = ref(false);
 
