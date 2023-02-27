@@ -13,5 +13,4 @@ export const setRightComponent = (index: number) => {
 };
 export const setLeftComponent = (index: number) => {
     tabbarLeftComponent.value = getLeftNav()[index].component;
-    console.log(tabbarRightComponent.value);
 };

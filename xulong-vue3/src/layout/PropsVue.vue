@@ -8,6 +8,7 @@
       v-model:index="tabbarRightIndex"
       @onChange="setRightComponent"
       :component="tabbarRightComponent"
+      @onAdd="onAdd"
     ></tabbar>
   </div>
 </template>

@@ -65,6 +65,15 @@ function onDrop() {
   const e = event as DragEvent;
   if (!e.dataTransfer) return;
   var item = JSON.parse(e.dataTransfer.getData("nav-item"));
+  var isExist = props.navList.findIndex((e: any) => {
+    return e.id === item.id;
+  });
+  console.log(isExist);
+
+  if (isExist>-1) {
+    console.log("拖拽自己");
+    return;
+  }
   emit("onAdd", item);
 }
 const component: any = ref();

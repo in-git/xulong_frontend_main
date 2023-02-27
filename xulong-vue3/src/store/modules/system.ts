@@ -8,14 +8,12 @@ export const systemStore = defineStore("system", {
                 {
                     title: "图层",
                     component: "SidebarLayer",
-                    icon: "layers",
                     active: true,
                     id: nanoid()
                 },
                 {
                     title: "资源",
                     component: "SidebarAsstes",
-                    icon: "cloud",
                     active: false,
                     id: nanoid()
                 },
