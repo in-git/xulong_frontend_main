@@ -44,3 +44,14 @@ export const deletePanelComponent = (name: PanelEnum) => {
     var component = map[name]
     componentList.value.delete(markRaw(component))
 }
+
+/* 全局弹窗错误警告 */
+export const warningConfig = ref({
+    show: false,
+    content: ""
+})
+
+export const globalWarning = (show = true, info?: string) => {
+    warningConfig.value.show = show
+    warningConfig.value.content = info || ''
+}

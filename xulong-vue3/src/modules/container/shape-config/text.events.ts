@@ -55,8 +55,8 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
         whiteSpace: !item.wrap ? 'nowrap' : 'initial',
         fontStyle: item.fontStyle,
         fontWeight: item.bold ? 600 : 400,
-        textDecoration:item.decoration,
-        verticalAlign:item.verticalAlign
+        textDecoration: item.decoration,
+        verticalAlign: item.verticalAlign
     };
 };
 
@@ -65,5 +65,10 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
  *
  * */
 export const onTextFocus = (id: string) => {
+    var selection = getSelection()
+    if (!selection) return
+    var o = selection.getRangeAt(0)
+    console.log(o);
+
     // dragBoxConfig.value.show = false
 }

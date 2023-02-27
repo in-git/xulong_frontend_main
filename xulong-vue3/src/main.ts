@@ -10,10 +10,14 @@ import { createPinia } from "pinia";
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import directives from "./directives/index"
 import MyComponents from "./components/index"
-
+import { globalWarning } from './modules/plugin/bus';
 
 const pinia = createPinia()
 var app = createApp(App)
+app.config.errorHandler=(err:any)=>{
+    console.log(err);
+    globalWarning(true,err.toString())
+}
 pinia.use(piniaPluginPersistedstate);
 
 app.use(MyComponents)

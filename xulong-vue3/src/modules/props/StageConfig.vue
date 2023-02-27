@@ -7,7 +7,7 @@
           title="宽"
           :disabled="!stageConfig.customSize"
           @onChange="changeWidth"
-          :value="w"
+          :value="stage.w"
         ></x-number-input>
         <x-number-input
           title="高"
@@ -90,6 +90,7 @@
             title="设备选择"
             :list="resolutionlist"
             @onChange="setDeviceStage"
+            v-if="resolutionlist.length>0"
           ></x-dropdown>
         </div>
       </x-list-item>
@@ -122,22 +123,24 @@ import {
 } from "@/store/static/selection";
 import { onMounted, ref, watch } from "vue";
 import { listResolution } from "@/api/service/device";
-var w = ref(0);
+import { getToken } from "@/store/utils/user";
+var stage = ref({
+  w: 0,
+});
 
-
-const resolutionlist =ref([] as any)
+const resolutionlist = ref([] as any);
 onMounted(async () => {
-  w.value = stageConfig.value.w;
+  stage.value.w = stageConfig.value.w;
+  var token = getToken();
+  if (!token) return;
   var list = await listResolution();
   if (list.code === 200) {
-    list.rows.forEach((item:any)=>{
+    list.rows.forEach((item: any) => {
       resolutionlist.value.push({
-        title:item.description,
-        ...item
-      })
-    })
-    console.log(resolutionlist.value);
-
+        title: item.description,
+        ...item,
+      });
+    });
   }
 });
 /* 对输入的宽度进行校验 */
@@ -147,7 +150,6 @@ const changeWidth = (value: number) => {
   }
   stageConfig.value.w = value;
 };
-
 
 function setStage(item: any, index: number) {
   var { width, height, scale } = smartDevice.value[index];

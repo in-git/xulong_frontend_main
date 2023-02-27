@@ -122,16 +122,14 @@ import {
 import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";
-import { TextType } from "@/store/static/shape.config";
 import { filterBoolean } from "@/utils/utils";
-import { computed, nextTick } from "vue";
+import { nextTick } from "vue";
 /**
  * todo: 激活触发
  *
  * */
 const activated = (item: IShapeProps) => {
   currentShape.value = item;
-
   addIdInSet(item);
   /* 设置成组件模式 */
   setComponentMode();
@@ -153,7 +151,6 @@ const mouseup = () => {
   nextTick(() => {
     setHandleScale();
   });
-
   updateShape(currentShape.value);
 };
 function mousedown() {

@@ -17,6 +17,7 @@ import timeInput from "./input/time-input.vue"
 import dateInput from "./input/date-input.vue"
 import input from "./input/index.vue"
 import textImage from "./text/text-image.vue"
+import panelFullscreen from "./panel/fullscreen.vue"
 export let components = [
     icon,
     xdiv,
@@ -35,6 +36,7 @@ export let components = [
     dateInput,
     textImage,
     input,
+    panelFullscreen,
     dragHeader
 ]
 

@@ -2,19 +2,23 @@
   <div class="container-layout flex flex-col relative">
     <HeaderVue />
     <div class="flex w-100 h-100 flex-1 gc-1">
+      <!-- 边栏区 -->
       <SidebarVue
         :style="{ width: leftFlex + 'px' }"
         v-model:leftFlex="leftFlex"
       />
       <!-- 内容区 -->
       <ContentVue class="flex-1" />
+      <!-- 属性=区 -->
       <PropsVue
         :style="{ width: rightFlex + 'px' }"
         v-model:rightFlex="rightFlex"
       />
       <!-- <ShapeTools /> -->
       <PreviewVue v-if="showPreview" />
+      <!-- 登陆区 -->
       <LoginVue v-show="showLogin" />
+      <!-- 插件区 -->
       <PluginVue />
     </div>
   </div>

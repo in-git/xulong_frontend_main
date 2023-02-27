@@ -25,6 +25,8 @@ const props = defineProps({
   text: Boolean,
   form: Boolean,
   red: Boolean,
+  noborder: Boolean,
+  warning: Boolean,
 });
 
 const klass = computed(() => {
@@ -39,6 +41,8 @@ const klass = computed(() => {
     filterBoolean(props.red, "red"),
     filterBoolean(props.text, "text"),
     filterBoolean(props.form, "form"),
+    filterBoolean(props.noborder, "no-border"),
+    filterBoolean(props.warning, "warning"),
   ];
 });
 </script>
@@ -130,6 +134,12 @@ export default {
     color: $primary;
   }
 }
+.warning {
+  border-color: $warning;
+  button {
+    color: #ffdfab;
+  }
+}
 .text {
   border: none;
   padding: 0 !important;
@@ -141,5 +151,8 @@ export default {
   height: $item-height;
   line-height: $item-height;
   padding: 0 8px;
+}
+.no-border {
+  border-color: transparent;
 }
 </style>

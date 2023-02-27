@@ -1,7 +1,7 @@
 <template>
   <div>
     <x-collapse expand title="专有配置">
-      <x-list-item>
+      <x-list-item class="px-2">
         <!-- 编辑区域 -->
         <textarea
           placeholder="在这里输入文字"
@@ -9,27 +9,27 @@
           v-model="currentShape.text"
         ></textarea>
       </x-list-item>
-      <x-dropdown
-        class="px-2"
-        :list="colorList"
-        @onChange="onChange"
-        title="背景颜色"
-        v-model:value="currentShape.backgroundColor"
-      ></x-dropdown>
-      <x-dropdown
-        @onChange="onChange"
-        class="px-2"
-        :list="colorList"
-        title="字体颜色"
-        v-model:value="currentShape.fontColor"
-      ></x-dropdown>
-      <x-dropdown
-        @onChange="onChange"
-        class="px-2"
-        :list="fontFamilyList"
-        title="字体"
-        v-model:value="currentShape.fontFamily"
-      ></x-dropdown>
+      <x-list-item class="px-2">
+        <x-dropdown
+          :list="colorList"
+          @onChange="onChange"
+          title="背景颜色"
+          v-model:value="currentShape.backgroundColor"
+        ></x-dropdown>
+        <x-dropdown
+          @onChange="onChange"
+          :list="colorList"
+          title="字体颜色"
+          v-model:value="currentShape.fontColor"
+        ></x-dropdown>
+        <x-dropdown
+          @onChange="onChange"
+          :list="fontFamilyList"
+          title="字体"
+          v-model:value="currentShape.fontFamily"
+        ></x-dropdown>
+      </x-list-item>
+
       <x-list-item>
         <x-checkbox
           @onChange="onChange"
@@ -62,8 +62,10 @@
       ></x-button-group>
       <hr />
       <x-list-item class="px-2 flex justify-between align-center">
-        <x-button primary @click="addPanelComponent(PanelEnum.TEXT_ADVANCE)"> 高级配置</x-button>
-        <x-button text  @click="textCheckout"  >
+        <x-button primary @click="addPanelComponent(PanelEnum.TEXT_ADVANCE)">
+          高级配置
+        </x-button>
+        <x-button text @click="textCheckout">
           单行校正
           <x-icon name="fonts" color="var(--pink)"></x-icon>
         </x-button>

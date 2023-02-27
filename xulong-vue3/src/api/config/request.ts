@@ -1,4 +1,6 @@
+import { showLogin } from './../../layout/bus';
 // 首先引入axios和上一步封装的cookie方法
+import { globalWarning } from '@/modules/plugin/bus';
 import { systemStore } from '@/store/modules/system';
 import { getToken } from '@/store/utils/user';
 import axios, { AxiosInstance } from "axios";
@@ -7,7 +9,6 @@ import axios, { AxiosInstance } from "axios";
 export class Interceptors {
   instance: AxiosInstance;
   constructor() {
-
     this.instance = axios.create({
       baseURL: "http://47.104.145.175:9020/epts-api",
       // baseURL: "http://192.168.0.166:9020/epts-api",
@@ -36,9 +37,8 @@ export class Interceptors {
       (response) => {
 
         const res = response.data;
-        console.log(res);
         if (res.code === 401) {
-          alert("未登录,没有访问权限")
+          showLogin.value = true
         }
         if (res.code !== 200) {
           return res.msg
