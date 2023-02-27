@@ -21,6 +21,7 @@ export enum IType {
     TEXT = "text",
     SVG = "svg",
     CANVAS = "canvas",
+    QRCODE = "qrcode",
     NULL=""
 }
 export interface IStage {

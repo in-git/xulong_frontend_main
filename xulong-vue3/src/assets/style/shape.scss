@@ -13,6 +13,13 @@
 [data-shape="canvas"] {
     cursor: crosshair;
 }
+[data-shape="qrcode"] {
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+    }
+}
 /* 没有选中的组件，默认灰色 */
 .drag-item {
     outline: 1px solid #000;

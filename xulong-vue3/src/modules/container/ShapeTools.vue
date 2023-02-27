@@ -26,13 +26,15 @@ import { showLogin, showPreview } from "@/layout/bus";
 import { getUserInfo } from "@/store/utils/user";
 import {
   createCanvas,
+  createQrcode,
   createSVG,
   createText,
 } from "@/store/events/shape.create";
-import { IShapeNavConfigProps, ShapeTypeEnum } from "@/interface/shape/IShape";
+import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { createRect } from "@/store/events/shape.create";
 import { reactive } from "vue";
 import { addPanelComponent, PanelEnum } from "../plugin/bus";
+import { IType } from "@/interface/shape/IStage";
 
 /**
  * todo: 选择触发
@@ -59,29 +61,40 @@ const allShapeNav = reactive([
     icon: "filetype-svg",
     title: "SVG",
     showIcon: false,
-    type: ShapeTypeEnum.rect,
+    type: IType.SVG,
     hotkey: "CTRL + Q",
     showSubItems: false,
     event() {
       addPanelComponent(PanelEnum.SVG);
     },
   },
+  // {
+  //   icon: "pencil",
+  //   title: "手绘",
+  //   showIcon: false,
+  //   type: ShapeTypeEnum.rect,
+  //   hotkey: "CTRL + Q",
+  //   showSubItems: false,
+  //   event() {
+  //     addPanelComponent(PanelEnum.CANVAS);
+  //   },
+  // },
   {
-    icon: "pencil",
-    title: "手绘",
+    icon: "qr-code",
+    title: "二维码",
     showIcon: false,
-    type: ShapeTypeEnum.rect,
-    hotkey: "CTRL + Q",
+    type: IType.QRCODE,
+    hotkey: "CTRL + R",
     showSubItems: false,
     event() {
-      addPanelComponent(PanelEnum.CANVAS);
+      createQrcode();
     },
   },
   {
     icon: "square",
     title: "矩形",
     showIcon: false,
-    type: ShapeTypeEnum.rect,
+    type: IType.RECT,
     hotkey: "CTRL + R",
     showSubItems: false,
     event() {
@@ -92,7 +105,7 @@ const allShapeNav = reactive([
     icon: "fonts",
     title: "文本",
     showIcon: false,
-    type: ShapeTypeEnum.fonts,
+    type: IType.TEXT,
     hotkey: "CTRL + T",
     showSubItems: false,
     event() {

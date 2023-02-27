@@ -1,10 +1,12 @@
+import { qrcodeConfig } from './../static/shape.config';
 import { IShapeProps } from '@/interface/shape/IShape';
 import { stageConfig } from '../static/stage';
 import { nanoid } from 'nanoid'
 import { rectConfig, textConfig, svgConfig, canvasConfig } from '../static/shape.config'
 import { addShape, getMaxIndex } from './shape.actions'
 import { IType } from '@/interface/shape/IStage';
-import { getTextDomRect, getTextStyle, getTextWidth } from '@/utils/dom.utils';
+import { getTextDomRect } from '@/utils/dom.utils';
+import { previewBarCode } from '@/api/service/utils';
 /**
  * todo: 创建一个矩形
  *
@@ -47,8 +49,22 @@ export const createCanvas = () => {
     canvasConfig.hasBorder = false
     canvasConfig.w = stageConfig.value.w
     canvasConfig.h = stageConfig.value.h
-    canvasConfig.draggable=false
-    canvasConfig.resizable=false
-    canvasConfig.lock=true
+    canvasConfig.draggable = false
+    canvasConfig.resizable = false
+    canvasConfig.lock = true
     createShape(canvasConfig)
+}
+
+/* 创建qrcode类型 */
+
+export const createQrcode = async () => {
+    qrcodeConfig.w = qrcodeConfig.qrconfig.size;
+    qrcodeConfig.h = qrcodeConfig.qrconfig.size;
+    qrcodeConfig.type = IType.QRCODE
+    qrcodeConfig.lockAspectRatio = true
+    var qrcode = await previewBarCode(qrcodeConfig.qrconfig)
+    if (qrcode.code === 200) {
+        qrcodeConfig.src = qrcode.data
+        createShape(qrcodeConfig)
+    }
 }

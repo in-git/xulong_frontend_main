@@ -1,12 +1,6 @@
 import { IColor, IType } from '@/interface/shape/IStage';
-import { IShapeNavConfigProps, IShapeProps, ShapeTypeEnum } from '../../interface/shape/IShape';
+import { IShapeProps } from '../../interface/shape/IShape';
 import { Shape } from './shape.factory';
-/**
- * todo:获取属性
- *
- * */
-
-
 
 /* 矩形的专属属性 */
 export type RectType = {
@@ -30,7 +24,7 @@ export type TextType = {
     backgroundColor: IColor,
     /* 字体大小 */
     fontSize: number,
-    fontFamily:string,
+    fontFamily: string,
     /* 字体颜色 */
     fontColor: IColor,
     /* 是否可编辑，初始化为true,方便用户输入 */
@@ -76,7 +70,7 @@ export let textConfig: IShapeProps & TextType = {
     decoration: "none",
     textPosition: "",
     bold: false,
-    fontFamily:"微软雅黑",
+    fontFamily: "微软雅黑",
     ...new Shape(IType.TEXT),
 }
 
@@ -87,11 +81,11 @@ export let textConfig: IShapeProps & TextType = {
 export interface SvgType {
     path: string,
     /* 将svg转成图片 */
-    src:string
+    src: string
 }
 export let svgConfig: IShapeProps & SvgType = {
     path: "",
-    src:"",
+    src: "",
     ...new Shape(IType.SVG)
 }
 
@@ -102,13 +96,46 @@ export let svgConfig: IShapeProps & SvgType = {
  *
  * */
 
-export interface CanvasType  {
+export interface CanvasType {
 
     /* 生成图片的src */
-    src:string
+    src: string
 }
 
 export let canvasConfig: IShapeProps & CanvasType = {
-    src:"",
+    src: "",
     ...new Shape(IType.CANVAS)
 }
+
+/**
+ * todo: 二维码
+ *
+ * */
+
+export interface QrcodeType {
+
+    /* 生成图片的src */
+    src: string,
+    qrconfig: {
+        text: string,
+        size: number,
+        bgcolor: IColor,
+        textColor: IColor,
+        margin: number,
+        errorCorrectionLevel: "H",
+    }
+}
+
+export let qrcodeConfig: IShapeProps & QrcodeType = {
+    src: "",
+    qrconfig: {
+        text: "www.baidu.cn",
+        size: 40,
+        bgcolor: IColor.WHITE,
+        textColor: IColor.BLACK,
+        margin: 0,
+        errorCorrectionLevel: "H",
+    },
+    ...new Shape(IType.QRCODE)
+}
+

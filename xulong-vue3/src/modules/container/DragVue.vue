@@ -18,7 +18,7 @@
       :preventDeactivation="item.preventDeactivation"
       :lockAspectRatio="item.lockAspectRatio"
       :grid="item.grid"
-      :class="['drag-item',filterBoolean(item.hasBorder,'','no-border')]"
+      :class="['drag-item', filterBoolean(item.hasBorder, '', 'no-border')]"
       classNameActive="drag-active"
       @activated="activated(item)"
       @mouseup="mouseup"
@@ -27,6 +27,7 @@
       @mousedown="mousedown"
       v-show="item.show"
       :data-id="item.id"
+      data-shape
       :draggable="
         item.draggable && !stageConfig.draggable && !item.lock && !item.edit
       "
@@ -51,20 +52,30 @@
         @dblclick="item.edit = true"
         @keydown="onTextKeyDown(item.id)"
         tabindex="0"
-      >{{ item.text }}</div>
+      >
+        {{ item.text }}
+      </div>
       <!-- SVG -->
       <div v-if="item.type === 'svg'" data-shape="svg" :style="svgStyle(item)">
         <img :src="item.src" :width="item.w" :height="item.h" />
       </div>
       <!-- canvas -->
-      <div v-if="item.type === 'canvas'" data-shape="canvas">
+      <!-- <div v-if="item.type === 'canvas'" data-shape="canvas">
         <canvas :width="item.w" :height="item.h"></canvas>
+      </div> -->
+      <!-- qrcode -->
+      <div v-if="item.type === 'qrcode'" data-shape="qrcode">
+        <img :src="item.src" alt="" :width="item.w" :height="item.h" />
       </div>
     </DynoItem>
     <!-- position -->
-    <PositionInfo v-show="stageConfig.showSize && currentShape.id && !dragBoxConfig.show" />
+    <PositionInfo
+      v-show="stageConfig.showSize && currentShape.id && !dragBoxConfig.show"
+    />
     <!-- subline -->
-    <SublineVue v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show" />
+    <SublineVue
+      v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show"
+    />
   </div>
 </template>
 
@@ -97,7 +108,6 @@ import SublineVue from "./SublineVue.vue";
 import { TextType } from "@/store/static/shape.config";
 import { filterBoolean } from "@/utils/utils";
 import { computed, nextTick } from "vue";
-import { showCanvasPanel } from "./panel/bus";
 /**
  * todo: 激活触发
  *
