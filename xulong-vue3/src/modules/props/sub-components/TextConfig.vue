@@ -63,7 +63,7 @@
       <hr />
       <x-list-item class="px-2 flex justify-between align-center">
         <x-button primary @click="textCheckout"> 单行校正</x-button>
-        <x-button text @click="showTextAdvance = true">
+        <x-button text @click="addPanelComponent(PanelEnum.TEXT_ADVANCE)">
           高级配置
           <x-icon name="arrow-right" color="var(--primary)"></x-icon>
         </x-button>
@@ -73,12 +73,13 @@
 </template>
 
 <script setup lang="ts">
+import { addPanelComponent, PanelEnum } from '@/modules/plugin/bus';
 import { colorList, fontFamilyList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
 import { getTextDomRect } from "@/utils/dom.utils";
 import { ref } from "vue";
-import { showTextAdvance } from "../../plugin/bus";
+
 function onChange() {
   unredo.save();
 }

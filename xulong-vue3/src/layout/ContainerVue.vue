@@ -2,10 +2,16 @@
   <div class="container-layout flex flex-col relative">
     <HeaderVue />
     <div class="flex w-100 h-100 flex-1 gc-1">
-      <SidebarVue :style="{ width: leftFlex + 'px' }" v-model:leftFlex="leftFlex" />
+      <SidebarVue
+        :style="{ width: leftFlex + 'px' }"
+        v-model:leftFlex="leftFlex"
+      />
       <!-- 内容区 -->
       <ContentVue class="flex-1" />
-      <PropsVue :style="{ width: rightFlex + 'px' }" v-model:rightFlex="rightFlex" />
+      <PropsVue
+        :style="{ width: rightFlex + 'px' }"
+        v-model:rightFlex="rightFlex"
+      />
       <!-- <ShapeTools /> -->
       <PreviewVue v-if="showPreview" />
       <LoginVue v-show="showLogin" />

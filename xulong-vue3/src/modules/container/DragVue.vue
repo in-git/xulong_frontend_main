@@ -65,14 +65,12 @@
     <PositionInfo v-show="stageConfig.showSize && currentShape.id && !dragBoxConfig.show" />
     <!-- subline -->
     <SublineVue v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show" />
-    <CanvasPanel v-if="showCanvasPanel" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { DynoItem } from "@/components/drag-vue/index";
 import { svgStyle } from "./shape-config/svg.event";
-import CanvasPanel from "./panel/CanvasPanel.vue";
 
 import {
   getTextStyle,

@@ -18,20 +18,12 @@
         <div class="save" @click="preview">预览</div>
       </li>
     </ul>
-    <!-- 各种图形 -->
-    <div data-shape>
-      <component
-        :is="showShapeComponents"
-        v-show="!!showShapeComponents"
-      ></component>
-    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { showLogin, showPreview } from "@/layout/bus";
 import { getUserInfo } from "@/store/utils/user";
-import { markRaw, ref } from "vue";
 import {
   createCanvas,
   createSVG,
@@ -40,8 +32,7 @@ import {
 import { IShapeNavConfigProps, ShapeTypeEnum } from "@/interface/shape/IShape";
 import { createRect } from "@/store/events/shape.create";
 import { reactive } from "vue";
-import SvgPanelVue from "./panel/SvgPanel.vue";
-import { showCanvasPanel, showShapeComponents } from "./panel/bus";
+import { addPanelComponent, PanelEnum } from "../plugin/bus";
 
 /**
  * todo: 选择触发
@@ -65,6 +56,28 @@ const preview = () => {
 
 const allShapeNav = reactive([
   {
+    icon: "filetype-svg",
+    title: "SVG",
+    showIcon: false,
+    type: ShapeTypeEnum.rect,
+    hotkey: "CTRL + Q",
+    showSubItems: false,
+    event() {
+      addPanelComponent(PanelEnum.SVG);
+    },
+  },
+  {
+    icon: "pencil",
+    title: "手绘",
+    showIcon: false,
+    type: ShapeTypeEnum.rect,
+    hotkey: "CTRL + Q",
+    showSubItems: false,
+    event() {
+      addPanelComponent(PanelEnum.CANVAS);
+    },
+  },
+  {
     icon: "square",
     title: "矩形",
     showIcon: false,
@@ -84,28 +97,6 @@ const allShapeNav = reactive([
     showSubItems: false,
     event() {
       createText();
-    },
-  },
-  {
-    icon: "filetype-svg",
-    title: "SVG",
-    showIcon: false,
-    type: ShapeTypeEnum.rect,
-    hotkey: "CTRL + Q",
-    showSubItems: false,
-    event() {
-      showShapeComponents.value = markRaw(SvgPanelVue);
-    },
-  },
-  {
-    icon: "pencil",
-    title: "手绘",
-    showIcon: false,
-    type: ShapeTypeEnum.rect,
-    hotkey: "CTRL + Q",
-    showSubItems: false,
-    event() {
-      showCanvasPanel.value = true;
     },
   },
 ]);
