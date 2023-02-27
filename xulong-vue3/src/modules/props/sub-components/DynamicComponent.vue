@@ -8,7 +8,8 @@
 import { currentShape } from "@/store/static/shapes";
 import { computed, markRaw, ref } from "vue";
 import RectConfigVue from "./RectConfig.vue";
-import TextConfig from './TextConfig.vue';
+import TextConfig from "./TextConfig.vue";
+import QrcodeConfig from "./QrcodeConfig.vue";
 const component = ref();
 const list = ref([
   {
@@ -18,6 +19,10 @@ const list = ref([
   {
     type: "text",
     component: markRaw(TextConfig),
+  },
+  {
+    type: "qrcode",
+    component: markRaw(QrcodeConfig),
   },
 ]);
 const currentComponent = computed(() => {

@@ -56,7 +56,7 @@
         {{ item.text }}
       </div>
       <!-- SVG -->
-      <div v-if="item.type === 'svg'" data-shape="svg" :style="svgStyle(item)">
+      <div v-if="item.type === 'svg'" data-shape="svg" :style="svgStyle(item)" :key="item.src">
         <img :src="item.src" :width="item.w" :height="item.h" />
       </div>
       <!-- canvas -->
