@@ -53,7 +53,8 @@ export type TextType = {
     /* 装饰线 */
     decoration: "dashed" | "dotted" | "line-through" | "overline" | "underline" | "wavy" | "none",
     /* 倾斜 */
-    fontStyle: "italic" | "normal" | "oblique"
+    fontStyle: "italic" | "normal" | "oblique",
+    verticalAlign: "baseline" | "bottom" | "middle" | "sub" | "text-bottom" | "top"
 }
 
 export let textConfig: IShapeProps & TextType = {
@@ -71,6 +72,7 @@ export let textConfig: IShapeProps & TextType = {
     textPosition: "",
     bold: false,
     fontFamily: "微软雅黑",
+    verticalAlign: "baseline",
     ...new Shape(IType.TEXT),
 }
 

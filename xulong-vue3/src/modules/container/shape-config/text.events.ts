@@ -55,7 +55,8 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
         whiteSpace: !item.wrap ? 'nowrap' : 'initial',
         fontStyle: item.fontStyle,
         fontWeight: item.bold ? 600 : 400,
-        textDecoration:item.decoration
+        textDecoration:item.decoration,
+        verticalAlign:item.verticalAlign
     };
 };
 

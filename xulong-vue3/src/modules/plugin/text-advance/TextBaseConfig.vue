@@ -11,6 +11,13 @@
       ></x-dropdown>
       <x-dropdown
         class="px-2"
+        :list="verticalAlignList"
+        @onChange="onChange"
+        title="垂直对齐"
+        v-model:value="currentShape.verticalAlign"
+      ></x-dropdown>
+      <x-dropdown
+        class="px-2"
         :list="fontStyleList"
         @onChange="onChange"
         title="倾斜"
@@ -49,7 +56,11 @@
 
 <script setup lang="ts">
 import TextPosition from "./TextPosition.vue";
-import { decorationList, fontStyleList } from "@/store/static/selection";
+import {
+  decorationList,
+  fontStyleList,
+  verticalAlignList,
+} from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
 

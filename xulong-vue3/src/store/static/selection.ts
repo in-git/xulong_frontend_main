@@ -166,3 +166,31 @@ export const smartDevice = ref([
         scale: .3
     },
 ])
+
+
+export const verticalAlignList = ref([
+    {
+        title: "基线",
+        value: "baseline",
+    },
+    {
+        title: "底线",
+        value: "bottom",
+    },
+    {
+        title: "居中",
+        value: "middle",
+    },
+    {
+        title: "文本顶部",
+        value: "sub",
+    },
+    {
+        title: "文本底部",
+        value: "text-bottom",
+    },
+    {
+        title: "顶部",
+        value: "top",
+    },
+])

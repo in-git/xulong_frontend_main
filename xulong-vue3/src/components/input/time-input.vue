@@ -1,6 +1,6 @@
 <template>
   <div class="x-time-input flex justify-between">
-    <div class="text-999 text-12">选择时间</div>
+    <div class="text-999 text-nowrap text-12">选择时间</div>
     <div>
       <input type="time" />
     </div>
@@ -8,9 +8,7 @@
 </template>
 
 <script setup lang="ts">
-import { nanoid } from "nanoid";
 
-const id = nanoid();
 </script>
 <script lang="ts">
 export default {

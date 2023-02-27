@@ -26,9 +26,7 @@ import { showLogin, showPreview } from "@/layout/bus";
 import { getUserInfo } from "@/store/utils/user";
 import {
   createBarcode,
-  createCanvas,
   createQrcode,
-  createSVG,
   createText,
 } from "@/store/events/shape.create";
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
