@@ -4,6 +4,7 @@
     @mousedown="mousedown"
     @wheel="wheel"
   >
+
     <div :style="style" class="canvas relative"   >
       <!--  -->
       <div v-show="stageConfig.showRule">

@@ -127,7 +127,7 @@ const allShapeNav = reactive([
 
 <style lang="scss" scoped>
 .content-shortcut {
-  position: absolute;
+  position: fixed;
   bottom: 60px;
   left: 50%;
   transform: translateX(-50%);

@@ -34,7 +34,7 @@ import { ref } from "vue";
 import { showPreview, showLogin } from "./bus";
 import LoginVue from "./LoginVue.vue";
 import PluginVue from "./PluginVue.vue";
-const leftFlex = ref(400);
+const leftFlex = ref(300);
 const rightFlex = ref(300);
 </script>
 

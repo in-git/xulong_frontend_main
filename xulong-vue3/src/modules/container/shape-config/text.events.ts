@@ -67,8 +67,6 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
 export const onTextFocus = (id: string) => {
     var selection = getSelection()
     if (!selection) return
-    var o = selection.getRangeAt(0)
-    console.log(o);
 
     // dragBoxConfig.value.show = false
 }
