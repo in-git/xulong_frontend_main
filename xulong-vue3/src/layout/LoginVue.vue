@@ -9,7 +9,7 @@
           @click="showLogin = false"
         ></x-icon>
       </h2>
-      <div class="login-content px-4 flex flex-col gr-4">
+      <div class="login-content px-4 flex flex-col gr-4" v-if="!success">
         <div class="logo"></div>
         <div>
           <div class="text-bold text-14">用户名</div>
@@ -32,7 +32,24 @@
           <span class="text-12 link">联系管理员</span>
         </div>
       </div>
+      <!-- 登陆成功的逻辑 -->
+      <div class="login-success flex flex-s" v-else>
+        <div>
+          <div class="text-center">
+            <x-icon name="check-circle" size="36px" color="#06d6a0"></x-icon>
+            <div class="mt-2 text-999">登陆成功</div>
+          </div>
+          <hr class="mb-4"/>
+          <div>
+            <x-button red>前往个人中心</x-button>
+          </div>
+          <div class="text-center">
+            <x-button text>预览界面</x-button>
+          </div>
+        </div>
+      </div>
     </div>
+
     <div class="footer flex flex-s">
       <div class="line"></div>
     </div>
@@ -45,7 +62,7 @@ import { clearToken, getToken, setToken } from "@/store/utils/user";
 import { setUserInfo } from "@/store/utils/user";
 import { ref } from "vue";
 import { showLogin } from "./bus";
-
+const success = ref(false);
 const user = ref({
   username: "gz001",
   password: "yQUukZiRveNrIvjP",
@@ -64,7 +81,7 @@ const loginIn = async () => {
   setToken(tokenResult.data.token);
   var userInfo = await getUserProfile();
   setUserInfo(userInfo.data.user);
-  showLogin.value = false;
+  success.value = !success.value;
 };
 </script>
 
@@ -148,5 +165,9 @@ const loginIn = async () => {
       border-radius: 5px;
     }
   }
+}
+.login-success {
+  background-color: white;
+  height: 100%;
 }
 </style>

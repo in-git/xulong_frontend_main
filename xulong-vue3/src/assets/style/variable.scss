@@ -25,9 +25,15 @@ $primary: var(--primary);
 // $secondary: lighten(var($primary), 80%);
 $secondary: var(--secondary);
 $dark: var(--dark);
+$red: var(--red);
+$pink: var(--pink);
+$blue: var(--blue);
 /* 副标题的颜色 */
 $subtitle: #999;
-$blue: var(--blue);
+
+
+
+/* 宽高间距 */
 $input-width: 55px;
 $header-height: 36px;
 $item-height:30px;

@@ -21,8 +21,10 @@ const props = defineProps({
   disabled: Boolean,
   block: Boolean,
   link: Boolean,
+  pink: Boolean,
   text: Boolean,
   form: Boolean,
+  red: Boolean,
 });
 
 const klass = computed(() => {
@@ -33,6 +35,8 @@ const klass = computed(() => {
     filterBoolean(props.disabled, "disabled"),
     filterBoolean(props.block, "block"),
     filterBoolean(props.link, "link"),
+    filterBoolean(props.pink, "pink"),
+    filterBoolean(props.red, "red"),
     filterBoolean(props.text, "text"),
     filterBoolean(props.form, "form"),
   ];
@@ -86,6 +90,24 @@ export default {
     background-color: $primary;
   }
 }
+.pink {
+  background-color: $pink;
+  button {
+    color: white;
+  }
+  &:hover {
+    background-color: $pink;
+  }
+}
+.red {
+  background-color: $red;
+  button {
+    color: white;
+  }
+  &:hover {
+    background-color: $red;
+  }
+}
 .dark {
   background-color: #333;
   button {
@@ -115,9 +137,9 @@ export default {
     color: #666;
   }
 }
-.form{
+.form {
   height: $item-height;
   line-height: $item-height;
-  padding:0 8px;
+  padding: 0 8px;
 }
 </style>
