@@ -56,7 +56,12 @@
         {{ item.text }}
       </div>
       <!-- SVG -->
-      <div v-if="item.type === 'svg'" data-shape="svg" :style="svgStyle(item)" :key="item.src">
+      <div
+        v-if="item.type === 'svg'"
+        data-shape="svg"
+        :style="svgStyle(item)"
+        :key="item.src"
+      >
         <img :src="item.src" :width="item.w" :height="item.h" />
       </div>
       <!-- canvas -->
@@ -65,7 +70,11 @@
       </div> -->
       <!-- qrcode -->
       <div v-if="item.type === 'qrcode'" data-shape="qrcode">
-        <img :src="item.src" alt="" :width="item.w" :height="item.h" />
+        <div
+          :style="{ backgroundImage: `url(${item.src})` }"
+          :src="item.src"
+          class="w-100 h-100"
+        ></div>
       </div>
     </DynoItem>
     <!-- position -->

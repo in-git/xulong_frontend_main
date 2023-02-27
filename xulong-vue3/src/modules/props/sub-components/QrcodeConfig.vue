@@ -57,19 +57,16 @@
 import { previewBarCode } from "@/api/service/utils";
 import { colorList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
-import { unredo } from "@/store/undo.redo";
 
 const bgColor = async (color: string) => {
   currentShape.value.qrconfig.bgcolor = color;
   var qrimage = await previewBarCode(currentShape.value.qrconfig);
   currentShape.value.src = qrimage.data;
-  unredo.save()
 };
 const textColor = async (color: string) => {
   currentShape.value.qrconfig.textColor = color;
   var qrimage = await previewBarCode(currentShape.value.qrconfig);
   currentShape.value.src = qrimage.data;
-  unredo.save()
 };
 async function changeSize() {
   var size = currentShape.value.qrconfig.size;
@@ -77,12 +74,10 @@ async function changeSize() {
   currentShape.value.h = size;
   var qrimage = await previewBarCode(currentShape.value.qrconfig);
   currentShape.value.src = qrimage.data;
-  unredo.save()
 }
 async function changeText() {
   var qrimage = await previewBarCode(currentShape.value.qrconfig);
   currentShape.value.src = qrimage.data;
-  unredo.save()
 }
 </script>
 
