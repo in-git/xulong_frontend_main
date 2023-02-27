@@ -62,10 +62,10 @@
       ></x-button-group>
       <hr />
       <x-list-item class="px-2 flex justify-between align-center">
-        <x-button primary @click="textCheckout"> 单行校正</x-button>
-        <x-button text @click="addPanelComponent(PanelEnum.TEXT_ADVANCE)">
-          高级配置
-          <x-icon name="arrow-right" color="var(--primary)"></x-icon>
+        <x-button primary @click="addPanelComponent(PanelEnum.TEXT_ADVANCE)"> 高级配置</x-button>
+        <x-button text  @click="textCheckout"  >
+          单行校正
+          <x-icon name="fonts" color="var(--pink)"></x-icon>
         </x-button>
       </x-list-item>
     </x-collapse>
@@ -73,7 +73,7 @@
 </template>
 
 <script setup lang="ts">
-import { addPanelComponent, PanelEnum } from '@/modules/plugin/bus';
+import { addPanelComponent, PanelEnum } from "@/modules/plugin/bus";
 import { colorList, fontFamilyList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
