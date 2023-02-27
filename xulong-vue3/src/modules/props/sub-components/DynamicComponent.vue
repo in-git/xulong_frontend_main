@@ -10,6 +10,8 @@ import { computed, markRaw, ref } from "vue";
 import RectConfigVue from "./RectConfig.vue";
 import TextConfig from "./TextConfig.vue";
 import QrcodeConfig from "./QrcodeConfig.vue";
+import BarcodeConfig from './BarcodeConfig.vue';
+
 const component = ref();
 const list = ref([
   {
@@ -23,6 +25,10 @@ const list = ref([
   {
     type: "qrcode",
     component: markRaw(QrcodeConfig),
+  },
+  {
+    type: "barcode",
+    component: markRaw(BarcodeConfig),
   },
 ]);
 const currentComponent = computed(() => {
