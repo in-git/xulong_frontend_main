@@ -10,7 +10,9 @@
         v-if="!hasToken"
         v-loading="loading"
       >
-        <div class="logo"></div>
+        <div class="logo flex flex-s">
+          <x-icon name="person" size="32px" />
+        </div>
         <div>
           <div class="text-bold text-14">用户名</div>
           <div class="mt-2">
@@ -46,7 +48,7 @@
             </div>
           </div>
           <div class="text-center mt-4">
-            <x-button link>预览界面</x-button>
+            <x-button link @click="gotoPreview">预览界面</x-button>
           </div>
         </div>
       </div>
@@ -63,9 +65,9 @@ import { getUserProfile, login } from "@/api/service/user";
 import { clearToken, getToken, setToken } from "@/store/utils/user";
 import { setUserInfo } from "@/store/utils/user";
 import { computed, ref } from "vue";
-import { showLogin, showUserInfo } from "./bus";
-var hasToken = computed(()=>{
-  return getToken()
+import { showLogin, showPreview, showUserInfo } from "./bus";
+var hasToken = computed(() => {
+  return getToken();
 });
 const loading = ref(false);
 const user = ref({
@@ -90,9 +92,15 @@ const loginIn = async () => {
 };
 
 /* 打开用户中心 */
-const openUserInfo = ()=>{
-  showUserInfo.value=true
-  closePage()
+const openUserInfo = () => {
+  showUserInfo.value = true;
+  closePage();
+};
+
+
+const gotoPreview = ()=>{
+  closePage();
+  showPreview.value=true
 }
 /**
  * todo:
@@ -177,6 +185,7 @@ const closePage = () => {
     background-color: #eee;
     margin: 0 auto;
     border-radius: 50%;
+    margin-bottom: 16px;
   }
   .footer {
     position: absolute;

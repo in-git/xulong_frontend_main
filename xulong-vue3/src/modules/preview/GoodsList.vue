@@ -1,6 +1,6 @@
 <template>
   <div class="goods-list">
-    <div class="pt-2 text-666">
+    <div class="py-2 text-666 x-header">
       <x-icon name="list"></x-icon>
       <span>商品列表</span>
     </div>
@@ -12,7 +12,11 @@
         @click="selectItem(item)"
         :key="item"
       >
-        {{ item.goodsName }}
+        <x-text-image
+          :active="active == item"
+          :text="item.goodsName"
+        ></x-text-image>
+        <!-- {{ item.goodsName }} -->
       </li>
     </ul>
   </div>

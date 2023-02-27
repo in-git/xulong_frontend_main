@@ -16,6 +16,7 @@ import tab from "./tabbar/tab.vue"
 import timeInput from "./input/time-input.vue"
 import dateInput from "./input/date-input.vue"
 import input from "./input/index.vue"
+import textImage from "./text/text-image.vue"
 export let components = [
     icon,
     xdiv,
@@ -32,6 +33,7 @@ export let components = [
     tab,
     timeInput,
     dateInput,
+    textImage,
     input,
     dragHeader
 ]
