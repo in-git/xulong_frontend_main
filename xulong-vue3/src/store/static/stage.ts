@@ -15,6 +15,7 @@ export const stageConfig = ref<IStage>({
     showSize: true,
     ghostHandle: false,
     deviceColor: "黑白",
+    templateName:"模板标题"
 })
 
 /* 属性显示的模式，用于切换组件属性和画布属性 */

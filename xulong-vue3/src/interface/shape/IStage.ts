@@ -49,5 +49,7 @@ export interface IStage {
     showSize: boolean,
     /* 镂空手柄 */
     ghostHandle: boolean,
-    deviceColor: string
+    /* 设备颜色 */
+    deviceColor: string,
+    templateName:string
 }
