@@ -157,11 +157,7 @@ onMounted(() => {
 const loadMore = () => {
   if (!queryParam.value.pageNum) return;
   var size = Math.ceil(templateTabel.value.total / queryParam.value.pageNum);
-  console.log(queryParam.value.pageSize, size);
-
   if (queryParam.value.pageNum <= size) {
-    console.log("run");
-
     queryParam.value.pageNum++;
     loadTemplate();
   }

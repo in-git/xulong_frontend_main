@@ -24,6 +24,7 @@
 <script setup lang="ts">
 import { showLogin, showPreview } from "@/layout/bus";
 import { getUserInfo } from "@/store/utils/user";
+
 import {
   createBarcode,
   createImage,

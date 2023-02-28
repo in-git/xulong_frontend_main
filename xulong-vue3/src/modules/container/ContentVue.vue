@@ -4,8 +4,7 @@
     @mousedown="mousedown"
     @wheel="wheel"
   >
-
-    <div :style="style" class="canvas relative"   >
+    <div :style="style" class="canvas relative">
       <!--  -->
       <div v-show="stageConfig.showRule">
         <HorizontalRule :width="stageConfig.w" />
@@ -31,6 +30,7 @@
       ></div>
     </div>
     <ShapeTools />
+
   </div>
 </template>
 
@@ -38,6 +38,7 @@
 import { IShapeProps } from "@/interface/shape/IShape";
 import { findShapeById } from "@/store/events/shape.actions";
 import ShapeTools from "@/modules/container/ShapeTools.vue";
+
 import {
   dragBoxConfig,
   mouseDirection,
