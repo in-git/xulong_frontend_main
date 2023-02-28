@@ -13,9 +13,11 @@ import MyComponents from "./components/index"
 
 const pinia = createPinia()
 var app = createApp(App)
+/* 全局错误 */
 app.config.errorHandler=(err:any)=>{
     console.log(err);
 }
+
 pinia.use(piniaPluginPersistedstate);
 
 app.use(MyComponents)

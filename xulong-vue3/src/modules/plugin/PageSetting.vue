@@ -9,19 +9,25 @@
     v-draggable="true"
     v-if="pageSetting"
   >
-    <div class="header py-2">
-      <div class="flex justify-between align-center px-2" data-drag>
+    <div>
+      <div class="flex justify-between align-center px-2 page-header" data-drag>
         <div>
-          <x-icon name="gear" ></x-icon>
+          <x-icon name="gear"></x-icon>
           <span>设置中心</span>
         </div>
         <div>
           <x-icon name="x-lg" pointer @click="pageSetting = false"></x-icon>
         </div>
       </div>
-      <hr />
       <div class="mt-2 px-2">
-        <x-tab :data="tabbar"> </x-tab>
+        <x-tab v-model:index="tab" :data="tabbar">
+          <div data-tab="1">
+            <Development class="mt-2 px-2" />
+          </div>
+          <div data-tab="2">
+            <SystemSetting class="mt-2 px-2" />
+          </div>
+        </x-tab>
       </div>
     </div>
   </div>
@@ -30,12 +36,15 @@
 <script setup lang="ts">
 import { pageSetting } from "@/layout/bus";
 import { ref } from "vue";
+import Development from "./pagesetting/Development.vue";
+import SystemSetting from "./pagesetting/SystemSetting.vue";
+const tab = ref(0);
 const tabbar = ref([
   {
-    title: "页面设置",
+    title: "开发人员",
   },
   {
-    title: "导出",
+    title: "页面设置",
   },
 ]);
 </script>
@@ -61,5 +70,12 @@ const tabbar = ref([
 }
 .card {
   border: 1px solid #eee;
+}
+.page-header {
+  background-color: #333;
+  line-height: 42px;
+  color: white;
+  border-top-left-radius: $radius-small;
+  border-top-right-radius: $radius-small;
 }
 </style>

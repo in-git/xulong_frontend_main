@@ -16,7 +16,7 @@
         @mouseleave="item.showAcions = false"
       >
         <div class="p-3 image flex flex-s">
-          <img :src="item.imgSrc" class="w-100" alt="" />
+          <img draggable="false" :src="item.imgSrc" class="w-100" alt="" />
         </div>
       </li>
     </ul>

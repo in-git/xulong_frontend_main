@@ -1,30 +1,44 @@
 <template>
-  <div class="x-tab">
+  <div class="x-tab" ref="tab">
     <ul class="text-14 table-title flex">
       <li
         v-for="(item, k) in data"
-        :class="[{ active: active == k }, 'px-2']"
+        :class="[{ active: index == k }, 'px-2']"
         @click="selectItem(item, k)"
       >
         {{ item.title }}
       </li>
     </ul>
+    <slot></slot>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
-
+import { onMounted, ref } from "vue";
+var tab = ref();
+const emit = defineEmits(["update:index"]);
 var props = defineProps({
   index: Number,
   data: Array as any,
 });
-const active = ref(0);
 function selectItem(item: any, index: number) {
-  active.value = index;
-  var dom = document.getElementById(item.id);
-  if (!dom) return;
-  dom.scrollIntoView();
+  toggleTab(index)
+  emit("update:index", index);
+}
+onMounted(() => {
+  toggleTab(props.index as number);
+});
+
+function toggleTab(index: number) {
+  var el = tab.value as HTMLElement;
+  var tabs = el.querySelectorAll("[data-tab]");
+  var els = Array.from(tabs) as Array<HTMLElement>;
+
+  els.forEach((ele: any, i) => {
+    ele.style.display = "none";
+  });
+  els[index].style.display = "initial";
+  console.log(tabs);
 }
 </script>
 <script lang="ts">
