@@ -33,12 +33,13 @@
       "
       :key="item.id"
       :resizable="item.resizable && !item.lock"
+      :style="dragParentStyle(item)"
     >
       <!-- 矩形 -->
       <div
         v-if="item.type === 'rect'"
         data-shape
-        :style="{ backgroundColor: item.bgcolor }"
+        :style="rectStyle(item)"
       ></div>
       <!-- 文字 -->
       <div
@@ -120,6 +121,7 @@ import {
   onTextKeyDown,
 } from "./shape-config/text.events";
 import { uploadFile } from "./shape-config/image.event";
+import { rectStyle } from "./shape-config/rect.event";
 
 import {
   setComponentMode,
@@ -138,7 +140,7 @@ import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";
 import { filterBoolean } from "@/utils/utils";
-import { nextTick } from "vue";
+import { CSSProperties, nextTick } from "vue";
 /**
  * todo: 激活触发
  *
@@ -181,6 +183,17 @@ const onResize = (left: number, top: number, width: number, height: number) => {
   currentShape.value.w = width;
   /* 这里可能存在问题 */
   currentShape.value.h = height;
+};
+
+/**
+ * todo:
+ *
+ * */
+const dragParentStyle = (item: IShapeProps): CSSProperties => {
+  console.log("item", item.borderColor);
+  return {
+    outlineColor: item.borderColor,
+  };
 };
 </script>
 <script lang="ts">

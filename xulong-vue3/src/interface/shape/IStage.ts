@@ -26,6 +26,16 @@ export enum IType {
     NULL = "",
     IMAGE = "image"
 }
+
+
+export enum IBorderStyle {
+    DASHED = "dashed",
+    DOTTED = "dotted",
+    DOUBLE = "double",
+    GROOVE = "groove",
+    OUTSET = "outset",
+    SOLID = "solid",
+}
 export interface IStage {
     /* 价签的宽度 */
     w: number,
@@ -53,9 +63,9 @@ export interface IStage {
     /* 设备颜色 */
     deviceColor: IDeviceColor,
     /* 模板名 */
-    name:string,
+    name: string,
     /* 价签尺寸ID */
-    templateResolution:string,
+    templateResolution: string,
     /* 如果存服务器上加载,则会填写这个字段 */
-    templateId:string
+    templateId: string
 }

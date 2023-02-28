@@ -1,17 +1,21 @@
 import { stageConfig } from './stage';
-import { IColor, IType } from '@/interface/shape/IStage';
+import { IBorderStyle, IColor, IType } from '@/interface/shape/IStage';
 import { IShapeProps } from '../../interface/shape/IShape';
 import { Shape } from './shape.factory';
 
 /* 矩形的专属属性 */
 export type RectType = {
     bgcolor: IColor,
-    type: IType
+    type: IType,
+    borderColor:IColor,
+    borderStyle:IBorderStyle
 }
 
 /* 需要通过方法将其居中显示 */
 export let rectConfig: IShapeProps & RectType = {
     bgcolor: IColor.WHITE,
+    borderColor:IColor.BLACK,
+    borderStyle:IBorderStyle.SOLID,
     ...new Shape(IType.RECT)
 }
 
