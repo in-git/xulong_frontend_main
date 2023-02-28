@@ -36,8 +36,10 @@
           class="p-2 notepad-header flex justify-between align-center"
           data-drag
         >
-          <div>便捷记事本</div>
-          <div @click="notepad.show=false"><x-icon pointer bg name="x-lg"></x-icon></div>
+          <div><x-icon name="book" color="var(--warning)"></x-icon>便捷记事本</div>
+          <div @click="notepad.show = false">
+            <x-icon pointer bg name="x-lg"></x-icon>
+          </div>
         </div>
         <pre
           class="flex-1 p-2 notepad-content"
@@ -140,14 +142,17 @@ ul.icon-list {
   width: 400px;
   height: 600px;
   box-shadow: $shadow;
-  top: 50%;
-  left: 50%;
-  transform: translate(-200px, -150px);
+  top: 100px;
+  right: 20%;
   border-radius: $radius-small;
   background-color: white;
 
   .notepad-header {
     border-bottom: 1px solid #999;
+    background-color: #333;
+    color: white;
+    border-top-right-radius: $radius-small; ;
+    border-top-left-radius: $radius-small; ;
   }
   .notepad-content {
     outline: none;
