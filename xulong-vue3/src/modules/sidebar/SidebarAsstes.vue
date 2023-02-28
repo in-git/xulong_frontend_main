@@ -1,12 +1,14 @@
 <template>
   <div class="sidebar-asstes relative">
-    <div class="sidebar-header pb-2 px-2 x-header">
+    <div class="sidebar-header flex pb-2 px-2 x-header align-center">
       <x-icon name="list"></x-icon>
-      <span class="text-12 text-999">模板列表</span>
+      <span class="text-12 text-999">
+        模板列表 [  {{ templateTabel.rows.length }}/{{ templateTabel.total }} ]
+      </span>
     </div>
     <ul class="pl-2 mt-2 template-list">
       <li
-        v-for="(item, key) in templateList"
+        v-for="(item, key) in templateTabel.rows"
         class="text-12 px-4 mb-1 flex py-1 justify-between align-center relative flex-col"
         :class="[{ active: key === active }]"
         @click="selectItem(item, key)"
@@ -29,7 +31,12 @@
           <span>{{ templateInfo.title }}</span>
           <span class="tags ml-2">{{ templateInfo.info.resolutionDesc }}</span>
         </div>
-        <x-icon name="x-lg" bg pointer @click="templateInfo.show=false"></x-icon>
+        <x-icon
+          name="x-lg"
+          bg
+          pointer
+          @click="templateInfo.show = false"
+        ></x-icon>
       </div>
       <div class="px-2 image my-4 flex flex-s">
         <img draggable="false" :src="templateInfo.image" alt="" />
@@ -62,21 +69,9 @@
                 </div>
               </li>
               <hr />
-              <li>
-                <div class="text-eee">价签尺寸</div>
-                <div>{{ templateInfo.info.resolutionDesc }}</div>
-              </li>
-              <li>
-                <div class="text-eee">高度</div>
-                <div>{{ templateInfo.info.resolutionHeight }}</div>
-              </li>
-              <li>
-                <div class="text-eee">宽度</div>
-                <div>{{ templateInfo.info.resolutionWidth }}</div>
-              </li>
-              <li>
-                <div class="text-eee">颜色</div>
-                <div>{{ templateInfo.info.templateColor }}</div>
+              <li v-for="item in infoMap">
+                <div class="text-eee">{{ item.text }}</div>
+                <div>{{ templateInfo.info[item.key] }}</div>
               </li>
             </ul>
           </div>
@@ -96,12 +91,37 @@
 
 <script setup lang="ts">
 import { listTemplate } from "@/api/service/template";
+import { ITableResponse } from "@/interface/IAxios";
 import { onMounted, ref } from "vue";
 /* 模板数据 */
-const templateList = ref([] as any);
+const templateTabel = ref<ITableResponse>({
+  rows: [] as any,
+  total: 0,
+  code: 200,
+  msg: "",
+});
 /* 激活项 */
 const active = ref(-1);
 
+// 价签信息对照表
+let infoMap = ref([
+  {
+    key: "templateColor",
+    text: "价签颜色",
+  },
+  {
+    key: "resolutionWidth",
+    text: "价签宽度",
+  },
+  {
+    key: "resolutionHeight",
+    text: "价签高度",
+  },
+  {
+    key: "resolutionDesc",
+    text: "价签尺寸",
+  },
+]);
 const templateInfo = ref({
   title: "",
   image: "",
@@ -111,8 +131,9 @@ const templateInfo = ref({
 });
 
 onMounted(async () => {
-  var list = await listTemplate();
-  templateList.value = list.rows;
+  var result: ITableResponse = await listTemplate();
+  templateTabel.value.rows = result.rows;
+  templateTabel.value.total = result.total;
 });
 
 function selectItem(item: any, key: number) {
@@ -151,10 +172,10 @@ function selectItem(item: any, key: number) {
           height: 100%;
         }
       }
-      li.active {
-        .image {
-          border-color: $primary;
-        }
+    }
+    li.active {
+      .image {
+        border-color: $primary;
       }
     }
   }
@@ -225,7 +246,7 @@ function selectItem(item: any, key: number) {
       div {
         font-size: 12px;
       }
-      & div:first-child{
+      & div:first-child {
         color: #aaa;
       }
     }
