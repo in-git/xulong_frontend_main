@@ -12,6 +12,7 @@
       <HttpWarning />
       <!-- 页面设置 -->
       <PageSetting />
+      <FullscreenLoading />
     </div>
   </div>
 </template>
@@ -19,6 +20,7 @@
 <script setup lang="ts">
 import HttpWarning from "@/modules/components/warning/HttpWarning.vue";
 import { componentList } from "@/modules/plugin/bus";
+import FullscreenLoading from "@/modules/plugin/FullscreenLoading.vue";
 import PageSetting from "@/modules/plugin/PageSetting.vue";
 </script>
 

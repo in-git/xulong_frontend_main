@@ -124,6 +124,7 @@ import {
 import { onMounted, ref, watch } from "vue";
 import { listResolution } from "@/api/service/device";
 import { getToken } from "@/store/utils/user";
+import { showFullscreenLoading } from "../plugin/bus";
 var stage = ref({
   w: 0,
 });
@@ -131,7 +132,9 @@ var stage = ref({
 const resolutionlist = ref([] as any);
 
 onMounted(async () => {
+  showFullscreenLoading.value = true;
   await loadResolution();
+
   loadTemplate();
 });
 
@@ -144,7 +147,9 @@ const loadResolution = async () => {
   var token = getToken();
   if (!token) return;
   var list = await listResolution();
+
   if (list.code === 200) {
+    showFullscreenLoading.value = false;
     list.rows.forEach((item: any) => {
       resolutionlist.value.push({
         title: item.description,
@@ -165,9 +170,9 @@ const loadTemplate = () => {
   if (id) {
   } else {
     /* 加载本地模板 */
-    if(resolutionlist.value.length===0)return
-    var {width,height,scale}=resolutionlist.value[0]
-    setStageSize(width,height,Number(scale))
+    if (resolutionlist.value.length === 0) return;
+    var { width, height, scale } = resolutionlist.value[0];
+    setStageSize(width, height, Number(scale));
   }
 };
 /* 对输入的宽度进行校验 */
@@ -184,7 +189,7 @@ function setStage(_: any, index: number) {
 }
 function setDeviceStage(item: any, index: number) {
   var { width, height, scale } = resolutionlist.value[index];
-  console.log(width, height, scale );
+  console.log(width, height, scale);
 
   setStageSize(width, height, Number(scale));
 }

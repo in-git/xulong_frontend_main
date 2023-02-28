@@ -5,13 +5,13 @@ import { Shape } from './shape.factory';
 
 /* 矩形的专属属性 */
 export type RectType = {
-    backgroundColor: IColor,
+    bgcolor: IColor,
     type: IType
 }
 
 /* 需要通过方法将其居中显示 */
 export let rectConfig: IShapeProps & RectType = {
-    backgroundColor: IColor.WHITE,
+    bgcolor: IColor.WHITE,
     ...new Shape(IType.RECT)
 }
 

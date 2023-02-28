@@ -38,7 +38,7 @@
       <div
         v-if="item.type === 'rect'"
         data-shape
-        :style="{ backgroundColor: item.backgroundColor }"
+        :style="{ backgroundColor: item.bgcolor }"
       ></div>
       <!-- 文字 -->
       <div

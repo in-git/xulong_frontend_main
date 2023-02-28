@@ -5,7 +5,7 @@
         class="px-2"
         :list="colorList"
         title="背景颜色"
-        v-model:value="currentShape.backgroundColor"
+        v-model:value="currentShape.bgcolor"
       ></x-dropdown>
 
     </x-collapse>

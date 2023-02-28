@@ -50,3 +50,5 @@ export const warningConfig = ref({
     show: false,
     content: ""
 })
+
+export const showFullscreenLoading=ref()
