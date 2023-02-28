@@ -142,6 +142,7 @@ const templateInfo = ref({
  * */
 const loadTemplate = async () => {
   var result: ITableResponse = await listTemplate(queryParam.value);
+  if (!result.rows) return;
   result.rows.forEach((item) => {
     templateTabel.value.rows.push(item);
   });

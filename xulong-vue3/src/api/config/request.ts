@@ -34,17 +34,16 @@ export class Interceptors {
     // 响应拦截器
     this.instance.interceptors.response.use(
       (response) => {
-
         const res = response.data;
         /* 没有权限 */
         if (res.code === 401) {
           showLogin.value = true
-          setHttpWarning("没有权限访问", res.msg);
           deleteUserInfo()
         }
         /* 处理参数错误 */
         if (res.code === 500) {
-          console.log(response);
+          console.log("123131");
+
           let report = {
             "请求URL": response.config.url,
             "消息": res.msg
@@ -81,7 +80,11 @@ export class Interceptors {
           if (code === 401 || code === -3) {
           }
         } else {
-          setHttpWarning("请求超时", error.message);
+          let report = {
+            "消息": error.message
+          }
+          console.log(report);
+          setHttpWarning("请求超时", report);
         }
         const err = { errCode: -110, errMsg: error.message || "Error" };
         return Promise.resolve(err);

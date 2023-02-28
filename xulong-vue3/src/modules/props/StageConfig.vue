@@ -165,7 +165,7 @@ const loadTemplate = () => {
   if (id) {
   } else {
     /* 加载本地模板 */
-    console.log(resolutionlist.value[0]);
+    if(resolutionlist.value.length===0)return
     var {width,height,scale}=resolutionlist.value[0]
     setStageSize(width,height,Number(scale))
   }
