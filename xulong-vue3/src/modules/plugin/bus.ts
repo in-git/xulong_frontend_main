@@ -50,8 +50,3 @@ export const warningConfig = ref({
     show: false,
     content: ""
 })
-
-export const globalWarning = (show = true, info?: string) => {
-    warningConfig.value.show = show
-    warningConfig.value.content = info || ''
-}

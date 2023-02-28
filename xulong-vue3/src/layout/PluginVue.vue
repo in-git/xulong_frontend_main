@@ -7,16 +7,14 @@
         :is="item.component"
         :key="item.name"
       ></component>
-      <WainingPanel v-if="warningConfig.show" v-bind="warningConfig" />
+      <HttpWarning />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { warningConfig } from "@/modules/plugin/bus";
-
+import HttpWarning from "@/modules/components/warning/HttpWarning.vue";
 import { componentList } from "@/modules/plugin/bus";
-import WainingPanel from "@/modules/plugin/WainingPanel.vue";
 </script>
 
 <style lang="scss" scoped>

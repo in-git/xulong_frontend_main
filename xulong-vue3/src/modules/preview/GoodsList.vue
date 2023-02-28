@@ -1,6 +1,6 @@
 <template>
   <div class="goods-list">
-    <div class="py-2 text-666 x-header">
+    <div class="py-2 text-666 border-bottom">
       <x-icon name="list"></x-icon>
       <span>商品列表</span>
     </div>
@@ -30,7 +30,6 @@ onMounted(() => {
   listGoods({
     pageSize: 20,
   }).then((res) => {
-    console.log(res);
     goodsList.value = res.rows;
   });
 });

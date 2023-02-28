@@ -11,7 +11,7 @@
       </div>
       <div class="flex align-center">
         <span>
-          <input type="text" :value="stageConfig.templateName" />
+          <input type="text" :value="stageConfig.name" />
         </span>
         <x-icon pointer @click="randomName" name="arrow-repeat" class="ml-2" size="16px"></x-icon>
       </div>
@@ -56,7 +56,7 @@ const displayUserInfo = () => {
  *
  * */
 const randomName = ()=>{
-  stageConfig.value.templateName=nanoid().slice(0,5)
+  stageConfig.value.name=nanoid().slice(0,5)
 }
 </script>
 

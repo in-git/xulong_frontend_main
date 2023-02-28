@@ -1,6 +1,6 @@
 import { ref, reactive, nextTick } from 'vue';
 import { nanoid } from "nanoid"
-import { IStage, IColor } from '@/interface/shape/IStage';
+import { IStage, IColor, IDeviceColor } from '@/interface/shape/IStage';
 export const stageConfig = ref<IStage>({
     w: 240,
     h: 128,
@@ -14,8 +14,10 @@ export const stageConfig = ref<IStage>({
     showSubline: false,
     showSize: true,
     ghostHandle: false,
-    deviceColor: "黑白",
-    templateName:"模板标题"
+    deviceColor: IDeviceColor.BW,
+    name: "模板标题",
+    templateResolution: "",
+    templateId: ""
 })
 
 /* 属性显示的模式，用于切换组件属性和画布属性 */

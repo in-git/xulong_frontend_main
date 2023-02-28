@@ -1,9 +1,9 @@
 import { showLogin } from './../../layout/bus';
 // 首先引入axios和上一步封装的cookie方法
-import { globalWarning } from '@/modules/plugin/bus';
 import { systemStore } from '@/store/modules/system';
 import { clearToken, deleteUserInfo, getToken } from '@/store/utils/user';
 import axios, { AxiosInstance } from "axios";
+import { setHttpWarning } from '@/modules/components/warning';
 
 
 export class Interceptors {
@@ -40,6 +40,9 @@ export class Interceptors {
         if (res.code === 401) {
           showLogin.value = true
           deleteUserInfo()
+        }
+        if (res.code === 500) {
+          setHttpWarning("请求错误", res.msg);
         }
         if (res.code !== 200) {
           return res.msg

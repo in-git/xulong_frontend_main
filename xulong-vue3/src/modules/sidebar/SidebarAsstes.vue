@@ -1,6 +1,6 @@
 <template>
   <div class="sidebar-asstes relative">
-    <div class="sidebar-header flex pb-2 px-2 x-header align-center">
+    <div class="sidebar-header flex pb-2 px-2 border-bottom align-center">
       <x-icon name="list"></x-icon>
       <span class="text-12 text-999">
         模板列表 [  {{ templateTabel.rows.length }}/{{ templateTabel.total }} ]
@@ -25,7 +25,7 @@
     <div class="template-info" v-draggable="true" v-if="templateInfo.show">
       <div
         data-drag
-        class="title px-4 py-2 text-bold text-16 x-header flex align-center justify-between"
+        class="title px-4 py-2 text-bold text-16 border-bottom flex align-center justify-between"
       >
         <div>
           <span>{{ templateInfo.title }}</span>

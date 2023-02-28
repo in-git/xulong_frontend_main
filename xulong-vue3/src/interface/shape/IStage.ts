@@ -52,5 +52,10 @@ export interface IStage {
     ghostHandle: boolean,
     /* 设备颜色 */
     deviceColor: IDeviceColor,
-    templateName:string
+    /* 模板名 */
+    name:string,
+    /* 价签尺寸ID */
+    templateResolution:string,
+    /* 如果存服务器上加载,则会填写这个字段 */
+    templateId:string
 }
