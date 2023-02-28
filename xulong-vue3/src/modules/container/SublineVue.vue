@@ -32,6 +32,7 @@ const verticalStyle = computed(() => {
 <style lang="scss" scoped>
 .subline {
   z-index: 20;
+  pointer-events: none;
   span {
     zoom: 0.5;
     color: #999;

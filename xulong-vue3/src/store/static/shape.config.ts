@@ -183,6 +183,9 @@ export interface ImageType {
 
     /* 生成图片的src */
     src: string,
+    /* 缓存图片，用于展示处理图片的效果 */
+    cacheSrc: string
+    /* 配置项 */
     config: {
         /* 最大宽高是画布的1.2倍 */
         /* 限定最大图片宽度 */
@@ -190,14 +193,21 @@ export interface ImageType {
         /* 限定最大图片高度 */
         maxHeigth: number,
         /* 滤镜 */
-        filter?: any
+        filter?: any,
+        /* 抖动 */
+        keep: boolean,
+        bw: boolean,
     }
 }
 export let imageConfig: IShapeProps & ImageType = {
     src: "",
+    cacheSrc: "",
     config: {
+        keep: false,
+        bw: false,
         maxHeigth: stageConfig.value.w * 1.2,
-        maxWidth: stageConfig.value.h * 1.2
+        maxWidth: stageConfig.value.h * 1.2,
+
     },
     ...new Shape(IType.IMAGE)
 }

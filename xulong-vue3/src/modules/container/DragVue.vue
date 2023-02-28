@@ -88,14 +88,14 @@
       <div v-if="item.type === 'image'" data-shape="image">
         <!-- 没有图片 -->
         <div
-          v-if="!item.src"
+          v-if="!item.cacheSrc"
           class="text-12 flex flex-s no-image"
           @dblclick="uploadFile"
         >
           <h5>上传</h5>
         </div>
         <div v-else>
-          <img :src="item.src" :width="item.w" :height="item.h" alt="" />
+          <img :src="item.cacheSrc" :width="item.w" :height="item.h" alt="" />
         </div>
       </div>
     </DynoItem>

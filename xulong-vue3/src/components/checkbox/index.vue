@@ -1,17 +1,28 @@
 <template>
-  <div class="x-checkbox align-center justify-between cursor-pointer px-2">
+  <div
+    class="x-checkbox align-center justify-between cursor-pointer px-2"
+    :class="klass"
+  >
     <label :for="id" class="mr-2 text-999">{{ title }}</label>
-    <input type="checkbox" :id="id" v-model="value" @input="onChange" />
+    <input
+      :disabled="disabled"
+      type="checkbox"
+      :id="id"
+      v-model="value"
+      @input="onChange"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
+import { filterBoolean } from "@/utils/utils";
 import { nanoid } from "nanoid";
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 const emits = defineEmits(["update:value", "onChange"]);
 const props = defineProps({
   title: String,
   value: Boolean,
+  disabled: Boolean,
 });
 const id = nanoid();
 const value = ref();
@@ -27,6 +38,9 @@ const onChange = () => {
   emits("update:value", !value.value);
   emits("onChange", !value.value);
 };
+const klass = computed(() => {
+  return [filterBoolean(props.disabled, "disabled")];
+});
 </script>
 <script lang="ts">
 export default {
@@ -44,7 +58,10 @@ export default {
     vertical-align: baseline;
     font-size: 12px;
   }
-
-
+}
+.disabled {
+  * {
+    color: #999;
+  }
 }
 </style>

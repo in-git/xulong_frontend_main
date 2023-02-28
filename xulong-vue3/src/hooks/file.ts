@@ -16,7 +16,7 @@ export const useUploadFile = () => {
 export const toBase64 = (file: File) => {
     var reader = new FileReader()
     reader.readAsDataURL(file)
-  return  new Promise<string>(res => {
+    return new Promise<string>(res => {
         reader.onload = () => {
             res(reader.result as string)
         }

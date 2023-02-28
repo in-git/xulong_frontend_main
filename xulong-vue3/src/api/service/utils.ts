@@ -17,4 +17,16 @@ export function previewBarCode(data: any) {
     })
 }
 
-
+type dithered = {
+    "str": string,
+    "color": string,
+    "width": number,
+    "height": number
+}
+export function dithered(data: dithered) {
+    return http.request({
+        url: "/v2/sys/api/floyd",
+        method: "post",
+        data: data,
+    });
+}

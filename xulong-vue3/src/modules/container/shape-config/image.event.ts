@@ -7,8 +7,7 @@ export const uploadFile = async () => {
     var isImage = (verifySuffix(file.name))
     if (isImage) {
         var base64 = await toBase64(file)
-        console.log(base64);
         currentShape.value.src = base64
-
+        currentShape.value.cacheSrc = base64
     }
 }
