@@ -132,9 +132,7 @@ var stage = ref({
 const resolutionlist = ref([] as any);
 
 onMounted(async () => {
-  showFullscreenLoading.value = true;
   await loadResolution();
-
   loadTemplate();
 });
 
@@ -149,7 +147,6 @@ const loadResolution = async () => {
   var list = await listResolution();
 
   if (list.code === 200) {
-    showFullscreenLoading.value = false;
     list.rows.forEach((item: any) => {
       resolutionlist.value.push({
         title: item.description,

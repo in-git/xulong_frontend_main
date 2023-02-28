@@ -14,12 +14,11 @@
         <div>
           <img :src="previewImage" alt="" />
         </div>
-
-        <div class="preview-actions flex align-center justify-right gc-2">
-          <div class="dispatch cursor-pointer flex-1">保存</div>
+        <div class="preview-actions flex align-center justify-between gc-2">
           <div>
             <x-icon name="save" pointer bg></x-icon>
           </div>
+          <div class="dispatch cursor-pointer px-4">保存</div>
         </div>
       </div>
     </div>
@@ -62,6 +61,7 @@ onMounted(async () => {
     width: 100%;
     border: 1px solid #eee;
     background-color: #eee;
+    position: relative;
   }
   .preview-actions {
     height: 36px;
