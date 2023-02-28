@@ -3,13 +3,13 @@
     <div class="sidebar-header flex pb-2 px-2 border-bottom align-center">
       <x-icon name="list"></x-icon>
       <span class="text-12 text-999">
-        模板列表 [  {{ templateTabel.rows.length }}/{{ templateTabel.total }} ]
+        模板列表 [ {{ templateTabel.rows.length }}/{{ templateTabel.total }} ]
       </span>
     </div>
     <ul class="pl-2 mt-2 template-list">
       <li
         v-for="(item, key) in templateTabel.rows"
-        class="text-12 px-4 mb-1 flex py-1 justify-between align-center relative flex-col"
+        class="text-12 px-2 mb-1 flex py-1 justify-between align-center relative flex-col"
         :class="[{ active: key === active }]"
         @click="selectItem(item, key)"
         @mouseenter="item.showAcions = true"
@@ -20,7 +20,14 @@
         </div>
       </li>
     </ul>
-
+    <div
+      class="px-2 load-more text-999 cursor-pointer"
+      v-if="templateTabel.total >templateTabel.rows.length"
+      @click="loadMore"
+    >
+      <span>加载更多</span>
+      <x-icon name="cloud-arrow-down"></x-icon>
+    </div>
     <!--弹出面板 -->
     <div class="template-info" v-draggable="true" v-if="templateInfo.show">
       <div
@@ -75,10 +82,6 @@
               </li>
             </ul>
           </div>
-
-          <div class="icon-item flex gc-2">
-            <x-icon pointer name="upload" size="16px"></x-icon>
-          </div>
         </div>
 
         <div>
@@ -91,7 +94,7 @@
 
 <script setup lang="ts">
 import { listTemplate } from "@/api/service/template";
-import { ITableResponse } from "@/interface/IAxios";
+import { IQueryParams, ITableResponse } from "@/interface/IAxios";
 import { onMounted, ref } from "vue";
 /* 模板数据 */
 const templateTabel = ref<ITableResponse>({
@@ -99,6 +102,10 @@ const templateTabel = ref<ITableResponse>({
   total: 0,
   code: 200,
   msg: "",
+});
+const queryParam = ref<IQueryParams>({
+  pageSize: 10,
+  pageNum: 1,
 });
 /* 激活项 */
 const active = ref(-1);
@@ -129,13 +136,37 @@ const templateInfo = ref({
   info: {} as any,
   showDropdown: false,
 });
-
-onMounted(async () => {
-  var result: ITableResponse = await listTemplate();
-  templateTabel.value.rows = result.rows;
+/**
+ * todo: 加载模板
+ *
+ * */
+const loadTemplate = async () => {
+  var result: ITableResponse = await listTemplate(queryParam.value);
+  result.rows.forEach((item) => {
+    templateTabel.value.rows.push(item);
+  });
   templateTabel.value.total = result.total;
+};
+onMounted(() => {
+  loadTemplate();
 });
+/**
+ * todo: 加载更多
+ *
+ * */
+const loadMore = () => {
+  if (!queryParam.value.pageNum) return;
+  var size = Math.ceil(templateTabel.value.total / queryParam.value.pageNum);
+  console.log(queryParam.value.pageSize ,size);
 
+  if (queryParam.value.pageNum <= size) {
+    console.log("run");
+
+    queryParam.value.pageNum++;
+    loadTemplate();
+  }
+
+};
 function selectItem(item: any, key: number) {
   active.value = key;
   templateInfo.value.image = item.imgSrc;
@@ -154,8 +185,11 @@ function selectItem(item: any, key: number) {
   width: 100%;
   overflow-x: hidden;
   .template-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     li {
       border-radius: $radius-small;
+      border: 1px solid transparent;
       width: 100%;
       &:hover {
         background-color: #eee;
@@ -164,7 +198,7 @@ function selectItem(item: any, key: number) {
       .image {
         background-color: white;
         height: 100px;
-        width: 200px;
+        width: 100%;
         border-radius: $radius-small;
         border: 1px solid transparent;
         img {
@@ -174,9 +208,8 @@ function selectItem(item: any, key: number) {
       }
     }
     li.active {
-      .image {
-        border-color: $primary;
-      }
+      border: 1px solid $primary;
+      background-color: $primary;
     }
   }
 
@@ -250,6 +283,11 @@ function selectItem(item: any, key: number) {
         color: #aaa;
       }
     }
+  }
+  .load-more {
+    background-color: white;
+    text-align: center;
+    padding: 8px;
   }
 }
 </style>

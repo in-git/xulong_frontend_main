@@ -45,7 +45,7 @@
       <div class="pb-2 px-2 flex justify-between">
         <x-button text @click="reload">
           <x-icon name="arrow-repeat" color="white"></x-icon>
-          <span class="text-12" >刷新页面</span>
+          <span class="text-12">刷新页面</span>
         </x-button>
         <x-button link @click="httpWarningConfig.show = false"
           >继续访问
@@ -73,9 +73,9 @@ const klass = computed(() => {
  * todo: 刷新页面
  *
  * */
-const reload = ()=>{
-  location.reload()
-}
+const reload = () => {
+  location.reload();
+};
 </script>
 
 <style lang="scss" scoped>
@@ -84,13 +84,15 @@ const reload = ()=>{
   width: 300px;
   position: absolute;
   border: 1px solid #ff97b7;
+  border-top-width: 4px;
   border-top-left-radius: $radius-small;
   color: white;
   font-size: 12px;
   max-height: 500px;
   overflow-y: auto;
+  border-radius: 4px;
   .warning-text {
-    background-color: #ff9770;
+    background-color: #ff97b691;
     line-height: 16px;
     border-radius: 2px;
     padding: 4px;
