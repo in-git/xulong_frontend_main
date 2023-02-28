@@ -132,7 +132,9 @@ var stage = ref({
 const resolutionlist = ref([] as any);
 
 onMounted(async () => {
+  showFullscreenLoading.value = true;
   await loadResolution();
+
   loadTemplate();
 });
 
@@ -171,6 +173,7 @@ const loadTemplate = () => {
     var { width, height, scale } = resolutionlist.value[0];
     setStageSize(width, height, Number(scale));
   }
+  showFullscreenLoading.value = false;
 };
 /* 对输入的宽度进行校验 */
 const changeWidth = (value: number) => {
