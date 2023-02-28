@@ -1,10 +1,10 @@
 <template>
-  <div class="subline">
+  <div class="subline absolute">
     <div class="horizontal" :style="horizontalStyle">
       <span class="text-12">{{ Math.ceil(currentShape.x) }}</span>
     </div>
     <div class="vertical" :style="verticalStyle">
-      <span>{{ Math.ceil(currentShape.y)}}</span>
+      <span>{{ Math.ceil(currentShape.y) }}</span>
     </div>
   </div>
 </template>
@@ -12,26 +12,26 @@
 <script setup lang="ts">
 import { currentShape } from "@/store/static/shapes";
 import { computed } from "vue";
-
 const horizontalStyle = computed(() => {
   return {
-    width: currentShape.value.x + "px",
-    top: currentShape.value.y + "px",
+    width: currentShape.value.x + currentShape.value.w / 2 + "px",
+    top: currentShape.value.y + currentShape.value.h / 2 + "px",
     left: 0 + "px",
   };
 });
 
 const verticalStyle = computed(() => {
   return {
-    height: currentShape.value.y + "px",
+    height: currentShape.value.y  + currentShape.value.h / 2+ "px",
     top: 0 + "px",
-    left: currentShape.value.x + "px",
+    left: currentShape.value.x  + currentShape.value.w / 2+ "px",
   };
 });
 </script>
 
 <style lang="scss" scoped>
 .subline {
+  z-index: 100;
   span {
     zoom: 0.5;
     color: #999;

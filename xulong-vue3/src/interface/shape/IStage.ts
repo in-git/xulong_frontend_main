@@ -23,7 +23,8 @@ export enum IType {
     CANVAS = "canvas",
     QRCODE = "qrcode",
     BARCODE = "barcode",
-    NULL = ""
+    NULL = "",
+    IMAGE = "image"
 }
 export interface IStage {
     /* 价签的宽度 */
@@ -50,6 +51,6 @@ export interface IStage {
     /* 镂空手柄 */
     ghostHandle: boolean,
     /* 设备颜色 */
-    deviceColor: string,
+    deviceColor: IDeviceColor,
     templateName:string
 }

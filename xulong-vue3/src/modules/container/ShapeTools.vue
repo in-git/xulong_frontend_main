@@ -26,6 +26,7 @@ import { showLogin, showPreview } from "@/layout/bus";
 import { getUserInfo } from "@/store/utils/user";
 import {
   createBarcode,
+  createImage,
   createQrcode,
   createText,
 } from "@/store/events/shape.create";
@@ -61,7 +62,7 @@ const allShapeNav = reactive([
     title: "SVG",
     showIcon: false,
     type: IType.SVG,
-    hotkey: "CTRL + Q",
+    hotkey: "ALT + Q",
     showSubItems: false,
     event() {
       addPanelComponent(PanelEnum.SVG);
@@ -72,7 +73,7 @@ const allShapeNav = reactive([
   //   title: "手绘",
   //   showIcon: false,
   //   type: ShapeTypeEnum.rect,
-  //   hotkey: "CTRL + Q",
+  //   hotkey: "ALT + Q",
   //   showSubItems: false,
   //   event() {
   //     addPanelComponent(PanelEnum.CANVAS);
@@ -83,10 +84,21 @@ const allShapeNav = reactive([
     title: "条形码",
     showIcon: false,
     type: IType.BARCODE,
-    hotkey: "CTRL + E",
+    hotkey: "ALT + E",
     showSubItems: false,
     event() {
       createBarcode();
+    },
+  },
+  {
+    icon: "image-alt",
+    title: "图片",
+    showIcon: false,
+    type: IType.IMAGE,
+    hotkey: "ALT + E",
+    showSubItems: false,
+    event() {
+      createImage();
     },
   },
   {
@@ -94,7 +106,7 @@ const allShapeNav = reactive([
     title: "二维码",
     showIcon: false,
     type: IType.QRCODE,
-    hotkey: "CTRL + Q",
+    hotkey: "ALT + Q",
     showSubItems: false,
     event() {
       createQrcode();
@@ -105,7 +117,7 @@ const allShapeNav = reactive([
     title: "矩形",
     showIcon: false,
     type: IType.RECT,
-    hotkey: "CTRL + R",
+    hotkey: "ALT + R",
     showSubItems: false,
     event() {
       createRect();
@@ -116,7 +128,7 @@ const allShapeNav = reactive([
     title: "文本",
     showIcon: false,
     type: IType.TEXT,
-    hotkey: "CTRL + T",
+    hotkey: "ALT + T",
     showSubItems: false,
     event() {
       createText();

@@ -1,7 +1,7 @@
 <template>
   <div class="svg-panel" v-draggable="true">
     <x-drag title="SVG 图形" @onClose="onClose">
-      <div class="svg-list">
+      <div class="svg-list pt-2">
         <div class="mb-2 header flex align-center">
           <x-icon name="list" size="16px"></x-icon>
           <span class="text-12 text-999">基础图形列表</span>

@@ -13,6 +13,14 @@
 [data-shape="canvas"] {
     cursor: crosshair;
 }
+[data-shape="image"]{
+    .no-image{
+        background-color: #f8f8f8;
+        height: 100%;
+        color: #999;
+    }
+
+}
 [data-shape="qrcode"] {
     background-size: cover;
     background-position: center center;

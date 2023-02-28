@@ -84,6 +84,16 @@
           class="w-100 h-100"
         ></div>
       </div>
+      <!-- 图片 -->
+      <div v-if="item.type === 'image'" data-shape="image">
+        <!-- 没有图片 -->
+        <div v-if="!item.src" class="text-12 flex flex-s no-image">
+          <h5>上传</h5>
+        </div>
+        <div v-else>
+          <img :src="item.src" alt="" />
+        </div>
+      </div>
     </DynoItem>
     <!-- position -->
     <PositionInfo

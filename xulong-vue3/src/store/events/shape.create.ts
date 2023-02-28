@@ -1,4 +1,4 @@
-import { barcodeConfig, qrcodeConfig } from './../static/shape.config';
+import { barcodeConfig, qrcodeConfig, imageConfig } from './../static/shape.config';
 import { IShapeProps } from '@/interface/shape/IShape';
 import { stageConfig } from '../static/stage';
 import { nanoid } from 'nanoid'
@@ -82,4 +82,13 @@ export const createBarcode = async () => {
         barcodeConfig.src = qrcode.data
         createShape(barcodeConfig)
     }
+}
+/* 创建图片类型 */
+
+export const createImage = async () => {
+    imageConfig.type = IType.IMAGE
+    imageConfig.w = 60
+    imageConfig.h = 60
+    imageConfig.hasBorder=false
+    createShape(imageConfig)
 }

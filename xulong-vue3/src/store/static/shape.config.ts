@@ -1,3 +1,4 @@
+import { stageConfig } from './stage';
 import { IColor, IType } from '@/interface/shape/IStage';
 import { IShapeProps } from '../../interface/shape/IShape';
 import { Shape } from './shape.factory';
@@ -170,5 +171,34 @@ export let barcodeConfig: IShapeProps & BarcodeType = {
         margin: 0,
     },
     ...new Shape(IType.QRCODE)
+}
+
+
+/**
+ * todo: 条形码开发
+ *
+ * */
+
+export interface ImageType {
+
+    /* 生成图片的src */
+    src: string,
+    config: {
+        /* 最大宽高是画布的1.2倍 */
+        /* 限定最大图片宽度 */
+        maxWidth: number,
+        /* 限定最大图片高度 */
+        maxHeigth: number,
+        /* 滤镜 */
+        filter?: any
+    }
+}
+export let imageConfig: IShapeProps & ImageType = {
+    src: "",
+    config: {
+        maxHeigth: stageConfig.value.w * 1.2,
+        maxWidth: stageConfig.value.h * 1.2
+    },
+    ...new Shape(IType.IMAGE)
 }
 

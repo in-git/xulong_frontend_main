@@ -36,6 +36,7 @@ const comW = computed(() => {
   left: 0;
   top: -15px;
   height: 5px;
+  z-index: 100;
   .scales {
     height: 50%;
     top: 50%;

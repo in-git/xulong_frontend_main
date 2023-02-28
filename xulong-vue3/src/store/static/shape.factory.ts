@@ -34,8 +34,8 @@ export class Shape {
     constructor(type:IType) {
         this.x = 0
         this.y = 0
-        this.w = 40
-        this.h = 40
+        this.w = 30
+        this.h = 30
         this.show = true
         this.disableUserSelect = true
         this.preventDeactivation = false
