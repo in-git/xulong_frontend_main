@@ -10,7 +10,7 @@
           </div>
         </div>
       </div>
-      <div class="image flex-1 flex flex-s px-4 mb-2">
+      <div class="image flex-1 flex flex-s px-4 mb-2" v-loading="loading">
         <div>
           <img :src="previewImage" alt="" />
         </div>
@@ -30,14 +30,19 @@ import { shapeList } from "@/store/static/shapes";
 import { stageConfig } from "@/store/static/stage";
 import { onMounted, ref } from "vue";
 import { previewTpl } from "@/api/service/template";
+
+const loading = ref(true);
 const previewImage = ref();
 onMounted(async () => {
+  loading.value = true;
   var result = await previewTpl({
     stage: stageConfig.value,
     templateList: shapeList.value,
   });
-  console.log(result);
   previewImage.value = result.data;
+  loading.value = false;
+
+
 });
 </script>
 
@@ -62,6 +67,10 @@ onMounted(async () => {
     border: 1px solid #eee;
     background-color: #eee;
     position: relative;
+    img {
+      width: 100%;
+      height: 100%;
+    }
   }
   .preview-actions {
     height: 36px;
