@@ -22,12 +22,12 @@ export let rectConfig: IShapeProps & RectType = {
 
 export type TextType = {
     text: string,
-    backgroundColor: IColor,
+    bgcolor: IColor,
     /* 字体大小 */
     fontSize: number,
     fontFamily: string,
     /* 字体颜色 */
-    fontColor: IColor,
+    textColor: IColor,
     /* 是否可编辑，初始化为true,方便用户输入 */
     edit: boolean,
     /* 行高 */
@@ -60,9 +60,9 @@ export type TextType = {
 
 export let textConfig: IShapeProps & TextType = {
     text: "文本输入",
-    backgroundColor: IColor.WHITE,
+    bgcolor: IColor.WHITE,
     fontSize: 12,
-    fontColor: IColor.BLACK,
+    textColor: IColor.BLACK,
     edit: false,
     lineHeight: 14,
     overflow: true,

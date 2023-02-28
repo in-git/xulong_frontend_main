@@ -47,9 +47,9 @@ const calcFont = (textConfig: IShapeProps) => {
  * */
 export const getTextStyle = (item: IShapeProps): CSSProperties => {
     return {
-        backgroundColor: item.backgroundColor,
+        backgroundColor: item.bgcolor,
         fontSize: item.fontSize + "px",
-        color: item.fontColor,
+        color: item.textColor,
         lineHeight: item.lineHeight + "px",
         overflow: filterBoolean(item.overflow, 'hidden'),
         whiteSpace: !item.wrap ? 'nowrap' : 'initial',

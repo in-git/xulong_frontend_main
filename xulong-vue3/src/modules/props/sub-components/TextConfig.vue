@@ -14,13 +14,13 @@
           :list="colorList"
           @onChange="onChange"
           title="背景颜色"
-          v-model:value="currentShape.backgroundColor"
+          v-model:value="currentShape.bgcolor"
         ></x-dropdown>
         <x-dropdown
           @onChange="onChange"
           :list="colorList"
           title="字体颜色"
-          v-model:value="currentShape.fontColor"
+          v-model:value="currentShape.textColor"
         ></x-dropdown>
         <x-dropdown
           @onChange="onChange"
