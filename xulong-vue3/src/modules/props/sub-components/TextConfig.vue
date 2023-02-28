@@ -103,15 +103,15 @@ const sizeList = ref([
 const positionMap = ref([
   {
     title: "左",
-    value: "text-left",
+    value: "flex-a",
   },
   {
     title: "中",
-    value: "text-center",
+    value: "flex-s",
   },
   {
     title: "右",
-    value: "text-right",
+    value: "flex-d",
   },
 ]);
 function textCheckout() {

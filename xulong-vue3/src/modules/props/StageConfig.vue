@@ -91,16 +91,7 @@
             :list="resolutionlist"
             @onChange="setDeviceStage"
             v-if="resolutionlist.length > 0"
-          ></x-dropdown>
-        </div>
-      </x-list-item>
-      <x-list-item>
-        <!-- 选择尺寸 -->
-        <div class="px-2">
-          <x-dropdown
-            title="场景选择"
-            :list="smartDevice"
-            @onChange="setStage"
+            v-model:value="stageConfig.templateResolution"
           ></x-dropdown>
         </div>
       </x-list-item>
@@ -134,7 +125,6 @@ const resolutionlist = ref([] as any);
 onMounted(async () => {
   showFullscreenLoading.value = true;
   await loadResolution();
-
   loadTemplate();
 });
 
@@ -153,8 +143,11 @@ const loadResolution = async () => {
       resolutionlist.value.push({
         title: item.description,
         ...item,
+        value: item.resolutionId,
       });
     });
+    console.log(resolutionlist.value);
+
   }
 };
 
@@ -182,15 +175,8 @@ const changeWidth = (value: number) => {
   }
   stageConfig.value.w = value;
 };
-
-function setStage(_: any, index: number) {
-  var { width, height, scale } = smartDevice.value[index];
-  setStageSize(width, height, scale);
-}
 function setDeviceStage(item: any, index: number) {
   var { width, height, scale } = resolutionlist.value[index];
-  console.log(width, height, scale);
-
   setStageSize(width, height, Number(scale));
 }
 /**
