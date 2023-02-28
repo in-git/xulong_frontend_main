@@ -22,7 +22,7 @@
     </ul>
     <div
       class="px-2 load-more text-999 cursor-pointer"
-      v-if="templateTabel.total >templateTabel.rows.length"
+      v-if="templateTabel.total > templateTabel.rows.length"
       @click="loadMore"
     >
       <span>加载更多</span>
@@ -157,7 +157,7 @@ onMounted(() => {
 const loadMore = () => {
   if (!queryParam.value.pageNum) return;
   var size = Math.ceil(templateTabel.value.total / queryParam.value.pageNum);
-  console.log(queryParam.value.pageSize ,size);
+  console.log(queryParam.value.pageSize, size);
 
   if (queryParam.value.pageNum <= size) {
     console.log("run");
@@ -165,7 +165,6 @@ const loadMore = () => {
     queryParam.value.pageNum++;
     loadTemplate();
   }
-
 };
 function selectItem(item: any, key: number) {
   active.value = key;
@@ -183,7 +182,8 @@ function selectItem(item: any, key: number) {
   line-height: initial;
   background-color: #eee;
   width: 100%;
-  overflow-x: hidden;
+  transition: opacity 0.1s;
+
   .template-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));

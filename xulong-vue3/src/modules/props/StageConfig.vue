@@ -90,7 +90,7 @@
             title="设备选择"
             :list="resolutionlist"
             @onChange="setDeviceStage"
-            v-if="resolutionlist.length>0"
+            v-if="resolutionlist.length > 0"
           ></x-dropdown>
         </div>
       </x-list-item>
@@ -129,7 +129,17 @@ var stage = ref({
 });
 
 const resolutionlist = ref([] as any);
+
 onMounted(async () => {
+  await loadResolution();
+  loadTemplate();
+});
+
+/**
+ * todo: 加载价签尺寸列表
+ *
+ * */
+const loadResolution = async () => {
   stage.value.w = stageConfig.value.w;
   var token = getToken();
   if (!token) return;
@@ -142,7 +152,23 @@ onMounted(async () => {
       });
     });
   }
-});
+};
+
+/**
+ * todo: 根据路由ID加载外部的模板
+ *
+ * */
+const loadTemplate = () => {
+  var url = new URL(location.href);
+  var id = url.pathname.replace("/", "");
+  /* 如果存在模板就加载模板，否则加载本地模板 */
+  if (id) {
+  } else {
+    /* 加载本地模板 */
+    console.log(resolutionlist.value);
+    setDeviceStage(null, 0);
+  }
+};
 /* 对输入的宽度进行校验 */
 const changeWidth = (value: number) => {
   if (value <= 100 || value > 1500) {
@@ -151,7 +177,7 @@ const changeWidth = (value: number) => {
   stageConfig.value.w = value;
 };
 
-function setStage(item: any, index: number) {
+function setStage(_: any, index: number) {
   var { width, height, scale } = smartDevice.value[index];
   setStageSize(width, height, scale);
 }

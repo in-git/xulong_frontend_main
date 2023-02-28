@@ -83,7 +83,7 @@ const reload = () => {
   background-color: #333;
   width: 300px;
   position: absolute;
-  border: 1px solid #ff97b7;
+  border: 1px solid #ff8c61;
   border-top-width: 4px;
   border-top-left-radius: $radius-small;
   color: white;
@@ -92,10 +92,11 @@ const reload = () => {
   overflow-y: auto;
   border-radius: 4px;
   .warning-text {
-    background-color: #ff97b691;
+    background-color: #ff8c61;
     line-height: 16px;
     border-radius: 2px;
     padding: 4px;
+    width: 100%;
   }
 }
 </style>
