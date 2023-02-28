@@ -87,11 +87,15 @@
       <!-- 图片 -->
       <div v-if="item.type === 'image'" data-shape="image">
         <!-- 没有图片 -->
-        <div v-if="!item.src" class="text-12 flex flex-s no-image">
+        <div
+          v-if="!item.src"
+          class="text-12 flex flex-s no-image"
+          @dblclick="uploadFile"
+        >
           <h5>上传</h5>
         </div>
         <div v-else>
-          <img :src="item.src" alt="" />
+          <img :src="item.src" :width="item.w" :height="item.h" alt="" />
         </div>
       </div>
     </DynoItem>
@@ -109,13 +113,14 @@
 <script setup lang="ts">
 import { DynoItem } from "@/components/drag-vue/index";
 import { svgStyle } from "./shape-config/svg.event";
-
 import {
   getTextStyle,
   onTextBlur,
   onTextFocus,
   onTextKeyDown,
 } from "./shape-config/text.events";
+import { uploadFile } from "./shape-config/image.event";
+
 import {
   setComponentMode,
   setHandleScale,

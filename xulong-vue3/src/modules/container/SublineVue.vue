@@ -1,10 +1,10 @@
 <template>
   <div class="subline absolute">
     <div class="horizontal" :style="horizontalStyle">
-      <span class="text-12">{{ Math.ceil(currentShape.x) }}</span>
+      <span class="text-12">{{ Math.ceil(currentShape.x + currentShape.w / 2) }}</span>
     </div>
     <div class="vertical" :style="verticalStyle">
-      <span>{{ Math.ceil(currentShape.y) }}</span>
+      <span>{{ Math.ceil(currentShape.y + currentShape.h / 2) }}</span>
     </div>
   </div>
 </template>
@@ -31,7 +31,7 @@ const verticalStyle = computed(() => {
 
 <style lang="scss" scoped>
 .subline {
-  z-index: 100;
+  z-index: 20;
   span {
     zoom: 0.5;
     color: #999;
