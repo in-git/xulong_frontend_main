@@ -2,7 +2,7 @@ import { showLogin } from './../../layout/bus';
 // 首先引入axios和上一步封装的cookie方法
 import { globalWarning } from '@/modules/plugin/bus';
 import { systemStore } from '@/store/modules/system';
-import { getToken } from '@/store/utils/user';
+import { clearToken, deleteUserInfo, getToken } from '@/store/utils/user';
 import axios, { AxiosInstance } from "axios";
 
 
@@ -39,6 +39,7 @@ export class Interceptors {
         const res = response.data;
         if (res.code === 401) {
           showLogin.value = true
+          deleteUserInfo()
         }
         if (res.code !== 200) {
           return res.msg

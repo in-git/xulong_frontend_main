@@ -25,7 +25,7 @@
  *
  * */
 import { INavType } from "@/interface/component/ITabbar";
-import { defineAsyncComponent, markRaw, onMounted, onUpdated, ref } from "vue";
+import {  markRaw, onMounted, onUpdated, ref } from "vue";
 import SidebarLayer from "@/modules/sidebar/SidebarLayer.vue";
 import SidebarAsstes from "@/modules/sidebar/SidebarAsstes.vue";
 import StageConfig from "@/modules/props/StageConfig.vue";

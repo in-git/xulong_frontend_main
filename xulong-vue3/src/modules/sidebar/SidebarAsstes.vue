@@ -4,7 +4,7 @@
       <x-icon name="list"></x-icon>
       <span class="text-12 text-999">模板列表</span>
     </div>
-    <ul class="pl-2 mt-2">
+    <ul class="pl-2 mt-2 template-list">
       <li
         v-for="(item, key) in templateList"
         class="text-12 px-4 mb-1 flex py-1 justify-between align-center relative flex-col"
@@ -29,23 +29,65 @@
           <span>{{ templateInfo.title }}</span>
           <span class="tags ml-2">{{ templateInfo.info.resolutionDesc }}</span>
         </div>
-        <x-icon name="x-lg" bg pointer></x-icon>
+        <x-icon name="x-lg" bg pointer @click="templateInfo.show=false"></x-icon>
       </div>
       <div class="px-2 image my-4 flex flex-s">
-        <img :src="templateInfo.image" alt="" />
+        <img draggable="false" :src="templateInfo.image" alt="" />
       </div>
       <hr />
       <div class="px-2 actions flex justify-between align-center">
         <div class="flex gc-2">
-          <div class="icon-list flex gc-2">
-            <x-icon pointer name="chevron-compact-right" size="16px"></x-icon>
+          <div class="relative">
+            <div
+              class="icon-item flex gc-2 cursor-pointer"
+              @click="templateInfo.showDropdown = true"
+            >
+              <x-icon pointer name="info-circle" size="16px"></x-icon>
+              <!-- 下拉信息菜单 -->
+            </div>
+
+            <ul class="dropdown" v-if="templateInfo.showDropdown">
+              <li>
+                <span class="text-14 text-bold">
+                  {{ templateInfo.info.templateName }}
+                </span>
+                <div>
+                  <x-icon
+                    @click="templateInfo.showDropdown = false"
+                    bg
+                    light
+                    pointer
+                    name="x-lg"
+                  ></x-icon>
+                </div>
+              </li>
+              <hr />
+              <li>
+                <div class="text-eee">价签尺寸</div>
+                <div>{{ templateInfo.info.resolutionDesc }}</div>
+              </li>
+              <li>
+                <div class="text-eee">高度</div>
+                <div>{{ templateInfo.info.resolutionHeight }}</div>
+              </li>
+              <li>
+                <div class="text-eee">宽度</div>
+                <div>{{ templateInfo.info.resolutionWidth }}</div>
+              </li>
+              <li>
+                <div class="text-eee">颜色</div>
+                <div>{{ templateInfo.info.templateColor }}</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="icon-item flex gc-2">
             <x-icon pointer name="upload" size="16px"></x-icon>
-            <x-icon pointer name="chevron-expand" size="16px"></x-icon>
           </div>
         </div>
 
         <div>
-          <x-button primary>选择模板</x-button>
+          <x-button primary>编辑模板</x-button>
         </div>
       </div>
     </div>
@@ -65,6 +107,7 @@ const templateInfo = ref({
   image: "",
   show: false,
   info: {} as any,
+  showDropdown: false,
 });
 
 onMounted(async () => {
@@ -89,28 +132,30 @@ function selectItem(item: any, key: number) {
   background-color: #eee;
   width: 100%;
   overflow-x: hidden;
-  li {
-    border-radius: $radius-small;
-    width: 100%;
-    &:hover {
-      background-color: #eee;
-      cursor: pointer;
-    }
-    .image {
-      background-color: white;
-      height: 100px;
-      width: 200px;
+  .template-list {
+    li {
       border-radius: $radius-small;
-      border: 1px solid transparent;
-      img {
-        object-fit: contain;
-        height: 100%;
+      width: 100%;
+      &:hover {
+        background-color: #eee;
+        cursor: pointer;
       }
-    }
-  }
-  li.active {
-    .image {
-      border-color: $primary;
+      .image {
+        background-color: white;
+        height: 100px;
+        width: 200px;
+        border-radius: $radius-small;
+        border: 1px solid transparent;
+        img {
+          object-fit: contain;
+          height: 100%;
+        }
+      }
+      li.active {
+        .image {
+          border-color: $primary;
+        }
+      }
     }
   }
 
@@ -136,6 +181,7 @@ function selectItem(item: any, key: number) {
       img {
         width: 80%;
         object-fit: contain;
+        height: 100%;
       }
     }
   }
@@ -147,7 +193,7 @@ function selectItem(item: any, key: number) {
   }
   .actions {
     padding: 10px 0;
-    .icon-list {
+    .icon-item {
       background-color: #f8f8f8;
       padding: 4px 16px;
       border-radius: $radius-small;
@@ -160,6 +206,29 @@ function selectItem(item: any, key: number) {
     padding: 0 6px;
     line-height: 14px;
     font-size: 12px;
+  }
+  .dropdown {
+    background-color: #333;
+    color: white;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    border-radius: $radius-small;
+    align-items: center;
+    width: 200px;
+    padding: 10px;
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-content: center;
+      line-height: 24px;
+      div {
+        font-size: 12px;
+      }
+      & div:first-child{
+        color: #aaa;
+      }
+    }
   }
 }
 </style>
