@@ -165,8 +165,9 @@ const loadTemplate = () => {
   if (id) {
   } else {
     /* 加载本地模板 */
-    console.log(resolutionlist.value);
-    setDeviceStage(null, 0);
+    console.log(resolutionlist.value[0]);
+    var {width,height,scale}=resolutionlist.value[0]
+    setStageSize(width,height,Number(scale))
   }
 };
 /* 对输入的宽度进行校验 */
@@ -183,7 +184,9 @@ function setStage(_: any, index: number) {
 }
 function setDeviceStage(item: any, index: number) {
   var { width, height, scale } = resolutionlist.value[index];
-  setStageSize(width, height, scale);
+  console.log(width, height, scale );
+
+  setStageSize(width, height, Number(scale));
 }
 /**
  * todo: watch属性

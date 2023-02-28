@@ -6,3 +6,4 @@ export const showPreview = ref(false);
 export const showLogin = ref(false);
 /* 打开用户中心 */
 export const showUserInfo = ref(false);
+export const pageSetting=ref(false)

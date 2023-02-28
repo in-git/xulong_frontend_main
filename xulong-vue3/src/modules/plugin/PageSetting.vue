@@ -1,21 +1,26 @@
 <template>
-  <div class="setting-logo">
+  <div class="setting-logo" @click="pageSetting = true">
     <x-icon name="gear-fill" pointer size="24px"></x-icon>
   </div>
 
-  <div class="setting-page shadow" data-shape v-draggable="true">
+  <div
+    class="setting-page shadow"
+    data-shape
+    v-draggable="true"
+    v-if="pageSetting"
+  >
     <div class="header py-2">
       <div class="flex justify-between align-center px-2" data-drag>
         <div>
-          <x-icon name="gear"></x-icon>
-          <span>页面设置</span>
+          <x-icon name="gear" ></x-icon>
+          <span>设置中心</span>
         </div>
         <div>
-          <x-icon name="x-lg"></x-icon>
+          <x-icon name="x-lg" pointer @click="pageSetting = false"></x-icon>
         </div>
       </div>
       <hr />
-      <div class="mt-2 px-4">
+      <div class="mt-2 px-2">
         <x-tab :data="tabbar"> </x-tab>
       </div>
     </div>
@@ -23,14 +28,14 @@
 </template>
 
 <script setup lang="ts">
+import { pageSetting } from "@/layout/bus";
 import { ref } from "vue";
-
 const tabbar = ref([
   {
-    title: "导出",
+    title: "页面设置",
   },
   {
-    title: "导入",
+    title: "导出",
   },
 ]);
 </script>

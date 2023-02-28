@@ -31,7 +31,7 @@ export interface IStage {
     w: number,
     /* 价签的高度 */
     h: number,
-    /* 模板ID */
+    /* 模板ID,由外部传入 */
     id: string,
     /* 背景颜色 */
     backgroundColor: IColor,

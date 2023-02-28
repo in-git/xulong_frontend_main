@@ -10,7 +10,11 @@
           </div>
         </div>
       </div>
-      <div class="image flex-1 px-4 mb-2">
+      <div class="image flex-1 flex flex-s px-4 mb-2">
+        <div>
+          <img :src="previewImage" alt="" />
+        </div>
+
         <div class="preview-actions flex align-center justify-right gc-2">
           <div class="dispatch cursor-pointer flex-1">保存</div>
           <div>
@@ -23,8 +27,19 @@
 </template>
 
 <script setup lang="ts">
+import { shapeList } from "@/store/static/shapes";
 import { stageConfig } from "@/store/static/stage";
-
+import { onMounted, ref } from "vue";
+import { previewTpl } from "@/api/service/template";
+const previewImage = ref();
+onMounted(async () => {
+  var result = await previewTpl({
+    stage: stageConfig.value,
+    templateList: shapeList.value,
+  });
+  console.log(result);
+  previewImage.value = result.data;
+});
 </script>
 
 <style lang="scss" scoped>
@@ -60,7 +75,7 @@ import { stageConfig } from "@/store/static/stage";
     transform: translateX(-50%);
     border-radius: 20px;
   }
-  .tags{
+  .tags {
     background-color: #333;
     color: white;
     border-radius: 2px;

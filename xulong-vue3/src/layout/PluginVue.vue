@@ -19,7 +19,7 @@
 <script setup lang="ts">
 import HttpWarning from "@/modules/components/warning/HttpWarning.vue";
 import { componentList } from "@/modules/plugin/bus";
-import PageSetting from "@/modules/container/PageSetting.vue";
+import PageSetting from "@/modules/plugin/PageSetting.vue";
 </script>
 
 <style lang="scss" scoped>

@@ -20,23 +20,12 @@
 </template>
 
 <script setup lang="ts">
-import { previewTpl } from "@/api/service/template";
+
 import GoodsList from "@/modules/preview/GoodsList.vue";
 import PreviewContent from "@/modules/preview/PreviewContent.vue";
-import { shapeList } from "@/store/static/shapes";
-import { stageConfig } from "@/store/static/stage";
-import { onMounted } from "vue";
 import { showPreview } from "./bus";
 
 
-
-onMounted(async () => {
-  var result = await previewTpl({
-      stage: stageConfig.value,
-      templateList: shapeList.value,
-    });
-
-});
 </script>
 
 <style lang="scss" scoped>
