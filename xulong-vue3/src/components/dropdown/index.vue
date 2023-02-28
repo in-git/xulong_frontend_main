@@ -2,14 +2,14 @@
   <div class="flex justify-between w-100">
     <div class="text-12 text-999 flex flex-s">{{ title }}</div>
     <div class="x-dropdown cursor-pointer relative" v-clickoutside="close" >
-      <div class="w-100 flex justify-between align-center drop-header px-2" @click="show = true">
+      <div class="w-100 flex justify-between align-center drop-header " @click="show = true">
         <span class="text-12 text-333 dropdown-title" v-if="list">{{ list[active].title }}</span>
         <x-icon name="caret-down-fill"></x-icon>
       </div>
       <ul v-if="show" class="dropdown-list" v-show="!!list">
         <li
           v-for="item,key in list"
-          class="px-2"
+          class="px-4 text-12"
           @click="onSelect(item,key)"
           :key="item.title"
         >{{ item.title }}</li>
@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { ref } from "vue";
 const emits = defineEmits(["onChange", "update:value"]);
 const show = ref(false);
 
@@ -62,7 +62,7 @@ export default {
 <style lang="scss" scoped>
 .x-dropdown {
   color: #777;
-  width: 100px;
+  width: 98px;
   font-size: 12px;
   // border-radius: $radius-small;
   height: $item-height;

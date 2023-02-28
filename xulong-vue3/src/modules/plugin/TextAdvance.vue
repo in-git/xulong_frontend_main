@@ -7,7 +7,7 @@
           <x-icon
             name="x-lg"
             class="cursor-pointer"
-            @click="showTextAdvance = false"
+            @click="onClose"
             light
             bg
           ></x-icon>
@@ -32,28 +32,25 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts">import { addPanelComponent, deletePanelComponent, PanelEnum } from './bus';
+
+
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
 import { ref } from "vue";
-import { showTextAdvance } from "../plugin/bus";
 import TextBaseConfig from "./text-advance/TextBaseConfig.vue";
 import TextServiceConfig from "./text-advance/TextServiceConfig.vue";
 
 function onChange() {
   unredo.save();
 }
-
-// const tabList = ref([
-//   {
-//     title: "基础设置",
-//     href: "#base",
-//   },
-//   {
-//     title: "场景配置",
-//     href: "#base",
-//   },
-// ]);
+/**
+ * todo:
+ *
+ * */
+const onClose = ()=>{
+  deletePanelComponent(PanelEnum.TEXT_ADVANCE)
+}
 </script>
 
 <style lang="scss" scoped>

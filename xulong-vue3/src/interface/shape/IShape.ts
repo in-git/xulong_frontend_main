@@ -1,9 +1,5 @@
-import { IColor } from './IStage'
+import { IColor, IType } from './IStage'
 
-export enum ShapeTypeEnum {
-    rect = "rect",
-    fonts = "fonts"
-}
 
 export type handlesType = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br'
 export interface IShapeProps {
@@ -79,7 +75,7 @@ export interface IShapeNavConfigProps {
     showIcon: boolean
     icon: string,
     title: string,
-    type: ShapeTypeEnum,
+    type: IType,
     children?: Array<IShapeNavConfigProps>,
     hotkey: string,
     showSubItems?: boolean,

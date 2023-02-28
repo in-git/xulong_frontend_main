@@ -1,12 +1,7 @@
+import { stageConfig } from './stage';
 import { IColor, IType } from '@/interface/shape/IStage';
-import { IShapeNavConfigProps, IShapeProps, ShapeTypeEnum } from '../../interface/shape/IShape';
+import { IShapeProps } from '../../interface/shape/IShape';
 import { Shape } from './shape.factory';
-/**
- * todo:获取属性
- *
- * */
-
-
 
 /* 矩形的专属属性 */
 export type RectType = {
@@ -30,7 +25,7 @@ export type TextType = {
     backgroundColor: IColor,
     /* 字体大小 */
     fontSize: number,
-    fontFamily:string,
+    fontFamily: string,
     /* 字体颜色 */
     fontColor: IColor,
     /* 是否可编辑，初始化为true,方便用户输入 */
@@ -59,7 +54,8 @@ export type TextType = {
     /* 装饰线 */
     decoration: "dashed" | "dotted" | "line-through" | "overline" | "underline" | "wavy" | "none",
     /* 倾斜 */
-    fontStyle: "italic" | "normal" | "oblique"
+    fontStyle: "italic" | "normal" | "oblique",
+    verticalAlign: "baseline" | "bottom" | "middle" | "sub" | "text-bottom" | "top"
 }
 
 export let textConfig: IShapeProps & TextType = {
@@ -76,7 +72,8 @@ export let textConfig: IShapeProps & TextType = {
     decoration: "none",
     textPosition: "",
     bold: false,
-    fontFamily:"微软雅黑",
+    fontFamily: "微软雅黑",
+    verticalAlign: "baseline",
     ...new Shape(IType.TEXT),
 }
 
@@ -87,11 +84,11 @@ export let textConfig: IShapeProps & TextType = {
 export interface SvgType {
     path: string,
     /* 将svg转成图片 */
-    src:string
+    src: string
 }
 export let svgConfig: IShapeProps & SvgType = {
     path: "",
-    src:"",
+    src: "",
     ...new Shape(IType.SVG)
 }
 
@@ -102,13 +99,116 @@ export let svgConfig: IShapeProps & SvgType = {
  *
  * */
 
-export interface CanvasType  {
+export interface CanvasType {
 
     /* 生成图片的src */
-    src:string
+    src: string
 }
 
 export let canvasConfig: IShapeProps & CanvasType = {
-    src:"",
+    src: "",
     ...new Shape(IType.CANVAS)
 }
+
+/**
+ * todo: 二维码
+ *
+ * */
+
+export interface QrcodeType {
+
+    /* 生成图片的src */
+    src: string,
+    qrconfig: {
+        text: string,
+        size: number,
+        bgcolor: IColor,
+        textColor: IColor,
+        margin: number,
+        errorCorrectionLevel: "H",
+    }
+}
+export let qrcodeConfig: IShapeProps & QrcodeType = {
+    src: "",
+    qrconfig: {
+        text: "www.baidu.cn",
+        size: 40,
+        bgcolor: IColor.WHITE,
+        textColor: IColor.BLACK,
+        margin: 0,
+        errorCorrectionLevel: "H",
+    },
+    ...new Shape(IType.QRCODE)
+}
+/**
+ * todo: 条形码开发
+ *
+ * */
+
+export interface BarcodeType {
+
+    /* 生成图片的src */
+    src: string,
+    barcodeConfig: {
+        bgcolor: IColor,
+        showText: boolean,
+        bartext: string,
+        lineColor: IColor,
+        w: number,
+        h: number,
+        margin: number,
+    }
+}
+export let barcodeConfig: IShapeProps & BarcodeType = {
+    src: "",
+    barcodeConfig: {
+        bgcolor: IColor.WHITE,
+        showText: false,
+        bartext: "text",
+        lineColor: IColor.BLACK,
+        w: 20,
+        h: 40,
+        margin: 0,
+    },
+    ...new Shape(IType.QRCODE)
+}
+
+
+/**
+ * todo: 条形码开发
+ *
+ * */
+
+export interface ImageType {
+
+    /* 生成图片的src */
+    src: string,
+    /* 缓存图片，用于展示处理图片的效果 */
+    cacheSrc: string
+    /* 配置项 */
+    config: {
+        /* 最大宽高是画布的1.2倍 */
+        /* 限定最大图片宽度 */
+        maxWidth: number,
+        /* 限定最大图片高度 */
+        maxHeigth: number,
+        /* 滤镜 */
+        filter?: any,
+        /* 抖动 */
+        keep: boolean,
+        bw: boolean,
+    }
+}
+export let imageConfig: IShapeProps & ImageType = {
+    src: "",
+    cacheSrc: "",
+    config: {
+        keep: false,
+        bw: false,
+        maxHeigth: stageConfig.value.w * 1.2,
+        maxWidth: stageConfig.value.h * 1.2,
+
+    },
+    ...new Shape(IType.IMAGE)
+}
+

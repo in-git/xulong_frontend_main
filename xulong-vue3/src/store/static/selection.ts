@@ -147,22 +147,50 @@ export const smartDevice = ref([
     {
         title: "手机",
         value: "",
-        w: 414,
-        h: 710,
+        width: 414,
+        height: 710,
         scale: 1
     },
     {
         title: "笔记本",
         value: "",
-        w: 1220,
-        h: 710,
+        width: 1220,
+        height: 710,
         scale: .75
     },
     {
         title: "台式电脑",
         value: "",
-        w: 1920,
-        h: 976,
+        width: 1920,
+        height: 976,
         scale: .3
+    },
+])
+
+
+export const verticalAlignList = ref([
+    {
+        title: "基线",
+        value: "baseline",
+    },
+    {
+        title: "底线",
+        value: "bottom",
+    },
+    {
+        title: "居中",
+        value: "middle",
+    },
+    {
+        title: "文本顶部",
+        value: "sub",
+    },
+    {
+        title: "文本底部",
+        value: "text-bottom",
+    },
+    {
+        title: "顶部",
+        value: "top",
     },
 ])

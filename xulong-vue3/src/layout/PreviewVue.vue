@@ -20,11 +20,13 @@
 </template>
 
 <script setup lang="ts">
+
 import GoodsList from "@/modules/preview/GoodsList.vue";
 import PreviewContent from "@/modules/preview/PreviewContent.vue";
 import { showPreview } from "./bus";
+
+
 </script>
-<script lang="ts"></script>
 
 <style lang="scss" scoped>
 .preview-container {

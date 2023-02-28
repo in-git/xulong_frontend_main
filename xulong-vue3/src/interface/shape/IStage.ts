@@ -21,14 +21,17 @@ export enum IType {
     TEXT = "text",
     SVG = "svg",
     CANVAS = "canvas",
-    NULL=""
+    QRCODE = "qrcode",
+    BARCODE = "barcode",
+    NULL = "",
+    IMAGE = "image"
 }
 export interface IStage {
     /* 价签的宽度 */
     w: number,
     /* 价签的高度 */
     h: number,
-    /* 模板ID */
+    /* 模板ID,由外部传入 */
     id: string,
     /* 背景颜色 */
     backgroundColor: IColor,
@@ -47,5 +50,12 @@ export interface IStage {
     showSize: boolean,
     /* 镂空手柄 */
     ghostHandle: boolean,
-    deviceColor: string
+    /* 设备颜色 */
+    deviceColor: IDeviceColor,
+    /* 模板名 */
+    name:string,
+    /* 价签尺寸ID */
+    templateResolution:string,
+    /* 如果存服务器上加载,则会填写这个字段 */
+    templateId:string
 }

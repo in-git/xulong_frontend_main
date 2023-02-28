@@ -18,21 +18,24 @@
         <div class="save" @click="preview">预览</div>
       </li>
     </ul>
-    <!-- 各种图形 -->
-    <component :is="showShapeComponents" v-show="!!showShapeComponents"></component>
   </div>
 </template>
 
 <script setup lang="ts">
 import { showLogin, showPreview } from "@/layout/bus";
 import { getUserInfo } from "@/store/utils/user";
-import { markRaw, ref } from "vue";
-import { createCanvas, createSVG ,createText} from '@/store/events/shape.create';
-import { IShapeNavConfigProps, ShapeTypeEnum } from '@/interface/shape/IShape';
-import { createRect } from '@/store/events/shape.create';
-import { reactive } from 'vue';
-import SvgPanelVue from './panel/SvgPanel.vue';
-import { showCanvasPanel, showShapeComponents } from './panel/bus';
+
+import {
+  createBarcode,
+  createImage,
+  createQrcode,
+  createText,
+} from "@/store/events/shape.create";
+import { IShapeNavConfigProps } from "@/interface/shape/IShape";
+import { createRect } from "@/store/events/shape.create";
+import { reactive } from "vue";
+import { addPanelComponent, PanelEnum } from "../plugin/bus";
+import { IType } from "@/interface/shape/IStage";
 
 /**
  * todo: 选择触发
@@ -49,18 +52,73 @@ const selectNav = (item: IShapeNavConfigProps) => {
 const preview = () => {
   if (getUserInfo()) {
     showPreview.value = true;
-  }else{
-    showLogin.value=true
+  } else {
+    showLogin.value = true;
   }
 };
 
 const allShapeNav = reactive([
   {
+    icon: "filetype-svg",
+    title: "SVG",
+    showIcon: false,
+    type: IType.SVG,
+    hotkey: "ALT + Q",
+    showSubItems: false,
+    event() {
+      addPanelComponent(PanelEnum.SVG);
+    },
+  },
+  // {
+  //   icon: "pencil",
+  //   title: "手绘",
+  //   showIcon: false,
+  //   type: ShapeTypeEnum.rect,
+  //   hotkey: "ALT + Q",
+  //   showSubItems: false,
+  //   event() {
+  //     addPanelComponent(PanelEnum.CANVAS);
+  //   },
+  // },
+  {
+    icon: "upc-scan",
+    title: "条形码",
+    showIcon: false,
+    type: IType.BARCODE,
+    hotkey: "ALT + E",
+    showSubItems: false,
+    event() {
+      createBarcode();
+    },
+  },
+  {
+    icon: "image-alt",
+    title: "图片",
+    showIcon: false,
+    type: IType.IMAGE,
+    hotkey: "ALT + E",
+    showSubItems: false,
+    event() {
+      createImage();
+    },
+  },
+  {
+    icon: "qr-code",
+    title: "二维码",
+    showIcon: false,
+    type: IType.QRCODE,
+    hotkey: "ALT + Q",
+    showSubItems: false,
+    event() {
+      createQrcode();
+    },
+  },
+  {
     icon: "square",
     title: "矩形",
     showIcon: false,
-    type: ShapeTypeEnum.rect,
-    hotkey: "CTRL + R",
+    type: IType.RECT,
+    hotkey: "ALT + R",
     showSubItems: false,
     event() {
       createRect();
@@ -70,33 +128,11 @@ const allShapeNav = reactive([
     icon: "fonts",
     title: "文本",
     showIcon: false,
-    type: ShapeTypeEnum.fonts,
-    hotkey: "CTRL + T",
+    type: IType.TEXT,
+    hotkey: "ALT + T",
     showSubItems: false,
     event() {
       createText();
-    },
-  },
-  {
-    icon: "filetype-svg",
-    title: "SVG",
-    showIcon: false,
-    type: ShapeTypeEnum.rect,
-    hotkey: "CTRL + Q",
-    showSubItems: false,
-    event() {
-      showShapeComponents.value= markRaw(SvgPanelVue)
-    },
-  },
-  {
-    icon: "pencil",
-    title: "手绘",
-    showIcon: false,
-    type: ShapeTypeEnum.rect,
-    hotkey: "CTRL + Q",
-    showSubItems: false,
-    event() {
-      showCanvasPanel.value=true
     },
   },
 ]);
@@ -104,7 +140,7 @@ const allShapeNav = reactive([
 
 <style lang="scss" scoped>
 .content-shortcut {
-  position: absolute;
+  position: fixed;
   bottom: 60px;
   left: 50%;
   transform: translateX(-50%);
@@ -119,23 +155,7 @@ const allShapeNav = reactive([
       text-align: center;
     }
   }
-  .sub-list {
-    position: absolute;
-    bottom: calc(100%);
-    background-color: #1f1f1f;
-    line-height: 42px;
-    text-align: left;
-    color: white;
-    overflow: hidden;
-    border-radius: $radius-small;
-    width: 200px;
-    z-index: 10;
-    div {
-      &:hover {
-        background-color: #3d3d3d;
-      }
-    }
-  }
+
   .save {
     background-color: $primary;
     color: white;

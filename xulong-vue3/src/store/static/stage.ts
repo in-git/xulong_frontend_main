@@ -1,10 +1,10 @@
 import { ref, reactive, nextTick } from 'vue';
 import { nanoid } from "nanoid"
-import { IStage, IColor } from '@/interface/shape/IStage';
+import { IStage, IColor, IDeviceColor } from '@/interface/shape/IStage';
 export const stageConfig = ref<IStage>({
     w: 240,
     h: 128,
-    id: nanoid(),
+    id: "",
     backgroundColor: IColor.WHITE,
     scale: 1.6,
     rotate: 0,
@@ -14,7 +14,10 @@ export const stageConfig = ref<IStage>({
     showSubline: false,
     showSize: true,
     ghostHandle: false,
-    deviceColor: "黑白",
+    deviceColor: IDeviceColor.BW,
+    name: "模板标题",
+    templateResolution: "",
+    templateId: ""
 })
 
 /* 属性显示的模式，用于切换组件属性和画布属性 */
@@ -97,7 +100,7 @@ export const setChildCenter = () => {
 export const setStageSize = (w: number, h: number, scale: number) => {
     stageConfig.value.w = w
     stageConfig.value.h = h
-    stageConfig.value.scale = scale
+    stageConfig.value.scale = Number(scale)
     setChildCenter()
     updateStage.value++
 }

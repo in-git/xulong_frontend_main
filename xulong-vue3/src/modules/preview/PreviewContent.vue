@@ -1,41 +1,85 @@
 <template>
-  <div class="h-100 image-container">
-    <div class="flex-1 flex gr-1 flex-col h-100 px-2">
-      <div class="w-100 py-2">
-        <div class="flex justify-between">
-          <div class="text-14">模板名</div>
+  <div class="h-100 image-container relative">
+    <div class="flex-1 flex flex-col h-100 px-2 gr-2">
+      <div class="w-100">
+        <div class="flex justify-between container-header py-2 px-4">
+          <div class="text-14">{{ stageConfig.name }}</div>
           <div class="flex gc-4 text-999">
-            <div class="text-12">尺寸信息</div>
-            <div class="text-12">颜色信息</div>
+            <div class="text-12">{{ stageConfig.templateResolution }}</div>
+            <div class="text-12 tags">{{ stageConfig.deviceColor }}</div>
           </div>
         </div>
       </div>
-      <div class="image flex-1"></div>
-      <div class="preview-actions flex align-center mb-2 justify-right">
-        <x-button>
-          下发
-        </x-button>
+      <div class="image flex-1 flex flex-s px-4 mb-2">
+        <div>
+          <img :src="previewImage" alt="" />
+        </div>
+
+        <div class="preview-actions flex align-center justify-right gc-2">
+          <div class="dispatch cursor-pointer flex-1">保存</div>
+          <div>
+            <x-icon name="save" pointer bg></x-icon>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-
+import { shapeList } from "@/store/static/shapes";
+import { stageConfig } from "@/store/static/stage";
+import { onMounted, ref } from "vue";
+import { previewTpl } from "@/api/service/template";
+const previewImage = ref();
+onMounted(async () => {
+  var result = await previewTpl({
+    stage: stageConfig.value,
+    templateList: shapeList.value,
+  });
+  console.log(result);
+  previewImage.value = result.data;
+});
 </script>
 
 <style lang="scss" scoped>
 .image-container {
   background-color: #f8f8f8;
   color: black;
+  .container-header {
+    background-color: white;
+    line-height: 24px;
+  }
+  .dispatch {
+    background-color: $primary;
+    border-radius: 4px;
+    text-align: center;
+    color: white;
+    height: 24px;
+    line-height: 24px;
+  }
   .image {
     width: 100%;
-    min-height: 300px;
     border: 1px solid #eee;
     background-color: #eee;
   }
   .preview-actions {
-    height: 32px;
+    height: 36px;
+    line-height: 36px;
+    background-color: white;
+    width: 200px;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    padding: 0 20px;
+    transform: translateX(-50%);
+    border-radius: 20px;
+  }
+  .tags {
+    background-color: #333;
+    color: white;
+    border-radius: 2px;
+    padding: 0 12px;
   }
 }
 </style>

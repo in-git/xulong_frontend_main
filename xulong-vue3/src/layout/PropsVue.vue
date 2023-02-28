@@ -2,24 +2,35 @@
   <div class="layout-props relative">
     <!-- 分隔线 -->
     <div class="right-divider" @mousedown="mousedown"></div>
-    <x-tabbar
+    <tabbar
+      v-model:navList="comNavList"
       class="mt-2"
-      :navList="comNavList"
-      v-model:index="index"
-      :key="index"
+      v-model:index="tabbarRightIndex"
+      @onChange="setRightComponent"
+      :component="tabbarRightComponent"
       @onAdd="onAdd"
-    ></x-tabbar>
+    ></tabbar>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, markRaw, ref, watch } from "vue";
-import { INavType } from "@/interface/component/ITabbar";
-import { viewMode } from "@/store/static/stage";
+import { computed, markRaw, onMounted, ref, watch } from "vue";
 import { addRightNav, getRightNav } from "@/store/utils/system";
-const emits = defineEmits(["update:rightFlex"]);
-const index = ref(0);
+import tabbar from "@/modules/components/tabbar/index.vue";
+import {
+  setRightComponent,
+  tabbarRightComponent,
+  tabbarRightIndex,
+} from "@/modules/components/tabbar/bus";
+/**
+ * todo: 根据索引设置组件
+ *
+ * */
 
+const emits = defineEmits(["update:rightFlex"]);
+onMounted(() => {
+  setRightComponent(0);
+});
 const props = defineProps({
   rightFlex: {
     type: Number,
@@ -57,19 +68,6 @@ const mousedown = (e: MouseEvent) => {
 function onAdd(item: any) {
   addRightNav(item);
 }
-/**
- * todo: watch
- *
- * */
-watch(
-  viewMode,
-  (value) => {
-    index.value = value ? 0 : 1;
-  },
-  {
-    immediate: true,
-  }
-);
 const comNavList = computed(() => {
   return getRightNav();
 });
@@ -78,7 +76,7 @@ const comNavList = computed(() => {
 <style lang="scss" scoped>
 .layout-props {
   background-color: white;
-min-width: 260px;
+  min-width: 260px;
   .right-divider {
     height: 100%;
     background-color: #eee;

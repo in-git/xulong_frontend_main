@@ -11,9 +11,11 @@ import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import directives from "./directives/index"
 import MyComponents from "./components/index"
 
-
 const pinia = createPinia()
 var app = createApp(App)
+app.config.errorHandler=(err:any)=>{
+    console.log(err);
+}
 pinia.use(piniaPluginPersistedstate);
 
 app.use(MyComponents)

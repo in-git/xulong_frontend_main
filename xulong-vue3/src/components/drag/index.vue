@@ -1,5 +1,5 @@
 <template>
-  <div class="x-drag h-100 w-100" v-draggable="true">
+  <div class="x-drag h-100 w-100" v-draggable="true" data-shape="drag">
     <DragHeader class="px-2" v-bind="$attrs" :title="title"></DragHeader>
     <div class="drag-content">
       <slot></slot>

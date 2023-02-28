@@ -2,7 +2,6 @@ import { App } from 'vue'
 import icon from "./icons/index.vue"
 import switchIcon from "./icons/switch-icon.vue"
 import xdiv from "./div/index.vue"
-import tabbar from "./tabbar/index.vue"
 import collapse from "./collapse/index.vue"
 import listItem from "./list-item/index.vue"
 import complexInput from "./input/number-input.vue"
@@ -17,10 +16,11 @@ import tab from "./tabbar/tab.vue"
 import timeInput from "./input/time-input.vue"
 import dateInput from "./input/date-input.vue"
 import input from "./input/index.vue"
+import textImage from "./text/text-image.vue"
+import panelFullscreen from "./panel/fullscreen.vue"
 export let components = [
     icon,
     xdiv,
-    tabbar,
     collapse,
     listItem,
     complexInput,
@@ -34,7 +34,9 @@ export let components = [
     tab,
     timeInput,
     dateInput,
+    textImage,
     input,
+    panelFullscreen,
     dragHeader
 ]
 

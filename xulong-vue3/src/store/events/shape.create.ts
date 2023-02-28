@@ -1,10 +1,12 @@
+import { barcodeConfig, qrcodeConfig, imageConfig } from './../static/shape.config';
 import { IShapeProps } from '@/interface/shape/IShape';
 import { stageConfig } from '../static/stage';
 import { nanoid } from 'nanoid'
 import { rectConfig, textConfig, svgConfig, canvasConfig } from '../static/shape.config'
 import { addShape, getMaxIndex } from './shape.actions'
 import { IType } from '@/interface/shape/IStage';
-import { getTextDomRect, getTextStyle, getTextWidth } from '@/utils/dom.utils';
+import { getTextDomRect } from '@/utils/dom.utils';
+import { previewBarCode, previewQrCode } from '@/api/service/utils';
 /**
  * todo: 创建一个矩形
  *
@@ -47,8 +49,46 @@ export const createCanvas = () => {
     canvasConfig.hasBorder = false
     canvasConfig.w = stageConfig.value.w
     canvasConfig.h = stageConfig.value.h
-    canvasConfig.draggable=false
-    canvasConfig.resizable=false
-    canvasConfig.lock=true
+    canvasConfig.draggable = false
+    canvasConfig.resizable = false
+    canvasConfig.lock = true
     createShape(canvasConfig)
+}
+
+/* 创建qrcode类型 */
+
+export const createQrcode = async () => {
+    qrcodeConfig.w = qrcodeConfig.qrconfig.size;
+    qrcodeConfig.h = qrcodeConfig.qrconfig.size;
+    qrcodeConfig.type = IType.QRCODE
+    qrcodeConfig.lockAspectRatio = true
+    var qrcode = await previewQrCode(qrcodeConfig.qrconfig)
+    if (qrcode.code === 200) {
+        qrcodeConfig.src = qrcode.data
+        createShape(qrcodeConfig)
+    }
+}
+
+
+/* 创建barcode类型 */
+
+export const createBarcode = async () => {
+    barcodeConfig.w = 80;
+    barcodeConfig.h = 20;
+    barcodeConfig.type = IType.BARCODE
+    barcodeConfig.lockAspectRatio = true
+    var qrcode = await previewBarCode(barcodeConfig.barcodeConfig)
+    if (qrcode.code === 200) {
+        barcodeConfig.src = qrcode.data
+        createShape(barcodeConfig)
+    }
+}
+/* 创建图片类型 */
+
+export const createImage = async () => {
+    imageConfig.type = IType.IMAGE
+    imageConfig.w = 60
+    imageConfig.h = 60
+    imageConfig.hasBorder=false
+    createShape(imageConfig)
 }

@@ -23,6 +23,7 @@ const props = defineProps({
   light: Boolean,
   pointer: Boolean,
   primary: Boolean,
+  hasBorder:Boolean,
   bg: {
     type: Boolean,
     default: false,
@@ -46,6 +47,7 @@ const outerKlass = computed(() => {
     filterBoolean(props.bg, "has-bg"),
     filterBoolean(props.dark, "dark"),
     filterBoolean(props.light, "light"),
+    filterBoolean(props.hasBorder, "has-border"),
     filterBoolean(props.primary, "color-primary"),
     filterBoolean(props.pointer, "cursor-pointer"),
   ];
@@ -103,5 +105,9 @@ export default {
   &:hover {
     color: black;
   }
+}
+.has-border{
+  border: 1px solid #eee;
+  border-radius: 2px;
 }
 </style>

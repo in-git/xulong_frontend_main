@@ -7,31 +7,29 @@ export const systemStore = defineStore("system", {
             leftNav: [
                 {
                     title: "图层",
-                    component: "sidebar/SidebarLayer.vue",
-                    icon: "layers",
+                    component: "SidebarLayer",
                     active: true,
-                    id:nanoid()
+                    id: nanoid()
                 },
                 {
                     title: "资源",
-                    component: "sidebar/SidebarAsstes.vue",
-                    icon: "cloud",
+                    component: "SidebarAsstes",
                     active: false,
-                    id:nanoid()
+                    id: nanoid()
                 },
             ],
             rightNav: [
                 {
                     title: "常用配置",
-                    component: "props/StageConfig.vue",
+                    component: "StageConfig",
                     active: true,
-                    id:nanoid()
+                    id: nanoid()
                 },
                 {
                     title: "组件配置",
-                    component: "props/PropsConfig.vue",
+                    component: "PropsConfig",
                     active: false,
-                    id:nanoid()
+                    id: nanoid()
                 },
             ]
         };

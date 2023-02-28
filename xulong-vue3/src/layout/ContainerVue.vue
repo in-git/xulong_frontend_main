@@ -2,13 +2,23 @@
   <div class="container-layout flex flex-col relative">
     <HeaderVue />
     <div class="flex w-100 h-100 flex-1 gc-1">
-      <SidebarVue :style="{ width: leftFlex + 'px' }" v-model:leftFlex="leftFlex" />
+      <!-- 边栏区 -->
+      <SidebarVue
+        :style="{ width: leftFlex + 'px' }"
+        v-model:leftFlex="leftFlex"
+      />
       <!-- 内容区 -->
       <ContentVue class="flex-1" />
-      <PropsVue :style="{ width: rightFlex + 'px' }" v-model:rightFlex="rightFlex" />
-      <ShapeTools />
+      <!-- 属性=区 -->
+      <PropsVue
+        :style="{ width: rightFlex + 'px' }"
+        v-model:rightFlex="rightFlex"
+      />
+      <!-- <ShapeTools /> -->
       <PreviewVue v-if="showPreview" />
+      <!-- 登陆区 -->
       <LoginVue v-show="showLogin" />
+      <!-- 插件区 -->
       <PluginVue />
     </div>
   </div>
@@ -21,11 +31,10 @@ import PreviewVue from "./PreviewVue.vue";
 import SidebarVue from "./SidebarVue.vue";
 import PropsVue from "./PropsVue.vue";
 import { ref } from "vue";
-import ShapeTools from "@/modules/container/ShapeTools.vue";
 import { showPreview, showLogin } from "./bus";
 import LoginVue from "./LoginVue.vue";
 import PluginVue from "./PluginVue.vue";
-const leftFlex = ref(400);
+const leftFlex = ref(300);
 const rightFlex = ref(300);
 </script>
 

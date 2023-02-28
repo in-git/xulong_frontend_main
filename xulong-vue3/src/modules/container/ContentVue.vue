@@ -29,12 +29,16 @@
         @mousedown="containerMousedown"
       ></div>
     </div>
+    <ShapeTools />
+
   </div>
 </template>
 
 <script setup lang="ts">
 import { IShapeProps } from "@/interface/shape/IShape";
 import { findShapeById } from "@/store/events/shape.actions";
+import ShapeTools from "@/modules/container/ShapeTools.vue";
+
 import {
   dragBoxConfig,
   mouseDirection,

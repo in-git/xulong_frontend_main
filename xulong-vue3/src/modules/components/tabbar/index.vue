@@ -4,9 +4,9 @@
       <div class="flex border-bottom" @drop="onDrop" @dragover="cancelEvent">
         <div
           draggable="true"
-          class="pr-2 cursor-pointer pl-4"
+          class="px-4 cursor-pointer"
           v-for="(item, k) in navList"
-          :class="{ active: k == index }"
+          :class="{ active: item.component == component }"
           @click="selectNav(item, k)"
           @dragstart="dragstart(item, k)"
           :key="k"
@@ -14,28 +14,36 @@
           {{ item.title }}
         </div>
       </div>
-      <component class="mt-2 h-100" :is="component"></component>
+      <component class="mt-2 h-100" :is="currentComponent"></component>
     </div>
   </div>
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
 /**
- * todo:
+ * todo: 有逻辑待处理,当拖拽完成后，需要将当前组件面板更新到剩下的那个组件
  *
  * */
-export default {
-  name: "x-tabbar",
-};
-</script>
-<script setup lang="ts">
 import { INavType } from "@/interface/component/ITabbar";
-import { defineAsyncComponent, markRaw, onMounted, ref } from "vue";
+import {  markRaw, onMounted, onUpdated, ref } from "vue";
+import SidebarLayer from "@/modules/sidebar/SidebarLayer.vue";
+import SidebarAsstes from "@/modules/sidebar/SidebarAsstes.vue";
+import StageConfig from "@/modules/props/StageConfig.vue";
+import PropsConfig from "@/modules/props/PropsConfig.vue";
+let componentsMap: any = {
+  SidebarLayer,
+  SidebarAsstes,
+  StageConfig,
+  PropsConfig,
+};
+
+const currentComponent = ref();
 /* 缓存传进来的值 */
 /* 确定删除 */
 const emit = defineEmits([
   "update:index",
   "onDelete",
+  "onChange",
   "onAdd",
   "update:navList",
 ]);
@@ -61,31 +69,37 @@ function onDrop() {
   const e = event as DragEvent;
   if (!e.dataTransfer) return;
   var item = JSON.parse(e.dataTransfer.getData("nav-item"));
+  var isExist = props.navList.findIndex((e: any) => {
+    return e.id === item.id;
+  });
+  console.log(isExist);
+
+  if (isExist > -1) {
+    return;
+  }
   emit("onAdd", item);
 }
-const component: any = ref();
 const props = defineProps({
   navList: {
     type: Array<INavType>,
     default: [],
   },
   component: {
-    type: Object,
+    type: String,
   },
   index: {
     type: Number,
     default: 0,
   },
 });
-onMounted(() => {
-  var path = "../../modules/" + props.navList[props.index].component;
-  component.value = markRaw(defineAsyncComponent(() => import(path)));
+onUpdated(() => {
+  if (props.component) {
+    currentComponent.value = markRaw(componentsMap[props.component]);
+  }
 });
 const selectNav = (item: INavType, k: number) => {
   emit("update:index", k);
-  component.value = markRaw(
-    defineAsyncComponent(() => import("../../modules/" + item.component))
-  );
+  emit("onChange", k);
 };
 </script>
 
@@ -105,3 +119,8 @@ const selectNav = (item: INavType, k: number) => {
   font-weight: 600;
 }
 </style>
+<script lang="ts">
+export default {
+  name: "x-tabbar",
+};
+</script>

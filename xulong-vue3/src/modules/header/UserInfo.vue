@@ -1,6 +1,6 @@
 <template>
-  <div class="user-info" v-if="show&&!!userInfo" v-draggable="true">
-    <div class="px-4 pt-4 h-100 flex flex-col gr-2 text-center" data-drag>
+  <div class="user-info" v-if="show && !!userInfo" v-draggable="true">
+    <div class="px-4 pt-4 pb-4 h-100 flex flex-col gr-2 text-center" data-drag>
       <div class="avatar"></div>
       <div class="flex flex-col info align-center text-center gr-2">
         <div class="text-bold text-16">{{ userInfo.nickName }}</div>
@@ -21,21 +21,20 @@
         <div class="text-666 text-12">{{ userInfo.telephone }}</div>
       </div>
     </div>
-    <div class="divider my-4"></div>
-    <div class="text-center">
-      <div class="logout" @click="exit">退出</div>
+    <div class="divider mb-4"></div>
+    <div class="link" @click="onClose">
+      <div class="text-12">关闭窗口</div>
     </div>
-    <div class="text-12 link" @click="deleteUserInfo">清空本地账号数据</div>
-
-    <div class="close-login" @click="onClose">
-      <x-icon name="x-lg" ></x-icon>
-    </div>
+    <div class="logout" @click="exit">退出登陆</div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { deleteUserInfo, getUserInfo } from "@/store/utils/user";
-const userInfo = getUserInfo();
+import { computed } from "vue";
+const userInfo = computed(() => {
+  return getUserInfo();
+});
 const emits = defineEmits(["update:show"]);
 const props = defineProps({
   show: Boolean,
@@ -107,6 +106,7 @@ const exit = () => {
   }
   .logout {
     line-height: 28px;
+    height: 28px;
     background-color: #ea4c89;
     color: white;
     text-align: center;
@@ -116,11 +116,15 @@ const exit = () => {
   }
   .link {
     text-align: center;
-    line-height: 16px;
-    height: 24px;
+    line-height: 32px;
+    height: 32px;
     color: #777;
     cursor: pointer;
     opacity: 0.6;
+    &:hover {
+      background-color: #eee;
+      color: black;
+    }
   }
 }
 .close-login {
