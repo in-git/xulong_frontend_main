@@ -9,10 +9,10 @@ type httpWarningConfig = {
 export let httpWarningConfig = ref<httpWarningConfig>({
     show: false,
     title: "",
-    content: "",
+    content: null,
     mask: true
 })
-export let setHttpWarning = (title: string, content: string, config?: httpWarningConfig) => {
+export let setHttpWarning = (title: string, content: any, config?: httpWarningConfig) => {
     httpWarningConfig.value = {
         title,
         content,

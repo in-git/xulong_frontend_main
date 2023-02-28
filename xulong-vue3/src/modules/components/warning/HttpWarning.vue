@@ -14,7 +14,7 @@
         data-drag
       >
         <div class="text-white">
-          <x-icon name="exclamation-triangle-fill"></x-icon>
+          <x-icon color="#fca311" name="exclamation-triangle-fill"></x-icon>
           {{ httpWarningConfig.title }}
         </div>
         <div>
@@ -31,15 +31,25 @@
       <br />
       <div class="px-2 content flex-1">
         <div class="text-12 mb-2 text-999">系统遇到一些问题</div>
-        {{ httpWarningConfig.content }}
+        <div>
+          <div
+            v-for="(item, key) in httpWarningConfig.content"
+            class="mb-2 flex align-center"
+          >
+            <div style="width: 100px" class="text-12">{{ key }}</div>
+            <div class="warning-text text-12">{{ item }}</div>
+          </div>
+        </div>
       </div>
       <hr />
       <div class="pb-2 px-2 flex justify-between">
-        <x-button text>
+        <x-button text @click="reload">
           <x-icon name="arrow-repeat" color="white"></x-icon>
-          <span>刷新页面</span>
+          <span class="text-12" >刷新页面</span>
         </x-button>
-        <x-button link>继续访问 </x-button>
+        <x-button link @click="httpWarningConfig.show = false"
+          >继续访问
+        </x-button>
       </div>
     </div>
   </div>
@@ -58,18 +68,32 @@ const props = defineProps({
 const klass = computed(() => {
   return [filterBoolean(props.mask, "mask")];
 });
+
+/**
+ * todo: 刷新页面
+ *
+ * */
+const reload = ()=>{
+  location.reload()
+}
 </script>
 
 <style lang="scss" scoped>
 .http-warning {
   background-color: #333;
   width: 300px;
-  height: 200px;
   position: absolute;
-  border: 1px solid $warning;
+  border: 1px solid #ff97b7;
   border-top-left-radius: $radius-small;
-  .content {
-    color: $warning;
+  color: white;
+  font-size: 12px;
+  max-height: 500px;
+  overflow-y: auto;
+  .warning-text {
+    background-color: #ff9770;
+    line-height: 16px;
+    border-radius: 2px;
+    padding: 4px;
   }
 }
 </style>

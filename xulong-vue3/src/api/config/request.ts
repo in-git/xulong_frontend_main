@@ -24,7 +24,6 @@ export class Interceptors {
         if (getToken()) {
           config.headers.set("Authorization", 'Bearer ' + getToken())
         }
-
         return config;
       },
       (err) => {
@@ -37,19 +36,27 @@ export class Interceptors {
       (response) => {
 
         const res = response.data;
+        /* 没有权限 */
         if (res.code === 401) {
           showLogin.value = true
+          setHttpWarning("没有权限访问", res.msg);
           deleteUserInfo()
         }
+        /* 处理参数错误 */
         if (res.code === 500) {
-          setHttpWarning("请求错误", res.msg);
+          console.log(response);
+          let report = {
+            "请求URL": response.config.url,
+            "消息": res.msg
+          }
+          setHttpWarning("请求错误", report);
         }
+        /* 成功返回 */
         if (res.code !== 200) {
           return res.msg
         }
         if (!response.status.toString().startsWith("2") || res.code === -1) {
           // 如果状态码不是2开头或者接口code返回-1 则是返回错误信息
-          console.error("系统错误,请检查API是否正常!");
           return;
         }
         else {
@@ -74,7 +81,7 @@ export class Interceptors {
           if (code === 401 || code === -3) {
           }
         } else {
-          console.error(error.message);
+          setHttpWarning("请求超时", error.message);
         }
         const err = { errCode: -110, errMsg: error.message || "Error" };
         return Promise.resolve(err);
