@@ -229,9 +229,8 @@ public final class ImageDrawUtils {
                 }
                 element.setImg((String) photo);
             } else {
-                String text = element.getText();
                 // 替换商品内容
-                element.setText(text.replaceAll("\\{\\{.+}}", value));
+                element.setText(value);
             }
             list.add(element);
         }
