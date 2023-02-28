@@ -16,14 +16,11 @@ hr {
     height: 100vh;
     top: 0;
     left: 0;
-    * {
-        pointer-events: initial;
-    }
 }
 /* ！！！ */
 .mask {
     box-shadow: 0 0 500px 1000px #0f0f0f93;
 }
-.shadow{
+.shadow {
     box-shadow: $shadow;
 }

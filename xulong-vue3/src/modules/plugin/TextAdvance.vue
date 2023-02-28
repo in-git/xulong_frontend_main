@@ -1,7 +1,7 @@
 <template>
   <div class="text-advance" v-draggable="true">
     <div class="flex flex-col h-100">
-      <div class="px-4 flex justify-between align-center header" data-drag>
+      <div class="px-4 py-2 flex justify-between align-center header " data-drag>
         <div>字体高级配置</div>
         <div>
           <x-icon
@@ -83,7 +83,6 @@ const onClose = ()=>{
   .header {
     border-bottom: 1px solid #999;
     color: white;
-    line-height: 42px;
   }
 }
 </style>

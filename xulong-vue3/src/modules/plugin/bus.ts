@@ -37,6 +37,8 @@ export const componentList = ref(new Set<PanelType>)
 export const addPanelComponent = (componentName: PanelEnum) => {
     var component = map[componentName]
     componentList.value.add(markRaw(component))
+    console.log(componentList.value);
+
 }
 
 /* 删除组件 */

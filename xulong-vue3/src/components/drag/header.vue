@@ -1,5 +1,5 @@
 <template>
-  <div class="x-drag-header">
+  <div class="x-drag-header py-2">
     <div class="flex justify-between align-center" data-drag>
       <span class="text-12">{{ title }}</span>
       <x-icon bg pointer name="x-lg" @click="$emit('onClose')"></x-icon>
