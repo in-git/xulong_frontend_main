@@ -79,7 +79,7 @@ const loadMore = () => {
   }
 };
 async function selectItem(item: any, key: number) {
-  setTemplateInfo(item.templateId);
+  setTemplateInfo(item);
 }
 </script>
 

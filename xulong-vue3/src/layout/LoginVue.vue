@@ -71,7 +71,7 @@ var hasToken = computed(() => {
 });
 const loading = ref(false);
 const user = ref({
-  username: "gz001",
+  username: "super_xl",
   password: "yQUukZiRveNrIvjP",
 });
 /**

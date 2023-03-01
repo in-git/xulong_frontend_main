@@ -3,19 +3,20 @@ import { reactive } from 'vue';
 export const templateInfoConfig = reactive({
     title: "",
     image: "",
-    id: "",
     show: false,
     info: {} as any,
     showDropdown: false,
+    desc: {} as any,
     loading: true,
 })
 
-export const setTemplateInfo = async (id: string) => {
+export const setTemplateInfo = async (desc: any) => {
     templateInfoConfig.show = true
     templateInfoConfig.loading = true
-    var { data } = await getTemplate(id);
+    var { data } = await getTemplate(desc.templateId);
 
     templateInfoConfig.loading = false;
+    templateInfoConfig.desc = desc;
     templateInfoConfig.info = data;
     templateInfoConfig.image = data.imgSrc;
     templateInfoConfig.title = data.templateName;

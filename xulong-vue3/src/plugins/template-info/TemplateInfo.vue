@@ -1,5 +1,5 @@
 <template>
-  <div class="template-info" v-draggable v-if="templateInfoConfig.show">
+  <div class="template-info" v-draggable="true" v-if="templateInfoConfig.show">
     <div
       v-loading="templateInfoConfig.loading"
       v-if="templateInfoConfig.loading"
@@ -14,9 +14,9 @@
       >
         <div>
           <span>{{ templateInfoConfig.title }}</span>
-          <span class="tags ml-2">{{
-            templateInfoConfig.info.resolutionDesc
-          }}</span>
+          <span class="tags ml-2">
+            {{ templateInfoConfig.desc.resolutionDesc }}
+          </span>
         </div>
         <x-icon
           name="x-lg"
@@ -58,7 +58,7 @@
               <hr />
               <li v-for="item in infoMap">
                 <div class="text-eee">{{ item.text }}</div>
-                <div>{{ templateInfoConfig.info[item.key] }}</div>
+                <div>{{ templateInfoConfig.desc[item.key] }}</div>
               </li>
             </ul>
           </div>
@@ -73,10 +73,9 @@
 </template>
 
 <script setup lang="ts">
-import { getTemplate } from "@/api/service/template";
 import { shapeList as List } from "@/store/static/shapes";
 import { stageConfig } from "@/store/static/stage";
-import { onMounted, onUpdated, ref, watch } from "vue";
+import { ref } from "vue";
 import { templateInfoConfig } from ".";
 // 价签信息对照表
 let infoMap = ref([
@@ -106,9 +105,9 @@ const editTemplate = () => {
   var { templateData } = templateInfoConfig.info;
   try {
     var { templateList, stage, shapeList } = JSON.parse(templateData);
-    console.log(templateList);
     List.value = templateList || shapeList;
     stageConfig.value = stage;
+    templateInfoConfig.show = false;
   } catch (error) {
     console.log("除了点错", error);
   }

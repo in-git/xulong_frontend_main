@@ -17,6 +17,8 @@ export const stageConfig = ref<IStage>({
     deviceColor: IDeviceColor.BW,
     name: "模板标题",
     templateResolution: "",
+    /* 需要删除 */
+    templateColor: IColor.WHITE,
     templateId: ""
 })
 

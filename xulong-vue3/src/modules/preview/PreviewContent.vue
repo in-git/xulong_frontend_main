@@ -36,6 +36,7 @@ import { shapeList } from "@/store/static/shapes";
 import { stageConfig } from "@/store/static/stage";
 import { onMounted, ref } from "vue";
 import { previewTpl, saveTpl } from "@/api/service/template";
+import { toast } from '@/plugins/toast';
 
 const loading = ref(true);
 const imageSrc = ref();
@@ -51,8 +52,9 @@ const save = async () => {
     stage: stageConfig.value,
     templateList: shapeList.value,
   });
-  console.log(result);
-
+  if(result.code===200){
+    toast("成功添加")
+  }
 };
 /**
  * todo: 生成预览

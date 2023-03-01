@@ -67,5 +67,7 @@ export interface IStage {
     /* 价签尺寸ID */
     templateResolution: string,
     /* 如果存服务器上加载,则会填写这个字段 */
-    templateId: string
+    templateId: string,
+    /* 模板颜色，需要删除 */
+    templateColor:string
 }
