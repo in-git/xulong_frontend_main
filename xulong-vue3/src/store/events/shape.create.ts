@@ -1,3 +1,4 @@
+import { SvgConfig } from './../static/svg.config';
 import { barcodeConfig, qrcodeConfig, imageConfig } from './../static/shape.config';
 import { IShapeProps } from '@/interface/shape/IShape';
 import { stageConfig } from '../static/stage';
@@ -34,10 +35,9 @@ export const createText = () => {
     createShape(textConfig)
 }
 /* 创建svg类型 */
-export const createSVG = (src: string) => {
+export const createSVG = (config: SvgConfig) => {
     svgConfig.type = IType.SVG
-    svgConfig.src = src
-    svgConfig.hasBorder = false
+    svgConfig.config = config
     createShape(svgConfig)
 }
 

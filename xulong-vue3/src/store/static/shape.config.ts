@@ -5,6 +5,7 @@ import { IShapeProps } from '../../interface/shape/IShape';
 import { Shape } from './shape.factory';
 import { ref } from 'vue';
 import { deleteShapeById, moveDown, moveToBottom, moveToTop, moveUp } from '../events/shape.actions';
+import {  SvgConfig, SvgEnumType } from './svg.config';
 
 /* 矩形的专属属性 */
 export type RectType = {
@@ -93,7 +94,8 @@ export let textConfig: IShapeProps & TextType = {
 export interface SvgType {
     path: string,
     /* 将svg转成图片 */
-    src: string
+    src: string,
+    config?: SvgConfig
 }
 export let svgConfig: IShapeProps & SvgType = {
     path: "",

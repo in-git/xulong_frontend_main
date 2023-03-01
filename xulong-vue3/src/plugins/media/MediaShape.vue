@@ -8,13 +8,12 @@
     <div class="media-list">
       <x-tab v-model:index="tab" :data="tabbar">
         <div data-tab="1">
-
           <ul class="flex gc-4 mt-4">
             <li
               v-for="item in svgList"
               :key="item.title"
               class="flex flex-s flex-col cursor-pointer"
-              @click="selectItem(item)"
+              @click="item.event"
             >
               <img :src="item.src" />
               <div class="text-12 text-555 mt-2">{{ item.title }}</div>
@@ -29,20 +28,27 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import { getFileName } from "@/utils/reg";
-import { createSVG } from "@/store/events/shape.create";
 import { mediaPlugin } from ".";
-let svgList = ref([] as any);
-onMounted(() => {
-  var svgs = import.meta.glob(`/src/assets/svg/*.svg`);
-  for (const path in svgs) {
-    var fileName = getFileName(path);
-    svgList.value.push({
-      title: fileName,
-      src: path,
-    });
-  }
-});
+import { importImage } from "@/utils/utils";
+import { createSvgCircle, createSvgRect } from "@/store/events/svg.create";
+let svgList = ref([
+  {
+    title: "矩形",
+
+    src: importImage(`/src/assets/svg/rect.svg`),
+    event() {
+      createSvgRect();
+    },
+  },
+  {
+    title: "圆形",
+
+    src: importImage(`/src/assets/svg/circle.svg`),
+    event() {
+      createSvgCircle();
+    },
+  },
+] as any);
 
 const tab = ref(0);
 const tabbar = ref([
@@ -53,9 +59,6 @@ const tabbar = ref([
     title: "视频",
   },
 ]);
-function selectItem(item: any) {
-  createSVG(item.src);
-}
 </script>
 
 <style lang="scss" scoped>
