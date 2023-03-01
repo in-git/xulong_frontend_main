@@ -34,9 +34,9 @@ import { ref } from "vue";
 import { showPreview, showLogin } from "./bus";
 import LoginVue from "./LoginVue.vue";
 import PluginVue from "./PluginVue.vue";
-import { showFullscreenLoading } from "@/modules/plugin/bus";
 const leftFlex = ref(300);
 const rightFlex = ref(300);
+
 </script>
 
 <style lang="scss" scoped>

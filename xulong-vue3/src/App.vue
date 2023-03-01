@@ -1,7 +1,6 @@
 <template>
   <div>
     <ContainerVue />
-
   </div>
 </template>
 

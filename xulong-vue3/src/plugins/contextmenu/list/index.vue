@@ -7,7 +7,7 @@
     :draggable="draggable"
   >
     <div
-      class="list-item flex align-center justify-between px-2 active-cursor py-2"
+      class="list-item flex align-center justify-between px-2 active-cursor"
       :class="[
         { active },
         filterBoolean(border, 'no-border'),
@@ -91,8 +91,3 @@ const klass = computed(() => {
   return [filterBoolean(!props.block, "block", "inline-block")];
 });
 </script>
-<style scoped>
-.event-none{
-  pointer-events: none;
-}
-</style>

@@ -172,7 +172,7 @@ const style = computed(() => {
     offset.value.y = window.innerHeight - +height;
   }
   return {
-    left: offset.value.x +4+ "px",
+    left: offset.value.x + "px",
     top: offset.value.y + "px",
   };
 });
