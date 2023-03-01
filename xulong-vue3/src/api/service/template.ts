@@ -28,3 +28,11 @@ export function getTemplate(id:string) {
     method: "get",
   });
 }
+// 新增模板管理
+export function saveTpl(data:any) {
+  return http.request({
+    url: "/template/template/saveTpl",
+    method: "post",
+    data: data,
+  });
+}

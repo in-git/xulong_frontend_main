@@ -105,6 +105,10 @@ export const setStageSize = (w: number, h: number, scale: number) => {
     updateStage.value++
 }
 
+/* 设置尺寸，颜色 */
+export const setStageInfo = (resolutionId:string) => {
+    stageConfig.value.templateResolution = resolutionId
+}
 /* 计算合适的尺寸 */
 export const setPerfectScale = () => {
     var parent = document.querySelector(".layout-content")

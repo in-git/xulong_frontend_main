@@ -104,6 +104,7 @@ import {
   setChildCenter,
   setGhostHandle,
   setPerfectScale,
+  setStageInfo,
   setStageSize,
   stageConfig,
 } from "@/store/static/stage";
@@ -162,8 +163,11 @@ const loadTemplate = () => {
   } else {
     /* 加载本地模板 */
     if (resolutionlist.value.length === 0) return;
-    var { width, height, scale } = resolutionlist.value[0];
+    var { width, height, scale,resolutionId } = resolutionlist.value[0];
     setStageSize(width, height, Number(scale));
+    setStageInfo(resolutionId)
+    console.log(stageConfig.value);
+
   }
   fullscreenLoading.value = false;
 };

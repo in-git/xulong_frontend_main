@@ -35,7 +35,7 @@
 import { shapeList } from "@/store/static/shapes";
 import { stageConfig } from "@/store/static/stage";
 import { onMounted, ref } from "vue";
-import { previewTpl } from "@/api/service/template";
+import { previewTpl, saveTpl } from "@/api/service/template";
 
 const loading = ref(true);
 const imageSrc = ref();
@@ -46,9 +46,14 @@ onMounted(() => {
  * todo: 保存
  *
  * */
-const save = ()=>{
+const save = async () => {
+  var result = await saveTpl({
+    stage: stageConfig.value,
+    templateList: shapeList.value,
+  });
+  console.log(result);
 
-}
+};
 /**
  * todo: 生成预览
  *

@@ -113,7 +113,6 @@ const editTemplate = () => {
     console.log("除了点错", error);
   }
 };
-onMounted(async () => {});
 </script>
 
 <style lang="scss" scoped>
