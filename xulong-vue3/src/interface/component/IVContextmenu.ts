@@ -3,7 +3,8 @@ export type ContextmenuItemType = {
     exec: (parmas?: any) => any,
     icon: String,
     children?: Array<ContextmenuItemType>,
-    expand?: Boolean
+    expand?: Boolean,
+    rightIcon?:string
 }
 export interface IVContextmenu {
     data: Array<ContextmenuItemType>,

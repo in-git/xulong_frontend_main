@@ -54,8 +54,11 @@ import inList from "./list/index.vue";
 const THIS_WIDTH = 200;
 const selfExpand = ref();
 const rightIcon = (item: ContextmenuItemType) => {
+  if(!!item.rightIcon){
+    return item.rightIcon
+  }
   if (!item.children || item.children.length == 0) {
-    return;
+    return
   }
   if (props.expand || selfExpand.value) {
     return item.expand ? "chevron-down" : "chevron-right";
@@ -75,6 +78,10 @@ const props = defineProps({
   theme: {
     type: String,
     default: "light",
+  },
+  rightIcon: {
+    type: String,
+    default: "",
   },
   shadow: {
     type: Boolean,
