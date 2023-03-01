@@ -19,9 +19,8 @@ export const onDrop = async (e: DragEvent) => {
             var file = files[0]
             var json = await toText(file)
             var data = JSON.parse(json)
-            console.log(data);
-            shapeList.value=data.shapeList;
-            stageConfig.value=data.stage
+            shapeList.value = data.shapeList || data.templateList;
+            stageConfig.value = data.stage
         } catch (error) {
             console.log("没有导入正确的数据");
 

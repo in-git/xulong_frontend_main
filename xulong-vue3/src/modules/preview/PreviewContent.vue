@@ -11,9 +11,7 @@
         </div>
       </div>
       <div class="image flex-1 flex flex-s px-4 mb-2" v-loading="loading">
-        <div>
-          <img :src="imageSrc" alt="" />
-        </div>
+        <img :src="imageSrc" alt="" />
         <div class="preview-actions flex align-center justify-between gc-2">
           <div>
             <span v-tooltip.top="'重新生成'">
@@ -83,10 +81,11 @@ const previewImage = async () => {
     position: relative;
     img {
       width: 100%;
-      height: 100%;
+      object-fit: cover;
     }
   }
   .preview-actions {
+    box-shadow: $shadow;
     height: 36px;
     line-height: 36px;
     background-color: white;

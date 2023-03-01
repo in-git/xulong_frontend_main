@@ -85,7 +85,7 @@
         </div>
 
         <div>
-          <x-button primary>编辑模板</x-button>
+          <x-button primary @click="editTemplate">编辑模板</x-button>
         </div>
       </div>
     </div>
@@ -151,6 +151,16 @@ const loadTemplate = async () => {
 onMounted(() => {
   loadTemplate();
 });
+
+
+/**
+ * todo: 编辑模板
+ *
+ * */
+const editTemplate = ()=>{
+  console.log(templateInfo.value);
+
+}
 /**
  * todo: 加载更多
  *

@@ -152,8 +152,6 @@ import { shapeContextmenu } from "@/store/static/shape.config";
  *
  * */
 const activated = (item: IShapeProps) => {
-  console.log('2131');
-
   currentShape.value = item;
   addIdInSet(item);
   /* 设置成组件模式 */
