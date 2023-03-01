@@ -10,7 +10,7 @@
           </div>
         </div>
       </div>
-      <div class="image flex-1 flex flex-s px-4 mb-2" v-loading="loading">
+      <div class="image flex flex-s px-4 mb-2" v-loading="loading">
         <img :src="imageSrc" alt="" />
         <div class="preview-actions flex align-center justify-between gc-2">
           <div>
@@ -92,6 +92,7 @@ const previewImage = async () => {
     border: 1px solid #eee;
     background-color: #eee;
     position: relative;
+    height: calc(100% - 96px);
     img {
       width: 100%;
       object-fit: cover;

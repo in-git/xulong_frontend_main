@@ -4,7 +4,7 @@ import { IBorderStyle, IColor, IType } from '@/interface/shape/IStage';
 import { IShapeProps } from '../../interface/shape/IShape';
 import { Shape } from './shape.factory';
 import { ref } from 'vue';
-import { deleteShapeById, moveDown, moveUp } from '../events/shape.actions';
+import { deleteShapeById, moveDown, moveToBottom, moveToTop, moveUp } from '../events/shape.actions';
 
 /* 矩形的专属属性 */
 export type RectType = {
@@ -235,6 +235,21 @@ export let imageConfig: IShapeProps & ImageType = {
 
 /* 组件的菜单 */
 export const shapeContextmenu = ref([
+
+    {
+        title: "置顶",
+        exec: () => {
+            moveToTop(currentShape.value.z)
+        },
+        icon: "arrow-up-square",
+    },
+    {
+        title: "置底",
+        exec: () => {
+            moveToBottom(currentShape.value.z)
+        },
+        icon: "arrow-down-square",
+    },
     {
         title: "上移一层",
         exec: () => {

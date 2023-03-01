@@ -5,7 +5,7 @@
         <!-- 编辑区域 -->
         <textarea
           placeholder="在这里输入文字"
-          class="textarea mt-2"
+          class="textarea"
           v-model="currentShape.text"
         ></textarea>
       </x-list-item>

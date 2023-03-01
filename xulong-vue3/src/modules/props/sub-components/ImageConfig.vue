@@ -1,24 +1,33 @@
 <template>
   <div>
     <x-collapse expand title="专有配置">
-      <x-list-item class="justify-between flex align-center">
-        <x-checkbox
-          @onChange="showSource"
-          title="原图"
-          v-model:value="source"
-        ></x-checkbox>
+      <div class="px-2">
+        <x-list-item>
+          <textarea
+            @keydown.enter="setSrc"
+            v-model="src"
+            placeholder="输入图片地址,按enter确认"
+            class="p-2"
+          ></textarea>
+        </x-list-item>
+        <x-list-item class="justify-between flex align-center">
+          <x-checkbox
+            @onChange="showSource"
+            title="原图"
+            v-model:value="source"
+          ></x-checkbox>
 
-        <div v-if="!source">
-          <label class="inline-flex justify-between mr-4">
-            <span class="text-12 mr-1">抖动</span>
-            <input
-              type="radio"
-              @change="setImageisDithered"
-              name="image"
-              :value="isDithered"
-            />
-          </label>
-          <label class="inline-flex justify-between">
+          <div v-if="!source">
+            <label class="inline-flex justify-between mr-4">
+              <span class="text-12 mr-1">抖动</span>
+              <input
+                type="checkbox"
+                @change="setImageisDithered"
+                name="image"
+                :value="isDithered"
+              />
+            </label>
+            <!-- <label class="inline-flex justify-between">
             <span class="text-12 mr-1">黑白</span>
             <input
               type="radio"
@@ -26,9 +35,10 @@
               name="image"
               :value="isDithered"
             />
-          </label>
-        </div>
-      </x-list-item>
+          </label> -->
+          </div>
+        </x-list-item>
+      </div>
     </x-collapse>
   </div>
 </template>
@@ -40,22 +50,31 @@ import { stageConfig } from "@/store/static/stage";
 import { ref } from "vue";
 const source = ref();
 const isDithered = ref();
+const src = ref();
 
+/**
+ * todo: 确定
+ *
+ * */
+const setSrc = () => {
+  currentShape.value.src = src.value;
+  currentShape.value.cacheSrc = src.value;
+};
 /**
  * todo: 设置黑白抖动
  *
  * */
 const setImageisDithered = async () => {
-  if (!isDithered.value) {
+  if (!isDithered.value && !!currentShape.value.cacheSrc) {
     var image = await dithered({
       color: stageConfig.value.deviceColor,
       height: currentShape.value.h,
       width: currentShape.value.w,
       str: currentShape.value.src,
     });
-    currentShape.value.cacheSrc=image.data
+    currentShape.value.cacheSrc = image.data;
   } else {
-    console.log(21311);
+    currentShape.value.cacheSrc = currentShape.value.src;
   }
   isDithered.value = !isDithered.value;
 };
@@ -70,4 +89,12 @@ const showSource = () => {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+textarea {
+  width: 100%;
+  resize: none;
+  height: 100px;
+  border: 1px solid #eee;
+  border-radius: $radius-small;
+}
+</style>

@@ -100,6 +100,16 @@ export const moveUp = (z: number) => {
 export const moveDown = (z: number) => {
     exchangeZ(z, z - 1)
 }
+/* 置顶 */
+export const moveToTop = (z: number) => {
+    var mz = getMaxIndex()
+    console.log(mz);
+    exchangeZ(z, mz)
+}
+/* 置顶 */
+export const moveToBottom = (z: number) => {
+    exchangeZ(z, 1)
+}
 /**
  * todo: 重置列表
  *
