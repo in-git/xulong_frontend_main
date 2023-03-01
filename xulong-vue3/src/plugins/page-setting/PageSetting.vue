@@ -2,26 +2,25 @@
   <div class="setting-logo" @click="pageSetting = true">
     <x-icon name="gear-fill" pointer size="24px"></x-icon>
   </div>
-  <div
+
+  <x-drag
     class="setting-page shadow"
-    data-shape
-    v-draggable="true"
+    title="设置中心"
+    icon="gear"
+    @onClose="pageSetting = false"
     v-if="pageSetting"
   >
-    <div>
-      <x-drag-header title="设置中心" icon="gear" @onClose="pageSetting=false"></x-drag-header>
-      <div class="mt-2 px-2">
-        <x-tab v-model:index="tab" :data="tabbar">
-          <div data-tab="1">
-            <Development class="mt-2 px-2" />
-          </div>
-          <div data-tab="2">
-            <SystemSetting class="mt-2 px-2" />
-          </div>
-        </x-tab>
-      </div>
+    <div class="mt-2 px-2">
+      <x-tab v-model:index="tab" :data="tabbar">
+        <div data-tab="1">
+          <Development class="mt-2 px-2" />
+        </div>
+        <div data-tab="2">
+          <SystemSetting class="mt-2 px-2" />
+        </div>
+      </x-tab>
     </div>
-  </div>
+  </x-drag>
 </template>
 
 <script setup lang="ts">

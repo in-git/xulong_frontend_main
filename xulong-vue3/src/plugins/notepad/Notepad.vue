@@ -1,23 +1,19 @@
 <template>
-  <div class="plugins-notepad" v-if="notepadConfig.show">
+  <x-drag
+    class="notepad"
+    v-if="notepadConfig.show"
+    @onClose="notepadConfig.show = false"
+    title="便捷记事本"
+  >
     <!-- 记事本 -->
-    <div
-      class="notepad flex flex-col"
-      v-if="notepadConfig.show"
-      v-draggable="true"
-    >
-      <x-drag-header
-        @onClose="notepadConfig.show = false"
-        title="便捷记事本"
-      ></x-drag-header>
-
+    <div class="notepad flex flex-col">
       <pre
         class="flex-1 p-2 notepad-content"
         contenteditable="true"
         v-html="notepadConfig.content"
       ></pre>
     </div>
-  </div>
+  </x-drag>
 </template>
 
 <script setup lang="ts">
@@ -41,8 +37,6 @@ export default {
   left: 0;
 }
 .notepad {
-  position: fixed;
-  z-index: 40;
   width: 400px;
   height: 600px;
   box-shadow: $shadow;

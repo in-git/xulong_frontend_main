@@ -1,6 +1,6 @@
 <template>
-  <x-drag class="svg-panel" title="多媒体" v-if="mediaPlugin" @onClose="mediaPlugin = false">
-    <div class="svg-list pt-2">
+  <x-drag class="media-panel" title="多媒体" v-if="mediaPlugin" @onClose="mediaPlugin = false">
+    <div class="media-list">
       <div class="mb-2 header flex align-center">
         <x-icon name="list" size="16px"></x-icon>
         <span class="text-12 text-999">基础图形列表</span>
@@ -42,7 +42,7 @@ function selectItem(item: any) {
 </script>
 
 <style lang="scss" scoped>
-.svg-panel {
+.media-panel {
   position: absolute;
   width: 300px;
   height: 400px;
@@ -55,8 +55,7 @@ function selectItem(item: any) {
     height: 30px;
     object-fit: fill;
   }
-  .svg-list {
-    height: calc(100%);
+  .media-list {
     background-color: #f8f8f8;
     padding: 0 8px;
   }
