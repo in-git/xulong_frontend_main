@@ -49,7 +49,8 @@ export interface IShapeProps {
     /* 锁定图形，禁止任何操作 */
     lock: boolean,
     /* 是否具有外边框 */
-    hasBorder: boolean
+    hasBorder: boolean,
+    icon:string
 }
 
 export interface IShapeEvent {

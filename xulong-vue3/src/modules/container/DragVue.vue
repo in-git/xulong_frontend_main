@@ -190,7 +190,6 @@ const onResize = (left: number, top: number, width: number, height: number) => {
  *
  * */
 const dragParentStyle = (item: IShapeProps): CSSProperties => {
-  console.log("item", item.borderColor);
   return {
     outlineColor: item.borderColor,
   };

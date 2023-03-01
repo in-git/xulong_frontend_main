@@ -12,7 +12,7 @@
       >
         <div>
           <x-icon :name="item.icon" class="mr-1"></x-icon>
-          {{ item.type }}-{{ item.z }}-{{ item.id.slice(0, 5) }}
+          {{ item.type }}-{{ item.icon }}
         </div>
         <div v-show="item.showIcon" class="flex">
           <x-icon

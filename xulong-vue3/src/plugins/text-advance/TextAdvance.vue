@@ -27,20 +27,9 @@
 
 <script setup lang="ts">
 import { currentShape } from "@/store/static/shapes";
-import { unredo } from "@/store/undo.redo";
-import { ref } from "vue";
 import { textPlugin } from ".";
 import TextBaseConfig from "./text-advance/TextBaseConfig.vue";
 import TextServiceConfig from "./text-advance/TextServiceConfig.vue";
-
-function onChange() {
-  unredo.save();
-}
-/**
- * todo:
- *
- * */
-const onClose = () => {};
 </script>
 
 <style lang="scss" scoped>

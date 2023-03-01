@@ -7,16 +7,17 @@ import { Shape } from './shape.factory';
 export type RectType = {
     bgcolor: IColor,
     type: IType,
-    borderColor:IColor,
-    borderStyle:IBorderStyle
+    borderColor: IColor,
+    borderStyle: IBorderStyle
 }
 
 /* 需要通过方法将其居中显示 */
 export let rectConfig: IShapeProps & RectType = {
     bgcolor: IColor.WHITE,
-    borderColor:IColor.BLACK,
-    borderStyle:IBorderStyle.SOLID,
-    ...new Shape(IType.RECT)
+    borderColor: IColor.BLACK,
+    borderStyle: IBorderStyle.SOLID,
+    ...new Shape(IType.RECT),
+    icon:"square"
 }
 
 /**
@@ -59,7 +60,7 @@ export type TextType = {
     decoration: "dashed" | "dotted" | "line-through" | "overline" | "underline" | "wavy" | "none",
     /* 倾斜 */
     fontStyle: "italic" | "normal" | "oblique",
-    verticalAlign: "baseline" | "bottom" | "middle" | "sub" | "text-bottom" | "top"
+    verticalAlign: "baseline" | "bottom" | "middle" | "sub" | "text-bottom" | "top",
 }
 
 export let textConfig: IShapeProps & TextType = {
@@ -79,6 +80,7 @@ export let textConfig: IShapeProps & TextType = {
     fontFamily: "微软雅黑",
     verticalAlign: "baseline",
     ...new Shape(IType.TEXT),
+    icon: "fonts"
 }
 
 /**
@@ -93,7 +95,8 @@ export interface SvgType {
 export let svgConfig: IShapeProps & SvgType = {
     path: "",
     src: "",
-    ...new Shape(IType.SVG)
+    ...new Shape(IType.SVG),
+    icon: "filetype-icon",
 }
 
 
@@ -130,7 +133,8 @@ export interface QrcodeType {
         textColor: IColor,
         margin: number,
         errorCorrectionLevel: "H",
-    }
+    },
+    icon: string,
 }
 export let qrcodeConfig: IShapeProps & QrcodeType = {
     src: "",
@@ -142,7 +146,9 @@ export let qrcodeConfig: IShapeProps & QrcodeType = {
         margin: 0,
         errorCorrectionLevel: "H",
     },
-    ...new Shape(IType.QRCODE)
+    ...new Shape(IType.QRCODE),
+    icon: "qr-code",
+
 }
 /**
  * todo: 条形码开发
@@ -161,7 +167,8 @@ export interface BarcodeType {
         w: number,
         h: number,
         margin: number,
-    }
+    },
+    icon: string,
 }
 export let barcodeConfig: IShapeProps & BarcodeType = {
     src: "",
@@ -174,12 +181,13 @@ export let barcodeConfig: IShapeProps & BarcodeType = {
         h: 40,
         margin: 0,
     },
-    ...new Shape(IType.QRCODE)
+    ...new Shape(IType.QRCODE),
+    icon: "upc-scan",
 }
 
 
 /**
- * todo: 条形码开发
+ * todo: 图片属性
  *
  * */
 
@@ -213,6 +221,7 @@ export let imageConfig: IShapeProps & ImageType = {
         maxWidth: stageConfig.value.h * 1.2,
 
     },
-    ...new Shape(IType.IMAGE)
+    ...new Shape(IType.IMAGE),
+    icon: "image-alt",
 }
 
