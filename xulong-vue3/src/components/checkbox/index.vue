@@ -28,6 +28,8 @@ const id = nanoid();
 const value = ref();
 watch(props, () => {
   value.value = props.value;
+},{
+  immediate:true
 });
 /**
  * todo:

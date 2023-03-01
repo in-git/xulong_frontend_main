@@ -9,7 +9,7 @@
       <FullscreenLoading />
       <!-- 全局记事本 -->
       <Notepad />
-      <SvgPlugins />
+      <MediaShape />
       <TextAdvance />
       <TemplateInfo />
     </div>
@@ -18,7 +18,7 @@
       :data="contextmenu.data"
     />
     <Toast />
-    <DynamicText />
+    <DynamicShape />
   </div>
 </template>
 

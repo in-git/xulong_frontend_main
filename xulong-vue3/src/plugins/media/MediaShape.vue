@@ -1,5 +1,5 @@
 <template>
-  <x-drag class="svg-panel" title="SVG 图形" v-if="svgPluginConfig" @onClose="svgPluginConfig = false">
+  <x-drag class="svg-panel" title="多媒体" v-if="mediaPlugin" @onClose="mediaPlugin = false">
     <div class="svg-list pt-2">
       <div class="mb-2 header flex align-center">
         <x-icon name="list" size="16px"></x-icon>
@@ -24,7 +24,7 @@
 import { onMounted, ref } from "vue";
 import { getFileName } from "@/utils/reg";
 import { createSVG } from "@/store/events/shape.create";
-import { svgPluginConfig } from ".";
+import { mediaPlugin } from ".";
 let svgList = ref([] as any);
 onMounted(() => {
   var svgs = import.meta.glob(`/src/assets/svg/*.svg`);
@@ -44,8 +44,7 @@ function selectItem(item: any) {
 <style lang="scss" scoped>
 .svg-panel {
   position: absolute;
-  width: 200px;
-  height: 340px;
+  width: 300px;
   height: 400px;
   left: 30%;
   top: calc(50% - 200px);
