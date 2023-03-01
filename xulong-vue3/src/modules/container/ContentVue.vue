@@ -57,26 +57,18 @@ import {
   updateStage,
 } from "@/store/static/stage";
 import { collide, range } from "@/utils/utils";
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
 import { setMenuData } from "@/plugins/contextmenu/contextmenu";
-import { IVContextmenu } from "@/interface/component/IVContextmenu";
 
 /**
  * todo: 鼠标右键菜单
  *
  * */
 const contextmenu = (e: MouseEvent) => {
-  e.preventDefault();
-  const config = ref<IVContextmenu>({
-    show: false,
-    shadow: false,
-    data: stageContextmenu.value,
-  });
-  setMenuData(config.value.data);
-  console.log("run");
+  setMenuData(stageContextmenu.value);
 };
 
 const offset = ref({

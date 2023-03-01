@@ -121,6 +121,8 @@ function contextmenu() {
     emit("update:show", false);
     return;
   }
+
+
   evt.preventDefault();
   window.addEventListener("click", mousedown);
   window.addEventListener("mouseup", mouseup);

@@ -15,6 +15,7 @@
     ]"
     @mousedown="elementMouseDown"
     @touchstart="elementTouchDown"
+    @contextmenu="onContextmenu"
   >
     <div
       v-for="handle in actualHandles"
@@ -78,6 +79,7 @@ export default /* #__PURE__ */ defineComponent({
     "deactivated",
     "resizing",
     "resize-stop",
+    "onContextmenu",
   ],
   props: {
     // custom class params
@@ -194,6 +196,9 @@ export default /* #__PURE__ */ defineComponent({
         "[dyno-item warn]: Invalid prop: minHeight cannot be greater than maxHeight"
       );
     }
+    const onContextmenu = () => {
+      context.emit("onContextmenu");
+    };
     const domRect: any = reactive({
       bounds: {
         minLeft: null,
@@ -420,6 +425,7 @@ export default /* #__PURE__ */ defineComponent({
       enabled,
       content,
       aspectFactor,
+      onContextmenu,
     };
   },
 });

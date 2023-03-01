@@ -24,13 +24,14 @@
       @mouseup="mouseup"
       @dragging="dragging"
       @resizing="onResize"
-      @mousedown="mousedown"
+      @mousedown.left="mousedown"
       v-show="item.show"
       :data-id="item.id"
       data-shape
       :draggable="
         item.draggable && !stageConfig.draggable && !item.lock && !item.edit
       "
+      @onContextmenu="createContextmenu"
       :key="item.id"
       :resizable="item.resizable && !item.lock"
       :style="dragParentStyle(item)"
@@ -40,6 +41,7 @@
         v-if="item.type === 'rect'"
         data-shape
         :style="rectStyle(item)"
+        data-contextmenu
       ></div>
       <!-- 文字 -->
       <div
@@ -53,6 +55,7 @@
         @dblclick="item.edit = true"
         @keydown="onTextKeyDown(item.id)"
         tabindex="0"
+        data-contextmenu
       >
         {{ item.text }}
       </div>
@@ -62,6 +65,7 @@
         data-shape="svg"
         :style="svgStyle(item)"
         :key="item.src"
+        data-contextmenu
       >
         <img :src="item.src" :width="item.w" :height="item.h" />
       </div>
@@ -70,7 +74,7 @@
         <canvas :width="item.w" :height="item.h"></canvas>
       </div> -->
       <!-- 二维码 -->
-      <div v-if="item.type === 'qrcode'" data-shape="qrcode">
+      <div v-if="item.type === 'qrcode'" data-shape="qrcode" data-contextmenu>
         <!-- <img :src="item.src" :width="item.w" :height="item.h" alt="" /> -->
         <div
           :style="{ backgroundImage: `url(${item.src})` }"
@@ -78,7 +82,7 @@
         ></div>
       </div>
       <!-- 条形码 -->
-      <div v-if="item.type === 'barcode'" data-shape="barcode">
+      <div v-if="item.type === 'barcode'" data-shape="barcode" data-contextmenu>
         <!-- <img :src="item.src" :width="item.w" :height="item.h" alt="" /> -->
         <div
           :style="{ backgroundImage: `url(${item.src})` }"
@@ -86,7 +90,7 @@
         ></div>
       </div>
       <!-- 图片 -->
-      <div v-if="item.type === 'image'" data-shape="image">
+      <div v-if="item.type === 'image'" data-shape="image" data-contextmenu>
         <!-- 没有图片 -->
         <div
           v-if="!item.cacheSrc"
@@ -127,6 +131,7 @@ import {
   setComponentMode,
   setHandleScale,
   stageConfig,
+  stageContextmenu,
 } from "@/store/static/stage";
 import PositionInfo from "./PositionInfo.vue";
 import { dragBoxConfig } from "@/store/static/shapes";
@@ -140,7 +145,10 @@ import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";
 import { filterBoolean } from "@/utils/utils";
-import { CSSProperties, nextTick } from "vue";
+import { CSSProperties, nextTick, ref } from "vue";
+import { IVContextmenu } from "@/interface/component/IVContextmenu";
+import { setMenuData } from "@/plugins/contextmenu/contextmenu";
+import { shapeContextmenu } from "@/store/static/shape.config";
 /**
  * todo: 激活触发
  *
@@ -186,13 +194,21 @@ const onResize = (left: number, top: number, width: number, height: number) => {
 };
 
 /**
- * todo:
+ * todo:主要用于显示边框
  *
  * */
 const dragParentStyle = (item: IShapeProps): CSSProperties => {
   return {
     outlineColor: item.borderColor,
   };
+};
+
+/**
+ * todo: 创建组件的右键菜单
+ *
+ * */
+const createContextmenu = () => {
+  setMenuData(shapeContextmenu.value);
 };
 </script>
 <script lang="ts">
