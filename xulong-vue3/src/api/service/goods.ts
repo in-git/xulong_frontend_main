@@ -10,3 +10,12 @@ export function listGoods(query?: IQueryParams) {
         params: query
     })
 }
+
+// 查询商品字段列表
+export function listField(query?:IQueryParams) {
+    return http.request({
+        url: '/goods/field/list',
+        method: 'get',
+        params: query
+    })
+}
