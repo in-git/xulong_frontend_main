@@ -2,8 +2,8 @@
   <x-drag
     class="dynamic-text"
     title="动态字段"
-    v-if="dynamicTextConfig"
-    @onClose="dynamicTextConfig = false"
+    v-if="dynamicShapeConfig"
+    @onClose="dynamicShapeConfig = false"
   >
     <x-tab v-model:index="tab" :data="tabbar" class="px-2">
       <div data-tab="1">
@@ -46,7 +46,7 @@ import {
   createDynamicText,
 } from "@/store/events/shape.create";
 import { onMounted, ref } from "vue";
-import { dynamicTextConfig } from ".";
+import { dynamicShapeConfig } from ".";
 const tab = ref(0);
 const tabbar = ref([
   {

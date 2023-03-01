@@ -92,7 +92,7 @@ const previewImage = async () => {
     border: 1px solid #eee;
     background-color: #eee;
     position: relative;
-    height: calc(100% - 96px);
+    height: 100%;
     img {
       width: 100%;
       object-fit: cover;

@@ -1,21 +1,28 @@
 <template>
-  <x-drag class="media-panel" title="多媒体" v-if="mediaPlugin" @onClose="mediaPlugin = false">
+  <x-drag
+    class="media-panel"
+    title="多媒体"
+    v-if="mediaPlugin"
+    @onClose="mediaPlugin = false"
+  >
     <div class="media-list">
-      <div class="mb-2 header flex align-center">
-        <x-icon name="list" size="16px"></x-icon>
-        <span class="text-12 text-999">基础图形列表</span>
-      </div>
-      <ul class="flex gc-4">
-        <li
-          v-for="item in svgList"
-          :key="item.title"
-          class="flex flex-s flex-col cursor-pointer"
-          @click="selectItem(item)"
-        >
-          <img :src="item.src" />
-          <div class="text-12 text-555 mt-2">{{ item.title }}</div>
-        </li>
-      </ul>
+      <x-tab v-model:index="tab" :data="tabbar">
+        <div data-tab="1">
+
+          <ul class="flex gc-4 mt-4">
+            <li
+              v-for="item in svgList"
+              :key="item.title"
+              class="flex flex-s flex-col cursor-pointer"
+              @click="selectItem(item)"
+            >
+              <img :src="item.src" />
+              <div class="text-12 text-555 mt-2">{{ item.title }}</div>
+            </li>
+          </ul>
+        </div>
+        <div data-tab="2">123</div>
+      </x-tab>
     </div>
   </x-drag>
 </template>
@@ -36,6 +43,16 @@ onMounted(() => {
     });
   }
 });
+
+const tab = ref(0);
+const tabbar = ref([
+  {
+    title: "SVG",
+  },
+  {
+    title: "视频",
+  },
+]);
 function selectItem(item: any) {
   createSVG(item.src);
 }
@@ -58,6 +75,7 @@ function selectItem(item: any) {
   .media-list {
     background-color: #f8f8f8;
     padding: 0 8px;
+    height: 100%;
   }
   .header {
     border-bottom: 1px solid #999;

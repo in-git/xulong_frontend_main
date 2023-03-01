@@ -36,7 +36,7 @@ import { createRect } from "@/store/events/shape.create";
 import { reactive } from "vue";
 import { IType } from "@/interface/shape/IStage";
 import { mediaPlugin } from "@/plugins/media";
-import { dynamicTextConfig } from "@/plugins/dynamic-shape";
+import { dynamicShapeConfig } from "@/plugins/dynamic-shape";
 
 /**
  * todo: 选择触发
@@ -144,7 +144,7 @@ const allShapeNav = reactive([
     hotkey: "ALT + Q",
     showSubItems: false,
     event() {
-      dynamicTextConfig.value = true;
+      dynamicShapeConfig.value = true;
     },
   },
 ]);

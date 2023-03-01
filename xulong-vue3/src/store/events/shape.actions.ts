@@ -62,7 +62,7 @@ export const pasteShape = () => {
     if (!copySet.value) return
     var newShape = JSON.parse(JSON.stringify(copySet.value))
     newShape.id = nanoid()
-    newShape.z = getMaxIndex()
+    newShape.z = getMaxIndex()+1
     var newShape = newShape
     addShape(newShape)
 }

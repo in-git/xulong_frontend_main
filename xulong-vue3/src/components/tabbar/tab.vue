@@ -38,7 +38,6 @@ function toggleTab(index: number) {
     ele.style.display = "none";
   });
   els[index].style.display = "initial";
-  console.log(tabs);
 }
 </script>
 <script lang="ts">

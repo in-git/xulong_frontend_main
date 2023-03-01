@@ -5,6 +5,9 @@
     &:active {
         outline: none;
     }
+    &::after {
+        display: none;
+    }
     outline: none !important;
     caret-color: $primary;
     border: none !important;
@@ -20,18 +23,19 @@
 }
 
 [data-shape="d-barcode"] {
-    .d-barcode {
-        width: 100%;
-        height: 100%;
-        background-image: linear-gradient(90deg, gray 1px, transparent 0);
-        background-size: 2px 100%;
-    }
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(90deg, gray 1px, transparent 0);
+    background-size: 2px 100%;
 }
 [data-shape="image"] {
     .no-image {
         background-color: #f8f8f8;
         height: 100%;
         color: #999;
+    }
+    &::after {
+        display: none;
     }
 }
 [data-shape="qrcode"] {
@@ -53,16 +57,19 @@
     }
     /* 包含边距总共一起的宽度 */
     [data-shape] {
-        // border: 1px solid transparent;
         border: none;
         position: absolute;
         width: 100%;
         height: 100%;
-        // width: calc(100% + 1px);
-        // height: calc(100% + 1px);
-        // top: -1px;
-        // left: -1px;
         outline: none;
+        &::after {
+            content: "";
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
     }
 }
 .no-border {

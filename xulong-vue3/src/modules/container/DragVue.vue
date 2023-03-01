@@ -88,13 +88,12 @@
         <canvas :width="item.w" :height="item.h"></canvas>
       </div> -->
       <!-- 二维码 -->
-      <div v-if="item.type === 'qrcode'" data-shape="qrcode" data-contextmenu>
-        <!-- <img :src="item.src" :width="item.w" :height="item.h" alt="" /> -->
-        <div
-          :style="{ backgroundImage: `url(${item.src})` }"
-          class="w-100 h-100 bgimage"
-        ></div>
-      </div>
+      <div
+        v-if="item.type === 'qrcode'"
+        data-shape="qrcode"
+        :style="{ backgroundImage: `url(${item.src})` }"
+        class="w-100 h-100 bgimage"
+      ></div>
       <!-- 动态二维码 -->
       <div
         v-if="item.type === 'd-qrcode'"
@@ -102,27 +101,25 @@
         data-contextmenu
         class="d-qrcode w-100 h-100 flex flex-s"
       >
-        <!-- <img :src="item.src" :width="item.w" :height="item.h" alt="" /> -->
-        <x-icon name="qr-code" class="w-100 h-100" size="24px"></x-icon>
+        <div>
+          <x-icon name="qr-code" class="w-100 h-100" size="24px"></x-icon>
+        </div>
       </div>
       <!-- 条形码 -->
-      <div v-if="item.type === 'barcode'" data-shape="barcode" data-contextmenu>
-        <!-- <img :src="item.src" :width="item.w" :height="item.h" alt="" /> -->
-        <div
-          :style="{ backgroundImage: `url(${item.src})` }"
-          class="w-100 h-100"
-        ></div>
-      </div>
+      <div
+        v-if="item.type === 'barcode'"
+        data-shape="barcode"
+        data-contextmenu
+        :style="{ backgroundImage: `url(${item.src})` }"
+        class="w-100 h-100"
+      ></div>
       <!-- 动态条形码 -->
       <div
         v-if="item.type === 'd-barcode'"
         data-shape="d-barcode"
-        class="flex flex-s"
+        class="flex flex-s d-barcode"
         data-contextmenu
-      >
-        <!-- <img :src="item.src" :width="item.w" :height="item.h" alt="" /> -->
-        <div class="d-barcode"></div>
-      </div>
+      ></div>
       <!-- 图片 -->
       <div v-if="item.type === 'image'" data-shape="image" data-contextmenu>
         <!-- 没有图片 -->
@@ -130,8 +127,9 @@
           v-if="!item.cacheSrc"
           class="text-12 flex flex-s no-image"
           @dblclick="uploadFile"
+          data-contextmenu
         >
-          <h5>上传</h5>
+          <div data-contextmenu>上传</div>
         </div>
         <div v-else>
           <img :src="item.cacheSrc" :width="item.w" :height="item.h" alt="" />
@@ -144,7 +142,7 @@
         class="flex flex-s"
         data-contextmenu
       >
-        <x-icon name="image-alt" size="24px"></x-icon>
+        <x-icon data-contextmenu name="image-alt" size="24px"></x-icon>
       </div>
     </DynoItem>
     <!-- position -->
