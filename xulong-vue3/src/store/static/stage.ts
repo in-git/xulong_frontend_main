@@ -117,3 +117,52 @@ export const setPerfectScale = () => {
     stageConfig.value.scale = ratio
     setChildCenter()
 }
+/* 画布的菜单 */
+export const stageContextmenu = ref([
+    {
+        title: "显示标尺",
+        exec: () => {
+            console.log("显示标尺");
+        },
+        icon: "trash",
+    },
+    {
+        title: "显示宽度",
+        exec: () => {
+        },
+        icon: "trash",
+    },
+    {
+        title: "辅助线",
+        exec: () => {
+        },
+        icon: "trash",
+    },
+    {
+        title: "画布设置",
+        exec: () => {
+        },
+        icon: "trash",
+        children: [
+            {
+                title: "尺寸自动适应",
+                exec: () => {
+                },
+                icon: "trash",
+            },
+            {
+                title: "原比例",
+                exec: () => {
+                },
+                icon: "trash",
+            },
+            {
+                title: "画布位置还原",
+                exec: () => {
+                },
+                icon: "trash",
+            },
+        ]
+    },
+
+])

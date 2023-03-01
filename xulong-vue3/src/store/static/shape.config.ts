@@ -2,6 +2,7 @@ import { stageConfig } from './stage';
 import { IBorderStyle, IColor, IType } from '@/interface/shape/IStage';
 import { IShapeProps } from '../../interface/shape/IShape';
 import { Shape } from './shape.factory';
+import { ref } from 'vue';
 
 /* 矩形的专属属性 */
 export type RectType = {
@@ -17,7 +18,7 @@ export let rectConfig: IShapeProps & RectType = {
     borderColor: IColor.BLACK,
     borderStyle: IBorderStyle.SOLID,
     ...new Shape(IType.RECT),
-    icon:"square"
+    icon: "square"
 }
 
 /**
@@ -224,4 +225,35 @@ export let imageConfig: IShapeProps & ImageType = {
     ...new Shape(IType.IMAGE),
     icon: "image-alt",
 }
+/* 组件的菜单 */
+export const shapeContextmenu = ref([
+    {
+        title: "删除组件",
+        exec: () => {
+            console.log("显示标尺");
+        },
+        icon: "trash",
+    },
+    {
+        title: "上移一层",
+        exec: () => {
+            console.log("显示标尺");
+        },
+        icon: "trash",
+    },
+    {
+        title: "下移一层",
+        exec: () => {
+            console.log("显示标尺");
+        },
+        icon: "trash",
+    },
+    {
+        title: "显示/隐藏",
+        exec: () => {
+            console.log("显示标尺");
+        },
+        icon: "trash",
+    },
 
+])

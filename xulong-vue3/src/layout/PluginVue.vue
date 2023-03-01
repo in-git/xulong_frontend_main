@@ -12,10 +12,15 @@
       <SvgPlugins />
       <TextAdvance />
     </div>
+    <ContextmenuPlugin
+      v-model:show="contextmenu.show"
+      :data="contextmenu.data"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
+import { contextmenu } from "@/plugins/contextmenu/contextmenu";
 </script>
 
 <style lang="scss" scoped>

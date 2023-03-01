@@ -1,8 +1,10 @@
 <template>
   <div
     class="layout-content w-100 relative"
-    @mousedown="mousedown"
+    @mousedown.left="mousedown"
     @wheel="wheel"
+    data-contextmenu
+    @contextmenu.capture="contextmenu"
   >
     <div :style="style" class="canvas relative">
       <!--  -->
@@ -30,7 +32,6 @@
       ></div>
     </div>
     <ShapeTools />
-
   </div>
 </template>
 
@@ -51,6 +52,7 @@ import {
   setHandleScale,
   setStageMode,
   stageConfig,
+  stageContextmenu,
   toggleHandle,
   updateStage,
 } from "@/store/static/stage";
@@ -59,12 +61,25 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
+import { setMenuData } from "@/plugins/contextmenu/contextmenu";
+import { IVContextmenu } from "@/interface/component/IVContextmenu";
+
+/**
+ * todo: 鼠标右键菜单
+ *
+ * */
+const contextmenu = (e: MouseEvent) => {
+  e.preventDefault();
+  const config = ref<IVContextmenu>({
+    show: false,
+    shadow: false,
+    data: stageContextmenu.value,
+  });
+  setMenuData(config.value.data);
+  console.log("run");
+};
 
 const offset = ref({
-  // left: 0,
-  // /* 偏移量 */
-  // top: 0,
-  /* 偏移原点 */
   ox: 0,
   oy: 0,
 });
