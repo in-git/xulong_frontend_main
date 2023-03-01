@@ -129,7 +129,7 @@ export interface QrcodeType {
 
     /* 生成图片的src */
     src: string,
-    qrconfig: {
+    qrConfig: {
         text: string,
         size: number,
         bgcolor: IColor,
@@ -141,7 +141,7 @@ export interface QrcodeType {
 }
 export let qrcodeConfig: IShapeProps & QrcodeType = {
     src: "",
-    qrconfig: {
+    qrConfig: {
         text: "www.baidu.cn",
         size: 40,
         bgcolor: IColor.WHITE,

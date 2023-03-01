@@ -58,13 +58,13 @@ export const createCanvas = () => {
 /* 创建qrcode类型 */
 
 export const createQrcode = async () => {
-    qrcodeConfig.w = qrcodeConfig.qrconfig.size;
-    qrcodeConfig.h = qrcodeConfig.qrconfig.size;
+    qrcodeConfig.w = qrcodeConfig.qrConfig.size;
+    qrcodeConfig.h = qrcodeConfig.qrConfig.size;
     qrcodeConfig.type = IType.QRCODE
     qrcodeConfig.minWidth = 30
     qrcodeConfig.minHeight = 30
     qrcodeConfig.lockAspectRatio = true
-    var qrcode = await previewQrCode(qrcodeConfig.qrconfig)
+    var qrcode = await previewQrCode(qrcodeConfig.qrConfig)
     if (qrcode.code === 200) {
         qrcodeConfig.src = qrcode.data
         createShape(qrcodeConfig)
@@ -75,8 +75,8 @@ export const createQrcode = async () => {
 /* 创建动态qrcode类型 */
 
 export const createDynamicQrcode = async () => {
-    qrcodeConfig.w = qrcodeConfig.qrconfig.size;
-    qrcodeConfig.h = qrcodeConfig.qrconfig.size;
+    qrcodeConfig.w = qrcodeConfig.qrConfig.size;
+    qrcodeConfig.h = qrcodeConfig.qrConfig.size;
     qrcodeConfig.minWidth = 30
     qrcodeConfig.minHeight = 30
     qrcodeConfig.type = IType.DQRCODE
