@@ -10,17 +10,18 @@ import { createPinia } from "pinia";
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import directives from "./directives/index"
 import MyComponents from "./components/index"
-
+import plugins from "./plugins"
 const pinia = createPinia()
 var app = createApp(App)
 /* 全局错误 */
-app.config.errorHandler=(err:any)=>{
+app.config.errorHandler = (err: any) => {
     console.log(err);
 }
 
 pinia.use(piniaPluginPersistedstate);
 
 app.use(MyComponents)
+app.use(plugins)
 app.use(directives)
 app.use(pinia);
 app.mount('#app')

@@ -62,7 +62,7 @@
       ></x-button-group>
       <hr />
       <x-list-item class="px-2 flex justify-between align-center">
-        <x-button primary @click="addPanelComponent(PanelEnum.TEXT_ADVANCE)">
+        <x-button primary @click="openTextConfig">
           高级配置
         </x-button>
         <x-button text @click="textCheckout">
@@ -75,13 +75,19 @@
 </template>
 
 <script setup lang="ts">
-import { addPanelComponent, PanelEnum } from "@/modules/plugin/bus";
+import { textPlugin } from '@/plugins/text-advance';
 import { colorList, fontFamilyList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
 import { getTextDomRect } from "@/utils/dom.utils";
 import { ref } from "vue";
-
+/**
+ * todo: 打开文本高级配置
+ *
+ * */
+const openTextConfig = ()=>{
+  textPlugin.value=true
+}
 function onChange() {
   unredo.save();
 }

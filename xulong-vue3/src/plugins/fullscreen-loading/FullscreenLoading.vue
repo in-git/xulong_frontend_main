@@ -1,17 +1,15 @@
 <template>
-  <div class="fullscreen flex flex-s flex-col">
+  <div class="fullscreen flex flex-s flex-col" v-if="fullscreenLoading">
     <div class="loader"></div>
     <div class="mt-8 text-center">
       <div class="text-aaa mb-4">有资源正在加载....</div>
-      <x-button primary @click="showFullscreenLoading=false">跳过动画</x-button>
+      <x-button primary @click="fullscreenLoading = false">跳过动画</x-button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { showFullscreenLoading } from './bus';
-
-
+import { fullscreenLoading } from ".";
 </script>
 
 <style scoped>

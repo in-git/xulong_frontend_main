@@ -3,7 +3,7 @@ import { showLogin } from './../../layout/bus';
 import { systemStore } from '@/store/modules/system';
 import { clearToken, deleteUserInfo, getToken } from '@/store/utils/user';
 import axios, { AxiosInstance } from "axios";
-import { setHttpWarning } from '@/modules/components/warning';
+import { setHttpWarning } from '@/plugins/http-warning';
 
 
 export class Interceptors {

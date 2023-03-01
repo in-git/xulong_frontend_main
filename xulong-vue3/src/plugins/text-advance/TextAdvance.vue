@@ -1,18 +1,11 @@
 <template>
-  <div class="text-advance" v-draggable="true">
+  <div class="text-advance" v-draggable="true" v-if="textPlugin">
     <div class="flex flex-col h-100">
-      <div class="px-4 py-2 flex justify-between align-center header " data-drag>
-        <div>字体高级配置</div>
-        <div>
-          <x-icon
-            name="x-lg"
-            class="cursor-pointer"
-            @click="onClose"
-            light
-            bg
-          ></x-icon>
-        </div>
-      </div>
+      <x-drag-header
+        title="字体高级配置"
+        icon="fonts"
+        @onClose="textPlugin = false"
+      ></x-drag-header>
       <!-- 当前是字体组件 -->
       <div
         class="type-content flex-1 h-100 p-2"
@@ -32,12 +25,11 @@
   </div>
 </template>
 
-<script setup lang="ts">import { addPanelComponent, deletePanelComponent, PanelEnum } from './bus';
-
-
+<script setup lang="ts">
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
 import { ref } from "vue";
+import { textPlugin } from ".";
 import TextBaseConfig from "./text-advance/TextBaseConfig.vue";
 import TextServiceConfig from "./text-advance/TextServiceConfig.vue";
 
@@ -48,9 +40,7 @@ function onChange() {
  * todo:
  *
  * */
-const onClose = ()=>{
-  deletePanelComponent(PanelEnum.TEXT_ADVANCE)
-}
+const onClose = () => {};
 </script>
 
 <style lang="scss" scoped>

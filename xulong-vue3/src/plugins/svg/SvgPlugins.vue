@@ -1,6 +1,6 @@
 <template>
-  <div class="svg-panel" v-draggable="true">
-    <x-drag title="SVG 图形" @onClose="onClose">
+  <div class="svg-panel" v-if="svgPluginConfig">
+    <x-drag title="SVG 图形" @onClose="svgPluginConfig = false">
       <div class="svg-list pt-2">
         <div class="mb-2 header flex align-center">
           <x-icon name="list" size="16px"></x-icon>
@@ -26,7 +26,7 @@
 import { onMounted, ref } from "vue";
 import { getFileName } from "@/utils/reg";
 import { createSVG } from "@/store/events/shape.create";
-import { deletePanelComponent, PanelEnum } from "./bus";
+import { svgPluginConfig } from ".";
 let svgList = ref([] as any);
 onMounted(() => {
   var svgs = import.meta.glob(`/src/assets/svg/*.svg`);
@@ -40,9 +40,6 @@ onMounted(() => {
 });
 function selectItem(item: any) {
   createSVG(item.src);
-}
-function onClose() {
-  deletePanelComponent(PanelEnum.SVG);
 }
 </script>
 

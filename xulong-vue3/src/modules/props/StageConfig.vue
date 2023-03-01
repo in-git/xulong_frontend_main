@@ -115,7 +115,10 @@ import {
 import { onMounted, ref, watch } from "vue";
 import { listResolution } from "@/api/service/device";
 import { getToken } from "@/store/utils/user";
-import { showFullscreenLoading } from "../plugin/bus";
+import {
+  fullscreenLoading,
+  showFullscreenLoading,
+} from "@/plugins/fullscreen-loading";
 var stage = ref({
   w: 0,
 });
@@ -123,7 +126,7 @@ var stage = ref({
 const resolutionlist = ref([] as any);
 
 onMounted(async () => {
-  showFullscreenLoading.value = true;
+  showFullscreenLoading();
   await loadResolution();
   loadTemplate();
 });
@@ -146,8 +149,6 @@ const loadResolution = async () => {
         value: item.resolutionId,
       });
     });
-    console.log(resolutionlist.value);
-
   }
 };
 
@@ -166,7 +167,7 @@ const loadTemplate = () => {
     var { width, height, scale } = resolutionlist.value[0];
     setStageSize(width, height, Number(scale));
   }
-  showFullscreenLoading.value = false;
+  fullscreenLoading.value = false;
 };
 /* 对输入的宽度进行校验 */
 const changeWidth = (value: number) => {

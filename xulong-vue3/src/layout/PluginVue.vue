@@ -2,25 +2,20 @@
   <div class="fixed x-plugin">
     <!-- 专门注册插件的一个组件 -->
     <div data-shape>
-      <component
-        v-for="item in componentList"
-        :is="item.component"
-        :key="item.name"
-      ></component>
       <!-- 专门处理HTTP请求错误 -->
       <HttpWarning />
       <!-- 页面设置 -->
       <PageSetting />
-      <FullscreenLoading v-if="showFullscreenLoading" />
+      <FullscreenLoading />
+      <!-- 全局记事本 -->
+      <Notepad />
+      <SvgPlugins />
+      <TextAdvance />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import HttpWarning from "@/modules/components/warning/HttpWarning.vue";
-import { componentList, showFullscreenLoading } from "@/modules/plugin/bus";
-import FullscreenLoading from "@/modules/plugin/FullscreenLoading.vue";
-import PageSetting from "@/modules/plugin/PageSetting.vue";
 </script>
 
 <style lang="scss" scoped>

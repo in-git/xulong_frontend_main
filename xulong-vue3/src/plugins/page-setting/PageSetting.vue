@@ -2,7 +2,6 @@
   <div class="setting-logo" @click="pageSetting = true">
     <x-icon name="gear-fill" pointer size="24px"></x-icon>
   </div>
-
   <div
     class="setting-page shadow"
     data-shape
@@ -10,15 +9,7 @@
     v-if="pageSetting"
   >
     <div>
-      <div class="flex justify-between align-center px-2 page-header" data-drag>
-        <div>
-          <x-icon name="gear"></x-icon>
-          <span>设置中心</span>
-        </div>
-        <div>
-          <x-icon name="x-lg" pointer @click="pageSetting = false"></x-icon>
-        </div>
-      </div>
+      <x-drag-header title="设置中心" icon="gear" @onClose="pageSetting=false"></x-drag-header>
       <div class="mt-2 px-2">
         <x-tab v-model:index="tab" :data="tabbar">
           <div data-tab="1">
@@ -34,8 +25,8 @@
 </template>
 
 <script setup lang="ts">
-import { pageSetting } from "@/layout/bus";
 import { ref } from "vue";
+import { pageSetting } from ".";
 import Development from "./pagesetting/Development.vue";
 import SystemSetting from "./pagesetting/SystemSetting.vue";
 const tab = ref(0);

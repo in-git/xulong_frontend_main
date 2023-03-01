@@ -34,8 +34,8 @@ import {
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { createRect } from "@/store/events/shape.create";
 import { reactive } from "vue";
-import { addPanelComponent, PanelEnum } from "../plugin/bus";
 import { IType } from "@/interface/shape/IStage";
+import { svgPluginConfig } from "@/plugins/svg";
 
 /**
  * todo: 选择触发
@@ -66,7 +66,7 @@ const allShapeNav = reactive([
     hotkey: "ALT + Q",
     showSubItems: false,
     event() {
-      addPanelComponent(PanelEnum.SVG);
+      svgPluginConfig.value = true;
     },
   },
   // {
