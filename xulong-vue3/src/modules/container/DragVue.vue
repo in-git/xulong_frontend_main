@@ -95,6 +95,16 @@
           class="w-100 h-100 bgimage"
         ></div>
       </div>
+      <!-- 动态二维码 -->
+      <div
+        v-if="item.type === 'd-qrcode'"
+        data-shape="qrcode"
+        data-contextmenu
+        class="d-qrcode w-100 h-100 flex flex-s"
+      >
+        <!-- <img :src="item.src" :width="item.w" :height="item.h" alt="" /> -->
+        <x-icon name="qr-code" class="w-100 h-100" size="24px"></x-icon>
+      </div>
       <!-- 条形码 -->
       <div v-if="item.type === 'barcode'" data-shape="barcode" data-contextmenu>
         <!-- <img :src="item.src" :width="item.w" :height="item.h" alt="" /> -->
@@ -102,6 +112,16 @@
           :style="{ backgroundImage: `url(${item.src})` }"
           class="w-100 h-100"
         ></div>
+      </div>
+      <!-- 动态条形码 -->
+      <div
+        v-if="item.type === 'd-barcode'"
+        data-shape="d-barcode"
+        class="flex flex-s"
+        data-contextmenu
+      >
+        <!-- <img :src="item.src" :width="item.w" :height="item.h" alt="" /> -->
+        <div class="d-barcode"></div>
       </div>
       <!-- 图片 -->
       <div v-if="item.type === 'image'" data-shape="image" data-contextmenu>
@@ -116,6 +136,15 @@
         <div v-else>
           <img :src="item.cacheSrc" :width="item.w" :height="item.h" alt="" />
         </div>
+      </div>
+      <!-- 动态图片 -->
+      <div
+        v-if="item.type === 'd-image'"
+        data-shape="image"
+        class="flex flex-s"
+        data-contextmenu
+      >
+        <x-icon name="image-alt" size="24px"></x-icon>
       </div>
     </DynoItem>
     <!-- position -->

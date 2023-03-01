@@ -13,20 +13,33 @@
 [data-shape="canvas"] {
     cursor: crosshair;
 }
-[data-shape="image"]{
-    .no-image{
+[data-shape="d-image"] {
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+}
+
+[data-shape="d-barcode"] {
+    .d-barcode {
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(90deg, gray 1px, transparent 0);
+        background-size: 2px 100%;
+    }
+}
+[data-shape="image"] {
+    .no-image {
         background-color: #f8f8f8;
         height: 100%;
         color: #999;
     }
-
 }
 [data-shape="qrcode"] {
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
 }
-.bgimage{
+.bgimage {
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;

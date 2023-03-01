@@ -3,7 +3,7 @@
     <div class="flex justify-between align-center" data-drag>
       <div>
         <x-icon :name="icon" v-if="icon"></x-icon>
-        <span class="text-12">{{ title }}</span>
+        <span>{{ title }}</span>
       </div>
       <x-icon light bg pointer name="x-lg" @click="$emit('onClose')"></x-icon>
     </div>

@@ -5,7 +5,7 @@
     </div>
     <ul class="actions-list">
       <li
-        class="flex justify-between align-center py-2 mb-1"
+        class="flex justify-between align-center py-2 mb-1 pl-4"
         v-for="item in actionList"
       >
         <div class="text-12">{{ item.text }}</div>

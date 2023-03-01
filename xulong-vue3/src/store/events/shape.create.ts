@@ -61,12 +61,27 @@ export const createQrcode = async () => {
     qrcodeConfig.w = qrcodeConfig.qrconfig.size;
     qrcodeConfig.h = qrcodeConfig.qrconfig.size;
     qrcodeConfig.type = IType.QRCODE
+    qrcodeConfig.minWidth = 30
+    qrcodeConfig.minHeight = 30
     qrcodeConfig.lockAspectRatio = true
     var qrcode = await previewQrCode(qrcodeConfig.qrconfig)
     if (qrcode.code === 200) {
         qrcodeConfig.src = qrcode.data
         createShape(qrcodeConfig)
     }
+}
+
+
+/* 创建动态qrcode类型 */
+
+export const createDynamicQrcode = async () => {
+    qrcodeConfig.w = qrcodeConfig.qrconfig.size;
+    qrcodeConfig.h = qrcodeConfig.qrconfig.size;
+    qrcodeConfig.minWidth = 30
+    qrcodeConfig.minHeight = 30
+    qrcodeConfig.type = IType.DQRCODE
+    qrcodeConfig.lockAspectRatio = true
+    createShape(qrcodeConfig)
 }
 
 
@@ -83,20 +98,46 @@ export const createBarcode = async () => {
         createShape(barcodeConfig)
     }
 }
+
+
+/* 创建动态barcode类型 */
+
+export const createDynamicBarcode = async () => {
+    barcodeConfig.w = 80;
+    barcodeConfig.h = 20;
+    barcodeConfig.type = IType.DBARCODE
+    barcodeConfig.lockAspectRatio = true
+    createShape(barcodeConfig)
+}
 /* 创建图片类型 */
 
 export const createImage = async (src?: string) => {
     imageConfig.type = IType.IMAGE
     imageConfig.w = 60
     imageConfig.h = 60
+    imageConfig.minWidth = 24
+    imageConfig.minHeight = 24
     if (!!src) {
         imageConfig.src = src
         imageConfig.cacheSrc = src
     }
-    imageConfig.hasBorder = false
     createShape(imageConfig)
     return imageConfig
 }
+/* 创建动态图片类型 */
+
+export const createDynamicImage = async (src?: string) => {
+    imageConfig.type = IType.DIMAGE
+    imageConfig.w = 60
+    imageConfig.h = 60
+    imageConfig.minWidth = 24
+    imageConfig.minHeight = 24
+    createShape(imageConfig)
+    return imageConfig
+}
+
+
+
 /* 创建动态文字 */
 
 export const createDynamicText = async (text: string) => {

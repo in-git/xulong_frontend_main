@@ -24,6 +24,9 @@ export enum IType {
     QRCODE = "qrcode",
     BARCODE = "barcode",
     DTEXT = "d-text",
+    DQRCODE = "d-qrcode",
+    DBARCODE = "d-barcode",
+    DIMAGE = "d-image",
     NULL = "",
     IMAGE = "image"
 }
@@ -70,5 +73,5 @@ export interface IStage {
     /* 如果存服务器上加载,则会填写这个字段 */
     templateId: string,
     /* 模板颜色，需要删除 */
-    templateColor:string
+    templateColor: string
 }

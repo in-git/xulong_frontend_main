@@ -229,10 +229,6 @@ export let imageConfig: IShapeProps & ImageType = {
 
 
 
-
-
-
-
 /* 组件的菜单 */
 export const shapeContextmenu = ref([
 
