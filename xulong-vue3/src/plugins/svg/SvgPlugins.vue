@@ -47,7 +47,7 @@ function selectItem(item: any) {
   width: 200px;
   height: 340px;
   height: 400px;
-  left: 65%;
+  left: 30%;
   top: calc(50% - 200px);
   border-radius: $radius-small;
   z-index: 50;

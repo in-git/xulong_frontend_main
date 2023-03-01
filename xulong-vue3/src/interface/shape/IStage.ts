@@ -23,6 +23,7 @@ export enum IType {
     CANVAS = "canvas",
     QRCODE = "qrcode",
     BARCODE = "barcode",
+    DTEXT = "d-text",
     NULL = "",
     IMAGE = "image"
 }

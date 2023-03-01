@@ -36,6 +36,7 @@ import { createRect } from "@/store/events/shape.create";
 import { reactive } from "vue";
 import { IType } from "@/interface/shape/IStage";
 import { svgPluginConfig } from "@/plugins/svg";
+import { dynamicTextConfig } from "@/plugins/dynamic-text";
 
 /**
  * todo: 选择触发
@@ -133,6 +134,17 @@ const allShapeNav = reactive([
     showSubItems: false,
     event() {
       createText();
+    },
+  },
+  {
+    icon: "file-earmark-font-fill",
+    title: "动态字段",
+    showIcon: false,
+    type: IType.DTEXT,
+    hotkey: "ALT + Q",
+    showSubItems: false,
+    event() {
+      dynamicTextConfig.value = true;
     },
   },
 ]);

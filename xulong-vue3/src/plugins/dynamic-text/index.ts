@@ -1,3 +1,3 @@
 import { ref } from 'vue';
 
-export const dynamicTextConfig =ref(true)
+export const dynamicTextConfig =ref(false)

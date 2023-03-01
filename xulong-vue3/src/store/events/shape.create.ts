@@ -97,3 +97,13 @@ export const createImage = async (src?: string) => {
     createShape(imageConfig)
     return imageConfig
 }
+/* 创建动态文字 */
+
+export const createDynamicText = async () => {
+    var rect = getTextDomRect(textConfig)
+    textConfig.type = IType.DTEXT
+    textConfig.w = rect.width
+    textConfig.h = rect.height
+    textConfig.lineHeight = rect.height;
+    createShape(textConfig)
+}
