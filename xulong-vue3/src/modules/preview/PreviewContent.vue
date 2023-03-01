@@ -12,11 +12,19 @@
       </div>
       <div class="image flex-1 flex flex-s px-4 mb-2" v-loading="loading">
         <div>
-          <img :src="previewImage" alt="" />
+          <img :src="imageSrc" alt="" />
         </div>
         <div class="preview-actions flex align-center justify-between gc-2">
           <div>
-            <x-icon name="save" pointer bg></x-icon>
+            <span v-tooltip.top="'重新生成'">
+              <x-icon
+                name="arrow-repeat"
+                pointer
+                bg
+                color="var(--pink)"
+                @click="previewImage"
+              ></x-icon>
+            </span>
           </div>
           <div class="dispatch cursor-pointer px-4">保存</div>
         </div>
@@ -32,18 +40,24 @@ import { onMounted, ref } from "vue";
 import { previewTpl } from "@/api/service/template";
 
 const loading = ref(true);
-const previewImage = ref();
-onMounted(async () => {
+const imageSrc = ref();
+onMounted(() => {
+  previewImage();
+});
+
+/**
+ * todo: 生成预览
+ *
+ * */
+const previewImage = async () => {
   loading.value = true;
   var result = await previewTpl({
     stage: stageConfig.value,
     templateList: shapeList.value,
   });
-  previewImage.value = result.data;
+  imageSrc.value = result.data;
   loading.value = false;
-
-
-});
+};
 </script>
 
 <style lang="scss" scoped>

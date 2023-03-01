@@ -85,10 +85,15 @@ export const createBarcode = async () => {
 }
 /* 创建图片类型 */
 
-export const createImage = async () => {
+export const createImage = async (src?: string) => {
     imageConfig.type = IType.IMAGE
     imageConfig.w = 60
     imageConfig.h = 60
-    imageConfig.hasBorder=false
+    if (!!src) {
+        imageConfig.src = src
+        imageConfig.cacheSrc = src
+    }
+    imageConfig.hasBorder = false
     createShape(imageConfig)
+    return imageConfig
 }

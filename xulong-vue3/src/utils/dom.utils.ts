@@ -1,4 +1,3 @@
-import { IShapeProps } from '@/interface/shape/IShape';
 import { TextType } from '@/store/static/shape.config';
 
 /**

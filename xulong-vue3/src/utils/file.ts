@@ -21,5 +21,14 @@ export const toBase64 = (file: File) => {
             res(reader.result as string)
         }
     })
+}
 
+export const toText = (file: File) => {
+    var reader = new FileReader()
+    reader.readAsText(file)
+    return new Promise<string>(res => {
+        reader.onload = () => {
+            res(reader.result as string)
+        }
+    })
 }
