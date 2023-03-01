@@ -222,11 +222,17 @@ export let imageConfig: IShapeProps & ImageType = {
         bw: false,
         maxHeigth: stageConfig.value.w * 1.2,
         maxWidth: stageConfig.value.h * 1.2,
-
     },
     ...new Shape(IType.IMAGE),
     icon: "image-alt",
 }
+
+
+
+
+
+
+
 /* 组件的菜单 */
 export const shapeContextmenu = ref([
     {

@@ -51,13 +51,14 @@
         :class="[item.textPosition]"
         :contenteditable="item.edit"
         @blur="onTextBlur(item.id)"
-        @focus="onTextFocus(item.id)"
         @dblclick="item.edit = true"
         @keydown="onTextKeyDown(item.id)"
-        tabindex="0"
+        tabindex="1"
         data-contextmenu
+        v-focus
+        v-html="item.text "
       >
-        {{ item.text }}
+
       </div>
       <!-- SVG -->
       <div
@@ -177,7 +178,7 @@ const mouseup = () => {
   updateShape(currentShape.value);
 };
 function mousedown() {
-  currentShape.value.resizable = false;
+
 }
 /**
  * todo: 调整大小触发

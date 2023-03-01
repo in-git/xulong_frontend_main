@@ -19,3 +19,12 @@ export function previewTpl(data:any) {
     data,
   });
 }
+
+
+// 查询模板管理详细
+export function getTemplate(id:string) {
+  return http.request({
+    url: "/template/template/" + id,
+    method: "get",
+  });
+}

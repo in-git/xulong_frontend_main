@@ -11,6 +11,7 @@
       <Notepad />
       <SvgPlugins />
       <TextAdvance />
+      <TemplateInfo />
     </div>
     <ContextmenuPlugin
       v-model:show="contextmenu.show"

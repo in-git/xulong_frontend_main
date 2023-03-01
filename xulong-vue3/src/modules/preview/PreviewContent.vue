@@ -24,7 +24,7 @@
               ></x-icon>
             </span>
           </div>
-          <div class="dispatch cursor-pointer px-4">保存</div>
+          <div class="dispatch cursor-pointer px-4" @click="save">保存</div>
         </div>
       </div>
     </div>
@@ -42,7 +42,13 @@ const imageSrc = ref();
 onMounted(() => {
   previewImage();
 });
+/**
+ * todo: 保存
+ *
+ * */
+const save = ()=>{
 
+}
 /**
  * todo: 生成预览
  *

@@ -53,14 +53,14 @@ export function getTemplate(id) {
 }
 
 
-// 新增模板管理
-export function addTpl(data) {
-  return request({
-    url: "/template/template/addTpl",
-    method: "post",
-    data: data,
-  });
-}
+// // 新增模板管理
+// export function addTpl(data) {
+//   return request({
+//     url: "/template/template/addTpl",
+//     method: "post",
+//     data: data,
+//   });
+// }
 
 // 新增模板管理
 export function saveTpl(data) {

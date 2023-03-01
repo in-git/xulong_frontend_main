@@ -50,7 +50,7 @@
       </x-list-item>
     </x-collapse>
 
-    <x-collapse title="辅助功能配置" class="px-4">
+    <x-collapse title="辅助功能配置" expand class="px-4">
       <x-list-item>
         <!-- 是否显示标尺 -->
         <x-checkbox
@@ -75,7 +75,7 @@
       </x-list-item>
     </x-collapse>
 
-    <x-collapse title="硬件配置" class="px-4">
+    <x-collapse title="硬件配置" expand class="px-4">
       <div class="px-2">
         <x-dropdown
           title="设备颜色"

@@ -2,7 +2,7 @@ import { filterBoolean } from './../../../utils/utils';
 import { IShapeProps } from '@/interface/shape/IShape';
 import { findShapeById } from '@/store/events/shape.actions';
 import { getTextDomRect } from '@/utils/dom.utils';
-import { CSSProperties } from 'vue';
+import { CSSProperties, nextTick } from 'vue';
 /**
  * todo: 字体组件失焦触发
  *
@@ -65,8 +65,5 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
  *
  * */
 export const onTextFocus = (id: string) => {
-    var selection = getSelection()
-    if (!selection) return
-
     // dragBoxConfig.value.show = false
 }
