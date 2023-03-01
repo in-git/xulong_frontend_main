@@ -3,9 +3,9 @@
     <div class="flex-1 flex flex-col h-100 px-2 gr-2">
       <div class="w-100">
         <div class="flex justify-between container-header py-2 px-4">
-          <div class="text-14">{{ stageConfig.name }}</div>
+          <div class="text-14 text-bold">{{ stageConfig.name }}</div>
           <div class="flex gc-4 text-999">
-            <div class="text-12">{{ stageConfig.templateResolution }}</div>
+            <div class="text-12">{{ stageConfig.w }}x{{ stageConfig.h }}</div>
             <div class="text-12 tags">{{ stageConfig.deviceColor }}</div>
           </div>
         </div>
@@ -36,7 +36,7 @@ import { shapeList } from "@/store/static/shapes";
 import { stageConfig } from "@/store/static/stage";
 import { onMounted, ref } from "vue";
 import { previewTpl, saveTpl } from "@/api/service/template";
-import { toast } from '@/plugins/toast';
+import { toast } from "@/plugins/toast";
 
 const loading = ref(true);
 const imageSrc = ref();
@@ -52,8 +52,8 @@ const save = async () => {
     stage: stageConfig.value,
     templateList: shapeList.value,
   });
-  if(result.code===200){
-    toast("成功添加")
+  if (result.code === 200) {
+    toast("成功添加");
   }
 };
 /**
