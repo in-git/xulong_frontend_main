@@ -110,7 +110,6 @@ import {
 import {
   colorList,
   deviceColorList,
-  smartDevice,
 } from "@/store/static/selection";
 import { onMounted, ref, watch } from "vue";
 import { listResolution } from "@/api/service/device";
@@ -126,7 +125,6 @@ var stage = ref({
 const resolutionlist = ref([] as any);
 
 onMounted(async () => {
-  showFullscreenLoading();
   await loadResolution();
   loadTemplate();
 });

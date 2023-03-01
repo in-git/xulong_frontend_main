@@ -131,7 +131,6 @@ import {
   setComponentMode,
   setHandleScale,
   stageConfig,
-  stageContextmenu,
 } from "@/store/static/stage";
 import PositionInfo from "./PositionInfo.vue";
 import { dragBoxConfig } from "@/store/static/shapes";
@@ -146,7 +145,6 @@ import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";
 import { filterBoolean } from "@/utils/utils";
 import { CSSProperties, nextTick, ref } from "vue";
-import { IVContextmenu } from "@/interface/component/IVContextmenu";
 import { setMenuData } from "@/plugins/contextmenu/contextmenu";
 import { shapeContextmenu } from "@/store/static/shape.config";
 /**
@@ -154,6 +152,8 @@ import { shapeContextmenu } from "@/store/static/shape.config";
  *
  * */
 const activated = (item: IShapeProps) => {
+  console.log('2131');
+
   currentShape.value = item;
   addIdInSet(item);
   /* 设置成组件模式 */

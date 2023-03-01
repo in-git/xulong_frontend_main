@@ -153,6 +153,7 @@ export const stageContextmenu = ref([
                     stageConfig.value.showRule = !stageConfig.value.showRule
                 },
                 icon: "rulers",
+                rightIcon: stageConfig.value.showRule ? "check" : ""
             },
             {
                 title: "显示辅助线",
@@ -160,6 +161,7 @@ export const stageContextmenu = ref([
                     stageConfig.value.showSubline = !stageConfig.value.showSubline
                 },
                 icon: "slash",
+                rightIcon: stageConfig.value.showSubline ? "check" : ""
             },
             {
                 title: "显示宽高",
@@ -168,6 +170,7 @@ export const stageContextmenu = ref([
 
                 },
                 icon: "arrows-angle-expand",
+                rightIcon: stageConfig.value.showSize ? "check" : ""
             },
         ]
     },

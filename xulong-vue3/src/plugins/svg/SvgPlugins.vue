@@ -1,25 +1,23 @@
 <template>
-  <div class="svg-panel" v-if="svgPluginConfig">
-    <x-drag title="SVG 图形" @onClose="svgPluginConfig = false">
-      <div class="svg-list pt-2">
-        <div class="mb-2 header flex align-center">
-          <x-icon name="list" size="16px"></x-icon>
-          <span class="text-12 text-999">基础图形列表</span>
-        </div>
-        <ul class="flex gc-4">
-          <li
-            v-for="item in svgList"
-            :key="item.title"
-            class="flex flex-s flex-col cursor-pointer"
-            @click="selectItem(item)"
-          >
-            <img :src="item.src" />
-            <div class="text-12 text-555 mt-2">{{ item.title }}</div>
-          </li>
-        </ul>
+  <x-drag class="svg-panel" title="SVG 图形" v-if="svgPluginConfig" @onClose="svgPluginConfig = false">
+    <div class="svg-list pt-2">
+      <div class="mb-2 header flex align-center">
+        <x-icon name="list" size="16px"></x-icon>
+        <span class="text-12 text-999">基础图形列表</span>
       </div>
-    </x-drag>
-  </div>
+      <ul class="flex gc-4">
+        <li
+          v-for="item in svgList"
+          :key="item.title"
+          class="flex flex-s flex-col cursor-pointer"
+          @click="selectItem(item)"
+        >
+          <img :src="item.src" />
+          <div class="text-12 text-555 mt-2">{{ item.title }}</div>
+        </li>
+      </ul>
+    </div>
+  </x-drag>
 </template>
 
 <script setup lang="ts">
