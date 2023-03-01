@@ -13,8 +13,6 @@ import { previewBarCode, previewQrCode } from '@/api/service/utils';
  * */
 export const createRect = () => {
     rectConfig.type = IType.RECT
-    console.log(rectConfig);
-
     createShape(rectConfig)
 }
 /* 创建公共类型 */

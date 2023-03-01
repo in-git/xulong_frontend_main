@@ -17,7 +17,7 @@
 <script setup lang="ts">
 import { filterBoolean } from "@/utils/utils";
 import { nanoid } from "nanoid";
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 const emits = defineEmits(["update:value", "onChange"]);
 const props = defineProps({
   title: String,
@@ -26,10 +26,9 @@ const props = defineProps({
 });
 const id = nanoid();
 const value = ref();
-onMounted(() => {
+watch(props, () => {
   value.value = props.value;
 });
-
 /**
  * todo:
  *

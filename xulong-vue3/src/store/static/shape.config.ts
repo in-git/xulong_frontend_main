@@ -96,7 +96,7 @@ export let svgConfig: IShapeProps & SvgType = {
     path: "",
     src: "",
     ...new Shape(IType.SVG),
-    icon: "filetype-icon",
+    icon: "filetype-svg",
 }
 
 
