@@ -120,47 +120,54 @@ export const setPerfectScale = () => {
 /* 画布的菜单 */
 export const stageContextmenu = ref([
     {
-        title: "显示标尺",
+        title: "尺寸自动适应",
         exec: () => {
-            console.log("显示标尺");
+            setPerfectScale()
         },
-        icon: "trash",
+        icon: "aspect-ratio",
     },
     {
-        title: "显示宽度",
+        title: "原比例",
         exec: () => {
+            stageConfig.value.scale = 1
+            setChildCenter()
         },
-        icon: "trash",
+        icon: "bounding-box-circles",
     },
     {
-        title: "辅助线",
+        title: "画布位置还原",
         exec: () => {
+            setChildCenter()
         },
-        icon: "trash",
+        icon: "geo-alt",
     },
     {
-        title: "画布设置",
+        title: "辅助功能",
         exec: () => {
         },
-        icon: "trash",
+        icon: "columns-gap",
         children: [
             {
-                title: "尺寸自动适应",
+                title: "显示标尺",
                 exec: () => {
+                    stageConfig.value.showRule = !stageConfig.value.showRule
                 },
-                icon: "trash",
+                icon: "rulers",
             },
             {
-                title: "原比例",
+                title: "显示辅助线",
                 exec: () => {
+                    stageConfig.value.showSubline = !stageConfig.value.showSubline
                 },
-                icon: "trash",
+                icon: "slash",
             },
             {
-                title: "画布位置还原",
+                title: "显示宽高",
                 exec: () => {
+                    stageConfig.value.showSize = !stageConfig.value.showSize
+
                 },
-                icon: "trash",
+                icon: "arrows-angle-expand",
             },
         ]
     },

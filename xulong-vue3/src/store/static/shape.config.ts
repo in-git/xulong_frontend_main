@@ -1,8 +1,10 @@
+import { currentShape } from './shapes';
 import { stageConfig } from './stage';
 import { IBorderStyle, IColor, IType } from '@/interface/shape/IStage';
 import { IShapeProps } from '../../interface/shape/IShape';
 import { Shape } from './shape.factory';
 import { ref } from 'vue';
+import { deleteShapeById, moveDown, moveUp } from '../events/shape.actions';
 
 /* 矩形的专属属性 */
 export type RectType = {
@@ -228,32 +230,24 @@ export let imageConfig: IShapeProps & ImageType = {
 /* 组件的菜单 */
 export const shapeContextmenu = ref([
     {
-        title: "删除组件",
-        exec: () => {
-            console.log("显示标尺");
-        },
-        icon: "trash",
-    },
-    {
         title: "上移一层",
         exec: () => {
-            console.log("显示标尺");
+            moveUp(currentShape.value.z)
         },
-        icon: "trash",
+        icon: "arrow-bar-up",
     },
     {
         title: "下移一层",
         exec: () => {
-            console.log("显示标尺");
+            moveDown(currentShape.value.z)
         },
-        icon: "trash",
+        icon: "arrow-bar-down",
     },
     {
-        title: "显示/隐藏",
+        title: "删除",
         exec: () => {
-            console.log("显示标尺");
+            deleteShapeById(currentShape.value.id)
         },
         icon: "trash",
     },
-
 ])
