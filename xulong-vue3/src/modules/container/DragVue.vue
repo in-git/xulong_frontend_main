@@ -56,10 +56,23 @@
         tabindex="1"
         data-contextmenu
         v-focus
-        v-html="item.text "
-      >
-
-      </div>
+        v-html="item.text"
+      ></div>
+      <!-- 动态文字 -->
+      <div
+        v-if="item.type === 'd-text'"
+        :style="getTextStyle(item)"
+        data-shape="text"
+        :class="[item.textPosition]"
+        :contenteditable="item.edit"
+        @blur="onTextBlur(item.id)"
+        @dblclick="item.edit = true"
+        @keydown="onTextKeyDown(item.id)"
+        tabindex="1"
+        data-contextmenu
+        v-focus
+        v-html="item.text"
+      ></div>
       <!-- SVG -->
       <div
         v-if="item.type === 'svg'"
@@ -177,9 +190,7 @@ const mouseup = () => {
   });
   updateShape(currentShape.value);
 };
-function mousedown() {
-
-}
+function mousedown() {}
 /**
  * todo: 调整大小触发
  *

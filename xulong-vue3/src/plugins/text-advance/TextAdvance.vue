@@ -9,7 +9,7 @@
       <!-- 当前是字体组件 -->
       <div
         class="type-content flex-1 h-100 p-2"
-        v-if="currentShape.type == 'text'"
+        v-if=" 'text'.includes(currentShape.type) "
       >
         <!-- <x-tab :data="tabList"></x-tab> -->
 

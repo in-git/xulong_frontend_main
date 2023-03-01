@@ -99,10 +99,12 @@ export const createImage = async (src?: string) => {
 }
 /* 创建动态文字 */
 
-export const createDynamicText = async () => {
-    var rect = getTextDomRect(textConfig)
+export const createDynamicText = async (text: string) => {
+    textConfig.text = text
     textConfig.type = IType.DTEXT
+    var rect = getTextDomRect(textConfig)
     textConfig.w = rect.width
+
     textConfig.h = rect.height
     textConfig.lineHeight = rect.height;
     createShape(textConfig)

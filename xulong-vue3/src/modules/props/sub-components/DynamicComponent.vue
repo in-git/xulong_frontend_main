@@ -20,6 +20,10 @@ const list = ref([
     component: markRaw(RectConfigVue),
   },
   {
+    type: "d-text",
+    component: markRaw(TextConfig),
+  },
+  {
     type: "text",
     component: markRaw(TextConfig),
   },

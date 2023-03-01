@@ -27,7 +27,9 @@ export const addIdInSet = (item: IShapeProps) => {
 
 /* 当前激活的绘图 */
 export const currentShape = ref<IShapeProps>(new Shape(IType.NULL))
-
+export const resetCurrentShape = ()=>{
+    currentShape.value = new Shape(IType.NULL)
+}
 /* 框选后的容器的样式 */
 export const dragBoxConfig = ref({
     left: 0,

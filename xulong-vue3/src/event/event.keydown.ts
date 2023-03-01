@@ -1,6 +1,6 @@
 import { createText } from './../store/events/shape.create';
 import { stageConfig } from '../store/static/stage';
-import { currentShape, mouseDirection, shapeList } from '../store/static/shapes';
+import { currentShape, mouseDirection, resetCurrentShape, shapeList } from '../store/static/shapes';
 import { copyShape, deleteShapeById, pasteShape } from '@/store/events/shape.actions';
 import { createRect } from '@/store/events/shape.create';
 import { unredo } from '@/store/undo.redo';
@@ -41,7 +41,7 @@ let keyMap: any = {
             })
         })
         selectSet.value.clear()
-        currentShape.value.id = ""
+        resetCurrentShape()
         unredo.save()
     },
     /* 向上移动 */
