@@ -74,7 +74,7 @@
         data-contextmenu
         v-focus
       >
-      {{ item.text }}
+        {{ item.text }}
       </div>
       <!-- SVG -->
       <div
@@ -122,7 +122,7 @@
         data-shape="barcode"
         data-contextmenu
         :style="{ backgroundImage: `url(${item.src})` }"
-        class="w-100 h-100"
+        class="w-100 h-100 bg-init"
       ></div>
       <!-- 动态条形码 -->
       <div

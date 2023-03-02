@@ -24,7 +24,12 @@ hr {
 .shadow {
     box-shadow: $shadow;
 }
-.sticky-top{
+.sticky-top {
     position: sticky;
     top: 0;
+}
+.bg-init {
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
