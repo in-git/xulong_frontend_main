@@ -1,7 +1,8 @@
 <template>
   <div class="development relative">
     <div class="my-2 text-12 text-999">
-      <x-icon name="filetype-json"></x-icon> 导出画布JSON
+      <x-icon name="filetype-json"></x-icon>
+      <span> 导出画布JSON </span>
     </div>
     <ul class="actions-list">
       <li
@@ -13,7 +14,7 @@
           <x-icon
             name="eye"
             v-tooltip.top="'查看'"
-            @click="lookup(item)"
+            @click="item.lookup()"
           ></x-icon>
           <x-icon
             name="cloud-download"
@@ -43,31 +44,45 @@ import { ref } from "vue";
 let actionList = ref([
   {
     text: "所有JSON",
-    json: {
-      shapeList: shapeList.value,
-      stage: stageConfig.value,
+    lookup() {
+      let json = {
+        shapeList: shapeList.value,
+        stage: stageConfig.value,
+      };
+      showNotepad("简单级记事本", JSON.stringify(json, null, 2));
+    },
+    download() {
+      let json = {
+        shapeList: shapeList.value,
+        stage: stageConfig.value,
+      };
+      downloadText(JSON.stringify(json, null, 2), nanoid() + "json");
     },
   },
   {
     text: "画布JSON",
-    json: {
-      stage: stageConfig.value,
+    lookup() {
+      showNotepad("简单级记事本", JSON.stringify(stageConfig.value, null, 2));
+    },
+    download() {
+      downloadText(
+        JSON.stringify(stageConfig.value, null, 2),
+        nanoid() + "json"
+      );
     },
   },
   {
     text: "图形JSON",
-    json: {
-      shapeList: shapeList.value,
+    lookup() {
+      showNotepad("简单级记事本", JSON.stringify(shapeList.value, null, 2));
+    },
+    download() {
+      downloadText(JSON.stringify(shapeList.value, null, 2), nanoid() + "json");
     },
   },
 ]);
 /* 打开记事本 */
-function lookup(item: any) {
-  showNotepad("简单级记事本", JSON.stringify(item.json, null, 2));
-}
-function download(item: any) {
-  downloadText(JSON.stringify(item.json, null, 2), nanoid());
-}
+function download(item: any) {}
 let iconList = ref([
   {
     icon: "eye",
@@ -110,5 +125,4 @@ ul.icon-list {
     }
   }
 }
-
 </style>
