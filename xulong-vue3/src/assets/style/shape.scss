@@ -16,6 +16,10 @@
 [data-shape="canvas"] {
     cursor: crosshair;
 }
+.warning-text {
+    color: $warning !important;
+}
+
 [data-shape="d-image"] {
     overflow: hidden;
     width: 100%;

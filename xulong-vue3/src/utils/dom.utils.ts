@@ -1,4 +1,3 @@
-import { TextType } from '@/store/static/shape.config';
 
 /**
  * 描述:测试文本宽度
@@ -37,14 +36,7 @@ export const getTextDomRect = (config: any) => {
     div.remove()
     return domRect
 }
-export const getDynamicDomRect = (config: any) => {
-    var { prefix, suffix, keyword } = config
-    var div = createDom(config, prefix + suffix + keyword)
-    var domRect = div.getBoundingClientRect()
-    div.remove()
-    return domRect
-}
-export const getTextStyle = (config: TextType) => {
+export const getTextStyle = (config: any) => {
     var div = createDom(config, config.text)
     var style = getComputedStyle(div)
     div.remove()

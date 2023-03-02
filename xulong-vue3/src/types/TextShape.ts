@@ -57,14 +57,12 @@ export class TextShape extends BaseShape {
 }
 
 export class DynamicText extends TextShape {
-    keyword: string;
-    prefix: string;
-    suffix: string;
+    fieldId: string;
+    fieldCode: string;
     constructor() {
         super();
         this.type = IType.DTEXT
-        this.keyword = ""
-        this.prefix = ""
-        this.suffix = ""
+        this.fieldId=""
+        this.fieldCode=""
     }
 }

@@ -93,7 +93,7 @@ onMounted(async () => {
  *
  * */
 const createText = (item: any) => {
-  createDynamicText(`${item.fieldName}`);
+  createDynamicText(item.fieldName, item.fieldCode, item.fieldId);
 };
 </script>
 

@@ -6,14 +6,13 @@ import { nanoid } from 'nanoid'
 import { svgConfig, canvasConfig } from '../static/shape.config'
 import { addShape, getMaxIndex } from './shape.actions'
 import { IType } from '@/interface/shape/IStage';
-import { getDynamicDomRect, getTextDomRect } from '@/utils/dom.utils';
+import { getTextDomRect } from '@/utils/dom.utils';
 import { previewBarCode, previewQrCode } from '@/api/service/utils';
 import { DQrcode, Qrcode } from '@/types/Qrcode';
 import { Barcode } from '@/types/Barcode';
 import { DynamicText, TextShape } from '@/types/TextShape';
 import { DImageShape, ImageShape } from '@/types/ImageShape';
 import { RectShape } from '@/types/RectShape';
-import { LineSvgShape, PathSvgShape, SvgShape } from '@/types/SvgShape';
 /**
  * todo: 创建一个矩形
  *
@@ -131,14 +130,15 @@ export const createDynamicImage = async (src?: string) => {
 
 /* 创建动态文字 */
 
-export const createDynamicText = async (keyword: string) => {
+export const createDynamicText = async (text: string, fieldCode: string, fieldId: string) => {
     var config = new DynamicText()
     config.type = IType.DTEXT
-    config.keyword = keyword
-    var rect = getDynamicDomRect(config)
+    config.text = text
+    config.fieldId = fieldId
+    config.fieldCode = fieldCode
+    var rect = getTextDomRect(config)
     config.w = rect.width
     config.h = rect.height
     config.lineHeight = rect.height;
-
     createShape(config)
 }

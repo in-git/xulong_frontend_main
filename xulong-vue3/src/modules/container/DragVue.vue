@@ -63,17 +63,19 @@
       <!-- 动态文字 -->
       <div
         v-if="item.type === 'd-text'"
-        :style="getTextStyle(item)"
         data-shape="text"
         :class="[item.textPosition]"
+        :contenteditable="item.edit"
         @blur="onTextBlur(item.id)"
-        @dblclick="onEdit(item)"
+        @dblclick="item.edit = true"
         @keydown="onTextKeyDown(item.id)"
         tabindex="1"
+        :style="getTextStyle(item)"
         data-contextmenu
         v-focus
-        v-text="fullText(item)"
-      ></div>
+      >
+      {{ item.text }}
+      </div>
       <!-- SVG -->
       <div
         v-if="item.type === 'svg'"
@@ -176,7 +178,6 @@ import {
 } from "./shape-config/text.event";
 import { uploadFile } from "./shape-config/image.event";
 import { rectStyle } from "./shape-config/rect.event";
-import { fullText, onEdit } from "./shape-config/dynamic-text.event";
 
 import {
   setComponentMode,

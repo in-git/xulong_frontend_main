@@ -24,3 +24,7 @@ hr {
 .shadow {
     box-shadow: $shadow;
 }
+.sticky-top{
+    position: sticky;
+    top: 0;
+}

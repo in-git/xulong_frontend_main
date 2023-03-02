@@ -41,7 +41,7 @@
             <div>
               <x-color-input
                 title="颜色"
-                v-model:value="currentShape.fontColor"
+                v-model:value="currentShape.textColor"
               />
             </div>
           </div>

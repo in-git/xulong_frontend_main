@@ -1,13 +1,11 @@
 import { SvgShape } from '@/types/SvgShape';
-import { LineSvgConfig } from './../static/svg.config';
-import { IColor, IType } from '@/interface/shape/IStage'
-import { SvgConfig, SvgEnumType } from '../static/svg.config'
+import { IColor } from '@/interface/shape/IStage'
 import { createShape } from './shape.create'
-import { star } from '../static/svg.path';
 import { RectSvgShape } from '@/types/svg-children/RectSvgShape';
 import { CircleSvgShape } from '@/types/svg-children/CircleSvgShape';
 import { PathSvgShape } from '@/types/svg-children/PathSvgShape';
 
+/* 创建矩形 */
 export const createSvgRect = () => {
     var svgConfig = new SvgShape({
         lockAspectRatio: false,
@@ -22,7 +20,7 @@ export const createSvgRect = () => {
     svgConfig.setChild(rect)
     createShape(svgConfig)
 }
-
+/* 创建圆形 */
 export const createSvgCircle = () => {
     var svgConfig = new SvgShape({
         lockAspectRatio: true,
@@ -52,10 +50,7 @@ export const createSvgPath = (child: PathSvgShape | string, w = 30, h = 30, lock
         w,
         h
     })
-
     var pathSvg = new PathSvgShape(child)
     svgConfig.setChild(pathSvg)
-    console.log(svgConfig);
-
     createShape(svgConfig)
 }
