@@ -1,9 +1,11 @@
 import { IColor } from '@/interface/shape/IStage';
 
+
 export enum SvgEnumType {
     RECT = "RECT",
     CIRCLE = "CIRCLE",
     PATH = "PATH",
+    LINE = "LINE"
 }
 
 export class SvgConfig {
@@ -27,5 +29,15 @@ export class PathSvgConfig extends SvgConfig {
         this.d = config.d;
         this.w = config.w;
         this.h = config.h
+    }
+}
+
+export class LineSvgConfig extends SvgConfig {
+    constructor(config: SvgConfig) {
+        super(config)
+        this.x1 = config.x1
+        this.x2 = config.x2
+        this.y1 = config.y1
+        this.y2 = config.y2
     }
 }

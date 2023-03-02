@@ -1,4 +1,4 @@
-import { PathSvgConfig } from './../static/svg.config';
+import { LineSvgConfig, PathSvgConfig } from './../static/svg.config';
 import { IColor, IType } from '@/interface/shape/IStage'
 import { config } from 'process'
 import { svgConfig } from '../static/shape.config'
@@ -33,6 +33,9 @@ export const createSvgCircle = () => {
     });
     createShape(svgConfig)
 }
+
+
+
 
 export const createSvgPath = (d: string, w = 40, h = 40, lockAspectRatio = true) => {
     svgConfig.type = IType.SVG

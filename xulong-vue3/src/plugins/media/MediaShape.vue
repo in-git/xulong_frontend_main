@@ -35,7 +35,7 @@ import {
   createSvgPath,
   createSvgRect,
 } from "@/store/events/svg.create";
-import { arrow, star } from "@/store/static/svg.path";
+import { arrow, star, triangle } from "@/store/static/svg.path";
 let svgList = ref([
   {
     title: "矩形",
@@ -62,7 +62,14 @@ let svgList = ref([
     title: "箭头",
     src: importImage(`/src/assets/svg/arrow.svg`),
     event() {
-      createSvgPath(arrow, 45,24, false);
+      createSvgPath(arrow, 45, 24, false);
+    },
+  },
+  {
+    title: "三角形",
+    src: importImage(`/src/assets/svg/triangle.svg`),
+    event() {
+      createSvgPath(triangle, 36, 34, false);
     },
   },
 ] as any);
