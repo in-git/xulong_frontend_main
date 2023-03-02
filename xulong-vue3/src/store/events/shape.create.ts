@@ -1,5 +1,5 @@
 import { SvgConfig } from './../static/svg.config';
-import { barcodeConfig, qrcodeConfig, imageConfig } from './../static/shape.config';
+import { barcodeConfig, qrcodeConfig, imageConfig, dynamicTextConfig } from './../static/shape.config';
 import { IShapeProps } from '@/interface/shape/IShape';
 import { stageConfig } from '../static/stage';
 import { nanoid } from 'nanoid'
@@ -32,6 +32,7 @@ export const createText = () => {
     textConfig.w = rect.width
     textConfig.h = rect.height
     textConfig.lineHeight = rect.height;
+    textConfig.text = "普通文本"
     createShape(textConfig)
 }
 /* 创建svg类型 */
@@ -140,13 +141,12 @@ export const createDynamicImage = async (src?: string) => {
 
 /* 创建动态文字 */
 
-export const createDynamicText = async (text: string) => {
-    textConfig.text = text
-    textConfig.type = IType.DTEXT
+export const createDynamicText = async (keyword: string) => {
+    dynamicTextConfig.type = IType.DTEXT
     var rect = getTextDomRect(textConfig)
-    textConfig.w = rect.width
-
-    textConfig.h = rect.height
-    textConfig.lineHeight = rect.height;
-    createShape(textConfig)
+    dynamicTextConfig.w = rect.width
+    dynamicTextConfig.h = rect.height
+    dynamicTextConfig.lineHeight = rect.height;
+    dynamicTextConfig.keyword = keyword
+    createShape(dynamicTextConfig)
 }

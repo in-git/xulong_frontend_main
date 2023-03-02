@@ -9,10 +9,8 @@
       <!-- 当前是字体组件 -->
       <div
         class="type-content flex-1 h-100 p-2"
-        v-if=" 'text'.includes(currentShape.type) "
+        v-if="currentShape.type=='text'||currentShape.type=='d-text'"
       >
-        <!-- <x-tab :data="tabList"></x-tab> -->
-
         <div class="tab-content">
           <!-- 基础配置 -->
           <TextBaseConfig />

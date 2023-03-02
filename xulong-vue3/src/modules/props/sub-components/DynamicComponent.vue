@@ -21,7 +21,7 @@ for (const [key, value] of Object.entries(components)) {
 const component = ref();
 const currentComponent = computed(() => {
   return componentList.value.find((com: any) => {
-    if (currentShape.value.type == com.type) {
+    if (currentShape.value.type.replace("d-","") == com.type) {
       return com;
     }
   });

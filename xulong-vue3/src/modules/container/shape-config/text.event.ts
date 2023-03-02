@@ -1,4 +1,4 @@
-import { filterBoolean } from './../../../utils/utils';
+import { filterBoolean } from '../../../utils/utils';
 import { IShapeProps } from '@/interface/shape/IShape';
 import { findShapeById } from '@/store/events/shape.actions';
 import { getTextDomRect } from '@/utils/dom.utils';

@@ -59,21 +59,22 @@
         v-focus
         v-html="item.text"
       ></div>
+
       <!-- 动态文字 -->
       <div
         v-if="item.type === 'd-text'"
         :style="getTextStyle(item)"
         data-shape="text"
         :class="[item.textPosition]"
-        :contenteditable="item.edit"
         @blur="onTextBlur(item.id)"
         @dblclick="item.edit = true"
         @keydown="onTextKeyDown(item.id)"
         tabindex="1"
         data-contextmenu
         v-focus
-        v-html="item.text"
-      ></div>
+      >
+        <div>{{ fullText(item) }}</div>
+      </div>
       <!-- SVG -->
       <div
         v-if="item.type === 'svg'"
@@ -82,7 +83,12 @@
         :key="item.src"
         data-contextmenu
       >
-        <SvgContainer :type="item.config.type" :config="item.config" :width="item.w" :height="item.h"/>
+        <SvgContainer
+          :type="item.config.type"
+          :config="item.config"
+          :width="item.w"
+          :height="item.h"
+        />
       </div>
       <!-- canvas -->
       <!-- <div v-if="item.type === 'canvas'" data-shape="canvas">
@@ -154,6 +160,8 @@
     <SublineVue
       v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show"
     />
+    <!-- dynamic text editor -->
+    <DynamicEditor/>
   </div>
 </template>
 
@@ -165,9 +173,10 @@ import {
   onTextBlur,
   onTextFocus,
   onTextKeyDown,
-} from "./shape-config/text.events";
+} from "./shape-config/text.event";
 import { uploadFile } from "./shape-config/image.event";
 import { rectStyle } from "./shape-config/rect.event";
+import { fullText } from "./shape-config/dynamic-text.event";
 
 import {
   setComponentMode,
@@ -190,6 +199,7 @@ import { CSSProperties, nextTick, ref } from "vue";
 import { setMenuData } from "@/plugins/contextmenu/contextmenu";
 import { shapeContextmenu } from "@/store/static/shape.config";
 import SvgContainer from "./SvgContainer.vue";
+import DynamicEditor from './dynamic-editor/DynamicEditor.vue';
 /**
  * todo: 激活触发
  *
@@ -199,7 +209,7 @@ const activated = (item: IShapeProps) => {
   addIdInSet(item);
   /* 设置成组件模式 */
   setComponentMode();
-  stageConfig.value.showSize=true
+  stageConfig.value.showSize = true;
 };
 /**
  * todo: 拖拽触发
@@ -236,9 +246,9 @@ const onResize = (left: number, top: number, width: number, height: number) => {
  * todo: 失焦触发
  *
  * */
-const deactivated = ()=>{
-  stageConfig.value.showSize=false
-}
+const deactivated = () => {
+  stageConfig.value.showSize = false;
+};
 /**
  * todo:主要用于显示边框
  *
@@ -263,7 +273,8 @@ export default {
     DynoItem,
     SublineVue,
     SvgContainer,
-  },
+    DynamicEditor
+},
 };
 </script>
 <style lang="scss" scoped></style>

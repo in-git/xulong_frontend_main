@@ -5,7 +5,7 @@ import { IShapeProps } from '../../interface/shape/IShape';
 import { Shape } from './shape.factory';
 import { ref } from 'vue';
 import { deleteShapeById, moveDown, moveToBottom, moveToTop, moveUp } from '../events/shape.actions';
-import {  SvgConfig, SvgEnumType } from './svg.config';
+import { SvgConfig, SvgEnumType } from './svg.config';
 
 /* 矩形的专属属性 */
 export type RectType = {
@@ -87,6 +87,18 @@ export let textConfig: IShapeProps & TextType = {
     icon: "fonts"
 }
 
+export type DynamicTextType = {
+    keyword: string,
+    prefix: string,
+    suffix: string
+} & IShapeProps & TextType
+export const dynamicTextConfig: DynamicTextType = {
+    ...textConfig,
+    keyword: "",
+    prefix: "",
+    suffix: "",
+
+}
 /**
  * todo: SVG专有属性
  *
