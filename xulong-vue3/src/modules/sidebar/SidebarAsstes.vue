@@ -32,14 +32,17 @@
         <!-- 文本模式 -->
         <div v-else class="text-mode">
           <div class="flex justify-between text-item">
-            <div class="text-bold">{{ item.templateName }}</div>
+            <div class="text-bold" v-ellipsis>{{ item.templateName }}</div>
             <div>{{ item.resolutionDesc }}</div>
           </div>
           <hr />
           <div class="text-detail">
             <ul>
               <li class="flex justify-between" v-for="info in infoMap">
-                <div class="text-12 text-999">{{ info.text }}</div>
+                <div class="text-999">
+                  <x-icon :name="info.icon" class="mr-1"></x-icon>
+                  <span class="text-12">{{ info.text }}</span>
+                </div>
                 <div class="text-12 text-333">{{ item[info.key] }}</div>
               </li>
             </ul>
@@ -67,18 +70,22 @@ let infoMap = ref([
   {
     key: "templateColor",
     text: "价签颜色",
+    icon: "palette",
   },
   {
     key: "resolutionWidth",
     text: "价签宽度",
+    icon: "chevron-expand",
   },
   {
     key: "resolutionHeight",
     text: "价签高度",
+    icon: "arrows-angle-expand",
   },
   {
     key: "resolutionDesc",
     text: "价签尺寸",
+    icon: "textarea-resize",
   },
 ]);
 const viewMode = ref(false);
@@ -185,13 +192,22 @@ async function selectItem(item: any, key: number) {
   /* 文本模式 */
   .text-mode {
     width: 100%;
-    background-color: white;
+    padding: 4px 8px;
+    background-color: #f8f8f8;
+
     padding: 8px;
     .text-item {
       padding: 0 4px;
     }
     .text-detail {
-      padding: 0 4px;
+      background-color: white;
+      padding: 4px 4px;
+      border-radius: $radius-small;
+      li {
+        padding: 0 8px;
+        line-height: 20px;
+        margin-bottom: 4px;
+      }
     }
   }
 }
