@@ -153,7 +153,7 @@ export interface QrcodeType {
 }
 export let qrcodeConfig: IShapeProps & QrcodeType = {
     src: "",
-    text: "www.baidu.cn",
+    text: "text",
     size: 40,
     bgcolor: IColor.WHITE,
     textColor: IColor.BLACK,

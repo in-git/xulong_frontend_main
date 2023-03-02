@@ -9,6 +9,7 @@ import { IType } from '@/interface/shape/IStage';
 import { getDynamicDomRect, getTextDomRect } from '@/utils/dom.utils';
 import { previewBarCode, previewQrCode } from '@/api/service/utils';
 import { Qrcode } from '@/types/Qrcode';
+import { Barcode } from '@/types/Barcode';
 /**
  * todo: 创建一个矩形
  *
@@ -60,8 +61,8 @@ export const createCanvas = () => {
 /* 创建qrcode类型 */
 
 export const createQrcode = async () => {
-   var qrconfig= new Qrcode(IType.QRCODE)
-   console.log(qrconfig);
+    var qrconfig = new Qrcode(IType.QRCODE)
+    console.log(qrconfig);
 
     qrconfig.w = qrconfig.size;
     qrconfig.h = qrconfig.size;
@@ -93,14 +94,24 @@ export const createDynamicQrcode = async () => {
 /* 创建barcode类型 */
 
 export const createBarcode = async () => {
-    barcodeConfig.w = 80;
-    barcodeConfig.h = 20;
-    barcodeConfig.type = IType.BARCODE
-    barcodeConfig.lockAspectRatio = true
-    var qrcode = await previewBarCode(barcodeConfig.barcodeConfig)
+    var barcode = new Barcode(IType.BARCODE)
+    barcode.w = 80;
+    barcode.h = 20;
+    barcode.type = IType.BARCODE
+    barcode.lockAspectRatio = true
+
+    var qrcode = await previewBarCode({
+        bgcolor: barcode.bgcolor,
+        showText: barcode.showText,
+        bartext: barcode.text,
+        lineColor: barcode.lineColor,
+        w: barcode.w,
+        h: barcode.h,
+        maring: barcode.margin,
+    })
     if (qrcode.code === 200) {
-        barcodeConfig.src = qrcode.data
-        createShape(barcodeConfig)
+        barcode.src = qrcode.data
+        createShape(barcode)
     }
 }
 
