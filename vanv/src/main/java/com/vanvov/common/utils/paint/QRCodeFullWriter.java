@@ -99,15 +99,13 @@ public class QRCodeFullWriter implements Writer {
             }
             // 矩阵大小
             int size = input.getWidth();
-            // 计算二维码与提供尺寸的倍率关系
-            int multiple = Math.max(width, size) / size;
-            BitMatrix output = new BitMatrix(size * multiple, size * multiple);
+            BitMatrix output = new BitMatrix(size, size);
             int inputY = 0;
-            for (int outputY = 0; inputY < size; outputY += multiple) {
+            for (int outputY = 0; inputY < size; outputY += 1) {
                 int inputX = 0;
-                for (int outputX = 0; inputX < size; outputX += multiple) {
+                for (int outputX = 0; inputX < size; outputX += 1) {
                     if (input.get(inputX, inputY) == 1) {
-                        output.setRegion(outputX, outputY, multiple, multiple);
+                        output.setRegion(outputX, outputY, 1, 1);
                     }
                     ++inputX;
                 }
