@@ -88,11 +88,11 @@ export const createBarcode = async () => {
     var qrcode = await previewBarCode({
         bgcolor: barcode.bgcolor,
         showText: barcode.showText,
-        bartext: barcode.text,
+        bartext: barcode.bartext,
         lineColor: barcode.lineColor,
         w: barcode.w,
         h: barcode.h,
-        maring: barcode.margin,
+        margin: barcode.margin,
     })
     if (qrcode.code === 200) {
         barcode.src = qrcode.data

@@ -54,31 +54,41 @@
 </template>
 
 <script setup lang="ts">
-import { previewBarCode } from "@/api/service/utils";
+import { previewBarCode, previewQrCode } from "@/api/service/utils";
+import { IColor } from "@/interface/shape/IStage";
 import { colorList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 
 const bgColor = async (color: string) => {
   currentShape.value.bgcolor = color;
-  var qrimage = await previewBarCode(currentShape.value);
+  var qrimage = await preview();
   currentShape.value.src = qrimage.data;
 };
 const textColor = async (color: string) => {
   currentShape.value.textColor = color;
-  var qrimage = await previewBarCode(currentShape.value);
+  var qrimage = await preview();
   currentShape.value.src = qrimage.data;
 };
 async function changeSize() {
   var size = currentShape.value.size;
   currentShape.value.w = size;
   currentShape.value.h = size;
-  // var qrimage = await previewBarCode(currentShape.value);
-  // currentShape.value.src = qrimage.data;
 }
 async function changeText() {
-  var qrimage = await previewBarCode(currentShape.value);
+  var qrimage = await preview();
   currentShape.value.src = qrimage.data;
 }
+
+const preview = async () => {
+  return await previewQrCode({
+    text: "",
+    /* 二维码的大小 */
+    size: currentShape.value.size,
+    bgcolor: currentShape.value.bgcolor,
+    textColor: currentShape.value.textColor,
+    margin: 0,
+  });
+};
 </script>
 
 <style lang="scss" scoped>

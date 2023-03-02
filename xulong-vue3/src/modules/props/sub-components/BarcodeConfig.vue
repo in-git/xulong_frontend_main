@@ -7,7 +7,7 @@
           <div>
             <input
               @change="changeText"
-              v-model.number.lazy="currentShape.text"
+              v-model.number.lazy="currentShape.bartext"
               type="text"
             />
           </div>
@@ -56,26 +56,42 @@ import { previewBarCode } from "@/api/service/utils";
 import { colorList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 async function changeText() {
-  var barcode = await previewBarCode(currentShape.value);
+  var barcode = await preview();
   currentShape.value.src = barcode.data;
 }
 async function changeBg(color: string) {
   currentShape.value.bgcolor = color;
-  var barcode = await previewBarCode(currentShape.value);
+  var barcode = await preview();
   currentShape.value.src = barcode.data;
 }
 async function changeTextColor(color: string) {
   currentShape.value.lineColor = color;
-  var barcode = await previewBarCode(currentShape.value);
+  var barcode = await preview();
   currentShape.value.src = barcode.data;
 }
 async function showText(flag: any) {
   currentShape.value.showText = flag;
-  var barcode = await previewBarCode(currentShape.value);
+  var barcode = await preview();
   console.log(barcode);
 
   currentShape.value.src = barcode.data;
 }
+
+/**
+ * todo: 统一访问
+ *
+ * */
+const preview = async () => {
+  return await previewBarCode({
+    bgcolor: currentShape.value.bgcolor,
+    showText: currentShape.value.showText,
+    bartext: currentShape.value.bartext,
+    lineColor: currentShape.value.lineColor,
+    w: currentShape.value.w,
+    h: currentShape.value.h,
+    margin: currentShape.value.margin,
+  });
+};
 </script>
 
 <style lang="scss" scoped>

@@ -1,7 +1,15 @@
 // 生成条形码
+import { IColor } from '@/interface/shape/IStage';
 import http from '../config/http'
-
-export function previewQrCode(data: any) {
+type qrcode = {
+    text: string;
+    /* 二维码的大小 */
+    size: number;
+    bgcolor: IColor;
+    textColor: IColor;
+    margin: number;
+}
+export function previewQrCode(data: qrcode) {
     return http.request({
         url: "/template/template/previewQrCode",
         method: "post",
@@ -17,7 +25,7 @@ type barcode = {
     lineColor: string
     w: string | number
     h: string | number
-    maring: string | number
+    margin: string | number
 }
 export function previewBarCode(data: barcode) {
     return http.request({

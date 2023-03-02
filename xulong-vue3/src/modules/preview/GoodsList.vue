@@ -8,7 +8,11 @@
         <span>商品列表[{{ goods.total }}]</span>
       </div>
       <div>
-        <x-icon name="arrow-left-right" pointer bg v-tooltip.left="'随机选一个'"></x-icon>
+        <x-icon
+          name="arrow-left-right"
+          pointer
+          v-tooltip.left="'随机'"
+        ></x-icon>
       </div>
     </div>
     <ul class="mt-2 list-container px-2">
@@ -23,7 +27,6 @@
           :active="active == item"
           :text="item.goodsName"
         ></x-text-image>
-        <!-- {{ item.goodsName }} -->
       </li>
     </ul>
   </div>
@@ -53,6 +56,7 @@ const active = ref(-1);
  * */
 const selectItem = (item: any) => {
   active.value = item;
+
 };
 </script>
 
