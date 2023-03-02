@@ -128,7 +128,7 @@ public final class ImageDrawUtils {
                 BufferedImage qrCode = ImageUtils.drawQRCode(eptQrCode);
                 if (qrCode == null) continue;
                 // 二维码缩放
-                qrCode = ImageUtils.imageScale(qrCode, element.getWidth(), element.getHeight());
+                qrCode = ImageUtils.imageScale(qrCode, element.getWidth(), element.getHeight(), Image.SCALE_DEFAULT);
                 eptTemplateBytes.add(new EptTemplateBytes(element, qrCode));
                 continue;
             }

@@ -245,8 +245,8 @@ public final class ImageUtils {
         BitMatrix bitMatrix = writer.encode(context, BarcodeFormat.CODE_128, width, height, hints);
         // 前景色、背景色
         MatrixToImageConfig imageConfig = new MatrixToImageConfig(barColor.getRGB(), bgColor.getRGB());
-
-        return MatrixToImageWriter.toBufferedImage(bitMatrix, imageConfig);
+        // 缩放二维码
+        return imageScale(MatrixToImageWriter.toBufferedImage(bitMatrix, imageConfig), width, height, Image.SCALE_DEFAULT);
     }
 
     /**
@@ -469,14 +469,15 @@ public final class ImageUtils {
     /**
      * 缩放图片
      *
-     * @param image  原图
-     * @param width  缩放宽度
-     * @param height 缩放高度
+     * @param image     原图
+     * @param width     缩放宽度
+     * @param height    缩放高度
+     * @param scaleType 缩放模式
      */
-    public static BufferedImage imageScale(BufferedImage image, int width, int height) {
+    public static BufferedImage imageScale(BufferedImage image, int width, int height, int scaleType) {
         if (image == null || (image.getWidth() == width && image.getHeight() == height)) return image;
         BufferedImage cache = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
-        Image scale = image.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+        Image scale = image.getScaledInstance(width, height, scaleType);
         Graphics2D g2d = cache.createGraphics();
         // 填充背景色
         g2d.setBackground(Color.WHITE);
@@ -486,6 +487,17 @@ public final class ImageUtils {
         g2d.dispose();
         log.info("[SCALE] complete! w: {} -> {}    h: {} -> {}", image.getWidth(), width, image.getHeight(), height);
         return cache;
+    }
+
+    /**
+     * 缩放图片
+     *
+     * @param image  原图
+     * @param width  缩放宽度
+     * @param height 缩放高度
+     */
+    public static BufferedImage imageScale(BufferedImage image, int width, int height) {
+        return imageScale(image, width, height, Image.SCALE_SMOOTH);
     }
 
     /**
