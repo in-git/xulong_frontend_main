@@ -8,6 +8,7 @@ import { addShape, getMaxIndex } from './shape.actions'
 import { IType } from '@/interface/shape/IStage';
 import { getDynamicDomRect, getTextDomRect } from '@/utils/dom.utils';
 import { previewBarCode, previewQrCode } from '@/api/service/utils';
+import { Qrcode } from '@/types/Qrcode';
 /**
  * todo: 创建一个矩形
  *
@@ -59,16 +60,19 @@ export const createCanvas = () => {
 /* 创建qrcode类型 */
 
 export const createQrcode = async () => {
-    qrcodeConfig.w = qrcodeConfig.qrConfig.size;
-    qrcodeConfig.h = qrcodeConfig.qrConfig.size;
-    qrcodeConfig.type = IType.QRCODE
-    qrcodeConfig.minWidth = 30
-    qrcodeConfig.minHeight = 30
-    qrcodeConfig.lockAspectRatio = true
-    var qrcode = await previewQrCode(qrcodeConfig.qrConfig)
+   var qrconfig= new Qrcode(IType.QRCODE)
+   console.log(qrconfig);
+
+    qrconfig.w = qrconfig.size;
+    qrconfig.h = qrconfig.size;
+    qrconfig.type = IType.QRCODE
+    qrconfig.minWidth = 30
+    qrconfig.minHeight = 30
+    qrconfig.lockAspectRatio = true
+    var qrcode = await previewQrCode(qrcodeConfig)
     if (qrcode.code === 200) {
-        qrcodeConfig.src = qrcode.data
-        createShape(qrcodeConfig)
+        qrconfig.src = qrcode.data
+        createShape(qrconfig)
     }
 }
 
@@ -76,8 +80,8 @@ export const createQrcode = async () => {
 /* 创建动态qrcode类型 */
 
 export const createDynamicQrcode = async () => {
-    qrcodeConfig.w = qrcodeConfig.qrConfig.size;
-    qrcodeConfig.h = qrcodeConfig.qrConfig.size;
+    qrcodeConfig.w = qrcodeConfig.size;
+    qrcodeConfig.h = qrcodeConfig.size;
     qrcodeConfig.minWidth = 30
     qrcodeConfig.minHeight = 30
     qrcodeConfig.type = IType.DQRCODE

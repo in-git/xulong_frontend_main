@@ -7,7 +7,7 @@
           <div>
             <input
               @change="changeText"
-              v-model.number.lazy="currentShape.qrConfig.text"
+              v-model.number.lazy="currentShape.text"
               type="text"
             />
           </div>
@@ -19,7 +19,7 @@
           <div>
             <input
               @change="changeSize"
-              v-model.number="currentShape.qrConfig.size"
+              v-model.number="currentShape.size"
               type="number"
             />
           </div>
@@ -32,7 +32,7 @@
             <x-dropdown
               @onChange="bgColor"
               :list="colorList"
-              v-model:value="currentShape.qrConfig.bgcolor"
+              v-model:value="currentShape.bgcolor"
             ></x-dropdown>
           </div>
         </div>
@@ -44,7 +44,7 @@
             <x-dropdown
               @onChange="textColor"
               :list="colorList"
-              v-model:value="currentShape.qrConfig.textColor"
+              v-model:value="currentShape.textColor"
             ></x-dropdown>
           </div>
         </div>
@@ -59,24 +59,24 @@ import { colorList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 
 const bgColor = async (color: string) => {
-  currentShape.value.qrConfig.bgcolor = color;
-  var qrimage = await previewBarCode(currentShape.value.qrConfig);
+  currentShape.value.bgcolor = color;
+  var qrimage = await previewBarCode(currentShape.value);
   currentShape.value.src = qrimage.data;
 };
 const textColor = async (color: string) => {
-  currentShape.value.qrConfig.textColor = color;
-  var qrimage = await previewBarCode(currentShape.value.qrConfig);
+  currentShape.value.textColor = color;
+  var qrimage = await previewBarCode(currentShape.value);
   currentShape.value.src = qrimage.data;
 };
 async function changeSize() {
-  var size = currentShape.value.qrConfig.size;
+  var size = currentShape.value.size;
   currentShape.value.w = size;
   currentShape.value.h = size;
-  var qrimage = await previewBarCode(currentShape.value.qrConfig);
-  currentShape.value.src = qrimage.data;
+  // var qrimage = await previewBarCode(currentShape.value);
+  // currentShape.value.src = qrimage.data;
 }
 async function changeText() {
-  var qrimage = await previewBarCode(currentShape.value.qrConfig);
+  var qrimage = await previewBarCode(currentShape.value);
   currentShape.value.src = qrimage.data;
 }
 </script>

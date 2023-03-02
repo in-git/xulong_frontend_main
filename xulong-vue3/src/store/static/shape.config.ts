@@ -143,26 +143,22 @@ export interface QrcodeType {
 
     /* 生成图片的src */
     src: string,
-    qrConfig: {
-        text: string,
-        size: number,
-        bgcolor: IColor,
-        textColor: IColor,
-        margin: number,
-        errorCorrectionLevel: "H",
-    },
+    text: string,
+    size: number,
+    bgcolor: IColor,
+    textColor: IColor,
+    margin: number,
+    errorCorrectionLevel: "H",
     icon: string,
 }
 export let qrcodeConfig: IShapeProps & QrcodeType = {
     src: "",
-    qrConfig: {
-        text: "www.baidu.cn",
-        size: 40,
-        bgcolor: IColor.WHITE,
-        textColor: IColor.BLACK,
-        margin: 0,
-        errorCorrectionLevel: "H",
-    },
+    text: "www.baidu.cn",
+    size: 40,
+    bgcolor: IColor.WHITE,
+    textColor: IColor.BLACK,
+    margin: 0,
+    errorCorrectionLevel: "H",
     ...new Shape(IType.QRCODE),
     icon: "qr-code",
 
