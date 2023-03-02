@@ -1,8 +1,8 @@
 <template>
   <div class="development relative">
-    <div class="my-2 text-12 text-999">
+    <div class="my-2 text-999">
       <x-icon name="filetype-json"></x-icon>
-      <span> 导出画布JSON </span>
+      <span class="text-12"> 导出画布JSON </span>
     </div>
     <ul class="actions-list">
       <li
