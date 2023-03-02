@@ -1,12 +1,12 @@
 import { SvgShape } from '@/types/SvgShape';
-import { LineSvgConfig, PathSvgConfig } from './../static/svg.config';
+import { LineSvgConfig } from './../static/svg.config';
 import { IColor, IType } from '@/interface/shape/IStage'
-import { svgConfig } from '../static/shape.config'
 import { SvgConfig, SvgEnumType } from '../static/svg.config'
 import { createShape } from './shape.create'
 import { star } from '../static/svg.path';
 import { RectSvgShape } from '@/types/svg-children/RectSvgShape';
 import { CircleSvgShape } from '@/types/svg-children/CircleSvgShape';
+import { PathSvgShape } from '@/types/svg-children/PathSvgShape';
 
 export const createSvgRect = () => {
     var svgConfig = new SvgShape({
@@ -14,7 +14,7 @@ export const createSvgRect = () => {
         hasBorder: false,
     })
     svgConfig.setSvg({
-        fill: IColor.BLACK,
+        fill: IColor.WHITE,
         strokeWidth: 1,
         stroke: IColor.BLACK
     })
@@ -36,28 +36,26 @@ export const createSvgCircle = () => {
     })
     var circle = new CircleSvgShape(svgConfig.w)
     svgConfig.setChild(circle)
-    console.log(svgConfig);
-
     createShape(svgConfig)
 }
 
 
 
+/*
+todo:
+    child:内部SVG的属性
+    后面的参数均为配置父容器的属性
+*/
+export const createSvgPath = (child: PathSvgShape | string, w = 30, h = 30, lockAspectRatio = true) => {
+    var svgConfig = new SvgShape({
+        lockAspectRatio,
+        w,
+        h
+    })
 
-export const createSvgPath = (d: string, w = 40, h = 40, lockAspectRatio = true) => {
-    svgConfig.type = IType.SVG
-    svgConfig.w = w
-    svgConfig.h = h
-    svgConfig.lockAspectRatio = lockAspectRatio
-    svgConfig.hasBorder = false
-    svgConfig.config = new PathSvgConfig({
-        fill: IColor.BLACK,
-        type: SvgEnumType.PATH,
-        strokeWidth: 1,
-        stroke: IColor.BLACK,
-        d,
-        h,
-        w
-    });
+    var pathSvg = new PathSvgShape(child)
+    svgConfig.setChild(pathSvg)
+    console.log(svgConfig);
+
     createShape(svgConfig)
 }

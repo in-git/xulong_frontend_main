@@ -4,6 +4,13 @@ import { LineSvgShape } from './svg-children/LineSvgShape';
 import { PathSvgShape } from './svg-children/PathSvgShape';
 import { RectSvgShape } from './svg-children/RectSvgShape';
 
+export enum SvgEnumType {
+    RECT = "RECT",
+    CIRCLE = "CIRCLE",
+    PATH = "PATH",
+    LINE = "LINE"
+}
+
 export type SvgChildType = PathSvgShape | LineSvgShape | RectSvgShape | null
 export class SvgShape extends BaseShape {
     fill?: IColor;
@@ -12,6 +19,8 @@ export class SvgShape extends BaseShape {
     child: SvgChildType
     constructor(config?: Partial<BaseShape>) {
         super(IType.SVG)
+        this.lockAspectRatio = true
+        this.hasBorder = false
         this.fill = IColor.BLACK;
         this.strokeWidth = 1;
         this.stroke = IColor.BLACK
@@ -41,12 +50,6 @@ export class SvgShape extends BaseShape {
     }
 }
 
-export enum SvgEnumType {
-    RECT = "RECT",
-    CIRCLE = "CIRCLE",
-    PATH = "PATH",
-    LINE = "LINE"
-}
 
 
 
