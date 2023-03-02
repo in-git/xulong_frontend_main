@@ -7,6 +7,7 @@ import { createShape } from './shape.create'
 export const createSvgRect = () => {
     svgConfig.type = IType.SVG
     svgConfig.lockAspectRatio = false
+    svgConfig.hasBorder=false
     svgConfig.config = new SvgConfig({
         fill: IColor.BLACK,
         type: SvgEnumType.RECT,
@@ -21,6 +22,7 @@ export const createSvgCircle = () => {
     svgConfig.w = 40
     svgConfig.h = 40
     svgConfig.lockAspectRatio = true
+    svgConfig.hasBorder=false
     svgConfig.config = new SvgConfig({
         fill: IColor.BLACK,
         type: SvgEnumType.CIRCLE,

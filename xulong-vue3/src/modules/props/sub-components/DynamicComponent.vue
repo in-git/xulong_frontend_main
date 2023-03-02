@@ -6,42 +6,21 @@
 
 <script setup lang="ts">
 import { currentShape } from "@/store/static/shapes";
-import { computed, markRaw, ref } from "vue";
-import RectConfigVue from "./RectConfig.vue";
-import TextConfig from "./TextConfig.vue";
-import QrcodeConfig from "./QrcodeConfig.vue";
-import BarcodeConfig from './BarcodeConfig.vue';
-import ImageConfig from './ImageConfig.vue';
+import { computed, defineAsyncComponent, markRaw, ref } from "vue";
+import { getFileName } from "@/utils/reg";
 
+// 批量导入组件,必须以类型+config命名
+const components = import.meta.glob("./**.vue");
+var componentList = ref([] as Array<any>);
+for (const [key, value] of Object.entries(components)) {
+  componentList.value.push({
+    type: getFileName(key).toLowerCase().replace("config", ""),
+    component: markRaw(defineAsyncComponent(value as any)),
+  });
+}
 const component = ref();
-const list = ref([
-  {
-    type: "rect",
-    component: markRaw(RectConfigVue),
-  },
-  {
-    type: "d-text",
-    component: markRaw(TextConfig),
-  },
-  {
-    type: "text",
-    component: markRaw(TextConfig),
-  },
-  {
-    type: "qrcode",
-    component: markRaw(QrcodeConfig),
-  },
-  {
-    type: "barcode",
-    component: markRaw(BarcodeConfig),
-  },
-  {
-    type: "image",
-    component: markRaw(ImageConfig),
-  },
-]);
 const currentComponent = computed(() => {
-  return list.value.find((com) => {
+  return componentList.value.find((com: any) => {
     if (currentShape.value.type == com.type) {
       return com;
     }
