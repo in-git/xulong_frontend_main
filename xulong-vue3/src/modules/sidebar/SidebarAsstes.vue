@@ -1,10 +1,21 @@
 <template>
   <div class="sidebar-asstes relative">
-    <div class="sidebar-header flex pb-2 px-2 border-bottom align-center">
-      <x-icon name="list"></x-icon>
-      <span class="text-12 text-999">
-        模板列表 [ {{ templateTabel.rows.length }}/{{ templateTabel.total }} ]
+    <div
+      class="sidebar-header flex pb-2 px-2 border-bottom align-center justify-between"
+    >
+      <span class="flex align-center">
+        <x-icon name="list"></x-icon>
+        <span class="text-12 text-999">
+          模板列表 [ {{ templateTabel.rows.length }}/{{ templateTabel.total }} ]
+        </span>
       </span>
+      <x-icon
+        name="grid-3x3"
+        v-tooltip.left="'切换显示模式'"
+        pointer
+        bg
+        @click="viewMode = !viewMode"
+      ></x-icon>
     </div>
     <ul class="pl-2 mt-2 template-list">
       <li
@@ -15,8 +26,24 @@
         @mouseenter="item.showAcions = true"
         @mouseleave="item.showAcions = false"
       >
-        <div class="p-3 image flex flex-s">
+        <div class="image flex flex-s" v-if="viewMode">
           <img draggable="false" :src="item.imgSrc" class="w-100" alt="" />
+        </div>
+        <!-- 文本模式 -->
+        <div v-else class="text-mode">
+          <div class="flex justify-between text-item">
+            <div class="text-bold">{{ item.templateName }}</div>
+            <div>{{ item.resolutionDesc }}</div>
+          </div>
+          <hr />
+          <div class="text-detail">
+            <ul>
+              <li class="flex justify-between" v-for="info in infoMap">
+                <div class="text-12 text-999">{{ info.text }}</div>
+                <div class="text-12 text-333">{{ item[info.key] }}</div>
+              </li>
+            </ul>
+          </div>
         </div>
       </li>
     </ul>
@@ -36,6 +63,25 @@ import { getTemplate, listTemplate } from "@/api/service/template";
 import { IQueryParams, ITableResponse } from "@/interface/IAxios";
 import { setTemplateInfo, templateInfoConfig } from "@/plugins/template-info";
 import { onMounted, ref } from "vue";
+let infoMap = ref([
+  {
+    key: "templateColor",
+    text: "价签颜色",
+  },
+  {
+    key: "resolutionWidth",
+    text: "价签宽度",
+  },
+  {
+    key: "resolutionHeight",
+    text: "价签高度",
+  },
+  {
+    key: "resolutionDesc",
+    text: "价签尺寸",
+  },
+]);
+const viewMode = ref(false);
 /* 模板数据 */
 const templateTabel = ref<ITableResponse>({
   rows: [] as any,
@@ -57,6 +103,8 @@ const active = ref(-1);
 const loadTemplate = async () => {
   var result: ITableResponse = await listTemplate(queryParam.value);
   if (!result.rows) return;
+  console.log("", result.rows);
+
   result.rows.forEach((item) => {
     templateTabel.value.rows.push(item);
   });
@@ -94,7 +142,7 @@ async function selectItem(item: any, key: number) {
 
   .template-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
     li {
       border-radius: $radius-small;
       border: 1px solid transparent;
@@ -105,13 +153,14 @@ async function selectItem(item: any, key: number) {
       }
       .image {
         background-color: white;
-        height: 100px;
+        height: fit-content;
         width: 100%;
         border-radius: $radius-small;
         border: 1px solid transparent;
         img {
           object-fit: contain;
-          height: 100%;
+          width: 160px;
+          height: 80px;
         }
       }
     }
@@ -132,6 +181,18 @@ async function selectItem(item: any, key: number) {
     background-color: white;
     text-align: center;
     padding: 8px;
+  }
+  /* 文本模式 */
+  .text-mode {
+    width: 100%;
+    background-color: white;
+    padding: 8px;
+    .text-item {
+      padding: 0 4px;
+    }
+    .text-detail {
+      padding: 0 4px;
+    }
   }
 }
 </style>
