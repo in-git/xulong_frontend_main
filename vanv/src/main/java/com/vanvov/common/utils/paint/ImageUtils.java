@@ -211,8 +211,8 @@ public final class ImageUtils {
         BitMatrix bitMatrix = qrCodeWriter.encode(content, BarcodeFormat.QR_CODE, width, height, hints);
         // 前景色、背景色
         MatrixToImageConfig matrixToImgCfg = new MatrixToImageConfig(qrColor.getRGB(), bgColor.getRGB());
-
-        return MatrixToImageWriter.toBufferedImage(bitMatrix, matrixToImgCfg);
+        // 缩放二维码
+        return imageScale(MatrixToImageWriter.toBufferedImage(bitMatrix, matrixToImgCfg), width, height, Image.SCALE_DEFAULT);
     }
 
     /**
