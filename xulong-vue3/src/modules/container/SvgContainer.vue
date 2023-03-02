@@ -6,32 +6,26 @@
   >
     <rect
       v-if="type === SvgEnumType.RECT"
-      :x="child.x"
-      :y="child.y"
       :width="width"
       :height="height"
-      :stroke="child.stroke"
-      :stroke-width="child.strokeWidth"
+      :stroke="stroke"
+      :stroke-width="strokeWidth"
     />
 
     <circle
       v-if="type === SvgEnumType.CIRCLE"
       :cx="width / 2"
       :cy="height / 2"
-      :r="Math.abs(width / 2 - child.strokeWidth)"
-      :stroke="child.stroke"
-      :stroke-width="child.strokeWidth"
+      :r="Math.abs(width / 2 - child.r)"
+      :stroke="stroke"
+      :stroke-width="strokeWidth"
     />
 
     <g
       :transform="`scale(${width / child.w} ${height / child.h})`"
       v-if="type === SvgEnumType.PATH"
     >
-      <path
-        :d="child.d"
-        :stroke="child.stroke"
-        :stroke-width="child.strokeWidth"
-      />
+      <path :d="child.d" :stroke="stroke" :stroke-width="strokeWidth" />
     </g>
   </svg>
 </template>
@@ -41,6 +35,8 @@ import { SvgEnumType } from "@/store/static/svg.config";
 
 var props = defineProps({
   type: String,
+  stroke: String,
+  strokeWidth: [Number, String],
   width: {
     type: Number,
     default: 0,

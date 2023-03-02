@@ -87,6 +87,9 @@
           :child="item.child"
           :width="item.w"
           :height="item.h"
+          :stroke="item.stroke"
+          :fill="item.fill"
+          :strokeWidth="item.strokeWidth"
         />
       </div>
       <!-- canvas -->

@@ -1,5 +1,8 @@
 import { IColor, IType } from '@/interface/shape/IStage';
 import { BaseShape } from './BaseShape';
+import { LineSvgShape } from './svg-children/LineSvgShape';
+import { PathSvgShape } from './svg-children/PathSvgShape';
+import { RectSvgShape } from './svg-children/RectSvgShape';
 
 export type SvgChildType = PathSvgShape | LineSvgShape | RectSvgShape | null
 export class SvgShape extends BaseShape {
@@ -17,11 +20,14 @@ export class SvgShape extends BaseShape {
         if (!config) return
         this.setShape(config)
     }
+
+    /* 设置填充颜色 */
     setSvg(config: Partial<SvgShape>) {
         this.fill = config.fill;
         this.stroke = config.stroke
         this.strokeWidth = config.strokeWidth
     }
+    /* 设置外边框的样式 */
     setShape(config: Partial<BaseShape>) {
         var _config: any = config
         var that: any = this
@@ -29,6 +35,7 @@ export class SvgShape extends BaseShape {
             that[key] = _config[key]
         }
     }
+    /* 设置子元素的属性 */
     setChild(child: SvgChildType) {
         this.child = child
     }
@@ -42,41 +49,4 @@ export enum SvgEnumType {
 }
 
 
-/* 路径SVG的类型 */
-export class PathSvgShape {
-    d: string;
-    w: number;
-    h: number;
-    type: SvgEnumType;
 
-    constructor(config: PathSvgShape) {
-        this.d = config.d;
-        this.w = config.w;
-        this.h = config.h;
-        this.type = SvgEnumType.PATH
-    }
-}
-/* RECT类型 */
-export class RectSvgShape {
-    type: SvgEnumType;
-    constructor() {
-        this.type = SvgEnumType.RECT
-    }
-}
-
-
-/* 线型SVG */
-export class LineSvgShape {
-    x1: number;
-    x2: number;
-    y1: number;
-    y2: number;
-    type: SvgEnumType;
-    constructor(config: LineSvgShape) {
-        this.x1 = config.x1
-        this.x2 = config.x2
-        this.y1 = config.y1
-        this.y2 = config.y2
-        this.type = SvgEnumType.LINE
-    }
-}

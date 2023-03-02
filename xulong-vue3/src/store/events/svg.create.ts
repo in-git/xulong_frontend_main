@@ -1,11 +1,12 @@
-import { RectSvgShape, SvgShape } from '@/types/SvgShape';
+import { SvgShape } from '@/types/SvgShape';
 import { LineSvgConfig, PathSvgConfig } from './../static/svg.config';
 import { IColor, IType } from '@/interface/shape/IStage'
-import { config } from 'process'
 import { svgConfig } from '../static/shape.config'
 import { SvgConfig, SvgEnumType } from '../static/svg.config'
 import { createShape } from './shape.create'
 import { star } from '../static/svg.path';
+import { RectSvgShape } from '@/types/svg-children/RectSvgShape';
+import { CircleSvgShape } from '@/types/svg-children/CircleSvgShape';
 
 export const createSvgRect = () => {
     var svgConfig = new SvgShape({
@@ -23,17 +24,20 @@ export const createSvgRect = () => {
 }
 
 export const createSvgCircle = () => {
-    svgConfig.type = IType.SVG
-    svgConfig.w = 40
-    svgConfig.h = 40
-    svgConfig.lockAspectRatio = true
-    svgConfig.hasBorder = false
-    svgConfig.config = new SvgConfig({
-        fill: IColor.BLACK,
-        type: SvgEnumType.CIRCLE,
-        strokeWidth: 1,
-        stroke: IColor.BLACK,
-    });
+    var svgConfig = new SvgShape({
+        lockAspectRatio: true,
+        hasBorder: false,
+        w: 30,
+        h: 30,
+    })
+    svgConfig.setSvg({
+        fill: IColor.WHITE,
+        stroke: IColor.BLACK
+    })
+    var circle = new CircleSvgShape(svgConfig.w)
+    svgConfig.setChild(circle)
+    console.log(svgConfig);
+
     createShape(svgConfig)
 }
 
