@@ -10,13 +10,18 @@
       class="list-item flex align-center justify-between px-2 active-cursor"
       :class="[
         { active },
-        filterBoolean(border, 'no-border'),
+        filterBoolean(border, 'list-no-border'),
         filterBoolean(dragstate, 'active'),
       ]"
     >
       <div class="inline-flex align-center">
         <slot name="head">
-          <x-icon :name="leftIcon" class="icon mr-2 event-none" size="14" :dark="active">
+          <x-icon
+            :name="leftIcon"
+            class="icon mr-2 event-none"
+            size="14"
+            :dark="active"
+          >
           </x-icon>
           <span class="title">{{ title }}</span>
         </slot>
