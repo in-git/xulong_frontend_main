@@ -7,7 +7,7 @@
           <div>
             <input
               @change="changeText"
-              v-model.number.lazy="currentShape.barcodeConfig.text"
+              v-model.number.lazy="currentShape.text"
               type="text"
             />
           </div>
@@ -21,7 +21,7 @@
             <x-dropdown
               @onChange="changeBg"
               :list="colorList"
-              v-model:value="currentShape.barcodeConfig.bgcolor"
+              v-model:value="currentShape.bgcolor"
             ></x-dropdown>
           </div>
         </div>
@@ -34,7 +34,7 @@
             <x-dropdown
               @onChange="changeTextColor"
               :list="colorList"
-              v-model:value="currentShape.barcodeConfig.lineColor"
+              v-model:value="currentShape.lineColor"
             ></x-dropdown>
           </div>
         </div>
@@ -44,7 +44,7 @@
         <x-checkbox
           @onChange="showText"
           title="显示文字"
-          v-model:value="currentShape.barcodeConfig.showText"
+          v-model:value="currentShape.showText"
         ></x-checkbox>
       </x-list-item>
     </x-collapse>
@@ -56,22 +56,22 @@ import { previewBarCode } from "@/api/service/utils";
 import { colorList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 async function changeText() {
-  var barcode = await previewBarCode(currentShape.value.barcodeConfig);
+  var barcode = await previewBarCode(currentShape.value);
   currentShape.value.src = barcode.data;
 }
 async function changeBg(color: string) {
-  currentShape.value.barcodeConfig.bgcolor = color;
-  var barcode = await previewBarCode(currentShape.value.barcodeConfig);
+  currentShape.value.bgcolor = color;
+  var barcode = await previewBarCode(currentShape.value);
   currentShape.value.src = barcode.data;
 }
 async function changeTextColor(color: string) {
-  currentShape.value.barcodeConfig.lineColor = color;
-  var barcode = await previewBarCode(currentShape.value.barcodeConfig);
+  currentShape.value.lineColor = color;
+  var barcode = await previewBarCode(currentShape.value);
   currentShape.value.src = barcode.data;
 }
 async function showText(flag: any) {
-  currentShape.value.barcodeConfig.showText = flag;
-  var barcode = await previewBarCode(currentShape.value.barcodeConfig);
+  currentShape.value.showText = flag;
+  var barcode = await previewBarCode(currentShape.value);
   console.log(barcode);
 
   currentShape.value.src = barcode.data;

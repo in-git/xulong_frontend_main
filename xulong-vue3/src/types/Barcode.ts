@@ -8,15 +8,21 @@ export class Barcode extends BaseShape {
     lineColor: IColor;
     margin: number;
     src: string;
-    constructor(type: IType) {
-        super(type);
+    constructor() {
+        super(IType.BARCODE);
         this.bgcolor = IColor.WHITE
         this.showText = false
         this.text = "txt"
         this.lineColor = IColor.BLACK
-        this.w = 0
-        this.h = 0
         this.margin = 0
         this.src = ""
+    }
+}
+
+export class DBarcode extends Barcode{
+    constructor(){
+        super();
+        this.type =IType.DBARCODE
+        this.icon="qr-code"
     }
 }

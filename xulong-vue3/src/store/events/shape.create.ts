@@ -1,5 +1,6 @@
+import { DBarcode } from './../../types/Barcode';
 import { SvgConfig } from './../static/svg.config';
-import { barcodeConfig, qrcodeConfig, imageConfig, dynamicTextConfig } from './../static/shape.config';
+import { qrcodeConfig, imageConfig, dynamicTextConfig } from './../static/shape.config';
 import { IShapeProps } from '@/interface/shape/IShape';
 import { stageConfig } from '../static/stage';
 import { nanoid } from 'nanoid'
@@ -94,7 +95,7 @@ export const createDynamicQrcode = async () => {
 /* 创建barcode类型 */
 
 export const createBarcode = async () => {
-    var barcode = new Barcode(IType.BARCODE)
+    var barcode = new Barcode()
     barcode.w = 80;
     barcode.h = 20;
     barcode.type = IType.BARCODE
@@ -118,12 +119,12 @@ export const createBarcode = async () => {
 
 /* 创建动态barcode类型 */
 
-export const createDynamicBarcode = async () => {
-    barcodeConfig.w = 80;
-    barcodeConfig.h = 20;
-    barcodeConfig.type = IType.DBARCODE
-    barcodeConfig.lockAspectRatio = true
-    createShape(barcodeConfig)
+export const createDynamicBarcode = () => {
+    var barcode = new DBarcode()
+    barcode.w = 80;
+    barcode.h = 20;
+    barcode.lockAspectRatio = true;
+    createShape(barcode)
 }
 /* 创建图片类型 */
 
