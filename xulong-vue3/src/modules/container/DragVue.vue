@@ -82,7 +82,6 @@
         :key="item.src"
         data-contextmenu
       >
-        <!-- <img :src="item.src" :width="item.w" :height="item.h" /> -->
         <SvgContainer :type="item.config.type" :config="item.config" :width="item.w" :height="item.h"/>
       </div>
       <!-- canvas -->
@@ -190,7 +189,7 @@ import { filterBoolean } from "@/utils/utils";
 import { CSSProperties, nextTick, ref } from "vue";
 import { setMenuData } from "@/plugins/contextmenu/contextmenu";
 import { shapeContextmenu } from "@/store/static/shape.config";
-import SvgContainer from "./svg/SvgContainer.vue";
+import SvgContainer from "./SvgContainer.vue";
 /**
  * todo: 激活触发
  *

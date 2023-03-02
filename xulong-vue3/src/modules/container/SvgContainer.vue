@@ -22,6 +22,14 @@
       :stroke="config.stroke"
       :stroke-width="config.strokeWidth"
     />
+    <g :transform="`scale(${width/config.w} ${height/config.h})`">
+      <path
+        v-if="type === SvgEnumType.PATH"
+        :d="config.d"
+        :stroke="config.stroke"
+        :stroke-width="config.strokeWidth"
+      />
+    </g>
   </svg>
 </template>
 
@@ -45,5 +53,11 @@ var props = defineProps({
 </script>
 
 <style lang="scss" scoped>
+svg{
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: none;
+}
 
 </style>

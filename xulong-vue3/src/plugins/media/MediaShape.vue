@@ -8,7 +8,7 @@
     <div class="media-list">
       <x-tab v-model:index="tab" :data="tabbar">
         <div data-tab="1">
-          <ul class="flex gc-4 mt-4">
+          <ul class="flex gc-4 mt-4 mx-2">
             <li
               v-for="item in svgList"
               :key="item.title"
@@ -30,11 +30,15 @@
 import { onMounted, ref } from "vue";
 import { mediaPlugin } from ".";
 import { importImage } from "@/utils/utils";
-import { createSvgCircle, createSvgRect } from "@/store/events/svg.create";
+import {
+  createSvgCircle,
+  createSvgPath,
+  createSvgRect,
+} from "@/store/events/svg.create";
+import { arrow, star } from "@/store/static/svg.path";
 let svgList = ref([
   {
     title: "矩形",
-
     src: importImage(`/src/assets/svg/rect.svg`),
     event() {
       createSvgRect();
@@ -42,10 +46,23 @@ let svgList = ref([
   },
   {
     title: "圆形",
-
     src: importImage(`/src/assets/svg/circle.svg`),
     event() {
       createSvgCircle();
+    },
+  },
+  {
+    title: "星星",
+    src: importImage(`/src/assets/svg/star.svg`),
+    event() {
+      createSvgPath(star);
+    },
+  },
+  {
+    title: "箭头",
+    src: importImage(`/src/assets/svg/arrow.svg`),
+    event() {
+      createSvgPath(arrow, 45,24, false);
     },
   },
 ] as any);
