@@ -2,11 +2,17 @@ import { IColor, IType } from '@/interface/shape/IStage';
 import { BaseShape } from './BaseShape';
 
 export class Barcode extends BaseShape {
+    /* 背景颜色 */
     bgcolor: IColor;
+    /* 是否显示文字 */
     showText: any;
+    /* 文本 */
     text: string;
+    /* 线条颜色 */
     lineColor: IColor;
+    /* 边距 */
     margin: number;
+    /* 预览图，上传时需要清除 */
     src: string;
     constructor() {
         super(IType.BARCODE);
@@ -16,13 +22,16 @@ export class Barcode extends BaseShape {
         this.lineColor = IColor.BLACK
         this.margin = 0
         this.src = ""
+        this.w = 80;
+        this.h = 20;
+        this.lockAspectRatio = true;
+        this.icon = "qr-code"
     }
 }
 
-export class DBarcode extends Barcode{
-    constructor(){
+export class DBarcode extends Barcode {
+    constructor() {
         super();
-        this.type =IType.DBARCODE
-        this.icon="qr-code"
+        this.type = IType.DBARCODE
     }
 }

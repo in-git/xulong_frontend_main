@@ -1,4 +1,3 @@
-import { DynamicTextType } from './../store/static/shape.config';
 import { TextType } from '@/store/static/shape.config';
 
 /**
@@ -32,13 +31,13 @@ const createDom = (config: any, text: string) => {
     document.body.append(div)
     return div
 }
-export const getTextDomRect = (config: TextType) => {
+export const getTextDomRect = (config: any) => {
     var div = createDom(config, config.text)
     var domRect = div.getBoundingClientRect()
     div.remove()
     return domRect
 }
-export const getDynamicDomRect = (config: DynamicTextType) => {
+export const getDynamicDomRect = (config: any) => {
     var { prefix, suffix, keyword } = config
     var div = createDom(config, prefix + suffix + keyword)
     var domRect = div.getBoundingClientRect()

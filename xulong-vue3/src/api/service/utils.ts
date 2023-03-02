@@ -9,7 +9,17 @@ export function previewQrCode(data: any) {
     })
 }
 
-export function previewBarCode(data: any) {
+
+type barcode = {
+    bgcolor: string,
+    showText: string
+    bartext: string
+    lineColor: string
+    w: string | number
+    h: string | number
+    maring: string | number
+}
+export function previewBarCode(data: barcode) {
     return http.request({
         url: "/template/template/previewBarCode",
         method: "post",
