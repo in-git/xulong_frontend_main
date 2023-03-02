@@ -1,3 +1,4 @@
+import { DynamicTextType } from './../store/static/shape.config';
 import { TextType } from '@/store/static/shape.config';
 
 /**
@@ -19,10 +20,10 @@ export const getTextWidth = (text: string, font: string = "12px 微软雅黑") =
  * todo:
  *
  * */
-const createDom = (config: TextType) => {
+const createDom = (config: any, text: string) => {
     var div = document.createElement("div");
     div.hidden = true
-    div.innerHTML = config.text
+    div.innerHTML = text
     div.style.display = "inline-block"
     div.style.fontFamily = config.fontFamily
     div.style.lineHeight = "normal"
@@ -32,14 +33,20 @@ const createDom = (config: TextType) => {
     return div
 }
 export const getTextDomRect = (config: TextType) => {
-    var div = createDom(config)
+    var div = createDom(config, config.text)
     var domRect = div.getBoundingClientRect()
     div.remove()
     return domRect
 }
-
+export const getDynamicDomRect = (config: DynamicTextType) => {
+    var { prefix, suffix, keyword } = config
+    var div = createDom(config, prefix + suffix + keyword)
+    var domRect = div.getBoundingClientRect()
+    div.remove()
+    return domRect
+}
 export const getTextStyle = (config: TextType) => {
-    var div = createDom(config)
+    var div = createDom(config, config.text)
     var style = getComputedStyle(div)
     div.remove()
     return style

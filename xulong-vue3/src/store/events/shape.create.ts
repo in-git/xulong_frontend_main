@@ -6,7 +6,7 @@ import { nanoid } from 'nanoid'
 import { rectConfig, textConfig, svgConfig, canvasConfig } from '../static/shape.config'
 import { addShape, getMaxIndex } from './shape.actions'
 import { IType } from '@/interface/shape/IStage';
-import { getTextDomRect } from '@/utils/dom.utils';
+import { getDynamicDomRect, getTextDomRect } from '@/utils/dom.utils';
 import { previewBarCode, previewQrCode } from '@/api/service/utils';
 /**
  * todo: 创建一个矩形
@@ -143,10 +143,11 @@ export const createDynamicImage = async (src?: string) => {
 
 export const createDynamicText = async (keyword: string) => {
     dynamicTextConfig.type = IType.DTEXT
-    var rect = getTextDomRect(textConfig)
+    dynamicTextConfig.keyword = keyword
+    var rect = getDynamicDomRect(dynamicTextConfig)
     dynamicTextConfig.w = rect.width
     dynamicTextConfig.h = rect.height
     dynamicTextConfig.lineHeight = rect.height;
-    dynamicTextConfig.keyword = keyword
+
     createShape(dynamicTextConfig)
 }

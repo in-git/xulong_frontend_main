@@ -117,7 +117,7 @@ const wheel = (e: WheelEvent) => {
   e.preventDefault();
 
   dragBoxConfig.value.show = false;
-  if (e.deltaY > 0) {
+  if (e.deltaY < 0) {
     if (stageConfig.value.scale < 3) {
       stageConfig.value.scale += 0.05;
     } else {

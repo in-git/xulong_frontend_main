@@ -72,8 +72,8 @@
         tabindex="1"
         data-contextmenu
         v-focus
+        v-text="fullText(item)"
       >
-        <div>{{ fullText(item) }}</div>
       </div>
       <!-- SVG -->
       <div

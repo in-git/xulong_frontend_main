@@ -1,6 +1,6 @@
 <template>
   <div class="dynamic-editor">
-    <input placeholder="输入文字" />
+    <input placeholder="输入文字" class=""/>
   </div>
 </template>
 
