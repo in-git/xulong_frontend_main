@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="sidebar-header">
-      <div class="flex border-bottom" @drop="onDrop" @dragover="cancelEvent">
+      <div class="flex border-bottom" @dragover="cancelEvent">
         <div
           draggable="true"
           class="px-4 cursor-pointer"
@@ -9,6 +9,7 @@
           :class="{ active: item.component == component }"
           @click="selectNav(item, k)"
           @dragstart="dragstart(item, k)"
+          @drop="onDrop(item)"
           :key="k"
         >
           {{ item.title }}
@@ -25,7 +26,7 @@
  *
  * */
 import { INavType } from "@/interface/component/ITabbar";
-import {  markRaw, onMounted, onUpdated, ref } from "vue";
+import { markRaw, onMounted, onUpdated, ref } from "vue";
 import SidebarLayer from "@/modules/sidebar/SidebarLayer.vue";
 import SidebarAsstes from "@/modules/sidebar/SidebarAsstes.vue";
 import StageConfig from "@/modules/props/StageConfig.vue";
@@ -45,6 +46,7 @@ const emit = defineEmits([
   "onDelete",
   "onChange",
   "onAdd",
+  "onInterchange",
   "update:navList",
 ]);
 function cancelEvent(e: DragEvent) {
@@ -63,19 +65,22 @@ function dragstart(item: INavType, index: number) {
 /**
  * todo: 放下，执行添加操作
  * 并且删除一个节点
+ * 如果是同一个数组的话就交换位置
  *
  * */
-function onDrop() {
+function onDrop(dropItem: INavType) {
   const e = event as DragEvent;
   if (!e.dataTransfer) return;
+
   var item = JSON.parse(e.dataTransfer.getData("nav-item"));
   var isExist = props.navList.findIndex((e: any) => {
     return e.id === item.id;
   });
-  console.log(isExist);
-
   if (isExist > -1) {
+    console.log("交换位置");
+    emit("onInterchange", dropItem.id, item.id);
     return;
+  } else {
   }
   emit("onAdd", item);
 }

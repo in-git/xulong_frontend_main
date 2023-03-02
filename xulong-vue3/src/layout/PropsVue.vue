@@ -8,6 +8,7 @@
       v-model:index="tabbarRightIndex"
       @onChange="setRightComponent"
       :component="tabbarRightComponent"
+      @onInterchange="onInterchange"
       @onAdd="onAdd"
     ></tabbar>
   </div>
@@ -15,7 +16,7 @@
 
 <script setup lang="ts">
 import { computed, markRaw, onMounted, ref, watch } from "vue";
-import { addRightNav, getRightNav } from "@/store/utils/system";
+import { addRightNav, getRightNav, interchange } from "@/store/utils/system";
 import tabbar from "@/modules/components/tabbar/index.vue";
 import {
   setRightComponent,
@@ -71,6 +72,14 @@ function onAdd(item: any) {
 const comNavList = computed(() => {
   return getRightNav();
 });
+
+/**
+ * todo: 拖拽交换位置
+ *
+ * */
+ const onInterchange = (id1: string, id2: string) => {
+  interchange(comNavList.value, id1, id2);
+};
 </script>
 
 <style lang="scss" scoped>

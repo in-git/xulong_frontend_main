@@ -3,5 +3,6 @@ export type INavType = {
     icon?: string;
     component: any;
     active: boolean;
-    id:string
+    id:string,
+    sort:number
   };

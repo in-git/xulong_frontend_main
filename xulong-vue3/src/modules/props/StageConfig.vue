@@ -166,8 +166,6 @@ const loadTemplate = () => {
     var { width, height, scale,resolutionId } = resolutionlist.value[0];
     setStageSize(width, height, Number(scale));
     setStageInfo(resolutionId)
-    console.log(stageConfig.value);
-
   }
   fullscreenLoading.value = false;
 };
