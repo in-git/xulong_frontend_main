@@ -27,6 +27,7 @@ const props = defineProps({
   red: Boolean,
   noborder: Boolean,
   warning: Boolean,
+  large: Boolean,
 });
 
 const klass = computed(() => {
@@ -43,6 +44,7 @@ const klass = computed(() => {
     filterBoolean(props.form, "form"),
     filterBoolean(props.noborder, "no-border"),
     filterBoolean(props.warning, "warning"),
+    filterBoolean(props.large, "button-large"),
   ];
 });
 </script>
@@ -154,5 +156,9 @@ export default {
 }
 .no-border {
   border-color: transparent;
+}
+.button-large {
+  line-height: 30px;
+  height: 30px;
 }
 </style>

@@ -1,5 +1,5 @@
 <template>
-  <div class="drag-parent relative w-100 h-100">
+  <div class="drag-parent relative w-100 h-100" id="drag-parent">
     <DynoItem
       v-for="item in shapeList"
       :w="item.w"
@@ -67,14 +67,13 @@
         data-shape="text"
         :class="[item.textPosition]"
         @blur="onTextBlur(item.id)"
-        @dblclick="item.edit = true"
+        @dblclick="onEdit(item)"
         @keydown="onTextKeyDown(item.id)"
         tabindex="1"
         data-contextmenu
         v-focus
         v-text="fullText(item)"
-      >
-      </div>
+      ></div>
       <!-- SVG -->
       <div
         v-if="item.type === 'svg'"
@@ -160,8 +159,6 @@
     <SublineVue
       v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show"
     />
-    <!-- dynamic text editor -->
-    <DynamicEditor/>
   </div>
 </template>
 
@@ -176,7 +173,7 @@ import {
 } from "./shape-config/text.event";
 import { uploadFile } from "./shape-config/image.event";
 import { rectStyle } from "./shape-config/rect.event";
-import { fullText } from "./shape-config/dynamic-text.event";
+import { fullText, onEdit } from "./shape-config/dynamic-text.event";
 
 import {
   setComponentMode,
@@ -199,7 +196,7 @@ import { CSSProperties, nextTick, ref } from "vue";
 import { setMenuData } from "@/plugins/contextmenu/contextmenu";
 import { shapeContextmenu } from "@/store/static/shape.config";
 import SvgContainer from "./SvgContainer.vue";
-import DynamicEditor from './dynamic-editor/DynamicEditor.vue';
+
 /**
  * todo: 激活触发
  *
@@ -273,8 +270,7 @@ export default {
     DynoItem,
     SublineVue,
     SvgContainer,
-    DynamicEditor
-},
+  },
 };
 </script>
 <style lang="scss" scoped></style>

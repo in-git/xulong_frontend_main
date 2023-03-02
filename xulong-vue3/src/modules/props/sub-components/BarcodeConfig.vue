@@ -7,7 +7,7 @@
           <div>
             <input
               @change="changeText"
-              v-model.number.lazy="currentShape.barcodeConfig.bartext"
+              v-model.number.lazy="currentShape.barcodeConfig.text"
               type="text"
             />
           </div>

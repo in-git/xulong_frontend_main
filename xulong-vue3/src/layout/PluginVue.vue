@@ -9,16 +9,25 @@
       <FullscreenLoading />
       <!-- 全局记事本 -->
       <Notepad />
+      <!-- 多媒体 -->
       <MediaShape />
+      <!-- 字体高级配置 -->
       <TextAdvance />
+      <!-- 模板的信息 -->
       <TemplateInfo />
     </div>
+
+    <!-- 右键菜单 -->
     <ContextmenuPlugin
       v-model:show="contextmenu.show"
       :data="contextmenu.data"
     />
+    <!-- 全局提示框 -->
     <Toast />
+    <!-- 动态组件 -->
     <DynamicShape />
+    <!-- 动态文字输入框 -->
+    <DynamicTextInput/>
   </div>
 </template>
 

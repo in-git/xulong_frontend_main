@@ -179,7 +179,7 @@ export interface BarcodeType {
     barcodeConfig: {
         bgcolor: IColor,
         showText: boolean,
-        bartext: string,
+        text: string,
         lineColor: IColor,
         w: number,
         h: number,
@@ -192,7 +192,7 @@ export let barcodeConfig: IShapeProps & BarcodeType = {
     barcodeConfig: {
         bgcolor: IColor.WHITE,
         showText: false,
-        bartext: "text",
+        text: "text",
         lineColor: IColor.BLACK,
         w: 20,
         h: 40,
