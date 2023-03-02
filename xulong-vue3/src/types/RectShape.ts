@@ -12,5 +12,6 @@ export class RectShape extends BaseShape {
         this.bgcolor = IColor.WHITE
         this.borderColor = IColor.BLACK
         this.borderStyle = IBorderStyle.SOLID
+        this.icon="square"
     }
 }

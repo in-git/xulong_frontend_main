@@ -83,8 +83,8 @@
         data-contextmenu
       >
         <SvgContainer
-          :type="item.config.type"
-          :config="item.config"
+          :type="item.child.type"
+          :child="item.child"
           :width="item.w"
           :height="item.h"
         />

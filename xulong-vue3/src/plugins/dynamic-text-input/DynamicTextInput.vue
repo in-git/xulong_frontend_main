@@ -7,7 +7,7 @@
   >
     <div class="p-2 flex flex-col gr-3" v-if="currentShape.type === 'd-text'">
       <x-list-item class="justify-between flex">
-        <div>商品前</div>
+        <div>字段前的文字</div>
         <input
           type="text"
           placeholder="输入文字"
@@ -15,7 +15,7 @@
         />
       </x-list-item>
       <x-list-item class="justify-between flex">
-        <div>当前商品</div>
+        <div>当前字段</div>
         <input
           type="text"
           :disabled="true"
@@ -24,7 +24,7 @@
         />
       </x-list-item>
       <x-list-item class="justify-between flex">
-        <div>商品后</div>
+        <div>字段后的文字</div>
         <input
           type="text"
           placeholder="输入文字"

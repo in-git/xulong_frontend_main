@@ -1,3 +1,4 @@
+import { RectSvgShape, SvgShape } from '@/types/SvgShape';
 import { LineSvgConfig, PathSvgConfig } from './../static/svg.config';
 import { IColor, IType } from '@/interface/shape/IStage'
 import { config } from 'process'
@@ -7,15 +8,17 @@ import { createShape } from './shape.create'
 import { star } from '../static/svg.path';
 
 export const createSvgRect = () => {
-    svgConfig.type = IType.SVG
-    svgConfig.lockAspectRatio = false
-    svgConfig.hasBorder = false
-    svgConfig.config = new SvgConfig({
+    var svgConfig = new SvgShape({
+        lockAspectRatio: false,
+        hasBorder: false,
+    })
+    svgConfig.setSvg({
         fill: IColor.BLACK,
-        type: SvgEnumType.RECT,
         strokeWidth: 1,
         stroke: IColor.BLACK
-    });
+    })
+    var rect = new RectSvgShape()
+    svgConfig.setChild(rect)
     createShape(svgConfig)
 }
 

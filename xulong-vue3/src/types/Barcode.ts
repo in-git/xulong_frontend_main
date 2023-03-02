@@ -25,7 +25,7 @@ export class Barcode extends BaseShape {
         this.w = 80;
         this.h = 20;
         this.lockAspectRatio = true;
-        this.icon = "qr-code"
+        this.icon = "upc-scan"
     }
 }
 

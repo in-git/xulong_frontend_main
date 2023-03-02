@@ -5,13 +5,13 @@
         class="px-2"
         :list="colorList"
         title="线条颜色"
-        v-model:value="currentShape.config.stroke"
+        v-model:value="currentShape.child.stroke"
       ></x-dropdown>
       <x-dropdown
         class="px-2"
         :list="colorList"
         title="背景颜色"
-        v-model:value="currentShape.config.fill"
+        v-model:value="currentShape.child.fill"
       ></x-dropdown>
     </x-collapse>
   </div>

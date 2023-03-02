@@ -13,6 +13,7 @@ import { Barcode } from '@/types/Barcode';
 import { DynamicText, TextShape } from '@/types/TextShape';
 import { DImageShape, ImageShape } from '@/types/ImageShape';
 import { RectShape } from '@/types/RectShape';
+import { LineSvgShape, PathSvgShape, SvgShape } from '@/types/SvgShape';
 /**
  * todo: 创建一个矩形
  *
@@ -40,11 +41,12 @@ export const createText = () => {
     createShape(textConfig)
 }
 /* 创建svg类型 */
-export const createSVG = (config: SvgConfig) => {
-    svgConfig.type = IType.SVG
-    svgConfig.config = config
-    createShape(svgConfig)
-}
+// export const createSVG = (config: PathSvgShape | LineSvgShape) => {
+//     var svgConfig = new SvgShape()
+//     svgConfig.setChild(config)
+//     // svgConfig.config = config
+//     createShape(svgConfig)
+// }
 
 /* 创建canvas类型 */
 

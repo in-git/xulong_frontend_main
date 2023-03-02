@@ -15,6 +15,7 @@ export class ImageShape extends BaseShape {
         this.h = 60
         this.minWidth = 24
         this.minHeight = 24
+        this.icon="image-alt"
     }
 }
 

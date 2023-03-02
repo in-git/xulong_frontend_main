@@ -1,34 +1,36 @@
 <template>
   <svg
     :viewBox="`0 0 ${width} ${height}`"
-    :fill="config.fill"
+    :fill="child.fill"
     xmlns="http://www.w3.org/2000/svg"
   >
     <rect
       v-if="type === SvgEnumType.RECT"
-      :x="config.x"
-      :y="config.y"
+      :x="child.x"
+      :y="child.y"
       :width="width"
       :height="height"
-      :stroke="config.stroke"
-      :stroke-width="config.strokeWidth"
+      :stroke="child.stroke"
+      :stroke-width="child.strokeWidth"
     />
 
     <circle
       v-if="type === SvgEnumType.CIRCLE"
       :cx="width / 2"
       :cy="height / 2"
-      :r="Math.abs(width / 2 - config.strokeWidth)"
-      :stroke="config.stroke"
-      :stroke-width="config.strokeWidth"
+      :r="Math.abs(width / 2 - child.strokeWidth)"
+      :stroke="child.stroke"
+      :stroke-width="child.strokeWidth"
     />
 
-    <g :transform="`scale(${width / config.w} ${height / config.h})`">
+    <g
+      :transform="`scale(${width / child.w} ${height / child.h})`"
+      v-if="type === SvgEnumType.PATH"
+    >
       <path
-        v-if="type === SvgEnumType.PATH"
-        :d="config.d"
-        :stroke="config.stroke"
-        :stroke-width="config.strokeWidth"
+        :d="child.d"
+        :stroke="child.stroke"
+        :stroke-width="child.strokeWidth"
       />
     </g>
   </svg>
@@ -47,7 +49,7 @@ var props = defineProps({
     type: Number,
     default: 0,
   },
-  config: {
+  child: {
     type: Object as any,
   },
 });
