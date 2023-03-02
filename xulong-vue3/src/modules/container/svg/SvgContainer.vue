@@ -1,30 +1,28 @@
 <template>
-  <div>
-    <svg
-      :viewBox="`0 0 ${width} ${height}`"
-      :fill="config.fill"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <rect
-        v-if="type === SvgEnumType.RECT"
-        :x="config.x"
-        :y="config.y"
-        :width="width"
-        :height="height"
-        :stroke="config.stroke"
-        :stroke-width="config.strokeWidth"
-      />
+  <svg
+    :viewBox="`0 0 ${width} ${height}`"
+    :fill="config.fill"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <rect
+      v-if="type === SvgEnumType.RECT"
+      :x="config.x"
+      :y="config.y"
+      :width="width"
+      :height="height"
+      :stroke="config.stroke"
+      :stroke-width="config.strokeWidth"
+    />
 
-      <circle
-        v-if="type === SvgEnumType.CIRCLE"
-        :cx="width / 2"
-        :cy="height / 2"
-        :r="width / 2"
-        :stroke="config.stroke"
-        :stroke-width="config.strokeWidth"
-      />
-    </svg>
-  </div>
+    <circle
+      v-if="type === SvgEnumType.CIRCLE"
+      :cx="width / 2"
+      :cy="height / 2"
+      :r="Math.abs(width / 2 - config.strokeWidth)"
+      :stroke="config.stroke"
+      :stroke-width="config.strokeWidth"
+    />
+  </svg>
 </template>
 
 <script setup lang="ts">
@@ -46,4 +44,5 @@ var props = defineProps({
 });
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+</style>

@@ -51,7 +51,7 @@ $wh: 12px;
     width: 100%;
     cursor: n-resize;
     height: 2px;
-    left: 6px;
+    transform: translate(0, -50%);
     background-color: transparent;
     border: none;
 }
@@ -92,7 +92,6 @@ $wh: 12px;
 /* 下中 */
 .handle-bm {
     bottom: -1px;
-    margin-left: -5px;
     height: 2px;
     width: 100%;
     background-color: transparent;

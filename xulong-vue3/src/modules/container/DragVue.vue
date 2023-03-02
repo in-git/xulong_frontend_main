@@ -25,6 +25,7 @@
       @dragging="dragging"
       @resizing="onResize"
       @mousedown.left="mousedown"
+      @deactivated="deactivated"
       v-show="item.show"
       :data-id="item.id"
       data-shape
@@ -199,6 +200,7 @@ const activated = (item: IShapeProps) => {
   addIdInSet(item);
   /* 设置成组件模式 */
   setComponentMode();
+  stageConfig.value.showSize=true
 };
 /**
  * todo: 拖拽触发
@@ -231,7 +233,13 @@ const onResize = (left: number, top: number, width: number, height: number) => {
   /* 这里可能存在问题 */
   currentShape.value.h = height;
 };
-
+/**
+ * todo: 失焦触发
+ *
+ * */
+const deactivated = ()=>{
+  stageConfig.value.showSize=false
+}
 /**
  * todo:主要用于显示边框
  *

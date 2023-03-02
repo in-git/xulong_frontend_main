@@ -57,11 +57,6 @@
           title="标尺"
           v-model:value="stageConfig.showRule"
         ></x-checkbox>
-        <!-- 显示宽度信息 -->
-        <x-checkbox
-          title="宽度"
-          v-model:value="stageConfig.showSize"
-        ></x-checkbox>
         <!-- 显示坐标信息 -->
         <x-checkbox
           title="辅助线"

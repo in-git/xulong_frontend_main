@@ -187,13 +187,13 @@ export default /* #__PURE__ */ defineComponent({
     // eslint-disable-next-line
     if (props.maxWidth && props.minWidth > props.maxWidth) {
       console.warn(
-        "[dyno-item warn]: Invalid prop: minWidth cannot be greater than maxWidth"
+        "[warn]: Invalid prop: minWidth cannot be greater than maxWidth"
       );
     }
     // eslint-disable-next-line
     if (props.maxWidth && props.minHeight > props.maxHeight) {
       console.warn(
-        "[dyno-item warn]: Invalid prop: minHeight cannot be greater than maxHeight"
+        "[warn]: Invalid prop: minHeight cannot be greater than maxHeight"
       );
     }
     const onContextmenu = () => {
