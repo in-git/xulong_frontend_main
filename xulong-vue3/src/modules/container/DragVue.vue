@@ -196,7 +196,7 @@ import {
   setComponentMode,
   setHandleScale,
   stageConfig,
-} from "@/store/static/stage";
+} from "@/data/bus/stage"
 import PositionInfo from "./PositionInfo.vue";
 import { dragBoxConfig } from "@/data/bus/shapes";
 import {

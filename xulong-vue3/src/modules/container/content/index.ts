@@ -1,4 +1,4 @@
-import { stageConfig } from './../../../store/static/stage';
+import { stageConfig } from '../../../data/bus/stage';
 import { shapeList } from '../../../data/bus/shapes';
 import { createImage } from '@/store/events/shape.create';
 import { toBase64, toText } from '@/utils/file';

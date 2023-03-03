@@ -1,4 +1,4 @@
-import { allowPaste } from './../store/static/stage';
+import { allowPaste } from '@/data/bus/stage';
 import { App, nextTick } from "vue";
 export let noPaste = (app: App) => {
     app.directive('noPaste', {

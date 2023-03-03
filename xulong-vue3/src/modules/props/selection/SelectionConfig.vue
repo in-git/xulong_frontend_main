@@ -20,7 +20,7 @@
 <script setup lang="ts">
 import { findShapeById } from "@/store/events/shape.actions";
 import { selectSet, dragBoxConfig } from "@/data/bus/shapes";
-import { stageConfig } from "@/store/static/stage";
+import { stageConfig } from "@/data/bus/stage"
 import { ref } from "vue";
 import PositionAlign from "./PositionAlign.vue";
 const alignList = ref([

@@ -17,7 +17,7 @@
 <script setup lang="ts">
 import { findShapeById } from "@/store/events/shape.actions";
 import { ref } from "vue";
-import { stageConfig } from "@/store/static/stage";
+import { stageConfig } from "@/data/bus/stage"
 import { selectSet, dragBoxConfig } from "@/data/bus/shapes";
 const alignList = ref([
   {

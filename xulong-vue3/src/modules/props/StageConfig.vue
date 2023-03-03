@@ -102,7 +102,7 @@ import {
   setStageInfo,
   setStageSize,
   stageConfig,
-} from "@/store/static/stage";
+} from "@/data/bus/stage"
 import {
   colorList,
   deviceColorList,

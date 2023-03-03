@@ -57,7 +57,7 @@ import {
   stageContextmenu,
   toggleHandle,
   updateStage,
-} from "@/store/static/stage";
+} from "@/data/bus/stage"
 import { collide, range } from "@/utils/utils";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";

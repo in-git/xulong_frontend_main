@@ -74,7 +74,7 @@
 
 <script setup lang="ts">
 import { shapeList as List } from "@/data/bus/shapes";
-import { stageConfig } from "@/store/static/stage";
+import { stageConfig } from "@/data/bus/stage"
 import { ref } from "vue";
 import { templateInfoConfig } from ".";
 // 价签信息对照表

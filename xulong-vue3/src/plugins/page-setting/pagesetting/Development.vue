@@ -41,7 +41,7 @@
 <script setup lang="ts">
 import { showNotepad } from "@/plugins/notepad";
 import { shapeList } from "@/data/bus/shapes";
-import { stageConfig } from "@/store/static/stage";
+import { stageConfig } from "@/data/bus/stage"
 import { getUserInfo } from "@/store/utils/user";
 import { downloadText } from "@/utils/utils";
 import { nanoid } from "nanoid";

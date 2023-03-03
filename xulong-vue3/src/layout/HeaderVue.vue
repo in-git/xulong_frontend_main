@@ -41,7 +41,7 @@ import UserInfo from "@/modules/header/UserInfo.vue";
 import { getToken } from "@/store/utils/user";
 import { getUserInfo } from "@/store/utils/user";
 import { showLogin, showUserInfo } from "./bus";
-import { stageConfig } from "@/store/static/stage";
+import { stageConfig } from "@/data/bus/stage"
 import { nanoid } from "nanoid";
 import { computed } from "vue";
 /**

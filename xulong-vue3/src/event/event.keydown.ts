@@ -1,5 +1,5 @@
 import { createText, createQrcode, createBarcode, createImage } from './../store/events/shape.create';
-import { allowPaste, stageConfig } from '../store/static/stage';
+import { allowPaste, stageConfig } from '../data/bus/stage';
 import { currentShape, mouseDirection, resetCurrentShape, shapeList } from '../data/bus/shapes';
 import { copyShape, pasteShape } from '@/store/events/shape.actions';
 import { createRect } from '@/store/events/shape.create';

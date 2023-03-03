@@ -1,6 +1,6 @@
 import { DBarcode } from './../../types/Barcode';
 import { IShapeProps } from '@/interface/shape/IShape';
-import { stageConfig } from '../static/stage';
+import { stageConfig } from '../../data/bus/stage';
 import { nanoid } from 'nanoid'
 import { addShape, getMaxIndex } from './shape.actions'
 import { IType } from '@/interface/shape/IStage';
