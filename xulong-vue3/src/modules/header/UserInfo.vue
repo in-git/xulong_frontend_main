@@ -1,8 +1,14 @@
 <template>
   <div class="user-info" v-if="show && !!userInfo" v-draggable="true">
     <div class="px-4 pt-4 pb-4 h-100 flex flex-col gr-2 text-center" data-drag>
-      <div class="avatar cursor-pointer" @click="updloadAvatar">
-        <img :src="userInfo.avatar" alt="" class="w-100"/>
+      <div class="avatar cursor-pointer flex flex-s" @click="updloadAvatar">
+        <img
+          :src="userInfo.avatar"
+          class="w-100"
+          v-if="showAvatar && userInfo.avatar"
+          @error="showAvatar = false"
+        />
+        <x-icon name="person" size="28px" color="white" v-else></x-icon>
       </div>
       <div class="flex flex-col info align-center text-center gr-2">
         <div class="text-bold text-16">{{ userInfo.nickName }}</div>
@@ -32,11 +38,13 @@
 </template>
 
 <script setup lang="ts">
-import { updateUserProfile } from "@/api/service/user";
+import { updateUserProfile, uploadAvatar } from "@/api/service/user";
 import { deleteUserInfo, getUserInfo } from "@/store/utils/user";
 import { toBase64, useUploadFile } from "@/utils/file";
 import { isImage } from "@/utils/reg";
-import { computed } from "vue";
+import { computed, ref } from "vue";
+
+const showAvatar = ref(true);
 const userInfo = computed(() => {
   return getUserInfo();
 });
@@ -51,8 +59,7 @@ const props = defineProps({
 const updloadAvatar = async () => {
   var file = await useUploadFile();
   if (isImage(file.name)) {
-    userInfo.value.avatar = await toBase64(file);
-    var upload = await updateUserProfile(userInfo.value);
+    var upload = await uploadAvatar(file);
     console.log(upload);
   }
 };

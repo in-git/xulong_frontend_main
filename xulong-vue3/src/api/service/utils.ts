@@ -1,6 +1,8 @@
+import Axios from 'axios';
 // 生成条形码
 import { IColor } from '@/interface/shape/IStage';
 import http from '../config/http'
+import { getToken } from '@/store/utils/user';
 type qrcode = {
     text: string;
     /* 二维码的大小 */
@@ -47,4 +49,16 @@ export function dithered(data: dithered) {
         method: "post",
         data: data,
     });
+}
+export function updateFile(url: string, file: File) {
+    var formData = new FormData()
+    formData.append("file", file)
+    return Axios.post(import.meta.env.VITE_BASEURL + url,formData, {
+        headers: {
+            Authorization: "Bearer " + getToken(),
+            ContentType: 'multipart/form-data'
+        },
+    }).catch(err => {
+        console.log(err);
+    })
 }

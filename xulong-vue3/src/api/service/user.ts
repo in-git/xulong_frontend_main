@@ -1,4 +1,5 @@
 import http from "../config/http";
+import { updateFile } from './utils';
 // 登录方法
 export function login(username: string, password: string) {
     const data = {
@@ -23,10 +24,16 @@ export function getUserProfile() {
 
 
 // 修改用户个人信息
-export function updateUserProfile(data:any) {
+export function updateUserProfile(data: any) {
     return http.request({
         url: '/system/user/profile',
         method: 'put',
         data: data
     })
+}
+
+
+// 用户头像上传
+export function uploadAvatar(data: File) {
+    return updateFile('/system/user/profile/avatar', data)
 }
