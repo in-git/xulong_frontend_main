@@ -12,6 +12,12 @@
           v-model:value="currentShape.decoration"
         ></x-dropdown>
         <x-dropdown
+          :list="whiteSpaceList"
+          @onChange="onChange"
+          title="换行"
+          v-model:value="currentShape.wrap"
+        ></x-dropdown>
+        <x-dropdown
           :list="verticalAlignList"
           @onChange="onChange"
           title="垂直对齐"
@@ -56,6 +62,7 @@
 </template>
 
 <script setup lang="ts">
+import { whiteSpaceList } from '@/store/static/selection';
 import TextPosition from "./TextPosition.vue";
 import {
   decorationList,
@@ -70,4 +77,6 @@ function onChange() {
 }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+
+</style>

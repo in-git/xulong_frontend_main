@@ -45,11 +45,6 @@
         ></x-checkbox>
         <x-checkbox
           @onChange="onChange"
-          title="换行"
-          v-model:value="currentShape.wrap"
-        ></x-checkbox>
-        <x-checkbox
-          @onChange="onChange"
           title="加粗"
           v-model:value="currentShape.bold"
         ></x-checkbox>
@@ -85,7 +80,7 @@ import { colorList, fontFamilyList } from "@/store/static/selection";
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
 import { getTextDomRect } from "@/utils/dom.utils";
-import { onMounted, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 /**
  * todo: 打开文本高级配置
  *
@@ -127,12 +122,14 @@ const positionMap = ref([
     value: "flex-d",
   },
 ]);
+
 function textCheckout() {
   var rect = getTextDomRect(currentShape.value as any);
   currentShape.value.w = rect.width;
   currentShape.value.h = rect.height;
   currentShape.value.lineHeight = rect.height;
 }
+
 </script>
 
 <style lang="scss" scoped>

@@ -15,7 +15,7 @@ export class TextShape extends BaseShape {
     /* 超出隐藏 */
     overflow: boolean
     /* 是否换行 */
-    wrap: boolean
+    wrap: "break-spaces" | "normal" | "pre" | "pre-line" | "pre-wrap"|"nowrap"
     /* 是否加粗 */
     bold: boolean
     /* 文本位置 */
@@ -47,7 +47,7 @@ export class TextShape extends BaseShape {
         this.edit = false
         this.lineHeight = 14
         this.overflow = true
-        this.wrap = false
+        this.wrap = "nowrap"
         this.fontStyle = "normal"
         this.decoration = "none"
         this.textPosition = ""

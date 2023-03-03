@@ -194,3 +194,27 @@ export const verticalAlignList = ref([
         value: "top",
     },
 ])
+
+export const whiteSpaceList = ref([
+    {
+        title: "自动",
+        value: "normal",
+    },
+    {
+        title: "单词换行",
+        value: "break-spaces",
+    },
+    {
+        title: "不换行",
+        value: "nowrap",
+    },
+    {
+        title: "原始格式",
+        value: "pre",
+    },
+    {
+        title: "原始换行",
+        value: "pre-wrap",
+    },
+
+])

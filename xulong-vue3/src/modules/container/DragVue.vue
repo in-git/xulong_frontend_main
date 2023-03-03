@@ -217,8 +217,8 @@ const activated = (item: IShapeProps) => {
  *
  * */
 const dragging = (x: number, y: number) => {
-  currentShape.value.x = x;
-  currentShape.value.y = y;
+  currentShape.value.x = Math.ceil(x);
+  currentShape.value.y = Math.ceil(y);
 };
 /**
  * todo: 鼠标抬起触发
@@ -237,11 +237,11 @@ function mousedown() {}
  *
  * */
 const onResize = (left: number, top: number, width: number, height: number) => {
-  currentShape.value.x = left;
-  currentShape.value.y = top;
-  currentShape.value.w = width;
+  currentShape.value.x = Math.ceil(left);
+  currentShape.value.y = Math.ceil(top);
+  currentShape.value.w = Math.ceil(width);
   /* 这里可能存在问题 */
-  currentShape.value.h = height;
+  currentShape.value.h = Math.ceil(height);
 };
 /**
  * todo: 失焦触发

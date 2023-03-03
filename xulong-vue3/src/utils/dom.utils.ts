@@ -25,7 +25,7 @@ const createDom = (config: any, text: string) => {
     div.style.display = "inline-block"
     div.style.fontFamily = config.fontFamily
     div.style.lineHeight = "normal"
-    div.style.whiteSpace = config.wrap ? 'nowrap' : "initial"
+    div.style.whiteSpace = config.wrap
     div.style.fontSize = config.fontSize + 'px'
     document.body.append(div)
     return div

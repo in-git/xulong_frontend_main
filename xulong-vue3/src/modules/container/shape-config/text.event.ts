@@ -52,7 +52,7 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
         color: item.textColor,
         lineHeight: item.lineHeight + "px",
         overflow: filterBoolean(item.overflow, 'hidden'),
-        whiteSpace: !item.wrap ? 'nowrap' : 'initial',
+        whiteSpace: item.wrap,
         fontStyle: item.fontStyle,
         fontWeight: item.bold ? 600 : 400,
         textDecoration: item.decoration,
