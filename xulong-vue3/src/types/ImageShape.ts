@@ -1,9 +1,13 @@
 import { IType } from '@/interface/shape/IStage';
 import { BaseShape } from './BaseShape';
 export class ImageShape extends BaseShape {
+    /* 原图，需要存储到服务器上 */
     src: string;
+    /* 是否抖动[请求] */
     keep: boolean;
+    /* 是否转黑白[请求/本地] */
     bw: boolean;
+    /* 临时缓存，用于显示抖动等效果 */
     cacheSrc: string;
     constructor() {
         super(IType.IMAGE)
@@ -15,7 +19,7 @@ export class ImageShape extends BaseShape {
         this.h = 60
         this.minWidth = 24
         this.minHeight = 24
-        this.icon="image-alt"
+        this.icon = "image-alt"
     }
 }
 

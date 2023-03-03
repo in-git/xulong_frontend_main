@@ -2,9 +2,13 @@ import { SvgEnumType } from '../SvgShape';
 
 /* 线型SVG */
 export class LineSvgShape {
+    /* 起点x */
     x1: number;
+    /* 终点y */
     x2: number;
+    /* 起点y */
     y1: number;
+    /* 终点y */
     y2: number;
     type: SvgEnumType;
     constructor(config: LineSvgShape) {

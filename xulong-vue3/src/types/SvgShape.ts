@@ -4,18 +4,25 @@ import { LineSvgShape } from './svg-children/LineSvgShape';
 import { PathSvgShape } from './svg-children/PathSvgShape';
 import { RectSvgShape } from './svg-children/RectSvgShape';
 
+/* 可创建的SVG的枚举 */
 export enum SvgEnumType {
     RECT = "RECT",
     CIRCLE = "CIRCLE",
     PATH = "PATH",
     LINE = "LINE"
 }
-
+/* 可设置的子元素的类型 */
 export type SvgChildType = PathSvgShape | LineSvgShape | RectSvgShape | null
+
+
 export class SvgShape extends BaseShape {
+    /* 背景色 */
     fill?: IColor;
+    /* 边宽 */
     strokeWidth?: number;
+    /* 边的颜色 */
     stroke?: IColor;
+    /* 子元素，由于目前仅渲染单个SVG，子元素暂时不继承父元素属性，统一由父元素决定 */
     child: SvgChildType
     constructor(config?: Partial<BaseShape>) {
         super(IType.SVG)
@@ -36,7 +43,7 @@ export class SvgShape extends BaseShape {
         this.stroke = config.stroke
         this.strokeWidth = config.strokeWidth
     }
-    /* 设置外边框的样式 */
+    /* 设置容器[外部的HTML]的样式 */
     setShape(config: Partial<BaseShape>) {
         var _config: any = config
         var that: any = this

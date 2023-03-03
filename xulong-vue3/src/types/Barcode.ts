@@ -28,7 +28,7 @@ export class Barcode extends BaseShape {
         this.icon = "upc-scan"
     }
 }
-
+/* 动态条形码 */
 export class DBarcode extends Barcode {
     constructor() {
         super();

@@ -33,6 +33,8 @@ export class Qrcode extends BaseShape {
     }
 }
 
+
+/* 动态二维码 */
 export class DQrcode extends Qrcode {
     constructor() {
         super()

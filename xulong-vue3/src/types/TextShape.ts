@@ -35,7 +35,9 @@ export class TextShape extends BaseShape {
     decoration: "dashed" | "dotted" | "line-through" | "overline" | "underline" | "wavy" | "none"
     /* 倾斜 */
     fontStyle: "italic" | "normal" | "oblique"
+    /* 垂直对齐 */
     verticalAlign: "baseline" | "bottom" | "middle" | "sub" | "text-bottom" | "top"
+
     constructor() {
         super(IType.TEXT);
         this.text = "文本输入"
@@ -56,13 +58,17 @@ export class TextShape extends BaseShape {
     }
 }
 
+
+/* 动态文本 */
 export class DynamicText extends TextShape {
+    /* 字段ID */
     fieldId: string;
+    /* 字段编码 */
     fieldCode: string;
     constructor() {
         super();
         this.type = IType.DTEXT
-        this.fieldId=""
-        this.fieldCode=""
+        this.fieldId = ""
+        this.fieldCode = ""
     }
 }
