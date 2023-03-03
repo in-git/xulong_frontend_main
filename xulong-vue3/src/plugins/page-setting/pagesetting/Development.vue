@@ -19,7 +19,7 @@
           <x-icon
             name="cloud-download"
             v-tooltip.top="'下载'"
-            @click="download(item)"
+            @click="item.download()"
           ></x-icon>
         </div>
       </li>
@@ -81,8 +81,6 @@ let actionList = ref([
     },
   },
 ]);
-/* 打开记事本 */
-function download(item: any) {}
 let iconList = ref([
   {
     icon: "eye",

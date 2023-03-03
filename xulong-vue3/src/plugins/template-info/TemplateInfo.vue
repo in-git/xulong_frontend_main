@@ -26,7 +26,7 @@
         ></x-icon>
       </div>
       <div class="px-2 image my-4 flex flex-s">
-        <img draggable="false" :src="templateInfoConfig.image" alt="" />
+        <img  :src="templateInfoConfig.image" alt="" />
       </div>
       <hr />
       <div class="px-2 actions flex justify-between align-center">

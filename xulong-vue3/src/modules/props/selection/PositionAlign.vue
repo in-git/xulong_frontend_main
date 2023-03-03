@@ -5,7 +5,7 @@
         :name="item.icon"
         v-for="item in alignList"
         @click="item.event()"
-        :title="item.desc"
+        v-tooltip.top="item.desc"
         class="cursor-pointer"
         :key="item.icon"
       ></x-icon>
