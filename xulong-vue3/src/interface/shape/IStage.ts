@@ -73,5 +73,7 @@ export interface IStage {
     /* 如果存服务器上加载,则会填写这个字段 */
     templateId: string,
     /* 模板颜色，需要删除 */
-    templateColor: string
+    templateColor: string,
+    /* 商品ID */
+    goodsId:string
 }

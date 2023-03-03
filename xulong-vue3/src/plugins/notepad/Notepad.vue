@@ -5,14 +5,17 @@
     @onClose="notepadConfig.show = false"
     title="便捷记事本"
   >
-    <!-- 记事本 -->
-    <div class="notepad flex flex-col">
-      <pre
-        class="flex-1 p-2 notepad-content"
-        contenteditable="true"
-        v-html="notepadConfig.content"
-      ></pre>
+    <div class="notepad-menu px-2">
+      <ul>
+        菜单
+      </ul>
     </div>
+    <!-- 记事本 -->
+    <pre
+      class="flex-1 p-2 notepad-content"
+      contenteditable="true"
+      v-html="notepadConfig.content"
+    ></pre>
   </x-drag>
 </template>
 
@@ -55,6 +58,8 @@ export default {
   .notepad-content {
     outline: none;
     overflow-y: scroll;
+    height: 100%;
+    margin: 0;
   }
 }
 </style>

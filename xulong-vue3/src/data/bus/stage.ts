@@ -1,3 +1,4 @@
+import { showNotepad } from './../../plugins/notepad/index';
 import { ref, reactive, nextTick } from 'vue';
 import { IStage, IColor, IDeviceColor } from '@/interface/shape/IStage';
 export const stageConfig = ref<IStage>({
@@ -18,7 +19,8 @@ export const stageConfig = ref<IStage>({
     templateResolution: "",
     /* 需要删除 */
     templateColor: IColor.WHITE,
-    templateId: ""
+    templateId: "",
+    goodsId: ""
 })
 /* 是否允许粘贴 */
 export const allowPaste = ref(true)
@@ -177,5 +179,19 @@ export const stageContextmenu = ref([
             },
         ]
     },
-
+    {
+        title: "插件功能",
+        exec: () => {
+        },
+        icon: "geo-alt",
+        children: [
+            {
+                title: "打开记事本",
+                exec: () => {
+                    showNotepad("新的记事本", "")
+                },
+                icon: "book",
+            }
+        ]
+    }
 ])

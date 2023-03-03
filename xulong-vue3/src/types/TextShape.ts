@@ -37,6 +37,7 @@ export class TextShape extends BaseShape {
     fontStyle: "italic" | "normal" | "oblique"
     /* 垂直对齐 */
     verticalAlign: "baseline" | "bottom" | "middle" | "sub" | "text-bottom" | "top"
+    letterSpacing: number;
     /* 单词是否折断 */
     wordBreak: boolean;
 
@@ -59,6 +60,7 @@ export class TextShape extends BaseShape {
         this.verticalAlign = "baseline"
         this.icon = "fonts"
         this.wordBreak = false
+        this.letterSpacing = 1
     }
 }
 
