@@ -34,7 +34,11 @@
 
 <script setup lang="ts">
 import { listGoods } from "@/api/service/goods";
+import { previewTpl } from "@/api/service/template";
+import { shapeList } from "@/data/bus/shapes";
+import { stageConfig } from "@/data/bus/stage";
 import { onMounted, ref } from "vue";
+import { previewImageSrc } from "./bus";
 var goods = ref({
   list: [] as any,
   total: 0,
@@ -43,8 +47,6 @@ onMounted(() => {
   listGoods({
     pageSize: 20,
   }).then((res) => {
-    console.log(res);
-
     goods.value.list = res.rows;
     goods.value.total = res.total;
   });
@@ -54,9 +56,15 @@ const active = ref(-1);
  * todo: 选择商品触发
  *
  * */
-const selectItem = (item: any) => {
+const selectItem = async (item: any) => {
   active.value = item;
-
+  stageConfig.value.goodsId = item.goodsId;
+  previewTpl({
+    stage: stageConfig.value,
+    shapeList: shapeList.value,
+  }).then((res) => {
+    previewImageSrc.value = res.data;
+  });
 };
 </script>
 

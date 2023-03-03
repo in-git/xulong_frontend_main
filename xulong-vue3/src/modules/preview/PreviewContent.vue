@@ -11,7 +11,7 @@
         </div>
       </div>
       <div class="image flex flex-s px-4 mb-2" v-loading="loading">
-        <img :src="imageSrc" alt="" />
+        <img :src="previewImageSrc" alt="" />
         <div class="preview-actions flex align-center justify-between gc-2">
           <div>
             <span v-tooltip.top="'重新生成'">
@@ -37,9 +37,9 @@ import { stageConfig } from "@/data/bus/stage"
 import { onMounted, ref } from "vue";
 import { previewTpl, saveTpl } from "@/api/service/template";
 import { toast } from "@/plugins/toast";
+import { previewImageSrc } from './bus';
 
 const loading = ref(true);
-const imageSrc = ref();
 onMounted(() => {
   previewImage();
 });
@@ -66,7 +66,7 @@ const previewImage = async () => {
     stage: stageConfig.value,
     templateList: shapeList.value,
   });
-  imageSrc.value = result.data;
+  previewImageSrc.value = result.data;
   loading.value = false;
 };
 </script>

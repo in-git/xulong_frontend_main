@@ -5,9 +5,20 @@
     @onClose="notepadConfig.show = false"
     title="便捷记事本"
   >
-    <div class="notepad-menu px-2">
-      <ul>
-        菜单
+    <div class="notepad-menu border-bottom">
+      <ul class="flex">
+        <li
+          class="text-12 relative"
+          v-for="item in menuList"
+          @click="item.showDropdown = true"
+        >
+          <div class="menu-title">{{ item.title }}</div>
+          <ul class="dropdown" v-if="item.showDropdown">
+            <li v-for="v in item.children">
+              {{ v.title }}
+            </li>
+          </ul>
+        </li>
       </ul>
     </div>
     <!-- 记事本 -->
@@ -20,7 +31,20 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from "vue";
 import { notepadConfig } from ".";
+
+const menuList = ref([
+  {
+    title: "文件",
+    showDropdown: false,
+    children: [
+      {
+        title: "下载",
+      },
+    ],
+  },
+]);
 </script>
 <script lang="ts">
 /**
@@ -60,6 +84,28 @@ export default {
     overflow-y: scroll;
     height: 100%;
     margin: 0;
+  }
+  .notepad-menu {
+    line-height: 32px;
+    li {
+    }
+    .dropdown {
+      position: absolute;
+      width: 150%;
+      left: 0;
+      top: 100%;
+      background-color: white;
+      border: 1px solid #eee;
+      padding: 0 4px;
+    }
+    .menu-title {
+      letter-spacing: 2px;
+      padding: 0 16px;
+      &:hover {
+        background-color: $primary;
+        color: white;
+      }
+    }
   }
 }
 </style>
