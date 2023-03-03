@@ -58,11 +58,10 @@ const active = ref(-1);
  * */
 const selectItem = async (item: any) => {
   active.value = item;
-  stageConfig.value.goodsId = item.goodsId;
-  console.log( stageConfig.value);
-
+  var config  ={... stageConfig.value}
+  config.goodsId = item.goodsId;
   previewTpl({
-    stage: stageConfig.value,
+    stage: config,
     shapeList: shapeList.value,
   }).then((res) => {
     console.log( res.data);

@@ -11,10 +11,15 @@
           class="text-12 relative"
           v-for="item in menuList"
           @click="item.showDropdown = true"
+          v-clickoutside="closeMenu"
         >
           <div class="menu-title">{{ item.title }}</div>
           <ul class="dropdown" v-if="item.showDropdown">
-            <li v-for="v in item.children">
+            <li
+              v-for="v in item.children"
+              class="px-2"
+              @click="item.event(item)"
+            >
               {{ v.title }}
             </li>
           </ul>
@@ -43,8 +48,15 @@ const menuList = ref([
         title: "下载",
       },
     ],
+    event(item: any) {
+      item.showDropdown = false;
+    },
   },
 ]);
+
+const closeMenu = () => {
+  menuList.value.forEach((e) => (e.showDropdown = false));
+};
 </script>
 <script lang="ts">
 /**
@@ -86,17 +98,23 @@ export default {
     margin: 0;
   }
   .notepad-menu {
-    line-height: 32px;
-    li {
-    }
+    line-height: $item-height;
     .dropdown {
       position: absolute;
-      width: 150%;
+      width: 140px;
       left: 0;
       top: 100%;
       background-color: white;
       border: 1px solid #eee;
-      padding: 0 4px;
+      li {
+        &:hover {
+          background-color: $primary;
+          color: white;
+        }
+      }
+    }
+    li {
+      cursor: pointer;
     }
     .menu-title {
       letter-spacing: 2px;
