@@ -19,7 +19,7 @@
 
 <script setup lang="ts">
 import { colorList } from "@/data/system/selection"
-import { currentShape } from "@/store/static/shapes";
+import { currentShape } from "@/data/bus/shapes";
 </script>
 
 <style lang="scss" scoped></style>

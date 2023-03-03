@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
-import { copySet, currentShape, selectSet } from '../static/shapes';
+import { copySet, currentShape, selectSet } from '../../data/bus/shapes';
 import { IShapeProps } from '@/interface/shape/IShape';
-import { shapeList } from '../static/shapes'
+import { shapeList } from '../../data/bus/shapes'
 import { unredo } from '../undo.redo';
 
 /**

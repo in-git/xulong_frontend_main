@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
 import BaseInfo from "./sub-components/BaseInfo.vue";
-import { currentShape, dragBoxConfig } from "@/store/static/shapes";
+import { currentShape, dragBoxConfig } from "@/data/bus/shapes";
 
 import DynamicComponent from "./sub-components/DynamicComponent.vue";
 import { computed } from "vue";

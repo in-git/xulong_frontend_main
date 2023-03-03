@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { currentShape } from "@/store/static/shapes";
+import { currentShape } from "@/data/bus/shapes";
 import { textPlugin } from ".";
 import TextBaseConfig from "./text-advance/TextBaseConfig.vue";
 import TextServiceConfig from "./text-advance/TextServiceConfig.vue";

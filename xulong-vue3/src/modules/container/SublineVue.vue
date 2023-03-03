@@ -10,7 +10,7 @@
 </template>
 
 <script setup lang="ts">
-import { currentShape } from "@/store/static/shapes";
+import { currentShape } from "@/data/bus/shapes";
 import { computed } from "vue";
 const horizontalStyle = computed(() => {
   return {

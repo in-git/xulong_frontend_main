@@ -30,7 +30,7 @@
 
 <script setup lang="ts">
 import { updateShape } from "@/store/events/shape.actions";
-import { currentShape } from "@/store/static/shapes";
+import { currentShape } from "@/data/bus/shapes";
 import { unredo } from "@/store/undo.redo";
 import { ref } from "vue";
 

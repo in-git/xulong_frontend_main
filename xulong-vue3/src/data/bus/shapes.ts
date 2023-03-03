@@ -1,5 +1,5 @@
-import { BaseShape } from './../../types/BaseShape';
-import { resetShapeList } from '../events/shape.actions';
+import { BaseShape } from '../../types/BaseShape';
+import { resetShapeList } from '../../store/events/shape.actions';
 import { IShapeProps } from '../../interface/shape/IShape';
 import { ref, } from 'vue';
 import { IType } from '@/interface/shape/IStage';

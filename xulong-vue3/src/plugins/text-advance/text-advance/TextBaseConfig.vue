@@ -69,7 +69,7 @@ import {
   fontStyleList,
   verticalAlignList,
 } from "@/data/system/selection";
-import { currentShape } from "@/store/static/shapes";
+import { currentShape } from "@/data/bus/shapes";
 import { unredo } from "@/store/undo.redo";
 
 function onChange() {

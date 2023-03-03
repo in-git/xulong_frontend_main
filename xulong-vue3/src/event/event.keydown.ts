@@ -1,10 +1,10 @@
 import { createText, createQrcode, createBarcode, createImage } from './../store/events/shape.create';
 import { allowPaste, stageConfig } from '../store/static/stage';
-import { currentShape, mouseDirection, resetCurrentShape, shapeList } from '../store/static/shapes';
+import { currentShape, mouseDirection, resetCurrentShape, shapeList } from '../data/bus/shapes';
 import { copyShape, pasteShape } from '@/store/events/shape.actions';
 import { createRect } from '@/store/events/shape.create';
 import { unredo } from '@/store/undo.redo';
-import { mutipleSelectMode, selectSet } from '../store/static/shapes';
+import { mutipleSelectMode, selectSet } from '../data/bus/shapes';
 import { dynamicShapeConfig } from '@/plugins/dynamic-shape';
 import { mediaPlugin } from '@/plugins/media';
 let altMap: any = {

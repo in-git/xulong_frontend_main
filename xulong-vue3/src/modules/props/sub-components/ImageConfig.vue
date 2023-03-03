@@ -46,7 +46,7 @@
 
 <script setup lang="ts">
 import { dithered } from "@/api/service/utils";
-import { currentShape } from "@/store/static/shapes";
+import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/store/static/stage";
 import { ref } from "vue";
 const source = ref();

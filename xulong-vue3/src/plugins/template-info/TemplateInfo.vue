@@ -73,7 +73,7 @@
 </template>
 
 <script setup lang="ts">
-import { shapeList as List } from "@/store/static/shapes";
+import { shapeList as List } from "@/data/bus/shapes";
 import { stageConfig } from "@/store/static/stage";
 import { ref } from "vue";
 import { templateInfoConfig } from ".";

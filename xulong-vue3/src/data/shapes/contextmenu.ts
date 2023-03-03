@@ -1,5 +1,5 @@
 import { moveToTop, moveToBottom, moveUp, moveDown, deleteShapeById } from '@/store/events/shape.actions'
-import { currentShape } from '@/store/static/shapes'
+import { currentShape } from '@/data/bus/shapes'
 import { ref } from 'vue'
 
 /* 组件的菜单 */

@@ -54,7 +54,7 @@
 <script setup lang="ts">
 import { previewBarCode } from "@/api/service/utils";
 import { colorList } from "@/data/system/selection";
-import { currentShape } from "@/store/static/shapes";
+import { currentShape } from "@/data/bus/shapes";
 async function changeText() {
   var barcode = await preview();
   currentShape.value.src = barcode.data;

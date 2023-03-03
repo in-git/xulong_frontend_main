@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import { currentShape } from "@/store/static/shapes";
+import { currentShape } from "@/data/bus/shapes";
 import { computed, defineAsyncComponent, markRaw, ref } from "vue";
 import { getFileName } from "@/utils/reg";
 

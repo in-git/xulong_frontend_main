@@ -58,7 +58,7 @@
 import { previewBarCode, previewQrCode } from "@/api/service/utils";
 import { IColor } from "@/interface/shape/IStage";
 import { colorList } from "@/data/system/selection";
-import { currentShape } from "@/store/static/shapes";
+import { currentShape } from "@/data/bus/shapes";
 
 const bgColor = async (color: string) => {
   currentShape.value.bgcolor = color;

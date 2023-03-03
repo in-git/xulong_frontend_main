@@ -1,5 +1,5 @@
 import { stageConfig } from './../../../store/static/stage';
-import { shapeList } from './../../../store/static/shapes';
+import { shapeList } from '../../../data/bus/shapes';
 import { createImage } from '@/store/events/shape.create';
 import { toBase64, toText } from '@/utils/file';
 import { isImage } from '@/utils/reg';

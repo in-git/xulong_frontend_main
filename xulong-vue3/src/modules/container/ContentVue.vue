@@ -47,7 +47,7 @@ import {
   mouseDirection,
   mutipleSelectMode,
   selectSet,
-} from "@/store/static/shapes";
+} from "@/data/bus/shapes";
 import {
   offsetDom,
   setChildCenter,

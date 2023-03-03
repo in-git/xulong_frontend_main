@@ -83,7 +83,7 @@
 <script setup lang="ts">
 import { textPlugin } from "@/plugins/text-advance";
 import { colorList, fontFamilyList } from "@/data/system/selection"
-import { currentShape } from "@/store/static/shapes";
+import { currentShape } from "@/data/bus/shapes";
 import { unredo } from "@/store/undo.redo";
 import { getTextDomRect } from "@/utils/dom.utils";
 import { computed, onMounted, ref, watch } from "vue";

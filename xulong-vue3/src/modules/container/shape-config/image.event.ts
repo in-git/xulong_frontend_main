@@ -1,4 +1,4 @@
-import { currentShape } from './../../../store/static/shapes';
+import { currentShape } from '../../../data/bus/shapes';
 import { toBase64 } from '../../../utils/file';
 import { useUploadFile } from '@/utils/file';
 import { isImage } from '@/utils/reg';

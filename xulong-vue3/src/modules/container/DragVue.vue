@@ -198,13 +198,13 @@ import {
   stageConfig,
 } from "@/store/static/stage";
 import PositionInfo from "./PositionInfo.vue";
-import { dragBoxConfig } from "@/store/static/shapes";
+import { dragBoxConfig } from "@/data/bus/shapes";
 import {
   addIdInSet,
   currentShape,
   selectSet,
   shapeList,
-} from "@/store/static/shapes";
+} from "@/data/bus/shapes";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";

@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-import { shapeList } from "@/store/static/shapes";
+import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/store/static/stage";
 import { onMounted, ref } from "vue";
 import { previewTpl, saveTpl } from "@/api/service/template";

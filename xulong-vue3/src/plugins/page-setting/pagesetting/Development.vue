@@ -40,7 +40,7 @@
 
 <script setup lang="ts">
 import { showNotepad } from "@/plugins/notepad";
-import { shapeList } from "@/store/static/shapes";
+import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/store/static/stage";
 import { getUserInfo } from "@/store/utils/user";
 import { downloadText } from "@/utils/utils";
