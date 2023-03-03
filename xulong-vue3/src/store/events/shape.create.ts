@@ -22,8 +22,8 @@ export const createRect = () => {
 }
 /* 创建公共类型 */
 export const createShape = (config: IShapeProps) => {
-    config.x = stageConfig.value.w / 2 - config.w / 2
-    config.y = stageConfig.value.h / 2 - config.h / 2
+    config.x = Math.round(stageConfig.value.w / 2 - config.w / 2)
+    config.y =Math.round( stageConfig.value.h / 2 - config.h / 2)
     config.id = nanoid()
     config.z = getMaxIndex() + 1
     addShape(JSON.parse(JSON.stringify(config)))
@@ -33,9 +33,8 @@ export const createShape = (config: IShapeProps) => {
 export const createText = () => {
     var textConfig = new TextShape()
     var rect = getTextDomRect(textConfig)
-    textConfig.w = rect.width
-    textConfig.h = rect.height
-    textConfig.lineHeight = rect.height;
+    textConfig.w = Math.round(rect.width)
+    textConfig.h = Math.round(rect.height)
     textConfig.text = "普通文本"
     createShape(textConfig)
 }

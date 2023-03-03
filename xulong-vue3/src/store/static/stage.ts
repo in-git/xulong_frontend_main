@@ -14,7 +14,7 @@ export const stageConfig = ref<IStage>({
     showSubline: false,
     showSize: true,
     ghostHandle: false,
-    deviceColor: IDeviceColor.BW,
+    deviceColor: IDeviceColor.BWR,
     name: "模板标题",
     templateResolution: "",
     /* 需要删除 */

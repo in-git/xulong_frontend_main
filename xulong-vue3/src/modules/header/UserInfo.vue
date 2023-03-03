@@ -1,5 +1,5 @@
 <template>
-  <div class="user-info" v-if="show && !!userInfo" v-draggable="true">
+  <div class="user-info pb-2" v-if="show && !!userInfo" v-draggable="true">
     <div class="px-4 pt-4 pb-4 h-100 flex flex-col gr-2 text-center" data-drag>
       <div class="avatar cursor-pointer flex flex-s" @click="updloadAvatar">
         <img
@@ -29,10 +29,12 @@
       </div>
     </div>
     <div class="divider mb-4"></div>
-    <div class="link" @click="onClose">
-      <div class="text-12">关闭窗口</div>
+    <div class="flex px-4">
+      <div class="flex-1 text-12 logout" @click="exit">退出登陆</div>
+      <div class="link flex-1" @click="onClose">
+        <div class="text-12">关闭窗口</div>
+      </div>
     </div>
-    <div class="logout" @click="exit">退出登陆</div>
   </div>
 </template>
 
@@ -145,17 +147,24 @@ const exit = () => {
     width: 100%;
     display: inline-block;
     cursor: pointer;
+    border-bottom-left-radius: 4px;
+    border-top-left-radius: 4px;
   }
   .link {
+    border-bottom-right-radius: 4px;
+    border-top-right-radius: 4px;
     text-align: center;
-    line-height: 32px;
-    height: 32px;
+    line-height: 24px;
+    white-space: nowrap;
     color: #777;
     cursor: pointer;
     opacity: 0.6;
+    background-color: #999;
+    color: white;
+    border: 1px solid transparent;
     &:hover {
-      background-color: #eee;
-      color: black;
+      background-color: #666;
+      border: 1px solid #666;
     }
   }
 }

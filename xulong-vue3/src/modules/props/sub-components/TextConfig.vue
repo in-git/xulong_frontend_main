@@ -130,8 +130,8 @@ const positionMap = ref([
 
 function textCheckout() {
   var rect = getTextDomRect(currentShape.value as any);
-  currentShape.value.w = rect.width;
-  currentShape.value.h = rect.height;
+  currentShape.value.w = Math.round(rect.width);
+  currentShape.value.h = Math.round(rect.height) ;
   currentShape.value.lineHeight = rect.height;
 }
 </script>
