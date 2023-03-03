@@ -53,7 +53,7 @@
 
 <script setup lang="ts">
 import { previewBarCode } from "@/api/service/utils";
-import { colorList } from "@/store/static/selection";
+import { colorList } from "@/data/system/selection";
 import { currentShape } from "@/store/static/shapes";
 async function changeText() {
   var barcode = await preview();

@@ -82,7 +82,7 @@
 
 <script setup lang="ts">
 import { textPlugin } from "@/plugins/text-advance";
-import { colorList, fontFamilyList } from "@/store/static/selection";
+import { colorList, fontFamilyList } from "@/data/system/selection"
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
 import { getTextDomRect } from "@/utils/dom.utils";

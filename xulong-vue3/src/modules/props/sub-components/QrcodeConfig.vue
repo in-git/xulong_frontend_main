@@ -57,7 +57,7 @@
 <script setup lang="ts">
 import { previewBarCode, previewQrCode } from "@/api/service/utils";
 import { IColor } from "@/interface/shape/IStage";
-import { colorList } from "@/store/static/selection";
+import { colorList } from "@/data/system/selection";
 import { currentShape } from "@/store/static/shapes";
 
 const bgColor = async (color: string) => {

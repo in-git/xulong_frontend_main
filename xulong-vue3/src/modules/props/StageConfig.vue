@@ -106,7 +106,7 @@ import {
 import {
   colorList,
   deviceColorList,
-} from "@/store/static/selection";
+} from "@/data/system/selection";
 import { onMounted, ref, watch } from "vue";
 import { listResolution } from "@/api/service/device";
 import { getToken } from "@/store/utils/user";

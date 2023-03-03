@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-import { colorList } from "@/store/static/selection";
+import { colorList } from "@/data/system/selection"
 import { currentShape } from "@/store/static/shapes";
 </script>
 

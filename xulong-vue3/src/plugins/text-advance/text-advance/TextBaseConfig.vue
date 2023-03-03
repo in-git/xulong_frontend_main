@@ -62,13 +62,13 @@
 </template>
 
 <script setup lang="ts">
-import { whiteSpaceList } from '@/store/static/selection';
+import { whiteSpaceList } from "@/data/system/selection";
 import TextPosition from "./TextPosition.vue";
 import {
   decorationList,
   fontStyleList,
   verticalAlignList,
-} from "@/store/static/selection";
+} from "@/data/system/selection";
 import { currentShape } from "@/store/static/shapes";
 import { unredo } from "@/store/undo.redo";
 
@@ -77,6 +77,4 @@ function onChange() {
 }
 </script>
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>
