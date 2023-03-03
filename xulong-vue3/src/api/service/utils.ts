@@ -22,7 +22,7 @@ type barcode = {
     bgcolor: string,
     showText: string
     bartext: string
-    lineColor: string
+    textColor: string
     w: string | number
     h: string | number
     margin: string | number

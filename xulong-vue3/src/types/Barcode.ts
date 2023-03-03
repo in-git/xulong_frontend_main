@@ -9,7 +9,7 @@ export class Barcode extends BaseShape {
     /* 文本 */
     bartext: string;
     /* 线条颜色 */
-    lineColor: IColor;
+    textColor: IColor;
     /* 边距 */
     margin: number;
     /* 预览图，上传时需要清除 */
@@ -19,7 +19,7 @@ export class Barcode extends BaseShape {
         this.bgcolor = IColor.WHITE
         this.showText = false
         this.bartext = "txt"
-        this.lineColor = IColor.BLACK
+        this.textColor = IColor.BLACK
         this.margin = 0
         this.src = ""
         this.w = 80;

@@ -89,7 +89,7 @@ export const createBarcode = async () => {
         bgcolor: barcode.bgcolor,
         showText: barcode.showText,
         bartext: barcode.bartext,
-        lineColor: barcode.lineColor,
+        textColor: barcode.textColor,
         w: barcode.w,
         h: barcode.h,
         margin: barcode.margin,

@@ -29,12 +29,12 @@
 
       <x-list-item class="px-2">
         <div class="qrcode-text flex justify-between">
-          <div class="text-999 text-12">文本颜色</div>
+          <div class="text-999 text-12">线条颜色</div>
           <div>
             <x-dropdown
               @onChange="changeTextColor"
               :list="colorList"
-              v-model:value="currentShape.lineColor"
+              v-model:value="currentShape.textColor"
             ></x-dropdown>
           </div>
         </div>
@@ -65,7 +65,7 @@ async function changeBg(color: string) {
   currentShape.value.src = barcode.data;
 }
 async function changeTextColor(color: string) {
-  currentShape.value.lineColor = color;
+  currentShape.value.textColor = color;
   var barcode = await preview();
   currentShape.value.src = barcode.data;
 }
@@ -86,7 +86,7 @@ const preview = async () => {
     bgcolor: currentShape.value.bgcolor,
     showText: currentShape.value.showText,
     bartext: currentShape.value.bartext,
-    lineColor: currentShape.value.lineColor,
+    textColor: currentShape.value.textColor,
     w: currentShape.value.w,
     h: currentShape.value.h,
     margin: currentShape.value.margin,
