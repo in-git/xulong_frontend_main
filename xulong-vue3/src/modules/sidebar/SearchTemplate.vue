@@ -1,28 +1,53 @@
 <template>
   <div class="search-template">
     <div class="flex">
-      <input v-model="keyword" type="text" placeholder="输入关键字" />
-      <x-icon name="search" pointer bg></x-icon>
+      <input
+        v-model="queryParam.templateName"
+        type="text"
+        placeholder="输入关键字"
+        @keydown.enter="loadTemplate"
+      />
+      <x-icon name="search" @click="loadTemplate" pointer bg></x-icon>
     </div>
+    <ul>
+      <li></li>
+    </ul>
   </div>
 </template>
 
 <script setup lang="ts">
+import { listTemplate } from "@/api/service/template";
+import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
 import { ref } from "vue";
-
-const keyword = ref();
+const emit = defineEmits(["onSearch"]);
+const queryParam = ref<IQueryParams>({
+  pageSize: 10,
+  pageNum: 1,
+  templateName: "",
+});
+/**
+ * todo: 加载模板
+ *
+ * */
+const loadTemplate = async () => {
+  var result: ITableResponse = await listTemplate(queryParam.value);
+  if (!result.rows) return;
+  emit("onSearch", result.rows);
+};
 </script>
 
 <style lang="scss" scoped>
 .search-template {
-  width: 100px;
-  top: 0;
-  right: -100%;
+  width: 110px;
   border-radius: 2px;
   border: 1px solid #eee;
+  line-height: 24px;
+  margin-top: 3px;
   input {
     width: 100%;
-    line-height: 24px;
+
+    padding: 0 8px;
+    margin: 0;
   }
 }
 </style>

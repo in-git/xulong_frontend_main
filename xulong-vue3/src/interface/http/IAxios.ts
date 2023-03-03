@@ -3,6 +3,7 @@ export interface IQueryParams {
     pageSize?: number,
     isAsc?: "desc",
     orderByColumn?: string,
+    [key: string]: any
 }
 /*  */
 export interface ITableResponse {

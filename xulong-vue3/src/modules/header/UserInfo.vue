@@ -4,7 +4,6 @@
       <div class="avatar cursor-pointer flex flex-s" @click="updloadAvatar">
         <img
           :src="userInfo.avatar"
-          class="w-100"
           v-if="showAvatar && userInfo.avatar"
           @error="showAvatar = false"
         />
@@ -38,9 +37,10 @@
 </template>
 
 <script setup lang="ts">
-import { updateUserProfile, uploadAvatar } from "@/api/service/user";
+import { uploadAvatar } from "@/api/service/user";
+import { toast } from "@/plugins/toast";
 import { deleteUserInfo, getUserInfo } from "@/store/utils/user";
-import { toBase64, useUploadFile } from "@/utils/file";
+import { useUploadFile } from "@/utils/file";
 import { isImage } from "@/utils/reg";
 import { computed, ref } from "vue";
 
@@ -60,7 +60,8 @@ const updloadAvatar = async () => {
   var file = await useUploadFile();
   if (isImage(file.name)) {
     var upload = await uploadAvatar(file);
-    console.log(upload);
+    userInfo.value.avatar = upload.data;
+    toast("成功上传");
   }
 };
 /**
@@ -93,11 +94,18 @@ const exit = () => {
   box-shadow: 0 0 25px #80808079;
   color: black;
   .avatar {
-    width: 60px;
-    height: 60px;
+    width: 64px;
+    height: 64px;
+    border: 4px solid #eee;
+    overflow: hidden;
     margin: 0 auto;
-    background-color: #eee;
     border-radius: 50%;
+    box-shadow: 0 0 5px #808080c2;
+    img {
+      width: 90%;
+      height: 90%;
+      border-radius: 50%;
+    }
   }
   .info {
     line-height: 32px;

@@ -1,3 +1,4 @@
+import { IResponse } from './../../interface/http/IAxios';
 import Axios from 'axios';
 // 生成条形码
 import { IColor } from '@/interface/shape/IStage';
@@ -50,7 +51,7 @@ export function dithered(data: dithered) {
         data: data,
     });
 }
-export function updateFile(url: string, file: File) {
+export function updateFile(url: string, file: File):Promise<IResponse> {
     var formData = new FormData()
     formData.append("file", file)
     return Axios.post(import.meta.env.VITE_BASEURL + url,formData, {
@@ -58,7 +59,5 @@ export function updateFile(url: string, file: File) {
             Authorization: "Bearer " + getToken(),
             ContentType: 'multipart/form-data'
         },
-    }).catch(err => {
-        console.log(err);
     })
 }

@@ -1,3 +1,4 @@
+import { IResponse } from './../../interface/http/IAxios';
 import http from "../config/http";
 import { updateFile } from './utils';
 // 登录方法
@@ -34,6 +35,10 @@ export function updateUserProfile(data: any) {
 
 
 // 用户头像上传
-export function uploadAvatar(data: File) {
-    return updateFile('/system/user/profile/avatar', data)
+export function uploadAvatar(data: File):Promise<IResponse> {
+    return new Promise((response) => {
+        updateFile('/system/user/profile/avatar', data).then(res => {
+            response(res.data)
+        })
+    })
 }

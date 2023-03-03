@@ -1,9 +1,9 @@
 <template>
   <div class="sidebar-asstes relative">
     <div
-      class="sidebar-header  flex pb-2 px-2 border-bottom align-center justify-between"
+      class="sidebar-header flex pb-2 px-2 border-bottom align-center justify-between"
     >
-      <span class="flex align-center  mr-2">
+      <span class="flex align-center mr-2">
         <x-icon name="list"></x-icon>
         <span class="text-12 text-999">
           模板列表 [ {{ templateTabel.rows.length }}/{{ templateTabel.total }} ]
@@ -22,7 +22,7 @@
           ></x-icon>
         </div>
 
-        <SearchTemplate v-else />
+        <SearchTemplate @onSearch="onSearch" v-else />
       </div>
     </div>
     <ul class="pl-2 mt-2 template-list">
@@ -34,17 +34,17 @@
         @mouseenter="item.showAcions = true"
         @mouseleave="item.showAcions = false"
       >
-        <div class="image flex flex-s" v-if="viewMode">
-          <img draggable="false" :src="item.imgSrc" class="w-100" alt="" />
-        </div>
         <!-- 文本模式 -->
-        <div v-else class="text-mode">
+        <div class="text-mode">
           <div class="flex justify-between text-item">
             <div class="text-bold" v-ellipsis>{{ item.templateName }}</div>
             <div>{{ item.resolutionDesc }}</div>
           </div>
           <hr />
-          <div class="text-detail">
+          <div class="image flex flex-s" v-if="viewMode">
+            <img draggable="false" :src="item.imgSrc" class="w-100" alt="" />
+          </div>
+          <div class="text-detail" v-else>
             <ul>
               <li class="flex justify-between" v-for="info in infoMap">
                 <div class="text-999">
@@ -71,7 +71,7 @@
 
 <script setup lang="ts">
 import { getTemplate, listTemplate } from "@/api/service/template";
-import { IQueryParams, ITableResponse } from "@/interface/http/IAxiosAxios";
+import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
 import { setTemplateInfo, templateInfoConfig } from "@/plugins/template-info";
 import { onMounted, ref } from "vue";
 import SearchTemplate from "./SearchTemplate.vue";
@@ -108,6 +108,7 @@ const templateTabel = ref<ITableResponse>({
 const queryParam = ref<IQueryParams>({
   pageSize: 10,
   pageNum: 1,
+  templateName: "",
 });
 /* 激活项 */
 const active = ref(-1);
@@ -119,8 +120,6 @@ const searchMode = ref(false);
 const loadTemplate = async () => {
   var result: ITableResponse = await listTemplate(queryParam.value);
   if (!result.rows) return;
-  console.log("", result.rows);
-
   result.rows.forEach((item) => {
     templateTabel.value.rows.push(item);
   });
@@ -145,6 +144,14 @@ const loadMore = () => {
 async function selectItem(item: any, key: number) {
   setTemplateInfo(item);
 }
+/**
+ * todo: 搜索
+ *
+ * */
+const onSearch = (rows: Array<any>) => {
+  templateTabel.value.rows = rows;
+  searchMode.value = !searchMode.value;
+};
 </script>
 
 <style lang="scss" scoped>
@@ -163,20 +170,19 @@ async function selectItem(item: any, key: number) {
       border-radius: $radius-small;
       border: 1px solid transparent;
       width: 100%;
+      background-color: white;
       &:hover {
-        background-color: #eee;
+        background-color: white;
         cursor: pointer;
       }
       .image {
-        background-color: white;
         height: fit-content;
         width: 100%;
-        border-radius: $radius-small;
         border: 1px solid transparent;
         img {
-          object-fit: contain;
-          width: 160px;
-          height: 80px;
+          object-fit: cover;
+          width: 90%;
+          height: 100%;
         }
       }
     }
@@ -192,6 +198,7 @@ async function selectItem(item: any, key: number) {
     background-color: white;
     z-index: 10;
     height: 32px;
+    line-height: 24px;
   }
 
   .load-more {

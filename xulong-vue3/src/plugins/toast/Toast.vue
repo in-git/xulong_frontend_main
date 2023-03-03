@@ -32,6 +32,7 @@ const klass = computed(() => {
 }
 .success {
   border: 1px solid $success;
-  color: $success;
+  color: white;
+  background-color: $success;
 }
 </style>
