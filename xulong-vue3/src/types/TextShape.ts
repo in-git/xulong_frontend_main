@@ -15,7 +15,7 @@ export class TextShape extends BaseShape {
     /* 超出隐藏 */
     overflow: boolean
     /* 是否换行 */
-    wrap: "break-spaces" | "normal" | "pre" | "pre-line" | "pre-wrap"|"nowrap"
+    wrap: "break-spaces" | "normal" | "pre" | "pre-line" | "pre-wrap" | "nowrap"
     /* 是否加粗 */
     bold: boolean
     /* 文本位置 */
@@ -37,6 +37,9 @@ export class TextShape extends BaseShape {
     fontStyle: "italic" | "normal" | "oblique"
     /* 垂直对齐 */
     verticalAlign: "baseline" | "bottom" | "middle" | "sub" | "text-bottom" | "top"
+    /* 单词是否折断 */
+    wordBreak: boolean;
+
 
     constructor() {
         super(IType.TEXT);
@@ -55,6 +58,7 @@ export class TextShape extends BaseShape {
         this.fontFamily = "微软雅黑"
         this.verticalAlign = "baseline"
         this.icon = "fonts"
+        this.wordBreak = false
     }
 }
 

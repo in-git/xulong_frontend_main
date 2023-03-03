@@ -14,7 +14,7 @@
         <x-dropdown
           :list="whiteSpaceList"
           @onChange="onChange"
-          title="换行"
+          title="行内换行"
           v-model:value="currentShape.wrap"
         ></x-dropdown>
         <x-dropdown

@@ -45,6 +45,11 @@
         ></x-checkbox>
         <x-checkbox
           @onChange="onChange"
+          title="单词换行"
+          v-model:value="currentShape.wordWrap"
+        ></x-checkbox>
+        <x-checkbox
+          @onChange="onChange"
           title="加粗"
           v-model:value="currentShape.bold"
         ></x-checkbox>
@@ -129,7 +134,6 @@ function textCheckout() {
   currentShape.value.h = rect.height;
   currentShape.value.lineHeight = rect.height;
 }
-
 </script>
 
 <style lang="scss" scoped>

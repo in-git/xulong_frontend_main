@@ -32,7 +32,6 @@ export class BaseShape implements IShapeProps {
     hasBorder: boolean;
     icon: string;
 
-
     constructor(type: IType) {
         this.x = 0
         this.y = 0

@@ -46,6 +46,8 @@ const calcFont = (textConfig: IShapeProps) => {
  *
  * */
 export const getTextStyle = (item: IShapeProps): CSSProperties => {
+    console.log(item.wordWrap?"break-word":"normal");
+
     return {
         backgroundColor: item.bgcolor,
         fontSize: item.fontSize + "px",
@@ -56,7 +58,8 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
         fontStyle: item.fontStyle,
         fontWeight: item.bold ? 600 : 400,
         textDecoration: item.decoration,
-        verticalAlign: item.verticalAlign
+        verticalAlign: item.verticalAlign,
+        wordBreak:item.wordWrap?"break-all":"normal"
     };
 };
 
