@@ -21,7 +21,8 @@ export const stageConfig = ref<IStage>({
     templateColor: IColor.WHITE,
     templateId: ""
 })
-
+/* 是否允许粘贴 */
+export const allowPaste = ref(true)
 /* 属性显示的模式，用于切换组件属性和画布属性 */
 const COMPONENTS_MODE = false;
 const STAGE_MODE = true
@@ -108,7 +109,7 @@ export const setStageSize = (w: number, h: number, scale: number) => {
 }
 
 /* 设置尺寸，颜色 */
-export const setStageInfo = (resolutionId:string) => {
+export const setStageInfo = (resolutionId: string) => {
     stageConfig.value.templateResolution = resolutionId
 }
 /* 计算合适的尺寸 */

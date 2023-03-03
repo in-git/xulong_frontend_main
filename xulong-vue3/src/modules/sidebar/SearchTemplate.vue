@@ -4,6 +4,7 @@
       <input
         v-model="queryParam.templateName"
         type="text"
+        v-noPaste
         placeholder="输入关键字"
         @keydown.enter="loadTemplate"
       />

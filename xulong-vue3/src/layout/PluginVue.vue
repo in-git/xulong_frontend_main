@@ -26,8 +26,6 @@
     <Toast />
     <!-- 动态组件 -->
     <DynamicShape />
-    <!-- 动态文字输入框 -->
-    <DynamicTextInput/>
   </div>
 </template>
 

@@ -7,6 +7,7 @@
           <textarea
             placeholder="在这里输入文字"
             class="textarea"
+            v-noPaste
             v-model="currentShape.text"
           >
           </textarea>

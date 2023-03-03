@@ -11,7 +11,7 @@
       </div>
       <div class="flex align-center">
         <span>
-          <input type="text" :value="stageConfig.name" />
+          <input type="text"  :value="stageConfig.name" v-noPaste/>
         </span>
         <x-icon
           pointer

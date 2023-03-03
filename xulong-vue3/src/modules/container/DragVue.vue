@@ -63,6 +63,7 @@
         ></div>
         <textarea
           v-focus
+          v-noPaste
           :class="[item.textPosition]"
           @blur="onTextBlur(item)"
           @focus="onTextFocus(item)"

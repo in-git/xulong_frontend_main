@@ -7,6 +7,7 @@ import { loading } from "./loading"
 import { clickoutside } from "./clickoutside"
 import { ellipsis } from "./ellipsis"
 import { tooltip } from "./tooltip"
+import { noPaste } from "./no-paste"
 import "./directives.scss"
 export default {
     install(app: App) {
@@ -18,5 +19,6 @@ export default {
         focus(app)
         tooltip(app)
         ellipsis(app)
+        noPaste(app)
     }
 }

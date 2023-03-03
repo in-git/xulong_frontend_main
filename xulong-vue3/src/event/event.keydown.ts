@@ -1,5 +1,5 @@
 import { createText } from './../store/events/shape.create';
-import { stageConfig } from '../store/static/stage';
+import { allowPaste, stageConfig } from '../store/static/stage';
 import { currentShape, mouseDirection, resetCurrentShape, shapeList } from '../store/static/shapes';
 import { copyShape, deleteShapeById, pasteShape } from '@/store/events/shape.actions';
 import { createRect } from '@/store/events/shape.create';
@@ -8,7 +8,7 @@ import { mutipleSelectMode, selectSet } from '../store/static/shapes';
 
 
 /* 带ctrl的快捷键 */
-let altMap: any = {
+let ctrlMap: any = {
     /* 渲染矩形 */
     r() {
         createRect()
@@ -24,9 +24,11 @@ let altMap: any = {
     y() {
         unredo.undo()
     },
-
     v() {
-        pasteShape()
+        if (allowPaste.value) {
+            pasteShape()
+        }
+
     },
     c() {
         copyShape()
@@ -72,12 +74,13 @@ let keyMap: any = {
  * */
 
 var keydown = (e: KeyboardEvent) => {
-    if (e.altKey) {   /* 多选模式 */
+    if (e.ctrlKey) {   /* 多选模式 */
         if (!mutipleSelectMode.value) {
             mutipleSelectMode.value = !mutipleSelectMode.value;
         }
+
+        !!ctrlMap[e.key] && ctrlMap[e.key]();
         e.preventDefault();
-        !!altMap[e.key] && altMap[e.key]();
     }
     /* 直接响应的按键 */
     !!keyMap[e.key] && keyMap[e.key]();

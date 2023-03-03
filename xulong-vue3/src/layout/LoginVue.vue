@@ -16,7 +16,7 @@
         <div>
           <div class="text-bold text-14">用户名</div>
           <div class="mt-2">
-            <input type="text" v-model="user.username" />
+            <input v-noPaste type="text" v-model="user.username" />
           </div>
         </div>
         <div>

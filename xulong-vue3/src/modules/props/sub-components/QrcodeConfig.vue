@@ -9,6 +9,7 @@
               @change="changeText"
               v-model.number.lazy="currentShape.text"
               type="text"
+              v-noPaste
             />
           </div>
         </div>

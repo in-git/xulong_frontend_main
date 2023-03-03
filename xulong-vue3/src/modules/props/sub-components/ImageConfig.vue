@@ -8,6 +8,7 @@
             v-model="src"
             placeholder="输入图片地址,按enter确认"
             class="p-2"
+            v-noPaste
           ></textarea>
         </x-list-item>
         <x-list-item class="justify-between flex align-center">
