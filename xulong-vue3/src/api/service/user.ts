@@ -20,3 +20,13 @@ export function getUserProfile() {
         method: 'get'
     })
 }
+
+
+// 修改用户个人信息
+export function updateUserProfile(data:any) {
+    return http.request({
+        url: '/system/user/profile',
+        method: 'put',
+        data: data
+    })
+}

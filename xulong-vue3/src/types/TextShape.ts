@@ -50,7 +50,7 @@ export class TextShape extends BaseShape {
         this.edit = false
         this.lineHeight = 14
         this.overflow = true
-        this.wrap = "nowrap"
+        this.wrap = "normal"
         this.fontStyle = "normal"
         this.decoration = "none"
         this.textPosition = ""

@@ -201,10 +201,6 @@ export const whiteSpaceList = ref([
         value: "normal",
     },
     {
-        title: "单词换行",
-        value: "break-spaces",
-    },
-    {
         title: "不换行",
         value: "nowrap",
     },

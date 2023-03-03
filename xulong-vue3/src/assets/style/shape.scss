@@ -12,6 +12,27 @@
     caret-color: $primary;
     border: none !important;
     overflow: visible;
+    textarea {
+        display: inline-block;
+        resize: none;
+        width: 100%;
+        height: 60px;
+        height: 100%;
+        position: absolute;
+        z-index: 100;
+        font-size: 12px;
+        min-width: 100px;
+        min-height: 40px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        outline: none;
+        &:focus,
+        &:active {
+            border: none;
+            outline: none;
+        }
+    }
 }
 [data-shape="canvas"] {
     cursor: crosshair;

@@ -3,18 +3,18 @@ import { IShapeProps } from '@/interface/shape/IShape';
 import { findShapeById } from '@/store/events/shape.actions';
 import { getTextDomRect } from '@/utils/dom.utils';
 import { CSSProperties, nextTick } from 'vue';
+
 /**
  * todo: 字体组件失焦触发
  *
  * */
-export const onTextBlur = (id: string) => {
-    var current = findShapeById(id)
-    if (!current) return
-    var dom = document.getElementById(id) as HTMLElement
-    current.edit = false
-    current.text = dom.innerText
-
-
+export const onTextBlur = (item: IShapeProps) => {
+    // var current = findShapeById(item.id)
+    // if (!current) return
+    // var dom = document.getElementById(item.id) as HTMLElement
+    // current.edit = false
+    // current.text = dom.innerText
+    item.edit=false
 }
 
 /**
@@ -46,20 +46,18 @@ const calcFont = (textConfig: IShapeProps) => {
  *
  * */
 export const getTextStyle = (item: IShapeProps): CSSProperties => {
-    console.log(item.wordWrap?"break-word":"normal");
-
     return {
         backgroundColor: item.bgcolor,
         fontSize: item.fontSize + "px",
         color: item.textColor,
-        lineHeight: item.lineHeight + "px",
+        // lineHeight: item.lineHeight + "px",
         overflow: filterBoolean(item.overflow, 'hidden'),
         whiteSpace: item.wrap,
         fontStyle: item.fontStyle,
         fontWeight: item.bold ? 600 : 400,
         textDecoration: item.decoration,
         verticalAlign: item.verticalAlign,
-        wordBreak:item.wordWrap?"break-all":"normal"
+        wordBreak: item.wordWrap ? "break-all" : "normal",
     };
 };
 
@@ -67,6 +65,17 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
  * todo: 当文本聚焦，禁止框选
  *
  * */
-export const onTextFocus = (id: string) => {
+export const onDblClick = (item: IShapeProps) => {
     // dragBoxConfig.value.show = false
+    item.edit = true
+    item.resizable = false
+}
+
+
+/**
+ * todo: 文本聚焦的时候触发
+ *
+ * */
+export const onTextFocus = (item: IShapeProps)=>{
+    item.resizable=false
 }

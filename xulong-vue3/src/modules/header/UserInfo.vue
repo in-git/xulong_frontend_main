@@ -1,7 +1,9 @@
 <template>
   <div class="user-info" v-if="show && !!userInfo" v-draggable="true">
     <div class="px-4 pt-4 pb-4 h-100 flex flex-col gr-2 text-center" data-drag>
-      <div class="avatar"></div>
+      <div class="avatar cursor-pointer" @click="updloadAvatar">
+        <img :src="userInfo.avatar" alt="" class="w-100"/>
+      </div>
       <div class="flex flex-col info align-center text-center gr-2">
         <div class="text-bold text-16">{{ userInfo.nickName }}</div>
         <div class="flex gc-1">
@@ -30,7 +32,10 @@
 </template>
 
 <script setup lang="ts">
+import { updateUserProfile } from "@/api/service/user";
 import { deleteUserInfo, getUserInfo } from "@/store/utils/user";
+import { toBase64, useUploadFile } from "@/utils/file";
+import { isImage } from "@/utils/reg";
 import { computed } from "vue";
 const userInfo = computed(() => {
   return getUserInfo();
@@ -39,6 +44,18 @@ const emits = defineEmits(["update:show"]);
 const props = defineProps({
   show: Boolean,
 });
+/**
+ * todo: 上传头像
+ *
+ * */
+const updloadAvatar = async () => {
+  var file = await useUploadFile();
+  if (isImage(file.name)) {
+    userInfo.value.avatar = await toBase64(file);
+    var upload = await updateUserProfile(userInfo.value);
+    console.log(upload);
+  }
+};
 /**
  * todo: 关闭
  *

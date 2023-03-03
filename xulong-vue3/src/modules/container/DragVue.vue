@@ -47,18 +47,26 @@
       <!-- 文字 -->
       <div
         v-if="item.type === 'text'"
-        :style="getTextStyle(item)"
         data-shape="text"
         :class="[item.textPosition]"
-        :contenteditable="item.edit"
-        @blur="onTextBlur(item.id)"
-        @dblclick="item.edit = true"
+        @dblclick="onDblClick(item)"
         @keydown="onTextKeyDown(item.id)"
-        tabindex="1"
         data-contextmenu
-        v-focus
-        v-html="item.text"
-      ></div>
+        :style="getTextStyle(item)"
+      >
+        <div
+          v-text="item.text"
+          v-if="!item.edit"
+          :style="getTextStyle(item)"
+        ></div>
+        <textarea
+          v-focus
+          @blur="onTextBlur(item)"
+          @focus="onTextFocus(item)"
+          v-model="item.text"
+          v-else
+        ></textarea>
+      </div>
 
       <!-- 动态文字 -->
       <div
@@ -66,8 +74,8 @@
         data-shape="text"
         :class="[item.textPosition]"
         :contenteditable="item.edit"
-        @blur="onTextBlur(item.id)"
-        @dblclick="item.edit = true"
+        @blur="onTextBlur(item)"
+        @dblclick="onDblClick(item)"
         @keydown="onTextKeyDown(item.id)"
         tabindex="1"
         :style="getTextStyle(item)"
@@ -173,8 +181,9 @@ import { svgStyle } from "./shape-config/svg.event";
 import {
   getTextStyle,
   onTextBlur,
-  onTextFocus,
+  onDblClick,
   onTextKeyDown,
+  onTextFocus,
 } from "./shape-config/text.event";
 import { uploadFile } from "./shape-config/image.event";
 import { rectStyle } from "./shape-config/rect.event";
@@ -200,7 +209,6 @@ import { CSSProperties, nextTick, ref } from "vue";
 import { setMenuData } from "@/plugins/contextmenu/contextmenu";
 import { shapeContextmenu } from "@/store/static/shape.config";
 import SvgContainer from "./SvgContainer.vue";
-
 /**
  * todo: 激活触发
  *
