@@ -3,7 +3,7 @@
     class="notepad"
     v-if="notepadConfig.show"
     @onClose="notepadConfig.show = false"
-    title="便捷记事本"
+    :title="notepadConfig.title"
   >
     <div class="notepad-menu border-bottom">
       <ul class="flex">
@@ -27,6 +27,7 @@
       class="flex-1 p-2 notepad-content"
       contenteditable="true"
       v-html="notepadConfig.content"
+      ref="textContent"
     ></pre>
   </x-drag>
 </template>
@@ -35,7 +36,7 @@
 import { downloadText } from "@/utils/utils";
 import { ref } from "vue";
 import { notepadConfig } from ".";
-
+const textContent = ref();
 const menuList = ref([
   {
     title: "文件",
@@ -45,8 +46,8 @@ const menuList = ref([
         title: "下载",
         event() {
           console.log("===");
-
-          downloadText(notepadConfig.content);
+          var dom = textContent.value as HTMLElement;
+          downloadText(dom.innerText);
           closeMenu();
         },
       },
@@ -97,7 +98,7 @@ export default {
   .notepad-content {
     outline: none;
     overflow-y: scroll;
-    height: 100%;
+    height: calc(100% - 32px);
     margin: 0;
   }
   .notepad-menu {
@@ -106,9 +107,9 @@ export default {
       position: absolute;
       width: 140px;
       left: 0;
-      top: 100%;
+      top: calc(100% + 4px);
       background-color: white;
-      border: 1px solid #eee;
+      border: 2px solid #eee;
       li {
         &:hover {
           background-color: $primary;
@@ -121,7 +122,9 @@ export default {
     }
     .menu-title {
       letter-spacing: 2px;
-      padding: 0 16px;
+      padding: 0 8px;
+      width: 60px;
+      text-align: center;
       &:hover {
         background-color: #eee;
         color: $primary;

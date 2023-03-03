@@ -35,8 +35,11 @@ import { showPreview, showLogin } from "./bus";
 import LoginVue from "./LoginVue.vue";
 import PluginVue from "./PluginVue.vue";
 import { showNotepad } from "@/plugins/notepad";
+import { tips } from '@/data/system/tips';
 const leftFlex = ref(300);
 const rightFlex = ref(300);
+
+showNotepad("快捷键提示",tips)
 </script>
 
 <style lang="scss" scoped>

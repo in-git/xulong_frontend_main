@@ -180,18 +180,10 @@ export const stageContextmenu = ref([
         ]
     },
     {
-        title: "插件功能",
+        title: "打开记事本",
         exec: () => {
+            showNotepad("新的记事本", "")
         },
-        icon: "geo-alt",
-        children: [
-            {
-                title: "打开记事本",
-                exec: () => {
-                    showNotepad("新的记事本", "")
-                },
-                icon: "book",
-            }
-        ]
+        icon: "book",
     }
 ])

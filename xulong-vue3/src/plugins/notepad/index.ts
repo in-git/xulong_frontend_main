@@ -2,7 +2,7 @@ import { reactive } from 'vue';
 export const notepadConfig = reactive({
     show: false,
     content: "",
-    title: "",
+    title: "便捷记事本",
     to:""
 })
 /**
