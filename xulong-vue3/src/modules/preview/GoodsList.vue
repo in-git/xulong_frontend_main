@@ -59,10 +59,13 @@ const active = ref(-1);
 const selectItem = async (item: any) => {
   active.value = item;
   stageConfig.value.goodsId = item.goodsId;
+  console.log( stageConfig.value);
+
   previewTpl({
     stage: stageConfig.value,
     shapeList: shapeList.value,
   }).then((res) => {
+    console.log( res.data);
     previewImageSrc.value = res.data;
   });
 };
