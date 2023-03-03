@@ -15,11 +15,7 @@
         >
           <div class="menu-title">{{ item.title }}</div>
           <ul class="dropdown" v-if="item.showDropdown">
-            <li
-              v-for="v in item.children"
-              class="px-2"
-              @click="item.event(item)"
-            >
+            <li v-for="v in item.children" class="px-2" @click="v.event">
               {{ v.title }}
             </li>
           </ul>
@@ -36,6 +32,7 @@
 </template>
 
 <script setup lang="ts">
+import { downloadText } from "@/utils/utils";
 import { ref } from "vue";
 import { notepadConfig } from ".";
 
@@ -46,6 +43,12 @@ const menuList = ref([
     children: [
       {
         title: "下载",
+        event() {
+          console.log("===");
+
+          downloadText(notepadConfig.content);
+          closeMenu();
+        },
       },
     ],
     event(item: any) {
@@ -120,8 +123,8 @@ export default {
       letter-spacing: 2px;
       padding: 0 16px;
       &:hover {
-        background-color: $primary;
-        color: white;
+        background-color: #eee;
+        color: $primary;
       }
     }
   }
