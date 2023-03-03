@@ -1,5 +1,4 @@
 import { ref, reactive, nextTick } from 'vue';
-import { nanoid } from "nanoid"
 import { IStage, IColor, IDeviceColor } from '@/interface/shape/IStage';
 export const stageConfig = ref<IStage>({
     w: 240,

@@ -211,8 +211,8 @@ import SublineVue from "./SublineVue.vue";
 import { filterBoolean } from "@/utils/utils";
 import { CSSProperties, nextTick, ref } from "vue";
 import { setMenuData } from "@/plugins/contextmenu/contextmenu";
-import { shapeContextmenu } from "@/store/static/shape.config";
 import SvgContainer from "./SvgContainer.vue";
+import { shapeContextmenu } from '@/data/shapes/contextmenu';
 /**
  * todo: 激活触发
  *

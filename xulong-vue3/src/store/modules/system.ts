@@ -35,7 +35,10 @@ export const systemStore = defineStore("system", {
                     id: nanoid(),
                     sort: 4
                 },
-            ]
+            ],
+
+            /* 开局提示信息 */
+            showTips: false
         };
     },
     persist: true,

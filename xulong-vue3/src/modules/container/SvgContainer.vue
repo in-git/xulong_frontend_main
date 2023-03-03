@@ -31,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-import { SvgEnumType } from "@/store/static/svg.config";
+import { SvgEnumType } from "@/types/SvgShape";
 
 var props = defineProps({
   type: String,

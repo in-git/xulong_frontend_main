@@ -74,5 +74,7 @@ export class DynamicText extends TextShape {
         this.type = IType.DTEXT
         this.fieldId = ""
         this.fieldCode = ""
+        /* 动态字段默认不换行 */
+        this.wrap = "nowrap"
     }
 }

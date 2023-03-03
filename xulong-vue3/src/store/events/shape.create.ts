@@ -1,9 +1,7 @@
 import { DBarcode } from './../../types/Barcode';
-import { SvgConfig } from './../static/svg.config';
 import { IShapeProps } from '@/interface/shape/IShape';
 import { stageConfig } from '../static/stage';
 import { nanoid } from 'nanoid'
-import { svgConfig, canvasConfig } from '../static/shape.config'
 import { addShape, getMaxIndex } from './shape.actions'
 import { IType } from '@/interface/shape/IStage';
 import { getTextDomRect } from '@/utils/dom.utils';
