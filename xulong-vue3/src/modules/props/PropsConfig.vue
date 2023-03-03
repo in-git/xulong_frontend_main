@@ -14,9 +14,15 @@
 
 <script setup lang="ts">
 import BaseInfo from "./sub-components/BaseInfo.vue";
-import { currentShape } from "@/store/static/shapes";
+import { currentShape, dragBoxConfig } from "@/store/static/shapes";
 import PositionAlign from "./sub-components/PositionAlign.vue";
 import DynamicComponent from "./sub-components/DynamicComponent.vue";
+import { computed } from 'vue';
+
+const mode =computed(()=>{
+  return dragBoxConfig.value.show
+})
+
 </script>
 
 <style lang="scss" scoped></style>

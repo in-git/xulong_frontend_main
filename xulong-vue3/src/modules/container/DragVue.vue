@@ -58,9 +58,12 @@
           v-text="item.text"
           v-if="!item.edit"
           :style="getTextStyle(item)"
+          class="w-100 h-100"
+          :class="[item.textPosition]"
         ></div>
         <textarea
           v-focus
+          :class="[item.textPosition]"
           @blur="onTextBlur(item)"
           @focus="onTextFocus(item)"
           v-model="item.text"

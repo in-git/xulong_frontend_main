@@ -1,6 +1,6 @@
 <template>
   <div>
-    <x-list-item :disabled="!dragBoxConfig.show" hasBorder>
+    <x-list-item :disabled="!dragBoxConfig.show" hasBorder class="flex justify-between">
       <x-icon
         :name="item.icon"
         v-for="item in alignList"
