@@ -208,9 +208,4 @@ export const whiteSpaceList = ref([
         title: "原始格式",
         value: "pre",
     },
-    {
-        title: "原始换行",
-        value: "pre-wrap",
-    },
-
 ])
