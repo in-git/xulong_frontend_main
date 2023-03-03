@@ -1,6 +1,7 @@
+import { IShapeProps } from './../interface/shape/IShape';
 import { IType } from '@/interface/shape/IStage';
 
-export class BaseShape {
+export class BaseShape implements IShapeProps {
     x: number;
     y: number;
     w: number;
@@ -32,7 +33,7 @@ export class BaseShape {
     icon: string;
 
 
-    constructor(type:IType) {
+    constructor(type: IType) {
         this.x = 0
         this.y = 0
         this.w = 30
@@ -59,8 +60,8 @@ export class BaseShape {
         this.classNameActive = ''
         this.classNameHandle = ''
         this.classNameResizing = ''
-        this.hasBorder=true
+        this.hasBorder = true
         this.type = type
-        this.icon=""
+        this.icon = ""
     }
 }

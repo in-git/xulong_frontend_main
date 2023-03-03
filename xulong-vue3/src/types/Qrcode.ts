@@ -9,8 +9,11 @@ export class Qrcode extends BaseShape {
     /* 二维码的大小 */
     size: number;
     bgcolor: IColor;
+    /* 里面的颜色 */
     textColor: IColor;
+    /* 边距 */
     margin: number;
+    /* 错误等级 */
     errorCorrectionLevel: string;
     constructor() {
         super(IType.QRCODE);
@@ -25,8 +28,6 @@ export class Qrcode extends BaseShape {
         this.w = this.size;
         this.h = this.size;
         this.type = IType.QRCODE
-        this.minWidth = 30
-        this.minHeight = 30
         this.lockAspectRatio = true
         this.icon = "qr-code"
     }

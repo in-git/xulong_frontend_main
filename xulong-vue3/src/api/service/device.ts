@@ -1,4 +1,4 @@
-import { IQueryParams } from '@/interface/IAxios'
+import { IQueryParams } from '@/interface/http/IAxios'
 import http from '../config/http'
 
 // 查询商品信息列表

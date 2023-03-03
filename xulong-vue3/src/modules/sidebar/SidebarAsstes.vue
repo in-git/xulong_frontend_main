@@ -1,21 +1,29 @@
 <template>
   <div class="sidebar-asstes relative">
     <div
-      class="sidebar-header flex pb-2 px-2 border-bottom align-center justify-between"
+      class="sidebar-header  flex pb-2 px-2 border-bottom align-center justify-between"
     >
-      <span class="flex align-center">
+      <span class="flex align-center  mr-2">
         <x-icon name="list"></x-icon>
         <span class="text-12 text-999">
           模板列表 [ {{ templateTabel.rows.length }}/{{ templateTabel.total }} ]
         </span>
       </span>
-      <x-icon
-        name="grid-3x3"
-        v-tooltip.left="'切换显示模式'"
-        pointer
-        bg
-        @click="viewMode = !viewMode"
-      ></x-icon>
+      <div class="flex">
+        <!-- 搜索列表 -->
+        <div v-if="!searchMode" class="flex relative">
+          <x-icon name="search" pointer bg @click="searchMode = true"></x-icon>
+          <x-icon
+            name="grid-3x3"
+            v-tooltip.left="'切换显示模式'"
+            pointer
+            bg
+            @click="viewMode = !viewMode"
+          ></x-icon>
+        </div>
+
+        <SearchTemplate v-else />
+      </div>
     </div>
     <ul class="pl-2 mt-2 template-list">
       <li
@@ -63,9 +71,10 @@
 
 <script setup lang="ts">
 import { getTemplate, listTemplate } from "@/api/service/template";
-import { IQueryParams, ITableResponse } from "@/interface/IAxios";
+import { IQueryParams, ITableResponse } from "@/interface/http/IAxiosAxios";
 import { setTemplateInfo, templateInfoConfig } from "@/plugins/template-info";
 import { onMounted, ref } from "vue";
+import SearchTemplate from "./SearchTemplate.vue";
 let infoMap = ref([
   {
     key: "templateColor",
@@ -102,7 +111,7 @@ const queryParam = ref<IQueryParams>({
 });
 /* 激活项 */
 const active = ref(-1);
-
+const searchMode = ref(false);
 /**
  * todo: 加载模板
  *
@@ -182,6 +191,7 @@ async function selectItem(item: any, key: number) {
     top: 0;
     background-color: white;
     z-index: 10;
+    height: 32px;
   }
 
   .load-more {

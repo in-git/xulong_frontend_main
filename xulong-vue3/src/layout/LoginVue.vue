@@ -89,6 +89,7 @@ const loginIn = async () => {
   var userInfo = await getUserProfile();
   loading.value = false;
   setUserInfo(userInfo.data.user);
+  location.reload()
 };
 
 /* 打开用户中心 */
