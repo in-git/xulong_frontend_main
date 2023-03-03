@@ -35,7 +35,7 @@ import {
   createSvgPath,
   createSvgRect,
 } from "@/store/events/svg.create";
-import { arrow, star, triangle } from "@/store/static/svg.path";
+import { arrow, star, triangle } from "@/data/shapes/svg.path";
 import { SvgShape } from "@/types/SvgShape";
 import { PathSvgShape } from "@/types/svg-children/PathSvgShape";
 import { createShape } from "@/store/events/shape.create";
