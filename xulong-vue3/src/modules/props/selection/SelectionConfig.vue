@@ -1,18 +1,19 @@
 <template>
   <div>
-    <div class="text-12 text-666">框内对齐</div>
-    <PositionAlign />
-    <div class="text-12 text-666">分布</div>
-    <x-list-item hasBorder class="flex">
-      <x-icon
-        :name="item.icon"
-        v-for="item in alignList"
-        @click="item.event()"
-        v-tooltip.top="item.desc"
-        class="cursor-pointer"
-        :key="item.icon"
-      ></x-icon>
-    </x-list-item>
+    <x-collapse expand title="对齐">
+      <PositionAlign />
+      <div class="text-12 text-666">分布</div>
+      <x-list-item class="flex px-2">
+        <x-icon
+          :name="item.icon"
+          v-for="item in alignList"
+          @click="item.event()"
+          v-tooltip.top="item.desc"
+          class="cursor-pointer"
+          :key="item.icon"
+        ></x-icon>
+      </x-list-item>
+    </x-collapse>
   </div>
 </template>
 

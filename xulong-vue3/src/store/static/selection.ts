@@ -53,19 +53,11 @@ export const fontFamilyList = ref([
 export const decorationList = ref([
     {
         title: "虚线",
-        value: "dashed",
-    },
-    {
-        title: "dotted",
-        value: "dotted",
+        value: "underline dotted",
     },
     {
         title: "删除线",
         value: "line-through",
-    },
-    {
-        title: "overline",
-        value: "overline",
     },
     {
         title: "下划线",

@@ -71,8 +71,9 @@
         height: fit-content;
     }
     .tooltip-bottom {
-        top: 100%;
-        left: calc(50% - 40px);
+        top: calc(100% + 5px);
+        left: calc(50%);
+        transform: translateX(-50%);
         height: fit-content;
     }
 }

@@ -1,5 +1,6 @@
 <template>
-  <div>
+  <div class="px-2">
+    <div class="text-12 text-666">框内对齐</div>
     <x-list-item :disabled="!dragBoxConfig.show" hasBorder class="flex justify-between">
       <x-icon
         :name="item.icon"

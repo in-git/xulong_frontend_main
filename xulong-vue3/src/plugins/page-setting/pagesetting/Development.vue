@@ -26,8 +26,13 @@
     </ul>
     <hr class="my-4" />
     <ul class="icon-list">
-      <li class="inline-flex flex-s">
-        <i class="bi bi-eye"></i>
+      <li
+        class="inline-flex flex-s"
+        v-for="item in iconList"
+        v-tooltip.bottom="item.desc"
+        @click="item.event"
+      >
+        <i :class="['bi', `bi-${item.icon}`]"></i>
       </li>
     </ul>
   </div>
@@ -37,6 +42,7 @@
 import { showNotepad } from "@/plugins/notepad";
 import { shapeList } from "@/store/static/shapes";
 import { stageConfig } from "@/store/static/stage";
+import { getUserInfo } from "@/store/utils/user";
 import { downloadText } from "@/utils/utils";
 import { nanoid } from "nanoid";
 import { ref } from "vue";
@@ -84,7 +90,10 @@ let actionList = ref([
 let iconList = ref([
   {
     icon: "eye",
-    desc: "查看",
+    desc: "查看用户信息",
+    event() {
+      showNotepad("简单级记事本", JSON.stringify(getUserInfo(), null, 2));
+    },
   },
 ]);
 </script>
@@ -115,7 +124,6 @@ ul.icon-list {
     height: 32px;
     background-color: #eee;
     border-radius: 4px;
-    overflow: hidden;
     cursor: pointer;
     &:hover {
       background-color: $warning;
