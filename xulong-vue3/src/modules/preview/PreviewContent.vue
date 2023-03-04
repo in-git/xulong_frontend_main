@@ -10,7 +10,7 @@
           </div>
         </div>
       </div>
-      <div class="image flex flex-s px-4 mb-2" v-loading="loading">
+      <div class="image flex-1 flex flex-s px-4 mb-2" v-loading="loading">
         <img :src="previewImageSrc" alt="" />
         <div class="preview-actions flex align-center justify-between gc-2">
           <div>
