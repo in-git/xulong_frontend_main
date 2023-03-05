@@ -23,7 +23,8 @@
         :style="selectionStyle"
         v-show="selectionConfig.show"
         ref="selection"
-      ></div>
+      >
+    </div>
 
       <!-- 拖拽容器，当框选中多个元素后显示 -->
       <div

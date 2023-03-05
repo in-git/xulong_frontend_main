@@ -25,8 +25,8 @@
         <!-- 个人中心 -->
         <div class="pr-4 relative">
           <div class="user flex flex-s cursor-pointer" @click="displayUserInfo">
-            <x-icon name="person" size="16px" v-if="!avatar"></x-icon>
-            <img :src="avatar" v-else />
+            <x-icon name="person" size="16px" v-if="!userInfo.avatar"></x-icon>
+            <img :src="userInfo.avatar" v-else />
           </div>
 
           <UserInfo v-model:show="showUserInfo" />
@@ -49,8 +49,8 @@ import { computed } from "vue";
  *
  * */
 
-const avatar = computed(() => {
-  return getUserInfo().avatar;
+const userInfo = computed(() => {
+  return getUserInfo();
 });
 const displayUserInfo = () => {
   var userInfo = getUserInfo();
