@@ -41,6 +41,7 @@ import { commandConfig } from ".";
 
 const commandInput = ref();
 const command = ref("");
+const prefixText=`旭龙物联:>`
 var floatFlag = -1;
 const commandList = ref([] as Array<string>);
 function inputFocus() {
@@ -63,12 +64,12 @@ function comfirm() {
   try {
     var res = eval(command.value);
 
-    var commandText = `旭龙物联:>` + command.value;
-    commandConfig.content.push(commandText);
-    commandList.value.push(commandText);
     if (!res) {
-      commandConfig.content.push("");
+      commandConfig.content.push(prefixText);
     } else {
+      var commandText = `旭龙物联:>` + command.value;
+      commandConfig.content.push(commandText);
+      commandList.value.push(commandText);
       commandConfig.content.push(res.toString());
     }
   } catch (error: any) {
@@ -88,17 +89,16 @@ function keydown(e: KeyboardEvent) {
       floatFlag = commandList.value.length;
     }
     if (floatFlag > 0) {
-      command.value = commandList.value[--floatFlag];
+      command.value = commandList.value[--floatFlag].replace(prefixText,"");
     }
   } else if (e.key === "ArrowDown") {
     if (floatFlag == -1) {
       floatFlag = 0;
     }
     if (floatFlag < commandList.value.length) {
-      command.value = commandList.value[floatFlag++];
+      command.value = commandList.value[floatFlag++].replace(prefixText,"");
     }
   }
-  console.log(floatFlag);
 }
 addEventListener("keydown", keydown);
 </script>
@@ -124,6 +124,7 @@ addEventListener("keydown", keydown);
     background-color: black;
     color: white;
     white-space: pre-wrap;
+    user-select: text !important;
     input {
       color: white;
       padding: 0;
