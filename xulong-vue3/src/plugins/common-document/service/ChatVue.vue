@@ -3,13 +3,13 @@
     <div
       class="text-bold flex justify-between align-center chat-title py-2 px-4"
     >
-      <div>标题</div>
+      <div>你的名字</div>
       <div class="flex">
         <x-icon name="list"></x-icon>
       </div>
     </div>
     <!-- 消息体 -->
-    <div class="chat-content flex-1 px-4 flex flex-col gr-2">
+    <div class="chat-content flex-1 px-4 flex flex-col gr-2" ref="chatContent">
       <!-- 小心内容 -->
       <div
         class="flex"
@@ -47,6 +47,7 @@
           @keydown.enter="addNewMessage"
           class="w-100"
           v-model="content"
+          v-focus
         />
       </div>
       <div class="chat-tools">
@@ -61,47 +62,68 @@ import { addMessage, getMessage } from "@/api/service/utils";
 import { RedisEnum } from "@/data/system/redis.enum";
 import { formatDate } from "@/utils/utils";
 import { nanoid } from "nanoid";
-import { onMounted, ref } from "vue";
+import { nextTick, onMounted, ref } from "vue";
 /**
  * todo: 获取用户ID
  *
  * */
-onMounted(async () => {
-  var message = await getMessage(RedisEnum.MESSAGE);
-  var { data } = message;
-  console.log(data);
-
-  if (!data) {
-    messageList.value = [];
-    return;
-  } else {
-    console.log(data);
-  }
-});
 var getID = () => {
   return nanoid().slice(0, 8);
+};
+const chatContent = ref();
+/**
+ * todo: 滑动到底部
+ *
+ * */
+const scrollToBottom = () => {
+  nextTick(() => {
+    var chatDom = chatContent.value as HTMLElement;
+    chatDom.scrollTo({
+      top: chatDom.scrollHeight,
+    });
+  });
 };
 const username = getID();
 const messageList = ref([] as Array<any>);
 const content = ref("");
-
+onMounted(async () => {
+  getNewMessage();
+});
+/**
+ * todo: 获取新消息
+ *
+ * */
+const getNewMessage = async () => {
+  var message = await getMessage(RedisEnum.MESSAGE);
+  var { data } = message;
+  if (!data) {
+    messageList.value = [];
+    return;
+  } else {
+    messageList.value = JSON.parse(data);
+  }
+  scrollToBottom();
+};
 /**
  * todo: 添加新的消息
  *
  * */
 const addNewMessage = async () => {
   if (!content.value) return;
+
   messageList.value.push({
-    username: getID(),
+    username,
     content: content.value,
     time: formatDate(new Date()),
   });
-  content.value = "";
   var result = await addMessage({
     keyword: RedisEnum.MESSAGE,
     content: JSON.stringify(messageList.value),
   });
-  console.log(result);
+  if (result.code === 200) {
+    getNewMessage();
+    content.value = "";
+  }
 };
 </script>
 
