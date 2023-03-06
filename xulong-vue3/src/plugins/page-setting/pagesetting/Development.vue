@@ -1,5 +1,5 @@
 <template>
-  <div class="development relative">
+  <div class="development">
     <div class="pt-2">
       <ListHorizontal title="导出JSON">
         <ul class="actions-list">
@@ -33,7 +33,11 @@
       <IconListVue bg="var(--pink)" :icon-list="storeList"></IconListVue>
     </ListHorizontal>
 
-    <ComfirmBox v-bind="comfirmBox" v-model:show="comfirmBox.show"></ComfirmBox>
+    <ComfirmBox
+      :desc="comfirmBox.desc"
+      :comfirm="comfirmBox.confirm"
+      v-model:show="comfirmBox.show"
+    ></ComfirmBox>
   </div>
 </template>
 
@@ -53,6 +57,7 @@ const comfirmBox = ref({
   show: false,
   confirm: null as any,
   title: "",
+  desc: "",
 });
 let actionList = ref([
   {
@@ -117,7 +122,7 @@ let storeList = ref([
     event() {
       // deleteUserInfo();
       comfirmBox.value.show = true;
-      comfirmBox.value.title = "将会清除所有用户数据";
+      comfirmBox.value.desc = "将会清除所有用户信息";
       comfirmBox.value.confirm = deleteUserInfo;
     },
   },
@@ -125,8 +130,7 @@ let storeList = ref([
     icon: "terminal-x",
     desc: "重置系统",
     event() {
-      comfirmBox.value.title = "将会清除所有系统设置";
-
+      comfirmBox.value.desc = "将会清除所有系统设置";
       comfirmBox.value.confirm = function () {
         localStorage.setItem("system", "");
       };

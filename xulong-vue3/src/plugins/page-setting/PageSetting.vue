@@ -1,17 +1,18 @@
 <template>
-  <div class="setting-logo" @click="pageSetting = true">
+  <div class="setting-logo"  @click="pageSetting = true">
     <x-icon name="gear-fill" pointer size="24px"></x-icon>
   </div>
 
   <x-drag
     class="setting-page shadow"
+    id="setting-page"
     title="设置中心"
     icon="gear"
     @onClose="pageSetting = false"
     v-if="pageSetting"
   >
-    <div class="mt-2 px-2">
-      <x-tab v-model:index="tab" :data="tabbar">
+    <div class="px-2 h-100">
+      <x-tab v-model:index="tab" :data="tabbar" class="h-100">
         <div data-tab="1">
           <Development class="mt-2 px-2" />
         </div>
