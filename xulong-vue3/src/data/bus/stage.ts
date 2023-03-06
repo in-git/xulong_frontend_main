@@ -1,6 +1,7 @@
 import { showNotepad } from './../../plugins/notepad/index';
 import { ref, reactive, nextTick } from 'vue';
 import { IStage, IColor, IDeviceColor } from '@/interface/shape/IStage';
+import { nanoid } from 'nanoid';
 export const stageConfig = ref<IStage>({
     w: 240,
     h: 128,
@@ -15,7 +16,7 @@ export const stageConfig = ref<IStage>({
     showSize: true,
     ghostHandle: false,
     deviceColor: IDeviceColor.BWR,
-    name: "模板标题",
+    name: nanoid().slice(0, 8),
     templateResolution: "",
     /* 需要删除 */
     templateColor: IColor.WHITE,
