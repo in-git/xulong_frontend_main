@@ -1,51 +1,51 @@
 <template>
   <div class="development relative">
-    <div class="my-2 text-999">
-      <x-icon name="filetype-json"></x-icon>
-      <span class="text-12"> 导出画布JSON </span>
+    <div class="pt-2">
+      <ListHorizontal title="导出JSON">
+        <ul class="actions-list">
+          <li
+            class="flex justify-between align-center py-2 mb-1 pl-4"
+            v-for="item in actionList"
+          >
+            <div class="text-12">{{ item.text }}</div>
+            <div class="actions">
+              <x-icon
+                name="eye"
+                v-tooltip.top="'查看'"
+                @click="item.lookup()"
+              ></x-icon>
+              <x-icon
+                name="cloud-download"
+                v-tooltip.top="'下载'"
+                @click="item.download()"
+              ></x-icon>
+            </div>
+          </li>
+        </ul>
+      </ListHorizontal>
     </div>
-    <ul class="actions-list">
-      <li
-        class="flex justify-between align-center py-2 mb-1 pl-4"
-        v-for="item in actionList"
-      >
-        <div class="text-12">{{ item.text }}</div>
-        <div class="actions">
-          <x-icon
-            name="eye"
-            v-tooltip.top="'查看'"
-            @click="item.lookup()"
-          ></x-icon>
-          <x-icon
-            name="cloud-download"
-            v-tooltip.top="'下载'"
-            @click="item.download()"
-          ></x-icon>
-        </div>
-      </li>
-    </ul>
     <hr class="my-4" />
-    <ul class="icon-list">
-      <li
-        class="inline-flex flex-s"
-        v-for="item in iconList"
-        v-tooltip.bottom="item.desc"
-        @click="item.event"
-      >
-        <i :class="['bi', `bi-${item.icon}`]"></i>
-      </li>
-    </ul>
+    <ListHorizontal title="信息查看">
+      <IconListVue :icon-list="infoList"></IconListVue>
+    </ListHorizontal>
+    <hr class="my-4" style="background-color: var(--pink);height:2px" />
+    <ListHorizontal title="清空缓存" title-color="var(--pink)">
+      <IconListVue bg="var(--pink)" :icon-list="storeList"></IconListVue>
+    </ListHorizontal>
   </div>
 </template>
 
 <script setup lang="ts">
 import { showNotepad } from "@/plugins/notepad";
 import { shapeList } from "@/data/bus/shapes";
-import { stageConfig } from "@/data/bus/stage"
-import { getUserInfo } from "@/store/utils/user";
+import { stageConfig } from "@/data/bus/stage";
+import { clearToken, deleteUserInfo, getUserInfo } from "@/store/utils/user";
 import { downloadText } from "@/utils/utils";
 import { nanoid } from "nanoid";
 import { ref } from "vue";
+import { tips } from "@/data/system/tips";
+import ListHorizontal from "@/modules/components/ListHorizontal/ListHorizontal.vue";
+import IconListVue from "@/modules/components/IconList/IconList.vue";
 
 let actionList = ref([
   {
@@ -87,18 +87,46 @@ let actionList = ref([
     },
   },
 ]);
-let iconList = ref([
+let infoList = ref([
   {
-    icon: "eye",
+    icon: "person",
     desc: "查看用户信息",
     event() {
       showNotepad("简单级记事本", JSON.stringify(getUserInfo(), null, 2));
+    },
+  },
+  {
+    icon: "info-circle",
+    desc: "查看快捷键提示",
+    event() {
+      showNotepad("快捷键提示", tips);
+    },
+  },
+]);
+let storeList = ref([
+  {
+    icon: "person-fill-x",
+    desc: "删除用户信息",
+    event() {
+      deleteUserInfo();
+    },
+  },
+  {
+    icon: "terminal-x",
+    desc: "重置系统",
+    event() {
+      localStorage.setItem("system","")
     },
   },
 ]);
 </script>
 
 <style lang="scss" scoped>
+.development {
+  .left-title {
+    width: 80px;
+  }
+}
 ul.actions-list {
   li {
     background-color: #f8f8f8;
@@ -115,19 +143,6 @@ ul.actions-list {
       .actions {
         display: initial;
       }
-    }
-  }
-}
-ul.icon-list {
-  li {
-    width: 32px;
-    height: 32px;
-    background-color: #eee;
-    border-radius: 4px;
-    cursor: pointer;
-    &:hover {
-      background-color: $warning;
-      color: white;
     }
   }
 }

@@ -37,6 +37,9 @@ import PluginVue from "./PluginVue.vue";
 import { showNotepad } from "@/plugins/notepad";
 import { tips } from "@/data/system/tips";
 import { loadResolution, loadTemplate } from "./init";
+import { toggleTips } from "@/store/utils/system";
+import { systemStore } from "@/store/modules/system";
+import { storeToRefs } from "pinia";
 
 onMounted(async () => {
   /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
@@ -47,7 +50,10 @@ onMounted(async () => {
 const leftFlex = ref(300);
 const rightFlex = ref(300);
 
-showNotepad("快捷键提示", tips);
+if (storeToRefs(systemStore()).showTips.value) {
+  showNotepad("快捷键提示", tips);
+  toggleTips(false);
+}
 </script>
 
 <style lang="scss" scoped>
