@@ -62,11 +62,12 @@ function scrollToBottom() {
 function comfirm() {
   try {
     var res = eval(command.value);
+
     var commandText = `旭龙物联:>` + command.value;
     commandConfig.content.push(commandText);
     commandList.value.push(commandText);
     if (!res) {
-      commandConfig.content.push("undefined");
+      commandConfig.content.push("");
     } else {
       commandConfig.content.push(res.toString());
     }
