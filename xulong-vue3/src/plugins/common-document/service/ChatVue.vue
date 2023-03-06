@@ -5,6 +5,13 @@
     >
       <div>你的名字</div>
       <div class="flex">
+        <x-icon
+          name="trash"
+          pointer
+          bg
+          v-tooltip.top="'清空所有消息'"
+          color="var(--pink)"
+        />
         <x-icon name="list"></x-icon>
       </div>
     </div>
@@ -58,7 +65,7 @@
 </template>
 
 <script setup lang="ts">
-import { addMessage, getMessage } from "@/api/service/utils";
+import { addFromRedis, getFromRedis } from "@/api/service/utils";
 import { RedisEnum } from "@/data/system/redis.enum";
 import { formatDate } from "@/utils/utils";
 import { nanoid } from "nanoid";
@@ -94,7 +101,7 @@ onMounted(async () => {
  *
  * */
 const getNewMessage = async () => {
-  var message = await getMessage(RedisEnum.MESSAGE);
+  var message = await getFromRedis(RedisEnum.MESSAGE);
   var { data } = message;
   if (!data) {
     messageList.value = [];
@@ -116,7 +123,7 @@ const addNewMessage = async () => {
     content: content.value,
     time: formatDate(new Date()),
   });
-  var result = await addMessage({
+  var result = await addFromRedis({
     keyword: RedisEnum.MESSAGE,
     content: JSON.stringify(messageList.value),
   });

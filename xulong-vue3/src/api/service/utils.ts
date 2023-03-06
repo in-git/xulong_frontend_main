@@ -81,7 +81,7 @@ type KV = {
     keyword: RedisEnum,
     content: string
 }
-export const addMessage = (data: KV) => {
+export const addFromRedis = (data: KV) => {
     return http.request({
         url: "/v2/sys/api/redis",
         method: "post",
@@ -94,9 +94,17 @@ export const addMessage = (data: KV) => {
  * todo: 从服务器获取消息
  *
  * */
-export const getMessage = (keyword: RedisEnum) => {
+export const getFromRedis = (keyword: RedisEnum) => {
     return http.request({
         url: `v2/sys/api/redis?keyword=${keyword}`,
         method: "get",
     });
+}
+
+/**
+ * todo: 删除一个消息
+ *
+ * */
+export const func = ()=>{
+
 }
