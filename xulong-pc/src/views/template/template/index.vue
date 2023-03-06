@@ -170,6 +170,14 @@
             @click="updateTemplateData(scope.row)"
             >{{ t["绘制"] }}</el-button
           >
+          <el-button
+            size="mini"
+            type="text"
+            style="color: #ffba08"
+            @click="newSystem(scope.row)"
+          >
+            绘制[新]</el-button
+          >
         </template>
       </el-table-column>
     </el-table>
@@ -354,6 +362,9 @@ export default {
     this.listResolution();
   },
   methods: {
+    newSystem(row){
+      location.href=`http://127.0.0.1:5173/${row.templateId}`
+    },
     /* 获取所有尺寸 */
     listResolution() {
       listResolution().then((res) => {
@@ -525,7 +536,7 @@ export default {
 };
 </script>
 <style scoped>
-*{
+* {
   white-space: nowrap;
 }
 </style>

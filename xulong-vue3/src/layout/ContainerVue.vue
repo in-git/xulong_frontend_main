@@ -35,11 +35,17 @@ import { showPreview, showLogin } from "./bus";
 import LoginVue from "./LoginVue.vue";
 import PluginVue from "./PluginVue.vue";
 import { showNotepad } from "@/plugins/notepad";
-import { tips } from '@/data/system/tips';
+import { tips } from "@/data/system/tips";
+import { loadResolution, loadTemplate } from "./init";
+
+/* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
+loadResolution();
+loadTemplate();
+
 const leftFlex = ref(300);
 const rightFlex = ref(300);
 
-showNotepad("快捷键提示",tips)
+showNotepad("快捷键提示", tips);
 </script>
 
 <style lang="scss" scoped>

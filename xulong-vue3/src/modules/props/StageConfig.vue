@@ -114,56 +114,13 @@ import {
   fullscreenLoading,
   showFullscreenLoading,
 } from "@/plugins/fullscreen-loading";
+import { resolutionlist } from '@/layout/init';
 var stage = ref({
   w: 0,
 });
 
-const resolutionlist = ref([] as any);
 
-onMounted(async () => {
-  await loadResolution();
-  loadTemplate();
-});
 
-/**
- * todo: 加载价签尺寸列表
- *
- * */
-const loadResolution = async () => {
-  stage.value.w = stageConfig.value.w;
-  var token = getToken();
-  if (!token) return;
-  var list = await listResolution();
-
-  if (list.code === 200) {
-    list.rows.forEach((item: any) => {
-      resolutionlist.value.push({
-        title: item.description,
-        ...item,
-        value: item.resolutionId,
-      });
-    });
-  }
-};
-
-/**
- * todo: 根据路由ID加载外部的模板
- *
- * */
-const loadTemplate = () => {
-  var url = new URL(location.href);
-  var id = url.pathname.replace("/", "");
-  /* 如果存在模板就加载模板，否则加载本地模板 */
-  if (id) {
-  } else {
-    /* 加载本地模板 */
-    if (resolutionlist.value.length === 0) return;
-    var { width, height, scale,resolutionId } = resolutionlist.value[0];
-    setStageSize(width, height, Number(scale));
-    setStageInfo(resolutionId)
-  }
-  fullscreenLoading.value = false;
-};
 /* 对输入的宽度进行校验 */
 const changeWidth = (value: number) => {
   if (value <= 100 || value > 1500) {

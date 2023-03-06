@@ -11,7 +11,7 @@
       </div>
       <div class="flex align-center">
         <span>
-          <input type="text"  v-model="stageConfig.name" v-noPaste/>
+          <input type="text" v-model="stageConfig.name" v-noPaste />
         </span>
         <x-icon
           pointer
@@ -25,8 +25,12 @@
         <!-- 个人中心 -->
         <div class="pr-4 relative">
           <div class="user flex flex-s cursor-pointer" @click="displayUserInfo">
-            <x-icon name="person" size="16px" v-if="!userInfo.avatar"></x-icon>
-            <img :src="userInfo.avatar" v-else />
+            <x-icon
+              name="person"
+              size="16px"
+              v-if="!userInfo || !imageError"
+            ></x-icon>
+            <img :src="userInfo.avatar" v-else @error="imageError = true" />
           </div>
 
           <UserInfo v-model:show="showUserInfo" />
@@ -41,14 +45,14 @@ import UserInfo from "@/modules/header/UserInfo.vue";
 import { getToken } from "@/store/utils/user";
 import { getUserInfo } from "@/store/utils/user";
 import { showLogin, showUserInfo } from "./bus";
-import { stageConfig } from "@/data/bus/stage"
+import { stageConfig } from "@/data/bus/stage";
 import { nanoid } from "nanoid";
-import { computed } from "vue";
+import { computed, ref } from "vue";
 /**
  * todo: 打开用户信息,如果登陆了，就显示用户信息，否则提示登陆
  *
  * */
-
+const imageError = ref(false);
 const userInfo = computed(() => {
   return getUserInfo();
 });
