@@ -57,13 +57,27 @@
 </template>
 
 <script setup lang="ts">
+import { addMessage, getMessage } from "@/api/service/utils";
+import { RedisEnum } from "@/data/system/redis.enum";
 import { formatDate } from "@/utils/utils";
 import { nanoid } from "nanoid";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 /**
  * todo: 获取用户ID
  *
  * */
+onMounted(async () => {
+  var message = await getMessage(RedisEnum.MESSAGE);
+  var { data } = message;
+  console.log(data);
+
+  if (!data) {
+    messageList.value = [];
+    return;
+  } else {
+    console.log(data);
+  }
+});
 var getID = () => {
   return nanoid().slice(0, 8);
 };
@@ -75,7 +89,7 @@ const content = ref("");
  * todo: 添加新的消息
  *
  * */
-const addNewMessage = () => {
+const addNewMessage = async () => {
   if (!content.value) return;
   messageList.value.push({
     username: getID(),
@@ -83,6 +97,11 @@ const addNewMessage = () => {
     time: formatDate(new Date()),
   });
   content.value = "";
+  var result = await addMessage({
+    keyword: RedisEnum.MESSAGE,
+    content: JSON.stringify(messageList.value),
+  });
+  console.log(result);
 };
 </script>
 
@@ -101,6 +120,7 @@ const addNewMessage = () => {
       width: fit-content;
       border-radius: $radius-small;
       line-height: 32px;
+      user-select: initial !important;
     }
     .message-time {
       zoom: 0.8;
