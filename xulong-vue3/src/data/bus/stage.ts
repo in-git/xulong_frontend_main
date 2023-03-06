@@ -1,5 +1,5 @@
 import { showNotepad } from './../../plugins/notepad/index';
-import { ref, reactive, nextTick } from 'vue';
+import { ref, nextTick } from 'vue';
 import { IStage, IColor, IDeviceColor } from '@/interface/shape/IStage';
 import { nanoid } from 'nanoid';
 export const stageConfig = ref<IStage>({
