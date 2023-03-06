@@ -26,6 +26,9 @@
     <Toast />
     <!-- 动态组件 -->
     <DynamicShape />
+
+    <!-- 共享文档 -->
+    <CommonDocument />
   </div>
 </template>
 

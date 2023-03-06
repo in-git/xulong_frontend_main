@@ -1,5 +1,9 @@
 <template>
-  <div class="list-item align-center" :class="klass">
+  <div
+    class="list-item align-center"
+    :class="klass"
+    :style="{ borderRadius: radius }"
+  >
     <slot></slot>
   </div>
 </template>
@@ -11,11 +15,16 @@ import { computed } from "vue";
 const props = defineProps({
   disabled: Boolean,
   hasBorder: Boolean,
+  active: Boolean,
+  radius: String,
+  pointer: Boolean,
 });
 const klass = computed(() => {
   return [
     filterBoolean(props.disabled, "list-item-disabled"),
     filterBoolean(props.hasBorder, "list-item-border"),
+    filterBoolean(props.active, "list-item-active"),
+    filterBoolean(props.pointer, "cursor-pointer"),
   ];
 });
 </script>
@@ -33,7 +42,8 @@ export default {
 .list-item {
   line-height: $item-height;
   font-size: 12px;
-  white-space:initial ;
+  white-space: initial;
+  border: 1px solid transparent;
   border: 1px solid transparent;
 }
 .list-item-disabled {
@@ -44,5 +54,9 @@ export default {
 }
 .list-item-border {
   border-bottom: 1px solid #eee;
+}
+.list-item-active {
+  background-color: $primary;
+  color: white;
 }
 </style>

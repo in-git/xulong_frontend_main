@@ -1,6 +1,9 @@
 <template>
   <div class="user-info pb-2" v-if="show && !!userInfo" v-draggable="true">
-    <div class="px-4 pt-4 pb-4 h-100 flex flex-col gr-2 text-center" data-drag>
+    <div
+      class="px-4 pt-4 pb-4 h-100 flex flex-col gr-2 text-center base-info"
+      data-drag
+    >
       <div class="avatar cursor-pointer flex flex-s" @click="updloadAvatar">
         <img
           :src="userInfo.avatar"
@@ -28,8 +31,19 @@
         <div class="text-666 text-12">{{ userInfo.telephone }}</div>
       </div>
     </div>
+    <div class="mt-4 mb-3 px-2">
+      <x-list-item class="files-share px-4">
+        <div
+          class="flex justify-between align-center"
+          @click="openCommonDocument"
+        >
+          <span class="text-666"> 文件共享中心 </span>
+          <x-icon name="arrow-right"></x-icon>
+        </div>
+      </x-list-item>
+    </div>
     <div class="divider mb-4"></div>
-    <div class="flex px-4">
+    <div class="flex px-2">
       <div class="flex-1 text-12 logout" @click="exit">退出登陆</div>
       <div class="link flex-1" @click="onClose">
         <div class="text-12">关闭窗口</div>
@@ -40,18 +54,26 @@
 
 <script setup lang="ts">
 import { uploadAvatar } from "@/api/service/user";
+import { commonDocument } from "@/plugins/common-document";
 import { toast } from "@/plugins/toast";
 import { deleteUserInfo, getUserInfo } from "@/store/utils/user";
 import { useUploadFile } from "@/utils/file";
 import { isImage } from "@/utils/reg";
 import { computed, ref } from "vue";
-
+/**
+ * todo:
+ *
+ * */
+const openCommonDocument = () => {
+  emits("update:show", false);
+  commonDocument.value = true;
+};
 const showAvatar = ref(true);
 const userInfo = computed(() => {
   return getUserInfo();
 });
 const emits = defineEmits(["update:show"]);
-const props = defineProps({
+defineProps({
   show: Boolean,
 });
 /**
@@ -85,6 +107,18 @@ const exit = () => {
 
 <style lang="scss" scoped>
 .user-info {
+  .files-share {
+    cursor: pointer;
+    &:hover {
+      background-color: $primary;
+      * {
+        color: white;
+      }
+    }
+  }
+  .base-info {
+    background-color: #efefef;
+  }
   position: absolute;
   top: calc(100% + 16px);
   border-radius: $radius-small;
@@ -147,12 +181,8 @@ const exit = () => {
     width: 100%;
     display: inline-block;
     cursor: pointer;
-    border-bottom-left-radius: 4px;
-    border-top-left-radius: 4px;
   }
   .link {
-    border-bottom-right-radius: 4px;
-    border-top-right-radius: 4px;
     text-align: center;
     line-height: 24px;
     white-space: nowrap;
