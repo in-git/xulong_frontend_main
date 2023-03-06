@@ -15,13 +15,12 @@
       ></x-icon>
     </div>
     <div class="cmd-content flex-1">
-      <div v-for="item in commandConfig.content">
+      <div v-for="item in commandConfig.content" class="text-14">
         {{ item }}
       </div>
       <div class="flex">
         <div class="flex align-center">
-          <span class="text-nowrap">旭龙物联:</span>
-          <x-icon name="chevron-right" size="12px"></x-icon>
+          <span class="text-nowrap text-14">旭龙物联:></span>
         </div>
         <input
           ref="commandInput"
@@ -63,8 +62,9 @@ function scrollToBottom() {
 function comfirm() {
   try {
     var res = eval(command.value);
-    commandConfig.content.push(command.value);
-    commandList.value.push(command.value);
+    var commandText = `旭龙物联:>` + command.value;
+    commandConfig.content.push(commandText);
+    commandList.value.push(commandText);
     if (!res) {
       commandConfig.content.push("undefined");
     } else {
@@ -125,6 +125,10 @@ addEventListener("keydown", keydown);
     white-space: pre-wrap;
     input {
       color: white;
+      padding: 0;
+      outline: none;
+      border: none;
+      font-size: 14px;
     }
   }
 }
