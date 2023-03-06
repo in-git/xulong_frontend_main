@@ -28,10 +28,12 @@
     <ListHorizontal title="信息查看">
       <IconListVue :icon-list="infoList"></IconListVue>
     </ListHorizontal>
-    <hr class="my-4" style="background-color: var(--pink);height:2px" />
+    <hr class="my-4" style="background-color: var(--pink); height: 2px" />
     <ListHorizontal title="清空缓存" title-color="var(--pink)">
       <IconListVue bg="var(--pink)" :icon-list="storeList"></IconListVue>
     </ListHorizontal>
+
+    <ComfirmBox v-bind="comfirmBox" v-model:show="comfirmBox.show"></ComfirmBox>
   </div>
 </template>
 
@@ -39,14 +41,19 @@
 import { showNotepad } from "@/plugins/notepad";
 import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
-import { clearToken, deleteUserInfo, getUserInfo } from "@/store/utils/user";
+import { deleteUserInfo, getUserInfo } from "@/store/utils/user";
 import { downloadText } from "@/utils/utils";
 import { nanoid } from "nanoid";
 import { ref } from "vue";
 import { tips } from "@/data/system/tips";
-import ListHorizontal from "@/modules/components/ListHorizontal/ListHorizontal.vue";
-import IconListVue from "@/modules/components/IconList/IconList.vue";
-
+import ListHorizontal from "@/modules/components/list-horizontal/ListHorizontal.vue";
+import IconListVue from "@/modules/components/icon-list/IconList.vue";
+import ComfirmBox from "@/modules/components/comfirm-box/ComfirmBox.vue";
+const comfirmBox = ref({
+  show: false,
+  confirm: null as any,
+  title: "",
+});
 let actionList = ref([
   {
     text: "所有JSON",
@@ -108,14 +115,21 @@ let storeList = ref([
     icon: "person-fill-x",
     desc: "删除用户信息",
     event() {
-      deleteUserInfo();
+      // deleteUserInfo();
+      comfirmBox.value.show = true;
+      comfirmBox.value.title = "将会清除所有用户数据";
+      comfirmBox.value.confirm = deleteUserInfo;
     },
   },
   {
     icon: "terminal-x",
     desc: "重置系统",
     event() {
-      localStorage.setItem("system","")
+      comfirmBox.value.title = "将会清除所有系统设置";
+      comfirmBox.value.show = true;
+      comfirmBox.value.confirm = () => {
+        localStorage.setItem("system", "");
+      };
     },
   },
 ]);

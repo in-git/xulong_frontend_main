@@ -45,12 +45,13 @@ export class TextShape extends BaseShape {
     constructor() {
         super(IType.TEXT);
         this.text = "文本输入"
-        this.bgcolor = IColor.WHITE
+        this.bgcolor = IColor.TRASNPARENT
         this.fontSize = 12
         this.textColor = IColor.BLACK
         this.edit = false
         this.lineHeight = 14
         this.overflow = true
+        this.hasBorder=false
         this.wrap = "normal"
         this.fontStyle = "normal"
         this.decoration = "none"
