@@ -30,7 +30,7 @@ import ContentVue from "../modules/container/ContentVue.vue";
 import PreviewVue from "./PreviewVue.vue";
 import SidebarVue from "./SidebarVue.vue";
 import PropsVue from "./PropsVue.vue";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import { showPreview, showLogin } from "./bus";
 import LoginVue from "./LoginVue.vue";
 import PluginVue from "./PluginVue.vue";
@@ -38,9 +38,11 @@ import { showNotepad } from "@/plugins/notepad";
 import { tips } from "@/data/system/tips";
 import { loadResolution, loadTemplate } from "./init";
 
-/* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
-loadResolution();
-loadTemplate();
+onMounted(async () => {
+  /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
+  await loadResolution();
+  loadTemplate();
+});
 
 const leftFlex = ref(300);
 const rightFlex = ref(300);

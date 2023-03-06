@@ -132,4 +132,7 @@ export default {
     }
   }
 }
+pre{
+  white-space:pre-wrap;
+}
 </style>

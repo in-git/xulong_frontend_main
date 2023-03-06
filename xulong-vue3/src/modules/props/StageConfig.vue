@@ -7,7 +7,7 @@
           title="宽"
           :disabled="!stageConfig.customSize"
           @onChange="changeWidth"
-          :value="stage.w"
+          v-model:value="stageConfig.w"
         ></x-number-input>
         <x-number-input
           title="高"
@@ -108,12 +108,6 @@ import {
   deviceColorList,
 } from "@/data/system/selection";
 import { onMounted, ref, watch } from "vue";
-import { listResolution } from "@/api/service/device";
-import { getToken } from "@/store/utils/user";
-import {
-  fullscreenLoading,
-  showFullscreenLoading,
-} from "@/plugins/fullscreen-loading";
 import { resolutionlist } from '@/layout/init';
 var stage = ref({
   w: 0,
