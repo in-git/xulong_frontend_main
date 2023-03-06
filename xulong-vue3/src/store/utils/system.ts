@@ -96,3 +96,8 @@ const findById = (arr: Array<INavType>, id: string): any => {
         }
     })
 }
+
+
+export const toggleTips = (flag: boolean) => {
+    storeToRefs(systemStore()).showTips.value = flag
+}

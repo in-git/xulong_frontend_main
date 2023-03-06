@@ -38,7 +38,7 @@ export const systemStore = defineStore("system", {
             ],
 
             /* 开局提示信息 */
-            showTips: false
+            showTips: true
         };
     },
     persist: true,
