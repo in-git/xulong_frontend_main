@@ -53,6 +53,7 @@ import { tips } from "@/data/system/tips";
 import ListHorizontal from "@/modules/components/list-horizontal/ListHorizontal.vue";
 import IconListVue from "@/modules/components/icon-list/IconList.vue";
 import ComfirmBox from "@/modules/components/comfirm-box/ComfirmBox.vue";
+import { commandConfig, setCommand } from '@/plugins/command';
 const comfirmBox = ref({
   show: false,
   confirm: null as any,
@@ -112,6 +113,13 @@ let infoList = ref([
     desc: "查看快捷键提示",
     event() {
       showNotepad("快捷键提示", tips);
+    },
+  },
+  {
+    icon: "command",
+    desc: "命令行",
+    event() {
+      setCommand("")
     },
   },
 ]);
