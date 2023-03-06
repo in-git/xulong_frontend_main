@@ -7,7 +7,12 @@
   >
     <div class="cmd-header flex justify-between px-2 align-center" data-drag>
       <div><x-icon name="command"></x-icon> <span>管理员</span></div>
-      <x-icon name="x-lg" pointer bg></x-icon>
+      <x-icon
+        @click.stop="commandConfig.show = false"
+        name="x-lg"
+        pointer
+        bg
+      ></x-icon>
     </div>
     <div class="cmd-content flex-1">
       <div v-for="item in commandConfig.content">
@@ -32,29 +37,69 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { nextTick, ref } from "vue";
 import { commandConfig } from ".";
 
 const commandInput = ref();
 const command = ref("");
+var floatFlag = -1;
+const commandList = ref([] as Array<string>);
 function inputFocus() {
   var dom = commandInput.value as HTMLInputElement;
   dom.focus();
 }
+
+/**
+ * todo: 滑动到底部
+ *
+ * */
+function scrollToBottom() {
+  var cmdContent = document.querySelector(".cmd-content");
+  cmdContent?.scrollTo({
+    top: cmdContent.scrollHeight,
+  });
+}
+/* 按下确定 */
 function comfirm() {
   try {
     var res = eval(command.value);
+    commandConfig.content.push(command.value);
+    commandList.value.push(command.value);
     if (!res) {
       commandConfig.content.push("undefined");
     } else {
-      commandConfig.content.push(res);
+      commandConfig.content.push(res.toString());
     }
   } catch (error: any) {
     console.log("error=", error);
     commandConfig.content.push(error);
   }
   command.value = "";
+  nextTick(() => {
+    scrollToBottom();
+  });
 }
+
+/* 按下上下左右 */
+function keydown(e: KeyboardEvent) {
+  if (e.key === "ArrowUp") {
+    if (floatFlag == -1) {
+      floatFlag = commandList.value.length;
+    }
+    if (floatFlag > 0) {
+      command.value = commandList.value[--floatFlag];
+    }
+  } else if (e.key === "ArrowDown") {
+    if (floatFlag == -1) {
+      floatFlag = 0;
+    }
+    if (floatFlag < commandList.value.length) {
+      command.value = commandList.value[floatFlag++];
+    }
+  }
+  console.log(floatFlag);
+}
+addEventListener("keydown", keydown);
 </script>
 
 <style lang="scss" scoped>
@@ -64,13 +109,17 @@ function comfirm() {
   height: 300px;
   left: 10%;
   top: 30%;
+
   .cmd-header {
     background-color: white;
-    border: 1px solid #000;
+    border: 1px solid #999;
     border-bottom: none;
     height: 32px;
+    position: sticky;
+    top: 0;
   }
   .cmd-content {
+    overflow-y: auto;
     background-color: black;
     color: white;
     white-space: pre-wrap;

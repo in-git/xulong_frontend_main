@@ -3,8 +3,8 @@ export const commandConfig = reactive({
     show: false,
     content: [
         `
-Microsoft Windows [版本 10.0.19045.2604]
-(c) Microsoft Corporation。保留所有权利。
+谷歌浏览器 [版本 10.0.19045.2604]
+支持浏览器的所有命令
         `
     ] as Array<string>
 })
