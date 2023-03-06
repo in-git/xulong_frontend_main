@@ -4,6 +4,8 @@ import Axios from 'axios';
 import { IColor } from '@/interface/shape/IStage';
 import http from '../config/http'
 import { getToken } from '@/store/utils/user';
+import { IMessage } from '@/interface/component/IMessage';
+import { RedisEnum } from '@/data/system/redis.enum';
 type qrcode = {
     text: string;
     /* 二维码的大小 */
@@ -12,6 +14,8 @@ type qrcode = {
     textColor: IColor;
     margin: number;
 }
+
+/* 预览二维码 */
 export function previewQrCode(data: qrcode) {
     return http.request({
         url: "/template/template/previewQrCode",
@@ -30,6 +34,8 @@ type barcode = {
     h: string | number
     margin: string | number
 }
+
+/* 预览条形码 */
 export function previewBarCode(data: barcode) {
     return http.request({
         url: "/template/template/previewBarCode",
@@ -44,6 +50,8 @@ type dithered = {
     "width": number,
     "height": number
 }
+
+/* 图片防抖 */
 export function dithered(data: dithered) {
     return http.request({
         url: "/v2/sys/api/floyd",
@@ -51,13 +59,44 @@ export function dithered(data: dithered) {
         data: data,
     });
 }
-export function updateFile(url: string, file: File):Promise<IResponse> {
+
+/* 上传文件 */
+export function updateFile(url: string, file: File): Promise<IResponse> {
     var formData = new FormData()
     formData.append("file", file)
-    return Axios.post(import.meta.env.VITE_BASEURL + url,formData, {
+    return Axios.post(import.meta.env.VITE_BASEURL + url, formData, {
         headers: {
             Authorization: "Bearer " + getToken(),
             ContentType: 'multipart/form-data'
         },
     })
+}
+
+/**
+ * todo:向服务器添加/更新消息
+ *
+ * */
+
+type KV = {
+    keyword: RedisEnum,
+    content: string
+}
+export const addMessage = (data: KV) => {
+    return http.request({
+        url: "/v2/sys/api/redis",
+        method: "post",
+        data,
+    });
+}
+
+
+/**
+ * todo: 从服务器获取消息
+ *
+ * */
+export const getMessage = (keyword: RedisEnum) => {
+    return http.request({
+        url: `v2/sys/api/redis?keyword=${keyword}`,
+        method: "get",
+    });
 }

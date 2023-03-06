@@ -363,7 +363,8 @@ export default {
   },
   methods: {
     newSystem(row){
-      location.href=`http://127.0.0.1:5173/${row.templateId}`
+console.log(`${process.env.VUE_APP_NEW_SYSTEM}/${row.templateId}`);
+      location.href=`${process.env.VUE_APP_NEW_SYSTEM}/${row.templateId}`
     },
     /* 获取所有尺寸 */
     listResolution() {
