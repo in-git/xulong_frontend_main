@@ -1,29 +1,44 @@
 <template>
   <div class="flex justify-between w-100">
     <div class="text-12 text-999 flex flex-s">{{ title }}</div>
-    <div class="x-dropdown cursor-pointer relative" v-clickoutside="close" >
-      <div class="w-100 flex justify-between align-center drop-header " @click="show = true">
-        <span class="text-12 text-333 dropdown-title" v-if="list">{{ list[active].title }}</span>
+    <div class="x-dropdown cursor-pointer relative" v-clickoutside="close">
+      <div
+        class="w-100 flex justify-between align-center drop-header"
+        @click="show = true"
+      >
+        <span class="text-12 text-333 dropdown-title" v-if="list">
+          {{ currentTitle?.title }}
+        </span>
         <x-icon name="caret-down-fill"></x-icon>
       </div>
       <ul v-if="show" class="dropdown-list" v-show="!!list">
         <li
-          v-for="item,key in list"
+          v-for="(item, key) in list"
           class="px-4 text-12"
-          @click="onSelect(item,key)"
+          @click="onSelect(item, key)"
           :key="item.title"
-        >{{ item.title }}</li>
+        >
+          {{ item.title }}
+        </li>
       </ul>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 const emits = defineEmits(["onChange", "update:value"]);
 const show = ref(false);
 
-const active= ref(0)
+var currentTitle=computed(() => {
+  if (!props.list) return;
+  var item = props.list.find((item) => {
+    if (item.value === props.value) {
+      return true;
+    }
+  });
+  return item;
+});
 type ListType = {
   title: string;
   value: any;
@@ -46,11 +61,10 @@ const close = () => {
  * todo:选择触发
  *
  * */
-const onSelect = (item: ListType,index:number) => {
+const onSelect = (item: ListType, index: number) => {
   show.value = false;
-  active.value=index
-  emits("onChange", item.value,index);
-  emits("update:value", item.value,index);
+  emits("onChange", item.value, index);
+  emits("update:value", item.value, index);
 };
 </script>
 <script lang="ts">

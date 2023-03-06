@@ -2,24 +2,35 @@
   <div class="fixed x-plugin">
     <!-- 专门注册插件的一个组件 -->
     <div data-shape>
-      <component
-        v-for="item in componentList"
-        :is="item.component"
-        :key="item.name"
-      ></component>
-
       <!-- 专门处理HTTP请求错误 -->
       <HttpWarning />
       <!-- 页面设置 -->
       <PageSetting />
+      <FullscreenLoading />
+      <!-- 全局记事本 -->
+      <Notepad />
+      <!-- 多媒体 -->
+      <MediaShape />
+      <!-- 字体高级配置 -->
+      <TextAdvance />
+      <!-- 模板的信息 -->
+      <TemplateInfo />
     </div>
+
+    <!-- 右键菜单 -->
+    <ContextmenuPlugin
+      v-model:show="contextmenu.show"
+      :data="contextmenu.data"
+    />
+    <!-- 全局提示框 -->
+    <Toast />
+    <!-- 动态组件 -->
+    <DynamicShape />
   </div>
 </template>
 
 <script setup lang="ts">
-import HttpWarning from "@/modules/components/warning/HttpWarning.vue";
-import { componentList } from "@/modules/plugin/bus";
-import PageSetting from "@/modules/plugin/PageSetting.vue";
+import { contextmenu } from "@/plugins/contextmenu/contextmenu";
 </script>
 
 <style lang="scss" scoped>

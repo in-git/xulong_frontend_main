@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
-import { copySet, currentShape, selectSet } from '../static/shapes';
+import { copySet, currentShape, selectSet } from '../../data/bus/shapes';
 import { IShapeProps } from '@/interface/shape/IShape';
-import { shapeList } from '../static/shapes'
+import { shapeList } from '../../data/bus/shapes'
 import { unredo } from '../undo.redo';
 
 /**
@@ -62,7 +62,7 @@ export const pasteShape = () => {
     if (!copySet.value) return
     var newShape = JSON.parse(JSON.stringify(copySet.value))
     newShape.id = nanoid()
-    newShape.z = getMaxIndex()
+    newShape.z = getMaxIndex()+1
     var newShape = newShape
     addShape(newShape)
 }
@@ -99,6 +99,16 @@ export const moveUp = (z: number) => {
 /* 向下移动一层 */
 export const moveDown = (z: number) => {
     exchangeZ(z, z - 1)
+}
+/* 置顶 */
+export const moveToTop = (z: number) => {
+    var mz = getMaxIndex()
+    console.log(mz);
+    exchangeZ(z, mz)
+}
+/* 置顶 */
+export const moveToBottom = (z: number) => {
+    exchangeZ(z, 1)
 }
 /**
  * todo: 重置列表

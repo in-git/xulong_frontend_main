@@ -1,7 +1,10 @@
 <template>
   <div class="x-collapse pt-1 pb-2">
     <div class="flex justify-between header align-center" @click="show = !show">
-      <span :class="[{ active: show }, 'text-12']">{{ title }}</span>
+      <span>
+        <x-icon :name="icon" v-if="icon"></x-icon>
+        <span :class="[{ active: show }, 'text-12']">{{ title }}</span>
+      </span>
       <!-- <x-icon name="plus" size="24px" class="cursor-pointer" :rotate="show ? 45 : 0" bg></x-icon> -->
       <x-switch-icon
         size="24px"
@@ -27,6 +30,7 @@ onMounted(() => {
 });
 var props = defineProps({
   title: String,
+  icon: String,
   expand: {
     type: Boolean,
     default: false,

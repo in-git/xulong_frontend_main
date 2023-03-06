@@ -8,7 +8,7 @@ export const getFileName = (path: string) => {
 
 
 
-export function verifySuffix(fileName: string) {
+export function isImage(fileName: string) {
     var suffix = `(bmp|jpg|png|tif|gif|pcx|tga|exif|fpx|svg|psd|cdr|pcd|dxf|ufo|eps|ai|raw|WMF|webp|jpeg)`
     var regular = new RegExp(`.*\.${suffix}`)
     return regular.test(fileName)

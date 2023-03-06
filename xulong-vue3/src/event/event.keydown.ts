@@ -1,21 +1,45 @@
-import { createText } from './../store/events/shape.create';
-import { stageConfig } from '../store/static/stage';
-import { currentShape, mouseDirection, shapeList } from '../store/static/shapes';
-import { copyShape, deleteShapeById, pasteShape } from '@/store/events/shape.actions';
+import { createText, createQrcode, createBarcode, createImage } from './../store/events/shape.create';
+import { allowPaste, stageConfig } from '../data/bus/stage';
+import { currentShape, mouseDirection, resetCurrentShape, shapeList } from '../data/bus/shapes';
+import { copyShape, pasteShape } from '@/store/events/shape.actions';
 import { createRect } from '@/store/events/shape.create';
 import { unredo } from '@/store/undo.redo';
-import { mutipleSelectMode, selectSet } from '../store/static/shapes';
-
-
-/* 带ctrl的快捷键 */
+import { mutipleSelectMode, selectSet } from '../data/bus/shapes';
+import { dynamicShapeConfig } from '@/plugins/dynamic-shape';
+import { mediaPlugin } from '@/plugins/media';
 let altMap: any = {
     /* 渲染矩形 */
-    r() {
+    1() {
+        mediaPlugin.value = true;
+
+    },
+    2() {
+        createBarcode()
+
+    },
+    3() {
+        createImage()
+
+    },
+    4() {
+        createQrcode()
+
+    },
+    q() {
         createRect()
     },
-    t() {
+    w() {
         createText()
     },
+    e() {
+        dynamicShapeConfig.value = true
+        event?.preventDefault()
+    },
+}
+
+/* 带ctrl的快捷键 */
+let ctrlMap: any = {
+
     /* 撤销 */
     z() {
         unredo.redo()
@@ -24,9 +48,11 @@ let altMap: any = {
     y() {
         unredo.undo()
     },
-
     v() {
-        pasteShape()
+        if (allowPaste.value) {
+            pasteShape()
+        }
+
     },
     c() {
         copyShape()
@@ -41,7 +67,7 @@ let keyMap: any = {
             })
         })
         selectSet.value.clear()
-        currentShape.value.id = ""
+        resetCurrentShape()
         unredo.save()
     },
     /* 向上移动 */
@@ -72,12 +98,16 @@ let keyMap: any = {
  * */
 
 var keydown = (e: KeyboardEvent) => {
-    if (e.altKey) {   /* 多选模式 */
+    if (e.ctrlKey) {   /* 多选模式 */
         if (!mutipleSelectMode.value) {
             mutipleSelectMode.value = !mutipleSelectMode.value;
         }
-        e.preventDefault();
+
+        !!ctrlMap[e.key] && ctrlMap[e.key]();
+    }
+    if (e.altKey) {
         !!altMap[e.key] && altMap[e.key]();
+
     }
     /* 直接响应的按键 */
     !!keyMap[e.key] && keyMap[e.key]();

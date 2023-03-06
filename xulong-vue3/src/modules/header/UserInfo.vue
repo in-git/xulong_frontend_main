@@ -1,7 +1,14 @@
 <template>
-  <div class="user-info" v-if="show && !!userInfo" v-draggable="true">
+  <div class="user-info pb-2" v-if="show && !!userInfo" v-draggable="true">
     <div class="px-4 pt-4 pb-4 h-100 flex flex-col gr-2 text-center" data-drag>
-      <div class="avatar"></div>
+      <div class="avatar cursor-pointer flex flex-s" @click="updloadAvatar">
+        <img
+          :src="userInfo.avatar"
+          v-if="showAvatar && userInfo.avatar"
+          @error="showAvatar = false"
+        />
+        <x-icon name="person" size="28px" color="white" v-else></x-icon>
+      </div>
       <div class="flex flex-col info align-center text-center gr-2">
         <div class="text-bold text-16">{{ userInfo.nickName }}</div>
         <div class="flex gc-1">
@@ -22,16 +29,24 @@
       </div>
     </div>
     <div class="divider mb-4"></div>
-    <div class="link" @click="onClose">
-      <div class="text-12">关闭窗口</div>
+    <div class="flex px-4">
+      <div class="flex-1 text-12 logout" @click="exit">退出登陆</div>
+      <div class="link flex-1" @click="onClose">
+        <div class="text-12">关闭窗口</div>
+      </div>
     </div>
-    <div class="logout" @click="exit">退出登陆</div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { uploadAvatar } from "@/api/service/user";
+import { toast } from "@/plugins/toast";
 import { deleteUserInfo, getUserInfo } from "@/store/utils/user";
-import { computed } from "vue";
+import { useUploadFile } from "@/utils/file";
+import { isImage } from "@/utils/reg";
+import { computed, ref } from "vue";
+
+const showAvatar = ref(true);
 const userInfo = computed(() => {
   return getUserInfo();
 });
@@ -39,6 +54,18 @@ const emits = defineEmits(["update:show"]);
 const props = defineProps({
   show: Boolean,
 });
+/**
+ * todo: 上传头像
+ *
+ * */
+const updloadAvatar = async () => {
+  var file = await useUploadFile();
+  if (isImage(file.name)) {
+    var upload = await uploadAvatar(file);
+    userInfo.value.avatar = upload.data;
+    toast("成功上传");
+  }
+};
 /**
  * todo: 关闭
  *
@@ -69,11 +96,18 @@ const exit = () => {
   box-shadow: 0 0 25px #80808079;
   color: black;
   .avatar {
-    width: 60px;
-    height: 60px;
+    width: 64px;
+    height: 64px;
+    border: 4px solid #eee;
+    overflow: hidden;
     margin: 0 auto;
-    background-color: #eee;
     border-radius: 50%;
+    box-shadow: 0 0 5px #808080c2;
+    img {
+      width: 90%;
+      height: 90%;
+      border-radius: 50%;
+    }
   }
   .info {
     line-height: 32px;
@@ -113,17 +147,24 @@ const exit = () => {
     width: 100%;
     display: inline-block;
     cursor: pointer;
+    border-bottom-left-radius: 4px;
+    border-top-left-radius: 4px;
   }
   .link {
+    border-bottom-right-radius: 4px;
+    border-top-right-radius: 4px;
     text-align: center;
-    line-height: 32px;
-    height: 32px;
+    line-height: 24px;
+    white-space: nowrap;
     color: #777;
     cursor: pointer;
     opacity: 0.6;
+    background-color: #999;
+    color: white;
+    border: 1px solid transparent;
     &:hover {
-      background-color: #eee;
-      color: black;
+      background-color: #666;
+      border: 1px solid #666;
     }
   }
 }

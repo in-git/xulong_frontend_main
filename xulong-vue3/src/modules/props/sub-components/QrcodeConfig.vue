@@ -7,8 +7,9 @@
           <div>
             <input
               @change="changeText"
-              v-model.number.lazy="currentShape.qrconfig.text"
+              v-model.number.lazy="currentShape.text"
               type="text"
+              v-noPaste
             />
           </div>
         </div>
@@ -19,7 +20,7 @@
           <div>
             <input
               @change="changeSize"
-              v-model.number="currentShape.qrconfig.size"
+              v-model.number="currentShape.size"
               type="number"
             />
           </div>
@@ -32,7 +33,7 @@
             <x-dropdown
               @onChange="bgColor"
               :list="colorList"
-              v-model:value="currentShape.qrconfig.bgcolor"
+              v-model:value="currentShape.bgcolor"
             ></x-dropdown>
           </div>
         </div>
@@ -44,7 +45,7 @@
             <x-dropdown
               @onChange="textColor"
               :list="colorList"
-              v-model:value="currentShape.qrconfig.textColor"
+              v-model:value="currentShape.textColor"
             ></x-dropdown>
           </div>
         </div>
@@ -54,31 +55,41 @@
 </template>
 
 <script setup lang="ts">
-import { previewBarCode } from "@/api/service/utils";
-import { colorList } from "@/store/static/selection";
-import { currentShape } from "@/store/static/shapes";
+import { previewBarCode, previewQrCode } from "@/api/service/utils";
+import { IColor } from "@/interface/shape/IStage";
+import { colorList } from "@/data/system/selection";
+import { currentShape } from "@/data/bus/shapes";
 
 const bgColor = async (color: string) => {
-  currentShape.value.qrconfig.bgcolor = color;
-  var qrimage = await previewBarCode(currentShape.value.qrconfig);
+  currentShape.value.bgcolor = color;
+  var qrimage = await preview();
   currentShape.value.src = qrimage.data;
 };
 const textColor = async (color: string) => {
-  currentShape.value.qrconfig.textColor = color;
-  var qrimage = await previewBarCode(currentShape.value.qrconfig);
+  currentShape.value.textColor = color;
+  var qrimage = await preview();
   currentShape.value.src = qrimage.data;
 };
 async function changeSize() {
-  var size = currentShape.value.qrconfig.size;
+  var size = currentShape.value.size;
   currentShape.value.w = size;
   currentShape.value.h = size;
-  var qrimage = await previewBarCode(currentShape.value.qrconfig);
-  currentShape.value.src = qrimage.data;
 }
 async function changeText() {
-  var qrimage = await previewBarCode(currentShape.value.qrconfig);
+  var qrimage = await preview();
   currentShape.value.src = qrimage.data;
 }
+
+const preview = async () => {
+  return await previewQrCode({
+    text: "",
+    /* 二维码的大小 */
+    size: currentShape.value.size,
+    bgcolor: currentShape.value.bgcolor,
+    textColor: currentShape.value.textColor,
+    margin: 0,
+  });
+};
 </script>
 
 <style lang="scss" scoped>

@@ -13,6 +13,12 @@ export let loading = (app: App) => {
             `
             el.$instance = div;
             binding.value && toggleLoading(el, binding);
+
+            /* 超时自动关闭 */
+            var timeout = setTimeout(() => {
+                div.remove()
+                clearTimeout(timeout);
+            }, 10000);
         },
         updated(el, binding) {
             binding.oldValue !== binding.value && toggleLoading(el, binding);

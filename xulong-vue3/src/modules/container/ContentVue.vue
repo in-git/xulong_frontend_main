@@ -1,8 +1,12 @@
 <template>
   <div
     class="layout-content w-100 relative"
-    @mousedown="mousedown"
+    @mousedown.left="mousedown"
     @wheel="wheel"
+    data-contextmenu
+    @contextmenu.capture="contextmenu"
+    @drop="onDrop"
+
   >
     <div :style="style" class="canvas relative">
       <!--  -->
@@ -19,7 +23,8 @@
         :style="selectionStyle"
         v-show="selectionConfig.show"
         ref="selection"
-      ></div>
+      >
+    </div>
 
       <!-- 拖拽容器，当框选中多个元素后显示 -->
       <div
@@ -30,7 +35,6 @@
       ></div>
     </div>
     <ShapeTools />
-
   </div>
 </template>
 
@@ -44,27 +48,34 @@ import {
   mouseDirection,
   mutipleSelectMode,
   selectSet,
-} from "@/store/static/shapes";
+} from "@/data/bus/shapes";
 import {
   offsetDom,
   setChildCenter,
   setHandleScale,
   setStageMode,
   stageConfig,
+  stageContextmenu,
   toggleHandle,
   updateStage,
-} from "@/store/static/stage";
+} from "@/data/bus/stage"
 import { collide, range } from "@/utils/utils";
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
+import { setMenuData } from "@/plugins/contextmenu/contextmenu";
+import { onDrop } from './content';
+
+/**
+ * todo: 鼠标右键菜单
+ *
+ * */
+const contextmenu = (e: MouseEvent) => {
+  setMenuData(stageContextmenu.value);
+};
 
 const offset = ref({
-  // left: 0,
-  // /* 偏移量 */
-  // top: 0,
-  /* 偏移原点 */
   ox: 0,
   oy: 0,
 });
@@ -108,7 +119,7 @@ const wheel = (e: WheelEvent) => {
   e.preventDefault();
 
   dragBoxConfig.value.show = false;
-  if (e.deltaY > 0) {
+  if (e.deltaY < 0) {
     if (stageConfig.value.scale < 3) {
       stageConfig.value.scale += 0.05;
     } else {

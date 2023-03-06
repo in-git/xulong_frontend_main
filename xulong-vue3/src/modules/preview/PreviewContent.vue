@@ -3,23 +3,28 @@
     <div class="flex-1 flex flex-col h-100 px-2 gr-2">
       <div class="w-100">
         <div class="flex justify-between container-header py-2 px-4">
-          <div class="text-14">{{ stageConfig.name }}</div>
+          <div class="text-14 text-bold">{{ stageConfig.name }}</div>
           <div class="flex gc-4 text-999">
-            <div class="text-12">{{ stageConfig.templateResolution }}</div>
+            <div class="text-12">{{ stageConfig.w }}x{{ stageConfig.h }}</div>
             <div class="text-12 tags">{{ stageConfig.deviceColor }}</div>
           </div>
         </div>
       </div>
-      <div class="image flex-1 flex flex-s px-4 mb-2">
-        <div>
-          <img :src="previewImage" alt="" />
-        </div>
-
-        <div class="preview-actions flex align-center justify-right gc-2">
-          <div class="dispatch cursor-pointer flex-1">保存</div>
+      <div class="image flex flex-s px-4 mb-2" v-loading="loading">
+        <img :src="previewImageSrc" alt="" />
+        <div class="preview-actions flex align-center justify-between gc-2">
           <div>
-            <x-icon name="save" pointer bg></x-icon>
+            <span v-tooltip.top="'重新生成'">
+              <x-icon
+                name="arrow-repeat"
+                pointer
+                bg
+                color="var(--pink)"
+                @click="previewImage"
+              ></x-icon>
+            </span>
           </div>
+          <div class="dispatch cursor-pointer px-4" @click="save">保存</div>
         </div>
       </div>
     </div>
@@ -27,19 +32,43 @@
 </template>
 
 <script setup lang="ts">
-import { shapeList } from "@/store/static/shapes";
-import { stageConfig } from "@/store/static/stage";
+import { shapeList } from "@/data/bus/shapes";
+import { stageConfig } from "@/data/bus/stage"
 import { onMounted, ref } from "vue";
-import { previewTpl } from "@/api/service/template";
-const previewImage = ref();
-onMounted(async () => {
+import { previewTpl, saveTpl } from "@/api/service/template";
+import { toast } from "@/plugins/toast";
+import { previewImageSrc } from './bus';
+
+const loading = ref(true);
+onMounted(() => {
+  previewImage();
+});
+/**
+ * todo: 保存
+ *
+ * */
+const save = async () => {
+  var result = await saveTpl({
+    stage: stageConfig.value,
+    templateList: shapeList.value,
+  });
+  if (result.code === 200) {
+    toast("成功添加");
+  }
+};
+/**
+ * todo: 生成预览
+ *
+ * */
+const previewImage = async () => {
+  loading.value = true;
   var result = await previewTpl({
     stage: stageConfig.value,
     templateList: shapeList.value,
   });
-  console.log(result);
-  previewImage.value = result.data;
-});
+  previewImageSrc.value = result.data;
+  loading.value = false;
+};
 </script>
 
 <style lang="scss" scoped>
@@ -62,8 +91,15 @@ onMounted(async () => {
     width: 100%;
     border: 1px solid #eee;
     background-color: #eee;
+    position: relative;
+    height: calc(100% - 94px);
+    img {
+      width: 100%;
+      object-fit: cover;
+    }
   }
   .preview-actions {
+    box-shadow: $shadow;
     height: 36px;
     line-height: 36px;
     background-color: white;

@@ -1,4 +1,4 @@
-import { currentShape, shapeList } from './static/shapes';
+import { currentShape, shapeList } from '../data/bus/shapes';
 export class UndoManager {
     history: Array<any>
     index: number

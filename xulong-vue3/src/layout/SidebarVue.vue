@@ -7,12 +7,13 @@
       @onChange="setLeftComponent"
       :component="tabbarLeftComponent"
       @onAdd="onAdd"
+      @onInterchange="onInterchange"
     ></tabbar>
   </div>
 </template>
 
 <script setup lang="ts">
-import { addLeftNav, getLeftNav } from "@/store/utils/system";
+import { addLeftNav, getLeftNav, interchange } from "@/store/utils/system";
 import { ref, markRaw, computed, onMounted } from "vue";
 import tabbar from "@/modules/components/tabbar/index.vue";
 import {
@@ -65,6 +66,14 @@ const onAdd = (item: INavType) => {
 const comNavList = computed(() => {
   return getLeftNav();
 });
+
+/**
+ * todo: 拖拽交换位置
+ *
+ * */
+const onInterchange = (id1: string, id2: string) => {
+  interchange(comNavList.value, id1, id2);
+};
 </script>
 
 <style lang="scss" scoped>

@@ -1,8 +1,8 @@
 <template>
   <div class="inline text-image">
-    <span class="text-image-img flex-s mr-2" :style="style">{{
-      text?.at(0)
-    }}</span>
+    <span class="text-image-img flex-s mr-2" :style="style">
+      {{ text.trim().split("")[0] }}
+    </span>
     {{ text }}
   </div>
 </template>
@@ -13,7 +13,10 @@ import { computed, CSSProperties } from "vue";
 
 const colorList = ["#ff6b35", "#f7c59f", "#1c2541", "#004e89", "#1a659e"];
 const props = defineProps({
-  text: String,
+  text: {
+    type: String,
+    default: "A",
+  },
   active: Boolean,
 });
 

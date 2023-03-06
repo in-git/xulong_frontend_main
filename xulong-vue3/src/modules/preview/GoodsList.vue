@@ -1,13 +1,24 @@
 <template>
-  <div class="goods-list">
-    <div class="py-2 text-666 border-bottom">
-      <x-icon name="list"></x-icon>
-      <span>商品列表</span>
+  <div class="goods-list flex flex-col">
+    <div
+      class="py-2 text-666 border-bottom sticky-top header flex justify-between px-2"
+    >
+      <div class="flex align-center">
+        <x-icon name="list"></x-icon>
+        <span>商品列表[{{ goods.total }}]</span>
+      </div>
+      <div>
+        <x-icon
+          name="arrow-left-right"
+          pointer
+          v-tooltip.left="'随机'"
+        ></x-icon>
+      </div>
     </div>
-    <ul class="mt-2 list-container px-2">
+    <ul class="mt-2 list-container px-2 flex-1">
       <li
         class="px-4 mb-1"
-        v-for="item in goodsList"
+        v-for="item in goods.list"
         :class="{ active: active == item }"
         @click="selectItem(item)"
         :key="item"
@@ -16,7 +27,6 @@
           :active="active == item"
           :text="item.goodsName"
         ></x-text-image>
-        <!-- {{ item.goodsName }} -->
       </li>
     </ul>
   </div>
@@ -24,22 +34,38 @@
 
 <script setup lang="ts">
 import { listGoods } from "@/api/service/goods";
+import { previewTpl } from "@/api/service/template";
+import { shapeList } from "@/data/bus/shapes";
+import { stageConfig } from "@/data/bus/stage";
 import { onMounted, ref } from "vue";
-var goodsList = ref();
+import { previewImageSrc } from "./bus";
+var goods = ref({
+  list: [] as any,
+  total: 0,
+});
 onMounted(() => {
   listGoods({
     pageSize: 20,
   }).then((res) => {
-    goodsList.value = res.rows;
+    goods.value.list = res.rows;
+    goods.value.total = res.total;
   });
 });
-const active = ref(10);
+const active = ref(-1);
 /**
  * todo: 选择商品触发
  *
  * */
-const selectItem = (item: any) => {
+const selectItem = async (item: any) => {
   active.value = item;
+  var config = { ...stageConfig.value };
+  config.goodsId = item.goodsId;
+  previewTpl({
+    stage: config,
+    templateList: shapeList.value,
+  }).then((res) => {
+    previewImageSrc.value = res.data;
+  });
 };
 </script>
 
@@ -48,8 +74,9 @@ const selectItem = (item: any) => {
   width: 300px;
   height: calc(100%);
   background-color: white;
-  .list-container {
-    overflow-y: auto;
+  overflow-y: auto;
+  .header {
+    background-color: white;
   }
   li {
     line-height: $item-height;
