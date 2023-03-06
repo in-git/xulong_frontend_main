@@ -126,10 +126,11 @@ let storeList = ref([
     desc: "重置系统",
     event() {
       comfirmBox.value.title = "将会清除所有系统设置";
-      comfirmBox.value.show = true;
-      comfirmBox.value.confirm = () => {
+
+      comfirmBox.value.confirm = function () {
         localStorage.setItem("system", "");
       };
+      comfirmBox.value.show = true;
     },
   },
 ]);
