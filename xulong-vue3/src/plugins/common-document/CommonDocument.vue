@@ -38,11 +38,11 @@ const currentComponent = ref(navList.value[0].component);
 
 <style lang="scss" scoped>
 .common-document {
-  width: 600px;
-  height: 400px;
+  width: 800px;
+  height: 500px;
   left: 50%;
   top: 50%;
-  transform: translate(-300px, -200px);
+  transform: translate(-400px, -250px);
   .nav-list {
     width: 140px;
     border-right: 1px solid #eee;

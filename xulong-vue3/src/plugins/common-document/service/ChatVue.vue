@@ -5,29 +5,86 @@
     >
       <div>标题</div>
       <div class="flex">
-        <div class="action p-1 px-2">方案</div>
         <x-icon name="list"></x-icon>
       </div>
     </div>
     <!-- 消息体 -->
-    <div class="chat-content flex-1 p-2">
-      <div class="message">
-        <div class="message-title flex align-center gc-4">
-          <span class="message-avatar"></span>
-          <span class="text-12">YOUR NAME</span>
-          <span class="text-8 message-time text-999">
-            {{ new Date().getFullYear() }}
-          </span>
+    <div class="chat-content flex-1 px-4 flex flex-col gr-2">
+      <!-- 小心内容 -->
+      <div
+        class="flex"
+        v-for="item in messageList"
+        :class="[{ 'flex-d': item.username === username }]"
+      >
+        <div class="message flex flex-col">
+          <div
+            class="message-title flex align-center gc-4"
+            :class="{ 'flex-row-reverse': item.username === username }"
+          >
+            <span class="message-avatar"></span>
+            <span class="text-12">{{ item.username }}</span>
+            <span class="text-8 message-time text-999">
+              {{ item.time }}
+            </span>
+          </div>
+          <div
+            class="message-body mt-2 px-2 text-12"
+            :class="[{ 'w-100': item.username === username }]"
+            :style="{
+              width: item.username === username ? '100%' : 'fit-content',
+            }"
+          >
+            {{ item.content }}
+          </div>
         </div>
-        <div class="message-body mt-2 p-2 text-12">
-          Lorem ipsum dolor sit amet co
-        </div>
+      </div>
+    </div>
+    <!-- 输入框 -->
+    <div class="chat-input flex align-center py-2">
+      <div class="flex-1">
+        <input
+          type="text"
+          @keydown.enter="addNewMessage"
+          class="w-100"
+          v-model="content"
+        />
+      </div>
+      <div class="chat-tools">
+        <div class="chat-comfirm" @click="addNewMessage">确定</div>
       </div>
     </div>
   </div>
 </template>
 
-<script setup></script>
+<script setup lang="ts">
+import { formatDate } from "@/utils/utils";
+import { nanoid } from "nanoid";
+import { ref } from "vue";
+/**
+ * todo: 获取用户ID
+ *
+ * */
+var getID = () => {
+  return nanoid().slice(0, 8);
+};
+const username = getID();
+const messageList = ref([] as Array<any>);
+const content = ref("");
+
+/**
+ * todo: 添加新的消息
+ *
+ * */
+const addNewMessage = () => {
+  if (!content.value) return;
+  messageList.value.push({
+    username: getID(),
+    content: content.value,
+    time: formatDate(new Date()),
+  });
+  content.value = "";
+};
+</script>
 
 <style lang="scss" scoped>
 .chat-room {
@@ -43,6 +100,7 @@
       background-color: white;
       width: fit-content;
       border-radius: $radius-small;
+      line-height: 32px;
     }
     .message-time {
       zoom: 0.8;
@@ -55,12 +113,23 @@
     position: sticky;
     top: 0;
   }
-  .action {
+  .chat-comfirm {
     border: 1px solid $primary;
     border-radius: $radius-small;
     color: $primary;
+    padding: 2px 14px;
+    line-height: 26px;
   }
   .chat-content {
+    overflow-y: auto;
+  }
+  .chat-input {
+    background-color: white;
+    cursor: pointer;
+    input {
+      border: 1px solid #eee;
+      line-height: $item-height;
+    }
   }
 }
 </style>

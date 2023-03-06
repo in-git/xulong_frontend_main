@@ -156,7 +156,7 @@ export const debounce = function (fn: Function, delay = 200) {
   return _debounce
 }
 
-
+/* 格式化时间 */
 export const formatDate = (time?: Date) => {
   var date = !time ? new Date() : new Date(time)
   var year = date.getFullYear(),
