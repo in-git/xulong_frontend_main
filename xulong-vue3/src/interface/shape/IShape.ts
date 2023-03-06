@@ -1,15 +1,18 @@
-import { IColor, IType } from './IStage'
+import { IType } from './IStage'
 
-
+/* 控制手柄的名称 */
 export type handlesType = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br'
 export interface IShapeProps {
+    /* ID,用于增删改查 */
     id: string,
     w: number,
     h: number,
     x: number,
     y: number,
     z: number,
+    /* 控制水平|垂直移动 */
     axis: "x" | "y" | "both",
+    /* 步进，[x,y]轴 */
     grid: [number, number],
     /* 禁止用户选择里面的内容 */
     disableUserSelect: boolean,
@@ -49,7 +52,9 @@ export interface IShapeProps {
     /* 锁定图形，禁止任何操作 */
     lock: boolean,
     /* 是否具有外边框 */
-    hasBorder: boolean
+    hasBorder: boolean,
+    /* 每个形状对应的图标，显示在图层中 */
+    icon: string
 }
 
 export interface IShapeEvent {

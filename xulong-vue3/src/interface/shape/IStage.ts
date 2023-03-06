@@ -23,8 +23,23 @@ export enum IType {
     CANVAS = "canvas",
     QRCODE = "qrcode",
     BARCODE = "barcode",
+    DTEXT = "d-text",
+    DQRCODE = "d-qrcode",
+    DBARCODE = "d-barcode",
+    DIMAGE = "d-image",
     NULL = "",
-    IMAGE = "image"
+    IMAGE = "image",
+    VIDEO = "video"
+}
+
+
+export enum IBorderStyle {
+    DASHED = "dashed",
+    DOTTED = "dotted",
+    DOUBLE = "double",
+    GROOVE = "groove",
+    OUTSET = "outset",
+    SOLID = "solid",
 }
 export interface IStage {
     /* 价签的宽度 */
@@ -53,9 +68,13 @@ export interface IStage {
     /* 设备颜色 */
     deviceColor: IDeviceColor,
     /* 模板名 */
-    name:string,
+    name: string,
     /* 价签尺寸ID */
-    templateResolution:string,
+    templateResolution: string,
     /* 如果存服务器上加载,则会填写这个字段 */
-    templateId:string
+    templateId: string,
+    /* 模板颜色，需要删除 */
+    templateColor: string,
+    /* 商品ID */
+    goodsId:string
 }

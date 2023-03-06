@@ -56,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import { currentShape } from "@/store/static/shapes";
+import { currentShape } from "@/data/bus/shapes";
 import { ref, watch } from "vue";
 const enableUpdate = ref(false);
 watch(

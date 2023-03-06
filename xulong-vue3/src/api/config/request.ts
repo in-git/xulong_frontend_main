@@ -1,17 +1,15 @@
 import { showLogin } from './../../layout/bus';
 // 首先引入axios和上一步封装的cookie方法
-import { systemStore } from '@/store/modules/system';
-import { clearToken, deleteUserInfo, getToken } from '@/store/utils/user';
+import { deleteUserInfo, getToken } from '@/store/utils/user';
 import axios, { AxiosInstance } from "axios";
-import { setHttpWarning } from '@/modules/components/warning';
+import { setHttpWarning } from '@/plugins/http-warning';
 
 
 export class Interceptors {
   instance: AxiosInstance;
   constructor() {
     this.instance = axios.create({
-      baseURL: "http://47.104.145.175:9020/epts-api",
-      // baseURL: "http://192.168.0.166:9020/epts-api",
+      baseURL: import.meta.env.VITE_BASEURL,
       timeout: 10000,
     });
     this.init()
@@ -42,8 +40,6 @@ export class Interceptors {
         }
         /* 处理参数错误 */
         if (res.code === 500) {
-          console.log("123131");
-
           let report = {
             "请求URL": response.config.url,
             "消息": res.msg

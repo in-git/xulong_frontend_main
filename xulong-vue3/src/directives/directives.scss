@@ -62,7 +62,7 @@
     }
     .tooltip-left {
         top: 0;
-        right: 100%;
+        right: calc(100% + 4px);
         height: fit-content;
     }
     .tooltip-right {
@@ -71,8 +71,9 @@
         height: fit-content;
     }
     .tooltip-bottom {
-        top: 100%;
-        left: calc(50% - 40px);
+        top: calc(100% + 5px);
+        left: calc(50%);
+        transform: translateX(-50%);
         height: fit-content;
     }
 }
@@ -87,8 +88,8 @@
 
 .v-loading span {
     border-radius: 50%;
-    height: 1.5em;
-    width: 1.5em;
+    height: 1em;
+    width: 1em;
 }
 
 .v-loading span::before {

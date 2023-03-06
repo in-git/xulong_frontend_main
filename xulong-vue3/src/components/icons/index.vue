@@ -67,7 +67,6 @@ export default {
 <style lang="scss" scoped>
 .has-bg {
   border-radius: 2px;
-  overflow: hidden;
   &:hover {
     background-color: #eeeeeee7;
   }

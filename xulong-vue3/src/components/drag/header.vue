@@ -1,8 +1,11 @@
 <template>
-  <div class="x-drag-header">
+  <div class="x-drag-header py-2 px-2">
     <div class="flex justify-between align-center" data-drag>
-      <span class="text-12">{{ title }}</span>
-      <x-icon bg pointer name="x-lg" @click="$emit('onClose')"></x-icon>
+      <div>
+        <x-icon :name="icon" v-if="icon"></x-icon>
+        <span>{{ title }}</span>
+      </div>
+      <x-icon light bg pointer name="x-lg" @click="$emit('onClose')"></x-icon>
     </div>
   </div>
 </template>
@@ -10,6 +13,7 @@
 <script setup lang="ts">
 var props = defineProps({
   title: String,
+  icon: String,
 });
 </script>
 <script lang="ts">

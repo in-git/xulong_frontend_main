@@ -6,14 +6,18 @@ import { systemStore } from '../modules/system'
  *
  * */
 export const getLeftNav = () => {
-    return storeToRefs(systemStore()).leftNav.value
+    return storeToRefs(systemStore()).leftNav.value.sort((a, b) => {
+        return a.sort - b.sort
+    })
 }
 /**
  * todo: 获取右边的导航
  *
  * */
 export const getRightNav = () => {
-    return storeToRefs(systemStore()).rightNav.value
+    return storeToRefs(systemStore()).rightNav.value.sort((a, b) => {
+        return a.sort - b.sort
+    })
 }
 
 /**
@@ -65,4 +69,30 @@ export const delRightNavById = (id: string) => {
         return e.id !== id
     })
     return true
+}
+
+/**
+ * todo: 交换位置
+ * 任意两个ID
+ *
+ * */
+export const interchange = (arr: Array<INavType>, id1: string, id2: string) => {
+    let item1: INavType = findById(arr, id1)
+    let item: INavType = findById(arr, id2)
+    let temp = -1
+    temp = item1.sort
+    item1.sort = item.sort
+    item.sort = temp
+}
+
+/**
+ * todo:
+ *
+ * */
+const findById = (arr: Array<INavType>, id: string): any => {
+    return arr.find(item => {
+        if (item.id === id) {
+            return item
+        }
+    })
 }

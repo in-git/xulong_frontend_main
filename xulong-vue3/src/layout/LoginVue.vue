@@ -1,63 +1,65 @@
 <template>
-  <div class="login-page" v-draggable="true">
+  <x-drag title="登陆" @onClose="closePage" class="login-page" >
+    <div
+      class="login-content px-4 flex flex-col gr-4"
+      v-if="!hasToken"
+      v-loading="loading"
+    >
+      <div class="logo flex flex-s">
+        <x-icon name="person" size="32px" />
+      </div>
+      <div>
+        <div class="text-bold text-14">用户名</div>
+        <div class="mt-2">
+          <input v-noPaste type="text" v-model="user.username" />
+        </div>
+      </div>
+      <div>
+        <div class="text-bold text-14">密码</div>
+        <div class="mt-2">
+          <input type="password" v-model="user.password" />
+        </div>
+      </div>
+      <hr />
+      <div>
+        <div class="login-button button-primary" @click="loginIn">登陆</div>
+      </div>
+      <div class="flex justify-between align-center">
+        <x-checkbox title="缓存账号"></x-checkbox>
+        <span class="text-12 link">联系管理员</span>
+      </div>
+    </div>
+    <!-- 登陆成功的逻辑 -->
+    <div class="login-success flex flex-s" v-else>
+      <div>
+        <div class="text-center">
+          <x-icon name="check-circle" size="36px" color="#06d6a0"></x-icon>
+          <div class="mt-2 text-999">登陆成功</div>
+        </div>
+        <hr class="my-8" />
+        <div>
+          <div class="login-button success-button" @click="openUserInfo">
+            <x-icon name="person" />前往个人中心
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <x-button link @click="gotoPreview">预览界面</x-button>
+        </div>
+      </div>
+    </div>
+  </x-drag>
+  <!-- <div v-draggable="true">
     <div class="w-100 h-100 flex flex-col">
       <h2 data-drag class="flex justify-between px-4 align-center">
         <div>登陆</div>
-        <x-icon name="x-lg" class="cursor-pointer" @click="closePage"></x-icon>
+        <x-icon name="x-lg" class="cursor-pointer"></x-icon>
       </h2>
-      <div
-        class="login-content px-4 flex flex-col gr-4"
-        v-if="!hasToken"
-        v-loading="loading"
-      >
-        <div class="logo flex flex-s">
-          <x-icon name="person" size="32px" />
-        </div>
-        <div>
-          <div class="text-bold text-14">用户名</div>
-          <div class="mt-2">
-            <input type="text" v-model="user.username" />
-          </div>
-        </div>
-        <div>
-          <div class="text-bold text-14">密码</div>
-          <div class="mt-2">
-            <input type="password" v-model="user.password" />
-          </div>
-        </div>
-        <hr />
-        <div>
-          <div class="login-button button-primary" @click="loginIn">登陆</div>
-        </div>
-        <div class="flex justify-between align-center">
-          <x-checkbox title="缓存账号"></x-checkbox>
-          <span class="text-12 link">联系管理员</span>
-        </div>
-      </div>
-      <!-- 登陆成功的逻辑 -->
-      <div class="login-success flex flex-s" v-else>
-        <div>
-          <div class="text-center">
-            <x-icon name="check-circle" size="36px" color="#06d6a0"></x-icon>
-            <div class="mt-2 text-999">登陆成功</div>
-          </div>
-          <hr class="my-8" />
-          <div>
-            <div class="login-button success-button" @click="openUserInfo">
-              <x-icon name="person" />前往个人中心
-            </div>
-          </div>
-          <div class="text-center mt-4">
-            <x-button link @click="gotoPreview">预览界面</x-button>
-          </div>
-        </div>
-      </div>
     </div>
 
     <div class="footer flex flex-s">
       <div class="line"></div>
     </div>
-  </div>
+  </div> -->
 </template>
 
 <script setup lang="ts">
@@ -89,6 +91,7 @@ const loginIn = async () => {
   var userInfo = await getUserProfile();
   loading.value = false;
   setUserInfo(userInfo.data.user);
+  location.reload();
 };
 
 /* 打开用户中心 */
@@ -97,11 +100,10 @@ const openUserInfo = () => {
   closePage();
 };
 
-
-const gotoPreview = ()=>{
+const gotoPreview = () => {
   closePage();
-  showPreview.value=true
-}
+  showPreview.value = true;
+};
 /**
  * todo:
  *

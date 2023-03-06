@@ -1,5 +1,5 @@
 <template>
-  <div class="drag-parent relative w-100 h-100">
+  <div class="drag-parent relative w-100 h-100" id="drag-parent">
     <DynoItem
       v-for="item in shapeList"
       :w="item.w"
@@ -24,34 +24,72 @@
       @mouseup="mouseup"
       @dragging="dragging"
       @resizing="onResize"
-      @mousedown="mousedown"
+      @mousedown.left="mousedown"
+      @deactivated="deactivated"
       v-show="item.show"
       :data-id="item.id"
       data-shape
       :draggable="
         item.draggable && !stageConfig.draggable && !item.lock && !item.edit
       "
+      @onContextmenu="createContextmenu"
       :key="item.id"
       :resizable="item.resizable && !item.lock"
+      :style="dragParentStyle(item)"
     >
       <!-- 矩形 -->
       <div
         v-if="item.type === 'rect'"
         data-shape
-        :style="{ backgroundColor: item.backgroundColor }"
+        :style="rectStyle(item)"
+        data-contextmenu
       ></div>
+      <!-- 视频类型 -->
+      <div v-if="item.type === 'video'" data-shape data-contextmenu>
+        <video src="" v-if="!!item.src"></video>
+        <div class="no-video w-100 h-100 flex flex-s">上传</div>
+      </div>
       <!-- 文字 -->
       <div
         v-if="item.type === 'text'"
+        data-shape="text"
+        :class="[item.textPosition]"
+        @dblclick="onDblClick(item)"
+        @keydown="onTextKeyDown(item.id)"
+        data-contextmenu
         :style="getTextStyle(item)"
+      >
+        <div
+          v-text="item.text"
+          v-if="!item.edit"
+          :style="getTextStyle(item)"
+          class="w-100 h-100"
+          :class="[item.textPosition]"
+        ></div>
+        <textarea
+          v-focus
+          class="w-100 h-100"
+          v-noPaste
+          @blur="onTextBlur(item)"
+          @focus="onTextFocus(item)"
+          v-model="item.text"
+          v-else
+        ></textarea>
+      </div>
+
+      <!-- 动态文字 -->
+      <div
+        v-if="item.type === 'd-text'"
         data-shape="text"
         :class="[item.textPosition]"
         :contenteditable="item.edit"
-        @blur="onTextBlur(item.id)"
-        @focus="onTextFocus(item.id)"
-        @dblclick="item.edit = true"
+        @blur="onTextBlur(item)"
+        @dblclick="onDblClick(item)"
         @keydown="onTextKeyDown(item.id)"
-        tabindex="0"
+        tabindex="1"
+        :style="getTextStyle(item)"
+        data-contextmenu
+        v-focus
       >
         {{ item.text }}
       </div>
@@ -61,42 +99,78 @@
         data-shape="svg"
         :style="svgStyle(item)"
         :key="item.src"
+        data-contextmenu
       >
-        <img :src="item.src" :width="item.w" :height="item.h" />
+        <SvgContainer
+          :type="item.child.type"
+          :child="item.child"
+          :width="item.w"
+          :height="item.h"
+          :stroke="item.stroke"
+          :fill="item.fill"
+          :strokeWidth="item.strokeWidth"
+        />
       </div>
       <!-- canvas -->
       <!-- <div v-if="item.type === 'canvas'" data-shape="canvas">
         <canvas :width="item.w" :height="item.h"></canvas>
       </div> -->
       <!-- 二维码 -->
-      <div v-if="item.type === 'qrcode'" data-shape="qrcode">
-        <!-- <img :src="item.src" :width="item.w" :height="item.h" alt="" /> -->
-        <div
-          :style="{ backgroundImage: `url(${item.src})` }"
-          class="w-100 h-100 bgimage"
-        ></div>
+      <div
+        v-if="item.type === 'qrcode'"
+        data-shape="qrcode"
+        :style="{ backgroundImage: `url(${item.src})` }"
+        class="w-100 h-100 bgimage"
+      ></div>
+      <!-- 动态二维码 -->
+      <div
+        v-if="item.type === 'd-qrcode'"
+        data-shape="qrcode"
+        data-contextmenu
+        class="d-qrcode w-100 h-100 flex flex-s"
+      >
+        <div>
+          <x-icon name="qr-code" class="w-100 h-100" size="24px"></x-icon>
+        </div>
       </div>
       <!-- 条形码 -->
-      <div v-if="item.type === 'barcode'" data-shape="barcode">
-        <!-- <img :src="item.src" :width="item.w" :height="item.h" alt="" /> -->
-        <div
-          :style="{ backgroundImage: `url(${item.src})` }"
-          class="w-100 h-100"
-        ></div>
-      </div>
+      <div
+        v-if="item.type === 'barcode'"
+        data-shape="barcode"
+        data-contextmenu
+        :style="{ backgroundImage: `url(${item.src})` }"
+        class="w-100 h-100 bg-init"
+      ></div>
+      <!-- 动态条形码 -->
+      <div
+        v-if="item.type === 'd-barcode'"
+        data-shape="d-barcode"
+        class="flex flex-s d-barcode"
+        data-contextmenu
+      ></div>
       <!-- 图片 -->
-      <div v-if="item.type === 'image'" data-shape="image">
+      <div v-if="item.type === 'image'" data-shape="image" data-contextmenu>
         <!-- 没有图片 -->
         <div
           v-if="!item.cacheSrc"
           class="text-12 flex flex-s no-image"
           @dblclick="uploadFile"
+          data-contextmenu
         >
-          <h5>上传</h5>
+          <div data-contextmenu>上传</div>
         </div>
         <div v-else>
           <img :src="item.cacheSrc" :width="item.w" :height="item.h" alt="" />
         </div>
+      </div>
+      <!-- 动态图片 -->
+      <div
+        v-if="item.type === 'd-image'"
+        data-shape="image"
+        class="flex flex-s"
+        data-contextmenu
+      >
+        <x-icon data-contextmenu name="image-alt" size="24px"></x-icon>
       </div>
     </DynoItem>
     <!-- position -->
@@ -116,29 +190,34 @@ import { svgStyle } from "./shape-config/svg.event";
 import {
   getTextStyle,
   onTextBlur,
-  onTextFocus,
+  onDblClick,
   onTextKeyDown,
-} from "./shape-config/text.events";
+  onTextFocus,
+} from "./shape-config/text.event";
 import { uploadFile } from "./shape-config/image.event";
+import { rectStyle } from "./shape-config/rect.event";
 
 import {
   setComponentMode,
   setHandleScale,
   stageConfig,
-} from "@/store/static/stage";
+} from "@/data/bus/stage";
 import PositionInfo from "./PositionInfo.vue";
-import { dragBoxConfig } from "@/store/static/shapes";
+import { dragBoxConfig } from "@/data/bus/shapes";
 import {
   addIdInSet,
   currentShape,
   selectSet,
   shapeList,
-} from "@/store/static/shapes";
+} from "@/data/bus/shapes";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";
 import { filterBoolean } from "@/utils/utils";
-import { nextTick } from "vue";
+import { CSSProperties, nextTick, ref } from "vue";
+import { setMenuData } from "@/plugins/contextmenu/contextmenu";
+import SvgContainer from "./SvgContainer.vue";
+import { shapeContextmenu } from "@/data/shapes/contextmenu";
 /**
  * todo: 激活触发
  *
@@ -148,14 +227,15 @@ const activated = (item: IShapeProps) => {
   addIdInSet(item);
   /* 设置成组件模式 */
   setComponentMode();
+  stageConfig.value.showSize = true;
 };
 /**
  * todo: 拖拽触发
  *
  * */
 const dragging = (x: number, y: number) => {
-  currentShape.value.x = x;
-  currentShape.value.y = y;
+  currentShape.value.x = Math.ceil(x);
+  currentShape.value.y = Math.ceil(y);
 };
 /**
  * todo: 鼠标抬起触发
@@ -168,19 +248,41 @@ const mouseup = () => {
   });
   updateShape(currentShape.value);
 };
-function mousedown() {
-  currentShape.value.resizable = false;
-}
+function mousedown() {}
 /**
  * todo: 调整大小触发
  *
  * */
 const onResize = (left: number, top: number, width: number, height: number) => {
-  currentShape.value.x = left;
-  currentShape.value.y = top;
-  currentShape.value.w = width;
+  currentShape.value.x = Math.ceil(left);
+  currentShape.value.y = Math.ceil(top);
+  currentShape.value.w = Math.ceil(width);
   /* 这里可能存在问题 */
-  currentShape.value.h = height;
+  currentShape.value.h = Math.ceil(height);
+};
+/**
+ * todo: 失焦触发
+ *
+ * */
+const deactivated = () => {
+  stageConfig.value.showSize = false;
+};
+/**
+ * todo:主要用于显示边框
+ *
+ * */
+const dragParentStyle = (item: IShapeProps): CSSProperties => {
+  return {
+    outlineColor: item.borderColor,
+  };
+};
+
+/**
+ * todo: 创建组件的右键菜单
+ *
+ * */
+const createContextmenu = () => {
+  setMenuData(shapeContextmenu.value);
 };
 </script>
 <script lang="ts">
@@ -188,6 +290,7 @@ export default {
   components: {
     DynoItem,
     SublineVue,
+    SvgContainer,
   },
 };
 </script>

@@ -20,12 +20,9 @@
 </template>
 
 <script setup lang="ts">
-
 import GoodsList from "@/modules/preview/GoodsList.vue";
 import PreviewContent from "@/modules/preview/PreviewContent.vue";
 import { showPreview } from "./bus";
-
-
 </script>
 
 <style lang="scss" scoped>
@@ -33,7 +30,7 @@ import { showPreview } from "./bus";
   position: fixed;
   width: 100vw;
   height: 100vh;
-  z-index: 30;
+  z-index: 50;
 
   pointer-events: none;
   top: 0;

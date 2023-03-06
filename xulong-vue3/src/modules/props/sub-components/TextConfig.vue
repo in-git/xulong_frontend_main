@@ -3,24 +3,32 @@
     <x-collapse expand title="专有配置">
       <x-list-item class="px-2">
         <!-- 编辑区域 -->
-        <textarea
-          placeholder="在这里输入文字"
-          class="textarea mt-2"
-          v-model="currentShape.text"
-        ></textarea>
+        <div class="relative">
+          <textarea
+            placeholder="在这里输入文字"
+            class="textarea"
+            v-noPaste
+            v-model="currentShape.text"
+          >
+          </textarea>
+          <div class="warning-text" v-if="currentShape.type === 'd-text'">
+            <x-icon name="exclamation-triangle-fill"></x-icon>
+            动态字段,谨慎修改这里的内容
+          </div>
+        </div>
       </x-list-item>
       <x-list-item class="px-2">
         <x-dropdown
           :list="colorList"
           @onChange="onChange"
           title="背景颜色"
-          v-model:value="currentShape.backgroundColor"
+          v-model:value="currentShape.bgcolor"
         ></x-dropdown>
         <x-dropdown
           @onChange="onChange"
           :list="colorList"
           title="字体颜色"
-          v-model:value="currentShape.fontColor"
+          v-model:value="currentShape.textColor"
         ></x-dropdown>
         <x-dropdown
           @onChange="onChange"
@@ -38,8 +46,8 @@
         ></x-checkbox>
         <x-checkbox
           @onChange="onChange"
-          title="换行"
-          v-model:value="currentShape.wrap"
+          title="单词换行"
+          v-model:value="currentShape.wordWrap"
         ></x-checkbox>
         <x-checkbox
           @onChange="onChange"
@@ -62,9 +70,7 @@
       ></x-button-group>
       <hr />
       <x-list-item class="px-2 flex justify-between align-center">
-        <x-button primary @click="addPanelComponent(PanelEnum.TEXT_ADVANCE)">
-          高级配置
-        </x-button>
+        <x-button primary @click="openTextConfig"> 高级配置 </x-button>
         <x-button text @click="textCheckout">
           单行校正
           <x-icon name="fonts" color="var(--pink)"></x-icon>
@@ -75,13 +81,21 @@
 </template>
 
 <script setup lang="ts">
-import { addPanelComponent, PanelEnum } from "@/modules/plugin/bus";
-import { colorList, fontFamilyList } from "@/store/static/selection";
-import { currentShape } from "@/store/static/shapes";
+import { textPlugin } from "@/plugins/text-advance";
+import { colorList, fontFamilyList } from "@/data/system/selection"
+import { currentShape } from "@/data/bus/shapes";
 import { unredo } from "@/store/undo.redo";
 import { getTextDomRect } from "@/utils/dom.utils";
-import { ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
+/**
+ * todo: 打开文本高级配置
+ *
+ * */
 
+const text = ref();
+const openTextConfig = () => {
+  textPlugin.value = true;
+};
 function onChange() {
   unredo.save();
 }
@@ -103,21 +117,22 @@ const sizeList = ref([
 const positionMap = ref([
   {
     title: "左",
-    value: "text-left",
+    value: "flex-a",
   },
   {
     title: "中",
-    value: "text-center",
+    value: "flex-s",
   },
   {
     title: "右",
-    value: "text-right",
+    value: "flex-d",
   },
 ]);
+
 function textCheckout() {
   var rect = getTextDomRect(currentShape.value as any);
-  currentShape.value.w = rect.width;
-  currentShape.value.h = rect.height;
+  currentShape.value.w = Math.round(rect.width);
+  currentShape.value.h = Math.round(rect.height) ;
   currentShape.value.lineHeight = rect.height;
 }
 </script>
@@ -135,5 +150,12 @@ function textCheckout() {
   resize: none;
   width: 100%;
   overflow-y: scroll;
+}
+.warning-text {
+  color: $warning;
+  font-size: 12px;
+  position: absolute;
+  bottom: calc(0% + 10px);
+  left: 5px;
 }
 </style>

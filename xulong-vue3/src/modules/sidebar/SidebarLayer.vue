@@ -12,7 +12,7 @@
       >
         <div>
           <x-icon :name="item.icon" class="mr-1"></x-icon>
-          {{ item.type }}-{{ item.z }}-{{ item.id.slice(0, 5) }}
+          {{ item.type }}-{{ item.icon }}
         </div>
         <div v-show="item.showIcon" class="flex">
           <x-icon
@@ -52,7 +52,7 @@ import {
   moveUp,
   toggleById,
 } from "@/store/events/shape.actions";
-import { addIdInSet, selectSet, shapeList } from "@/store/static/shapes";
+import { addIdInSet, selectSet, shapeList } from "@/data/bus/shapes";
 import { computed } from "vue";
 
 /* 从外部引入  */

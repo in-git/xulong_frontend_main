@@ -34,8 +34,9 @@ import {
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { createRect } from "@/store/events/shape.create";
 import { reactive } from "vue";
-import { addPanelComponent, PanelEnum } from "../plugin/bus";
 import { IType } from "@/interface/shape/IStage";
+import { mediaPlugin } from "@/plugins/media";
+import { dynamicShapeConfig } from "@/plugins/dynamic-shape";
 
 /**
  * todo: 选择触发
@@ -59,14 +60,14 @@ const preview = () => {
 
 const allShapeNav = reactive([
   {
-    icon: "filetype-svg",
-    title: "SVG",
+    icon: "camera-video",
+    title: "多媒体图形",
     showIcon: false,
     type: IType.SVG,
     hotkey: "ALT + Q",
     showSubItems: false,
     event() {
-      addPanelComponent(PanelEnum.SVG);
+      mediaPlugin.value = true;
     },
   },
   // {
@@ -133,6 +134,17 @@ const allShapeNav = reactive([
     showSubItems: false,
     event() {
       createText();
+    },
+  },
+  {
+    icon: "file-earmark-font-fill",
+    title: "动态字段",
+    showIcon: false,
+    type: IType.DTEXT,
+    hotkey: "ALT + Q",
+    showSubItems: false,
+    event() {
+      dynamicShapeConfig.value = true;
     },
   },
 ]);

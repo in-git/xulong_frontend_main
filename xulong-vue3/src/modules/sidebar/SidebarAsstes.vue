@@ -1,10 +1,29 @@
 <template>
   <div class="sidebar-asstes relative">
-    <div class="sidebar-header flex pb-2 px-2 border-bottom align-center">
-      <x-icon name="list"></x-icon>
-      <span class="text-12 text-999">
-        模板列表 [ {{ templateTabel.rows.length }}/{{ templateTabel.total }} ]
+    <div
+      class="sidebar-header flex pb-2 px-2 border-bottom align-center justify-between"
+    >
+      <span class="flex align-center mr-2">
+        <x-icon name="list"></x-icon>
+        <span class="text-12 text-999">
+          模板列表 [ {{ templateTabel.rows.length }}/{{ templateTabel.total }} ]
+        </span>
       </span>
+      <div class="flex">
+        <!-- 搜索列表 -->
+        <div v-if="!searchMode" class="flex relative">
+          <x-icon name="search" pointer bg @click="searchMode = true"></x-icon>
+          <x-icon
+            name="grid-3x3"
+            v-tooltip.left="'切换显示模式'"
+            pointer
+            bg
+            @click="viewMode = !viewMode"
+          ></x-icon>
+        </div>
+
+        <SearchTemplate @onSearch="onSearch" v-else />
+      </div>
     </div>
     <ul class="pl-2 mt-2 template-list">
       <li
@@ -15,8 +34,27 @@
         @mouseenter="item.showAcions = true"
         @mouseleave="item.showAcions = false"
       >
-        <div class="p-3 image flex flex-s">
-          <img :src="item.imgSrc" class="w-100" alt="" />
+        <!-- 文本模式 -->
+        <div class="text-mode">
+          <div class="flex justify-between text-item">
+            <div class="text-bold" v-ellipsis>{{ item.templateName }}</div>
+            <div>{{ item.resolutionDesc }}</div>
+          </div>
+          <hr />
+          <div class="image flex flex-s" v-if="viewMode">
+            <img draggable="false" :src="item.imgSrc" class="w-100" alt="" />
+          </div>
+          <div class="text-detail" v-else>
+            <ul>
+              <li class="flex justify-between" v-for="info in infoMap">
+                <div class="text-999">
+                  <x-icon :name="info.icon" class="mr-1"></x-icon>
+                  <span class="text-12">{{ info.text }}</span>
+                </div>
+                <div class="text-12 text-333">{{ item[info.key] }}</div>
+              </li>
+            </ul>
+          </div>
         </div>
       </li>
     </ul>
@@ -28,74 +66,38 @@
       <span>加载更多</span>
       <x-icon name="cloud-arrow-down"></x-icon>
     </div>
-    <!--弹出面板 -->
-    <div class="template-info" v-draggable="true" v-if="templateInfo.show">
-      <div
-        data-drag
-        class="title px-4 py-2 text-bold text-16 border-bottom flex align-center justify-between"
-      >
-        <div>
-          <span>{{ templateInfo.title }}</span>
-          <span class="tags ml-2">{{ templateInfo.info.resolutionDesc }}</span>
-        </div>
-        <x-icon
-          name="x-lg"
-          bg
-          pointer
-          @click="templateInfo.show = false"
-        ></x-icon>
-      </div>
-      <div class="px-2 image my-4 flex flex-s">
-        <img draggable="false" :src="templateInfo.image" alt="" />
-      </div>
-      <hr />
-      <div class="px-2 actions flex justify-between align-center">
-        <div class="flex gc-2">
-          <div class="relative">
-            <div
-              class="icon-item flex gc-2 cursor-pointer"
-              @click="templateInfo.showDropdown = true"
-            >
-              <x-icon pointer name="info-circle" size="16px"></x-icon>
-              <!-- 下拉信息菜单 -->
-            </div>
-
-            <ul class="dropdown" v-if="templateInfo.showDropdown">
-              <li>
-                <span class="text-14 text-bold">
-                  {{ templateInfo.info.templateName }}
-                </span>
-                <div>
-                  <x-icon
-                    @click="templateInfo.showDropdown = false"
-                    bg
-                    light
-                    pointer
-                    name="x-lg"
-                  ></x-icon>
-                </div>
-              </li>
-              <hr />
-              <li v-for="item in infoMap">
-                <div class="text-eee">{{ item.text }}</div>
-                <div>{{ templateInfo.info[item.key] }}</div>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div>
-          <x-button primary>编辑模板</x-button>
-        </div>
-      </div>
-    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { listTemplate } from "@/api/service/template";
-import { IQueryParams, ITableResponse } from "@/interface/IAxios";
+import { getTemplate, listTemplate } from "@/api/service/template";
+import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
+import { setTemplateInfo, templateInfoConfig } from "@/plugins/template-info";
 import { onMounted, ref } from "vue";
+import SearchTemplate from "./SearchTemplate.vue";
+let infoMap = ref([
+  {
+    key: "templateColor",
+    text: "价签颜色",
+    icon: "palette",
+  },
+  {
+    key: "resolutionWidth",
+    text: "价签宽度",
+    icon: "chevron-expand",
+  },
+  {
+    key: "resolutionHeight",
+    text: "价签高度",
+    icon: "arrows-angle-expand",
+  },
+  {
+    key: "resolutionDesc",
+    text: "价签尺寸",
+    icon: "textarea-resize",
+  },
+]);
+const viewMode = ref(false);
 /* 模板数据 */
 const templateTabel = ref<ITableResponse>({
   rows: [] as any,
@@ -106,36 +108,11 @@ const templateTabel = ref<ITableResponse>({
 const queryParam = ref<IQueryParams>({
   pageSize: 10,
   pageNum: 1,
+  templateName: "",
 });
 /* 激活项 */
 const active = ref(-1);
-
-// 价签信息对照表
-let infoMap = ref([
-  {
-    key: "templateColor",
-    text: "价签颜色",
-  },
-  {
-    key: "resolutionWidth",
-    text: "价签宽度",
-  },
-  {
-    key: "resolutionHeight",
-    text: "价签高度",
-  },
-  {
-    key: "resolutionDesc",
-    text: "价签尺寸",
-  },
-]);
-const templateInfo = ref({
-  title: "",
-  image: "",
-  show: false,
-  info: {} as any,
-  showDropdown: false,
-});
+const searchMode = ref(false);
 /**
  * todo: 加载模板
  *
@@ -151,6 +128,7 @@ const loadTemplate = async () => {
 onMounted(() => {
   loadTemplate();
 });
+
 /**
  * todo: 加载更多
  *
@@ -163,13 +141,17 @@ const loadMore = () => {
     loadTemplate();
   }
 };
-function selectItem(item: any, key: number) {
-  active.value = key;
-  templateInfo.value.image = item.imgSrc;
-  templateInfo.value.title = item.templateName;
-  templateInfo.value.show = true;
-  templateInfo.value.info = item;
+async function selectItem(item: any, key: number) {
+  setTemplateInfo(item);
 }
+/**
+ * todo: 搜索
+ *
+ * */
+const onSearch = (rows: Array<any>) => {
+  templateTabel.value.rows = rows;
+  searchMode.value = !searchMode.value;
+};
 </script>
 
 <style lang="scss" scoped>
@@ -183,23 +165,23 @@ function selectItem(item: any, key: number) {
 
   .template-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
     li {
       border-radius: $radius-small;
       border: 1px solid transparent;
       width: 100%;
+      background-color: white;
       &:hover {
-        background-color: #eee;
+        background-color: white;
         cursor: pointer;
       }
       .image {
-        background-color: white;
-        height: 100px;
+        height: fit-content;
         width: 100%;
-        border-radius: $radius-small;
         border: 1px solid transparent;
         img {
-          object-fit: contain;
+          object-fit: cover;
+          width: 90%;
           height: 100%;
         }
       }
@@ -210,81 +192,40 @@ function selectItem(item: any, key: number) {
     }
   }
 
-  .template-info {
-    left: 80%;
-    position: fixed;
-    background-color: white;
-    border: 1px solid #eee;
-    box-shadow: $shadow;
-    top: 120px;
-    width: 400px;
-    left: 24%;
-    z-index: 40;
-    white-space: initial;
-    border-radius: $radius-small;
-    .content {
-      background-color: white;
-    }
-    .image {
-      width: 100%;
-      height: 180px;
-
-      img {
-        width: 80%;
-        object-fit: contain;
-        height: 100%;
-      }
-    }
-  }
   .sidebar-header {
     position: sticky;
     top: 0;
     background-color: white;
     z-index: 10;
+    height: 32px;
+    line-height: 24px;
   }
-  .actions {
-    padding: 10px 0;
-    .icon-item {
-      background-color: #f8f8f8;
-      padding: 4px 16px;
-      border-radius: $radius-small;
-    }
-  }
-  .tags {
-    background-color: #333;
-    color: white;
-    border-radius: 2px;
-    padding: 0 6px;
-    line-height: 14px;
-    font-size: 12px;
-  }
-  .dropdown {
-    background-color: #333;
-    color: white;
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
-    border-radius: $radius-small;
-    align-items: center;
-    width: 200px;
-    padding: 10px;
-    li {
-      display: flex;
-      justify-content: space-between;
-      align-content: center;
-      line-height: 24px;
-      div {
-        font-size: 12px;
-      }
-      & div:first-child {
-        color: #aaa;
-      }
-    }
-  }
+
   .load-more {
     background-color: white;
     text-align: center;
     padding: 8px;
+  }
+  /* 文本模式 */
+  .text-mode {
+    width: 100%;
+    padding: 4px 8px;
+    background-color: #f8f8f8;
+
+    padding: 8px;
+    .text-item {
+      padding: 0 4px;
+    }
+    .text-detail {
+      background-color: white;
+      padding: 4px 4px;
+      border-radius: $radius-small;
+      li {
+        padding: 0 8px;
+        line-height: 20px;
+        margin-bottom: 4px;
+      }
+    }
   }
 }
 </style>
