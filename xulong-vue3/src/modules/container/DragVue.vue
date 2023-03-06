@@ -44,6 +44,11 @@
         :style="rectStyle(item)"
         data-contextmenu
       ></div>
+      <!-- 视频类型 -->
+      <div v-if="item.type === 'video'" data-shape data-contextmenu>
+        <video src="" v-if="!!item.src"></video>
+        <div class="no-video w-100 h-100 flex flex-s">上传</div>
+      </div>
       <!-- 文字 -->
       <div
         v-if="item.type === 'text'"
@@ -196,7 +201,7 @@ import {
   setComponentMode,
   setHandleScale,
   stageConfig,
-} from "@/data/bus/stage"
+} from "@/data/bus/stage";
 import PositionInfo from "./PositionInfo.vue";
 import { dragBoxConfig } from "@/data/bus/shapes";
 import {
@@ -212,7 +217,7 @@ import { filterBoolean } from "@/utils/utils";
 import { CSSProperties, nextTick, ref } from "vue";
 import { setMenuData } from "@/plugins/contextmenu/contextmenu";
 import SvgContainer from "./SvgContainer.vue";
-import { shapeContextmenu } from '@/data/shapes/contextmenu';
+import { shapeContextmenu } from "@/data/shapes/contextmenu";
 /**
  * todo: 激活触发
  *

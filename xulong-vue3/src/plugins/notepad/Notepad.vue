@@ -45,7 +45,6 @@ const menuList = ref([
       {
         title: "下载",
         event() {
-          console.log("===");
           var dom = textContent.value as HTMLElement;
           downloadText(dom.innerText);
           closeMenu();

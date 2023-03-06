@@ -1,3 +1,4 @@
+import { VideoShape } from './../../types/VideoShape';
 import { DBarcode } from './../../types/Barcode';
 import { IShapeProps } from '@/interface/shape/IShape';
 import { stageConfig } from '../../data/bus/stage';
@@ -21,7 +22,7 @@ export const createRect = () => {
 /* 创建公共类型 */
 export const createShape = (config: IShapeProps) => {
     config.x = Math.round(stageConfig.value.w / 2 - config.w / 2)
-    config.y =Math.round( stageConfig.value.h / 2 - config.h / 2)
+    config.y = Math.round(stageConfig.value.h / 2 - config.h / 2)
     config.id = nanoid()
     config.z = getMaxIndex() + 1
     addShape(JSON.parse(JSON.stringify(config)))
@@ -36,15 +37,6 @@ export const createText = () => {
     textConfig.text = "普通文本"
     createShape(textConfig)
 }
-/* 创建svg类型 */
-// export const createSVG = (config: PathSvgShape | LineSvgShape) => {
-//     var svgConfig = new SvgShape()
-//     svgConfig.setChild(config)
-//     // svgConfig.config = config
-//     createShape(svgConfig)
-// }
-
-/* 创建canvas类型 */
 
 
 // export const createCanvas = () => {
@@ -137,5 +129,13 @@ export const createDynamicText = async (text: string, fieldCode: string, fieldId
     config.w = rect.width
     config.h = rect.height
     config.lineHeight = rect.height;
+    createShape(config)
+}
+
+
+export const createVideo = () => {
+    var config = new VideoShape()
+
+
     createShape(config)
 }

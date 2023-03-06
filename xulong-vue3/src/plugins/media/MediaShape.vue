@@ -20,7 +20,11 @@
             </li>
           </ul>
         </div>
-        <div data-tab="2">123</div>
+        <div data-tab="2">
+          <div class="new-video flex-s flex" @click="newVideo">
+            <x-icon name="plus" size="32px"></x-icon>
+          </div>
+        </div>
       </x-tab>
     </div>
   </x-drag>
@@ -38,7 +42,7 @@ import {
 import { arrow, star, triangle } from "@/data/shapes/svg.path";
 import { SvgShape } from "@/types/SvgShape";
 import { PathSvgShape } from "@/types/svg-children/PathSvgShape";
-import { createShape } from "@/store/events/shape.create";
+import { createShape, createVideo } from "@/store/events/shape.create";
 let svgList = ref([
   {
     title: "矩形",
@@ -98,6 +102,14 @@ const tabbar = ref([
     title: "视频",
   },
 ]);
+
+/**
+ * todo:
+ *
+ * */
+const newVideo = ()=>{
+  createVideo()
+}
 </script>
 
 <style lang="scss" scoped>
@@ -122,6 +134,16 @@ const tabbar = ref([
   .header {
     border-bottom: 1px solid #999;
     padding-bottom: 4px;
+  }
+}
+.new-video {
+  margin-top: 8px;
+  width: 64px;
+  height: 64px;
+  border-radius: $radius-small;
+  cursor: pointer;
+  &:hover {
+    background-color: #eee;
   }
 }
 </style>

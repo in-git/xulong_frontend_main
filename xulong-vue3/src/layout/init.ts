@@ -38,8 +38,6 @@ export const loadTemplate = async () => {
     } else {
         /* 加载本地模板 */
         if (resolutionlist.value.length === 0) return;
-        console.log("===");
-
         var { width, height, scale, resolutionId } = resolutionlist.value[0];
         setStageSize(width, height, Number(scale));
         setStageInfo(resolutionId)

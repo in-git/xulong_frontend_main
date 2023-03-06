@@ -28,7 +28,8 @@ export enum IType {
     DBARCODE = "d-barcode",
     DIMAGE = "d-image",
     NULL = "",
-    IMAGE = "image"
+    IMAGE = "image",
+    VIDEO = "video"
 }
 
 
