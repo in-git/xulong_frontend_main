@@ -64,7 +64,6 @@ const selectItem = async (item: any) => {
     stage: config,
     templateList: shapeList.value,
   }).then((res) => {
-    console.log(res.data);
     previewImageSrc.value = res.data;
   });
 };

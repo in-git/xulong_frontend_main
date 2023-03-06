@@ -1,5 +1,5 @@
 export const tips=`
-1.快捷键操作
+  快捷键操作
   alt+1:多媒体图形
   alt+2:条形码
   alt+3:图片
@@ -14,4 +14,7 @@ export const tips=`
   ctrl+z:撤销
   ctrl+y:反撤销
 
+  shift+控制水平/垂直拖拽,等比缩放
+
+  组件鼠标右键具有快捷功能
 `

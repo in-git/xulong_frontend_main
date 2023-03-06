@@ -26,7 +26,6 @@ export class Barcode extends BaseShape {
         this.h = 20;
         this.lockAspectRatio = true;
         this.icon = "upc-scan"
-        this.grid=[10,1]
     }
 }
 /* 动态条形码 */
