@@ -28,9 +28,9 @@
             <x-icon
               name="person"
               size="16px"
-              v-if="!userInfo || !imageError"
+              v-if="!userInfo?.avatar"
             ></x-icon>
-            <img :src="userInfo.avatar" v-else @error="imageError = true" />
+            <img :src="userInfo?.avatar" v-else />
           </div>
 
           <UserInfo v-model:show="showUserInfo" />
