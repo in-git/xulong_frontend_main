@@ -35,9 +35,9 @@ export function updateUserProfile(data: any) {
 
 
 // 用户头像上传
-export function uploadAvatar(data: File):Promise<IResponse> {
+export function uploadAvatar(data: File): Promise<IResponse> {
     return new Promise((response) => {
-        updateFile('/system/user/profile/avatar', data).then(res => {
+        updateFile(data, '/system/user/profile/avatar',).then(res => {
             response(res.data)
         })
     })

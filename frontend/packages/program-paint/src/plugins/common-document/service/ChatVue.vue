@@ -7,7 +7,7 @@
         <x-icon name="person" size="16px" class="mr-2"></x-icon>
         <span>{{ nickname }}</span>
       </div>
-      <div class="flex">
+      <div class="flex gc-2">
         <x-icon
           name="trash"
           pointer
@@ -53,8 +53,15 @@
             }"
           >
             <!-- 普通文本 -->
-            <div v-if="item.type==MessageType.TEXT">
+            <div v-if="item.type == MessageType.TEXT">
               {{ item.content }}
+            </div>
+            <!-- 图片 -->
+            <div
+              v-if="item.type == MessageType.IMAGE"
+              class="flex flex-s py-2"
+            >
+              <img :src="item.content" alt="" width="100" />
             </div>
           </div>
         </div>
@@ -62,32 +69,83 @@
     </div>
     <!-- 输入框 -->
     <div class="chat-input flex align-center py-2">
-      <div class="flex-1">
+      <div class="flex-1 relative">
         <input
           type="text"
           @keydown.enter="addNewMessage"
           class="w-100"
           v-model="content"
           v-focus
+          placeholder="在这里输入聊天消息"
         />
+        <div class="chat-tools flex flex-s gc-2">
+          <x-icon
+            name="card-image"
+            pointer
+            size="20px"
+            v-tooltip.top="'文件上传'"
+            @click="upload"
+          ></x-icon>
+          <x-icon
+            name="textarea"
+            pointer
+            size="20px"
+            v-tooltip.top="'多文本输入'"
+          ></x-icon>
+        </div>
       </div>
-      <div class="chat-tools">
-        <div class="chat-comfirm" @click="addNewMessage">确定</div>
-      </div>
+      <div class="chat-comfirm" @click="addNewMessage">确定</div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { addFromRedis, delFromRedis, getFromRedis } from "@/api/service/utils";
+import {
+  addFromRedis,
+  delFromRedis,
+  getFromRedis,
+  updateFile,
+} from "@/api/service/utils";
 import { RedisEnum } from "@/data/system/redis.enum";
 import { getNickname } from "@/store/utils/user";
+import { useUploadFile } from "@/utils/file";
 import { formatDate } from "@/utils/utils";
 import { nextTick, onMounted, onUnmounted, ref } from "vue";
-
 enum MessageType {
   TEXT = "TEXT",
+  IMAGE = "IMAGE",
 }
+
+/**
+ * todo: 添加消息
+ *
+ * */
+const pushMessage = async (message: string, type: MessageType) => {
+  messageList.value.push({
+    username: nickname,
+    content: message,
+    time: formatDate(new Date()),
+    type,
+  });
+  var result = await addFromRedis({
+    keyword: RedisEnum.MESSAGE,
+    content: JSON.stringify(messageList.value),
+  });
+  if (result.code === 200) {
+    getNewMessage();
+    content.value = "";
+  }
+};
+
+/* 上传图片 */
+const upload = async () => {
+  var file = await useUploadFile();
+  var result = await updateFile(file);
+
+  var { data } = result.data;
+  console.log(data);
+  pushMessage(data, MessageType.IMAGE);
+};
 var nickname = getNickname();
 const chatContent = ref();
 const autoGetMessage = ref(true);
@@ -103,6 +161,7 @@ const scrollToBottom = () => {
   });
 };
 const messageList = ref([] as Array<any>);
+/* 消息内容 */
 const content = ref("");
 
 /**
@@ -117,6 +176,8 @@ const interval = async () => {
 onUnmounted(() => {
   clearInterval(clearFlag);
 });
+
+/* 首次加载 */
 onMounted(async () => {
   if (autoGetMessage.value) {
     interval();
@@ -146,21 +207,7 @@ const getNewMessage = async () => {
  * */
 const addNewMessage = async () => {
   if (!content.value) return;
-
-  messageList.value.push({
-    username: nickname,
-    content: content.value,
-    time: formatDate(new Date()),
-    type: MessageType.TEXT,
-  });
-  var result = await addFromRedis({
-    keyword: RedisEnum.MESSAGE,
-    content: JSON.stringify(messageList.value),
-  });
-  if (result.code === 200) {
-    getNewMessage();
-    content.value = "";
-  }
+  pushMessage(content.value, MessageType.TEXT);
 };
 
 /**
@@ -196,16 +243,18 @@ const clearMessage = async () => {
       zoom: 0.8;
     }
   }
-  background-color: #efefef;
+  background-color: #eee;
   border: 1px solid #f6f8fc;
   .chat-title {
-    background-color: #49b6ff44;
+    background-color: #858585e1;
+    color: white;
     position: sticky;
     top: 0;
   }
   .chat-comfirm {
     border: 1px solid $primary;
-    border-radius: $radius-small;
+    border-top-right-radius: $radius-small;
+    border-bottom-right-radius: $radius-small;
     color: $primary;
     padding: 2px 14px;
     line-height: 26px;
@@ -220,6 +269,14 @@ const clearMessage = async () => {
       border: 1px solid #eee;
       line-height: $item-height;
     }
+  }
+  .chat-tools {
+    position: absolute;
+    background-color: #eee;
+    padding: 0 8px;
+    right: 0;
+    height: $item-height;
+    top: 0;
   }
 }
 </style>
