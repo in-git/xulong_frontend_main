@@ -25,11 +25,6 @@
 </template>
 
 <script setup lang="ts">
-import "in-less";
-import "@/assets/style/index.scss";
-
-import "@/event/index";
-import "@/api/service/index";
 
 import HeaderVue from "./HeaderVue.vue";
 import ContentVue from "../modules/container/ContentVue.vue";

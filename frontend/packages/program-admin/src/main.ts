@@ -1,7 +1,8 @@
+import MyComponents from '@/components/index';
 import { axiosPlugin } from './api/config/index';
 import { createApp } from "vue";
 import router from "./router";
-
+import "bootstrap-icons/font/bootstrap-icons.css";
 import piniaPersist from 'pinia-plugin-persist'
 import { createPinia } from "pinia";
 import myDirectives from "./directives/index"
@@ -17,6 +18,7 @@ pinia.use(piniaPersist);
 
 
 app.use(myDirectives)
+app.use(MyComponents)
 app.use(router);
 app.use(axiosPlugin);
 app.use(pinia);

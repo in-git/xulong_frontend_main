@@ -6,6 +6,11 @@ import directives from "./directives/index"
 import MyComponents from "@/components/index"
 import plugins from "./plugins"
 import { setCommand } from './plugins/command';
+import "in-less";
+import "@/assets/style/index.scss";
+
+import "@/event/index";
+import "@/api/service/index";
 
 const pinia = createPinia()
 var app = createApp(App)
