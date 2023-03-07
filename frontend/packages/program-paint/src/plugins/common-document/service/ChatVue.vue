@@ -53,7 +53,7 @@
             }"
           >
             <!-- 普通文本 -->
-            <div>
+            <div v-if="item.type==MessageType.TEXT">
               {{ item.content }}
             </div>
           </div>
@@ -84,6 +84,10 @@ import { RedisEnum } from "@/data/system/redis.enum";
 import { getNickname } from "@/store/utils/user";
 import { formatDate } from "@/utils/utils";
 import { nextTick, onMounted, onUnmounted, ref } from "vue";
+
+enum MessageType {
+  TEXT = "TEXT",
+}
 var nickname = getNickname();
 const chatContent = ref();
 const autoGetMessage = ref(true);
@@ -147,6 +151,7 @@ const addNewMessage = async () => {
     username: nickname,
     content: content.value,
     time: formatDate(new Date()),
+    type: MessageType.TEXT,
   });
   var result = await addFromRedis({
     keyword: RedisEnum.MESSAGE,
