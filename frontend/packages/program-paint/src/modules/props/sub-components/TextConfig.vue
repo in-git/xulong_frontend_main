@@ -68,7 +68,7 @@
         v-model:active="currentShape.textPosition"
         :data="positionMap"
       ></x-button-group>
-      <hr />
+      <hr class="my-2" />
       <x-list-item class="px-2 flex justify-between align-center">
         <x-button primary @click="openTextConfig"> 高级配置 </x-button>
         <x-button text @click="textCheckout">
@@ -82,7 +82,7 @@
 
 <script setup lang="ts">
 import { textPlugin } from "@/plugins/text-advance";
-import { colorList, fontFamilyList } from "@/data/system/selection"
+import { colorList, fontFamilyList } from "@/data/system/selection";
 import { currentShape } from "@/data/bus/shapes";
 import { unredo } from "@/store/undo.redo";
 import { getTextDomRect } from "@/utils/dom.utils";
@@ -132,7 +132,7 @@ const positionMap = ref([
 function textCheckout() {
   var rect = getTextDomRect(currentShape.value as any);
   currentShape.value.w = Math.round(rect.width);
-  currentShape.value.h = Math.round(rect.height) ;
+  currentShape.value.h = Math.round(rect.height);
   currentShape.value.lineHeight = rect.height;
 }
 </script>

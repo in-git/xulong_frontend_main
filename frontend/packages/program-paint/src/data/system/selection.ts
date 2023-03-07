@@ -59,14 +59,14 @@ export const decorationList = ref([
         title: "删除线",
         value: "line-through",
     },
-    {
-        title: "下划线",
-        value: "underline",
-    },
-    {
-        title: "波浪线",
-        value: "underline wavy",
-    },
+    // {
+    //     title: "下划线",
+    //     value: "underline",
+    // },
+    // {
+    //     title: "波浪线",
+    //     value: "underline wavy",
+    // },
     {
         title: "没有线",
         value: "none",
