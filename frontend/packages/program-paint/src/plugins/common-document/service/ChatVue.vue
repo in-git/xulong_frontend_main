@@ -3,7 +3,10 @@
     <div
       class="text-bold flex justify-between align-center chat-title py-2 px-4"
     >
-      <div>你的名字</div>
+      <div>
+        <x-icon name="person" size="16px" class="mr-2"></x-icon>
+        <span>{{ nickname }}</span>
+      </div>
       <div class="flex">
         <x-icon
           name="trash"
@@ -20,6 +23,7 @@
           v-tooltip.top="'刷新新的消息'"
           @click="getNewMessage"
         ></x-icon>
+        <x-icon name="gear" pointer bg v-tooltip.top="'设置'"></x-icon>
       </div>
     </div>
     <!-- 消息体 -->
@@ -48,7 +52,10 @@
               width: item.username === nickname ? '100%' : 'fit-content',
             }"
           >
-            {{ item.content }}
+            <!-- 普通文本 -->
+            <div>
+              {{ item.content }}
+            </div>
           </div>
         </div>
       </div>
@@ -157,7 +164,6 @@ const addNewMessage = async () => {
  * */
 const clearMessage = async () => {
   var res = await delFromRedis(RedisEnum.MESSAGE);
-  console.log(res);
   if (res.code === 200) {
     getNewMessage();
   }
@@ -179,16 +185,16 @@ const clearMessage = async () => {
       width: fit-content;
       border-radius: $radius-small;
       line-height: 32px;
-      user-select: initial !important;
+      user-select: text !important;
     }
     .message-time {
       zoom: 0.8;
     }
   }
-  background-color: #eff3f8;
+  background-color: #efefef;
   border: 1px solid #f6f8fc;
   .chat-title {
-    background-color: #ffffff7a;
+    background-color: #49b6ff44;
     position: sticky;
     top: 0;
   }
