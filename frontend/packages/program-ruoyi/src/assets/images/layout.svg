@@ -1,0 +1,9 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M32 80V432C32 458.496 53.504 480 80 480H432C458.496 480 480 458.496 480 432V80C480 53.504 458.496 32 432 32H80C53.504 32 32 53.504 32 80ZM160 448H80C71.168 448 64 440.832 64 432V352H160V448ZM448 272V432C448 440.832 440.832 448 432 448H336V272H448ZM304 448V272H192V448H304ZM160 320V192H64V320H160ZM192 64H432C440.832 64 448 71.168 448 80V240H192V64ZM64 160V80C64 71.168 71.168 64 80 64H160V160H64Z" fill="url(#paint0_linear_491_1136)"/>
+<defs>
+<linearGradient id="paint0_linear_491_1136" x1="48" y1="48" x2="464" y2="464" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F78CFF"/>
+<stop offset="1" stop-color="#6DC8FF"/>
+</linearGradient>
+</defs>
+</svg>

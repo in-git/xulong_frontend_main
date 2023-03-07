@@ -1,0 +1,14 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "run:ruoyi":"pnpm --filter ./packages/program-ruoyi dev",
+    "run:paint":"pnpm --filter ./packages/program-paint dev",
+    "clean": "rm -rf node_modules **/*/node_modules"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

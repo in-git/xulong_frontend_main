@@ -1,0 +1,16 @@
+@font-face {
+    font-family: "Arial";
+    src: url("arialbd.ttf"); /* IE9 Compat Modes */
+    src: url("arialbd.ttf") format("truetype"); /* Safari, Android, iOS */
+}
+@font-face {
+    font-family: "Zfull-GB";
+    src: url("Zfull-GB.ttf"); /* IE9 Compat Modes */
+    src: url("Zfull-GB.ttf") format("truetype"); /* Safari, Android, iOS */
+}
+.arialbd {
+    font-family: "arialbd";
+}
+.Zfull-GB {
+    font-family: "Zfull-GB";
+}

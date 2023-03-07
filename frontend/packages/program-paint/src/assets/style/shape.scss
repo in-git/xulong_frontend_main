@@ -1,0 +1,102 @@
+/* 文本 */
+
+[data-shape="text"] {
+    &:focus,
+    &:active {
+        outline: none;
+    }
+    &::after {
+        display: none;
+    }
+    outline: none !important;
+    caret-color: $primary;
+    border: none !important;
+    overflow: visible;
+    textarea {
+        resize: none;
+        width: 100%;
+        height: 60px;
+        height: 100%;
+        position: absolute;
+        z-index: 100;
+        font-size: 12px;
+        padding: 0;
+        margin: 0;
+        outline: none;
+        background-color: transparent;
+        &:focus,
+        &:active {
+            border: none;
+            outline: none;
+        }
+    }
+}
+[data-shape="canvas"] {
+    cursor: crosshair;
+}
+
+[data-shape="d-image"] {
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+}
+
+[data-shape="d-barcode"] {
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(90deg, gray 1px, transparent 0);
+    background-size: 2px 100%;
+}
+[data-shape="image"] {
+    .no-image {
+        background-color: #f8f8f8;
+        height: 100%;
+        color: #999;
+    }
+    &::after {
+        display: none;
+    }
+}
+[data-shape="qrcode"] {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+.bgimage {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+/* 没有选中的组件，默认灰色 */
+.drag-item {
+    outline: 1px solid #000;
+    border: none !important;
+    *::-webkit-scrollbar {
+        display: none;
+    }
+    /* 包含边距总共一起的宽度 */
+    [data-shape] {
+        border: none;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        outline: none;
+        &::after {
+            background-color: transparent !important;
+            content: "";
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+    }
+}
+.no-border {
+    border: none !important;
+    outline: 1px dashed #aaa;
+}
+.no-video {
+    background-color: #eee;
+    color: #999;
+}

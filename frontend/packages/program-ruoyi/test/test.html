@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+
+  <body>
+    <canvas id="canvas"></canvas>
+    <script>
+      function throttled1(fn, delay = 500) {
+        let oldtime = Date.now();
+        return function (...args) {
+          let newtime = Date.now();
+          if (newtime - oldtime >= delay) {
+            var res = fn.apply(null, args);
+            oldtime = Date.now();
+            console.log(res);
+          }
+        };
+      }
+      function func() {
+        console.log("31312");
+        return 1;
+      }
+      window.addEventListener("resize", throttled1(func));
+    </script>
+  </body>
+</html>
