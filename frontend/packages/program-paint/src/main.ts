@@ -8,7 +8,7 @@ import plugins from "./plugins"
 import { setCommand } from './plugins/command';
 import "in-less";
 import "@/assets/style/index.scss";
-
+import 'normalize.css/normalize.css'
 import "@/event/index";
 import "@/api/service/index";
 
