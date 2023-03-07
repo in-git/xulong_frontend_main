@@ -2,6 +2,7 @@ package com.vanvov.common.utils.paint;
 
 import com.google.zxing.WriterException;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.template.json.EptBarCode;
 import com.vanvov.modules.template.json.EptElement;
@@ -127,7 +128,7 @@ public final class ImageDrawUtils {
                 BufferedImage qrCode = ImageUtils.drawQRCode(eptQrCode);
                 if (qrCode == null) continue;
                 // 二维码缩放
-                qrCode = ImageUtils.imageScale(qrCode, element.getWidth(), element.getHeight());
+                qrCode = ImageUtils.imageScale(qrCode, element.getWidth(), element.getHeight(), Image.SCALE_DEFAULT);
                 eptTemplateBytes.add(new EptTemplateBytes(element, qrCode));
                 continue;
             }
@@ -202,7 +203,9 @@ public final class ImageDrawUtils {
         elementList = elementList.stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(t -> t.getType().contains("d-")).collect(Collectors.toList());
 
         List<EptElement> list = new ArrayList<>();
-        for (EptElement element : elementList) {
+        for (EptElement t : elementList.stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(t -> t.getType().contains("d-")).toArray(EptElement[]::new)) {
+            // 深拷贝
+            EptElement element = CglibBeanCopierUtils.copyProperties(t, EptElement.class);
             String value = " ";
             String name = element.getFieldName();
             if (obj.containsKey(name)) {

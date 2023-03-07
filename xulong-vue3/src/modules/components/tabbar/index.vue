@@ -1,22 +1,27 @@
 <template>
-  <div>
-    <div class="sidebar-header">
-      <div class="flex border-bottom" @dragover="cancelEvent">
-        <div
-          draggable="true"
-          class="px-4 cursor-pointer"
-          v-for="(item, k) in navList"
-          :class="{ active: item.component == component }"
-          @click="selectNav(item, k)"
-          @dragstart="dragstart(item, k)"
-          @drop="onDrop(item)"
-          :key="k"
-        >
-          {{ item.title }}
-        </div>
+  <div class="sidebar-header" >
+    <div
+      class="flex border-bottom"
+      @drop="onDrop"
+      @dragover="cancelEvent"
+      @dragenter="dragActive = true"
+      @dragleave="dragActive = false"
+      :class="{ 'drag-active': dragActive }"
+    >
+      <div
+        :draggable="navList.length > 1"
+        class="px-4 cursor-pointer"
+        v-for="(item, k) in navList"
+        :class="{ active: item.component == component }"
+        @click="selectNav(item, k)"
+        @dragstart="dragstart(item, k)"
+        :data-id="item.id"
+        :key="k"
+      >
+        {{ item.title }}
       </div>
-      <component class="mt-2 h-100" :is="currentComponent"></component>
     </div>
+    <component class="mt-2 h-100" :is="currentComponent"></component>
   </div>
 </template>
 
@@ -37,7 +42,7 @@ let componentsMap: any = {
   StageConfig,
   PropsConfig,
 };
-
+const dragActive = ref(false);
 const currentComponent = ref();
 /* 缓存传进来的值 */
 /* 确定删除 */
@@ -50,6 +55,7 @@ const emit = defineEmits([
   "update:navList",
 ]);
 function cancelEvent(e: DragEvent) {
+  dragActive.value = true;
   e.preventDefault();
 }
 /**
@@ -68,17 +74,18 @@ function dragstart(item: INavType, index: number) {
  * 如果是同一个数组的话就交换位置
  *
  * */
-function onDrop(dropItem: INavType) {
+function onDrop() {
+  dragActive.value = false;
   const e = event as DragEvent;
+  var target = e.target as HTMLElement;
+  var dropItemId = target.getAttribute("data-id");
   if (!e.dataTransfer) return;
-
   var item = JSON.parse(e.dataTransfer.getData("nav-item"));
   var isExist = props.navList.findIndex((e: any) => {
     return e.id === item.id;
   });
   if (isExist > -1) {
-    console.log("交换位置");
-    emit("onInterchange", dropItem.id, item.id);
+    emit("onInterchange", dropItemId, item.id);
     return;
   } else {
   }
@@ -122,6 +129,10 @@ const selectNav = (item: INavType, k: number) => {
   border: none;
   border-bottom: 1px solid $primary;
   font-weight: 600;
+}
+.drag-active{
+  background-color: $success;
+  color: white;
 }
 </style>
 <script lang="ts">

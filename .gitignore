@@ -56,3 +56,4 @@ node-test/
 xulong-getway/plan-b/express/node_modules/
 *.zip
 xulong-vue3/.VSCodeCounter/
+xulong-vue3/package-lock.json

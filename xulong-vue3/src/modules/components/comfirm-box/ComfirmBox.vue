@@ -1,32 +1,45 @@
 <template>
   <!-- 确定 -->
-  <div class="confirm flex flex-s" v-if="show">
+  <div
+    class="confirm flex flex-s"
+    v-if="show"
+    @click.self="$emit('update:show', false)"
+  >
     <div class="comfirm-wrap p-2">
-      <div class="text-12">
+      <div class="text-12 flex align-center">
         <x-icon name="info-circle" color="var(--warning)"></x-icon>
         <span class="text-999 text-12">{{ title }}</span>
       </div>
       <hr />
-      <div class="flex flex justify-right mt-4">
-        <div class="comfirm-button action-cancle" @click="cancle">取消</div>
-        <div class="action-comfirm comfirm-button" @click="comfirm">确定</div>
+      <div class="text-12 text-999 px-2">
+        {{ desc }}
+      </div>
+      <div class="flex flex justify-right mt-2">
+        <div class="comfirm-button action-cancle mr-2" @click.stop="cancle">
+          取消
+        </div>
+        <div class="action-comfirm comfirm-button" @click.stop="comfirm">
+          确定
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+
 const props = defineProps({
-  title: String,
+  title: {
+    type: String,
+    default: "提示",
+  },
+  desc: String,
   comfirm: Function,
   show: Boolean,
 });
-
 const emits = defineEmits(["onConfirm", "onCancel", "update:show"]);
 
 const comfirm = () => {
-  console.log(props.comfirm);
-
   if (props.comfirm) props.comfirm();
   emits("onConfirm");
   emits("update:show", false);
@@ -58,8 +71,12 @@ const cancle = () => {
     font-size: 12px;
   }
   .action-comfirm {
-    background-color: $pink;
-    color: white;
+    color: $pink;
+    border: 1px solid $pink;
+    &:hover {
+      background-color: $pink;
+      color: white;
+    }
   }
   .action-cancle {
     color: $primary;

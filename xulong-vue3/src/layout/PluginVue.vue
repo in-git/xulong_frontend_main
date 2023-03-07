@@ -29,6 +29,8 @@
 
     <!-- 共享文档 -->
     <CommonDocument />
+    <!-- 命令行 -->
+    <Command />
   </div>
 </template>
 

@@ -25,6 +25,12 @@
 </template>
 
 <script setup lang="ts">
+import "in-less";
+import "@/assets/style/index.scss";
+
+import "@/event/index";
+import "@/api/service/index";
+
 import HeaderVue from "./HeaderVue.vue";
 import ContentVue from "../modules/container/ContentVue.vue";
 import PreviewVue from "./PreviewVue.vue";
@@ -40,13 +46,11 @@ import { loadResolution, loadTemplate } from "./init";
 import { toggleTips } from "@/store/utils/system";
 import { systemStore } from "@/store/modules/system";
 import { storeToRefs } from "pinia";
-
 onMounted(async () => {
   /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
   await loadResolution();
   loadTemplate();
 });
-
 const leftFlex = ref(300);
 const rightFlex = ref(300);
 
@@ -55,7 +59,15 @@ if (storeToRefs(systemStore()).showTips.value) {
   toggleTips(false);
 }
 </script>
+<script lang="ts">
+import { components } from "@/components/index";
 
+export default {
+  component: {
+    ...components,
+  },
+};
+</script>
 <style lang="scss" scoped>
 .container-layout {
   width: 100vw;
