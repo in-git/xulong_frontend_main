@@ -2,9 +2,9 @@ import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
 
 const routes: Array<RouteRecordRaw> = [
   {
-    path: "/home",
+    path: "/",
     name: "home",
-    component: () => import(/* webpackChunkName: "Home" */ "@/views/Home.vue")
+    component: () => import(/* webpackChunkName: "Home" */ "@/views/layout/LoginVue.vue")
   },
   { path: "/", redirect: { name: "home" } }
 ];

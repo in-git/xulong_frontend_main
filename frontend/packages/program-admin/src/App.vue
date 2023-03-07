@@ -1,5 +1,5 @@
 <template>
-  <HomeVue />
+  <RouterView />
 </template>
 
 <script setup lang="ts">

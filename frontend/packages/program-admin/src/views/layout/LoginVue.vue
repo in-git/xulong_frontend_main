@@ -1,0 +1,104 @@
+<template>
+  <div class="login flex">
+    <div class="login-background h-100"></div>
+    <div class="login-form relative flex-1 flex flex-s">
+      <div class="form">
+        <h3 class="text-bold text-36">旭龙物联</h3>
+        <div class="text-999">
+          广东旭龙物联科技股份有限公司成立于2006年 是一家从事自动识别技术和
+          设备研发、生产、销售、服务为一 体的高新科技企业，是国内条码识别领域挂牌企业先
+        </div>
+        <a-divider></a-divider>
+
+        <a-form
+          :model="formState"
+          name="basic"
+          :label-col="{ span: 24 }"
+          autocomplete="off"
+          @finish="onFinish"
+          @finishFailed="onFinishFailed"
+        >
+          <a-form-item
+            label="Username"
+            name="username"
+            :rules="[{ required: true, message: 'Please input your username!' }]"
+          >
+            <a-input v-model:value="formState.username" />
+          </a-form-item>
+
+          <a-form-item
+            label="Password"
+            name="password"
+            :rules="[{ required: true, message: 'Please input your password!' }]"
+          >
+            <a-input-password v-model:value="formState.password" />
+          </a-form-item>
+
+          <a-form-item name="remember">
+            <a-checkbox v-model:checked="formState.remember">Remember me</a-checkbox>
+          </a-form-item>
+
+          <div>
+            <a-button style="background-color: #111; color: white" block html-type="submit">
+              登陆
+            </a-button>
+          </div>
+        </a-form>
+      </div>
+      <div class="tips flex justify-between">
+        <div>我们将使用你的localstoreage进行数据缓存</div>
+        <div>
+          <a-button ghost danger size="small" block html-type="submit"> 拒绝 </a-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+interface FormState {
+  username: string;
+  password: string;
+  remember: boolean;
+}
+const formState = reactive<FormState>({
+  username: "",
+  password: "",
+  remember: true
+});
+const onFinish = (values: any) => {
+  console.log("Success:", values);
+};
+
+const onFinishFailed = (errorInfo: any) => {
+  console.log("Failed:", errorInfo);
+};
+</script>
+
+<style lang="scss" scoped>
+.login {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  .login-background {
+    width: 30%;
+    min-width: clamp(400px, 40%, 600px);
+    background-image: url("../../assets/image/login-background.webp");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+  }
+  .form {
+    width: 300px;
+  }
+  .tips {
+    position: absolute;
+    bottom: 0;
+    background-color: #222;
+    color: white;
+    width: 100%;
+    line-height: 36px;
+    padding: 0 24px;
+  }
+}
+</style>
