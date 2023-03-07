@@ -12,7 +12,7 @@ import piniaPersist from 'pinia-plugin-persist'
 import { createPinia } from "pinia";
 import myDirectives from "./directives/index"
 import App from "@/App.vue";
-import "in-less";
+// import "in-less";
 /* 导入本地组件 */
 import myComponent from "./components/index"
 
