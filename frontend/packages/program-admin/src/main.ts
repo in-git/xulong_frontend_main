@@ -5,7 +5,6 @@ import router from "./router";
 /* ant */
 import Antd from 'ant-design-vue';
 import "./assets/style.less"
-import * as Icons from "@ant-design/icons-vue";
 
 /* ant */
 
@@ -24,12 +23,6 @@ const app = createApp(App);
 pinia.use(piniaPersist);
 
 
-
-/* 导入所有icon组件 */
-for (const key in Icons) {
-    var iconList = Icons as any
-    app.component(key, iconList[key])
-}
 app.use(Antd)
 app.use(myDirectives)
 app.use(myComponent);
