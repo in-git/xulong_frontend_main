@@ -9,7 +9,18 @@ const routes: Array<RouteRecordRaw> = [
   {
     path: "/home",
     name: "home",
-    component: () => import(/* webpackChunkName: "Home" */ "@/layout/HomeVue.vue")
+    component: () => import(/* webpackChunkName: "Home" */ "@/layout/HomeVue.vue"),
+    children: [
+      {
+        path: "/home",
+        redirect: "/home/homePage"
+      },
+      {
+        path: "homePage",
+        name: "homePage",
+        component: () => import(/* webpackChunkName: "HomePage" */ "@/views/modules/home/index.vue")
+      }
+    ]
   },
   { path: "/", redirect: { name: "login" } }
 ];
