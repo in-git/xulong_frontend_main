@@ -53,12 +53,16 @@
             }"
           >
             <!-- 普通文本 -->
-            <div v-if="item.type == MessageType.TEXT">
+            <div
+              v-if="item.type == MessageType.TEXT"
+              @dblclick="copy(item.content)"
+              class="cursor-pointer"
+            >
               {{ item.content }}
             </div>
             <!-- 图片 -->
             <div v-if="item.type == MessageType.IMAGE" class="flex flex-s py-2">
-              <img :src="item.content" alt="" width="100" />
+              <img draggable="true" :src="item.content" alt="" width="100" />
             </div>
           </div>
         </div>
@@ -104,16 +108,24 @@ import {
   updateFile,
 } from "@/api/service/utils";
 import { RedisEnum } from "@/data/system/redis.enum";
+import { toast } from "@/plugins/toast";
 import { getNickname } from "@/store/utils/user";
 import { useUploadFile } from "@/utils/file";
 import { isImage } from "@/utils/reg";
-import { formatDate } from "@/utils/utils";
+import { copyText, formatDate } from "@/utils/utils";
 import { nextTick, onMounted, onUnmounted, ref } from "vue";
 enum MessageType {
   TEXT = "TEXT",
   IMAGE = "IMAGE",
 }
-
+/**
+ * todo: 复制文字
+ *
+ * */
+const copy = (text: string) => {
+  copyText(text);
+  toast("成功复制");
+};
 /**
  * todo: 添加消息
  *

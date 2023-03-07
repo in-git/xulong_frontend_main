@@ -26,7 +26,7 @@ const klass = computed(() => {
   left: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
-  z-index: 100;
+  z-index: 120;
   border-radius: $radius-small;
   box-shadow: $shadow;
 }
