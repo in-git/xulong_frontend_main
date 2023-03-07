@@ -1,8 +1,6 @@
 <template>
-  <div class="home-vue flex gc-8">
-    <div class="home-sidebar p-4">
-      <HomeSidebar />
-    </div>
+  <div class="home-vue flex gc-4">
+    <HomeSidebar />
     <div class="flex flex-col flex-1">
       <HomeContent />
     </div>
@@ -17,14 +15,8 @@ import HomeContent from "./HomeContent.vue";
 <style lang="scss" scoped>
 .home-vue {
   padding: 16px;
-  background-color: #eee;
+  background-color: #f8f8f8;
   min-width: 1280px;
   height: 100vh;
-  .home-sidebar {
-    width: 320px;
-    height: 100%;
-    background-color: $dark;
-    border-radius: $radius-lg;
-  }
 }
 </style>

@@ -4,12 +4,12 @@ const routes: Array<RouteRecordRaw> = [
   {
     path: "/",
     name: "login",
-    component: () => import(/* webpackChunkName: "LOGIN-VUE" */ "@/views/layout/LoginVue.vue")
+    component: () => import(/* webpackChunkName: "LOGIN-VUE" */ "@/layout/LoginVue.vue")
   },
   {
     path: "/home",
     name: "home",
-    component: () => import(/* webpackChunkName: "Home" */ "@/views/layout/HomeVue.vue")
+    component: () => import(/* webpackChunkName: "Home" */ "@/layout/HomeVue.vue")
   },
   { path: "/", redirect: { name: "login" } }
 ];
