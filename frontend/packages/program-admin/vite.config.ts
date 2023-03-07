@@ -1,21 +1,29 @@
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { resolve } from "path";
+
+import AutoImport from "unplugin-auto-import/vite"
+//自动导入ui-组件 比如说ant-design-vue  element-plus等
+import Components from 'unplugin-vue-components/vite';
+//ant-design-vue
+import { AntDesignVueResolver } from "unplugin-vue-components/resolvers"
+
 export default defineConfig({
   css: {
-    // css预处理器
-    preprocessorOptions: {
-      less: {
-        javascriptEnabled: true,
-        charset: false,
-        modifyVars: {
-          // "@primary-color": "red",
-        },
-      },
-    },
   },
   plugins: [
     vue(),
+    AutoImport({
+      //安装两行后你会发现在组件中不用再导入ref，reactive等
+      imports: ['vue', 'vue-router'],
+      dts: "src/auto-import.d.ts",
+      //ant-design-vue
+      resolvers: [AntDesignVueResolver()]
+    }),
+    Components({
+      //ant-design-vue   importStyle = false 样式就没了
+      resolvers: [AntDesignVueResolver({ importStyle: true, resolveIcons: true })],
+    })
   ],
 
   resolve: {
@@ -35,7 +43,8 @@ export default defineConfig({
       }
     },
     hmr: true,
-    open: true
+    open: true,
+    port: 8000
   },
   build: {
     minify: 'terser',
