@@ -100,7 +100,6 @@ export default {
   }
 }
 .light {
-  font-size: 24px;
   &:hover {
     color: black;
   }

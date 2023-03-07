@@ -105,6 +105,9 @@ export const getFromRedis = (keyword: RedisEnum) => {
  * todo: 删除一个消息
  *
  * */
-export const func = ()=>{
-
+export const delFromRedis = (keyword: RedisEnum) => {
+    return http.request({
+        url: `v2/sys/api/redis/${keyword}`,
+        method: "get",
+    });
 }

@@ -25,7 +25,6 @@
 </template>
 
 <script setup lang="ts">
-
 import HeaderVue from "./HeaderVue.vue";
 import ContentVue from "../modules/container/ContentVue.vue";
 import PreviewVue from "./PreviewVue.vue";
@@ -37,11 +36,14 @@ import LoginVue from "./LoginVue.vue";
 import PluginVue from "./PluginVue.vue";
 import { showNotepad } from "@/plugins/notepad";
 import { tips } from "@/data/system/tips";
-import { loadResolution, loadTemplate } from "./init";
+import { initNickname, loadResolution, loadTemplate } from "./init";
 import { toggleTips } from "@/store/utils/system";
 import { systemStore } from "@/store/modules/system";
 import { storeToRefs } from "pinia";
 onMounted(async () => {
+  initNickname();
+  console.log('===');
+
   /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
   await loadResolution();
   loadTemplate();

@@ -1,3 +1,4 @@
+import { nanoid } from 'nanoid';
 import { defineStore } from "pinia";
 
 export const userStore = defineStore("user", {
@@ -5,7 +6,8 @@ export const userStore = defineStore("user", {
         return {
             userInfo: null as any,
             /* 用户的token */
-            token: ""
+            token: "",
+            nickname:""
         };
     },
     persist: true,

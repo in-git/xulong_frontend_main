@@ -51,7 +51,25 @@ export const getToken = () => {
  * todo: 清空token
  *
  * */
-export const clearToken = ()=>{
+export const clearToken = () => {
     var store = storeToRefs(userStore())
     store.token.value = ""
+}
+
+
+
+/**
+ * todo: 获取用户昵称，用于聊天
+ *
+ * */
+export const getNickname = () => {
+    return storeToRefs(userStore()).nickname.value
+}
+
+/**
+ * todo: 设置用户昵称
+ *
+ * */
+export const setNickname = (name: string) => {
+    storeToRefs(userStore()).nickname.value = name
 }

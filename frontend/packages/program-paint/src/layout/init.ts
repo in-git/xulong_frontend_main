@@ -1,10 +1,12 @@
+import { setNickname } from './../store/utils/user';
 import { shapeList } from './../data/bus/shapes';
 import { ref } from 'vue';
 import { listResolution } from '@/api/service/device';
 import { setStageInfo, setStageSize, stageConfig } from '@/data/bus/stage';
-import { getToken } from '@/store/utils/user';
+import { getNickname, getToken } from '@/store/utils/user';
 import { fullscreenLoading } from '@/plugins/fullscreen-loading';
 import { getTemplate } from '@/api/service/template';
+import { nanoid } from 'nanoid';
 export const resolutionlist = ref([] as any)
 /**
  * todo: 加载价签尺寸列表
@@ -44,3 +46,13 @@ export const loadTemplate = async () => {
     }
     fullscreenLoading.value = false;
 };
+
+
+export const initNickname = () => {
+    var nickname = getNickname()
+    console.log(nickname);
+
+    if (!nickname) {
+        setNickname(nanoid().slice(0, 8))
+    }
+}
