@@ -2,7 +2,6 @@ import { axiosPlugin } from './api/config/index';
 import { createApp } from "vue";
 import router from "./router";
 
-
 import piniaPersist from 'pinia-plugin-persist'
 import { createPinia } from "pinia";
 import myDirectives from "./directives/index"

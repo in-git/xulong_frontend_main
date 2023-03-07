@@ -10,6 +10,11 @@ import { AntDesignVueResolver } from "unplugin-vue-components/resolvers"
 
 export default defineConfig({
   css: {
+    preprocessorOptions: {
+      scss: {
+        additionalData: '@use "@/assets/style/index.scss" as *;'
+      }
+    }
   },
   plugins: [
     vue(),

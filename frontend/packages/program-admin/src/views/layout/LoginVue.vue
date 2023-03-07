@@ -61,13 +61,15 @@ interface FormState {
   password: string;
   remember: boolean;
 }
+var router = useRouter();
 const formState = reactive<FormState>({
-  username: "",
-  password: "",
+  username: "123",
+  password: "123",
   remember: true
 });
 const onFinish = (values: any) => {
   console.log("Success:", values);
+  router.push("/home");
 };
 
 const onFinishFailed = (errorInfo: any) => {
@@ -80,6 +82,9 @@ const onFinishFailed = (errorInfo: any) => {
   width: 100vw;
   height: 100vh;
   position: relative;
+  .login-form {
+    min-width: 500px;
+  }
   .login-background {
     width: 30%;
     min-width: clamp(400px, 40%, 600px);
