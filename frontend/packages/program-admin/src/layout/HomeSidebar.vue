@@ -55,7 +55,7 @@ const navList = ref([
     height: 200px;
     margin: auto;
     background-color: #414141;
-    border-radius: 16px;
+    border-radius: $radius-lg;
   }
   width: 260px;
   height: 100%;
@@ -70,7 +70,7 @@ const navList = ref([
   }
   .nav-list {
     li {
-      border-radius: 12px;
+      border-radius: $radius-lg;
       width: 200px;
       user-select: none;
       padding-left: 12px;
