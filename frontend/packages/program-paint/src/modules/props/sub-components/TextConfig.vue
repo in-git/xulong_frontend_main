@@ -38,7 +38,7 @@
         ></x-dropdown>
       </x-list-item>
 
-      <x-list-item>
+      <x-list-item class="flex flex-wrap justify-between">
         <x-checkbox
           @onChange="onChange"
           title="超出隐藏"
