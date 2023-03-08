@@ -2,14 +2,13 @@
   <div class="home-vue flex gc-4">
     <HomeSidebar />
     <div class="flex flex-col flex-1">
-      <HomeContent />
+      <RouterView/>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import HomeSidebar from "./HomeSidebar.vue";
-import HomeContent from "./HomeContent.vue";
 </script>
 
 <style lang="scss" scoped>

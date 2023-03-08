@@ -53,15 +53,16 @@
             }"
           >
             <!-- 普通文本 -->
-            <div v-if="item.type == MessageType.TEXT">
+            <div
+              v-if="item.type == MessageType.TEXT"
+              @dblclick="copy(item.content)"
+              class="cursor-pointer"
+            >
               {{ item.content }}
             </div>
             <!-- 图片 -->
-            <div
-              v-if="item.type == MessageType.IMAGE"
-              class="flex flex-s py-2"
-            >
-              <img :src="item.content" alt="" width="100" />
+            <div v-if="item.type == MessageType.IMAGE" class="flex flex-s py-2">
+              <img draggable="true" :src="item.content" alt="" width="100" />
             </div>
           </div>
         </div>
@@ -107,15 +108,24 @@ import {
   updateFile,
 } from "@/api/service/utils";
 import { RedisEnum } from "@/data/system/redis.enum";
+import { toast } from "@/plugins/toast";
 import { getNickname } from "@/store/utils/user";
 import { useUploadFile } from "@/utils/file";
-import { formatDate } from "@/utils/utils";
+import { isImage } from "@/utils/reg";
+import { copyText, formatDate } from "@/utils/utils";
 import { nextTick, onMounted, onUnmounted, ref } from "vue";
 enum MessageType {
   TEXT = "TEXT",
   IMAGE = "IMAGE",
 }
-
+/**
+ * todo: 复制文字
+ *
+ * */
+const copy = (text: string) => {
+  copyText(text);
+  toast("成功复制");
+};
 /**
  * todo: 添加消息
  *
@@ -140,11 +150,12 @@ const pushMessage = async (message: string, type: MessageType) => {
 /* 上传图片 */
 const upload = async () => {
   var file = await useUploadFile();
-  var result = await updateFile(file);
 
-  var { data } = result.data;
-  console.log(data);
-  pushMessage(data, MessageType.IMAGE);
+  if (isImage(file.name)) {
+    var result = await updateFile(file);
+    var { data } = result.data;
+    pushMessage(data, MessageType.IMAGE);
+  }
 };
 var nickname = getNickname();
 const chatContent = ref();
@@ -246,7 +257,7 @@ const clearMessage = async () => {
   background-color: #eee;
   border: 1px solid #f6f8fc;
   .chat-title {
-    background-color: #858585e1;
+    background-color: #cacacae1;
     color: white;
     position: sticky;
     top: 0;

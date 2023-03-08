@@ -12,7 +12,7 @@ import store from "./store";
 import router from "./router";
 import permission from "./directive/permission";
 
-
+import 'normalize.css/normalize.css'
 
 
 import "./assets/icons"; // icon
@@ -32,7 +32,7 @@ import {
 
 import "in-less";
 import VueHotkey from "v-hotkey";
-import {i18n} from './i18n'
+import { i18n } from './i18n'
 
 
 import Pagination from "@/components/Pagination";
