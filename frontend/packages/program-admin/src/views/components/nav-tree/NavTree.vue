@@ -48,7 +48,7 @@ const closeAll = (arr: Array<any>) => {
  *
  * */
 const selectItem = (item: any, key: number) => {
-  closeAll(props.data);
+  // closeAll(props.data);
   item.expand = !item.expand;
   active.value = item.meta.title;
 };
