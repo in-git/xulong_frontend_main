@@ -38,10 +38,11 @@ const props = defineProps({
   data: Array as any
 });
 
-const closeAll = (arr: Array<any>) => {
+const closeAll = (arr: Array<any>, target: any) => {
   arr.filter((item) => {
     item.expand = false;
   });
+  target.expand = true;
 };
 /**
  * todo: 选择一项树形结构
@@ -49,7 +50,7 @@ const closeAll = (arr: Array<any>) => {
  * */
 const selectItem = (item: any, key: number) => {
   // closeAll(props.data);
-  item.expand = !item.expand;
+  closeAll(props.data, item);
   active.value = item.meta.title;
 };
 </script>
