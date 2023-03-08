@@ -13,18 +13,6 @@
         <input type="date" v-model="date" @input="setDate" />
       </div>
     </x-list-item>
-
-    <hr />
-    <x-list-item class="px-4">
-      <div class="flex justify-between w-100">
-        <div class="text-12 text-999 text-nowrap">金额</div>
-        <div class="x-input flex justify-right">
-          <input placeholder="请输入金额" class="mr-1" v-model="money" />
-          <x-button form @click="setMoney('$')">$</x-button>
-          <x-button form primary @click="setMoney('￥')">￥</x-button>
-        </div>
-      </div>
-    </x-list-item>
   </div>
 </template>
 

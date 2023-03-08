@@ -56,19 +56,25 @@
         ></x-checkbox>
       </x-list-item>
 
-      <x-button-group
+      <!-- <x-button-group
         title="字体大小"
         class="px-2"
         v-model:active="currentShape.fontSize"
         :data="sizeList"
-      ></x-button-group>
-      <x-button-group
-        title="对齐"
-        class="px-2"
-        v-model:active="currentShape.textPosition"
-        :data="positionMap"
-      ></x-button-group>
+      ></x-button-group> -->
+
       <hr class="my-2" />
+      <div class="flex justify-between mt-1 align-top px-2 text-position">
+        <div class="text-12 text-999">
+          <x-number-input
+            min="12"
+            @onChange="onChange"
+            title="大小"
+            v-model:value="currentShape.fontSize"
+          ></x-number-input>
+        </div>
+        <TextPosition v-model:value="currentShape.textPosition" />
+      </div>
       <x-list-item class="px-2 flex justify-between align-center">
         <x-button primary @click="openTextConfig"> 高级配置 </x-button>
         <x-button text @click="textCheckout">
@@ -87,6 +93,7 @@ import { currentShape } from "@/data/bus/shapes";
 import { unredo } from "@/store/undo.redo";
 import { getTextDomRect } from "@/utils/dom.utils";
 import { computed, onMounted, ref, watch } from "vue";
+import TextPosition from "./TextPosition.vue";
 /**
  * todo: 打开文本高级配置
  *
@@ -138,6 +145,9 @@ function textCheckout() {
 </script>
 
 <style lang="scss" scoped>
+.position-title {
+  line-height: 1.5;
+}
 .textarea {
   outline: none;
   height: 100px;
