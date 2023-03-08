@@ -32,10 +32,10 @@
                   description="Ant Design, a design language for background applications, is refined by Ant UED Team"
                 >
                   <template #title>
-                    <a href="https://www.antdv.com/">{{ item.title }}</a>
+                    <a href="">{{ item.title }}</a>
                   </template>
                   <template #avatar>
-                    <a-avatar src="https://joeschmoe.io/api/v1/random" />
+                    <a-avatar src="" />
                   </template>
                 </a-list-item-meta>
               </a-list-item>

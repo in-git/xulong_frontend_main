@@ -57,7 +57,7 @@
 
 <script setup lang="ts">
 import { login } from "@/api/service/user";
-import { setToken } from "@/store/utils/user";
+import { clearToken, setToken } from "@/store/utils/user";
 import { message } from "ant-design-vue";
 interface FormState {
   username: string;
@@ -72,7 +72,9 @@ const formState = reactive<FormState>({
 });
 const onFinish = async (values: any) => {
   let result = await login(formState.username, formState.password);
+
   if (result.code === 200) {
+    clearToken()
     setToken(result.data.token);
   } else {
   }

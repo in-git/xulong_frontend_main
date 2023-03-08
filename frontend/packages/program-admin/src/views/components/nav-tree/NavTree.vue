@@ -72,11 +72,12 @@ export default {
     color: #aaa;
     &:hover {
       background-color: rgb(70, 70, 70);
+      color: white !important;
     }
   }
   .nav-active {
     background-color: #121212 !important;
-    color: white !important;
+    color: white;
   }
   .sub-items {
     border-radius: 4px;

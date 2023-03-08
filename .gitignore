@@ -50,6 +50,10 @@ xulong-pc/node_modules
 xulong-pc/dist
 
 
+packages\program-admin\components.d.ts
+packages\program-admin\src\auto-import.d.ts
+
+
 xulong-app/unpackage/
 xulong-app/node_modules
 node-test/
