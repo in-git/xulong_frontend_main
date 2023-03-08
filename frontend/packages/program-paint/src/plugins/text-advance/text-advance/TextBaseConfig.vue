@@ -35,26 +35,7 @@
 
       <div class="pr-4 pl-2 mt-2">
         <div class="justify-between flex align-top">
-          <div>
-            <div>
-              <x-number-input
-                min="12"
-                @onChange="onChange"
-                title="大小"
-                v-model:value="currentShape.fontSize"
-              ></x-number-input>
-            </div>
-            <div>
-              <x-color-input
-                title="颜色"
-                v-model:value="currentShape.textColor"
-              />
-            </div>
-          </div>
-
-          <div>
-            <TextPosition v-model:value="currentShape.textPosition" />
-          </div>
+          <x-color-input title="颜色" v-model:value="currentShape.textColor" />
         </div>
       </div>
     </div>
@@ -63,7 +44,6 @@
 
 <script setup lang="ts">
 import { whiteSpaceList } from "@/data/system/selection";
-import TextPosition from "./TextPosition.vue";
 import {
   decorationList,
   fontStyleList,

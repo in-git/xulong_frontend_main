@@ -26,6 +26,7 @@ importers:
       less-loader: ^10.2.0
       lint-staged: ^12.3.8
       nanoid: ^4.0.1
+      normalize.css: ^8.0.1
       pinia: ^2.0.32
       pinia-plugin-persist: ^1.0.0
       pinia-plugin-persistedstate: ^3.1.0
@@ -47,6 +48,7 @@ importers:
       bootstrap-icons: 1.10.3
       in-less: 1.2.7
       nanoid: 4.0.1
+      normalize.css: 8.0.1
       pinia: 2.0.33_hmuptsblhheur2tugfgucj7gc4
       pinia-plugin-persist: 1.0.0_pinia@2.0.33+vue@3.2.47
       pinia-plugin-persistedstate: 3.1.0_pinia@2.0.33
@@ -9369,6 +9371,10 @@ packages:
 
   /normalize-wheel/1.0.1:
     resolution: {integrity: sha512-1OnlAPZ3zgrk8B91HyRj+eVv+kS5u+Z0SCsak6Xil/kmgEia50ga7zfkumayonZrImffAxPU/5WcyGhzetHNPA==}
+    dev: false
+
+  /normalize.css/8.0.1:
+    resolution: {integrity: sha512-qizSNPO93t1YUuUhP22btGOo3chcvDFqFaj2TRybP0DMxkHOCTYwp3n34fel4a31ORXy4m1Xq0Gyqpb5m33qIg==}
     dev: false
 
   /npm-run-path/2.0.2:
