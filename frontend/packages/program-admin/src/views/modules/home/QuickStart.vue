@@ -1,7 +1,10 @@
 <template>
   <div class="quick-start flex-1 w-100 flex flex-col gr-4">
-    <div class="banner flex align-center">
-      <div class="text-white px-4 text-16">快速开始</div>
+    <div class="banner flex align-center justify-between">
+      <div class="text-bold flex justify-between flex-1 border-bottom px-4 text-16">
+        <div>快速开始</div>
+        <div><x-icon icon="search" button></x-icon></div>
+      </div>
     </div>
     <div class="data-list px-4 flex flex-1 gc-4">
       <div class="flex-1 flex flex-col gr-4">
@@ -12,11 +15,9 @@
                 <a-list-item-meta
                   description="Ant Design, a design language for background applications, is refined by Ant UED Team"
                 >
-                  <template #title>
-                    <a href="https://www.antdv.com/">{{ item.title }}</a>
-                  </template>
+                  <template #title> </template>
                   <template #avatar>
-                    <a-avatar src="https://joeschmoe.io/api/v1/random" />
+                    <a-avatar />
                   </template>
                 </a-list-item-meta>
               </a-list-item>
@@ -171,9 +172,9 @@ const columns = [
   background-color: #f9f8f9;
   .banner {
     height: 48px;
-    background-color: $dark;
     border-top-right-radius: $radius-lg;
     border-top-left-radius: $radius-lg;
+    border-bottom: 1px solid #ddd;
   }
   .data-list {
   }

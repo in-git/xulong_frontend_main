@@ -6,9 +6,9 @@
       <a-tag type="primary">总店</a-tag>
       <div class="text-999">Lorem ipsum dolor, siicing</div>
     </div>
-    <a-divider></a-divider>
+    <a-divider class="my-4"></a-divider>
     <div class="flex-1 px-4 navlist">
-      <NavTree v-model:active="active" :data="comNav"  />
+      <NavTree v-model:active="active" :data="comNav" />
     </div>
     <div class="px-4 paint-info p-4 flex flex-col">
       <h3 class="text-white">模板绘制</h3>
@@ -65,11 +65,10 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .home-sidebar {
   .paint-info {
-    background-color: #e2e2e2b9;
+    background-color: #333;
     width: 80%;
     height: 200px;
     margin: auto;
-    background-color: #414141;
     border-radius: $radius-lg;
   }
   .navlist {

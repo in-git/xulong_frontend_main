@@ -74,9 +74,10 @@ const onFinish = async (values: any) => {
   let result = await login(formState.username, formState.password);
   if (result.code === 200) {
     setToken(result.data.token);
-    router.push("/home");
+
   } else {
   }
+  router.push("/home");
 };
 
 const onFinishFailed = (errorInfo: any) => {

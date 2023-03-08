@@ -12,7 +12,7 @@
           :class="[{ 'nav-active': item.meta.title == active }]"
         >
           <div>
-            <x-icon icon="house" class="mr-4"></x-icon>
+            <x-icon :icon="`${key}-circle`" class="mr-4"></x-icon>
             {{ item.meta.title }}
           </div>
           <x-icon icon="chevron-right" v-if="item.children?.length > 2 && !item.expand"></x-icon>
@@ -26,7 +26,7 @@
       <nav-tree
         v-if="item.children && item.expand && item.children.length > 2"
         :data="item.children"
-        class="pl-4 mt-2 sub-items py-2"
+        class="px-4 mt-2 sub-items py-2"
       />
     </li>
   </ul>
@@ -37,6 +37,7 @@ const active = ref();
 const props = defineProps({
   data: Array as any
 });
+
 const closeAll = (arr: Array<any>) => {
   arr.filter((item) => {
     item.expand = false;
@@ -68,12 +69,14 @@ export default {
   }
   .nav-item {
     border-radius: 4px;
+    color: #aaa;
     &:hover {
       background-color: rgb(70, 70, 70);
     }
   }
   .nav-active {
     background-color: #121212 !important;
+    color: white !important;
   }
   .sub-items {
     border-radius: 4px;
