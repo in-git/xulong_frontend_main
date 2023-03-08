@@ -3,7 +3,7 @@
     <div class="login-background h-100"></div>
     <div class="login-form relative flex-1 flex flex-s">
       <div class="form">
-        <h3 class="text-bold text-36">旭龙物联</h3>
+        <h3 class="text-bold text-36 mb-4">旭龙物联</h3>
         <div class="text-999">
           广东旭龙物联科技股份有限公司成立于2006年 是一家从事自动识别技术和
           设备研发、生产、销售、服务为一 体的高新科技企业，是国内条码识别领域挂牌企业先
@@ -74,7 +74,6 @@ const onFinish = async (values: any) => {
   let result = await login(formState.username, formState.password);
   if (result.code === 200) {
     setToken(result.data.token);
-
   } else {
   }
   router.push("/home");
