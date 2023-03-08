@@ -70,6 +70,7 @@
           v-focus
           class="w-100 h-100"
           v-noPaste
+          :style="getTextStyle(item)"
           @blur="onTextBlur(item)"
           @focus="onTextFocus(item)"
           v-model="item.text"
@@ -82,16 +83,28 @@
         v-if="item.type === 'd-text'"
         data-shape="text"
         :class="[item.textPosition]"
-        :contenteditable="item.edit"
-        @blur="onTextBlur(item)"
         @dblclick="onDblClick(item)"
         @keydown="onTextKeyDown(item.id)"
-        tabindex="1"
-        :style="getTextStyle(item)"
         data-contextmenu
-        v-focus
+        :style="getTextStyle(item)"
       >
-        {{ item.text }}
+        <div
+          v-text="item.text"
+          v-if="!item.edit"
+          :style="getTextStyle(item)"
+          class="w-100 h-100"
+          :class="[item.textPosition]"
+        ></div>
+        <textarea
+          v-focus
+          class="w-100 h-100"
+          v-noPaste
+          :style="getTextStyle(item)"
+          @blur="onTextBlur(item)"
+          @focus="onTextFocus(item)"
+          v-model="item.text"
+          v-else
+        ></textarea>
       </div>
       <!-- SVG -->
       <div

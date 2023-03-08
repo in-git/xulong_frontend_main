@@ -7,7 +7,6 @@
         :class="{ active: selectSet.has(item.id) }"
         @mousedown="selectItem(item)"
         @mouseenter="mouseenter(item)"
-        @mouseleave="item.showIcon = false"
         :key="item.id"
       >
         <div>
