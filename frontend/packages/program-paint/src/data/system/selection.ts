@@ -51,18 +51,18 @@ export const fontFamilyList = ref([
  *
  * */
 export const decorationList = ref([
-    {
-        title: "虚线",
-        value: "underline dotted",
-    },
+    // {
+    //     title: "虚线",
+    //     value: "underline dotted",
+    // },
     {
         title: "删除线",
         value: "line-through",
     },
-    // {
-    //     title: "下划线",
-    //     value: "underline",
-    // },
+    {
+        title: "下划线",
+        value: "underline",
+    },
     // {
     //     title: "波浪线",
     //     value: "underline wavy",
@@ -84,10 +84,6 @@ export const fontStyleList = ref([
     {
         title: "正常",
         value: "normal",
-    },
-    {
-        title: "oblique",
-        value: "oblique",
     },
 ])
 

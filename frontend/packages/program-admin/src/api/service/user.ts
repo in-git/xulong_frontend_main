@@ -2,7 +2,7 @@ import { IResponse } from './../../interface/http/IAxios';
 import http from "../config/http";
 import { updateFile } from './utils';
 // 登录方法
-export function login(username: string, password: string){
+export function login(username: string, password: string) {
     const data = {
         username,
         password,
@@ -16,6 +16,7 @@ export function login(username: string, password: string){
     })
 }
 
+/* 获取用户信息 */
 export function getUserProfile() {
     return http.request({
         url: '/system/user/profile',
@@ -40,5 +41,15 @@ export function uploadAvatar(data: File): Promise<IResponse> {
         updateFile(data, '/system/user/profile/avatar',).then(res => {
             response(res.data)
         })
+    })
+}
+
+
+
+// 获取路由
+export const getRouters = () => {
+    return http.request({
+        url: '/getRouters',
+        method: 'get'
     })
 }

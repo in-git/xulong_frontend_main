@@ -8,8 +8,8 @@
       <div class="card-list">
         <div class="status-card mb-4 p-4 flex justify-between" v-for="item in 3">
           <div class="flex align-center">
-            <div class="dot dot-green mr-2"></div>
-            <span>已过期</span>
+            <div class="dot dot-gray mr-2"></div>
+            <span>状态</span>
           </div>
           <div class="text-bold">123456</div>
         </div>
@@ -23,8 +23,8 @@
       <div class="card-list">
         <div class="status-card mb-4 p-4 flex justify-between" v-for="item in 2">
           <div class="flex align-center">
-            <div class="dot dot-green mr-2"></div>
-            <span>已过期</span>
+            <div class="dot dot-pink mr-2"></div>
+            <span>状态</span>
           </div>
           <div class="text-bold">123456</div>
         </div>
@@ -39,7 +39,7 @@
         <div class="status-card mb-4 p-4 flex justify-between" v-for="item in 2">
           <div class="flex align-center">
             <div class="dot dot-green mr-2"></div>
-            <span>已过期</span>
+            <span>状态</span>
           </div>
           <div class="text-bold">123456</div>
         </div>

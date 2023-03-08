@@ -3,7 +3,7 @@
     <div class="login-background h-100"></div>
     <div class="login-form relative flex-1 flex flex-s">
       <div class="form">
-        <h3 class="text-bold text-36">旭龙物联</h3>
+        <h3 class="text-bold text-36 mb-4">旭龙物联</h3>
         <div class="text-999">
           广东旭龙物联科技股份有限公司成立于2006年 是一家从事自动识别技术和
           设备研发、生产、销售、服务为一 体的高新科技企业，是国内条码识别领域挂牌企业先
@@ -33,7 +33,10 @@
           >
             <a-input-password v-model:value="formState.password" />
           </a-form-item>
-<a-divider></a-divider>
+
+          <a-form-item name="remember">
+            <a-checkbox v-model:checked="formState.remember">Remember me</a-checkbox>
+          </a-form-item>
 
           <div>
             <a-button style="background-color: #111; color: white" block html-type="submit">
@@ -59,20 +62,21 @@ import { message } from "ant-design-vue";
 interface FormState {
   username: string;
   password: string;
+  remember: boolean;
 }
 var router = useRouter();
 const formState = reactive<FormState>({
   username: "super_xl",
   password: "yQUukZiRveNrIvjP",
+  remember: true
 });
 const onFinish = async (values: any) => {
   let result = await login(formState.username, formState.password);
-  console.log(result);
   if (result.code === 200) {
     setToken(result.data.token);
-    router.push("/home");
   } else {
   }
+  router.push("/home");
 };
 
 const onFinishFailed = (errorInfo: any) => {

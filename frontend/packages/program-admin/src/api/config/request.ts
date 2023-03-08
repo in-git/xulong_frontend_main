@@ -37,6 +37,9 @@ export class Interceptors {
         if (res.code === 401) {
           deleteUserInfo()
         }
+        if (res.code === 403) {
+          deleteUserInfo()
+        }
         /* 处理参数错误 */
         if (res.code === 500) {
           let report = {
