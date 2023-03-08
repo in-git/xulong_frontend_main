@@ -33,10 +33,7 @@
           >
             <a-input-password v-model:value="formState.password" />
           </a-form-item>
-
-          <a-form-item name="remember">
-            <a-checkbox v-model:checked="formState.remember">Remember me</a-checkbox>
-          </a-form-item>
+<a-divider></a-divider>
 
           <div>
             <a-button style="background-color: #111; color: white" block html-type="submit">
@@ -56,24 +53,31 @@
 </template>
 
 <script setup lang="ts">
+import { login } from "@/api/service/user";
+import { setToken } from "@/store/utils/user";
+import { message } from "ant-design-vue";
 interface FormState {
   username: string;
   password: string;
-  remember: boolean;
 }
 var router = useRouter();
 const formState = reactive<FormState>({
-  username: "123",
-  password: "123",
-  remember: true
+  username: "super_xl",
+  password: "yQUukZiRveNrIvjP",
 });
-const onFinish = (values: any) => {
-  console.log("Success:", values);
-  router.push("/home");
+const onFinish = async (values: any) => {
+  let result = await login(formState.username, formState.password);
+  console.log(result);
+  if (result.code === 200) {
+    setToken(result.data.token);
+    router.push("/home");
+  } else {
+  }
 };
 
 const onFinishFailed = (errorInfo: any) => {
   console.log("Failed:", errorInfo);
+  message.warn("登陆失败");
 };
 </script>
 
