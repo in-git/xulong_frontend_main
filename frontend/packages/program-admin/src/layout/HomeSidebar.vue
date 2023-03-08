@@ -8,7 +8,7 @@
     </div>
     <a-divider></a-divider>
     <div class="flex-1 px-4 navlist">
-      <NavTree :data="comNav" />
+      <NavTree v-model:active="active" :data="comNav"  />
     </div>
     <div class="px-4 paint-info p-4 flex flex-col">
       <h3 class="text-white">模板绘制</h3>
@@ -20,6 +20,7 @@
 
 <script setup lang="ts">
 import { getRouters } from "@/api/service/user";
+import { uuid } from "@/utils/utils";
 import NavTree from "@/views/components/nav-tree/NavTree.vue";
 function treeToArray(tree: Array<any>) {
   let res: Array<any> = [];
@@ -36,6 +37,8 @@ function treeToArray(tree: Array<any>) {
  * todo: 处理树形结构,如果目录下没有
  *
  * */
+
+const active = ref("");
 const treeSet = (arr: Array<any>) => {
   return arr.filter((item) => {
     if (item.path == "/") {
@@ -44,9 +47,7 @@ const treeSet = (arr: Array<any>) => {
     if (item.children) {
       treeSet(item.children);
     }
-    item.expand = false;
-    if(!item.hidden)
-    return item;
+    if (!item.hidden) return item;
   });
 };
 var navList = ref([] as Array<any>);
