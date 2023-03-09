@@ -8,11 +8,11 @@
     />
 
     <breadcrumb
+      v-if="!topNav"
       id="breadcrumb-container"
       class="breadcrumb-container"
-      v-if="!topNav"
     />
-    <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
+    <top-nav v-if="topNav" id="topmenu-container" class="topmenu-container" />
 
     <div class="right-menu flex gc-4">
       <div class="relative">
@@ -23,7 +23,7 @@
       <el-dropdown trigger="click">
         <div class="cursor-pointer mr-4">
           <span>{{ t["语言选择"] }}</span>
-          <i class="el-icon-arrow-down el-icon--right"></i>
+          <i class="el-icon-arrow-down el-icon--right" />
         </div>
         <el-dropdown-menu slot="dropdown">
           <el-dropdown-item
@@ -40,7 +40,7 @@
         trigger="click"
       >
         <div class="avatar-wrapper">
-          <img :src="avatar" class="user-avatar" />
+          <img :src="avatar" class="user-avatar">
           <!-- <i class="el-icon-caret-bottom" /> -->
         </div>
         <el-dropdown-menu slot="dropdown">
@@ -66,7 +66,7 @@
       <div>
         <fileUpload
           path="/v2/sys/api/language"
-          :fileType="['xls']"
+          :file-type="['xls']"
           @input="uploadSuccess"
         />
       </div>
@@ -75,95 +75,89 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex";
-import Breadcrumb from "@/components/Breadcrumb";
-import TopNav from "@/components/TopNav";
-import Hamburger from "@/components/Hamburger";
-import Screenfull from "@/components/Screenfull";
-import SizeSelect from "@/components/SizeSelect";
-import Search from "@/components/HeaderSearch";
-import { getVersion } from "@/api/index";
-import { langList } from "../../i18n";
-import { setItem } from "../../utils/storage";
+import { mapGetters } from 'vuex'
+import Breadcrumb from '@/components/Breadcrumb'
+import TopNav from '@/components/TopNav'
+import Hamburger from '@/components/Hamburger'
+import { getVersion } from '@/api/index'
+import { langList } from '../../i18n'
+import { setItem } from '../../utils/storage'
 
-import fileUpload from "../../components/FileUpload/index";
+import fileUpload from '../../components/FileUpload/index'
 
-import { get } from "axios";
+import { get } from 'axios'
 export default {
   components: {
     Breadcrumb,
     TopNav,
     Hamburger,
-    Screenfull,
-    SizeSelect,
-    Search,
-    fileUpload,
+    fileUpload
   },
   data() {
     return {
-      version: "",
+      version: '',
       langList,
       translateFile: {
-        show: false,
+        show: false
       },
-      t: null,
-    };
+      t: null
+    }
   },
   created() {
-    this.t = this.$t("系统主页");
+    this.t = this.$t('系统主页')
     getVersion().then((res) => {
-      this.version = res.data;
-    });
+      this.version = res.data
+    })
   },
   computed: {
-    ...mapGetters(["sidebar", "avatar", "device"]),
+    ...mapGetters(['sidebar', 'avatar', 'device']),
     setting: {
       get() {
-        return this.$store.state.settings.showSettings;
+        return this.$store.state.settings.showSettings
       },
       set(val) {
-        this.$store.dispatch("settings/changeSetting", {
-          key: "showSettings",
-          value: val,
-        });
-      },
+        this.$store.dispatch('settings/changeSetting', {
+          key: 'showSettings',
+          value: val
+        })
+      }
     },
     topNav: {
       get() {
-        return this.$store.state.settings.topNav;
-      },
+        return this.$store.state.settings.topNav
+      }
     },
-    ...mapGetters(["langMap"]),
+    ...mapGetters(['langMap'])
   },
   methods: {
     uploadSuccess() {
-      window.localStorage.setItem("lang","")
-      window.localStorage.setItem("langPackage","")
-      location.reload();
+      window.localStorage.setItem('lang', '')
+      window.localStorage.setItem('langPackage', '')
+      location.reload()
     },
     translate({ resource }) {
       get(resource).then((res) => {
-        setItem("lang", resource);
-        setItem("langPackage", JSON.stringify(res.data));
-        location.reload();
-      });
+        setItem('lang', resource)
+        setItem('langPackage', JSON.stringify(res.data))
+        location.reload()
+      })
     },
     toggleSideBar() {
-      this.$store.dispatch("app/toggleSideBar");
+      this.$store.dispatch('app/toggleSideBar')
     },
     async logout() {
-      this.$confirm("确定注销并退出系统吗？", "提示", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning",
+      this.$confirm('确定注销并退出系统吗？', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
       }).then(() => {
-        this.$store.dispatch("LogOut").then(() => {
-          location.href = "/";
-        });
-      });
-    },
-  },
-};
+        this.$store.dispatch('LogOut').then(() => {
+          location.href = '/'
+        })
+      })
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
