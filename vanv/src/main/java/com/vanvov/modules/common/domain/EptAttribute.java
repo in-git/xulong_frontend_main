@@ -166,9 +166,9 @@ public final class EptAttribute implements Serializable {
     /**
      * 单词截断
      */
-    @JSONField(name = "wordBreak")
-    @JsonProperty("wordBreak")
-    private boolean wordBreak;
+    @JSONField(name = "wordWrap")
+    @JsonProperty("wordWrap")
+    private boolean wordWrap;
 
     /**
      * 是否绘制边框
