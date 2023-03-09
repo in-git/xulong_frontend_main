@@ -20,7 +20,7 @@
       </div>
       <div class="flex">
         <div class="flex align-center">
-          <span class="text-nowrap text-14">旭龙物联:></span>
+          <span class="text-nowrap text-14">TEMPALTE:></span>
         </div>
         <input
           ref="commandInput"

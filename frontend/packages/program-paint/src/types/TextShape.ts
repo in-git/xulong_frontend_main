@@ -37,9 +37,12 @@ export class TextShape extends BaseShape {
     fontStyle: "italic" | "normal" | "oblique"
     /* 垂直对齐 */
     verticalAlign: "baseline" | "bottom" | "middle" | "sub" | "text-bottom" | "top"
+    /* 单词间距 */
     letterSpacing: number;
     /* 单词是否折断 */
     wordBreak: boolean;
+    /* 单词的间距 */
+    wordSpacing: number;
 
 
     constructor() {
@@ -51,7 +54,7 @@ export class TextShape extends BaseShape {
         this.edit = false
         this.lineHeight = 14
         this.overflow = true
-        this.hasBorder=false
+        this.hasBorder = false
         this.wrap = "normal"
         this.fontStyle = "normal"
         this.decoration = "none"
@@ -61,7 +64,8 @@ export class TextShape extends BaseShape {
         this.verticalAlign = "baseline"
         this.icon = "fonts"
         this.wordBreak = false
-        this.letterSpacing = 1
+        this.letterSpacing = 0
+        this.wordSpacing = 0
     }
 }
 

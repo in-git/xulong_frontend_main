@@ -57,6 +57,8 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
         fontWeight: item.bold ? 600 : 400,
         textDecoration: item.decoration,
         verticalAlign: item.verticalAlign,
+        letterSpacing:item.letterSpacing+'px',
+        wordSpacing:item.wordSpacing+'px',
         wordBreak: !item.wordWrap ? "break-all" : "normal",
     };
 };
