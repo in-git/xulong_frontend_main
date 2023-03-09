@@ -1,18 +1,22 @@
 package com.vanvov.system.controller;
 
+import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.UserConstants;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.enums.BusinessType;
+import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.ServletUtils;
-import com.vanvov.common.utils.file.FileUploadUtils;
 import com.vanvov.framework.web.service.TokenService;
+import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.system.service.ISysUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -101,21 +105,24 @@ public class SysProfileController extends BaseController {
     /**
      * 头像上传
      */
-    @Log(title = "用户头像", businessType = BusinessType.UPDATE)
+    @SuccessHandle
     @PostMapping("/avatar")
-    public AjaxResult avatar(@RequestParam("avatarfile") MultipartFile file) throws IOException {
+    public Object avatar(@RequestParam("file") MultipartFile file) throws IOException {
         if (!file.isEmpty()) {
             LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-            String avatar = FileUploadUtils.upload(VanvConfig.getAvatarPath(), file);
+
+            String format = "png";
+            String rename = RandomUtil.randomString(10);
+            String filename = rename + "." + format;
+            FileUtils.writeFile(VanvConfig.getAvatarPath(), rename, format, file.getBytes());
+            String avatar = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.relativePath(VanvConfig.getAvatarPath(), VanvConfig.getProfile()) + "/" + filename;
             if (userService.updateUserAvatar(loginUser.getUsername(), avatar)) {
-                Map<String, Object> ajax = new HashMap<>();
-                ajax.put("imgUrl", avatar);
                 // 更新缓存用户头像
                 loginUser.getUser().setAvatar(avatar);
                 tokenService.setLoginUser(loginUser);
-                return AjaxResult.success(ajax);
+                return avatar;
             }
         }
-        return AjaxResult.error("上传图片异常，请联系管理员");
+        throw new CustomException("上传图片异常，请联系管理员");
     }
 }

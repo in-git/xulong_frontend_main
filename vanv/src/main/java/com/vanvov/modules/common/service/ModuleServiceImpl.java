@@ -15,6 +15,7 @@ import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
+import com.vanvov.modules.common.domain.*;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.GoodsUtils;
@@ -32,7 +33,6 @@ import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
-import com.vanvov.modules.template.json.*;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.AllArgsConstructor;
@@ -42,9 +42,11 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import javax.imageio.ImageIO;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -220,13 +222,22 @@ public class ModuleServiceImpl implements IModuleService {
         EptCanvas canvas = value.getStage();
         if (canvas == null) throw new CustomException("template config not be null!");
         // 绘制元素
-        List<EptElement> elementList = Optional.ofNullable(value.getTemplateList()).map(t -> t.stream().filter(t1 -> !t1.getType().equals("d-image")).collect(Collectors.toList())).orElse(Collections.emptyList());
-        if (elementList.isEmpty()) return func.apply(Collections.emptyList());
+        List<EptAttribute> attributes = Optional.ofNullable(value.getAttributes()).map(t -> t.stream().filter(EptAttribute::isShow).filter(t1 -> !t1.getType().equals("d-image")).collect(Collectors.toList())).orElse(Collections.emptyList());
+        if (attributes.isEmpty()) return func.apply(Collections.emptyList());
         // 渲染各个子组件
         try {
             // 最大允许的尺寸
             int maxSize = (canvas.getWidth() > canvas.getHeight() ? canvas.getWidth() : canvas.getHeight()) * 2;
-            List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(elementList, maxSize, canvas.getDeviceColor());
+            // 设备颜色
+            String deviceColor = canvas.getDeviceColor();
+            Map<String, Object> obj = Optional.ofNullable(canvas.getGoodsId()).map(t -> goodsMapper.selectOne(new LambdaQueryWrapper<EptGoods>().eq(EptGoods::getGoodsId, canvas.getGoodsId()))).map(goodsUtils::goodsExpands).orElse(new HashMap<>());
+            List<EptTemplateBytes> templateBytes;
+            if (obj.size() == 0) {
+                templateBytes = ImageDrawUtils.drawElements(attributes, maxSize, deviceColor);
+            } else {
+                templateBytes = ImageDrawUtils.drawShareElements(attributes, maxSize, deviceColor);
+                templateBytes.addAll(ImageDrawUtils.drawDynamicElements(attributes, obj, maxSize, deviceColor));
+            }
             return func.apply(templateBytes);
         } finally {
             System.gc();
@@ -246,6 +257,8 @@ public class ModuleServiceImpl implements IModuleService {
         EptCanvas canvas = value.getStage();
         // 将各个子组件绘制到画布上
         BufferedImage cache = tagEffect(renderTemplate, canvas.getDeviceColor(), canvas.getWidth(), canvas.getHeight(), t -> t);
+        // todo
+        ImageIO.write(cache, "png", new File("/home/lang/Downloads/tmp/t4.png"));
         return func.apply(cache);
     }
 
@@ -460,7 +473,7 @@ public class ModuleServiceImpl implements IModuleService {
         final int maxSize = Math.max(width, height) * 2;
         final String deviceColor = renderCache.getDeviceColor();
         // 动态组件
-        final List<EptElement> elements = renderCache.getElements();
+        final List<EptAttribute> elements = renderCache.getAttributes();
         // 静态组件
         final List<EptTemplateBytes> list = renderCache.getTemplateBytes();
         // 查询基站
@@ -523,14 +536,14 @@ public class ModuleServiceImpl implements IModuleService {
                     EptCanvas canvas = value.getStage();
                     // 最大允许的尺寸
                     int maxSize = (canvas.getWidth() > canvas.getHeight() ? canvas.getWidth() : canvas.getHeight()) * 2;
-                    List<EptElement> elements = value.getTemplateList();
-                    List<EptElement> elementList = elements.stream().filter(t -> !t.getType().contains("d-")).collect(Collectors.toList());
+                    List<EptAttribute> attributes = value.getAttributes();
+                    List<EptAttribute> elementList = attributes.stream().filter(t -> !t.getType().contains("d-")).collect(Collectors.toList());
                     // 静态组件
                     try {
                         List<EptTemplateBytes> eptTemplateBytes = ImageDrawUtils.drawElements(elementList, maxSize, canvas.getDeviceColor());
                         // 动态元素
-                        elements = Optional.ofNullable(value.getTemplateList()).map(t -> t.stream().filter(t1 -> t1.getType().contains("d-")).collect(Collectors.toList())).orElse(Collections.emptyList());
-                        EptRenderCache renderCache = new EptRenderCache(eptTemplateBytes, elements, canvas.getWidth(), canvas.getHeight(), canvas.getDeviceColor(), template.getTemplateResolution());
+                        attributes = Optional.ofNullable(value.getAttributes()).map(t -> t.stream().filter(EptAttribute::isShow).filter(t1 -> t1.getType().contains("d-")).collect(Collectors.toList())).orElse(Collections.emptyList());
+                        EptRenderCache renderCache = new EptRenderCache(eptTemplateBytes, attributes, canvas.getWidth(), canvas.getHeight(), canvas.getDeviceColor(), template.getTemplateResolution());
                         // 渲染
                         renderQueue(renderCache, entry.getValue(), mGoods);
                     } catch (WriterException e) {
