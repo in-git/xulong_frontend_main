@@ -55,7 +55,7 @@
           v-model:value="currentShape.bold"
         ></x-checkbox>
       </x-list-item>
-
+      <x-div bg="#eee" h="1px"></x-div>
       <!-- <x-button-group
         title="字体大小"
         class="px-2"
@@ -63,7 +63,6 @@
         :data="sizeList"
       ></x-button-group> -->
 
-      <hr class="my-2" />
       <div class="flex justify-between mt-1 align-top px-2 text-position">
         <div class="text-12 text-999 flex flex-col">
           <x-number-input
@@ -87,6 +86,7 @@
         </div>
         <TextPosition v-model:value="currentShape.textPosition" />
       </div>
+      <x-div bg="#eee" h="1px"></x-div>
       <x-list-item class="px-2 flex justify-between align-center">
         <x-button primary @click="openTextConfig"> 高级配置 </x-button>
         <x-button text @click="textCheckout">

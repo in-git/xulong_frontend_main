@@ -21,9 +21,9 @@ const props = defineProps({
   bg: {
     type: String,
   },
-  minH:{
+  minH: {
     type: String,
-  }
+  },
 });
 const style = computed(() => {
   return {
@@ -39,6 +39,7 @@ const style = computed(() => {
 .x-div {
   display: inline-block;
   vertical-align: middle;
+  width: 100%;
 }
 </style>
 
