@@ -73,4 +73,9 @@ public class RedisKey {
      * 主题任务ID
      */
     public static final String TAG_FUNC_SN = PREFIX + "count_tag_sn:";
+
+    /**
+     * 前端redis
+     */
+    public static final String CLIENT_REDIS = PREFIX + "client_redis:";
 }
