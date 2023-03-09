@@ -7,7 +7,7 @@
           <div>
             <input
               @change="changeText"
-              v-model.number.lazy="currentShape.bartext"
+              v-model.number.lazy="currentShape.text"
               type="text"
             />
           </div>
@@ -58,21 +58,25 @@ import { currentShape } from "@/data/bus/shapes";
 async function changeText() {
   var barcode = await preview();
   currentShape.value.src = barcode.data;
+  currentShape.value.lockAspectRatio=true
 }
 async function changeBg(color: string) {
   currentShape.value.bgcolor = color;
   var barcode = await preview();
   currentShape.value.src = barcode.data;
+  currentShape.value.lockAspectRatio=true
 }
 async function changeTextColor(color: string) {
   currentShape.value.textColor = color;
   var barcode = await preview();
   currentShape.value.src = barcode.data;
+  currentShape.value.lockAspectRatio=true
 }
 async function showText(flag: any) {
   currentShape.value.showText = flag;
   var barcode = await preview();
   currentShape.value.src = barcode.data;
+  currentShape.value.lockAspectRatio=true
 }
 
 /**
@@ -83,7 +87,7 @@ const preview = async () => {
   return await previewBarCode({
     bgcolor: currentShape.value.bgcolor,
     showText: currentShape.value.showText,
-    bartext: currentShape.value.bartext,
+    text: currentShape.value.text,
     textColor: currentShape.value.textColor,
     w: currentShape.value.w,
     h: currentShape.value.h,

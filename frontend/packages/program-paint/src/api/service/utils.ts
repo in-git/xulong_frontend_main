@@ -28,7 +28,7 @@ export function previewQrCode(data: qrcode) {
 type barcode = {
     bgcolor: string,
     showText: string
-    bartext: string
+    text: string
     textColor: string
     w: string | number
     h: string | number

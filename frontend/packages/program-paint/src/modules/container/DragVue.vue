@@ -60,7 +60,7 @@
         :style="getTextStyle(item)"
       >
         <div
-        data-contextmenu
+          data-contextmenu
           v-text="item.text"
           v-if="!item.edit"
           :style="getTextStyle(item)"
@@ -272,10 +272,18 @@ function mousedown() {}
  *
  * */
 const onResize = (left: number, top: number, width: number, height: number) => {
+  if (currentShape.value.lockAspectRatio) {
+    currentShape.value.w = width;
+    currentShape.value.h = height;
+    if (isNaN(width)) {
+      currentShape.value.h = height;
+      currentShape.value.w = height;
+    }
+    return;
+  }
   currentShape.value.x = Math.ceil(left);
   currentShape.value.y = Math.ceil(top);
   currentShape.value.w = Math.ceil(width);
-  /* 这里可能存在问题 */
   currentShape.value.h = Math.ceil(height);
 };
 /**

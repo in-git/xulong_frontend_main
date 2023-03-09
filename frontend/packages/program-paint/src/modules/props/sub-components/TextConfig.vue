@@ -71,18 +71,7 @@
             title="字体大小"
             v-model:value="currentShape.fontSize"
           ></x-number-input>
-          <x-number-input
-            min="0"
-            @onChange="onChange"
-            title="字符间距"
-            v-model:value="currentShape.letterSpacing"
-          ></x-number-input>
-          <x-number-input
-            min="0"
-            @onChange="onChange"
-            title="单词间距"
-            v-model:value="currentShape.wordSpacing"
-          ></x-number-input>
+
         </div>
         <TextPosition v-model:value="currentShape.textPosition" />
       </div>

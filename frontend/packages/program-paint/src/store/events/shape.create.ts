@@ -77,7 +77,7 @@ export const createBarcode = async () => {
     var qrcode = await previewBarCode({
         bgcolor: barcode.bgcolor,
         showText: barcode.showText,
-        bartext: barcode.bartext,
+        text: barcode.text,
         textColor: barcode.textColor,
         w: barcode.w,
         h: barcode.h,

@@ -23,7 +23,6 @@ $wh: 12px;
 //     border: 1px solid $primary;
 // }
 
-
 /* 激活后的组件 */
 .drag-active {
     outline: 1px solid $primary;
@@ -43,15 +42,15 @@ $wh: 12px;
 }
 /* 右上 */
 .handle-tl {
-    transform: translate(calc(-50% ), -50%);
+    transform: translate(calc(-50%), -50%);
     cursor: nw-resize;
 }
 /* 上中 */
 .handle-tm {
-    width: 100%;
+    width: calc(100% - 12px);
+    transform: translate(6px, -50%);
     cursor: n-resize;
     height: 2px;
-    transform: translate(0, -50%);
     background-color: transparent;
     border: none;
 }
@@ -91,12 +90,14 @@ $wh: 12px;
 
 /* 下中 */
 .handle-bm {
-    bottom: -1px;
-    height: 2px;
-    width: 100%;
+    bottom: 0px;
+    height: 3px;
+    width: calc(100% - 12px);
+    transform: translate(6px, 50%);
     background-color: transparent;
     border: none;
     cursor: s-resize;
+
 }
 /* 下右 */
 .handle-br {
