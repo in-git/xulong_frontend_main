@@ -1,5 +1,5 @@
 <template>
-  <div class="sidebar-header" >
+  <div class="sidebar-header">
     <div
       class="flex border-bottom"
       @drop="onDrop"
@@ -34,11 +34,13 @@ import { INavType } from "@/interface/component/ITabbar";
 import { markRaw, onMounted, onUpdated, ref } from "vue";
 import SidebarLayer from "@/modules/sidebar/SidebarLayer.vue";
 import SidebarAsstes from "@/modules/sidebar/SidebarAsstes.vue";
+import DynamicShapeContainer from "@/modules/sidebar/DynamicShapeContainer.vue";
 import StageConfig from "@/modules/props/StageConfig.vue";
 import PropsConfig from "@/modules/props/PropsConfig.vue";
 let componentsMap: any = {
   SidebarLayer,
   SidebarAsstes,
+  DynamicShapeContainer,
   StageConfig,
   PropsConfig,
 };
@@ -130,7 +132,7 @@ const selectNav = (item: INavType, k: number) => {
   border-bottom: 1px solid $primary;
   font-weight: 600;
 }
-.drag-active{
+.drag-active {
   background-color: $success;
   color: white;
 }

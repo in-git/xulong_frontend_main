@@ -6,34 +6,43 @@ export const systemStore = defineStore("system", {
         return {
             leftNav: [
                 {
-                    title: "图层",
-                    component: "SidebarLayer",
+                    title: "动态属性",
+                    component: "DynamicShapeContainer",
                     active: true,
                     id: nanoid(),
                     sort: 1
                 },
+
+
                 {
-                    title: "资源",
-                    component: "SidebarAsstes",
+                    title: "图层配置",
+                    component: "SidebarLayer",
                     active: false,
                     id: nanoid(),
                     sort: 2
                 },
+                {
+                    title: "模板列表",
+                    component: "SidebarAsstes",
+                    active: false,
+                    id: nanoid(),
+                    sort: 3
+                },
             ],
             rightNav: [
                 {
-                    title: "常用配置",
+                    title: "模板属性",
                     component: "StageConfig",
                     active: true,
                     id: nanoid(),
-                    sort: 3
+                    sort: 4
                 },
                 {
                     title: "组件配置",
                     component: "PropsConfig",
                     active: false,
                     id: nanoid(),
-                    sort: 4
+                    sort: 5
                 },
             ],
 

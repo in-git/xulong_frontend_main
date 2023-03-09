@@ -5,40 +5,13 @@
     v-if="dynamicShapeConfig"
     @onClose="dynamicShapeConfig = false"
   >
-    <x-tab v-model:index="tab" :data="tabbar" class="px-2">
-      <div data-tab="1">
-        <div class="p-2">
-          <div class="text-999 mb-2 flex align-center">
-            <x-icon name="list"></x-icon>
-            <span class="text-12">商品字段列表</span>
-          </div>
-          <ul class="filed-list gc-2 gr-2">
-            <li v-for="item in filedList" @click="createText(item)">
-              <div class="text-button cursor-pointer text-12">
-                {{ item.fieldName }}
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div data-tab="2">
-        <div class="p-2 flex gc-4">
-          <div
-            class="image-item text-center cursor-pointer"
-            v-for="item in dynamicImageList"
-            @click="item.event"
-          >
-            <x-icon :name="item.icon" size="24px"></x-icon>
-            <div class="text-12 mt-2">{{ item.text }}</div>
-          </div>
-        </div>
-      </div>
-    </x-tab>
+    <DynamicShapeContainer />
   </x-drag>
 </template>
 
 <script setup lang="ts">
 import { listField } from "@/api/service/goods";
+import DynamicShapeContainer from "@/modules/sidebar/DynamicShapeContainer.vue";
 import {
   createDynamicBarcode,
   createDynamicImage,
@@ -47,6 +20,7 @@ import {
 } from "@/store/events/shape.create";
 import { onMounted, ref } from "vue";
 import { dynamicShapeConfig } from ".";
+
 const tab = ref(0);
 const tabbar = ref([
   {
