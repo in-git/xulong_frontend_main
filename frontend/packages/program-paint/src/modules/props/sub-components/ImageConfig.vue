@@ -47,7 +47,7 @@
 <script setup lang="ts">
 import { dithered } from "@/api/service/utils";
 import { currentShape } from "@/data/bus/shapes";
-import { stageConfig } from "@/data/bus/stage"
+import { stageConfig } from "@/data/bus/stage";
 import { ref } from "vue";
 const source = ref();
 const isDithered = ref();
@@ -78,6 +78,7 @@ const setImageisDithered = async () => {
     currentShape.value.cacheSrc = currentShape.value.src;
   }
   isDithered.value = !isDithered.value;
+  currentShape.value.keep = isDithered.value;
 };
 /**
  * todo: 是否显示原图

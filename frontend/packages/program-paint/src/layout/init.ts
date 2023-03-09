@@ -50,8 +50,6 @@ export const loadTemplate = async () => {
 
 export const initNickname = () => {
     var nickname = getNickname()
-    console.log(nickname);
-
     if (!nickname) {
         setNickname(nanoid().slice(0, 8))
     }

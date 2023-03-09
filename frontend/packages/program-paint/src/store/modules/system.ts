@@ -7,6 +7,7 @@ export const systemStore = defineStore("system", {
             leftNav: [
                 {
                     title: "动态属性",
+                    // component: "dynamicShapeContainer",
                     component: "DynamicShapeContainer",
                     active: true,
                     id: nanoid(),
