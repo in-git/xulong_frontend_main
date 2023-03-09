@@ -1,17 +1,12 @@
 import { IResponse } from './../../interface/http/IAxios';
 import Axios from 'axios';
 // 生成条形码
-import { IColor } from '@/interface/shape/IStage';
 import http from '../config/http'
 import { getToken } from '@/store/utils/user';
-import { IMessage } from '@/interface/component/IMessage';
-import { RedisEnum } from '@/data/system/redis.enum';
 type qrcode = {
     text: string;
     /* 二维码的大小 */
     size: number;
-    bgcolor: IColor;
-    textColor: IColor;
     margin: number;
 }
 
@@ -72,42 +67,3 @@ export function updateFile(file: File,url: string=uploadURL, ): Promise<IRespons
     })
 }
 
-/**
- * todo:向服务器添加/更新消息
- *
- * */
-
-type KV = {
-    keyword: RedisEnum,
-    content: string
-}
-export const addFromRedis = (data: KV) => {
-    return http.request({
-        url: "/v2/sys/api/redis",
-        method: "post",
-        data,
-    });
-}
-
-
-/**
- * todo: 从服务器获取消息
- *
- * */
-export const getFromRedis = (keyword: RedisEnum) => {
-    return http.request({
-        url: `v2/sys/api/redis?keyword=${keyword}`,
-        method: "get",
-    });
-}
-
-/**
- * todo: 删除一个消息
- *
- * */
-export const delFromRedis = (keyword: RedisEnum) => {
-    return http.request({
-        url: `v2/sys/api/redis/${keyword}`,
-        method: "get",
-    });
-}
