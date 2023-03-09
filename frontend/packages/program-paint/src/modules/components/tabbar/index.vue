@@ -108,8 +108,6 @@ const props = defineProps({
 });
 onUpdated(() => {
   if (props.component) {
-    console.log(props.component);
-
     currentComponent.value = markRaw(componentsMap[props.component]);
   }
 });

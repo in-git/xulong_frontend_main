@@ -1,6 +1,6 @@
 <template>
   <div class="x-button px-2 inline-flex flex-s cursor-pointer" :class="klass">
-    <button :disabled="disabled">
+    <button :disabled="disabled" :style="style">
       <slot></slot>
     </button>
   </div>
@@ -28,7 +28,14 @@ const props = defineProps({
   noborder: Boolean,
   warning: Boolean,
   large: Boolean,
+  color:String
 });
+
+const style = computed(() => {
+  return {
+    color:props.color
+  }
+})
 
 const klass = computed(() => {
   return [
@@ -144,10 +151,6 @@ export default {
 }
 .text {
   border: none;
-  padding: 0 !important;
-  button {
-    color: #666;
-  }
 }
 .form {
   height: $item-height;

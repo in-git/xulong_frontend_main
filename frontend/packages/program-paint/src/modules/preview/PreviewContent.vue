@@ -14,15 +14,18 @@
         <img :src="previewImageSrc" alt="" />
         <div class="preview-actions flex align-center justify-between gc-2">
           <div>
-            <span v-tooltip.top="'重新生成'">
+            <!-- <span v-tooltip.top="''">
               <x-icon
                 name="arrow-repeat"
                 pointer
                 bg
                 color="var(--pink)"
-                @click="previewImage"
+
               ></x-icon>
-            </span>
+            </span> -->
+            <x-button text @click="previewImage" color="#999">
+              重新生成
+            </x-button>
           </div>
           <div class="dispatch cursor-pointer px-4" @click="save">保存</div>
         </div>
@@ -33,11 +36,11 @@
 
 <script setup lang="ts">
 import { shapeList } from "@/data/bus/shapes";
-import { stageConfig } from "@/data/bus/stage"
+import { stageConfig } from "@/data/bus/stage";
 import { onMounted, ref } from "vue";
 import { previewTpl, saveTpl } from "@/api/service/template";
 import { toast } from "@/plugins/toast";
-import { previewImageSrc } from './bus';
+import { previewImageSrc } from "./bus";
 
 const loading = ref(true);
 onMounted(() => {

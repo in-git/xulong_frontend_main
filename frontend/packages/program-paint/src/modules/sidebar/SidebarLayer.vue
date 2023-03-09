@@ -6,8 +6,9 @@
         class="flex justify-between px-4 cursor-pointer align-center text-nowrap"
         :class="{ active: selectSet.has(item.id) }"
         @mousedown="selectItem(item)"
-        @mouseenter="mouseenter(item)"
         :key="item.id"
+        @mouseenter="item.showIcon = true"
+        @mouseleave="item.showIcon = false"
       >
         <div>
           <x-icon :name="item.icon" class="mr-1"></x-icon>
