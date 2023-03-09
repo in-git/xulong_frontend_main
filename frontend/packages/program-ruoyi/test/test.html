@@ -23,13 +23,8 @@
           if (newtime - oldtime >= delay) {
             var res = fn.apply(null, args);
             oldtime = Date.now();
-            console.log(res);
           }
         };
-      }
-      function func() {
-        console.log("31312");
-        return 1;
       }
       window.addEventListener("resize", throttled1(func));
     </script>

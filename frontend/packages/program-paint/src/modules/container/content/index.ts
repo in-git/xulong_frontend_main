@@ -13,8 +13,6 @@ export const onDrop = async (e: DragEvent) => {
     /* 处理导入的文件 */
     if (!e.dataTransfer) return
     var files = e.dataTransfer.files
-    console.log(e.dataTransfer);
-
     /* 处理JSON */
     if (files.length == 1) {
         try {
@@ -25,7 +23,6 @@ export const onDrop = async (e: DragEvent) => {
             stageConfig.value = data.stage
         } catch (error) {
             console.log("没有导入正确的数据");
-
         }
     }
     Array.from(files).forEach(async (file) => {

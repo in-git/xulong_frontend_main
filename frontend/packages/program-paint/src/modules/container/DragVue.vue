@@ -60,6 +60,7 @@
         :style="getTextStyle(item)"
       >
         <div
+        data-contextmenu
           v-text="item.text"
           v-if="!item.edit"
           :style="getTextStyle(item)"
@@ -68,6 +69,7 @@
         ></div>
         <textarea
           v-focus
+          data-contextmenu
           class="w-100 h-100"
           v-noPaste
           :style="getTextStyle(item)"
@@ -94,9 +96,11 @@
           :style="getTextStyle(item)"
           class="w-100 h-100"
           :class="[item.textPosition]"
+          data-contextmenu
         ></div>
         <textarea
           v-focus
+          data-contextmenu
           class="w-100 h-100"
           v-noPaste
           :style="getTextStyle(item)"
@@ -134,6 +138,7 @@
         data-shape="qrcode"
         :style="{ backgroundImage: `url(${item.src})` }"
         class="w-100 h-100 bgimage"
+        data-contextmenu
       ></div>
       <!-- 动态二维码 -->
       <div

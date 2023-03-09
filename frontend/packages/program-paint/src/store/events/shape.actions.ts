@@ -103,7 +103,6 @@ export const moveDown = (z: number) => {
 /* 置顶 */
 export const moveToTop = (z: number) => {
     var mz = getMaxIndex()
-    console.log(mz);
     exchangeZ(z, mz)
 }
 /* 置顶 */

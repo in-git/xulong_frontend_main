@@ -82,7 +82,6 @@ const onFinish = async (values: any) => {
 };
 
 const onFinishFailed = (errorInfo: any) => {
-  console.log("Failed:", errorInfo);
   message.warn("登陆失败");
 };
 </script>

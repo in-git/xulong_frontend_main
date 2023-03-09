@@ -72,8 +72,6 @@ async function changeTextColor(color: string) {
 async function showText(flag: any) {
   currentShape.value.showText = flag;
   var barcode = await preview();
-  console.log(barcode);
-
   currentShape.value.src = barcode.data;
 }
 

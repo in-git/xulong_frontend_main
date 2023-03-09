@@ -154,16 +154,13 @@
             file.append('file', fileList[i]); //支持多文件上传
         }
         for (var value of file.values()) {
-            console.log(value);
         }
         var xhr = new XMLHttpRequest(); //创建对象
         xhr.open("POST", url);
-        xhr.send(file); //发送时  Content-Type默认就是: multipart/form-data; 
+        xhr.send(file); //发送时  Content-Type默认就是: multipart/form-data;
         xhr.onreadystatechange = function () {
-            console.log('state change', xhr.readyState);
             if (this.readyState == 4 && this.status == 200) {
                 var obj = JSON.parse(xhr.responseText); //返回值
-                console.log(obj);
                 if (obj.data) {
                     alert('上传成功');
                 }

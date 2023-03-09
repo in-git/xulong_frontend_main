@@ -6,8 +6,6 @@ import axios, { AxiosInstance } from "axios";
 export class Interceptors {
   instance: AxiosInstance;
   constructor() {
-    console.log(import.meta.env.VITE_BASEURL);
-
     this.instance = axios.create({
       baseURL: import.meta.env.VITE_BASEURL,
       timeout: 10000,
@@ -80,7 +78,6 @@ export class Interceptors {
           let report = {
             "消息": error.message
           }
-          console.log(report);
         }
         const err = { errCode: -110, errMsg: error.message || "Error" };
         return Promise.resolve(err);

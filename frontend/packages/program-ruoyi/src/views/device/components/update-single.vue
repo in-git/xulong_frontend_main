@@ -3,9 +3,9 @@
     <div class="flex-1">
       <h4 class="mb-4">已经选中的价签</h4>
       <el-table :data="selectList" height="400">
-        <el-table-column fixed prop="tagId" label="价签ID"> </el-table-column>
-        <el-table-column prop="stationNum" label="基站"> </el-table-column>
-        <el-table-column prop="resolutionDesc" label="尺寸"> </el-table-column>
+        <el-table-column fixed prop="tagId" label="价签ID" />
+        <el-table-column prop="stationNum" label="基站" />
+        <el-table-column prop="resolutionDesc" label="尺寸" />
       </el-table>
     </div>
     <div>
@@ -15,49 +15,47 @@
 </template>
 
 <script>
-import FileUpload from "@/components/FileUpload/index.vue";
-import { upgrade } from "../../../api/priceTag/priceTag";
+import FileUpload from '@/components/FileUpload/index.vue'
+import { upgrade } from '../../../api/priceTag/priceTag'
 export default {
   components: { FileUpload },
+  props: ['selectList', 'show'],
   data() {
     return {
       t: null,
       v1: 0,
       v2: 0,
       v3: 0,
-      file: null,
-    };
+      file: null
+    }
   },
-  props: ["selectList", "show"],
+
+  computed: {
+    type: function() {
+      return [this.v1, this.v2, this.v3].join('.')
+    }
+  },
   created() {
-    console.log(this.selectList);
-    this.t = this.$t("绑定下发");
+    this.t = this.$t('绑定下发')
   },
   methods: {
     upload() {
       upgrade({
         tags: this.selectList.map((item) => item.tagId),
-        type: [this.v1, this.v2, this.v3].join("."),
+        type: [this.v1, this.v2, this.v3].join('.')
       })
         .then((res) => {
-          this.$message.success("成功上传", res);
-          this.$emit("onClose");
+          this.$message.success('成功上传', res)
+          this.$emit('onClose')
         })
         .catch((err) => {
-          console.log(err);
-        });
+          console.log(err)
+        })
     },
     getFile() {
-      console.log("get");
-    },
-  },
-
-  computed: {
-    type: function () {
-      return [this.v1, this.v2, this.v3].join(".");
-    },
-  },
-};
+    }
+  }
+}
 </script>
 <style lang="scss" scoped>
 .file-area {
