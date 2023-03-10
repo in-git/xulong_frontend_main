@@ -95,7 +95,6 @@
 <script>
 import { listPriceTag } from "@/api/priceTag/priceTag";
 import { manageBind, manageList, manageUnbind } from "@/api/station/station";
-import { string } from "clipboard";
 export default {
   props: {
     stationNum: {

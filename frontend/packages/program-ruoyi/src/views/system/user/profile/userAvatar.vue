@@ -4,7 +4,7 @@
     <el-dialog :title="title" :visible.sync="open" width="800px" append-to-body @opened="modalOpened"  @close="closeDialog()">
       <el-row>
         <el-col :xs="24" :md="12" :style="{height: '350px'}">
-          <vue-cropper
+          <!-- <vue-cropper
             ref="cropper"
             :img="options.img"
             :info="true"
@@ -14,7 +14,7 @@
             :fixedBox="options.fixedBox"
             @realTime="realTime"
             v-if="visible"
-          />
+          /> -->
         </el-col>
         <el-col :xs="24" :md="12" :style="{height: '350px'}">
           <div class="avatar-upload-preview">
@@ -54,11 +54,9 @@
 
 <script>
 import store from "@/store";
-import { VueCropper } from "vue-cropper";
 import { uploadAvatar } from "@/api/system/user";
 
 export default {
-  components: { VueCropper },
   props: {
     user: {
       type: Object
