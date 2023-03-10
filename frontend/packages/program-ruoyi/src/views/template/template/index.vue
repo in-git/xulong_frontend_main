@@ -161,23 +161,15 @@
             icon="el-icon-delete"
             @click="handleDelete(scope)"
             v-hasPermi="['template:template:remove']"
-            >{{ tc["删除"] }}</el-button
-          >
+            >{{ tc["删除"] }}
+          </el-button>
           <el-button
             size="mini"
             type="text"
             icon="el-icon-platform-eleme"
             @click="updateTemplateData(scope.row)"
-            >{{ t["绘制"] }}</el-button
-          >
-          <el-button
-            size="mini"
-            type="text"
-            style="color: #ffba08"
-            @click="newSystem(scope.row)"
-          >
-            绘制[新]</el-button
-          >
+            >{{ t["绘制"] }}
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -362,9 +354,9 @@ export default {
     this.listResolution();
   },
   methods: {
-    newSystem(row){
-console.log(`${process.env.VUE_APP_NEW_SYSTEM}/${row.templateId}`);
-      location.href=`${process.env.VUE_APP_NEW_SYSTEM}/${row.templateId}`
+    newSystem(row) {
+      console.log(`${process.env.VUE_APP_NEW_SYSTEM}/${row.templateId}`);
+      location.href = `${process.env.VUE_APP_NEW_SYSTEM}/${row.templateId}`;
     },
     /* 获取所有尺寸 */
     listResolution() {

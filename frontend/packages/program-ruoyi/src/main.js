@@ -12,7 +12,6 @@ import store from "./store";
 import router from "./router";
 import permission from "./directive/permission";
 
-import 'normalize.css/normalize.css'
 
 
 import "./assets/icons"; // icon

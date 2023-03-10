@@ -1,7 +1,7 @@
 <template>
   <div class="dynamic-text">
     <x-collapse expand title="静态字段" class="px-4">
-      <ul class="static-list justify-between">
+      <ul class="static-list">
         <li
           v-for="item in allShapeNav"
           class="px-1 text-center cursor-pointer"
@@ -25,7 +25,11 @@
               <span class="text-12">商品字段列表</span>
             </div>
             <ul class="filed-list gc-2 gr-2">
-              <li v-for="item in filedList" @click="createText(item)">
+              <li
+                v-for="item in filedList"
+                @click="createDText(item)"
+                :key="item.fieldName"
+              >
                 <div class="text-button cursor-pointer text-12">
                   {{ item.fieldName }}
                 </div>
@@ -37,8 +41,9 @@
           <div class="p-2 flex gc-4">
             <div
               class="image-item text-center cursor-pointer"
-              v-for="item in dynamicImageList"
+              v-for="(item, key) in dynamicImageList"
               @click="item.event"
+              :key="key"
             >
               <x-icon :name="item.icon" size="24px"></x-icon>
               <div class="text-12 mt-2">{{ item.text }}</div>
@@ -54,7 +59,6 @@
 import { listField } from "@/api/service/goods";
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { IType } from "@/interface/shape/IStage";
-import { dynamicShapeConfig } from "@/plugins/dynamic-shape";
 import { mediaPlugin } from "@/plugins/media";
 import {
   createBarcode,
@@ -65,6 +69,7 @@ import {
   createImage,
   createQrcode,
   createRect,
+  createText,
 } from "@/store/events/shape.create";
 import { onMounted, reactive, ref } from "vue";
 const tab = ref(0);
@@ -145,6 +150,17 @@ const allShapeNav = reactive([
     },
   },
   {
+    icon: "fonts",
+    title: "文本",
+    showIcon: false,
+    type: IType.TEXT,
+    hotkey: "ALT + T",
+    showSubItems: false,
+    event() {
+      createText();
+    },
+  },
+  {
     icon: "square",
     title: "矩形",
     showIcon: false,
@@ -175,7 +191,7 @@ const selectNav = (item: IShapeNavConfigProps) => {
  * todo: 创建动态字段
  *
  * */
-const createText = (item: any) => {
+const createDText = (item: any) => {
   createDynamicText(`{{${item.fieldName}}}`, item.fieldCode, item.fieldId);
 };
 </script>
@@ -208,6 +224,10 @@ const createText = (item: any) => {
   }
   .static-list {
     display: flex;
+    li {
+      flex: 20%;
+      width: 20%;
+    }
   }
 }
 </style>
