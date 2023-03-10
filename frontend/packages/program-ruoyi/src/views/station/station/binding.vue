@@ -98,7 +98,7 @@ import { manageBind, manageList, manageUnbind } from "@/api/station/station";
 export default {
   props: {
     stationNum: {
-      type: string,
+      type: String,
     },
   },
   data() {
