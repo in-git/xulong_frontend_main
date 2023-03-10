@@ -1,5 +1,5 @@
 <template>
-  <div class="device text-12 p-2" v-hotkey="keymap">
+  <div v-hotkey="keymap" class="device text-12 p-2">
     <base-container>
       <div class="text-bold text-24">{{ t["价签设备管理"] }}</div>
 
@@ -10,7 +10,7 @@
             size="mini"
             @click="$router.push('/price-template/priceTag')"
           >
-            <i class="el-icon-plus"></i>
+            <i class="el-icon-plus" />
             <span>{{ t["添加价签"] }}</span>
           </el-button>
 
@@ -34,8 +34,8 @@
               <el-button
                 size="mini"
                 type="warning"
-                @click="refresh"
                 icon="el-icon-refresh"
+                @click="refresh"
               >
                 <span> {{ t["刷新价签"] }} </span>
               </el-button>
@@ -44,33 +44,33 @@
             <el-button
               type="primary"
               size="mini"
-              @click="showFilter"
               icon="el-icon-sort"
+              @click="showFilter"
             >
               {{ t["筛选"] }}
             </el-button>
 
-            <div class="filter absolute p-4" v-if="filter.show">
+            <div v-if="filter.show" class="filter absolute p-4">
               <!--  -->
               <div class="f-title flex justify-between align-center">
                 <div class="text-bold">{{ t["按绑定状态筛选"] }}</div>
-                <div @click="closeFilter" class="cursor-pointer">
-                  <i class="el-icon-circle-close text-16 text-gray"></i>
+                <div class="cursor-pointer" @click="closeFilter">
+                  <i class="el-icon-circle-close text-16 text-gray" />
                 </div>
               </div>
               <ul>
                 <li
-                  class="cursor-pointer px-4 flex justify-between align-center"
                   v-for="(v, k) in filter.list"
                   :key="k"
+                  class="cursor-pointer px-4 flex justify-between align-center"
                   :class="{ active: filter.active === k }"
                   @click="execFilterAction(v, k)"
                 >
                   <span>{{ t[v.text] }}</span>
                   <i
-                    class="el-icon-check text-white"
                     v-if="filter.active === k"
-                  ></i>
+                    class="el-icon-check text-white"
+                  />
                 </li>
               </ul>
               <div class="f-title text-bold">{{ t["价签尺寸筛选"] }}</div>
@@ -87,11 +87,11 @@
                   >
                     {{
                       item.width +
-                      "x" +
-                      item.height +
-                      "[" +
-                      item.description +
-                      "]"
+                        "x" +
+                        item.height +
+                        "[" +
+                        item.description +
+                        "]"
                     }}
                   </el-tag>
                 </li>
@@ -104,7 +104,7 @@
             class="mr-2"
             :placeholder="t['根据价签ID进行搜索']"
             @change="search"
-          ></el-input>
+          />
           <el-button type="primary" size="mini" @click="search">
             {{ tc["搜索"] }}
           </el-button>
@@ -114,7 +114,7 @@
     <div class="flex mb-4 gc-4 align-center">
       <span class="ml-4 my-2">
         <span>{{ t["数量"] }}</span>
-        <el-tag v-text="queryParams.total"></el-tag>
+        <el-tag v-text="queryParams.total" />
       </span>
       <el-tooltip
         effect="dark"
@@ -126,10 +126,10 @@
           <span v-else>{{ t["全选"] }}</span>
 
           <el-switch
-            class="ml-2"
             v-model="isSelectAll"
+            class="ml-2"
             @change="invertSelection"
-          ></el-switch>
+          />
         </div>
       </el-tooltip>
       <el-button size="mini" @click="loadAll">{{ t["加载所有"] }}</el-button>
@@ -147,25 +147,25 @@
           t["批量闪灯"]
         }}</el-button>
         <el-button
-          @click="deleteCheckedItems"
           type="text"
           class="text-center w-100 text-red"
+          @click="deleteCheckedItems"
         >
           {{ t["批量删除"] }}
         </el-button>
       </div>
     </div>
     <!--分割线 -->
-    <el-divider class="my-1"></el-divider>
+    <el-divider class="my-1" />
 
     <!-- 卡片列表 -->
     <base-container class="p-2">
       <div class="card-list">
         <ul v-if="comDevicedList.length > 0">
           <li
-            class="relative flex-1 bg-black"
             v-for="(v, k) in comDevicedList"
             :key="k"
+            class="relative flex-1 bg-black"
             :class="[{ active: v.checked }]"
             @contextmenu="itemContextmenu(v)"
             @click="toggleChecked(v)"
@@ -188,24 +188,24 @@
                   </div>
                 </div>
               </div>
-              <el-divider class="my-2"></el-divider>
+              <el-divider class="my-2" />
             </div>
             <!-- 首页显示的图片 -->
             <div
-              class="flex flex-s tag-photo cursor-pointer px-4"
               v-if="v.imgSrc"
+              class="flex flex-s tag-photo cursor-pointer px-4"
             >
-              <el-image :src="v.imgSrc" fit="scale-down"></el-image>
+              <el-image :src="v.imgSrc" fit="scale-down" />
             </div>
 
             <!-- 没有图片显示的状态 -->
             <div
-              class="flex justify-between no-tag-photo flex-s relative cursor-pointer text-10"
               v-else
+              class="flex justify-between no-tag-photo flex-s relative cursor-pointer text-10"
             >
               <div class="text-center">
                 <div>
-                  <i class="el-icon-info text-22 text-warning"></i>
+                  <i class="el-icon-info text-22 text-warning" />
                 </div>
                 <div class="mt-2">空价签</div>
               </div>
@@ -214,41 +214,41 @@
             <!-- 信息列表 -->
             <div class="info-list">
               <div class="px-4 flex flex-col gr-2 justify-between">
-                <el-divider class="my-2"></el-divider>
+                <el-divider class="my-2" />
                 <div class="flex info">
                   <div>{{ t["绑定商品"] }}</div>
-                  <div class="text-gray info" v-if="v.goodsName">
+                  <div v-if="v.goodsName" class="text-gray info">
                     {{ v.goodsName }}
                   </div>
                   <div v-else class="text-red">{{ t["未绑定"] }}</div>
                 </div>
                 <div class="flex info">
                   <div>{{ t["是否在线"] }}</div>
-                  <div class="text-green" v-if="v.status == 0">
+                  <div v-if="v.status == 0" class="text-green">
                     {{ t["在线"] }}
                   </div>
                   <div v-else class="info">{{ t["不在线"] }}</div>
                 </div>
                 <div class="flex info">
                   <div>{{ t["绑定模板"] }}</div>
-                  <div class="text-gray" v-if="v.templateName">
+                  <div v-if="v.templateName" class="text-gray">
                     {{ v.templateName }}
                   </div>
                   <div v-else>{{ t["未绑定模板"] }}</div>
                 </div>
                 <div class="flex info">
                   <div>{{ t["所属基站"] }}</div>
-                  <div class="text-gray" v-if="v.stationName">
+                  <div v-if="v.stationName" class="text-gray">
                     {{ v.stationName }}
                   </div>
                   <div v-else class="text-gray">{{ t["未绑定基站"] }}</div>
                 </div>
                 <div class="flex info">
                   <div>{{ t["信号"] }}</div>
-                  <div class="text-gray" v-if="v.stationName">
+                  <div v-if="v.stationName" class="text-gray">
                     <el-progress
                       :percentage="v.rssi ? v.rssi : 0"
-                    ></el-progress>
+                    />
                   </div>
                   <div v-else class="text-gray">{{ t["没有信号"] }}</div>
                 </div>
@@ -261,7 +261,7 @@
                     class="text-999"
                     circle
                     @click="lightShow(v)"
-                    >{{ t["闪灯"] }}
+                  >{{ t["闪灯"] }}
                   </el-button>
                 </div>
                 <el-button type="primary" size="mini" @click="openBindView(v)">
@@ -272,7 +272,7 @@
           </li>
         </ul>
         <div v-else class="w-50 m-auto text-center">
-          <empty :desc="''"></empty>
+          <empty :desc="''" />
           <el-button
             type="primary"
             size="mini"
@@ -286,11 +286,11 @@
     </base-container>
 
     <!-- 绑定 -->
-    <div class="binding" v-if="binding.show">
+    <div v-if="binding.show" class="binding">
       <div class="inner flex flex-col">
         <div class="flex justify-between nav py-4 px-4 align-center">
           <div class="text-16 text-bold">
-            <i class="el-icon-aim mr-2"></i>
+            <i class="el-icon-aim mr-2" />
             <span>{{ t["绑定商品"] }}</span>
           </div>
           <div class="flex align-center">
@@ -300,14 +300,14 @@
                 :text="binding.data.tagCode"
                 class="binding-tag px-6 py-1 text-center"
                 :w="180"
-              ></x-text>
+              />
             </div>
             <div>
               <span class="px-4">{{ t["分辨率"] }}</span>
               <span
                 class="binding-tag px-6 py-1"
                 v-text="comResolution(binding.data)"
-              ></span>
+              />
             </div>
             <div>
               <span class="px-4">{{ t["颜色"] }}</span>
@@ -323,7 +323,7 @@
                 plain
                 icon="el-icon-close"
                 @click="closeBindingView"
-              ></el-button>
+              />
             </div>
           </div>
         </div>
@@ -337,10 +337,10 @@
             <div class="flex justify-between align-center mt-4">
               <div class="flex align-center">
                 <span
-                  class="binding-tag px-6 py-1"
                   v-if="binding.data.goodsName"
+                  class="binding-tag px-6 py-1"
                   v-text="binding.data.goodsName"
-                ></span>
+                />
                 <div v-else class="text-gray flex align-center">
                   <span class="text-gray mr-2">{{ t["暂未绑定"] }}</span>
                 </div>
@@ -351,15 +351,15 @@
 
                 <el-button
                   icon="el-icon-link"
-                  @click="showGoodsTable"
                   size="mini"
                   class="px-2 py-1"
+                  @click="showGoodsTable"
                 >
                   {{ t["绑定"] }}
                 </el-button>
               </div>
             </div>
-            <el-divider class="my-4"></el-divider>
+            <el-divider class="my-4" />
 
             <div>
               <span class="text-bold mr-2">
@@ -368,44 +368,44 @@
               <span
                 style="color: #ff006e"
                 v-text="comResolution(binding.data)"
-              ></span>
+              />
             </div>
-            <ul class="template-list" v-if="binding.data.goodsId">
+            <ul v-if="binding.data.goodsId" class="template-list">
               <li
-                class="mb-4 relative cursor-pointer preview-image"
                 v-for="(v, k) in template.list"
                 :key="k"
-                @click="clickTplPreviewWithGoods(v, k)"
+                class="mb-4 relative cursor-pointer preview-image"
                 :class="{ active: v.templateId === binding.data.templateId }"
                 :style="{ backgroundImage: `url('${v.imgSrc}')` }"
+                @click="clickTplPreviewWithGoods(v, k)"
                 @dblclick="fastSendSave(v)"
               >
                 <div
                   class="template-name px-2 text-gray justify-between flex align-center"
                 >
-                  <span v-text="v.templateName"></span>
+                  <span v-text="v.templateName" />
                   <el-button
                     size="mini"
                     type="text"
-                    @click="editTemplate(v)"
                     circle
+                    @click="editTemplate(v)"
                   >
-                    <i class="el-icon-edit text-white"></i>
+                    <i class="el-icon-edit text-white" />
                   </el-button>
                 </div>
               </li>
             </ul>
 
             <div v-else class="text-center">
-              <img src="@/assets/images/empty-cat.svg" alt="cat" width="200" />
+              <img src="@/assets/images/empty-cat.svg" alt="cat" width="200">
               <div class="text-gray mt-4">
                 <div class="mb-2">{{ t["需要先选择商品"] }}</div>
                 <el-button
                   icon="el-icon-edit"
-                  @click="showGoodsTable"
                   size="mini"
                   class="px-2 py-1"
                   type="primary"
+                  @click="showGoodsTable"
                 >
                   {{ t["绑定商品"] }}
                 </el-button>
@@ -420,10 +420,10 @@
                 <div class="text-bold mb-4">{{ t["没有找到匹配的模板"] }}</div>
                 <div>
                   <el-button
-                    @click="router('/core')"
                     size="mini"
                     class="px-2 py-1"
                     type="success"
+                    @click="router('/core')"
                   >
                     {{ t["立即创建"] }}
                   </el-button>
@@ -437,10 +437,10 @@
             <div class="flex-1 preview">
               <!-- 未绑定状态 -->
               <div
-                class="empty flex flex-s flex-col h-100"
                 v-if="modeOfView == 'unbinding'"
+                class="empty flex flex-s flex-col h-100"
               >
-                <img src="@/assets/images/empty-cat.svg" alt="empty-cat" />
+                <img src="@/assets/images/empty-cat.svg" alt="empty-cat">
                 <div class="my-4">{{ t["目前没有绑定商品"] }}</div>
                 <el-button
                   type="primary"
@@ -459,8 +459,8 @@
                     :data="goodsList"
                     style="width: 100%"
                     highlight-current-row
-                    @current-change="selectGoods"
                     height="580"
+                    @current-change="selectGoods"
                   >
                     <el-table-column
                       prop="goodsName"
@@ -478,12 +478,9 @@
                       prop="salePrice"
                       :label="t['售价']"
                       width="180"
-                    >
-                    </el-table-column>
-                    <el-table-column prop="createTime" :label="t['创建时间']">
-                    </el-table-column>
-                    <el-table-column prop="memberPrice" :label="t['会员价']">
-                    </el-table-column>
+                    />
+                    <el-table-column prop="createTime" :label="t['创建时间']" />
+                    <el-table-column prop="memberPrice" :label="t['会员价']" />
                   </el-table>
 
                   <el-pagination
@@ -492,39 +489,36 @@
                     :total="binding.goods.total"
                     @prev-click="goodsPrevClick"
                     @next-click="goodsNextClick"
-                  >
-                  </el-pagination
-                  >'
+                  />'
                 </ul>
               </div>
 
               <!-- 显示预览图 -->
               <div
-                class="preview-image flex flex-s"
                 v-if="modeOfView == 'preview-image'"
+                class="preview-image flex flex-s"
               >
                 <el-image
+                  :key="binding.preview"
                   v-loading="binding.imageLoading"
                   :src="binding.preview"
                   style="width: 280px; min-height: 120px"
-                  @load="binding.imageLoading = false"
                   :preview-src-list="[binding.preview, binding.preview]"
-                  :key="binding.preview"
-                >
-                </el-image>
+                  @load="binding.imageLoading = false"
+                />
               </div>
 
               <!-- 点击选择模板 -->
               <div
-                class="has-binded flex-s text-gray"
                 v-if="modeOfView == 'binding'"
+                class="has-binded flex-s text-gray"
               >
                 <div class="text-center">
                   <img
                     src="@/assets/images/layout.svg"
                     alt="layout"
                     width="100"
-                  />
+                  >
                   <div class="mt-4 text-16 text-black text-bold">
                     {{ t["在左侧选择模板进行预览"] }}
                   </div>
@@ -538,8 +532,8 @@
               <el-button
                 type="primary"
                 size="mini"
-                @click="saveAndSend"
                 :disabled="!binding.data.goodsId || !binding.data.templateId"
+                @click="saveAndSend"
               >
                 {{ t["保存下发"] }}
               </el-button>
@@ -552,16 +546,16 @@
     </div>
 
     <!-- 菜单 -->
-    <drag :x="menu.x" :y="menu.y" v-show="menu.show" v-close>
-      <div class="menu py-2" ref="menu">
+    <drag v-show="menu.show" v-close :x="menu.x" :y="menu.y">
+      <div ref="menu" class="menu py-2">
         <ul>
           <li
-            class="flex px-3 mb-1 cursor-pointer"
             v-for="(v, k) in menu.list"
             :key="k"
+            class="flex px-3 mb-1 cursor-pointer"
             @click="menuAction(v)"
           >
-            <div class="text" v-text="t[v.text]"></div>
+            <div class="text" v-text="t[v.text]" />
           </li>
         </ul>
       </div>
@@ -578,7 +572,7 @@
     >
       <el-form label-width="80px" :model="light">
         <el-form-item :label="t['闪灯次数']">
-          <el-input v-model="light.times"></el-input>
+          <el-input v-model="light.times" />
         </el-form-item>
         <el-form-item :label="t['闪灯颜色']">
           <el-select v-model="light.color" :placeholder="t['请选择']">
@@ -586,8 +580,7 @@
               v-for="item in colorList"
               :label="item.label"
               :value="item.value"
-            >
-            </el-option>
+            />
           </el-select>
         </el-form-item>
       </el-form>
@@ -609,40 +602,40 @@
         path="/priceTag/priceTag/upload"
         :data="{ type: 'bind' }"
         @downloadTemplate="upgrade"
-      ></FileUpload>
+      />
     </el-dialog>
     <!-- 升级硬件 -->
     <el-dialog
       :title="t['升级硬件']"
       :visible.sync="updateDevice"
       width="40%"
-      @onSuccess="updateDevice = false"
       center
+      @onSuccess="updateDevice = false"
     >
       <UpdateFile />
     </el-dialog>
 
     <el-dialog :visible.sync="updateDialog">
       <UpdateSingle
+        :select-list="getChecked()"
         @onClose="updateDialog = false"
-        :selectList="getChecked()"
       />
     </el-dialog>
   </div>
 </template>
 
 <script>
-import "in-less";
-import xHelp from "@/components/Help/index.vue";
-import data from "./device";
-import FileUpload from "@/components/FileUpload/index.vue";
-import UpdateSingle from "../components/update-single.vue";
-import UpdateFile from "../components/update-file.vue";
+import 'in-less'
+import xHelp from '@/components/Help/index.vue'
+import data from './device'
+import FileUpload from '@/components/FileUpload/index.vue'
+import UpdateSingle from '../components/update-single.vue'
+import UpdateFile from '../components/update-file.vue'
 
 export default {
   components: { xHelp, FileUpload, UpdateSingle, UpdateFile },
-  mixins: [data],
-};
+  mixins: [data]
+}
 </script>
 <style lang="scss" scoped>
 @import "./index";
