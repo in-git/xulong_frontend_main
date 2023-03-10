@@ -1,4 +1,4 @@
-package com.vanvov.modules.common.domain;
+package com.vanvov.modules.template.json;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
@@ -19,7 +19,7 @@ public class EptTemplateJson {
      * 绘制元素
      */
     @JsonProperty("templateList")
-    private List<EptAttribute> attributes;
+    private List<EptElement> templateList;
     /**
      * 画布
      */

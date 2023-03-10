@@ -3,9 +3,11 @@ package com.vanvov.common.utils.paint;
 import com.google.zxing.WriterException;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
-import com.vanvov.modules.common.domain.EptAttribute;
-import com.vanvov.modules.common.domain.EptTemplateBytes;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.template.json.EptBarCode;
+import com.vanvov.modules.template.json.EptElement;
+import com.vanvov.modules.template.json.EptQrCode;
+import com.vanvov.modules.template.json.EptTemplateBytes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -87,55 +89,65 @@ public final class ImageDrawUtils {
     /**
      * 绘制子元素
      *
-     * @param attributes  待绘制的元素
+     * @param elements    待绘制的元素
      * @param maxSize     最大允许的尺寸
      * @param deviceColor 颜色
      * @return 绘制后的数据字节
      */
-    public static List<EptTemplateBytes> drawElements(List<EptAttribute> attributes, int maxSize, String deviceColor) throws WriterException {
+    public static List<EptTemplateBytes> drawElements(List<EptElement> elements, int maxSize, String deviceColor) throws WriterException {
         List<EptTemplateBytes> eptTemplateBytes = new ArrayList<>();
-        for (EptAttribute attribute : attributes) {
+        for (EptElement element : elements) {
             // 支持绘制的图形
-            String type = attribute.getType();
+            String type = element.getType();
             // 文本
             if ("text".equalsIgnoreCase(type) || "d-text".equalsIgnoreCase(type)) {
-                if (attribute.getText() == null || attribute.getText().length() == 0) continue;
-                BufferedImage text = ImageUtils.drawText(attribute);
+                if (element.getText() == null || element.getText().length() == 0) continue;
+                BufferedImage text = ImageUtils.drawText(element);
                 if (text == null) continue;
-                eptTemplateBytes.add(new EptTemplateBytes(attribute, text));
+                eptTemplateBytes.add(new EptTemplateBytes(element, text));
                 continue;
             }
             // 条码
             if ("barcode".equalsIgnoreCase(type) || ("d-barcode".equalsIgnoreCase(type))) {
-                BufferedImage barCode = ImageUtils.drawBarCode(attribute);
+                if (element.getBarCode() == null) continue;
+                EptBarCode eptBarCode = element.getBarCode();
+                eptBarCode.setWidth(element.getWidth());
+                eptBarCode.setHeight(element.getHeight());
+
+                BufferedImage barCode = ImageUtils.drawBarCode(eptBarCode);
                 if (barCode == null) continue;
-                eptTemplateBytes.add(new EptTemplateBytes(attribute, barCode));
+                eptTemplateBytes.add(new EptTemplateBytes(element, barCode));
                 continue;
             }
             // 二维码
             if (("qrcode".equalsIgnoreCase(type) || ("d-qrcode".equalsIgnoreCase(type)))) {
-                BufferedImage qrCode = ImageUtils.drawQRCode(attribute);
+                if (element.getQrCode() == null) continue;
+                EptQrCode eptQrCode = element.getQrCode();
+                eptQrCode.setSize(element.getWidth());
+
+                BufferedImage qrCode = ImageUtils.drawQRCode(eptQrCode);
                 if (qrCode == null) continue;
-                eptTemplateBytes.add(new EptTemplateBytes(attribute, qrCode));
+                eptTemplateBytes.add(new EptTemplateBytes(element, qrCode));
                 continue;
             }
             // 矩形
             if ("rect".equalsIgnoreCase(type)) {
-                BufferedImage shape = ImageUtils.drawShape(attribute);
-                eptTemplateBytes.add(new EptTemplateBytes(attribute, shape));
+                BufferedImage shape = ImageUtils.drawShape(element);
+                eptTemplateBytes.add(new EptTemplateBytes(element, shape));
                 continue;
             }
             // 图片
             if ("image".equalsIgnoreCase(type) || "d-image".equalsIgnoreCase(type)) {
                 try {
-                    BufferedImage image = ImageUtils.readImageSrc(attribute.getImg(), maxSize);
+                    BufferedImage image = ImageUtils.readImageSrc(element.getImg(), maxSize);
                     if (image != null) {
                         long t1 = System.currentTimeMillis();
                         // 缩放
-                        image = ImageUtils.imageScale(image, attribute.getWidth(), attribute.getHeight());
+                        image = ImageUtils.imageScale(image, element.getWidth(), element.getHeight());
+
                         // 静态图保持原图
-                        if (!attribute.isKeep() && "image".equalsIgnoreCase(type)) {
-                            eptTemplateBytes.add(new EptTemplateBytes(attribute, image));
+                        if (!element.isKeep() && "image".equalsIgnoreCase(type)) {
+                            eptTemplateBytes.add(new EptTemplateBytes(element, image));
                             log.info("耗时:{}ms w:{} h:{}", System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
                         } else {
                             // 计算“纯色”比例,再抖动
@@ -144,10 +156,10 @@ public final class ImageDrawUtils {
                                 BufferedImage cache = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
                                 ShakeRGB.ShakeColor color = ShakeRGB.findShakeColor(deviceColor);
                                 ShakeRGB.floydSteinberg(image, cache, color);
-                                eptTemplateBytes.add(new EptTemplateBytes(attribute, cache));
+                                eptTemplateBytes.add(new EptTemplateBytes(element, cache));
                                 log.info("ratio {} 抖动耗时:{}ms w:{} h:{}", ratio, System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
                             } else {
-                                eptTemplateBytes.add(new EptTemplateBytes(attribute, image));
+                                eptTemplateBytes.add(new EptTemplateBytes(element, image));
                                 log.info("ratio {} 耗时:{}ms w:{} h:{}", ratio, System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
                             }
                         }
@@ -163,14 +175,14 @@ public final class ImageDrawUtils {
     /**
      * 绘制公共部分
      *
-     * @param eptAttributes 绘制姓曾几何
-     * @param maxSize       最大尺寸
-     * @param deviceColor   颜色
+     * @param elementList 绘制姓曾几何
+     * @param maxSize     最大尺寸
+     * @param deviceColor 颜色
      */
-    public static List<EptTemplateBytes> drawShareElements(List<EptAttribute> eptAttributes, int maxSize, String deviceColor) throws WriterException {
-        if (eptAttributes == null) return new ArrayList<>();
+    public static List<EptTemplateBytes> drawShareElements(List<EptElement> elementList, int maxSize, String deviceColor) throws WriterException {
+        if (elementList == null) return new ArrayList<>();
 
-        List<EptAttribute> list = eptAttributes.stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(EptAttribute::isShow).filter(t -> !t.getType().contains("d-")).collect(Collectors.toList());
+        List<EptElement> list = elementList.stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(t -> !t.getType().contains("d-")).collect(Collectors.toList());
         if (list.size() == 0) return new ArrayList<>();
 
         return drawElements(list, maxSize, deviceColor);
@@ -179,49 +191,50 @@ public final class ImageDrawUtils {
     /**
      * 绘制动态部分
      *
-     * @param eptAttributes 绘制形状集合
-     * @param obj           填充数据
-     * @param maxSize       最大尺寸
-     * @param deviceColor   颜色
+     * @param elementList 绘制形状集合
+     * @param obj         填充数据
+     * @param maxSize     最大尺寸
+     * @param deviceColor 颜色
      */
-    public static List<EptTemplateBytes> drawDynamicElements(List<EptAttribute> eptAttributes, Map<String, Object> obj, int maxSize, String deviceColor) throws WriterException {
-        if (eptAttributes == null) return new ArrayList<>();
+    public static List<EptTemplateBytes> drawDynamicElements(List<EptElement> elementList, Map<String, Object> obj, int maxSize, String deviceColor) throws WriterException {
+        if (elementList == null) return new ArrayList<>();
+        elementList = elementList.stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(t -> t.getType().contains("d-")).collect(Collectors.toList());
 
-        List<EptAttribute> list = new ArrayList<>();
-        for (EptAttribute t : eptAttributes.stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(t -> t.getType().contains("d-")).toArray(EptAttribute[]::new)) {
+        List<EptElement> list = new ArrayList<>();
+        for (EptElement t : elementList.stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(t -> t.getType().contains("d-")).toArray(EptElement[]::new)) {
             // 深拷贝
-            EptAttribute attribute = CglibBeanCopierUtils.copyProperties(t, EptAttribute.class);
+            EptElement element = CglibBeanCopierUtils.copyProperties(t, EptElement.class);
             String value = " ";
-            String name = attribute.getFieldName();
+            String name = element.getFieldName();
             if (obj.containsKey(name)) {
                 value = String.valueOf(Optional.ofNullable(obj.get(name)).orElse(" "));
             }
-            String type = attribute.getType();
+            String type = element.getType();
             if ("d-barcode".equalsIgnoreCase(type)) {
                 Object barCode = obj.get("barCode");
                 if (barCode == null || "".equals(barCode)) {
                     continue;
                 }
-                attribute.setText((String) barCode);
+                element.getBarCode().setBarText((String) barCode);
             } else if ("d-qrcode".equalsIgnoreCase(type)) {
                 Object qrcodeUrl = obj.get("qrcodeUrl");
                 if (qrcodeUrl == null || "".equals(qrcodeUrl)) {
                     continue;
                 }
-                attribute.setText((String) qrcodeUrl);
+                element.getQrCode().setContext((String) qrcodeUrl);
             } else if ("d-image".equalsIgnoreCase(type)) {
                 // 测试动态图片String str = "https://img2.baidu.com/it/u=1979633876,2912484447&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500";
                 Object photo = obj.get("goodsPhoto");
                 if (photo == null) {
                     continue;
                 }
-                attribute.setImg((String) photo);
+                element.setImg((String) photo);
             } else {
-                String text = attribute.getText();
+                String text = element.getText();
                 // 替换商品内容
-                attribute.setText(text.replaceAll("\\{\\{.+}}", value));
+                element.setText(text.replaceAll("\\{\\{.+}}", value));
             }
-            list.add(attribute);
+            list.add(element);
         }
         return drawElements(list, maxSize, deviceColor);
     }

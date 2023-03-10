@@ -11,12 +11,13 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
-import com.vanvov.modules.common.domain.EptAttribute;
-import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.template.domain.EptTemplate;
+import com.vanvov.modules.template.json.EptBarCode;
+import com.vanvov.modules.template.json.EptQrCode;
+import com.vanvov.modules.template.json.EptTemplateJson;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 import io.swagger.annotations.Api;
@@ -167,10 +168,10 @@ public class EptTemplateController {
     @ApiOperation("拖拽，生成、条形码")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @PostMapping("/previewBarCode")
-    public Object previewBarCode(@NotEmpty(message = "条形码定义数据不能为空") @RequestBody EptAttribute attribute) {
+    public Object previewBarCode(@NotEmpty(message = "条形码定义数据不能为空") @RequestBody EptBarCode json) {
         BufferedImage bufferedImage;
         try {
-            bufferedImage = ImageUtils.drawBarCode(attribute);
+            bufferedImage = ImageUtils.drawBarCode(json);
         } catch (WriterException e) {
             throw new CustomI18nException("template.draw.barcode.err", e);
         }
@@ -184,10 +185,10 @@ public class EptTemplateController {
     @ApiOperation("拖拽，生成、预览二维码")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @PostMapping("/previewQrCode")
-    public Object previewQrCode(@NotEmpty(message = "二维码定义数据不能为空") @RequestBody EptAttribute attribute) {
+    public Object previewQrCode(@NotEmpty(message = "二维码定义数据不能为空") @RequestBody EptQrCode json) {
         BufferedImage bufferedImage;
         try {
-            bufferedImage = ImageUtils.drawQRCode(attribute);
+            bufferedImage = ImageUtils.drawQRCode(json);
         } catch (WriterException e) {
             throw new CustomI18nException("template.draw.qrcode.err", e);
         }

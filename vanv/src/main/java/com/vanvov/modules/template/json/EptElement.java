@@ -1,31 +1,19 @@
-package com.vanvov.modules.common.domain;
+package com.vanvov.modules.template.json;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Getter;
+import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-import java.io.Serializable;
 
 /**
  * @author HuangYongLang
  * @version 1.0
- * @description 公共属性
- * @date 2023/3/2
+ * @description
+ * @date 2022/12/14
  */
-
-@Getter
-@Setter
+@Data
 @NoArgsConstructor
-public final class EptAttribute implements Serializable {
-    private static final long serialVersionUID = 1L;
-    /**
-     * 类型
-     */
-    @JSONField(name = "type")
-    @JsonProperty("type")
-    private String type;
+public class EptElement {
     /**
      * 宽度
      */
@@ -38,7 +26,18 @@ public final class EptAttribute implements Serializable {
     @JSONField(name = "h")
     @JsonProperty("h")
     private int height;
-
+    /**
+     * 类型
+     */
+    @JSONField(name = "type")
+    @JsonProperty("type")
+    private String type;
+    /**
+     * 描述
+     */
+    @JSONField(name = "desc")
+    @JsonProperty("desc")
+    private String desc;
     /**
      * 横坐标
      */
@@ -57,20 +56,25 @@ public final class EptAttribute implements Serializable {
     @JSONField(name = "z")
     @JsonProperty("z")
     private int z;
-
     /**
      * 是否绘制
      */
     @JSONField(name = "show")
     @JsonProperty("show")
-    private boolean show;
+    private Boolean show;
+    /**
+     * 输入框文本
+     */
+    @JSONField(name = "text")
+    @JsonProperty("text")
+    private String text;
 
     /**
-     * 保持原图
+     * 输入框文本颜色
      */
-    @JSONField(name = "keep")
-    @JsonProperty("keep")
-    private boolean keep;
+    @JSONField(name = "textColor")
+    @JsonProperty("textColor")
+    private String textColor;
 
     /**
      * 背景色
@@ -78,40 +82,6 @@ public final class EptAttribute implements Serializable {
     @JSONField(name = "bgcolor")
     @JsonProperty("bgcolor")
     private String bgColor;
-
-    /**
-     * 前景色
-     */
-    @JSONField(name = "textColor")
-    @JsonProperty("textColor")
-    private String textColor;
-
-    /**
-     * 内容
-     */
-    @JSONField(name = "text")
-    @JsonProperty("text")
-    private String text;
-    /**
-     * 字段属性Id
-     */
-    @JSONField(name = "fieldId")
-    @JsonProperty("fieldId")
-    private long fieldId;
-
-    /**
-     * 字段属性名
-     */
-    @JSONField(name = "fieldCode")
-    @JsonProperty("fieldCode")
-    private String fieldName;
-
-    /**
-     * 字段属性值
-     */
-    @JSONField(name = "fieldName")
-    @JsonProperty("fieldName")
-    private String fieldValue;
 
     /**
      * 字号大小
@@ -157,18 +127,11 @@ public final class EptAttribute implements Serializable {
     private boolean bold;
 
     /**
-     * 换行模式
+     * 是否换行
      */
     @JSONField(name = "wrap")
     @JsonProperty("wrap")
-    private String wrap;
-
-    /**
-     * 单词截断
-     */
-    @JSONField(name = "wordWrap")
-    @JsonProperty("wordWrap")
-    private boolean wordWrap;
+    private boolean wrap;
 
     /**
      * 是否绘制边框
@@ -176,6 +139,13 @@ public final class EptAttribute implements Serializable {
     @JSONField(name = "hasBorder")
     @JsonProperty("hasBorder")
     private boolean hasBorder;
+
+    /**
+     * 边框宽度
+     */
+    @JSONField(name = "borderWidth")
+    @JsonProperty("borderWidth")
+    private int borderWidth;
 
     /**
      * 边框样式
@@ -192,11 +162,44 @@ public final class EptAttribute implements Serializable {
     private String borderColor;
 
     /**
-     * 边距/补白
+     * 圆角
      */
-    @JSONField(name = "margin")
-    @JsonProperty("margin")
-    private int margin;
+    @JSONField(name = "borderRadius")
+    @JsonProperty("borderRadius")
+    private int borderRadius;
+    /**
+     * 字段属性Id
+     */
+    @JSONField(name = "fieldId")
+    @JsonProperty("fieldId")
+    private long fieldId;
+
+    /**
+     * 字段属性名
+     */
+    @JSONField(name = "fieldCode")
+    @JsonProperty("fieldCode")
+    private String fieldName;
+
+    /**
+     * 字段属性值
+     */
+    @JSONField(name = "fieldName")
+    @JsonProperty("fieldName")
+    private String fieldValue;
+
+    /**
+     * 二维码
+     */
+    @JSONField(name = "qrConfig")
+    @JsonProperty("qrConfig")
+    private EptQrCode qrCode;
+    /**
+     * 条码
+     */
+    @JSONField(name = "barcodeConfig")
+    @JsonProperty("barcodeConfig")
+    private EptBarCode barCode;
 
     /**
      * 图片
@@ -204,4 +207,11 @@ public final class EptAttribute implements Serializable {
     @JSONField(name = "src")
     @JsonProperty("src")
     private String img;
+
+    /**
+     * 保持原图
+     */
+    @JSONField(name = "keep")
+    @JsonProperty("keep")
+    private boolean keep;
 }
