@@ -42,11 +42,9 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import javax.imageio.ImageIO;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -257,8 +255,6 @@ public class ModuleServiceImpl implements IModuleService {
         EptCanvas canvas = value.getStage();
         // 将各个子组件绘制到画布上
         BufferedImage cache = tagEffect(renderTemplate, canvas.getDeviceColor(), canvas.getWidth(), canvas.getHeight(), t -> t);
-        // todo
-        ImageIO.write(cache, "png", new File("/home/lang/Downloads/tmp/t4.png"));
         return func.apply(cache);
     }
 
