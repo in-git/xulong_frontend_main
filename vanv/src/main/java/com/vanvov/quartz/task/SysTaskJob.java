@@ -6,6 +6,7 @@ import com.alibaba.fastjson.TypeReference;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.OnlineStatus;
+import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
@@ -82,7 +83,8 @@ public class SysTaskJob {
         queues.stream().filter(t -> t != null && t.getQueueId() != null).forEach(t -> {
             // 更新状态为已超时
             String tStatus = t.getStatus();
-            if (!queueService.lambdaUpdate().set(EptSendQueue::getErrReason, QueueStatus.READY.getValue().equals(tStatus) ? "can't be send topic to mqtt server" : "gateway not response").set(EptSendQueue::getStatus, QueueStatus.OVERDUE.getValue()).eq(EptSendQueue::getQueueId, t.getQueueId()).update()) {
+
+            if (!queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.OVERDUE.getValue()).eq(EptSendQueue::getQueueId, t.getQueueId()).update()) {
                 return;
             }
             if (tStatus.equals(QueueStatus.READY.getValue())) {
@@ -115,13 +117,16 @@ public class SysTaskJob {
             TagQueue topic = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + t.getQueueId());
             if (topic == null) {
                 // 没有对应的缓存,将数据标记为为已删除
-                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).set(EptSendQueue::getErr, QueueError.CACHE_DELETE).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
                 return;
             }
+            long count = tagService.lambdaQuery().select(EptPriceTag::getTagId).eq(EptPriceTag::getTagCode, t.getTagCode()).eq(EptPriceTag::getDeptId, t.getDeptId()).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE.getValue()).count();
             // 重发次数
             int retryTimes = t.getRetryTimes() == null ? 1 : (t.getRetryTimes() + 1);
             // 更新重试次数
-            queueService.lambdaUpdate().set(EptSendQueue::getRetryTimes, retryTimes).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+            queueService.lambdaUpdate().set(EptSendQueue::getRetryTimes, retryTimes).eq(EptSendQueue::getQueueId, t.getQueueId()).set(count == 0, EptSendQueue::getErr, QueueError.OFFLINE).update();
+            if (count == 0) return;
+
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
                 // // 设置状态为更新中
                 queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING.getValue()).set(EptSendQueue::getSendTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
@@ -131,11 +136,12 @@ public class SysTaskJob {
                     log.info("Job Retry: 价签:{} 下发次数加入redis统计", tagCode);
                 }
             } else {
+                // 消息发送失败
+                queueService.lambdaUpdate().set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
                 log.error("Job Retry: {} 价签刷新下发失败: {}", retryTimes, topic);
             }
         });
     }
-
 
     /**
      * @param file 读取文件路径

@@ -210,7 +210,7 @@ CREATE TABLE `ept_send_queue` (
   `done_time` datetime DEFAULT NULL COMMENT '完成时间',
   `status` char(1)  DEFAULT '1' COMMENT '刷新状态(1待更新 2更新中 3已更新 4已过期)',
   `packet_sn` int(6) DEFAULT NULL COMMENT '包流号',
-  `err_reason` varchar(50)  DEFAULT NULL COMMENT '下发异常原因',
+  `err` varchar(20)  DEFAULT NULL COMMENT '下发异常原因',
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
   `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',
   `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',

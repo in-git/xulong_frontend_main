@@ -130,7 +130,7 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      * 错误原因
      */
     @ApiModelProperty("错误原因")
-    private String errReason;
+    private String err;
 
     @ApiModelProperty("价签尺寸信息")
     @ExcelIgnore

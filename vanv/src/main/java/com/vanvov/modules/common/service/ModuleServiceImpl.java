@@ -10,6 +10,8 @@ import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
+import com.vanvov.common.enums.OnlineStatus;
+import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
@@ -420,18 +422,28 @@ public class ModuleServiceImpl implements IModuleService {
         topic.setImageStr(img);
         // 发送标识
         topic.setStatus((byte) 0);
-
         redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + queueId, topic, 1, TimeUnit.HOURS);
-        if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
-            // 设置状态为更新中
-            queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.SENDING.getValue()).eq(EptSendQueue::getQueueId, queueId).update();
-            log.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
-            String tagCode = topic.getTagCode();
-            if (redisCacheService.increment(RedisKey.TAG_COUNT + tagCode)) {
-                log.info("[TASK] 价签:{} 下发次数加入redis统计", tagCode);
+
+        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptPriceTag::getTagId).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE.getValue()).eq(EptPriceTag::getTagId, tag.getTagId());
+        // 判断价签是否在线
+        if (priceTagMapper.selectCount(wrapper) > 0) {
+            if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
+                // 设置状态为更新中
+                queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.SENDING.getValue()).eq(EptSendQueue::getQueueId, queueId).update();
+                log.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
+                String tagCode = topic.getTagCode();
+                if (redisCacheService.increment(RedisKey.TAG_COUNT + tagCode)) {
+                    log.info("[TASK] 价签:{} 下发次数加入redis统计", tagCode);
+                }
+            } else {
+                // 消息发送失败
+                queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, queueId).update();
+                log.error("[TASK] 价签刷新下发失败: {}", topic);
             }
         } else {
-            log.error("[TASK] 价签刷新下发失败: {}", topic);
+            // 价签不在线
+            queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getErr, QueueError.OFFLINE).eq(EptSendQueue::getQueueId, queueId).update();
         }
     }
 

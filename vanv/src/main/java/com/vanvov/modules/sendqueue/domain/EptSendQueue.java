@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.vanvov.common.enums.QueueError;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -99,7 +100,7 @@ public class EptSendQueue implements Serializable {
     /**
      * 错误原因
      */
-    private String errReason;
+    private QueueError err;
 
     /**
      * 创建者
