@@ -7,7 +7,7 @@ export class Barcode extends BaseShape {
     /* 是否显示文字 */
     showText: any;
     /* 文本 */
-    bartext: string;
+    text: string;
     /* 线条颜色 */
     textColor: IColor;
     /* 边距 */
@@ -18,7 +18,7 @@ export class Barcode extends BaseShape {
         super(IType.BARCODE);
         this.bgcolor = IColor.WHITE
         this.showText = false
-        this.bartext = "txt"
+        this.text = "101010"
         this.textColor = IColor.BLACK
         this.margin = 0
         this.src = ""

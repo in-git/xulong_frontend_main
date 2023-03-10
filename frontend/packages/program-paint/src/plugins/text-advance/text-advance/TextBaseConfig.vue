@@ -1,9 +1,9 @@
 <template>
   <div>
     <div id="base">
-      <h2 class="px-2 mt-2 mb-2">
+      <h6 class="px-2 text-14 mt-2 mb-2">
         <x-icon name="diamond" size="14px" class="mr-1"></x-icon>基础
-      </h2>
+      </h6>
       <x-list-item class="px-4">
         <x-dropdown
           :list="decorationList"
@@ -30,10 +30,21 @@
           v-model:value="currentShape.fontStyle"
         ></x-dropdown>
       </x-list-item>
-
-      <hr class="mt-4" />
-
-      <div class="pr-4 pl-2 mt-2">
+      <div class="pr-4 pl-2">
+        <x-number-input
+          min="0"
+          @onChange="onChange"
+          title="单词间距"
+          v-model:value="currentShape.wordSpacing"
+        ></x-number-input>
+        <div>
+          <x-number-input
+            min="0"
+            @onChange="onChange"
+            title="字符间距"
+            v-model:value="currentShape.letterSpacing"
+          ></x-number-input>
+        </div>
         <div class="justify-between flex align-top">
           <x-color-input title="颜色" v-model:value="currentShape.textColor" />
         </div>

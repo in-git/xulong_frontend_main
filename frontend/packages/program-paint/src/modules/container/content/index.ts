@@ -1,5 +1,5 @@
-import { stageConfig } from '../../../data/bus/stage';
-import { shapeList } from '../../../data/bus/shapes';
+import { stageConfig } from '@/data/bus/stage';
+import { shapeList } from '@/data/bus/shapes';
 import { createImage } from '@/store/events/shape.create';
 import { toBase64, toText } from '@/utils/file';
 import { isImage } from '@/utils/reg';
@@ -12,6 +12,14 @@ export const onDrop = async (e: DragEvent) => {
     e.preventDefault()
     /* 处理导入的文件 */
     if (!e.dataTransfer) return
+    try {
+        var templateFile = JSON.parse(e.dataTransfer.getData("template-data"))
+        shapeList.value = templateFile.shapeList;
+        stageConfig.value = templateFile.stage
+    } catch (error) {
+
+    }
+
     var files = e.dataTransfer.files
     /* 处理JSON */
     if (files.length == 1) {

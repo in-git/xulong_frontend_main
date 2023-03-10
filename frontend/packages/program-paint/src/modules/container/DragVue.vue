@@ -45,9 +45,16 @@
         data-contextmenu
       ></div>
       <!-- 视频类型 -->
-      <div v-if="item.type === 'video'" data-shape data-contextmenu>
-        <video src="" v-if="!!item.src"></video>
-        <div class="no-video w-100 h-100 flex flex-s">上传</div>
+      <div
+        v-if="item.type === 'video'"
+        data-shape
+        data-contextmenu
+        @dblclick="uploadVideo"
+      >
+        <video autoplay :width="item.w" :height="item.h" v-if="!!item.src">
+          <source :src="item.src" />
+        </video>
+        <div class="no-video w-100 h-100 flex flex-s" v-else>上传</div>
       </div>
       <!-- 文字 -->
       <div
@@ -60,7 +67,7 @@
         :style="getTextStyle(item)"
       >
         <div
-        data-contextmenu
+          data-contextmenu
           v-text="item.text"
           v-if="!item.edit"
           :style="getTextStyle(item)"
@@ -205,6 +212,7 @@
 <script setup lang="ts">
 import { DynoItem } from "@/components/drag-vue/index";
 import { svgStyle } from "./shape-config/svg.event";
+import { uploadVideo } from "./shape-config/vedio.event";
 import {
   getTextStyle,
   onTextBlur,
@@ -272,10 +280,18 @@ function mousedown() {}
  *
  * */
 const onResize = (left: number, top: number, width: number, height: number) => {
+  if (currentShape.value.lockAspectRatio) {
+    currentShape.value.w = width;
+    currentShape.value.h = height;
+    if (isNaN(width)) {
+      currentShape.value.h = height;
+      currentShape.value.w = height;
+    }
+    return;
+  }
   currentShape.value.x = Math.ceil(left);
   currentShape.value.y = Math.ceil(top);
   currentShape.value.w = Math.ceil(width);
-  /* 这里可能存在问题 */
   currentShape.value.h = Math.ceil(height);
 };
 /**

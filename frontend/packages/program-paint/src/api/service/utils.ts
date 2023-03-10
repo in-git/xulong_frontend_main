@@ -4,7 +4,6 @@ import Axios from 'axios';
 import { IColor } from '@/interface/shape/IStage';
 import http from '../config/http'
 import { getToken } from '@/store/utils/user';
-import { IMessage } from '@/interface/component/IMessage';
 import { RedisEnum } from '@/data/system/redis.enum';
 type qrcode = {
     text: string;
@@ -28,7 +27,7 @@ export function previewQrCode(data: qrcode) {
 type barcode = {
     bgcolor: string,
     showText: string
-    bartext: string
+    text: string
     textColor: string
     w: string | number
     h: string | number

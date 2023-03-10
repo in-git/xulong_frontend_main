@@ -13,3 +13,10 @@ export function isImage(fileName: string) {
     var regular = new RegExp(`.*\.${suffix}`)
     return regular.test(fileName)
 }
+
+
+export function isMp4(fileName: string) {
+    var suffix = `(avi|wmv|mpeg|mp4|m4v|mov|asf|flv|f4v|rmvb|rm|3gp|vob)`
+    var regular = new RegExp(`.*\.${suffix}`)
+    return regular.test(fileName)
+}

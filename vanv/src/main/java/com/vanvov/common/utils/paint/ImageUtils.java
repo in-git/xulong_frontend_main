@@ -268,7 +268,6 @@ public final class ImageUtils {
 
     /**
      * @param attribute 文本组件信息
-     * @link <a href="https://www.jianshu.com/p/9c6e86672618">...</a>
      */
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static BufferedImage drawText(EptAttribute attribute) {
@@ -324,7 +323,8 @@ public final class ImageUtils {
         int tWidth = metrics.stringWidth(text);
         // 不换行
         if ("nowrap".equals(wrap) || tWidth <= width || ("pre".equals(wrap) && (!text.contains("\n")))) {
-            text = text.strip();
+            // 原始格式空格都保留
+            text = "pre".equals(wrap) ? text : text.strip();
             if ("nowrap".equals(wrap)) {
                 text = text.replaceAll("\\s{2,}", " ");
             }
@@ -355,9 +355,9 @@ public final class ImageUtils {
             label.setHorizontalAlignment(JLabel.LEFT);
             label.setVerticalAlignment(vAlign);
             // 组件大小
-            BufferedImage bi = new BufferedImage(tWidth, height, BufferedImage.TYPE_INT_ARGB);
-            label.paint(bi.createGraphics());
-            g2d.drawImage(bi, offsetX(flex, width, tWidth), 0, null);
+            BufferedImage t = new BufferedImage(tWidth, height, BufferedImage.TYPE_INT_ARGB);
+            label.paint(t.createGraphics());
+            g2d.drawImage(t, offsetX(flex, width, tWidth), 0, null);
         } else {
             JTextArea jText = new JTextArea();
             jText.setOpaque(true);
@@ -367,7 +367,6 @@ public final class ImageUtils {
 
             int offsetX, tHeight;
             BufferedImage t;
-
             if ("pre".equals(wrap)) {
                 text = text.stripTrailing();
                 String[] strings = text.split("\n");
@@ -377,18 +376,81 @@ public final class ImageUtils {
                 jText.setSize(new Dimension(maxWidth, row * metrics.getHeight()));
                 jText.setText(text);
 
-                offsetX = offsetX(flex, width, maxWidth);
-                t = new BufferedImage(maxWidth, height, BufferedImage.TYPE_INT_ARGB);
                 tHeight = row * metrics.getHeight();
+                t = new BufferedImage(maxWidth, tHeight, BufferedImage.TYPE_INT_ARGB);
+                Graphics2D graphics = t.createGraphics();
+                jText.paint(graphics);
+                graphics.dispose();
+                offsetX = offsetX(flex, width, maxWidth);
             } else {
+                boolean styleWord = attribute.isWordWrap();
+                int row = 0, tSize = 0;
+                for (int i = 0; i < text.length(); i++) {
+                    char ch = text.charAt(i);
+                    int size;
+                    if (!styleWord) {
+                        size = metrics.charWidth(ch);
+                        if (tSize + size > width) {
+                            row++;
+                            tSize = size;
+                        } else {
+                            tSize += size;
+                            if (i == text.length() - 1) row += 1;
+                        }
+                    } else {
+                        // 单字节字符
+                        if ((ch > 0x20 && ch < 0x80)) {
+                            // 后续字符当成单词
+                            int is = i + 1;
+                            int count = 0;
+                            // 往后查找单词
+                            for (int j = is; j < text.length(); j++) {
+                                // 非空格
+                                if (text.charAt(j) == 0x20) {
+                                    break;
+                                }
+                                count += 1;
+                            }
+                            String str = text.substring(i, Math.min(i + count + 1, text.length()));
+                            size = metrics.stringWidth(str);
+                            if (tSize + size > width) {
+                                row++;
+                                tSize = size;
+                            } else {
+                                tSize += size;
+                                if (i == text.length() - 1) row += 1;
+                            }
+                            i = is + count;
+                        } else {
+                            size = metrics.charWidth(ch);
+                            if (tSize + size > width) {
+                                row++;
+                                tSize = size;
+                            } else {
+                                tSize += size;
+                                if (i == text.length() - 1) row += 1;
+                            }
+                        }
+                    }
+                }
+                // 文本高度
+                tHeight = row * metrics.getHeight();
+                // 去除前后空格，将多个空白字符换成空格
                 text = text.strip().replaceAll("\\s{2,}", " ");
-                t = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
-                jText.setSize(new Dimension(width, height));
+                jText.setSize(new Dimension(width, tHeight));
                 jText.setText(text);
                 jText.setLineWrap(true);
-                jText.setWrapStyleWord(true);
-                offsetX = 0;
-                tHeight = 100;
+                jText.setWrapStyleWord(styleWord);
+
+                t = new BufferedImage(width, tHeight, BufferedImage.TYPE_INT_ARGB);
+                Graphics2D graphics = t.createGraphics();
+                jText.paint(graphics);
+                graphics.dispose();
+                if (row <= 1) {
+                    offsetX = offsetX(flex, width, metrics.stringWidth(text));
+                } else {
+                    offsetX = 0;
+                }
             }
             // 中对齐
             int offsetY = (height - tHeight) / 2;
@@ -406,7 +468,6 @@ public final class ImageUtils {
                 case "flex-c":
                     offsetY = height - tHeight;
             }
-            jText.paint(t.createGraphics());
             g2d.drawImage(t, offsetX, offsetY, null);
         }
         if (attribute.isHasBorder()) {
