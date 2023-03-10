@@ -91,7 +91,6 @@
 <script>
 import { listPriceTag } from "@/api/priceTag/priceTag";
 import { listStation } from "@/api/station/station";
-import { string } from "clipboard";
 export default {
   props: {
     areaId: {

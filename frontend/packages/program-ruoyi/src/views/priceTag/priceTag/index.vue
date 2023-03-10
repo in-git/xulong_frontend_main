@@ -253,12 +253,13 @@
         v-if="columns[12].visible"
       >
         <template slot-scope="scope">
-          <el-image
+          <!-- <el-image
             :src="scope.row.imgSrc"
             :preview-src-list="[scope.row.imgSrc, scope.row.imgSrc]"
             v-if="scope.row.imgSrc"
           >
-          </el-image>
+          </el-image> -->
+          <img       v-if="scope.row.imgSrc" :src="scope.row.imgSrc" height="60px" alt="">
           <span v-else>{{ t["没有图片"] }}</span>
         </template>
       </el-table-column>

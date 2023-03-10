@@ -140,12 +140,13 @@
         v-if="columns[7].visible"
       >
         <template slot-scope="scope">
-          <el-image
+          <!-- <el-image
             :src="scope.row.imgSrc"
             style="width: 80px"
             :preview-src-list="[scope.row.imgSrc, scope.row.imgSrc]"
           >
-          </el-image>
+          </el-image> -->
+          <img :src="scope.row.imgSrc" alt="" height="80px">
           <!-- <img :src="scope.row.imgSrc" alt="imgSrc" width="100" /> -->
         </template>
       </el-table-column>
