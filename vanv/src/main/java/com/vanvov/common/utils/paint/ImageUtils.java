@@ -11,8 +11,10 @@ import com.google.zxing.oned.Code128Writer;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
-import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.template.json.EptBarCode;
+import com.vanvov.modules.template.json.EptElement;
+import com.vanvov.modules.template.json.EptQrCode;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -65,17 +67,23 @@ public final class ImageUtils {
         }
     }
 
+
     /**
-     * 创建透明画布
+     * 绘制透明背景画布
      *
      * @param width  宽度
      * @param height 高度
      */
     public static BufferedImage createAlphaBufferImage(int width, int height) {
-        Graphics2D g2d = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB).createGraphics();
-        BufferedImage image = g2d.getDeviceConfiguration().createCompatibleImage(width, height, Transparency.TRANSLUCENT);
+        // 画布
+        BufferedImage buffer = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        // 画笔
+        Graphics2D g2d = buffer.createGraphics();
+        // 转换透明背景
+        buffer = g2d.getDeviceConfiguration().createCompatibleImage(width, height, Transparency.TRANSLUCENT);
+        // 释放画笔
         g2d.dispose();
-        return image;
+        return buffer;
     }
 
     /**
@@ -132,17 +140,17 @@ public final class ImageUtils {
     /**
      * 绘制形状
      *
-     * @param attribute 图形参数
+     * @param element 图形参数
      */
-    public static BufferedImage drawShape(EptAttribute attribute) {
+    public static BufferedImage drawShape(EptElement element) {
         // 宽度
-        int width = attribute.getWidth();
+        int width = element.getWidth();
         // 高度
-        int height = attribute.getHeight();
+        int height = element.getHeight();
         // 背景色
-        Color bgColor = str2color(attribute.getBgColor());
+        Color bgColor = str2color(element.getBgColor());
         // 边框颜色
-        Color color = str2color(attribute.getBorderColor());
+        Color color = str2color(element.getBorderColor());
         // 圆角
         int radius = 0;
         // 透明背景绘制对象
@@ -153,13 +161,13 @@ public final class ImageUtils {
         // 设置前景色
         g2d.setColor(bgColor);
         // 形状
-        String type = attribute.getType();
+        String type = element.getType();
         // 矩形
         if ("rect".equalsIgnoreCase(type)) {
             // 填充背景
             g2d.fillRoundRect(0, 0, width, height, radius, radius);
             // 描边
-            if (attribute.isHasBorder()) {
+            if (element.isHasBorder()) {
                 g2d.setColor(color);
                 g2d.drawRoundRect(0, 0, width - 1, height - 1, radius, radius);
             }
@@ -198,12 +206,12 @@ public final class ImageUtils {
     }
 
     /**
-     * @param attribute 二维码属性
+     * @param json 二维码属性
      */
-    public static BufferedImage drawQRCode(@NotNull(message = "qrcode json unable null") EptAttribute attribute) throws WriterException {
-        String context = attribute.getText();
+    public static BufferedImage drawQRCode(@NotNull(message = "qr_code json unable null") EptQrCode json) throws WriterException {
+        String context = json.getContext();
         context = StringUtils.isBlank(context) ? "http://www.xl-scan.cn/" : context;
-        return drawQRCode(context, attribute.getWidth(), attribute.getHeight(), attribute.getMargin(), str2color(attribute.getTextColor()), str2color(attribute.getBgColor()));
+        return drawQRCode(context, json.getSize(), json.getSize(), json.getMargin(), str2color(json.getFwColor()), str2color(json.getBgColor()));
     }
 
     /**
@@ -227,16 +235,16 @@ public final class ImageUtils {
         BitMatrix bitMatrix = writer.encode(context, BarcodeFormat.CODE_128, width, height, hints);
         // 前景色、背景色
         MatrixToImageConfig imageConfig = new MatrixToImageConfig(barColor.getRGB(), bgColor.getRGB());
-
+        // 缩放条码
         return MatrixToImageWriter.toBufferedImage(bitMatrix, imageConfig);
     }
 
     /**
-     * @param attribute 条码属性
+     * @param json 条码属性
      */
-    public static BufferedImage drawBarCode(@NotNull(message = "bar_code json unable null") EptAttribute attribute) throws WriterException {
-        String barText = Optional.ofNullable(attribute.getText()).filter(t -> Pattern.compile("\\w+").matcher(t).matches()).orElse("D0C0");
-        return drawBarCode(barText, attribute.getWidth(), attribute.getHeight(), attribute.getMargin(), str2color(attribute.getTextColor()), str2color(attribute.getBgColor()));
+    public static BufferedImage drawBarCode(@NotNull(message = "bar_code json unable null") EptBarCode json) throws WriterException {
+        String barText = Optional.ofNullable(json.getBarText()).filter(t -> Pattern.compile("\\w+").matcher(t).matches()).orElse("D0C0");
+        return drawBarCode(barText, json.getWidth(), json.getHeight(), json.getMargin(), str2color(json.getLineColor()), str2color(json.getBgColor()));
     }
 
     /**
@@ -267,39 +275,37 @@ public final class ImageUtils {
     }
 
     /**
-     * @param attribute 文本组件信息
+     * @param element 文本组件信息
      */
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public static BufferedImage drawText(EptAttribute attribute) {
-        // 换行类型
-        String wrap = attribute.getWrap();
-        // 内容
-        String text = Optional.ofNullable(attribute.getText()).orElse("");
+    public static BufferedImage drawText(EptElement element) {
+        // 换行符替换成空格,多个空白字符替换成单个空格并去除前后空格
+        String text = Optional.ofNullable(element.getText()).map(t -> t.replace("\n", "").replaceAll("\\s{2,}", " ").strip()).orElse("");
         // 无内容
-        if (text.length() == 0) return null;
+        if (StringUtils.isBlank(text)) return null;
         // 默认12像素
-        int fontSize = Optional.ofNullable(attribute.getFontSize()).filter(StrUtils::isInteger).map(Integer::parseInt).orElse(12);
+        int fontSize = Optional.ofNullable(element.getFontSize()).filter(StrUtils::isInteger).map(Integer::parseInt).orElse(12);
         // 组件宽度,最小一个字符宽度,描边是增加2个边框像素
-        int width = Math.max(attribute.getWidth(), fontSize);
+        int width = Math.max(element.getWidth(), fontSize);
         // 组件高度,最小一个字符高度,描边是增加2个边框像素
-        int height = Math.max(attribute.getHeight(), fontSize);
+        int height = Math.max(element.getHeight(), fontSize);
         // 常规或粗体
-        int fontStyle = attribute.isBold() ? Font.BOLD : Font.PLAIN;
+        int fontStyle = element.isBold() ? Font.BOLD : Font.PLAIN;
         // 斜体
-        if ("italic".equalsIgnoreCase(attribute.getFontStyle())) {
+        if ("italic".equalsIgnoreCase(element.getFontStyle())) {
             fontStyle = Font.ITALIC;
         }
         // 设置背景色
-        Color bgColor = str2color(attribute.getBgColor());
+        Color bgColor = str2color(element.getBgColor());
         // 字体颜色
-        Color color = str2color(attribute.getTextColor());
+        Color color = str2color(element.getTextColor());
         // 字体
-        String family = attribute.getFontFamily();
+        String family = element.getFontFamily();
         // 设置渲染字体
         Font font = new Font(sysFonts.contains(family) ? family : DEFAULT_TEXT_FONT_FAMILY, fontStyle, fontSize);
 
         Map attr = font.getAttributes();
-        String decoration = attribute.getDecoration();
+        String decoration = Optional.ofNullable(element.getDecoration()).orElse("");
         if (decoration.startsWith("underline")) {
             attr.put(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
         }
@@ -308,7 +314,7 @@ public final class ImageUtils {
         }
         font = font.deriveFont(attr);
 
-        String flex = attribute.getPosition();
+        String flex = element.getPosition();
 
         // 创建画布
         BufferedImage image = createAlphaBufferImage(width, height);
@@ -322,13 +328,7 @@ public final class ImageUtils {
         FontMetrics metrics = g2d.getFontMetrics(font);
         int tWidth = metrics.stringWidth(text);
         // 不换行
-        if ("nowrap".equals(wrap) || tWidth <= width || ("pre".equals(wrap) && (!text.contains("\n")))) {
-            // 原始格式空格都保留
-            text = "pre".equals(wrap) ? text : text.strip();
-            if ("nowrap".equals(wrap)) {
-                text = text.replaceAll("\\s{2,}", " ");
-            }
-            tWidth = metrics.stringWidth(text);
+        if (tWidth <= width) {
             // 默认中对齐
             int vAlign = JLabel.CENTER;
             switch (flex) {
@@ -365,92 +365,54 @@ public final class ImageUtils {
             jText.setForeground(color);
             jText.setFont(font);
 
-            int offsetX, tHeight;
-            BufferedImage t;
-            if ("pre".equals(wrap)) {
-                text = text.stripTrailing();
-                String[] strings = text.split("\n");
-                int row = strings.length;
-                String mString = Arrays.stream(strings).max(Comparator.comparingInt(o -> o.stripTrailing().length())).orElse(strings[0]);
-                int maxWidth = metrics.stringWidth(mString);
-                jText.setSize(new Dimension(maxWidth, row * metrics.getHeight()));
-                jText.setText(text);
+            int offsetX, tHeight, row = 0, tSize = 0;
+            int length = text.length();
 
-                tHeight = row * metrics.getHeight();
-                t = new BufferedImage(maxWidth, tHeight, BufferedImage.TYPE_INT_ARGB);
-                Graphics2D graphics = t.createGraphics();
-                jText.paint(graphics);
-                graphics.dispose();
-                offsetX = offsetX(flex, width, maxWidth);
-            } else {
-                boolean styleWord = attribute.isWordWrap();
-                int row = 0, tSize = 0;
-                for (int i = 0; i < text.length(); i++) {
-                    char ch = text.charAt(i);
-                    int size;
-                    if (!styleWord) {
-                        size = metrics.charWidth(ch);
-                        if (tSize + size > width) {
-                            row++;
-                            tSize = size;
-                        } else {
-                            tSize += size;
-                            if (i == text.length() - 1) row += 1;
+            for (int i = 0; i < length; i++) {
+                int size = metrics.charWidth(text.charAt(i));
+                // 最后的位置
+                int skip = i;
+                // 单字节或非空格且不是最后的字符并且非控制符
+                if (text.charAt(i) > 0x20 && i + 1 < length && text.charAt(i + 1) < 0x80) {
+                    // 后续字符宽度
+                    for (int j = i + 1; j < length; j++) {
+                        skip = Math.min(j + 1, length - 1);
+                        // 非空格
+                        if (text.charAt(j) == 0x20) {
+                            break;
                         }
-                    } else {
-                        // 单字节字符
-                        if ((ch > 0x20 && ch < 0x80)) {
-                            // 后续字符当成单词
-                            int is = i + 1;
-                            int count = 0;
-                            // 往后查找单词
-                            for (int j = is; j < text.length(); j++) {
-                                // 非空格
-                                if (text.charAt(j) == 0x20) {
-                                    break;
-                                }
-                                count += 1;
-                            }
-                            String str = text.substring(i, Math.min(i + count + 1, text.length()));
-                            size = metrics.stringWidth(str);
-                            if (tSize + size > width) {
-                                row++;
-                                tSize = size;
-                            } else {
-                                tSize += size;
-                                if (i == text.length() - 1) row += 1;
-                            }
-                            i = is + count;
-                        } else {
-                            size = metrics.charWidth(ch);
-                            if (tSize + size > width) {
-                                row++;
-                                tSize = size;
-                            } else {
-                                tSize += size;
-                                if (i == text.length() - 1) row += 1;
-                            }
-                        }
+                        size += metrics.charWidth(text.charAt(j));
                     }
                 }
-                // 文本高度
-                tHeight = row * metrics.getHeight();
-                // 去除前后空格，将多个空白字符换成空格
-                text = text.strip().replaceAll("\\s{2,}", " ");
-                jText.setSize(new Dimension(width, tHeight));
-                jText.setText(text);
-                jText.setLineWrap(true);
-                jText.setWrapStyleWord(styleWord);
-
-                t = new BufferedImage(width, tHeight, BufferedImage.TYPE_INT_ARGB);
-                Graphics2D graphics = t.createGraphics();
-                jText.paint(graphics);
-                graphics.dispose();
-                if (row <= 1) {
-                    offsetX = offsetX(flex, width, metrics.stringWidth(text));
-                } else {
-                    offsetX = 0;
+                // 换行
+                if (tSize + size > width) {
+                    row++;
+                    tSize = i == skip ? 0 : size;
+                    continue;
                 }
+                tSize += size;
+                i = skip;
+                if (i == length - 1) row++;
+
+            }
+            // 文本高度
+            tHeight = row * metrics.getHeight();
+            // 去除前后空格，将多个空白字符换成空格
+            text = text.strip().replaceAll("\\s{2,}", " ");
+            jText.setSize(new Dimension(width, tHeight));
+            jText.setText(text);
+            jText.setLineWrap(true);
+            jText.setWrapStyleWord(true);
+
+            BufferedImage t = new BufferedImage(width, tHeight, BufferedImage.TYPE_INT_ARGB);
+            Graphics2D graphics = t.createGraphics();
+            jText.paint(graphics);
+
+            graphics.dispose();
+            if (row <= 1) {
+                offsetX = offsetX(flex, width, metrics.stringWidth(text));
+            } else {
+                offsetX = 0;
             }
             // 中对齐
             int offsetY = (height - tHeight) / 2;
@@ -470,13 +432,14 @@ public final class ImageUtils {
             }
             g2d.drawImage(t, offsetX, offsetY, null);
         }
-        if (attribute.isHasBorder()) {
+        if (element.isHasBorder()) {
             g2d.setColor(Color.BLACK);
             g2d.drawRect(0, 0, width - 1, height - 1);
         }
         g2d.dispose();
         return image;
     }
+
 
     /**
      * 缩放图片

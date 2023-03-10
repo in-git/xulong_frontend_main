@@ -1,4 +1,4 @@
-package com.vanvov.modules.common.domain;
+package com.vanvov.modules.template.json;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -27,21 +27,19 @@ public class EptCanvas {
     @JSONField(name = "name")
     @JsonProperty("name")
     private String name;
-
     /**
      * 宽度
      */
     @JSONField(name = "w")
     @JsonProperty("w")
     private int width;
-
     /**
      * 高度
      */
     @JSONField(name = "h")
     @JsonProperty("h")
-    private int height;
 
+    private int height;
     /**
      * 缩放
      */
@@ -50,30 +48,28 @@ public class EptCanvas {
     private float scale;
 
     /**
+     * 预览图
+     */
+    @JSONField(name = "imgSrc")
+    @JsonProperty("imgSrc")
+    private String src;
+
+    /**
      * 尺寸id
      */
     @JSONField(name = "templateResolution")
     @JsonProperty("templateResolution")
     private String resolutionId;
-
     /**
      * 设备颜色
      */
     @JSONField(name = "deviceColor")
     @JsonProperty("deviceColor")
     private String deviceColor;
-
     /**
-     * 画布颜色
+     * 模板颜色
      */
-    @JSONField(name = "backgroundColor")
-    @JsonProperty("backgroundColor")
-    private String backgroundColor;
-
-    /**
-     * 商品ID
-     */
-    @JSONField(name = "goodsId")
-    @JsonProperty("goodsId")
-    private Long goodsId;
+    @JSONField(name = "templateColor")
+    @JsonProperty("templateColor")
+    private String templateColor;
 }

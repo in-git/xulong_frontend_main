@@ -1,4 +1,4 @@
-package com.vanvov.modules.common.domain;
+package com.vanvov.modules.template.json;
 
 import lombok.Getter;
 
@@ -37,11 +37,11 @@ public class EptRenderCache implements Serializable {
     /**
      * 动态组件
      */
-    private final List<EptAttribute> attributes;
+    private final List<EptElement> elements;
 
-    public EptRenderCache(List<EptTemplateBytes> templateBytes, List<EptAttribute> attributes, int width, int height, String deviceColor, Long resolution) {
+    public EptRenderCache(List<EptTemplateBytes> templateBytes, List<EptElement> elements, int width, int height, String deviceColor, Long resolution) {
         this.templateBytes = templateBytes == null ? Collections.emptyList() : templateBytes;
-        this.attributes = attributes == null ? Collections.emptyList() : attributes;
+        this.elements = elements == null ? Collections.emptyList() : elements;
         this.width = width;
         this.height = height;
         this.deviceColor = deviceColor;
