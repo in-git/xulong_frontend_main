@@ -45,9 +45,16 @@
         data-contextmenu
       ></div>
       <!-- 视频类型 -->
-      <div v-if="item.type === 'video'" data-shape data-contextmenu>
-        <video src="" v-if="!!item.src"></video>
-        <div class="no-video w-100 h-100 flex flex-s">上传</div>
+      <div
+        v-if="item.type === 'video'"
+        data-shape
+        data-contextmenu
+        @dblclick="uploadVideo"
+      >
+        <video autoplay :width="item.w" :height="item.h" v-if="!!item.src">
+          <source :src="item.src" />
+        </video>
+        <div class="no-video w-100 h-100 flex flex-s" v-else>上传</div>
       </div>
       <!-- 文字 -->
       <div
@@ -205,6 +212,7 @@
 <script setup lang="ts">
 import { DynoItem } from "@/components/drag-vue/index";
 import { svgStyle } from "./shape-config/svg.event";
+import { uploadVideo } from "./shape-config/vedio.event";
 import {
   getTextStyle,
   onTextBlur,

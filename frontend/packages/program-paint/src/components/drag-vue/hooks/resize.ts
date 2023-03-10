@@ -30,8 +30,6 @@ export default function useResize({
     let topTmp = domRect.top;
     let rightTmp = domRect.right;
     let bottomTmp = domRect.bottom;
-    console.log(leftTmp);
-
     const tmpDeltaX = mouseClickPosition.value.mouseX
       - (e.touches ? e.touches[0].pageX : e.pageX);
     const tmpDeltaY = mouseClickPosition.value.mouseY

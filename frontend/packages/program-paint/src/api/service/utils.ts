@@ -4,7 +4,6 @@ import Axios from 'axios';
 import { IColor } from '@/interface/shape/IStage';
 import http from '../config/http'
 import { getToken } from '@/store/utils/user';
-import { IMessage } from '@/interface/component/IMessage';
 import { RedisEnum } from '@/data/system/redis.enum';
 type qrcode = {
     text: string;

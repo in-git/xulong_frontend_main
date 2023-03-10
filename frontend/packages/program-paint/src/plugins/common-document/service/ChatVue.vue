@@ -64,6 +64,18 @@
             <div v-if="item.type == MessageType.IMAGE" class="flex flex-s py-2">
               <img draggable="true" :src="item.content" alt="" width="100" />
             </div>
+            <!-- JSON -->
+            <div
+              v-if="item.type == MessageType.JSON"
+              class="flex flex-s py-2"
+              draggable="true"
+              @dragstart="dragstart(item)"
+            >
+              <div class="flex justify-between w-100">
+                <x-icon name="filetype-json"></x-icon>
+                <span>json文件</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -110,13 +122,14 @@ import {
 import { RedisEnum } from "@/data/system/redis.enum";
 import { toast } from "@/plugins/toast";
 import { getNickname } from "@/store/utils/user";
-import { useUploadFile } from "@/utils/file";
+import { isJson, useUploadFile } from "@/utils/file";
 import { isImage } from "@/utils/reg";
 import { copyText, formatDate } from "@/utils/utils";
 import { nextTick, onMounted, onUnmounted, ref } from "vue";
 enum MessageType {
   TEXT = "TEXT",
   IMAGE = "IMAGE",
+  JSON = "JSON",
 }
 /**
  * todo: 复制文字
@@ -131,6 +144,9 @@ const copy = (text: string) => {
  *
  * */
 const pushMessage = async (message: string, type: MessageType) => {
+  if (isJson(message)) {
+    type = MessageType.JSON;
+  }
   messageList.value.push({
     username: nickname,
     content: message,
@@ -184,6 +200,7 @@ const interval = async () => {
     getNewMessage();
   }, 3000);
 };
+
 onUnmounted(() => {
   clearInterval(clearFlag);
 });
@@ -231,11 +248,20 @@ const clearMessage = async () => {
     getNewMessage();
   }
 };
+
+/**
+ * todo: 拖拽
+ *
+ * */
+const dragstart = (item: any) => {
+  const e = window.event as DragEvent;
+  e.dataTransfer?.setData("template-data", item.content);
+};
 </script>
 
 <style lang="scss" scoped>
 .chat-room {
-  border-radius: 4px;
+  border-radius: $radius-small;
   .message {
     .message-avatar {
       width: 12px;
@@ -252,13 +278,15 @@ const clearMessage = async () => {
     }
     .message-time {
       zoom: 0.8;
+      width: 130px;
     }
   }
   background-color: #eee;
   border: 1px solid #f6f8fc;
   .chat-title {
-    background-color: #cacacae1;
+    background-color: #5a5a5ae1;
     color: white;
+    border-radius: $radius-small;
     position: sticky;
     top: 0;
   }
@@ -272,6 +300,7 @@ const clearMessage = async () => {
   }
   .chat-content {
     overflow-y: auto;
+    border-radius: $radius-small;
   }
   .chat-input {
     background-color: white;
