@@ -70,7 +70,7 @@ public class IndexServiceImpl implements IndexService {
             if (val == null) {
                 LambdaQueryWrapper<EptSendQueue> wrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getQueueId);
                 settingDept(wrapper, EptSendQueue::getDeptId);
-                wrapper.eq(EptSendQueue::getStatus, QueueStatus.UPDATED.getValue()).between(EptSendQueue::getDoneTime, format + " 00:00:00", format + " 23:59:59");
+                wrapper.eq(EptSendQueue::getStatus, QueueStatus.UPDATED).between(EptSendQueue::getDoneTime, format + " 00:00:00", format + " 23:59:59");
                 List<EptSendQueue> list = sendQueueService.list(wrapper);
                 if (list == null || list.size() == 0) {
                     val = "0";
@@ -127,10 +127,10 @@ public class IndexServiceImpl implements IndexService {
             vo.put("v3", 0L);
             return vo;
         }
-        List<String> strings = list.stream().filter(Objects::nonNull).map(EptSendQueue::getStatus).collect(Collectors.toList());
-        vo.put("v1", strings.stream().filter(t -> QueueStatus.READY.getValue().equals(t) || QueueStatus.SENDING.getValue().equals(t) || QueueStatus.UPDATING.getValue().equals(t)).count());
-        vo.put("v2", strings.stream().filter(QueueStatus.UPDATED.getValue()::equals).count());
-        vo.put("v3", strings.stream().filter(QueueStatus.OVERDUE.getValue()::equals).count());
+        List<QueueStatus> strings = list.stream().filter(Objects::nonNull).map(EptSendQueue::getStatus).collect(Collectors.toList());
+        vo.put("v1", strings.stream().filter(t -> QueueStatus.READY.equals(t) || QueueStatus.SENDING.equals(t)).count());
+        vo.put("v2", strings.stream().filter(QueueStatus.UPDATED::equals).count());
+        vo.put("v3", strings.stream().filter(QueueStatus.OVERDUE::equals).count());
         return vo;
     }
 

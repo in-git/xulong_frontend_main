@@ -65,9 +65,9 @@ public class SysTaskJob {
         // 默认20分钟
         LocalDateTime safe = LocalDateTime.now().minusMinutes(minute > 0 ? minute : 20);
         // 正在更新中状态并且时间比 safe 还早
-        tagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.OFF_LINE.getValue()).lt(EptPriceTag::getLastOnlineTime, safe).update();
+        tagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.OFF_LINE).lt(EptPriceTag::getLastOnlineTime, safe).update();
         // 当前为在线状态并且时间比 safe 还早
-        stationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.OFF_LINE.getValue()).lt(EptStation::getUpdateTime, safe).eq(EptStation::getStatus, OnlineStatus.ON_LINE).update();
+        stationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.OFF_LINE).lt(EptStation::getUpdateTime, safe).eq(EptStation::getStatus, OnlineStatus.ON_LINE).update();
     }
 
     /**
@@ -78,14 +78,14 @@ public class SysTaskJob {
     public void overtime(Integer minute) {
         // 默认10分钟
         LocalDateTime safe = LocalDateTime.now().minusMinutes((minute > 0 ? minute : 10));
-        List<EptSendQueue> queues = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getStatus).lt(EptSendQueue::getSendTime, safe).and(ew -> ew.eq(EptSendQueue::getStatus, QueueStatus.READY.getValue()).or().eq(EptSendQueue::getStatus, QueueStatus.SENDING.getValue()).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue())).list();
+        List<EptSendQueue> queues = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getStatus).lt(EptSendQueue::getSendTime, safe).and(ew -> ew.eq(EptSendQueue::getStatus, QueueStatus.READY).or().eq(EptSendQueue::getStatus, QueueStatus.SENDING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATING)).list();
         if (queues == null || queues.size() == 0) return;
         queues.stream().filter(t -> t != null && t.getQueueId() != null).forEach(t -> {
             // 更新状态为已超时
-            if (!queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.OVERDUE.getValue()).eq(EptSendQueue::getQueueId, t.getQueueId()).update()) {
+            if (!queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.OVERDUE).eq(EptSendQueue::getQueueId, t.getQueueId()).update()) {
                 return;
             }
-            if (QueueStatus.READY.getValue().equals(t.getStatus())) {
+            if (QueueStatus.READY.equals(t.getStatus())) {
                 return;
             }
             // 读取主题内容
@@ -107,7 +107,7 @@ public class SysTaskJob {
      */
     public void retry() {
         // 查询未发送成功的队列
-        List<EptSendQueue> queues = queueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.READY.getValue()).list();
+        List<EptSendQueue> queues = queueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.READY).list();
         if (queues == null || queues.size() == 0) return;
         // 过滤无效的数据
         queues.stream().filter(Objects::nonNull).forEach(t -> {
@@ -115,10 +115,10 @@ public class SysTaskJob {
             TagQueue topic = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + t.getQueueId());
             if (topic == null) {
                 // 没有对应的缓存,将数据标记为为已删除
-                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED.getValue()).set(EptSendQueue::getErr, QueueError.CACHE_DELETE).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED).set(EptSendQueue::getErr, QueueError.CACHE_DELETE).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
                 return;
             }
-            long count = tagService.lambdaQuery().select(EptPriceTag::getTagId).eq(EptPriceTag::getTagCode, t.getTagCode()).eq(EptPriceTag::getDeptId, t.getDeptId()).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE.getValue()).count();
+            long count = tagService.lambdaQuery().select(EptPriceTag::getTagId).eq(EptPriceTag::getTagCode, t.getTagCode()).eq(EptPriceTag::getDeptId, t.getDeptId()).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).count();
             // 重发次数
             int retryTimes = t.getRetryTimes() == null ? 1 : (t.getRetryTimes() + 1);
             // 更新重试次数
@@ -127,7 +127,7 @@ public class SysTaskJob {
 
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
                 // // 设置状态为更新中
-                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING.getValue()).set(EptSendQueue::getSendTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getSendTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
                 log.info("Job Retry:{} -> 主题：{}  内容:{}", retryTimes, topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
                 String tagCode = topic.getTagCode();
                 if (redisCacheService.increment(RedisKey.TAG_COUNT + tagCode)) {

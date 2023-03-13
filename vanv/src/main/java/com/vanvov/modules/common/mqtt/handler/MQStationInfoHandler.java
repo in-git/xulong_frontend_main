@@ -48,7 +48,7 @@ public class MQStationInfoHandler implements MqttMessageHandler {
         stationService.lambdaUpdate()
                 .set(EptStation::getStationIp, object.getStationIp())
                 .set(EptStation::getMac, object.getMac())
-                .set(EptStation::getStatus, OnlineStatus.ON_LINE.getValue())
+                .set(EptStation::getStatus, OnlineStatus.ON_LINE)
                 .set(EptStation::getUpdateTime, LocalDateTime.now())
                 .eq(EptStation::getStationNum, object.getStationNum())
                 .update();

@@ -109,7 +109,7 @@ public class EptSendQueueController {
     @PutMapping("/reissue/{queueId}")
     public Object reissue(@NotEmpty(message = "主键不能为空") @PathVariable Long queueId) {
         EptSendQueue sendQueue = iEptSendQueueService.getById(queueId);
-        sendQueue.setStatus(QueueStatus.SENDING.getValue());
+        sendQueue.setStatus(QueueStatus.SENDING);
         return iEptSendQueueService.updateById(sendQueue);
     }
 }

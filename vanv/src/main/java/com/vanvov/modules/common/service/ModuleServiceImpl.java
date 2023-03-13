@@ -399,7 +399,7 @@ public class ModuleServiceImpl implements IModuleService {
         // 签编码
         queue.setTagCode(tag.getTagCode());
         // 设置待更新
-        queue.setStatus(QueueStatus.READY.getValue());
+        queue.setStatus(QueueStatus.READY);
         // 下发商品ID
         queue.setGoodsId((Long) goods.get("goodsId"));
         // 下发条码
@@ -435,12 +435,12 @@ public class ModuleServiceImpl implements IModuleService {
         redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + queueId, topic, 1, TimeUnit.HOURS);
 
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE.getValue()).eq(EptPriceTag::getTagId, tag.getTagId());
+        wrapper.select(EptPriceTag::getTagId).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).eq(EptPriceTag::getTagId, tag.getTagId());
         // 判断价签是否在线
         if (priceTagMapper.selectCount(wrapper) > 0) {
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
                 // 设置状态为更新中
-                queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.SENDING.getValue()).eq(EptSendQueue::getQueueId, queueId).update();
+                queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.SENDING).eq(EptSendQueue::getQueueId, queueId).update();
                 log.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
                 String tagCode = topic.getTagCode();
                 if (redisCacheService.increment(RedisKey.TAG_COUNT + tagCode)) {

@@ -70,7 +70,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
             // 查询队列中相关的内容
             queueService.lambdaQuery().exists("SELECT queue_id FROM ept_send_queue WHERE station_num = \"" + stationNum + "\" AND  status = \"" + QueueStatus.UPDATING.getValue() + "\"").select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getPacketSn, t.getPacketSn() - 1).apply(String.format("tag_code REGEXP '^([0-9]{8}){0,1}%s$'", t.getTagCode())).oneOpt().ifPresent(queue -> {
                 // 设置为已更新
-                if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED.getValue()).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
+                if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
                     // 主动移除redis缓存
                     redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
                     // 商品刷新次数
@@ -94,7 +94,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
             priceTagService.lambdaQuery().select(EptPriceTag::getTagId).apply(conditionSQL(num, t.getTagCode())).oneOpt().ifPresent(tag -> {
                 Long id = tag.getTagId();
                 // 更新价签在线状态
-                LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate().set(EptPriceTag::getRssi, t.getRssi()).set(EptPriceTag::getStatus, OnlineStatus.ON_LINE.getValue()).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
+                LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate().set(EptPriceTag::getRssi, t.getRssi()).set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
                 // 电量+温度+功率+速率
                 if ("1".equals(t.getFlag())) {
                     // 电量

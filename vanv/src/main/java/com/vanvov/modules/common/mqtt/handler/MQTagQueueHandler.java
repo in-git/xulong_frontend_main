@@ -39,7 +39,7 @@ public class MQTagQueueHandler implements MqttMessageHandler {
         // 成功推到网关的次数
         redisCacheService.increment(RedisKey.TAG_FLUSHING + queue.getTagCode());
         // 设置更新中状态
-        queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATING.getValue()).ne(EptSendQueue::getStatus, QueueStatus.OVERDUE.getValue()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
+        queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATING).ne(EptSendQueue::getStatus, QueueStatus.OVERDUE).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
         // 更新基站下发次数
         stationService.lambdaUpdate().setSql("send_times = IFNULL(send_times,0) + 1").eq(EptStation::getStationNum, jo.getString("stationNum")).update();
     }

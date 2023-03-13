@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.vanvov.common.enums.QueueError;
+import com.vanvov.common.enums.QueueStatus;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -80,7 +81,7 @@ public class EptSendQueue implements Serializable {
     /**
      * 刷新状态(1待更新 2更新中 3已更新 4已过期)
      */
-    private String status;
+    private QueueStatus status;
 
     /**
      * 重试次数
