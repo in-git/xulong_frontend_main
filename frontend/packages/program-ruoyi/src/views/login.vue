@@ -153,7 +153,7 @@ export default {
   justify-content: flex-end;
   align-items: center;
   height: 100%;
-  background-image: url("../assets/images/login-bg.jpg");
+  // background-image: url("../assets/images/login-bg.jpg");
   background-size: cover;
 }
 .title {
