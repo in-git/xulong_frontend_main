@@ -210,6 +210,7 @@ public class ModuleServiceImpl implements IModuleService {
                 }
             }
             t.setPhoto(builder.toString());
+            r.put(id, t);
         }
         return r;
     }
