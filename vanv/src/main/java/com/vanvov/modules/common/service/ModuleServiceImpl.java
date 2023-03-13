@@ -5,6 +5,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
@@ -489,32 +490,48 @@ public class ModuleServiceImpl implements IModuleService {
         final Map<Long, EptStation> mStation = relationStationList(tags);
         // 旋转角度
         final int degree = degree(renderCache.getResolution());
-        // 异步渲染并下发
-        executorService.schedule(() -> tags.stream().filter(t -> mGoods.containsKey(t.getGoodsId())).forEach(t -> {
-            Map<String, Object> obj = mGoods.get(t.getGoodsId());
-            try {
-                List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawDynamicElements(elements, obj, maxSize, deviceColor);
-                templateBytes.addAll(list);
-                String[] strings = extractPixels(t.getTagId(), templateBytes, width, height, degree, deviceColor);
-                if (strings.length == 0) return;
-                EptPriceTag tag = new EptPriceTag();
-                tag.setTagId(t.getTagId());
-                tag.setImgSrc(strings[0]);
-
-                if (priceTagMapper.updateById(tag) == 0) {
-                    log.error("[QUEUE] {} 价签更新失败", t.getTagCode());
-                    return;
-                }
-                if (!mStation.containsKey(t.getStationId())) {
-                    log.error("[QUEUE] {} 价签未绑定基站", t.getTagCode());
-                    return;
-                }
-                String num = mStation.get(t.getStationId()).getStationNum();
-                sendQueue(t, obj, num, strings[1]);
-            } catch (WriterException e) {
-                throw new CustomException("渲染价签错误");
+        // 按商品分组
+        for (Map.Entry<Long, List<EptPriceTag>> entry : tags.stream().collect(Collectors.groupingBy(EptPriceTag::getGoodsId)).entrySet()) {
+            Map<String, Object> obj = mGoods.get(entry.getKey());
+            // 商品数据为空
+            if (obj == null || obj.isEmpty()) {
+                continue;
             }
-        }), 100, TimeUnit.MILLISECONDS);
+            // 异步渲染并下发
+            executorService.schedule(() -> {
+                // 所有关联价签
+                List<EptPriceTag> values = entry.getValue();
+                try {
+                    EptPriceTag t = values.get(0);
+                    List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawDynamicElements(elements, obj, maxSize, deviceColor);
+                    templateBytes.addAll(list);
+
+                    String[] strings = extractPixels(t.getTagId(), templateBytes, width, height, degree, deviceColor);
+                    if (strings.length == 0) return;
+                    // 更新价签
+                    List<Long> sets = values.stream().map(EptPriceTag::getTagId).collect(Collectors.toList());
+
+                    LambdaUpdateWrapper<EptPriceTag> updateWrapper = new LambdaUpdateWrapper<EptPriceTag>().in(sets.size() > 1, EptPriceTag::getTagId, sets).eq(sets.size() == 1, EptPriceTag::getTagId, sets.get(0));
+                    t = new EptPriceTag();
+                    t.setImgSrc(strings[0]);
+                    if (priceTagMapper.update(t, updateWrapper) == 0) {
+                        log.error("[QUEUE] {} 价签更新失败", values.stream().map(EptPriceTag::getTagCode).collect(Collectors.toSet()));
+                        return;
+                    }
+                    // 下发
+                    for (EptPriceTag tag : values) {
+                        if (!mStation.containsKey(tag.getStationId())) {
+                            log.error("[QUEUE] {} 价签未绑定基站", tag.getTagCode());
+                            continue;
+                        }
+                        String num = mStation.get(tag.getStationId()).getStationNum();
+                        sendQueue(tag, obj, num, strings[1]);
+                    }
+                } catch (WriterException e) {
+                    throw new CustomException("渲染价签错误");
+                }
+            }, 100, TimeUnit.MILLISECONDS);
+        }
     }
 
 
