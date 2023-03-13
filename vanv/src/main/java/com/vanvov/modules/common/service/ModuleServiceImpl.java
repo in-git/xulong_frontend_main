@@ -5,7 +5,6 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
@@ -116,7 +115,7 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     /**
-     * @param id     价签ID
+     * @param ids    价签ID
      * @param bytes  图源
      * @param width  宽度
      * @param height 高度
@@ -124,8 +123,8 @@ public class ModuleServiceImpl implements IModuleService {
      * @param color  颜色
      */
     @Override
-    public String[] extractPixels(Long id, List<EptTemplateBytes> bytes, int width, int height, int degree, String color) {
-        if (bytes == null || bytes.size() == 0) return new String[0];
+    public Map<Long, EptRenderResult> extractPixels(List<EptTemplateBytes> bytes, int width, int height, int degree, String color, Long... ids) {
+        if (bytes == null || bytes.size() == 0) return new HashMap<>();
         // 翻转
         final boolean rotate = degree != 0;
         // 颜色
@@ -198,18 +197,21 @@ public class ModuleServiceImpl implements IModuleService {
         });
 
         String pre = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
-        String relativePath = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), id, ImageDrawUtils.IMAGE_FORMAT, image, VanvConfig.getProfile());
-        String src = pre + relativePath;
-
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < cache.length; i++) {
-            String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), String.format("%s_%d", id, i + 1), ImageDrawUtils.IMAGE_FORMAT, cache[i], VanvConfig.getProfile());
-            builder.append(pre).append(str);
-            if (i < cache.length - 1) {
-                builder.append("#");
+        Map<Long, EptRenderResult> r = new HashMap<>();
+        for (Long id : ids) {
+            EptRenderResult t = new EptRenderResult();
+            t.setSrc(FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), id, ImageDrawUtils.IMAGE_FORMAT, image, VanvConfig.getProfile()));
+            StringBuilder builder = new StringBuilder();
+            for (int i = 0; i < cache.length; i++) {
+                String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), String.format("%s_%d", id, i + 1), ImageDrawUtils.IMAGE_FORMAT, cache[i], VanvConfig.getProfile());
+                builder.append(pre).append(str);
+                if (i < cache.length - 1) {
+                    builder.append("#");
+                }
             }
+            t.setPhoto(builder.toString());
         }
-        return new String[]{src, builder.toString()};
+        return r;
     }
 
     /**
@@ -502,30 +504,29 @@ public class ModuleServiceImpl implements IModuleService {
                 // 所有关联价签
                 List<EptPriceTag> values = entry.getValue();
                 try {
-                    EptPriceTag t = values.get(0);
                     List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawDynamicElements(elements, obj, maxSize, deviceColor);
                     templateBytes.addAll(list);
 
-                    String[] strings = extractPixels(t.getTagId(), templateBytes, width, height, degree, deviceColor);
-                    if (strings.length == 0) return;
-                    // 更新价签
-                    List<Long> sets = values.stream().map(EptPriceTag::getTagId).collect(Collectors.toList());
-
-                    LambdaUpdateWrapper<EptPriceTag> updateWrapper = new LambdaUpdateWrapper<EptPriceTag>().in(sets.size() > 1, EptPriceTag::getTagId, sets).eq(sets.size() == 1, EptPriceTag::getTagId, sets.get(0));
-                    t = new EptPriceTag();
-                    t.setImgSrc(strings[0]);
-                    if (priceTagMapper.update(t, updateWrapper) == 0) {
-                        log.error("[QUEUE] {} 价签更新失败", values.stream().map(EptPriceTag::getTagCode).collect(Collectors.toSet()));
-                        return;
-                    }
+                    Map<Long, EptRenderResult> map = extractPixels(templateBytes, width, height, degree, deviceColor, values.stream().map(EptPriceTag::getTagId).collect(Collectors.toList()).toArray(Long[]::new));
+                    if (map.size() == 0) return;
                     // 下发
                     for (EptPriceTag tag : values) {
-                        if (!mStation.containsKey(tag.getStationId())) {
-                            log.error("[QUEUE] {} 价签未绑定基站", tag.getTagCode());
-                            continue;
+                        EptRenderResult r = map.get(tag.getTagId());
+                        if (r != null) {
+                            EptPriceTag t = new EptPriceTag();
+                            t.setTagId(tag.getTagId());
+                            t.setImgSrc(r.getSrc());
+                            if (priceTagMapper.updateById(t) > 0) {
+                                if (!mStation.containsKey(tag.getStationId())) {
+                                    log.error("[QUEUE] {} 价签未绑定基站", tag.getTagCode());
+                                    continue;
+                                }
+                                String num = mStation.get(tag.getStationId()).getStationNum();
+                                sendQueue(tag, obj, num, r.getPhoto());
+                            } else {
+                                log.error("[QUEUE] {} 价签更新失败", tag.getTagCode());
+                            }
                         }
-                        String num = mStation.get(tag.getStationId()).getStationNum();
-                        sendQueue(tag, obj, num, strings[1]);
                     }
                 } catch (WriterException e) {
                     throw new CustomException("渲染价签错误");
