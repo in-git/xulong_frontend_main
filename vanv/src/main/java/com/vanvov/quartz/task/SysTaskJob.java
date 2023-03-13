@@ -82,12 +82,10 @@ public class SysTaskJob {
         if (queues == null || queues.size() == 0) return;
         queues.stream().filter(t -> t != null && t.getQueueId() != null).forEach(t -> {
             // 更新状态为已超时
-            String tStatus = t.getStatus();
-
             if (!queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.OVERDUE.getValue()).eq(EptSendQueue::getQueueId, t.getQueueId()).update()) {
                 return;
             }
-            if (tStatus.equals(QueueStatus.READY.getValue())) {
+            if (QueueStatus.READY.getValue().equals(t.getStatus())) {
                 return;
             }
             // 读取主题内容
@@ -142,6 +140,7 @@ public class SysTaskJob {
             }
         });
     }
+
 
     /**
      * @param file 读取文件路径

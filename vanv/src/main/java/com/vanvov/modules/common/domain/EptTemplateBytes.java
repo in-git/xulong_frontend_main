@@ -1,4 +1,4 @@
-package com.vanvov.modules.template.json;
+package com.vanvov.modules.common.domain;
 
 import lombok.Getter;
 import lombok.ToString;
@@ -35,11 +35,11 @@ public class EptTemplateBytes {
      */
     private final BufferedImage buffer;
 
-    public EptTemplateBytes(EptElement element, BufferedImage buffer) {
-        this.x = element.getX();
-        this.y = element.getY();
-        this.z = element.getZ();
-        this.type = element.getType();
+    public EptTemplateBytes(EptAttribute attribute, BufferedImage buffer) {
+        this.x = attribute.getX();
+        this.y = attribute.getY();
+        this.z = attribute.getZ();
+        this.type = attribute.getType();
         this.buffer = buffer;
     }
 }
