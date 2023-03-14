@@ -1,215 +1,246 @@
 <template>
-  <div class="flex home-page flex-1 flex gc-2">
-    <div class="home-left pl-2">
-      <div class="p-2 card-container">
-        <div class="card p-2">
-          <div><i class="el-icon-menu"></i> 更新列表</div>
-          <ul class="mt-4" v-for="item in 3" :key="item">
-            <li class="flex justify-between p-4">
-              <div class="flex align-center">
-                <div class="dot dot-green mr-4"></div>
-                <div>待更新</div>
+  <div class="home-page p-6 flex flex-col gr-4">
+    <div class="page-top flex gc-4">
+      <div class="card p-2">
+        <div class="card-title">
+          <div class="card-line"></div>
+          <div>标签状态</div>
+        </div>
+        <div class="card-body text-white flex gc-4">
+          <div class="flex-1 bg-purple p-4 card-content flex flex-col h-100">
+            <div>标签在线状态</div>
+            <div class="flex-1 flex justify-center align-center">
+              <div>
+                <span class="text-48 mr-4">50</span>
+                <span>个</span>
               </div>
-              <div>12312</div>
-            </li>
-          </ul>
+            </div>
+          </div>
+          <div class="flex-1 bg-blue p-4 card-content flex flex-col h-100">
+            <div>标签离线状态</div>
+            <div class="flex-1 flex justify-center align-center">
+              <div>
+                <span class="text-48 mr-4">50</span>
+                <span>个</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-
-      <div class="p-2 card-container">
-        <div class="card p-2">
-          <div><i class="el-icon-menu"></i> 价签状态</div>
-          <ul class="mt-4" v-for="item in 2" :key="item">
-            <li class="flex justify-between p-4">
-              <div class="flex align-center">
-                <div class="dot dot-green mr-4"></div>
-                <div>待更新</div>
+      <div class="card p-2">
+        <div class="card-title">
+          <div class="card-line"></div>
+          <div>基站状态</div>
+        </div>
+        <div class="card-body text-white flex gc-4">
+          <div class="flex-1 bg-orange p-4 card-content flex flex-col h-100">
+            <div>标签在线状态</div>
+            <div class="flex-1 flex justify-center align-center">
+              <div>
+                <span class="text-48 mr-4">50</span>
+                <span>个</span>
               </div>
-              <div>12312</div>
-            </li>
-          </ul>
+            </div>
+          </div>
+          <div
+            class="flex-1 bg-light-blue p-4 card-content flex flex-col h-100"
+          >
+            <div>标签离线状态</div>
+            <div class="flex-1 flex justify-center align-center">
+              <div>
+                <span class="text-48 mr-4">50</span>
+                <span>个</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-
-      <div class="p-2 card-container">
-        <div class="card p-2">
-          <div><i class="el-icon-menu"></i> 基站状态</div>
-          <ul class="mt-4" v-for="item in 2" :key="item">
-            <li class="flex justify-between p-4">
-              <div class="flex align-center">
-                <div class="dot dot-green mr-4"></div>
-                <div>待更新</div>
+      <div class="card p-2">
+        <div class="card-title">
+          <div class="card-line"></div>
+          <div>基站更新状态</div>
+        </div>
+        <div class="card-body text-white flex gc-4 text-center">
+          <div class="flex-1 bg-red p-4 card-content flex flex-col h-100">
+            <div>待更新</div>
+            <div class="flex-1 flex justify-center align-center">
+              <div>
+                <span class="text-48 mr-4">50</span>
+                <span>个</span>
               </div>
-              <div>12312</div>
-            </li>
-          </ul>
+            </div>
+          </div>
+          <div class="flex-1 bg-green p-4 card-content flex flex-col h-100">
+            <div>已完成</div>
+            <div class="flex-1 flex justify-center align-center">
+              <div>
+                <span class="text-48 mr-4">50</span>
+                <span>个</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex-1 bg-gray p-4 card-content flex flex-col h-100">
+            <div>已过期</div>
+            <div class="flex-1 flex justify-center align-center">
+              <div>
+                <span class="text-48 mr-4">50</span>
+                <span>个</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-    <div class="home-right flex pr-2 flex-1 p-2 gc-2">
-      <div class="flex-1 dispatch-list p-2">
-        <div class="mb-4">
-          <i class="el-icon-menu"></i>
-          <span class="ml-2">下发列表</span>
+    <div class="page-bottom flex-1 gc-4 flex">
+      <div class="bottom-left w-100 p-2 flex flex-col">
+        <div class="flex align-center text-18 py-4">
+          <div class="card-line"></div>
+          设备变动频次
         </div>
-        <div>
-          <el-table :data="tableData" style="width: 100%">
-            <el-table-column prop="date" label="日期" width="180">
-            </el-table-column>
-            <el-table-column prop="name" label="姓名" width="180">
-            </el-table-column>
-            <el-table-column prop="address" label="地址"> </el-table-column>
-          </el-table>
+        <div class="variation flex-1">
+          <ul class="align-center h-100">
+            <li class="text-center" v-for="item in 12">
+              <div class="data text-48 flex flex-s">50</div>
+              <div class="text-12">03 月 05 日</div>
+            </li>
+          </ul>
+        </div>
+        <div class="flex justify-center gc-6 flex">
+          <div v-for="item in 4" class="paging">{{ item }}</div>
         </div>
       </div>
-      <div class="flex-2 p-2 goods-list bg-white">
-        <div class="flex gc-4">
-          <div class="nav-info-card p-4 flex flex-col bg-light-blue">
-            <div>
-              <div class="text-white">设备变动频次</div>
-              <div class="text-12 mt-4 text-ddd">描述设备变动频次的文字</div>
-            </div>
-            <div class="flex-1 flex flex-s text-white text-48">154</div>
-
-            <div class="text-eee text-12">
-              <hr />
-              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum
-              provident dolorem commodi cor
-            </div>
+      <div class="bottom-right p-2 flex flex-col">
+        <div class="flex justify-between align-center">
+          <div class="flex align-center text-18 py-4">
+            <div class="card-line"></div>
+            低电量提醒
           </div>
-
-          <div class="nav-info-card p-4 flex flex-col bg-light-gray">
-            <div>
-              <div class="text-white">在线绘图</div>
-              <div class="text-12 mt-4 text-ddd">
-                一些描述绘制模板模块的文字
-              </div>
-            </div>
-            <div class="flex-1 flex flex-s">
-              <div class="home-button">
-                <span>立即前往</span> <i class="el-icon-arrow-right"></i>
-              </div>
-            </div>
-
-            <div class="text-eee text-12">
-              <hr />
-              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum
-              provident dolorem commodi cor
-            </div>
-          </div>
+          <div class="cursor-pointer">More</div>
         </div>
-        <div>
-          <div class="mb-4 mt-4">
-            <i class="el-icon-menu"></i>
-            <span class="ml-2">商品列表</span>
-          </div>
-          <el-table :data="tableData" style="width: 100%">
-            <el-table-column prop="date" label="日期" width="180">
-            </el-table-column>
-            <el-table-column prop="name" label="姓名" width="180">
-            </el-table-column>
-            <el-table-column prop="address" label="地址"> </el-table-column>
-          </el-table>
-        </div>
+        <ul class="low-battery flex-1">
+          <li>
+            <div class="flex justify-between align-center">
+              <span>id</span>
+              <span>
+                <el-progress style="width: 200px" value="100"></el-progress>
+              </span>
+            </div>
+          </li>
+        </ul>
       </div>
     </div>
   </div>
 </template>
 
 <script>
-export default {
-  data() {
-    return {
-      tableData: [
-        {
-          date: "2016-05-02",
-          name: "王小虎",
-          address: "上海市普陀区金沙江路 1518 弄",
-        },
-        {
-          date: "2016-05-04",
-          name: "王小虎",
-          address: "上海市普陀区金沙江路 1517 弄",
-        },
-        {
-          date: "2016-05-01",
-          name: "王小虎",
-          address: "上海市普陀区金沙江路 1519 弄",
-        },
-        {
-          date: "2016-05-03",
-          name: "王小虎",
-          address: "上海市普陀区金沙江路 1516 弄",
-        },
-      ],
-    };
-  },
-};
+export default {};
 </script>
 
 <style lang="scss" scoped>
-.home-page {
-  height: 100%;
-  .dispatch-list {
-    background-color: #fff;
-    width: 400px;
+.low-battery {
+  padding: 0 24px;
+  li {
+    background-color: #f0fbfb;
+    padding: 0 24px;
+    line-height: 36px;
   }
-  .home-left {
-    width: 350px;
-    background-color: #f8f8f8;
-    height: calc(100vh - 90px);
-  }
-  .home-right {
-    background-color: #f8f8f8;
-  }
-  .dot {
-    $wh: 15px;
-    width: $wh;
-    height: $wh;
-    border-radius: 50%;
-  }
-  .dot-green {
-    background-color: green;
-  }
-  .dot-red {
-    background-color: red;
-  }
-  .dot-yellow {
-    background-color: yellow;
-  }
-  .card-container {
-    .card {
-      background-color: white;
+}
+.bottom-left {
+  background-color: white;
+  width: 67%;
+  border-radius: 12px;
+
+  .variation {
+    ul {
+      column-gap: 42px;
+      display: grid;
+      grid-template-columns: repeat(6, 126px);
+      grid-template-rows: repeat(2, 1fr);
+      justify-content: center;
+      align-content: center;
     }
     li {
-      border: 1px solid #eee;
-      border-radius: 4px;
+      color: #6f6f6f;
+      .data {
+        width: 126px;
+        height: 126px;
+        background-color: #eeeeee;
+        border-radius: 12px;
+      }
     }
   }
+  .paging {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #6f6f6f;
+    text-align: center;
+    user-select: none;
+    cursor: pointer;
+  }
 }
-.bg-white {
-  background-color: white;
-}
-.bg-light-blue {
-  background-color: #5da0df;
-}
-.bg-light-gray {
-  background-color: #86919c;
-}
-.nav-info-card {
-  height: 300px;
-  border-radius: 4px;
-}
-.home-button {
-  background-color: white;
-  width: 140px;
-  text-align: center;
-  border-radius: 4px;
-  padding: 8px 0;
-  cursor: pointer;
-  user-select: none;
-}
-.text-white {
-  color: white;
+.home-page {
+  height: calc(100vh - 82px);
+  background-color: #dbf0ef;
+  .page-bottom {
+  }
+
+  .bottom-right {
+    background-color: white;
+    width: 33%;
+    border-radius: 12px;
+  }
+  .card {
+    width: 600px;
+    background-color: white;
+    border-radius: 12px;
+    height: 320px;
+
+    .card-title {
+      font-size: 18px;
+      padding: 16px 0;
+      display: flex;
+      align-items: center;
+      column-gap: 8px;
+    }
+    .card-body {
+      width: 100%;
+      column-gap: 16px;
+      height: calc(100% - 72px);
+
+      overflow: hidden;
+    }
+    .card-content {
+      border-radius: 16px;
+    }
+  }
+
+  .bg-purple {
+    background: linear-gradient(137.26deg, #f382f3 3.65%, #cc83ed 100%);
+  }
+  .bg-blue {
+    background: linear-gradient(137.26deg, #85a7ff 3.65%, #908eff 100%);
+  }
+  .bg-orange {
+    background: linear-gradient(137.26deg, #fa8b55 3.65%, #f99a80 100%);
+  }
+  .bg-light-blue {
+    background: linear-gradient(137.26deg, #72b5ff 3.65%, #95c9ff 100%);
+  }
+  .bg-red {
+    background: linear-gradient(135deg, #ff0000 0%, #660000 100%);
+  }
+  .bg-green {
+    background: linear-gradient(135deg, #00fc33 0%, #026221 100%);
+  }
+  .bg-gray {
+    background: linear-gradient(135deg, #cccccc 0%, #b0a8b3 100%);
+  }
+  .card-line {
+    width: 6px;
+    background-color: #ff0000;
+    height: 20px;
+    display: inline-block;
+    margin-right: 8px;
+  }
 }
 </style>
