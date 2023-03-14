@@ -99,15 +99,15 @@
         </div>
         <div class="variation flex-1">
           <ul class="align-center h-100">
-            <li class="text-center" v-for="item in 12">
-              <div class="data text-48 flex flex-s">50</div>
-              <div class="text-12">03 月 05 日</div>
+            <li class="text-center" v-for="item in frequency">
+              <div class="data text-48 flex flex-s">{{ item.data }}</div>
+              <div class="text-12">{{ item.time }}</div>
             </li>
           </ul>
         </div>
-        <div class="flex justify-center gc-6 flex">
+        <!-- <div class="flex justify-center gc-6 flex">
           <div v-for="item in 4" class="paging">{{ item }}</div>
-        </div>
+        </div> -->
       </div>
       <div class="bottom-right p-2 flex flex-col">
         <div class="flex justify-between align-center">
@@ -122,7 +122,10 @@
             <div class="flex justify-between align-center">
               <span>id</span>
               <span>
-                <el-progress style="width: 100px" :percentage="50"></el-progress>
+                <el-progress
+                  style="width: 100px"
+                  :percentage="50"
+                ></el-progress>
               </span>
             </div>
           </li>
@@ -133,7 +136,45 @@
 </template>
 
 <script>
-export default {};
+import {
+  getPriceTagChange,
+  getPullList,
+  getPriceTagStatus,
+  getStationStatus,
+} from "@/api/index";
+export default {
+  data() {
+    return {
+      frequency: [],
+    };
+  },
+  async mounted() {
+    this.getFrequency();
+    this.pullList();
+    this.getStationStatus();
+  },
+  methods: {
+    async getFrequency() {
+      /* 价签变动频率 */
+      var price = await getPriceTagChange();
+      var datas = price.data.datas;
+      var times = price.data.times;
+      datas.forEach((item, index) => {
+        this.frequency.push({
+          time: times[index],
+          data: item,
+        });
+      });
+    },
+    async pullList() {
+      var list = await getPullList();
+    },
+    async getStationStatus() {
+      var list = await getStationStatus();
+      console.log(list);
+    },
+  },
+};
 </script>
 
 <style lang="scss" scoped>
