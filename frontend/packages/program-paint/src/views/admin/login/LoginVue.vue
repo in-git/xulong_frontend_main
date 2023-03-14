@@ -47,7 +47,7 @@
           <div>
             <a-button
               style="background-color: #111; color: white"
-              block
+              long
               html-type="submit"
             >
               登陆
