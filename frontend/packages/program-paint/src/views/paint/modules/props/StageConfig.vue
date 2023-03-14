@@ -107,13 +107,8 @@ import {
   colorList,
   deviceColorList,
 } from "@/data/system/selection";
-import { onMounted, ref, watch } from "vue";
-import { resolutionlist } from '@/layout/init';
-var stage = ref({
-  w: 0,
-});
-
-
+import { resolutionlist } from '@/views/paint/layout/init';
+import {   watch } from "vue";
 
 /* 对输入的宽度进行校验 */
 const changeWidth = (value: number) => {

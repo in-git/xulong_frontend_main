@@ -1,5 +1,5 @@
-import { currentShape } from '../../../data/bus/shapes';
-import { toBase64 } from '../../../utils/file';
+import { currentShape } from '@/data/bus/shapes';
+import { toBase64 } from '@/utils/file';
 import { useUploadFile } from '@/utils/file';
 import { isImage } from '@/utils/reg';
 export const uploadFile = async () => {

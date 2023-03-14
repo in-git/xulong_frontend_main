@@ -41,7 +41,7 @@
 </template>
 
 <script setup lang="ts">
-import UserInfo from "@/modules/header/UserInfo.vue";
+import UserInfo from "@/views/paint/modules/header/UserInfo.vue";
 import { getToken } from "@/store/utils/user";
 import { getUserInfo } from "@/store/utils/user";
 import { showLogin, showUserInfo } from "./bus";

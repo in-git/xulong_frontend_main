@@ -1,5 +1,5 @@
-import { setNickname } from './../store/utils/user';
-import { shapeList } from './../data/bus/shapes';
+import { setNickname } from '@/store/utils/user';
+import { shapeList } from '@/data/bus/shapes';
 import { ref } from 'vue';
 import { listResolution } from '@/api/service/device';
 import { setStageInfo, setStageSize, stageConfig } from '@/data/bus/stage';

@@ -1,9 +1,10 @@
 <template>
   <div>
-    <ContainerVue />
+    <ContainerVue/>
   </div>
 </template>
 
 <script lang="ts" setup>
-import ContainerVue from "./layout/ContainerVue.vue";
+import ContainerVue from '@/views/paint/layout/ContainerVue.vue';
+
 </script>

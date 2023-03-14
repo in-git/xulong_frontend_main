@@ -17,12 +17,12 @@
 <script setup lang="ts">
 import { computed, markRaw, onMounted, ref, watch } from "vue";
 import { addRightNav, getRightNav, interchange } from "@/store/utils/system";
-import tabbar from "@/modules/components/tabbar/index.vue";
+import tabbar from "@/views/paint/modules/components/tabbar/index.vue";
 import {
   setRightComponent,
   tabbarRightComponent,
   tabbarRightIndex,
-} from "@/modules/components/tabbar/bus";
+} from "@/views/paint/modules/components/tabbar/bus";
 /**
  * todo: 根据索引设置组件
  *

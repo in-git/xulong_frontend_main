@@ -15,11 +15,11 @@
 <script setup lang="ts">
 import { addLeftNav, getLeftNav, interchange } from "@/store/utils/system";
 import { ref, markRaw, computed, onMounted } from "vue";
-import tabbar from "@/modules/components/tabbar/index.vue";
+import tabbar from "@/views/paint/modules/components/tabbar/index.vue";
 import {
   tabbarLeftComponent,
   setLeftComponent,
-} from "@/modules/components/tabbar/bus";
+} from "@/views/paint/modules/components/tabbar/bus";
 import { INavType } from "@/interface/component/ITabbar";
 
 onMounted(() => {

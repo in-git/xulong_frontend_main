@@ -25,8 +25,9 @@
 </template>
 
 <script setup lang="ts">
+import ContentVue from "@/views/paint/modules/container/ContentVue.vue";
+
 import HeaderVue from "./HeaderVue.vue";
-import ContentVue from "../modules/container/ContentVue.vue";
 import PreviewVue from "./PreviewVue.vue";
 import SidebarVue from "./SidebarVue.vue";
 import PropsVue from "./PropsVue.vue";
@@ -53,15 +54,6 @@ if (storeToRefs(systemStore()).showTips.value) {
   showNotepad("快捷键提示", tips);
   toggleTips(false);
 }
-</script>
-<script lang="ts">
-import { components } from "@/components/index";
-
-export default {
-  component: {
-    ...components,
-  },
-};
 </script>
 <style lang="scss" scoped>
 .container-layout {

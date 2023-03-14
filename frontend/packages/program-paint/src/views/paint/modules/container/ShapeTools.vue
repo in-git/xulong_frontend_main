@@ -22,7 +22,6 @@
 </template>
 
 <script setup lang="ts">
-import { showLogin, showPreview } from "@/layout/bus";
 import { getUserInfo } from "@/store/utils/user";
 
 import {
@@ -36,7 +35,7 @@ import { createRect } from "@/store/events/shape.create";
 import { reactive } from "vue";
 import { IType } from "@/interface/shape/IStage";
 import { mediaPlugin } from "@/plugins/media";
-import { dynamicShapeConfig } from "@/plugins/dynamic-shape";
+import { showLogin, showPreview } from '@/views/paint/layout/bus';
 
 /**
  * todo: 选择触发

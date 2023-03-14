@@ -50,9 +50,9 @@ import { downloadText } from "@/utils/utils";
 import { nanoid } from "nanoid";
 import { ref } from "vue";
 import { tips } from "@/data/system/tips";
-import ListHorizontal from "@/modules/components/list-horizontal/ListHorizontal.vue";
-import IconListVue from "@/modules/components/icon-list/IconList.vue";
-import ComfirmBox from "@/modules/components/comfirm-box/ComfirmBox.vue";
+import ListHorizontal from "@/views/paint/modules/components/list-horizontal/ListHorizontal.vue";
+import IconListVue from "@/views/paint/modules/components/icon-list/IconList.vue";
+import ComfirmBox from "@/views/paint/modules/components/comfirm-box/ComfirmBox.vue";
 import { commandConfig, setCommand } from '@/plugins/command';
 const comfirmBox = ref({
   show: false,
