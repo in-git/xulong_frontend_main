@@ -122,7 +122,7 @@
             <div class="flex justify-between align-center">
               <span>id</span>
               <span>
-                <el-progress style="width: 200px" value="100"></el-progress>
+                <el-progress style="width: 100px" :percentage="50"></el-progress>
               </span>
             </div>
           </li>
@@ -151,9 +151,11 @@ export default {};
   border-radius: 12px;
 
   .variation {
+    overflow-x: auto;
     ul {
       column-gap: 42px;
       display: grid;
+      flex-wrap: wrap;
       grid-template-columns: repeat(6, 126px);
       grid-template-rows: repeat(2, 1fr);
       justify-content: center;
@@ -181,8 +183,6 @@ export default {};
 .home-page {
   height: calc(100vh - 82px);
   background-color: #dbf0ef;
-  .page-bottom {
-  }
 
   .bottom-right {
     background-color: white;
