@@ -2,7 +2,7 @@ import Vue from "vue";
 
 import Cookies from "js-cookie";
 
-import Element from "element-ui";
+// import Element from "element-ui";
 import "./assets/styles/element-variables.scss";
 
 import "@/assets/styles/index.scss"; // global css
@@ -27,9 +27,10 @@ import {
   download,
   handleTree,
 } from "@/utils/ruoyi";
-
+import ElementUI from "./elementui/components"
 
 import "in-less";
+
 import VueHotkey from "v-hotkey";
 import { i18n } from './i18n'
 
@@ -38,9 +39,9 @@ import Pagination from "@/components/Pagination";
 // 自定义表格工具扩展
 import RightToolbar from "@/components/RightToolbar";
 // import locale from 'element-ui/lib/locale/lang/zh-CN'
-import VueDraggableResizable from "vue-draggable-resizable";
+// import VueDraggableResizable from "vue-draggable-resizable";
 import "vue-draggable-resizable/dist/VueDraggableResizable.css";
-Vue.component("vue-draggable-resizable", VueDraggableResizable);
+// Vue.component("vue-draggable-resizable", VueDraggableResizable);
 
 // 全局方法挂载
 Vue.prototype.getDicts = getDicts;
@@ -81,7 +82,7 @@ Vue.use(VueHotkey);
  * please remove it before going online! ! !
  */
 
-Vue.use(Element, {
+Vue.use(ElementUI, {
   size: Cookies.get("size") || "mini", // set element-ui default size
   // locale
 });

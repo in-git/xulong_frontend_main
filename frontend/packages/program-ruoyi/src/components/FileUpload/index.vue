@@ -15,12 +15,12 @@
       :data="data"
     >
       <div class="flex flex-col">
-        <el-image
+        <!-- <el-image
           :src="require('@/assets/images/folder.svg')"
           fit="fill"
           :lazy="true"
           style="height: 140px"
-        ></el-image>
+        ></el-image> -->
         <!-- 上传按钮 -->
         <el-button size="mini" type="primary">{{ tc["选取文件"] }}</el-button>
       </div>

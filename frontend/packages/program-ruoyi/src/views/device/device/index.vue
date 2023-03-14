@@ -514,11 +514,6 @@
                 class="has-binded flex-s text-gray"
               >
                 <div class="text-center">
-                  <img
-                    src="@/assets/images/layout.svg"
-                    alt="layout"
-                    width="100"
-                  >
                   <div class="mt-4 text-16 text-black text-bold">
                     {{ t["在左侧选择模板进行预览"] }}
                   </div>
