@@ -117,8 +117,8 @@
           </div>
           <div class="cursor-pointer">More</div>
         </div>
-        <ul class="low-battery flex-1">
-          <li>
+        <ul class="low-battery flex-1" v-if="lowBatteryList.length > 0">
+          <li v-for="item in lowBatteryList">
             <div class="flex justify-between align-center">
               <span>id</span>
               <span>
@@ -139,21 +139,27 @@
 import {
   getPriceTagChange,
   getPullList,
-  getPriceTagStatus,
+  homeState,
   getStationStatus,
 } from "@/api/index";
+import { getPowerState } from "../api/priceTag/priceTag";
 export default {
   data() {
     return {
       frequency: [],
+      lowBatteryList: [],
     };
   },
-  async mounted() {
-    this.getFrequency();
-    this.pullList();
-    this.getStationStatus();
+  mounted() {
+    // this.getFrequency();
+    // this.pullList();
+    // this.getStationStatus();
   },
   methods: {
+    async getPowerState() {
+      var result = await getPowerState();
+      this.lowBatteryList = result.data;
+    },
     async getFrequency() {
       /* 价签变动频率 */
       var price = await getPriceTagChange();

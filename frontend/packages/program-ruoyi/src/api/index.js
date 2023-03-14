@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-//价签调频
+// 价签调频
 export function getPriceTagChange() {
   return request({
     url: '/home/stat/priceTagChange',
@@ -8,7 +8,7 @@ export function getPriceTagChange() {
   })
 }
 
-//下发队列
+// 下发队列
 export function getPullList() {
   return request({
     url: '/home/stat/pullList',
@@ -16,7 +16,7 @@ export function getPullList() {
   })
 }
 
-//价签状态
+// 价签状态
 export function getPriceTagStatus() {
   return request({
     url: '/home/stat/priceTagStatus',
@@ -24,7 +24,15 @@ export function getPriceTagStatus() {
   })
 }
 
-//充值和提现
+// 首页信息
+export function homeState() {
+  return request({
+    url: '/v2/sys/api/state',
+    method: 'get'
+  })
+}
+
+// 充值和提现
 export function getStationStatus() {
   return request({
     url: '/home/stat/stationStatus',
