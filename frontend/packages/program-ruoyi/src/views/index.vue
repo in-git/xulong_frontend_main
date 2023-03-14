@@ -62,7 +62,7 @@
         </div>
         <div class="card-body text-white flex gc-4 text-center">
           <div class="flex-1 bg-red p-4 card-content flex flex-col h-100">
-            <div>待更新</div>
+            <div>更新中</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span class="text-48 mr-4">50</span>
@@ -151,7 +151,7 @@ export default {
     };
   },
   mounted() {
-    // this.getFrequency();
+    this.getFrequency();
     // this.pullList();
     // this.getStationStatus();
   },
