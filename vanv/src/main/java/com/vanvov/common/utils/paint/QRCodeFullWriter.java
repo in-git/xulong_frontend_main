@@ -91,7 +91,7 @@ public class QRCodeFullWriter implements Writer {
                 }
             }
             // 生成二维码
-            QRCode code = Encoder.encode(contents, errorLevel == null ? ErrorCorrectionLevel.H : errorLevel, hints);
+            QRCode code = Encoder.encode(contents, errorLevel == null ? ErrorCorrectionLevel.L : errorLevel, hints);
             // 读取二维码矩阵数据
             ByteMatrix input = code.getMatrix();
             if (input == null) {

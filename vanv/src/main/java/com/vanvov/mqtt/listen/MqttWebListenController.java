@@ -33,11 +33,11 @@ public class MqttWebListenController {
 
         log.info("{}发生事件{}", station, action);
         if ("client.connected".equals(action)) { //上线
-            iEptStationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.ON_LINE.getValue()).eq(EptStation::getStationNum, station).update();
+            iEptStationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.ON_LINE).eq(EptStation::getStationNum, station).update();
             return;
         }
         if ("client.disconnected".equals(action)) { //离线
-            iEptStationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.OFF_LINE.getValue()).eq(EptStation::getStationNum, station).update();
+            iEptStationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.OFF_LINE).eq(EptStation::getStationNum, station).update();
         }
     }
 }

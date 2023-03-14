@@ -2,10 +2,11 @@ package com.vanvov.modules.common.service;
 
 
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
+import com.vanvov.modules.common.domain.EptRenderCache;
+import com.vanvov.modules.common.domain.EptRenderResult;
+import com.vanvov.modules.common.domain.EptTemplateBytes;
+import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
-import com.vanvov.modules.template.json.EptRenderCache;
-import com.vanvov.modules.template.json.EptTemplateBytes;
-import com.vanvov.modules.template.json.EptTemplateJson;
 
 import java.awt.image.BufferedImage;
 import java.util.List;
@@ -21,14 +22,14 @@ public interface IModuleService {
     /**
      * 像素分离
      *
-     * @param id     价签ID
      * @param bytes  图源
      * @param width  宽度
      * @param height 高度
      * @param degree 翻转
      * @param color  颜色
+     * @param id     价签ID
      */
-    String[] extractPixels(Long id, List<EptTemplateBytes> bytes, int width, int height, int degree, String color);
+    Map<Long, EptRenderResult> extractPixels(List<EptTemplateBytes> bytes, int width, int height, int degree, String color, Long... id);
 
     /**
      * 渲染模板各组件

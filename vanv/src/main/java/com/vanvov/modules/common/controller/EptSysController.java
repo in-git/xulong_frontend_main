@@ -10,20 +10,19 @@ import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
+import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
 import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.constraints.NotNull;
@@ -45,7 +44,9 @@ import java.util.*;
 @RestController
 @RequestMapping("/v2/sys/api")
 public class EptSysController {
-    public final LanguageISO languageISO;
+    private final LanguageISO languageISO;
+
+    private final RedisCacheService redisCacheService;
 
     @PreAuthorize("@ss.hasPermi('admin')")
     @SuccessHandle
@@ -185,5 +186,39 @@ public class EptSysController {
         BufferedImage cache = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         ShakeRGB.floydSteinberg(image, cache, color);
         return ImgUtil.toBase64DataUri(cache, "bmp");
+    }
+
+    /**
+     * @param keyword 键
+     */
+    @SuccessHandle
+    @GetMapping("redis")
+    public Object getRedis(String keyword) {
+        if (StringUtils.isBlank(keyword)) return "";
+        String value = redisCacheService.getObjectCache(RedisKey.CLIENT_REDIS + keyword);
+        return value == null ? "" : value;
+    }
+
+    /**
+     * @param keyword 键
+     */
+    @SuccessHandle
+    @GetMapping("redis/{keyword}")
+    public Object delRedis(@PathVariable("keyword") String keyword) {
+        if (StringUtils.isBlank(keyword)) return false;
+        redisCacheService.deleteObject(RedisKey.CLIENT_REDIS + keyword);
+        return true;
+    }
+
+    /**
+     * @param object 内容
+     */
+    @SuccessHandle
+    @PostMapping("redis")
+    public Object setRedis(@RequestBody JSONObject object) {
+        String keyword = object.getString("keyword");
+        if (StringUtils.isBlank(keyword)) return false;
+        redisCacheService.setObjectCache(RedisKey.CLIENT_REDIS + keyword, object.getString("content"));
+        return true;
     }
 }

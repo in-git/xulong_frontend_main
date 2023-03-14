@@ -136,17 +136,6 @@ const allShapeNav = reactive([
       createText();
     },
   },
-  {
-    icon: "file-earmark-font-fill",
-    title: "动态字段",
-    showIcon: false,
-    type: IType.DTEXT,
-    hotkey: "ALT + Q",
-    showSubItems: false,
-    event() {
-      dynamicShapeConfig.value = true;
-    },
-  },
 ]);
 </script>
 

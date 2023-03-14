@@ -1,4 +1,4 @@
-package com.vanvov.modules.template.json;
+package com.vanvov.modules.common.domain;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -11,27 +11,23 @@ import lombok.NoArgsConstructor;
  * @description
  * @date 2022/12/14
  */
+@Deprecated
 @NoArgsConstructor
 @Data
 public class EptBarCode {
-    /**
-     * 背景色
-     */
-    @JSONField(name = "bgcolor")
-    @JsonProperty("bgcolor")
-    private String bgColor;
-    /**
-     * 是否绘制文本
-     */
-    @JSONField(name = "showText")
-    @JsonProperty("showText")
-    private boolean showText;
     /**
      * 条码文本
      */
     @JSONField(name = "bartext")
     @JsonProperty("bartext")
     private String barText;
+    /**
+     * 背景色
+     */
+    @JSONField(name = "bgcolor")
+    @JsonProperty("bgcolor")
+    private String bgColor;
+
     /**
      * 前景色
      */
@@ -50,10 +46,4 @@ public class EptBarCode {
     @JSONField(name = "h")
     @JsonProperty("h")
     private int height;
-    /**
-     * 边距/补白
-     */
-    @JSONField(name = "margin")
-    @JsonProperty("margin")
-    private int margin;
 }

@@ -73,6 +73,11 @@ public class EptPriceTag implements Serializable {
     private String tagModel;
 
     /**
+     * 绑定模式(0自动 1手动)
+     */
+    private String bindMode;
+
+    /**
      * 绑定时间
      */
     private Date bindingTime;

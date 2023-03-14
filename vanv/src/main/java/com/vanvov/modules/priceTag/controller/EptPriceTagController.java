@@ -16,6 +16,10 @@ import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.domain.EptAttribute;
+import com.vanvov.modules.common.domain.EptCanvas;
+import com.vanvov.modules.common.domain.EptTemplateBytes;
+import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.mqtt.topic.FlashLight;
 import com.vanvov.modules.common.service.ExcelCommonService;
 import com.vanvov.modules.common.service.IModuleService;
@@ -34,10 +38,6 @@ import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
-import com.vanvov.modules.template.json.EptCanvas;
-import com.vanvov.modules.template.json.EptElement;
-import com.vanvov.modules.template.json.EptTemplateBytes;
-import com.vanvov.modules.template.json.EptTemplateJson;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.mqtt.client.MqttService;
 import io.swagger.annotations.Api;
@@ -245,7 +245,7 @@ public class EptPriceTagController {
         String deviceColor = canvas.getDeviceColor();
         // 最大允许的尺寸
         int maxSize = (canvas.getWidth() > canvas.getHeight() ? canvas.getWidth() : canvas.getHeight()) * 2;
-        List<EptElement> list = json.getTemplateList();
+        List<EptAttribute> list = json.getAttributes();
 
         List<EptTemplateBytes> shareElements = ImageDrawUtils.drawShareElements(list, maxSize, deviceColor);
         List<EptTemplateBytes> dynamicElements = ImageDrawUtils.drawDynamicElements(list, obj, maxSize, deviceColor);
@@ -356,6 +356,14 @@ public class EptPriceTagController {
     public Object saveAndSend(@RequestBody EptPriceTagVo vo) {
         iEptPriceTagService.bind(vo);
         return "SUCCESS";
+    }
+
+    @ApiOperation("价签电量提醒")
+    @SuccessHandle
+    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
+    @GetMapping("/powerState")
+    public Object tagPowerState() {
+        return iEptPriceTagService.powerState(new EptPriceTag());
     }
 
     @SuccessHandle(1)

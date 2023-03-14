@@ -11,13 +11,13 @@ import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.domain.*;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.template.domain.EptTemplate;
-import com.vanvov.modules.template.json.*;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
@@ -117,8 +117,8 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         // 公共渲染部分
         List<EptTemplateBytes> eptTemplateBytes = templateBytes.stream().filter(t -> !t.getType().contains("d-")).collect(Collectors.toList());
         // 动态元素
-        List<EptElement> elements = Optional.ofNullable(value.getTemplateList()).map(t -> t.stream().filter(t1 -> t1.getType().contains("d-")).collect(Collectors.toList())).orElse(Collections.emptyList());
-        EptRenderCache renderCache = new EptRenderCache(eptTemplateBytes, elements, canvas.getWidth(), canvas.getHeight(), canvas.getDeviceColor(), template.getTemplateResolution());
+        List<EptAttribute> attributes = Optional.ofNullable(value.getAttributes()).map(t -> t.stream().filter(t1 -> t1.getType().contains("d-")).collect(Collectors.toList())).orElse(Collections.emptyList());
+        EptRenderCache renderCache = new EptRenderCache(eptTemplateBytes, attributes, canvas.getWidth(), canvas.getHeight(), canvas.getDeviceColor(), template.getTemplateResolution());
         // 通过模版查找待渲染的价签
         List<EptPriceTag> tags = iModuleService.relationTagList(EptPriceTag::getTemplateId, id);
         Map<Long, Map<String, Object>> goodsList = iModuleService.relationGoodsList(tags);

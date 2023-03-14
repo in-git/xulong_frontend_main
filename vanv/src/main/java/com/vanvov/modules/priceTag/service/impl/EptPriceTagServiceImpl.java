@@ -154,4 +154,26 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         }
         return result ? tags.size() : 0;
     }
+
+    /**
+     * 电量提醒
+     *
+     * @param t 参数集
+     */
+    @GenParamValue(scope = true)
+    @Override
+    public List<Map<String, Object>> powerState(EptPriceTag t) {
+        List<EptPriceTag> list = lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStatus, EptPriceTag::getPower, EptPriceTag::getLastOnlineTime).eq(EptPriceTag::getDeptId, t.getDeptId()).lt(EptPriceTag::getPower, 30).list();
+        if (list.size() > 0) {
+            return list.stream().map(tag -> {
+                Map<String, Object> m = new HashMap<>();
+                m.put("tagCode", tag.getTagCode());
+                m.put("power", tag.getPower());
+                m.put("status", tag.getStatus());
+                m.put("lastOnlineTime", tag.getLastOnlineTime());
+                return m;
+            }).collect(Collectors.toList());
+        }
+        return Collections.emptyList();
+    }
 }

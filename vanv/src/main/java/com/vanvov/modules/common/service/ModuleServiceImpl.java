@@ -10,11 +10,14 @@ import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
+import com.vanvov.common.enums.OnlineStatus;
+import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
+import com.vanvov.modules.common.domain.*;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.GoodsUtils;
@@ -32,7 +35,6 @@ import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
-import com.vanvov.modules.template.json.*;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.AllArgsConstructor;
@@ -113,7 +115,7 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     /**
-     * @param id     价签ID
+     * @param ids    价签ID
      * @param bytes  图源
      * @param width  宽度
      * @param height 高度
@@ -121,8 +123,8 @@ public class ModuleServiceImpl implements IModuleService {
      * @param color  颜色
      */
     @Override
-    public String[] extractPixels(Long id, List<EptTemplateBytes> bytes, int width, int height, int degree, String color) {
-        if (bytes == null || bytes.size() == 0) return new String[0];
+    public Map<Long, EptRenderResult> extractPixels(List<EptTemplateBytes> bytes, int width, int height, int degree, String color, Long... ids) {
+        if (bytes == null || bytes.size() == 0) return new HashMap<>();
         // 翻转
         final boolean rotate = degree != 0;
         // 颜色
@@ -195,18 +197,22 @@ public class ModuleServiceImpl implements IModuleService {
         });
 
         String pre = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
-        String relativePath = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), id, ImageDrawUtils.IMAGE_FORMAT, image, VanvConfig.getProfile());
-        String src = pre + relativePath;
-
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < cache.length; i++) {
-            String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), String.format("%s_%d", id, i + 1), ImageDrawUtils.IMAGE_FORMAT, cache[i], VanvConfig.getProfile());
-            builder.append(pre).append(str);
-            if (i < cache.length - 1) {
-                builder.append("#");
+        Map<Long, EptRenderResult> r = new HashMap<>();
+        for (Long id : ids) {
+            EptRenderResult t = new EptRenderResult();
+            t.setSrc(FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), id, ImageDrawUtils.IMAGE_FORMAT, image, VanvConfig.getProfile()));
+            StringBuilder builder = new StringBuilder();
+            for (int i = 0; i < cache.length; i++) {
+                String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), String.format("%s_%d", id, i + 1), ImageDrawUtils.IMAGE_FORMAT, cache[i], VanvConfig.getProfile());
+                builder.append(pre).append(str);
+                if (i < cache.length - 1) {
+                    builder.append("#");
+                }
             }
+            t.setPhoto(builder.toString());
+            r.put(id, t);
         }
-        return new String[]{src, builder.toString()};
+        return r;
     }
 
     /**
@@ -220,13 +226,22 @@ public class ModuleServiceImpl implements IModuleService {
         EptCanvas canvas = value.getStage();
         if (canvas == null) throw new CustomException("template config not be null!");
         // 绘制元素
-        List<EptElement> elementList = Optional.ofNullable(value.getTemplateList()).map(t -> t.stream().filter(t1 -> !t1.getType().equals("d-image")).collect(Collectors.toList())).orElse(Collections.emptyList());
-        if (elementList.isEmpty()) return func.apply(Collections.emptyList());
+        List<EptAttribute> attributes = Optional.ofNullable(value.getAttributes()).map(t -> t.stream().filter(EptAttribute::isShow).filter(t1 -> !t1.getType().equals("d-image")).collect(Collectors.toList())).orElse(Collections.emptyList());
+        if (attributes.isEmpty()) return func.apply(Collections.emptyList());
         // 渲染各个子组件
         try {
             // 最大允许的尺寸
             int maxSize = (canvas.getWidth() > canvas.getHeight() ? canvas.getWidth() : canvas.getHeight()) * 2;
-            List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(elementList, maxSize, canvas.getDeviceColor());
+            // 设备颜色
+            String deviceColor = canvas.getDeviceColor();
+            Map<String, Object> obj = Optional.ofNullable(canvas.getGoodsId()).map(t -> goodsMapper.selectOne(new LambdaQueryWrapper<EptGoods>().eq(EptGoods::getGoodsId, canvas.getGoodsId()))).map(goodsUtils::goodsExpands).orElse(new HashMap<>());
+            List<EptTemplateBytes> templateBytes;
+            if (obj.size() == 0) {
+                templateBytes = ImageDrawUtils.drawElements(attributes, maxSize, deviceColor);
+            } else {
+                templateBytes = ImageDrawUtils.drawShareElements(attributes, maxSize, deviceColor);
+                templateBytes.addAll(ImageDrawUtils.drawDynamicElements(attributes, obj, maxSize, deviceColor));
+            }
             return func.apply(templateBytes);
         } finally {
             System.gc();
@@ -388,7 +403,7 @@ public class ModuleServiceImpl implements IModuleService {
         // 签编码
         queue.setTagCode(tag.getTagCode());
         // 设置待更新
-        queue.setStatus(QueueStatus.READY.getValue());
+        queue.setStatus(QueueStatus.READY);
         // 下发商品ID
         queue.setGoodsId((Long) goods.get("goodsId"));
         // 下发条码
@@ -422,16 +437,27 @@ public class ModuleServiceImpl implements IModuleService {
         topic.setStatus((byte) 0);
 
         redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + queueId, topic, 1, TimeUnit.HOURS);
-        if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
-            // 设置状态为更新中
-            queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.SENDING.getValue()).eq(EptSendQueue::getQueueId, queueId).update();
-            log.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
-            String tagCode = topic.getTagCode();
-            if (redisCacheService.increment(RedisKey.TAG_COUNT + tagCode)) {
-                log.info("[TASK] 价签:{} 下发次数加入redis统计", tagCode);
+
+        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptPriceTag::getTagId).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).eq(EptPriceTag::getTagId, tag.getTagId());
+        // 判断价签是否在线
+        if (priceTagMapper.selectCount(wrapper) > 0) {
+            if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
+                // 设置状态为更新中
+                queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.SENDING).eq(EptSendQueue::getQueueId, queueId).update();
+                log.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
+                String tagCode = topic.getTagCode();
+                if (redisCacheService.increment(RedisKey.TAG_COUNT + tagCode)) {
+                    log.info("[TASK] 价签:{} 下发次数加入redis统计", tagCode);
+                }
+            } else {
+                // 消息发送失败
+                queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, queueId).update();
+                log.error("[TASK] 价签刷新下发失败: {}", topic);
             }
         } else {
-            log.error("[TASK] 价签刷新下发失败: {}", topic);
+            // 价签不在线
+            queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getErr, QueueError.OFFLINE).eq(EptSendQueue::getQueueId, queueId).update();
         }
     }
 
@@ -460,39 +486,54 @@ public class ModuleServiceImpl implements IModuleService {
         final int maxSize = Math.max(width, height) * 2;
         final String deviceColor = renderCache.getDeviceColor();
         // 动态组件
-        final List<EptElement> elements = renderCache.getElements();
+        final List<EptAttribute> elements = renderCache.getAttributes();
         // 静态组件
         final List<EptTemplateBytes> list = renderCache.getTemplateBytes();
         // 查询基站
         final Map<Long, EptStation> mStation = relationStationList(tags);
         // 旋转角度
         final int degree = degree(renderCache.getResolution());
-        // 异步渲染并下发
-        executorService.schedule(() -> tags.stream().filter(t -> mGoods.containsKey(t.getGoodsId())).forEach(t -> {
-            Map<String, Object> obj = mGoods.get(t.getGoodsId());
-            try {
-                List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawDynamicElements(elements, obj, maxSize, deviceColor);
-                templateBytes.addAll(list);
-                String[] strings = extractPixels(t.getTagId(), templateBytes, width, height, degree, deviceColor);
-                if (strings.length == 0) return;
-                EptPriceTag tag = new EptPriceTag();
-                tag.setTagId(t.getTagId());
-                tag.setImgSrc(strings[0]);
-
-                if (priceTagMapper.updateById(tag) == 0) {
-                    log.error("[QUEUE] {} 价签更新失败", t.getTagCode());
-                    return;
-                }
-                if (!mStation.containsKey(t.getStationId())) {
-                    log.error("[QUEUE] {} 价签未绑定基站", t.getTagCode());
-                    return;
-                }
-                String num = mStation.get(t.getStationId()).getStationNum();
-                sendQueue(t, obj, num, strings[1]);
-            } catch (WriterException e) {
-                throw new CustomException("渲染价签错误");
+        // 按商品分组
+        for (Map.Entry<Long, List<EptPriceTag>> entry : tags.stream().collect(Collectors.groupingBy(EptPriceTag::getGoodsId)).entrySet()) {
+            Map<String, Object> obj = mGoods.get(entry.getKey());
+            // 商品数据为空
+            if (obj == null || obj.isEmpty()) {
+                continue;
             }
-        }), 100, TimeUnit.MILLISECONDS);
+            // 异步渲染并下发
+            executorService.schedule(() -> {
+                // 所有关联价签
+                List<EptPriceTag> values = entry.getValue();
+                try {
+                    List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawDynamicElements(elements, obj, maxSize, deviceColor);
+                    templateBytes.addAll(list);
+
+                    Map<Long, EptRenderResult> map = extractPixels(templateBytes, width, height, degree, deviceColor, values.stream().map(EptPriceTag::getTagId).collect(Collectors.toList()).toArray(Long[]::new));
+                    if (map.size() == 0) return;
+                    // 下发
+                    for (EptPriceTag tag : values) {
+                        EptRenderResult r = map.get(tag.getTagId());
+                        if (r != null) {
+                            EptPriceTag t = new EptPriceTag();
+                            t.setTagId(tag.getTagId());
+                            t.setImgSrc(r.getSrc());
+                            if (priceTagMapper.updateById(t) > 0) {
+                                if (!mStation.containsKey(tag.getStationId())) {
+                                    log.error("[QUEUE] {} 价签未绑定基站", tag.getTagCode());
+                                    continue;
+                                }
+                                String num = mStation.get(tag.getStationId()).getStationNum();
+                                sendQueue(tag, obj, num, r.getPhoto());
+                            } else {
+                                log.error("[QUEUE] {} 价签更新失败", tag.getTagCode());
+                            }
+                        }
+                    }
+                } catch (WriterException e) {
+                    throw new CustomException("渲染价签错误");
+                }
+            }, 100, TimeUnit.MILLISECONDS);
+        }
     }
 
 
@@ -523,14 +564,14 @@ public class ModuleServiceImpl implements IModuleService {
                     EptCanvas canvas = value.getStage();
                     // 最大允许的尺寸
                     int maxSize = (canvas.getWidth() > canvas.getHeight() ? canvas.getWidth() : canvas.getHeight()) * 2;
-                    List<EptElement> elements = value.getTemplateList();
-                    List<EptElement> elementList = elements.stream().filter(t -> !t.getType().contains("d-")).collect(Collectors.toList());
+                    List<EptAttribute> attributes = value.getAttributes();
+                    List<EptAttribute> elementList = attributes.stream().filter(t -> !t.getType().contains("d-")).collect(Collectors.toList());
                     // 静态组件
                     try {
                         List<EptTemplateBytes> eptTemplateBytes = ImageDrawUtils.drawElements(elementList, maxSize, canvas.getDeviceColor());
                         // 动态元素
-                        elements = Optional.ofNullable(value.getTemplateList()).map(t -> t.stream().filter(t1 -> t1.getType().contains("d-")).collect(Collectors.toList())).orElse(Collections.emptyList());
-                        EptRenderCache renderCache = new EptRenderCache(eptTemplateBytes, elements, canvas.getWidth(), canvas.getHeight(), canvas.getDeviceColor(), template.getTemplateResolution());
+                        attributes = Optional.ofNullable(value.getAttributes()).map(t -> t.stream().filter(EptAttribute::isShow).filter(t1 -> t1.getType().contains("d-")).collect(Collectors.toList())).orElse(Collections.emptyList());
+                        EptRenderCache renderCache = new EptRenderCache(eptTemplateBytes, attributes, canvas.getWidth(), canvas.getHeight(), canvas.getDeviceColor(), template.getTemplateResolution());
                         // 渲染
                         renderQueue(renderCache, entry.getValue(), mGoods);
                     } catch (WriterException e) {

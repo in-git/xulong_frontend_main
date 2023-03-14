@@ -12,6 +12,7 @@
         <result property="stationId" column="station_id"/>
         <result property="tagColor" column="tag_color"/>
         <result property="bindingTime" column="binding_time"/>
+        <result property="bindMode" column="bind_mode"/>
         <result property="lastUpdateTime" column="last_update_time"/>
         <result property="lastOnlineTime" column="last_online_time"/>
         <result property="status" column="status"/>
@@ -51,8 +52,8 @@
     <sql id="selectEptPriceTagVo">
         tag_id
         , tag_code , goods_id , template_id , mac , resolution_id , station_id , tag_color , tag_model , binding_time ,
-        last_update_time , last_online_time , status , create_by , create_time , rssi , remark , refresh_times , img_src
-        , soc , power, rate , fw_version, dept_id , centigrade
+        bind_mode , last_update_time , last_online_time , status , create_by , create_time , rssi , remark ,
+        refresh_times , img_src , soc , power, rate , fw_version, dept_id , centigrade
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
