@@ -39,7 +39,7 @@ public class MQStationInfoHandler implements MqttMessageHandler {
         }
         long count = stationService.lambdaQuery().eq(EptStation::getStationNum, object.getStationNum()).count();
         if (count == 0) {
-            log.warn("基站[" + object.getStationNum() + "]不存在或更新错误", object);
+            log.warn("未知基站[" + object.getStationNum() + "]", object);
             object.setTime(new Date());
             redisCache.setCacheMapValue(RedisKey.STATION_NEWS, object.getStationNum(), object);
             return;

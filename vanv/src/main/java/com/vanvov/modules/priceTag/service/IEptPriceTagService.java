@@ -4,6 +4,9 @@ import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 
+import java.util.List;
+import java.util.Map;
+
 /**
  * @author vanv
  * @version 1.0
@@ -24,4 +27,11 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      * @param bytes 字节流
      */
     int bachBind(byte[] bytes);
+
+    /**
+     * 电量提醒
+     *
+     * @param t 参数集
+     */
+    List<Map<String, Object>> powerState(EptPriceTag t);
 }

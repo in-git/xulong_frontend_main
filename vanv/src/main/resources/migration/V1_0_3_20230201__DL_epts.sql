@@ -170,6 +170,7 @@ CREATE TABLE `ept_price_tag` (
   `tag_color` varchar(15) NOT NULL COMMENT '价签颜色',
   `tag_model` varchar(20) DEFAULT NULL COMMENT '价签型号',
   `rssi` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT '信号强度（0-100）',
+  `bind_mode` char(1) DEFAULT '0' COMMENT '绑定模式(0自动 1手动)',
   `binding_time` datetime DEFAULT NULL COMMENT '绑定时间',
   `last_update_time` datetime DEFAULT NULL COMMENT '最近刷新时间',
   `last_online_time` datetime DEFAULT NULL COMMENT '最后在线时间',

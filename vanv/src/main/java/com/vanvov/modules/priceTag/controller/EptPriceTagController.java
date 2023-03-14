@@ -358,6 +358,14 @@ public class EptPriceTagController {
         return "SUCCESS";
     }
 
+    @ApiOperation("价签电量提醒")
+    @SuccessHandle
+    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
+    @GetMapping("/powerState")
+    public Object tagPowerState() {
+        return iEptPriceTagService.powerState(new EptPriceTag());
+    }
+
     @SuccessHandle(1)
     @ApiOperation("价签闪灯")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
