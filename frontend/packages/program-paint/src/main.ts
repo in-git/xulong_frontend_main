@@ -6,6 +6,7 @@ import directives from "./directives/index"
 import MyComponents from "@/components/index"
 import plugins from "./plugins"
 import { setCommand } from './plugins/command';
+import router from './router/index'
 import "in-less";
 import "@/assets/style/index.scss";
 import 'normalize.css/normalize.css'
@@ -22,6 +23,7 @@ app.config.errorHandler = (err: any) => {
 pinia.use(piniaPluginPersistedstate);
 
 app.use(MyComponents)
+app.use(router)
 app.use(plugins)
 app.use(directives)
 app.use(pinia);

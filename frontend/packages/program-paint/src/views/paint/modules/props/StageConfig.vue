@@ -99,7 +99,6 @@ import {
   setChildCenter,
   setGhostHandle,
   setPerfectScale,
-  setStageInfo,
   setStageSize,
   stageConfig,
 } from "@/data/bus/stage"
