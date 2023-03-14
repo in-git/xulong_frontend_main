@@ -15,12 +15,14 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
 import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.service.HomeService;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -40,10 +42,12 @@ import java.util.*;
  * @date 2022/12/16
  */
 @Slf4j
-@RequiredArgsConstructor
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 @RequestMapping("/v2/sys/api")
 public class EptSysController {
+    private final HomeService homeService;
+
     private final LanguageISO languageISO;
 
     private final RedisCacheService redisCacheService;
@@ -186,6 +190,15 @@ public class EptSysController {
         BufferedImage cache = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         ShakeRGB.floydSteinberg(image, cache, color);
         return ImgUtil.toBase64DataUri(cache, "bmp");
+    }
+
+    /**
+     * 首页统计
+     */
+    @SuccessHandle
+    @GetMapping("state")
+    public Object homeState() {
+        return homeService.homeState();
     }
 
     /**

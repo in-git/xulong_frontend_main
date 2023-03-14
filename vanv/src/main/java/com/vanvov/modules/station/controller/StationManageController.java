@@ -58,5 +58,4 @@ public class StationManageController {
     public Object bind(@RequestBody JSONObject obj) {
         return stationService.bind(obj.getString("stationNum"), obj.getString("tagCode"));
     }
-
 }
