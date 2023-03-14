@@ -151,7 +151,7 @@ export default [
       /* 二维码相关配置 */
       qrConfig: {
         text: "www.baidu.cn",
-        size: 100,
+        size: 50,
         bgcolor: "white",
         textColor: "black",
         margin: 0,

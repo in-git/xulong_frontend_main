@@ -259,7 +259,7 @@
             v-if="scope.row.imgSrc"
           >
           </el-image> -->
-          <img       v-if="scope.row.imgSrc" :src="scope.row.imgSrc" height="60px" alt="">
+          <img       v-if="scope.row.imgSrc" :src="scope.row.imgSrc" height="80px" class="w-100">
           <span v-else>{{ t["没有图片"] }}</span>
         </template>
       </el-table-column>
