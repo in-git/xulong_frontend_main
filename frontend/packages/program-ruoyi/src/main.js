@@ -27,7 +27,7 @@ import {
   download,
   handleTree,
 } from "@/utils/ruoyi";
-import ElementUI from "./elementui/components"
+import ElementUI from "element-ui"
 
 import "in-less";
 

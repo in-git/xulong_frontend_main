@@ -16,6 +16,13 @@ export function getPriceTag(tagId) {
     method: "get",
   });
 }
+// 查询价签管理详细
+export function getPowerState() {
+  return request({
+    url: "/priceTag/priceTag/powerState",
+    method: "get",
+  });
+}
 
 // 新增价签管理
 export function addPriceTag(data) {
