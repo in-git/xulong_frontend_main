@@ -101,11 +101,15 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                 }
             }
             // 价签状态变更
-            EptPriceTag tag = priceTagService.lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getRssi).eq(EptPriceTag::getDeptId, deptId).apply("tag_code REGEXP '^([0-9]{8}){0,1}" + t.getTagCode() + "$'").one();
+            EptPriceTag tag = priceTagService.lambdaQuery().select(EptPriceTag::getStationId, EptPriceTag::getTagId, EptPriceTag::getRssi, EptPriceTag::getBindMode).eq(EptPriceTag::getDeptId, deptId).apply("tag_code REGEXP '^([0-9]{8}){0,1}" + t.getTagCode() + "$'").one();
             if (tag != null) {
                 Long id = tag.getTagId();
-                // 自动绑定
-                boolean mode = "0".equals(tag.getBindMode()) && (tag.getRssi() < t.getRssi());
+                // 更换信号强度更高的基站
+                boolean mode = "0".equals(tag.getBindMode()) && (tag.getRssi() < t.getRssi()) && (!stationId.equals(tag.getStationId()));
+                if (mode) {
+                    String sNum = stationService.lambdaQuery().select(EptStation::getStationNum).eq(EptStation::getStationId, tag.getStationId()).oneOpt().map(EptStation::getStationNum).orElse("未知");
+                    log.info("{} 基站变更 {}:{} --> {}:{}", t.getTagCode(), sNum, tag.getRssi(), stationNum, t.getRssi());
+                }
                 // 更新价签在线状态
                 LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate().set(mode, EptPriceTag::getStationId, stationId).set(EptPriceTag::getRssi, t.getRssi()).set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
                 // 电量+温度+功率+速率
