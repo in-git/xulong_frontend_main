@@ -200,7 +200,7 @@ public class ModuleServiceImpl implements IModuleService {
         Map<Long, EptRenderResult> r = new HashMap<>();
         for (Long id : ids) {
             EptRenderResult t = new EptRenderResult();
-            t.setSrc(FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), id, ImageDrawUtils.IMAGE_FORMAT, image, VanvConfig.getProfile()));
+            t.setSrc(pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), id, ImageDrawUtils.IMAGE_FORMAT, image, VanvConfig.getProfile()));
             StringBuilder builder = new StringBuilder();
             for (int i = 0; i < cache.length; i++) {
                 String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), String.format("%s_%d", id, i + 1), ImageDrawUtils.IMAGE_FORMAT, cache[i], VanvConfig.getProfile());
