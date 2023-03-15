@@ -46,55 +46,68 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
 
     private final RedisCacheService redisCacheService;
 
-    /**
-     * 根据基站ID与价签code的正则表达式查询
-     *
-     * @param id      基站ID
-     * @param tagCode 价签编码
-     */
-    private static String conditionSQL(Long id, String tagCode) {
-        return String.format("station_id = %d AND tag_code REGEXP '^([0-9]{8}){0,1}%s$'", id, tagCode);
+    @Override
+    public void process(JSONObject jo) {
+        MQPriceTagInfo object = jo.toJavaObject(MQPriceTagInfo.class);
+        String count = object.getRangeTag();
+        if (StringUtils.isBlank(count)) {
+            log.debug("0个价签数据上报 {}", object.getStationNum());
+            return;
+        }
+        if (StringUtils.isBlank(object.getStationNum())) {
+            log.warn("缺少基站的编码：{}", object);
+            return;
+        }
+        // 查询基站
+        EptStation station = stationService.lambdaQuery().select(EptStation::getStationId, EptStation::getStationNum, EptStation::getDeptId).eq(EptStation::getStationNum, object.getStationNum()).one();
+        if (station == null) {
+            return;
+        }
+        Long id = station.getStationId();
+        // 更新基站信号范围内价签个数
+        stationService.lambdaUpdate().set(EptStation::getRangeTag, object.getRangeTag()).eq(EptStation::getStationId, id).update();
+        // 处理数据
+        handler(station, object.getTags());
     }
 
     /**
-     * 更新下发队列的状态
-     *
-     * @param num    基站ID
-     * @param object 价签信息
+     * @param station 基站
+     * @param tags    价签信息
      */
-    private void sendQueueChange(Long num, MQPriceTagInfo object) {
-        // 查询出与此基站相关且正在更新中的价签下发队列
-        final String stationNum = object.getStationNum();
-        // 更新状态
-        object.getTags().forEach(t -> {
-            // 查询队列中相关的内容
-            queueService.lambdaQuery().exists("SELECT queue_id FROM ept_send_queue WHERE station_num = \"" + stationNum + "\" AND  status = \"" + QueueStatus.UPDATING.getValue() + "\"").select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getPacketSn, t.getPacketSn() - 1).apply(String.format("tag_code REGEXP '^([0-9]{8}){0,1}%s$'", t.getTagCode())).oneOpt().ifPresent(queue -> {
-                // 设置为已更新
-                if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
-                    // 主动移除redis缓存
-                    redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
-                    // 商品刷新次数
-                    goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
-                    // 价签刷新次数
-                    priceTagService.lambdaUpdate().set(EptPriceTag::getLastUpdateTime, new Date()).setSql("refresh_times = IFNULL(refresh_times,0) + 1").apply(conditionSQL(num, t.getTagCode())).update();
-                }
-            });
-        });
-    }
-
-    /**
-     * 更新价签状态
-     *
-     * @param num  基站ID
-     * @param tags 价签
-     */
-    private void changeTagState(final Long num, List<MQPriceTagInfo.TagInfo> tags) {
+    private void handler(EptStation station, List<MQPriceTagInfo.TagInfo> tags) {
+        // 基站编号
+        String stationNum = station.getStationNum();
+        // 商家ID
+        Long deptId = station.getDeptId();
+        // 基站ID
+        Long stationId = station.getStationId();
+        // 更新中数量
+        long tCount = queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getStationNum, stationNum).eq(EptSendQueue::getDeptId, deptId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING).count();
+        // 遍历价签
         tags.forEach(t -> {
-            // 查询对应价签
-            priceTagService.lambdaQuery().select(EptPriceTag::getTagId).apply(conditionSQL(num, t.getTagCode())).oneOpt().ifPresent(tag -> {
+            // 队列状态更新
+            if (tCount > 0) {
+                EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getPacketSn, t.getPacketSn() - 1).eq(EptSendQueue::getDeptId, deptId).apply("tag_code REGEXP '^([0-9]{8}){0,1}" + t.getTagCode() + "$'").one();
+                if (queue != null) {
+                    // 设置为已更新
+                    if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
+                        // 主动移除redis缓存
+                        redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
+                        // 商品刷新次数
+                        goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
+                        // 价签刷新次数
+                        priceTagService.lambdaUpdate().set(EptPriceTag::getLastUpdateTime, new Date()).setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptPriceTag::getDeptId, deptId).apply("tag_code REGEXP '^([0-9]{8}){0,1}" + t.getTagCode() + "$'").update();
+                    }
+                }
+            }
+            // 价签状态变更
+            EptPriceTag tag = priceTagService.lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getRssi).eq(EptPriceTag::getDeptId, deptId).apply("tag_code REGEXP '^([0-9]{8}){0,1}" + t.getTagCode() + "$'").one();
+            if (tag != null) {
                 Long id = tag.getTagId();
+                // 自动绑定
+                boolean mode = "0".equals(tag.getBindMode()) && (tag.getRssi() < t.getRssi());
                 // 更新价签在线状态
-                LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate().set(EptPriceTag::getRssi, t.getRssi()).set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
+                LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate().set(mode, EptPriceTag::getStationId, stationId).set(EptPriceTag::getRssi, t.getRssi()).set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
                 // 电量+温度+功率+速率
                 if ("1".equals(t.getFlag())) {
                     // 电量
@@ -124,7 +137,8 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                 if ("4".equals(t.getFlag())) {
                     log.debug("硬件参数: {}", tags);
                 }
-            });
+            }
+            // 更新下发次数
             String key = RedisKey.TAG_FUNC_SN + t.getTagCode() + (t.getPacketSn() - 1);
             // 统计价签刷新次数
             if (redisCacheService.hasObjectKey(key)) {
@@ -136,32 +150,5 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                 redisCacheService.deleteObject(key);
             }
         });
-    }
-
-
-    @Override
-    public void process(JSONObject jo) {
-        MQPriceTagInfo object = jo.toJavaObject(MQPriceTagInfo.class);
-        String count = object.getRangeTag();
-        if (StringUtils.isBlank(count)) {
-            log.debug("0个价签数据上报 {}", object.getStationNum());
-            return;
-        }
-        if (StringUtils.isBlank(object.getStationNum())) {
-            log.warn("缺少基站的编码：{}", object);
-            return;
-        }
-        // 查询基站
-        Long id = stationService.lambdaQuery().select(EptStation::getStationId).eq(EptStation::getStationNum, object.getStationNum()).oneOpt().map(EptStation::getStationId).orElse(null);
-        if (id == null) {
-            log.warn("未知的基站：{}", object);
-            return;
-        }
-        // 更新基站信号范围内价签个数
-        stationService.lambdaUpdate().set(EptStation::getRangeTag, object.getRangeTag()).eq(EptStation::getStationId, id).update();
-        // 更新下发队列状态
-        sendQueueChange(id, object);
-        // 处理其他信号
-        changeTagState(id, object.getTags());
     }
 }
