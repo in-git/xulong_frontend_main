@@ -8,7 +8,11 @@ import com.alibaba.excel.annotation.write.style.ContentStyle;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.vanvov.common.converter.CustomDateConverter;
+import com.vanvov.common.serializer.BoolToStrDeserializer;
+import com.vanvov.common.serializer.StrToBoolSerializer;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
@@ -106,8 +110,9 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     private String tagColor;
 
     @ApiModelProperty("绑定模式")
-    @FieldExecuteAttr(required = "绑定模式不能为空")
     @ExcelProperty("绑定模式")
+    @JsonSerialize(using = StrToBoolSerializer.class)
+    @JsonDeserialize(using = BoolToStrDeserializer.class)
     private String bindMode;
 
     /**
