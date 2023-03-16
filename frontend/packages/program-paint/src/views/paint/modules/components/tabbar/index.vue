@@ -32,11 +32,11 @@
  * */
 import { INavType } from "@/interface/component/ITabbar";
 import { markRaw, onMounted, onUpdated, ref } from "vue";
-import SidebarLayer from "@/modules/sidebar/SidebarLayer.vue";
-import SidebarAsstes from "@/modules/sidebar/SidebarAsstes.vue";
-import DynamicShapeContainer from "@/modules/sidebar/DynamicShapeContainer.vue";
-import StageConfig from "@/modules/props/StageConfig.vue";
-import PropsConfig from "@/modules/props/PropsConfig.vue";
+import SidebarLayer from "@/views/paint/modules/sidebar/SidebarLayer.vue";
+import SidebarAsstes from "@/views/paint/modules/sidebar/SidebarAsstes.vue";
+import DynamicShapeContainer from "@/views/paint/modules/sidebar/DynamicShapeContainer.vue";
+import StageConfig from "@/views/paint/modules/props/StageConfig.vue";
+import PropsConfig from "@/views/paint/modules/props/PropsConfig.vue";
 let componentsMap: any = {
   SidebarLayer,
   SidebarAsstes,

@@ -11,7 +11,7 @@
 
 <script setup lang="ts">
 import { listField } from "@/api/service/goods";
-import DynamicShapeContainer from "@/modules/sidebar/DynamicShapeContainer.vue";
+import DynamicShapeContainer from "@/views/paint/modules/sidebar/DynamicShapeContainer.vue";
 import {
   createDynamicBarcode,
   createDynamicImage,

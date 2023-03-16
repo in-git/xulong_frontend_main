@@ -1,8 +1,8 @@
-import { showLogin } from './../../layout/bus';
 // 首先引入axios和上一步封装的cookie方法
 import { deleteUserInfo, getToken } from '@/store/utils/user';
 import axios, { AxiosInstance } from "axios";
 import { setHttpWarning } from '@/plugins/http-warning';
+import { showLogin } from '@/views/paint/layout/bus';
 
 
 export class Interceptors {

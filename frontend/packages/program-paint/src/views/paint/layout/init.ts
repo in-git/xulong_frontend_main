@@ -1,5 +1,5 @@
-import { setNickname } from './../store/utils/user';
-import { shapeList } from './../data/bus/shapes';
+import { setNickname } from '@/store/utils/user';
+import { shapeList } from '@/data/bus/shapes';
 import { ref } from 'vue';
 import { listResolution } from '@/api/service/device';
 import { setStageInfo, setStageSize, stageConfig } from '@/data/bus/stage';
@@ -7,6 +7,7 @@ import { getNickname, getToken } from '@/store/utils/user';
 import { fullscreenLoading } from '@/plugins/fullscreen-loading';
 import { getTemplate } from '@/api/service/template';
 import { nanoid } from 'nanoid';
+import { useRoute } from 'vue-router';
 export const resolutionlist = ref([] as any)
 /**
  * todo: 加载价签尺寸列表
@@ -30,7 +31,9 @@ export const loadResolution = async () => {
 
 export const loadTemplate = async () => {
     var url = new URL(location.href);
-    var id = url.pathname.replace("/", "");
+    var router = useRoute()
+    var id = ""
+    // var id = url.pathname.replace("/", "");
     /* 如果存在模板就加载模板，否则加载本地模板 */
     if (id) {
         var templateInfo = await getTemplate(id)

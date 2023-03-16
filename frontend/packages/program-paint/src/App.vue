@@ -1,9 +1,9 @@
 <template>
   <div>
-    <ContainerVue />
+   <RouterView/>
   </div>
 </template>
 
 <script lang="ts" setup>
-import ContainerVue from "./layout/ContainerVue.vue";
+
 </script>
