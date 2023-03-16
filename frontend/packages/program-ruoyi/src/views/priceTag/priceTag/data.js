@@ -285,6 +285,7 @@ export default {
         remark: undefined,
         imgSrc: undefined,
         soc: undefined,
+        bindMode: undefined,
         centigrade: undefined
       }
       this.eptResolutionList = []

@@ -259,7 +259,12 @@
             v-if="scope.row.imgSrc"
           >
           </el-image> -->
-          <img       v-if="scope.row.imgSrc" :src="scope.row.imgSrc" height="80px" class="w-100">
+          <img
+            v-if="scope.row.imgSrc"
+            :src="scope.row.imgSrc"
+            height="80px"
+            class="w-100"
+          />
           <span v-else>{{ t["没有图片"] }}</span>
         </template>
       </el-table-column>
@@ -387,6 +392,14 @@
             type="textarea"
             :placeholder="t['请输入内容']"
           />
+        </el-form-item>
+        <el-form-item label="绑定模式" prop="remark">
+          <el-switch
+            v-model="form.bindMode"
+            active-text="自动"
+            inactive-text="手动"
+          >
+          </el-switch>
         </el-form-item>
       </el-form>
       <span slot="footer" class="dialog-footer">

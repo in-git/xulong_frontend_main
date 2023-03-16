@@ -37,7 +37,7 @@
             <div>标签在线状态</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
-                <span class="text-48 mr-4">50</span>
+                <span class="text-48 mr-4">{{ stationStatus.online }}</span>
                 <span>个</span>
               </div>
             </div>
@@ -48,7 +48,7 @@
             <div>标签离线状态</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
-                <span class="text-48 mr-4">50</span>
+                <span class="text-48 mr-4">{{ stationStatus.offline }}</span>
                 <span>个</span>
               </div>
             </div>

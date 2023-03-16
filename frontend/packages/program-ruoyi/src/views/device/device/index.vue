@@ -3,7 +3,7 @@
     <base-container>
       <div class="text-bold text-24">{{ t["价签设备管理"] }}</div>
 
-      <div class="flex mt-4 justify-between">
+      <div class="flex justify-between">
         <div class="flex align-center gc-4">
           <el-button
             type="primary"
