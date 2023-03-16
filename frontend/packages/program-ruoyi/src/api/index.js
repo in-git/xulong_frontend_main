@@ -25,7 +25,7 @@ export function getPriceTagStatus() {
 }
 
 // 首页信息
-export function homeState() {
+export function getHomePageState() {
   return request({
     url: '/v2/sys/api/state',
     method: 'get'

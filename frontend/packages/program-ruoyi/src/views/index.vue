@@ -11,7 +11,7 @@
             <div>标签在线状态</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
-                <span class="text-48 mr-4">50</span>
+                <span class="text-48 mr-4">{{ tagStatus.online }}</span>
                 <span>个</span>
               </div>
             </div>
@@ -20,7 +20,7 @@
             <div>标签离线状态</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
-                <span class="text-48 mr-4">50</span>
+                <span class="text-48 mr-4">{{ tagStatus.offline }}</span>
                 <span>个</span>
               </div>
             </div>
@@ -65,7 +65,7 @@
             <div>更新中</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
-                <span class="text-48 mr-4">50</span>
+                <span class="text-48 mr-4">{{ queueStatus.updating }}</span>
                 <span>个</span>
               </div>
             </div>
@@ -74,7 +74,7 @@
             <div>已完成</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
-                <span class="text-48 mr-4">50</span>
+                <span class="text-48 mr-4">{{ queueStatus.updated }}</span>
                 <span>个</span>
               </div>
             </div>
@@ -83,7 +83,7 @@
             <div>已过期</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
-                <span class="text-48 mr-4">50</span>
+                <span class="text-48 mr-4">{{ queueStatus.timeout }}</span>
                 <span>个</span>
               </div>
             </div>
@@ -99,9 +99,9 @@
         </div>
         <div class="variation flex-1">
           <ul class="align-center h-100">
-            <li class="text-center" v-for="item in frequency">
-              <div class="data text-48 flex flex-s">{{ item.data }}</div>
-              <div class="text-12">{{ item.time }}</div>
+            <li class="text-center" v-for="(item, key) in frequency">
+              <div class="data text-48 flex flex-s">{{ item }}</div>
+              <div class="text-12">{{ key }}</div>
             </li>
           </ul>
         </div>
@@ -139,7 +139,7 @@
 import {
   getPriceTagChange,
   getPullList,
-  homeState,
+  getHomePageState,
   getStationStatus,
 } from "@/api/index";
 import { getPowerState } from "../api/priceTag/priceTag";
@@ -148,12 +148,25 @@ export default {
     return {
       frequency: [],
       lowBatteryList: [],
+      tagStatus: {
+        online: 0,
+        offline: 0,
+      },
+      stationStatus: {
+        online: 0,
+        offline: 0,
+      },
+      queueStatus: {
+        timeout: 0,
+        updated: 0,
+        updating: 2,
+      },
     };
   },
   mounted() {
     this.getFrequency();
     // this.pullList();
-    // this.getStationStatus();
+    this.getHomePageState();
   },
   methods: {
     async getPowerState() {
@@ -172,12 +185,13 @@ export default {
         });
       });
     },
-    async pullList() {
-      var list = await getPullList();
-    },
-    async getStationStatus() {
-      var list = await getStationStatus();
-      console.log(list);
+    async getHomePageState() {
+      var info = await getHomePageState();
+      console.log(info);
+      var { hz, tag } = info.data;
+      this.frequency = hz;
+      this.tagStatus = tag;
+      console.log(this.frequency);
     },
   },
 };
