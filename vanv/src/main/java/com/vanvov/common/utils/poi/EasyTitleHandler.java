@@ -43,22 +43,23 @@ public class EasyTitleHandler implements SheetWriteHandler {
         Workbook workbook = writeWorkbookHolder.getWorkbook();
 
         dropDownMap.forEach((celIndex, strings) -> {
-            strings = strings.length == 0 ? new String[]{""} : strings;
+            if (strings.length == 0) return;
             // 区间设置
-            CellRangeAddressList cellRangeAddressList = new CellRangeAddressList(1, rowSize, celIndex, celIndex);
+            CellRangeAddressList cellRangeAddressList = new CellRangeAddressList(0, rowSize, celIndex, celIndex);
             //定义sheet的名称
-            String hiddenName = "selected" + celIndex;
+            String hiddenName = "attr" + celIndex;
             //1.创建一个隐藏的sheet 名称为 hidden
             Sheet hidden = workbook.createSheet(hiddenName);
             //2.循环赋值（为了防止下拉框的行数与隐藏域的行数相对应，将隐藏域加到结束行之后）
             for (int i = 0, length = strings.length; i < length; i++) {
                 // 3:表示你开始的行数  3表示 你开始的列数
-                hidden.createRow(1 + i).createCell(celIndex).setCellValue(strings[i]);
+                hidden.createRow(i).createCell(celIndex).setCellValue(strings[i]);
             }
+
             Name category1Name = workbook.createName();
             category1Name.setNameName(hiddenName);
             //4 A1:A代表隐藏域创建第N列createCell(N)时。以A1列开始A行数据获取下拉数组
-            category1Name.setRefersToFormula(hiddenName + "!A1:A" + (strings.length + celIndex));
+            category1Name.setRefersToFormula(hiddenName + "!$A$1:$A$" + (celIndex + strings.length));
             //5 将刚才设置的sheet引用到你的下拉列表中
             DataValidationConstraint constraint = helper.createFormulaListConstraint(hiddenName);
             DataValidation validation = helper.createValidation(constraint, cellRangeAddressList);
