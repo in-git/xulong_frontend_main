@@ -482,7 +482,8 @@ export default {
     /* 查询商品列表 */
     listGoods() {
       listGoods({
-        pageSize: 100
+        pageSize: 10,
+        pageNum:this.binding.goods.pageNum
       }).then((res) => {
         this.goodsList = []
         this.goodsList = res.rows

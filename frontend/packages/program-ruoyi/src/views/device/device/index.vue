@@ -87,11 +87,11 @@
                   >
                     {{
                       item.width +
-                        "x" +
-                        item.height +
-                        "[" +
-                        item.description +
-                        "]"
+                      "x" +
+                      item.height +
+                      "[" +
+                      item.description +
+                      "]"
                     }}
                   </el-tag>
                 </li>
@@ -246,9 +246,7 @@
                 <div class="flex info">
                   <div>{{ t["信号"] }}</div>
                   <div v-if="v.stationName" class="text-gray">
-                    <el-progress
-                      :percentage="v.rssi ? v.rssi : 0"
-                    />
+                    <el-progress :percentage="v.rssi ? v.rssi : 0" />
                   </div>
                   <div v-else class="text-gray">{{ t["没有信号"] }}</div>
                 </div>
@@ -261,7 +259,7 @@
                     class="text-999"
                     circle
                     @click="lightShow(v)"
-                  >{{ t["闪灯"] }}
+                    >{{ t["闪灯"] }}
                   </el-button>
                 </div>
                 <el-button type="primary" size="mini" @click="openBindView(v)">
@@ -397,7 +395,7 @@
             </ul>
 
             <div v-else class="text-center">
-              <img src="@/assets/images/empty-cat.svg" alt="cat" width="200">
+              <img src="@/assets/images/empty-cat.svg" alt="cat" width="200" />
               <div class="text-gray mt-4">
                 <div class="mb-2">{{ t["需要先选择商品"] }}</div>
                 <el-button
@@ -433,14 +431,14 @@
           </div>
           <!-- 绑定商品模式-->
           <!-- 预览模式 ,-->
-          <div class="flex-5 p-4 bg-white flex flex-col">
+          <div class="flex-5 p-2 bg-white flex flex-col">
             <div class="flex-1 preview">
               <!-- 未绑定状态 -->
               <div
                 v-if="modeOfView == 'unbinding'"
                 class="empty flex flex-s flex-col h-100"
               >
-                <img src="@/assets/images/empty-cat.svg" alt="empty-cat">
+                <img src="@/assets/images/empty-cat.svg" alt="empty-cat" />
                 <div class="my-4">{{ t["目前没有绑定商品"] }}</div>
                 <el-button
                   type="primary"
@@ -459,7 +457,6 @@
                     :data="goodsList"
                     style="width: 100%"
                     highlight-current-row
-                    height="580"
                     @current-change="selectGoods"
                   >
                     <el-table-column
@@ -484,12 +481,12 @@
                   </el-table>
 
                   <el-pagination
-                    :page-size="binding.goods.pageSize"
+                    :page-size="binding.goods.pageNum"
                     layout="prev, next"
                     :total="binding.goods.total"
                     @prev-click="goodsPrevClick"
                     @next-click="goodsNextClick"
-                  />'
+                  />
                 </ul>
               </div>
 
@@ -620,17 +617,17 @@
 </template>
 
 <script>
-import 'in-less'
-import xHelp from '@/components/Help/index.vue'
-import data from './device'
-import FileUpload from '@/components/FileUpload/index.vue'
-import UpdateSingle from '../components/update-single.vue'
-import UpdateFile from '../components/update-file.vue'
+import "in-less";
+import xHelp from "@/components/Help/index.vue";
+import data from "./device";
+import FileUpload from "@/components/FileUpload/index.vue";
+import UpdateSingle from "../components/update-single.vue";
+import UpdateFile from "../components/update-file.vue";
 
 export default {
   components: { xHelp, FileUpload, UpdateSingle, UpdateFile },
-  mixins: [data]
-}
+  mixins: [data],
+};
 </script>
 <style lang="scss" scoped>
 @import "./index";
