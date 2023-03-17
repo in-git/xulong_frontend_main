@@ -329,7 +329,7 @@
         </div>
         <!-- 绑定模块 -->
         <div class="flex-1 flex binding-view">
-          <div class="flex-2 p-4 bg-white">
+          <div class="flex-2 px-4 py-2 bg-white">
             <div class="flex justify-between">
               <div class="text-bold">{{ t["绑定商品"] }}</div>
             </div>

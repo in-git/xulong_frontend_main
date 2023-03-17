@@ -53,11 +53,11 @@ $primary: #1890ff;
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: repeat(auto-fit, 100px);
     column-gap: 16px;
-    margin-top: 16px;
+    margin-top: 8px;
     row-gap: 16px;
     overflow-y: auto;
-    max-height: 520px;
-
+    height: calc(100% - 140px);
+    padding:0 4px ;
     li {
       height: 100px;
       background-color: #f5f5f5;
