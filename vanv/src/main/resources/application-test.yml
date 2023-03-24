@@ -62,7 +62,7 @@ spring:
     # 端口，默认为6379
     port: 6379
     # 数据库索引
-    database: 0
+    database: 14
     # 密码
     password:
     # 连接超时时间
@@ -77,11 +77,3 @@ spring:
         max-active: 8
         # #连接池最大阻塞等待时间（使用负值表示没有限制）
         max-wait: -1ms
-
-mqtt:
-  # 这里配置MQTT服务端的IP（硬件须与其保持一致）
-  url: tcp://127.0.0.1:1883
-  clientId: ${random.value}
-  userName: admin
-  password: 123456
-  topic: '/epts/c2s/#'

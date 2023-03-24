@@ -71,7 +71,7 @@ spring:
     basename: i18n/messages
   profiles:
     active: @profiles.active@
-    include: quartz
+    include: quartz,vanv
   # 文件上传
   servlet:
     multipart:
@@ -258,17 +258,3 @@ feign:
     enabled: true
   hystrix:
     enabled: true
-
-# 多语言解析预定义
-languages:
-  values:
-    - name: 中文
-      iso: zh
-    - name: English
-      iso: en
-    - name: Русск
-      iso: ru
-    - name: Español
-      iso: es
-    - name: Portugal
-      iso: pl
