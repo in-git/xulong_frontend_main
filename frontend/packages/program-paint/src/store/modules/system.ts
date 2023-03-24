@@ -13,8 +13,6 @@ export const systemStore = defineStore("system", {
                     id: nanoid(),
                     sort: 1
                 },
-
-
                 {
                     title: "图层配置",
                     component: "SidebarLayer",

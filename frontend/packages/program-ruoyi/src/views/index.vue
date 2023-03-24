@@ -3,7 +3,7 @@
     <div class="page-top flex gc-4">
       <div class="card p-2">
         <div class="card-title">
-          <div class="card-line"></div>
+          <div class="card-line" />
           <div>标签状态</div>
         </div>
         <div class="card-body text-white flex gc-4">
@@ -29,12 +29,12 @@
       </div>
       <div class="card p-2">
         <div class="card-title">
-          <div class="card-line"></div>
+          <div class="card-line" />
           <div>基站状态</div>
         </div>
         <div class="card-body text-white flex gc-4">
           <div class="flex-1 bg-orange p-4 card-content flex flex-col h-100">
-            <div>标签在线状态</div>
+            <div>基站在线状态</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span class="text-48 mr-4">{{ stationStatus.online }}</span>
@@ -45,7 +45,7 @@
           <div
             class="flex-1 bg-light-blue p-4 card-content flex flex-col h-100"
           >
-            <div>标签离线状态</div>
+            <div>基站离线状态</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span class="text-48 mr-4">{{ stationStatus.offline }}</span>
@@ -57,7 +57,7 @@
       </div>
       <div class="card p-2">
         <div class="card-title">
-          <div class="card-line"></div>
+          <div class="card-line" />
           <div>基站更新状态</div>
         </div>
         <div class="card-body text-white flex gc-4 text-center">
@@ -94,12 +94,12 @@
     <div class="page-bottom flex-1 gc-4 flex">
       <div class="bottom-left w-100 p-2 flex flex-col">
         <div class="flex align-center text-18 py-4">
-          <div class="card-line"></div>
+          <div class="card-line" />
           设备变动频次
         </div>
         <div class="variation flex-1">
           <ul class="align-center h-100">
-            <li class="text-center" v-for="(item, key) in frequency">
+            <li v-for="(item, key) in frequency" class="text-center">
               <div class="data text-48 flex flex-s">{{ item }}</div>
               <div class="text-12">{{ key }}</div>
             </li>
@@ -112,12 +112,12 @@
       <div class="bottom-right p-2 flex flex-col">
         <div class="flex justify-between align-center">
           <div class="flex align-center text-18 py-4">
-            <div class="card-line"></div>
+            <div class="card-line" />
             低电量提醒
           </div>
           <div class="cursor-pointer">More</div>
         </div>
-        <ul class="low-battery flex-1" v-if="lowBatteryList.length > 0">
+        <ul v-if="lowBatteryList.length > 0" class="low-battery flex-1">
           <li v-for="item in lowBatteryList">
             <div class="flex justify-between align-center">
               <span>id</span>
@@ -125,7 +125,7 @@
                 <el-progress
                   style="width: 100px"
                   :percentage="50"
-                ></el-progress>
+                />
               </span>
             </div>
           </li>
@@ -140,9 +140,9 @@ import {
   getPriceTagChange,
   getPullList,
   getHomePageState,
-  getStationStatus,
-} from "@/api/index";
-import { getPowerState } from "../api/priceTag/priceTag";
+  getStationStatus
+} from '@/api/index'
+import { getPowerState } from '../api/priceTag/priceTag'
 export default {
   data() {
     return {
@@ -150,51 +150,51 @@ export default {
       lowBatteryList: [],
       tagStatus: {
         online: 0,
-        offline: 0,
+        offline: 0
       },
       stationStatus: {
         online: 0,
-        offline: 0,
+        offline: 0
       },
       queueStatus: {
         timeout: 0,
         updated: 0,
-        updating: 2,
-      },
-    };
+        updating: 2
+      }
+    }
   },
   mounted() {
-    this.getFrequency();
+    this.getFrequency()
     // this.pullList();
-    this.getHomePageState();
+    this.getHomePageState()
   },
   methods: {
     async getPowerState() {
-      var result = await getPowerState();
-      this.lowBatteryList = result.data;
+      var result = await getPowerState()
+      this.lowBatteryList = result.data
     },
     async getFrequency() {
       /* 价签变动频率 */
-      var price = await getPriceTagChange();
-      var datas = price.data.datas;
-      var times = price.data.times;
+      var price = await getPriceTagChange()
+      var datas = price.data.datas
+      var times = price.data.times
       datas.forEach((item, index) => {
         this.frequency.push({
           time: times[index],
-          data: item,
-        });
-      });
+          data: item
+        })
+      })
     },
     async getHomePageState() {
-      var info = await getHomePageState();
-      console.log(info);
-      var { hz, tag } = info.data;
-      this.frequency = hz;
-      this.tagStatus = tag;
-      console.log(this.frequency);
-    },
-  },
-};
+      var info = await getHomePageState()
+      console.log(info)
+      var { hz, tag } = info.data
+      this.frequency = hz
+      this.tagStatus = tag
+      console.log(this.frequency)
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
