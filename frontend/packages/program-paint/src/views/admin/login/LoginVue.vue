@@ -68,8 +68,8 @@
 </template>
 
 <script setup lang="ts">
-import { login } from "@/api/service/user";
-import { clearToken, setToken } from "@/store/utils/user";
+import { getUserProfile, login } from "@/api/service/user";
+import { clearToken, setToken, setUserInfo } from "@/store/utils/user";
 import { message } from "ant-design-vue";
 import { onMounted, reactive } from "vue";
 import { useRouter } from "vue-router";
@@ -80,7 +80,7 @@ interface FormState {
 }
 var router = useRouter();
 const formState = reactive<FormState>({
-  username: "super_xl",
+  username: "gz001",
   password: "yQUukZiRveNrIvjP",
   remember: true,
 });
@@ -90,17 +90,19 @@ const onFinish = async (values: any) => {
   if (result.code === 200) {
     clearToken();
     setToken(result.data.token);
+    const userInfo = await getUserProfile();
+    setUserInfo(userInfo.data.user);
+    router.push("/home");
   } else {
   }
-  router.push("/home");
 };
 
 const onFinishFailed = (errorInfo: any) => {
   message.warn("登陆失败");
 };
-onMounted(()=>{
-    clearToken()
-})
+onMounted(() => {
+  clearToken();
+});
 </script>
 
 <style lang="scss" scoped>
