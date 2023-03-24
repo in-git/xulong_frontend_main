@@ -3,6 +3,7 @@ package com.vanvov.framework.manager;
 import cn.hutool.core.io.FileUtil;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.utils.paint.ImageUtils;
+import com.vanvov.modules.common.service.HomeService;
 import com.vanvov.mqtt.client.MqttService;
 import com.vanvov.quartz.service.ISysJobService;
 import com.vanvov.system.service.ISysConfigService;
@@ -10,7 +11,11 @@ import com.vanvov.system.service.ISysDictTypeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
+
+import java.io.File;
 
 /**
  * @description: 启动初始化数据
@@ -28,6 +33,8 @@ public class StartManager implements CommandLineRunner {
     private final ISysDictTypeService sysDictTypeService;
 
     private final MqttService mqttService;
+
+    private final HomeService homeService;
 
     @Override
     public void run(String... args) throws Exception {
@@ -62,6 +69,13 @@ public class StartManager implements CommandLineRunner {
         FileUtil.mkdir(VanvConfig.getTemplateTagPath());
 
         FileUtil.mkdir(VanvConfig.getCommonPath());
+        // 判断文件是否存在，不错在则初始化
+        File file = new File(VanvConfig.getLanguagePath() + "/language.json");
+        if (!file.isFile() || !file.exists()) {
+            // 初始化语言
+            Resource resource = new ClassPathResource("翻译文件.xlsx");
+            homeService.parseLanguage(resource.getInputStream());
+        }
     }
 
 }

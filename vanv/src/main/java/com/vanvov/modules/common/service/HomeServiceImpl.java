@@ -1,7 +1,14 @@
 package com.vanvov.modules.common.service;
 
+import com.alibaba.excel.EasyExcel;
+import com.alibaba.excel.context.AnalysisContext;
+import com.alibaba.excel.event.AnalysisEventListener;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
+import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.redis.RedisCache;
@@ -9,6 +16,8 @@ import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.TokenService;
+import com.vanvov.modules.common.domain.LanguageISO;
+import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
@@ -18,9 +27,14 @@ import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.io.BufferedOutputStream;
+import java.io.InputStream;
+import java.nio.file.Files;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -35,7 +49,7 @@ import java.util.stream.Collectors;
  */
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Component
-public class HomeStateImpl implements HomeService {
+public class HomeServiceImpl implements HomeService {
     private final TokenService tokenService;
 
     private final IEptStoreService storeService;
@@ -47,6 +61,8 @@ public class HomeStateImpl implements HomeService {
     private final IEptStationService stationService;
 
     private final RedisCache redisCache;
+
+    private final LanguageISO languageISO;
 
     /**
      * 设置关联的门店
@@ -143,5 +159,99 @@ public class HomeStateImpl implements HomeService {
         }
         map.put("hz", mHz);
         return map;
+    }
+
+    /**
+     * @param in 文件
+     */
+    @Override
+    public List<Map<String, String>> parseLanguage(InputStream in) {
+        if (in == null) return null;
+        // 标准映射名
+        Map<String, String> iso = languageISO.getISOList();
+        // 标记存储标准名的index
+        Map<Integer, String> isoIndex = new HashMap<>();
+        // 存储结果
+        Map<String, Map<String, Map<String, String>>> res = new HashMap<>();
+        // 语言映射
+        List<Map<String, String>> mLang = new ArrayList<>();
+
+        String preURL = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
+        EasyExcel.read(in).sheet(0).registerReadListener(new AnalysisEventListener<Map<Integer, String>>() {
+            @Override
+            public void invoke(Map<Integer, String> t, AnalysisContext context) {
+                // 共列
+                int size = t.size();
+                // 从中文开始读取
+                for (int i = 1; i < size; i++) {
+                    // 以列作为键名
+                    String column;
+                    if (isoIndex.containsKey(i)) {
+                        column = isoIndex.get(i);
+                    } else {
+                        column = String.format("lg_%d", i + 1);
+                    }
+                    // 空列
+                    if (!res.containsKey(column)) continue;
+                    // 语言所在的key
+                    Map<String, Map<String, String>> lang = res.get(column);
+                    // 读取所在模块(第一列)
+                    String module = t.get(0);
+                    // 语言中的模块
+                    Map<String, String> mModule;
+                    if (lang.containsKey(module)) {
+                        mModule = lang.get(module);
+                    } else {
+                        mModule = new HashMap<>();
+                        lang.put(module, mModule);
+                    }
+                    // 中文做key
+                    mModule.put(t.get(1), t.get(i));
+                }
+            }
+
+            @SneakyThrows
+            @Override
+            public void doAfterAllAnalysed(AnalysisContext analysisContext) {
+                String dir = VanvConfig.getLanguagePath();
+                BufferedOutputStream out;
+                for (Map.Entry<String, Map<String, Map<String, String>>> entry : res.entrySet()) {
+                    out = new BufferedOutputStream(Files.newOutputStream(FileUtils.touchFile(dir, entry.getKey(), "json").toPath()));
+                    out.write(JSON.toJSONBytes(entry.getValue(), SerializerFeature.PrettyFormat));
+                    out.close();
+                }
+                out = new BufferedOutputStream(Files.newOutputStream(FileUtils.touchFile(dir, Constants.LANGUAGE_MAP_NAME, "json").toPath()));
+                out.write(JSON.toJSONBytes(mLang, SerializerFeature.WriteMapNullValue, SerializerFeature.WriteNullStringAsEmpty));
+                out.close();
+            }
+
+            @Override
+            public void invokeHeadMap(Map<Integer, String> t, AnalysisContext context) {
+                // 处理表头
+                for (int i = 1; i < t.size(); i++) {
+
+                    if (StringUtils.isNotBlank(t.get(i))) {
+                        String column;
+                        String key = t.get(i);
+                        // 使用标准名或生成的名
+                        if (iso.containsKey(key) || iso.containsKey(key.toLowerCase())) {
+                            column = iso.get(key);
+                        } else {
+                            column = String.format("lg_%d", i + 1);
+                        }
+                        isoIndex.put(i, column);
+                        Map<String, String> tMap = new HashMap<>();
+                        tMap.put("key", column);
+                        tMap.put("value", t.get(i));
+                        tMap.put("resource", String.format("%s/%s/%s.json", preURL, Constants.LANGUAGE_MAP_NAME, column));
+
+                        mLang.add(tMap);
+                        res.put(column, new HashMap<>());
+                    }
+                }
+            }
+        }).doReadSync();
+
+        return mLang;
     }
 }

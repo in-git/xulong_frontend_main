@@ -1,4 +1,4 @@
-package com.vanvov.modules.common.controller;
+package com.vanvov.modules.common.domain;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
