@@ -1,4 +1,4 @@
-import { getTemplate } from '@/api/service/template';
+import { getTemplate } from '@/api/service/template/template';
 import { reactive } from 'vue';
 export const templateInfoConfig = reactive({
     title: "",

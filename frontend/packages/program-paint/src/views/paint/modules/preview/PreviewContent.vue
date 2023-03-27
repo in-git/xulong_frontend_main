@@ -38,7 +38,7 @@
 import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import { onMounted, ref } from "vue";
-import { previewTpl, saveTpl } from "@/api/service/template";
+import { previewTpl, saveTpl } from "@/api/service/template/template";
 import { toast } from "@/plugins/toast";
 import { previewImageSrc } from "./bus";
 

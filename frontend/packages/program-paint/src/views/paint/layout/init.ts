@@ -5,7 +5,7 @@ import { listResolution } from '@/api/service/device';
 import { setStageInfo, setStageSize, stageConfig } from '@/data/bus/stage';
 import { getNickname, getToken } from '@/store/utils/user';
 import { fullscreenLoading } from '@/plugins/fullscreen-loading';
-import { getTemplate } from '@/api/service/template';
+import { getTemplate } from '@/api/service/template/template';
 import { nanoid } from 'nanoid';
 import { useRoute } from 'vue-router';
 export const resolutionlist = ref([] as any)

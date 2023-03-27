@@ -7,11 +7,14 @@ import MyComponents from "@/components/index"
 import plugins from "./plugins"
 import { setCommand } from './plugins/command';
 import router from './router/index'
+import ArcoVueIcon from '@arco-design/web-vue/es/icon';
+
 import "in-less";
 import "@/assets/style/index.scss";
 import 'normalize.css/normalize.css'
 import "@/event/index";
 import "@/api/service/index";
+
 
 const pinia = createPinia()
 var app = createApp(App)
@@ -27,4 +30,5 @@ app.use(router)
 app.use(plugins)
 app.use(directives)
 app.use(pinia);
+app.use(ArcoVueIcon);
 app.mount('#app')

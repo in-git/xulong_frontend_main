@@ -70,7 +70,7 @@
 </template>
 
 <script setup lang="ts">
-import { getTemplate, listTemplate } from "@/api/service/template";
+import { getTemplate, listTemplate } from "@/api/service/template/template";
 import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
 import { setTemplateInfo, templateInfoConfig } from "@/plugins/template-info";
 import { onMounted, ref } from "vue";

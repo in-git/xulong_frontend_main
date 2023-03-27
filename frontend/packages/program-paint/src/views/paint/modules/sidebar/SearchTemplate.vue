@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-import { listTemplate } from "@/api/service/template";
+import { listTemplate } from "@/api/service/template/template";
 import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
 import { ref } from "vue";
 const emit = defineEmits(["onSearch"]);

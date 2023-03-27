@@ -34,7 +34,7 @@
 
 <script setup lang="ts">
 import { listGoods } from "@/api/service/goods";
-import { previewTpl } from "@/api/service/template";
+import { previewTpl } from "@/api/service/template/template";
 import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import { onMounted, ref } from "vue";
