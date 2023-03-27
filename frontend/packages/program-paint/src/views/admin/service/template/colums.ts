@@ -2,31 +2,31 @@ import { TableHeader } from '@/views/paint/modules/components/table/types';
 
 export const columns: Array<TableHeader> = [
     {
-      title: "templateName",
+      title: "模板名",
       dataIndex: "templateName",
     },
     {
-      title: "imgSrc",
+      title: "预览图",
       dataIndex: "imgSrc",
     },
     {
-      title: "scale",
+      title: "缩放",
       dataIndex: "scale",
     },
     {
-      title: "resolutionDesc",
+      title: "价签尺寸",
       dataIndex: "resolutionDesc",
     },
     {
-      title: "resolutionWidth",
+      title: "宽",
       dataIndex: "resolutionWidth",
     },
     {
-      title: "templateId",
+      title: "模板ID",
       dataIndex: "templateId",
     },
     {
-      title: "resolutionHeight",
+      title: "高",
       dataIndex: "resolutionHeight",
     },
   ];
@@ -34,13 +34,12 @@ export const columns: Array<TableHeader> = [
   export const initColums=()=>{
     return columns.map(item=>{
         return {
-            ...item,
-            width: 200,
+            fixed:true,
             ellipsis: true,
             tooltip: true,
             align: "center",
-            dataIndex:item.title,
-            slotName:item.title
+            slotName:item.dataIndex,
+            ...item,
         }
     })
   }
