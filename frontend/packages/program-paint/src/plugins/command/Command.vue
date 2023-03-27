@@ -5,7 +5,7 @@
     v-draggable="true"
     @click="inputFocus"
   >
-    <div class="cmd-header flex justify-between px-2 align-center" data-drag>
+    <div class="cmd-header flex justify-between px-16 align-center" data-drag>
       <div><x-icon name="command"></x-icon> <span>管理员</span></div>
       <x-icon
         @click.stop="commandConfig.show = false"

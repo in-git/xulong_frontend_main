@@ -1,6 +1,6 @@
 <template>
   <div
-    class="x-checkbox align-center justify-between cursor-pointer px-2"
+    class="x-checkbox align-center justify-between cursor-pointer px-16"
     :class="klass"
   >
     <label :for="id" class="mr-2 text-999">{{ title }}</label>

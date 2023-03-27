@@ -29,7 +29,7 @@
         </div>
       </div>
       <br />
-      <div class="px-2 content flex-1">
+      <div class="px-16 content flex-1">
         <div class="text-12 mb-2 text-999">系统遇到一些问题</div>
         <div>
           <div
@@ -42,7 +42,7 @@
         </div>
       </div>
       <hr />
-      <div class="pb-2 px-2 flex justify-between">
+      <div class="pb-8 px-16 flex justify-between">
         <x-button text @click="reload">
           <x-icon name="arrow-repeat" color="white"></x-icon>
           <span class="text-12">刷新页面</span>

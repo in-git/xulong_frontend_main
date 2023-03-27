@@ -46,7 +46,7 @@
       ></x-checkbox>
     </div>
     <hr />
-    <div class="px-2 flex align-center">
+    <div class="px-16 flex align-center">
       <x-button link title="更新这个组件的信息" :disabled="!enableUpdate">
         <span>组件更新</span>
         <x-icon name="cloud-upload"></x-icon>

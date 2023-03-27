@@ -1,7 +1,7 @@
 <template>
   <div class="goods-list flex flex-col">
     <div
-      class="py-2 text-666 border-bottom sticky-top header flex justify-between px-2"
+      class="py-2 text-666 border-bottom sticky-top header flex justify-between px-16"
     >
       <div class="flex align-center">
         <x-icon name="list"></x-icon>
@@ -15,9 +15,9 @@
         ></x-icon>
       </div>
     </div>
-    <ul class="mt-2 list-container px-2 flex-1">
+    <ul class="mt-8 list-container px-16 flex-1">
       <li
-        class="px-4 mb-1"
+        class="px-16 mb-1"
         v-for="item in goods.list"
         :class="{ active: active == item }"
         @click="selectItem(item)"

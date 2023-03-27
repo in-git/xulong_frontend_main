@@ -1,7 +1,7 @@
 <template>
   <div class="sidebar-asstes relative">
     <div
-      class="sidebar-header flex pb-2 px-2 border-bottom align-center justify-between"
+      class="sidebar-header flex pb-8 px-16 border-bottom align-center justify-between"
     >
       <span class="flex align-center mr-2">
         <x-icon name="list"></x-icon>
@@ -25,10 +25,10 @@
         <SearchTemplate @onSearch="onSearch" v-else />
       </div>
     </div>
-    <ul class="pl-2 mt-2 template-list">
+    <ul class="pl-2 mt-8 template-list">
       <li
         v-for="(item, key) in templateTabel.rows"
-        class="text-12 px-2 mb-1 flex py-1 justify-between align-center relative flex-col"
+        class="text-12 px-16 mb-1 flex py-1 justify-between align-center relative flex-col"
         :class="[{ active: key === active }]"
         @click="selectItem(item, key)"
         @mouseenter="item.showAcions = true"
@@ -59,7 +59,7 @@
       </li>
     </ul>
     <div
-      class="px-2 load-more text-999 cursor-pointer"
+      class="px-16 load-more text-999 cursor-pointer"
       v-if="templateTabel.total > templateTabel.rows.length"
       @click="loadMore"
     >

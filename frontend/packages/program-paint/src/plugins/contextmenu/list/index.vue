@@ -7,7 +7,7 @@
     :draggable="draggable"
   >
     <div
-      class="list-item flex align-center justify-between px-2 active-cursor"
+      class="list-item flex align-center justify-between px-16 active-cursor"
       :class="[
         { active },
         filterBoolean(border, 'list-no-border'),

@@ -1,6 +1,6 @@
 <template>
-  <div class="content-shortcut relative px-6 flex align-center">
-    <ul class="flex gc-4 justify-between align-center nav-ul">
+  <div class="content-shortcut relative px-32 flex align-center">
+    <ul class="flex gc-12 justify-between align-center nav-ul">
       <li
         v-for="item in allShapeNav"
         class="px-1"

@@ -1,7 +1,7 @@
 <template>
-  <div class="user-info pb-2" v-if="show && !!userInfo" v-draggable="true">
+  <div class="user-info pb-8" v-if="show && !!userInfo" v-draggable="true">
     <div
-      class="px-4 pt-4 pb-4 h-100 flex flex-col gr-2 text-center base-info"
+      class="px-16 pt-4 pb-4 h-100 flex flex-col gr-2 text-center base-info"
       data-drag
     >
       <div class="avatar cursor-pointer flex flex-s" @click="updloadAvatar">
@@ -31,8 +31,8 @@
         <div class="text-666 text-12">{{ userInfo.telephone }}</div>
       </div>
     </div>
-    <div class="mt-4 mb-3 px-2">
-      <x-list-item class="files-share px-4">
+    <div class="mt-4 mb-3 px-16">
+      <x-list-item class="files-share px-16">
         <div
           class="flex justify-between align-center"
           @click="openCommonDocument"
@@ -43,7 +43,7 @@
       </x-list-item>
     </div>
     <div class="divider mb-4"></div>
-    <div class="flex px-2">
+    <div class="flex px-16">
       <div class="flex-1 text-12 logout" @click="exit">退出登陆</div>
       <div class="link flex-1" @click="onClose">
         <div class="text-12">关闭窗口</div>

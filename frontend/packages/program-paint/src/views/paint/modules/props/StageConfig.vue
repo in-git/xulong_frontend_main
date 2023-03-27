@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- 对画布的配置 -->
-    <x-collapse expand title="画布配置" class="px-4">
+    <x-collapse expand title="画布配置" class="px-16">
       <x-list-item>
         <x-number-input
           title="宽"
@@ -24,11 +24,11 @@
       <x-dropdown
         title="背景颜色"
         :list="colorList"
-        class="px-2"
+        class="px-16"
         v-model:value="stageConfig.backgroundColor"
       ></x-dropdown>
 
-      <x-list-item class="px-2">
+      <x-list-item class="px-16">
         <x-icon
           @click="setPerfectScale"
           name="aspect-ratio"
@@ -50,7 +50,7 @@
       </x-list-item>
     </x-collapse>
 
-    <x-collapse title="辅助功能配置" expand class="px-4">
+    <x-collapse title="辅助功能配置" expand class="px-16">
       <x-list-item>
         <!-- 是否显示标尺 -->
         <x-checkbox
@@ -70,8 +70,8 @@
       </x-list-item>
     </x-collapse>
 
-    <x-collapse title="硬件配置" expand class="px-4">
-      <div class="px-2">
+    <x-collapse title="硬件配置" expand class="px-16">
+      <div class="px-16">
         <x-dropdown
           title="设备颜色"
           :list="deviceColorList"
@@ -80,7 +80,7 @@
       </div>
       <x-list-item>
         <!-- 选择尺寸 -->
-        <div class="px-2">
+        <div class="px-16">
           <x-dropdown
             title="设备选择"
             :list="resolutionlist"

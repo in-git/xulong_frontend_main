@@ -15,7 +15,7 @@
         >
           <div class="menu-title">{{ item.title }}</div>
           <ul class="dropdown" v-if="item.showDropdown">
-            <li v-for="v in item.children" class="px-2" @click="v.event">
+            <li v-for="v in item.children" class="px-16" @click="v.event">
               {{ v.title }}
             </li>
           </ul>

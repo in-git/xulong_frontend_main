@@ -10,7 +10,7 @@
     >
       <div
         :draggable="navList.length > 1"
-        class="px-4 cursor-pointer"
+        class="px-16 cursor-pointer"
         v-for="(item, k) in navList"
         :class="{ active: item.component == component }"
         @click="selectNav(item, k)"
@@ -21,7 +21,7 @@
         {{ item.title }}
       </div>
     </div>
-    <component class="mt-2 h-100" :is="currentComponent"></component>
+    <component class="mt-8 h-100" :is="currentComponent"></component>
   </div>
 </template>
 

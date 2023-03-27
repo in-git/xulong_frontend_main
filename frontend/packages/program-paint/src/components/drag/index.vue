@@ -6,7 +6,7 @@
     :class="{ 'active': dragActive === id }"
     @click="dragActive = id"
   >
-    <DragHeader class="px-2" v-bind="$attrs" :title="title"></DragHeader>
+    <DragHeader class="px-16" v-bind="$attrs" :title="title"></DragHeader>
     <div class="drag-content">
       <slot></slot>
     </div>

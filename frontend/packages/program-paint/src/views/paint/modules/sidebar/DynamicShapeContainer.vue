@@ -1,10 +1,10 @@
 <template>
   <div class="dynamic-text">
-    <x-collapse expand title="静态字段" class="px-4">
+    <x-collapse expand title="静态字段" class="px-16">
       <ul class="item-list">
         <li
           v-for="item in allShapeNav"
-          class="px-1 text-center cursor-pointer mt-2"
+          class="px-1 text-center cursor-pointer mt-8"
           v-tooltip.top="item.title"
           @click="selectNav(item)"
           @mouseenter="item.showSubItems = true"
@@ -16,8 +16,8 @@
         </li>
       </ul>
     </x-collapse>
-    <x-collapse expand title="动态图片" class="px-4">
-      <ul class="flex gc-4 item-list mt-2">
+    <x-collapse expand title="动态图片" class="px-16">
+      <ul class="flex gc-4 item-list mt-8">
         <li
           class="text-center cursor-pointer"
           v-for="(item, key) in dynamicImageList"
@@ -29,8 +29,8 @@
         </li>
       </ul>
     </x-collapse>
-    <x-collapse expand title="动态文字" class="px-4">
-      <ul class="filed-list gc-2 gr-2 mt-2">
+    <x-collapse expand title="动态文字" class="px-16">
+      <ul class="filed-list gc-2 gr-2 mt-8">
         <li
           v-for="item in filedList"
           @click="createDText(item)"

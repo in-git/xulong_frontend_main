@@ -2,13 +2,13 @@
   <div>
     <x-collapse expand title="专有配置">
       <x-dropdown
-        class="px-2"
+        class="px-16"
         :list="colorList"
         title="背景颜色"
         v-model:value="currentShape.bgcolor"
       ></x-dropdown>
       <x-dropdown
-        class="px-2"
+        class="px-16"
         :list="colorList"
         title="边框颜色"
         v-model:value="currentShape.borderColor"

@@ -4,7 +4,7 @@
     <div class="right-divider" @mousedown="mousedown"></div>
     <tabbar
       v-model:navList="comNavList"
-      class="mt-2"
+      class="mt-8"
       v-model:index="tabbarRightIndex"
       @onChange="setRightComponent"
       :component="tabbarRightComponent"

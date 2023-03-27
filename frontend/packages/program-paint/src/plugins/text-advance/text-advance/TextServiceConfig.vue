@@ -1,9 +1,9 @@
 <template>
   <div id="service ">
-    <h2 class="px-2 mt-4 mb-2">
+    <h2 class="px-16 mt-4 mb-2">
       <x-icon size="14px" class="mr-1" name="diamond"></x-icon> 场景配置
     </h2>
-    <x-list-item class="px-4">
+    <x-list-item class="px-16">
       <div class="x-input flex justify-between">
         <div class="text-999 text-nowrap text-12">选择时间</div>
         <input type="time" v-model="time" @input="setTime" />

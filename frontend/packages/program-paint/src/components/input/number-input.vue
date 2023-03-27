@@ -1,6 +1,6 @@
 <template>
   <div class="inline-block x-number-input" :class="[{ disabled: disabled }]">
-    <div class="inner px-2 justify-between">
+    <div class="inner px-16 justify-between">
       <label class="text-12" :for="id">{{ title }}</label>
       <input
         type="number"

@@ -3,7 +3,7 @@
     <ul>
       <li
         v-for="item in comList"
-        class="flex justify-between px-4 cursor-pointer align-center text-nowrap"
+        class="flex justify-between px-16 cursor-pointer align-center text-nowrap"
         :class="{ active: selectSet.has(item.id) }"
         @mousedown="selectItem(item)"
         :key="item.id"

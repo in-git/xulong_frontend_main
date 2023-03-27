@@ -11,13 +11,13 @@
     @onClose="pageSetting = false"
     v-if="pageSetting"
   >
-    <div class="px-2 h-100">
+    <div class="px-16 h-100">
       <x-tab v-model:index="tab" :data="tabbar" class="h-100">
         <div data-tab="1">
-          <Development class="mt-2 px-2" />
+          <Development class="mt-8 px-16" />
         </div>
         <div data-tab="2">
-          <SystemSetting class="mt-2 px-2" />
+          <SystemSetting class="mt-8 px-16" />
         </div>
       </x-tab>
     </div>

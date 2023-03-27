@@ -5,10 +5,10 @@
     v-if="commonDocument"
     @onClose="commonDocument = false"
   >
-    <div class="px-2 flex gc-2 h-100 py-2">
+    <div class="px-16 flex gc-2 h-100 py-2">
       <div class="nav-list">
         <x-list-item active radius="2px" pointer v-for="item in navList">
-          <div class="px-2">
+          <div class="px-16">
             <x-icon :name="item.icon"></x-icon>
             <span class="text-12">{{ item.title }}</span>
           </div>

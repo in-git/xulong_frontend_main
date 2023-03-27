@@ -1,7 +1,7 @@
 <template>
   <div class="preview-container flex flex-s">
     <div class="preview flex flex-col" v-draggable="true">
-      <div data-drag class="px-4 flex justify-between align-center header">
+      <div data-drag class="px-16 flex justify-between align-center header">
         <div class="text-bold">预览界面</div>
         <x-icon
           name="x-lg"

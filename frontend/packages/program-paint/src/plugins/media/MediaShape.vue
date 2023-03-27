@@ -16,7 +16,7 @@
               @click="item.event"
             >
               <img :src="item.src" />
-              <div class="text-12 text-555 mt-2">{{ item.title }}</div>
+              <div class="text-12 text-555 mt-8">{{ item.title }}</div>
             </li>
           </ul>
         </div>

@@ -1,5 +1,5 @@
 <template>
-  <div class="x-collapse pt-1 pb-2">
+  <div class="x-collapse pt-4 pb-8">
     <div class="flex justify-between header align-center" @click="show = !show">
       <span>
         <x-icon :name="icon" v-if="icon"></x-icon>

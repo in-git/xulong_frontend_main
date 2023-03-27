@@ -11,10 +11,10 @@
         <span class="text-999 text-12">{{ title }}</span>
       </div>
       <hr />
-      <div class="text-12 text-999 px-2">
+      <div class="text-12 text-999 px-16">
         {{ desc }}
       </div>
-      <div class="flex flex justify-right mt-2">
+      <div class="flex flex justify-right mt-8">
         <div class="comfirm-button action-cancle mr-2" @click.stop="cancle">
           取消
         </div>

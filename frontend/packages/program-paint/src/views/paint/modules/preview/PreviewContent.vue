@@ -1,8 +1,8 @@
 <template>
   <div class="h-100 image-container relative">
-    <div class="flex-1 flex flex-col h-100 px-2 gr-2">
+    <div class="flex-1 flex flex-col h-100 px-16 gr-2">
       <div class="w-100">
-        <div class="flex justify-between container-header py-2 px-4">
+        <div class="flex justify-between container-header py-2 px-16">
           <div class="text-14 text-bold">{{ stageConfig.name }}</div>
           <div class="flex gc-4 text-999">
             <div class="text-12">{{ stageConfig.w }}x{{ stageConfig.h }}</div>
@@ -10,7 +10,7 @@
           </div>
         </div>
       </div>
-      <div class="image flex flex-s px-4 mb-2" v-loading="loading">
+      <div class="image flex flex-s px-16 mb-2" v-loading="loading">
         <img :src="previewImageSrc" alt="" />
         <div class="preview-actions flex align-center justify-between gc-2">
           <div>
@@ -27,7 +27,7 @@
               重新生成
             </x-button>
           </div>
-          <div class="dispatch cursor-pointer px-4" @click="save">保存</div>
+          <div class="dispatch cursor-pointer px-16" @click="save">保存</div>
         </div>
       </div>
     </div>

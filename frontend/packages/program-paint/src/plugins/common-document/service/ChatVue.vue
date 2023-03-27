@@ -1,7 +1,7 @@
 <template>
   <div class="chat-room h-100 flex flex-col gr-2">
     <div
-      class="text-bold flex justify-between align-center chat-title py-2 px-4"
+      class="text-bold flex justify-between align-center chat-title py-2 px-16"
     >
       <div>
         <x-icon name="person" size="16px" class="mr-2"></x-icon>
@@ -27,7 +27,7 @@
       </div>
     </div>
     <!-- 消息体 -->
-    <div class="chat-content flex-1 px-4 flex flex-col gr-2" ref="chatContent">
+    <div class="chat-content flex-1 px-16 flex flex-col gr-2" ref="chatContent">
       <!-- 小心内容 -->
       <div
         class="flex"
@@ -46,7 +46,7 @@
             </span>
           </div>
           <div
-            class="message-body mt-2 px-2 text-12"
+            class="message-body mt-8 px-16 text-12"
             :class="[{ 'w-100': item.username === nickname }]"
             :style="{
               width: item.username === nickname ? '100%' : 'fit-content',

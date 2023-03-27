@@ -1,7 +1,7 @@
 <template>
   <x-drag title="登陆" @onClose="closePage" class="login-page" >
     <div
-      class="login-content px-4 flex flex-col gr-4"
+      class="login-content px-16 flex flex-col gr-4"
       v-if="!hasToken"
       v-loading="loading"
     >
@@ -10,13 +10,13 @@
       </div>
       <div>
         <div class="text-bold text-14">用户名</div>
-        <div class="mt-2">
+        <div class="mt-8">
           <input v-noPaste type="text" v-model="user.username" />
         </div>
       </div>
       <div>
         <div class="text-bold text-14">密码</div>
-        <div class="mt-2">
+        <div class="mt-8">
           <input type="password" v-model="user.password" />
         </div>
       </div>
@@ -34,7 +34,7 @@
       <div>
         <div class="text-center">
           <x-icon name="check-circle" size="36px" color="#06d6a0"></x-icon>
-          <div class="mt-2 text-999">登陆成功</div>
+          <div class="mt-8 text-999">登陆成功</div>
         </div>
         <hr class="my-8" />
         <div>
@@ -50,7 +50,7 @@
   </x-drag>
   <!-- <div v-draggable="true">
     <div class="w-100 h-100 flex flex-col">
-      <h2 data-drag class="flex justify-between px-4 align-center">
+      <h2 data-drag class="flex justify-between px-16 align-center">
         <div>登陆</div>
         <x-icon name="x-lg" class="cursor-pointer"></x-icon>
       </h2>

@@ -14,7 +14,7 @@
       <ul v-if="show" class="dropdown-list" v-show="!!list">
         <li
           v-for="(item, key) in list"
-          class="px-4 text-12"
+          class="px-16 text-12"
           @click="onSelect(item, key)"
           :key="item.title"
         >

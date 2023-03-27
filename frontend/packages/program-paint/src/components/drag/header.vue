@@ -1,5 +1,5 @@
 <template>
-  <div class="x-drag-header py-2 px-2">
+  <div class="x-drag-header py-2 px-16">
     <div class="flex justify-between align-center" data-drag>
       <div>
         <x-icon :name="icon" v-if="icon"></x-icon>

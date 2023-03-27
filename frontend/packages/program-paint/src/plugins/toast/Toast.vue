@@ -1,6 +1,6 @@
 <template>
   <div
-    class="toast px-4 flex align-center"
+    class="toast px-16 flex align-center"
     v-if="toastConfig.show"
     :class="klass"
   >

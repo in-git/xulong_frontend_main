@@ -1,10 +1,10 @@
 <template>
   <div>
     <div id="base">
-      <h6 class="px-2 text-14 mt-2 mb-2">
+      <h6 class="px-16 text-14 mt-8 mb-2">
         <x-icon name="diamond" size="14px" class="mr-1"></x-icon>基础
       </h6>
-      <x-list-item class="px-4">
+      <x-list-item class="px-16">
         <x-dropdown
           :list="decorationList"
           @onChange="onChange"

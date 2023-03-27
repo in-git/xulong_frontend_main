@@ -1,5 +1,5 @@
 <template>
-  <div class="x-button px-4 inline-flex flex-s cursor-pointer" :class="klass">
+  <div class="x-button px-16 inline-flex flex-s cursor-pointer" :class="klass">
     <button :disabled="disabled" :style="style">
       <slot></slot>
     </button>

@@ -1,7 +1,7 @@
 <template>
   <div>
     <x-collapse expand title="专有配置">
-      <x-list-item class="px-2">
+      <x-list-item class="px-16">
         <!-- 编辑区域 -->
         <div class="relative">
           <textarea
@@ -17,7 +17,7 @@
           </div>
         </div>
       </x-list-item>
-      <x-list-item class="px-2">
+      <x-list-item class="px-16">
         <x-dropdown
           :list="colorList"
           @onChange="onChange"
@@ -58,12 +58,12 @@
       <x-div bg="#eee" h="1px"></x-div>
       <!-- <x-button-group
         title="字体大小"
-        class="px-2"
+        class="px-16"
         v-model:active="currentShape.fontSize"
         :data="sizeList"
       ></x-button-group> -->
 
-      <div class="flex justify-between mt-1 align-top px-2 text-position">
+      <div class="flex justify-between mt-1 align-top px-16 text-position">
         <div class="text-12 text-999 flex flex-col">
           <x-number-input
             min="12"
@@ -76,7 +76,7 @@
         <TextPosition v-model:value="currentShape.textPosition" />
       </div>
       <x-div bg="#eee" h="1px"></x-div>
-      <x-list-item class="px-2 flex justify-between align-center">
+      <x-list-item class="px-16 flex justify-between align-center">
         <x-button primary @click="openTextConfig"> 高级配置 </x-button>
         <x-button text @click="textCheckout">
           单行校正

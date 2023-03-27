@@ -3,7 +3,7 @@
     <x-collapse expand title="对齐">
       <PositionAlign />
       <div class="text-12 text-666">分布</div>
-      <x-list-item class="flex px-2">
+      <x-list-item class="flex px-16">
         <x-icon
           :name="item.icon"
           v-for="item in alignList"

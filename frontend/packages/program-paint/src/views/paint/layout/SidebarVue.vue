@@ -3,7 +3,7 @@
     <div class="left-divider" @mousedown="mousedown"></div>
     <tabbar
       v-model:navList="comNavList"
-      class="mt-2"
+      class="mt-8"
       @onChange="setLeftComponent"
       :component="tabbarLeftComponent"
       @onAdd="onAdd"

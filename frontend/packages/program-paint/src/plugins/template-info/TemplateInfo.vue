@@ -10,7 +10,7 @@
       <div
         v-if="templateInfoConfig.show"
         data-drag
-        class="title px-4 py-2 text-bold text-16 border-bottom flex align-center justify-between"
+        class="title px-16 py-2 text-bold text-16 border-bottom flex align-center justify-between"
       >
         <div>
           <span>{{ templateInfoConfig.title }}</span>
@@ -25,11 +25,11 @@
           @click="templateInfoConfig.show = false"
         ></x-icon>
       </div>
-      <div class="px-2 image my-4 flex flex-s">
+      <div class="px-16 image my-4 flex flex-s">
         <img  :src="templateInfoConfig.image" alt="" />
       </div>
       <hr />
-      <div class="px-2 actions flex justify-between align-center">
+      <div class="px-16 actions flex justify-between align-center">
         <div class="flex gc-2">
           <div class="relative">
             <div

@@ -1,5 +1,5 @@
 <template>
-  <div class="px-4" v-if="currentShape.id">
+  <div class="px-16" v-if="currentShape.id">
     <!-- 多选对齐 -->
 
     <Selection  v-if="mode" />

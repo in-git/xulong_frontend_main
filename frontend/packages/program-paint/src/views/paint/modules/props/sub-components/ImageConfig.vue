@@ -1,7 +1,7 @@
 <template>
   <div>
     <x-collapse expand title="专有配置">
-      <div class="px-2">
+      <div class="px-16">
         <x-list-item>
           <textarea
             @keydown.enter="setSrc"

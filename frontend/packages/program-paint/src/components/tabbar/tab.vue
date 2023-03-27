@@ -3,7 +3,7 @@
     <ul class="text-14 table-title flex">
       <li
         v-for="(item, k) in data"
-        :class="[{ active: index == k }, 'px-2']"
+        :class="[{ active: index == k }, 'px-16']"
         @click="selectItem(item, k)"
       >
         {{ item.title }}

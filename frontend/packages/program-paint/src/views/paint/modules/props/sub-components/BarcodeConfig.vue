@@ -1,7 +1,7 @@
 <template>
   <div>
     <x-collapse expand title="专有配置">
-      <x-list-item class="px-2">
+      <x-list-item class="px-16">
         <div class="barcode-text flex justify-between">
           <div class="text-999 text-12">文字</div>
           <div>
@@ -14,7 +14,7 @@
         </div>
       </x-list-item>
 
-      <x-list-item class="px-2">
+      <x-list-item class="px-16">
         <div class="qrcode-text flex justify-between">
           <div class="text-999 text-12">背景颜色</div>
           <div>
@@ -27,7 +27,7 @@
         </div>
       </x-list-item>
 
-      <x-list-item class="px-2">
+      <x-list-item class="px-16">
         <div class="qrcode-text flex justify-between">
           <div class="text-999 text-12">线条颜色</div>
           <div>
