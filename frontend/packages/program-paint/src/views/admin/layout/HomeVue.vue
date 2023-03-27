@@ -8,8 +8,8 @@
         <IconCaretLeft v-else></IconCaretLeft>
       </template>
     </a-layout-sider>
-    <a-layout>
-      <a-layout-header class="pl-20 border-bottom">
+    <a-layout class=" mx-4">
+      <a-layout-header class="pl-20 border-bottom layout-header">
         {{ currentNavigation.meta.title }}
       </a-layout-header>
       <a-layout>
@@ -60,11 +60,15 @@ watch(currentNavigation, () => {
   }
 });
 </script>
-<style scoped>
+<style scoped lang="scss">
 .main-layout {
   height: 100vh;
   background: var(--color-fill-2);
   border: 1px solid var(--color-border);
+  .layout-header {
+    background-color: #343434 !important;
+    color: white;
+  }
 }
 .main-layout :deep(.arco-layout-sider) .logo {
   height: 32px;
