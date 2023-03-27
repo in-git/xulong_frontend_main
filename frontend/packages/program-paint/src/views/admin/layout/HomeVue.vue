@@ -9,15 +9,10 @@
       </template>
     </a-layout-sider>
     <a-layout>
-      <a-layout-header style="padding-left: 20px">
+      <a-layout-header class="pl-20 border-bottom">
         {{ currentNavigation.meta.title }}
       </a-layout-header>
-      <a-layout class="px-4">
-        <a-breadcrumb :style="{ margin: '16px 0' }">
-          <a-breadcrumb-item>Home</a-breadcrumb-item>
-          <a-breadcrumb-item>List</a-breadcrumb-item>
-          <a-breadcrumb-item>App</a-breadcrumb-item>
-        </a-breadcrumb>
+      <a-layout>
         <a-layout-content>
           <component :is="realComponent"></component>
         </a-layout-content>

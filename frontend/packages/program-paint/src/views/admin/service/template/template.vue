@@ -1,23 +1,15 @@
 <template>
-  <div>
+  <div class="p-16">
     <a-table
       column-resizable
       :bordered="{ cell: true }"
       :columns="columns"
       :data="data"
       :row-selection="rowSelection"
+      ellipse
     >
       <template #imgSrc="{ rowIndex }">
         <a-image :width="100" :src="data[rowIndex].imgSrc"></a-image>
-      </template>
-
-      <template #templateName="{ rowIndex }">
-        <div class="inline-flex">
-          <a-input size="mini" v-model="data[rowIndex].templateName" />
-          <a-button size="mini" shape="circle">
-            <icon-save />
-          </a-button>
-        </div>
       </template>
     </a-table>
   </div>
@@ -25,28 +17,30 @@
 
 <script setup lang="ts">
 import { listTemplate } from "@/api/service/template/template";
-import { onMounted, ref } from "vue";
+import { onMounted, reactive, ref } from "vue";
 
 const rowSelection = ref({
   showCheckedAll: true,
   selectedRowKeys: [],
   type: "checkbox",
 });
-const columns = [
-  {
-    title: "templateId",
-    dataIndex: "templateId",
-    width: 120,
-    show: false,
-  },
 
+const columns = [
+  // {
+  //   title: "templateId",
+  //   dataIndex: "templateId",
+  //   width: 120,
+  // },
   {
     title: "templateName",
     dataIndex: "templateName",
     slotName: "templateName",
-    sortable: {
-      sortDirections: ["ascend"],
-    },
+    width: 200,
+    ellipsis: true,
+    tooltip: true,
+    // sortable: {
+    //   sortDirections: ["ascend"],
+    // },
   },
   // {
   //   title: "templateResolution",
@@ -90,11 +84,10 @@ const columns = [
     dataIndex: "resolutionHeight",
   },
 ];
-const data = ref();
+const data = ref([] as Array<any>);
 onMounted(() => {
   listTemplate().then((res) => {
     data.value = res.rows;
-    console.log(data.value);
   });
 });
 </script>

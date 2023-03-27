@@ -26,10 +26,6 @@ import { currentNavigation } from '@/data/bus/system';
 import { computed, onMounted, ref } from "vue";
 const menuList = ref([] as Array<any>);
 
-/**
- * todo:
- *
- * */
 const treeSet = (arr: Array<any>) => {
   return arr.filter((item) => {
     if (item.path == "/") {
@@ -63,4 +59,6 @@ const onClickMenuItem = async (item: navItem) => {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+
+</style>
