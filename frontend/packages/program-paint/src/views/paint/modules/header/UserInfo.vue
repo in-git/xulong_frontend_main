@@ -14,7 +14,7 @@
       </div>
       <div class="flex flex-col info align-center text-center gr-2">
         <div class="text-bold text-16">{{ userInfo.nickName }}</div>
-        <div class="flex gc-1">
+        <div class="flex gc-4">
           <div
             class="tag"
             v-for="item in userInfo.roles"

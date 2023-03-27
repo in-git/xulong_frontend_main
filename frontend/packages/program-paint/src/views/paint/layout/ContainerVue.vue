@@ -1,7 +1,7 @@
 <template>
   <div class="container-layout flex flex-col relative">
     <HeaderVue />
-    <div class="flex w-100 h-100 flex-1 gc-1">
+    <div class="flex w-100 h-100 flex-1 gc-4">
       <!-- 边栏区 -->
       <SidebarVue
         :style="{ width: leftFlex + 'px' }"

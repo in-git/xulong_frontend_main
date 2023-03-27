@@ -9,7 +9,7 @@
           @click="showPreview = false"
         ></x-icon>
       </div>
-      <div class="flex-1 h-100 flex gc-1">
+      <div class="flex-1 h-100 flex gc-4">
         <div class="h-100 border-right">
           <goods-list></goods-list>
         </div>

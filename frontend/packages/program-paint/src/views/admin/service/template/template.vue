@@ -1,7 +1,21 @@
 <template>
   <div class="p-16">
-    <a-button size="small" status="danger" :disabled="selectedKeys.length===0">批量删除</a-button>
-    <a-divider  />
+    <div class="flex justify-between">
+      <a-button
+        size="small"
+        status="danger"
+        :disabled="selectedKeys.length === 0"
+        >批量删除</a-button
+      >
+      <a-button
+        size="small"
+        :disabled="selectedKeys.length !== 1"
+        @click="editTemplate"
+      >
+        编辑模板
+      </a-button>
+    </div>
+    <a-divider />
     <a-table
       column-resizable
       :bordered="{ cell: true }"
@@ -15,8 +29,7 @@
       <template #imgSrc="{ rowIndex }">
         <a-image :width="100" :src="data[rowIndex].imgSrc"></a-image>
       </template>
-      <template #td>
-    </template>
+      <template #td> </template>
     </a-table>
   </div>
 </template>
@@ -24,12 +37,19 @@
 <script setup lang="ts">
 import { listTemplate } from "@/api/service/template/template";
 import { onMounted, ref } from "vue";
-
+import { useRouter } from "vue-router";
+const router = useRouter();
 const rowSelection = ref({
   showCheckedAll: true,
   type: "checkbox",
   onlyCurrent: false,
 });
+
+function editTemplate() {
+  router.push({
+    path: "/paint",
+  });
+}
 const selectedKeys = ref([]);
 const columns = [
   // {
