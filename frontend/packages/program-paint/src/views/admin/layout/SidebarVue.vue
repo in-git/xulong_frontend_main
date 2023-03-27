@@ -1,15 +1,12 @@
 <template>
   <div>
-    <div class="logo" >
-
-
-    </div>
-    <a-menu >
+    <div class="logo"></div>
+    <a-menu>
       <template v-for="item in comMenus">
-        <a-sub-menu v-if="item.children.length > 1" >
+        <a-sub-menu v-if="item.children.length > 1">
           <template #title> {{ item.meta.title }} </template>
           <template :key="n.id" v-for="n in item.children">
-            <a-menu-item @click="onClickMenuItem(item)">
+            <a-menu-item @click.stop="onClickMenuItem(n)">
               {{ n.meta.title }}
             </a-menu-item>
           </template>
@@ -23,9 +20,9 @@
 </template>
 
 <script setup lang="ts">
-import {
-  getRouters,
-} from "@/api/service/system/menu";
+import { getRouters } from "@/api/service/system/menu";
+import { navItem } from '@/api/service/system/types';
+import { currentNavigation } from '@/data/bus/system';
 import { computed, onMounted, ref } from "vue";
 const menuList = ref([] as Array<any>);
 
@@ -37,7 +34,7 @@ const treeSet = (arr: Array<any>) => {
   return arr.filter((item) => {
     if (item.path == "/") {
       item.meta = item.children[0].meta;
-      item.component = item.children[0].component
+      item.component = item.children[0].component;
     }
     if (item.children) {
       treeSet(item.children);
@@ -60,8 +57,9 @@ const comMenus = computed(() => {
  * todo:
  *
  * */
-const onClickMenuItem = async (id: any) => {
-  console.log(id);
+
+const onClickMenuItem = async (item: navItem) => {
+  currentNavigation.value=item
 };
 </script>
 
