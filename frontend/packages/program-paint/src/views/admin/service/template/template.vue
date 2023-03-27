@@ -1,30 +1,36 @@
 <template>
   <div class="p-16">
+    <a-button size="small" status="danger" :disabled="selectedKeys.length===0">批量删除</a-button>
+    <a-divider  />
     <a-table
       column-resizable
       :bordered="{ cell: true }"
       :columns="columns"
       :data="data"
       :row-selection="rowSelection"
+      v-model:selectedKeys="selectedKeys"
       ellipse
+      row-key="templateName"
     >
       <template #imgSrc="{ rowIndex }">
         <a-image :width="100" :src="data[rowIndex].imgSrc"></a-image>
       </template>
+      <template #td>
+    </template>
     </a-table>
   </div>
 </template>
 
 <script setup lang="ts">
 import { listTemplate } from "@/api/service/template/template";
-import { onMounted, reactive, ref } from "vue";
+import { onMounted, ref } from "vue";
 
 const rowSelection = ref({
   showCheckedAll: true,
-  selectedRowKeys: [],
   type: "checkbox",
+  onlyCurrent: false,
 });
-
+const selectedKeys = ref([]);
 const columns = [
   // {
   //   title: "templateId",
