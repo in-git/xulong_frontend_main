@@ -10,18 +10,12 @@
         >
           编辑
         </a-button>
-        <a-button
-          size="small"
-          :disabled="selectedKeys.length !== 1"
-          @click="drawTemplate"
-        >
-          绘制
-        </a-button>
       </div>
       <a-button
         size="small"
         status="danger"
         :disabled="selectedKeys.length === 0"
+        @click="delSelectItems"
         >批量删除
       </a-button>
     </div>
@@ -33,22 +27,43 @@
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="initColums()"
-      :data="data"
+      :data="tableConfig.data"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       ellipse
+      @page-change="pageChange"
       row-key="templateId"
+      @cell-click="selectItem"
+      :pagination="{
+        pageSize: tableConfig.pageSize,
+        total: tableConfig.total,
+        current: tableConfig.current,
+      }"
     >
       <template #imgSrc="{ rowIndex }">
-        <a-image :width="100" :src="data[rowIndex].imgSrc"></a-image>
+        <a-image
+          :width="100"
+          :height="40"
+          :src="tableConfig.data[rowIndex].imgSrc"
+        ></a-image>
       </template>
     </a-table>
 
-    <a-modal draggable v-model:visible="updateModel.visible">
+    <a-modal draggable v-model:visible="modelBox" :footer="false">
       <template #title> Title </template>
       <a-form :model="form" @submit="saveOrUpdate">
-        <a-form-item field="name" label="模板名">
+        <a-form-item field="templateName" label="模板名">
           <a-input v-model="form.templateName" />
+        </a-form-item>
+        <a-form-item field="templateColor" label="模板颜色">
+          <a-input v-model="form.templateColor" :disabled="true" />
+        </a-form-item>
+        <a-form-item field="name" label="价签尺寸">
+          <a-select v-model="form.templateResolution">
+            <a-option v-for="item in resolutionList" :value="item.value">
+              {{ item.label }}
+            </a-option>
+          </a-select>
         </a-form-item>
         <a-form-item>
           <a-button long type="primary" html-type="submit">保存</a-button>
@@ -59,11 +74,24 @@
 </template>
 
 <script setup lang="ts">
-import { listTemplate } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
 import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
+import {
+  getResolution,
+  tableConfig,
+  getTemplateList,
+  resolutionList,
+} from "./data";
 import { initColums } from "./colums";
+import { form, resetForm } from "./form";
+import {
+  delTemplate,
+  listTemplate,
+  saveTpl,
+  updateTemplate,
+} from "@/api/service/template/template";
+import { message } from "ant-design-vue";
 const router = useRouter();
 const rowSelection = ref({
   showCheckedAll: true,
@@ -71,87 +99,63 @@ const rowSelection = ref({
   onlyCurrent: false,
 });
 
-const updateModel = ref({
-  visible: false,
-});
-const form = ref<ITemplate>({
-  templateId: "",
-  templateName: "",
-  templateResolution: "",
-  templateColor: "",
-  templateData: null,
-  imgSrc: "",
-  scale: 0,
-  deptId: "",
-  resolution: {
-    resolutionId: "",
-    width: 0,
-    height: 0,
-    description: "",
-    dpi: 0,
-    scale: 0,
-    toRotate: 0,
-  },
-  resolutionDesc: "",
-  resolutionWidth: 0,
-  resolutionHeight: 0,
-});
+const modelBox = ref(false);
+
+/*  */
+function pageChange(index:number) {
+  console.log('"change"',index);
+  tableConfig.value.current=index;
+  getTemplateList()
+}
 /* 编辑模板 */
 function editTemplate() {
-  console.log(selectedKeys.value);
-
-  updateModel.value.visible = true;
+  const id = selectedKeys.value[0];
+  const item = tableConfig.value.data.find((item) => {
+    if (item.templateId == id) {
+      return item;
+    }
+  });
+  if (!item) return;
+  form.value = item;
+  modelBox.value = true;
 }
 /* 已经选择的值 */
 const selectedKeys = ref([]);
 
-const data = ref([] as Array<any>);
 onMounted(() => {
-  listTemplate().then((res) => {
-    data.value = res.rows;
-    console.log(data.value);
-  });
+  getResolution();
+  getTemplateList();
 });
 
-// 绘制模板
-function drawTemplate() {
+/* 添加新的模板 */
+function addNew() {
   router.push({
     path: "/paint",
   });
 }
 
-/* 添加新的模板 */
-function addNew() {
-  updateModel.value.visible = true;
-  resetForm();
+/* 保存或者更新 */
+function saveOrUpdate() {
+  updateTemplate(form.value).then((res) => {
+    if (res.code === 200) {
+      message.success("修改成功");
+      modelBox.value = false;
+    }
+  });
 }
 
-function resetForm() {
-  form.value = {
-    templateId: "",
-    templateName: "",
-    templateResolution: "",
-    templateColor: "",
-    templateData: null,
-    imgSrc: "",
-    scale: 0,
-    deptId: "",
-    resolution: {
-      resolutionId: "",
-      width: 0,
-      height: 0,
-      description: "",
-      dpi: 0,
-      scale: 0,
-      toRotate: 0,
-    },
-    resolutionDesc: "",
-    resolutionWidth: 0,
-    resolutionHeight: 0,
-  };
+/* 删除选中的项目 */
+async function delSelectItems() {
+  const delResult = await delTemplate(selectedKeys.value);
+  if (delResult.code === 200) {
+    getTemplateList();
+    message.success("删除成功");
+  }
 }
-/* 保存或者更新 */
-function saveOrUpdate() {}
+/* 选择单元格 */
+function selectItem(item: ITemplate) {
+  console.log(item);
+}
 </script>
 
 <style lang="scss" scoped></style>

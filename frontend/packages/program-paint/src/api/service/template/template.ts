@@ -1,8 +1,9 @@
-import { IQueryParams, ITableResponse } from '@/interface/http/IAxios'
+import { IQueryParams, IResponse, ITableResponse } from '@/interface/http/IAxios'
 import http from '../../config/http'
+import { ITemplate } from './types';
 
 // 查询模板管理列表
-export function listTemplate(query?: IQueryParams):Promise<ITableResponse> {
+export function listTemplate(query?: IQueryParams):Promise<ITableResponse<ITemplate>> {
   return http.request({
     url: "/template/template/list",
     method: "get",
@@ -29,10 +30,28 @@ export function getTemplate(id:string) {
   });
 }
 // 新增模板管理
-export function saveTpl(data:any) {
+export function saveTpl(data:ITemplate) {
   return http.request({
     url: "/template/template/saveTpl",
     method: "post",
     data: data,
+  });
+}
+
+// 修改模板管理
+export function updateTemplate(data:ITemplate):Promise<ITableResponse<ITemplate>> {
+  return http.request({
+    url: "/template/template",
+    method: "put",
+    data: data,
+  });
+}
+
+
+// 删除模板管理
+export function delTemplate(id:Array<string>):Promise<IResponse> {
+  return http.request({
+    url: "/template/template/" + id,
+    method: "delete",
   });
 }

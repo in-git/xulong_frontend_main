@@ -6,10 +6,10 @@ export interface IQueryParams {
     [key: string]: any
 }
 /*  */
-export interface ITableResponse {
+export interface ITableResponse<T> {
     code: number,
     msg: string,
-    rows: Array<any>,
+    rows: Array<T>,
     total: number
 }
 /* 普通接口 */
