@@ -8,9 +8,16 @@
         <IconCaretLeft v-else></IconCaretLeft>
       </template>
     </a-layout-sider>
-    <a-layout class=" mx-4">
-      <a-layout-header class="pl-20 border-bottom layout-header">
-        {{ currentNavigation.meta.title }}
+    <a-layout class="mx-4">
+      <a-layout-header class="px-20 border-bottom layout-header">
+        <div class="flex justify-between">
+          <div>
+            {{ currentNavigation.meta.title }}
+          </div>
+          <div>
+            <a-avatar></a-avatar>
+          </div>
+        </div>
       </a-layout-header>
       <a-layout>
         <a-layout-content>
@@ -22,7 +29,6 @@
   </a-layout>
 </template>
 <script lang="ts" setup>
-import "@arco-design/web-vue/dist/arco.css";
 import { IconCaretRight, IconCaretLeft } from "@arco-design/web-vue/es/icon";
 import SidebarVue from "./SidebarVue.vue";
 import { currentNavigation } from "@/data/bus/system";

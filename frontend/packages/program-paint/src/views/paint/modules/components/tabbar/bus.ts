@@ -1,4 +1,4 @@
-import { getRightNav, getLeftNav } from '@/store/utils/system';
+import { getRightNav, getLeftNav } from '@/store/modules/system/system.utils';
 import { ref } from 'vue';
 
 export var tabbarLeftIndex = ref(0);

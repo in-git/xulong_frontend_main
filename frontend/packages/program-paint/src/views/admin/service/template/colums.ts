@@ -38,6 +38,7 @@ export const columns: Array<TableHeader> = [
             ellipsis: true,
             tooltip: true,
             align: "center",
+            width:100,
             slotName:item.dataIndex,
             ...item,
         }

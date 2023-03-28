@@ -16,7 +16,7 @@
 
 <script setup lang="ts">
 import { computed, markRaw, onMounted, ref, watch } from "vue";
-import { addRightNav, getRightNav, interchange } from "@/store/utils/system";
+import { addRightNav, getRightNav, interchange } from "@/store/modules/system/system.utils";
 import tabbar from "@/views/paint/modules/components/tabbar/index.vue";
 import {
   setRightComponent,

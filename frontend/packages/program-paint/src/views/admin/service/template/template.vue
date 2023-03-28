@@ -21,16 +21,13 @@
     </div>
     <a-divider />
     <a-table
-      column-resizable
-      hoverable
-      stripe
+      v-bind="comTableConfig"
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="initColums()"
       :data="tableConfig.data"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
-      ellipse
       @page-change="pageChange"
       row-key="templateId"
       @cell-click="selectItem"
@@ -43,7 +40,7 @@
       <template #imgSrc="{ rowIndex }">
         <a-image
           :width="100"
-          :height="40"
+          :height="45"
           :src="tableConfig.data[rowIndex].imgSrc"
         ></a-image>
       </template>
@@ -75,7 +72,7 @@
 
 <script setup lang="ts">
 import { ITemplate } from "@/api/service/template/types";
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import {
   getResolution,
@@ -84,28 +81,24 @@ import {
   resolutionList,
 } from "./data";
 import { initColums } from "./colums";
-import { form, resetForm } from "./form";
-import {
-  delTemplate,
-  listTemplate,
-  saveTpl,
-  updateTemplate,
-} from "@/api/service/template/template";
-import { message } from "ant-design-vue";
+import { form } from "./form";
+import { delTemplate, updateTemplate } from "@/api/service/template/template";
+import { getTableConfig } from "@/store/modules/system/system.utils";
+import { message } from 'ant-design-vue';
 const router = useRouter();
 const rowSelection = ref({
   showCheckedAll: true,
   type: "checkbox",
   onlyCurrent: false,
 });
-
 const modelBox = ref(false);
-
+const comTableConfig = computed(() => {
+  return getTableConfig().value;
+});
 /*  */
-function pageChange(index:number) {
-  console.log('"change"',index);
-  tableConfig.value.current=index;
-  getTemplateList()
+function pageChange(index: number) {
+  tableConfig.value.current = index;
+  getTemplateList();
 }
 /* 编辑模板 */
 function editTemplate() {
@@ -138,8 +131,10 @@ function addNew() {
 function saveOrUpdate() {
   updateTemplate(form.value).then((res) => {
     if (res.code === 200) {
-      message.success("修改成功");
       modelBox.value = false;
+      getTemplateList();
+      message.info("成功保存")
+      selectedKeys.value=[]
     }
   });
 }
@@ -149,7 +144,6 @@ async function delSelectItems() {
   const delResult = await delTemplate(selectedKeys.value);
   if (delResult.code === 200) {
     getTemplateList();
-    message.success("删除成功");
   }
 }
 /* 选择单元格 */

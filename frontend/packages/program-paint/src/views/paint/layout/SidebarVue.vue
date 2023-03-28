@@ -13,7 +13,7 @@
 </template>
 
 <script setup lang="ts">
-import { addLeftNav, getLeftNav, interchange } from "@/store/utils/system";
+import { addLeftNav, getLeftNav, interchange } from "@/store/modules/system/system.utils";
 import { ref, markRaw, computed, onMounted } from "vue";
 import tabbar from "@/views/paint/modules/components/tabbar/index.vue";
 import {

@@ -38,8 +38,8 @@ import PluginVue from "./PluginVue.vue";
 import { showNotepad } from "@/plugins/notepad";
 import { tips } from "@/data/system/tips";
 import { initNickname, loadResolution, loadTemplate } from "./init";
-import { toggleTips } from "@/store/utils/system";
-import { systemStore } from "@/store/modules/system";
+import { toggleTips } from "@/store/modules/system/system.utils";
+import { systemStore } from "@/store/modules/system/system";
 import { storeToRefs } from "pinia";
 onMounted(async () => {
   initNickname();

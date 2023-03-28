@@ -21,8 +21,8 @@
 
 <script setup lang="ts">
 import { getRouters } from "@/api/service/system/menu";
-import { navItem } from '@/api/service/system/types';
-import { currentNavigation } from '@/data/bus/system';
+import { navItem } from "@/api/service/system/types";
+import { currentNavigation } from "@/data/bus/system";
 import { computed, onMounted, ref } from "vue";
 const menuList = ref([] as Array<any>);
 
@@ -55,10 +55,13 @@ const comMenus = computed(() => {
  * */
 
 const onClickMenuItem = async (item: navItem) => {
-  currentNavigation.value=item
+  currentNavigation.value = item;
 };
 </script>
 
 <style lang="scss" scoped>
-
+.logo {
+  background-color: #999 !important;
+  height: 100px;
+}
 </style>
