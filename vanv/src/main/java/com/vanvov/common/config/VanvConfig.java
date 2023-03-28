@@ -68,9 +68,14 @@ public class VanvConfig {
         // 内网运行
         if ("false".equals(System.getProperty("ipv4", "false"))) {
             Environment environment = SpringUtils.getBean(Environment.class);
-            String port = environment.getProperty("local.server.port");
             String context = environment.getProperty("server.servlet.context-path");
-            ipv4 = proto + AddressUtils.getHostIp() + ":" + port + context;
+            // 使用nginx代理
+            if ("true".equals(System.getProperty("proxyNginx", "false"))) {
+                ipv4 = proto + AddressUtils.getHostIp() + context;
+            } else {
+                String port = environment.getProperty("local.server.port");
+                ipv4 = proto + AddressUtils.getHostIp() + ":" + port + context;
+            }
         } else {
             if (ipv4 == null) {
                 synchronized (VanvConfig.class) {
