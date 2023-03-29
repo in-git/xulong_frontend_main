@@ -260,7 +260,7 @@
 
         <el-row>
           <el-col :span="12">
-            <el-form-item label="商品名称" prop="goodsName">
+            <el-form-item :label="t['商品名称']" prop="goodsName">
               <el-input
                 v-model="form.goodsName"
                 placeholder="请输入商品名称"
@@ -269,7 +269,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="条形码" prop="barCode">
+            <el-form-item :label="t['条形码']" prop="barCode">
               <el-input
                 v-model="form.barCode"
                 placeholder="请输入条形码"
@@ -281,47 +281,31 @@
 
         <el-row>
           <el-col :span="12">
-            <el-form-item label="零售价" prop="retailPrice">
-              <el-input
-                v-model="form.retailPrice"
-                placeholder="请输入零售价"
-                size="small"
-              />
+            <el-form-item :label="t['零售价']" prop="retailPrice">
+              <el-input v-model="form.retailPrice" size="small" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="计价单位" prop="salesUnit">
-              <el-input
-                v-model="form.salesUnit"
-                placeholder="请输入计价单位"
-                size="small"
-              />
+            <el-form-item :label="t['计价单位']" prop="salesUnit">
+              <el-input v-model="form.salesUnit" size="small" />
             </el-form-item>
           </el-col>
         </el-row>
 
         <el-row>
           <el-col :span="12">
-            <el-form-item label="会员价" prop="memberPrice">
-              <el-input
-                v-model="form.memberPrice"
-                placeholder="请输入会员价"
-                size="small"
-              />
+            <el-form-item :label="t['会员价']" prop="memberPrice">
+              <el-input v-model="form.memberPrice" size="small" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="促销价" prop="salePrice">
-              <el-input
-                v-model="form.salePrice"
-                placeholder="请输入促销价"
-                size="small"
-              />
+            <el-form-item :label="t['促销价']" prop="salePrice">
+              <el-input v-model="form.salePrice" size="small" />
             </el-form-item>
           </el-col>
         </el-row>
 
-        <el-form-item label="二维码URL" prop="qrcodeUrl">
+        <el-form-item :label="t['二维码URL']" prop="qrcodeUrl">
           <el-input
             v-model="form.qrcodeUrl"
             placeholder="请输入二维码URL"
@@ -656,7 +640,7 @@ export default {
       // });
       this.reset();
       this.open = true;
-      this.title = "添加商品信息";
+      this.title = "添加";
     },
     /** 修改按钮操作 */
     handleUpdate(row) {
@@ -669,7 +653,7 @@ export default {
         //   this.fileList = [{ url: this.form.goodsPhoto }];
         // }
         this.open = true;
-        this.title = "修改商品信息";
+        this.title = "修改";
       });
     },
     /** 提交按钮 */

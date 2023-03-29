@@ -42,17 +42,12 @@ onMounted(async () => {
   getRouters().then((res) => {
     menuList.value = treeSet(res.data);
   });
-  // menuList.value = realList;
 });
 const comMenus = computed(() => {
   return menuList.value.sort((a, b) => {
     return a.orderNum - b.orderNum;
   });
 });
-/**
- * todo:
- *
- * */
 
 const onClickMenuItem = async (item: navItem) => {
   currentNavigation.value = item;

@@ -2,22 +2,12 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button size="small" @click="addNew" type="primary"> 添加 </a-button>
-        <a-button
-          size="small"
-          :disabled="selectedKeys.length !== 1"
-          @click="editTemplate"
-        >
+        <a-button @click="addNew" type="primary"> 添加 </a-button>
+        <a-button :disabled="selectedKeys.length !== 1" @click="editTemplate">
           编辑
         </a-button>
       </div>
-      <a-button
-        size="small"
-        status="danger"
-        :disabled="selectedKeys.length === 0"
-        @click="delSelectItems"
-        >批量删除
-      </a-button>
+      <InDelete @ok="delSelectItems" :disabled="selectedKeys.length <= 0" />
     </div>
     <a-divider />
     <a-table
@@ -84,7 +74,9 @@ import { initColums } from "./colums";
 import { form } from "./form";
 import { delTemplate, updateTemplate } from "@/api/service/template/template";
 import { getTableConfig } from "@/store/modules/system/system.utils";
-import { message } from 'ant-design-vue';
+import { Message } from "@arco-design/web-vue";
+import InDelete from "../../components/InDelete.vue";
+
 const router = useRouter();
 const rowSelection = ref({
   showCheckedAll: true,
@@ -95,6 +87,7 @@ const modelBox = ref(false);
 const comTableConfig = computed(() => {
   return getTableConfig().value;
 });
+
 /*  */
 function pageChange(index: number) {
   tableConfig.value.current = index;
@@ -132,9 +125,7 @@ function saveOrUpdate() {
   updateTemplate(form.value).then((res) => {
     if (res.code === 200) {
       modelBox.value = false;
-      getTemplateList();
-      message.info("成功保存")
-      selectedKeys.value=[]
+      success();
     }
   });
 }
@@ -143,12 +134,18 @@ function saveOrUpdate() {
 async function delSelectItems() {
   const delResult = await delTemplate(selectedKeys.value);
   if (delResult.code === 200) {
-    getTemplateList();
+    success();
   }
 }
 /* 选择单元格 */
 function selectItem(item: ITemplate) {
   console.log(item);
+}
+
+function success() {
+  Message.info("操作成功");
+  selectedKeys.value = [];
+  getTemplateList();
 }
 </script>
 

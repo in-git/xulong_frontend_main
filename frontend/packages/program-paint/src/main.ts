@@ -9,7 +9,7 @@ import { setCommand } from './plugins/command';
 import router from './router/index'
 import ArcoVueIcon from '@arco-design/web-vue/es/icon';
 
-// import '@arco-design/web-vue/dist/arco.css';
+import '@arco-design/web-vue/dist/arco.css';
 import "in-less";
 import "@/assets/style/index.scss";
 import 'normalize.css/normalize.css'

@@ -23,7 +23,7 @@
         <a-layout-content>
           <component :is="realComponent"></component>
         </a-layout-content>
-        <a-layout-footer>Footer</a-layout-footer>
+        <!-- <a-layout-footer>Footer</a-layout-footer> -->
       </a-layout>
     </a-layout>
   </a-layout>
@@ -42,6 +42,7 @@ const realComponent = ref();
 const localComponents: Record<string, Module> = import.meta.glob(
   "../service/**/*.vue"
 );
+
 let components: any = {};
 Object.keys(localComponents).forEach((key) => {
   //匹配.vue结尾的文件名
@@ -52,16 +53,19 @@ Object.keys(localComponents).forEach((key) => {
   //组件实例
   const path: any = localComponents[key];
   const component: Module = defineAsyncComponent(path);
+
   //全局注册
-  components = {
-    [name]: component,
-  };
+
+  components[name] = component;
 });
+
 watch(currentNavigation, () => {
   const currentComponent = currentNavigation.value.component;
   const paths = currentComponent.split("/");
   if (paths.length > 0) {
     const componentName: any = paths[1];
+    console.log(components);
+
     realComponent.value = markRaw(components[componentName]);
   }
 });
