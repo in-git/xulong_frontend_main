@@ -111,7 +111,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     log.info("{} 基站变更 {}:{} --> {}:{}", t.getTagCode(), sNum, tag.getRssi(), stationNum, t.getRssi());
                 }
                 // 更新价签在线状态
-                LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate().set(mode, EptPriceTag::getStationId, stationId).set(EptPriceTag::getRssi, t.getRssi()).set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
+                LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate().set(mode, EptPriceTag::getStationId, stationId).set(EptPriceTag::getRssi, t.getRssi()).set(mode, EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
                 // 电量+温度+功率+速率
                 if ("1".equals(t.getFlag())) {
                     // 电量
