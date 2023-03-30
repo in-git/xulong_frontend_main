@@ -25,6 +25,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * @description: 基站连接后按间隔 10s 周期上报
@@ -106,12 +107,14 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
             if (tag != null) {
                 Long id = tag.getTagId();
                 // 更换信号强度更高的基站
-                boolean mode = "0".equals(tag.getBindMode()) && (tag.getRssi() < t.getRssi()) && (!stationId.equals(tag.getStationId()));
-                if (mode) {
+                boolean auto = "0".equals(tag.getBindMode()) && (tag.getRssi() < t.getRssi()) && (!stationId.equals(tag.getStationId()));
+                if (auto) {
                     String sNum = stationService.lambdaQuery().select(EptStation::getStationNum).eq(EptStation::getStationId, tag.getStationId()).oneOpt().map(EptStation::getStationNum).orElse("未知");
                     log.info("{} 基站变更 {}:{} --> {}:{}", t.getTagCode(), sNum, tag.getRssi(), stationNum, t.getRssi());
                 }
-                LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate().set(mode, EptPriceTag::getStationId, stationId).set(EptPriceTag::getRssi, t.getRssi()).set(mode, EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
+                // 修改状态
+                boolean modify = auto || Objects.equals(stationId, tag.getStationId());
+                LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate().set(auto, EptPriceTag::getStationId, stationId).set(modify, EptPriceTag::getRssi, t.getRssi()).set(modify, EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
                 // 电量+温度+功率+速率
                 if ("1".equals(t.getFlag())) {
                     // 电量
