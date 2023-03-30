@@ -1,7 +1,5 @@
 <template>
-  <div>
     <LoginVue/>
-  </div>
 </template>
 
 <script setup lang="ts">

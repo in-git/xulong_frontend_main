@@ -1,7 +1,9 @@
 <template>
   <div class="p-16">
     <div class="flex justify-between">
-      <div></div>
+      <div>
+        <a-button type="primary">新增</a-button>
+      </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
