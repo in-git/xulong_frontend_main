@@ -33,6 +33,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.io.BufferedOutputStream;
+import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.time.LocalDate;
@@ -164,6 +165,7 @@ public class HomeServiceImpl implements HomeService {
     /**
      * @param in 文件
      */
+    @SneakyThrows
     @Override
     public List<Map<String, String>> parseLanguage(InputStream in) {
         if (in == null) return null;
@@ -175,9 +177,11 @@ public class HomeServiceImpl implements HomeService {
         Map<String, Map<String, Map<String, String>>> res = new HashMap<>();
         // 语言映射
         List<Map<String, String>> mLang = new ArrayList<>();
+        // 字节数据
+        byte[] bytes = in.readAllBytes();
 
         String preURL = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
-        EasyExcel.read(in).sheet(0).registerReadListener(new AnalysisEventListener<Map<Integer, String>>() {
+        EasyExcel.read(new ByteArrayInputStream(bytes)).sheet(0).registerReadListener(new AnalysisEventListener<Map<Integer, String>>() {
             @Override
             public void invoke(Map<Integer, String> t, AnalysisContext context) {
                 // 共列
@@ -251,7 +255,8 @@ public class HomeServiceImpl implements HomeService {
                 }
             }
         }).doReadSync();
-
+        // 存储翻译文件
+        FileUtils.writeFile(VanvConfig.getDownloadPath(), "NEW_LANGUAGE_FILE", "xlsx", bytes);
         return mLang;
     }
 }
