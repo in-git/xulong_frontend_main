@@ -30,8 +30,8 @@ export default {
     };
     return {
       statusList: {
-        0: "离线",
-        1: "在线",
+        1: "离线",
+        0: "在线",
       },
       stationNum: "",
       isShowBinding: false,
