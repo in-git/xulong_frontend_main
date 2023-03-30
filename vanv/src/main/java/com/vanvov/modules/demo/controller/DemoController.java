@@ -1,7 +1,6 @@
 package com.vanvov.modules.demo.controller;
 
 import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -32,7 +31,7 @@ public class DemoController {
      */
 
     @GetMapping("demo")
-    public JSONObject test(String num, int x, int y) {
+    public Object test(String num, int x, int y) {
         List<String[]> strings = new LinkedList<>();
 
         TagQueue topic;
@@ -68,6 +67,6 @@ public class DemoController {
                 strings.add(new String[]{format, topic.getImageStr()});
             }
         }
-        return JSON.parseObject(JSON.toJSONString(strings));
+        return strings;
     }
 }
