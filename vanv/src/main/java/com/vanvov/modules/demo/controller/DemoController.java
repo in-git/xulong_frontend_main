@@ -31,8 +31,8 @@ public class DemoController {
      */
 
     @GetMapping("demo")
-    public Object test(String num, int x, int y) {
-        List<String[]> strings = new LinkedList<>();
+    public List<String> test(String num, int x, int y) {
+        List<String> strings = new LinkedList<>();
 
         TagQueue topic;
         String[] images = new String[]{
@@ -64,7 +64,7 @@ public class DemoController {
             topic.setStatus((byte) 0);
             topic.setStationNum(num);
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
-                strings.add(new String[]{format, topic.getImageStr()});
+                strings.add(format);
             }
         }
         return strings;
