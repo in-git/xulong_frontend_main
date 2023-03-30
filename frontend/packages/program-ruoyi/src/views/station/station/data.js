@@ -30,11 +30,8 @@ export default {
     };
     return {
       statusList: {
-        0: "加入队列",
-        1: "待更新",
-        2: "更新中",
-        3: "已更新",
-        4: "已过期",
+        0: "离线",
+        1: "在线",
       },
       stationNum: "",
       isShowBinding: false,
