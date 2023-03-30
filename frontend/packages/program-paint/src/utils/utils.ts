@@ -180,7 +180,7 @@ export const formatDate = (time?: Date) => {
  *
  * */
 type position = { x: number; width: number; y: number; height: number; }
-export const collide = function (rect1:position, rect2: position) {
+export const collide = function (rect1: position, rect2: position) {
   var maxX, maxY, minX, minY;
   maxX =
     rect1.x + rect1.width >= rect2.x + rect2.width
@@ -199,3 +199,10 @@ export const collide = function (rect1:position, rect2: position) {
     return false;
   }
 };
+
+export function getAngle(x1: number, y1: number, x2: number, y2: number) {
+  var dot = x1 * x2 + y1 * y2;
+  var det = x1 * y2 - y1 * x2;
+  var angle = (Math.atan2(det, dot) / Math.PI) * 180;
+  return (angle + 360) % 360;
+}
