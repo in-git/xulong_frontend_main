@@ -4,6 +4,10 @@ import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.vanvov.common.serializer.BoolToStrDeserializer;
+import com.vanvov.common.serializer.StrToBoolSerializer;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -75,6 +79,8 @@ public class EptPriceTag implements Serializable {
     /**
      * 绑定模式(0自动 1手动)
      */
+    @JsonSerialize(using = StrToBoolSerializer.class)
+    @JsonDeserialize(using = BoolToStrDeserializer.class)
     private String bindMode;
 
     /**

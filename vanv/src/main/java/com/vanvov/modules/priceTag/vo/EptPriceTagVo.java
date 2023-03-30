@@ -109,6 +109,9 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ExcelProperty("价签颜色")
     private String tagColor;
 
+    /**
+     * 绑定模式（0自动 1手动）
+     */
     @ApiModelProperty("绑定模式")
     @ExcelProperty("绑定模式")
     @JsonSerialize(using = StrToBoolSerializer.class)
