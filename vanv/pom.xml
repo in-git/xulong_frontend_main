@@ -511,7 +511,7 @@
             <properties>
                 <!-- 环境标识，需要与配置文件的名称相对应 -->
                 <profiles.active>dev</profiles.active>
-                <logging.level>debug</logging.level>
+                <logging.level>info</logging.level>
                 <server.port>9020</server.port>
                 <remote.ipv4>192.168.0.166</remote.ipv4>
                 <redis.index>15</redis.index>

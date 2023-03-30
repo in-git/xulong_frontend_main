@@ -1,7 +1,6 @@
 package com.vanvov.common.annotation;
 
 import com.vanvov.common.enums.BusinessType;
-import com.vanvov.common.enums.OperatorType;
 
 import java.lang.annotation.*;
 
@@ -26,8 +25,9 @@ public @interface Log {
 
     /**
      * 操作人类别
+     * 0=其它,1=后台用户,2=手机端用户
      */
-    OperatorType operatorType() default OperatorType.MANAGE;
+    int operatorType() default 1;
 
     /**
      * 是否保存请求的参数
