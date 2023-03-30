@@ -242,7 +242,7 @@
         v-if="columns[10].visible"
       >
         <template slot-scope="scope">
-          <span>{{ tc[statusList[scope.row.status]] }}</span>
+          <span>{{ t[statusList[scope.row.status]] }}</span>
           <!-- <span>{{ tc[statusList[scope.row.status]] }}</span> -->
         </template>
       </el-table-column>

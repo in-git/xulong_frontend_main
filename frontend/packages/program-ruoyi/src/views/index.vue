@@ -61,7 +61,7 @@
           <div>下发队列</div>
         </div>
         <div class="card-body text-white flex gc-4 text-center">
-          <div class="flex-1 bg-red p-4 card-content flex flex-col h-100">
+          <div class="flex-1 bg-red p-4 card-content text-nowrap flex flex-col h-100">
             <div>更新中</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
@@ -184,10 +184,12 @@ export default {
     async getHomePageState() {
       var info = await getHomePageState();
       console.log(info);
-      var { hz, tag,station } = info.data;
+      var { hz, tag,station,queue } = info.data;
       this.frequency = hz;
       this.tagStatus = tag;
       this.stationStatus=station
+      this.queueStatus=queue
+
       console.log(this.frequency);
     },
   },

@@ -1,10 +1,11 @@
 <template>
   <div class="p-16">
-    <ARow>
-      <a-col :span="24">
+    <div class="flex justify-between">
+      <div></div>
+      <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
-      </a-col>
-    </ARow>
+      </div>
+    </div>
     <a-divider></a-divider>
     <a-table
       v-bind="comTableConfig"
