@@ -88,7 +88,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         tags.forEach(t -> {
             // 队列状态更新
             if (tCount > 0) {
-                EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getPacketSn, t.getPacketSn() - 1).eq(EptSendQueue::getDeptId, deptId).apply("tag_code REGEXP '^([0-9]{8}){0,1}" + t.getTagCode() + "$'").one();
+                EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getPacketSn, t.getPacketSn() - 1).eq(EptSendQueue::getDeptId, deptId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING).apply("tag_code REGEXP '^([0-9]{8}){0,1}" + t.getTagCode() + "$'").one();
                 if (queue != null) {
                     // 设置为已更新
                     if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {

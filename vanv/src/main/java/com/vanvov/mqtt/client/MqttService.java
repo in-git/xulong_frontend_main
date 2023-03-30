@@ -75,10 +75,10 @@ public class MqttService {
 
     private MqttConnectOptions getOptions() {
         MqttConnectOptions connOpts = new MqttConnectOptions();
-        connOpts.setUserName(properties.getUsername());
+        connOpts.setUserName(properties.getMqttUsername());
 
-        if (StringUtils.isNotBlank(properties.getPassword()))
-            connOpts.setPassword(properties.getPassword().toCharArray());
+        if (StringUtils.isNotBlank(properties.getMqttPassword()))
+            connOpts.setPassword(properties.getMqttPassword().toCharArray());
 
         connOpts.setMaxInflight(1000); //支持同时发送的消息数为1000（Added on Oct 26, 2022 Wed 12:19）
         // 超时

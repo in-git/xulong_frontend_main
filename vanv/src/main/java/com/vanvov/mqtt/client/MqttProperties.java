@@ -18,9 +18,9 @@ public class MqttProperties {
 
     private String clientId;
 
-    private String username;
+    private String mqttUsername;
 
-    private String password;
+    private String mqttPassword;
 
     private String topic;
 }

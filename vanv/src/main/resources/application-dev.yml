@@ -2,11 +2,11 @@
 spring:
   datasource:
     type: com.alibaba.druid.pool.DruidDataSource
-    driverClassName: com.mysql.cj.jdbc.Driver #com.p6spy.engine.spy.P6SpyDriver
+    driverClassName: com.p6spy.engine.spy.P6SpyDriver #com.mysql.cj.jdbc.Driver
     druid:
       # 主库数据源
       master:
-        url: jdbc:mysql://192.168.0.166:3306/xulong_dev?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true
+        url: jdbc:p6spy:mysql://192.168.0.166:3306/xulong_dev?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true
         username: root
         password: 123456
       # 从库数据源
@@ -59,6 +59,7 @@ spring:
       # 单位：s
       remove-abandoned-timeout: 300
       log-abandoned: true
+
   # redis 配置
   redis:
     # 地址
@@ -81,3 +82,11 @@ spring:
         max-active: 8
         # #连接池最大阻塞等待时间（使用负值表示没有限制）
         max-wait: -1ms
+
+mqtt:
+  # 这里配置MQTT服务端的IP（硬件须与其保持一致）
+  url: tcp://192.168.0.166:1883
+  clientId: ${random.value}
+  mqttUsername: admin
+  mqttPassword: 123456
+  topic: '/epts/c2s/#'
