@@ -15,12 +15,12 @@ export default {
   resizable: true,
   // zIndex
   z: 0,
-  handles: ["tl", "tm", "tr", "mr", "br", "bm", "bl", "ml"],
+  handles: ['tl', 'tm', 'tr', 'mr', 'br', 'bm', 'bl', 'ml'],
   /* 拖拽偏移 */
   grid: [1, 1],
   minHeight: 0,
   minWidth: 0,
-  id: "",
+  id: '',
   /* 是否显示 */
   show: true,
   parent: true,
@@ -32,9 +32,9 @@ export default {
   children: [],
   /* 冲突检测 */
   isConflictCheck: false,
-  axis: "both",
+  axis: 'both',
   /* 锁定缩放 */
   lockAspectRatio: false,
   /* 是否具有边框 */
-  hasBorder: false,
-};
+  hasBorder: false
+}
