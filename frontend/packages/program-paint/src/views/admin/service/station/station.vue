@@ -28,9 +28,8 @@
 </template>
 
 <script setup lang="ts">
-
 import { QueueItem } from "@/api/service/sendqueue/types";
-import { listStation ,delStation} from '@/api/service/station/station';
+import { listStation, delStation } from "@/api/service/station/station";
 import useTableConfig from "@/hook/useTableConfig";
 import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
@@ -42,7 +41,7 @@ const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
 const tableData = ref([] as Array<QueueItem>);
 
 function getList() {
-    listStation({
+  listStation({
     pageNum: tableConfig.value.current,
     pageSize: tableConfig.value.pageSize,
   }).then((res) => {
@@ -59,7 +58,7 @@ function pageChange(index: number) {
 }
 
 function delByIds() {
-    delStation(selectedKeys.value).then((res) => {
+  delStation(selectedKeys.value).then((res) => {
     if (res.code === 200) {
       success();
     }

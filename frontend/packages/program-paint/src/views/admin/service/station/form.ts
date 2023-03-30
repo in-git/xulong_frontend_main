@@ -11,3 +11,4 @@ export const columns=[
     { title: '创建时间', dataIndex: 'createTime' },
     { title: '保留发送', dataIndex: 'retainSend' }
   ]
+
