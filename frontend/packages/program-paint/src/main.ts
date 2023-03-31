@@ -15,6 +15,7 @@ import "@/assets/style/index.scss";
 import 'normalize.css/normalize.css'
 import "@/event/index";
 import "@/api/service/index";
+import ArcoVue from '@arco-design/web-vue/es/arco-vue';
 
 
 const pinia = createPinia()
@@ -30,6 +31,7 @@ app.use(MyComponents)
 app.use(router)
 app.use(plugins)
 app.use(directives)
+app.use(ArcoVue)
 app.use(pinia);
 app.use(ArcoVueIcon);
 app.mount('#app')

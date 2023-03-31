@@ -7,16 +7,16 @@ import { ArcoResolver } from 'unplugin-vue-components/resolvers';
 export default defineConfig({
   plugins: [
     vue(),
-    AutoImport({
-      resolvers: [ArcoResolver()],
-    }),
-    Components({
-      resolvers: [
-        ArcoResolver({
-          sideEffect: true
-        })
-      ]
-    })
+    // AutoImport({
+    //   resolvers: [ArcoResolver()],
+    // }),
+    // Components({
+    //   resolvers: [
+    //     ArcoResolver({
+    //       sideEffect: true
+    //     })
+    //   ]
+    // })
   ],
   resolve: {
     // 配置别名
