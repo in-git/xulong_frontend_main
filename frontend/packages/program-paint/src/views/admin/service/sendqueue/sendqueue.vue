@@ -32,10 +32,9 @@ import { delSendqueue, listSendqueue } from "@/api/service/sendqueue/sendqueue";
 import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
 import { Message } from "@arco-design/web-vue";
-import ARow from "ant-design-vue/lib/grid/Row";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import { columns } from "./colums";
+import { columns } from "./columns";
 
 const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
   useTableConfig(columns);

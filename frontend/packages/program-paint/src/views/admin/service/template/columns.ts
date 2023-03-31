@@ -1,6 +1,6 @@
-import { TableHeader } from '@/views/paint/modules/components/table/types';
+import { TableColumnData, TableRowSelection } from '@arco-design/web-vue';
 
-export const columns: Array<TableHeader> = [
+export const columns: Array<TableColumnData> = [
   {
     title: "模板名", dataIndex: "templateName",
   },
@@ -24,7 +24,7 @@ export const columns: Array<TableHeader> = [
   },
 ];
 
-export const initColums = () => {
+export const initColums = (): Array<any> => {
   return columns.map(item => {
     return {
       fixed: true,

@@ -20,7 +20,6 @@
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
       row-key="templateId"
-      @cell-click="selectItem"
       :pagination="{
         pageSize: tableConfig.pageSize,
         total: tableConfig.total,
@@ -70,15 +69,15 @@ import {
   getTemplateList,
   resolutionList,
 } from "./data";
-import { initColums } from "./colums";
+import { initColums } from "./columns";
 import { form } from "./form";
 import { delTemplate, updateTemplate } from "@/api/service/template/template";
 import { getTableConfig } from "@/store/modules/system/system.utils";
-import { Message } from "@arco-design/web-vue";
+import { Message, TableRowSelection } from "@arco-design/web-vue";
 import InDelete from "../../components/InDelete.vue";
 
 const router = useRouter();
-const rowSelection = ref({
+const rowSelection = ref<TableRowSelection>({
   showCheckedAll: true,
   type: "checkbox",
   onlyCurrent: false,
@@ -136,10 +135,6 @@ async function delSelectItems() {
   if (delResult.code === 200) {
     success();
   }
-}
-/* 选择单元格 */
-function selectItem(item: ITemplate) {
-  console.log(item);
 }
 
 function success() {

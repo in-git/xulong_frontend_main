@@ -1,4 +1,6 @@
-export const columns = [
+import { TableColumnData } from '@arco-design/web-vue';
+
+export const columns:Array<TableColumnData> = [
 
     {
         title: "标签代码",
