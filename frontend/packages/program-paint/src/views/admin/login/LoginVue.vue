@@ -49,6 +49,7 @@
               style="background-color: #111; color: white"
               long
               html-type="submit"
+              :loading="loading"
             >
               登陆
             </a-button>
@@ -71,6 +72,7 @@
 import { getUserProfile, login } from "@/api/service/user";
 import { clearToken, setToken, setUserInfo } from "@/store/utils/user";
 import { message } from "ant-design-vue";
+import { ref } from "vue";
 import { onMounted, reactive } from "vue";
 import { useRouter } from "vue-router";
 interface FormState {
@@ -78,6 +80,7 @@ interface FormState {
   password: string;
   remember: boolean;
 }
+const loading = ref(false);
 var router = useRouter();
 const formState = reactive<FormState>({
   username: "gz001",
@@ -86,7 +89,7 @@ const formState = reactive<FormState>({
 });
 const onFinish = async (values: any) => {
   let result = await login(formState.username, formState.password);
-
+  loading.value = true;
   if (result.code === 200) {
     clearToken();
     setToken(result.data.token);

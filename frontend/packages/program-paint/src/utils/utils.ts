@@ -112,7 +112,7 @@ export const downloadText = (text: string, filename = "text") => {
   document.body.removeChild(element);
 }
 export const importAssets = (src: string) => {
-  return importImage("../asessts/" + src)
+  return importImage("../assets/" + src)
 }
 export const importImage = (src: string) => {
   return new URL(src, import.meta.url).href

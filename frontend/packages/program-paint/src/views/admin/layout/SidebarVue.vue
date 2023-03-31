@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="logo"></div>
+    <div class="logo"><img :src="avatarUrl" class="w-100" /></div>
     <a-menu>
       <template v-for="item in comMenus">
         <a-sub-menu v-if="item.children.length > 1">
@@ -23,7 +23,13 @@
 import { getRouters } from "@/api/service/system/menu";
 import { navItem } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";
+import { importAssets } from "@/utils/utils";
 import { computed, onMounted, ref } from "vue";
+import { useImage } from '@vueuse/core'
+
+const avatarUrl = importAssets("/image/logo.jpg")
+const { isLoading } = useImage({ src: avatarUrl })
+const logo = importAssets("/image/logo.jpg");
 const menuList = ref([] as Array<any>);
 
 const treeSet = (arr: Array<any>) => {
@@ -52,7 +58,6 @@ const comMenus = computed(() => {
 const onClickMenuItem = async (item: navItem) => {
   currentNavigation.value = item;
   console.log(item.component);
-
 };
 </script>
 
