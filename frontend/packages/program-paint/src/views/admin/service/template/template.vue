@@ -27,11 +27,16 @@
       }"
     >
       <template #imgSrc="{ rowIndex }">
-        <a-image
+        <!-- <a-image
           :width="100"
           :height="45"
           :src="tableConfig.data[rowIndex].imgSrc"
-        ></a-image>
+        ></a-image> -->
+        <img
+          :width="100"
+          :height="45"
+          :src="tableConfig.data[rowIndex].imgSrc"
+        />
       </template>
     </a-table>
 
