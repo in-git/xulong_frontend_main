@@ -10,6 +10,7 @@ import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
@@ -130,6 +131,11 @@ public class EptSysController {
         throw new CustomException("来自[" + param.getPlatform() + "] 的 [" + param.getUid() + "]登记失败");
     }
 
+    /**
+     * 认证
+     *
+     * @param uid 用户uid
+     */
     @SuccessHandle
     @PostMapping("token")
     public Object token(@RequestParam("uid") String uid) {
@@ -145,7 +151,33 @@ public class EptSysController {
             throw new CustomException("没有找到与[" + uid + "]关联的用户的信息");
         }
         Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(sysUser.getUserName(), sysUser.getUserName()));
-        return tokenService.createToken((LoginUser) authentication.getPrincipal());
+        // 创建有效期为一天的token
+        return tokenService.createToken((LoginUser) authentication.getPrincipal(), 24 * 60);
+    }
+
+    /**
+     * 认证续期
+     *
+     * @param uid 用户uid
+     */
+    @SuccessHandle(1)
+    @PostMapping("rToken")
+    public Object rToken(@RequestParam("uid") String uid) {
+        if (StringUtils.isBlank(uid)) {
+            throw new CustomException("uid不能为空!");
+        }
+        Long userId = iEptPlatformService.lambdaQuery().select(EptPlatform::getUserId).eq(EptPlatform::getUid, uid).oneOpt().map(EptPlatform::getUserId).orElse(null);
+        if (userId == null) {
+            throw new CustomException("没有找到与[" + uid + "]关联的账户");
+        }
+        SysUser sysUser = iSysUserService.getById(userId);
+        if (sysUser == null) {
+            throw new CustomException("没有找到与[" + uid + "]关联的用户的信息");
+        }
+        // 续期一天
+        tokenService.refreshToken(tokenService.getLoginUser(ServletUtils.getRequest()), 24 * 60);
+
+        return "SUCCESS";
     }
 
     /**
