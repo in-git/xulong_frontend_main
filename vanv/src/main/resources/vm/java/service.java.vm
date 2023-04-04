@@ -2,7 +2,7 @@ package ${packageName}.service;
 
 import ${packageName}.domain.${ClassName};
 import ${packageName}.vo.${ClassName}Vo;
-import com.vanvov.modules.v2.common.service.ICommonService;
+import com.vanvov.modules.common.service.ICommonService;
 
 /**
  * @description ${functionName}业务层接口

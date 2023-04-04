@@ -6,21 +6,35 @@ import com.alibaba.fastjson.JSONObject;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
+import com.vanvov.common.core.domain.entity.SysUser;
+import com.vanvov.common.core.domain.model.LoginUser;
+import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.service.HomeService;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
+import com.vanvov.modules.platform.domain.EptPlatform;
+import com.vanvov.modules.platform.service.IEptPlatformService;
+import com.vanvov.modules.platform.vo.EptPlatformVo;
+import com.vanvov.system.service.ISysUserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.annotation.Resource;
+import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -38,8 +52,13 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/v2/sys/api")
 public class EptSysController {
+    private final TokenService tokenService;
     private final HomeService homeService;
     private final RedisCacheService redisCacheService;
+    private final IEptPlatformService iEptPlatformService;
+    private final ISysUserService iSysUserService;
+    @Resource
+    private AuthenticationManager authenticationManager;
 
     @PreAuthorize("@ss.hasPermi('admin')")
     @SuccessHandle
@@ -93,6 +112,40 @@ public class EptSysController {
         BufferedImage cache = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         ShakeRGB.floydSteinberg(image, cache, color);
         return ImgUtil.toBase64DataUri(cache, "bmp");
+    }
+
+    /**
+     * 注册
+     */
+    @SuccessHandle(1)
+    @PostMapping("register")
+    public Object register(@RequestBody @Valid EptPlatformVo param) {
+        if (iEptPlatformService.lambdaQuery().eq(EptPlatform::getStatus, "1").eq(EptPlatform::getUid, param.getUid()).count() > 0) {
+            return "来自[" + param.getPlatform() + "] 的 [" + param.getUid() + "]审核中...";
+        }
+        EptPlatform platform = CglibBeanCopierUtils.copyProperties(param, EptPlatform.class);
+        if (iEptPlatformService.save(platform)) {
+            return "来自[" + param.getPlatform() + "] 的 [" + param.getUid() + "]登记成功";
+        }
+        throw new CustomException("来自[" + param.getPlatform() + "] 的 [" + param.getUid() + "]登记失败");
+    }
+
+    @SuccessHandle
+    @PostMapping("token")
+    public Object token(@RequestParam("uid") String uid) {
+        if (StringUtils.isBlank(uid)) {
+            throw new CustomException("uid不能为空!");
+        }
+        Long userId = iEptPlatformService.lambdaQuery().select(EptPlatform::getUserId).eq(EptPlatform::getUid, uid).oneOpt().map(EptPlatform::getUserId).orElse(null);
+        if (userId == null) {
+            throw new CustomException("没有找到与[" + uid + "]关联的账户");
+        }
+        SysUser sysUser = iSysUserService.getById(userId);
+        if (sysUser == null) {
+            throw new CustomException("没有找到与[" + uid + "]关联的用户的信息");
+        }
+        Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(sysUser.getUserName(), sysUser.getUserName()));
+        return tokenService.createToken((LoginUser) authentication.getPrincipal());
     }
 
     /**
