@@ -17,4 +17,4 @@ CREATE TABLE `ept_platform` (
   UNIQUE KEY (`user_id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COMMENT='平台注册信息';
 
-ALTER TABLE sys_user MODIFY COLUMN user_name varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '用户账号';
+ALTER TABLE sys_user MODIFY COLUMN user_name varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '用户账号';
