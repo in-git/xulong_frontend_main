@@ -15,7 +15,7 @@ import "@/assets/style/index.scss";
 import 'normalize.css/normalize.css'
 import "@/event/index";
 import "@/api/service/index";
-
+import i18n from './i18n'
 
 
 const pinia = createPinia()
@@ -27,6 +27,7 @@ app.config.errorHandler = (err: any) => {
 
 pinia.use(piniaPluginPersistedstate);
 
+app.use(i18n)
 app.use(MyComponents)
 app.use(router)
 app.use(plugins)

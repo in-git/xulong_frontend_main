@@ -1,12 +1,15 @@
 <template>
   <div class="flex gc-8 align-center">
+    {{ $t['已更新'] }}
     <a-dropdown :popup-max-height="false" position="bottom">
       <a-button size="mini">
         多语言
         <icon-caret-down />
       </a-button>
       <template #content>
-        <a-doption>中文</a-doption>
+        <a-doption @click="setLang(item)" v-for="item in langList">{{
+          item.value
+        }}</a-doption>
       </template>
     </a-dropdown>
     <a-dropdown :popup-max-height="false" position="br">
@@ -23,18 +26,39 @@
 
 <script setup lang="ts">
 import { deleteUserInfo } from "@/store/modules/user/utils";
+import axois from "axios";
+import { ref } from "vue";
 import { useRouter } from "vue-router";
-
+import { useI18n } from "vue-i18n";
+const { locale, t, setLocaleMessage,getLocaleMessage } = useI18n();
+const router = useRouter();
+const $t =ref()
 /**
- * todo:
+ * todo:退出登陆
  *
  * */
- const router = useRouter();
+const host = import.meta.env.VITE_BASEURL;
+const langList = ref([] as Array<any>);
 const logout = () => {
   deleteUserInfo();
-
   router.push("/");
 };
+getLangList();
+async function setLang(item: any) {
+  const lang = item.key;
+  locale.value = lang;
+  const url = `${host}/profile/language/${lang}.json`;
+  const { data } = await axois.get(url);
+  setLocaleMessage(lang,{...data})
+  $t.value=getLocaleMessage(lang)['系统主页']
+  console.log();
+}
+/* 获取语言列表 */
+async function getLangList() {
+  const mapUrl = `${host}/profile/language/language.json`;
+  const { data } = await axois.get(mapUrl);
+  langList.value = data;
+}
 </script>
 
 <style lang="scss" scoped></style>

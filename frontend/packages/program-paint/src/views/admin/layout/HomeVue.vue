@@ -35,6 +35,9 @@ import { defineAsyncComponent, markRaw, ref } from "vue";
 import { watch } from "vue";
 import HeaderRight from "./components/HeaderRight.vue";
 
+
+
+
 type Module = { [key: string]: any };
 
 const realComponent = ref();
