@@ -45,7 +45,7 @@
 import { showNotepad } from "@/plugins/notepad";
 import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
-import { deleteUserInfo, getUserInfo } from "@/store/utils/user";
+import { deleteUserInfo, getUserInfo } from "@/store/utils/utilss.js";
 import { downloadText } from "@/utils/utils";
 import { nanoid } from "nanoid";
 import { ref } from "vue";

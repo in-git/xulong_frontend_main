@@ -56,7 +56,7 @@
 import { uploadAvatar } from "@/api/service/user";
 import { commonDocument } from "@/plugins/common-document";
 import { toast } from "@/plugins/toast";
-import { deleteUserInfo, getUserInfo } from "@/store/utils/user";
+import { deleteUserInfo, getUserInfo } from "@/store/utils/utilss.js";
 import { useUploadFile } from "@/utils/file";
 import { isImage } from "@/utils/reg";
 import { computed, ref } from "vue";

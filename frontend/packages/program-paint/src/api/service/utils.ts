@@ -3,7 +3,7 @@ import Axios from 'axios';
 // 生成条形码
 import { IColor } from '@/interface/shape/IStage';
 import http from '../config/http'
-import { getToken } from '@/store/utils/user';
+import { getToken } from '@/store/modules/user/utils';
 import { RedisEnum } from '@/data/system/redis.enum';
 type qrcode = {
     text: string;

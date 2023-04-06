@@ -1,5 +1,5 @@
 // 首先引入axios和上一步封装的cookie方法
-import { deleteUserInfo, getToken } from '@/store/utils/user';
+import { deleteUserInfo, getToken } from '@/store/modules/user/utils';
 import axios, { AxiosInstance } from "axios";
 import { setHttpWarning } from '@/plugins/http-warning';
 import { showLogin } from '@/views/paint/layout/bus';

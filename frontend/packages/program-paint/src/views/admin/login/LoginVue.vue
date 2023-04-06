@@ -70,7 +70,7 @@
 
 <script setup lang="ts">
 import { getUserProfile, login } from "@/api/service/user";
-import { clearToken, setToken, setUserInfo } from "@/store/utils/user";
+import { clearToken, setToken, setUserInfo } from '@/store/modules/user/utils';
 import { message } from "ant-design-vue";
 import { ref } from "vue";
 import { onMounted, reactive } from "vue";

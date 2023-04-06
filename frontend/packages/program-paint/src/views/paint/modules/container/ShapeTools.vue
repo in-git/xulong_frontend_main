@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import { getUserInfo } from "@/store/utils/user";
+import { getUserInfo } from "@/store/utils/utilss.js";
 
 import {
   createBarcode,

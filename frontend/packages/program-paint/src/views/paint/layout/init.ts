@@ -1,9 +1,9 @@
-import { setNickname } from '@/store/utils/user';
+import { setNickname } from '@/store/modules/user/utils';
 import { shapeList } from '@/data/bus/shapes';
 import { ref } from 'vue';
 import { listResolution } from '@/api/service/device';
 import { setStageInfo, setStageSize, stageConfig } from '@/data/bus/stage';
-import { getNickname, getToken } from '@/store/utils/user';
+import { getNickname, getToken } from '@/store/modules/user/utils';
 import { fullscreenLoading } from '@/plugins/fullscreen-loading';
 import { getTemplate } from '@/api/service/template/template';
 import { nanoid } from 'nanoid';

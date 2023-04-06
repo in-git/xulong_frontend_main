@@ -42,8 +42,8 @@
 
 <script setup lang="ts">
 import UserInfo from "@/views/paint/modules/header/UserInfo.vue";
-import { getToken } from "@/store/utils/user";
-import { getUserInfo } from "@/store/utils/user";
+import { getToken } from "@/store/utils/utilss";
+import { getUserInfo } from "@/store/utils/utilss";
 import { showLogin, showUserInfo } from "./bus";
 import { stageConfig } from "@/data/bus/stage";
 import { nanoid } from "nanoid";
