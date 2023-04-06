@@ -1,4 +1,4 @@
-export const columns = [
+export default [
   { title: "分辨率ID", dataIndex: "resolutionId" },
   { title: "宽度", dataIndex: "width" },
   { title: "高度", dataIndex: "height" },

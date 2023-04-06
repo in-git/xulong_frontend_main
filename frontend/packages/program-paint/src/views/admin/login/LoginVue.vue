@@ -88,8 +88,9 @@ const formState = reactive<FormState>({
   remember: true,
 });
 const onFinish = async (values: any) => {
-  let result = await login(formState.username, formState.password);
   loading.value = true;
+  let result = await login(formState.username, formState.password);
+
   if (result.code === 200) {
     clearToken();
     setToken(result.data.token);

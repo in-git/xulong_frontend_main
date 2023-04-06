@@ -11,11 +11,10 @@ export function listGoods(query?: IQueryParams) {
     })
 }
 
-// 查询商品字段列表
-export function listField(query?:IQueryParams) {
+// 删除商品信息
+export function delGoods(goodsId:Array<string>) {
     return http.request({
-        url: '/goods/field/list',
-        method: 'get',
-        params: query
+      url: '/goods/goods/' + goodsId,
+      method: 'delete'
     })
-}
+  }
