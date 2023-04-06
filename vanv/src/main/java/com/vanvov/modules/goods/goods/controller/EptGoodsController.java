@@ -289,7 +289,7 @@ public class EptGoodsController {
     @SuccessHandle
     @PreAuthorize("@ss.hasPermi('goods:goods:add')")
     @PostMapping("batch")
-    public Object saasBatchSave(@RequestBody List<EptGoodsVo> list) {
+    public Object saasBatch(@RequestBody List<EptGoodsVo> list) {
         return iEptGoodsService.saasGoodsList(new EptGoodsVo(), list);
     }
 }

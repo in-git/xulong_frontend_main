@@ -47,14 +47,14 @@ public class SysUser implements Serializable {
      * 用户账号
      */
     @NotBlank(message = "用户账号不能为空")
-    @Size(max = 30, message = "用户账号长度不能超过30个字符")
+    @Size(max = 32, message = "用户账号长度不能超过32个字符")
     @ExcelProperty(value = "手机号(账号)")
     private String userName;
 
     /**
      * 用户昵称
      */
-    @Size(max = 30, message = "用户昵称长度不能超过30个字符")
+    @Size(max = 20, message = "用户昵称长度不能超过20个字符")
     @ExcelProperty(value = "姓名")
     private String nickName;
 
