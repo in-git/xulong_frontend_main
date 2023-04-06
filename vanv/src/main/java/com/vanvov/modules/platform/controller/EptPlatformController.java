@@ -12,6 +12,7 @@ import com.vanvov.modules.store.vo.EptStoreVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -51,18 +52,19 @@ public class EptPlatformController {
             throw new CustomException("[" + param.getUid() + "] 不在待激活列表中.");
         }
 
+        String platform = StringUtils.isBlank(param.getPlatform()) ? "NOT" : param.getPlatform();
+
         EptStoreVo vo = new EptStoreVo();
         vo.setStoreName(param.getUid());
+        vo.setStoreManager(platform);
         vo.setUsername(param.getUid());
-        vo.setStoreManager(StringUtils.isBlank(param.getPlatform()) ? "NULL" : param.getPlatform());
-        vo.setPassword(param.getUid());
+        vo.setPassword(RandomStringUtils.random(16, true, true).toLowerCase());
 
         Long id = storeService.createStoreAccount(vo).getUserId();
         if (!iEptPlatformService.lambdaUpdate().set(EptPlatform::getUserId, id).set(EptPlatform::getStatus, "0").eq(EptPlatform::getId, param.getId()).update()) {
             storeService.destroyStoreAccount(List.of(id));
             throw new CustomException("[" + param.getUid() + "]激活失败");
         }
-
         return "SUCCESS";
     }
 

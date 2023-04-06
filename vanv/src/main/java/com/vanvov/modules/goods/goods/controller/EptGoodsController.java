@@ -285,4 +285,11 @@ public class EptGoodsController {
         return "未执定义的操作";
     }
 
+    @ApiOperation("商品数据批量新增")
+    @SuccessHandle
+    @PreAuthorize("@ss.hasPermi('goods:goods:add')")
+    @PostMapping("batch")
+    public Object saasBatchSave(@RequestBody List<EptGoodsVo> list) {
+        return iEptGoodsService.saasGoodsList(new EptGoodsVo(), list);
+    }
 }

@@ -38,4 +38,9 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
      * @return 结果
      */
     String importGoods(List<EptGoodsImportTemplateVo> goodsList, boolean isUpdateSupport, String username);
+
+    /**
+     * @param list 商品数据
+     */
+    List<EptGoodsVo> saasGoodsList(EptGoodsVo vo, List<EptGoodsVo> list);
 }

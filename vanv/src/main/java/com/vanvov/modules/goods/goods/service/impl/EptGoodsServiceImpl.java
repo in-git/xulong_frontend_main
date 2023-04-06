@@ -28,6 +28,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -276,5 +277,20 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }
 
         return MessageUtils.message("goods.batch.success", count, update, count + update, message);
+    }
+
+    @GenParamValue(scope = true)
+    @Override
+    public List<EptGoodsVo> saasGoodsList(EptGoodsVo vo, List<EptGoodsVo> list) {
+        if (list == null || list.size() == 0) return Collections.emptyList();
+        List<EptGoods> goods = list.stream().map(t -> {
+            EptGoods eptGoods = CglibBeanCopierUtils.copyProperties(t, EptGoods.class);
+            eptGoods.setDeptId(vo.getDeptId());
+            return eptGoods;
+        }).collect(Collectors.toList());
+        if (!saveBatch(goods)) {
+            throw new CustomException("batch save goods error!");
+        }
+        return goods.stream().map(t -> CglibBeanCopierUtils.copyProperties(t, EptGoodsVo.class)).collect(Collectors.toList());
     }
 }
