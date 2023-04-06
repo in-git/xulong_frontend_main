@@ -129,7 +129,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         if (userRoleMapper.insert(userRole) == 0) {
             throw new CustomException("无法为账户设定角色");
         }
-
+        vo.setUserId(user.getUserId());
         return vo;
     }
 

@@ -32,9 +32,9 @@ import java.util.concurrent.TimeUnit;
 @Component
 public class TokenService {
 
-    protected static final long MILLIS_SECOND = 1000;
+    private static final long MILLIS_SECOND = 1000;
 
-    protected static final long MILLIS_MINUTE = 60 * MILLIS_SECOND;
+    private static final long MILLIS_MINUTE = 60 * MILLIS_SECOND;
 
     private static final Long MILLIS_MINUTE_TEN = 20 * 60 * 1000L;
 
@@ -83,13 +83,13 @@ public class TokenService {
      * 创建令牌
      *
      * @param loginUser 用户信息
-     * @return 令牌
+     * @param minus     分钟
      */
-    public String createToken(LoginUser loginUser) {
+    public String createToken(LoginUser loginUser, int minus) {
         String token = IdUtil.fastUUID();
         loginUser.setToken(token);
         setUserAgent(loginUser);
-        refreshToken(loginUser);
+        refreshToken(loginUser, minus);
 
         Map<String, Object> claims = new HashMap<>();
         claims.put(Constants.LOGIN_USER_KEY, token);
@@ -97,10 +97,20 @@ public class TokenService {
     }
 
     /**
+     * 创建令牌
+     *
+     * @param loginUser 用户信息
+     * @return 令牌
+     */
+    public String createToken(LoginUser loginUser) {
+        return createToken(loginUser, tokenProperties.getExpireTime());
+    }
+
+
+    /**
      * 验证令牌有效期，相差不足20分钟，自动刷新缓存
      *
-     * @param loginUser
-     * @return 令牌
+     * @param loginUser 用户信息
      */
     public void verifyToken(LoginUser loginUser) {
         long expireTime = loginUser.getExpireTime();
@@ -110,17 +120,28 @@ public class TokenService {
         }
     }
 
+
+    /**
+     * 刷新令牌有效期
+     *
+     * @param loginUser 登录信息
+     * @param minus     分钟
+     */
+    public void refreshToken(LoginUser loginUser, int minus) {
+        loginUser.setLoginTime(System.currentTimeMillis());
+        loginUser.setExpireTime(loginUser.getLoginTime() + minus * MILLIS_MINUTE);
+        // 根据uuid将loginUser缓存
+        String userKey = getTokenKey(loginUser.getToken());
+        redisCache.setCacheObject(userKey, loginUser, minus, TimeUnit.MINUTES);
+    }
+
     /**
      * 刷新令牌有效期
      *
      * @param loginUser 登录信息
      */
     public void refreshToken(LoginUser loginUser) {
-        loginUser.setLoginTime(System.currentTimeMillis());
-        loginUser.setExpireTime(loginUser.getLoginTime() + tokenProperties.getExpireTime() * MILLIS_MINUTE);
-        // 根据uuid将loginUser缓存
-        String userKey = getTokenKey(loginUser.getToken());
-        redisCache.setCacheObject(userKey, loginUser, tokenProperties.getExpireTime(), TimeUnit.MINUTES);
+        refreshToken(loginUser, tokenProperties.getExpireTime());
     }
 
     /**
