@@ -46,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import { listField } from "@/api/service/goods";
+import { listField } from '@/api/service/field/field';
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { IType } from "@/interface/shape/IStage";
 import { mediaPlugin } from "@/plugins/media";
@@ -62,15 +62,6 @@ import {
   createText,
 } from "@/store/events/shape.create";
 import { onMounted, reactive, ref } from "vue";
-const tab = ref(0);
-const tabbar = ref([
-  {
-    title: "动态文字",
-  },
-  {
-    title: "动态图片",
-  },
-]);
 const dynamicImageList = ref([
   {
     text: "动态条形码",

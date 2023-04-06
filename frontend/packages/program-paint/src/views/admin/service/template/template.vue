@@ -32,7 +32,7 @@
           :height="45"
           :src="tableConfig.data[rowIndex].imgSrc"
         ></a-image> -->
-        <img
+        <a-image
           :width="100"
           :height="45"
           :src="tableConfig.data[rowIndex].imgSrc"

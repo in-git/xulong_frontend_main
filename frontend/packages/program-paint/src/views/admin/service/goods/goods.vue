@@ -34,12 +34,13 @@ import useTableConfig from "@/hook/useTableConfig";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import columns from "./columns";
-import { listGoods ,delGoods} from '@/api/service/goods';
 import { Message } from '@arco-design/web-vue';
+import { delGoods, listGoods } from '@/api/service/goods/goods';
+import { Goods } from '@/api/service/goods/types';
 
 const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
   useTableConfig(columns);
-const tableData = ref([] as Array<any>);
+const tableData = ref([] as Array<Goods>);
 
 function getList() {
   listGoods({

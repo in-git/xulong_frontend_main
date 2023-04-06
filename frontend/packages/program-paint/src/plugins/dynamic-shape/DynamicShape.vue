@@ -10,7 +10,7 @@
 </template>
 
 <script setup lang="ts">
-import { listField } from "@/api/service/goods";
+import { listField } from "@/api/service/goods/goods/goods";
 import DynamicShapeContainer from "@/views/paint/modules/sidebar/DynamicShapeContainer.vue";
 import {
   createDynamicBarcode,

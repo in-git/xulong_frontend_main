@@ -23,6 +23,12 @@
         current: tableConfig.current,
       }"
     >
+      <template #isDel="{ index, record }">
+        <a-switch
+          :model-value="record.isDel === 'Y'"
+          :disabled="true"
+        ></a-switch>
+      </template>
     </a-table>
   </div>
 </template>
