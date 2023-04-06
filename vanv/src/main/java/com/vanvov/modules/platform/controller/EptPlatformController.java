@@ -1,9 +1,12 @@
 package com.vanvov.modules.platform.controller;
 
+import com.alibaba.fastjson.JSON;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.goods.field.domain.EptGoodsField;
+import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.platform.domain.EptPlatform;
 import com.vanvov.modules.platform.service.IEptPlatformService;
 import com.vanvov.modules.platform.vo.EptPlatformVo;
@@ -12,7 +15,6 @@ import com.vanvov.modules.store.vo.EptStoreVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -26,6 +28,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -41,6 +44,7 @@ import java.util.UUID;
 public class EptPlatformController {
     private final IEptPlatformService iEptPlatformService;
     private final IEptStoreService storeService;
+    private final IEptGoodsFieldService goodsFieldService;
 
     /**
      * 激活注册
@@ -51,20 +55,33 @@ public class EptPlatformController {
         if (iEptPlatformService.lambdaQuery().eq(EptPlatform::getStatus, "1").eq(EptPlatform::getId, param.getId()).count() == 0) {
             throw new CustomException("[" + param.getUid() + "] 不在待激活列表中.");
         }
-
         String platform = StringUtils.isBlank(param.getPlatform()) ? "NOT" : param.getPlatform();
 
         EptStoreVo vo = new EptStoreVo();
         vo.setStoreName(param.getUid());
         vo.setStoreManager(platform);
         vo.setUsername(param.getUid());
-        vo.setPassword(RandomStringUtils.random(16, true, true).toLowerCase());
+        vo.setPassword(param.getUid());
 
-        Long id = storeService.createStoreAccount(vo).getUserId();
+        EptStoreVo storeVo = storeService.createStoreAccount(vo);
+        Long id = storeVo.getUserId();
         if (!iEptPlatformService.lambdaUpdate().set(EptPlatform::getUserId, id).set(EptPlatform::getStatus, "0").eq(EptPlatform::getId, param.getId()).update()) {
             storeService.destroyStoreAccount(List.of(id));
             throw new CustomException("[" + param.getUid() + "]激活失败");
         }
+        // 扩展属性
+        if (StringUtils.isNotBlank(param.getExtendParams())) {
+            List<EptGoodsField> list = JSON.parseObject(param.getExtendParams()).entrySet().stream().filter(t -> StringUtils.isNotBlank(t.getKey())).filter(t -> StringUtils.isNotBlank((String) t.getValue())).map(t -> {
+                EptGoodsField field = new EptGoodsField();
+                field.setDeptId(storeVo.getId());
+                field.setFieldCode(t.getKey());
+                field.setFieldName((String) t.getValue());
+                return field;
+            }).collect(Collectors.toList());
+            // 添加扩展字段
+            goodsFieldService.saveBatch(list);
+        }
+
         return "SUCCESS";
     }
 

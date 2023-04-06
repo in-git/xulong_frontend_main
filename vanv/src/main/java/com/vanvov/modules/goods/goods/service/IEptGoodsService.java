@@ -7,6 +7,7 @@ import com.vanvov.modules.goods.goods.vo.EptGoodsPriceUpdate;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author vanv
@@ -40,7 +41,16 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
     String importGoods(List<EptGoodsImportTemplateVo> goodsList, boolean isUpdateSupport, String username);
 
     /**
+     * saas批量新增
+     *
      * @param list 商品数据
      */
-    List<EptGoodsVo> saasGoodsList(EptGoodsVo vo, List<EptGoodsVo> list);
+    Map<String, Object> saasGoodsList(EptGoodsVo vo, List<EptGoodsVo> list);
+
+    /**
+     * saas批量改价
+     *
+     * @param list 商品数据
+     */
+    Map<String, Object> saasGoodsPriceList(EptGoodsVo vo, List<EptGoodsVo> list);
 }

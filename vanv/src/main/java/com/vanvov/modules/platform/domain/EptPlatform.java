@@ -50,7 +50,9 @@ public class EptPlatform implements Serializable {
     /**
      * 自定义参数
      */
-    private String params;
+
+    @TableField(value = "params")
+    private String extendParams;
 
     /**
      * 状态 (0已注册 1审核中 2已注销)

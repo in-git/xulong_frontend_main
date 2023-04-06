@@ -292,4 +292,12 @@ public class EptGoodsController {
     public Object saasBatch(@RequestBody List<EptGoodsVo> list) {
         return iEptGoodsService.saasGoodsList(new EptGoodsVo(), list);
     }
+
+    @ApiOperation("商品数据批量改价")
+    @SuccessHandle
+    @PreAuthorize("@ss.hasPermi('goods:goods:edit')")
+    @PostMapping("batchPrice")
+    public Object saasBatchPrice(@RequestBody List<EptGoodsVo> list) {
+        return iEptGoodsService.saasGoodsPriceList(new EptGoodsVo(), list);
+    }
 }

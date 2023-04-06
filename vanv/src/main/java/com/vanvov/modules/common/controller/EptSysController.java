@@ -151,8 +151,7 @@ public class EptSysController {
             throw new CustomException("没有找到与[" + uid + "]关联的用户的信息");
         }
         Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(sysUser.getUserName(), sysUser.getUserName()));
-        // 创建有效期为一天的token
-        return tokenService.createToken((LoginUser) authentication.getPrincipal(), 24 * 60);
+        return tokenService.createToken((LoginUser) authentication.getPrincipal());
     }
 
     /**

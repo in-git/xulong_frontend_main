@@ -7,7 +7,7 @@
         <result property="uid" column="uid"/>
         <result property="parentUid" column="parent_uid"/>
         <result property="platform" column="platform"/>
-        <result property="params" column="params"/>
+        <result property="extendParams" column="params"/>
         <result property="status" column="status"/>
         <result property="userId" column="user_id"/>
     </resultMap>

@@ -70,7 +70,7 @@ public class EptPlatformVo extends PramsVo implements Serializable {
     @ApiModelProperty("自定义参数")
     @FieldExecuteAttr
     @ExcelProperty("自定义参数")
-    private String params;
+    private String extendParams;
 
 
     /**
