@@ -48,6 +48,11 @@ public class EptPlatform implements Serializable {
     private String platform;
 
     /**
+     * 自定义参数
+     */
+    private String params;
+
+    /**
      * 状态 (0已注册 1审核中 2已注销)
      */
     private String status;

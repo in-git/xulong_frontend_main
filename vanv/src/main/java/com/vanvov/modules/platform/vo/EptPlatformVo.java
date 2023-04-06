@@ -65,6 +65,15 @@ public class EptPlatformVo extends PramsVo implements Serializable {
     private String platform;
 
     /**
+     * 平台标识
+     */
+    @ApiModelProperty("自定义参数")
+    @FieldExecuteAttr
+    @ExcelProperty("自定义参数")
+    private String params;
+
+
+    /**
      * 状态 (0已注册 1审核中 2已注销)
      */
     @ApiModelProperty("状态 (0已注册 1审核中 2已注销)")
