@@ -8,14 +8,14 @@ import plugins from "./plugins"
 import { setCommand } from './plugins/command';
 import router from './router/index'
 import ArcoVueIcon from '@arco-design/web-vue/es/icon';
-
+import ArcoVue from '@arco-design/web-vue/es/arco-vue';
 import '@arco-design/web-vue/dist/arco.css';
 import "in-less";
 import "@/assets/style/index.scss";
 import 'normalize.css/normalize.css'
 import "@/event/index";
 import "@/api/service/index";
-import ArcoVue from '@arco-design/web-vue/es/arco-vue';
+
 
 
 const pinia = createPinia()
