@@ -53,4 +53,6 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
      * @param list 商品数据
      */
     Map<String, Object> saasGoodsPriceList(EptGoodsVo vo, List<EptGoodsVo> list);
+
+
 }

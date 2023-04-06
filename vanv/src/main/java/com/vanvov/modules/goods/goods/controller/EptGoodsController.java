@@ -300,4 +300,18 @@ public class EptGoodsController {
     public Object saasBatchPrice(@RequestBody List<EptGoodsVo> list) {
         return iEptGoodsService.saasGoodsPriceList(new EptGoodsVo(), list);
     }
+
+    @ApiOperation("商品数据批量删除")
+    @SuccessHandle
+    @PreAuthorize("@ss.hasPermi('goods:goods:remove')")
+    @PostMapping("removeList")
+    public Object saasBatchRemove(@RequestBody List<String> goodsIds) {
+        if (goodsIds == null) return Collections.emptyList();
+        if (!iEptGoodsService.removeByIds(goodsIds)) {
+            return Collections.emptyList();
+        }
+        // 删除拓展属性值
+        iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().in(EptGoodsExpand::getGoodsId, goodsIds));
+        return goodsIds;
+    }
 }
