@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQueryParams, IResponse } from "@/interface/http/IAxios";
 
 // 查询价签管理列表
 export function listPriceTag(query: IQueryParams) {
@@ -10,7 +10,7 @@ export function listPriceTag(query: IQueryParams) {
   });
 }
 // 删除价签管理
-export function delPriceTag(tagId:Array<string>) {
+export function delPriceTag(tagId:Array<string>):Promise<IResponse> {
   return http.request({
     url: "/priceTag/priceTag/" + tagId,
     method: "delete",
