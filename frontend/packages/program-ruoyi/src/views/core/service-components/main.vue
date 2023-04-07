@@ -196,7 +196,7 @@
                 'w-100 h-100 flex flex-s p-1 dynamic-shape fixed',
               ]"
             >
-              动态商品图片
+              {{t['图片']}}
             </div>
             <!-- 动态二维码图片 -->
             <div
@@ -207,7 +207,7 @@
                 'w-100 h-100 flex flex-s p-1 dynamic-shape fixed',
               ]"
             >
-              动态二维码图片
+            {{t['二维码']}}
             </div>
             <!-- 动态条形码图片 -->
             <div
@@ -218,7 +218,7 @@
                 'fixed dynamic-shape w-100 h-100 flex flex-s p-1',
               ]"
             >
-              动态条形码图片
+            {{t['条形码']}}
             </div>
             <!-- 动态文字 -->
             <div

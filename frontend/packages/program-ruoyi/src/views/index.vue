@@ -4,11 +4,11 @@
       <div class="card p-2">
         <div class="card-title">
           <div class="card-line" />
-          <div>标签状态</div>
+          <div>{{t['标签状态']}}</div>
         </div>
         <div class="card-body text-white flex gc-4">
           <div class="flex-1 bg-purple p-4 card-content flex flex-col h-100">
-            <div>标签在线状态</div>
+            <div>{{t['标签在线状态']}}</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span class="text-48 mr-4" v-text="tagStatus.online"> </span>
@@ -17,7 +17,7 @@
             </div>
           </div>
           <div class="flex-1 bg-blue p-4 card-content flex flex-col h-100">
-            <div>标签离线状态</div>
+            <div>{{t['标签离线状态']}}</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span class="text-48 mr-4" v-text="tagStatus.offline"></span>
@@ -30,11 +30,11 @@
       <div class="card p-2">
         <div class="card-title">
           <div class="card-line" />
-          <div>基站状态</div>
+          <div>{{t['基站状态']}}</div>
         </div>
         <div class="card-body text-white flex gc-4">
           <div class="flex-1 bg-orange p-4 card-content flex flex-col h-100">
-            <div>基站在线状态</div>
+            <div>{{t['基站在线状态']}}</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span class="text-48 mr-4" v-text="stationStatus.online"></span>
@@ -45,7 +45,7 @@
           <div
             class="flex-1 bg-light-blue p-4 card-content flex flex-col h-100"
           >
-            <div>基站离线状态</div>
+            <div>{{t['基站离线状态']}}</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span
@@ -61,13 +61,13 @@
       <div class="card p-2">
         <div class="card-title">
           <div class="card-line" />
-          <div>下发队列</div>
+          <div>{{t['下发队列']}}</div>
         </div>
         <div class="card-body text-white flex gc-4 text-center">
           <div
             class="flex-1 bg-red p-4 card-content text-nowrap flex flex-col h-100"
           >
-            <div>更新中</div>
+            <div>{{t['更新中']}}</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span class="text-48 mr-4" v-text="queueStatus.updating"></span>
@@ -76,7 +76,7 @@
             </div>
           </div>
           <div class="flex-1 bg-green p-4 card-content flex flex-col h-100">
-            <div>已完成</div>
+            <div>{{t['已完成']}}</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span class="text-48 mr-4" v-text="queueStatus.updated"></span>
@@ -85,7 +85,7 @@
             </div>
           </div>
           <div class="flex-1 bg-gray p-4 card-content flex flex-col h-100">
-            <div>已过期</div>
+            <div>{{t['已过期']}}</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span class="text-48 mr-4" v-text="queueStatus.timeout"></span>
@@ -100,7 +100,7 @@
       <div class="bottom-left w-100 p-2 flex flex-col">
         <div class="flex align-center text-18 py-4">
           <div class="card-line" />
-          设备变动频次
+          {{t['设备变动频次']}}
         </div>
         <div class="variation flex-1">
           <ul class="align-center h-100" v-show="loading">
@@ -118,7 +118,7 @@
         <div class="flex justify-between align-center">
           <div class="flex align-center text-18 py-4">
             <div class="card-line" />
-            低电量提醒
+            {{t['低电量提醒']}}
           </div>
         </div>
         <ul v-if="lowBatteryList.length > 0" class="low-battery flex-1">
@@ -139,9 +139,7 @@
 <script>
 import {
   getPriceTagChange,
-  getPullList,
   getHomePageState,
-  getStationStatus,
 } from "@/api/index";
 import { getPowerState } from "../api/priceTag/priceTag";
 export default {
@@ -150,6 +148,7 @@ export default {
       loading: false,
       frequency: [],
       lowBatteryList: [],
+      t:null,
       tagStatus: {
         online: 0,
         offline: 0,
@@ -164,6 +163,9 @@ export default {
         updating: 2,
       },
     };
+  },
+  created(){
+    this.t= this.$t("系统主页")
   },
   mounted() {
     this.getFrequency();
