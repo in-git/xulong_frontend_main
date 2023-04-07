@@ -2,17 +2,18 @@
   <div>
     <div class="logo"><img :src="avatarUrl" class="w-100" /></div>
     <a-menu>
+      <a-menu-item> {{ t['首页'] }} </a-menu-item>
       <template v-for="item in comMenus">
         <a-sub-menu v-if="item.children.length > 1">
-          <template #title> {{ item.meta.title }} </template>
+          <template #title> {{ t[item.meta.title] }} </template>
           <template :key="n.id" v-for="n in item.children">
             <a-menu-item @click.stop="onClickMenuItem(n)">
-              {{ n.meta.title }}
+              {{ t[n.meta.title] }}
             </a-menu-item>
           </template>
         </a-sub-menu>
         <a-menu-item :key="item.id" v-else @click="onClickMenuItem(item)">
-          {{ item.meta.title }}
+          {{ t[item.meta.title] }}
         </a-menu-item>
       </template>
     </a-menu>
@@ -23,13 +24,12 @@
 import { getRouters } from "@/api/service/system/menu";
 import { navItem } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";
+import translate from "@/hook/useTranslate";
 import { importAssets } from "@/utils/utils";
 import { computed, onMounted, ref } from "vue";
-import { useImage } from '@vueuse/core'
 
-const avatarUrl = importAssets("/image/logo.jpg")
-const { isLoading } = useImage({ src: avatarUrl })
-const logo = importAssets("/image/logo.jpg");
+const t = translate("菜单");
+const avatarUrl = importAssets("/image/logo.jpg");
 const menuList = ref([] as Array<any>);
 
 const treeSet = (arr: Array<any>) => {
@@ -44,7 +44,7 @@ const treeSet = (arr: Array<any>) => {
     if (!item.hidden) return item;
   });
 };
-onMounted(async () => {
+onMounted(() => {
   getRouters().then((res) => {
     menuList.value = treeSet(res.data);
   });

@@ -1,6 +1,6 @@
 <template>
   <a-layout class="main-layout">
-    <a-layout-sider :collapsible="false">
+    <a-layout-sider :collapsible="false" :width="280">
       <SidebarVue />
       <!-- trigger -->
       <template #trigger="{ collapsed }">
@@ -34,10 +34,6 @@ import { currentNavigation } from "@/data/bus/system";
 import { defineAsyncComponent, markRaw, ref } from "vue";
 import { watch } from "vue";
 import HeaderRight from "./components/HeaderRight.vue";
-
-
-
-
 type Module = { [key: string]: any };
 
 const realComponent = ref();

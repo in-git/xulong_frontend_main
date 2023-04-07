@@ -13,7 +13,7 @@
       v-bind="comTableConfig"
       page-position="bottom"
       :bordered="{ cell: true }"
-      :columns="initColums()"
+      :columns="watchColumn"
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
@@ -34,12 +34,14 @@ import useTableConfig from "@/hook/useTableConfig";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import columns from "./columns";
-import { Message } from '@arco-design/web-vue';
-import { delGoods, listGoods } from '@/api/service/goods/goods';
-import { Goods } from '@/api/service/goods/types';
+import { Message } from "@arco-design/web-vue";
+import { delGoods, listGoods } from "@/api/service/goods/goods";
+import { Goods } from "@/api/service/goods/types";
+import { useTranslateTable } from "@/hook/useTranslate";
+const watchColumn = useTranslateTable("商品信息", columns);
 
-const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
-  useTableConfig(columns);
+const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
+  useTableConfig([]);
 const tableData = ref([] as Array<Goods>);
 
 function getList() {

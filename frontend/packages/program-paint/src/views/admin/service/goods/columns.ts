@@ -1,5 +1,7 @@
-export default [
+import translate from "@/hook/useTranslate";
+import { TableColumnData } from "@arco-design/web-vue/es/table/interface";
 
+const colums: Array<TableColumnData> = [
   { title: "商品名称", dataIndex: "goodsName" },
   { title: "刷新次数", dataIndex: "refreshTimes" },
   { title: "条形码", dataIndex: "barCode" },
@@ -14,3 +16,5 @@ export default [
   { title: "商品ID", dataIndex: "goodsId" },
   { title: "部门ID", dataIndex: "deptId" },
 ];
+
+export default colums
