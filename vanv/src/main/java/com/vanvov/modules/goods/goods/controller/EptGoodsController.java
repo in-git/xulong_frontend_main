@@ -181,7 +181,9 @@ public class EptGoodsController {
     @ApiOperation("获取商品扩展字段信息")
     @GetMapping("/findGoodsExpandFields")
     public Object findGoodsExpandFields() {
-        LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0");
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        Long deptId = loginUser.getUser().getDeptId();
+        LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0").eq(EptGoodsField::getDeptId, deptId);
         List<EptGoodsField> list = iEptGoodsFieldService.list(wrapper);
         return list == null ? new ArrayList<>() : list;
     }

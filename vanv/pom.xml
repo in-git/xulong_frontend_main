@@ -484,17 +484,15 @@
         <profile>
             <id>test</id>
             <properties>
-                <!-- 环境标识，需要与配置文件的名称相对应 -->
                 <profiles.active>test</profiles.active>
                 <logging.level>info</logging.level>
                 <server.port>9020</server.port>
                 <remote.ipv4>127.0.0.1</remote.ipv4>
                 <redis.index>14</redis.index>
             </properties>
-            <activation>
-                <!-- 默认环境 -->
+            <!--<activation>
                 <activeByDefault>true</activeByDefault>
-            </activation>
+            </activation>-->
         </profile>
         <profile>
             <id>prod</id>
@@ -505,6 +503,10 @@
                 <remote.ipv4>127.0.0.1</remote.ipv4>
                 <redis.index>0</redis.index>
             </properties>
+            <activation>
+                <!-- 默认环境 -->
+                <activeByDefault>true</activeByDefault>
+            </activation>
         </profile>
         <profile>
             <id>dev</id>
