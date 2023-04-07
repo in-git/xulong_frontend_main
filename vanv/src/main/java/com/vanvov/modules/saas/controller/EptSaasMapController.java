@@ -49,6 +49,7 @@ public class EptSaasMapController {
     /**
      * 激活注册
      */
+    @PreAuthorize("@ss.hasPermi('admin')")
     @SuccessHandle(1)
     @PostMapping("active")
     public Object active(@RequestBody @Valid EptSaasMapVo param) {
@@ -63,7 +64,7 @@ public class EptSaasMapController {
         vo.setUsername(param.getUid());
         vo.setPassword(param.getUid());
 
-        EptStoreVo storeVo = storeService.createStoreAccount(vo);
+        EptStoreVo storeVo = storeService.createStoreAccount(vo, true);
         Long id = storeVo.getUserId();
         if (!iEptSaasMapService.lambdaUpdate().set(EptSaasMap::getUserId, id).set(EptSaasMap::getStatus, "0").eq(EptSaasMap::getUid, param.getUid()).update()) {
             storeService.destroyStoreAccount(List.of(id));

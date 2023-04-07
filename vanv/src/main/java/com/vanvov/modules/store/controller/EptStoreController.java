@@ -87,7 +87,7 @@ public class EptStoreController {
     @PreAuthorize("@ss.hasPermi('store:store:add')")
     @PostMapping
     public Object add(@RequestBody EptStoreVo vo) {
-        return iEptStoreService.createStoreAccount(vo);
+        return iEptStoreService.createStoreAccount(vo, false);
     }
 
     /**

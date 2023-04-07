@@ -79,7 +79,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
 
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public EptStoreVo createStoreAccount(EptStoreVo vo) {
+    public EptStoreVo createStoreAccount(EptStoreVo vo, boolean auto) {
         if (StringUtils.isAnyBlank(vo.getStoreName(), vo.getUsername(), vo.getPassword())) {
             throw new CustomI18nException("other.store.param.invalid");
         }
@@ -93,7 +93,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
         Set<String> set = sysUser.getRoles().stream().map(SysRole::getRoleKey).collect(Collectors.toSet());
         // 主控账号角色,设置新增的账号为总店账号
-        if (set.stream().anyMatch(t -> "admin".equals(t) || "common".equals(t) || "manager".equals(t))) {
+        if (auto || set.stream().anyMatch(t -> "admin".equals(t) || "common".equals(t) || "manager".equals(t))) {
             vo.setParentId(0L);
             userRole.setRoleId(100L);
         } else if (set.stream().anyMatch("major"::equals)) {
