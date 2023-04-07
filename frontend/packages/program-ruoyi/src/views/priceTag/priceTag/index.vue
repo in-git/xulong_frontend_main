@@ -393,13 +393,8 @@
             :placeholder="t['请输入内容']"
           />
         </el-form-item>
-        <el-form-item label="绑定模式" prop="remark">
-          <el-switch
-            v-model="form.bindMode"
-            active-text="自动"
-            inactive-text="手动"
-          >
-          </el-switch>
+        <el-form-item :label="t['绑定模式']" prop="remark">
+          <el-switch v-model="form.bindMode"> </el-switch>
         </el-form-item>
       </el-form>
       <span slot="footer" class="dialog-footer">

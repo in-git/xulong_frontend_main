@@ -125,8 +125,11 @@
         align="center"
         prop="templateColor"
         v-if="columns[4].visible"
-      />
-      <!-- <el-table-column label="模板状态" align="center" prop="templateStatus" v-if="columns[5].visible" /> -->
+      >
+        <template slot-scope="scope">
+          {{ tc[scope.row.templateColor] }}
+        </template>
+      </el-table-column>
       <el-table-column
         :label="t['模板缩略图']"
         align="center"
@@ -134,14 +137,7 @@
         v-if="columns[7].visible"
       >
         <template slot-scope="scope">
-          <!-- <el-image
-            :src="scope.row.imgSrc"
-            style="width: 80px"
-            :preview-src-list="[scope.row.imgSrc, scope.row.imgSrc]"
-          >
-          </el-image> -->
-          <img :src="scope.row.imgSrc" alt="" height="80px">
-          <!-- <img :src="scope.row.imgSrc" alt="imgSrc" width="100" /> -->
+          <img :src="scope.row.imgSrc" alt="" height="80px" />
         </template>
       </el-table-column>
       <el-table-column

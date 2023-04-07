@@ -138,13 +138,13 @@
           ></el-switch>
         </template>
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         :label="t['可删除']"
         align="center"
         :formatter="yesnoFormat"
         prop="isDel"
         v-if="columns[4].visible"
-      />
+      /> -->
       <el-table-column
         :label="t['备注']"
         align="center"

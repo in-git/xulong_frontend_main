@@ -15,7 +15,7 @@
           </el-button>
         </el-tooltip>
       </div>
-      <div>{{ t['图形模板'] }}</div>
+      <div>{{ t["图形模板"] }}</div>
     </div>
     <ul class="dropdown pt-4">
       <li
@@ -84,7 +84,12 @@
                   placement="top"
                 >
                   <div class="text-nowrap w-100 text-tag">
-                    {{ item.config.fieldName }}
+                    <span v-if="text.includes(item.config.fieldName)">
+                      {{ tc[item.config.fieldName] }}
+                    </span>
+                    <span v-else>
+                      {{ item.config.fieldName }}
+                    </span>
                   </div>
                 </el-tooltip>
               </div>
@@ -109,6 +114,7 @@ import { listField } from "@/api/goods/field";
 export default {
   data() {
     return {
+      text: ["商品名称", "计价单位", "零售价", "会员价", "促销价", "二维码"],
       list: [
         {
           title: "静态模板",
@@ -137,6 +143,7 @@ export default {
         totalPage: 0,
       },
       t: undefined,
+      tc: undefined,
     };
   },
   methods: {
@@ -273,6 +280,7 @@ export default {
   created() {
     this.listField(this.queryParams);
     this.t = this.$t("模板模块");
+    this.tc = this.$t("公共模块");
   },
 };
 </script>

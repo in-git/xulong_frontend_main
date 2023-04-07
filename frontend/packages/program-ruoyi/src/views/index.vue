@@ -1,5 +1,5 @@
 <template>
-  <div class="home-page p-6 flex flex-col gr-4">
+  <div class="home-page p-6 flex flex-col gr-4" v-cloak>
     <div class="page-top flex gc-4">
       <div class="card p-2">
         <div class="card-title">
@@ -11,7 +11,7 @@
             <div>标签在线状态</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
-                <span class="text-48 mr-4">{{ tagStatus.online }}</span>
+                <span class="text-48 mr-4" v-text="tagStatus.online"> </span>
                 <span>个</span>
               </div>
             </div>
@@ -20,7 +20,7 @@
             <div>标签离线状态</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
-                <span class="text-48 mr-4">{{ tagStatus.offline }}</span>
+                <span class="text-48 mr-4" v-text="tagStatus.offline"></span>
                 <span>个</span>
               </div>
             </div>
@@ -37,7 +37,7 @@
             <div>基站在线状态</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
-                <span class="text-48 mr-4">{{ stationStatus.online }}</span>
+                <span class="text-48 mr-4" v-text="stationStatus.online"></span>
                 <span>个</span>
               </div>
             </div>
@@ -48,7 +48,10 @@
             <div>基站离线状态</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
-                <span class="text-48 mr-4">{{ stationStatus.offline }}</span>
+                <span
+                  class="text-48 mr-4"
+                  v-text="stationStatus.offline"
+                ></span>
                 <span>个</span>
               </div>
             </div>
@@ -61,11 +64,13 @@
           <div>下发队列</div>
         </div>
         <div class="card-body text-white flex gc-4 text-center">
-          <div class="flex-1 bg-red p-4 card-content text-nowrap flex flex-col h-100">
+          <div
+            class="flex-1 bg-red p-4 card-content text-nowrap flex flex-col h-100"
+          >
             <div>更新中</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
-                <span class="text-48 mr-4">{{ queueStatus.updating }}</span>
+                <span class="text-48 mr-4" v-text="queueStatus.updating"></span>
                 <span>个</span>
               </div>
             </div>
@@ -74,7 +79,7 @@
             <div>已完成</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
-                <span class="text-48 mr-4">{{ queueStatus.updated }}</span>
+                <span class="text-48 mr-4" v-text="queueStatus.updated"></span>
                 <span>个</span>
               </div>
             </div>
@@ -83,7 +88,7 @@
             <div>已过期</div>
             <div class="flex-1 flex justify-center align-center">
               <div>
-                <span class="text-48 mr-4">{{ queueStatus.timeout }}</span>
+                <span class="text-48 mr-4" v-text="queueStatus.timeout"></span>
                 <span>个</span>
               </div>
             </div>
@@ -98,10 +103,10 @@
           设备变动频次
         </div>
         <div class="variation flex-1">
-          <ul class="align-center h-100">
+          <ul class="align-center h-100" v-show="loading">
             <li v-for="(item, key) in frequency" class="text-center" :key="key">
-              <div class="data text-48 flex flex-s">{{ item }}</div>
-              <div class="text-12">{{ key }}</div>
+              <div class="data text-48 flex flex-s" v-text="item"></div>
+              <div class="text-12" v-text="key"></div>
             </li>
           </ul>
         </div>
@@ -117,7 +122,7 @@
           </div>
         </div>
         <ul v-if="lowBatteryList.length > 0" class="low-battery flex-1">
-          <li v-for="item,key in lowBatteryList" :key="key">
+          <li v-for="(item, key) in lowBatteryList" :key="key">
             <div class="flex justify-between align-center">
               <span>id</span>
               <span>
@@ -142,6 +147,7 @@ import { getPowerState } from "../api/priceTag/priceTag";
 export default {
   data() {
     return {
+      loading: false,
       frequency: [],
       lowBatteryList: [],
       tagStatus: {
@@ -184,13 +190,14 @@ export default {
     async getHomePageState() {
       var info = await getHomePageState();
       console.log(info);
-      var { hz, tag,station,queue } = info.data;
+      var { hz, tag, station, queue } = info.data;
       this.frequency = hz;
       this.tagStatus = tag;
-      this.stationStatus=station
-      this.queueStatus=queue
+      this.stationStatus = station;
+      this.queueStatus = queue;
 
       console.log(this.frequency);
+      this.loading = true;
     },
   },
 };

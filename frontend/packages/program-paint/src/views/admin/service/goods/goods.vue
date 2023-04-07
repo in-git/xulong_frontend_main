@@ -51,7 +51,6 @@ function getList() {
   }).then((res) => {
     tableData.value = res.rows;
     tableConfig.value.total = res.total;
-    console.log(res);
   });
 }
 onMounted(() => {
