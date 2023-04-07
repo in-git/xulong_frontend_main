@@ -15,7 +15,6 @@ const i18n = createI18n({
 });
 
 export const setLangMessage = (local: string) => {
-  console.log(local);
   i18n.global.locale = local as any;
 };
 export default i18n;

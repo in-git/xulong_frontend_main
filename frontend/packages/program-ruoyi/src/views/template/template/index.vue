@@ -97,12 +97,6 @@
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" :index="tableIndex" width="50" />
       <el-table-column
-        label="主键"
-        align="center"
-        prop="id"
-        v-if="columns[0].visible"
-      />
-      <el-table-column
         :label="t['模板名称']"
         align="center"
         prop="templateName"

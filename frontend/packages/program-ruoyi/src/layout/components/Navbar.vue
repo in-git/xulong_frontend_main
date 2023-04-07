@@ -15,7 +15,8 @@
     <top-nav v-if="topNav" id="topmenu-container" class="topmenu-container" />
 
     <div class="right-menu flex gc-4 align-center">
-      <div class="relative">
+      <div class="relative flex gc-4 align-center">
+        <a :href="langFile" download="lang.xlsx" class="text-12">翻译文件</a>
         <el-button type="text" @click="translateFile.show = true">
           更新翻译
         </el-button>
@@ -85,6 +86,7 @@ import { setItem } from "../../utils/storage";
 import fileUpload from "../../components/FileUpload/index";
 
 import { get } from "axios";
+
 export default {
   components: {
     Breadcrumb,
@@ -100,6 +102,7 @@ export default {
         show: false,
       },
       t: null,
+      langFile: `${process.env.VUE_APP_BASE_HOST}/epts-api/profile/download/NEW_LANGUAGE_FILE.xlsx`,
     };
   },
   created() {
@@ -129,6 +132,11 @@ export default {
     ...mapGetters(["langMap"]),
   },
   methods: {
+    getLangFile() {
+      getLangFile().then((res) => {
+        console.log(res);
+      });
+    },
     uploadSuccess() {
       window.localStorage.setItem("lang", "");
       window.localStorage.setItem("langPackage", "");
