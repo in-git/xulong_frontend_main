@@ -381,6 +381,9 @@ let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
   components: { boardTools, VueDraggableResizable, ManNav, XHelp, ImageBox },
+  created(){
+    this.t=this.$t("模板模块")
+  },
   data() {
     return {
       /* 显示缩放百分比 */

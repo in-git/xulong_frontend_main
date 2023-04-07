@@ -77,7 +77,7 @@ export default [
       /* 宽度 */
       w: 120,
       /* 高度 */
-      h: 4,
+      h: 20,
       /* 类名,用于区分条形码和其他图形 */
       type: 'd-barcode',
       /* 描述信息 */
@@ -85,7 +85,7 @@ export default [
       /* base64图片 */
       src: require('../image/barcode.svg'),
       /* 最小高度 */
-      minHeight: 40,
+      minHeight: 4,
       /* 最小宽度 */
       minWidth: 80,
       shortcutKey: '' /* 快捷键 */,
