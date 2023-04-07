@@ -3,6 +3,10 @@ package com.vanvov.modules.common.utils;
 import cn.hutool.core.util.IdUtil;
 import org.apache.commons.lang3.StringUtils;
 
+import java.math.BigInteger;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.regex.Pattern;
 
 /**
@@ -47,5 +51,24 @@ public class StrUtils extends StringUtils {
      */
     public static boolean isInteger(String str) {
         return Pattern.compile("[0-9]+").matcher(str).matches();
+    }
+
+    /**
+     * @param uid 商户ID
+     */
+    public static String sign(String sid, String key, String uid) throws NoSuchAlgorithmException {
+        MessageDigest md = MessageDigest.getInstance("MD5");
+        String str = "sid=" + sid + "&key=" + key + "&uid=" + uid;
+        md.update(str.getBytes(StandardCharsets.UTF_8));
+        return new BigInteger(1, md.digest()).toString(16);
+    }
+
+    /**
+     * @param platform 平台名称
+     */
+    public static String sidEncrypt(String sid, String platform) throws NoSuchAlgorithmException {
+        MessageDigest md = MessageDigest.getInstance("MD5");
+        md.update((platform + sid).getBytes(StandardCharsets.UTF_8));
+        return new BigInteger(1, md.digest()).toString(16);
     }
 }

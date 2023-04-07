@@ -1,4 +1,4 @@
-package com.vanvov.modules.platform.domain;
+package com.vanvov.modules.saas.domain;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
@@ -12,29 +12,24 @@ import java.io.Serializable;
 import java.util.Date;
 
 /**
- * 平台注册信息对象 ept_platform
+ * 平台注册信息对象 ept_saas_map
  *
  * @author vanv
- * @date 2023-04-04
+ * @date 2023-04-06
  */
 @Data
 @Accessors
 @NoArgsConstructor
-@TableName("ept_platform")
-public class EptPlatform implements Serializable {
+@TableName("ept_saas_map")
+public class EptSaasMap implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
 
     /**
-     * ID
-     */
-    @TableId(value = "id")
-    private Long id;
-
-    /**
      * 商户UID
      */
+    @TableId(value = "uid")
     private String uid;
 
     /**
@@ -50,19 +45,17 @@ public class EptPlatform implements Serializable {
     /**
      * 自定义参数
      */
-
-    @TableField(value = "params")
     private String extendParams;
-
-    /**
-     * 状态 (0已注册 1审核中 2已注销)
-     */
-    private String status;
 
     /**
      * 账号ID
      */
     private Long userId;
+
+    /**
+     * 状态 (0已注册 1审核中 2已注销)
+     */
+    private String status;
 
     /**
      * 创建者
