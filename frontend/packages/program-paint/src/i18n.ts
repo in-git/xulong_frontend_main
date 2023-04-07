@@ -5,10 +5,8 @@ const i18n = createI18n({
   legacy: false,
   messages: {
     zh: {
-      menu: "菜单",
     },
     en: {
-      menu: "menu",
     },
   },
   globalInjection: true,
