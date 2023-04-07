@@ -1,40 +1,40 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.vanvov.modules.platform.mapper.EptPlatformMapper">
+<mapper namespace="com.vanvov.modules.saas.mapper.EptSaasMapMapper">
     <!-- 查询列表字段 -->
-    <resultMap id="EptPlatformResult" type="com.vanvov.modules.platform.vo.EptPlatformVo">
-        <id property="id" column="id"/>
-        <result property="uid" column="uid"/>
+    <resultMap id="EptSaasMapResult" type="com.vanvov.modules.saas.vo.EptSaasMapVo">
+        <id property="uid" column="uid"/>
         <result property="parentUid" column="parent_uid"/>
         <result property="platform" column="platform"/>
-        <result property="extendParams" column="params"/>
-        <result property="status" column="status"/>
+        <result property="extendParams" column="extend_params"/>
         <result property="userId" column="user_id"/>
+        <result property="status" column="status"/>
     </resultMap>
     <!-- 列表字段 -->
-    <sql id="EptPlatform_Column_List">
-        id , uid , parent_uid , platform , params , status , user_id , create_by , create_time , update_by , update_time
+    <sql id="EptSaasMap_Column_List">
+        uid , parent_uid , platform , extend_params , user_id , status , create_by , create_time , update_by ,
+        update_time
     </sql>
     <!-- 列表查询-->
-    <select id="mListPage" resultMap="EptPlatformResult">
+    <select id="mListPage" resultMap="EptSaasMapResult">
         select
-        <include refid="EptPlatform_Column_List"/>
-        from ept_platform
+        <include refid="EptSaasMap_Column_List"/>
+        from ept_saas_map
         <where>
-            <if test="ew.uid != null  and ew.uid != ''">
-                and uid = #{ew.uid}
-            </if>
             <if test="ew.parentUid != null  and ew.parentUid != ''">
                 and parent_uid = #{ew.parentUid}
             </if>
             <if test="ew.platform != null  and ew.platform != ''">
                 and platform = #{ew.platform}
             </if>
-            <if test="ew.status != null  and ew.status != ''">
-                and status = #{ew.status}
+            <if test="ew.extendParams != null  and ew.extendParams != ''">
+                and extend_params = #{ew.extendParams}
             </if>
             <if test="ew.userId != null ">
                 and user_id = #{ew.userId}
+            </if>
+            <if test="ew.status != null  and ew.status != ''">
+                and status = #{ew.status}
             </if>
         </where>
         <if test="ew.orderByColumn!=null">

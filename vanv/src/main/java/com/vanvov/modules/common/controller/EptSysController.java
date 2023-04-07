@@ -19,9 +19,12 @@ import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.service.HomeService;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
-import com.vanvov.modules.platform.domain.EptPlatform;
-import com.vanvov.modules.platform.service.IEptPlatformService;
-import com.vanvov.modules.platform.vo.EptPlatformVo;
+import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.saas.domain.EptSaas;
+import com.vanvov.modules.saas.domain.EptSaasMap;
+import com.vanvov.modules.saas.service.IEptSaasMapService;
+import com.vanvov.modules.saas.service.IEptSaasService;
+import com.vanvov.modules.saas.vo.EptSaasMapVo;
 import com.vanvov.system.service.ISysUserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -40,6 +43,7 @@ import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.security.NoSuchAlgorithmException;
 import java.util.Optional;
 
 /**
@@ -56,10 +60,11 @@ public class EptSysController {
     private final TokenService tokenService;
     private final HomeService homeService;
     private final RedisCacheService redisCacheService;
-    private final IEptPlatformService iEptPlatformService;
     private final ISysUserService iSysUserService;
+    private final IEptSaasService iEptSaasService;
+    private final IEptSaasMapService iEptSaasMapService;
     @Resource
-    private AuthenticationManager authenticationManager;
+    private AuthenticationManager manager;
 
     @PreAuthorize("@ss.hasPermi('admin')")
     @SuccessHandle
@@ -115,34 +120,62 @@ public class EptSysController {
         return ImgUtil.toBase64DataUri(cache, "bmp");
     }
 
+    private EptSaas saasCheck(String sid, String uid, String tSign) {
+        EptSaas saas = iEptSaasService.lambdaQuery().eq(EptSaas::getSid, sid).one();
+        if (saas == null) {
+            throw new CustomException("AUTH ERROR: NOT FOUND");
+        }
+        String sign;
+        try {
+            sign = StrUtils.sign(sid, saas.getEncrypt(), uid);
+        } catch (NoSuchAlgorithmException e) {
+            throw new CustomException("AUTH ERROR: SIGN_CR");
+        }
+        if (!sign.equals(tSign)) {
+            throw new CustomException("AUTH ERROR: SIGN_EQ");
+        }
+        return saas;
+    }
+
     /**
      * 注册
      */
     @SuccessHandle(1)
     @PostMapping("register")
-    public Object register(@RequestBody @Valid EptPlatformVo param) {
-        if (iEptPlatformService.lambdaQuery().eq(EptPlatform::getStatus, "1").eq(EptPlatform::getUid, param.getUid()).count() > 0) {
-            return "来自[" + param.getPlatform() + "] 的 [" + param.getUid() + "]审核中...";
+    public Object register(@RequestBody @Valid EptSaasMapVo param) {
+        if (param == null || StringUtils.isAnyBlank(param.getSid(), param.getUid(), param.getSign())) {
+            throw new CustomException("登记失败[sid/uid/sign NULL]");
         }
-        EptPlatform platform = CglibBeanCopierUtils.copyProperties(param, EptPlatform.class);
-        if (iEptPlatformService.save(platform)) {
-            return "来自[" + param.getPlatform() + "] 的 [" + param.getUid() + "]登记成功";
+        String sid = param.getSid();
+        String uid = param.getUid();
+        EptSaas saas = saasCheck(sid, uid, param.getSign());
+
+        if (iEptSaasMapService.lambdaQuery().eq(EptSaasMap::getStatus, "1").eq(EptSaasMap::getUid, uid).count() > 0) {
+            return "来自[" + saas.getPlatform() + "] 的 [" + uid + "]审核中...";
         }
-        throw new CustomException("来自[" + param.getPlatform() + "] 的 [" + param.getUid() + "]登记失败");
+
+        EptSaasMap platform = CglibBeanCopierUtils.copyProperties(param, EptSaasMap.class);
+        platform.setPlatform(saas.getPlatform());
+        if (iEptSaasMapService.save(platform)) {
+            return "来自[" + saas.getPlatform() + "] 的 [" + param.getUid() + "]登记成功";
+        }
+        throw new CustomException("来自[" + saas.getPlatform() + "] 的 [" + param.getUid() + "]登记失败");
     }
 
     /**
      * 认证
-     *
-     * @param uid 用户uid
      */
     @SuccessHandle
     @PostMapping("token")
-    public Object token(@RequestParam("uid") String uid) {
-        if (StringUtils.isBlank(uid)) {
-            throw new CustomException("uid不能为空!");
+    public Object token(@RequestBody @Valid EptSaasMapVo param) {
+        if (param == null || StringUtils.isAnyBlank(param.getSid(), param.getUid(), param.getSign())) {
+            throw new CustomException("认证失败[sid/uid/sign NULL]");
         }
-        Long userId = iEptPlatformService.lambdaQuery().select(EptPlatform::getUserId).eq(EptPlatform::getUid, uid).oneOpt().map(EptPlatform::getUserId).orElse(null);
+        String sid = param.getSid();
+        String uid = param.getUid();
+        saasCheck(sid, uid, param.getSign());
+
+        Long userId = iEptSaasMapService.lambdaQuery().select(EptSaasMap::getUserId).eq(EptSaasMap::getUid, uid).oneOpt().map(EptSaasMap::getUserId).orElse(null);
         if (userId == null) {
             throw new CustomException("没有找到与[" + uid + "]关联的账户");
         }
@@ -150,22 +183,24 @@ public class EptSysController {
         if (sysUser == null) {
             throw new CustomException("没有找到与[" + uid + "]关联的用户的信息");
         }
-        Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(sysUser.getUserName(), sysUser.getUserName()));
+        Authentication authentication = manager.authenticate(new UsernamePasswordAuthenticationToken(sysUser.getUserName(), sysUser.getUserName()));
         return tokenService.createToken((LoginUser) authentication.getPrincipal());
     }
 
     /**
      * 认证续期
-     *
-     * @param uid 用户uid
      */
     @SuccessHandle(1)
     @PostMapping("rToken")
-    public Object rToken(@RequestParam("uid") String uid) {
-        if (StringUtils.isBlank(uid)) {
-            throw new CustomException("uid不能为空!");
+    public Object rToken(@RequestBody @Valid EptSaasMapVo param) {
+        if (param == null || StringUtils.isAnyBlank(param.getSid(), param.getUid(), param.getSign())) {
+            throw new CustomException("认证失败[sid/uid/sign NULL]");
         }
-        Long userId = iEptPlatformService.lambdaQuery().select(EptPlatform::getUserId).eq(EptPlatform::getUid, uid).oneOpt().map(EptPlatform::getUserId).orElse(null);
+        String sid = param.getSid();
+        String uid = param.getUid();
+        saasCheck(sid, uid, param.getSign());
+
+        Long userId = iEptSaasMapService.lambdaQuery().select(EptSaasMap::getUserId).eq(EptSaasMap::getUid, uid).oneOpt().map(EptSaasMap::getUserId).orElse(null);
         if (userId == null) {
             throw new CustomException("没有找到与[" + uid + "]关联的账户");
         }

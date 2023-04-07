@@ -1,10 +1,11 @@
-package com.vanvov.modules.platform.vo;
+package com.vanvov.modules.saas.vo;
 
 import com.alibaba.excel.annotation.ExcelIgnore;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomLongConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
@@ -27,23 +28,15 @@ import java.io.Serializable;
 @ColumnWidth(10)
 @Data
 @ApiModel("平台注册信息视图对象")
-public class EptPlatformVo extends PramsVo implements Serializable {
+public class EptSaasMapVo extends PramsVo implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     /**
-     * ID
-     */
-    @ExcelIgnore
-    @ApiModelProperty("ID")
-    private Long id;
-
-    /**
      * 商户UID
      */
+    @ExcelIgnore
     @ApiModelProperty("商户UID")
-    @FieldExecuteAttr(required = "商户UID不能为空")
-    @ExcelProperty("商户UID")
     @Pattern(regexp = "^\\w{32}$", message = "uid incorrect format! (eg: 6619b5d676ab4b63aed48856d6a10878)!")
     private String uid;
 
@@ -65,21 +58,12 @@ public class EptPlatformVo extends PramsVo implements Serializable {
     private String platform;
 
     /**
-     * 平台标识
+     * 自定义参数
      */
     @ApiModelProperty("自定义参数")
     @FieldExecuteAttr
     @ExcelProperty("自定义参数")
     private String extendParams;
-
-
-    /**
-     * 状态 (0已注册 1审核中 2已注销)
-     */
-    @ApiModelProperty("状态 (0已注册 1审核中 2已注销)")
-    @FieldExecuteAttr(required = "状态 不能为空")
-    @ExcelProperty("状态 (0已注册 1审核中 2已注销)")
-    private String status;
 
     /**
      * 账号ID
@@ -89,4 +73,18 @@ public class EptPlatformVo extends PramsVo implements Serializable {
     @ExcelProperty(value = "账号ID", converter = CustomLongConverter.class)
     private Long userId;
 
+    /**
+     * 状态 (0已注册 1审核中 2已注销)
+     */
+    @ApiModelProperty("状态 (0已注册 1审核中 2已注销)")
+    @FieldExecuteAttr(required = "状态 不能为空")
+    @ExcelProperty("状态 (0已注册 1审核中 2已注销)")
+    private String status;
+
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private String sid;
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private String sign;
 }
