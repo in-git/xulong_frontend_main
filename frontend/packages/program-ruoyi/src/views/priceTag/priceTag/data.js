@@ -309,7 +309,7 @@ export default {
     handleAdd() {
       this.reset()
       this.open = true
-      this.title = '添加价签管理'
+      this.title = ''
     },
     /** 修改按钮操作 */
     handleUpdate(row) {

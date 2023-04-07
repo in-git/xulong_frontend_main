@@ -334,7 +334,6 @@
         <el-form-item :label="t['价签分辨率']" prop="tagResolution">
           <el-select
             v-model="form.tagResolution"
-            :placeholder="t['请选择价签分辨率']"
             clearable
             size="small"
           >
@@ -349,13 +348,12 @@
         <el-form-item :label="t['价签颜色']" prop="tagColor">
           <el-select
             v-model="form.tagColor"
-            :placeholder="t['请选择价签颜色']"
             clearable
             size="small"
           >
             <el-option
               :key="item.value"
-              :label="item.label"
+              :label=" tc[item.label]"
               :value="item.value"
               v-for="item in colorList"
             />
