@@ -74,6 +74,30 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
     private Long userId;
 
     /**
+     * 账号ID
+     */
+    @ApiModelProperty("下次通知时间")
+    @FieldExecuteAttr
+    @ExcelProperty(value = "下次通知时间")
+    private Integer retryTm;
+
+    /**
+     * 激活回调
+     */
+    @ApiModelProperty("激活回调")
+    @FieldExecuteAttr
+    @ExcelProperty("激活回调")
+    private String notice;
+
+    /**
+     * SID
+     */
+    @ApiModelProperty("SID")
+    @FieldExecuteAttr
+    @ExcelProperty("SID")
+    private String sid;
+
+    /**
      * 状态 (0已注册 1审核中 2已注销)
      */
     @ApiModelProperty("状态 (0已注册 1审核中 2已注销)")
@@ -83,8 +107,9 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
 
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    private String sid;
+    private String sign;
+
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    private String sign;
+    private Long timestamp;
 }

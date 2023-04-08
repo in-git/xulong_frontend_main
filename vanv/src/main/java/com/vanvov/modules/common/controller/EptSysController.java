@@ -120,14 +120,17 @@ public class EptSysController {
         return ImgUtil.toBase64DataUri(cache, "bmp");
     }
 
-    private EptSaas saasCheck(String sid, String uid, String tSign) {
+    private EptSaas saasCheck(String sid, String uid, String tSign, long timestamp) {
+        if (System.currentTimeMillis() - 15 * 60 * 1000 > timestamp) {
+            throw new CustomException("AUTH ERROR: SING_EX");
+        }
         EptSaas saas = iEptSaasService.lambdaQuery().eq(EptSaas::getSid, sid).one();
         if (saas == null) {
             throw new CustomException("AUTH ERROR: NOT FOUND");
         }
         String sign;
         try {
-            sign = StrUtils.sign(sid, saas.getEncrypt(), uid);
+            sign = StrUtils.sign(sid, saas.getEncrypt(), uid, timestamp);
         } catch (NoSuchAlgorithmException e) {
             throw new CustomException("AUTH ERROR: SIGN_CR");
         }
@@ -148,7 +151,7 @@ public class EptSysController {
         }
         String sid = param.getSid();
         String uid = param.getUid();
-        EptSaas saas = saasCheck(sid, uid, param.getSign());
+        EptSaas saas = saasCheck(sid, uid, param.getSign(), param.getTimestamp());
 
         if (iEptSaasMapService.lambdaQuery().eq(EptSaasMap::getStatus, "1").eq(EptSaasMap::getUid, uid).count() > 0) {
             return "来自[" + saas.getPlatform() + "] 的 [" + uid + "]审核中...";
@@ -173,7 +176,7 @@ public class EptSysController {
         }
         String sid = param.getSid();
         String uid = param.getUid();
-        saasCheck(sid, uid, param.getSign());
+        saasCheck(sid, uid, param.getSign(), param.getTimestamp());
 
         Long userId = iEptSaasMapService.lambdaQuery().select(EptSaasMap::getUserId).eq(EptSaasMap::getUid, uid).oneOpt().map(EptSaasMap::getUserId).orElse(null);
         if (userId == null) {
@@ -198,7 +201,7 @@ public class EptSysController {
         }
         String sid = param.getSid();
         String uid = param.getUid();
-        saasCheck(sid, uid, param.getSign());
+        saasCheck(sid, uid, param.getSign(), param.getTimestamp());
 
         Long userId = iEptSaasMapService.lambdaQuery().select(EptSaasMap::getUserId).eq(EptSaasMap::getUid, uid).oneOpt().map(EptSaasMap::getUserId).orElse(null);
         if (userId == null) {

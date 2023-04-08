@@ -4,6 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.core.domain.entity.SysUser;
@@ -29,7 +30,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -300,15 +300,6 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 strings.add(t.getGoodsName() + ": barcode already exists");
                 continue;
             }
-            if (t.getRetailPrice() == null) {
-                t.setRetailPrice(new BigDecimal("0.00"));
-            }
-            if (t.getMemberPrice() == null) {
-                t.setMemberPrice(t.getRetailPrice());
-            }
-            if (t.getSalePrice() == null) {
-                t.setSalePrice(t.getRetailPrice());
-            }
             EptGoods eptGoods = CglibBeanCopierUtils.copyProperties(t, EptGoods.class);
             eptGoods.setDeptId(vo.getDeptId());
             try {
@@ -362,20 +353,19 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         Set<Long> hash = new HashSet<>(lambdaQuery().select(EptGoods::getGoodsId).eq(EptGoods::getDeptId, vo.getDeptId()).list()).stream().map(EptGoods::getGoodsId).collect(Collectors.toSet());
         for (EptGoodsVo t : list) {
             if (!hash.contains(t.getGoodsId())) {
-                strings.add(t.getGoodsId() + ": not exists");
+                strings.add(t.getGoodsId() + ": NOT_EXISTS");
                 continue;
             }
-            if (t.getRetailPrice() == null) {
-                t.setRetailPrice(new BigDecimal("0.00"));
+            boolean retail = t.getRetailPrice() == null;
+            boolean member = t.getMemberPrice() == null;
+            boolean sale = t.getSalePrice() == null;
+            if (retail && member && sale) {
+                strings.add(t.getGoodsId() + ": PRICE_ALL_NULL");
+                continue;
             }
-            if (t.getMemberPrice() == null) {
-                t.setMemberPrice(t.getRetailPrice());
-            }
-            if (t.getSalePrice() == null) {
-                t.setSalePrice(t.getRetailPrice());
-            }
-            if (!lambdaUpdate().set(EptGoods::getRetailPrice, t.getRetailPrice()).set(EptGoods::getMemberPrice, t.getMemberPrice()).set(EptGoods::getSalePrice, t.getSalePrice()).eq(EptGoods::getGoodsId, t.getGoodsId()).update()) {
-                strings.add(t.getGoodsId() + ": update failed!");
+            LambdaUpdateChainWrapper<EptGoods> wrapper = lambdaUpdate().set(!retail, EptGoods::getRetailPrice, t.getRetailPrice()).set(!member, EptGoods::getMemberPrice, t.getMemberPrice()).set(!sale, EptGoods::getSalePrice, t.getSalePrice());
+            if (!wrapper.eq(EptGoods::getGoodsId, t.getGoodsId()).update()) {
+                strings.add(t.getGoodsId() + ": UPDATE_FAILED");
             } else {
                 voList.add(t);
             }

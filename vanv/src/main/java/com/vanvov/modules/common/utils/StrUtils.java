@@ -54,11 +54,18 @@ public class StrUtils extends StringUtils {
     }
 
     /**
+     * 判断是不是URL
+     */
+    public static boolean isURL(String str) {
+        return str != null && Pattern.compile("(http|https)://\\S*").matcher(str).find();
+    }
+
+    /**
      * @param uid 商户ID
      */
-    public static String sign(String sid, String key, String uid) throws NoSuchAlgorithmException {
+    public static String sign(String sid, String key, String uid, long timestamp) throws NoSuchAlgorithmException {
         MessageDigest md = MessageDigest.getInstance("MD5");
-        String str = "sid=" + sid + "&key=" + key + "&uid=" + uid;
+        String str = "sid=" + sid + "&key=" + key + "&uid=" + uid + "&timestamp=" + timestamp;
         md.update(str.getBytes(StandardCharsets.UTF_8));
         return new BigInteger(1, md.digest()).toString(16);
     }

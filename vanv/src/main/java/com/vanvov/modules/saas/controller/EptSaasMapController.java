@@ -1,21 +1,15 @@
 package com.vanvov.modules.saas.controller;
 
-import com.alibaba.fastjson.JSON;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
-import com.vanvov.modules.goods.field.domain.EptGoodsField;
-import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.saas.domain.EptSaasMap;
 import com.vanvov.modules.saas.service.IEptSaasMapService;
 import com.vanvov.modules.saas.vo.EptSaasMapVo;
-import com.vanvov.modules.store.service.IEptStoreService;
-import com.vanvov.modules.store.vo.EptStoreVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -28,7 +22,6 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -43,8 +36,6 @@ import java.util.stream.Collectors;
 @RequestMapping("/saas/map")
 public class EptSaasMapController {
     private final IEptSaasMapService iEptSaasMapService;
-    private final IEptStoreService storeService;
-    private final IEptGoodsFieldService goodsFieldService;
 
     /**
      * 激活注册
@@ -53,37 +44,7 @@ public class EptSaasMapController {
     @SuccessHandle(1)
     @PostMapping("active")
     public Object active(@RequestBody @Valid EptSaasMapVo param) {
-        if (iEptSaasMapService.lambdaQuery().eq(EptSaasMap::getStatus, "1").eq(EptSaasMap::getUid, param.getUid()).count() == 0) {
-            throw new CustomException("[" + param.getUid() + "] 不在待激活列表中.");
-        }
-        String platform = StringUtils.isBlank(param.getPlatform()) ? "NOT" : param.getPlatform();
-
-        EptStoreVo vo = new EptStoreVo();
-        vo.setStoreName(param.getUid());
-        vo.setStoreManager(platform);
-        vo.setUsername(param.getUid());
-        vo.setPassword(param.getUid());
-
-        EptStoreVo storeVo = storeService.createStoreAccount(vo, true);
-        Long id = storeVo.getUserId();
-        if (!iEptSaasMapService.lambdaUpdate().set(EptSaasMap::getUserId, id).set(EptSaasMap::getStatus, "0").eq(EptSaasMap::getUid, param.getUid()).update()) {
-            storeService.destroyStoreAccount(List.of(id));
-            throw new CustomException("[" + param.getUid() + "]激活失败");
-        }
-        // 扩展属性
-        if (StringUtils.isNotBlank(param.getExtendParams())) {
-            List<EptGoodsField> list = JSON.parseObject(param.getExtendParams()).entrySet().stream().filter(t -> StringUtils.isNotBlank(t.getKey())).filter(t -> StringUtils.isNotBlank((String) t.getValue())).map(t -> {
-                EptGoodsField field = new EptGoodsField();
-                field.setDeptId(storeVo.getId());
-                field.setFieldCode(t.getKey());
-                field.setFieldName((String) t.getValue());
-                return field;
-            }).collect(Collectors.toList());
-            // 添加扩展字段
-            goodsFieldService.saveBatch(list);
-        }
-
-        return "SUCCESS";
+        return iEptSaasMapService.active(param);
     }
 
     /**

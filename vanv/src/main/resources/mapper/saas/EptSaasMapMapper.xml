@@ -8,12 +8,15 @@
         <result property="platform" column="platform"/>
         <result property="extendParams" column="extend_params"/>
         <result property="userId" column="user_id"/>
+        <result property="retryTm" column="retry_tm"/>
+        <result property="notice" column="notice"/>
+        <result property="sid" column="sid"/>
         <result property="status" column="status"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptSaasMap_Column_List">
-        uid , parent_uid , platform , extend_params , user_id , status , create_by , create_time , update_by ,
-        update_time
+        uid , parent_uid , platform , extend_params , user_id , retry_tm , notice , sid ,status , create_by ,
+        create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="EptSaasMapResult">
@@ -32,6 +35,15 @@
             </if>
             <if test="ew.userId != null ">
                 and user_id = #{ew.userId}
+            </if>
+            <if test="ew.retryTm != null ">
+                and retry_tm = #{ew.retryTm}
+            </if>
+            <if test="ew.notice != null  and ew.notice != ''">
+                and notice = #{ew.notice}
+            </if>
+            <if test="ew.sid != null  and ew.sid != ''">
+                and sid = #{ew.sid}
             </if>
             <if test="ew.status != null  and ew.status != ''">
                 and status = #{ew.status}

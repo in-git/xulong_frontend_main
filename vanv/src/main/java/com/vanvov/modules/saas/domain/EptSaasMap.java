@@ -53,6 +53,21 @@ public class EptSaasMap implements Serializable {
     private Long userId;
 
     /**
+     * 下次通知时间
+     */
+    private Integer retryTm;
+
+    /**
+     * 激活回调
+     */
+    private String notice;
+
+    /**
+     * SID
+     */
+    private String sid;
+
+    /**
      * 状态 (0已注册 1审核中 2已注销)
      */
     private String status;

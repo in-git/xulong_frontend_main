@@ -14,6 +14,7 @@ import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.modules.saas.service.IEptSaasMapService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
@@ -47,11 +48,9 @@ import java.util.concurrent.TimeUnit;
 public class SysTaskJob {
     private final IEptStationService stationService;
     private final IEptPriceTagService tagService;
-
+    private final IEptSaasMapService mapService;
     private final IEptSendQueueService queueService;
-
     private final RedisCacheService redisCacheService;
-
     private final MqttService mqttService;
 
     private final HashMap<String, JSONObject> files = new HashMap<>();
@@ -197,5 +196,12 @@ public class SysTaskJob {
                 }
             }
         }
+    }
+
+    /**
+     * 定时消息重推
+     */
+    public synchronized void notice() {
+        mapService.noticeRetry();
     }
 }
