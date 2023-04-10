@@ -12,7 +12,6 @@
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span class="text-48 mr-4" v-text="tagStatus.online"> </span>
-                <span>个</span>
               </div>
             </div>
           </div>
@@ -21,7 +20,6 @@
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span class="text-48 mr-4" v-text="tagStatus.offline"></span>
-                <span>个</span>
               </div>
             </div>
           </div>
@@ -38,7 +36,6 @@
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span class="text-48 mr-4" v-text="stationStatus.online"></span>
-                <span>个</span>
               </div>
             </div>
           </div>
@@ -52,7 +49,6 @@
                   class="text-48 mr-4"
                   v-text="stationStatus.offline"
                 ></span>
-                <span>个</span>
               </div>
             </div>
           </div>
@@ -71,7 +67,6 @@
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span class="text-48 mr-4" v-text="queueStatus.updating"></span>
-                <span>个</span>
               </div>
             </div>
           </div>
@@ -80,7 +75,6 @@
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span class="text-48 mr-4" v-text="queueStatus.updated"></span>
-                <span>个</span>
               </div>
             </div>
           </div>
@@ -89,7 +83,6 @@
             <div class="flex-1 flex justify-center align-center">
               <div>
                 <span class="text-48 mr-4" v-text="queueStatus.timeout"></span>
-                <span>个</span>
               </div>
             </div>
           </div>

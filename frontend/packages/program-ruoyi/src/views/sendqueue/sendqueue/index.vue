@@ -91,7 +91,8 @@
           @click="handleExport"
           v-hasPermi="['sendqueue:sendqueue:export']"
         >
-          {{ tc["导出"] }}</el-button>
+          {{ tc["导出"] }}</el-button
+        >
       </el-col>
       <right-toolbar
         :showSearch.sync="showSearch"
@@ -202,8 +203,8 @@
             :disabled="scope.row.status != '4'"
             @click="handleReissue(scope.row)"
             v-hasPermi="['sendqueue:sendqueue:reissue']"
-            >重新下发</el-button
-          >
+            >{{ t["重新下发"] }}
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
