@@ -22,7 +22,6 @@
 </template>
 
 <script setup lang="ts">
-import { getUserInfo } from "@/store/utils/utilss.js";
 
 import {
   createBarcode,
@@ -36,6 +35,7 @@ import { reactive } from "vue";
 import { IType } from "@/interface/shape/IStage";
 import { mediaPlugin } from "@/plugins/media";
 import { showLogin, showPreview } from '@/views/paint/layout/bus';
+import { getUserInfo } from '@/store/modules/user/utils';
 
 /**
  * todo: 选择触发

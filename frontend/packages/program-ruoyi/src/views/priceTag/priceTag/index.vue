@@ -324,6 +324,7 @@
       @pagination="getList"
       :prev-text="tc['上一页']"
       :next-text="tc['下一页']"
+      layout="prev, pager"
     />
 
     <!-- 添加或修改价签管理对话框 -->

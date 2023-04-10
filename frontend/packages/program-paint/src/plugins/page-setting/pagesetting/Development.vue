@@ -45,7 +45,6 @@
 import { showNotepad } from "@/plugins/notepad";
 import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
-import { deleteUserInfo, getUserInfo } from "@/store/utils/utilss.js";
 import { downloadText } from "@/utils/utils";
 import { nanoid } from "nanoid";
 import { ref } from "vue";
@@ -54,6 +53,7 @@ import ListHorizontal from "@/views/paint/modules/components/list-horizontal/Lis
 import IconListVue from "@/views/paint/modules/components/icon-list/IconList.vue";
 import ComfirmBox from "@/views/paint/modules/components/comfirm-box/ComfirmBox.vue";
 import { commandConfig, setCommand } from '@/plugins/command';
+import { deleteUserInfo, getUserInfo } from '@/store/modules/user/utils';
 const comfirmBox = ref({
   show: false,
   confirm: null as any,

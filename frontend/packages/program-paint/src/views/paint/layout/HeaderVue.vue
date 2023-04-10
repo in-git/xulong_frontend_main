@@ -42,12 +42,11 @@
 
 <script setup lang="ts">
 import UserInfo from "@/views/paint/modules/header/UserInfo.vue";
-import { getToken } from "@/store/utils/utilss";
-import { getUserInfo } from "@/store/utils/utilss";
 import { showLogin, showUserInfo } from "./bus";
 import { stageConfig } from "@/data/bus/stage";
 import { nanoid } from "nanoid";
 import { computed, ref } from "vue";
+import { getUserInfo, getToken } from '@/store/modules/user/utils';
 /**
  * todo: 打开用户信息,如果登陆了，就显示用户信息，否则提示登陆
  *

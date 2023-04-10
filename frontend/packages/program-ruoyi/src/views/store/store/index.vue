@@ -195,6 +195,7 @@
       @pagination="getList"
       :prev-text="tc['上一页']"
       :next-text="tc['下一页']"
+      layout="prev, pager"
     />
 
     <!-- 添加或修改门店对话框 -->
