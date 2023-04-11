@@ -62,7 +62,7 @@ public class EptStoreController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("门店数据导出失败");
+            throw new CustomException("store data export failed");
         }
     }
 
@@ -72,7 +72,7 @@ public class EptStoreController {
     @ApiOperation("获取门店详细信息")
     @PreAuthorize("@ss.hasPermi('store:store:query')")
     @GetMapping("/{id}")
-    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("id") Long id) {
+    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("id") Long id) {
         EptStore obj = iEptStoreService.getById(id);
         if (obj == null) {
             throw new CustomI18nException("notfound.data.with", id);
@@ -98,7 +98,7 @@ public class EptStoreController {
     @PutMapping
     public Object edit(@RequestBody EptStoreVo vo) {
         if (!iEptStoreService.updateStoreAccount(vo)) {
-            throw new CustomException("门店修改失败");
+            throw new CustomException("store update failed");
         }
         return vo;
     }
@@ -109,10 +109,10 @@ public class EptStoreController {
     @ApiOperation("删除门店")
     @PreAuthorize("@ss.hasPermi('store:store:remove')")
     @DeleteMapping("/{ids}")
-    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] ids) {
+    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] ids) {
         if (!iEptStoreService.destroyStoreAccount(Arrays.asList(ids))) {
-            throw new CustomException("门店删除失败");
+            throw new CustomException("store delete failed");
         }
-        return "门店删除成功";
+        return "store deleted";
     }
 }

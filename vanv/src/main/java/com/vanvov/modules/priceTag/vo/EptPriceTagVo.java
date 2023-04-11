@@ -56,7 +56,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @Pattern(regexp = "^[1-9][0-9]{17}$", message = "tagCode incorrect format, it consists of 18 numbers！ (eg: 220729002032068101)")
     @ApiModelProperty("价签code")
-    @FieldExecuteAttr(required = "价签code不能为空")
+    @FieldExecuteAttr(required = "tag code not be null")
     @ExcelProperty("价签编码")
     private String tagCode;
 
@@ -89,7 +89,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 价签分辨率
      */
     @ApiModelProperty("价签分辨率")
-    @FieldExecuteAttr(required = "价签分辨率不能为空")
+    @FieldExecuteAttr(required = "tag size not be null")
     @ExcelIgnore
     private Long tagResolution;
 
@@ -105,7 +105,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 价签颜色
      */
     @ApiModelProperty("价签颜色")
-    @FieldExecuteAttr(required = "价签颜色不能为空")
+    @FieldExecuteAttr(required = "tag color not be null")
     @ExcelProperty("价签颜色")
     private String tagColor;
 

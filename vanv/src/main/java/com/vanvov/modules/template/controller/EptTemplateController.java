@@ -85,7 +85,7 @@ public class EptTemplateController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("模板数据导出失败");
+            throw new CustomException("template data export failed");
         }
     }
 
@@ -95,7 +95,7 @@ public class EptTemplateController {
     @ApiOperation("获取模版详细信息")
     @PreAuthorize("@ss.hasPermi('template:template:query')")
     @GetMapping("/{templateId}")
-    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("templateId") Long id) {
+    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("templateId") Long id) {
         EptTemplate obj = iEptTemplateService.getById(id);
         if (obj == null) {
             throw new CustomI18nException("notfound.data.with", id);
@@ -114,7 +114,7 @@ public class EptTemplateController {
     @PostMapping
     public Object add(@RequestBody EptTemplateVo vo) {
         if (!iEptTemplateService.addVo(vo, EptTemplate.class)) {
-            throw new CustomException("模版添加失败");
+            throw new CustomException("template add failed");
         }
         return vo;
     }
@@ -127,7 +127,7 @@ public class EptTemplateController {
     @PutMapping
     public Object edit(@RequestBody EptTemplateVo vo) {
         if (!iEptTemplateService.editVo(vo, EptTemplate.class)) {
-            throw new CustomException("模版修改失败");
+            throw new CustomException("template update failed");
         }
         return vo;
     }
@@ -140,11 +140,11 @@ public class EptTemplateController {
     @DeleteMapping("/{templateIds}")
     public Object remove(@NotEmpty(message = "template id not be null") @PathVariable Long[] templateIds) {
         if (!iEptTemplateService.removeByIds(Arrays.asList(templateIds))) {
-            throw new CustomException("模版删除失败");
+            throw new CustomException("template delete failed");
         }
         Set<String> strings = Arrays.stream(templateIds).map(t -> RedisKey.TEMPLATE_CACHE + t).collect(Collectors.toSet());
         System.out.println("delete redis cache size: " + redisCacheService.deleteObject(strings));
-        return "模版删除成功";
+        return "template deleted";
     }
 
     /**
@@ -167,7 +167,7 @@ public class EptTemplateController {
     @ApiOperation("拖拽，生成、条形码")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @PostMapping("/previewBarCode")
-    public Object previewBarCode(@NotEmpty(message = "条形码定义数据不能为空") @RequestBody EptAttribute attribute) {
+    public Object previewBarCode(@NotEmpty(message = "barcode data not be null") @RequestBody EptAttribute attribute) {
         BufferedImage bufferedImage;
         try {
             bufferedImage = ImageUtils.drawBarCode(attribute);
@@ -184,7 +184,7 @@ public class EptTemplateController {
     @ApiOperation("拖拽，生成、预览二维码")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @PostMapping("/previewQrCode")
-    public Object previewQrCode(@NotEmpty(message = "二维码定义数据不能为空") @RequestBody EptAttribute attribute) {
+    public Object previewQrCode(@NotEmpty(message = "qrcode data not be null") @RequestBody EptAttribute attribute) {
         BufferedImage bufferedImage;
         try {
             bufferedImage = ImageUtils.drawQRCode(attribute);

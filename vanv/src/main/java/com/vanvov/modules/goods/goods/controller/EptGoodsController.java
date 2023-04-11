@@ -88,7 +88,7 @@ public class EptGoodsController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("商品数据导出失败");
+            throw new CustomException("commodity data export failed");
         }
     }
 
@@ -98,7 +98,7 @@ public class EptGoodsController {
     @ApiOperation("获取商品详细信息")
     @PreAuthorize("@ss.hasPermi('goods:goods:query')")
     @GetMapping("/{goodsId}")
-    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("goodsId") Long goodsId) {
+    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("goodsId") Long goodsId) {
         EptGoods obj = iEptGoodsService.getById(goodsId);
         if (obj == null) {
             throw new CustomI18nException("notfound.data.with", goodsId);
@@ -116,7 +116,7 @@ public class EptGoodsController {
     @PostMapping
     public Object add(@RequestBody @Valid EptGoodsVo vo) {
         if (!iEptGoodsService.addVo(vo, EptGoods.class)) {
-            throw new CustomException("商品添加失败");
+            throw new CustomException("commodity add failed");
         }
         if (vo.getExpands() != null) {
             List<EptGoodsExpand> expands = vo.getExpands().stream().map(t -> {
@@ -140,7 +140,7 @@ public class EptGoodsController {
     @PutMapping
     public Object edit(@RequestBody @Valid EptGoodsVo vo) {
         if (!iEptGoodsService.editVo(vo, EptGoods.class)) {
-            throw new CustomException("商品修改失败");
+            throw new CustomException("commodity update failed");
         }
         iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, vo.getGoodsId()));
         if (vo.getExpands() != null) {
@@ -165,13 +165,13 @@ public class EptGoodsController {
     @ApiOperation("删除商品")
     @PreAuthorize("@ss.hasPermi('goods:goods:remove')")
     @DeleteMapping("/{goodsIds}")
-    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] goodsIds) {
+    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] goodsIds) {
         if (!iEptGoodsService.removeByIds(Arrays.asList(goodsIds))) {
-            throw new CustomException("商品删除失败");
+            throw new CustomException("commodity delete failed");
         }
         // 删除拓展属性值
         iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().in(EptGoodsExpand::getGoodsId, Arrays.asList(goodsIds)));
-        return "商品删除成功";
+        return "commodity deleted";
     }
 
     /**
@@ -204,7 +204,7 @@ public class EptGoodsController {
     @ApiOperation("根据商品条码查询商品信息")
     @PreAuthorize("@ss.hasPermi('goods:goods:query')")
     @GetMapping("/findGoodsByBarcode")
-    public Object findGoodsByBarcode(@NotNull(message = "不能忽略指定条形码") String barCode) {
+    public Object findGoodsByBarcode(@NotNull(message = "cannot ignore the barcode") String barCode) {
         EptGoods goods = iEptGoodsService.getOne(new LambdaQueryWrapper<EptGoods>().eq(EptGoods::getBarCode, barCode));
         if (goods == null) {
             throw new CustomI18nException("notfound.data.with", barCode);

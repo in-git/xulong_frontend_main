@@ -118,7 +118,7 @@ public class EptPriceTagController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("价签数据导出失败");
+            throw new CustomException("tag data export failed");
         }
     }
 
@@ -128,7 +128,7 @@ public class EptPriceTagController {
     @ApiOperation("获取价签详细信息")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
     @GetMapping("/{tagId}")
-    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("tagId") Long tagId) {
+    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("tagId") Long tagId) {
         EptPriceTag obj = iEptPriceTagService.getById(tagId);
         if (obj == null) {
             throw new CustomI18nException("notfound.data.with", tagId);
@@ -145,7 +145,7 @@ public class EptPriceTagController {
     @PostMapping
     public Object add(@RequestBody @Valid EptPriceTagVo vo) {
         if (!iEptPriceTagService.addVo(vo, EptPriceTag.class)) {
-            throw new CustomException("价签添加失败");
+            throw new CustomException("tag add failed");
         }
         return vo;
     }
@@ -158,7 +158,7 @@ public class EptPriceTagController {
     @PutMapping
     public Object edit(@RequestBody @Valid EptPriceTagVo vo) {
         if (!iEptPriceTagService.editVo(vo, EptPriceTag.class)) {
-            throw new CustomException("价签修改失败");
+            throw new CustomException("tag update failed");
         }
         return vo;
     }
@@ -169,11 +169,11 @@ public class EptPriceTagController {
     @ApiOperation("删除价签")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:remove')")
     @DeleteMapping("/{tagIds}")
-    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] tagIds) {
+    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] tagIds) {
         if (!iEptPriceTagService.removeByIds(Arrays.asList(tagIds))) {
-            throw new CustomException("价签删除失败");
+            throw new CustomException("tag delete failed");
         }
-        return "价签删除成功";
+        return "tag deleted";
     }
 
     /**
@@ -195,7 +195,7 @@ public class EptPriceTagController {
     @ApiOperation("设备管理-价签-统计已绑定价签数量")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @GetMapping("/countEPTsUnderTpl")
-    public Object countTemplateBind(@NotNull(message = "模板标识不可或缺") @RequestParam("templateId") Long id) {
+    public Object countTemplateBind(@NotNull(message = "template id not be null") @RequestParam("templateId") Long id) {
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getTemplateId, id);
         return iEptPriceTagService.count(wrapper);
     }
@@ -209,7 +209,7 @@ public class EptPriceTagController {
     @ApiOperation("获取价签管理详细信息（根据价签编码）")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
     @GetMapping("/getTagInfoByCode")
-    public Object getTagInfoByCode(@NotNull(message = "价签编码不能为空") String tagCode) {
+    public Object getTagInfoByCode(@NotNull(message = "tag code not be null") String tagCode) {
 
         EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).one();
         if (tag == null) {
@@ -232,7 +232,7 @@ public class EptPriceTagController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @SuccessHandle
     @GetMapping("/clickTplPreviewWithGoods")
-    public Object tplGoodsEPTTie(@NotNull(message = "模板标识参数必需") @RequestParam("templateId") Long tplId, @NotNull(message = "商品标识参数必需") @RequestParam("goodsId") Long goodsId) throws WriterException {
+    public Object tplGoodsEPTTie(@NotNull(message = "template id not be null") @RequestParam("templateId") Long tplId, @NotNull(message = "commodity id not be null") @RequestParam("goodsId") Long goodsId) throws WriterException {
         EptTemplateJson json = iModuleService.readCacheTemplate(tplId);
         if (json == null) {
             throw new CustomI18nException("request.param.invalid");
@@ -340,7 +340,7 @@ public class EptPriceTagController {
                 return true;
             }).apply(file.getBytes());
 
-            return "数据已全部导入成功";
+            return "data all done";
         }
         if ("bind".equals(type)) {
             int row = iEptPriceTagService.bachBind(file.getBytes());

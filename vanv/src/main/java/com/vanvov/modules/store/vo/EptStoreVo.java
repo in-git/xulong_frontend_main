@@ -56,7 +56,7 @@ public class EptStoreVo extends PramsVo implements Serializable {
      * 门店名称
      */
     @ApiModelProperty("门店名称")
-    @FieldExecuteAttr(required = "门店名称不能为空")
+    @FieldExecuteAttr(required = "store name not be null")
     @ExcelProperty("门店名称")
     private String storeName;
 

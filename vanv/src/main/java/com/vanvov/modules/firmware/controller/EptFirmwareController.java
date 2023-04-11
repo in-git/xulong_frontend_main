@@ -102,7 +102,7 @@ public class EptFirmwareController {
     @ApiOperation("获取固件版本详细信息")
     @PreAuthorize("@ss.hasPermi('firmware:firmware:query')")
     @GetMapping("/{firmwareId}")
-    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("firmwareId") Long firmwareId) {
+    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("firmwareId") Long firmwareId) {
         EptFirmware obj = iEptFirmwareService.getById(firmwareId);
         if (obj == null) {
             throw new CustomException("没有查询到与[" + firmwareId + "]相关的固件版本");
@@ -118,7 +118,7 @@ public class EptFirmwareController {
     @PostMapping
     public Object add(@RequestBody EptFirmwareVo vo) {
         if (!iEptFirmwareService.addVo(vo, EptFirmware.class)) {
-            throw new CustomException("固件版本添加失败");
+            throw new CustomException("固件版本add failed");
         }
         return vo;
     }
@@ -142,7 +142,7 @@ public class EptFirmwareController {
     @ApiOperation("删除固件版本")
     @PreAuthorize("@ss.hasPermi('firmware:firmware:remove')")
     @DeleteMapping("/{firmwareIds}")
-    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] firmwareIds) {
+    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] firmwareIds) {
         if (!iEptFirmwareService.removeByIds(Arrays.asList(firmwareIds))) {
             throw new CustomException("固件版本删除失败");
         }

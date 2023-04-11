@@ -83,7 +83,7 @@ public class EptSaasMapController {
     @ApiOperation("获取平台注册信息详细信息")
     @PreAuthorize("@ss.hasPermi('saas:map:query')")
     @GetMapping("/{uid}")
-    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("uid") String uid) {
+    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("uid") String uid) {
         EptSaasMap obj = iEptSaasMapService.getById(uid);
         if (obj == null) {
             throw new CustomException("没有查询到与[" + uid + "]相关的平台注册信息");
@@ -99,7 +99,7 @@ public class EptSaasMapController {
     @PostMapping
     public Object add(@RequestBody EptSaasMapVo vo) {
         if (!iEptSaasMapService.addVo(vo, EptSaasMap.class)) {
-            throw new CustomException("平台注册信息添加失败");
+            throw new CustomException("平台注册信息add failed");
         }
         return vo;
     }
@@ -123,7 +123,7 @@ public class EptSaasMapController {
     @ApiOperation("删除平台注册信息")
     @PreAuthorize("@ss.hasPermi('saas:map:remove')")
     @DeleteMapping("/{uids}")
-    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable String[] uids) {
+    public Object remove(@NotEmpty(message = "id not be null") @PathVariable String[] uids) {
         if (!iEptSaasMapService.removeByIds(Arrays.asList(uids))) {
             throw new CustomException("平台注册信息删除失败");
         }

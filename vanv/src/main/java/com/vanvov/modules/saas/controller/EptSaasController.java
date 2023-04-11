@@ -71,7 +71,7 @@ public class EptSaasController {
     @ApiOperation("获取saas平台信息详细信息")
     @PreAuthorize("@ss.hasPermi('saas:saas:query')")
     @GetMapping("/{sid}")
-    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("sid") String sid) {
+    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("sid") String sid) {
         EptSaas obj = iEptSaasService.getById(sid);
         if (obj == null) {
             throw new CustomException("没有查询到与[" + sid + "]相关的saas平台信息");
@@ -87,7 +87,7 @@ public class EptSaasController {
     @PostMapping
     public Object add(@RequestBody EptSaasVo vo) {
         if (!iEptSaasService.addVo(vo, EptSaas.class)) {
-            throw new CustomException("saas平台信息添加失败");
+            throw new CustomException("saas平台信息add failed");
         }
         return vo;
     }
@@ -111,7 +111,7 @@ public class EptSaasController {
     @ApiOperation("删除saas平台信息")
     @PreAuthorize("@ss.hasPermi('saas:saas:remove')")
     @DeleteMapping("/{sids}")
-    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable String[] sids) {
+    public Object remove(@NotEmpty(message = "id not be null") @PathVariable String[] sids) {
         if (!iEptSaasService.removeByIds(Arrays.asList(sids))) {
             throw new CustomException("saas平台信息删除失败");
         }

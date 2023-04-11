@@ -75,7 +75,7 @@ public class EptStationController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("基站数据导出失败");
+            throw new CustomException("gateway data export failed");
         }
     }
 
@@ -85,7 +85,7 @@ public class EptStationController {
     @ApiOperation("获取基站详细信息")
     @PreAuthorize("@ss.hasPermi('station:station:query')")
     @GetMapping("/{stationId}")
-    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("stationId") Long stationId) {
+    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("stationId") Long stationId) {
         EptStation obj = iEptStationService.getById(stationId);
         if (obj == null) {
             throw new CustomI18nException("notfound.data.with", stationId);
@@ -109,7 +109,7 @@ public class EptStationController {
             redisCache.deleteMapField(RedisKey.STATION_NEWS, target.getStationNum());
         }
         if (!iEptStationService.save(target)) {
-            throw new CustomException("基站添加失败");
+            throw new CustomException("gateway add failed");
         }
         return target;
     }
@@ -122,7 +122,7 @@ public class EptStationController {
     @PutMapping
     public Object edit(@RequestBody @Valid EptStationVo vo) {
         if (!iEptStationService.editVo(vo, EptStation.class)) {
-            throw new CustomException("基站修改失败");
+            throw new CustomException("gateway update failed");
         }
         return vo;
     }
@@ -133,11 +133,11 @@ public class EptStationController {
     @ApiOperation("删除基站")
     @PreAuthorize("@ss.hasPermi('station:station:remove')")
     @DeleteMapping("/{stationIds}")
-    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] stationIds) {
+    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] stationIds) {
         if (!iEptStationService.removeByIds(Arrays.asList(stationIds))) {
-            throw new CustomException("基站删除失败");
+            throw new CustomException("gateway delete failed");
         }
-        return "基站删除成功";
+        return "gateway deleted";
     }
 
     /**

@@ -109,7 +109,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         }
         // 创建新门店
         if (!addVo(vo, EptStore.class)) {
-            throw new CustomException("门店数据写入失败");
+            throw new CustomException("store data write error");
         }
         // 创建新账号
         SysUser user = new SysUser();
@@ -122,12 +122,12 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         user.setNickName(StringUtils.isBlank(vo.getStoreManager()) ? vo.getStoreName() : vo.getStoreManager());
         user.setPassword(SecurityUtils.encryptPassword(vo.getPassword()));
         if (!userService.save(user)) {
-            throw new CustomException("门店账号创建失败");
+            throw new CustomException("create store account failed");
         }
         // 设置为分店账号
         userRole.setUserId(user.getUserId());
         if (userRoleMapper.insert(userRole) == 0) {
-            throw new CustomException("无法为账户设定角色");
+            throw new CustomException("can't set role for account");
         }
         vo.setUserId(user.getUserId());
         vo.setId(user.getDeptId());
@@ -178,7 +178,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         }
         // 删除门店数据
         if (!removeByIds(ids)) {
-            throw new CustomException("门店删除失败");
+            throw new CustomException("store delete failed");
         }
 
         return true;

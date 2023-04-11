@@ -490,9 +490,9 @@
                 <remote.ipv4>127.0.0.1</remote.ipv4>
                 <redis.index>14</redis.index>
             </properties>
-            <activation>
+            <!--<activation>
                 <activeByDefault>true</activeByDefault>
-            </activation>
+            </activation>-->
         </profile>
         <profile>
             <id>prod</id>
@@ -518,9 +518,9 @@
                 <remote.ipv4>192.168.0.166</remote.ipv4>
                 <redis.index>15</redis.index>
             </properties>
-            <!--<activation>
+            <activation>
                 <activeByDefault>true</activeByDefault>
-            </activation>-->
+            </activation>
         </profile>
     </profiles>
 

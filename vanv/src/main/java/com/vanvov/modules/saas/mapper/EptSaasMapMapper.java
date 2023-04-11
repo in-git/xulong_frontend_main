@@ -5,11 +5,11 @@ import com.vanvov.modules.saas.domain.EptSaasMap;
 import com.vanvov.modules.saas.vo.EptSaasMapVo;
 
 /**
- * @description 平台注册信息Mapper接口
  * @author vanv
- * @date 2023-04-06
  * @version 1.0
+ * @description 平台注册信息Mapper接口
+ * @date 2023-04-06
  */
-public interface EptSaasMapMapper extends ICommonMapper<EptSaasMap,EptSaasMapVo> {
+public interface EptSaasMapMapper extends ICommonMapper<EptSaasMap, EptSaasMapVo> {
 
 }

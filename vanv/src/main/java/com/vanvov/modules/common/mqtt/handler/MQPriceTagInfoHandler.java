@@ -127,7 +127,9 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     Integer rate = t.getValue3();
                     wrapper.set(soc != null, EptPriceTag::getSoc, soc).set(centigrade != null, EptPriceTag::getCentigrade, centigrade).set(power != null, EptPriceTag::getPower, power).set(rate != null, EptPriceTag::getRate, rate);
                 } else if ("2".equals(t.getFlag())) {// 固件版本
-                    if (t.getValue0() > 0) return;
+                    if (t.getValue0() > 0) {
+                        return;
+                    }
                     String fwVersion = String.format("%d.%d.%d", t.getValue1(), t.getValue2(), t.getValue3());
                     wrapper.set(EptPriceTag::getFwVersion, fwVersion);
                 } else if ("3".equals(t.getFlag())) {// 屏参数（尺寸+IC+颜色+温度）

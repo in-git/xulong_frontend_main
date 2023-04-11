@@ -530,7 +530,7 @@ public class ModuleServiceImpl implements IModuleService {
                         }
                     }
                 } catch (WriterException e) {
-                    throw new CustomException("渲染价签错误");
+                    throw new CustomException("render template error");
                 }
             }, 100, TimeUnit.MILLISECONDS);
         }
