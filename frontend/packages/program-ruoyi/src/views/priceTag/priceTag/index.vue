@@ -335,11 +335,7 @@
           <el-input v-model="form.tagCode" placeholder="请输入价签编码" />
         </el-form-item>
         <el-form-item :label="t['价签分辨率']" prop="tagResolution">
-          <el-select
-            v-model="form.tagResolution"
-            clearable
-            size="small"
-          >
+          <el-select v-model="form.tagResolution" clearable size="small">
             <el-option
               :key="item.value"
               :label="item.label"
@@ -349,14 +345,10 @@
           </el-select>
         </el-form-item>
         <el-form-item :label="t['价签颜色']" prop="tagColor">
-          <el-select
-            v-model="form.tagColor"
-            clearable
-            size="small"
-          >
+          <el-select v-model="form.tagColor" clearable size="small">
             <el-option
               :key="item.value"
-              :label=" tc[item.label]"
+              :label="tc[item.label]"
               :value="item.value"
               v-for="item in colorList"
             />
@@ -395,7 +387,12 @@
           />
         </el-form-item>
         <el-form-item :label="t['绑定模式']" prop="remark">
-          <el-switch v-model="form.bindMode"> </el-switch>
+          <el-switch
+            v-model="form.bindMode"
+            :active-text="t['手动']"
+            :inactive-text="t['自动']"
+          >
+          </el-switch>
         </el-form-item>
       </el-form>
       <span slot="footer" class="dialog-footer">

@@ -361,7 +361,7 @@
 
             <div>
               <span class="text-bold mr-2">
-                {{ t["模板列表"] }}{{ this.template.list.length }}
+                {{ t["模板列表"] }}【{{ this.template.list.length }}】
               </span>
               <span
                 style="color: #ff006e"

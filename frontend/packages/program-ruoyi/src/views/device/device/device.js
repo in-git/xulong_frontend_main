@@ -483,7 +483,7 @@ export default {
     listGoods() {
       listGoods({
         pageSize: 10,
-        pageNum:this.binding.goods.pageNum
+        pageNum: this.binding.goods.pageNum
       }).then((res) => {
         this.goodsList = []
         this.goodsList = res.rows
@@ -518,16 +518,21 @@ export default {
     /* 获取对应尺寸的模板 */
     listTemplate(item) {
       listTemplate({
-        pageSize: 100
+        pageSize: 100,
+        resolutionDesc: item.resolutionDesc
       }).then((res) => {
         this.template.list = []
         this.template.active = -1
+
         this.template.list = res.rows.filter((e) => {
           return (
             e.resolutionDesc === item.resolutionDesc &&
             item.resolutionHeight === e.resolutionHeight
+            &&
+            item.resolutionWidth === e.resolutionWidth
           )
         })
+        console.log(      this.template.list );
       })
     },
     /* 鼠标右键 */
