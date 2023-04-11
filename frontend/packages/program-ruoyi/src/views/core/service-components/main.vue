@@ -195,7 +195,15 @@
               ]"
               @dblclick="uploadVideo"
             >
-              <div>视频</div>
+              <video
+                v-if="item.src"
+                :width="item.w"
+                :height="item.h"
+                autoplay
+              >
+                <source :src="item.src" type="video/mp4" />
+              </video>
+              <div v-else>视频</div>
             </div>
 
             <!-- 动态图形 -->
@@ -347,7 +355,9 @@
       :link="'http://192.168.0.31:9099/start.html'"
     ></x-help>
     <!-- 文件上传 -->
-    <input type="file" ref="staticImage" hidden :key="id" />
+    <form id="fileForm">
+      <input type="file" ref="staticImage" hidden :key="id" />
+    </form>
 
     <image-box v-if="imageBox.show" />
 
@@ -388,6 +398,9 @@ import { getById } from "../mixin/store.utils";
 import { setPageType } from "../mixin/addon.store";
 import XHelp from "@/components/Help/index";
 import staticImage from "../data/static";
+import Axios from "axios";
+import { getToken } from "@/utils/auth";
+
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
@@ -452,10 +465,37 @@ export default {
   },
   methods: {
     uploadVideo() {
+      const fileForm = document.getElementById("fileForm");
       const staticImage = this.$refs.staticImage;
+      fileForm.reset();
+      staticImage.accept = "video/*";
       staticImage.click();
       staticImage.oninput = () => {
-        console.log("上传图片");
+        const files = staticImage.files;
+        if (files.length > 0) {
+          const video = files[0];
+          console.log(video);
+
+          const form = new FormData();
+          form.append("file", video);
+          const uploadURL = `/v2/sys/api/upload`;
+          console.log(getToken());
+          Axios.post(
+            process.env.VUE_APP_BASE_HOST + "/epts-api" + uploadURL,
+            form,
+            {
+              headers: {
+                Authorization: "Bearer " + getToken(),
+                ContentType: "multipart/form-data",
+              },
+            }
+          ).then((res) => {
+            const src = res.data.data;
+            setById.call(this, this.id, {
+              src,
+            });
+          });
+        }
       };
     },
     /* 点击上传文件 */

@@ -10,7 +10,6 @@
 </template>
 
 <script setup lang="ts">
-import { listField } from "@/api/service/goods/goods/goods";
 import DynamicShapeContainer from "@/views/paint/modules/sidebar/DynamicShapeContainer.vue";
 import {
   createDynamicBarcode,
@@ -20,6 +19,7 @@ import {
 } from "@/store/events/shape.create";
 import { onMounted, ref } from "vue";
 import { dynamicShapeConfig } from ".";
+import { listField } from '@/api/service/field/field';
 
 const tab = ref(0);
 const tabbar = ref([

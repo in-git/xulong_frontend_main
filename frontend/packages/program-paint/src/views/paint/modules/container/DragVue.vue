@@ -212,7 +212,7 @@
 <script setup lang="ts">
 import { DynoItem } from "@/components/drag-vue/index";
 import { svgStyle } from "./shape-config/svg.event";
-import { uploadVideo } from "./shape-config/vedio.event";
+import { uploadVideo } from "./shape-config/video.event";
 import {
   getTextStyle,
   onTextBlur,

@@ -9,7 +9,6 @@ export const uploadVideo = async () => {
         try {
             var result = await updateFile(file)
             currentShape.value.src = result.data.data
-            console.log(result.data.data);
 
         } catch (error) {
             console.log("error==",error);
