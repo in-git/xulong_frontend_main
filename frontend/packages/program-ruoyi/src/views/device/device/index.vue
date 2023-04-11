@@ -224,7 +224,7 @@
                 </div>
                 <div class="flex info">
                   <div>{{ t["是否在线"] }}</div>
-                  <div v-if="v.status == 1" class="text-green">
+                  <div v-if="v.status == 0" class="text-green">
                     {{ t["在线"] }}
                   </div>
                   <div v-else class="info">{{ t["不在线"] }}</div>
