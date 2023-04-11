@@ -276,6 +276,9 @@
           :page.sync="queryParams.pageNum"
           :limit.sync="queryParams.pageSize"
           @pagination="getList"
+          :prev-text="tc['上一页']"
+          :next-text="tc['下一页']"
+          layout="prev, pager"
         />
       </el-col>
     </el-row>
