@@ -52,7 +52,7 @@
             :resizable="item.resizable && !item.lock"
             :x="item.x"
             :y="item.y"
-            :grid="[1,1]"
+            :grid="[1, 1]"
             :z="item.z"
             :axis="item.axis"
             :minHeight="item.minHeight"
@@ -135,14 +135,12 @@
                       size="mini"
                       @click="uploadFile"
                     >
-                      双击
+                      <i class="el-icon-plus"></i>
                     </el-button>
-                    <div class="text-8">或</div>
-                    <div class="text-8">拖拽</div>
                   </div>
-                  <div class="mt-4 text-nowrap text-6 text-center text-gray">
-                    图片到这里上传
-                  </div>
+                  <div
+                    class="mt-4 text-nowrap text-6 text-center text-gray"
+                  ></div>
                 </div>
               </div>
 
@@ -182,11 +180,24 @@
                 'fixed w-100 h-100 flex flex-s barcode',
               ]"
             >
-              <div v-if="item.preivew">条形码图片</div>
+              <div v-if="item.preivew"></div>
               <div v-else>
                 <!-- <img :src="item.preview" alt="" /> -->
               </div>
             </div>
+            <!-- 视频 -->
+            <div
+              v-if="item.type === 'video'"
+              :id="item.id"
+              :class="[
+                { 'item-active': item.isActive },
+                'fixed w-100 h-100 flex flex-s barcode',
+              ]"
+              @dblclick="uploadVideo"
+            >
+              <div>视频</div>
+            </div>
+
             <!-- 动态图形 -->
             <div
               v-if="item.type === 'd-image'"
@@ -196,7 +207,7 @@
                 'w-100 h-100 flex flex-s p-1 dynamic-shape fixed',
               ]"
             >
-              {{t['图片']}}
+              {{ t["图片"] }}
             </div>
             <!-- 动态二维码图片 -->
             <div
@@ -207,7 +218,7 @@
                 'w-100 h-100 flex flex-s p-1 dynamic-shape fixed',
               ]"
             >
-            {{t['二维码']}}
+              {{ t["二维码"] }}
             </div>
             <!-- 动态条形码图片 -->
             <div
@@ -218,7 +229,7 @@
                 'fixed dynamic-shape w-100 h-100 flex flex-s p-1',
               ]"
             >
-            {{t['条形码']}}
+              {{ t["条形码"] }}
             </div>
             <!-- 动态文字 -->
             <div
@@ -381,8 +392,8 @@ let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
   components: { boardTools, VueDraggableResizable, ManNav, XHelp, ImageBox },
-  created(){
-    this.t=this.$t("模板模块")
+  created() {
+    this.t = this.$t("模板模块");
   },
   data() {
     return {
@@ -440,6 +451,13 @@ export default {
     },
   },
   methods: {
+    uploadVideo() {
+      const staticImage = this.$refs.staticImage;
+      staticImage.click();
+      staticImage.oninput = () => {
+        console.log("上传图片");
+      };
+    },
     /* 点击上传文件 */
     uploadFile() {
       const staticImage = this.$refs.staticImage;
@@ -551,7 +569,7 @@ export default {
         var tempImage = new Image();
         tempImage.src = base64;
         tempImage.onload = () => {
-          var size = tempImage.width >800;
+          var size = tempImage.width > 800;
           if (size) {
             this.$message("图片过大");
           }

@@ -124,6 +124,34 @@ export default [
       keep: true
     }
   },
+  /* 图片 */
+  {
+    src: require('../image/video-static.svg'),
+    text: '视频',
+    show: true,
+    /* config下面的属性会上传到后端 */
+    /* 私有属性,与公共属性冲突时,使用当前属性 */
+    config: {
+      /* 宽度 */
+      w: 80,
+      /* 高度 */
+      h: 40,
+      /* 类名,用于区分图片和其他图形 */
+      type: 'video',
+      /* 图片真实地址 */
+      src: '',
+      /* 描述信息 */
+      desc: '视频',
+      /* 最小宽度 */
+      minWidth: 60,
+      /* 最小高度 */
+      minHeight: 10,
+      /* 快捷键 */
+      shortcutKey: '',
+      /* 是否具有边框 */
+      hasBorder: false,
+    }
+  },
   /* 二维码 */
   {
     src: require('../image/qrcode-stactic.svg'),
