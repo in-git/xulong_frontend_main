@@ -69,7 +69,7 @@ public class EptSysController {
     @PreAuthorize("@ss.hasPermi('admin')")
     @SuccessHandle
     @PostMapping("language")
-    public Object language(@NotNull(message = "file unable null") MultipartFile file) throws IOException {
+    public Object language(@NotNull(message = "file unable null") @RequestParam("file") MultipartFile file) throws IOException {
         return homeService.parseLanguage(file.getInputStream());
     }
 

@@ -4,6 +4,8 @@ import com.google.zxing.WriterException;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.domain.EptAttribute;
+import com.vanvov.modules.common.domain.EptBarCode;
+import com.vanvov.modules.common.domain.EptQrCode;
 import com.vanvov.modules.common.domain.EptTemplateBytes;
 import com.vanvov.modules.common.utils.StrUtils;
 import org.slf4j.Logger;
@@ -202,13 +204,21 @@ public final class ImageDrawUtils {
                 if (barCode == null || "".equals(barCode)) {
                     continue;
                 }
+                EptBarCode eptBarCode = attribute.getBarCode();
+                eptBarCode.setBarText(null);
+                attribute.setBarCode(eptBarCode);
                 attribute.setText((String) barCode);
+                list.add(attribute);
             } else if ("d-qrcode".equalsIgnoreCase(type)) {
                 Object qrcodeUrl = obj.get("qrcodeUrl");
                 if (qrcodeUrl == null || "".equals(qrcodeUrl)) {
                     continue;
                 }
+                EptQrCode qrCode = attribute.getQrCode();
+                qrCode.setContext(null);
+                attribute.setQrCode(qrCode);
                 attribute.setText((String) qrcodeUrl);
+                list.add(attribute);
             } else if ("d-image".equalsIgnoreCase(type)) {
                 // 测试动态图片String str = "https://img2.baidu.com/it/u=1979633876,2912484447&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500";
                 Object photo = obj.get("goodsPhoto");
@@ -216,12 +226,13 @@ public final class ImageDrawUtils {
                     continue;
                 }
                 attribute.setImg((String) photo);
+                list.add(attribute);
             } else {
                 String text = attribute.getText();
                 // 替换商品内容
                 attribute.setText(text.replaceAll("\\{\\{.+}}", value));
+                list.add(attribute);
             }
-            list.add(attribute);
         }
         return drawElements(list, maxSize, deviceColor);
     }
