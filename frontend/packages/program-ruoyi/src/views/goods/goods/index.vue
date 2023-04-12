@@ -12,30 +12,7 @@
           v-model="queryParams.goodsName"
           clearable
           size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="" prop="barCode">
-        <el-input
-          v-model="queryParams.barCode"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="" prop="salesUnit">
-        <el-input
-          v-model="queryParams.salesUnit"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="" prop="retailPrice">
-        <el-input
-          v-model="queryParams.retailPrice"
-          clearable
-          size="small"
+          :placeholder="t['商品名称']"
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>

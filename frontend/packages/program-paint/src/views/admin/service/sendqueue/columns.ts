@@ -1,14 +1,9 @@
 import { TableColumnData } from '@arco-design/web-vue';
 
 export const columns:Array<TableColumnData> = [
-
     {
         title: "标签代码",
         dataIndex: "tagCode",
-    },
-    {
-        title: "商品ID",
-        dataIndex: "goodsId",
     },
     {
         title: "商品名称",
@@ -46,14 +41,6 @@ export const columns:Array<TableColumnData> = [
         title: "重试次数",
         dataIndex: "retryTimes",
     },
-    // {
-    //     title: "分辨率ID",
-    //     dataIndex: "resolutionId",
-    // },
-    // {
-    //     title: "部门ID",
-    //     dataIndex: "deptId",
-    // },
     {
         title: "错误",
         dataIndex: "err",

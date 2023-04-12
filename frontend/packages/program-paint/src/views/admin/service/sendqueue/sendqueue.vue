@@ -11,7 +11,7 @@
       v-bind="comTableConfig"
       page-position="bottom"
       :bordered="{ cell: true }"
-      :columns="initColums()"
+      :columns="watchColumn"
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
@@ -35,10 +35,13 @@ import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
+import { useTranslateTable } from "@/hook/useTranslate";
 
-const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
+const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
+/* 翻译后的表格列 */
+const watchColumn = useTranslateTable("下发队列", columns);
 
 function getList() {
   listSendqueue({

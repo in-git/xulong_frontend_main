@@ -16,7 +16,7 @@ export function useTranslateTable(
   module: string,
   columns: Array<TableColumnData>
 ) {
-  const t = translate("商品信息");
+  const t = translate(module);
   const _columns_ = ref();
   watch(
     t,

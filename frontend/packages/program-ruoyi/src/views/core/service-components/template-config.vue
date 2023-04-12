@@ -122,11 +122,9 @@ export default {
     },
     setParentInfo() {
       const stage = this.$refs.stage;
-      let w = stage.offsetWidth;
-      let h = stage.offsetHeight;
       setStage.call(this, {
-        pw: w,
-        ph: h,
+        pw: stage.offsetWidth,
+        ph: stage.offsetHeight,
       });
     },
     selectSize(v, k) {

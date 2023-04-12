@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button type="primary">新增</a-button>
+        <a-button type="primary" @click="form.model = true">新增</a-button>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -13,19 +13,43 @@
       v-bind="comTableConfig"
       page-position="bottom"
       :bordered="{ cell: true }"
-      :columns="initColums()"
+      :columns="watchColumn"
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
-      row-key="queueId"
+      row-key="stationId"
       :pagination="{
         pageSize: tableConfig.pageSize,
         total: tableConfig.total,
         current: tableConfig.current,
       }"
     >
+      <template #optional>
+        <div>
+          <a-button size="mini" shape="circle">
+            <IconEdit />
+          </a-button>
+        </div>
+      </template>
     </a-table>
+
+    <a-modal v-model:visible="form.model" :draggable="true" :title="t['新建']">
+      <a-form :model="form" @submit="handleSubmit" layout="vertical">
+        <a-form-item field="stationNum" :label="t['基站名称']">
+          <a-input v-model="form.stationNum" />
+        </a-form-item>
+        <a-form-item field="stationId" :label="t['基站ID']">
+          <a-input v-model="form.stationId" />
+        </a-form-item>
+        <a-form-item field="stationId" :label="t['基站IP']">
+          <a-input v-model="form.stationIp" />
+        </a-form-item>
+      </a-form>
+      <template #footer>
+        <a-button type="outline">确定</a-button>
+      </template>
+    </a-modal>
   </div>
 </template>
 
@@ -36,9 +60,23 @@ import useTableConfig from "@/hook/useTableConfig";
 import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import { columns } from "./form";
+import { columns } from "./columns";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
+const watchColumn = useTranslateTable("基站管理", columns);
+const t = translate("基站管理");
+const form = ref({
+  model: false,
+  stationNum: "",
+  stationId: "",
+  stationIp: "",
+});
+/**
+ * todo:
+ *
+ * */
+const handleSubmit = () => {};
 
-const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
+const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 

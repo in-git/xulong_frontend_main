@@ -1,0 +1,11 @@
+export const columns = [
+  { title: "基站ID", dataIndex: "stationId" },
+  { title: "基站编码", dataIndex: "stationNum" },
+  { title: "基站名称", dataIndex: "stationName" },
+  { title: "基站IP", dataIndex: "stationIp" },
+  { title: "状态", dataIndex: "status" },
+  { title: "范围标签", dataIndex: "rangeTag" },
+  { title: "发送次数", dataIndex: "sendTimes" },
+  { title: "创建时间", dataIndex: "createTime" },
+  { title: "操作", dataIndex: "optional", slotName: "optional" },
+];

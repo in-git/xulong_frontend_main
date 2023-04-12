@@ -1,4 +1,3 @@
-import translate from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue/es/table/interface";
 
 const colums: Array<TableColumnData> = [
