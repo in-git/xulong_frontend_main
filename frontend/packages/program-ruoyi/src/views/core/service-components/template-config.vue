@@ -36,6 +36,19 @@
         ></slider-switch>
       </div>
     </config-panel>
+    <config-panel title="屏幕类型" :inline="true">
+      <div class="flex justify-right">
+        <el-select v-model="type" @change="selectType">
+          <el-option
+            v-for="item in screenTypes"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
+          >
+          </el-option>
+        </el-select>
+      </div>
+    </config-panel>
     <!-- <div class="px-4 w-100 mt-8">
       <el-button size="mini" type="primary" class="w-100" @click="openPreview">
         {{ t["下发"] }}
@@ -55,7 +68,6 @@ import {
   setStage,
   setTemplateList,
   stageToCenter,
-  resetStage,
 } from "../mixin/store";
 import { listResolution } from "@/api/resolution/resolution";
 import { openPreview } from "../mixin/addon.store";
@@ -66,6 +78,17 @@ export default {
       active: 0,
       /* 价签尺寸列表 */
       stageList: [],
+      type: "0",
+      screenTypes: [
+        {
+          label: "水墨屏",
+          value: "0",
+        },
+        {
+          label: "LCD",
+          value: "1",
+        },
+      ],
       /* 价签支持显示的颜色,值是颜色首字母缩写 */
       deviceColorList: [
         {
@@ -89,6 +112,11 @@ export default {
     };
   },
   methods: {
+    selectType(type) {
+      setStage.call(this, {
+        type,
+      });
+    },
     openPreview() {
       openPreview.call(this);
     },
@@ -134,7 +162,7 @@ export default {
     },
     /*获取尺寸列表 */
     listResolution() {
-    return  listResolution().then((res) => {
+      return listResolution().then((res) => {
         for (const key in res.rows) {
           var row = res.rows[key];
           let item = {
