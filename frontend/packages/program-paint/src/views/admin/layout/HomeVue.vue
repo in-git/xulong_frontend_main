@@ -1,6 +1,11 @@
 <template>
   <a-layout class="main-layout">
-    <a-layout-sider :collapsible="false" :width="280">
+    <a-layout-sider
+      :collapsible="false"
+      :width="280"
+      :resize-directions="['right']"
+      style="max-width: 400px;min-width: 300px"
+    >
       <SidebarVue />
       <!-- trigger -->
       <template #trigger="{ collapsed }">
@@ -79,10 +84,8 @@ watch(currentNavigation, () => {
     color: white;
   }
 }
-.main-layout :deep(.arco-layout-sider) .logo {
+.main-layout v:deep(.arco-layout-sider) .logo {
   height: 32px;
-  margin: 12px 8px;
-  background: rgba(255, 255, 255, 0.2);
 }
 .main-layout :deep(.arco-layout-header) {
   height: 64px;

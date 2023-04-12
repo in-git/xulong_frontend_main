@@ -1,8 +1,10 @@
 <template>
   <div>
-    <div class="logo"><img :src="avatarUrl" class="w-100" /></div>
+    <div class="text-center">
+      <a-image fit="fill" :preview="false" :src="avatarUrl" width="300" />
+    </div>
     <a-menu>
-      <a-menu-item> {{ t['首页'] }} </a-menu-item>
+      <a-menu-item> {{ t["首页"] }} </a-menu-item>
       <template v-for="item in comMenus">
         <a-sub-menu v-if="item.children.length > 1">
           <template #title> {{ t[item.meta.title] }} </template>
@@ -61,9 +63,4 @@ const onClickMenuItem = async (item: navItem) => {
 };
 </script>
 
-<style lang="scss" scoped>
-.logo {
-  background-color: #999 !important;
-  height: 100px;
-}
-</style>
+<style lang="scss" scoped></style>
