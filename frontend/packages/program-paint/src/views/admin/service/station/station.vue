@@ -34,7 +34,12 @@
       </template>
     </a-table>
 
-    <a-modal v-model:visible="form.model" :draggable="true" :title="t['新建']">
+    <a-modal
+      v-model:visible="form.model"
+      :draggable="true"
+      :title="t['新建']"
+      :footer="false"
+    >
       <a-form :model="form" @submit="handleSubmit" layout="vertical">
         <a-form-item field="stationNum" :label="t['基站名称']">
           <a-input v-model="form.stationNum" />
@@ -45,10 +50,11 @@
         <a-form-item field="stationId" :label="t['基站IP']">
           <a-input v-model="form.stationIp" />
         </a-form-item>
+        <a-form-item>
+          <a-button type="outline" html-type="submit">{{ t["确定"] }}</a-button>
+        </a-form-item>
       </a-form>
-      <template #footer>
-        <a-button type="outline">确定</a-button>
-      </template>
+      <template #footer> </template>
     </a-modal>
   </div>
 </template>
@@ -74,7 +80,11 @@ const form = ref({
  * todo:
  *
  * */
-const handleSubmit = () => {};
+const handleSubmit = () => {
+  console.log("开启校验");
+  form.value.model=false
+  Message.success("操作成功")
+};
 
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
