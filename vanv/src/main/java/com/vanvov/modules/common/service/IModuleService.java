@@ -48,6 +48,16 @@ public interface IModuleService {
     <T> T viewTemplate(EptTemplateJson value, Function<BufferedImage, T> func);
 
     /**
+     * RGB全彩显示效果
+     *
+     * @param bytes  数据源
+     * @param width  宽
+     * @param height 高
+     * @param func   回调
+     */
+    <T> T rgbEffect(List<EptTemplateBytes> bytes, int width, int height, Function<BufferedImage, T> func);
+
+    /**
      * 价签显示效果
      *
      * @param bytes  数据源

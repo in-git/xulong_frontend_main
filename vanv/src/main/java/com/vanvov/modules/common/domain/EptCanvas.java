@@ -76,4 +76,11 @@ public class EptCanvas {
     @JSONField(name = "goodsId")
     @JsonProperty("goodsId")
     private Long goodsId;
+
+    /**
+     * 模版类型(水墨屏=0 lcd屏=1)
+     */
+    @JSONField(name = "type")
+    @JsonProperty("type")
+    private String type;
 }

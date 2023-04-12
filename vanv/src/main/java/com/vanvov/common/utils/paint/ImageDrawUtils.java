@@ -1,6 +1,7 @@
 package com.vanvov.common.utils.paint;
 
 import com.google.zxing.WriterException;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.domain.EptAttribute;
@@ -8,6 +9,10 @@ import com.vanvov.modules.common.domain.EptBarCode;
 import com.vanvov.modules.common.domain.EptQrCode;
 import com.vanvov.modules.common.domain.EptTemplateBytes;
 import com.vanvov.modules.common.utils.StrUtils;
+import org.bytedeco.javacv.FFmpegFrameGrabber;
+import org.bytedeco.javacv.Frame;
+import org.bytedeco.javacv.FrameGrabber;
+import org.bytedeco.javacv.Java2DFrameConverter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -125,6 +130,28 @@ public final class ImageDrawUtils {
             if ("rect".equalsIgnoreCase(type)) {
                 BufferedImage shape = ImageUtils.drawShape(attribute);
                 eptTemplateBytes.add(new EptTemplateBytes(attribute, shape));
+                continue;
+            }
+            //TODO 视频
+            if ("video".equalsIgnoreCase(type)) {
+                String img = attribute.getImg();
+                if (StrUtils.isURL(img)) {
+                    String[] strings = img.split("/");
+                    String fVideo = VanvConfig.getCommonPath() + "/" + strings[strings.length - 1];
+                    // 抽帧
+                    try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(fVideo); Java2DFrameConverter converter = new Java2DFrameConverter()) {
+                        ff.start();
+                        int frames = ff.getLengthInFrames();
+                        // 抽取中间帧
+                        ff.setVideoFrameNumber(frames % 2);
+                        Frame frame = ff.grabImage();
+                        BufferedImage video = converter.convert(frame);
+                        eptTemplateBytes.add(new EptTemplateBytes(attribute, video));
+                        ff.stop();
+                    } catch (FrameGrabber.Exception e) {
+                        log.error("CUT VIDEO:", e);
+                    }
+                }
                 continue;
             }
             // 图片

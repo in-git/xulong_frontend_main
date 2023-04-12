@@ -46,10 +46,12 @@ import org.springframework.stereotype.Component;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.*;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -259,9 +261,39 @@ public class ModuleServiceImpl implements IModuleService {
         List<EptTemplateBytes> renderTemplate = renderTemplate(value, t -> t);
         if (renderTemplate.size() == 0) func.apply(null);
         EptCanvas canvas = value.getStage();
-        // 将各个子组件绘制到画布上
-        BufferedImage cache = tagEffect(renderTemplate, canvas.getDeviceColor(), canvas.getWidth(), canvas.getHeight(), t -> t);
+        BufferedImage cache;
+        //TODO 将各个子组件绘制到画布上
+        if ("0".equals(canvas.getType())) {
+            cache = tagEffect(renderTemplate, canvas.getDeviceColor(), canvas.getWidth(), canvas.getHeight(), t -> t);
+        } else {
+            cache = rgbEffect(renderTemplate, canvas.getWidth(), canvas.getHeight(), t -> t);
+        }
         return func.apply(cache);
+    }
+
+    /**
+     * @param bytes  数据源
+     * @param width  宽
+     * @param height 高
+     * @param func   回调
+     */
+    @Override
+    public <T> T rgbEffect(List<EptTemplateBytes> bytes, int width, int height, Function<BufferedImage, T> func) {
+        BufferedImage image = ImageUtils.createWhiteBufferImage(width, height);
+        if (bytes == null || bytes.size() == 0) return func.apply(image);
+
+        Graphics2D g2d = image.createGraphics();
+
+        for (EptTemplateBytes t : bytes.stream().sorted(Comparator.comparingInt(EptTemplateBytes::getZ)).toArray(EptTemplateBytes[]::new)) {
+            BufferedImage buffer = t.getBuffer();
+            int tWidth = buffer.getWidth();
+            int tHeight = buffer.getHeight();
+            // 坐标偏移量
+            int x = t.getX(), y = t.getY();
+            g2d.drawImage(buffer, x, y, tWidth, tHeight, null);
+        }
+        g2d.dispose();
+        return func.apply(image);
     }
 
     /**
