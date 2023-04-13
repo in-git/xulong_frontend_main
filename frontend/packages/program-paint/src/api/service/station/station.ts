@@ -25,3 +25,12 @@ export function addStation(data: Station) {
     data,
   });
 }
+
+
+export function updateStation(data:Station) {
+  return http.request({
+    url: "/station/station",
+    method: "put",
+    data,
+  });
+}

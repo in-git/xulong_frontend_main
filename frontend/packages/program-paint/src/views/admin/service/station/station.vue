@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button type="primary" @click="form.model = true">新增</a-button>
+        <a-button type="primary" @click="openModal">新增</a-button>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -27,7 +27,7 @@
     >
       <template #optional="{ record }">
         <div>
-          <a-button size="mini" shape="circle">
+          <a-button size="mini" shape="circle" @click="editItem(record)">
             <IconEdit />
           </a-button>
         </div>
@@ -41,19 +41,35 @@
       :footer="false"
     >
       <a-form :model="form" @submit="handleSubmit" layout="vertical">
-        <a-form-item field="stationName" :label="t['基站名称']">
+        <a-form-item
+          field="stationName"
+          :rules="{ required: true }"
+          :label="t['基站名称']"
+        >
           <a-input v-model="form.stationName" />
         </a-form-item>
-        <a-form-item field="stationNum" :label="t['基站编码']">
+        <a-form-item
+          field="stationNum"
+          :rules="{ required: true }"
+          :label="t['基站编码']"
+        >
           <a-input v-model="form.stationNum" />
         </a-form-item>
-        <a-form-item field="stationId" :label="t['基站ID']">
+        <a-form-item
+          field="stationId"
+          :rules="{ required: true }"
+          :label="t['基站ID']"
+        >
           <a-input v-model="form.stationId" />
         </a-form-item>
         <a-form-item field="stationIp" :label="t['基站IP']">
           <a-input v-model="form.stationIp" />
         </a-form-item>
-        <a-form-item field="mac" :label="t['MAC地址']">
+        <a-form-item
+          field="mac"
+          :rules="{ required: true }"
+          :label="t['MAC地址']"
+        >
           <a-input v-model="form.mac" />
         </a-form-item>
         <a-form-item>
@@ -65,50 +81,63 @@
 </template>
 
 <script setup lang="ts">
-import { QueueItem } from "@/api/service/sendqueue/types";
 import {
   listStation,
   delStation,
   addStation,
+  updateStation,
 } from "@/api/service/station/station";
 import useTableConfig from "@/hook/useTableConfig";
 import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import { columns } from "./columns";
+import { ADDED_MODE, EDITOR_MODE, columns, form, resetForm } from "./form";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 const watchColumn = useTranslateTable("基站管理", columns);
 const t = translate("基站管理");
 
-/* 表单元素 */
-const form = ref<Station & { model: boolean }>({
-  model: false,
-  stationId: "",
-  stationNum: "",
-  stationName: "",
-  stationIp: "",
-  mac: "",
-  status: "",
-  deptId: "",
-  rangeTag: 0,
-  sendTimes: 0,
-  createTime: "",
-  retainSend: 0,
-});
+/**
+ * todo:
+ *
+ * */
+const editItem = (item: Station) => {
+  form.value = {
+    ...item,
+    model: true,
+    type: EDITOR_MODE,
+  };
+};
 /**
  * todo:提交校验
  *
  * */
 const handleSubmit = () => {
-  console.log("开启校验");
-  form.value.model = false;
-  addAStation();
-  Message.success("操作成功");
+  if (form.value.type === ADDED_MODE) {
+    addAStation();
+    Message.success("操作成功");
+    form.value.model = false;
+  } else {
+    updateStation(form.value).then((res) => {
+      console.log(res);
+      getList();
+      Message.success("操作成功");
+      form.value.model = false;
+    });
+  }
 };
+/**
+ * todo:
+ *
+ * */
+const openModal = () => {
+  resetForm()
+  form.value.type = ADDED_MODE;
+  form.value.model = true;
 
+};
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
-const tableData = ref([] as Array<QueueItem>);
+const tableData = ref([] as Array<Station>);
 
 function getList() {
   listStation({
@@ -125,6 +154,8 @@ function getList() {
  *
  * */
 const addAStation = () => {
+  form.value.type = ADDED_MODE;
+  form.value.model = false;
   addStation(form.value).then((res) => {
     console.log(res);
   });
