@@ -40,24 +40,25 @@
       :title="t['新建']"
       :footer="false"
     >
-      <a-form :model="form" @submit="handleSubmit" layout="vertical">
+      <a-form @submit-success="handleSubmit" :model="form" layout="vertical">
         <a-form-item
           field="stationName"
-          :rules="{ required: true }"
+          :rules="{ required: true,message:'校验失败' }"
           :label="t['基站名称']"
+          message="必填"
         >
           <a-input v-model="form.stationName" />
         </a-form-item>
         <a-form-item
           field="stationNum"
-          :rules="{ required: true }"
+          :rules="{ required: true,message:'校验失败' }"
           :label="t['基站编码']"
         >
           <a-input v-model="form.stationNum" />
         </a-form-item>
         <a-form-item
           field="stationId"
-          :rules="{ required: true }"
+          :rules="{ required: true,message:'校验失败' }"
           :label="t['基站ID']"
         >
           <a-input v-model="form.stationId" />
@@ -67,7 +68,7 @@
         </a-form-item>
         <a-form-item
           field="mac"
-          :rules="{ required: true }"
+          :rules="{ required: true,message:'校验失败' }"
           :label="t['MAC地址']"
         >
           <a-input v-model="form.mac" />
@@ -111,16 +112,15 @@ const editItem = (item: Station) => {
  * todo:提交校验
  *
  * */
-const handleSubmit = () => {
+const handleSubmit = (val: any) => {
+  console.log(val.errors);
   if (form.value.type === ADDED_MODE) {
     addAStation();
-    Message.success("操作成功");
     form.value.model = false;
   } else {
     updateStation(form.value).then((res) => {
       console.log(res);
       getList();
-      Message.success("操作成功");
       form.value.model = false;
     });
   }
@@ -130,10 +130,9 @@ const handleSubmit = () => {
  *
  * */
 const openModal = () => {
-  resetForm()
+  resetForm();
   form.value.type = ADDED_MODE;
   form.value.model = true;
-
 };
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
@@ -156,9 +155,7 @@ function getList() {
 const addAStation = () => {
   form.value.type = ADDED_MODE;
   form.value.model = false;
-  addStation(form.value).then((res) => {
-    console.log(res);
-  });
+  addStation(form.value)
 };
 onMounted(() => {
   getList();
@@ -177,7 +174,6 @@ function delByIds() {
 }
 
 function success() {
-  Message.success("成功删除");
   getList();
 }
 </script>

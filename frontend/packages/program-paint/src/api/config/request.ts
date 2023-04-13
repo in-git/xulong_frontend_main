@@ -3,6 +3,7 @@ import { deleteUserInfo, getToken } from '@/store/modules/user/utils';
 import axios, { AxiosInstance } from "axios";
 import { setHttpWarning } from '@/plugins/http-warning';
 import { showLogin } from '@/views/paint/layout/bus';
+import { Message } from '@arco-design/web-vue';
 
 
 export class Interceptors {
@@ -44,6 +45,8 @@ export class Interceptors {
             "请求URL": response.config.url,
             "消息": res.msg
           }
+          console.log('===',report);
+          Message.warning(res.msg)
           setHttpWarning("请求错误", report);
         }
         /* 成功返回 */
