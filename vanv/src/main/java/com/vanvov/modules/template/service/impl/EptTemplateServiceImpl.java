@@ -107,7 +107,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         // 渲染模板
         List<EptTemplateBytes> templateBytes = iModuleService.renderTemplate(value, t -> t);
         String png;
-        // 生成预览
+        //TODO 生成预览
         if ("0".equals(canvas.getType())) {
             png = iModuleService.tagEffect(templateBytes, canvas.getDeviceColor(), canvas.getWidth(), canvas.getHeight(), t -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
         } else {
@@ -127,7 +127,12 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         // 通过模版查找待渲染的价签
         List<EptPriceTag> tags = iModuleService.relationTagList(EptPriceTag::getTemplateId, id);
         Map<Long, Map<String, Object>> goodsList = iModuleService.relationGoodsList(tags);
-        iModuleService.renderQueue(renderCache, tags, goodsList);
+        //TODO 下发或设置更新状态
+        if ("0".equals(canvas.getType())) {
+            iModuleService.renderQueue(renderCache, tags, goodsList);
+        } else {
+            iModuleService.rgbTagUpgrade(renderCache, tags, goodsList);
+        }
         return template;
     }
 }

@@ -18,6 +18,8 @@ import org.slf4j.LoggerFactory;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -139,16 +141,17 @@ public final class ImageDrawUtils {
                     String[] strings = img.split("/");
                     String fVideo = VanvConfig.getCommonPath() + "/" + strings[strings.length - 1];
                     // 抽帧
-                    try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(fVideo); Java2DFrameConverter converter = new Java2DFrameConverter()) {
+                    try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(new FileInputStream(fVideo)); Java2DFrameConverter converter = new Java2DFrameConverter()) {
                         ff.start();
                         int frames = ff.getLengthInFrames();
                         // 抽取中间帧
-                        ff.setVideoFrameNumber(frames % 2);
+                        ff.setVideoFrameNumber(frames % 8);
                         Frame frame = ff.grabImage();
                         BufferedImage video = converter.convert(frame);
+                        video = ImageUtils.imageScale(video, attribute.getWidth(), attribute.getHeight(), maxSize);
                         eptTemplateBytes.add(new EptTemplateBytes(attribute, video));
                         ff.stop();
-                    } catch (FrameGrabber.Exception e) {
+                    } catch (FileNotFoundException | FrameGrabber.Exception e) {
                         log.error("CUT VIDEO:", e);
                     }
                 }

@@ -58,6 +58,15 @@ public interface IModuleService {
     <T> T rgbEffect(List<EptTemplateBytes> bytes, int width, int height, Function<BufferedImage, T> func);
 
     /**
+     * RGB全彩屏渲染
+     *
+     * @param renderCache 渲染缓存
+     * @param tags        价签
+     * @param mGoods      商品
+     */
+    void rgbTagUpgrade(EptRenderCache renderCache, List<EptPriceTag> tags, Map<Long, Map<String, Object>> mGoods);
+
+    /**
      * 价签显示效果
      *
      * @param bytes  数据源

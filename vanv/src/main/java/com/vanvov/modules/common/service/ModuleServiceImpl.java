@@ -297,6 +297,58 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     /**
+     * @param renderCache 渲染缓存
+     * @param tags        价签
+     * @param mGoods      商品
+     */
+    @Override
+    public void rgbTagUpgrade(EptRenderCache renderCache, List<EptPriceTag> tags, Map<Long, Map<String, Object>> mGoods) {
+        if (renderCache == null) {
+            log.warn("[RGB] 渲染缓存为null");
+            return;
+        }
+        if (tags == null || tags.size() == 0) {
+            log.warn("[RGB] 下发价签列表为[]");
+            return;
+        }
+        if (mGoods == null) {
+            log.warn("[RGB] 绑定商品为null");
+            return;
+        }
+        final String pre = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
+        final int width = renderCache.getWidth();
+        final int height = renderCache.getHeight();
+        // 最大允许的尺寸
+        final int maxSize = Math.max(width, height) * 2;
+        final String deviceColor = renderCache.getDeviceColor();
+        // 动态组件
+        final List<EptAttribute> elements = renderCache.getAttributes();
+        // 静态组件
+        final List<EptTemplateBytes> list = renderCache.getTemplateBytes();
+        // 按商品分组
+        for (Map.Entry<Long, List<EptPriceTag>> entry : tags.stream().collect(Collectors.groupingBy(EptPriceTag::getGoodsId)).entrySet()) {
+            Map<String, Object> obj = mGoods.get(entry.getKey());
+            // 商品数据为空
+            if (obj == null || obj.isEmpty()) {
+                continue;
+            }
+            try {
+                List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawDynamicElements(elements, obj, maxSize, deviceColor);
+                templateBytes.addAll(list);
+                BufferedImage cache = rgbEffect(templateBytes, width, height, t -> t);
+                // 所有关联价签
+                for (EptPriceTag tag : entry.getValue()) {
+                    String uri = pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), tag.getTagId(), "jpeg", cache, VanvConfig.getProfile());
+                    //new LambdaUpdateWrapper<>()
+                }
+
+            } catch (WriterException e) {
+                throw new CustomException("render template error");
+            }
+        }
+    }
+
+    /**
      * @param column 条件列名
      * @param val    参数值
      */
@@ -539,7 +591,6 @@ public class ModuleServiceImpl implements IModuleService {
                 try {
                     List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawDynamicElements(elements, obj, maxSize, deviceColor);
                     templateBytes.addAll(list);
-
                     Map<Long, EptRenderResult> map = extractPixels(templateBytes, width, height, degree, deviceColor, values.stream().map(EptPriceTag::getTagId).collect(Collectors.toList()).toArray(Long[]::new));
                     if (map.size() == 0) return;
                     // 下发
