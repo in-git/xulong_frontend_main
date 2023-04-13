@@ -3,6 +3,7 @@ export const columns = [
   { title: "基站编码", dataIndex: "stationNum" },
   { title: "基站名称", dataIndex: "stationName" },
   { title: "基站IP", dataIndex: "stationIp" },
+  { title: "MAC地址", dataIndex: "mac" },
   { title: "状态", dataIndex: "status" },
   { title: "范围标签", dataIndex: "rangeTag" },
   { title: "发送次数", dataIndex: "sendTimes" },
