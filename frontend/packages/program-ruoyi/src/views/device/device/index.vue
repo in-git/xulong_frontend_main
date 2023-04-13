@@ -366,7 +366,7 @@
               <span
                 style="color: #ff006e"
                 v-text="comResolution(binding.data)"
-              />
+              ></span>
             </div>
             <ul v-if="binding.data.goodsId" class="template-list">
               <li

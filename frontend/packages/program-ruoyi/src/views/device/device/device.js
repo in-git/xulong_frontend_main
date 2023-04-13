@@ -518,12 +518,11 @@ export default {
     /* 获取对应尺寸的模板 */
     listTemplate(item) {
       listTemplate({
-        pageSize: 100,
+        pageSize: 500,
         resolutionDesc: item.resolutionDesc
       }).then((res) => {
         this.template.list = []
         this.template.active = -1
-
         this.template.list = res.rows.filter((e) => {
           return (
             e.resolutionDesc === item.resolutionDesc &&
@@ -532,7 +531,6 @@ export default {
             item.resolutionWidth === e.resolutionWidth
           )
         })
-        console.log(      this.template.list );
       })
     },
     /* 鼠标右键 */

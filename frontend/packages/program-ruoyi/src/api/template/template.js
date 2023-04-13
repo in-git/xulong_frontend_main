@@ -2,6 +2,7 @@ import request from "@/utils/request";
 
 // 查询模板管理列表
 export function listTemplate(query) {
+  console.log(query,'==============');
   return request({
     url: "/template/template/list",
     method: "get",
