@@ -10,7 +10,6 @@
       <el-form-item :label="t['价签ID']" prop="tagCode">
         <el-input
           v-model="queryParams.tagCode"
-          placeholder="请输入价签编码"
           clearable
           size="small"
           @keyup.enter.native="handleQuery"
@@ -332,7 +331,7 @@
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="140px">
         <el-form-item :label="t['价签ID']" prop="tagCode">
-          <el-input v-model="form.tagCode" placeholder="请输入价签编码" />
+          <el-input v-model="form.tagCode" />
         </el-form-item>
         <el-form-item :label="t['价签分辨率']" prop="tagResolution">
           <el-select v-model="form.tagResolution" clearable size="small">

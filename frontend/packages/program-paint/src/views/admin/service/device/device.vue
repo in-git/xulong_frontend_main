@@ -7,7 +7,7 @@
           button-text="搜索"
           search-button
           @search="getTagList"
-          v-model="query.templateName"
+          v-model="query.tagCode"
         />
       </div>
       <a-button-group>
@@ -24,15 +24,15 @@
     <div class="grid tag-container mt-16">
       <a-card
         hoverable
-        :title="item.templateName || '无标题'"
+        :title="item.tagCode"
         v-for="(item, key) in tagList"
         :key="key"
         @dblclick="bind(item)"
         class="cursor-pointer"
       >
         <template #extra>
-          <a-button size="mini" type="outline" @click="bind(item)"
-            >绑定
+          <a-button size="mini" type="outline" @click="bind(item)">
+            绑定
           </a-button>
         </template>
         <template #cover>
@@ -100,7 +100,7 @@ import { form } from "./form";
 const showDispatchUI = ref(false);
 const tagList = ref<Array<Tag>>([]);
 const query = ref<Partial<Tag | IQueryParams>>({
-  templateName: "",
+  tagCode: "",
   pageSize: 20,
 });
 onMounted(() => {
@@ -119,6 +119,8 @@ const bind = (item: Tag) => {
  *
  * */
 const getTagList = () => {
+  console.log(query.value);
+
   listPriceTag(query.value).then((res) => {
     tagList.value = res.rows;
   });
