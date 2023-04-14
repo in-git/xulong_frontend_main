@@ -81,6 +81,9 @@ watch(currentNavigation, () => {
   .layout-header {
     background-color: #343434 !important;
     color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
   }
 }
 .main-layout v:deep(.arco-layout-sider) .logo {

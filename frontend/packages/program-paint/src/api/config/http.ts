@@ -5,7 +5,6 @@ export class HttpServer {
   axios: any;
   // 获取axios实例
   constructor() {
-
     this.axios = new Interceptors().getInterceptors();
   }
   request(config: any): Promise<any> {

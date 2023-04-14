@@ -1,8 +1,9 @@
 import http from "@/api/config/http";
-import { IQueryParams, IResponse } from "@/interface/http/IAxios";
+import { IQueryParams, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { Tag } from './types';
 
 // 查询价签管理列表
-export function listPriceTag(query: IQueryParams) {
+export function listPriceTag(query?: IQueryParams):Promise<ITableResponse<Tag>> {
   return http.request({
     url: "/priceTag/priceTag/list",
     method: "get",

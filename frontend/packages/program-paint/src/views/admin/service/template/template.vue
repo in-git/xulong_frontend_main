@@ -14,7 +14,7 @@
       v-bind="comTableConfig"
       page-position="bottom"
       :bordered="{ cell: true }"
-      :columns="initColums()"
+      :columns="watchColumn"
       :data="tableConfig.data"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
@@ -27,11 +27,6 @@
       }"
     >
       <template #imgSrc="{ rowIndex }">
-        <!-- <a-image
-          :width="100"
-          :height="45"
-          :src="tableConfig.data[rowIndex].imgSrc"
-        ></a-image> -->
         <a-image
           :width="100"
           :height="45"
@@ -41,7 +36,6 @@
     </a-table>
 
     <a-modal draggable v-model:visible="modelBox" :footer="false">
-      <template #title> Title </template>
       <a-form :model="form" @submit="saveOrUpdate">
         <a-form-item field="templateName" label="模板名">
           <a-input v-model="form.templateName" />
@@ -73,12 +67,13 @@ import {
   getTemplateList,
   resolutionList,
 } from "./data";
-import { initColums } from "./columns";
+import { columns} from "./columns";
 import { form } from "./form";
 import { delTemplate, updateTemplate } from "@/api/service/template/template";
 import { getTableConfig } from "@/store/modules/system/system.utils";
 import { Message, TableRowSelection } from "@arco-design/web-vue";
 import InDelete from "../../components/InDelete.vue";
+import { useTranslateTable } from '@/hook/useTranslate';
 
 const router = useRouter();
 const rowSelection = ref<TableRowSelection>({
@@ -90,7 +85,7 @@ const modelBox = ref(false);
 const comTableConfig = computed(() => {
   return getTableConfig().value;
 });
-
+const watchColumn = useTranslateTable("模板模块", columns);
 /*  */
 function pageChange(index: number) {
   tableConfig.value.current = index;
@@ -147,5 +142,3 @@ function success() {
   getTemplateList();
 }
 </script>
-
-<style lang="scss" scoped></style>

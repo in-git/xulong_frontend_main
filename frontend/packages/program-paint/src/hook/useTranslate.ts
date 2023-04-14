@@ -22,7 +22,6 @@ export function useTranslateTable(
     t,
     () => {
       _columns_.value = columns.map((item): TableColumnData => {
-        console.log(t.value[item.title as string]);
         const title = t.value[item.title as string];
         return {
           fixed: "left",

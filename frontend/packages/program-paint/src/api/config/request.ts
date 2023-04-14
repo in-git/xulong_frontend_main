@@ -1,10 +1,9 @@
 // 首先引入axios和上一步封装的cookie方法
-import { deleteUserInfo, getToken } from '@/store/modules/user/utils';
+import { deleteUserInfo, getToken } from "@/store/modules/user/utils";
 import axios, { AxiosInstance } from "axios";
-import { setHttpWarning } from '@/plugins/http-warning';
-import { showLogin } from '@/views/paint/layout/bus';
-import { Message } from '@arco-design/web-vue';
-
+import { setHttpWarning } from "@/plugins/http-warning";
+import { showLogin } from "@/views/paint/layout/bus";
+import { Message } from "@arco-design/web-vue";
 
 export class Interceptors {
   instance: AxiosInstance;
@@ -13,7 +12,7 @@ export class Interceptors {
       baseURL: import.meta.env.VITE_BASEURL,
       timeout: 10000,
     });
-    this.init()
+    this.init();
   }
   // 初始化拦截器
   init() {
@@ -21,7 +20,7 @@ export class Interceptors {
     this.instance.interceptors.request.use(
       (config) => {
         if (getToken()) {
-          config.headers.set("Authorization", 'Bearer ' + getToken())
+          config.headers.set("Authorization", "Bearer " + getToken());
         }
         return config;
       },
@@ -36,28 +35,30 @@ export class Interceptors {
         const res = response.data;
         /* 没有权限 */
         if (res.code === 401) {
-          showLogin.value = true
-          deleteUserInfo()
+          showLogin.value = true;
+          deleteUserInfo();
+          Message.warning(res.msg);
+          window.location.href="/"
+          return Promise.resolve(res);
         }
         /* 处理参数错误 */
         if (res.code === 500) {
           let report = {
-            "请求URL": response.config.url,
-            "消息": res.msg
-          }
-          console.log('===',report);
-          Message.warning(res.msg)
+            请求URL: response.config.url,
+            消息: res.msg,
+          };
+          console.log("===", report);
+          Message.warning(res.msg);
           setHttpWarning("请求错误", report);
         }
         /* 成功返回 */
         if (res.code !== 200) {
-          return res.msg
+          return res.msg;
         }
         if (!response.status.toString().startsWith("2") || res.code === -1) {
           // 如果状态码不是2开头或者接口code返回-1 则是返回错误信息
           return;
-        }
-        else {
+        } else {
           // 返回成功则把token存储一下
           const headers = response.headers;
           const token = headers.token;
@@ -80,8 +81,8 @@ export class Interceptors {
           }
         } else {
           let report = {
-            "消息": error.message
-          }
+            消息: error.message,
+          };
           console.log(report);
           setHttpWarning("请求超时", report);
         }

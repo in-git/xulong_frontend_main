@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button type="primary" @click="openModal">新增</a-button>
+        <a-button type="primary" @click="openModal">{{ tc["新增"] }}</a-button>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -43,7 +43,7 @@
       <a-form @submit-success="handleSubmit" :model="form" layout="vertical">
         <a-form-item
           field="stationName"
-          :rules="{ required: true,message:'校验失败' }"
+          :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['基站名称']"
           message="必填"
         >
@@ -51,14 +51,14 @@
         </a-form-item>
         <a-form-item
           field="stationNum"
-          :rules="{ required: true,message:'校验失败' }"
+          :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['基站编码']"
         >
           <a-input v-model="form.stationNum" />
         </a-form-item>
         <a-form-item
           field="stationId"
-          :rules="{ required: true,message:'校验失败' }"
+          :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['基站ID']"
         >
           <a-input v-model="form.stationId" />
@@ -68,7 +68,7 @@
         </a-form-item>
         <a-form-item
           field="mac"
-          :rules="{ required: true,message:'校验失败' }"
+          :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['MAC地址']"
         >
           <a-input v-model="form.mac" />
@@ -89,16 +89,16 @@ import {
   updateStation,
 } from "@/api/service/station/station";
 import useTableConfig from "@/hook/useTableConfig";
-import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { ADDED_MODE, EDITOR_MODE, columns, form, resetForm } from "./form";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 const watchColumn = useTranslateTable("基站管理", columns);
 const t = translate("基站管理");
+const tc = translate("公共模块");
 
 /**
- * todo:
+ * todo:编辑模块
  *
  * */
 const editItem = (item: Station) => {
@@ -113,13 +113,11 @@ const editItem = (item: Station) => {
  *
  * */
 const handleSubmit = (val: any) => {
-  console.log(val.errors);
   if (form.value.type === ADDED_MODE) {
     addAStation();
     form.value.model = false;
   } else {
     updateStation(form.value).then((res) => {
-      console.log(res);
       getList();
       form.value.model = false;
     });
@@ -155,7 +153,7 @@ function getList() {
 const addAStation = () => {
   form.value.type = ADDED_MODE;
   form.value.model = false;
-  addStation(form.value)
+  addStation(form.value);
 };
 onMounted(() => {
   getList();
