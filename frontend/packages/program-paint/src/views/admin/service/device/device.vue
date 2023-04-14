@@ -53,6 +53,7 @@
       v-model:visible="showDispatchUI"
       fullscreen
       :footer="false"
+      body-class="h-100"
     >
       <Dispatch :tag="form" />
     </a-modal>
