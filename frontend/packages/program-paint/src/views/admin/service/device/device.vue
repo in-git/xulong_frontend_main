@@ -29,6 +29,7 @@
         :key="key"
         @dblclick="bind(item)"
         class="cursor-pointer"
+
       >
         <template #extra>
           <a-button size="mini" type="outline" @click="bind(item)">
@@ -36,7 +37,7 @@
           </a-button>
         </template>
         <template #cover>
-          <div class="text-center py-8">
+          <div class="text-center py-8" style="background-color: #F8F8F8;">
             <a-image
               alt="暂无图片，或者下发失败"
               :src="item.imgSrc"
@@ -107,7 +108,7 @@ onMounted(() => {
   getTagList();
 });
 /**
- * todo:
+ * todo:绑定
  *
  * */
 const bind = (item: Tag) => {
