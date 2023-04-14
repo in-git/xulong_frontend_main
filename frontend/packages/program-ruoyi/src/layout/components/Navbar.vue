@@ -16,9 +16,9 @@
 
     <div class="right-menu flex gc-4 align-center">
       <div class="relative flex gc-4 align-center">
-        <a :href="langFile" download="lang.xlsx" class="text-12">翻译文件</a>
+        <a :href="langFile" download="lang.xlsx" class="text-12">{{ t['翻译文件'] }}</a>
         <el-button type="text" @click="translateFile.show = true">
-          更新翻译
+          {{ t['更新翻译'] }}
         </el-button>
       </div>
       <el-dropdown trigger="click">

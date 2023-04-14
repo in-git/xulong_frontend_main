@@ -186,10 +186,10 @@
     >
       <el-form ref="form" :model="form" :rules="rules" label-width="120px">
         <el-form-item label="更新时间" prop="templateId">
-          <el-input v-model="form.templateId" placeholder="请输入更新时间" />
+          <el-input v-model="form.templateId"  />
         </el-form-item>
         <el-form-item label="模板名称" prop="templateName">
-          <el-input v-model="form.templateName" placeholder="请输入模板名称" />
+          <el-input v-model="form.templateName"  />
         </el-form-item>
         <el-form-item label="价签分辨率" prop="resolution">
           <el-select

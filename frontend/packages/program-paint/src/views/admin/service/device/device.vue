@@ -13,10 +13,10 @@
       <a-button-group>
         <a-button>
           <icon-left />
-          Prev
+          上一页
         </a-button>
         <a-button type="primary">
-          Next
+          下一页
           <icon-right />
         </a-button>
       </a-button-group>
@@ -27,6 +27,8 @@
         :title="item.templateName || '无标题'"
         v-for="(item, key) in tagList"
         :key="key"
+        @dblclick="bind(item)"
+        class="cursor-pointer"
       >
         <template #extra>
           <a-button size="mini" type="outline" @click="bind(item)"
@@ -66,7 +68,7 @@
               <a-row>
                 <a-col :span="8"> 尺寸 </a-col>
                 <a-col :span="16" class="text-right">
-                  <a-tag >{{ item.resolutionDesc }}</a-tag>
+                  <a-tag>{{ item.resolutionDesc }}</a-tag>
                 </a-col>
               </a-row>
             </a-space>

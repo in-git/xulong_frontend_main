@@ -7,13 +7,22 @@
         </div>
       </template>
       <template #extra>
-        <a-tag>{{ form.resolutionDesc }}</a-tag>
+        <a-button-group size="mini">
+          <a-button>
+            <icon-left />
+            上一页
+          </a-button>
+          <a-button type="primary">
+            下一页
+            <icon-right />
+          </a-button>
+        </a-button-group>
       </template>
       <ul class="grid-list">
         <li
           v-for="item in templateList"
           class="cursor-pointer p-4"
-          :class="{ active: current === item }"
+          :class="{ active: form === item }"
           @click="selectItem(item)"
         >
           <a-image
@@ -35,10 +44,8 @@
 import { listTemplate } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
 import { watch } from "vue";
-import { onMounted } from "vue";
 import { ref } from "vue";
 import { form } from "./form";
-const current = ref<Partial<ITemplate>>({});
 
 const templateList = ref<Array<ITemplate>>([]);
 
@@ -59,7 +66,7 @@ watch(
  *
  * */
 const selectItem = (item: any) => {
-  current.value = item;
+  form.value = item;
 };
 </script>
 
