@@ -46,6 +46,8 @@ import { ITemplate } from "@/api/service/template/types";
 import { watch } from "vue";
 import { ref } from "vue";
 import { form } from "./form";
+import { clickTplPreviewWithGoods } from "@/api/service/device/device";
+import { Message } from "@arco-design/web-vue";
 
 const templateList = ref<Array<ITemplate>>([]);
 
@@ -65,8 +67,16 @@ watch(
  * todo:
  *
  * */
-const selectItem = (item: any) => {
-  form.value = item;
+const selectItem = (item: ITemplate) => {
+  form.value.templateId = item.templateId;
+  if (!form.value.goodsId) {
+    Message.info("请选择商品");
+    return;
+  }
+  clickTplPreviewWithGoods(form.value).then((res) => {
+    form.value.imgSrc = res.data;
+    console.log(form.value.imgSrc);
+  });
 };
 </script>
 

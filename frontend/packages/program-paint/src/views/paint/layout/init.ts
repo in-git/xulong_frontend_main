@@ -1,7 +1,7 @@
 import { setNickname } from '@/store/modules/user/utils';
 import { shapeList } from '@/data/bus/shapes';
 import { ref } from 'vue';
-import { listResolution } from '@/api/service/device';
+import { listResolution } from '@/api/service/device/device';
 import { setStageInfo, setStageSize, stageConfig } from '@/data/bus/stage';
 import { getNickname, getToken } from '@/store/modules/user/utils';
 import { fullscreenLoading } from '@/plugins/fullscreen-loading';
