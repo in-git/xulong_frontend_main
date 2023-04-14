@@ -517,9 +517,10 @@ export default {
     },
     /* 获取对应尺寸的模板 */
     listTemplate(item) {
+      console.log(item);
       listTemplate({
         pageSize: 500,
-        resolutionDesc: item.resolutionDesc
+        templateResolution: item.tagResolution
       }).then((res) => {
         this.template.list = []
         this.template.active = -1

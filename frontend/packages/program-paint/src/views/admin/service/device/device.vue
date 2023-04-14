@@ -29,21 +29,47 @@
         :key="key"
       >
         <template #extra>
-          <a-button size="mini" type="primary" @click="bind(item)"
-            >绑定</a-button
-          >
+          <a-button size="mini" type="outline" @click="bind(item)"
+            >绑定
+          </a-button>
         </template>
         <template #cover>
           <div class="text-center py-8">
-            <a-image alt="dessert" :src="item.imgSrc" height="100px" />
+            <a-image
+              alt="暂无图片，或者下发失败"
+              :src="item.imgSrc"
+              height="100px"
+            />
           </div>
-        </template>
-        <template #actions>
-          <a-button>下发</a-button>
         </template>
         <a-card-meta>
           <template #description>
-            ID:<a-tag>{{ item.tagCode }}</a-tag>
+            <a-space fill size="mini" direction="vertical">
+              <a-row>
+                <a-col :span="8">ID:</a-col>
+                <a-col :span="16" class="text-right">
+                  <a-tag>{{ item.tagCode }}</a-tag>
+                </a-col>
+              </a-row>
+              <a-row>
+                <a-col :span="8"> 信号 </a-col>
+                <a-col :span="16" class="text-right">
+                  <a-progress :percent="0.2" />
+                </a-col>
+              </a-row>
+              <a-row>
+                <a-col :span="8"> 是否在线 </a-col>
+                <a-col :span="16" class="text-right">
+                  <a-tag color="green">在线</a-tag>
+                </a-col>
+              </a-row>
+              <a-row>
+                <a-col :span="8"> 尺寸 </a-col>
+                <a-col :span="16" class="text-right">
+                  <a-tag >{{ item.resolutionDesc }}</a-tag>
+                </a-col>
+              </a-row>
+            </a-space>
           </template>
         </a-card-meta>
       </a-card>
@@ -55,7 +81,7 @@
       :footer="false"
       body-class="h-100"
     >
-      <Dispatch :tag="form" />
+      <Dispatch />
     </a-modal>
   </div>
 </template>
@@ -84,6 +110,7 @@ onMounted(() => {
  * */
 const bind = (item: Tag) => {
   showDispatchUI.value = true;
+  form.value = item;
 };
 /**
  * todo:获取列表

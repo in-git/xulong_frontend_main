@@ -1,17 +1,21 @@
 <template>
   <div class="preview flex flex-s">
-    <a-image src="" width="600px" height="400px">
-      <template
-        #empty
-        alt="This is a picture of humans eating ice cream. The humans on the screen are very happy just now. The ice cream is green, it seems to be flavored with matcha. The gender of the human is unknown. It has very long hair and the human hair is brown."
-      >
-        暂无图片
-      </template>
+    <a-image
+      :src="image"
+      alt="没有图片或者加载失败"
+    >
     </a-image>
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { computed } from "vue";
+import { form } from "./form";
+
+const image = computed(() => {
+  return form.value.imgSrc;
+});
+</script>
 
 <style lang="scss" scoped>
 .preview {

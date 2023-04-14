@@ -2,7 +2,12 @@
   <div class="template-list">
     <a-card>
       <template #title>
-        <div class="card-header">模板列表</div>
+        <div class="card-header">
+          模板列表 <a-tag>{{ form.resolutionDesc }}</a-tag>
+        </div>
+      </template>
+      <template #extra>
+        <a-tag>{{ form.resolutionDesc }}</a-tag>
       </template>
       <ul class="grid-list">
         <li
@@ -29,16 +34,26 @@
 <script setup lang="ts">
 import { listTemplate } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
+import { watch } from "vue";
 import { onMounted } from "vue";
 import { ref } from "vue";
+import { form } from "./form";
 const current = ref<Partial<ITemplate>>({});
 
 const templateList = ref<Array<ITemplate>>([]);
-onMounted(() => {
-  listTemplate({ pageSize: 20 }).then((res) => {
-    templateList.value = res.rows;
-  });
-});
+
+watch(
+  form,
+  () => {
+    listTemplate({
+      pageSize: 20,
+      templateId: form.value.templateId,
+    }).then((res) => {
+      templateList.value = res.rows;
+    });
+  },
+  { immediate: true }
+);
 /**
  * todo:
  *
@@ -64,7 +79,8 @@ const selectItem = (item: any) => {
     column-gap: 20px;
     row-gap: 20px;
   }
-  li.active {
+  li.active,
+  li:hover {
     border: 1px dashed rgb(var(--primary-6));
     ::v-deep(.arco-image) {
       filter: opacity(1) !important;
