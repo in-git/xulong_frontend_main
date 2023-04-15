@@ -22,7 +22,7 @@
         <li
           v-for="item in templateList"
           class="cursor-pointer p-4"
-          :class="{ active: form === item }"
+          :class="{ active: form.templateId === item.templateId }"
           @click="selectItem(item)"
         >
           <a-image

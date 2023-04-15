@@ -38,6 +38,7 @@ import { currentNavigation } from "@/data/bus/system";
 import { defineAsyncComponent, markRaw, ref } from "vue";
 import { watch } from "vue";
 import HeaderRight from "./components/HeaderRight.vue";
+import { onMounted } from 'vue';
 type Module = { [key: string]: any };
 
 const realComponent = ref();
@@ -56,19 +57,17 @@ Object.keys(localComponents).forEach((key) => {
   //组件实例
   const path: any = localComponents[key];
   const component: Module = defineAsyncComponent(path);
-
   //全局注册
-
   components[name] = component;
 });
+onMounted(()=>{
 
+})
 watch(currentNavigation, () => {
   const currentComponent = currentNavigation.value.component;
   const paths = currentComponent.split("/");
   if (paths.length > 0) {
     const componentName: any = paths[1];
-    console.log(components);
-
     realComponent.value = markRaw(components[componentName]);
   }
 });

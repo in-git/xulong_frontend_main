@@ -16,7 +16,7 @@ export function listResolution(
 }
 
 // 保存下发
-export function saveAndSend(data: Tag) {
+export function saveAndSend(data: Partial<Tag>) {
   return http.request({
     url: "/priceTag/priceTag/saveAndSend",
     method: "put",

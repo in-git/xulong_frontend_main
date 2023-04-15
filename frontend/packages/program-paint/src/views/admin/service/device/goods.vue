@@ -1,9 +1,17 @@
 <template>
   <div class="goods-list">
     <a-card title="商品">
-      <a-table :data="goodsData" :columns="watchColumn">
-        <template #optional>
-          <a-button size="mini">选择</a-button>
+      <a-table
+        :data="goodsData"
+        :columns="watchColumn"
+        :row-selection="{ type: 'radio' }"
+        row-key="goodsId"
+        v-model:selectedKeys="selectedKeys"
+        size="large"
+        v-bind="tableConfig"
+      >
+        <template #optional="{ record }">
+          <a-button size="mini" @click="selectGoods(record)">选择</a-button>
         </template>
       </a-table>
     </a-card>
@@ -17,10 +25,13 @@ import { useTranslateTable } from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue";
 import { onMounted } from "vue";
 import { ref } from "vue";
+import { form } from "./form";
+import { clickTplPreviewWithGoods } from "@/api/service/device/device";
+import useTableConfig from "@/hook/useTableConfig";
+
 const columns: Array<TableColumnData> = [
   { title: "商品名称", dataIndex: "goodsName" },
   { title: "零售价", dataIndex: "retailPrice" },
-  { title: "会员价", dataIndex: "memberPrice" },
   {
     title: "操作",
     dataIndex: "optional",
@@ -29,8 +40,23 @@ const columns: Array<TableColumnData> = [
   },
 ];
 
+const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
+  useTableConfig(columns);
 const watchColumn = useTranslateTable("商品信息", columns);
 const goodsData = ref<Array<Goods>>([]);
+/**
+ * todo:
+ *
+ * */
+const selectGoods = (item: Goods) => {
+  selectedKeys.value = [];
+  form.value.goodsId = item.goodsId;
+  selectedKeys.value.push(item.goodsId);
+  clickTplPreviewWithGoods(form.value).then((res) => {
+    form.value.imgSrc = res.data;
+    console.log(form.value.imgSrc);
+  });
+};
 onMounted(() => {
   listGoods().then((res) => {
     goodsData.value = res.rows;

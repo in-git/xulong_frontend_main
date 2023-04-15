@@ -20,7 +20,7 @@ export default (columns: Array<TableColumnData>) => {
         })
     }
     /* 已经选择的值 */
-    const selectedKeys = ref([]);
+    const selectedKeys = ref<string[]>([]);
 
     const rowSelection = ref({
         showCheckedAll: true,

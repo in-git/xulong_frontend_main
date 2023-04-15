@@ -29,7 +29,8 @@ import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
 import { importAssets } from "@/utils/utils";
 import { computed, onMounted, ref } from "vue";
-
+import { useRouter } from "vue-router";
+const router = useRouter();
 const t = translate("菜单");
 const avatarUrl = importAssets("/image/logo.jpg");
 const menuList = ref([] as Array<any>);
@@ -59,6 +60,14 @@ const comMenus = computed(() => {
 
 const onClickMenuItem = async (item: navItem) => {
   currentNavigation.value = item;
+  console.log();
+
+  router.push({
+    path: "/home/",
+    query: {
+      module: item.component.split("/")[1],
+    },
+  });
   console.log(item.component);
 };
 </script>
