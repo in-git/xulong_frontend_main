@@ -1,6 +1,17 @@
 package com.vanvov.modules.common.controller;
 
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
+import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.enums.OnlineStatus;
+import com.vanvov.common.utils.paint.ImageDrawUtils;
+import com.vanvov.modules.common.domain.EptAttribute;
+import com.vanvov.modules.common.domain.EptCanvas;
+import com.vanvov.modules.common.domain.EptTemplateJson;
+import com.vanvov.modules.common.service.IModuleService;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,6 +19,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import javax.imageio.ImageIO;
+import javax.servlet.http.HttpServletResponse;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.time.LocalDateTime;
 
 /**
  * @author HuangYongLang
@@ -20,13 +38,107 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/v2/sunlux/esl/item")
 public class LabelController {
-    @GetMapping("fetch")
-    public Object fetch(@RequestParam("appid") String id, @RequestParam("clientid") String client, @RequestParam("nlast") Integer nlast, Long ts, @RequestParam("sign") String sign) {
-        log.info("nlast = {}", nlast);
-        //String response = "{\"State\":\"Done\",\"Message\":\"获取成功\",\"Number\":\"\",\"Data\":{\"Id\":\"1636619635866603520\",\"ItemCode\":\"00001\",\"ItemName\":\"海鲜\",\"LabelPicture\":{\"X\":0,\"Y\":400,\"Width\":800,\"Height\":880,\"PictureUrl\":\"https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg\",\"PictureName\":\"大闸蟹\"},\"LabelVideo\":{\"X\":0,\"Y\":0,\"Width\":800,\"Height\":400,\"VideoList\":[{\"VideoNo\":1,\"VideoUrl\":\"http://clips.vorwaerts-gmbh.de/big_buck_bunny.mp4\",\"VideoName\":\"big_buck_bunny.mp4\"},{\"VideoNo\":2,\"VideoUrl\":\"https://www.w3schools.com/html/movie.mp4\",\"VideoName\":\"movie.mp4\"}]},\"Nlast\":36},\"Level\":0,\"ErrorColumn \":null}";
-        //String response = "{\"State\":\"Done\",\"Message\":\"获取成功\",\"Number\":\"\",\"Data\":\"{\\\"Id\\\":\\\"c4c2dee3021d46889561ef6983dd8c4d\\\",\\\"ItemCode\\\":\\\"00002\\\",\\\"ItemName\\\":\\\"测试\\\",\\\"LabelPicture\\\":{\\\"X\\\":0,\\\"Y\\\":480,\\\"Width\\\":500,\\\"Height\\\":759,\\\"PictureUrl\\\":\\\"http://b.hiphotos.baidu.com/image/pic/item/e824b899a9014c08878b2c4c0e7b02087af4f4a3.jpg\\\",\\\"PictureMD5\\\":\\\"5496F2D7360BF8E07B07D23BF0503DBC\\\",\\\"PictureName\\\":\\\"e824b899a9014c08878b2c4c0e7b02087af4f4a3.jpg\\\"},\\\"LabelVideo\\\":{\\\"X\\\":0,\\\"Y\\\":0,\\\"Width\\\":800,\\\"Height\\\":480,\\\"VideoList\\\":[{\\\"VideoNo\\\":1,\\\"VideoUrl\\\":\\\"http://note-server.work/web_disk/factory/PAVO221206/Test_wen/2303303900000000_20230330104428423.mp4\\\",\\\"VideoName\\\":\\\"2303303900000000_20230330104428423.mp4\\\",\\\"VideoMD5\\\":\\\"9E06D4AB56BA815451024B94F9DC4497\\\"}]},\\\"Nlast\\\":36}\",\"Level\":0,\"ErrorColumn\":null}";
-        String response = "{\"State\":\"Done\",\"Message\":\"获取成功\",\"Number\":\"\",\"Data\":\"{\\\"Id\\\":\\\"c4c2dee3021d46889561ef6983dd8c4d\\\",\\\"ItemCode\\\":\\\"00002\\\",\\\"ItemName\\\":\\\"绿色水果青瓜\\\",\\\"LabelPicture\\\":{\\\"X\\\":0,\\\"Y\\\":480,\\\"Width\\\":800,\\\"Height\\\":533,\\\"PictureUrl\\\":\\\"http://192.168.0.101/profile/upload/common/bbf893f792f03a54408b3b7a7ebf0jpeg.jpeg\\\",\\\"PictureMD5\\\":\\\"5496F2D7360BF8E07B07D23BF0503DBC\\\",\\\"PictureName\\\":\\\"bbf893f792f03a54408b3b7a7ebf0jpeg.jpeg\\\"},\\\"LabelVideo\\\":{\\\"X\\\":0,\\\"Y\\\":0,\\\"Width\\\":800,\\\"Height\\\":480,\\\"VideoList\\\":[{\\\"VideoNo\\\":1,\\\"VideoUrl\\\":\\\"http://192.168.0.101/profile/upload/common/e00d5cc2-1def-4566-a2e1-89b0ad6e294f.mp4\\\",\\\"VideoName\\\":\\\"e00d5cc2-1def-4566-a2e1-89b0ad6e294f.mp4\\\",\\\"VideoMD5\\\":\\\"9E06D4AB56BA815451024B94F9DC4497\\\"}]},\\\"Nlast\\\":32}\",\"Level\":0,\"ErrorColumn\":null}";
-        System.out.println("response = " + response);
-        return JSON.parseObject(response);
+    private final IEptPriceTagService iEptPriceTagService;
+
+    private final IModuleService moduleService;
+
+    @GetMapping(value = "fetch")
+    public void fetch(HttpServletResponse resp, @RequestParam("appid") String id, @RequestParam("clientid") String client, @RequestParam("nlast") Integer nlast, Long ts, @RequestParam("sign") String sign) throws IOException {
+        JSONObject object = new JSONObject();
+        object.put("State", "Done");
+        object.put("Message", "GET SUCCESS");
+        object.put("Number", "");
+        object.put("Level", 0);
+        object.put("ErrorColumn", null);
+        iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagCode, id).update();
+        EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, id).one();
+        if (tag != null && !tag.getVLast().equals(nlast)) {
+            JSONObject data = new JSONObject();
+            data.put("Id", "D5E7D1A9BBE1");
+            data.put("ItemCode", "D5E7D1A9BBE1");
+            data.put("ItemName", "RGB DEMO");
+
+            EptTemplateJson template = moduleService.readCacheTemplate(tag.getTemplateId());
+            EptCanvas canvas = template.getStage();
+            // 读取视频控件
+            EptAttribute attr = template.getAttributes().stream().filter(t -> "video".equals(t.getType())).findFirst().orElse(null);
+            int offsetY = 0;
+            String iUrl = tag.getImgSrc();
+            String[] strings = iUrl.split("/");
+            String pictureName = strings[strings.length - 1];
+            int bgHeight = canvas.getHeight();
+            // 有视频
+            JSONObject video = new JSONObject();
+            // 读取宽高Y轴坐标，截取图片
+            if (attr != null) {
+                // 底边
+                int bottom = attr.getY() + attr.getHeight();
+                // 底边距
+                int mBottom = canvas.getHeight() - bottom;
+                int height = attr.getY();
+                // 裁剪顶部
+                if (attr.getY() < mBottom) {
+                    offsetY = bottom;
+                    height = mBottom;
+                    bgHeight = bgHeight - bottom;
+                } else {
+                    bgHeight = attr.getY();
+                }
+                // 读取图片
+                BufferedImage image = ImageIO.read(new File(VanvConfig.getTemplateTagPath() + "/" + pictureName));
+                BufferedImage cache = new BufferedImage(image.getWidth(), height, BufferedImage.TYPE_INT_RGB);
+                for (int i = 0; i < cache.getWidth(); i++) {
+                    for (int j = 0; j < cache.getHeight(); j++) {
+                        int rgb = image.getRGB(i, j + offsetY);
+                        cache.setRGB(i, j, rgb);
+                    }
+                }
+                iUrl = iUrl.replace(pictureName, "CUT_" + pictureName);
+                pictureName = "CUT_" + pictureName;
+                ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getTemplateTagPath() + "/" + pictureName));
+
+                String vUrl = attr.getImg();
+                String[] vStrings = vUrl.split("/");
+
+                video.put("X", attr.getX());
+                video.put("Y", attr.getY());
+                video.put("Width", attr.getWidth());
+                video.put("Height", attr.getHeight());
+
+                JSONArray videoList = new JSONArray();
+                JSONObject t = new JSONObject();
+                t.put("VideoNo", 1);
+                t.put("VideoUrl", vUrl);
+                t.put("VideoName", vStrings[vStrings.length - 1]);
+                t.put("VideoMD5", "");
+                videoList.add(t);
+
+                video.put("VideoList", videoList);
+                data.put("LabelVideo", video);
+            }
+            JSONObject picture = new JSONObject();
+            picture.put("X", 0);
+            picture.put("Y", offsetY);
+            picture.put("Width", canvas.getWidth());
+            picture.put("Height", bgHeight);
+
+
+            picture.put("PictureUrl", iUrl);
+            picture.put("PictureName", pictureName);
+            picture.put("PictureMD5", "");
+            data.put("LabelPicture", picture);
+            data.put("Nlast", tag.getVLast());
+
+            object.put("Data", data.toJSONString());
+        }
+
+        byte[] bytes = JSON.toJSONBytes(object);
+        resp.reset();
+        resp.addHeader("Content-Length", "" + bytes.length);
+        resp.setHeader("Connection", "keep-alive");
+        resp.setContentType("application/octet-stream;charset=UTF-8");
+        resp.getOutputStream().write(bytes);
+
+        log.info("{},{},{},{}", id, client, nlast, object);
     }
 }

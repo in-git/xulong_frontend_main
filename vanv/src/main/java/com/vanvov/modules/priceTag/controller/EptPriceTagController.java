@@ -250,7 +250,11 @@ public class EptPriceTagController {
         List<EptTemplateBytes> shareElements = ImageDrawUtils.drawShareElements(list, maxSize, deviceColor);
         List<EptTemplateBytes> dynamicElements = ImageDrawUtils.drawDynamicElements(list, obj, maxSize, deviceColor);
         shareElements.addAll(dynamicElements);
-        return iModuleService.tagEffect(shareElements, deviceColor, canvas.getWidth(), canvas.getHeight(), t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
+        if ("0".equals(canvas.getType())) {
+            return iModuleService.bitEffect(shareElements, deviceColor, canvas.getWidth(), canvas.getHeight(), t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
+        } else {
+            return iModuleService.rgbEffect(shareElements, canvas.getWidth(), canvas.getHeight(), t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
+        }
     }
 
     /**
