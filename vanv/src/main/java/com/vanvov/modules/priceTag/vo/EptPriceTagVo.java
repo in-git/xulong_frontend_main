@@ -219,6 +219,17 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(value = 1)
     @ExcelProperty("固件版本")
     private String fwVersion;
+
+    /**
+     * 价签类型
+     */
+    private String type;
+
+    /**
+     * 最后刷新版本
+     */
+    private Integer vLast;
+
     /**
      * 门店
      */

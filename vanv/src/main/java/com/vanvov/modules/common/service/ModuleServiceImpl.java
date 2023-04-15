@@ -5,6 +5,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
@@ -264,7 +265,7 @@ public class ModuleServiceImpl implements IModuleService {
         BufferedImage cache;
         //TODO 将各个子组件绘制到画布上
         if ("0".equals(canvas.getType())) {
-            cache = tagEffect(renderTemplate, canvas.getDeviceColor(), canvas.getWidth(), canvas.getHeight(), t -> t);
+            cache = bitEffect(renderTemplate, canvas.getDeviceColor(), canvas.getWidth(), canvas.getHeight(), t -> t);
         } else {
             cache = rgbEffect(renderTemplate, canvas.getWidth(), canvas.getHeight(), t -> t);
         }
@@ -335,13 +336,16 @@ public class ModuleServiceImpl implements IModuleService {
             try {
                 List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawDynamicElements(elements, obj, maxSize, deviceColor);
                 templateBytes.addAll(list);
+                // 生成预览图
                 BufferedImage cache = rgbEffect(templateBytes, width, height, t -> t);
-                // 所有关联价签
                 for (EptPriceTag tag : entry.getValue()) {
-                    String uri = pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), tag.getTagId(), "jpeg", cache, VanvConfig.getProfile());
-                    //new LambdaUpdateWrapper<>()
+                    String uri = pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), tag.getTagId(), ImageDrawUtils.IMAGE_JPEG_FORMAT, cache, VanvConfig.getProfile());
+                    //TODO 设置预览图片，更新修改标志
+                    LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<EptPriceTag>().set(EptPriceTag::getVLast, tag.getVLast() + 1).set(EptPriceTag::getImgSrc, uri).eq(EptPriceTag::getTagId, tag.getTagId());
+                    if (priceTagMapper.update(null, wrapper) == 0) {
+                        log.error("RGB [{}] 更新失败", tag.getTagCode());
+                    }
                 }
-
             } catch (WriterException e) {
                 throw new CustomException("render template error");
             }
@@ -355,7 +359,7 @@ public class ModuleServiceImpl implements IModuleService {
     @Override
     public List<EptPriceTag> relationTagList(SFunction<EptPriceTag, ?> column, Object val) {
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getTagResolution).eq(column, val);
+        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getTagResolution, EptPriceTag::getVLast).eq(column, val);
         List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
         return tags == null ? new ArrayList<>() : tags;
     }
@@ -416,7 +420,7 @@ public class ModuleServiceImpl implements IModuleService {
      * @param color 设备颜色
      */
     @Override
-    public <T> T tagEffect(List<EptTemplateBytes> bytes, String color, int width, int height, Function<BufferedImage, T> func) {
+    public <T> T bitEffect(List<EptTemplateBytes> bytes, String color, int width, int height, Function<BufferedImage, T> func) {
         BufferedImage image = ImageUtils.createWhiteBufferImage(width, height);
         if (bytes == null || bytes.size() == 0) return func.apply(image);
 
@@ -655,8 +659,12 @@ public class ModuleServiceImpl implements IModuleService {
                         // 动态元素
                         attributes = Optional.ofNullable(value.getAttributes()).map(t -> t.stream().filter(EptAttribute::isShow).filter(t1 -> t1.getType().contains("d-")).collect(Collectors.toList())).orElse(Collections.emptyList());
                         EptRenderCache renderCache = new EptRenderCache(eptTemplateBytes, attributes, canvas.getWidth(), canvas.getHeight(), canvas.getDeviceColor(), template.getTemplateResolution());
-                        // 渲染
-                        renderQueue(renderCache, entry.getValue(), mGoods);
+                        //TODO 渲染方式
+                        if ("0".equals(canvas.getType())) {
+                            renderQueue(renderCache, entry.getValue(), mGoods);
+                        } else {
+                            rgbTagUpgrade(renderCache, entry.getValue(), mGoods);
+                        }
                     } catch (WriterException e) {
                         log.error("[GROUP QUEUE]: ", e);
                     }

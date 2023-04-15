@@ -90,6 +90,7 @@ public class SysTaskJob {
             // 读取主题内容
             TagQueue topic = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + t.getQueueId());
             if (topic == null) {
+                log.error("Job TIMEOUT ERROR: {} NO_CACHE", t.getTagCode());
                 return;
             }
             // 标识超时
@@ -97,6 +98,8 @@ public class SysTaskJob {
             // 发送超时消息
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
                 log.info("Job TIMEOUT: {} 价签超时下发: {}", topic.getTagCode(), topic);
+            } else {
+                log.error("Job TIMEOUT ERROR: {} NOT_SEND", topic.getTagCode());
             }
         });
     }

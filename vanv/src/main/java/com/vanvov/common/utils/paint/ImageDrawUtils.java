@@ -38,6 +38,8 @@ public final class ImageDrawUtils {
      */
     public final static String IMAGE_FORMAT = "bmp";
 
+    public final static String IMAGE_JPEG_FORMAT = "jpeg";
+
     /**
      * 逆时针90度（单位：角度）
      */
@@ -101,7 +103,7 @@ public final class ImageDrawUtils {
      * @param deviceColor 颜色
      * @return 绘制后的数据字节
      */
-    public static List<EptTemplateBytes> drawElements(List<EptAttribute> attributes, int maxSize, String deviceColor) throws WriterException {
+    public static synchronized List<EptTemplateBytes> drawElements(List<EptAttribute> attributes, int maxSize, String deviceColor) throws WriterException {
         List<EptTemplateBytes> eptTemplateBytes = new ArrayList<>();
         for (EptAttribute attribute : attributes) {
             // 支持绘制的图形
@@ -134,7 +136,7 @@ public final class ImageDrawUtils {
                 eptTemplateBytes.add(new EptTemplateBytes(attribute, shape));
                 continue;
             }
-            //TODO 视频
+            // TODO 视频处理
             if ("video".equalsIgnoreCase(type)) {
                 String img = attribute.getImg();
                 if (StrUtils.isURL(img)) {
@@ -148,6 +150,7 @@ public final class ImageDrawUtils {
                         ff.setVideoFrameNumber(frames % 8);
                         Frame frame = ff.grabImage();
                         BufferedImage video = converter.convert(frame);
+                        // 图片缩放
                         video = ImageUtils.imageScale(video, attribute.getWidth(), attribute.getHeight(), maxSize);
                         eptTemplateBytes.add(new EptTemplateBytes(attribute, video));
                         ff.stop();

@@ -10,6 +10,7 @@ import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.domain.*;
 import com.vanvov.modules.common.service.IModuleService;
@@ -106,14 +107,14 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         template.setTemplateData(jo.toJSONString());
         // 渲染模板
         List<EptTemplateBytes> templateBytes = iModuleService.renderTemplate(value, t -> t);
-        String png;
+        String picture;
         //TODO 生成预览
         if ("0".equals(canvas.getType())) {
-            png = iModuleService.tagEffect(templateBytes, canvas.getDeviceColor(), canvas.getWidth(), canvas.getHeight(), t -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
+            picture = iModuleService.bitEffect(templateBytes, canvas.getDeviceColor(), canvas.getWidth(), canvas.getHeight(), t -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
         } else {
-            png = iModuleService.rgbEffect(templateBytes, canvas.getWidth(), canvas.getHeight(), t -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
+            picture = iModuleService.rgbEffect(templateBytes, canvas.getWidth(), canvas.getHeight(), t -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), ImageDrawUtils.IMAGE_JPEG_FORMAT, t, VanvConfig.getProfile()));
         }
-        template.setImgSrc(png);
+        template.setImgSrc(picture);
         if (!saveOrUpdate(template)) {
             throw new CustomException("template opera fail");
         }

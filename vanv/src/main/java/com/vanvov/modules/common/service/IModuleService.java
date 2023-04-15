@@ -75,7 +75,7 @@ public interface IModuleService {
      * @param height 高
      * @param func   回调
      */
-    <T> T tagEffect(List<EptTemplateBytes> bytes, String color, int width, int height, Function<BufferedImage, T> func);
+    <T> T bitEffect(List<EptTemplateBytes> bytes, String color, int width, int height, Function<BufferedImage, T> func);
 
     /**
      * @param column 条件列名
