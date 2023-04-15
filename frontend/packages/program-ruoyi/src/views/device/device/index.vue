@@ -461,7 +461,7 @@
                   >
                     <el-table-column
                       prop="goodsName"
-                      :label="t['商品名字']"
+                      :label="t['商品名称']"
                       width="180"
                     >
                       <template slot-scope="scope">
@@ -475,9 +475,24 @@
                       prop="salePrice"
                       :label="t['售价']"
                       width="180"
-                    />
+                    >
+                      <template slot-scope="scope">
+                        <div v-if="scope.row.salePrice">
+                          {{ scope.row.salePrice }}
+                        </div>
+                        <div v-else>{{ tc["空值"] }}</div>
+                      </template>
+                    </el-table-column>
                     <el-table-column prop="createTime" :label="t['创建时间']" />
-                    <el-table-column prop="memberPrice" :label="t['会员价']" />
+
+                    <el-table-column prop="memberPrice" :label="t['会员价']">
+                      <template slot-scope="scope">
+                        <div v-if="scope.row.memberPrice">
+                          {{ scope.row.memberPrice }}
+                        </div>
+                        <div v-else>{{ tc["空值"] }}</div>
+                      </template>
+                    </el-table-column>
                   </el-table>
 
                   <el-pagination
