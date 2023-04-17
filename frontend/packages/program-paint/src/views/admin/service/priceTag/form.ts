@@ -1,3 +1,4 @@
+import { ref } from "vue";
 export const columns = [
   {
     title: "价签图片",
@@ -34,3 +35,8 @@ export const columns = [
   // { title: "价签ID", dataIndex: "stationId" },
   { title: "价签ID", dataIndex: "tagId" },
 ];
+export const form = ref({
+  modal: false,
+  tagId:"",
+  tagResolution:""
+});

@@ -452,57 +452,53 @@
 
               <!-- 商品列表 -->
               <div v-if="modeOfView == 'goods-table'">
-                <ul>
-                  <el-table
-                    :data="goodsList"
-                    style="width: 100%"
-                    highlight-current-row
-                    @current-change="selectGoods"
+                <el-table
+                  :data="goodsList"
+                  style="width: 100%"
+                  highlight-current-row
+                  @current-change="selectGoods"
+                >
+                  <el-table-column
+                    prop="goodsName"
+                    :label="t['商品名称']"
+                    width="180"
                   >
-                    <el-table-column
-                      prop="goodsName"
-                      :label="t['商品名称']"
-                      width="180"
-                    >
-                      <template slot-scope="scope">
-                        <div v-if="scope.row.goodsName">
-                          {{ scope.row.goodsName }}
-                        </div>
-                        <div v-else>没有商品名</div>
-                      </template>
-                    </el-table-column>
-                    <el-table-column
-                      prop="salePrice"
-                      :label="t['售价']"
-                      width="180"
-                    >
-                      <template slot-scope="scope">
-                        <div v-if="scope.row.salePrice">
-                          {{ scope.row.salePrice }}
-                        </div>
-                        <div v-else>{{ tc["空值"] }}</div>
-                      </template>
-                    </el-table-column>
-                    <el-table-column prop="createTime" :label="t['创建时间']" />
+                    <template slot-scope="scope">
+                      <div v-if="scope.row.goodsName">
+                        {{ scope.row.goodsName }}
+                      </div>
+                      <div v-else>没有商品名</div>
+                    </template>
+                  </el-table-column>
+                  <el-table-column
+                    prop="salePrice"
+                    :label="t['售价']"
+                    width="180"
+                  >
+                    <template slot-scope="scope">
+                      <div v-if="!!scope.row.retailPrice">
+                        {{ scope.row.retailPrice }}
+                      </div>
+                      <div v-else>{{ tc["空值"] }}</div>
+                    </template>
+                  </el-table-column>
+                  <el-table-column prop="createTime" :label="t['创建时间']" />
+                </el-table>
 
-                    <el-table-column prop="memberPrice" :label="t['会员价']">
-                      <template slot-scope="scope">
-                        <div v-if="scope.row.memberPrice">
-                          {{ scope.row.memberPrice }}
-                        </div>
-                        <div v-else>{{ tc["空值"] }}</div>
-                      </template>
-                    </el-table-column>
-                  </el-table>
-
-                  <el-pagination
-                    :page-size="binding.goods.pageNum"
-                    layout="prev, next"
-                    :total="binding.goods.total"
-                    @prev-click="goodsPrevClick"
-                    @next-click="goodsNextClick"
-                  />
-                </ul>
+                <el-pagination
+                  :page-size="binding.goods.pageNum"
+                  layout="prev, next"
+                  :total="binding.goods.total"
+                  @prev-click="goodsPrevClick"
+                  @next-click="goodsNextClick"
+                />
+               <el-tag>
+                {{ binding.goods.pageNum }}
+                /
+                {{
+                  Math.ceil(binding.goods.total / 10)
+                }}
+               </el-tag>
               </div>
 
               <!-- 显示预览图 -->

@@ -160,7 +160,7 @@ export default {
         imageLoading: true,
         goods: {
           total: 0,
-          pageSize: 100,
+          pageSize: 10,
           pageNum: 1
         }
       },
@@ -420,6 +420,7 @@ export default {
     /* 选择商品,绑定商品 */
     selectGoods(row) {
       this.selectedGoods = row
+      this.binding.goods.pageNum=1
       updatePriceTag(this.binding.data).then((res) => {
         if (res.code === 200) {
           this.showBinding()
@@ -639,6 +640,7 @@ export default {
       this.binding.data = item
       this.binding.show = true
       this.binding.preview = ''
+      this.binding.goods.pageNum=1
       /* 当未绑定商品信息 */
       if (!this.binding.data.goodsId) {
         this.showUnbind()
