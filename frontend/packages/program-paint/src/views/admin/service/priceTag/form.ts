@@ -40,7 +40,6 @@ export const columns: Array<TableColumnData> = [
     dataIndex: "optional",
     slotName: "optional",
     fixed: "right",
-    width: 100,
   },
 ];
 const formData = {

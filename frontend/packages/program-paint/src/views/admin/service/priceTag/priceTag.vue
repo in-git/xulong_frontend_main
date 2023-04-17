@@ -11,6 +11,7 @@
     <a-divider></a-divider>
     <a-table
       v-bind="comTableConfig"
+      :scroll="{ x: '160%' }"
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="watchColumn"
@@ -24,7 +25,6 @@
         total: tableConfig.total,
         current: tableConfig.current,
       }"
-      :scroll="{ x: '200%' }"
     >
       <template #imgSrc="{ rowIndex, record }">
         <a-image :src="record.imgSrc" width="100" height="45"></a-image>
@@ -32,7 +32,7 @@
       <template #bindMode="{ rowIndex, record }">
         <a-switch disabled v-model:model-value="record.bindMode"></a-switch>
       </template>
-      <template #optional="{record}">
+      <template #optional="{ record }">
         <a-button size="mini" @click="updateTag(record)">更新</a-button>
       </template>
     </a-table>
@@ -140,7 +140,7 @@ function updateTag(tag: Tag) {
   console.log(tag);
 
   form.value = tag as any;
-  form.value.modal=true
+  form.value.modal = true;
 }
 async function delByIds() {
   const result = await delPriceTag(selectedKeys.value);
@@ -152,8 +152,8 @@ async function delByIds() {
 
 /* 打开模态框 */
 const openModal = () => {
-  form.value.modal = true;
   resetForm();
+  form.value.modal = true;
 };
 </script>
 

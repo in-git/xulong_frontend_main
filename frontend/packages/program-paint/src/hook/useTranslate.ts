@@ -28,7 +28,6 @@ export function useTranslateTable(
           ellipsis: true,
           tooltip: true,
           align: "center",
-          width: 120,
           title,
           ...item,
           dataIndex: item.dataIndex,
