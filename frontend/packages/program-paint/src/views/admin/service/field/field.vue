@@ -11,7 +11,7 @@
       v-bind="comTableConfig"
       page-position="bottom"
       :bordered="{ cell: true }"
-      :columns="initColums()"
+      :columns="watchColumn"
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
@@ -23,11 +23,8 @@
         current: tableConfig.current,
       }"
     >
-      <template #isDel="{ index, record }">
-        <a-switch
-          :model-value="record.isDel === 'Y'"
-          :disabled="true"
-        ></a-switch>
+      <template #status="{ index, record }">
+        <a-tag>{{ getStatus(record.status) }}</a-tag>
       </template>
     </a-table>
   </div>
@@ -41,7 +38,8 @@ import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { delField, listField } from "@/api/service/field/field";
-
+import { useTranslateTable } from "@/hook/useTranslate";
+const watchColumn = useTranslateTable("商品字段", columns);
 const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
   useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
@@ -52,8 +50,6 @@ function getList() {
     pageSize: tableConfig.value.pageSize,
   }).then((res) => {
     tableData.value = res.rows;
-    console.log(res.rows);
-
     tableConfig.value.total = res.total;
   });
 }
@@ -72,7 +68,13 @@ function delByIds() {
     }
   });
 }
-
+/**
+ * todo: 获取状态
+ *
+ * */
+const getStatus = (num: number) => {
+  return num !== 0 ? "是" : "否";
+};
 function success() {
   Message.success("成功删除");
   getList();

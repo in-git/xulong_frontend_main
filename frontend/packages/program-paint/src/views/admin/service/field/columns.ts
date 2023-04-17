@@ -1,10 +1,9 @@
-import { TableColumnData } from '@arco-design/web-vue';
+import { TableColumnData } from "@arco-design/web-vue";
 
-export const columns:Array<TableColumnData>=[
-    { title: '字段ID', dataIndex: 'fieldId' },
-    { title: '字段编码', dataIndex: 'fieldCode' },
-    { title: '字段名称', dataIndex: 'fieldName' },
-    { title: '状态', dataIndex: 'status' },
-    { title: '允许删除', dataIndex: 'isDel' },
-    { title: '备注', dataIndex: 'remark' },
-  ]
+export const columns: Array<TableColumnData> = [
+  { title: "字段代码", dataIndex: "fieldCode" },
+  { title: "字段名", dataIndex: "fieldName" },
+  { title: "使用状态", dataIndex: "status", slotName: "status" },
+  { title: "备注", dataIndex: "remark" },
+  { title: "ID", dataIndex: "fieldId" },
+];
