@@ -50,13 +50,15 @@ public class LabelController {
         object.put("Number", "");
         object.put("Level", 0);
         object.put("ErrorColumn", null);
+
+        JSONObject data = new JSONObject();
+        data.put("Id", "D5E7D1A9BBE1");
+        data.put("ItemCode", "D5E7D1A9BBE1");
+        data.put("ItemName", "RGB LCD Demo");
+        data.put("Nlast", nlast);
         iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagCode, id).update();
         EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, id).one();
         if (tag != null && !tag.getVLast().equals(nlast)) {
-            JSONObject data = new JSONObject();
-            data.put("Id", "D5E7D1A9BBE1");
-            data.put("ItemCode", "D5E7D1A9BBE1");
-            data.put("ItemName", "RGB DEMO");
 
             EptTemplateJson template = moduleService.readCacheTemplate(tag.getTemplateId());
             EptCanvas canvas = template.getStage();
@@ -129,8 +131,8 @@ public class LabelController {
             data.put("LabelPicture", picture);
             data.put("Nlast", tag.getVLast());
 
-            object.put("Data", data.toJSONString());
         }
+        object.put("Data", data.toJSONString());
 
         byte[] bytes = JSON.toJSONBytes(object);
         resp.reset();
@@ -139,6 +141,6 @@ public class LabelController {
         resp.setContentType("application/octet-stream;charset=UTF-8");
         resp.getOutputStream().write(bytes);
 
-        log.info("{},{},{},{}", id, client, nlast, object);
+        log.info("{},{},{},{},{},{}", ts, sign, id, client, nlast, object);
     }
 }

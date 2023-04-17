@@ -209,8 +209,12 @@ public final class EptAttribute implements Serializable {
     @JsonProperty("src")
     private String img;
 
+    public boolean isKeep() {
+        // 水墨屏模式才开启
+        return "0".equals(type) && keep;
+    }
 
-    // fixme 以下兼容旧版属性
+// fixme 以下兼容旧版属性
 
     @JSONField(name = "textDecoration")
     @JsonProperty("textDecoration")
