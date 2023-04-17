@@ -4,7 +4,9 @@
       <a-image fit="fill" :preview="false" :src="avatarUrl" width="300" />
     </div>
     <a-menu>
-      <a-menu-item> {{ t["首页"] }} </a-menu-item>
+      <a-menu-item @click="onClickMenuItem(home)">
+        {{ t["首页"] }}
+      </a-menu-item>
       <template v-for="item in comMenus">
         <a-sub-menu v-if="item.children.length > 1">
           <template #title> {{ t[item.meta.title] }} </template>
@@ -35,6 +37,33 @@ const t = translate("菜单");
 const avatarUrl = importAssets("/image/logo.jpg");
 const menuList = ref([] as Array<any>);
 
+const home: navItem = {
+  path: "/",
+  hidden: false,
+  component: "home/home/index",
+  children: [
+    {
+      name: "Station",
+      path: "station",
+      hidden: false,
+      component: "station/station/index",
+      meta: {
+        title: "首页",
+        icon: "form",
+        noCache: true,
+      },
+    },
+  ],
+  meta: {
+    title: "首页",
+    icon: "form",
+    noCache: true,
+  },
+  alwaysShow: false,
+  name: "",
+  redirect: "",
+};
+
 const treeSet = (arr: Array<any>) => {
   return arr.filter((item) => {
     if (item.path == "/") {
@@ -60,7 +89,7 @@ const comMenus = computed(() => {
 
 const onClickMenuItem = async (item: navItem) => {
   currentNavigation.value = item;
-  console.log();
+  console.log(item);
 
   router.push({
     path: "/home/",

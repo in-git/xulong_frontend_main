@@ -655,11 +655,11 @@ export default {
               var tempImage = new Image();
               tempImage.src = base64;
               tempImage.onload = () => {
-                if (tempImage.width > this.stage.w) {
-                  this.$message.warning(
-                    "你选择的图片像素过大，渲染需要花费很长时间，建议更换图片"
-                  );
-                }
+                // if (tempImage.width > this.stage.w) {
+                //   this.$message.warning(
+                //     "你选择的图片像素过大，渲染需要花费很长时间，建议更换图片"
+                //   );
+                // }
                 var { width, height } = tempImage;
                 var ratio = width / height;
                 image.config.src = base64;

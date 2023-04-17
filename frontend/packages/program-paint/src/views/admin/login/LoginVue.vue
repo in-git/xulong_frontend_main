@@ -70,7 +70,7 @@
 
 <script setup lang="ts">
 import { getUserProfile, login } from "@/api/service/user";
-import { clearToken, setToken, setUserInfo } from '@/store/modules/user/utils';
+import { clearToken, setToken, setUserInfo } from "@/store/modules/user/utils";
 import { message } from "ant-design-vue";
 import { ref } from "vue";
 import { onMounted, reactive } from "vue";
@@ -96,7 +96,12 @@ const onFinish = async (values: any) => {
     setToken(result.data.token);
     const userInfo = await getUserProfile();
     setUserInfo(userInfo.data.user);
-    router.push("/home");
+    router.push({
+      path: "/home",
+      query: {
+        module: "home",
+      },
+    });
   } else {
   }
 };

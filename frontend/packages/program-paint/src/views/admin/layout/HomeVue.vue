@@ -4,7 +4,7 @@
       :collapsible="false"
       :width="280"
       :resize-directions="['right']"
-      style="max-width: 400px;min-width: 300px"
+      style="max-width: 400px; min-width: 300px"
     >
       <SidebarVue />
       <!-- trigger -->
@@ -38,12 +38,13 @@ import { currentNavigation } from "@/data/bus/system";
 import { defineAsyncComponent, markRaw, ref } from "vue";
 import { watch } from "vue";
 import HeaderRight from "./components/HeaderRight.vue";
-import { onMounted } from 'vue';
-type Module = { [key: string]: any };
+import { onMounted } from "vue";
+import { useRoute } from "vue-router";
 
+const route = useRoute();
 const realComponent = ref();
 /* 批量导入组件 */
-const localComponents: Record<string, Module> = import.meta.glob(
+const localComponents: Record<string, any> = import.meta.glob(
   "../service/**/*.vue"
 );
 
@@ -56,13 +57,14 @@ Object.keys(localComponents).forEach((key) => {
   const name: string = match[0];
   //组件实例
   const path: any = localComponents[key];
-  const component: Module = defineAsyncComponent(path);
+  const component: any = defineAsyncComponent(path);
   //全局注册
   components[name] = component;
 });
-onMounted(()=>{
-
-})
+onMounted(() => {
+  const componentName:string = route.query.module as string;
+  realComponent.value = markRaw(components[componentName]);
+});
 watch(currentNavigation, () => {
   const currentComponent = currentNavigation.value.component;
   const paths = currentComponent.split("/");

@@ -228,7 +228,7 @@ export default {
   created() {
     this.t = this.$t("模板模块");
     this.tc = this.$t("公共模块");
-    Array.from({ length: 60 }, (v, i) => i + 1).forEach((item) => {
+    Array.from({ length: 200 }, (v, i) => i + 1).forEach((item) => {
       this.fontSzieList.push({
         value: 11 + item,
         label: 11 + item + "px",
