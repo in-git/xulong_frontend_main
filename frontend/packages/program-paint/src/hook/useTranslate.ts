@@ -28,10 +28,11 @@ export function useTranslateTable(
           ellipsis: true,
           tooltip: true,
           align: "center",
-          width: 100,
-          slotName: item.dataIndex,
+          width: 120,
           title,
+          ...item,
           dataIndex: item.dataIndex,
+          slotName: item.slotName,
         };
       });
     },

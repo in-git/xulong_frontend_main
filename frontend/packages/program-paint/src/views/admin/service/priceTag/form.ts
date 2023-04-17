@@ -1,5 +1,6 @@
+import { TableColumnData } from "@arco-design/web-vue";
 import { ref } from "vue";
-export const columns = [
+export const columns: Array<TableColumnData> = [
   {
     title: "价签图片",
     dataIndex: "imgSrc",
@@ -34,9 +35,23 @@ export const columns = [
   // { title: "模板ID", dataIndex: "templateId" },
   // { title: "价签ID", dataIndex: "stationId" },
   { title: "价签ID", dataIndex: "tagId" },
+  {
+    title: "操作",
+    dataIndex: "optional",
+    slotName: "optional",
+    fixed: "right",
+    width: 100,
+  },
 ];
-export const form = ref({
+const formData = {
   modal: false,
-  tagId:"",
-  tagResolution:""
-});
+  tagId: "",
+  tagResolution: "",
+  stationNum: "",
+  remark: "",
+  bindMode: "",
+};
+export const form = ref(formData);
+export const resetForm = () => {
+  form.value = formData;
+};

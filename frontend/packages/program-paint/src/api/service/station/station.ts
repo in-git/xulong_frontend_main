@@ -1,7 +1,7 @@
 import http from "@/api/config/http";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
 // 查询基站管理列表
-export function listStation(query?: IQueryParams) {
+export function listStation(query?: IQueryParams):Promise<ITableResponse<Station>> {
   return http.request({
     url: "/station/station/list",
     method: "get",
