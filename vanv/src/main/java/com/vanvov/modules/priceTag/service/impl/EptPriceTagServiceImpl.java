@@ -18,6 +18,7 @@ import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -32,6 +33,7 @@ import java.util.stream.Collectors;
  * @description 价签业务层处理
  * @date 2022-12-25
  */
+@Slf4j
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPriceTag> implements IEptPriceTagService {
@@ -101,27 +103,44 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     public int bachBind(byte[] mByte) {
         List<EptPriceTagBindVo> list = excelCommonService.parseExcelData(mByte, EptPriceTagBindVo.class, "价签批量绑定").stream().filter(t -> StringUtils.isNotBlank(t.getTagCode())).distinct().collect(Collectors.toList());
         // 没有数据
-        if (list.size() == 0) return 0;
+        if (list.size() == 0) {
+            log.warn("表格中没有任何数据.");
+            return 0;
+        }
         // 查询价签
         List<String> priceTags = list.stream().map(EptPriceTagBindVo::getTagCode).collect(Collectors.toList());
         List<EptPriceTag> eptPriceTags = lambdaQuery().in(priceTags.size() > 1, EptPriceTag::getTagCode, priceTags).eq(priceTags.size() == 1, EptPriceTag::getTagCode, priceTags.get(0)).list();
         // 没有任何价签
-        if (eptPriceTags == null || eptPriceTags.size() == 0) return 0;
+        if (eptPriceTags == null || eptPriceTags.size() == 0) {
+            log.warn("表格中没有任何价签.");
+            return 0;
+        }
         // 查询商品
         List<String> goods = list.stream().map(EptPriceTagBindVo::getGoodLineCode).filter(Objects::nonNull).distinct().collect(Collectors.toList());
         // 没有商品条码
-        if (goods.size() == 0) return 0;
+        if (goods.size() == 0) {
+            log.warn("表格中没有任何商品的条码.");
+            return 0;
+        }
         List<EptGoods> goodsList = goodsService.lambdaQuery().in(goods.size() > 1, EptGoods::getBarCode, goods).eq(goods.size() == 1, EptGoods::getBarCode, goods.get(0)).list();
         // 没有与条码匹配的商品
-        if (goodsList == null || goodsList.size() == 0) return 0;
+        if (goodsList == null || goodsList.size() == 0) {
+            log.warn("没有与条码匹配的商品:{}", goods);
+            return 0;
+        }
         // 查询模板
         List<String> templates = list.stream().map(EptPriceTagBindVo::getTemplateName).filter(Objects::nonNull).collect(Collectors.toList());
         // 没有模板ID
-        if (templates.size() == 0) return 0;
+        if (templates.size() == 0) {
+            log.warn("表格中没有任何模版的名称.");
+            return 0;
+        }
         List<EptTemplate> eptTemplates = templateService.lambdaQuery().in(templates.size() > 1, EptTemplate::getTemplateName, templates).eq(templates.size() == 1, EptTemplate::getTemplateName, templates.get(0)).list();
         // 没有与模板名称相匹配的模板
-        if (eptTemplates == null || eptTemplates.size() == 0) return 0;
-
+        if (eptTemplates == null || eptTemplates.size() == 0) {
+            log.warn("没有与名牌匹配的模版:{}", templates);
+            return 0;
+        }
         // 商品数据
         Map<String, EptGoods> mGoods = goodsList.stream().collect(Collectors.toMap(EptGoods::getBarCode, t -> t, (v1, v2) -> v1));
         // 模板数据

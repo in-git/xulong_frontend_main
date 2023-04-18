@@ -399,13 +399,29 @@
             <artifactId>imageio-bmp</artifactId>
             <version>${imageio.version}</version>
         </dependency>
-
+        <!-- 视频解码 -->
         <dependency>
             <groupId>org.bytedeco</groupId>
-            <artifactId>javacv-platform</artifactId>
+            <artifactId>javacv</artifactId>
             <version>1.5.8</version>
         </dependency>
-
+        <dependency>
+            <groupId>org.bytedeco</groupId>
+            <artifactId>javacpp-platform</artifactId>
+            <version>1.5.8</version>
+        </dependency>
+        <dependency>
+            <groupId>org.bytedeco</groupId>
+            <artifactId>ffmpeg</artifactId>
+            <version>5.1.2-1.5.8</version>
+            <classifier>linux-x86_64</classifier>
+        </dependency>
+        <dependency>
+            <groupId>org.bytedeco</groupId>
+            <artifactId>ffmpeg</artifactId>
+            <version>5.1.2-1.5.8</version>
+            <classifier>windows-x86_64</classifier>
+        </dependency>
     </dependencies>
 
     <build>
@@ -496,9 +512,9 @@
                 <remote.ipv4>127.0.0.1</remote.ipv4>
                 <redis.index>14</redis.index>
             </properties>
-            <!--<activation>
+            <activation>
                 <activeByDefault>true</activeByDefault>
-            </activation>-->
+            </activation>
         </profile>
         <profile>
             <id>prod</id>
@@ -509,10 +525,10 @@
                 <remote.ipv4>127.0.0.1</remote.ipv4>
                 <redis.index>0</redis.index>
             </properties>
-            <activation>
-                <!-- 默认环境 -->
+            <!--<activation>
+                &lt;!&ndash; 默认环境 &ndash;&gt;
                 <activeByDefault>true</activeByDefault>
-            </activation>
+            </activation>-->
         </profile>
         <profile>
             <id>dev</id>

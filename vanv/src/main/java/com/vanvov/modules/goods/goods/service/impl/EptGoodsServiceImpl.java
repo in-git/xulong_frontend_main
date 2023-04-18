@@ -14,6 +14,7 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
@@ -25,6 +26,7 @@ import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsPriceUpdate;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,6 +49,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     private final IEptGoodsExpandService iEptGoodsExpandService;
 
     private final TokenService tokenService;
+
+    private final IModuleService iModuleService;
 
     /**
      * 商品 分页查询接口
@@ -368,6 +372,11 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 strings.add(t.getGoodsId() + ": UPDATE_FAILED");
             } else {
                 voList.add(t);
+                // 价签更新
+                List<EptPriceTag> tags = iModuleService.relationTagList(EptPriceTag::getGoodsId, t.getGoodsId());
+                if (tags.size() > 0) {
+                    iModuleService.batchGroupQueue(tags);
+                }
             }
         }
         res.put("msg", strings);

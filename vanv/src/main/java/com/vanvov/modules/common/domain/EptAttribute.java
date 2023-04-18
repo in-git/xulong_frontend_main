@@ -214,6 +214,10 @@ public final class EptAttribute implements Serializable {
         return "0".equals(type) && keep;
     }
 
+    public String getType() {
+        return StringUtils.isBlank(type) ? "0" : type;
+    }
+
 // fixme 以下兼容旧版属性
 
     @JSONField(name = "textDecoration")
