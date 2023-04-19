@@ -1,3 +1,4 @@
+import { Tag } from '@/api/service/priceTag/types';
 import { TableColumnData } from "@arco-design/web-vue";
 import { ref } from "vue";
 export const columns: Array<TableColumnData> = [
@@ -42,7 +43,7 @@ export const columns: Array<TableColumnData> = [
     width:100
   },
 ];
-const formData = {
+const formData:Tag&{modal:boolean}= {
   modal: false,
   tagId: '',
   tagCode: '',
@@ -65,6 +66,7 @@ const formData = {
   power: 0,
   rate: 0,
   fwVersion: '',
+  type: '',
   deptId: '',
   stationName: '',
   stationNum: '',
@@ -72,7 +74,8 @@ const formData = {
   templateName: '',
   resolutionDesc: '',
   resolutionWidth: 0,
-  resolutionHeight: 0
+  resolutionHeight: 0,
+  vlast: 0
 };
 export const form = ref(formData);
 export const resetForm = () => {

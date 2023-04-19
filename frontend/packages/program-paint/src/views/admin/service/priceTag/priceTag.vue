@@ -70,6 +70,7 @@
             v-model="form.tagCode"
           />
         </a-form-item>
+        <!--  -->
         <a-form-item
           field="tagResolution"
           :rules="{ required: true, message: tc['校验失败'] }"
@@ -80,6 +81,14 @@
             v-model="form.tagResolution"
           ></a-select>
         </a-form-item>
+        <!--  -->
+        <a-form-item
+          field="tagColor"
+          :rules="{ required: true, message: tc['校验失败'] }"
+          :label="t['价签颜色']"
+        >
+          <a-select :options="deviceColorList" v-model="form.tagColor"></a-select>
+        </a-form-item>
         <a-form-item
           field="stationNum"
           :rules="{ required: true, message: tc['校验失败'] }"
@@ -87,7 +96,11 @@
         >
           <a-select :options="stationList" v-model="form.stationNum"></a-select>
         </a-form-item>
-        <a-form-item :label="t['绑定模式']">
+
+        <a-form-item field="mac" :label="t['mac']">
+          <a-auto-complete v-model="form.mac" :data="macData" />
+        </a-form-item>
+        <a-form-item field="bindMode" :label="t['绑定模式']">
           <a-switch v-model="form.bindMode"></a-switch>
         </a-form-item>
         <a-form-item>
@@ -108,13 +121,17 @@ import {
   listPriceTag,
   delPriceTag,
   updatePriceTag,
+  addPriceTag,
 } from "@/api/service/priceTag/priceTag";
 import { Message, SelectOption } from "@arco-design/web-vue";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { listResolution } from "@/api/service/device/device";
 import { listStation } from "@/api/service/station/station";
+import { getResult } from "@/utils/form";
+import { deviceColorList } from "@/data/system/selection";
 const t = translate("价签管理");
 const tc = translate("公共模块");
+const macData = ["A0:80:E8:95:E5"];
 const tagCode = ref();
 const { tableConfig, rowSelection, selectedKeys, comTableConfig, loading } =
   useTableConfig(columns);
@@ -176,10 +193,13 @@ async function delByIds() {
  *
  * */
 const updateTag = async () => {
-  const res = await updatePriceTag(form.value);
-  console.log(res);
-  resetForm();
-  getList();
+  if (form.value.tagId) {
+    const res = await updatePriceTag(form.value);
+    getResult(res, getList, form.value);
+  } else {
+    const res = await addPriceTag(form.value);
+    getResult(res, getList, form.value);
+  }
 };
 /* 打开模态框 */
 const openModal = () => {

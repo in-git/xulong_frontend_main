@@ -11,7 +11,7 @@ export function listPriceTag(query?: IQueryParams):Promise<ITableResponse<Tag>> 
   });
 }
 // 删除价签管理
-export function delPriceTag(tagId:Array<string>):Promise<IResponse> {
+export function delPriceTag(tagId:Array<string>):Promise<IResponse<Tag>> {
   return http.request({
     url: "/priceTag/priceTag/" + tagId,
     method: "delete",
@@ -22,6 +22,14 @@ export function updatePriceTag(data:Partial<Tag>) {
   return http.request({
     url: "/priceTag/priceTag",
     method: "put",
+    data,
+  });
+}
+// 新增价签管理
+export function addPriceTag(data:Tag) {
+  return http.request({
+    url: "/priceTag/priceTag",
+    method: "post",
     data,
   });
 }
