@@ -1,28 +1,28 @@
 <template>
   <div class="template-list">
-    <a-spin :loading="loading">
-      <a-card>
-        <template #title>
-          <div class="card-header">
-            <span>模板列表</span> <a-tag>{{ form.resolutionDesc }}</a-tag>
-            <a-tag>
-              {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
-            </a-tag>
-          </div>
-        </template>
-        <template #extra>
-          <a-button-group size="mini">
-            <a-button @click="prePage">
-              <icon-left />
-              上一页
-            </a-button>
-            <a-button type="primary" @click="nextPage">
-              下一页
-              <icon-right />
-            </a-button>
-          </a-button-group>
-        </template>
-        <ul class="grid-list">
+    <a-card>
+      <template #title>
+        <div class="card-header">
+          <span>模板列表</span> <a-tag>{{ form.resolutionDesc }}</a-tag>
+          <a-tag>
+            {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
+          </a-tag>
+        </div>
+      </template>
+      <template #extra>
+        <a-button-group size="mini">
+          <a-button @click="prePage">
+            <icon-left />
+            上一页
+          </a-button>
+          <a-button type="primary" @click="nextPage">
+            下一页
+            <icon-right />
+          </a-button>
+        </a-button-group>
+      </template>
+      <a-spin :loading="loading" class="w-100 h-100">
+        <ul class="grid-list" v-if="templateList.length">
           <li
             v-for="item in templateList"
             class="cursor-pointer p-4"
@@ -40,8 +40,11 @@
             </a-image>
           </li>
         </ul>
-      </a-card>
-    </a-spin>
+        <div v-else class="w-100 flex flex-s empty">
+          <a-empty />
+        </div>
+      </a-spin>
+    </a-card>
   </div>
 </template>
 
@@ -52,8 +55,7 @@ import { ref } from "vue";
 import { form } from "./form";
 import { clickTplPreviewWithGoods } from "@/api/service/device/device";
 import { Message } from "@arco-design/web-vue";
-import { onMounted } from "vue";
-import { watch } from 'vue';
+import { watch } from "vue";
 
 const templateList = ref<Array<ITemplate>>([]);
 const loading = ref(true);
@@ -64,10 +66,10 @@ const query = ref({
   total: 0,
   templateResolution: "",
 });
-watch(form,()=>{
+watch(form, () => {
   query.value.templateResolution = form.value.tagResolution ?? "";
   getList();
-})
+});
 const getList = () => {
   loading.value = true;
   listTemplate(query.value).then((res) => {
@@ -99,6 +101,8 @@ const nextPage = () => {
  * */
 const selectItem = (item: ITemplate) => {
   form.value.templateId = item.templateId;
+  console.log(form.value.goodsId);
+
   if (!form.value.goodsId) {
     Message.info("请选择商品");
     return;
@@ -116,13 +120,16 @@ const selectItem = (item: ITemplate) => {
     position: sticky;
     top: 0;
   }
-
+  .empty {
+    height: calc(100vh - 190px);
+  }
   .grid-list {
     height: calc(100vh - 190px);
     overflow-y: auto;
     width: fit-content;
     display: grid;
     grid-template-columns: repeat(2, 200px);
+    grid-template-rows: repeat(2, 100px);
     column-gap: 20px;
     row-gap: 20px;
   }
@@ -134,10 +141,12 @@ const selectItem = (item: ITemplate) => {
     }
   }
   li {
+    height: fit-content;
+    border: 1px solid transparent;
     ::v-deep(.arco-image) {
       filter: grayscale(100%) !important;
-    }
-    border: 1px solid transparent;
+    };
+
   }
 }
 </style>

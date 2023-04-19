@@ -4,13 +4,18 @@
       <a-card hoverable>
         <div class="flex justify-between">
           <span>预览</span>
-          <a-button :loading="loading" size="small" type="primary" @click="save"
-            >下发</a-button
+          <a-button
+            :loading="loading"
+            size="small"
+            type="primary"
+            @click="save"
           >
+            下发
+          </a-button>
         </div>
       </a-card>
     </div>
-    <a-image :src="image" alt="没有图片或者加载失败"> </a-image>
+      <a-image :src="image" alt="没有图片或者加载失败"> </a-image>
   </div>
 </template>
 
@@ -19,7 +24,7 @@ import { computed } from "vue";
 import { form } from "./form";
 import { saveAndSend } from "@/api/service/device/device";
 import { ref } from "vue";
-import { Message } from '@arco-design/web-vue';
+import { Message } from "@arco-design/web-vue";
 const loading = ref(false);
 const image = computed(() => {
   return form.value.imgSrc;
@@ -34,7 +39,7 @@ const save = () => {
   saveAndSend(form.value).then((res) => {
     if (res.code === 200) {
       loading.value = false;
-      Message.success(res.msg)
+      Message.success(res.msg);
     }
   });
 };

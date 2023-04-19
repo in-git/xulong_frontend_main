@@ -2,7 +2,10 @@
   <div>
     <div class="p-16 flex justify-between tag-header">
       <div class="text-14 text-bold">
-        下发列表 <a-tag>{{ query.pageSize* query.pageNum  }}/ {{ query.total }}</a-tag>
+        下发列表
+        <a-tag>
+          {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
+        </a-tag>
       </div>
       <div>
         <a-input-search
@@ -12,16 +15,35 @@
           v-model="query.tagCode"
         />
       </div>
-      <a-button-group>
-        <a-button @click="prePage">
-          <icon-left />
-          上一页
-        </a-button>
-        <a-button type="primary" @click="nextPage">
-          下一页
-          <icon-right />
-        </a-button>
-      </a-button-group>
+      <div class="flex gc-4">
+        <a-upload
+          action="/priceTag/priceTag/upload"
+          accept=".xls,application/vnd.ms-excel"
+        >
+          <template #upload-button>
+            <a-button type="secondary">批量绑定</a-button>
+          </template>
+        </a-upload>
+        <a-upload
+          action="/priceTag/priceTag/upload"
+          accept=".xls,application/vnd.ms-excel"
+        >
+          <template #upload-button>
+            <a-button type="secondary">硬件升级</a-button>
+          </template>
+        </a-upload>
+
+        <a-button-group>
+          <a-button @click="prePage">
+            <icon-left />
+            上一页
+          </a-button>
+          <a-button type="primary" @click="nextPage">
+            下一页
+            <icon-right />
+          </a-button>
+        </a-button-group>
+      </div>
     </div>
     <div class="grid tag-container mt-16">
       <a-card

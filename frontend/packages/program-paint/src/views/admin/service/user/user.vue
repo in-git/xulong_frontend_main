@@ -35,7 +35,6 @@ import useTableConfig from "@/hook/useTableConfig";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import columns from "./columns";
-import { Message } from "@arco-design/web-vue";
 import { useTranslateTable } from "@/hook/useTranslate";
 import { listUser } from "@/api/service/user/user";
 import { User } from "@/api/service/user/types";

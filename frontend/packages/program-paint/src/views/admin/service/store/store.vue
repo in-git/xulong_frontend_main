@@ -48,9 +48,9 @@ import translate, { useTranslateTable } from "@/hook/useTranslate";
 const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
   useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
-const t = translate("基站管理");
 const tc = translate("公共模块");
 const watchColumn = useTranslateTable("门店管理", columns);
+console.log(watchColumn.value);
 
 function getList() {
   listStore({
@@ -58,8 +58,6 @@ function getList() {
     pageSize: tableConfig.value.pageSize,
   }).then((res) => {
     tableData.value = res.rows;
-    console.log(res.rows);
-
     tableConfig.value.total = res.total;
   });
 }
