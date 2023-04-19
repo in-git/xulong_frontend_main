@@ -13,8 +13,8 @@ export interface ITableResponse<T> {
     total: number
 }
 /* 普通接口 */
-export interface IResponse {
+export interface IResponse<T> {
     code: number,
     msg: string,
-    data: any
+    data: T
 }

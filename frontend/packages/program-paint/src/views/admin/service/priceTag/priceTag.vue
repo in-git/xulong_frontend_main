@@ -6,7 +6,7 @@
       </div>
       <div>
         <a-input-search
-          @search="search"
+          @search="getList"
           search-button
           v-model="tagCode"
         ></a-input-search>
@@ -26,6 +26,7 @@
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
+      :loading="loading"
       row-key="tagCode"
       :pagination="{
         pageSize: tableConfig.pageSize,
@@ -53,7 +54,7 @@
     <a-modal
       v-model:visible="form.modal"
       :draggable="true"
-      :title="t['新建']"
+      :title="tc['操作']"
       :footer="false"
     >
       <a-form :model="form" layout="vertical" @submit="updateTag">
@@ -115,7 +116,7 @@ import { listStation } from "@/api/service/station/station";
 const t = translate("价签管理");
 const tc = translate("公共模块");
 const tagCode = ref();
-const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
+const { tableConfig, rowSelection, selectedKeys, comTableConfig, loading } =
   useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
 const watchColumn = useTranslateTable("价签管理", columns);
@@ -139,6 +140,7 @@ listStation().then((res) => {
 });
 /* 获取价签列表 */
 function getList() {
+  loading.value = true;
   listPriceTag({
     pageNum: tableConfig.value.current,
     pageSize: tableConfig.value.pageSize,
@@ -146,15 +148,9 @@ function getList() {
   }).then((res) => {
     tableData.value = res.rows;
     tableConfig.value.total = res.total;
+    loading.value = false;
   });
 }
-/**
- * todo:
- *
- * */
-const search = () => {
-  getList();
-};
 
 onMounted(() => {
   tableConfig.value.current = 1;

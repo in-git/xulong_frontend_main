@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button type="primary">新增</a-button>
+        <a-button type="primary" @click="newAddly">{{ tc["新增"] }}</a-button>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -18,6 +18,7 @@
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
+      :scroll="{ x: '120%' }"
       row-key="goodsId"
       :pagination="{
         pageSize: tableConfig.pageSize,
@@ -25,7 +26,27 @@
         current: tableConfig.current,
       }"
     >
+      <template #optional="{ record }">
+        <a-button size="mini" @click="editItem(record)">编辑</a-button>
+      </template>
     </a-table>
+    <a-modal
+      v-model:visible="form.modal"
+      :draggable="true"
+      :title="tc['操作']"
+      :footer="false"
+      :mask-closable="false"
+      width="700px"
+    >
+      <a-tabs default-active-key="1" style="min-height: 500px" size="small">
+        <a-tab-pane key="1" title="基础字段">
+          <static-form />
+        </a-tab-pane>
+        <a-tab-pane key="2" title="拓展字段">
+          <extends-form />
+        </a-tab-pane>
+      </a-tabs>
+    </a-modal>
   </div>
 </template>
 
@@ -37,13 +58,16 @@ import columns from "./columns";
 import { Message } from "@arco-design/web-vue";
 import { delGoods, listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
-import { useTranslateTable } from "@/hook/useTranslate";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
+import StaticForm from "./static-form.vue";
+import ExtendsForm from "./extends-form.vue";
+import { form } from "./form";
 const watchColumn = useTranslateTable("商品信息", columns);
-
+const t = translate("商品信息");
+const tc = translate("公共模块");
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig([]);
 const tableData = ref([] as Array<Goods>);
-
 function getList() {
   listGoods({
     pageNum: tableConfig.value.current,
@@ -60,7 +84,13 @@ function pageChange(index: number) {
   tableConfig.value.current = index;
   getList();
 }
-
+/**
+ * todo: 新增
+ *
+ * */
+const newAddly = () => {
+  form.value.modal = true;
+};
 async function delByIds() {
   const result = await delGoods(selectedKeys.value);
   if (result.code === 200) {
@@ -68,6 +98,18 @@ async function delByIds() {
     getList();
   }
 }
+
+/**
+ * todo: 编辑
+ *
+ * */
+const editItem = (item: any) => {
+  form.value.modal = true;
+  form.value = {
+    modal: true,
+    ...item,
+  };
+};
 </script>
 
 <style lang="scss" scoped></style>

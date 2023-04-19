@@ -1,21 +1,34 @@
-import { IQueryParams, IResponse, ITableResponse } from '@/interface/http/IAxios'
-import http from '../../config/http'
-import { Goods } from './types'
+import {
+  IQueryParams,
+  IResponse,
+  ITableResponse,
+} from "@/interface/http/IAxios";
+import http from "../../config/http";
+import { Goods } from "./types";
 
 // 查询商品信息列表
 
-export function listGoods(query?: IQueryParams):Promise<ITableResponse<Goods>> {
-    return http.request({
-        url: '/goods/goods/list',
-        method: 'get',
-        params: query
-    })
+export function listGoods(
+  query?: IQueryParams
+): Promise<ITableResponse<Goods>> {
+  return http.request({
+    url: "/goods/goods/list",
+    method: "get",
+    params: query,
+  });
 }
 
 // 删除商品信息
-export function delGoods(goodsId:Array<string>) {
-    return http.request({
-      url: '/goods/goods/' + goodsId,
-      method: 'delete'
-    })
-  }
+export function delGoods(goodsId: Array<string>) {
+  return http.request({
+    url: "/goods/goods/" + goodsId,
+    method: "delete",
+  });
+}
+// 查询商品信息详细
+export function getGoods(goodsId: string): Promise<IResponse<Goods>> {
+  return http.request({
+    url: "/goods/goods/" + goodsId,
+    method: "get",
+  });
+}

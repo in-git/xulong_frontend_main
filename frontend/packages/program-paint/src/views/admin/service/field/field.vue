@@ -1,7 +1,9 @@
 <template>
   <div class="p-16">
     <div class="flex justify-between">
-      <div></div>
+      <div>
+        <a-button @click="addNew" type="primary">新增</a-button>
+      </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
@@ -23,26 +25,83 @@
         current: tableConfig.current,
       }"
     >
-      <template #status="{ index, record }">
+      <template #status="{ record }">
         <a-tag>{{ getStatus(record.status) }}</a-tag>
       </template>
+      <template #optional="{ record }">
+        <a-space>
+          <a-button
+            size="mini"
+            @click="editItem(record)"
+            :disabled="record.isDel === 'N'"
+            shape="circle"
+            ><IconEdit />
+          </a-button>
+        </a-space>
+      </template>
     </a-table>
+    <a-modal
+      v-model:visible="form.modal"
+      :draggable="true"
+      :title="tc['操作']"
+      :footer="false"
+      :mask-closable="false"
+    >
+      <a-form :model="form" @submit="submit">
+        <a-form-item
+          field="fieldCode"
+          :rules="{ required: true, message: tc['校验失败'] }"
+          :label="t['字段代码']"
+        >
+          <a-input
+            allow-clear
+            :max-length="18"
+            v-model="form.fieldCode"
+            show-word-limit
+          />
+        </a-form-item>
+        <a-form-item
+          field="fieldName"
+          :rules="{ required: true, message: tc['校验失败'] }"
+          :label="t['字段名']"
+        >
+          <a-input
+            allow-clear
+            :max-length="18"
+            v-model="form.fieldName"
+            show-word-limit
+          />
+        </a-form-item>
+        <a-form-item>
+          <a-button type="primary" html-type="submit">保存</a-button>
+        </a-form-item>
+      </a-form>
+    </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
-import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
-import { Message } from "@arco-design/web-vue";
+import { Message, ValidatedError } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
-import { delField, listField } from "@/api/service/field/field";
-import { useTranslateTable } from "@/hook/useTranslate";
+import {
+  addField,
+  delField,
+  listField,
+  updateField,
+} from "@/api/service/field/field";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
+import { form } from "./form";
+import { Field } from "@/api/service/field/type";
+import { resetForm } from "@/utils/form";
 const watchColumn = useTranslateTable("商品字段", columns);
-const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
+const t = translate("商品字段");
+const tc = translate("公共模块");
+const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
-const tableData = ref([] as Array<QueueItem>);
+const tableData = ref([] as Array<Field>);
 
 function getList() {
   listField({
@@ -51,6 +110,7 @@ function getList() {
   }).then((res) => {
     tableData.value = res.rows;
     tableConfig.value.total = res.total;
+    console.log(res.rows);
   });
 }
 onMounted(() => {
@@ -64,7 +124,7 @@ function pageChange(index: number) {
 function delByIds() {
   delField(selectedKeys.value).then((res) => {
     if (res.code === 200) {
-      success();
+      success(res.msg);
     }
   });
 }
@@ -75,10 +135,46 @@ function delByIds() {
 const getStatus = (num: number) => {
   return num !== 0 ? "是" : "否";
 };
-function success() {
-  Message.success("成功删除");
+function success(msg: string) {
+  Message.success(msg);
   getList();
+  resetForm(form.value);
 }
+/**
+ * todo:
+ *
+ * */
+const addNew = () => {
+  resetForm(form.value);
+  form.value.modal = true;
+};
+
+/**
+ * todo:保存
+ *
+ * */
+const submit = async (validate: any) => {
+  if (!validate.errors) {
+    if (!form.value.fieldId) {
+      const res = await addField(form.value);
+      success(res.msg);
+    } else {
+      const res = await updateField(form.value);
+      success(res.msg);
+    }
+  }
+};
+
+/**
+ * todo: 编辑
+ *
+ * */
+const editItem = (item: Field) => {
+  form.value = {
+    ...item,
+    modal: true,
+  };
+};
 </script>
 
 <style lang="scss" scoped></style>

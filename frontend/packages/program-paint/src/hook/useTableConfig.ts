@@ -6,6 +6,7 @@ export default (columns: Array<TableColumnData>) => {
     const comTableConfig = computed(() => {
         return getTableConfig().value;
     });
+    const loading=ref(true)
     const initColums = ():any => {
         return columns.map(item => {
             return {
@@ -37,6 +38,7 @@ export default (columns: Array<TableColumnData>) => {
         tableConfig,
         rowSelection,
         selectedKeys,
+        loading,
         initColums
     }
 }

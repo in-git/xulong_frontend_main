@@ -14,6 +14,13 @@ const colums: Array<TableColumnData> = [
   { title: "扩展字段", dataIndex: "expands" },
   { title: "商品ID", dataIndex: "goodsId" },
   { title: "部门ID", dataIndex: "deptId" },
+  {
+    title: "操作",
+    dataIndex: "optional",
+    slotName: "optional",
+    fixed: "right",
+    width: 100,
+  },
 ];
 
-export default colums
+export default colums;
