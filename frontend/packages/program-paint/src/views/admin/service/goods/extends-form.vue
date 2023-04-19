@@ -1,12 +1,12 @@
 <template>
   <div class="filed-list px-16">
-    <a-scrollbar style="height: 400px; overflow: auto">
-      <a-form size="mini" :model="form" @submit="updateItem">
+    <a-scrollbar style="height: 320px; overflow: auto">
+      <a-form size="mini" :model="form" >
         <a-form-item
           field="goodsName"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="item.fieldName"
-          v-for="item in fieldList"
+          v-for="item in form.expands"
         >
           <a-input
             allow-clear
@@ -29,34 +29,26 @@ import { watch } from "vue";
 import { getGoods } from "@/api/service/goods/goods";
 const t = translate("商品信息");
 const tc = translate("公共模块");
-const fieldList = ref([] as Array<any>);
 
-watch(form, async () => {
-  console.log(form.value);
-  const goodsId = form.value.goodsId;
-  if (!goodsId) {
-    console.log("处理空值");
-    listField({
-      pageSize: 100,
-    }).then((res) => {
-      fieldList.value = res.rows;
-    });
-  } else {
-    const goodsInfo = await getGoods(goodsId);
-
-    const { expands } = goodsInfo.data;
-
-    fieldList.value = expands;
-    console.log(expands);
+watch(
+  form,
+  async () => {
+    const goodsId = form.value.goodsId;
+    if (!goodsId) {
+      listField({
+        pageSize: 100,
+      }).then((res) => {
+        form.value.expands = res.rows;
+      });
+    } else {
+      const goodsInfo = await getGoods(goodsId);
+      form.value.expands = goodsInfo.data.expands;
+    }
+  },
+  {
+    immediate: true,
   }
-},{
-  immediate:true
-});
-/**
- * todo:
- *
- * */
-const updateItem = () => {};
+);
 </script>
 
 <style lang="scss" scoped>

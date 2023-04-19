@@ -39,6 +39,7 @@
       :draggable="true"
       :title="t['新建']"
       :footer="false"
+      :mask-closable="false"
     >
       <a-form @submit-success="handleSubmit" :model="form" layout="vertical">
         <a-form-item
@@ -64,14 +65,14 @@
           <a-input v-model="form.stationId" />
         </a-form-item>
         <a-form-item field="stationIp" :label="t['基站IP']">
-          <a-input v-model="form.stationIp" />
+          <a-auto-complete :data="IPData" v-model="form.stationIp" />
         </a-form-item>
         <a-form-item
           field="mac"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['MAC地址']"
         >
-          <a-input v-model="form.mac" />
+          <a-auto-complete :data="MacData" v-model="form.mac" />
         </a-form-item>
         <a-form-item>
           <a-button type="outline" html-type="submit">{{ t["确定"] }}</a-button>
@@ -93,10 +94,12 @@ import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { ADDED_MODE, EDITOR_MODE, columns, form, resetForm } from "./form";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
+import { getResult } from "@/utils/form";
 const watchColumn = useTranslateTable("基站管理", columns);
 const t = translate("基站管理");
 const tc = translate("公共模块");
-
+const IPData = ["192.168.0.164"];
+const MacData = ["46:90:52:5D:32:1E"];
 /**
  * todo:编辑模块
  *
@@ -112,15 +115,13 @@ const editItem = (item: Station) => {
  * todo:提交校验
  *
  * */
-const handleSubmit = (val: any) => {
-  if (form.value.type === ADDED_MODE) {
-    addAStation();
-    form.value.model = false;
+const handleSubmit = async (val: any) => {
+  if (form.value.stationId) {
+    const res = await updateStation(form.value);
+    getResult(res, getList, tableData.value);
   } else {
-    updateStation(form.value).then((res) => {
-      getList();
-      form.value.model = false;
-    });
+    const res = await addStation(form.value);
+    getResult(res, getList, tableData.value);
   }
 };
 /**
@@ -150,11 +151,7 @@ function getList() {
  * todo: 添加基站
  *
  * */
-const addAStation = () => {
-  form.value.type = ADDED_MODE;
-  form.value.model = false;
-  addStation(form.value);
-};
+const addAStation = () => {};
 onMounted(() => {
   getList();
 });

@@ -18,6 +18,7 @@
         field="retailPrice"
         :rules="{ required: true, message: tc['校验失败'] }"
         :label="t['零售价']"
+
       >
         <a-input-number
           allow-clear

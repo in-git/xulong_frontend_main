@@ -67,7 +67,7 @@
             allow-clear
             :max-length="18"
             show-word-limit
-            v-model.number="form.tagCode"
+            v-model="form.tagCode"
           />
         </a-form-item>
         <a-form-item

@@ -1,3 +1,6 @@
+import { IResponse } from "@/interface/http/IAxios";
+import { Message } from "@arco-design/web-vue";
+
 export const generateColumns = (columns: Array<any>) => {
   return columns.map((item) => {
     return {
@@ -24,5 +27,18 @@ export const resetForm = (form: any) => {
     } else {
       form[key] = null;
     }
+  }
+};
+export const getResult = (
+  res: IResponse<string>,
+  list: () => any,
+  form: any
+) => {
+  if (res.code === 200) {
+    Message.success("操作成功");
+    list();
+    resetForm(form);
+  } else {
+    Message.warning("操作失败");
   }
 };

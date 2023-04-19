@@ -34,11 +34,10 @@
       v-model:visible="form.modal"
       :draggable="true"
       :title="tc['操作']"
-      :footer="false"
       :mask-closable="false"
       width="700px"
     >
-      <a-tabs default-active-key="1" style="min-height: 500px" size="small">
+      <a-tabs default-active-key="1" style="min-height: 400px" size="small">
         <a-tab-pane key="1" title="基础字段">
           <static-form />
         </a-tab-pane>
@@ -46,6 +45,9 @@
           <extends-form />
         </a-tab-pane>
       </a-tabs>
+      <template #footer>
+        <a-button @click="submit">保存</a-button>
+      </template>
     </a-modal>
   </div>
 </template>
@@ -56,12 +58,18 @@ import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import columns from "./columns";
 import { Message } from "@arco-design/web-vue";
-import { delGoods, listGoods } from "@/api/service/goods/goods";
+import {
+  addGoods,
+  delGoods,
+  listGoods,
+  updateGoods,
+} from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import StaticForm from "./static-form.vue";
 import ExtendsForm from "./extends-form.vue";
 import { form } from "./form";
+import { getResult, resetForm } from "@/utils/form";
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");
 const tc = translate("公共模块");
@@ -89,6 +97,7 @@ function pageChange(index: number) {
  *
  * */
 const newAddly = () => {
+  resetForm(form.value);
   form.value.modal = true;
 };
 async function delByIds() {
@@ -109,6 +118,19 @@ const editItem = (item: any) => {
     modal: true,
     ...item,
   };
+};
+/**
+ * todo: 保存
+ *
+ * */
+const submit = async () => {
+  if (form.value.goodsId) {
+    const res = await updateGoods(form.value);
+    getResult(res, getList, form.value);
+  } else {
+    const res = await addGoods(form.value);
+    getResult(res, getList, form.value);
+  }
 };
 </script>
 

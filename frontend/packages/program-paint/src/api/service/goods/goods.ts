@@ -32,3 +32,18 @@ export function getGoods(goodsId: string): Promise<IResponse<Goods>> {
     method: "get",
   });
 }
+// 修改商品信息
+export function updateGoods(data:Goods) {
+  return http.request({
+    url: '/goods/goods',
+    method: 'put',
+    data: data
+  })
+}
+export function addGoods(data:Goods) {
+  return http.request({
+    url: '/goods/goods',
+    method: 'post',
+    data: data
+  })
+}

@@ -10,9 +10,9 @@ export const form = ref({
   memberPrice: 0,
   salePrice: 0,
   qrcodeUrl: "",
-  refreshTimes: 0,
+  refreshTimes: "",
   goodsPhoto: "",
   deptId: "",
   createTime: "",
-  expands: null,
+  expands: {} as any,
 });
