@@ -1,6 +1,4 @@
 import { ref } from "vue";
-export const EDITOR_MODE = false;
-export const ADDED_MODE = true;
 export const columns = [
   { title: "基站ID", dataIndex: "stationId" },
   { title: "基站编码", dataIndex: "stationNum" },
@@ -14,9 +12,8 @@ export const columns = [
   { title: "操作", dataIndex: "optional", slotName: "optional" },
 ];
 /* 表单元素 */
-export const form = ref<Station & { model: boolean; type: boolean }>({
+export const form = ref<Station & { model: boolean}>({
   model: false,
-  type: EDITOR_MODE,
   stationId: "",
   stationNum: "",
   stationName: "",
@@ -29,20 +26,3 @@ export const form = ref<Station & { model: boolean; type: boolean }>({
   createTime: "",
   retainSend: 0,
 });
-export const resetForm = () => {
-  form.value = {
-    model: false,
-    type: EDITOR_MODE,
-    stationId: "",
-    stationNum: "",
-    stationName: "",
-    stationIp: "",
-    mac: "",
-    status: "",
-    deptId: "",
-    rangeTag: 0,
-    sendTimes: 0,
-    createTime: "",
-    retainSend: 0,
-  };
-};

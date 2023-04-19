@@ -61,6 +61,8 @@ import { Message } from "@arco-design/web-vue";
 import {
   addGoods,
   delGoods,
+  findGoodsExpandFields,
+  getGoods,
   listGoods,
   updateGoods,
 } from "@/api/service/goods/goods";
@@ -99,6 +101,9 @@ function pageChange(index: number) {
 const newAddly = () => {
   resetForm(form.value);
   form.value.modal = true;
+  findGoodsExpandFields().then((res) => {
+    form.value.expands = res.data;
+  });
 };
 async function delByIds() {
   const result = await delGoods(selectedKeys.value);
@@ -112,11 +117,13 @@ async function delByIds() {
  * todo: 编辑
  *
  * */
-const editItem = (item: any) => {
+const editItem = async (item: Goods) => {
   form.value.modal = true;
+  const res = await getGoods(item.goodsId);
+
   form.value = {
+    ...res.data,
     modal: true,
-    ...item,
   };
 };
 /**

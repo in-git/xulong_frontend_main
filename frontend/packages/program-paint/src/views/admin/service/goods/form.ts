@@ -1,6 +1,7 @@
+import { Goods } from '@/api/service/goods/types';
 import { ref } from "vue";
 
-export const form = ref({
+export const form = ref<Goods&{modal:boolean}>({
   modal: false,
   goodsId: "",
   goodsName: "",

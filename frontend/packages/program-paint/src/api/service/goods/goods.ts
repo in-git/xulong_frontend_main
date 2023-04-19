@@ -47,3 +47,10 @@ export function addGoods(data:Goods) {
     data: data
   })
 }
+// 查询商品扩展字段
+export function findGoodsExpandFields():Promise<IResponse<Array<any>>> {
+  return http.request({
+    url: '/goods/goods/findGoodsExpandFields',
+    method: 'get'
+  })
+}

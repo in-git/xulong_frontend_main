@@ -37,7 +37,7 @@
     <a-modal
       v-model:visible="form.model"
       :draggable="true"
-      :title="t['新建']"
+      :title="t['操作']"
       :footer="false"
       :mask-closable="false"
     >
@@ -56,13 +56,6 @@
           :label="t['基站编码']"
         >
           <a-input v-model="form.stationNum" />
-        </a-form-item>
-        <a-form-item
-          field="stationId"
-          :rules="{ required: true, message: tc['校验失败'] }"
-          :label="t['基站ID']"
-        >
-          <a-input v-model="form.stationId" />
         </a-form-item>
         <a-form-item field="stationIp" :label="t['基站IP']">
           <a-auto-complete :data="IPData" v-model="form.stationIp" />
@@ -92,9 +85,10 @@ import {
 import useTableConfig from "@/hook/useTableConfig";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import { ADDED_MODE, EDITOR_MODE, columns, form, resetForm } from "./form";
+import { columns, form } from "./form";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
+import { resetForm } from "@/utils/form";
 const watchColumn = useTranslateTable("基站管理", columns);
 const t = translate("基站管理");
 const tc = translate("公共模块");
@@ -108,7 +102,6 @@ const editItem = (item: Station) => {
   form.value = {
     ...item,
     model: true,
-    type: EDITOR_MODE,
   };
 };
 /**
@@ -118,10 +111,10 @@ const editItem = (item: Station) => {
 const handleSubmit = async (val: any) => {
   if (form.value.stationId) {
     const res = await updateStation(form.value);
-    getResult(res, getList, tableData.value);
+    getResult(res, getList, form.value);
   } else {
     const res = await addStation(form.value);
-    getResult(res, getList, tableData.value);
+    getResult(res, getList, form.value);
   }
 };
 /**
@@ -129,8 +122,7 @@ const handleSubmit = async (val: any) => {
  *
  * */
 const openModal = () => {
-  resetForm();
-  form.value.type = ADDED_MODE;
+  resetForm(form.value);
   form.value.model = true;
 };
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
@@ -147,14 +139,6 @@ function getList() {
   });
 }
 
-/**
- * todo: 添加基站
- *
- * */
-const addAStation = () => {};
-onMounted(() => {
-  getList();
-});
 function pageChange(index: number) {
   tableConfig.value.current = index;
   getList();
@@ -163,14 +147,13 @@ function pageChange(index: number) {
 function delByIds() {
   delStation(selectedKeys.value).then((res) => {
     if (res.code === 200) {
-      success();
+      getResult(res, getList, form.value);
     }
   });
 }
-
-function success() {
+onMounted(() => {
   getList();
-}
+});
 </script>
 
 <style lang="scss" scoped></style>
