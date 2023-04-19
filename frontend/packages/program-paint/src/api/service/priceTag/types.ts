@@ -1,9 +1,9 @@
 export interface Tag {
   tagId: string;
   tagCode: string;
-  goodsId: string;
+  goodsId: string ;
   templateId: string;
-  mac: string | null;
+  mac: string;
   tagResolution: string;
   stationId: string;
   tagColor: string;
@@ -20,6 +20,7 @@ export interface Tag {
   power: number;
   rate: number;
   fwVersion: string;
+  type: string;
   deptId: string;
   stationName: string;
   stationNum: string;
@@ -28,4 +29,5 @@ export interface Tag {
   resolutionDesc: string;
   resolutionWidth: number;
   resolutionHeight: number;
+  vlast: number;
 }

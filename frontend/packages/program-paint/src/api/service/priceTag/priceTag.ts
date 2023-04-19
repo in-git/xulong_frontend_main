@@ -17,3 +17,11 @@ export function delPriceTag(tagId:Array<string>):Promise<IResponse> {
     method: "delete",
   });
 }
+// 修改价签管理
+export function updatePriceTag(data:Partial<Tag>) {
+  return http.request({
+    url: "/priceTag/priceTag",
+    method: "put",
+    data,
+  });
+}

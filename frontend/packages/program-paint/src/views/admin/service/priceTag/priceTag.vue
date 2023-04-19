@@ -5,6 +5,13 @@
         <a-button type="primary" @click="openModal">新增</a-button>
       </div>
       <div>
+        <a-input-search
+          @search="search"
+          search-button
+          v-model="tagCode"
+        ></a-input-search>
+      </div>
+      <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -19,17 +26,17 @@
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
-      row-key="tagId"
+      row-key="tagCode"
       :pagination="{
         pageSize: tableConfig.pageSize,
         total: tableConfig.total,
         current: tableConfig.current,
       }"
     >
-      <template #imgSrc="{  record }">
+      <template #imgSrc="{ record }">
         <a-image :src="record.imgSrc" width="100" height="45"></a-image>
       </template>
-      <template #tagCode="{record }">
+      <template #tagCode="{ record }">
         <a-typography-paragraph copyable>
           {{ record.tagCode }}
         </a-typography-paragraph>
@@ -38,7 +45,7 @@
         <a-tag>{{ getBindMode(record.bindMode) }}</a-tag>
       </template>
       <template #optional="{ record }">
-        <a-button size="mini" @click="updateTag(record)">更新</a-button>
+        <a-button size="mini" @click="openFormModal(record)">更新</a-button>
       </template>
     </a-table>
 
@@ -49,16 +56,21 @@
       :title="t['新建']"
       :footer="false"
     >
-      <a-form :model="form" layout="vertical">
+      <a-form :model="form" layout="vertical" @submit="updateTag">
         <a-form-item
-          field="stationId"
-          :rules="{ required: true, message: tc['校验失败'] }"
-          :label="t['基站ID']"
+          field="tagCode"
+          :rules="{ required: true, length: 18, message: tc['校验失败'] }"
+          :label="t['价签编码']"
         >
-          <a-input v-model="form.tagId" />
+          <a-input
+            allow-clear
+            :max-length="18"
+            show-word-limit
+            v-model.number="form.tagCode"
+          />
         </a-form-item>
         <a-form-item
-          field="stationId"
+          field="tagResolution"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['价签分辨率']"
         >
@@ -68,14 +80,11 @@
           ></a-select>
         </a-form-item>
         <a-form-item
-          field="stationId"
+          field="stationNum"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['选取基站']"
         >
           <a-select :options="stationList" v-model="form.stationNum"></a-select>
-        </a-form-item>
-        <a-form-item field="stationId" :label="t['备注']">
-          <a-textarea v-model="form.remark" />
         </a-form-item>
         <a-form-item :label="t['绑定模式']">
           <a-switch v-model="form.bindMode"></a-switch>
@@ -94,13 +103,18 @@ import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns, form, resetForm } from "./form";
 import { Tag } from "@/api/service/priceTag/types";
-import { listPriceTag, delPriceTag } from "@/api/service/priceTag/priceTag";
+import {
+  listPriceTag,
+  delPriceTag,
+  updatePriceTag,
+} from "@/api/service/priceTag/priceTag";
 import { Message, SelectOption } from "@arco-design/web-vue";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { listResolution } from "@/api/service/device/device";
 import { listStation } from "@/api/service/station/station";
 const t = translate("价签管理");
 const tc = translate("公共模块");
+const tagCode = ref();
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
@@ -128,23 +142,30 @@ function getList() {
   listPriceTag({
     pageNum: tableConfig.value.current,
     pageSize: tableConfig.value.pageSize,
+    tagCode: tagCode.value,
   }).then((res) => {
     tableData.value = res.rows;
     tableConfig.value.total = res.total;
-    console.log(res);
   });
 }
+/**
+ * todo:
+ *
+ * */
+const search = () => {
+  getList();
+};
+
 onMounted(() => {
+  tableConfig.value.current = 1;
   getList();
 });
 function pageChange(index: number) {
   tableConfig.value.current = index;
   getList();
 }
-function updateTag(tag: Tag) {
-  console.log(tag);
-
-  form.value = tag as any;
+function openFormModal(tag: Tag) {
+  form.value = { ...tag, modal: true };
   form.value.modal = true;
 }
 async function delByIds() {
@@ -154,7 +175,16 @@ async function delByIds() {
     getList();
   }
 }
-
+/**
+ * todo:
+ *
+ * */
+const updateTag = async () => {
+  const res = await updatePriceTag(form.value);
+  console.log(res);
+  resetForm();
+  getList();
+};
 /* 打开模态框 */
 const openModal = () => {
   resetForm();
