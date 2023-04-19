@@ -10,7 +10,7 @@ export const columns: Array<TableColumnData> = [
   },
   { title: "基站名称", dataIndex: "stationName" },
   { title: "模板", dataIndex: "templateName", width: 160 },
-  { title: "价签编码", dataIndex: "tagCode" },
+  { title: "价签编码", dataIndex: "tagCode",width:220,slotName:"tagCode" },
   { title: "价签颜色", dataIndex: "tagColor" },
   { title: "绑定模式", dataIndex: "bindMode", slotName: "bindMode" },
   { title: "最近更新时间", dataIndex: "lastUpdateTime" },

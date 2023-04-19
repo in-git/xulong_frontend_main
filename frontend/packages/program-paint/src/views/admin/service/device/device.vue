@@ -1,7 +1,9 @@
 <template>
   <div>
     <div class="p-16 flex justify-between tag-header">
-      <div class="text-14 text-bold">下发列表</div>
+      <div class="text-14 text-bold">
+        下发列表 <a-tag>{{ query.pageSize* query.pageNum  }}/ {{ query.total }}</a-tag>
+      </div>
       <div>
         <a-input-search
           button-text="搜索"
@@ -11,11 +13,11 @@
         />
       </div>
       <a-button-group>
-        <a-button>
+        <a-button @click="prePage">
           <icon-left />
           上一页
         </a-button>
-        <a-button type="primary">
+        <a-button type="primary" @click="nextPage">
           下一页
           <icon-right />
         </a-button>
@@ -29,7 +31,6 @@
         :key="key"
         @dblclick="bind(item)"
         class="cursor-pointer"
-
       >
         <template #extra>
           <a-button size="mini" type="outline" @click="bind(item)">
@@ -37,7 +38,7 @@
           </a-button>
         </template>
         <template #cover>
-          <div class="text-center py-8" style="background-color: #F8F8F8;">
+          <div class="text-center py-8" style="background-color: #f8f8f8">
             <a-image
               alt="暂无图片，或者下发失败"
               :src="item.imgSrc"
@@ -92,7 +93,6 @@
 <script setup lang="ts">
 import { listPriceTag } from "@/api/service/priceTag/priceTag";
 import { Tag } from "@/api/service/priceTag/types";
-import { IQueryParams } from "@/interface/http/IAxios";
 import { onMounted } from "vue";
 import { ref } from "vue";
 import Dispatch from "./dispatch.vue";
@@ -100,10 +100,28 @@ import { form } from "./form";
 
 const showDispatchUI = ref(false);
 const tagList = ref<Array<Tag>>([]);
-const query = ref<Partial<Tag | IQueryParams>>({
+const query = ref({
   tagCode: "",
   pageSize: 20,
+  pageNum: 1,
+  total: 0,
 });
+const nextPage = () => {
+  const pages = Math.ceil(query.value.total / 20);
+
+  if (query.value.pageNum < pages) {
+    tagList.value = [];
+    query.value.pageNum += 1;
+    getTagList();
+  }
+};
+const prePage = () => {
+  if (query.value.pageNum >= 2) {
+    query.value.pageNum--;
+    tagList.value = [];
+    getTagList();
+  }
+};
 onMounted(() => {
   getTagList();
 });
@@ -120,10 +138,9 @@ const bind = (item: Tag) => {
  *
  * */
 const getTagList = () => {
-  console.log(query.value);
-
   listPriceTag(query.value).then((res) => {
     tagList.value = res.rows;
+    query.value.total = res.total;
   });
 };
 </script>

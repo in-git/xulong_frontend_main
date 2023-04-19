@@ -8,6 +8,7 @@ export const columns: Array<TableColumnData> = [
   {
     title: "预览图",
     dataIndex: "imgSrc",
+    slotName: "imgSrc",
   },
   // {
   //   title: "缩放",

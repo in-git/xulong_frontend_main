@@ -1,68 +1,98 @@
 <template>
   <div class="template-list">
-    <a-card>
-      <template #title>
-        <div class="card-header">
-          模板列表 <a-tag>{{ form.resolutionDesc }}</a-tag>
-        </div>
-      </template>
-      <template #extra>
-        <a-button-group size="mini">
-          <a-button>
-            <icon-left />
-            上一页
-          </a-button>
-          <a-button type="primary">
-            下一页
-            <icon-right />
-          </a-button>
-        </a-button-group>
-      </template>
-      <ul class="grid-list">
-        <li
-          v-for="item in templateList"
-          class="cursor-pointer p-4"
-          :class="{ active: form.templateId === item.templateId }"
-          @click="selectItem(item)"
-        >
-          <a-image
-            alt="dessert"
-            :src="item.imgSrc"
-            width="100%"
-            height="100px"
-            :preview="false"
-            :description="item.templateName"
+    <a-spin :loading="loading">
+      <a-card>
+        <template #title>
+          <div class="card-header">
+            <span>模板列表</span> <a-tag>{{ form.resolutionDesc }}</a-tag>
+            <a-tag>
+              {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
+            </a-tag>
+          </div>
+        </template>
+        <template #extra>
+          <a-button-group size="mini">
+            <a-button @click="prePage">
+              <icon-left />
+              上一页
+            </a-button>
+            <a-button type="primary" @click="nextPage">
+              下一页
+              <icon-right />
+            </a-button>
+          </a-button-group>
+        </template>
+        <ul class="grid-list">
+          <li
+            v-for="item in templateList"
+            class="cursor-pointer p-4"
+            :class="{ active: form.templateId === item.templateId }"
+            @click="selectItem(item)"
           >
-          </a-image>
-        </li>
-      </ul>
-    </a-card>
+            <a-image
+              alt="dessert"
+              :src="item.imgSrc"
+              width="100%"
+              height="100px"
+              :preview="false"
+              :description="item.templateName"
+            >
+            </a-image>
+          </li>
+        </ul>
+      </a-card>
+    </a-spin>
   </div>
 </template>
 
 <script setup lang="ts">
 import { listTemplate } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
-import { watch } from "vue";
 import { ref } from "vue";
 import { form } from "./form";
 import { clickTplPreviewWithGoods } from "@/api/service/device/device";
 import { Message } from "@arco-design/web-vue";
+import { onMounted } from "vue";
+import { watch } from 'vue';
 
 const templateList = ref<Array<ITemplate>>([]);
+const loading = ref(true);
+const query = ref({
+  pageSize: 20,
+  templateId: "",
+  pageNum: 1,
+  total: 0,
+  templateResolution: "",
+});
+watch(form,()=>{
+  query.value.templateResolution = form.value.tagResolution ?? "";
+  getList();
+})
+const getList = () => {
+  loading.value = true;
+  listTemplate(query.value).then((res) => {
+    templateList.value = res.rows;
+    query.value.total = res.total;
+    loading.value = false;
+  });
+};
+const prePage = () => {
+  if (query.value.pageNum >= 2) {
+    query.value.pageNum--;
+    templateList.value = [];
+    getList();
+  }
+};
+const nextPage = () => {
+  const pages = Math.ceil(query.value.total / query.value.pageSize);
+  console.log(pages > query.value.pageNum);
 
-watch(
-  form,
-  () => {
-    listTemplate({
-      pageSize: 20,
-      templateId: form.value.templateId,
-    }).then((res) => {
-      templateList.value = res.rows;
-    });
-  },
-  { immediate: true }
-);
+  if (query.value.pageNum < pages) {
+    templateList.value = [];
+    query.value.pageNum++;
+    getList();
+  }
+};
 /**
  * todo:
  *

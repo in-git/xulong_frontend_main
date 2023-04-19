@@ -26,11 +26,16 @@
         current: tableConfig.current,
       }"
     >
-      <template #imgSrc="{ rowIndex, record }">
+      <template #imgSrc="{  record }">
         <a-image :src="record.imgSrc" width="100" height="45"></a-image>
       </template>
-      <template #bindMode="{ rowIndex, record }">
-        <a-switch disabled v-model:model-value="record.bindMode"></a-switch>
+      <template #tagCode="{record }">
+        <a-typography-paragraph copyable>
+          {{ record.tagCode }}
+        </a-typography-paragraph>
+      </template>
+      <template #bindMode="{ record }">
+        <a-tag>{{ getBindMode(record.bindMode) }}</a-tag>
       </template>
       <template #optional="{ record }">
         <a-button size="mini" @click="updateTag(record)">更新</a-button>
@@ -154,6 +159,10 @@ async function delByIds() {
 const openModal = () => {
   resetForm();
   form.value.modal = true;
+};
+
+const getBindMode = (flag: boolean) => {
+  return flag ? "自动" : "手动";
 };
 </script>
 
