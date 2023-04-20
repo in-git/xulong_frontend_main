@@ -8,18 +8,18 @@ import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptBarCode;
 import com.vanvov.modules.common.domain.EptQrCode;
 import com.vanvov.modules.common.domain.EptTemplateBytes;
+import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
+import org.bytedeco.ffmpeg.global.avcodec;
 import org.bytedeco.javacv.FFmpegFrameGrabber;
-import org.bytedeco.javacv.Frame;
-import org.bytedeco.javacv.FrameGrabber;
-import org.bytedeco.javacv.Java2DFrameConverter;
+import org.bytedeco.javacv.FFmpegFrameRecorder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -34,10 +34,12 @@ import java.util.stream.Collectors;
 public final class ImageDrawUtils {
     private static final Logger log = LoggerFactory.getLogger(ImageDrawUtils.class);
     /**
-     * 图片格式
+     * 位图默认格式
      */
     public final static String IMAGE_FORMAT = "bmp";
-
+    /**
+     * RGB图片默认格斯
+     */
     public final static String IMAGE_JPEG_FORMAT = "jpeg";
 
     /**
@@ -136,25 +138,52 @@ public final class ImageDrawUtils {
                 eptTemplateBytes.add(new EptTemplateBytes(attribute, shape));
                 continue;
             }
-            // TODO 视频处理
+            // 根据视频大小绘制一张黑底白字图
             if ("video".equalsIgnoreCase(type)) {
-                String img = attribute.getImg();
-                if (StrUtils.isURL(img)) {
-                    String[] strings = img.split("/");
-                    String fVideo = VanvConfig.getCommonPath() + "/" + strings[strings.length - 1];
-                    // 抽帧
-                    try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(new FileInputStream(fVideo)); Java2DFrameConverter converter = new Java2DFrameConverter()) {
+                attribute.setText("VIDEO");
+                attribute.setBgColor("black");
+                attribute.setTextColor("white");
+                attribute.setPosition("flex-s");
+                attribute.setBold(true);
+                attribute.setFontSize(String.valueOf(attribute.getHeight() / 4));
+                BufferedImage text = ImageUtils.drawText(attribute);
+                if (text == null) continue;
+                eptTemplateBytes.add(new EptTemplateBytes(attribute, text));
+                // 读取视频
+                String vURL = attribute.getImg();
+                if (StrUtils.isURL(vURL)) {
+                    final String format = "mp4";
+                    // 原视频路径
+                    String[] strings = vURL.split("/");
+                    // 视频文件名
+                    String filename = strings[strings.length - 1];
+                    // 存储到价签路径
+                    String output = VanvConfig.getTemplateTagPath() + "/" + FileUtils.prefixName(filename) + "." + format;
+                    // 读取文件名
+                    try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(new URL(vURL)); FFmpegFrameRecorder recorder = new FFmpegFrameRecorder(output, attribute.getWidth(), attribute.getHeight(), ff.getAudioChannels())) {
+                        // 异步转码
                         ff.start();
-                        int frames = ff.getLengthInFrames();
-                        // 抽取中间帧
-                        ff.setVideoFrameNumber(frames % 8);
-                        Frame frame = ff.grabImage();
-                        BufferedImage video = converter.convert(frame);
-                        // 图片缩放
-                        video = ImageUtils.imageScale(video, attribute.getWidth(), attribute.getHeight(), maxSize);
-                        eptTemplateBytes.add(new EptTemplateBytes(attribute, video));
+                        recorder.setVideoCodec(avcodec.AV_CODEC_ID_H264);
+                        recorder.setFormat(format);
+                        recorder.setFrameRate(ff.getFrameRate());
+                        recorder.setVideoBitrate(ff.getVideoBitrate());
+                        recorder.setAspectRatio(ff.getAspectRatio());
+                        recorder.setAudioBitrate(ff.getAudioBitrate());
+                        recorder.setAudioOptions(ff.getAudioOptions());
+                        recorder.setSampleRate(ff.getSampleRate());
+                        recorder.setAudioCodec(avcodec.AV_CODEC_ID_AAC);
+                        recorder.start();
+                        // 转码
+                        org.bytedeco.javacv.Frame frame;
+                        do {
+                            frame = ff.grabFrame();
+                            recorder.record(frame);
+                        } while (frame != null);
+                        recorder.stop();
+                        recorder.release();
                         ff.stop();
-                    } catch (FileNotFoundException | FrameGrabber.Exception e) {
+                        ff.release();
+                    } catch (IOException e) {
                         log.error("CUT VIDEO:", e);
                     }
                 }

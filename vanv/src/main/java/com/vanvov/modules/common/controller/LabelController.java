@@ -4,12 +4,14 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.Constants;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptCanvas;
 import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.service.IModuleService;
+import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import lombok.RequiredArgsConstructor;
@@ -98,10 +100,13 @@ public class LabelController {
                 iUrl = iUrl.replace(pictureName, "CUT_" + pictureName);
                 pictureName = "CUT_" + pictureName;
                 ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getTemplateTagPath() + "/" + pictureName));
-
+                // 原地址
                 String vUrl = attr.getImg();
                 String[] vStrings = vUrl.split("/");
-
+                String filename = FileUtils.prefixName(vStrings[vStrings.length - 1]) + ".mp4";
+                //重新定向视频地址
+                vUrl = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile()) + "/" + filename;
+                // 新地址
                 video.put("X", attr.getX());
                 video.put("Y", attr.getY());
                 video.put("Width", attr.getWidth());
