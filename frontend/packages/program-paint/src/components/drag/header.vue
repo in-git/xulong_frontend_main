@@ -5,7 +5,9 @@
         <x-icon :name="icon" v-if="icon"></x-icon>
         <span>{{ title }}</span>
       </div>
-      <x-icon light bg pointer name="x-lg" @click="$emit('onClose')"></x-icon>
+      <a-button size="mini" @click="$emit('onClose')" shape="circle">
+        <IconClose />
+      </a-button>
     </div>
   </div>
 </template>
