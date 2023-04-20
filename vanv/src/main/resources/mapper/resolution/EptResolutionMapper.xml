@@ -8,13 +8,14 @@
         <result property="height" column="height"/>
         <result property="description" column="description"/>
         <result property="dpi" column="dpi"/>
+        <result property="mode" column="mode"/>
         <result property="scale" column="scale"/>
         <result property="toRotate" column="rotate"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptResolution_Column_List">
         resolution_id
-        , width , height , description , dpi , scale , rotate , create_by , create_time , update_by ,
+        , width , height , description , dpi , mode , scale , rotate , create_by , create_time , update_by ,
         update_time
     </sql>
     <!-- 列表查询-->

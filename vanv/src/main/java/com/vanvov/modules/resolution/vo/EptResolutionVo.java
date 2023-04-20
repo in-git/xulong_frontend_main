@@ -67,12 +67,20 @@ public class EptResolutionVo extends PramsVo implements Serializable {
     private String description;
 
     /**
-     * 价签DPI
+     * 尺寸DPI
      */
-    @ApiModelProperty("价签DPI")
+    @ApiModelProperty("DPI")
     @FieldExecuteAttr
-    @ExcelProperty("价签DPI")
+    @ExcelProperty("DPI")
     private Integer dpi;
+
+    /**
+     * 颜色模式 (0：单色 1：全彩)
+     */
+    @ApiModelProperty("颜色模式")
+    @FieldExecuteAttr
+    @ExcelProperty("颜色模式")
+    private String mode;
 
     /**
      * 缩放尺寸

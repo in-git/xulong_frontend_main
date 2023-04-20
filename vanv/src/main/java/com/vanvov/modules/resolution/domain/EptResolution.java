@@ -54,6 +54,11 @@ public class EptResolution implements Serializable {
     private Integer dpi;
 
     /**
+     * 颜色模式
+     */
+    private String mode;
+
+    /**
      * 尺寸描述
      */
     private String description;

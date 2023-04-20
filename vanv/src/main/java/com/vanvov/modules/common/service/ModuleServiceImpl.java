@@ -341,7 +341,7 @@ public class ModuleServiceImpl implements IModuleService {
                 for (EptPriceTag tag : entry.getValue()) {
                     String uri = pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), tag.getTagId(), ImageDrawUtils.IMAGE_JPEG_FORMAT, cache, VanvConfig.getProfile());
                     //TODO 设置预览图片，更新修改标志
-                    LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<EptPriceTag>().set(EptPriceTag::getVLast, tag.getVLast() + 1).set(EptPriceTag::getImgSrc, uri).eq(EptPriceTag::getTagId, tag.getTagId());
+                    LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<EptPriceTag>().set(EptPriceTag::getNLast, tag.getNLast() + 1).set(EptPriceTag::getImgSrc, uri).eq(EptPriceTag::getTagId, tag.getTagId());
                     if (priceTagMapper.update(null, wrapper) == 0) {
                         log.error("RGB [{}] 更新失败", tag.getTagCode());
                     }
@@ -359,7 +359,7 @@ public class ModuleServiceImpl implements IModuleService {
     @Override
     public List<EptPriceTag> relationTagList(SFunction<EptPriceTag, ?> column, Object val) {
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getTagResolution, EptPriceTag::getVLast).eq(column, val);
+        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getTagResolution, EptPriceTag::getNLast).eq(column, val);
         List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
         return tags == null ? new ArrayList<>() : tags;
     }

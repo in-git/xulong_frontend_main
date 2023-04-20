@@ -221,14 +221,9 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     private String fwVersion;
 
     /**
-     * 价签类型
-     */
-    private String type;
-
-    /**
      * 最后刷新版本
      */
-    private Integer vLast;
+    private Integer nLast;
 
     /**
      * 门店

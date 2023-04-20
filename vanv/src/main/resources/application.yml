@@ -7,7 +7,7 @@ vanv:
   # 版权年份
   copyrightYear: 2023
   # 使用相对路径,兼容windows和linux
-  profile: /home/epts
+  profile: /sunlux/epts
   # 获取ip地址开关
   addressEnabled: true
 
@@ -286,7 +286,7 @@ mqtt:
   url: tcp://@remote.ipv4@:1883
   clientId: ${random.value}
   username: admin
-  password: 123456
+  password: @mqtt.pwd@
   topic: '/epts/c2s/#'
 
 # 多语言解析预定义

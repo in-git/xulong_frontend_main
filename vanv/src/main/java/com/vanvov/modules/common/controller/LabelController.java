@@ -60,7 +60,7 @@ public class LabelController {
         data.put("Nlast", nlast);
         iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagCode, id).update();
         EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, id).one();
-        if (tag != null && !tag.getVLast().equals(nlast)) {
+        if (tag != null && !tag.getNLast().equals(nlast)) {
 
             EptTemplateJson template = moduleService.readCacheTemplate(tag.getTemplateId());
             EptCanvas canvas = template.getStage();
@@ -134,7 +134,7 @@ public class LabelController {
             picture.put("PictureName", pictureName);
             picture.put("PictureMD5", "");
             data.put("LabelPicture", picture);
-            data.put("Nlast", tag.getVLast());
+            data.put("Nlast", tag.getNLast());
 
         }
         object.put("Data", data.toJSONString());
