@@ -47,17 +47,10 @@ const save = async () => {
     stage: stageConfig.value,
     templateList: shapeList.value,
   };
-  if (stageConfig.value.templateId) {
-    const result = await saveTpl(params);
+  const result = await saveTpl(params);
     if (result.code === 200) {
       Message.success("操作成功");
     }
-  } else {
-    const result = await addTpl(params);
-    if (result.code === 200) {
-      Message.success("操作成功");
-    }
-  }
   /* 添加 */
 };
 /**

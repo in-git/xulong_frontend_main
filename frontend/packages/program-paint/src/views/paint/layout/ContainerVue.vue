@@ -8,7 +8,12 @@
           <SidebarVue />
         </template>
         <template #second>
-          <a-split v-model:size="right" class="w-100 h-100 relative" :max="1200" :min="800">
+          <a-split
+            v-model:size="right"
+            class="w-100 h-100 relative"
+            :max="1200"
+            :min="800"
+          >
             <template #first>
               <!-- 图层区域 -->
               <ContentVue class="h-100" />
@@ -65,6 +70,7 @@ const loadTemplate = async () => {
     var { templateData } = templateInfo.data;
     shapeList.value = JSON.parse(templateData).templateList;
     stageConfig.value = JSON.parse(templateData).stage;
+    stageConfig.value.templateId = id;
   } else {
     /* 加载本地模板 */
     if (resolutionlist.value.length === 0) return;
