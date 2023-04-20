@@ -30,8 +30,8 @@ import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import { onMounted, ref } from "vue";
 import { previewTpl, saveTpl } from "@/api/service/template/template";
-import { toast } from "@/plugins/toast";
 import { previewImageSrc } from "./bus";
+import { Message } from '@arco-design/web-vue';
 
 const loading = ref(true);
 onMounted(() => {
@@ -47,7 +47,7 @@ const save = async () => {
     templateList: shapeList.value,
   });
   if (result.code === 200) {
-    toast("成功添加");
+    Message.success("操作成功")
   }
 };
 /**

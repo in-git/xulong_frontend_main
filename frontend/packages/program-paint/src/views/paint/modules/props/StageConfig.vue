@@ -51,22 +51,19 @@
     </x-collapse>
 
     <x-collapse title="辅助功能配置" expand class="px-16">
-      <x-list-item>
+      <x-list-item class="flex justify-between">
         <!-- 是否显示标尺 -->
-        <x-checkbox
-          title="标尺"
-          v-model:value="stageConfig.showRule"
-        ></x-checkbox>
+        <a-checkbox v-model="stageConfig.showRule">
+          <span class="text-12 text-999">标尺</span>
+        </a-checkbox>
         <!-- 显示坐标信息 -->
-        <x-checkbox
-          title="辅助线"
-          v-model:value="stageConfig.showSubline"
-        ></x-checkbox>
+        <a-checkbox v-model="stageConfig.showSubline">
+          <span class="text-12 text-999">辅助线</span>
+        </a-checkbox>
         <!-- 镂空手柄 -->
-        <x-checkbox
-          title="镂空手柄"
-          v-model:value="stageConfig.ghostHandle"
-        ></x-checkbox>
+        <a-checkbox v-model="stageConfig.ghostHandle"
+          ><span class="text-12 text-999">镂空手柄</span>
+        </a-checkbox>
       </x-list-item>
     </x-collapse>
 
@@ -101,13 +98,10 @@ import {
   setPerfectScale,
   setStageSize,
   stageConfig,
-} from "@/data/bus/stage"
-import {
-  colorList,
-  deviceColorList,
-} from "@/data/system/selection";
-import { resolutionlist } from '@/views/paint/layout/init';
-import {   watch } from "vue";
+} from "@/data/bus/stage";
+import { colorList, deviceColorList } from "@/data/system/selection";
+import { resolutionlist } from "@/views/paint/layout/init";
+import { watch } from "vue";
 
 /* 对输入的宽度进行校验 */
 const changeWidth = (value: number) => {

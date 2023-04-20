@@ -120,11 +120,11 @@ import {
   updateFile,
 } from "@/api/service/utils";
 import { RedisEnum } from "@/data/system/redis.enum";
-import { toast } from "@/plugins/toast";
 import { getNickname } from '@/store/modules/user/utils';
 import { isJson, useUploadFile } from "@/utils/file";
 import { isImage } from "@/utils/reg";
 import { copyText, formatDate } from "@/utils/utils";
+import { Message } from '@arco-design/web-vue';
 import { nextTick, onMounted, onUnmounted, ref } from "vue";
 enum MessageType {
   TEXT = "TEXT",
@@ -137,7 +137,7 @@ enum MessageType {
  * */
 const copy = (text: string) => {
   copyText(text);
-  toast("成功复制");
+ Message.success("成功复制")
 };
 /**
  * todo: 添加消息
