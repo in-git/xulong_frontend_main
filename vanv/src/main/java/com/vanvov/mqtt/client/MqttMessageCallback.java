@@ -1,6 +1,7 @@
 package com.vanvov.mqtt.client;
 
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONException;
 import com.alibaba.fastjson.JSONObject;
 import com.vanvov.mqtt.service.MqttMessageHandler;
 import com.vanvov.mqtt.service.MqttMessageHandlerFactory;
@@ -46,9 +47,13 @@ public class MqttMessageCallback implements MqttCallbackExtended {
         String msg = new String(payload);
 
         log.debug("topic:{}; message:{}", topic, msg);
-
-        JSONObject object = JSON.parseObject(msg);
-
+        JSONObject object;
+        try {
+            object = JSON.parseObject(msg);
+        } catch (JSONException e) {
+            log.error("JSON_PARSE_ERROR: {}", msg);
+            return;
+        }
         String action = object.getString("action");
         MqttMessageHandler handler = MqttMessageHandlerFactory.getHandler(action);
 
