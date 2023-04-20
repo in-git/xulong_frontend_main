@@ -2,14 +2,14 @@ export interface Goods {
   goodsId: string;
   goodsName: string;
   barCode: string;
-  salesUnit: null | string;
+  salesUnit: string;
   retailPrice: number;
-  memberPrice: null | number;
-  salePrice: null | number;
-  qrcodeUrl: null | string;
+  memberPrice: number;
+  salePrice: number;
+  qrcodeUrl:  string;
   refreshTimes: string;
-  goodsPhoto: null | string;
+  goodsPhoto:  string;
   deptId: string;
   createTime: string;
-  expands: null | any; // 或具体定义 expends 的结构
+  expands:  any; // 或具体定义 expends 的结构
 }

@@ -55,8 +55,7 @@
 </template>
 
 <script setup lang="ts">
-import { previewBarCode, previewQrCode } from "@/api/service/utils";
-import { IColor } from "@/interface/shape/IStage";
+import { previewQrCode } from "@/api/service/utils";
 import { colorList } from "@/data/system/selection";
 import { currentShape } from "@/data/bus/shapes";
 

@@ -60,7 +60,7 @@ export function dithered(data: dithered) {
 }
 const uploadURL=`/v2/sys/api/upload`
 /* 上传文件 */
-export function updateFile(file: File,url: string=uploadURL, ): Promise<IResponse> {
+export function updateFile(file: File,url: string=uploadURL, ): Promise<IResponse<any>> {
     var formData = new FormData()
     formData.append("file", file)
     return Axios.post(import.meta.env.VITE_BASEURL + url, formData, {
