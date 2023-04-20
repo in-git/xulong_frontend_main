@@ -7,17 +7,10 @@
         <x-icon name="list"></x-icon>
         <span>商品列表[{{ goods.total }}]</span>
       </div>
-      <div>
-        <x-icon
-          name="arrow-left-right"
-          pointer
-          v-tooltip.left="'随机'"
-        ></x-icon>
-      </div>
     </div>
     <ul class="mt-8 list-container px-16 flex-1">
       <li
-        class="px-16 mb-1"
+        class="px-16 mb-4 py-2"
         v-for="item in goods.list"
         :class="{ active: active == item }"
         @click="selectItem(item)"
@@ -80,7 +73,6 @@ const selectItem = async (item: any) => {
   }
   li {
     line-height: $item-height;
-    height: $item-height;
     border-radius: 4px;
     cursor: pointer;
     &:hover {

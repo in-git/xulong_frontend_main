@@ -14,7 +14,6 @@
         <div class="tab-content">
           <!-- 基础配置 -->
           <TextBaseConfig />
-          <TextServiceConfig />
         </div>
       </div>
       <!-- 当前不是字体组件 -->
@@ -27,7 +26,6 @@
 import { currentShape } from "@/data/bus/shapes";
 import { textPlugin } from ".";
 import TextBaseConfig from "./text-advance/TextBaseConfig.vue";
-import TextServiceConfig from "./text-advance/TextServiceConfig.vue";
 </script>
 
 <style lang="scss" scoped>
