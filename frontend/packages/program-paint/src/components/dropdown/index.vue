@@ -82,6 +82,7 @@ export default {
   height: $item-height;
   line-height: $item-height;
   border: 1px solid transparent;
+  z-index: 20;
   .drop-header {
     border-bottom: 1px solid #ddd;
   }
@@ -91,12 +92,14 @@ export default {
   }
   /* 下拉列表 */
   ul {
+    z-index: 20;
     background-color: #111;
     border: 1px solid #eee;
     width: 160%;
     left: -40%;
     border-radius: $radius-small;
     top: calc(100% + 12px);
+
     li {
       color: white;
       line-height: 32px;

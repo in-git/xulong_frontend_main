@@ -8,7 +8,8 @@ import { fullscreenLoading } from '@/plugins/fullscreen-loading';
 import { getTemplate } from '@/api/service/template/template';
 import { nanoid } from 'nanoid';
 import { useRoute } from 'vue-router';
-export const resolutionlist = ref([] as any)
+import { IResolution } from '@/api/service/resolution/resolution';
+export const resolutionlist = ref([] as Array<IResolution>)
 /**
  * todo: 加载价签尺寸列表
  *

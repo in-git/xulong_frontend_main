@@ -1,6 +1,9 @@
 <template>
   <div class="x-collapse pt-4 pb-8">
-    <div class="flex justify-between header align-center" @click="show = !show">
+    <div
+      class="flex justify-between header mb-8 align-center"
+      @click="show = !show"
+    >
       <span>
         <x-icon :name="icon" v-if="icon"></x-icon>
         <span :class="[{ active: show }, 'text-12']">{{ title }}</span>
@@ -15,7 +18,7 @@
       ></x-switch-icon>
     </div>
     <!--  -->
-    <div v-if="show">
+    <div v-if="show" class="pb-8">
       <slot></slot>
     </div>
   </div>

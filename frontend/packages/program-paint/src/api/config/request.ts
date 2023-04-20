@@ -38,7 +38,7 @@ export class Interceptors {
           showLogin.value = true;
           deleteUserInfo();
           Message.warning(res.msg);
-          window.location.href="/"
+          window.location.href = "/";
           return Promise.resolve(res);
         }
         /* 处理参数错误 */
@@ -70,7 +70,6 @@ export class Interceptors {
       },
       (error) => {
         if (error.message === "Request failed with status code 500") {
-          console.error("系统错误,请检查API是否正常!");
           return;
         }
         let code = -110;
@@ -83,9 +82,9 @@ export class Interceptors {
           let report = {
             消息: error.message,
           };
-          console.log(report);
           setHttpWarning("请求超时", report);
         }
+        Message.warning("系统遇到错误")
         const err = { errCode: -110, errMsg: error.message || "Error" };
         return Promise.resolve(err);
       }

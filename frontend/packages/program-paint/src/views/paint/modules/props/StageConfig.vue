@@ -75,23 +75,34 @@
     </x-collapse>
 
     <x-collapse title="硬件配置" expand class="px-16">
-      <div>
-        <x-dropdown
-          title="设备颜色"
-          :list="deviceColorList"
-          v-model:value="stageConfig.deviceColor"
-        ></x-dropdown>
-      </div>
-      <!-- 选择尺寸 -->
-      <div>
-        <x-dropdown
-          title="设备选择"
-          :list="resolutionlist"
-          @onChange="setDeviceStage"
-          v-if="resolutionlist.length > 0"
-          v-model:value="stageConfig.templateResolution"
-        ></x-dropdown>
-      </div>
+      <a-space fill direction="vertical">
+        <a-space class="flex justify-between" fill>
+          <div class="text-12 text-999">设备颜色</div>
+          <a-select
+            v-model="stageConfig.deviceColor"
+            size="mini"
+            :options="deviceColorList"
+            style="width: 120px"
+            :field-names="{ label: 'title' }"
+            @change="selectResolution"
+          >
+          </a-select>
+        </a-space>
+        <div></div>
+        <!-- 选择尺寸 -->
+        <a-space class="flex justify-between" fill>
+          <div class="text-12 text-999">尺寸选择</div>
+          <a-select
+            v-model="stageConfig.templateResolution"
+            size="mini"
+            :options="resolutionlist"
+            style="width: 120px"
+            :field-names="{ label: 'title' }"
+            @change="selectResolution"
+          >
+          </a-select>
+        </a-space>
+      </a-space>
     </x-collapse>
   </div>
 </template>
@@ -108,13 +119,6 @@ import { colorList, deviceColorList } from "@/data/system/selection";
 import { resolutionlist } from "@/views/paint/layout/init";
 import { watch } from "vue";
 
-/* 对输入的宽度进行校验 */
-const changeWidth = (value: number) => {
-  if (value <= 100 || value > 1500) {
-    return;
-  }
-  stageConfig.value.w = value;
-};
 function setDeviceStage(item: any, index: number) {
   var { width, height, scale } = resolutionlist.value[index];
   setStageSize(width, height, Number(scale));
@@ -126,6 +130,23 @@ function setDeviceStage(item: any, index: number) {
 watch(stageConfig.value, () => {
   setGhostHandle(stageConfig.value.ghostHandle);
 });
+
+/**
+ * todo:
+ *
+ * */
+const selectResolution = (id: any) => {
+  console.log("change", resolutionlist.value);
+  const res = resolutionlist.value.find((e) => {
+    if (e.resolutionId === id) {
+      return e;
+    }
+  });
+  if (res) {
+    var { width, height, scale } = res;
+    setStageSize(width, height, Number(scale));
+  }
+};
 </script>
 
 <style lang="scss" scoped></style>

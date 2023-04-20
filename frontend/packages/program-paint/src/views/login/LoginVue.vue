@@ -125,10 +125,11 @@ onMounted(() => {
   .login-background {
     width: 30%;
     min-width: clamp(400px, 40%, 600px);
-    background-image: url("../../../assets/image/login-background.webp");
+    background-image: url("../../assets/image/login-background.webp");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
+    background-color: #999;
   }
   .form {
     width: 300px;

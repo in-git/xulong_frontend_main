@@ -78,6 +78,7 @@ const treeSet = (arr: Array<any>) => {
 };
 onMounted(() => {
   getRouters().then((res) => {
+    if(res.code===200)
     menuList.value = treeSet(res.data);
   });
 });
