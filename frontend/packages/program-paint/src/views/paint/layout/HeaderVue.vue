@@ -3,7 +3,7 @@
     <div class="flex justify-between align-center px-4">
       <div class="flex flex-1">
         <div class="mr-4 flex gc-4 x-button px-16 align-center">
-          <a-button shape="circle" size="mini" href="/home">
+          <a-button shape="circle" size="mini" href="/home?module=home">
             <IconHome />
           </a-button>
         </div>

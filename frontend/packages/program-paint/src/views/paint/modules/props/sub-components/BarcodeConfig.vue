@@ -58,25 +58,25 @@ import { currentShape } from "@/data/bus/shapes";
 async function changeText() {
   var barcode = await preview();
   currentShape.value.src = barcode.data;
-  currentShape.value.lockAspectRatio=true
+  currentShape.value.lockAspectRatio = true;
 }
 async function changeBg(color: string) {
   currentShape.value.bgcolor = color;
   var barcode = await preview();
   currentShape.value.src = barcode.data;
-  currentShape.value.lockAspectRatio=true
+  currentShape.value.lockAspectRatio = true;
 }
 async function changeTextColor(color: string) {
   currentShape.value.textColor = color;
   var barcode = await preview();
   currentShape.value.src = barcode.data;
-  currentShape.value.lockAspectRatio=true
+  currentShape.value.lockAspectRatio = true;
 }
 async function showText(flag: any) {
   currentShape.value.showText = flag;
   var barcode = await preview();
   currentShape.value.src = barcode.data;
-  currentShape.value.lockAspectRatio=true
+  currentShape.value.lockAspectRatio = true;
 }
 
 /**

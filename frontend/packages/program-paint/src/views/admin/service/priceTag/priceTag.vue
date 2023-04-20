@@ -35,7 +35,12 @@
       }"
     >
       <template #imgSrc="{ record }">
-        <a-image :src="record.imgSrc" width="100" height="45"></a-image>
+        <a-image
+          v-if="record.imgSrc"
+          :src="record.imgSrc"
+          width="100"
+          height="45"
+        ></a-image>
       </template>
       <template #tagCode="{ record }">
         <a-typography-paragraph copyable>
@@ -56,6 +61,7 @@
       :draggable="true"
       :title="tc['操作']"
       :footer="false"
+      :mask-closable="false"
     >
       <a-form :model="form" layout="vertical" @submit="updateTag">
         <a-form-item
@@ -87,19 +93,22 @@
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['价签颜色']"
         >
-          <a-select :options="deviceColorList" v-model="form.tagColor"></a-select>
+          <a-select
+            :options="deviceColorList"
+            v-model="form.tagColor"
+          ></a-select>
         </a-form-item>
         <a-form-item
-          field="stationNum"
+          field="stationId"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['选取基站']"
         >
-          <a-select :options="stationList" v-model="form.stationNum"></a-select>
+          <a-select :options="stationList" v-model="form.stationId"></a-select>
         </a-form-item>
 
-        <a-form-item field="mac" :label="t['mac']">
+        <!-- <a-form-item field="mac" :label="t['mac']">
           <a-auto-complete v-model="form.mac" :data="macData" />
-        </a-form-item>
+        </a-form-item> -->
         <a-form-item field="bindMode" :label="t['绑定模式']">
           <a-switch v-model="form.bindMode"></a-switch>
         </a-form-item>

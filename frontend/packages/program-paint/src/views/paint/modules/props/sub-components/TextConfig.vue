@@ -3,7 +3,7 @@
     <x-collapse expand title="专有配置">
       <x-list-item>
         <!-- 编辑区域 -->
-        <div class="relative">
+        <div>
           <a-textarea
             placeholder="在这里输入文字"
             class="textarea"
@@ -11,9 +11,10 @@
             v-model="currentShape.text"
           >
           </a-textarea>
-          <div class="warning-text" v-if="currentShape.type === 'd-text'">
-            <x-icon name="exclamation-triangle-fill"></x-icon>
-            动态字段,谨慎修改这里的内容
+          <div v-if="currentShape.type === 'd-text'" class="text-12">
+            <a-typography-text type="warning">
+              <IconInfoCircle /> 动态字段,谨慎修改这里的内容
+            </a-typography-text>
           </div>
         </div>
       </x-list-item>
@@ -53,27 +54,9 @@
           >
           </a-select>
         </a-space>
-        <!-- <x-dropdown
-          :list="colorList"
-          @onChange="onChange"
-          title="背景颜色"
-          v-model:value="currentShape.bgcolor"
-        ></x-dropdown> -->
-        <!-- <x-dropdown
-          @onChange="onChange"
-          :list="colorList"
-          title="字体颜色"
-          v-model:value="currentShape.textColor"
-        ></x-dropdown> -->
-        <!-- <x-dropdown
-          @onChange="onChange"
-          :list="fontFamilyList"
-          title="字体"
-          v-model:value="currentShape.fontFamily"
-        ></x-dropdown> -->
       </x-list-item>
 
-      <x-list-item class="flex flex-wrap justify-between px-14">
+      <x-list-item class="flex flex-wrap justify-between">
         <a-checkbox v-model="currentShape.overflow">
           <span class="text-12 text-999">超出隐藏</span>
         </a-checkbox>
@@ -84,16 +67,17 @@
           <span class="text-12 text-999">加粗</span>
         </a-checkbox>
       </x-list-item>
-      <a-divider><span class="text-999 text-12">字体对齐</span></a-divider>
+      <a-divider></a-divider>
 
       <div class="flex justify-between mt-1 align-top px-16 text-position">
         <div class="text-12 text-999 flex flex-col">
-          <x-number-input
-            min="12"
-            @onChange="onChange"
-            title="字体大小"
-            v-model:value="currentShape.fontSize"
-          ></x-number-input>
+          字体大大小
+          <a-input-number
+            v-model="currentShape.fontSize"
+            style="width: 100px"
+            size="mini"
+          >
+          </a-input-number>
         </div>
         <TextPosition v-model:value="currentShape.textPosition" />
       </div>

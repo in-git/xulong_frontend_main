@@ -30,6 +30,12 @@ export const columns: Array<TableColumnData> = [
     title: "模板ID",
     dataIndex: "templateId",
   },
+  {
+    title: "操作",
+    dataIndex: "optional",
+    fixed: "right",
+    width: 100,
+  },
 ];
 
 export const initColums = (): Array<any> => {

@@ -9,15 +9,15 @@
           v-model="src"
         ></a-textarea>
         <div class="justify-between flex align-center">
-          <!-- <x-checkbox
+          <x-checkbox
             @onChange="showSource"
             title="原图"
             v-model:value="source"
-          ></x-checkbox> -->
-          <a-checkbox
+          ></x-checkbox>
+          <!-- <a-checkbox
             @change="showSource"
             v-model="source"
-          >原图</a-checkbox>
+          >原图</a-checkbox> -->
 
           <div v-if="!source">
             <label class="inline-flex justify-between mr-4">

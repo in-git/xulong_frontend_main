@@ -3,7 +3,7 @@ export interface Tag {
   tagCode: string;
   goodsId: string ;
   templateId: string;
-  mac: string;
+  mac: null|string;
   tagResolution: string;
   stationId: string;
   tagColor: string;

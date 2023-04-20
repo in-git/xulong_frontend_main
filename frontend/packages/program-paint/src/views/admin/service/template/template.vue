@@ -33,6 +33,11 @@
           :src="tableConfig.data[rowIndex].imgSrc"
         />
       </template>
+      <template #optional="{ rowIndex }">
+        <a-button size="mini" shape="circle">
+          <IconDragArrow />
+        </a-button>
+      </template>
     </a-table>
 
     <a-modal draggable v-model:visible="modelBox" :footer="false">
@@ -67,13 +72,13 @@ import {
   getTemplateList,
   resolutionList,
 } from "./data";
-import { columns} from "./columns";
+import { columns } from "./columns";
 import { form } from "./form";
 import { delTemplate, updateTemplate } from "@/api/service/template/template";
 import { getTableConfig } from "@/store/modules/system/system.utils";
 import { Message, TableRowSelection } from "@arco-design/web-vue";
 import InDelete from "../../components/InDelete.vue";
-import { useTranslateTable } from '@/hook/useTranslate';
+import { useTranslateTable } from "@/hook/useTranslate";
 
 const router = useRouter();
 const rowSelection = ref<TableRowSelection>({

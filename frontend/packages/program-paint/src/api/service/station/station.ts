@@ -26,11 +26,25 @@ export function addStation(data: Station) {
   });
 }
 
+export function getStationNews() {
+  return http.request({
+    url: "/station/station/news",
+    method: "get",
+  });
+}
 
 export function updateStation(data:Station) {
   return http.request({
     url: "/station/station",
     method: "put",
     data,
+  });
+}
+/* 查询基站下的所有列表 */
+export function manageList(query:IQueryParams) {
+  return http.request({
+    url: "/v2/station/manage/list",
+    method: "get",
+    params: query,
   });
 }

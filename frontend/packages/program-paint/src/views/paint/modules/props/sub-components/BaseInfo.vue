@@ -1,23 +1,31 @@
 <template>
   <div>
     <div>
-      <a-space size="small" direction="vertical" class="w-100">
-        <div class="flex gc-8 gr-8">
+      <a-space size="small" direction="vertical" fill style="line-height: 22px">
+        <a-space size="large" fill>
           <a-input-number size="mini" v-model="currentShape.x">
-            <template #prefix> x </template>
+            <template #prefix>
+              <span class="text-12 text-999">x</span>
+            </template>
           </a-input-number>
           <a-input-number size="mini" v-model="currentShape.y">
-            <template #prefix> y </template>
+            <template #prefix>
+              <span class="text-12 text-999">y</span>
+            </template>
           </a-input-number>
-        </div>
-        <div class="flex gc-8 gr-8">
+        </a-space>
+        <a-space size="large" fill>
           <a-input-number size="mini" v-model="currentShape.w">
-            <template #prefix> 宽 </template>
+            <template #prefix>
+              <span class="text-12 text-999">宽</span>
+            </template>
           </a-input-number>
           <a-input-number size="mini" v-model="currentShape.h">
-            <template #prefix> 高 </template>
+            <template #prefix>
+              <span class="text-12 text-999">高</span>
+            </template>
           </a-input-number>
-        </div>
+        </a-space>
       </a-space>
     </div>
     <a-divider class="mb-12"></a-divider>
@@ -54,7 +62,7 @@
 
 <script setup lang="ts">
 import { currentShape } from "@/data/bus/shapes";
-import { IconRefresh, IconUpload } from "@arco-design/web-vue/es/icon";
+import { IconRefresh } from "@arco-design/web-vue/es/icon";
 import { ref, watch } from "vue";
 const enableUpdate = ref(false);
 watch(
