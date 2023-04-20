@@ -204,7 +204,8 @@ const createDText = (item: any) => {
   }
   .item-list {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(auto-fit, 60px);
+    justify-content: space-evenly;
     flex-wrap: wrap;
     .item-desc {
       line-height: 16px;
