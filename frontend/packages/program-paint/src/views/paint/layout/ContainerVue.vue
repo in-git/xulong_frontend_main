@@ -2,18 +2,24 @@
   <div class="container-layout flex flex-col relative">
     <HeaderVue />
     <div class="flex w-100 h-100 flex-1 gc-4">
-      <!-- 边栏区 -->
-      <SidebarVue
-        :style="{ width: leftFlex + 'px' }"
-        v-model:leftFlex="leftFlex"
-      />
-      <!-- 内容区 -->
-      <ContentVue class="flex-1" />
-      <!-- 属性=区 -->
-      <PropsVue
-        :style="{ width: rightFlex + 'px' }"
-        v-model:rightFlex="rightFlex"
-      />
+      <a-split v-model:size="left" class="w-100" :max="400" :min="300">
+        <template #first>
+          <!-- 边栏区 -->
+          <SidebarVue />
+        </template>
+        <template #second>
+          <a-split v-model:size="right" class="w-100 h-100 relative" :max="1200" :min="800">
+            <template #first>
+              <!-- 图层区域 -->
+              <ContentVue class="h-100" />
+            </template>
+            <template #second>
+              <!-- 属性区 -->
+              <PropsVue />
+            </template>
+          </a-split>
+        </template>
+      </a-split>
       <!-- <ShapeTools /> -->
       <PreviewVue v-if="showPreview" />
       <!-- 登陆区 -->
@@ -47,6 +53,8 @@ import { stageConfig, setStageSize, setStageInfo } from "@/data/bus/stage";
 import { fullscreenLoading } from "@/plugins/fullscreen-loading";
 import { useRoute } from "vue-router";
 
+const left = ref(0.2);
+const right = ref(0.8);
 const router = useRoute();
 const loadTemplate = async () => {
   const id = router.query.id as string;
