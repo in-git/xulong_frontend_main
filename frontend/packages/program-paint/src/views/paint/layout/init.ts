@@ -31,7 +31,7 @@ export const loadResolution = async () => {
 
 export const loadTemplate = async () => {
     var url = new URL(location.href);
-    var router = useRoute()
+    // var router = useRoute()
     var id = ""
     // var id = url.pathname.replace("/", "");
     /* 如果存在模板就加载模板，否则加载本地模板 */

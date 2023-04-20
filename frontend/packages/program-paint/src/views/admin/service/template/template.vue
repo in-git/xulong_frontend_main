@@ -33,9 +33,9 @@
           :src="tableConfig.data[rowIndex].imgSrc"
         />
       </template>
-      <template #optional="{ rowIndex }">
-        <a-button size="mini" shape="circle">
-          <IconDragArrow />
+      <template #optional="{ record }">
+        <a-button size="mini" shape="circle" @click="draw(record)">
+          <IconDriveFile />
         </a-button>
       </template>
     </a-table>
@@ -79,6 +79,7 @@ import { getTableConfig } from "@/store/modules/system/system.utils";
 import { Message, TableRowSelection } from "@arco-design/web-vue";
 import InDelete from "../../components/InDelete.vue";
 import { useTranslateTable } from "@/hook/useTranslate";
+import { ITemplate } from "@/api/service/template/types";
 
 const router = useRouter();
 const rowSelection = ref<TableRowSelection>({
@@ -146,4 +147,17 @@ function success() {
   selectedKeys.value = [];
   getTemplateList();
 }
+
+/**
+ * todo:
+ *
+ * */
+const draw = (item: ITemplate) => {
+  router.push({
+    path: "/paint",
+    query:{
+      id:item.templateId
+    }
+  });
+};
 </script>

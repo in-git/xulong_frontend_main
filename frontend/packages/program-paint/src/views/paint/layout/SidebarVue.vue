@@ -1,27 +1,24 @@
 <template>
   <div class="layout-sidebar relative h-100">
     <div class="left-divider" @mousedown="mousedown"></div>
-    <tabbar
-      v-model:navList="comNavList"
-      class="mt-8"
-      @onChange="setLeftComponent"
-      :component="tabbarLeftComponent"
-      @onAdd="onAdd"
-      @onInterchange="onInterchange"
-    ></tabbar>
+    <a-tabs default-active-key="1">
+      <a-tab-pane key="1" title="动态属性">
+        <DynamicShapeContainer />
+      </a-tab-pane>
+      <a-tab-pane key="2" title="图层"> <SidebarLayer /> </a-tab-pane>
+      <a-tab-pane key="3" title="模板列表">
+        <SidebarAsstes />
+      </a-tab-pane>
+    </a-tabs>
   </div>
 </template>
 
 <script setup lang="ts">
-import { addLeftNav, getLeftNav, interchange } from "@/store/modules/system/system.utils";
-import { ref, markRaw, computed, onMounted } from "vue";
-import tabbar from "@/views/paint/modules/components/tabbar/index.vue";
-import {
-  tabbarLeftComponent,
-  setLeftComponent,
-} from "@/views/paint/modules/components/tabbar/bus";
-import { INavType } from "@/interface/component/ITabbar";
-
+import { computed, onMounted } from "vue";
+import { setLeftComponent } from "@/views/paint/modules/components/tabbar/bus";
+import SidebarLayer from "@/views/paint/modules/sidebar/SidebarLayer.vue";
+import SidebarAsstes from "@/views/paint/modules/sidebar/SidebarAsstes.vue";
+import DynamicShapeContainer from "@/views/paint/modules/sidebar/DynamicShapeContainer.vue";
 onMounted(() => {
   setLeftComponent(0);
 });
@@ -56,24 +53,7 @@ const mousedown = (e: MouseEvent) => {
   window.addEventListener("mousemove", mousemove);
   window.addEventListener("mouseup", mouseup);
 };
-/**
- * todo:
- *
- * */
-const onAdd = (item: INavType) => {
-  addLeftNav(item);
-};
-const comNavList = computed(() => {
-  return getLeftNav();
-});
 
-/**
- * todo: 拖拽交换位置
- *
- * */
-const onInterchange = (id1: string, id2: string) => {
-  interchange(comNavList.value, id1, id2);
-};
 </script>
 
 <style lang="scss" scoped>

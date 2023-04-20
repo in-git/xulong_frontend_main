@@ -2,36 +2,18 @@
   <div class="layout-props relative">
     <!-- 分隔线 -->
     <div class="right-divider" @mousedown="mousedown"></div>
-    <tabbar
-      v-model:navList="comNavList"
-      class="mt-8"
-      v-model:index="tabbarRightIndex"
-      @onChange="setRightComponent"
-      :component="tabbarRightComponent"
-      @onInterchange="onInterchange"
-      @onAdd="onAdd"
-    ></tabbar>
+    <a-tabs default-active-key="1">
+      <a-tab-pane key="1" title="画板配置"> <StageConfig /> </a-tab-pane>
+      <a-tab-pane key="2" title="属性配置"> <PropsConfig /> </a-tab-pane>
+    </a-tabs>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, markRaw, onMounted, ref, watch } from "vue";
-import { addRightNav, getRightNav, interchange } from "@/store/modules/system/system.utils";
-import tabbar from "@/views/paint/modules/components/tabbar/index.vue";
-import {
-  setRightComponent,
-  tabbarRightComponent,
-  tabbarRightIndex,
-} from "@/views/paint/modules/components/tabbar/bus";
-/**
- * todo: 根据索引设置组件
- *
- * */
+import StageConfig from "@/views/paint/modules/props/StageConfig.vue";
+import PropsConfig from "@/views/paint/modules/props/PropsConfig.vue";
 
 const emits = defineEmits(["update:rightFlex"]);
-onMounted(() => {
-  setRightComponent(0);
-});
 const props = defineProps({
   rightFlex: {
     type: Number,
@@ -59,26 +41,6 @@ const mousedown = (e: MouseEvent) => {
   };
   window.addEventListener("mousemove", mousemove);
   window.addEventListener("mouseup", mouseup);
-};
-/**
- * todo: 拖拽放下的时候，进行
- *  1.从右边删除一个节点
- *  2.将新的节点添加到现在这个位置
- *
- * */
-function onAdd(item: any) {
-  addRightNav(item);
-}
-const comNavList = computed(() => {
-  return getRightNav();
-});
-
-/**
- * todo: 拖拽交换位置
- *
- * */
- const onInterchange = (id1: string, id2: string) => {
-  interchange(comNavList.value, id1, id2);
 };
 </script>
 
