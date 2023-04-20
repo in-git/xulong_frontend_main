@@ -29,9 +29,9 @@
 import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import { onMounted, ref } from "vue";
-import { previewTpl, saveTpl } from "@/api/service/template/template";
+import { addTpl, previewTpl, saveTpl } from "@/api/service/template/template";
 import { previewImageSrc } from "./bus";
-import { Message } from '@arco-design/web-vue';
+import { Message } from "@arco-design/web-vue";
 
 const loading = ref(true);
 onMounted(() => {
@@ -42,13 +42,23 @@ onMounted(() => {
  *
  * */
 const save = async () => {
-  var result = await saveTpl({
+  /* 保存 */
+  const params = {
     stage: stageConfig.value,
     templateList: shapeList.value,
-  });
-  if (result.code === 200) {
-    Message.success("操作成功")
+  };
+  if (stageConfig.value.templateId) {
+    const result = await saveTpl(params);
+    if (result.code === 200) {
+      Message.success("操作成功");
+    }
+  } else {
+    const result = await addTpl(params);
+    if (result.code === 200) {
+      Message.success("操作成功");
+    }
   }
+  /* 添加 */
 };
 /**
  * todo: 生成预览
@@ -56,7 +66,7 @@ const save = async () => {
  * */
 const previewImage = async () => {
   loading.value = true;
-  var result = await previewTpl({
+  const result = await previewTpl({
     stage: stageConfig.value,
     templateList: shapeList.value,
   });

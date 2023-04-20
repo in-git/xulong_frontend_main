@@ -1,7 +1,7 @@
 <template>
-  <div class="x-collapse pt-4 pb-8">
+  <div class="x-collapse py-8">
     <div
-      class="flex justify-between header mb-8 align-center"
+      class="flex justify-between header mb-16 align-center"
       @click="show = !show"
     >
       <span>

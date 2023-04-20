@@ -23,6 +23,16 @@ export function previewTpl(data:any) {
   });
 }
 
+export function addTpl(data:{
+  stage:IStage,
+  templateList:Array<IShapeProps>
+}) {
+  return http.request({
+    url: "/template/template/addTpl",
+    method: "post",
+    data: data,
+  });
+}
 
 // 查询模板管理详细
 export function getTemplate(id:string) {
