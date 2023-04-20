@@ -2,33 +2,35 @@
   <div>
     <!-- 对画布的配置 -->
     <x-collapse expand title="画布配置" class="px-16">
-      <div class="mt-8">
-        <a-space size="medium" :fill="true">
-          <a-input-number
-            :disabled="!stageConfig.customSize"
-            size="mini"
-            v-model="stageConfig.w"
-          >
-            <template #prefix>
-              <span class="text-999 text-12">宽</span>
-            </template>
-          </a-input-number>
-          <a-input-number
-            :disabled="!stageConfig.customSize"
-            size="mini"
-            v-model="stageConfig.h"
-          >
-            <template #prefix>
-              <span class="text-999 text-12">高</span>
-            </template>
-          </a-input-number>
-        </a-space>
-      </div>
-      <div>
-        <a-checkbox v-model="stageConfig.customSize">
-          <span class="text-12 text-999">自定义</span>
-        </a-checkbox>
-      </div>
+      <a-space fill direction="vertical" class="mt-8" size="medium">
+        <div>
+          <a-space size="medium" :fill="true">
+            <a-input-number
+              :disabled="!stageConfig.customSize"
+              size="mini"
+              v-model="stageConfig.w"
+            >
+              <template #prefix>
+                <span class="text-999 text-12">宽</span>
+              </template>
+            </a-input-number>
+            <a-input-number
+              :disabled="!stageConfig.customSize"
+              size="mini"
+              v-model="stageConfig.h"
+            >
+              <template #prefix>
+                <span class="text-999 text-12">高</span>
+              </template>
+            </a-input-number>
+          </a-space>
+        </div>
+        <div>
+          <a-checkbox v-model="stageConfig.customSize">
+            <span class="text-12 text-999">自定义</span>
+          </a-checkbox>
+        </div>
+      </a-space>
       <a-divider class="my-12" />
       <a-space class="flex justify-between" fill>
         <div class="text-12 text-999">背景颜色</div>
@@ -42,26 +44,17 @@
         </a-select>
       </a-space>
 
-      <x-list-item class="px-16">
-        <x-icon
-          @click="setPerfectScale"
-          name="aspect-ratio"
-          pointer
-          v-tooltip.top="'尺寸自动适应'"
-        ></x-icon>
-        <x-icon
-          @click="stageConfig.scale = 1"
-          name="bounding-box-circles"
-          pointer
-          v-tooltip.top="'原比例'"
-        ></x-icon>
-        <x-icon
-          @click="setChildCenter"
-          name="geo-alt"
-          pointer
-          v-tooltip.top="'画布位置还原'"
-        ></x-icon>
-      </x-list-item>
+      <a-space class="mt-8" size="medium">
+        <a-button shape="circle" size="mini" @click="setPerfectScale">
+          <icon-paste />
+        </a-button>
+        <a-button shape="circle" size="mini" @click="stageConfig.scale = 1">
+          <icon-original-size />
+        </a-button>
+        <a-button shape="circle" size="mini" @click="setChildCenter">
+          <icon-refresh />
+        </a-button>
+      </a-space>
     </x-collapse>
 
     <x-collapse title="辅助功能配置" expand class="px-16">
