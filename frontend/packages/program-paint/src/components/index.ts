@@ -13,7 +13,6 @@ import buttonGroup from "./button/button-group.vue"
 import dragHeader from "./drag/header.vue"
 import dragBox from "./drag/index.vue"
 import tab from "./tabbar/tab.vue"
-import timeInput from "./input/time-input.vue"
 import dateInput from "./input/date-input.vue"
 import input from "./input/index.vue"
 import textImage from "./text/text-image.vue"
@@ -32,7 +31,6 @@ export let components = [
     colorInput,
     dragBox,
     tab,
-    timeInput,
     dateInput,
     textImage,
     input,

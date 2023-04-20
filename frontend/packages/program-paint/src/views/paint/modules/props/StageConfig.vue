@@ -2,31 +2,45 @@
   <div>
     <!-- 对画布的配置 -->
     <x-collapse expand title="画布配置" class="px-16">
-      <x-list-item>
-        <x-number-input
-          title="宽"
-          :disabled="!stageConfig.customSize"
-          @onChange="changeWidth"
-          v-model:value="stageConfig.w"
-        ></x-number-input>
-        <x-number-input
-          title="高"
-          v-model:value="stageConfig.h"
-          :disabled="!stageConfig.customSize"
-        ></x-number-input>
-        <x-checkbox
-          title="自定义"
-          v-tooltip.top="'使用自定义属性将无法预览'"
-          v-model:value="stageConfig.customSize"
-        ></x-checkbox>
-      </x-list-item>
-
-      <x-dropdown
-        title="背景颜色"
-        :list="colorList"
-        class="px-16"
-        v-model:value="stageConfig.backgroundColor"
-      ></x-dropdown>
+      <div class="mt-8">
+        <a-space size="medium" :fill="true">
+          <a-input-number
+            :disabled="!stageConfig.customSize"
+            size="mini"
+            v-model="stageConfig.w"
+          >
+            <template #prefix>
+              <span class="text-999 text-12">宽</span>
+            </template>
+          </a-input-number>
+          <a-input-number
+            :disabled="!stageConfig.customSize"
+            size="mini"
+            v-model="stageConfig.h"
+          >
+            <template #prefix>
+              <span class="text-999 text-12">高</span>
+            </template>
+          </a-input-number>
+        </a-space>
+      </div>
+      <div>
+        <a-checkbox v-model="stageConfig.customSize">
+          <span class="text-12 text-999">自定义</span>
+        </a-checkbox>
+      </div>
+      <a-divider class="my-12" />
+      <a-space class="flex justify-between" fill>
+        <div class="text-12 text-999">背景颜色</div>
+        <a-select
+          v-model="stageConfig.backgroundColor"
+          size="mini"
+          :options="colorList"
+          style="width: 120px"
+          :field-names="{ label: 'title' }"
+        >
+        </a-select>
+      </a-space>
 
       <x-list-item class="px-16">
         <x-icon
@@ -68,25 +82,23 @@
     </x-collapse>
 
     <x-collapse title="硬件配置" expand class="px-16">
-      <div class="px-16">
+      <div>
         <x-dropdown
           title="设备颜色"
           :list="deviceColorList"
           v-model:value="stageConfig.deviceColor"
         ></x-dropdown>
       </div>
-      <x-list-item>
-        <!-- 选择尺寸 -->
-        <div class="px-16">
-          <x-dropdown
-            title="设备选择"
-            :list="resolutionlist"
-            @onChange="setDeviceStage"
-            v-if="resolutionlist.length > 0"
-            v-model:value="stageConfig.templateResolution"
-          ></x-dropdown>
-        </div>
-      </x-list-item>
+      <!-- 选择尺寸 -->
+      <div>
+        <x-dropdown
+          title="设备选择"
+          :list="resolutionlist"
+          @onChange="setDeviceStage"
+          v-if="resolutionlist.length > 0"
+          v-model:value="stageConfig.templateResolution"
+        ></x-dropdown>
+      </div>
     </x-collapse>
   </div>
 </template>

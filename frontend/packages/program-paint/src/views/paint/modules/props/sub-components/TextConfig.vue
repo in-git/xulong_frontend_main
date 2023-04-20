@@ -1,41 +1,76 @@
 <template>
   <div>
     <x-collapse expand title="专有配置">
-      <x-list-item class="px-16">
+      <x-list-item>
         <!-- 编辑区域 -->
         <div class="relative">
-          <textarea
+          <a-textarea
             placeholder="在这里输入文字"
             class="textarea"
             v-noPaste
             v-model="currentShape.text"
           >
-          </textarea>
+          </a-textarea>
           <div class="warning-text" v-if="currentShape.type === 'd-text'">
             <x-icon name="exclamation-triangle-fill"></x-icon>
             动态字段,谨慎修改这里的内容
           </div>
         </div>
       </x-list-item>
-      <x-list-item class="px-16">
-        <x-dropdown
+      <x-list-item>
+        <a-space class="flex justify-between" fill>
+          <div class="text-12 text-999">背景颜色</div>
+          <a-select
+            v-model="currentShape.bgcolor"
+            size="mini"
+            :options="colorList"
+            style="width: 120px"
+            :field-names="{ label: 'title' }"
+          >
+          </a-select>
+        </a-space>
+
+        <a-space class="flex justify-between" fill>
+          <div class="text-12 text-999">字体颜色</div>
+          <a-select
+            v-model="currentShape.textColor"
+            size="mini"
+            :options="colorList"
+            style="width: 120px"
+            :field-names="{ label: 'title' }"
+          >
+          </a-select>
+        </a-space>
+
+        <a-space class="flex justify-between" fill>
+          <div class="text-12 text-999">字体</div>
+          <a-select
+            v-model="currentShape.fontFamily"
+            size="mini"
+            :options="fontFamilyList"
+            style="width: 120px"
+            :field-names="{ label: 'title' }"
+          >
+          </a-select>
+        </a-space>
+        <!-- <x-dropdown
           :list="colorList"
           @onChange="onChange"
           title="背景颜色"
           v-model:value="currentShape.bgcolor"
-        ></x-dropdown>
-        <x-dropdown
+        ></x-dropdown> -->
+        <!-- <x-dropdown
           @onChange="onChange"
           :list="colorList"
           title="字体颜色"
           v-model:value="currentShape.textColor"
-        ></x-dropdown>
-        <x-dropdown
+        ></x-dropdown> -->
+        <!-- <x-dropdown
           @onChange="onChange"
           :list="fontFamilyList"
           title="字体"
           v-model:value="currentShape.fontFamily"
-        ></x-dropdown>
+        ></x-dropdown> -->
       </x-list-item>
 
       <x-list-item class="flex flex-wrap justify-between px-14">
@@ -104,19 +139,6 @@ function textCheckout() {
 <style lang="scss" scoped>
 .position-title {
   line-height: 1.5;
-}
-.textarea {
-  outline: none;
-  height: 100px;
-  border: 1px solid #eee;
-  border-radius: $radius-small;
-  padding: 4px 8px;
-  font-size: 12px;
-  line-height: 16px;
-  color: #999;
-  resize: none;
-  width: 100%;
-  overflow-y: scroll;
 }
 .warning-text {
   color: $warning;
