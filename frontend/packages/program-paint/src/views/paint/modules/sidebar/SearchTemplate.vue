@@ -18,6 +18,7 @@
 
 <script setup lang="ts">
 import { listTemplate } from "@/api/service/template/template";
+import { ITemplate } from '@/api/service/template/types';
 import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
 import { ref } from "vue";
 const emit = defineEmits(["onSearch"]);
@@ -31,7 +32,7 @@ const queryParam = ref<IQueryParams>({
  *
  * */
 const loadTemplate = async () => {
-  var result: ITableResponse = await listTemplate(queryParam.value);
+  var result: ITableResponse<ITemplate> = await listTemplate(queryParam.value);
   if (!result.rows) return;
   emit("onSearch", result.rows);
 };

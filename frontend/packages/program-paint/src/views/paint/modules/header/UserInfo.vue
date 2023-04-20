@@ -1,18 +1,15 @@
 <template>
   <div class="user-info pb-8" v-if="show && !!userInfo" v-draggable="true">
     <div
-      class="px-16 pt-4 pb-4 h-100 flex flex-col gr-2 text-center base-info"
+      class="p-16 flex flex-col gr-4 text-center base-info"
       data-drag
     >
-      <div class="avatar cursor-pointer flex flex-s" @click="updloadAvatar">
-        <img
-          :src="userInfo.avatar"
-          v-if="showAvatar && userInfo.avatar"
-          @error="showAvatar = false"
-        />
-        <x-icon name="person" size="28px" color="white" v-else></x-icon>
+      <div>
+        <a-avatar :size="64">
+          <IconUser />
+        </a-avatar>
       </div>
-      <div class="flex flex-col info align-center text-center gr-2">
+      <div class="flex flex-col info align-center text-center gr-4">
         <div class="text-bold text-16">{{ userInfo.nickName }}</div>
         <div class="flex gc-4">
           <div
@@ -31,7 +28,7 @@
         <div class="text-666 text-12">{{ userInfo.telephone }}</div>
       </div>
     </div>
-    <div class="mt-4 mb-3 px-16">
+    <div class="mt-4 mb-4 px-16">
       <x-list-item class="files-share px-16">
         <div
           class="flex justify-between align-center"
@@ -42,7 +39,7 @@
         </div>
       </x-list-item>
     </div>
-    <div class="divider mb-4"></div>
+    <a-divider class="mb-16 mt-6" />
     <div class="flex px-16">
       <div class="flex-1 text-12 logout" @click="exit">退出登陆</div>
       <div class="link flex-1" @click="onClose">
@@ -53,12 +50,8 @@
 </template>
 
 <script setup lang="ts">
-import { uploadAvatar } from "@/api/service/user";
 import { commonDocument } from "@/plugins/common-document";
-import { toast } from "@/plugins/toast";
-import { getUserInfo, deleteUserInfo } from '@/store/modules/user/utils';
-import { useUploadFile } from "@/utils/file";
-import { isImage } from "@/utils/reg";
+import { getUserInfo, deleteUserInfo } from "@/store/modules/user/utils";
 import { computed, ref } from "vue";
 /**
  * todo:
@@ -76,18 +69,6 @@ const emits = defineEmits(["update:show"]);
 defineProps({
   show: Boolean,
 });
-/**
- * todo: 上传头像
- *
- * */
-const updloadAvatar = async () => {
-  var file = await useUploadFile();
-  if (isImage(file.name)) {
-    var upload = await uploadAvatar(file);
-    userInfo.value.avatar = upload.data;
-    toast("成功上传");
-  }
-};
 /**
  * todo: 关闭
  *
@@ -129,20 +110,6 @@ const exit = () => {
   border: 1px solid #ddd;
   box-shadow: 0 0 25px #80808079;
   color: black;
-  .avatar {
-    width: 64px;
-    height: 64px;
-    border: 4px solid #eee;
-    overflow: hidden;
-    margin: 0 auto;
-    border-radius: 50%;
-    box-shadow: 0 0 5px #808080c2;
-    img {
-      width: 90%;
-      height: 90%;
-      border-radius: 50%;
-    }
-  }
   .info {
     line-height: 32px;
   }
@@ -161,16 +128,8 @@ const exit = () => {
     color: white;
   }
 
-  .lh-32 {
-    line-height: 32px;
-  }
   .lh-24 {
     line-height: 24px;
-  }
-  .divider {
-    background-color: #eee;
-    height: 1px;
-    width: 100%;
   }
   .logout {
     line-height: 28px;
@@ -196,17 +155,6 @@ const exit = () => {
       background-color: #666;
       border: 1px solid #666;
     }
-  }
-}
-.close-login {
-  position: absolute;
-  right: 5px;
-  top: 5px;
-  line-height: 24px;
-  cursor: pointer;
-  border-radius: 4px;
-  &:hover {
-    background-color: #eee;
   }
 }
 </style>

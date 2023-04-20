@@ -1,6 +1,6 @@
 <template>
   <div class="layout-header">
-    <div class="flex justify-between align-center">
+    <div class="flex justify-between align-center px-4">
       <div class="flex flex-1">
         <div class="mr-4 flex gc-4 x-button px-16 align-center">
           <a-button shape="circle" size="mini" href="/home">
@@ -48,7 +48,6 @@ import { getUserInfo, getToken } from "@/store/modules/user/utils";
  * todo: 打开用户信息,如果登陆了，就显示用户信息，否则提示登陆
  *
  * */
-const imageError = ref(false);
 const userInfo = computed(() => {
   return getUserInfo();
 });

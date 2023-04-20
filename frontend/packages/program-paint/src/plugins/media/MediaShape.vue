@@ -8,7 +8,7 @@
     <div class="media-list">
       <x-tab v-model:index="tab" :data="tabbar">
         <div data-tab="1">
-          <ul class="flex gc-8 mt-16 mx-2">
+          <ul class="flex gc-8 mt-16 mx-4">
             <li
               v-for="item in svgList"
               :key="item.title"

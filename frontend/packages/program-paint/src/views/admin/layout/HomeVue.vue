@@ -14,7 +14,7 @@
       </template>
     </a-layout-sider>
     <a-layout class="mx-4">
-      <a-layout-header class="px-20 border-bottom layout-header">
+      <a-layout-header class="px-16 border-bottom layout-header">
         <div class="flex justify-between">
           <div>
             {{ currentNavigation.meta.title }}

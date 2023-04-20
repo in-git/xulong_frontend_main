@@ -25,7 +25,7 @@
         <SearchTemplate @onSearch="onSearch" v-else />
       </div>
     </div>
-    <ul class="pl-2 mt-8 template-list">
+    <ul class="pl-4 mt-8 template-list">
       <li
         v-for="(item, key) in templateTabel.rows"
         class="text-12 px-16 mb-1 flex py-1 justify-between align-center relative flex-col"
@@ -70,11 +70,12 @@
 </template>
 
 <script setup lang="ts">
-import { getTemplate, listTemplate } from "@/api/service/template/template";
+import {  listTemplate } from "@/api/service/template/template";
 import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
-import { setTemplateInfo, templateInfoConfig } from "@/plugins/template-info";
+import { setTemplateInfo,  } from "@/plugins/template-info";
 import { onMounted, ref } from "vue";
 import SearchTemplate from "./SearchTemplate.vue";
+import { ITemplate } from '@/api/service/template/types';
 let infoMap = ref([
   {
     key: "templateColor",
@@ -99,8 +100,8 @@ let infoMap = ref([
 ]);
 const viewMode = ref(false);
 /* 模板数据 */
-const templateTabel = ref<ITableResponse>({
-  rows: [] as any,
+const templateTabel = ref({
+  rows: [] as Array<any>,
   total: 0,
   code: 200,
   msg: "",
@@ -118,7 +119,7 @@ const searchMode = ref(false);
  *
  * */
 const loadTemplate = async () => {
-  var result: ITableResponse = await listTemplate(queryParam.value);
+  var result: ITableResponse<ITemplate> = await listTemplate(queryParam.value);
   if (!result.rows) return;
   result.rows.forEach((item) => {
     templateTabel.value.rows.push(item);

@@ -1,10 +1,10 @@
 <template>
   <div class="development">
-    <div class="pt-2">
+    <div class="pt-4">
       <ListHorizontal title="导出JSON">
         <ul class="actions-list">
           <li
-            class="flex justify-between align-center py-2 mb-3 pl-4"
+            class="flex justify-between align-center py-4 mb-6 pl-4"
             v-for="item in actionList"
           >
             <div class="text-12">{{ item.text }}</div>

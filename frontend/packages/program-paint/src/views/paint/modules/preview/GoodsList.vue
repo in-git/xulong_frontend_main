@@ -1,7 +1,7 @@
 <template>
   <div class="goods-list flex flex-col">
     <div
-      class="py-2 text-666 border-bottom sticky-top header flex justify-between px-16"
+      class="py-4 text-666 border-bottom sticky-top header flex justify-between px-16"
     >
       <div class="flex align-center">
         <x-icon name="list"></x-icon>

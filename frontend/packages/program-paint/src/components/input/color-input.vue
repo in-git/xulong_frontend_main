@@ -1,6 +1,6 @@
 <template>
-  <div class="inline-flex justify-between align-center px-16 gc-2 color-input">
-    <label :for="id" class="text-12 text-999">{{title}}</label>
+  <div class="inline-flex justify-between align-center px-16 gc-4 color-input">
+    <label :for="id" class="text-12 text-999 text-nowrap">{{title}}</label>
     <input type="color" v-model="newVal" :id="id" @change="onChange" />
   </div>
 </template>

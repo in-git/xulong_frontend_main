@@ -2,7 +2,7 @@
   <div class="h-100 image-container relative">
     <div class="flex-1 flex flex-col h-100 px-16 gr-2">
       <div class="w-100">
-        <div class="flex justify-between container-header py-2 px-16">
+        <div class="flex justify-between container-header py-4 px-16">
           <div class="text-14 text-bold">{{ stageConfig.name }}</div>
           <div class="flex gc-4 text-999">
             <div class="text-12">{{ stageConfig.w }}x{{ stageConfig.h }}</div>
@@ -14,18 +14,9 @@
         <img :src="previewImageSrc" alt="" />
         <div class="preview-actions flex align-center justify-between gc-2">
           <div>
-            <!-- <span v-tooltip.top="''">
-              <x-icon
-                name="arrow-repeat"
-                pointer
-                bg
-                color="var(--pink)"
-
-              ></x-icon>
-            </span> -->
-            <x-button text @click="previewImage" color="#999">
-              重新生成
-            </x-button>
+            <a-button size="mini" shape="circle" @click="previewImage">
+              <IconRefresh />
+            </a-button>
           </div>
           <div class="dispatch cursor-pointer px-16" @click="save">保存</div>
         </div>

@@ -10,7 +10,7 @@
       <div
         v-if="templateInfoConfig.show"
         data-drag
-        class="title px-16 py-2 text-bold text-16 border-bottom flex align-center justify-between"
+        class="title px-16 py-4 text-bold text-16 border-bottom flex align-center justify-between"
       >
         <div>
           <span>{{ templateInfoConfig.title }}</span>
