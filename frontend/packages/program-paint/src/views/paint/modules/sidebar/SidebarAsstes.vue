@@ -37,18 +37,16 @@
             <div class="image flex flex-s" v-if="viewMode">
               <img draggable="false" :src="item.imgSrc" class="w-100" />
             </div>
-            <div class="text-detail" v-else>
-              <ul>
-                <li class="flex justify-between" v-for="info in infoMap">
-                  <div class="text-12 text-999">
-                    {{ info.text }}
-                  </div>
-                  <div class="text-12 text-333 text-center" style="width: 60px">
-                    {{ item[info.key] }}
-                  </div>
-                </li>
-              </ul>
-            </div>
+            <ul v-else>
+              <li class="flex justify-between" v-for="info in infoMap">
+                <div class="text-12 text-999">
+                  {{ info.text }}
+                </div>
+                <div class="text-12 text-333 text-center" style="width: 60px">
+                  {{ item[info.key] }}
+                </div>
+              </li>
+            </ul>
           </a-card>
         </div>
       </li>
@@ -161,6 +159,8 @@ const onSearch = (rows: Array<any>) => {
 
   .template-list {
     display: grid;
+    column-gap: 10px;
+    row-gap: 10px;
     grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
     li {
       border-radius: $radius-small;

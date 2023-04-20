@@ -88,7 +88,6 @@
           >
           </a-select>
         </a-space>
-        <div></div>
         <!-- 选择尺寸 -->
         <a-space class="flex justify-between" fill>
           <div class="text-12 text-999">尺寸选择</div>
@@ -102,12 +101,26 @@
           >
           </a-select>
         </a-space>
+
+        <a-space class="flex justify-between" fill>
+          <div class="text-12 text-999">尺寸选择</div>
+          <a-select
+            v-model="stageConfig.type"
+            size="mini"
+            :options="deviceType"
+            style="width: 120px"
+            :field-names="{ label: 'title' }"
+            @change="selectResolution"
+          >
+          </a-select>
+        </a-space>
       </a-space>
     </x-collapse>
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts" setup>import { deviceType } from '@/data/system/selection';
+
 import {
   setChildCenter,
   setGhostHandle,

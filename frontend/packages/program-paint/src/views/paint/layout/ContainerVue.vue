@@ -63,14 +63,13 @@ const right = ref(0.8);
 const router = useRoute();
 const loadTemplate = async () => {
   const id = router.query.id as string;
-  // var id = url.pathname.replace("/", "");
   /* 如果存在模板就加载模板，否则加载本地模板 */
   if (id) {
     var templateInfo = await getTemplate(id);
     var { templateData } = templateInfo.data;
     shapeList.value = JSON.parse(templateData).templateList;
     stageConfig.value = JSON.parse(templateData).stage;
-    stageConfig.value.templateId = id;
+    stageConfig.value.id = id;
   } else {
     /* 加载本地模板 */
     if (resolutionlist.value.length === 0) return;

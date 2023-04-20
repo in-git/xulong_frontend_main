@@ -62,7 +62,7 @@
         <template #cover>
           <div class="text-center py-8" style="background-color: #f8f8f8">
             <a-image
-              alt="暂无图片，或者下发失败"
+              alt="暂无图片"
               :src="item.imgSrc"
               height="100px"
             />
@@ -171,7 +171,6 @@ const getTagList = () => {
 .tag-container {
   grid-template-columns: repeat(auto-fit, minmax(15%, 300px));
   column-gap: 20px;
-  justify-content: space-evenly;
   row-gap: 20px;
 }
 .tag-header {

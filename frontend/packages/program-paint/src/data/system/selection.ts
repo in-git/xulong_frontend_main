@@ -1,91 +1,102 @@
-import { ref } from 'vue';
+import { ref } from "vue";
 
 /* 组件遗憾色列表 */
 export const colorList = ref([
-    {
-        title: "白色",
-        value: "white",
-    },
-    {
-        title: "黑色",
-        value: "black",
-    },
-    {
-        title: "红色",
-        value: "red",
-    },
-    {
-        title: "透明",
-        value: "transparent",
-    },
-])
+  {
+    title: "白色",
+    value: "white",
+  },
+  {
+    title: "黑色",
+    value: "black",
+  },
+  {
+    title: "红色",
+    value: "red",
+  },
+  {
+    title: "透明",
+    value: "transparent",
+  },
+]);
 /* 设备颜色列表 */
 export const deviceColorList = ref([
-    {
-        title: "黑白",
-        value: "黑白",
-    },
-    {
-        title: "黑白红",
-        value: "黑白红",
-    },
-    {
-        title: "黑白黄",
-        value: "黑白黄",
-    },
-])
+  {
+    title: "黑白",
+    value: "黑白",
+  },
+  {
+    title: "黑白红",
+    value: "黑白红",
+  },
+  {
+    title: "黑白黄",
+    value: "黑白黄",
+  },
+]);
+
+export const deviceType = ref([
+  {
+    title: "墨水屏",
+    value: 0,
+  },
+  {
+    title: "LED",
+    value: 1,
+  },
+]);
 /* 字体列表 */
 export const fontFamilyList = ref([
-    {
-        title: "微软雅黑",
-        value: "微软雅黑",
-    },
-    {
-        title: "zfull",
-        value: "zfull",
-    },
-])
+  {
+    title: "微软雅黑",
+    value: "微软雅黑",
+  },
+  {
+    title: "zfull",
+    value: "zfull",
+  },
+]);
 
 /**
  * todo: 背景颜色列表
  *
  * */
 export const decorationList = ref([
-    // {
-    //     title: "虚线",
-    //     value: "underline dotted",
-    // },
-    {
-        title: "删除线",
-        value: "line-through",
-    },
-    {
-        title: "下划线",
-        value: "underline",
-    },
-    // {
-    //     title: "波浪线",
-    //     value: "underline wavy",
-    // },
-    {
-        title: "没有线",
-        value: "none",
-    },
-])
+  // {
+  //     title: "虚线",
+  //     value: "underline dotted",
+  // },
+  {
+    title: "删除线",
+    value: "line-through",
+  },
+  {
+    title: "下划线",
+    value: "underline",
+  },
+  // {
+  //     title: "波浪线",
+  //     value: "underline wavy",
+  // },
+  {
+    title: "没有线",
+    value: "none",
+  },
+]);
 /**
  * todo:字体样式
  *
  * */
 export const fontStyleList = ref([
-    {
-        title: "倾斜",
-        value: "italic",
-    },
-    {
-        title: "正常",
-        value: "normal",
-    },
-])
+  {
+    title: "倾斜",
+    value: "italic",
+  },
+  {
+    title: "正常",
+    value: "normal",
+  },
+]);
 
 /**
  * todo: 九宫格位置
@@ -93,107 +104,106 @@ export const fontStyleList = ref([
  * */
 
 export const positionMap = ref([
-    {
-        title: "左上",
-        value: "flex-q",
-    },
-    {
-        title: "上中",
-        value: "flex-w",
-    },
-    {
-        title: "右上",
-        value: "flex-e",
-    },
-    {
-        title: "中左",
-        value: "flex-a",
-    },
-    {
-        title: "中",
-        value: "flex-s",
-    },
-    {
-        title: "中右",
-        value: "flex-d",
-    },
-    {
-        title: "下左",
-        value: "flex-z",
-    },
-    {
-        title: "下中",
-        value: "flex-x",
-    },
-    {
-        title: "下右",
-        value: "flex-c",
-    },
-])
+  {
+    title: "左上",
+    value: "flex-q",
+  },
+  {
+    title: "上中",
+    value: "flex-w",
+  },
+  {
+    title: "右上",
+    value: "flex-e",
+  },
+  {
+    title: "中左",
+    value: "flex-a",
+  },
+  {
+    title: "中",
+    value: "flex-s",
+  },
+  {
+    title: "中右",
+    value: "flex-d",
+  },
+  {
+    title: "下左",
+    value: "flex-z",
+  },
+  {
+    title: "下中",
+    value: "flex-x",
+  },
+  {
+    title: "下右",
+    value: "flex-c",
+  },
+]);
 
 export const smartDevice = ref([
-    {
-        title: "手机",
-        value: "手机",
-        width: 414,
-        height: 710,
-        scale: 1
-    },
-    {
-        title: "笔记本",
-        value: "笔记本",
-        width: 1220,
-        height: 710,
-        scale: .75
-    },
-    {
-        title: "台式电脑",
-        value: "台式电脑",
-        width: 1920,
-        height: 976,
-        scale: .3
-    },
-])
-
+  {
+    title: "手机",
+    value: "手机",
+    width: 414,
+    height: 710,
+    scale: 1,
+  },
+  {
+    title: "笔记本",
+    value: "笔记本",
+    width: 1220,
+    height: 710,
+    scale: 0.75,
+  },
+  {
+    title: "台式电脑",
+    value: "台式电脑",
+    width: 1920,
+    height: 976,
+    scale: 0.3,
+  },
+]);
 
 export const verticalAlignList = ref([
-    {
-        title: "基线",
-        value: "baseline",
-    },
-    {
-        title: "底线",
-        value: "bottom",
-    },
-    {
-        title: "居中",
-        value: "middle",
-    },
-    {
-        title: "文本顶部",
-        value: "sub",
-    },
-    {
-        title: "文本底部",
-        value: "text-bottom",
-    },
-    {
-        title: "顶部",
-        value: "top",
-    },
-])
+  {
+    title: "基线",
+    value: "baseline",
+  },
+  {
+    title: "底线",
+    value: "bottom",
+  },
+  {
+    title: "居中",
+    value: "middle",
+  },
+  {
+    title: "文本顶部",
+    value: "sub",
+  },
+  {
+    title: "文本底部",
+    value: "text-bottom",
+  },
+  {
+    title: "顶部",
+    value: "top",
+  },
+]);
 
 export const whiteSpaceList = ref([
-    {
-        title: "自动",
-        value: "normal",
-    },
-    {
-        title: "不换行",
-        value: "nowrap",
-    },
-    {
-        title: "原始格式",
-        value: "pre",
-    },
-])
+  {
+    title: "自动",
+    value: "normal",
+  },
+  {
+    title: "不换行",
+    value: "nowrap",
+  },
+  {
+    title: "原始格式",
+    value: "pre",
+  },
+]);

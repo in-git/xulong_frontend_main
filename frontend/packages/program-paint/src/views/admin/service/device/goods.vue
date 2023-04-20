@@ -4,7 +4,6 @@
       <a-table
         :data="goodsData"
         :columns="watchColumn"
-        :row-selection="{ type: 'radio' }"
         row-key="goodsId"
         v-model:selectedKeys="selectedKeys"
         size="large"

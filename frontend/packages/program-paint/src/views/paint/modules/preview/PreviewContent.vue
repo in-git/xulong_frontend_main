@@ -18,7 +18,10 @@
               <IconRefresh />
             </a-button>
           </div>
-          <div class="dispatch cursor-pointer px-16" @click="save">保存</div>
+          <div class="dispatch cursor-pointer px-16" @click="save">
+            <span v-if="!stageConfig.id">保存</span>
+            <span v-else>修改</span>
+          </div>
         </div>
       </div>
     </div>
@@ -29,7 +32,7 @@
 import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import { onMounted, ref } from "vue";
-import { addTpl, previewTpl, saveTpl } from "@/api/service/template/template";
+import {  previewTpl, saveTpl } from "@/api/service/template/template";
 import { previewImageSrc } from "./bus";
 import { Message } from "@arco-design/web-vue";
 
@@ -42,15 +45,14 @@ onMounted(() => {
  *
  * */
 const save = async () => {
-  /* 保存 */
   const params = {
     stage: stageConfig.value,
     templateList: shapeList.value,
   };
   const result = await saveTpl(params);
-    if (result.code === 200) {
-      Message.success("操作成功");
-    }
+  if (result.code === 200) {
+    Message.success("操作成功");
+  }
   /* 添加 */
 };
 /**

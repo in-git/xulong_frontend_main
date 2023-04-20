@@ -27,7 +27,7 @@
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
       :loading="loading"
-      row-key="tagCode"
+      row-key="tagId"
       :pagination="{
         pageSize: tableConfig.pageSize,
         total: tableConfig.total,
@@ -140,7 +140,6 @@ import { getResult } from "@/utils/form";
 import { deviceColorList } from "@/data/system/selection";
 const t = translate("价签管理");
 const tc = translate("公共模块");
-const macData = ["A0:80:E8:95:E5"];
 const tagCode = ref();
 const { tableConfig, rowSelection, selectedKeys, comTableConfig, loading } =
   useTableConfig(columns);
@@ -160,7 +159,7 @@ listStation().then((res) => {
   stationList.value = res.rows.map((item) => {
     return {
       label: item.stationName,
-      value: item.stationNum,
+      value: item.stationId,
     };
   });
 });

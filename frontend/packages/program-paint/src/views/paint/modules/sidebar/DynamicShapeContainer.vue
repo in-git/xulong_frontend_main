@@ -46,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import { listField } from '@/api/service/field/field';
+import { listField } from "@/api/service/field/field";
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { IType } from "@/interface/shape/IStage";
 import { mediaPlugin } from "@/plugins/media";
@@ -205,8 +205,8 @@ const createDText = (item: any) => {
   .item-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, 60px);
-    justify-content: space-evenly;
     flex-wrap: wrap;
+    column-gap: 10px;
     .item-desc {
       line-height: 16px;
     }
