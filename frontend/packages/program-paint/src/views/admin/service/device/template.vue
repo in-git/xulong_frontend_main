@@ -30,7 +30,7 @@
             @click="selectItem(item)"
           >
             <a-image
-              alt="dessert"
+              alt="图片缺失"
               :src="item.imgSrc"
               width="100%"
               height="100px"

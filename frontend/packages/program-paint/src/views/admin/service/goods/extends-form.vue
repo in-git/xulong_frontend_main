@@ -1,7 +1,12 @@
 <template>
   <div class="filed-list px-16">
     <a-scrollbar style="height: 320px; overflow: auto">
-      <a-form size="mini" :model="form">
+      <a-form
+        size="mini"
+        :model="form"
+        :wrapper-col-props="{ span: 16 }"
+      :label-col-props="{ span: 8 }"
+      >
         <a-form-item
           field="goodsName"
           :rules="{ required: true, message: tc['校验失败'] }"
@@ -27,7 +32,4 @@ const t = translate("商品信息");
 const tc = translate("公共模块");
 </script>
 
-<style lang="scss" scoped>
-.filed-list {
-}
-</style>
+<style lang="scss" scoped></style>

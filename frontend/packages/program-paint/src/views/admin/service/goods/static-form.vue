@@ -1,6 +1,12 @@
 <template>
   <div>
-    <a-form size="mini" :model="form" @submit="updateItem">
+    <a-form
+      size="mini"
+      :model="form"
+      @submit="updateItem"
+      :wrapper-col-props="{ span: 16 }"
+      :label-col-props="{ span: 8 }"
+    >
       <a-form-item
         field="goodsName"
         :rules="{ required: true, message: tc['校验失败'] }"
@@ -18,7 +24,6 @@
         field="retailPrice"
         :rules="{ required: true, message: tc['校验失败'] }"
         :label="t['零售价']"
-
       >
         <a-input-number
           allow-clear

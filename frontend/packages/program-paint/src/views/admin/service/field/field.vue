@@ -47,7 +47,12 @@
       :footer="false"
       :mask-closable="false"
     >
-      <a-form :model="form" @submit="submit">
+      <a-form
+        :model="form"
+        @submit="submit"
+        :wrapper-col-props="{ span: 16 }"
+        :label-col-props="{ span: 8 }"
+      >
         <a-form-item
           field="fieldCode"
           :rules="{ required: true, message: tc['校验失败'] }"

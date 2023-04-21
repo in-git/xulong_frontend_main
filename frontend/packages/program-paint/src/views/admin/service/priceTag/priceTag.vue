@@ -63,7 +63,7 @@
       :footer="false"
       :mask-closable="false"
     >
-      <a-form :model="form" layout="vertical" @submit="updateTag">
+      <a-form :model="form" layout="vertical" @submit="updateTag" >
         <a-form-item
           field="tagCode"
           :rules="{ required: true, length: 18, message: tc['校验失败'] }"
