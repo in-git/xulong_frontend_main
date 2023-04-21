@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col h-100">
+  <div class="flex flex-col h-100 gr-16">
     <a-row :gutter="16" class="flex-1">
       <a-col :span="16">
         <a-row>
@@ -16,12 +16,16 @@
         </a-row>
       </a-col>
       <a-col :span="8">
-        <a-card> 标签状态 </a-card>
+        <a-card title="下发队列">
+          <div id="queue"></div>
+        </a-card>
       </a-col>
     </a-row>
     <a-row :gutter="16" class="flex-2 h-100">
       <a-col :span="16">
-        <a-card> 标签状态 </a-card>
+        <a-card title="设备变动频次">
+          <div id="device"></div>
+        </a-card>
       </a-col>
       <a-col :span="8">
         <a-card> 标签状态 </a-card>
@@ -37,12 +41,13 @@ import {
   TooltipComponent,
   LegendComponent,
 } from "echarts/components";
-import { PieChart, PieSeriesOption } from "echarts/charts";
+import { GridComponent } from 'echarts/components';
+import { UniversalTransition } from 'echarts/features';
+import { LineChart, PieChart, PieSeriesOption } from "echarts/charts";
 import { LabelLayout } from "echarts/features";
 import { CanvasRenderer } from "echarts/renderers";
 import { onMounted } from "vue";
-import { stationOptions } from "./station";
-
+import { deviceOptions, queuOptions, stationOptions, tagOptions } from "./options";
 echarts.use([
   TitleComponent,
   TooltipComponent,
@@ -50,22 +55,46 @@ echarts.use([
   PieChart,
   CanvasRenderer,
   LabelLayout,
+  LineChart,
+  UniversalTransition,
+  GridComponent,
 ]);
-
+const echartsList = [
+  {
+    id: "station",
+    options: stationOptions,
+  },
+  {
+    id: "tag",
+    options: tagOptions,
+  },
+  {
+    id: "queue",
+    options: queuOptions,
+  },
+  {
+    id: "device",
+    options: deviceOptions,
+  },
+];
 onMounted(() => {
-  const stationDom = document.getElementById("station")!;
-  const tagDom = document.getElementById("tag")!;
-  const stationChart = echarts.init(stationDom);
-  const tagChart = echarts.init(tagDom);
-  stationChart.setOption(stationOptions);
-  tagChart.setOption(stationOptions);
+  echartsList.forEach((item) => {
+    const dom = document.getElementById(item.id)!;
+    const charts = echarts.init(dom);
+    charts.setOption(item.options,true);
+  });
 });
 </script>
 
 <style lang="scss" scoped>
+#queue,
 #station,
 #tag {
-  height: 300px;
-  width: 300px;
+  height: 100%;
+  min-height: 300px;
+}
+#device{
+  min-height: 400px;
+  height: 100%;
 }
 </style>

@@ -2,14 +2,14 @@
   <div>
     <div class="p-16 flex justify-between tag-header">
       <div class="text-14 text-bold">
-        下发列表
+        列表
         <a-tag>
           {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
         </a-tag>
       </div>
       <div>
         <a-input-search
-          button-text="搜索"
+          :button-text="tc['搜索']"
           search-button
           @search="getTagList"
           v-model="query.tagCode"
@@ -21,7 +21,7 @@
           accept=".xls,application/vnd.ms-excel"
         >
           <template #upload-button>
-            <a-button type="secondary">批量绑定</a-button>
+            <a-button type="secondary">{{ t["批量绑定"] }}</a-button>
           </template>
         </a-upload>
         <a-upload
@@ -29,7 +29,7 @@
           accept=".xls,application/vnd.ms-excel"
         >
           <template #upload-button>
-            <a-button type="secondary">硬件升级</a-button>
+            <a-button type="secondary">{{ t["升级硬件"] }}</a-button>
           </template>
         </a-upload>
 
@@ -61,11 +61,7 @@
         </template>
         <template #cover>
           <div class="text-center py-8" style="background-color: #f8f8f8">
-            <a-image
-              alt="暂无图片"
-              :src="item.imgSrc"
-              height="100px"
-            />
+            <a-image alt="暂无图片" :src="item.imgSrc" height="100px" />
           </div>
         </template>
         <a-card-meta>
@@ -119,7 +115,9 @@ import { onMounted } from "vue";
 import { ref } from "vue";
 import Dispatch from "./dispatch.vue";
 import { form } from "./form";
-
+import translate from "@/hook/useTranslate";
+const tc = translate("公共模块");
+const t = translate("绑定下发");
 const showDispatchUI = ref(false);
 const tagList = ref<Array<Tag>>([]);
 const query = ref({
