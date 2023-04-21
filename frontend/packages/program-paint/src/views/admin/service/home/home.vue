@@ -41,13 +41,20 @@ import {
   TooltipComponent,
   LegendComponent,
 } from "echarts/components";
-import { GridComponent } from 'echarts/components';
-import { UniversalTransition } from 'echarts/features';
+import { GridComponent } from "echarts/components";
+import { UniversalTransition } from "echarts/features";
 import { LineChart, PieChart, PieSeriesOption } from "echarts/charts";
 import { LabelLayout } from "echarts/features";
 import { CanvasRenderer } from "echarts/renderers";
 import { onMounted } from "vue";
-import { deviceOptions, queuOptions, stationOptions, tagOptions } from "./options";
+import {
+  deviceOptions,
+  queuOptions,
+  stationOptions,
+  tagOptions,
+} from "./options";
+import { watch } from "vue";
+import translate from "@/hook/useTranslate";
 echarts.use([
   TitleComponent,
   TooltipComponent,
@@ -81,9 +88,23 @@ onMounted(() => {
   echartsList.forEach((item) => {
     const dom = document.getElementById(item.id)!;
     const charts = echarts.init(dom);
-    charts.setOption(item.options,true);
+    charts.setOption(item.options.value, true);
   });
 });
+
+watch(
+  translate,
+  () => {
+    echartsList.forEach((item) => {
+      const dom = document.getElementById(item.id)!;
+      const charts = echarts.getInstanceByDom(dom)!;
+      charts.setOption(item.options.value, true);
+    });
+  },
+  {
+    deep: true,
+  }
+);
 </script>
 
 <style lang="scss" scoped>
@@ -93,7 +114,7 @@ onMounted(() => {
   height: 100%;
   min-height: 300px;
 }
-#device{
+#device {
   min-height: 400px;
   height: 100%;
 }
