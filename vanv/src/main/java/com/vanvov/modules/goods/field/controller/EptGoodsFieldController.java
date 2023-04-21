@@ -138,10 +138,11 @@ public class EptGoodsFieldController {
      *
      * @param vo 字段信息
      */
+    @GenParamValue(scope = true)
     @ApiOperation("验证字段代码唯一")
     @PreAuthorize("@ss.hasPermi('goods:field:edit')")
     @GetMapping("/verifyFieldCode")
     public Object exist(@Validated EptGoodsFieldVo vo) {
-        return iEptGoodsFieldService.lambdaQuery().ne(vo.getFieldId() != null, EptGoodsField::getFieldId, vo.getFieldId()).eq(EptGoodsField::getFieldCode, vo.getFieldCode()).count() > 0;
+        return iEptGoodsFieldService.lambdaQuery().eq(EptGoodsField::getDeptId, vo.getDeptId()).eq(EptGoodsField::getFieldCode, vo.getFieldCode()).count() > 0;
     }
 }

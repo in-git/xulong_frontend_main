@@ -118,8 +118,7 @@ CREATE TABLE `ept_goods_field` (
   `update_by` varchar(64)  DEFAULT NULL COMMENT '更新者',
   `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
   PRIMARY KEY (`field_id`) USING BTREE,
-  UNIQUE KEY `AK_field_code` (`field_code`) USING BTREE,
-  KEY `ept_goods_field_index` (`dept_id`,`field_code`) USING BTREE
+  UNIQUE KEY `ept_goods_field_index` (`dept_id`,`field_code`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='商品字段管理';
 
 --
