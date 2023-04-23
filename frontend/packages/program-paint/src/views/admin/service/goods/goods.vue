@@ -37,7 +37,7 @@
       :mask-closable="false"
       width="700px"
     >
-      <a-tabs direction="vertical" default-active-key="1" style="min-height: 400px" size="small">
+      <a-tabs default-active-key="1" style="min-height: 400px" size="small">
         <a-tab-pane key="1" title="基础字段">
           <static-form />
         </a-tab-pane>

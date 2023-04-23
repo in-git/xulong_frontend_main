@@ -1,8 +1,8 @@
 <template>
   <div>
-    <!-- <div class="text-center">
-      <a-image fit="fill" :preview="false" :src="avatarUrl" width="300" />
-    </div> -->
+    <div class="text-center">
+      <a-image fit="fill" :preview="false" :src="logURL" width="300" />
+    </div>
     <a-menu>
       <a-menu-item @click="onClickMenuItem(home)">
         {{ t["首页"] }}
@@ -34,7 +34,7 @@ import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 const router = useRouter();
 const t = translate("菜单");
-const avatarUrl = importAssets("/image/logo.jpg");
+const logURL = importAssets("/image/logo.jpg");
 const menuList = ref([] as Array<any>);
 
 const home: navItem = {

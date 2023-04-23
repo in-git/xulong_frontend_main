@@ -5,6 +5,7 @@
       :width="280"
       :resize-directions="['right']"
       style="max-width: 400px; min-width: 300px"
+      v-if="showSidebar"
     >
       <SidebarVue />
       <!-- trigger -->
@@ -17,6 +18,9 @@
       <a-layout-header class="px-16 border-bottom layout-header">
         <div class="flex justify-between">
           <div>
+            <a-button size="small" shape="circle" @click="showSidebar=!showSidebar">
+              <IconList />
+            </a-button>
             {{ t[currentNavigation.meta.title] }}
           </div>
           <!-- 右侧 -->
@@ -40,11 +44,12 @@ import { watch } from "vue";
 import HeaderRight from "./components/HeaderRight.vue";
 import { onMounted } from "vue";
 import { useRoute } from "vue-router";
-import translate from '@/hook/useTranslate';
+import translate from "@/hook/useTranslate";
 
-const t = translate("菜单")
+const t = translate("菜单");
 const route = useRoute();
 const realComponent = ref();
+const showSidebar =ref(true)
 /* 批量导入组件 */
 const localComponents: Record<string, any> = import.meta.glob(
   "../service/**/*.vue"
@@ -64,7 +69,7 @@ Object.keys(localComponents).forEach((key) => {
   components[name] = component;
 });
 onMounted(() => {
-  const componentName:string = route.query.module as string;
+  const componentName: string = route.query.module as string;
   realComponent.value = markRaw(components[componentName]);
 });
 watch(currentNavigation, () => {
