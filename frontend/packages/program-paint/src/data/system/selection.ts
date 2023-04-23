@@ -1,5 +1,6 @@
-import { ref } from "vue";
-
+import translate from "@/hook/useTranslate";
+import { computed, ref } from "vue";
+const t = translate("公共模块");
 /* 组件遗憾色列表 */
 export const colorList = ref([
   {
@@ -20,20 +21,22 @@ export const colorList = ref([
   },
 ]);
 /* 设备颜色列表 */
-export const deviceColorList = ref([
-  {
-    title: "黑白",
-    value: "黑白",
-  },
-  {
-    title: "黑白红",
-    value: "黑白红",
-  },
-  {
-    title: "黑白黄",
-    value: "黑白黄",
-  },
-]);
+export const deviceColorList = computed(() => {
+  return [
+    {
+      title: t.value["黑白"],
+      value: "黑白",
+    },
+    {
+      title: t.value["黑白红"],
+      value: "黑白红",
+    },
+    {
+      title: t.value["黑白黄"],
+      value: "黑白黄",
+    },
+  ];
+});
 
 export const deviceType = ref([
   {

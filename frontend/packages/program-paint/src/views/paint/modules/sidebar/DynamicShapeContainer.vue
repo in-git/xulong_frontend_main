@@ -1,6 +1,6 @@
 <template>
   <div class="dynamic-text">
-    <x-collapse expand title="静态字段" class="px-16">
+    <x-collapse expand :title="t['静态模板']" class="px-16">
       <ul class="item-list">
         <li
           v-for="item in allShapeNav"
@@ -47,9 +47,11 @@
 
 <script setup lang="ts">
 import { listField } from "@/api/service/field/field";
+import translate from '@/hook/useTranslate';
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { IType } from "@/interface/shape/IStage";
 import { mediaPlugin } from "@/plugins/media";
+const t = translate("模板模块");
 import {
   createBarcode,
   createDynamicBarcode,

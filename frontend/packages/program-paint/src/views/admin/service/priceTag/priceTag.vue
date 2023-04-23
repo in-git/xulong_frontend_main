@@ -51,7 +51,9 @@
         <a-tag>{{ getBindMode(record.bindMode) }}</a-tag>
       </template>
       <template #optional="{ record }">
-        <a-button size="mini" @click="openFormModal(record)">更新</a-button>
+        <a-button size="mini" @click="openFormModal(record)" shape="circle">
+          <IconEdit />
+        </a-button>
       </template>
     </a-table>
 
@@ -63,7 +65,7 @@
       :footer="false"
       :mask-closable="false"
     >
-      <a-form :model="form" layout="vertical" @submit="updateTag" >
+      <a-form :model="form" layout="vertical" @submit="updateTag">
         <a-form-item
           field="tagCode"
           :rules="{ required: true, length: 18, message: tc['校验失败'] }"
@@ -96,6 +98,7 @@
           <a-select
             :options="deviceColorList"
             v-model="form.tagColor"
+            :field-names="{ label: 'title' }"
           ></a-select>
         </a-form-item>
         <a-form-item
@@ -103,7 +106,11 @@
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['选取基站']"
         >
-          <a-select :options="stationList" v-model="form.stationId"></a-select>
+          <a-select
+            :field-names="{ label: 'title' }"
+            :options="stationList"
+            v-model="form.stationId"
+          ></a-select>
         </a-form-item>
 
         <!-- <a-form-item field="mac" :label="t['mac']">

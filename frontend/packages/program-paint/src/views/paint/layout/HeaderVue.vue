@@ -25,11 +25,11 @@
       <div class="flex-1 flex justify-right">
         <!-- 个人中心 -->
         <div class="pr-4 relative">
-          <div class="user flex flex-s cursor-pointer" @click="displayUserInfo">
-            <x-icon name="person" size="16px" v-if="!userInfo?.avatar"></x-icon>
-            <img :src="userInfo?.avatar" v-else />
+          <div class="flex flex-s cursor-pointer" @click="displayUserInfo">
+            <a-avatar :size="32">
+              <IconUser/>
+            </a-avatar>
           </div>
-
           <UserInfo v-model:show="showUserInfo" />
         </div>
       </div>
