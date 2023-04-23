@@ -35,7 +35,7 @@
       </template>
       <template #optional="{ record }">
         <a-button size="mini" shape="circle" @click="draw(record)">
-          <IconDriveFile />
+          <IconEdit/>
         </a-button>
       </template>
     </a-table>

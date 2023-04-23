@@ -85,8 +85,6 @@ onMounted(async () => {
   await loadResolution();
   loadTemplate();
 });
-const leftFlex = ref(300);
-const rightFlex = ref(300);
 
 if (storeToRefs(systemStore()).showTips.value) {
   showNotepad("快捷键提示", tips);

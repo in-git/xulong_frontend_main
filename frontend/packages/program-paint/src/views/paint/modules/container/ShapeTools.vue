@@ -1,28 +1,29 @@
 <template>
   <div class="content-shortcut relative px-32 flex align-center">
     <ul class="flex gc-12 justify-between align-center nav-ul">
-      <li
-        v-for="item in allShapeNav"
-        class="px-1"
-        v-tooltip.top="item.title"
-        @click="selectNav(item)"
-        @mouseenter="item.showSubItems = true"
-        :key="item.title"
-      >
-        <!-- 底部导航 -->
-        <x-icon :name="item.icon" size="18px"></x-icon>
-      </li>
+      <template v-for="item in allShapeNav">
+        <a-tooltip :content="t[item.title]">
+          <li
+            class="px-2"
+            @click="selectNav(item)"
+            @mouseenter="item.showSubItems = true"
+            :key="item.title"
+          >
+            <!-- 底部导航 -->
+            <x-icon :name="item.icon" size="18px"></x-icon>
+          </li>
+        </a-tooltip>
+      </template>
       <!-- 分割线 -->
       <x-div minH="20px" w="2px" h="100%" bg="#eee"></x-div>
       <li>
-        <div class="save" @click="preview">预览</div>
+        <div class="save" @click="preview">{{ t["预览"] }}</div>
       </li>
     </ul>
   </div>
 </template>
 
 <script setup lang="ts">
-
 import {
   createBarcode,
   createImage,
@@ -34,9 +35,10 @@ import { createRect } from "@/store/events/shape.create";
 import { reactive } from "vue";
 import { IType } from "@/interface/shape/IStage";
 import { mediaPlugin } from "@/plugins/media";
-import { showLogin, showPreview } from '@/views/paint/layout/bus';
-import { getUserInfo } from '@/store/modules/user/utils';
-
+import { showLogin, showPreview } from "@/views/paint/layout/bus";
+import { getUserInfo } from "@/store/modules/user/utils";
+import translate from "@/hook/useTranslate";
+const t = translate("模板模块");
 /**
  * todo: 选择触发
  *
@@ -69,17 +71,6 @@ const allShapeNav = reactive([
       mediaPlugin.value = true;
     },
   },
-  // {
-  //   icon: "pencil",
-  //   title: "手绘",
-  //   showIcon: false,
-  //   type: ShapeTypeEnum.rect,
-  //   hotkey: "ALT + Q",
-  //   showSubItems: false,
-  //   event() {
-  //     addPanelComponent(PanelEnum.CANVAS);
-  //   },
-  // },
   {
     icon: "upc-scan",
     title: "条形码",
