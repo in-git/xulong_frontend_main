@@ -1,5 +1,5 @@
 import { IResponse } from './../../interface/http/IAxios';
-import Axios from 'axios';
+import Axios, { AxiosResponse } from 'axios';
 // 生成条形码
 import { IColor } from '@/interface/shape/IStage';
 import http from '../config/http'
@@ -60,7 +60,7 @@ export function dithered(data: dithered) {
 }
 const uploadURL=`/v2/sys/api/upload`
 /* 上传文件 */
-export function updateFile(file: File,url: string=uploadURL, ): Promise<IResponse<any>> {
+export function updateFile(file: File,url: string=uploadURL, ): Promise<AxiosResponse<IResponse<any>>> {
     var formData = new FormData()
     formData.append("file", file)
     return Axios.post(import.meta.env.VITE_BASEURL + url, formData, {

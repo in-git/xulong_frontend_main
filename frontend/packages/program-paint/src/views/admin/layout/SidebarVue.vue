@@ -1,8 +1,8 @@
 <template>
   <div>
-    <div class="text-center">
+    <!-- <div class="text-center">
       <a-image fit="fill" :preview="false" :src="avatarUrl" width="300" />
-    </div>
+    </div> -->
     <a-menu>
       <a-menu-item @click="onClickMenuItem(home)">
         {{ t["首页"] }}

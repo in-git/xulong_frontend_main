@@ -1,45 +1,46 @@
 <template>
   <div>
     <div class="p-16 flex justify-between tag-header">
-      <div class="text-14 text-bold">
-        列表
-        <a-tag>
-          {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
-        </a-tag>
+      <div class="text-14 text-bold flex gc-16 align-center">
+        <div>
+          列表
+          <a-tag>
+            {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
+          </a-tag>
+        </div>
+        <div class="flex gc-8">
+          <a-upload
+            action="/priceTag/priceTag/upload"
+            accept=".xls,application/vnd.ms-excel"
+          >
+            <template #upload-button>
+              <a-button type="secondary">{{ t["批量绑定"] }}</a-button>
+            </template>
+          </a-upload>
+          <a-upload
+            action="/priceTag/priceTag/upload"
+            accept=".xls,application/vnd.ms-excel"
+          >
+            <template #upload-button>
+              <a-button type="secondary">{{ t["升级硬件"] }}</a-button>
+            </template>
+          </a-upload>
+        </div>
       </div>
-      <div>
+      <div class="flex gc-4 align-center">
         <a-input-search
           :button-text="tc['搜索']"
           search-button
           @search="getTagList"
           v-model="query.tagCode"
         />
-      </div>
-      <div class="flex gc-4">
-        <a-upload
-          action="/priceTag/priceTag/upload"
-          accept=".xls,application/vnd.ms-excel"
-        >
-          <template #upload-button>
-            <a-button type="secondary">{{ t["批量绑定"] }}</a-button>
-          </template>
-        </a-upload>
-        <a-upload
-          action="/priceTag/priceTag/upload"
-          accept=".xls,application/vnd.ms-excel"
-        >
-          <template #upload-button>
-            <a-button type="secondary">{{ t["升级硬件"] }}</a-button>
-          </template>
-        </a-upload>
-
         <a-button-group>
           <a-button @click="prePage">
             <icon-left />
-            上一页
+            {{ t["上一页"] }}
           </a-button>
           <a-button type="primary" @click="nextPage">
-            下一页
+            {{ t["下一页"] }}
             <icon-right />
           </a-button>
         </a-button-group>
@@ -56,7 +57,7 @@
       >
         <template #extra>
           <a-button size="mini" type="outline" @click="bind(item)">
-            绑定
+            {{ t["绑定"] }}
           </a-button>
         </template>
         <template #cover>
@@ -82,7 +83,7 @@
               <a-row>
                 <a-col :span="8"> 是否在线 </a-col>
                 <a-col :span="16" class="text-right">
-                  <a-tag color="green">在线</a-tag>
+                  <a-tag color="green">{{ t["在线"] }}</a-tag>
                 </a-col>
               </a-row>
               <a-row>

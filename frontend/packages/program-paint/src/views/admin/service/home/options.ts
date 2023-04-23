@@ -90,8 +90,8 @@ export const tagOptions = computed<EChartsOption>(() => {
         type: "pie",
         radius: "50%",
         data: [
-          { value: 1048, name: "在线" },
-          { value: 735, name: "离线" },
+          { value: 1048, name: t.value["在线"] },
+          { value: 735, name:t.value["离线"] },
         ],
         emphasis: {
           itemStyle: {

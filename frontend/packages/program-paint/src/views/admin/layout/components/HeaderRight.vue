@@ -17,7 +17,9 @@
         <IconUser />
       </a-avatar>
       <template #content>
-        <a-doption>设置</a-doption>
+        <a-doption @click="updateTranslationFile">{{
+          t["更新翻译"]
+        }}</a-doption>
         <a-doption @click="logout">退出系统</a-doption>
       </template>
     </a-dropdown>
@@ -32,6 +34,10 @@ import { onMounted } from "vue";
 import { getLangList, setLang } from "@/i18n";
 import { getLanguage } from "@/store/modules/system/system.utils";
 import translate from "@/hook/useTranslate";
+import { useUploadFile } from "@/utils/file";
+import { updateFile } from "@/api/service/utils";
+import { getResult } from '@/utils/form';
+import { Message } from '@arco-design/web-vue';
 
 const router = useRouter();
 const t = translate("系统主页");
@@ -44,7 +50,21 @@ const logout = () => {
   deleteUserInfo();
   router.push("/");
 };
-
+/**
+ * todo:
+ *
+ * */
+const updateTranslationFile = async () => {
+  const file = await useUploadFile(
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  );
+  const url = "/v2/sys/api/language";
+  const res = await updateFile(file, url);
+  console.log(res);
+  if(res.status===200&&res.data.code===200){
+    Message.success("操作成功")
+  }
+};
 onMounted(async () => {
   langList.value = await getLangList();
   const { message, local } = getLanguage();

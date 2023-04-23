@@ -4,26 +4,26 @@
       <a-col :span="16">
         <a-row>
           <a-col :span="12">
-            <a-card title="标签状态">
+            <a-card :title="t['标签状态']">
               <div id="tag"></div>
             </a-card>
           </a-col>
           <a-col :span="12">
-            <a-card title="基站状态">
+            <a-card :title="t['基站状态']">
               <div id="station"></div>
             </a-card>
           </a-col>
         </a-row>
       </a-col>
       <a-col :span="8">
-        <a-card title="下发队列">
+        <a-card :title="t['下发队列']">
           <div id="queue"></div>
         </a-card>
       </a-col>
     </a-row>
     <a-row :gutter="16" class="flex-2 h-100">
       <a-col :span="16">
-        <a-card title="设备变动频次">
+        <a-card :title="t['设备变动频次']">
           <div id="device"></div>
         </a-card>
       </a-col>
@@ -43,7 +43,7 @@ import {
 } from "echarts/components";
 import { GridComponent } from "echarts/components";
 import { UniversalTransition } from "echarts/features";
-import { LineChart, PieChart, PieSeriesOption } from "echarts/charts";
+import { LineChart, PieChart } from "echarts/charts";
 import { LabelLayout } from "echarts/features";
 import { CanvasRenderer } from "echarts/renderers";
 import { onMounted } from "vue";
@@ -55,6 +55,8 @@ import {
 } from "./options";
 import { watch } from "vue";
 import translate from "@/hook/useTranslate";
+
+const t = translate("系统主页");
 echarts.use([
   TitleComponent,
   TooltipComponent,

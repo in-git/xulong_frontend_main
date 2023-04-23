@@ -1,7 +1,8 @@
-export const useUploadFile = () => {
+export const useUploadFile = (accept?:string) => {
     var input = document.createElement("input")
     input.hidden = true
     input.type = "file"
+    input.accept = accept??'*'
     input.click()
     return new Promise<File>(res => {
         input.onchange = () => {

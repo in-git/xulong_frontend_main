@@ -17,7 +17,7 @@
       <a-layout-header class="px-16 border-bottom layout-header">
         <div class="flex justify-between">
           <div>
-            {{ currentNavigation.meta.title }}
+            {{ t[currentNavigation.meta.title] }}
           </div>
           <!-- 右侧 -->
           <HeaderRight />
@@ -40,7 +40,9 @@ import { watch } from "vue";
 import HeaderRight from "./components/HeaderRight.vue";
 import { onMounted } from "vue";
 import { useRoute } from "vue-router";
+import translate from '@/hook/useTranslate';
 
+const t = translate("菜单")
 const route = useRoute();
 const realComponent = ref();
 /* 批量导入组件 */
