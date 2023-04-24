@@ -17,16 +17,9 @@
               <a-button type="secondary">{{ t["批量绑定"] }}</a-button>
             </template>
           </a-upload>
-          <a-upload
-            action="/priceTag/priceTag/upload"
-            accept=".xls,application/vnd.ms-excel"
-          >
-            <template #upload-button>
-              <a-button type="secondary" @click="upgradeHardware">{{
-                t["升级硬件"]
-              }}</a-button>
-            </template>
-          </a-upload>
+          <a-button type="secondary" @click.self="upgradeHardware">
+            {{ t["升级硬件"] }}
+          </a-button>
         </div>
       </div>
       <div class="flex gc-4 align-center">
