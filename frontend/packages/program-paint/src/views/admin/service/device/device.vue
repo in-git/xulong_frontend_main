@@ -22,7 +22,9 @@
             accept=".xls,application/vnd.ms-excel"
           >
             <template #upload-button>
-              <a-button type="secondary">{{ t["升级硬件"] }}</a-button>
+              <a-button type="secondary" @click="upgradeHardware">{{
+                t["升级硬件"]
+              }}</a-button>
             </template>
           </a-upload>
         </div>
@@ -101,7 +103,7 @@
         </a-card-meta>
         <a-divider class="my-12" />
         <a-dropdown position="bl">
-          <a-button @dblclick.stop="" size="mini" @click="filterVersion(item)">
+          <a-button @dblclick.stop="" size="mini">
             {{ t["升级"] }}<icon-caret-down />
           </a-button>
           <template #content>
@@ -137,6 +139,8 @@ import Dispatch from "./dispatch.vue";
 import { form } from "./form";
 import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
+import { updateFile } from "@/api/service/utils";
+import { useUploadFile } from "@/utils/file";
 const tc = translate("公共模块");
 const t = translate("绑定下发");
 const showDispatchUI = ref(false);
@@ -183,31 +187,27 @@ const bind = (item: Tag) => {
 const getTagList = () => {
   listPriceTag(query.value).then((res) => {
     tagList.value = res.rows.filter((item) => {
-
       return item;
     });
     query.value.total = res.total;
   });
 };
 /**
- * todo:
+ * todo:升级单个硬件
  *
  * */
 const updateHardware = async (item: Tag, version: string) => {
   const res = await upgrade({ tags: [item.tagId] });
   getResult(res, null, null);
 };
-
 /**
- * todo:
+ * todo: 升级固件
  *
  * */
-const filterVersion = (item: Tag) => {
-  tagList.value.forEach(e=>{
-    if(e.fwVersion===item.fwVersion){
-      hardwareVersion.value.push(item.fwVersion)
-    }
-  })
+const upgradeHardware = async () => {
+  const file = await useUploadFile(".bin");
+  const res = await updateFile(file, "/firmware/firmware/upload");
+  getResult(res.data, null, null);
 };
 </script>
 
