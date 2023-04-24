@@ -36,8 +36,8 @@ import { getLanguage } from "@/store/modules/system/system.utils";
 import translate from "@/hook/useTranslate";
 import { useUploadFile } from "@/utils/file";
 import { updateFile } from "@/api/service/utils";
-import { getResult } from '@/utils/form';
 import { Message } from '@arco-design/web-vue';
+import { onBeforeMount } from 'vue';
 
 const router = useRouter();
 const t = translate("系统主页");
@@ -65,14 +65,8 @@ const updateTranslationFile = async () => {
     Message.success("操作成功")
   }
 };
-onMounted(async () => {
+onBeforeMount(async () => {
   langList.value = await getLangList();
-  const { message, local } = getLanguage();
-  if (message) {
-    setLang(local);
-  } else {
-    setLang("zh");
-  }
 });
 </script>
 

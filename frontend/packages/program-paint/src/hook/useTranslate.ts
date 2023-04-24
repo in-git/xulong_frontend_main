@@ -1,3 +1,4 @@
+import { setLang } from "@/i18n";
 import { getLanguage } from "@/store/modules/system/system.utils";
 import { TableColumnData } from "@arco-design/web-vue";
 import { ref } from "vue";
@@ -9,6 +10,17 @@ import { computed, watch } from "vue";
  * */
 export default function translate(module: string): any {
   return computed(() => {
+    const lang = getLanguage();
+    console.log(lang);
+
+    if (!lang.message) {
+      const { message, local } = getLanguage();
+      if (message) {
+        setLang(local);
+      } else {
+        setLang("zh");
+      }
+    }
     return getLanguage().message[module];
   });
 }

@@ -37,17 +37,20 @@ export const deviceColorList = computed(() => {
     },
   ];
 });
+/* 需要翻译 */
+export const deviceType = computed(() => {
+  return [
+    {
+      title: "墨水屏",
+      value: 0,
+    },
+    {
+      title: "LED",
+      value: 1,
+    },
+  ];
+});
 
-export const deviceType = ref([
-  {
-    title: "墨水屏",
-    value: 0,
-  },
-  {
-    title: "LED",
-    value: 1,
-  },
-]);
 /* 字体列表 */
 export const fontFamilyList = ref([
   {
