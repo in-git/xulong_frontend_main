@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button type="primary" @click="openModal">{{ t['新增'] }}</a-button>
+        <a-button type="primary" @click="openModal">{{ t["新增"] }}</a-button>
       </div>
       <div>
         <a-input-search
@@ -49,6 +49,12 @@
       </template>
       <template #bindMode="{ record }">
         <a-tag>{{ getBindMode(record.bindMode) }}</a-tag>
+      </template>
+      <!-- 状态 -->
+      <template #status="{ record }">
+        <a-tag :color="record.status !== 0 ? 'red' : 'green'">{{
+          getStatus(record.status)
+        }}</a-tag>
       </template>
       <template #optional="{ record }">
         <a-button size="mini" @click="openFormModal(record)" shape="circle">
@@ -224,6 +230,14 @@ const openModal = () => {
 
 const getBindMode = (flag: boolean) => {
   return flag ? "自动" : "手动";
+};
+
+const getStatus = (flag: string) => {
+  let statusList: any = {
+    1: "离线",
+    0: "在线",
+  };
+  return statusList[flag];
 };
 </script>
 
