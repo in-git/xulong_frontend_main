@@ -4,15 +4,9 @@ import { TableColumnData } from "@arco-design/web-vue";
 import { ref } from "vue";
 import { computed, watch } from "vue";
 
-/**
- * todo:
- *
- * */
 export default function translate(module: string): any {
   return computed(() => {
     const lang = getLanguage();
-    console.log(lang);
-
     if (!lang.message) {
       const { message, local } = getLanguage();
       if (message) {

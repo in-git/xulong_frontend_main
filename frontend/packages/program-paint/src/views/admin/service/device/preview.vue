@@ -3,19 +3,19 @@
     <div class="dispatch">
       <a-card hoverable>
         <div class="flex justify-between">
-          <span>预览</span>
+          <span>{{ t["预览"] }}</span>
           <a-button
             :loading="loading"
             size="small"
             type="primary"
             @click="save"
           >
-            下发
+            {{ t['下发'] }}
           </a-button>
         </div>
       </a-card>
     </div>
-      <a-image :src="image" alt="没有图片或者加载失败"> </a-image>
+    <a-image :src="image" alt="没有图片或者加载失败"> </a-image>
   </div>
 </template>
 
@@ -25,7 +25,9 @@ import { form } from "./form";
 import { saveAndSend } from "@/api/service/device/device";
 import { ref } from "vue";
 import { Message } from "@arco-design/web-vue";
+import translate from "@/hook/useTranslate";
 const loading = ref(false);
+const t = translate("绑定下发");
 const image = computed(() => {
   return form.value.imgSrc;
 });

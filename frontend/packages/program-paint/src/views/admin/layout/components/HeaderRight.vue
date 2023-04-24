@@ -17,9 +17,12 @@
         <IconUser />
       </a-avatar>
       <template #content>
-        <a-doption @click="updateTranslationFile">{{
-          t["更新翻译"]
-        }}</a-doption>
+        <a-doption @click="updateTranslationFile">
+          {{ t["更新翻译"] }}
+        </a-doption>
+        <a-doption>
+          <a :href="langFile" download="file.xlsx" target="_blank"> {{ t["翻译文件"] }}</a>
+        </a-doption>
         <a-doption @click="logout">退出系统</a-doption>
       </template>
     </a-dropdown>
@@ -32,12 +35,11 @@ import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { onMounted } from "vue";
 import { getLangList, setLang } from "@/i18n";
-import { getLanguage } from "@/store/modules/system/system.utils";
 import translate from "@/hook/useTranslate";
 import { useUploadFile } from "@/utils/file";
 import { updateFile } from "@/api/service/utils";
-import { Message } from '@arco-design/web-vue';
-import { onBeforeMount } from 'vue';
+import { Message } from "@arco-design/web-vue";
+import { onBeforeMount } from "vue";
 
 const router = useRouter();
 const t = translate("系统主页");
@@ -54,6 +56,8 @@ const logout = () => {
  * todo:
  *
  * */
+const host = import.meta.env.VITE_BASEURL;
+const langFile = `${host}/profile/download/NEW_LANGUAGE_FILE.xlsx`;
 const updateTranslationFile = async () => {
   const file = await useUploadFile(
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -61,8 +65,10 @@ const updateTranslationFile = async () => {
   const url = "/v2/sys/api/language";
   const res = await updateFile(file, url);
   console.log(res);
-  if(res.status===200&&res.data.code===200){
-    Message.success("操作成功")
+  if (res.status === 200 && res.data.code === 200) {
+    Message.success("操作成功");
+  } else {
+    Message.warning(res.data.msg);
   }
 };
 onBeforeMount(async () => {

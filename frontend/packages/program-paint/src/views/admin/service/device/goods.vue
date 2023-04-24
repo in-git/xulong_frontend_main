@@ -1,6 +1,6 @@
 <template>
   <div class="goods-list">
-    <a-card title="商品">
+    <a-card :title="t['商品']">
       <a-table
         :data="goodsData"
         :columns="watchColumn"
@@ -10,7 +10,9 @@
         v-bind="tableConfig"
       >
         <template #optional="{ record }">
-          <a-button size="mini" @click="selectGoods(record)">选择</a-button>
+          <a-button size="mini" @click="selectGoods(record)" shape="circle">
+            <icon-check />
+          </a-button>
         </template>
       </a-table>
     </a-card>
@@ -20,19 +22,19 @@
 <script setup lang="ts">
 import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
-import { useTranslateTable } from "@/hook/useTranslate";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue";
 import { onMounted } from "vue";
 import { ref } from "vue";
 import { form } from "./form";
 import { clickTplPreviewWithGoods } from "@/api/service/device/device";
 import useTableConfig from "@/hook/useTableConfig";
-
+const t = translate("绑定下发");
 const columns: Array<TableColumnData> = [
   { title: "商品名称", dataIndex: "goodsName" },
   { title: "零售价", dataIndex: "retailPrice" },
   {
-    title: "操作",
+    title: t.value["操作"],
     dataIndex: "optional",
     slotName: "optional",
     align: "center",

@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button type="primary" @click="openModal">新增</a-button>
+        <a-button type="primary" @click="openModal">{{ t['新增'] }}</a-button>
       </div>
       <div>
         <a-input-search

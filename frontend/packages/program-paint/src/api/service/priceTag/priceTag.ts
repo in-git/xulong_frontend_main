@@ -1,9 +1,15 @@
 import http from "@/api/config/http";
-import { IQueryParams, IResponse, ITableResponse } from "@/interface/http/IAxios";
-import { Tag } from './types';
+import {
+  IQueryParams,
+  IResponse,
+  ITableResponse,
+} from "@/interface/http/IAxios";
+import { Tag } from "./types";
 
 // 查询价签管理列表
-export function listPriceTag(query?: IQueryParams):Promise<ITableResponse<Tag>> {
+export function listPriceTag(
+  query?: IQueryParams
+): Promise<ITableResponse<Tag>> {
   return http.request({
     url: "/priceTag/priceTag/list",
     method: "get",
@@ -11,14 +17,14 @@ export function listPriceTag(query?: IQueryParams):Promise<ITableResponse<Tag>> 
   });
 }
 // 删除价签管理
-export function delPriceTag(tagId:Array<string>):Promise<IResponse<Tag>> {
+export function delPriceTag(tagId: Array<string>): Promise<IResponse<Tag>> {
   return http.request({
     url: "/priceTag/priceTag/" + tagId,
     method: "delete",
   });
 }
 // 修改价签管理
-export function updatePriceTag(data:Partial<Tag>) {
+export function updatePriceTag(data: Partial<Tag>) {
   return http.request({
     url: "/priceTag/priceTag",
     method: "put",
@@ -26,9 +32,17 @@ export function updatePriceTag(data:Partial<Tag>) {
   });
 }
 // 新增价签管理
-export function addPriceTag(data:Tag) {
+export function addPriceTag(data: Tag) {
   return http.request({
     url: "/priceTag/priceTag",
+    method: "post",
+    data,
+  });
+}
+/* 硬件升级 */
+export function upgrade(data: {tags:Array<string>}) {
+  return http.request({
+    url: "/firmware/firmware/upgrade",
     method: "post",
     data,
   });

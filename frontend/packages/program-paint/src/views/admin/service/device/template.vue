@@ -3,7 +3,7 @@
     <a-card>
       <template #title>
         <div class="card-header">
-          <span>模板列表</span> <a-tag>{{ form.resolutionDesc }}</a-tag>
+          <span>{{ t['模板列表'] }}</span> <a-tag>{{ form.resolutionDesc }}</a-tag>
           <a-tag>
             {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
           </a-tag>
@@ -13,10 +13,10 @@
         <a-button-group size="mini">
           <a-button @click="prePage">
             <icon-left />
-            上一页
+            {{ t["上一页"] }}
           </a-button>
           <a-button type="primary" @click="nextPage">
-            下一页
+            {{ t["下一页"] }}
             <icon-right />
           </a-button>
         </a-button-group>
@@ -56,7 +56,8 @@ import { form } from "./form";
 import { clickTplPreviewWithGoods } from "@/api/service/device/device";
 import { Message } from "@arco-design/web-vue";
 import { watch } from "vue";
-
+import translate from "@/hook/useTranslate";
+const t = translate("绑定下发");
 const templateList = ref<Array<ITemplate>>([]);
 const loading = ref(true);
 const query = ref({
@@ -145,8 +146,7 @@ const selectItem = (item: ITemplate) => {
     border: 1px solid transparent;
     ::v-deep(.arco-image) {
       filter: grayscale(100%) !important;
-    };
-
+    }
   }
 }
 </style>

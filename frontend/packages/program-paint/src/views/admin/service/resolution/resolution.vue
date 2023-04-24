@@ -63,5 +63,3 @@ function pageChange(index: number) {
 
 function delByIds() {}
 </script>
-
-<style lang="scss" scoped></style>

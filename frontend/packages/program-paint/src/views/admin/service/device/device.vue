@@ -3,7 +3,7 @@
     <div class="p-16 flex justify-between tag-header">
       <div class="text-14 text-bold flex gc-16 align-center">
         <div>
-          列表
+          {{ t["列表"] }}
           <a-tag>
             {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
           </a-tag>
@@ -67,34 +67,42 @@
         </template>
         <a-card-meta>
           <template #description>
-            <a-space fill size="mini" direction="vertical">
+            <a-space fill direction="vertical">
               <a-row>
-                <a-col :span="8">ID:</a-col>
-                <a-col :span="16" class="text-right">
+                <a-col :span="12">ID:</a-col>
+                <a-col :span="12" class="text-right">
                   <a-tag>{{ item.tagCode }}</a-tag>
                 </a-col>
               </a-row>
               <a-row>
-                <a-col :span="8"> 信号 </a-col>
-                <a-col :span="16" class="text-right">
-                  <a-progress :percent="0.2" />
+                <a-col :span="12"> {{ t["信号"] }} </a-col>
+                <a-col :span="12" class="text-right">
+                  <a-progress :percent="item.rssi / 100" />
                 </a-col>
               </a-row>
               <a-row>
-                <a-col :span="8"> 是否在线 </a-col>
-                <a-col :span="16" class="text-right">
+                <a-col :span="12">
+                  <span class="text-12 text-nowrap">
+                    {{ t["是否在线"] }}
+                  </span>
+                </a-col>
+                <a-col :span="12" class="text-right">
                   <a-tag color="green">{{ t["在线"] }}</a-tag>
                 </a-col>
               </a-row>
               <a-row>
-                <a-col :span="8"> 尺寸 </a-col>
-                <a-col :span="16" class="text-right">
+                <a-col :span="12"> {{ t["尺寸"] }} </a-col>
+                <a-col :span="12" class="text-right">
                   <a-tag>{{ item.resolutionDesc }}</a-tag>
                 </a-col>
               </a-row>
             </a-space>
           </template>
         </a-card-meta>
+        <a-divider class="my-12" />
+        <a-button @dblclick.stop="" @click="updateHardware(item)" size="mini">
+          {{ t["升级硬件"] }}
+        </a-button>
       </a-card>
     </div>
     <a-modal
@@ -110,13 +118,14 @@
 </template>
 
 <script setup lang="ts">
-import { listPriceTag } from "@/api/service/priceTag/priceTag";
+import { listPriceTag, upgrade } from "@/api/service/priceTag/priceTag";
 import { Tag } from "@/api/service/priceTag/types";
 import { onMounted } from "vue";
 import { ref } from "vue";
 import Dispatch from "./dispatch.vue";
 import { form } from "./form";
 import translate from "@/hook/useTranslate";
+import { getResult } from "@/utils/form";
 const tc = translate("公共模块");
 const t = translate("绑定下发");
 const showDispatchUI = ref(false);
@@ -163,6 +172,16 @@ const getTagList = () => {
     tagList.value = res.rows;
     query.value.total = res.total;
   });
+};
+/**
+ * todo:
+ *
+ * */
+const updateHardware = async (item: Tag) => {
+  console.log(item.tagId);
+
+  const res = await upgrade({tags:[item.tagId]});
+  getResult(res, null, null);
 };
 </script>
 
