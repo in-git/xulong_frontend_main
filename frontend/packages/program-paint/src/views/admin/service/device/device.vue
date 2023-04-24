@@ -100,8 +100,8 @@
           </template>
         </a-card-meta>
         <a-divider class="my-12" />
-        <a-dropdown @select="handleSelect"  position="bl">
-          <a-button @dblclick.stop="" size="mini">
+        <a-dropdown position="bl">
+          <a-button @dblclick.stop="" size="mini" @click="filterVersion(item)">
             {{ t["升级"] }}<icon-caret-down />
           </a-button>
           <template #content>
@@ -183,7 +183,7 @@ const bind = (item: Tag) => {
 const getTagList = () => {
   listPriceTag(query.value).then((res) => {
     tagList.value = res.rows.filter((item) => {
-      hardwareVersion.value.push(item.fwVersion);
+
       return item;
     });
     query.value.total = res.total;
@@ -202,7 +202,13 @@ const updateHardware = async (item: Tag, version: string) => {
  * todo:
  *
  * */
-const handleSelect = () => {};
+const filterVersion = (item: Tag) => {
+  tagList.value.forEach(e=>{
+    if(e.fwVersion===item.fwVersion){
+      hardwareVersion.value.push(item.fwVersion)
+    }
+  })
+};
 </script>
 
 <style lang="scss" scoped>
