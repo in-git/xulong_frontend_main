@@ -100,9 +100,20 @@
           </template>
         </a-card-meta>
         <a-divider class="my-12" />
-        <a-button @dblclick.stop="" @click="updateHardware(item)" size="mini">
-          {{ t["升级硬件"] }}
-        </a-button>
+        <a-dropdown @select="handleSelect" :popup-max-height="false" position="bl">
+          <a-button @dblclick.stop="" size="mini">
+            {{ t["升级"] }}<icon-caret-down />
+          </a-button>
+          <template #content>
+            <a-doption
+              v-for="(m, n) in hardwareVersion"
+              @click="updateHardware(item, m)"
+              :key="key"
+            >
+              版本：<a-tag>{{ m }}</a-tag>
+            </a-doption>
+          </template>
+        </a-dropdown>
       </a-card>
     </div>
     <a-modal
@@ -136,6 +147,8 @@ const query = ref({
   pageNum: 1,
   total: 0,
 });
+
+const hardwareVersion = ref([] as Array<string>);
 const nextPage = () => {
   const pages = Math.ceil(query.value.total / 20);
 
@@ -169,7 +182,10 @@ const bind = (item: Tag) => {
  * */
 const getTagList = () => {
   listPriceTag(query.value).then((res) => {
-    tagList.value = res.rows;
+    tagList.value = res.rows.filter((item) => {
+      hardwareVersion.value.push(item.fwVersion);
+      return item;
+    });
     query.value.total = res.total;
   });
 };
@@ -177,12 +193,16 @@ const getTagList = () => {
  * todo:
  *
  * */
-const updateHardware = async (item: Tag) => {
-  console.log(item.tagId);
-
-  const res = await upgrade({tags:[item.tagId]});
+const updateHardware = async (item: Tag, version: string) => {
+  const res = await upgrade({ tags: [item.tagId] });
   getResult(res, null, null);
 };
+
+/**
+ * todo:
+ *
+ * */
+const handleSelect = () => {};
 </script>
 
 <style lang="scss" scoped>

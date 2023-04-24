@@ -40,7 +40,7 @@ export function addPriceTag(data: Tag) {
   });
 }
 /* 硬件升级 */
-export function upgrade(data: {tags:Array<string>}) {
+export function upgrade(data: { tags: Array<string> }) {
   return http.request({
     url: "/firmware/firmware/upgrade",
     method: "post",
