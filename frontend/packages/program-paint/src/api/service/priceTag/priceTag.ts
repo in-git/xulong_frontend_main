@@ -47,3 +47,19 @@ export function upgrade(data: { tags: Array<string> }) {
     data,
   });
 }
+/* 硬件升级 */
+export function upgradeFirmware(data: { tags: Array<string> }) {
+  return http.request({
+    url: "/firmware/firmware/upgrade",
+    method: "post",
+    data,
+  });
+}
+/* 硬件升级 */
+export function listFw(query: string) {
+  return http.request({
+    url: "/firmware/firmware/listFw",
+    method: "get",
+    params: query,
+  });
+}

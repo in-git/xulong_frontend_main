@@ -11,7 +11,7 @@ export const columns: Array<TableColumnData> = [
   },
 
   { title: "价签编码", dataIndex: "tagCode", width: 220, slotName: "tagCode" },
-  { title: "最近更新时间", dataIndex: "lastUpdateTime" },
+
   { title: "价签状态", dataIndex: "status" },
   { title: "信号", dataIndex: "rssi" },
   { title: "刷新次数", dataIndex: "refreshTimes" },
@@ -23,6 +23,7 @@ export const columns: Array<TableColumnData> = [
   { title: "价签颜色", dataIndex: "tagColor" },
   { title: "价签ID", dataIndex: "tagId" },
   { title: "绑定模式", dataIndex: "bindMode", slotName: "bindMode" },
+  { title: "价签分辨率", dataIndex: "resolutionDesc" },
   // { title: "基站名称", dataIndex: "stationName" },
   // { title: "最后在线时间", dataIndex: "lastOnlineTime" },
   // { title: "商品ID", dataIndex: "goodsId" },
@@ -30,12 +31,12 @@ export const columns: Array<TableColumnData> = [
   // { title: "价签ID", dataIndex: "stationId" },
   // { title: "价签分辨率", dataIndex: "tagResolution" },
   // { title: "商品", dataIndex: "goodsName" },
-  // { title: "价签分辨率", dataIndex: "resolutionDesc" },
   // { title: "分辨率宽度", dataIndex: "resolutionWidth" },
   // { title: "分辨率高度", dataIndex: "resolutionHeight" },
   // { title: "基站编码", dataIndex: "stationNum" },
   // { title: "模板", dataIndex: "templateName", width: 160 },
-    // { title: "速率", dataIndex: "rate" },
+  // { title: "速率", dataIndex: "rate" },
+  // { title: "最近更新时间", dataIndex: "lastUpdateTime" },
   {
     title: "操作",
     dataIndex: "optional",

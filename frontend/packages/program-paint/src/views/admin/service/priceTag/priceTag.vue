@@ -3,6 +3,38 @@
     <div class="flex justify-between">
       <div class="flex gc-4">
         <a-button type="primary" @click="openModal">{{ t["新增"] }}</a-button>
+        <a-popover trigger="click" title="升级">
+          <a-button :disabled="selectedKeys.length === 0">
+            {{ t["批量更新"] }}
+          </a-button>
+
+          <template #content>
+            <a-divider />
+            <a-space direction="vertical">
+              <a-select
+                :style="{ width: '220px' }"
+                @change="getVersionList"
+                :options="ratioList"
+                v-model="upgrade.resolution"
+              >
+              </a-select>
+
+              <div>
+                <a-select
+                  :style="{ width: '220px' }"
+                  @change="() => {}"
+                  :options="upgrade.versionList"
+                  v-model="upgrade.version"
+                >
+                </a-select>
+              </div>
+              <div class="mt-8 flex justify-between">
+                <a-button>升级</a-button>
+                <a-button type="primary">一键升级</a-button>
+              </div>
+            </a-space>
+          </template>
+        </a-popover>
       </div>
       <div>
         <a-input-search
@@ -144,6 +176,7 @@ import {
   delPriceTag,
   updatePriceTag,
   addPriceTag,
+  listFw,
 } from "@/api/service/priceTag/priceTag";
 import { Message, SelectOption } from "@arco-design/web-vue";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
@@ -160,6 +193,12 @@ const tableData = ref([] as Array<Tag>);
 const watchColumn = useTranslateTable("价签管理", columns);
 const ratioList = ref<Array<SelectOption>>([]);
 const stationList = ref<Array<SelectOption>>([]);
+const upgrade = ref({
+  versionList: [],
+  resolution: "",
+  version: "",
+});
+/* 价签尺寸列表 */
 listResolution().then((res) => {
   ratioList.value = res.rows.map((item) => {
     return {
@@ -235,9 +274,18 @@ const getBindMode = (flag: boolean) => {
 const getStatus = (flag: string) => {
   let statusList: any = {
     1: t.value["离线"],
-    0: t.value["在线"]
+    0: t.value["在线"],
   };
   return statusList[flag];
+};
+
+/**
+ * todo: 获取版本列表
+ *
+ * */
+const getVersionList = () => {
+  console.log(upgrade.value.resolution);
+  listFw(upgrade.value.resolution);
 };
 </script>
 
