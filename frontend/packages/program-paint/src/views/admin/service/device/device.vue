@@ -100,7 +100,7 @@
           </template>
         </a-card-meta>
         <a-divider class="my-12" />
-        <a-dropdown @select="handleSelect" :popup-max-height="false" position="bl">
+        <a-dropdown @select="handleSelect"  position="bl">
           <a-button @dblclick.stop="" size="mini">
             {{ t["升级"] }}<icon-caret-down />
           </a-button>
