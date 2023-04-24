@@ -52,9 +52,9 @@
       </template>
       <!-- 状态 -->
       <template #status="{ record }">
-        <a-tag :color="record.status !== 0 ? 'red' : 'green'">{{
-          getStatus(record.status)
-        }}</a-tag>
+        <a-tag :color="record.status !== 0 ? 'red' : 'green'">
+          {{ getStatus(record.status) }}
+        </a-tag>
       </template>
       <template #optional="{ record }">
         <a-button size="mini" @click="openFormModal(record)" shape="circle">
@@ -234,8 +234,8 @@ const getBindMode = (flag: boolean) => {
 
 const getStatus = (flag: string) => {
   let statusList: any = {
-    1: "离线",
-    0: "在线",
+    1: t.value["离线"],
+    0: t.value["在线"]
   };
   return statusList[flag];
 };
