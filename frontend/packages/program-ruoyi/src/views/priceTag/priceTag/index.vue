@@ -388,8 +388,8 @@
         <el-form-item :label="t['绑定模式']" prop="remark">
           <el-switch
             v-model="form.bindMode"
-            :active-text="t['手动']"
-            :inactive-text="t['自动']"
+            :inactive-text="t['手动']"
+            :active-text="t['自动']"
           >
           </el-switch>
         </el-form-item>

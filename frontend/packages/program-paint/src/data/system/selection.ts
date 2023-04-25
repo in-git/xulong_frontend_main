@@ -1,7 +1,7 @@
 import translate from "@/hook/useTranslate";
 import { computed, ref } from "vue";
 const t = translate("公共模块");
-/* 组件遗憾色列表 */
+/* 颜色列表 */
 export const colorList = computed(() => {
   return [
     {
@@ -22,16 +22,16 @@ export const colorList = computed(() => {
     },
   ];
 });
-/* 组件遗憾色列表 */
+/* 闪灯颜色列表 */
 export const lightColor = computed(() => {
   return [
     {
       title: t.value["白色"],
-      value: "white",
+      value: "0",
     },
     {
       title: t.value["蓝色"],
-      value: "blue",
+      value: "1",
     },
   ];
 });

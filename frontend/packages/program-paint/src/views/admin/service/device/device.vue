@@ -113,6 +113,7 @@
           trigger="click"
           position="bottom"
           :title="t['闪灯']"
+          v-model:popup-visible="item.light"
         >
           <a-button
             @dblclick.stop=""
@@ -135,7 +136,7 @@
                     :placeholder="t['颜色']"
                     :field-names="{ label: 'title' }"
                   ></a-select>
-                  <a-button @click="sendLight">确定</a-button>
+                  <a-button @click="sendLight(item)">确定</a-button>
                 </a-space>
               </a-col>
             </a-row>
@@ -175,7 +176,7 @@ const showDispatchUI = ref(false);
 const tagList = ref<Array<Tag>>([]);
 const lightConfig = ref({
   times: 1,
-  color: "white",
+  color: "0",
   tagCode: "",
 });
 const query = ref({
@@ -239,9 +240,10 @@ const upgradeHardware = async () => {
  * todo: 闪灯
  *
  * */
-const sendLight = () => {
+const sendLight = (item: Tag) => {
   light(lightConfig.value).then((res) => {
-    console.log(res);
+    item.light = false;
+    getResult(res, null, null);
   });
 };
 </script>
