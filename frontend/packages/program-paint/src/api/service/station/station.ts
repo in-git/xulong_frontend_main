@@ -1,5 +1,6 @@
 import http from "@/api/config/http";
-import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
+import { IQueryParams, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { NewStation, Station } from './types';
 // 查询基站管理列表
 export function listStation(query?: IQueryParams):Promise<ITableResponse<Station>> {
   return http.request({
@@ -26,7 +27,7 @@ export function addStation(data: Station) {
   });
 }
 
-export function getStationNews() {
+export function getStationNews():Promise<IResponse<Array<NewStation>>> {
   return http.request({
     url: "/station/station/news",
     method: "get",

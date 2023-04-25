@@ -1,3 +1,4 @@
+import { Station } from '@/api/service/station/types';
 import { ref } from "vue";
 export const columns = [
   { title: "基站ID", dataIndex: "stationId" },
@@ -26,3 +27,8 @@ export const form = ref<Station & { model: boolean}>({
   createTime: "",
   retainSend: 0,
 });
+export const newStationColumns=[
+  { title: "基站编码", dataIndex: "stationNum" },
+  { title: "基站IP", dataIndex: "stationIp" },
+  { title: "操作", dataIndex: "option" },
+]

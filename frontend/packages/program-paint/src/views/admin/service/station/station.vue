@@ -40,37 +40,67 @@
       :title="t['操作']"
       :footer="false"
       :mask-closable="false"
+      width="800px"
     >
-      <a-form @submit-success="handleSubmit" :model="form" layout="vertical">
-        <a-form-item
-          field="stationName"
-          :rules="{ required: true, message: tc['校验失败'] }"
-          :label="t['基站名称']"
-          message="必填"
-        >
-          <a-input v-model="form.stationName" />
-        </a-form-item>
-        <a-form-item
-          field="stationNum"
-          :rules="{ required: true, message: tc['校验失败'] }"
-          :label="t['基站编码']"
-        >
-          <a-input v-model="form.stationNum" />
-        </a-form-item>
-        <a-form-item field="stationIp" :label="t['基站IP']">
-          <a-auto-complete :data="IPData" v-model="form.stationIp" />
-        </a-form-item>
-        <a-form-item
-          field="mac"
-          :rules="{ required: true, message: tc['校验失败'] }"
-          :label="t['MAC地址']"
-        >
-          <a-auto-complete :data="MacData" v-model="form.mac" />
-        </a-form-item>
-        <a-form-item>
-          <a-button type="outline" html-type="submit">{{ t["确定"] }}</a-button>
-        </a-form-item>
-      </a-form>
+      <a-row :gutter="24">
+        <a-col :span="12">
+          <a-card
+            title="选择基站"
+            :bordered="false"
+            :body-style="{ padding: `10px 0` }"
+          >
+            <a-table
+              v-bind="comTableConfig"
+              :columns="newColumns"
+              :data="newStationList"
+            >
+              <template #option="{record}">
+                <a-button shape="circle" size="small" @click="selectNewStation(record)">
+                  <IconCheck />
+                </a-button>
+              </template>
+            </a-table>
+          </a-card>
+        </a-col>
+        <a-col :span="12">
+          <a-form
+            @submit-success="handleSubmit"
+            :model="form"
+            layout="vertical"
+          >
+            <a-form-item
+              field="stationName"
+              :rules="{ required: true, message: tc['校验失败'] }"
+              :label="t['基站名称']"
+              message="必填"
+            >
+              <a-input v-model="form.stationName" />
+            </a-form-item>
+            <a-form-item
+              field="stationNum"
+              :rules="{ required: true, message: tc['校验失败'] }"
+              :label="t['基站编码']"
+            >
+              <a-input v-model="form.stationNum" />
+            </a-form-item>
+            <a-form-item field="stationIp" :label="t['基站IP']">
+              <a-auto-complete :data="IPData" v-model="form.stationIp" />
+            </a-form-item>
+            <a-form-item
+              field="mac"
+              :rules="{ required: true, message: tc['校验失败'] }"
+              :label="t['MAC地址']"
+            >
+              <a-auto-complete :data="MacData" v-model="form.mac" />
+            </a-form-item>
+            <a-form-item>
+              <a-button type="outline" html-type="submit">{{
+                t["确定"]
+              }}</a-button>
+            </a-form-item>
+          </a-form>
+        </a-col>
+      </a-row>
     </a-modal>
   </div>
 </template>
@@ -81,19 +111,23 @@ import {
   delStation,
   addStation,
   updateStation,
+  getStationNews,
 } from "@/api/service/station/station";
 import useTableConfig from "@/hook/useTableConfig";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import { columns, form } from "./form";
+import { columns, form, newStationColumns } from "./form";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
 import { resetForm } from "@/utils/form";
+import { NewStation, Station } from "@/api/service/station/types";
 const watchColumn = useTranslateTable("基站管理", columns);
+const newColumns = useTranslateTable("基站管理", newStationColumns);
 const t = translate("基站管理");
 const tc = translate("公共模块");
 const IPData = ["192.168.0.164"];
 const MacData = ["46:90:52:5D:32:1E"];
+const newStationList = ref<Array<NewStation>>();
 /**
  * todo:编辑模块
  *
@@ -151,9 +185,22 @@ function delByIds() {
     }
   });
 }
+getStationNews().then((res) => {
+  console.log(res);
+  newStationList.value = res.data;
+});
 onMounted(() => {
   getList();
 });
+/**
+ * todo:
+ *
+ * */
+const selectNewStation = (item:NewStation)=>{
+  form.value.stationIp=item.stationIp
+  form.value.stationNum=item.stationNum
+  form.value.mac=item.mac
+}
 </script>
 
 <style lang="scss" scoped></style>
