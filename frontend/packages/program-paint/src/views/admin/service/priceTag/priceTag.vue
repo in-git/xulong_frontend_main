@@ -85,7 +85,7 @@
       <!-- 状态 -->
       <template #status="{ record }">
         <a-tag :color="record.status !== 0 ? 'red' : 'green'">
-          {{ getStatus(record.status) }}
+          {{ isOnline(record.status) }}
         </a-tag>
       </template>
       <template #optional="{ record }">
@@ -184,6 +184,7 @@ import { listResolution } from "@/api/service/device/device";
 import { listStation } from "@/api/service/station/station";
 import { getResult } from "@/utils/form";
 import { deviceColorList } from "@/data/system/selection";
+import { getBindMode, isOnline } from "@/data/system/status";
 const t = translate("价签管理");
 const tc = translate("公共模块");
 const tagCode = ref();
@@ -265,18 +266,6 @@ const updateTag = async () => {
 const openModal = () => {
   resetForm();
   form.value.modal = true;
-};
-
-const getBindMode = (flag: boolean) => {
-  return flag ? "自动" : "手动";
-};
-
-const getStatus = (flag: string) => {
-  let statusList: any = {
-    1: t.value["离线"],
-    0: t.value["在线"],
-  };
-  return statusList[flag];
 };
 
 /**

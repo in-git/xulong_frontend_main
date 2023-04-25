@@ -48,7 +48,7 @@
         v-for="(item, key) in tagList"
         :key="key"
         @dblclick="bind(item)"
-        class="cursor-pointer"
+        class="cursor-pointer mx-auto"
       >
         <template #extra>
           <a-button size="mini" type="outline" @click="bind(item)">
@@ -95,20 +95,9 @@
           </template>
         </a-card-meta>
         <a-divider class="my-12" />
-        <a-dropdown position="bl">
-          <a-button @dblclick.stop="" size="mini">
-            {{ t["升级"] }}<icon-caret-down />
-          </a-button>
-          <template #content>
-            <a-doption
-              v-for="(m, n) in hardwareVersion"
-              @click="updateHardware(item, m)"
-              :key="key"
-            >
-              版本：<a-tag>{{ m }}</a-tag>
-            </a-doption>
-          </template>
-        </a-dropdown>
+        <a-button @dblclick.stop="" size="mini">
+          {{ t["闪灯"] }}
+        </a-button>
       </a-card>
     </div>
     <a-modal
@@ -186,14 +175,6 @@ const getTagList = () => {
   });
 };
 /**
- * todo:升级单个硬件
- *
- * */
-const updateHardware = async (item: Tag, version: string) => {
-  const res = await upgrade({ tags: [item.tagId] });
-  getResult(res, null, null);
-};
-/**
  * todo: 升级固件
  *
  * */
@@ -209,6 +190,7 @@ const upgradeHardware = async () => {
   grid-template-columns: repeat(auto-fit, minmax(15%, 300px));
   column-gap: 20px;
   row-gap: 20px;
+  padding:0 10px;
 }
 .tag-header {
   box-shadow: 0 0 25px #80808062;

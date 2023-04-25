@@ -23,6 +23,11 @@
         current: tableConfig.current,
       }"
     >
+      <template #status="{ record }">
+        <a-tag :color="getQueueStatus(record.status)?.color" size="small">
+          {{ getQueueStatus(record.status)?.text }}
+        </a-tag>
+      </template>
     </a-table>
   </div>
 </template>
@@ -36,6 +41,7 @@ import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { useTranslateTable } from "@/hook/useTranslate";
+import { getQueueStatus } from "@/data/system/status";
 
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);

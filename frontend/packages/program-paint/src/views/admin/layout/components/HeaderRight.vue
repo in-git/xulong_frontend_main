@@ -12,16 +12,18 @@
         </a-doption>
       </template>
     </a-dropdown>
+    <a-button @click="updateTranslationFile" size="mini">
+      {{ t["更新翻译"] }}
+    </a-button>
     <a-dropdown :popup-max-height="false" position="br">
       <a-avatar class="cursor-pointer" :size="32">
         <IconUser />
       </a-avatar>
       <template #content>
-        <a-doption @click="updateTranslationFile">
-          {{ t["更新翻译"] }}
-        </a-doption>
         <a-doption>
-          <a :href="langFile" download="file.xlsx" target="_blank"> {{ t["翻译文件"] }}</a>
+          <a :href="langFile" download="file.xlsx" target="_blank">
+            {{ t["翻译文件"] }}</a
+          >
         </a-doption>
         <a-doption @click="logout">退出系统</a-doption>
       </template>
