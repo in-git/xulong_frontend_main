@@ -178,7 +178,10 @@
           <a-auto-complete v-model="form.mac" :data="macData" />
         </a-form-item> -->
         <a-form-item field="bindMode" :label="t['绑定模式']">
-          <a-switch v-model="form.bindMode"></a-switch>
+          <a-radio-group v-model="form.bindMode">
+            <a-radio :value="0">手动</a-radio>
+            <a-radio :value="1">自动</a-radio>
+          </a-radio-group>
         </a-form-item>
         <a-form-item>
           <a-button html-type="submit" type="primary">{{ t["保存"] }}</a-button>

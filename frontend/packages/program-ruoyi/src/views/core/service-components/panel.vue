@@ -4,8 +4,7 @@
       class="_pannel_nav_ text-bold text-12 flex justify-between bg-white px-4"
     >
       <div>
-        <el-tooltip effect="dark" content="返回上一页">
-          <el-button
+        <el-button
             size="mini"
             circle
             type="primary"
@@ -13,7 +12,6 @@
             @click="$router.back()"
           >
           </el-button>
-        </el-tooltip>
       </div>
       <div>{{ t["图形模板"] }}</div>
     </div>
