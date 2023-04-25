@@ -104,9 +104,21 @@
         </a-tag>
       </template>
       <template #optional="{ record }">
-        <a-button size="mini" @click="openFormModal(record)" shape="circle">
-          <IconEdit />
-        </a-button>
+        <div class="flex gc-4">
+          <a-button size="mini" @click="openFormModal(record)" shape="circle">
+            <IconEdit />
+          </a-button>
+          <a-popconfirm
+            :content="t['执行操作']"
+            @ok="delByIds(record.tagId)"
+            :ok-text="t['确定']"
+            :cancle-text="t['取消']"
+          >
+            <a-button status="danger" size="mini" shape="circle">
+              <IconDelete />
+            </a-button>
+          </a-popconfirm>
+        </div>
       </template>
     </a-table>
 
@@ -256,8 +268,14 @@ function pageChange(index: number) {
 function openFormModal(tag: Tag) {
   form.value = { ...tag, modal: true };
 }
-async function delByIds() {
-  const result = await delPriceTag(selectedKeys.value);
+async function delByIds(id: string) {
+  let ids = [];
+  if (id) {
+    ids = [id];
+  } else {
+    ids = selectedKeys.value;
+  }
+  const result = await delPriceTag(ids);
   if (result.code === 200) {
     Message.success("操作成功");
     getList();
