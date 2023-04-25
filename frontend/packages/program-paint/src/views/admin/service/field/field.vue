@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button @click="addNew" type="primary">新增</a-button>
+        <a-button @click="addNew" type="primary">{{ t["新增"] }}</a-button>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -26,7 +26,7 @@
       }"
     >
       <template #status="{ record }">
-        <a-tag>{{ getStatus(record.status) }}</a-tag>
+        <a-tag>{{ getBoolean(record.status) }}</a-tag>
       </template>
       <template #optional="{ record }">
         <a-space>
@@ -78,7 +78,7 @@
           />
         </a-form-item>
         <a-form-item>
-          <a-button type="primary" html-type="submit">保存</a-button>
+          <a-button type="primary" html-type="submit">{{ t["保存"] }}</a-button>
         </a-form-item>
       </a-form>
     </a-modal>
@@ -101,6 +101,7 @@ import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { form } from "./form";
 import { Field } from "@/api/service/field/type";
 import { resetForm } from "@/utils/form";
+import { getBoolean } from "@/data/system/status";
 const watchColumn = useTranslateTable("商品字段", columns);
 const t = translate("商品字段");
 const tc = translate("公共模块");
@@ -137,9 +138,7 @@ function delByIds() {
  * todo: 获取状态
  *
  * */
-const getStatus = (num: number) => {
-  return num !== 0 ? "是" : "否";
-};
+
 function success(msg: string) {
   Message.success(msg);
   getList();

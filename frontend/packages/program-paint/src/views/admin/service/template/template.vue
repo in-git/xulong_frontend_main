@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button @click="addNew" type="primary"> 添加 </a-button>
+        <a-button @click="addNew" type="primary"> {{ t["新增"] }} </a-button>
         <a-button :disabled="selectedKeys.length !== 1" @click="editTemplate">
           编辑
         </a-button>
@@ -35,20 +35,20 @@
       </template>
       <template #optional="{ record }">
         <a-button size="mini" shape="circle" @click="draw(record)">
-          <IconEdit/>
+          <IconEdit />
         </a-button>
       </template>
     </a-table>
 
     <a-modal draggable v-model:visible="modelBox" :footer="false">
       <a-form :model="form" @submit="saveOrUpdate">
-        <a-form-item field="templateName" label="模板名">
+        <a-form-item field="templateName" :label="t['模板名称']">
           <a-input v-model="form.templateName" />
         </a-form-item>
-        <a-form-item field="templateColor" label="模板颜色">
+        <a-form-item field="templateColor"  :label="t['模板颜色']">
           <a-input v-model="form.templateColor" :disabled="true" />
         </a-form-item>
-        <a-form-item field="name" label="价签尺寸">
+        <a-form-item field="name" :label="t['分辨率']" >
           <a-select v-model="form.templateResolution">
             <a-option v-for="item in resolutionList" :value="item.value">
               {{ item.label }}
@@ -78,9 +78,9 @@ import { delTemplate, updateTemplate } from "@/api/service/template/template";
 import { getTableConfig } from "@/store/modules/system/system.utils";
 import { Message, TableRowSelection } from "@arco-design/web-vue";
 import InDelete from "../../components/InDelete.vue";
-import { useTranslateTable } from "@/hook/useTranslate";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { ITemplate } from "@/api/service/template/types";
-
+const t = translate("模板模块");
 const router = useRouter();
 const rowSelection = ref<TableRowSelection>({
   showCheckedAll: true,
@@ -155,9 +155,9 @@ function success() {
 const draw = (item: ITemplate) => {
   router.push({
     path: "/paint",
-    query:{
-      id:item.templateId
-    }
+    query: {
+      id: item.templateId,
+    },
   });
 };
 </script>

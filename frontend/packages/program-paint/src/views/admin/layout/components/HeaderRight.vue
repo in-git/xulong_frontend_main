@@ -25,7 +25,7 @@
             {{ t["翻译文件"] }}</a
           >
         </a-doption>
-        <a-doption @click="logout">退出系统</a-doption>
+        <a-doption @click="logout">{{ t['退出登录'] }}</a-doption>
       </template>
     </a-dropdown>
   </div>

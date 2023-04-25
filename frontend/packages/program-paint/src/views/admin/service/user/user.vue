@@ -2,8 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button type="primary">新增</a-button>
-        <a-button type="outline" @click="updateAll">更新</a-button>
+        <a-button type="primary">{{ t["新增"] }}</a-button>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -35,10 +34,11 @@ import useTableConfig from "@/hook/useTableConfig";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import columns from "./columns";
-import { useTranslateTable } from "@/hook/useTranslate";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { listUser } from "@/api/service/user/user";
 import { User } from "@/api/service/user/types";
 const watchColumn = useTranslateTable("用户管理", columns);
+const t = translate("用户管理");
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
 const tableData = ref([] as Array<User>);
