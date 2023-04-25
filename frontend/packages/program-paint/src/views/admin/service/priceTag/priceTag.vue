@@ -255,7 +255,6 @@ function pageChange(index: number) {
 }
 function openFormModal(tag: Tag) {
   form.value = { ...tag, modal: true };
-  form.value.modal = true;
 }
 async function delByIds() {
   const result = await delPriceTag(selectedKeys.value);

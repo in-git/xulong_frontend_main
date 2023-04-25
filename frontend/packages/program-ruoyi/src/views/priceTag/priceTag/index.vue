@@ -386,12 +386,16 @@
           />
         </el-form-item>
         <el-form-item :label="t['绑定模式']" prop="remark">
-          <el-switch
+          <!-- <el-switch
             v-model="form.bindMode"
             :inactive-text="t['手动']"
             :active-text="t['自动']"
           >
-          </el-switch>
+          </el-switch> -->
+          <el-radio-group v-model="form.bindMode">
+            <el-radio :label="true">{{t['手动']}}</el-radio>
+            <el-radio :label="false">{{t['自动']}}</el-radio>
+          </el-radio-group>
         </el-form-item>
       </el-form>
       <span slot="footer" class="dialog-footer">
