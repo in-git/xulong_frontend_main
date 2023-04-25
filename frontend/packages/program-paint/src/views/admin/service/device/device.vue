@@ -17,9 +17,7 @@
               <a-button type="secondary">{{ t["批量绑定"] }}</a-button>
             </template>
           </a-upload>
-          <a-button type="secondary" @click.self="upgradeHardware">
-            {{ t["升级硬件"] }}
-          </a-button>
+
         </div>
       </div>
       <div class="flex">
@@ -165,8 +163,7 @@ import Dispatch from "./dispatch.vue";
 import { form } from "./form";
 import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
-import { updateFile } from "@/api/service/utils";
-import { useUploadFile } from "@/utils/file";
+
 import { isOnline } from "@/data/system/status";
 import { lightColor } from "@/data/system/selection";
 const tc = translate("公共模块");
@@ -226,15 +223,7 @@ const getTagList = () => {
     query.value.total = res.total;
   });
 };
-/**
- * todo: 升级固件
- *
- * */
-const upgradeHardware = async () => {
-  const file = await useUploadFile(".bin");
-  const res = await updateFile(file, "/firmware/firmware/upload");
-  getResult(res.data, null, null);
-};
+
 
 /**
  * todo: 闪灯

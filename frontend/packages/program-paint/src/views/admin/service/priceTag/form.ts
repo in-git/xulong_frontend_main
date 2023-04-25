@@ -9,21 +9,21 @@ export const columns: Array<TableColumnData> = [
     width: 120,
     tooltip: false,
   },
-
   { title: "价签编码", dataIndex: "tagCode", width: 220, slotName: "tagCode" },
-
   { title: "价签状态", dataIndex: "status" },
+  { title: "价签分辨率", dataIndex: "resolutionDesc" },
+  // { title: "剩余电量", dataIndex: "power" },
+
   { title: "信号", dataIndex: "rssi" },
   { title: "刷新次数", dataIndex: "refreshTimes" },
+  { title: "固件版本", dataIndex: "fwVersion" },
   { title: "剩余电量", dataIndex: "soc" },
   { title: "摄氏温度", dataIndex: "centigrade" },
-  // { title: "剩余电量", dataIndex: "power" },
-  { title: "固件版本", dataIndex: "fwVersion" },
   { title: "绑定时间", dataIndex: "bindingTime" },
   { title: "价签颜色", dataIndex: "tagColor" },
   { title: "价签ID", dataIndex: "tagId" },
   { title: "绑定模式", dataIndex: "bindMode", slotName: "bindMode" },
-  { title: "价签分辨率", dataIndex: "resolutionDesc" },
+
   // { title: "基站名称", dataIndex: "stationName" },
   // { title: "最后在线时间", dataIndex: "lastOnlineTime" },
   // { title: "商品ID", dataIndex: "goodsId" },

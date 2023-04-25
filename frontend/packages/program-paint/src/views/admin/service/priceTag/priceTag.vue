@@ -5,7 +5,7 @@
         <a-button type="primary" @click="openModal">{{ t["新增"] }}</a-button>
         <a-popover trigger="click" :title="t['升级']">
           <a-button :disabled="selectedKeys.length == 0">
-            {{ t["批量更新"] }}
+            {{ t["升级固件"] }}
           </a-button>
 
           <template #content>
@@ -30,19 +30,22 @@
                 >
                 </a-select>
               </div>
-              <div class="mt-8 flex justify-between">
+              <div class="flex justify-between">
                 <a-button
                   type="primary"
                   @click="oneKeyUpgrade"
                   long
                   size="small"
                 >
-                  {{ t['升级'] }}
+                  {{ t["升级"] }}
                 </a-button>
               </div>
             </a-space>
           </template>
         </a-popover>
+        <a-button type="secondary" @click.self="upgradeHardware">
+          {{ t["上传固件"] }}
+        </a-button>
       </div>
       <div class="flex">
         <a-button @click="getList">
@@ -194,6 +197,9 @@ import { listStation } from "@/api/service/station/station";
 import { getResult } from "@/utils/form";
 import { deviceColorList } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
+import { updateFile } from "@/api/service/utils";
+import { useUploadFile } from "@/utils/file";
+
 const t = translate("价签管理");
 const tc = translate("公共模块");
 const tagCode = ref();
@@ -300,6 +306,16 @@ const getVersionList = () => {
     .catch((err) => {
       console.log(err);
     });
+};
+
+/**
+ * todo: 升级固件
+ *
+ * */
+const upgradeHardware = async () => {
+  const file = await useUploadFile(".bin");
+  const res = await updateFile(file, "/firmware/firmware/upload");
+  getResult(res.data, null, null);
 };
 </script>
 
