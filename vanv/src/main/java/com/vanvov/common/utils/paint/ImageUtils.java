@@ -270,7 +270,7 @@ public final class ImageUtils {
      * @param attribute 文本组件信息
      */
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public static BufferedImage drawText(EptAttribute attribute) {
+    public synchronized static BufferedImage drawText(EptAttribute attribute) {
         // 换行类型
         String wrap = attribute.getWrap();
         // 不换行
@@ -361,7 +361,6 @@ public final class ImageUtils {
             jText.paint(graphics);
             graphics.dispose();
             int offsetX = offsetX(flex, width, tWidth);
-            log.error("ESL===> {} -> width:{} height:{} X:{} Y:{} JLabel:{} wrap:{}", attribute.getText(), tWidth, height, offsetX, 0, jText.hashCode(), wrap);
             // 根据计算偏移文本横坐标
             g2d.drawImage(t, offsetX, 0, null);
         } else {
@@ -462,8 +461,6 @@ public final class ImageUtils {
                 case "flex-c":
                     offsetY = height - tHeight;
             }
-            log.error("ESL===> {} -> width:{} height:{} X:{} Y:{} JTextArea:{} wrap:{}", attribute.getText(), tWidth, height, offsetX, offsetY, jText.hashCode(), wrap);
-
             g2d.drawImage(t, offsetX, offsetY, null);
         }
         if (attribute.isHasBorder()) {

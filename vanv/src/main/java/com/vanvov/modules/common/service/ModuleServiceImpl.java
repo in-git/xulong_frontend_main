@@ -264,7 +264,7 @@ public class ModuleServiceImpl implements IModuleService {
      * @param func  消费端
      */
     @Override
-    public void mixRGBPixels(List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<java.awt.image.BufferedImage[]> func) {
+    public void mixRGBPixels(List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<BufferedImage[]> func) {
         if (bytes == null || bytes.size() == 0) {
             return;
         }
@@ -563,6 +563,7 @@ public class ModuleServiceImpl implements IModuleService {
                     try {
                         List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributeList, 1920, stage.getDeviceColor());
                         templateBytes.addAll(bytes);
+
                         mixRGBPixels(templateBytes, stage.getDeviceColor(), degree, stage.getWidth(), stage.getHeight(), t1 -> buffer.put(key, t1));
                     } catch (WriterException e) {
                         log.error("TEMPLATE RENDER MIX_RGB ERROR:", e);
@@ -574,6 +575,7 @@ public class ModuleServiceImpl implements IModuleService {
                     log.warn("TEMPLATE RENDER MIX_RGB EMPTY {}", stage.getName());
                     return;
                 }
+
                 t.setImgSrc(pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t.getTagId(), ImageDrawUtils.IMAGE_FORMAT, images[0], VanvConfig.getProfile()));
                 StringBuilder builder = new StringBuilder();
                 for (int i = 1; i < images.length; i++) {
