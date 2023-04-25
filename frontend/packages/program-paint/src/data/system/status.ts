@@ -16,10 +16,10 @@ export const getBoolean = (num: number) => {
 };
 export const getQueueStatus = (status: number) => {
   let statusList: any = {
-    // 0: {
-    //   text: t.value["加入队列"],
-    //   color:"gray"
-    // },
+    0: {
+      text: t.value["准备就绪"],
+      color:"gray"
+    },
     1: {
       text: t.value["待更新"],
       color: "gray",
@@ -30,15 +30,15 @@ export const getQueueStatus = (status: number) => {
     },
     3: {
       text: t.value["已更新"],
-      color: "#90e0ef",
+      color: "green",
     },
     4: {
-      text: t.value["已过期"],
+      text: t.value["任务超时"],
       color: "#c1121f",
     },
     5: {
-      text: t.value["已完成"],
-      color: "green",
+      text: t.value["已被删除"],
+      color: "red",
     },
   };
   return statusList[status];

@@ -29,10 +29,10 @@
                 </a-select>
               </div>
               <div class="mt-8 flex justify-between">
-                <a-button>升级</a-button>
-                <a-button type="primary" @click="oneKeyUpgrade"
-                  >一键升级</a-button
-                >
+                <a-button :disabled="selectedKeys.length>=1">升级</a-button>
+                <a-button type="primary" @click="oneKeyUpgrade">
+                  一键升级
+                </a-button>
               </div>
             </a-space>
           </template>
@@ -271,7 +271,6 @@ const openModal = () => {
   form.value.modal = true;
 };
 const oneKeyUpgrade = () => {
-  console.log("2131");
   upgradeVersion({
     firmware: {
       resolutionId: upgrade.value.resolution,

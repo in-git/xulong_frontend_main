@@ -1,7 +1,11 @@
 <template>
   <div class="p-16">
     <div class="flex justify-between">
-      <div></div>
+      <div>
+        <a-button shape="circle" @click="getList">
+          <IconRefresh />
+        </a-button>
+      </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
