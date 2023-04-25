@@ -403,6 +403,7 @@ export default {
     clickTplPreviewWithGoods(v) {
       this.binding.data.templateId = v.templateId
       this.binding.imageLoading = true
+      this.binding.goods.pageNum=1
       clickTplPreviewWithGoods({
         templateId: v.templateId,
         goodsId: this.binding.data.goodsId

@@ -73,6 +73,8 @@ watch(form, () => {
 });
 const getList = () => {
   loading.value = true;
+  console.log(query.value);
+
   listTemplate(query.value).then((res) => {
     templateList.value = res.rows;
     query.value.total = res.total;

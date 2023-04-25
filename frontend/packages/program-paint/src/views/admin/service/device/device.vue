@@ -109,7 +109,11 @@
           </template>
         </a-card-meta>
         <a-divider class="my-12" />
-        <a-popover trigger="click" position="bottom" :title="t['闪灯']">
+        <a-popover
+          trigger="click"
+          position="bottom"
+          :title="t['闪灯']"
+        >
           <a-button
             @dblclick.stop=""
             @click="lightConfig.tagCode = item.tagCode"
@@ -129,7 +133,7 @@
                     v-model="lightConfig.color"
                     :options="lightColor"
                     :placeholder="t['颜色']"
-                    :field-names="{label:'title'}"
+                    :field-names="{ label: 'title' }"
                   ></a-select>
                   <a-button @click="sendLight">确定</a-button>
                 </a-space>
@@ -171,7 +175,7 @@ const showDispatchUI = ref(false);
 const tagList = ref<Array<Tag>>([]);
 const lightConfig = ref({
   times: 1,
-  color: "",
+  color: "white",
   tagCode: "",
 });
 const query = ref({
@@ -236,7 +240,9 @@ const upgradeHardware = async () => {
  *
  * */
 const sendLight = () => {
-  light(lightConfig.value).then((res) => {});
+  light(lightConfig.value).then((res) => {
+    console.log(res);
+  });
 };
 </script>
 
