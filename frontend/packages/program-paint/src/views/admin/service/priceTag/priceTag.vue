@@ -158,7 +158,7 @@
           <a-switch v-model="form.bindMode"></a-switch>
         </a-form-item>
         <a-form-item>
-          <a-button html-type="submit" type="primary">保存</a-button>
+          <a-button html-type="submit" type="primary">{{ t['保存'] }}</a-button>
         </a-form-item>
       </a-form>
     </a-modal>
