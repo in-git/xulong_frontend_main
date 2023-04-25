@@ -687,7 +687,6 @@ export default {
       getUser().then((response) => {
         this.roleOptions = response.data.roles;
         this.open = true;
-        this.title = "添加用户";
         this.form.password = this.initPassword;
       });
     },
