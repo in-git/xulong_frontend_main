@@ -36,6 +36,7 @@ public class MqttService {
                 log.error("mqtt发送消息失败", e);
             }
         }
+        log.warn("未连接: {}", topic);
         return false;
     }
 
