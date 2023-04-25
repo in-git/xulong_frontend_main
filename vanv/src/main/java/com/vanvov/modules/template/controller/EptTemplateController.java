@@ -157,7 +157,7 @@ public class EptTemplateController {
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @PostMapping("/previewTpl")
     public Object previewTemplate(@RequestBody EptTemplateJson json) {
-        return iModuleService.viewTemplate(json, t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
+        return iModuleService.render(json, t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
     }
 
     /**
@@ -214,5 +214,21 @@ public class EptTemplateController {
     @PutMapping("/batchUpdateByTpl")
     public Object updateTemplate(@NotEmpty(message = "template not be empty!") @RequestBody JSONObject jo) {
         return iEptTemplateService.saveTemplate(new EptTemplateVo(), jo);
+    }
+
+    @SuccessHandle
+    @ApiOperation("公共模版列表")
+    @PreAuthorize("@ss.hasPermi('template:template:list')")
+    @GetMapping("copyList")
+    public Object cTemplateList() {
+        return iEptTemplateService.copyTemplateList(new EptTemplateVo());
+    }
+
+    @SuccessHandle
+    @ApiOperation("复制模版")
+    @PreAuthorize("@ss.hasPermi('template:template:edit')")
+    @PostMapping("copy")
+    public Object copyTemplate(@RequestBody List<String> templateIds) {
+        return iEptTemplateService.copyTemplate(new EptTemplateVo(), templateIds.toArray(String[]::new));
     }
 }

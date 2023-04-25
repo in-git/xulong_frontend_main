@@ -152,7 +152,7 @@ CREATE TABLE `ept_template` (
   `update_by` varchar(64)  DEFAULT NULL COMMENT '更新者',
   `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
   PRIMARY KEY (`template_id`) USING BTREE,
-  UNIQUE KEY `AK_template_name` (`template_name`) USING BTREE,
+  UNIQUE KEY `ept_template_un` (`dept_id`,`template_name`) USING BTREE,
   KEY `ept_template_resolution_id` (`dept_id`,`resolution_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='模板管理表';
 

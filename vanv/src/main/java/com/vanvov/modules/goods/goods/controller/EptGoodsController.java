@@ -152,9 +152,9 @@ public class EptGoodsController {
             }).collect(Collectors.toList());
             iEptGoodsExpandService.saveBatch(expands);
         }
-        // 查询相关联的价签
-        List<EptPriceTag> tags = iModuleService.relationTagList(EptPriceTag::getGoodsId, vo.getGoodsId());
-        iModuleService.batchGroupQueue(tags);
+        // 下发关联的价签
+        Long[] tags = iModuleService.relationTagList(EptPriceTag::getGoodsId, vo.getGoodsId()).stream().map(EptPriceTag::getTagId).filter(Objects::nonNull).toArray(Long[]::new);
+        iModuleService.renderBachBind(tags);
         return vo;
     }
 

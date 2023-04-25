@@ -1,9 +1,12 @@
 package com.vanvov.modules.template.service;
 
 import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.vo.EptTemplateVo;
+
+import java.io.Serializable;
 
 /**
  * @author vanv
@@ -19,4 +22,14 @@ public interface IEptTemplateService extends ICommonService<EptTemplate, EptTemp
      * @param jo 模板数据
      */
     EptTemplate saveTemplate(EptTemplateVo vo, JSONObject jo);
+
+    /**
+     * @param vo 查询条件
+     */
+    IPage<EptTemplateVo> copyTemplateList(EptTemplateVo vo);
+
+    /**
+     * @param id 待复制模版的ID
+     */
+    long copyTemplate(EptTemplateVo vo, Serializable... id);
 }

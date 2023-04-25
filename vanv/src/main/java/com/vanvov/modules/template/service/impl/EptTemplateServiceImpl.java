@@ -10,9 +10,9 @@ import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
-import com.vanvov.modules.common.domain.*;
+import com.vanvov.modules.common.domain.EptCanvas;
+import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
@@ -27,8 +27,13 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
-import java.util.stream.Collectors;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 /**
  * @author vanv
@@ -40,8 +45,8 @@ import java.util.stream.Collectors;
 @Service
 public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTemplate> implements IEptTemplateService {
     private final IModuleService iModuleService;
-
     private final RedisCacheService redisCacheService;
+    private final ScheduledExecutorService executorService;
 
     /**
      * 模版 分页查询接口
@@ -80,21 +85,23 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     @GenParamValue(scope = true)
     @Override
     public EptTemplate saveTemplate(EptTemplateVo vo, JSONObject jo) {
-        EptTemplateJson value = JSON.parseObject(jo.toJSONString(), EptTemplateJson.class);
-        EptCanvas canvas = value.getStage();
-        if (canvas == null) {
-            throw new CustomException("canvas config not be null");
+        EptTemplateJson value = jo.toJavaObject(EptTemplateJson.class);
+        // 判断画板属性
+        if (value.getStage() == null) {
+            throw new CustomException("template config not be null");
         }
+        // 画布名称校验
+        EptCanvas canvas = value.getStage();
         if (StringUtils.isBlank(canvas.getName())) {
             throw new CustomException("please input the template name");
         }
+        // 画布尺寸校验
         if (!StrUtils.isInteger(canvas.getResolutionId())) {
-            throw new CustomException("please input the template resolution");
+            throw new CustomException("please input the template size");
         }
-        // 模板ID
         Long id = canvas.getId();
-        // 新增并且名称已存在
-        if (id == null && lambdaQuery().eq(EptTemplate::getTemplateName, canvas.getName()).count() > 0) {
+        // 新增校验模版名称的唯一性
+        if (id == null && lambdaQuery().eq(EptTemplate::getTemplateName, canvas.getName()).eq(EptTemplate::getDeptId, vo.getDeptId()).count() > 0) {
             throw new CustomI18nException("input.exists.data", canvas.getName());
         }
         EptTemplate template = new EptTemplate();
@@ -105,35 +112,69 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         template.setTemplateColor(Optional.ofNullable(canvas.getDeviceColor()).orElse("黑白红"));
         template.setTemplateResolution(Long.valueOf(canvas.getResolutionId()));
         template.setTemplateData(jo.toJSONString());
-        // 渲染模板
-        List<EptTemplateBytes> templateBytes = iModuleService.renderTemplate(value, t -> t);
-        String picture;
         //TODO 生成预览
-        if ("0".equals(canvas.getType())) {
-            picture = iModuleService.bitEffect(templateBytes, canvas.getDeviceColor(), canvas.getWidth(), canvas.getHeight(), t -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
-        } else {
-            picture = iModuleService.rgbEffect(templateBytes, canvas.getWidth(), canvas.getHeight(), t -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), ImageDrawUtils.IMAGE_JPEG_FORMAT, t, VanvConfig.getProfile()));
-        }
+        String picture = iModuleService.render(value, t -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
         template.setImgSrc(picture);
         if (!saveOrUpdate(template)) {
-            throw new CustomException("template opera fail");
+            throw new CustomException("template opera error");
         }
-        // 模板数据
+        // 缓存模板数据
         redisCacheService.setObjectCache(RedisKey.TEMPLATE_CACHE + id, jo);
-        // 公共渲染部分
-        List<EptTemplateBytes> eptTemplateBytes = templateBytes.stream().filter(t -> !t.getType().contains("d-")).collect(Collectors.toList());
-        // 动态元素
-        List<EptAttribute> attributes = Optional.ofNullable(value.getAttributes()).map(t -> t.stream().filter(t1 -> t1.getType().contains("d-")).collect(Collectors.toList())).orElse(Collections.emptyList());
-        EptRenderCache renderCache = new EptRenderCache(eptTemplateBytes, attributes, canvas.getWidth(), canvas.getHeight(), canvas.getDeviceColor(), template.getTemplateResolution());
-        // 通过模版查找待渲染的价签
-        List<EptPriceTag> tags = iModuleService.relationTagList(EptPriceTag::getTemplateId, id);
-        Map<Long, Map<String, Object>> goodsList = iModuleService.relationGoodsList(tags);
-        //TODO 下发或设置更新状态
-        if ("0".equals(canvas.getType())) {
-            iModuleService.renderQueue(renderCache, tags, goodsList);
-        } else {
-            iModuleService.rgbTagUpgrade(renderCache, tags, goodsList);
-        }
+        // 延迟500ms
+        executorService.schedule(() -> {
+            // 模版绑定的价签
+            List<EptPriceTag> tags = iModuleService.relationTagList(EptPriceTag::getTemplateId, id);
+            // 执行下发操作
+            iModuleService.renderTemplate(id, tags);
+        }, 500, TimeUnit.MILLISECONDS);
         return template;
+    }
+
+    @Override
+    public IPage<EptTemplateVo> copyTemplateList(EptTemplateVo vo) {
+        vo.setDeptId(0L);
+        IPage<EptTemplateVo> page = new Page<>();
+        page.setCurrent(vo.getPageNum());
+        page.setSize(vo.getPageSize());
+        IPage<EptTemplateVo> iPage = baseMapper.mListPage(page, vo);
+        return iPage == null ? page : iPage;
+    }
+
+    @GenParamValue(scope = true)
+    @Override
+    public long copyTemplate(EptTemplateVo vo, Serializable... id) {
+        if (id == null) return 0;
+        List<EptTemplate> templates = lambdaQuery().select(EptTemplate::getTemplateData).eq(id.length == 1, EptTemplate::getTemplateId, id[0]).in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id)).list();
+
+        if (templates.size() > 0) {
+            return templates.parallelStream().map(EptTemplate::getTemplateData).map(t -> {
+                JSONObject object = JSON.parseObject(t);
+                JSONObject stage = object.getJSONObject("stage");
+                long tid = StrUtils.snowId();
+                stage.put("id", tid);
+
+                object.put("stage", stage);
+                EptCanvas canvas = stage.toJavaObject(EptCanvas.class);
+
+                EptTemplate template = new EptTemplate();
+                template.setTemplateId(tid);
+                template.setDeptId(vo.getDeptId());
+                template.setScale(canvas.getScale());
+                template.setTemplateName(canvas.getName());
+                template.setTemplateColor(Optional.ofNullable(canvas.getDeviceColor()).orElse("黑白红"));
+                template.setTemplateResolution(Long.valueOf(canvas.getResolutionId()));
+                template.setTemplateData(object.toJSONString());
+                //TODO 生成预览
+                String picture = iModuleService.render(object.toJavaObject(EptTemplateJson.class), t1 -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t1, VanvConfig.getProfile()));
+                template.setImgSrc(picture);
+                if (!save(template)) {
+                    return 0;
+                }
+                // 缓存模板数据
+                redisCacheService.setObjectCache(RedisKey.TEMPLATE_CACHE + tid, object);
+                return 1;
+            }).count();
+        }
+        return 0;
     }
 }

@@ -117,11 +117,10 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         if (vos.size() == 0) {
             throw new CustomException("goods.batch.price.barcode.notnull");
         }
-
         StringBuilder failure = new StringBuilder();
 
+        List<Long> tags = new ArrayList<>();
         int count = 0;
-
         for (EptGoodsPriceUpdate t : vos) {
             if (t.getRetailPrice() == null) {
                 failure.append("<br/>").append(MessageUtils.message("goods.batch.price.notfound", t.getBarCode())).append("、");
@@ -140,9 +139,12 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             eptGoods.setSalePrice(t.getSalePrice());
             if (!updateById(eptGoods)) {
                 failure.append("<br/>").append(MessageUtils.message("goods.batch.price.detail", eptGoods.getGoodsName())).append("、");
+            } else {
+                tags.addAll(iModuleService.relationTagList(EptPriceTag::getGoodsId, eptGoods.getGoodsId()).stream().map(EptPriceTag::getTagId).filter(Objects::nonNull).collect(Collectors.toList()));
             }
             count++;
         }
+        iModuleService.renderBachBind(tags.toArray(Long[]::new));
 
         String message = failure.toString();
         message = message.length() > 0 ? message.substring(0, message.length() - 1) : "";
@@ -160,9 +162,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
      * @param mFields 有效属性
      */
     private static List<EptGoodsExpand> map2GoodsExpand(long goodId, Map<String, String> expands, Map<String, Long> mFields) {
-
         List<EptGoodsExpand> expandList = new ArrayList<>();
-
         for (Map.Entry<String, String> entry : expands.entrySet()) {
             if (mFields.containsKey(entry.getKey())) {
                 EptGoodsExpand expand = new EptGoodsExpand();
@@ -172,7 +172,6 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 expandList.add(expand);
             }
         }
-
         return expandList;
     }
 
@@ -240,9 +239,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                     failure.append(MessageUtils.message("input.insert.err", vo.getGoodsName())).append("、");
                     continue;
                 }
-
                 count++;
-
                 // 新增扩展字段
                 if (vo.getExpands() != null) {
                     List<EptGoodsExpand> expandList = map2GoodsExpand(goods.getGoodsId(), vo.getExpands(), mFields);
@@ -252,16 +249,13 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 }
                 continue;
             }
-
             // 执行更新
             goods.setGoodsId(eptGoods.getGoodsId());
             goods.setUpdateBy(username);
             if (!updateById(goods)) {
                 failure.append(MessageUtils.message("input.update.err", vo.getGoodsName())).append("、");
             }
-
             update++;
-
             // 更新扩展字段
             if (vo.getExpands() != null) {
                 // 删除原有的扩展字段
@@ -272,14 +266,12 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 }
             }
         }
-
         String message = failure.toString();
         message = message.length() > 0 ? message.substring(0, message.length() - 1) : "";
 
         if ((list.size() - count - update) > 0) {
             throw new CustomException(MessageUtils.message("goods.batch.err", message));
         }
-
         return MessageUtils.message("goods.batch.success", count, update, count + update, message);
     }
 
@@ -353,6 +345,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         if (list == null || list.size() == 0) return res;
         List<String> strings = new ArrayList<>();
         List<EptGoodsVo> voList = new ArrayList<>();
+        List<Long> tags = new ArrayList<>();
         // 查询已经存在的数据
         Set<Long> hash = new HashSet<>(lambdaQuery().select(EptGoods::getGoodsId).eq(EptGoods::getDeptId, vo.getDeptId()).list()).stream().map(EptGoods::getGoodsId).collect(Collectors.toSet());
         for (EptGoodsVo t : list) {
@@ -372,13 +365,10 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 strings.add(t.getGoodsId() + ": UPDATE_FAILED");
             } else {
                 voList.add(t);
-                // 价签更新
-                List<EptPriceTag> tags = iModuleService.relationTagList(EptPriceTag::getGoodsId, t.getGoodsId());
-                if (tags.size() > 0) {
-                    iModuleService.batchGroupQueue(tags);
-                }
+                tags.addAll(iModuleService.relationTagList(EptPriceTag::getGoodsId, t.getGoodsId()).stream().map(EptPriceTag::getTagId).filter(Objects::nonNull).collect(Collectors.toList()));
             }
         }
+        iModuleService.renderBachBind(tags.toArray(Long[]::new));
         res.put("msg", strings);
         res.put("suc", voList);
         return res;

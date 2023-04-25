@@ -39,6 +39,7 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.Serializable;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -149,13 +150,32 @@ public class EptFirmwareController {
         return "固件版本删除成功";
     }
 
+    @ApiOperation("固件版本列表")
+    @SuccessHandle
+    @GetMapping("/listFw")
+    public Object fwList(@RequestParam("resolutionId") Serializable id) {
+        if (id == null) {
+            return Collections.emptyList();
+        }
+        return iEptFirmwareService.lambdaQuery().select(EptFirmware::getFwVersion).eq(EptFirmware::getResolutionId, id).list().stream().map(EptFirmware::getFwVersion).filter(Objects::nonNull).sorted((o1, o2) -> {
+            Integer[] v1 = Arrays.stream(o1.split("\\.")).map(Integer::parseInt).toArray(Integer[]::new);
+            Integer[] v2 = Arrays.stream(o2.split("\\.")).map(Integer::parseInt).toArray(Integer[]::new);
+            int min = Math.min(v1.length, v2.length);
+            for (int i = 0; i < min; i++) {
+                if (v1[i] < v2[i]) return 1;
+            }
+            return v1.length > v2.length ? -1 : 0;
+        }).collect(Collectors.toList());
+    }
+
     /**
      * @param file 固件
      */
+    @PreAuthorize("@ss.hasPermi('admin')")
     @ApiOperation("固件上传")
     @SuccessHandle
     @PostMapping("/upload")
-    public Object upload(@NotNull MultipartFile file) throws InvalidExtensionException {
+    public Object fwFileUpload(@NotNull MultipartFile file) throws InvalidExtensionException {
         FileUploadUtils.assertAllowed(file, MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION);
 
         String filename = file.getOriginalFilename();
@@ -214,11 +234,12 @@ public class EptFirmwareController {
         return CglibBeanCopierUtils.copyProperties(firmware, EptFirmwareVo.class);
     }
 
-
+    @PreAuthorize("@ss.hasPermi('admin')")
     @ApiOperation("固件升级")
     @SuccessHandle(1)
     @PostMapping("/upgrade")
-    public Object upgrade(@NotNull @RequestBody @Validated EptUpgrade eptUpgrade) {
+    public Object fwUpgrade(@NotNull @RequestBody @Validated EptUpgrade eptUpgrade) {
+        // TODO 指定固件版本更新
         List<Long> tags = eptUpgrade.getTags();
         // 所有待处理的价签,按尺寸分组
         Map<String, List<EptPriceTag>> mMap = tags.stream().distinct().map(t -> priceTagService.lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTagResolution, EptPriceTag::getStationId, EptPriceTag::getFwVersion).eq(EptPriceTag::getTagId, t).ne(EptPriceTag::getStationId, 0).one()).filter(Objects::nonNull).collect(Collectors.groupingBy(eptPriceTag -> eptPriceTag.getStationId() + "_" + eptPriceTag.getTagResolution()));

@@ -1,10 +1,13 @@
 package com.vanvov.modules.priceTag.service.impl;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.service.ExcelCommonService;
 import com.vanvov.modules.common.service.IModuleService;
@@ -14,7 +17,12 @@ import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagBindVo;
+import com.vanvov.modules.priceTag.vo.EptPriceTagInsertVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
+import com.vanvov.modules.resolution.domain.EptResolution;
+import com.vanvov.modules.resolution.service.IEptResolutionService;
+import com.vanvov.modules.station.domain.EptStation;
+import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import lombok.RequiredArgsConstructor;
@@ -37,7 +45,11 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPriceTag> implements IEptPriceTagService {
-    private final IEptTemplateService templateService;
+    private final IEptResolutionService iEptResolutionService;
+
+    private final IEptStationService iEptStationService;
+
+    private final IEptTemplateService iEptTemplateService;
 
     private final IEptGoodsService goodsService;
 
@@ -83,95 +95,96 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         if (tag == null) {
             throw new CustomI18nException("notfound.data.with", vo.getTagId());
         }
-        if (goodsService.lambdaQuery().eq(EptGoods::getGoodsId, vo.getGoodsId()).count() == 0) {
-            throw new CustomI18nException("tag.notfound.goods", vo.getTagCode());
-        }
-        if (templateService.lambdaQuery().eq(EptTemplate::getTemplateId, vo.getTemplateId()).count() == 0) {
+        if (iEptTemplateService.lambdaQuery().eq(EptTemplate::getTemplateId, vo.getTemplateId()).count() == 0) {
             throw new CustomI18nException("tag.notfound.template", vo.getTagCode());
         }
         if (!lambdaUpdate().set(EptPriceTag::getGoodsId, vo.getGoodsId()).set(EptPriceTag::getTemplateId, vo.getTemplateId()).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, vo.getTagId()).update()) {
             throw new CustomException("tag bind error!");
         }
-        List<EptPriceTag> tags = lambdaQuery().eq(EptPriceTag::getTagId, vo.getTagId()).list();
-        iModuleService.batchGroupQueue(tags);
+
+        iModuleService.renderBachBind(vo.getTagId());
+    }
+
+    @Override
+    public void bachWrite(byte[] bytes, Long deptId) {
+        List<EptPriceTagInsertVo> list = excelCommonService.parseExcelData(bytes, EptPriceTagInsertVo.class, "价签批量新增");
+        if (list.size() == 0) return;
+        // 已有价签
+        Map<String, EptPriceTag> mPriceTag = list().stream().collect(Collectors.toMap(EptPriceTag::getTagCode, t -> t, (v1, v2) -> v1));
+        // 基站
+        Map<String, Long> mStation = iEptStationService.list().stream().collect(Collectors.toMap(EptStation::getStationNum, EptStation::getStationId, (v1, v2) -> v1));
+        // 尺寸
+        Map<String, Long> mResolution = iEptResolutionService.list().stream().collect(Collectors.toMap(t -> String.format("%s(%d*%d)", t.getDescription(), t.getWidth(), t.getHeight()), EptResolution::getResolutionId, (v1, v2) -> v2));
+
+        // 过滤掉无效的数据,留下待新增的价签
+        List<EptPriceTag> tagList = list.stream().filter(t -> StringUtils.isNotEmpty(t.getColor())).filter(t -> StringUtils.isNotEmpty(t.getTagCode())).filter(t -> mStation.containsKey(t.getStationNum())).filter(t -> mResolution.containsKey(t.getResolution())).map(t -> {
+            EptPriceTag target = new EptPriceTag();
+            target.setTagCode(t.getTagCode());
+            if (mPriceTag.containsKey(t.getTagCode())) {
+                CglibBeanCopierUtils.copyProperties(mPriceTag.get(t.getTagCode()), target);
+            }
+            // 基站
+            target.setStationId(mStation.get(t.getStationNum()));
+            // 尺寸
+            target.setTagResolution(mResolution.get(t.getResolution()));
+            // 颜色
+            target.setTagColor(t.getColor());
+            // 设置所属店铺
+            target.setDeptId(deptId);
+
+            return target;
+        }).collect(Collectors.toList());
+
+        if (tagList.size() == 0) return;
+
+        if (!saveOrUpdateBatch(tagList)) {
+            throw new CustomException(MessageUtils.message("poi.read.batch.parse.err"));
+        }
     }
 
     /**
      * @param mByte 字节流
      */
     @Override
-    public int bachBind(byte[] mByte) {
+    public int bachBind(byte[] mByte, Long deptId, String originalFilename) {
         List<EptPriceTagBindVo> list = excelCommonService.parseExcelData(mByte, EptPriceTagBindVo.class, "价签批量绑定").stream().filter(t -> StringUtils.isNotBlank(t.getTagCode())).distinct().collect(Collectors.toList());
         // 没有数据
         if (list.size() == 0) {
-            log.warn("表格中没有任何数据.");
-            return 0;
-        }
-        // 查询价签
-        List<String> priceTags = list.stream().map(EptPriceTagBindVo::getTagCode).collect(Collectors.toList());
-        List<EptPriceTag> eptPriceTags = lambdaQuery().in(priceTags.size() > 1, EptPriceTag::getTagCode, priceTags).eq(priceTags.size() == 1, EptPriceTag::getTagCode, priceTags.get(0)).list();
-        // 没有任何价签
-        if (eptPriceTags == null || eptPriceTags.size() == 0) {
-            log.warn("表格中没有任何价签.");
-            return 0;
-        }
-        // 查询商品
-        List<String> goods = list.stream().map(EptPriceTagBindVo::getGoodLineCode).filter(Objects::nonNull).distinct().collect(Collectors.toList());
-        // 没有商品条码
-        if (goods.size() == 0) {
-            log.warn("表格中没有任何商品的条码.");
-            return 0;
-        }
-        List<EptGoods> goodsList = goodsService.lambdaQuery().in(goods.size() > 1, EptGoods::getBarCode, goods).eq(goods.size() == 1, EptGoods::getBarCode, goods.get(0)).list();
-        // 没有与条码匹配的商品
-        if (goodsList == null || goodsList.size() == 0) {
-            log.warn("没有与条码匹配的商品:{}", goods);
+            log.warn("表格中没有任何数据. {}", originalFilename);
             return 0;
         }
         // 查询模板
-        List<String> templates = list.stream().map(EptPriceTagBindVo::getTemplateName).filter(Objects::nonNull).collect(Collectors.toList());
-        // 没有模板ID
-        if (templates.size() == 0) {
-            log.warn("表格中没有任何模版的名称.");
+        String[] templates = list.stream().map(EptPriceTagBindVo::getTemplateName).filter(Objects::nonNull).distinct().toArray(String[]::new);
+        if (templates.length == 0) {
+            log.warn("缺少绑定模版. {}", originalFilename);
             return 0;
         }
-        List<EptTemplate> eptTemplates = templateService.lambdaQuery().in(templates.size() > 1, EptTemplate::getTemplateName, templates).eq(templates.size() == 1, EptTemplate::getTemplateName, templates.get(0)).list();
-        // 没有与模板名称相匹配的模板
-        if (eptTemplates == null || eptTemplates.size() == 0) {
-            log.warn("没有与名牌匹配的模版:{}", templates);
+        Map<String, Long> mTemplate = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName).eq(EptTemplate::getDeptId, deptId).eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates)).list().stream().collect(Collectors.toMap(EptTemplate::getTemplateName, EptTemplate::getTemplateId, (v1, v2) -> v1));
+        if (mTemplate.size() == 0) {
+            log.warn("模版名称均无效. {}", originalFilename);
             return 0;
         }
-        // 商品数据
-        Map<String, EptGoods> mGoods = goodsList.stream().collect(Collectors.toMap(EptGoods::getBarCode, t -> t, (v1, v2) -> v1));
-        // 模板数据
-        Map<String, EptTemplate> mTemplate = eptTemplates.stream().collect(Collectors.toMap(EptTemplate::getTemplateName, t -> t, (v1, v2) -> v1));
-        // 价签数据
-        Map<String, EptPriceTag> mPriceTag = eptPriceTags.stream().collect(Collectors.toMap(EptPriceTag::getTagCode, t -> t, (v1, v2) -> v1));
-        // 匹配绑定
-        List<EptPriceTag> tags = list.stream().filter(t -> mGoods.containsKey(t.getGoodLineCode()) && mTemplate.containsKey(t.getTemplateName()) && mPriceTag.containsKey(t.getTagCode())).map(t -> {
-            // 价签
-            EptPriceTag tag = mPriceTag.get(t.getTagCode());
-            // 商品
-            EptGoods eptGoods = mGoods.get(t.getGoodLineCode());
-            // 模板
-            EptTemplate template = mTemplate.get(t.getTemplateName());
-            // 绑定商品
-            tag.setGoodsId(eptGoods.getGoodsId());
-            // 绑定模板
-            tag.setTemplateId(template.getTemplateId());
-            // 绑定尺寸
-            tag.setTagResolution(template.getTemplateResolution());
-            // 绑定时间
-            tag.setBindingTime(new Date());
-            return tag;
-        }).collect(Collectors.toList());
+        // 查询商品
+        Map<String, Long> mGoods;
+        String[] goods = list.stream().map(EptPriceTagBindVo::getGoodLineCode).filter(Objects::nonNull).distinct().toArray(String[]::new);
+        if (goods.length > 0) {
+            mGoods = goodsService.lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode).eq(EptGoods::getDeptId, deptId).eq(goods.length == 1, EptGoods::getBarCode, goods[0]).in(goods.length > 1, EptGoods::getBarCode, Arrays.asList(goods)).list().stream().collect(Collectors.toMap(EptGoods::getBarCode, EptGoods::getGoodsId, (v1, v2) -> v1));
+        } else {
+            mGoods = new HashMap<>();
+        }
+        Long[] tags = list.parallelStream().map(t -> {
+            Long id = lambdaQuery().select(EptPriceTag::getTagId).eq(EptPriceTag::getDeptId, deptId).eq(EptPriceTag::getTagCode, t.getTagCode()).oneOpt().map(EptPriceTag::getTagId).orElse(null);
+            if (id == null) return null;
+            LambdaUpdateChainWrapper<EptPriceTag> wrapper = lambdaUpdate().set(EptPriceTag::getGoodsId, mGoods.get(t.getGoodLineCode())).set(EptPriceTag::getTemplateId, mTemplate.get(t.getTemplateName())).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
+            if (wrapper.update()) {
+                return id;
+            }
+            return null;
+        }).filter(Objects::nonNull).distinct().toArray(Long[]::new);
 
-        boolean result = updateBatchById(tags);
-        // 批量绑定
-        if (result) {
-            iModuleService.batchGroupQueue(tags);
-        }
-        return result ? tags.size() : 0;
+        iModuleService.renderBachBind(tags);
+
+        return tags.length;
     }
 
     /**

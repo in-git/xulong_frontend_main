@@ -6,7 +6,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.eclipse.paho.client.mqttv3.MqttClient;
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
 import org.eclipse.paho.client.mqttv3.MqttException;
-import org.eclipse.paho.client.mqttv3.MqttTopic;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 import org.springframework.stereotype.Component;
 
@@ -29,12 +28,13 @@ public class MqttService {
     private MqttClient client;
 
     public boolean send(String topic, byte[] bytes) {
-        try {
-            MqttTopic mqttTopic = client.getTopic(topic);
-            mqttTopic.publish(bytes, 1, false);
-            return true;
-        } catch (MqttException e) {
-            log.error("mqtt发送消息失败", e);
+        if (client.isConnected()) {
+            try {
+                client.publish(topic, bytes, 0, false);
+                return true;
+            } catch (MqttException e) {
+                log.error("mqtt发送消息失败", e);
+            }
         }
         return false;
     }
@@ -42,7 +42,6 @@ public class MqttService {
     public void subscribe() {
         if (client != null && client.isConnected()) {
             String[] strArrayTopics = properties.getTopic().split(",");
-
             try {
                 client.subscribe(strArrayTopics);
                 log.info("mqtt订阅成功：{}", Arrays.toString(strArrayTopics));
@@ -77,15 +76,16 @@ public class MqttService {
         MqttConnectOptions connOpts = new MqttConnectOptions();
         connOpts.setUserName(properties.getUsername());
 
-        if (StringUtils.isNotBlank(properties.getPassword()))
+        if (StringUtils.isNotBlank(properties.getPassword())) {
             connOpts.setPassword(properties.getPassword().toCharArray());
-
-        connOpts.setMaxInflight(1000); //支持同时发送的消息数为1000（Added on Oct 26, 2022 Wed 12:19）
+        }
+        // 最大并发消息发送量
+        connOpts.setMaxInflight(1000);
         // 超时
         connOpts.setConnectionTimeout(60);
         // 心跳
         connOpts.setKeepAliveInterval(30);
-
+        // 保留会话
         connOpts.setCleanSession(true);
         // 自动重连
         connOpts.setAutomaticReconnect(true);

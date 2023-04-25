@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.util.Arrays;
+import java.util.Optional;
 
 /**
  * @author vanv
@@ -41,7 +42,7 @@ public class EptSendQueueController {
     @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:list')")
     @GetMapping("/list")
     public Object list(EptSendQueueVo param) {
-        param.setOrderByColumn("send_time");
+        param.setOrderByColumn(Optional.ofNullable(param.getOrderByColumn()).orElse("create_time"));
         param.setIsAsc("desc");
         return iEptSendQueueService.mListPage(param);
     }

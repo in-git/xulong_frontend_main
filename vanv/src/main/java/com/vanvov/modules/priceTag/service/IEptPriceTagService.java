@@ -22,11 +22,18 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
     void bind(EptPriceTagVo vo);
 
     /**
+     * 批量导入
+     *
+     * @param bytes 字节
+     */
+    void bachWrite(byte[] bytes, Long deptId);
+
+    /**
      * 批量绑定价签
      *
      * @param bytes 字节流
      */
-    int bachBind(byte[] bytes);
+    int bachBind(byte[] bytes, Long deptId, String originalFilename);
 
     /**
      * 电量提醒
