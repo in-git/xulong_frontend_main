@@ -43,6 +43,7 @@ import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
 import javax.validation.constraints.NotNull;
@@ -90,6 +91,8 @@ public class ModuleServiceImpl implements IModuleService {
     private final ScheduledExecutorService executorService;
 
     private final GoodsUtils goodsUtils;
+
+    public final RedisTemplate redisTemplate;
 
     /**
      * @param resolutionId 尺寸ID
@@ -182,13 +185,16 @@ public class ModuleServiceImpl implements IModuleService {
         topic.setImageStr(photo);
         // 发送标识
         topic.setStatus((byte) 0);
-        // TODO
+
         redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + queueId, topic, 1, TimeUnit.HOURS);
+
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
         wrapper.select(EptPriceTag::getTagId).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).eq(EptPriceTag::getTagId, t.getTagId());
         // 判断价签是否在线
         if (priceTagMapper.selectCount(wrapper) > 0) {
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
+                // FIXME
+                redisTemplate.opsForSet().add("SRV_SEND", topic.getQueueId());
                 // 设置状态为更新中
                 queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.SENDING).eq(EptSendQueue::getQueueId, queueId).update();
                 log.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
@@ -204,6 +210,7 @@ public class ModuleServiceImpl implements IModuleService {
         } else {
             // 价签不在线
             queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getErr, QueueError.OFFLINE).eq(EptSendQueue::getQueueId, queueId).update();
+            log.error("[TASK] 价签不在线: {}", t.getTagCode());
         }
     }
 
@@ -548,6 +555,16 @@ public class ModuleServiceImpl implements IModuleService {
         // 前置URL
         final String pre = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
         if (mode) {
+            // TODO
+            // 已推送数量
+            long srv = redisTemplate.opsForSet().size("SRV_SEND");
+            // 成功更新数量
+            int recv = Optional.ofNullable(redisTemplate.opsForValue().get("RECV")).map(t -> (int) t).orElse(0);
+            log.error("ESL TIME:{} SEND:{} RECV: {}", sec, srv, recv);
+            // 初始化
+            redisTemplate.delete("SRV_SEND");
+            redisTemplate.delete("RECV");
+
             // 缓存相同的渲染结果
             ConcurrentHashMap<Long, BufferedImage[]> buffer = new ConcurrentHashMap<>();
             // 旋转

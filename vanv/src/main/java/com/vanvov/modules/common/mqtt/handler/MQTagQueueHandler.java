@@ -13,6 +13,7 @@ import com.vanvov.mqtt.service.MqttMessageHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 /**
@@ -31,8 +32,15 @@ public class MQTagQueueHandler implements MqttMessageHandler {
 
     private final RedisCacheService redisCacheService;
 
+    private final RedisTemplate redisTemplate;
+
     @Override
     public void process(JSONObject jo) {
+        // TODO
+        String queueId = jo.getString("queueId");
+        if (redisTemplate.opsForSet().isMember("SRV_SEND", queueId)) {
+            redisCacheService.increment("RECV", 1, 1);
+        }
         // 查找redis中缓存的内容
         TagQueue queue = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + jo.getLong("queueId"));
         if (queue == null) return;
