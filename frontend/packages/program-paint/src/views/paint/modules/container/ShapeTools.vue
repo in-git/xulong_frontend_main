@@ -73,7 +73,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "upc-scan",
-    title: "条形码",
+    title: t.value["条形码"],
     showIcon: false,
     type: IType.BARCODE,
     hotkey: "ALT + E",
@@ -84,7 +84,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "image-alt",
-    title: "图片",
+    title: t.value["图片"],
     showIcon: false,
     type: IType.IMAGE,
     hotkey: "ALT + E",
@@ -95,7 +95,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "qr-code",
-    title: "二维码",
+    title: t.value["二维码"],
     showIcon: false,
     type: IType.QRCODE,
     hotkey: "ALT + Q",
@@ -106,7 +106,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "square",
-    title: "矩形",
+    title: t.value["矩形"],
     showIcon: false,
     type: IType.RECT,
     hotkey: "ALT + R",
@@ -117,7 +117,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "fonts",
-    title: "文本",
+    title: t.value["文本"],
     showIcon: false,
     type: IType.TEXT,
     hotkey: "ALT + T",

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <x-collapse expand title="专有配置">
+    <x-collapse expand title="私有配置">
       <x-list-item class="px-16">
         <div class="qrcode-text flex justify-between">
           <div class="text-999 text-12">文字</div>

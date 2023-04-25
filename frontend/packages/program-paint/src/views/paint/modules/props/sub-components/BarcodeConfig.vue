@@ -1,6 +1,6 @@
 <template>
   <div>
-    <x-collapse expand title="专有配置">
+    <x-collapse expand :title="t['私有配置']">
       <x-list-item class="px-16">
         <div class="barcode-text flex justify-between">
           <div class="text-999 text-12">文字</div>
@@ -16,7 +16,7 @@
 
       <x-list-item class="px-16">
         <div class="qrcode-text flex justify-between">
-          <div class="text-999 text-12">背景颜色</div>
+          <div class="text-999 text-12">{{ t['背景颜色'] }}</div>
           <div>
             <x-dropdown
               @onChange="changeBg"
@@ -29,7 +29,7 @@
 
       <x-list-item class="px-16">
         <div class="qrcode-text flex justify-between">
-          <div class="text-999 text-12">线条颜色</div>
+          <div class="text-999 text-12">{{ t['线条颜色'] }}</div>
           <div>
             <x-dropdown
               @onChange="changeTextColor"
@@ -43,7 +43,7 @@
       <x-list-item>
         <x-checkbox
           @onChange="showText"
-          title="显示文字"
+          :title="t['显示文字']"
           v-model:value="currentShape.showText"
         ></x-checkbox>
       </x-list-item>
@@ -55,6 +55,10 @@
 import { previewBarCode } from "@/api/service/utils";
 import { colorList } from "@/data/system/selection";
 import { currentShape } from "@/data/bus/shapes";
+import translate from '@/hook/useTranslate';
+
+const t = translate("模板模块")
+
 async function changeText() {
   var barcode = await preview();
   currentShape.value.src = barcode.data;

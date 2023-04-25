@@ -4,7 +4,7 @@
 
     <Selection  v-if="mode" />
     <div v-else>
-      <x-collapse title="基本配置" expand>
+      <x-collapse :title="t['基本配置']" expand>
         <BaseInfo />
       </x-collapse>
       <!-- 动态组件 -->
@@ -16,10 +16,11 @@
 <script setup lang="ts">
 import BaseInfo from "./sub-components/BaseInfo.vue";
 import { currentShape, dragBoxConfig } from "@/data/bus/shapes";
-
+const t = translate("模板模块")
 import DynamicComponent from "./sub-components/DynamicComponent.vue";
 import { computed } from "vue";
 import Selection from "./selection/SelectionConfig.vue"
+import translate from '@/hook/useTranslate';
 const mode = computed(() => {
   return dragBoxConfig.value.show;
 });

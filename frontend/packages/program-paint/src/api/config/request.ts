@@ -69,6 +69,8 @@ export class Interceptors {
         }
       },
       (error) => {
+        console.log(error);
+
         if (error.message === "Request failed with status code 500") {
           return;
         }
@@ -84,7 +86,7 @@ export class Interceptors {
           };
           setHttpWarning("请求超时", report);
         }
-        Message.warning("系统遇到错误")
+        Message.warning("错误:" + error);
         const err = { errCode: -110, errMsg: error.message || "Error" };
         return Promise.resolve(err);
       }

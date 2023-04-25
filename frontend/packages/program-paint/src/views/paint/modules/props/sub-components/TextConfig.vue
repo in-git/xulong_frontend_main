@@ -1,5 +1,5 @@
 <template>
-  <x-collapse expand title="专有配置">
+  <x-collapse expand title="私有配置">
     <a-space fill direction="vertical" class="mt-8">
       <!-- 编辑区域 -->
       <div>

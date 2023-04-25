@@ -1,6 +1,6 @@
 <template>
   <div>
-    <x-collapse expand title="专有配置">
+    <x-collapse expand title="私有配置">
       <div>
         <a-textarea
           :autoSize="false"

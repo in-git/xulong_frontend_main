@@ -1,7 +1,7 @@
 <template>
   <div class="x-collapse mb-16 pb-8">
     <div
-      class="flex justify-between header mb-8 align-center"
+      class="flex justify-between header mb-12 align-center"
       @click="show = !show"
     >
       <span>
@@ -18,7 +18,7 @@
       ></x-switch-icon>
     </div>
     <!--  -->
-    <div v-if="show" class="pb-8">
+    <div v-if="show" class="py-8">
       <slot></slot>
     </div>
   </div>

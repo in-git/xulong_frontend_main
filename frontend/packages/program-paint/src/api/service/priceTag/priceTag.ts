@@ -56,9 +56,9 @@ export function upgradeFirmware(data: { tags: Array<string> }) {
   });
 }
 /* 硬件升级 */
-export function listFw(query: string) {
+export function listFw(query: { resolutionId: string }) {
   return http.request({
-    url: "/firmware/firmware/listFw",
+    url: "/firmware/firmware/listFw?resolutionId=" + query,
     method: "get",
     params: query,
   });
