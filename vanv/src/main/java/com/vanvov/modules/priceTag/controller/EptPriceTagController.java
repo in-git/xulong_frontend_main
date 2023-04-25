@@ -225,6 +225,7 @@ public class EptPriceTagController {
         if (json == null) {
             throw new CustomI18nException("request.param.invalid");
         }
+        json.getStage().setGoodsId(goodsId);
         return iModuleService.render(json, t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
     }
 
