@@ -6,6 +6,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.eclipse.paho.client.mqttv3.MqttClient;
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
 import org.eclipse.paho.client.mqttv3.MqttException;
+import org.eclipse.paho.client.mqttv3.MqttTopic;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 import org.springframework.stereotype.Component;
 
@@ -30,13 +31,14 @@ public class MqttService {
     public boolean send(String topic, byte[] bytes) {
         if (client.isConnected()) {
             try {
-                client.publish(topic, bytes, 0, false);
+                MqttTopic mqttTopic = client.getTopic(topic);
+                mqttTopic.publish(bytes, 0, false);
                 return true;
             } catch (MqttException e) {
                 log.error("mqtt发送消息失败", e);
             }
         }
-        log.warn("未连接: {}", topic);
+        log.error("未连接: {}", topic);
         return false;
     }
 
