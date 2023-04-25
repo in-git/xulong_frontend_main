@@ -3,7 +3,7 @@
     <div class="flex justify-between">
       <div class="flex gc-4">
         <a-button type="primary" @click="openModal">{{ t["新增"] }}</a-button>
-        <a-popover trigger="click" title="升级">
+        <a-popover trigger="click" :title="t['升级']">
           <a-button :disabled="selectedKeys.length === 0">
             {{ t["批量更新"] }}
           </a-button>
@@ -31,13 +31,14 @@
                 </a-select>
               </div>
               <div class="mt-8 flex justify-between">
-                <a-button :disabled="selectedKeys.length !== 1">升级</a-button>
                 <a-button
                   :disabled="selectedKeys.length === 1"
                   type="primary"
                   @click="oneKeyUpgrade"
+                  long
+                  size="small"
                 >
-                  一键升级
+                  {{ t['升级'] }}
                 </a-button>
               </div>
             </a-space>
