@@ -32,6 +32,11 @@
           </a-button>
         </div>
       </template>
+      <template #status="{ record }">
+        <a-tag :color="record.status === '0' ? 'green' : 'red'">
+          {{ isOnline(record.status) }}
+        </a-tag>
+      </template>
     </a-table>
 
     <a-modal
@@ -54,8 +59,12 @@
               :columns="newColumns"
               :data="newStationList"
             >
-              <template #option="{record}">
-                <a-button shape="circle" size="small" @click="selectNewStation(record)">
+              <template #option="{ record }">
+                <a-button
+                  shape="circle"
+                  size="small"
+                  @click="selectNewStation(record)"
+                >
                   <IconCheck />
                 </a-button>
               </template>
@@ -121,6 +130,7 @@ import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
 import { resetForm } from "@/utils/form";
 import { NewStation, Station } from "@/api/service/station/types";
+import { isOnline } from "@/data/system/status";
 const watchColumn = useTranslateTable("基站管理", columns);
 const newColumns = useTranslateTable("基站管理", newStationColumns);
 const t = translate("基站管理");
@@ -196,11 +206,11 @@ onMounted(() => {
  * todo:
  *
  * */
-const selectNewStation = (item:NewStation)=>{
-  form.value.stationIp=item.stationIp
-  form.value.stationNum=item.stationNum
-  form.value.mac=item.mac
-}
+const selectNewStation = (item: NewStation) => {
+  form.value.stationIp = item.stationIp;
+  form.value.stationNum = item.stationNum;
+  form.value.mac = item.mac;
+};
 </script>
 
 <style lang="scss" scoped></style>

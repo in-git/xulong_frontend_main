@@ -22,13 +22,19 @@
           </a-button>
         </div>
       </div>
-      <div class="flex gc-4 align-center">
+      <div class="flex">
+        <a-button @click="getTagList">
+          <IconRefresh />
+        </a-button>
         <a-input-search
           :button-text="tc['搜索']"
           search-button
           @search="getTagList"
           v-model="query.tagCode"
+          @keydown.enter="getTagList"
         />
+      </div>
+      <div class="flex gc-4 align-center">
         <a-button-group>
           <a-button @click="prePage">
             <icon-left />
@@ -44,12 +50,18 @@
     <div class="grid tag-container mt-16">
       <a-card
         hoverable
-        :title="item.tagCode"
         v-for="(item, key) in tagList"
         :key="key"
         @dblclick="bind(item)"
         class="cursor-pointer mx-auto"
       >
+        <template #title>
+          <a-typography-paragraph class="mb-0" copyable>
+            <span class="text-12">
+              {{ item.tagCode }}
+            </span>
+          </a-typography-paragraph>
+        </template>
         <template #extra>
           <a-button size="mini" type="outline" @click="bind(item)">
             {{ t["绑定"] }}
@@ -82,7 +94,9 @@
                   </span>
                 </a-col>
                 <a-col :span="12" class="text-right">
-                  <a-tag color="green">{{ t["在线"] }}</a-tag>
+                  <a-tag :color="item.status === '1' ? 'red' : 'green'">
+                    {{ isOnline(item.status) }}
+                  </a-tag>
                 </a-col>
               </a-row>
               <a-row>
@@ -95,9 +109,33 @@
           </template>
         </a-card-meta>
         <a-divider class="my-12" />
-        <a-button @dblclick.stop="" size="mini">
-          {{ t["闪灯"] }}
-        </a-button>
+        <a-popover trigger="click" position="bottom" :title="t['闪灯']">
+          <a-button
+            @dblclick.stop=""
+            @click="lightConfig.tagCode = item.tagCode"
+            size="mini"
+          >
+            {{ t["闪灯"] }}
+          </a-button>
+          <template #content>
+            <a-row style="width: 200px">
+              <a-col>
+                <a-space direction="vertical" size="medium">
+                  <a-input-number
+                    v-model="lightConfig.times"
+                    :placeholder="t['闪灯次数']"
+                  ></a-input-number>
+                  <a-select
+                    v-model="lightConfig.color"
+                    :options="colorList"
+                    :placeholder="t['颜色']"
+                  ></a-select>
+                  <a-button @click="sendLight">确定</a-button>
+                </a-space>
+              </a-col>
+            </a-row>
+          </template>
+        </a-popover>
       </a-card>
     </div>
     <a-modal
@@ -113,7 +151,7 @@
 </template>
 
 <script setup lang="ts">
-import { listPriceTag, upgrade } from "@/api/service/priceTag/priceTag";
+import { listPriceTag, light } from "@/api/service/priceTag/priceTag";
 import { Tag } from "@/api/service/priceTag/types";
 import { onMounted } from "vue";
 import { ref } from "vue";
@@ -123,10 +161,18 @@ import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
 import { updateFile } from "@/api/service/utils";
 import { useUploadFile } from "@/utils/file";
+import { isOnline } from "@/data/system/status";
+import { colorList } from "@/data/system/selection";
 const tc = translate("公共模块");
+
 const t = translate("绑定下发");
 const showDispatchUI = ref(false);
 const tagList = ref<Array<Tag>>([]);
+const lightConfig = ref({
+  times: 1,
+  color: "",
+  tagCode: "",
+});
 const query = ref({
   tagCode: "",
   pageSize: 20,
@@ -183,6 +229,14 @@ const upgradeHardware = async () => {
   const res = await updateFile(file, "/firmware/firmware/upload");
   getResult(res.data, null, null);
 };
+
+/**
+ * todo: 闪灯
+ *
+ * */
+const sendLight = () => {
+  light(lightConfig.value).then((res) => {});
+};
 </script>
 
 <style lang="scss" scoped>
@@ -190,7 +244,7 @@ const upgradeHardware = async () => {
   grid-template-columns: repeat(auto-fit, minmax(15%, 300px));
   column-gap: 20px;
   row-gap: 20px;
-  padding:0 10px;
+  padding: 0 10px;
 }
 .tag-header {
   box-shadow: 0 0 25px #80808062;

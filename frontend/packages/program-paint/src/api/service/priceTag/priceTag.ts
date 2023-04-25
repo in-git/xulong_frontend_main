@@ -71,3 +71,15 @@ export function listFw(resolutionId: string) {
     method: "get",
   });
 }
+// 批量绑定模板接口
+export function light(query: {
+  times: number;
+  color: string;
+  tagCode: string;
+}) {
+  return http.request({
+    url: "priceTag/priceTag/light",
+    method: "get",
+    params: query,
+  });
+}

@@ -16,6 +16,7 @@
                 @change="getVersionList"
                 :options="ratioList"
                 v-model="upgrade.resolution"
+                :placeholder="t['价签分辨率']"
               >
               </a-select>
 
@@ -25,12 +26,17 @@
                   @change="() => {}"
                   :options="upgrade.versionList"
                   v-model="upgrade.version"
+                  :placeholder="t['固件版本']"
                 >
                 </a-select>
               </div>
               <div class="mt-8 flex justify-between">
-                <a-button :disabled="selectedKeys.length>=1">升级</a-button>
-                <a-button type="primary" @click="oneKeyUpgrade">
+                <a-button :disabled="selectedKeys.length !== 1">升级</a-button>
+                <a-button
+                  :disabled="selectedKeys.length === 1"
+                  type="primary"
+                  @click="oneKeyUpgrade"
+                >
                   一键升级
                 </a-button>
               </div>
@@ -38,11 +44,15 @@
           </template>
         </a-popover>
       </div>
-      <div>
+      <div class="flex">
+        <a-button @click="getList">
+          <IconRefresh />
+        </a-button>
         <a-input-search
           @search="getList"
           search-button
           v-model="tagCode"
+          @keydown.enter="getList"
         ></a-input-search>
       </div>
       <div>
@@ -86,7 +96,7 @@
       </template>
       <!-- 状态 -->
       <template #status="{ record }">
-        <a-tag :color="record.status !== 0 ? 'red' : 'green'">
+        <a-tag :color="record.status === '1' ? 'red' : 'green'">
           {{ isOnline(record.status) }}
         </a-tag>
       </template>
@@ -146,11 +156,7 @@
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['选取基站']"
         >
-          <a-select
-            :field-names="{ label: 'title' }"
-            :options="stationList"
-            v-model="form.stationId"
-          ></a-select>
+          <a-select :options="stationList" v-model="form.stationId"></a-select>
         </a-form-item>
 
         <!-- <a-form-item field="mac" :label="t['mac']">
