@@ -8,7 +8,7 @@ function resolve(dir) {
 
 const name = defaultSettings.title || "后台管理系统"; // 标题
 
-const port = process.env.port || process.env.npm_config_port || 9999; // 端口
+const port = process.env.port || process.env.npm_config_port || 8000; // 端口
 var host = process.env.VUE_APP_BASE_HOST
 var prefix = process.env.VUE_APP_BASE_API
 // vue.config.js 配置说明
