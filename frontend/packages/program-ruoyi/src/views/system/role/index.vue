@@ -622,7 +622,6 @@ export default {
       this.form.roleSort = 1;
       this.getMenuTreeselect();
       this.open = true;
-      this.title = "添加角色";
     },
     /** 修改按钮操作 */
     handleUpdate(row) {

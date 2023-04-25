@@ -12,7 +12,7 @@
       </config-panel>
       <div class="flex px-4">
         <config-panel :title="t['大小']" align="center" dense class="mr-4">
-          <el-select v-model="fontSize" placeholder="请选择">
+          <el-select v-model="fontSize">
             <el-option
               v-for="item in fontSzieList"
               :key="item.value"
@@ -23,7 +23,7 @@
           </el-select>
         </config-panel>
         <config-panel :title="t['字体']" align="center" dense>
-          <el-select v-model="fontFamily" placeholder="请选择">
+          <el-select v-model="fontFamily" >
             <el-option
               v-for="item in fontFamilyList"
               :key="item.value"

@@ -129,7 +129,7 @@ export default {
         .then((res) => {
           if (res.code === 200) {
             this.closeThisPage();
-            this.$message.success("添加成功");
+            this.$message.success("SUCCESS");
             setStage.call(this, {
               id: uuid(),
             });

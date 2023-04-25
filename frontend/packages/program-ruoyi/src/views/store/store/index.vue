@@ -376,7 +376,6 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
-      this.title = "添加门店";
     },
     /** 修改按钮操作 */
     handleUpdate(row) {

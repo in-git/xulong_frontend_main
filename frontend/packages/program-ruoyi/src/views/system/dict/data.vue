@@ -366,7 +366,6 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
-      this.title = "添加字典数据";
       this.form.dictType = this.queryParams.dictType;
     },
     // 多选框选中数据

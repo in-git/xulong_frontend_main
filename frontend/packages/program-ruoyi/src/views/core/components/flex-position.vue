@@ -8,14 +8,7 @@
         @click="change(item)"
         class="cursor-pointer"
       >
-        <el-tooltip
-          class="item"
-          effect="dark"
-          :content="item.desc"
-          placement="top-end"
-        >
-          <div class="w-100 h-100"></div>
-        </el-tooltip>
+        <div class="w-100 h-100"></div>
       </li>
     </ul>
   </div>

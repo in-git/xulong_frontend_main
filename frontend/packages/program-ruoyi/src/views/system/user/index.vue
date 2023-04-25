@@ -363,7 +363,6 @@
               <el-select
                 v-model="form.roleIds"
                 multiple
-                :placeholder="t['请选择']"
                 style="width: 100%"
               >
                 <el-option
