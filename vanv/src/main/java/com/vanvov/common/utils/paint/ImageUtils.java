@@ -344,23 +344,26 @@ public final class ImageUtils {
                 case "flex-c":
                     vAlign = JLabel.BOTTOM;
             }
-            JLabel label = new JLabel();
-            label.setOpaque(true);
-            label.setForeground(color);
-            label.setBackground(bgColor);
-            label.setText(text);
-            label.setSize(new Dimension(tWidth, height));
-            label.setFont(font);
+            JLabel jText = new JLabel();
+
+            jText.setOpaque(true);
+            jText.setForeground(color);
+            jText.setBackground(bgColor);
+            jText.setText(text);
+            jText.setSize(new Dimension(tWidth, height));
+            jText.setFont(font);
             // 默认居左
-            label.setHorizontalAlignment(JLabel.LEFT);
-            label.setVerticalAlignment(vAlign);
+            jText.setHorizontalAlignment(JLabel.LEFT);
+            jText.setVerticalAlignment(vAlign);
             // 组件大小
             BufferedImage t = new BufferedImage(tWidth, height, BufferedImage.TYPE_INT_ARGB);
             Graphics2D graphics = t.createGraphics();
-            label.paint(graphics);
+            jText.paint(graphics);
             graphics.dispose();
+            int offsetX = offsetX(flex, width, tWidth);
+            log.error("ESL===> {} -> width:{} height:{} X:{} Y:{} JLabel:{} wrap:{}", attribute.getText(), tWidth, height, offsetX, 0, jText.hashCode(), wrap);
             // 根据计算偏移文本横坐标
-            g2d.drawImage(t, offsetX(flex, width, tWidth), 0, null);
+            g2d.drawImage(t, offsetX, 0, null);
         } else {
             JTextArea jText = new JTextArea();
             jText.setOpaque(true);
@@ -459,6 +462,8 @@ public final class ImageUtils {
                 case "flex-c":
                     offsetY = height - tHeight;
             }
+            log.error("ESL===> {} -> width:{} height:{} X:{} Y:{} JTextArea:{} wrap:{}", attribute.getText(), tWidth, height, offsetX, offsetY, jText.hashCode(), wrap);
+
             g2d.drawImage(t, offsetX, offsetY, null);
         }
         if (attribute.isHasBorder()) {
