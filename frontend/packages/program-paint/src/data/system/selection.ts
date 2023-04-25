@@ -2,24 +2,39 @@ import translate from "@/hook/useTranslate";
 import { computed, ref } from "vue";
 const t = translate("公共模块");
 /* 组件遗憾色列表 */
-export const colorList = ref([
-  {
-    title: "白色",
-    value: "white",
-  },
-  {
-    title: "黑色",
-    value: "black",
-  },
-  {
-    title: "红色",
-    value: "red",
-  },
-  {
-    title: "透明",
-    value: "transparent",
-  },
-]);
+export const colorList = computed(() => {
+  return [
+    {
+      title: t.value["白色"],
+      value: "white",
+    },
+    {
+      title: t.value["黑色"],
+      value: "black",
+    },
+    {
+      title: t.value["红色"],
+      value: "red",
+    },
+    {
+      title: t.value["透明"],
+      value: "transparent",
+    },
+  ];
+});
+/* 组件遗憾色列表 */
+export const lightColor = computed(() => {
+  return [
+    {
+      title: t.value["白色"],
+      value: "white",
+    },
+    {
+      title: t.value["蓝色"],
+      value: "blue",
+    },
+  ];
+});
 /* 设备颜色列表 */
 export const deviceColorList = computed(() => {
   return [

@@ -127,8 +127,9 @@
                   ></a-input-number>
                   <a-select
                     v-model="lightConfig.color"
-                    :options="colorList"
+                    :options="lightColor"
                     :placeholder="t['颜色']"
+                    :field-names="{label:'title'}"
                   ></a-select>
                   <a-button @click="sendLight">确定</a-button>
                 </a-space>
@@ -162,7 +163,7 @@ import { getResult } from "@/utils/form";
 import { updateFile } from "@/api/service/utils";
 import { useUploadFile } from "@/utils/file";
 import { isOnline } from "@/data/system/status";
-import { colorList } from "@/data/system/selection";
+import { lightColor } from "@/data/system/selection";
 const tc = translate("公共模块");
 
 const t = translate("绑定下发");
