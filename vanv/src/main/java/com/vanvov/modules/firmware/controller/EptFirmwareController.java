@@ -155,7 +155,7 @@ public class EptFirmwareController {
     @GetMapping("/listFw")
     public Object fwList(@RequestParam("resolutionId") Serializable id) {
         if (id == null) {
-            return Collections.emptyList();
+            return new ArrayList<>();
         }
         return iEptFirmwareService.lambdaQuery().select(EptFirmware::getFwVersion).eq(EptFirmware::getResolutionId, id).list().stream().map(EptFirmware::getFwVersion).filter(Objects::nonNull).sorted((o1, o2) -> {
             Integer[] v1 = Arrays.stream(o1.split("\\.")).map(Integer::parseInt).toArray(Integer[]::new);

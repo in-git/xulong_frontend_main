@@ -497,11 +497,10 @@ public class ModuleServiceImpl implements IModuleService {
         Map<String, List<EptAttribute>> mAttr = jo.getAttributes().stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(EptAttribute::isShow).peek(t -> t.setKeep(t.isKeep() && mode)).collect(Collectors.groupingBy(t -> t.getType().contains("d-") ? "DYNAMIC" : "SHARE"));
         if (mAttr.size() == 0) return func.apply(cache);
 
-        List<EptAttribute> attributes = Optional.ofNullable(mAttr.get("SHARE")).orElse(Collections.emptyList());
-
+        List<EptAttribute> attributes = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
         Map<String, Object> obj = Optional.ofNullable(stage.getGoodsId()).map(t -> goodsMapper.selectOne(new LambdaQueryWrapper<EptGoods>().eq(EptGoods::getGoodsId, stage.getGoodsId()))).map(goodsUtils::goodsExpands).orElse(new HashMap<>());
 
-        List<EptAttribute> dynamic = Optional.ofNullable(mAttr.get("DYNAMIC")).orElse(Collections.emptyList());
+        List<EptAttribute> dynamic = Optional.ofNullable(mAttr.get("DYNAMIC")).orElse(new ArrayList<>());
         rAttr(dynamic, obj, true);
         attributes.addAll(dynamic);
         try {
@@ -544,7 +543,7 @@ public class ModuleServiceImpl implements IModuleService {
         }
         Map<Long, Map<String, Object>> mGoods = relationGoodsList(tags);
         // 公共组件
-        List<EptAttribute> attributes = Optional.ofNullable(mAttr.get("SHARE")).orElse(Collections.emptyList());
+        List<EptAttribute> attributes = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
         List<EptTemplateBytes> bytes = ImageDrawUtils.drawElements(attributes, 1920, stage.getDeviceColor());
         // 前置URL
         final String pre = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
@@ -559,7 +558,7 @@ public class ModuleServiceImpl implements IModuleService {
                 Map<String, Object> obj = Optional.ofNullable(mGoods.get(key)).orElse(new HashMap<>());
                 if (!buffer.containsKey(key)) {
                     // 拷贝替换
-                    List<EptAttribute> attributeList = Optional.ofNullable(mAttr.get("DYNAMIC")).orElse(Collections.emptyList()).stream().map(t1 -> CglibBeanCopierUtils.copyProperties(t1, EptAttribute.class)).collect(Collectors.toList());
+                    List<EptAttribute> attributeList = Optional.ofNullable(mAttr.get("DYNAMIC")).orElse(new ArrayList<>()).stream().map(t1 -> CglibBeanCopierUtils.copyProperties(t1, EptAttribute.class)).collect(Collectors.toList());
                     rAttr(attributeList, obj, false);
                     try {
                         List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributeList, 1920, stage.getDeviceColor());

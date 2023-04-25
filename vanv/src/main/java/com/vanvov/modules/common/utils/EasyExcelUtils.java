@@ -14,7 +14,7 @@ import javax.validation.constraints.NotNull;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -63,7 +63,7 @@ public final class EasyExcelUtils {
                         sheet.setColumnWidth(cell.getColumnIndex(), 4000);
                     }
                 }
-            }).head(header).sheet(sheetName).doWrite(Collections.emptyList());
+            }).head(header).sheet(sheetName).doWrite(new ArrayList<>());
             return out.toByteArray();
         }
     }
@@ -74,7 +74,7 @@ public final class EasyExcelUtils {
      * @return list
      */
     public static <T> List<T> parseExcel(byte[] bytes, @NotNull Class<T> tClass) throws IOException {
-        if (bytes == null || bytes.length == 0) return Collections.emptyList();
+        if (bytes == null || bytes.length == 0) return new ArrayList<>();
         try (ByteArrayInputStream in = new ByteArrayInputStream(bytes)) {
             return EasyExcel.read(in).head(tClass).sheet().doReadSync();
         }

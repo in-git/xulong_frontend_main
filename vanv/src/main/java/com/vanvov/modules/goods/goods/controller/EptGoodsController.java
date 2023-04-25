@@ -308,9 +308,9 @@ public class EptGoodsController {
     @PreAuthorize("@ss.hasPermi('goods:goods:remove')")
     @PostMapping("removeList")
     public Object saasBatchRemove(@RequestBody List<String> goodsIds) {
-        if (goodsIds == null) return Collections.emptyList();
+        if (goodsIds == null) return new ArrayList<>();
         if (!iEptGoodsService.removeByIds(goodsIds)) {
-            return Collections.emptyList();
+            return new ArrayList<>();
         }
         // 删除拓展属性值
         iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().in(EptGoodsExpand::getGoodsId, goodsIds));
