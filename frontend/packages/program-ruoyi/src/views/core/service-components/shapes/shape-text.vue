@@ -188,8 +188,8 @@ export default {
       /* 字体列表 */
       fontFamilyList: [
         {
-          value: "微软雅黑",
-          label: "默认",
+          value: "default",
+          label: "default",
         },
         {
           value: "Zfull-GB",
@@ -201,7 +201,7 @@ export default {
         },
       ],
       /* 字体 */
-      fontFamily: "微软雅黑",
+      fontFamily: "default",
       /* 位置 */
       position: "",
 
