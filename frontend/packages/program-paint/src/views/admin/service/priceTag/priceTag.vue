@@ -30,7 +30,9 @@
               </div>
               <div class="mt-8 flex justify-between">
                 <a-button>升级</a-button>
-                <a-button type="primary">一键升级</a-button>
+                <a-button type="primary" @click="oneKeyUpgrade"
+                  >一键升级</a-button
+                >
               </div>
             </a-space>
           </template>
@@ -177,6 +179,7 @@ import {
   updatePriceTag,
   addPriceTag,
   listFw,
+  upgradeVersion,
 } from "@/api/service/priceTag/priceTag";
 import { Message, SelectOption } from "@arco-design/web-vue";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
@@ -267,19 +270,31 @@ const openModal = () => {
   resetForm();
   form.value.modal = true;
 };
-
+const oneKeyUpgrade = () => {
+  console.log("2131");
+  upgradeVersion({
+    firmware: {
+      resolutionId: upgrade.value.resolution,
+      version: upgrade.value.version,
+    },
+    tags: selectedKeys.value,
+  }).then((res) => {
+    getResult(res, null, null);
+  });
+};
 /**
  * todo: 获取版本列表
  *
  * */
 const getVersionList = () => {
   console.log(upgrade.value.resolution);
-  listFw({
-    resolutionId: upgrade.value.resolution,
-  }).then((res) => {
-    console.log(res);
-    upgrade.value.versionList = res.data;
-  });
+  listFw(upgrade.value.resolution)
+    .then((res) => {
+      upgrade.value.versionList = res.data;
+    })
+    .catch((err) => {
+      console.log(err);
+    });
 };
 </script>
 

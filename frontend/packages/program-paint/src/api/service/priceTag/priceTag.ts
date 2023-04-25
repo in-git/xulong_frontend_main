@@ -39,8 +39,17 @@ export function addPriceTag(data: Tag) {
     data,
   });
 }
+type Firmware = {
+  resolutionId: string;
+  version: string;
+};
+
+type VersionType = {
+  tags: string[];
+  firmware: Firmware;
+};
 /* 硬件升级 */
-export function upgrade(data: { tags: Array<string> }) {
+export function upgradeVersion(data: VersionType) {
   return http.request({
     url: "/firmware/firmware/upgrade",
     method: "post",
@@ -56,10 +65,9 @@ export function upgradeFirmware(data: { tags: Array<string> }) {
   });
 }
 /* 硬件升级 */
-export function listFw(query: { resolutionId: string }) {
+export function listFw(resolutionId: string) {
   return http.request({
-    url: "/firmware/firmware/listFw?resolutionId=" + query,
+    url: "/firmware/firmware/listFw?resolutionId=" + resolutionId,
     method: "get",
-    params: query,
   });
 }
