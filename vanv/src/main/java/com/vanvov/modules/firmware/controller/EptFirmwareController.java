@@ -17,6 +17,7 @@ import com.vanvov.modules.firmware.domain.EptFirmware;
 import com.vanvov.modules.firmware.service.IEptFirmwareService;
 import com.vanvov.modules.firmware.vo.EptFirmwareVo;
 import com.vanvov.modules.firmware.vo.EptUpgrade;
+import com.vanvov.modules.firmware.vo.EptUpgradeFw;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.resolution.domain.EptResolution;
@@ -234,12 +235,10 @@ public class EptFirmwareController {
         return CglibBeanCopierUtils.copyProperties(firmware, EptFirmwareVo.class);
     }
 
-    @PreAuthorize("@ss.hasPermi('admin')")
     @ApiOperation("固件升级")
     @SuccessHandle(1)
     @PostMapping("/upgrade")
     public Object fwUpgrade(@NotNull @RequestBody @Validated EptUpgrade eptUpgrade) {
-        // TODO 指定固件版本更新
         List<Long> tags = eptUpgrade.getTags();
         // 所有待处理的价签,按尺寸分组
         Map<String, List<EptPriceTag>> mMap = tags.stream().distinct().map(t -> priceTagService.lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTagResolution, EptPriceTag::getStationId, EptPriceTag::getFwVersion).eq(EptPriceTag::getTagId, t).ne(EptPriceTag::getStationId, 0).one()).filter(Objects::nonNull).collect(Collectors.groupingBy(eptPriceTag -> eptPriceTag.getStationId() + "_" + eptPriceTag.getTagResolution()));
@@ -247,12 +246,21 @@ public class EptFirmwareController {
         final Pattern pattern = Pattern.compile("[\\d.]+\\d");
         int count = 0;
         StringBuilder message = new StringBuilder();
+        // 指定的固件
+        EptUpgradeFw fw = eptUpgrade.getFirmware();
         // 对比升级文件
         for (Map.Entry<String, List<EptPriceTag>> entry : mMap.entrySet()) {
             // 对应尺寸的所有版本
             String key = entry.getKey();
             String[] strings = key.split("_");
-            EptFirmware firmware = iEptFirmwareService.lambdaQuery().select(EptFirmware::getFwFile, EptFirmware::getFwVersion).eq(EptFirmware::getResolutionId, strings[1]).last("ORDER BY INET_ATON(CONCAT('1.0',fw_version)) DESC LIMIT 1").one();
+            EptFirmware firmware;
+            if (fw != null && strings[1].equals(fw.getResolutionId())) {
+                // 指定的固件版本
+                firmware = iEptFirmwareService.lambdaQuery().select(EptFirmware::getFwFile, EptFirmware::getFwVersion).eq(EptFirmware::getResolutionId, strings[1]).eq(EptFirmware::getFwVersion, fw.getVersion()).one();
+            } else {
+                // 最新固件版本
+                firmware = iEptFirmwareService.lambdaQuery().select(EptFirmware::getFwFile, EptFirmware::getFwVersion).eq(EptFirmware::getResolutionId, strings[1]).last("ORDER BY INET_ATON(CONCAT('1.0',fw_version)) DESC LIMIT 1").one();
+            }
             String desc = resolutionService.lambdaQuery().select(EptResolution::getDescription).eq(EptResolution::getResolutionId, strings[1]).oneOpt().map(EptResolution::getDescription).orElse("[Not Description]");
             // 没有对应的尺寸固件
             if (firmware == null) {
@@ -307,7 +315,9 @@ public class EptFirmwareController {
             if (upgradeList.size() > 0) {
                 upgrade.setTags(upgradeList);
                 log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, SerializerFeature.NotWriteDefaultValue));
-                mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, SerializerFeature.NotWriteDefaultValue));
+                if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, SerializerFeature.NotWriteDefaultValue))) {
+                    count += upgradeList.size();
+                }
             }
         }
         String msg;

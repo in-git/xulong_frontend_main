@@ -15,7 +15,7 @@ public class EptUpgradeFw {
     /**
      * 固件尺寸
      */
-    private Long resolutionId;
+    private String resolutionId;
     /**
      * 固件版本号
      */
