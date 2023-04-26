@@ -23,6 +23,11 @@
       :bordered="{ cell: true }"
       :columns="watchColumn"
       :data="tableData"
+      :row-selection="{
+        type: 'checkbox',
+        showCheckedAll: true,
+        onlyCurrent: false,
+      }"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
       row-key="templateId"
@@ -38,7 +43,7 @@
       <template #optional="{ record }">
         <div class="flex gc-4">
           <a-button size="mini" shape="circle" @click="draw(record)">
-            <IconPen />
+            <icon-bg-colors />
           </a-button>
           <a-button size="mini" shape="circle" @click="editTemplate(record)">
             <IconEdit />
@@ -80,7 +85,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
-import { getResolution, tableConfig, resolutionList } from "./data";
+import { getResolution, resolutionList } from "./data";
 import { columns } from "./columns";
 import { form } from "./form";
 import {
@@ -100,6 +105,7 @@ const query = ref<IQueryParams>({
   pageNum: 1,
   templateName: "",
 });
+const rowSelection = {};
 const tableData = ref();
 const modelBox = ref(false);
 const watchColumn = useTranslateTable("模板模块", columns);

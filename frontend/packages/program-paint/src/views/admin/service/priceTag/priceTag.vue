@@ -53,6 +53,12 @@
           height="45"
         ></a-image>
       </template>
+      <template #rssi="{ record }">
+        <a-progress :percent="record.rssi / 100" size="small" type="circle"></a-progress>
+      </template>
+      <template #soc="{ record }" >
+        <a-progress :percent="record.soc / 100" size="small" type="circle"></a-progress>
+      </template>
       <template #tagCode="{ record }">
         <a-typography-paragraph copyable>
           {{ record.tagCode }}
@@ -97,7 +103,9 @@
             <a-tag>{{ selectedKeys.length }}</a-tag>
           </div>
           <div>
-            <a-button size="mini" @click="selectedKeys = []"><IconRefresh /></a-button>
+            <a-button size="mini" @click="selectedKeys = []"
+              ><IconRefresh
+            /></a-button>
           </div>
         </div>
       </template>
