@@ -3,9 +3,6 @@
     <div class="flex justify-between">
       <div class="flex gc-4">
         <a-button @click="addNew" type="primary"> {{ t["新增"] }} </a-button>
-        <a-button :disabled="selectedKeys.length !== 1" @click="editTemplate">
-          编辑
-        </a-button>
       </div>
       <div class="flex">
         <a-button @click="getList">
@@ -22,31 +19,28 @@
     </div>
     <a-divider />
     <a-table
-      v-bind="comTableConfig"
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="watchColumn"
-      :data="tableConfig.data"
-      :row-selection="rowSelection"
+      :data="tableData"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
       row-key="templateId"
       :pagination="{
-        pageSize: tableConfig.pageSize,
-        total: tableConfig.total,
-        current: tableConfig.current,
+        pageSize: query.pageSize,
+        total: query.total,
+        current: query.pageNum,
       }"
     >
-      <template #imgSrc="{ rowIndex }">
-        <a-image
-          :width="100"
-          :height="45"
-          :src="tableConfig.data[rowIndex].imgSrc"
-        />
+      <template #imgSrc="{ record }">
+        <a-image :width="100" :height="45" :src="record.imgSrc" />
       </template>
       <template #optional="{ record }">
         <div class="flex gc-4">
           <a-button size="mini" shape="circle" @click="draw(record)">
+            <IconPen />
+          </a-button>
+          <a-button size="mini" shape="circle" @click="editTemplate(record)">
             <IconEdit />
           </a-button>
           <InDelete
@@ -94,44 +88,29 @@ import {
   listTemplate,
   updateTemplate,
 } from "@/api/service/template/template";
-import { getTableConfig } from "@/store/modules/system/system.utils";
-import { Message, TableRowSelection } from "@arco-design/web-vue";
+import { Message } from "@arco-design/web-vue";
 import InDelete from "../../components/InDelete.vue";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { ITemplate } from "@/api/service/template/types";
 import { IQueryParams } from "@/interface/http/IAxios";
 const t = translate("模板模块");
 const router = useRouter();
-const rowSelection = ref<TableRowSelection>({
-  showCheckedAll: true,
-  type: "checkbox",
-  onlyCurrent: false,
-});
 const query = ref<IQueryParams>({
-  pageSize: 20,
+  pageSize: 10,
   pageNum: 1,
   templateName: "",
 });
+const tableData = ref();
 const modelBox = ref(false);
-const comTableConfig = computed(() => {
-  return getTableConfig().value;
-});
 const watchColumn = useTranslateTable("模板模块", columns);
 /*  */
 function pageChange(index: number) {
-  tableConfig.value.current = index;
+  query.value.pageNum = index;
   getList();
 }
 /* 编辑模板 */
-function editTemplate() {
-  const id = selectedKeys.value[0];
-  const item = tableConfig.value.data.find((item) => {
-    if (item.templateId == id) {
-      return item;
-    }
-  });
-  if (!item) return;
-  form.value = item;
+function editTemplate(record: ITemplate) {
+  form.value = record;
   modelBox.value = true;
 }
 /* 已经选择的值 */
@@ -193,9 +172,12 @@ const draw = (item: ITemplate) => {
 };
 
 const getList = () => {
+  console.log(query.value);
   listTemplate(query.value).then((res) => {
-    tableConfig.value.data = res.rows;
-    tableConfig.value.total = res.total;
+    console.log(res);
+
+    query.value.total = res.total;
+    tableData.value = res.rows;
   });
 };
 </script>
