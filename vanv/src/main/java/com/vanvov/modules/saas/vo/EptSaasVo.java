@@ -12,6 +12,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 
 /**
@@ -47,6 +48,7 @@ public class EptSaasVo extends PramsVo implements Serializable {
     /**
      * 名称
      */
+    @NotNull(message = "platform tag not be null")
     @ApiModelProperty("名称")
     @FieldExecuteAttr(required = "名称不能为空")
     @ExcelProperty("名称")
