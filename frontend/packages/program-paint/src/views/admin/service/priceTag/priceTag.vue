@@ -6,7 +6,7 @@
         <!-- 升级 -->
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
       </div>
-      <div class="flex">
+      <div class="flex align-center">
         <a-button @click="getList">
           <IconRefresh />
         </a-button>
@@ -214,8 +214,6 @@ listStation().then((res) => {
 /* 获取价签列表 */
 function getList() {
   loading.value = true;
-  console.log(query.value);
-
   listPriceTag(query.value).then((res) => {
     tableData.value = res.rows;
     tableConfig.value.total = res.total;

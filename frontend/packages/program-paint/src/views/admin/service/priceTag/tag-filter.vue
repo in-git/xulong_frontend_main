@@ -17,9 +17,13 @@
             </a-col>
           </a-row>
           <a-row :align="'center'">
-            <a-col :span="8"> 在线 </a-col>
+            <a-col :span="8"> 状态 </a-col>
             <a-col :span="16">
-              <a-radio-group size="mini" v-model="queryConfig.status" direction="horizontal">
+              <a-radio-group
+                size="mini"
+                v-model="queryConfig.status"
+                direction="horizontal"
+              >
                 <a-radio :value="'1'">离线</a-radio>
                 <a-radio :value="'0'">在线</a-radio>
                 <a-radio :value="''">默认</a-radio>
@@ -27,9 +31,11 @@
             </a-col>
           </a-row>
           <a-row :align="'center'">
-            <a-col>
-              <a-button long size="small" type="primary" @click="ok"
-                >确定
+            <a-col :span="8"> </a-col>
+            <a-col class="flex" :span="16">
+              <a-button size="small" @click="reset"><IconDelete /></a-button>
+              <a-button long size="small" type="primary" @click="ok">
+                确定
               </a-button>
             </a-col>
           </a-row>
@@ -60,15 +66,17 @@ onMounted(() => {
  *
  * */
 const changeResolution = () => {
+
+};
+const reset = () => {
+  queryConfig.value = {
+    tagResolution: "",
+    status: "",
+  };
+};
+const ok = () => {
   console.log("改变");
   emit("update:query", queryConfig.value);
-};
-
-/**
- * todo:
- *
- * */
-const ok = () => {
   emit("ok");
 };
 </script>
