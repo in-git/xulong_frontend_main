@@ -7,7 +7,10 @@
           编辑
         </a-button>
       </div>
-      <div>
+      <div class="flex">
+        <a-button @click="getList">
+          <IconRefresh />
+        </a-button>
         <a-input-search
           v-model="query.templateName"
           search-button
@@ -85,7 +88,11 @@ import { useRouter } from "vue-router";
 import { getResolution, tableConfig, resolutionList } from "./data";
 import { columns } from "./columns";
 import { form } from "./form";
-import { delTemplate, listTemplate, updateTemplate } from "@/api/service/template/template";
+import {
+  delTemplate,
+  listTemplate,
+  updateTemplate,
+} from "@/api/service/template/template";
 import { getTableConfig } from "@/store/modules/system/system.utils";
 import { Message, TableRowSelection } from "@arco-design/web-vue";
 import InDelete from "../../components/InDelete.vue";
@@ -185,7 +192,6 @@ const draw = (item: ITemplate) => {
 };
 
 const getList = () => {
-
   listTemplate(query.value).then((res) => {
     tableConfig.value.data = res.rows;
     tableConfig.value.total = res.total;
