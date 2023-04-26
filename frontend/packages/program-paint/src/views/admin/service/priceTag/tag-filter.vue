@@ -44,7 +44,7 @@
                 v-model="queryConfig.pageSize"
                 direction="horizontal"
               >
-                <a-radio :value="10 * item + ''" v-for="item in 3" :key="item">
+                <a-radio :value="10 * item" v-for="item in 3" :key="item">
                   {{ 10 * item }}
                 </a-radio>
               </a-radio-group>
@@ -74,7 +74,7 @@ import { ref } from "vue";
 const queryConfig = ref({
   tagResolution: "",
   status: "",
-  pageSize: 0,
+  pageSize: 10,
 });
 var props = defineProps<{
   ratioList: Array<SelectOption>;
@@ -92,11 +92,11 @@ const reset = () => {
   queryConfig.value = {
     tagResolution: "",
     status: "",
-    pageSize: 0,
+    pageSize: 10,
   };
 };
 const ok = () => {
-  emit("update:query", {...queryConfig.value});
+  emit("update:query", { ...queryConfig.value });
   emit("ok");
 };
 </script>

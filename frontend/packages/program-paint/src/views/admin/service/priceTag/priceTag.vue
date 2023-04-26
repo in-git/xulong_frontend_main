@@ -96,6 +96,9 @@
             <span>选中:</span>
             <a-tag>{{ selectedKeys.length }}</a-tag>
           </div>
+          <div>
+            <a-button size="mini" @click="selectedKeys = []"><IconRefresh /></a-button>
+          </div>
         </div>
       </template>
     </a-table>
@@ -229,7 +232,7 @@ listStation().then((res) => {
 /* 获取价签列表 */
 function getList() {
   loading.value = true;
-  selectedKeys.value = [];
+  // selectedKeys.value = [];
   listPriceTag(query.value).then((res) => {
     tableData.value = res.rows;
     query.value.total = res.total;

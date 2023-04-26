@@ -1,6 +1,6 @@
 <template>
   <div class="goods-list">
-    <a-card :title="t['商品']">
+    <a-card :title="t['商品列表']">
       <a-table
         :data="goodsData"
         :columns="watchColumn"
@@ -8,6 +8,12 @@
         v-model:selectedKeys="selectedKeys"
         size="large"
         v-bind="tableConfig"
+        @page-change="pageChange"
+        :pagination="{
+          pageSize: query.pageSize,
+          current: query.pageNum,
+          total: query.total,
+        }"
       >
         <template #optional="{ record }">
           <a-button size="mini" @click="selectGoods(record)" shape="circle">
@@ -15,6 +21,14 @@
           </a-button>
         </template>
       </a-table>
+      <template #extra>
+        <a-input-search
+          @keydown.enter="getList"
+          :placeholder="t['商品名称']"
+          v-model="query.goodsName"
+          @search="getList"
+        ></a-input-search>
+      </template>
     </a-card>
   </div>
 </template>
@@ -30,6 +44,12 @@ import { form } from "./form";
 import { clickTplPreviewWithGoods } from "@/api/service/device/device";
 import useTableConfig from "@/hook/useTableConfig";
 const t = translate("绑定下发");
+const query = ref({
+  pageSize: 10,
+  pageNum: 1,
+  total: 0,
+  goodsName: "",
+});
 const columns: Array<TableColumnData> = [
   { title: "商品名称", dataIndex: "goodsName" },
   { title: "零售价", dataIndex: "retailPrice" },
@@ -59,10 +79,26 @@ const selectGoods = (item: Goods) => {
   });
 };
 onMounted(() => {
-  listGoods().then((res) => {
-    goodsData.value = res.rows;
-  });
+  getList();
 });
+/**
+ * todo:
+ *
+ * */
+const getList = () => {
+  listGoods(query.value).then((res) => {
+    goodsData.value = res.rows;
+    query.value.total = res.total;
+  });
+};
+/**
+ * todo: 改变页码
+ *
+ * */
+const pageChange = (index: number) => {
+  query.value.pageNum = index;
+  getList();
+};
 </script>
 
 <style lang="scss" scoped>
