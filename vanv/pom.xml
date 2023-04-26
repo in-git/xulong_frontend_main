@@ -512,6 +512,7 @@
                 <remote.ipv4>127.0.0.1</remote.ipv4>
                 <redis.index>14</redis.index>
                 <mqtt.pwd>123456</mqtt.pwd>
+                <mqtt.num>3</mqtt.num>
             </properties>
             <activation>
                 <activeByDefault>true</activeByDefault>
@@ -526,6 +527,7 @@
                 <remote.ipv4>127.0.0.1</remote.ipv4>
                 <redis.index>0</redis.index>
                 <mqtt.pwd>_sunlux_2023@V430490</mqtt.pwd>
+                <mqtt.num>10</mqtt.num>
             </properties>
             <!--<activation>
                 &lt;!&ndash; 默认环境 &ndash;&gt;
@@ -542,6 +544,7 @@
                 <remote.ipv4>192.168.0.166</remote.ipv4>
                 <redis.index>15</redis.index>
                 <mqtt.pwd>123456</mqtt.pwd>
+                <mqtt.num>3</mqtt.num>
             </properties>
             <!--<activation>
                 <activeByDefault>true</activeByDefault>
