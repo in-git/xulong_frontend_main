@@ -8,12 +8,18 @@
         <a-space style="width: 400px" fill direction="vertical" size="medium">
           <a-row :align="'center'">
             <a-col :span="8"> 分辨率 </a-col>
-            <a-col :span="16">
+            <a-col :span="16" class="flex">
               <a-select
-                @change="changeResolution"
                 v-model="queryConfig.tagResolution"
                 :options="ratioList"
+                size="small"
               ></a-select>
+              <a-button
+                size="small"
+                status="warning"
+                @click="queryConfig.tagResolution = ''"
+                ><IconRefresh
+              /></a-button>
             </a-col>
           </a-row>
           <a-row :align="'center'">
@@ -31,10 +37,24 @@
             </a-col>
           </a-row>
           <a-row :align="'center'">
+            <a-col :span="8"> 每页数量 </a-col>
+            <a-col :span="16">
+              <a-radio-group
+                size="mini"
+                v-model="queryConfig.pageSize"
+                direction="horizontal"
+              >
+                <a-radio :value="10*item+''" v-for="item in 3" :key="item" >{{10*item}}</a-radio>
+              </a-radio-group>
+            </a-col>
+          </a-row>
+          <a-row :align="'center'">
             <a-col :span="8"> </a-col>
             <a-col class="flex" :span="16">
-              <a-button size="small" @click="reset"><IconDelete /></a-button>
-              <a-button long size="small" type="primary" @click="ok">
+              <a-button size="small" @click="reset" status="warning"
+                ><IconRefresh
+              /></a-button>
+              <a-button long size="small" type="outline" @click="ok">
                 确定
               </a-button>
             </a-col>
@@ -52,12 +72,13 @@ import { ref } from "vue";
 const queryConfig = ref({
   tagResolution: "",
   status: "",
+  pageSize:0
 });
 var props = defineProps<{
   ratioList: Array<SelectOption>;
   query: any;
 }>();
-const emit = defineEmits(["update:query", "ok"]);
+const emit = defineEmits(["update:query",  "ok"]);
 onMounted(() => {
   queryConfig.value = props.query;
 });
@@ -65,13 +86,11 @@ onMounted(() => {
  * todo:
  *
  * */
-const changeResolution = () => {
-
-};
 const reset = () => {
   queryConfig.value = {
     tagResolution: "",
     status: "",
+    pageSize:0
   };
 };
 const ok = () => {

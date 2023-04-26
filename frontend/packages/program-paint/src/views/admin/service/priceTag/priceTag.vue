@@ -30,8 +30,7 @@
     <a-divider></a-divider>
     <a-table
       v-bind="comTableConfig"
-      :scroll="{ x: '160%' }"
-      page-position="bottom"
+      :scroll="{ x: '160%', y: '720px' }"
       :bordered="{ cell: true }"
       :columns="watchColumn"
       :data="tableData"
@@ -41,9 +40,9 @@
       :loading="loading"
       row-key="tagId"
       :pagination="{
-        pageSize: tableConfig.pageSize,
-        total: tableConfig.total,
-        current: tableConfig.current,
+        pageSize: query.pageSize,
+        total: query.total,
+        current: query.pageNum,
       }"
     >
       <template #imgSrc="{ record }">
@@ -83,6 +82,20 @@
               <IconDelete />
             </a-button>
           </a-popconfirm>
+        </div>
+      </template>
+      <template #footer>
+        <div class="flex gc-12">
+          <div>
+            <span>总计：</span>
+            <span>
+              <a-tag>{{ query.total }}</a-tag>
+            </span>
+          </div>
+          <div>
+            <span>选中:</span>
+            <a-tag>{{ selectedKeys.length }}</a-tag>
+          </div>
         </div>
       </template>
     </a-table>
@@ -181,19 +194,21 @@ import Upgrade from "./upgrade.vue";
 const t = translate("价签管理");
 const tc = translate("公共模块");
 const tagCode = ref();
-const { tableConfig, rowSelection, selectedKeys, comTableConfig, loading } =
+const { rowSelection, selectedKeys, comTableConfig, loading } =
   useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
 const watchColumn = useTranslateTable("价签管理", columns);
 const ratioList = ref<Array<SelectOption>>([]);
 const stationList = ref<Array<SelectOption>>([]);
 const query = ref({
-  pageNum: tableConfig.value.current,
-  pageSize: tableConfig.value.pageSize,
   tagCode: tagCode.value,
   tagResolution: "",
   status: "",
+  pageNum: 1,
+  pageSize: 10,
+  total: 0,
 });
+
 /* 价签尺寸列表 */
 listResolution().then((res) => {
   ratioList.value = res.rows.map((item) => {
@@ -214,19 +229,19 @@ listStation().then((res) => {
 /* 获取价签列表 */
 function getList() {
   loading.value = true;
+
   listPriceTag(query.value).then((res) => {
     tableData.value = res.rows;
-    tableConfig.value.total = res.total;
+    query.value.total = res.total;
     loading.value = false;
   });
 }
 
 onMounted(() => {
-  tableConfig.value.current = 1;
   getList();
 });
 function pageChange(index: number) {
-  tableConfig.value.current = index;
+  query.value.pageNum = index;
   getList();
 }
 function openFormModal(tag: Tag) {

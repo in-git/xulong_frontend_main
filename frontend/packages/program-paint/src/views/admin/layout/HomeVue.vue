@@ -91,7 +91,7 @@ watch(currentNavigation, () => {
     color: white;
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 100;
   }
 }
 .main-layout v:deep(.arco-layout-sider) .logo {
