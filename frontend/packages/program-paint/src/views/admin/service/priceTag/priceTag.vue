@@ -179,8 +179,8 @@
         </a-form-item> -->
         <a-form-item field="bindMode" :label="t['绑定模式']">
           <a-radio-group v-model="form.bindMode">
-            <a-radio :value="1">{{ t["手动"] }}</a-radio>
-            <a-radio :value="0">{{ t["自动"] }}</a-radio>
+            <a-radio :value="'1'">{{ t["手动"] }}</a-radio>
+            <a-radio :value="'0'">{{ t["自动"] }}</a-radio>
           </a-radio-group>
         </a-form-item>
         <a-form-item>
