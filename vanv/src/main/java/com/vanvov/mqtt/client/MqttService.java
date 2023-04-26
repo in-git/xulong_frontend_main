@@ -32,13 +32,12 @@ public class MqttService {
         if (client.isConnected()) {
             try {
                 MqttTopic mqttTopic = client.getTopic(topic);
-                mqttTopic.publish(bytes, 0, false);
+                mqttTopic.publish(bytes, 1, false);
                 return true;
             } catch (MqttException e) {
                 log.error("mqtt发送消息失败", e);
             }
         }
-        log.error("未连接: {}", topic);
         return false;
     }
 

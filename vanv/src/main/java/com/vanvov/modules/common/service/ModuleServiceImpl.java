@@ -38,7 +38,7 @@ import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.mqtt.client.MqttService;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -66,7 +66,7 @@ import java.util.stream.Collectors;
  * @description:
  */
 @Slf4j
-@AllArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Component
 public class ModuleServiceImpl implements IModuleService {
     private final EptTemplateMapper templateMapper;
@@ -130,7 +130,7 @@ public class ModuleServiceImpl implements IModuleService {
     @Override
     public void rQueue(EptPriceTag t, Map<String, Object> goods, String photo) {
         // 更新价签
-        if (priceTagMapper.updateById(t) == 0) {
+        if (/*true || */priceTagMapper.updateById(t) == 0) {
             log.error("TEMPLATE RENDER: [{}] 更新失败", t.getTagCode());
             return;
         }
@@ -182,8 +182,9 @@ public class ModuleServiceImpl implements IModuleService {
         topic.setImageStr(photo);
         // 发送标识
         topic.setStatus((byte) 0);
-        // TODO
+
         redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + queueId, topic, 1, TimeUnit.HOURS);
+
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
         wrapper.select(EptPriceTag::getTagId).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).eq(EptPriceTag::getTagId, t.getTagId());
         // 判断价签是否在线
@@ -193,6 +194,7 @@ public class ModuleServiceImpl implements IModuleService {
                 queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.SENDING).eq(EptSendQueue::getQueueId, queueId).update();
                 log.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
                 String tagCode = topic.getTagCode();
+
                 if (redisCacheService.increment(RedisKey.TAG_COUNT + tagCode)) {
                     log.info("[TASK] 价签:{} 下发次数加入redis统计", tagCode);
                 }
@@ -204,6 +206,7 @@ public class ModuleServiceImpl implements IModuleService {
         } else {
             // 价签不在线
             queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getErr, QueueError.OFFLINE).eq(EptSendQueue::getQueueId, queueId).update();
+            log.error("[TASK] 价签不在线: {}", t.getTagCode());
         }
     }
 
