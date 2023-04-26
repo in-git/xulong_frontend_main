@@ -3,6 +3,7 @@
     <div class="flex justify-between">
       <div class="flex gc-4">
         <a-button type="primary" @click="openModal">{{ t["新增"] }}</a-button>
+        <!-- 升级 -->
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
       </div>
       <div class="flex">
@@ -15,7 +16,12 @@
           v-model="tagCode"
           @keydown.enter="getList"
         ></a-input-search>
-        <tag-filter :ratio-list="ratioList" />
+        <!-- 过滤 -->
+        <tag-filter
+          :ratio-list="ratioList"
+          v-model:query="query"
+          @ok="getList"
+        />
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -181,7 +187,13 @@ const tableData = ref([] as Array<Tag>);
 const watchColumn = useTranslateTable("价签管理", columns);
 const ratioList = ref<Array<SelectOption>>([]);
 const stationList = ref<Array<SelectOption>>([]);
-
+const query = ref({
+  pageNum: tableConfig.value.current,
+  pageSize: tableConfig.value.pageSize,
+  tagCode: tagCode.value,
+  tagResolution: "",
+  status: "",
+});
 /* 价签尺寸列表 */
 listResolution().then((res) => {
   ratioList.value = res.rows.map((item) => {
@@ -202,11 +214,9 @@ listStation().then((res) => {
 /* 获取价签列表 */
 function getList() {
   loading.value = true;
-  listPriceTag({
-    pageNum: tableConfig.value.current,
-    pageSize: tableConfig.value.pageSize,
-    tagCode: tagCode.value,
-  }).then((res) => {
+  console.log(query.value);
+
+  listPriceTag(query.value).then((res) => {
     tableData.value = res.rows;
     tableConfig.value.total = res.total;
     loading.value = false;
