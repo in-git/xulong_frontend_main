@@ -602,7 +602,6 @@ export default {
       // });
       this.reset();
       this.open = true;
-      this.title = "添加";
     },
     /** 修改按钮操作 */
     handleUpdate(row) {

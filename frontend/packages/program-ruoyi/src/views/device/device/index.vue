@@ -207,7 +207,7 @@
                 <div>
                   <i class="el-icon-info text-22 text-warning" />
                 </div>
-                <div class="mt-2">空价签</div>
+                <div class="mt-2">null</div>
               </div>
             </div>
 
@@ -467,7 +467,7 @@
                       <div v-if="scope.row.goodsName">
                         {{ scope.row.goodsName }}
                       </div>
-                      <div v-else>没有商品名</div>
+                      <div v-else>null</div>
                     </template>
                   </el-table-column>
                   <el-table-column
@@ -486,7 +486,7 @@
                 </el-table>
 
                 <el-pagination
-                  :page-size="binding.goods.pageNum"
+                  :page-size="10"
                   layout="prev, next"
                   :total="binding.goods.total"
                   @prev-click="goodsPrevClick"

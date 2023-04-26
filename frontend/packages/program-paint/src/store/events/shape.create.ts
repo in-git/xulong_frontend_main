@@ -34,7 +34,7 @@ export const createText = () => {
   var rect = getTextDomRect(textConfig);
   textConfig.w = Math.round(rect.width);
   textConfig.h = Math.round(rect.height);
-  textConfig.text = "普通文本";
+  textConfig.text = "text";
   createShape(textConfig);
 };
 

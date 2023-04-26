@@ -377,7 +377,6 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
-      this.title = "添加参数";
     },
     // 多选框选中数据
     handleSelectionChange(selection) {

@@ -194,7 +194,6 @@
         <el-form-item label="价签分辨率" prop="resolution">
           <el-select
             v-model="form.tagResolution"
-            placeholder="请选择价签分辨率"
             clearable
             size="small"
           >
@@ -207,7 +206,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="价签颜色" prop="templateColor">
-          <el-input v-model="form.templateColor" placeholder="请输入价签颜色" />
+          <el-input v-model="form.templateColor" />
         </el-form-item>
         <!-- <el-form-item label="模板状态">
           <el-radio-group v-model="form.templateStatus">

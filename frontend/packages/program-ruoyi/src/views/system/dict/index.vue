@@ -294,7 +294,6 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
-      this.title = "添加字典类型";
     },
     // 多选框选中数据
     handleSelectionChange(selection) {

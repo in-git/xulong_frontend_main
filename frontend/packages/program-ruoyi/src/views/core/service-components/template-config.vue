@@ -28,15 +28,14 @@
         </div>
       </div>
     </config-panel>
-    <config-panel :title="t['适配价签颜色']" :inline="true">
-      <div class="flex justify-right">
-        <slider-switch
-          :list="comDeviceColorList"
-          :active.sync="templateColor"
-        ></slider-switch>
-      </div>
-    </config-panel>
-    <config-panel title="屏幕类型" :inline="true">
+    <config-panel :title="t['适配价签颜色']" :inline="false">
+      <el-radio-group v-model="templateColor">
+        <el-radio :label="'黑白'">{{ t["黑白"] }}</el-radio>
+        <el-radio :label="'黑白红'">{{ t["黑白红"] }}</el-radio>
+        <el-radio :label="'黑白黄'">{{ t["黑白黄"] }}</el-radio>
+      </el-radio-group></config-panel
+    >
+    <!-- <config-panel title="屏幕类型" :inline="true">
       <div class="flex justify-right">
         <el-select v-model="type" @change="selectType">
           <el-option
@@ -48,7 +47,7 @@
           </el-option>
         </el-select>
       </div>
-    </config-panel>
+    </config-panel> -->
     <!-- <div class="px-4 w-100 mt-8">
       <el-button size="mini" type="primary" class="w-100" @click="openPreview">
         {{ t["下发"] }}
@@ -182,7 +181,8 @@ export default {
   computed: {
     comDeviceColorList() {
       return this.deviceColorList.filter((item) => {
-        item.text = this.t[item.text];
+        item.text = this.tc[item.text];
+        console.log(item.text);
         return item;
       });
     },
