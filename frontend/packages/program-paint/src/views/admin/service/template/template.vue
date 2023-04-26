@@ -15,6 +15,7 @@
           v-model="query.templateName"
           search-button
           @keydown.enter="getList"
+          @search="getList"
         ></a-input-search>
       </div>
       <InDelete @ok="delSelectItems" :disabled="selectedKeys.length <= 0" />
