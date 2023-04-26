@@ -3,49 +3,8 @@
     <div class="flex justify-between">
       <div class="flex gc-4">
         <a-button type="primary" @click="openModal">{{ t["新增"] }}</a-button>
-        <a-popover trigger="click" :title="t['升级']">
-          <a-button :disabled="selectedKeys.length == 0">
-            {{ t["升级固件"] }}
-          </a-button>
-
-          <template #content>
-            <a-divider />
-            <a-space direction="vertical">
-              <a-select
-                :style="{ width: '220px' }"
-                @change="getVersionList"
-                :options="ratioList"
-                v-model="upgrade.resolution"
-                :placeholder="t['价签分辨率']"
-              >
-              </a-select>
-
-              <div>
-                <a-select
-                  :style="{ width: '220px' }"
-                  @change="() => {}"
-                  :options="upgrade.versionList"
-                  v-model="upgrade.version"
-                  :placeholder="t['固件版本']"
-                >
-                </a-select>
-              </div>
-              <div class="flex justify-between">
-                <a-button
-                  type="primary"
-                  @click="oneKeyUpgrade"
-                  long
-                  size="small"
-                >
-                  {{ t["升级"] }}
-                </a-button>
-              </div>
-            </a-space>
-          </template>
-        </a-popover>
-        <a-button type="secondary" @click.self="upgradeHardware">
-          {{ t["上传固件"] }}
-        </a-button>
+        <!-- 升级 -->
+        <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
       </div>
       <div class="flex">
         <a-button @click="getList">
@@ -57,6 +16,12 @@
           v-model="tagCode"
           @keydown.enter="getList"
         ></a-input-search>
+        <!-- 过滤 -->
+        <tag-filter
+          :ratio-list="ratioList"
+          v-model:query="query"
+          @ok="getList"
+        />
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -179,8 +144,8 @@
         </a-form-item> -->
         <a-form-item field="bindMode" :label="t['绑定模式']">
           <a-radio-group v-model="form.bindMode">
-            <a-radio :value="1">{{ t["手动"] }}</a-radio>
-            <a-radio :value="0">{{ t["自动"] }}</a-radio>
+            <a-radio :value="'1'">{{ t["手动"] }}</a-radio>
+            <a-radio :value="'0'">{{ t["自动"] }}</a-radio>
           </a-radio-group>
         </a-form-item>
         <a-form-item>
@@ -202,8 +167,6 @@ import {
   delPriceTag,
   updatePriceTag,
   addPriceTag,
-  listFw,
-  upgradeVersion,
 } from "@/api/service/priceTag/priceTag";
 import { Message, SelectOption } from "@arco-design/web-vue";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
@@ -212,8 +175,8 @@ import { listStation } from "@/api/service/station/station";
 import { getResult } from "@/utils/form";
 import { deviceColorList } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
-import { updateFile } from "@/api/service/utils";
-import { useUploadFile } from "@/utils/file";
+import TagFilter from "./tag-filter.vue";
+import Upgrade from "./upgrade.vue";
 
 const t = translate("价签管理");
 const tc = translate("公共模块");
@@ -224,10 +187,12 @@ const tableData = ref([] as Array<Tag>);
 const watchColumn = useTranslateTable("价签管理", columns);
 const ratioList = ref<Array<SelectOption>>([]);
 const stationList = ref<Array<SelectOption>>([]);
-const upgrade = ref({
-  versionList: [],
-  resolution: "",
-  version: "",
+const query = ref({
+  pageNum: tableConfig.value.current,
+  pageSize: tableConfig.value.pageSize,
+  tagCode: tagCode.value,
+  tagResolution: "",
+  status: "",
 });
 /* 价签尺寸列表 */
 listResolution().then((res) => {
@@ -249,11 +214,9 @@ listStation().then((res) => {
 /* 获取价签列表 */
 function getList() {
   loading.value = true;
-  listPriceTag({
-    pageNum: tableConfig.value.current,
-    pageSize: tableConfig.value.pageSize,
-    tagCode: tagCode.value,
-  }).then((res) => {
+  console.log(query.value);
+
+  listPriceTag(query.value).then((res) => {
     tableData.value = res.rows;
     tableConfig.value.total = res.total;
     loading.value = false;
@@ -301,41 +264,6 @@ const updateTag = async () => {
 const openModal = () => {
   resetForm();
   form.value.modal = true;
-};
-const oneKeyUpgrade = () => {
-  upgradeVersion({
-    firmware: {
-      resolutionId: upgrade.value.resolution,
-      version: upgrade.value.version,
-    },
-    tags: selectedKeys.value,
-  }).then((res) => {
-    getResult(res, null, null);
-  });
-};
-/**
- * todo: 获取版本列表
- *
- * */
-const getVersionList = () => {
-  console.log(upgrade.value.resolution);
-  listFw(upgrade.value.resolution)
-    .then((res) => {
-      upgrade.value.versionList = res.data;
-    })
-    .catch((err) => {
-      console.log(err);
-    });
-};
-
-/**
- * todo: 升级固件
- *
- * */
-const upgradeHardware = async () => {
-  const file = await useUploadFile(".bin");
-  const res = await updateFile(file, "/firmware/firmware/upload");
-  getResult(res.data, null, null);
 };
 </script>
 

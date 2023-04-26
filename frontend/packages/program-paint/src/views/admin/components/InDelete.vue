@@ -6,8 +6,9 @@
     @cancel="cancel"
     :ok-text="tc['确定']"
     :cancel-text="tc['取消']"
+    v-bind="$attrs"
   >
-    <a-button :disabled="disabled" status="danger">
+    <a-button :disabled="disabled" status="danger" v-bind="$attrs">
       <slot> {{ tc["批量删除"] }}</slot>
     </a-button>
   </a-popconfirm>
