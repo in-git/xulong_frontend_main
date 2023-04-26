@@ -229,7 +229,7 @@ listStation().then((res) => {
 /* 获取价签列表 */
 function getList() {
   loading.value = true;
-
+  selectedKeys.value = [];
   listPriceTag(query.value).then((res) => {
     tableData.value = res.rows;
     query.value.total = res.total;
