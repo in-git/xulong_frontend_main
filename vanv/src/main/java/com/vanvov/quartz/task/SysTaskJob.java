@@ -147,7 +147,7 @@ public class SysTaskJob {
     /**
      * @param file 读取文件路径
      */
-    public synchronized void func(String file) {
+    public void func(String file) {
         if (StringUtils.isBlank(file)) return;
 
         if (!files.containsKey(file)) {
@@ -204,7 +204,7 @@ public class SysTaskJob {
     /**
      * 定时消息重推
      */
-    public synchronized void notice() {
+    public void notice() {
         mapService.noticeRetry();
     }
 }

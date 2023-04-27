@@ -286,7 +286,11 @@ mqtt:
   url: tcp://@remote.ipv4@:1883
   username: admin
   password: @mqtt.pwd@
+<<<<<<< HEAD
   topic: '$share/SUNLUX/epts/c2s/#'
+=======
+  topic: '$share/SUNLUX//epts/c2s/#'
+>>>>>>> 3e8020792e8b3277d5bfe33f0d6f90cd6a710fe6
   clients: @mqtt.num@
 
 # 多语言解析预定义

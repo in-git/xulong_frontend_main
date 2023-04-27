@@ -32,9 +32,16 @@ public class ESLMqttClient extends ESLMqttService {
                 mqttTopic.publish(bytes, 1, false);
                 return true;
             } catch (MqttException e) {
+<<<<<<< HEAD
                 log.error("mqtt发送消息失败", e);
             }
         }
+=======
+                log.error("mqtt发送消息失败 {}", topic, e);
+            }
+        }
+        log.error("mqtt 未连接 - 发送消息失败 {}", topic);
+>>>>>>> 3e8020792e8b3277d5bfe33f0d6f90cd6a710fe6
         return false;
     }
 
@@ -46,8 +53,12 @@ public class ESLMqttClient extends ESLMqttService {
             return;
         }
         String msg = new String(payload);
+<<<<<<< HEAD
 
         log.info("client:{} ===> {}", getClientId(), msg);
+=======
+        log.info("client:{} ===> {}", getClientId(), topic);
+>>>>>>> 3e8020792e8b3277d5bfe33f0d6f90cd6a710fe6
 
         if (!JSON.isValidObject(msg)) {
             log.warn("无效的JSON格式 {} => {}", topic, msg);
