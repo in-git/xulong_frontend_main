@@ -37,11 +37,18 @@ public class StrUtils extends StringUtils {
     }
 
     /**
-     * 生辰雪花ID
+     * 生成雪花ID
      */
 
     public static long snowId() {
         return IdUtil.getSnowflake(1, 1).nextId();
+    }
+
+    /**
+     * 生成雪花ID
+     */
+    public static String snowStr() {
+        return String.valueOf(snowId());
     }
 
     /**

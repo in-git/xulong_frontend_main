@@ -7,6 +7,7 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Component;
 
+import java.io.Serializable;
 import java.util.Collection;
 import java.util.concurrent.TimeUnit;
 
@@ -81,9 +82,76 @@ public class RedisCacheService {
     }
 
     /**
-     * 判定键值是否存在
+     * @param key 键名
      */
-    public boolean hasObjectKey(String key) {
-        return Boolean.TRUE.equals(redisTemplate.hasKey(key));
+    public boolean hashObject(Serializable key) {
+        Boolean aBoolean = redisTemplate.hasKey(key);
+        return aBoolean != null && aBoolean;
+    }
+
+    /**
+     * @param key    键名
+     * @param object 初始值
+     * @param expire 过期时间
+     * @param unit   时间单位
+     * @param <T>    值类型
+     */
+    public <T> void setHashSet(String key, T object, int expire, TimeUnit unit) {
+        redisTemplate.opsForSet().add(key, object);
+        if (expire > 0) {
+            redisTemplate.expire(key, expire, unit == null ? TimeUnit.SECONDS : unit);
+        }
+    }
+
+    /**
+     * @param key    键名
+     * @param object 初始值
+     * @param <T>    值类型
+     */
+    public <T> void setHashSet(String key, T object) {
+        setHashSet(key, object, 0, null);
+    }
+
+    /**
+     * @param key
+     * @param hashKey
+     */
+    public boolean setHashKey(String key, String hashKey) {
+        Boolean aBoolean = redisTemplate.opsForSet().isMember(key, hashKey);
+        return aBoolean != null && aBoolean;
+    }
+
+    /**
+     * @param key     索引键
+     * @param hashKey hash键名
+     * @param object  hash键值
+     * @param expire  过期时间
+     * @param unit    时间单位
+     * @param <T>     值类型
+     */
+    public <T> void setHashMap(String key, String hashKey, T object, int expire, TimeUnit unit) {
+        redisTemplate.opsForHash().put(key, hashKey, object);
+        if (expire > 0) {
+            redisTemplate.expire(key, expire, unit == null ? TimeUnit.SECONDS : unit);
+        }
+    }
+
+    /**
+     * @param key     索引键
+     * @param hashKey hash键名
+     * @param object  hash键值
+     * @param <T>     值类型
+     */
+    public <T> void setHashMap(String key, String hashKey, T object) {
+        setHashMap(key, hashKey, object, 0, null);
+    }
+
+    /**
+     * @param key     索引键
+     * @param hashKey hash键名
+     * @param <T>     值类型
+     */
+    public <T> T getHashMap(String key, Serializable hashKey) {
+        return (T) redisTemplate.opsForHash().get(key, hashKey);
     }
 }

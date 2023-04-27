@@ -326,7 +326,7 @@ public final class ImageUtils {
         g2d.setColor(color);
 
         FontMetrics metrics = g2d.getFontMetrics(font);
-        int tWidth = metrics.stringWidth(text);
+        int tWidth = metrics.stringWidth(text) + fontStyle;
         // 不换行
         if ("nowrap".equals(wrap) || tWidth <= width || ("pre".equals(wrap) && (!text.contains("\n")))) {
             // 使用控件定位文本,默认中对齐

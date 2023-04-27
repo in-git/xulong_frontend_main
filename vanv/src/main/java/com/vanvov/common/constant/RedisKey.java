@@ -49,33 +49,37 @@ public class RedisKey {
      * 模版数据
      */
     public static final String TEMPLATE_CACHE = PREFIX + "template_cache:";
-    /**
-     * 下发队列
-     */
-    public static final String QUEUE_CACHE = PREFIX + "queue_cache:";
-
-    /**
-     * 价签消息推送次数
-     */
-    public static final String TAG_COUNT = PREFIX + "count_tag:";
-
-    /**
-     * 价签推送成功次数
-     */
-    public static final String TAG_FLUSHING = PREFIX + "count_tag_flushing:";
-
-    /**
-     * 价签下发刷新次数
-     */
-    public static final String TAG_FLUSHED = PREFIX + "count_tag_flushed:";
-
-    /**
-     * 主题任务ID
-     */
-    public static final String TAG_FUNC_SN = PREFIX + "count_tag_sn:";
 
     /**
      * 前端redis
      */
     public static final String CLIENT_REDIS = PREFIX + "client_redis:";
+
+    /**
+     * 下发队列
+     */
+    public static final String QUEUE_CACHE = PREFIX + "queue_cache";
+
+    /**
+     * 价签计数列表
+     */
+    public static final String COUNT_TAG_SET = PREFIX + "count_tag_set";
+    /**
+     * 已下发
+     */
+    public static final String COUNT_TAG = PREFIX + "count_tag:";
+    /**
+     * 已刷新
+     */
+    public static final String COUNT_TAG_RECEIVE = PREFIX + "count_tag_rev:";
+
+    /**
+     * 价签映射队列
+     */
+    public static final String TAG_MAP_QUEUE = PREFIX + "tag_map_queue:";
+
+    /**
+     * 队列映射价签
+     */
+    public static final String QUEUE_MAP_TAG = PREFIX + "queue_map_tag:";
 }

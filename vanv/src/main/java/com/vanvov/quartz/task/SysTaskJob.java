@@ -34,6 +34,7 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -54,6 +55,8 @@ public class SysTaskJob {
     private final MqttService mqttService;
 
     private final HashMap<String, JSONObject> files = new HashMap<>();
+
+    private final ConcurrentHashMap<String, String> mTagsCode = new ConcurrentHashMap<>();
 
     /**
      * 价签/基站在线时间小于 N分钟前为离线
@@ -109,14 +112,13 @@ public class SysTaskJob {
      */
     public void retry() {
         // 查询未发送成功的队列
-        List<EptSendQueue> queues = queueService.lambdaQuery().eq(EptSendQueue::getStatus, QueueStatus.READY).list();
+        List<EptSendQueue> queues = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getTagCode, EptSendQueue::getDeptId, EptSendQueue::getRetryTimes).eq(EptSendQueue::getStatus, QueueStatus.READY).list();
         if (queues == null || queues.size() == 0) return;
         // 过滤无效的数据
-        queues.stream().filter(Objects::nonNull).forEach(t -> {
-            if (t.getQueueId() == null) return;
-            TagQueue topic = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + t.getQueueId());
+        queues.stream().filter(Objects::nonNull).filter(t -> t.getQueueId() != null).forEach(t -> {
+            TagQueue topic = redisCacheService.getHashMap(RedisKey.QUEUE_CACHE, t.getQueueId());
+            // 缓存已过期,标记为已被删除
             if (topic == null) {
-                // 没有对应的缓存,将数据标记为为已删除
                 queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED).set(EptSendQueue::getErr, QueueError.CACHE_DELETE).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
                 return;
             }
@@ -125,16 +127,21 @@ public class SysTaskJob {
             int retryTimes = t.getRetryTimes() == null ? 1 : (t.getRetryTimes() + 1);
             // 更新重试次数
             queueService.lambdaUpdate().set(EptSendQueue::getRetryTimes, retryTimes).eq(EptSendQueue::getQueueId, t.getQueueId()).set(count == 0, EptSendQueue::getErr, QueueError.OFFLINE).update();
+            // 不在线，直接返回
             if (count == 0) return;
-
+            // 推送主题
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
-                // // 设置状态为更新中
+                // 设置状态为更新中
                 queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getSendTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
                 log.info("Job Retry:{} -> 主题：{}  内容:{}", retryTimes, topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
-                String tagCode = topic.getTagCode();
-                if (redisCacheService.increment(RedisKey.TAG_COUNT + tagCode)) {
-                    log.info("Job Retry: 价签:{} 下发次数加入redis统计", tagCode);
-                }
+
+                String sn = topic.getTagCode() + "_" + topic.getPacketSn();
+                // 价签映射队列
+                redisCacheService.setExpireObjectCache(RedisKey.TAG_MAP_QUEUE + sn, topic.getQueueId(), 30, TimeUnit.MINUTES);
+                // 队列映射价签
+                redisCacheService.setExpireObjectCache(RedisKey.QUEUE_MAP_TAG + topic.getQueueId(), t.getTagCode(), 30, TimeUnit.MINUTES);
+                // 下发次数
+                redisCacheService.increment(RedisKey.COUNT_TAG + topic.getTagCode(), 1, 1);
             } else {
                 // 消息发送失败
                 queueService.lambdaUpdate().set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
@@ -179,21 +186,27 @@ public class SysTaskJob {
             TagQueue topic;
             for (String s : id) {
                 topic = new TagQueue(s);
-                topic.setQueueId(String.valueOf(StrUtils.snowId()));
+                topic.setQueueId(StrUtils.snowStr());
                 topic.setPacketSn(StrUtils.shortId());
                 topic.setImageStr(photo);
                 topic.setStatus((byte) 0);
                 topic.setStationNum(num);
 
-                redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + topic.getQueueId(), topic, 30, TimeUnit.MINUTES);
                 if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
                     log.info("[FUNC] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
-                    // 记录查询索引
+                    // 记录价签CODE
                     String tagCode = topic.getTagCode();
-                    redisCacheService.setExpireObjectCache(RedisKey.TAG_FUNC_SN + tagCode + topic.getPacketSn(), topic.getQueueId(), 30, TimeUnit.MINUTES);
-                    if (redisCacheService.increment(RedisKey.TAG_COUNT + tagCode)) {
-                        log.info("[FUNC] 价签:{} 下发次数加入redis统计", tagCode);
+                    if (!mTagsCode.containsKey(tagCode)) {
+                        redisCacheService.setHashSet(RedisKey.COUNT_TAG_SET, tagCode);
+                        log.debug("[FUNC] 价签:{} 下发次数加入redis统计", tagCode);
                     }
+                    String sn = tagCode + "_" + topic.getPacketSn();
+                    // 价签映射队列
+                    redisCacheService.setExpireObjectCache(RedisKey.TAG_MAP_QUEUE + sn, topic.getQueueId(), 30, TimeUnit.MINUTES);
+                    // 队列映射价签
+                    redisCacheService.setExpireObjectCache(RedisKey.QUEUE_MAP_TAG + topic.getQueueId(), s, 30, TimeUnit.MINUTES);
+                    // 下发次数
+                    redisCacheService.increment(RedisKey.COUNT_TAG + topic.getTagCode(), 1, 1);
                 } else {
                     log.error("[FUNC] 价签刷新下发失败 {}", topic);
                 }

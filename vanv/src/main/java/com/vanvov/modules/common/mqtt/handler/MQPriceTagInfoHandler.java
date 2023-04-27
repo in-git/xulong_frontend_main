@@ -88,16 +88,22 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         tags.forEach(t -> {
             // 队列状态更新
             if (tCount > 0) {
-                EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getPacketSn, t.getPacketSn() - 1).eq(EptSendQueue::getDeptId, deptId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING).apply("tag_code REGEXP '^([0-9]{8}){0,1}" + t.getTagCode() + "$'").one();
-                if (queue != null) {
-                    // 设置为已更新
-                    if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
-                        // 主动移除redis缓存
-                        redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
-                        // 商品刷新次数
-                        goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
-                        // 价签刷新次数
-                        priceTagService.lambdaUpdate().set(EptPriceTag::getLastUpdateTime, new Date()).setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptPriceTag::getDeptId, deptId).apply("tag_code REGEXP '^([0-9]{8}){0,1}" + t.getTagCode() + "$'").update();
+                String str = RedisKey.TAG_MAP_QUEUE + t.getTagCode() + "_" + (t.getPacketSn() - 1);
+                // 查询价签code
+                String queueId = redisCacheService.getObjectCache(str);
+                if (queueId != null) {
+                    EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getQueueId, queueId).eq(EptSendQueue::getDeptId, deptId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING).one();
+                    if (queue != null) {
+                        String tagCode = redisCacheService.getObjectCache(RedisKey.QUEUE_MAP_TAG + queueId);
+                        // 设置为已更新
+                        if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
+                            // 主动移除redis缓存
+                            redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
+                            // 商品刷新次数
+                            goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
+                            // 价签刷新次数
+                            priceTagService.lambdaUpdate().set(EptPriceTag::getLastUpdateTime, new Date()).setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptPriceTag::getTagCode, tagCode).eq(EptPriceTag::getDeptId, deptId).update();
+                        }
                     }
                 }
             }
@@ -141,16 +147,9 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     wrapper.update();
                 }
             }
-            // 更新下发次数
-            String key = RedisKey.TAG_FUNC_SN + t.getTagCode() + (t.getPacketSn() - 1);
-            // 统计价签刷新次数
-            if (redisCacheService.hasObjectKey(key)) {
-                redisCacheService.increment(RedisKey.TAG_FLUSHED + t.getTagCode());
-                int count = redisCacheService.getObjectCache(RedisKey.TAG_COUNT + t.getTagCode());
-                int recv = redisCacheService.getObjectCache(RedisKey.TAG_FLUSHING + t.getTagCode());
-                int end = redisCacheService.getObjectCache(RedisKey.TAG_FLUSHED + t.getTagCode());
-                log.info("[FUNC] {} send:{} recv:{} suc:{}", t.getTagCode(), count, recv, end);
-                redisCacheService.deleteObject(key);
+            // 属于统计数据
+            if (redisCacheService.setHashKey(RedisKey.COUNT_TAG_SET, t.getTagCode())) {
+                redisCacheService.increment(RedisKey.COUNT_TAG_RECEIVE + t.getTagCode(), 1, 1);
             }
         });
     }

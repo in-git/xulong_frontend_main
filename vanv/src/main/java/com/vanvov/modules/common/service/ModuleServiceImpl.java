@@ -43,7 +43,6 @@ import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
 import javax.validation.constraints.NotNull;
@@ -91,8 +90,6 @@ public class ModuleServiceImpl implements IModuleService {
     private final ScheduledExecutorService executorService;
 
     private final GoodsUtils goodsUtils;
-
-    public final RedisTemplate redisTemplate;
 
     /**
      * @param resolutionId 尺寸ID
@@ -186,23 +183,24 @@ public class ModuleServiceImpl implements IModuleService {
         // 发送标识
         topic.setStatus((byte) 0);
 
-        redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + queueId, topic, 1, TimeUnit.HOURS);
+        redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + queueId, topic, 30, TimeUnit.MINUTES);
 
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
         wrapper.select(EptPriceTag::getTagId).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).eq(EptPriceTag::getTagId, t.getTagId());
         // 判断价签是否在线
         if (priceTagMapper.selectCount(wrapper) > 0) {
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
-                // FIXME
-                redisTemplate.opsForSet().add("SRV_SEND", topic.getQueueId());
                 // 设置状态为更新中
                 queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.SENDING).eq(EptSendQueue::getQueueId, queueId).update();
                 log.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
-                String tagCode = topic.getTagCode();
 
-                if (redisCacheService.increment(RedisKey.TAG_COUNT + tagCode)) {
-                    log.info("[TASK] 价签:{} 下发次数加入redis统计", tagCode);
-                }
+                String sn = topic.getTagCode() + "_" + topic.getPacketSn();
+                // 价签映射队列
+                redisCacheService.setExpireObjectCache(RedisKey.TAG_MAP_QUEUE + sn, topic.getQueueId(), 30, TimeUnit.MINUTES);
+                // 队列映射价签
+                redisCacheService.setExpireObjectCache(RedisKey.QUEUE_MAP_TAG + topic.getQueueId(), t.getTagCode(), 30, TimeUnit.MINUTES);
+                // 下发次数
+                redisCacheService.increment(RedisKey.COUNT_TAG + topic.getTagCode(), 1, 1);
             } else {
                 // 消息发送失败
                 queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, queueId).update();
@@ -556,16 +554,6 @@ public class ModuleServiceImpl implements IModuleService {
         // 前置URL
         final String pre = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
         if (mode) {
-            // TODO
-            // 已推送数量
-            long srv = redisTemplate.opsForSet().size("SRV_SEND");
-            // 成功更新数量
-            int recv = Optional.ofNullable(redisTemplate.opsForValue().get("RECV")).map(t -> (int) t).orElse(0);
-            log.error("ESL TIME:{} SEND:{} RECV: {}", sec, srv, recv);
-            // 初始化
-            redisTemplate.delete("SRV_SEND");
-            redisTemplate.delete("RECV");
-
             // 缓存相同的渲染结果
             ConcurrentHashMap<Long, BufferedImage[]> buffer = new ConcurrentHashMap<>();
             // 旋转
