@@ -33,10 +33,6 @@ public abstract class ESLMqttService extends MqttClient implements MqttCallbackE
      */
     abstract boolean send(String topic, byte[] bytes);
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 3e8020792e8b3277d5bfe33f0d6f90cd6a710fe6
     @Override
     public void connectComplete(boolean reconnect, String serverURI) {
         if (reconnect) {
@@ -83,10 +79,6 @@ public abstract class ESLMqttService extends MqttClient implements MqttCallbackE
         MqttConnectOptions options = getOptions(username, password);
         try {
             this.connect(options);
-<<<<<<< HEAD
-=======
-	    this.setCallback(this);
->>>>>>> 3e8020792e8b3277d5bfe33f0d6f90cd6a710fe6
         } catch (MqttException e) {
             log.error("mqtt连接错误 {}", uri, e);
         }
