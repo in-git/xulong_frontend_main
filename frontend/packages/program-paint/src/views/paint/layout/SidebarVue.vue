@@ -1,79 +1,25 @@
 <template>
   <div class="layout-sidebar relative h-100">
-    <div class="left-divider" @mousedown="mousedown"></div>
-    <tabbar
-      v-model:navList="comNavList"
-      class="mt-8"
-      @onChange="setLeftComponent"
-      :component="tabbarLeftComponent"
-      @onAdd="onAdd"
-      @onInterchange="onInterchange"
-    ></tabbar>
+    <div class="left-divider"></div>
+    <a-tabs default-active-key="1">
+      <a-tab-pane key="1" :title="t['动态模板']">
+        <DynamicShapeContainer />
+      </a-tab-pane>
+      <a-tab-pane key="2" :title="t['图层配置']"> <SidebarLayer /> </a-tab-pane>
+      <a-tab-pane key="3" title="模板列表">
+        <SidebarAsstes />
+      </a-tab-pane>
+    </a-tabs>
   </div>
 </template>
 
 <script setup lang="ts">
-import { addLeftNav, getLeftNav, interchange } from "@/store/modules/system/system.utils";
-import { ref, markRaw, computed, onMounted } from "vue";
-import tabbar from "@/views/paint/modules/components/tabbar/index.vue";
-import {
-  tabbarLeftComponent,
-  setLeftComponent,
-} from "@/views/paint/modules/components/tabbar/bus";
-import { INavType } from "@/interface/component/ITabbar";
+import SidebarLayer from "@/views/paint/modules/sidebar/SidebarLayer.vue";
+import SidebarAsstes from "@/views/paint/modules/sidebar/SidebarAsstes.vue";
+import DynamicShapeContainer from "@/views/paint/modules/sidebar/DynamicShapeContainer.vue";
+import translate from "@/hook/useTranslate";
 
-onMounted(() => {
-  setLeftComponent(0);
-});
-
-/* 当前激活的选项 */
-
-const emits = defineEmits(["update:leftFlex"]);
-const props = defineProps({
-  leftFlex: {
-    type: Number,
-  },
-});
-/**
- * todo: 鼠标按下
- *
- * */
-const mousedown = (e: MouseEvent) => {
-  /**
-   * todo:鼠标移动
-   *
-   * */
-
-  const mousemove = (evt: MouseEvent) => {
-    if (!props.leftFlex) return;
-    if (evt.x < 200 || evt.x > 500) return;
-    emits("update:leftFlex", evt.x);
-  };
-  const mouseup = () => {
-    window.removeEventListener("mouseup", mouseup);
-    window.removeEventListener("mousemove", mousemove);
-  };
-  window.addEventListener("mousemove", mousemove);
-  window.addEventListener("mouseup", mouseup);
-};
-/**
- * todo:
- *
- * */
-const onAdd = (item: INavType) => {
-  addLeftNav(item);
-};
-const comNavList = computed(() => {
-  return getLeftNav();
-});
-
-/**
- * todo: 拖拽交换位置
- *
- * */
-const onInterchange = (id1: string, id2: string) => {
-  interchange(comNavList.value, id1, id2);
-};
+const t = translate("模板模块");
 </script>
 
 <style lang="scss" scoped>

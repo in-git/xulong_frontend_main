@@ -12,7 +12,7 @@
       </config-panel>
       <div class="flex px-4">
         <config-panel :title="t['大小']" align="center" dense class="mr-4">
-          <el-select v-model="fontSize" placeholder="请选择">
+          <el-select v-model="fontSize">
             <el-option
               v-for="item in fontSzieList"
               :key="item.value"
@@ -23,7 +23,7 @@
           </el-select>
         </config-panel>
         <config-panel :title="t['字体']" align="center" dense>
-          <el-select v-model="fontFamily" placeholder="请选择">
+          <el-select v-model="fontFamily" >
             <el-option
               v-for="item in fontFamilyList"
               :key="item.value"
@@ -188,8 +188,8 @@ export default {
       /* 字体列表 */
       fontFamilyList: [
         {
-          value: "微软雅黑",
-          label: "默认",
+          value: "default",
+          label: "default",
         },
         {
           value: "Zfull-GB",
@@ -201,7 +201,7 @@ export default {
         },
       ],
       /* 字体 */
-      fontFamily: "微软雅黑",
+      fontFamily: "default",
       /* 位置 */
       position: "",
 
@@ -228,7 +228,7 @@ export default {
   created() {
     this.t = this.$t("模板模块");
     this.tc = this.$t("公共模块");
-    Array.from({ length: 60 }, (v, i) => i + 1).forEach((item) => {
+    Array.from({ length: 200 }, (v, i) => i + 1).forEach((item) => {
       this.fontSzieList.push({
         value: 11 + item,
         label: 11 + item + "px",

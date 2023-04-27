@@ -125,7 +125,7 @@
               <i class="el-icon-question"></i>
             </el-tooltip>
           </span>
-          <el-select v-model="info.treeCode" placeholder="请选择">
+          <el-select v-model="info.treeCode" >
             <el-option
               v-for="(column, index) in info.columns"
               :key="index"
@@ -143,7 +143,7 @@
               <i class="el-icon-question"></i>
             </el-tooltip>
           </span>
-          <el-select v-model="info.treeParentCode" placeholder="请选择">
+          <el-select v-model="info.treeParentCode" >
             <el-option
               v-for="(column, index) in info.columns"
               :key="index"
@@ -161,7 +161,7 @@
               <i class="el-icon-question"></i>
             </el-tooltip>
           </span>
-          <el-select v-model="info.treeName" placeholder="请选择">
+          <el-select v-model="info.treeName" >
             <el-option
               v-for="(column, index) in info.columns"
               :key="index"
@@ -200,7 +200,7 @@
               <i class="el-icon-question"></i>
             </el-tooltip>
           </span>
-          <el-select v-model="info.subTableFkName" placeholder="请选择">
+          <el-select v-model="info.subTableFkName">
             <el-option
               v-for="(column, index) in subColumns"
               :key="index"

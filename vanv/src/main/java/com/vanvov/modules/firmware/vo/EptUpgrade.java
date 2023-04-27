@@ -18,4 +18,6 @@ public class EptUpgrade {
     @NotNull(message = "upgrade list not be null")
     private List<Long> tags;
 
+    private EptUpgradeFw firmware;
+
 }

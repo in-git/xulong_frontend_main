@@ -30,11 +30,8 @@ export default {
     };
     return {
       statusList: {
-        0: "加入队列",
-        1: "待更新",
-        2: "更新中",
-        3: "已更新",
-        4: "已过期",
+        1: "离线",
+        0: "在线",
       },
       stationNum: "",
       isShowBinding: false,
@@ -184,7 +181,6 @@ export default {
       this.reset();
       this.listNewStation();
       this.open = true;
-      this.title = "添加基站管理";
     },
     /** 修改按钮操作 */
     handleUpdate(row) {
@@ -193,7 +189,6 @@ export default {
       getStation(stationId).then((response) => {
         this.form = response.data;
         this.open = true;
-        this.title = "修改基站管理";
       });
     },
     /** 提交按钮 */
@@ -223,8 +218,8 @@ export default {
         this.tc["是否确认删除"],
         this.tc["警告"],
         {
-          confirmButtonText: "确定",
-          cancelButtonText: "取消",
+          confirmButtonText: this.$tc["确定"],
+          cancelButtonText: this.$tc["取消"],
           type: "warning",
         }
       )
@@ -239,8 +234,8 @@ export default {
     handleClean(row) {
       const stationIds = row.stationId || this.ids;
       this.$confirm("是否确认清空下发数据?", this.tc["警告"], {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
+        confirmButtonText: this.$tc["确定"],
+        cancelButtonText: this.$tc["取消"],
         type: "warning",
       })
         .then(function () {

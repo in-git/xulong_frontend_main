@@ -97,12 +97,6 @@
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" :index="tableIndex" width="50" />
       <el-table-column
-        label="主键"
-        align="center"
-        prop="id"
-        v-if="columns[0].visible"
-      />
-      <el-table-column
         :label="t['模板名称']"
         align="center"
         prop="templateName"
@@ -131,8 +125,11 @@
         align="center"
         prop="templateColor"
         v-if="columns[4].visible"
-      />
-      <!-- <el-table-column label="模板状态" align="center" prop="templateStatus" v-if="columns[5].visible" /> -->
+      >
+        <template slot-scope="scope">
+          {{ tc[scope.row.templateColor] }}
+        </template>
+      </el-table-column>
       <el-table-column
         :label="t['模板缩略图']"
         align="center"
@@ -140,14 +137,7 @@
         v-if="columns[7].visible"
       >
         <template slot-scope="scope">
-          <!-- <el-image
-            :src="scope.row.imgSrc"
-            style="width: 80px"
-            :preview-src-list="[scope.row.imgSrc, scope.row.imgSrc]"
-          >
-          </el-image> -->
-          <img :src="scope.row.imgSrc" alt="" height="80px">
-          <!-- <img :src="scope.row.imgSrc" alt="imgSrc" width="100" /> -->
+          <img :src="scope.row.imgSrc" alt="" height="80px" />
         </template>
       </el-table-column>
       <el-table-column
@@ -181,6 +171,9 @@
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
       @pagination="getList"
+      :prev-text="tc['上一页']"
+      :next-text="tc['下一页']"
+      layout="prev, pager"
     />
 
     <!-- 添加或修改模板管理对话框 -->
@@ -193,15 +186,14 @@
     >
       <el-form ref="form" :model="form" :rules="rules" label-width="120px">
         <el-form-item label="更新时间" prop="templateId">
-          <el-input v-model="form.templateId" placeholder="请输入更新时间" />
+          <el-input v-model="form.templateId"  />
         </el-form-item>
         <el-form-item label="模板名称" prop="templateName">
-          <el-input v-model="form.templateName" placeholder="请输入模板名称" />
+          <el-input v-model="form.templateName"  />
         </el-form-item>
         <el-form-item label="价签分辨率" prop="resolution">
           <el-select
             v-model="form.tagResolution"
-            placeholder="请选择价签分辨率"
             clearable
             size="small"
           >
@@ -214,7 +206,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="价签颜色" prop="templateColor">
-          <el-input v-model="form.templateColor" placeholder="请输入价签颜色" />
+          <el-input v-model="form.templateColor" />
         </el-form-item>
         <!-- <el-form-item label="模板状态">
           <el-radio-group v-model="form.templateStatus">

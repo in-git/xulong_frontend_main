@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.util.Arrays;
+import java.util.Optional;
 
 /**
  * @author vanv
@@ -41,7 +42,7 @@ public class EptSendQueueController {
     @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:list')")
     @GetMapping("/list")
     public Object list(EptSendQueueVo param) {
-        param.setOrderByColumn("send_time");
+        param.setOrderByColumn(Optional.ofNullable(param.getOrderByColumn()).orElse("create_time"));
         param.setIsAsc("desc");
         return iEptSendQueueService.mListPage(param);
     }
@@ -52,7 +53,7 @@ public class EptSendQueueController {
     @ApiOperation("获取下发队列详细信息")
     @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:query')")
     @GetMapping("/{queueId}")
-    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("queueId") Long queueId) {
+    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("queueId") Long queueId) {
         EptSendQueue obj = iEptSendQueueService.getById(queueId);
         if (obj == null) {
             throw new CustomI18nException("notfound.data.with", queueId);
@@ -69,7 +70,7 @@ public class EptSendQueueController {
     @PostMapping
     public Object add(@RequestBody EptSendQueueVo vo) {
         if (!iEptSendQueueService.addVo(vo, EptSendQueue.class)) {
-            throw new CustomException("下发队列添加失败");
+            throw new CustomException("queue add failed");
         }
         return vo;
     }
@@ -82,7 +83,7 @@ public class EptSendQueueController {
     @PutMapping
     public Object edit(@RequestBody EptSendQueueVo vo) {
         if (!iEptSendQueueService.editVo(vo, EptSendQueue.class)) {
-            throw new CustomException("下发队列修改失败");
+            throw new CustomException("queue update failed");
         }
         return vo;
     }
@@ -93,11 +94,11 @@ public class EptSendQueueController {
     @ApiOperation("删除下发队列")
     @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:remove')")
     @DeleteMapping("/{queueIds}")
-    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] queueIds) {
+    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] queueIds) {
         if (!iEptSendQueueService.removeByIds(Arrays.asList(queueIds))) {
-            throw new CustomException("下发队列删除失败");
+            throw new CustomException("queue delete failed");
         }
-        return "下发队列删除成功" + Arrays.asList(queueIds);
+        return "queue deleted" + Arrays.asList(queueIds);
     }
 
     /**
@@ -107,7 +108,7 @@ public class EptSendQueueController {
     @ApiOperation("重新下发数据")
     @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:remove')")
     @PutMapping("/reissue/{queueId}")
-    public Object reissue(@NotEmpty(message = "主键不能为空") @PathVariable Long queueId) {
+    public Object reissue(@NotEmpty(message = "id not be null") @PathVariable Long queueId) {
         EptSendQueue sendQueue = iEptSendQueueService.getById(queueId);
         sendQueue.setStatus(QueueStatus.SENDING);
         return iEptSendQueueService.updateById(sendQueue);

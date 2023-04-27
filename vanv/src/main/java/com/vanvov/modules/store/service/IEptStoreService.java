@@ -16,9 +16,10 @@ public interface IEptStoreService extends ICommonService<EptStore, EptStoreVo> {
     /**
      * 创建门店与门店账号
      *
-     * @param vo 门店与账号
+     * @param vo   门店与账号
+     * @param auto 设置总店
      */
-    EptStoreVo createStoreAccount(EptStoreVo vo);
+    EptStoreVo createStoreAccount(EptStoreVo vo, boolean auto);
 
     /**
      * 更新门店与账号

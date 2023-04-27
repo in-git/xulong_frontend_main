@@ -13,7 +13,7 @@ import lombok.ToString;
 @Getter
 @ToString
 public enum QueueError implements IEnum<String> {
-    OFFLINE("offline", "价签不在线"), NOT_SEND("send", "无法发送主题"), UNANSWERED("unanswered", "网关未响应"), CACHE_DELETE("cache_deleted", "缓存已过期");
+    OFFLINE("offline", "价签不在线"), NOT_SEND("send", "无法发送主题"), UNANSWERED("unanswered", "网关未响应"), CACHE_DELETE("cache_deleted", "缓存已过期"), NOT_BIND_STATION("not_bind_station", "未绑定基站");
     private final String value;
 
     private final String msg;

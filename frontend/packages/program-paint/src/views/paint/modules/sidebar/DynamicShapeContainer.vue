@@ -1,6 +1,6 @@
 <template>
-  <div class="dynamic-text">
-    <x-collapse expand title="静态字段" class="px-16">
+  <div class="dynamic-tempalte">
+    <x-collapse expand :title="t['静态模板']" class="px-16">
       <ul class="item-list">
         <li
           v-for="item in allShapeNav"
@@ -16,7 +16,7 @@
         </li>
       </ul>
     </x-collapse>
-    <x-collapse expand title="动态图片" class="px-16">
+    <x-collapse expand :title="t['动态模板']" class="px-16">
       <ul class="flex gc-4 item-list mt-8">
         <li
           class="text-center cursor-pointer"
@@ -29,8 +29,8 @@
         </li>
       </ul>
     </x-collapse>
-    <x-collapse expand title="动态文字" class="px-16">
-      <ul class="filed-list gc-2 gr-2 mt-8">
+    <x-collapse expand :title="t['文本属性']" class="px-16">
+      <ul class="filed-list gc-2 gr-2">
         <li
           v-for="item in filedList"
           @click="createDText(item)"
@@ -46,10 +46,12 @@
 </template>
 
 <script setup lang="ts">
-import { listField } from "@/api/service/goods";
+import { listField } from "@/api/service/field/field";
+import translate from "@/hook/useTranslate";
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { IType } from "@/interface/shape/IStage";
 import { mediaPlugin } from "@/plugins/media";
+const t = translate("模板模块");
 import {
   createBarcode,
   createDynamicBarcode,
@@ -62,32 +64,23 @@ import {
   createText,
 } from "@/store/events/shape.create";
 import { onMounted, reactive, ref } from "vue";
-const tab = ref(0);
-const tabbar = ref([
-  {
-    title: "动态文字",
-  },
-  {
-    title: "动态图片",
-  },
-]);
 const dynamicImageList = ref([
   {
-    text: "动态条形码",
+    text: t.value["条形码"],
     icon: "upc-scan",
     event() {
       createDynamicBarcode();
     },
   },
   {
-    text: "动态二维码",
+    text: t.value["二维码"],
     icon: "qr-code",
     event() {
       createDynamicQrcode();
     },
   },
   {
-    text: "动态图片",
+    text: t.value["图片"],
     icon: "image-alt",
     event() {
       createDynamicImage();
@@ -108,7 +101,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "upc-scan",
-    title: "条形码",
+    title: t.value["条形码"],
     showIcon: false,
     type: IType.BARCODE,
     hotkey: "ALT + E",
@@ -119,7 +112,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "image-alt",
-    title: "图片",
+    title: t.value["图片"],
     showIcon: false,
     type: IType.IMAGE,
     hotkey: "ALT + E",
@@ -130,7 +123,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "qr-code",
-    title: "二维码",
+    title: t.value["二维码"],
     showIcon: false,
     type: IType.QRCODE,
     hotkey: "ALT + Q",
@@ -141,7 +134,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "fonts",
-    title: "文本",
+    title: t.value["文本"],
     showIcon: false,
     type: IType.TEXT,
     hotkey: "ALT + T",
@@ -152,7 +145,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "square",
-    title: "矩形",
+    title: t.value["矩形"],
     showIcon: false,
     type: IType.RECT,
     hotkey: "ALT + R",
@@ -187,9 +180,8 @@ const createDText = (item: any) => {
 </script>
 
 <style lang="scss" scoped>
-.dynamic-text {
+.dynamic-tempalte {
   width: 100%;
-  height: 400px;
   background-color: white;
   right: 20%;
   top: 40%;
@@ -198,7 +190,7 @@ const createDText = (item: any) => {
   }
   ul.filed-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    grid-template-columns: repeat(auto-fit, 80px);
     li {
       text-align: center;
       line-height: $item-height;
@@ -213,8 +205,9 @@ const createDText = (item: any) => {
   }
   .item-list {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(auto-fit, 60px);
     flex-wrap: wrap;
+    column-gap: 10px;
     .item-desc {
       line-height: 16px;
     }

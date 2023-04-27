@@ -209,8 +209,7 @@ public final class EptAttribute implements Serializable {
     @JsonProperty("src")
     private String img;
 
-
-    // fixme 以下兼容旧版属性
+// fixme 以下兼容旧版属性
 
     @JSONField(name = "textDecoration")
     @JsonProperty("textDecoration")
@@ -246,13 +245,13 @@ public final class EptAttribute implements Serializable {
     public String getText() {
         // 二维码
         if (StringUtils.isNotBlank(type) && type.contains("qrcode")) {
-            return Optional.ofNullable(qrCode).map(EptQrCode::getContext).orElse(null);
+            return Optional.ofNullable(qrCode).map(EptQrCode::getContext).orElse(text);
         }
         // 条形码
         if (StringUtils.isNotBlank(type) && type.contains("barcode")) {
-            return Optional.ofNullable(barCode).map(EptBarCode::getBarText).orElse(null);
+            return Optional.ofNullable(barCode).map(EptBarCode::getBarText).orElse(text);
         }
-        return barText == null ? text : barText;
+        return text;
     }
 
     /**

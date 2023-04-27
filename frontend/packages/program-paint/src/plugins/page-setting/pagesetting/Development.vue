@@ -1,10 +1,10 @@
 <template>
   <div class="development">
-    <div class="pt-2">
+    <div class="pt-4">
       <ListHorizontal title="导出JSON">
         <ul class="actions-list">
           <li
-            class="flex justify-between align-center py-2 mb-3 pl-4"
+            class="flex justify-between align-center py-8 mb-6 pl-8"
             v-for="item in actionList"
           >
             <div class="text-12">{{ item.text }}</div>
@@ -24,11 +24,11 @@
         </ul>
       </ListHorizontal>
     </div>
-    <hr class="my-4" />
+    <a-divider />
     <ListHorizontal title="信息查看">
       <IconListVue :icon-list="infoList"></IconListVue>
     </ListHorizontal>
-    <hr class="my-4" style="background-color: var(--pink); height: 2px" />
+    <a-divider style="background-color: var(--pink)" />
     <ListHorizontal title="清空缓存" title-color="var(--pink)">
       <IconListVue bg="var(--pink)" :icon-list="storeList"></IconListVue>
     </ListHorizontal>
@@ -45,7 +45,6 @@
 import { showNotepad } from "@/plugins/notepad";
 import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
-import { deleteUserInfo, getUserInfo } from "@/store/utils/user";
 import { downloadText } from "@/utils/utils";
 import { nanoid } from "nanoid";
 import { ref } from "vue";
@@ -53,7 +52,8 @@ import { tips } from "@/data/system/tips";
 import ListHorizontal from "@/views/paint/modules/components/list-horizontal/ListHorizontal.vue";
 import IconListVue from "@/views/paint/modules/components/icon-list/IconList.vue";
 import ComfirmBox from "@/views/paint/modules/components/comfirm-box/ComfirmBox.vue";
-import { commandConfig, setCommand } from '@/plugins/command';
+import { commandConfig, setCommand } from "@/plugins/command";
+import { deleteUserInfo, getUserInfo } from "@/store/modules/user/utils";
 const comfirmBox = ref({
   show: false,
   confirm: null as any,
@@ -119,7 +119,7 @@ let infoList = ref([
     icon: "command",
     desc: "命令行",
     event() {
-      setCommand("")
+      setCommand("");
     },
   },
 ]);

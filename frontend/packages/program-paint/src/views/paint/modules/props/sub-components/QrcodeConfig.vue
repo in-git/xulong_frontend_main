@@ -1,6 +1,6 @@
 <template>
   <div>
-    <x-collapse expand title="专有配置">
+    <x-collapse expand title="私有配置">
       <x-list-item class="px-16">
         <div class="qrcode-text flex justify-between">
           <div class="text-999 text-12">文字</div>
@@ -55,8 +55,7 @@
 </template>
 
 <script setup lang="ts">
-import { previewBarCode, previewQrCode } from "@/api/service/utils";
-import { IColor } from "@/interface/shape/IStage";
+import { previewQrCode } from "@/api/service/utils";
 import { colorList } from "@/data/system/selection";
 import { currentShape } from "@/data/bus/shapes";
 

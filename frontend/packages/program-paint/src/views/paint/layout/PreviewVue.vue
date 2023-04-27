@@ -2,12 +2,10 @@
   <div class="preview-container flex flex-s">
     <div class="preview flex flex-col" v-draggable="true">
       <div data-drag class="px-16 flex justify-between align-center header">
-        <div class="text-bold">预览界面</div>
-        <x-icon
-          name="x-lg"
-          class="cursor-pointer"
-          @click="showPreview = false"
-        ></x-icon>
+        <div class="text-bold">{{ t["预览"] }}</div>
+        <a-button size="mini" @click="showPreview = false" shape="circle">
+          <icon-close />
+        </a-button>
       </div>
       <div class="flex-1 h-100 flex gc-4">
         <div class="h-100 border-right">
@@ -23,6 +21,8 @@
 import GoodsList from "@/views/paint/modules/preview/GoodsList.vue";
 import PreviewContent from "@/views/paint/modules/preview/PreviewContent.vue";
 import { showPreview } from "./bus";
+import translate from "@/hook/useTranslate";
+const t = translate("模板模块");
 </script>
 
 <style lang="scss" scoped>

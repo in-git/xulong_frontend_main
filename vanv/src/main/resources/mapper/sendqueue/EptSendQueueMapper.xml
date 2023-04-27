@@ -49,7 +49,7 @@
                 and dept_id in (select id from ept_store where id = #{ew.deptId} or parent_id = #{ew.deptId})
             </if>-->
             <choose>
-                <when test="ew.deptId == null or ew.deptId ==0">
+                <when test="ew.deptId == null">
                     and dept_id = 0
                 </when>
                 <otherwise>

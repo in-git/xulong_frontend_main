@@ -2,15 +2,16 @@ package com.vanvov.modules.common.service;
 
 
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
-import com.vanvov.modules.common.domain.EptRenderCache;
-import com.vanvov.modules.common.domain.EptRenderResult;
+import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateBytes;
 import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 
 import java.awt.image.BufferedImage;
+import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
@@ -20,43 +21,49 @@ import java.util.function.Function;
  */
 public interface IModuleService {
     /**
-     * 像素分离
+     * 读取模板数据
      *
-     * @param bytes  图源
-     * @param width  宽度
-     * @param height 高度
-     * @param degree 翻转
-     * @param color  颜色
-     * @param id     价签ID
+     * @param id 模板ID
      */
-    Map<Long, EptRenderResult> extractPixels(List<EptTemplateBytes> bytes, int width, int height, int degree, String color, Long... id);
+    EptTemplateJson readCacheTemplate(Serializable id);
 
     /**
-     * 渲染模板各组件
-     *
-     * @param value 模板数据
-     * @param func  回调
+     * @param t     价签信息
+     * @param goods 绑定的商品
+     * @param photo 下发图片
      */
-    <T> T renderTemplate(EptTemplateJson value, Function<List<EptTemplateBytes>, T> func);
+    void rQueue(EptPriceTag t, Map<String, Object> goods, String photo);
 
     /**
-     * 模版效果预览
+     * 替换商品属性
      *
-     * @param value 模版json数据
-     * @param func  回调
+     * @param attributes 组件
      */
-    <T> T viewTemplate(EptTemplateJson value, Function<BufferedImage, T> func);
+    void rAttr(List<EptAttribute> attributes, Map<String, Object> obj, boolean skip);
 
     /**
-     * 价签显示效果
-     *
-     * @param bytes  数据源
-     * @param color  设备颜色
-     * @param width  宽
-     * @param height 高
-     * @param func   回调
+     * @param bytes 模版数据
+     * @param color 颜色
+     * @param func  消费端
      */
-    <T> T tagEffect(List<EptTemplateBytes> bytes, String color, int width, int height, Function<BufferedImage, T> func);
+    void mixRGBPixels(List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<BufferedImage[]> func);
+
+    /**
+     * 混色效果
+     *
+     * @param bytes 数据源
+     * @param cache 图像
+     * @param color 颜色混合模式
+     */
+    void mixRGB(List<EptTemplateBytes> bytes, BufferedImage cache, String color);
+
+    /**
+     * 全彩显示效果
+     *
+     * @param bytes 数据源
+     * @param cache 图像
+     */
+    void RGB(List<EptTemplateBytes> bytes, BufferedImage cache);
 
     /**
      * @param column 条件列名
@@ -72,35 +79,22 @@ public interface IModuleService {
     Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags);
 
     /**
-     * 下发队列
+     * 渲染
      *
-     * @param tag   价签信息
-     * @param num   基站编号
-     * @param goods 商品信息
-     * @param img   传输图像
+     * @param jo   模版
+     * @param func 后续处理函数
      */
-    void sendQueue(EptPriceTag tag, Map<String, Object> goods, String num, String img);
+    <T> T render(EptTemplateJson jo, Function<BufferedImage, T> func);
 
     /**
-     * 下发前渲染
-     *
-     * @param renderCache 渲染缓存
-     * @param tags        价签
-     * @param mGoods      商品
-     */
-    void renderQueue(EptRenderCache renderCache, List<EptPriceTag> tags, Map<Long, Map<String, Object>> mGoods);
-
-    /**
-     * 价签下发前
-     *
+     * @param id   模版ID
      * @param tags 价签
      */
-    void batchGroupQueue(List<EptPriceTag> tags);
+    void renderTemplate(Long id, List<EptPriceTag> tags);
 
     /**
-     * 读取模板数据
-     *
-     * @param templateId 模板ID
+     * @param id 价签ID
      */
-    EptTemplateJson readCacheTemplate(Long templateId);
+    void renderBachBind(Long... id);
+
 }

@@ -1,90 +1,95 @@
 <template>
-  <div>
-    <x-collapse expand title="专有配置">
-      <x-list-item class="px-16">
-        <!-- 编辑区域 -->
-        <div class="relative">
-          <textarea
-            placeholder="在这里输入文字"
-            class="textarea"
-            v-noPaste
-            v-model="currentShape.text"
-          >
-          </textarea>
-          <div class="warning-text" v-if="currentShape.type === 'd-text'">
-            <x-icon name="exclamation-triangle-fill"></x-icon>
-            动态字段,谨慎修改这里的内容
-          </div>
+  <x-collapse expand title="私有配置">
+    <a-space fill direction="vertical" class="mt-8">
+      <!-- 编辑区域 -->
+      <div>
+        <a-textarea
+          placeholder="在这里输入文字"
+          class="textarea"
+          v-noPaste
+          v-model="currentShape.text"
+        >
+        </a-textarea>
+        <div v-if="currentShape.type === 'd-text'" class="text-12">
+          <a-typography-text type="warning">
+            <IconInfoCircle /> 动态字段,谨慎修改这里的内容
+          </a-typography-text>
         </div>
-      </x-list-item>
-      <x-list-item class="px-16">
-        <x-dropdown
-          :list="colorList"
-          @onChange="onChange"
-          title="背景颜色"
-          v-model:value="currentShape.bgcolor"
-        ></x-dropdown>
-        <x-dropdown
-          @onChange="onChange"
-          :list="colorList"
-          title="字体颜色"
-          v-model:value="currentShape.textColor"
-        ></x-dropdown>
-        <x-dropdown
-          @onChange="onChange"
-          :list="fontFamilyList"
-          title="字体"
-          v-model:value="currentShape.fontFamily"
-        ></x-dropdown>
-      </x-list-item>
-
-      <x-list-item class="flex flex-wrap justify-between">
-        <x-checkbox
-          @onChange="onChange"
-          title="超出隐藏"
-          v-model:value="currentShape.overflow"
-        ></x-checkbox>
-        <x-checkbox
-          @onChange="onChange"
-          title="单词换行"
-          v-model:value="currentShape.wordWrap"
-        ></x-checkbox>
-        <x-checkbox
-          @onChange="onChange"
-          title="加粗"
-          v-model:value="currentShape.bold"
-        ></x-checkbox>
-      </x-list-item>
-      <x-div bg="#eee" h="1px"></x-div>
-      <!-- <x-button-group
-        title="字体大小"
-        class="px-16"
-        v-model:active="currentShape.fontSize"
-        :data="sizeList"
-      ></x-button-group> -->
-
-      <div class="flex justify-between mt-1 align-top px-16 text-position">
-        <div class="text-12 text-999 flex flex-col">
-          <x-number-input
-            min="12"
-            @onChange="onChange"
-            title="字体大小"
-            v-model:value="currentShape.fontSize"
-          ></x-number-input>
-
-        </div>
-        <TextPosition v-model:value="currentShape.textPosition" />
       </div>
-      <x-div bg="#eee" h="1px"></x-div>
-      <x-list-item class="px-16 flex justify-between align-center">
-        <x-button primary @click="openTextConfig"> 高级配置 </x-button>
-        <x-button text @click="textCheckout">
-          单行校正
-          <x-icon name="fonts" color="var(--pink)"></x-icon>
-        </x-button>
-      </x-list-item>
-    </x-collapse>
-  </div>
+    </a-space>
+    <a-divider />
+    <a-space fill direction="vertical">
+      <a-space class="flex justify-between" fill>
+        <div class="text-12 text-999">背景颜色</div>
+        <a-select
+          v-model="currentShape.bgcolor"
+          size="mini"
+          :options="colorList"
+          style="width: 120px"
+          :field-names="{ label: 'title' }"
+        >
+        </a-select>
+      </a-space>
+
+      <a-space class="flex justify-between" fill>
+        <div class="text-12 text-999">字体颜色</div>
+        <a-select
+          v-model="currentShape.textColor"
+          size="mini"
+          :options="colorList"
+          style="width: 120px"
+          :field-names="{ label: 'title' }"
+        >
+        </a-select>
+      </a-space>
+
+      <a-space class="flex justify-between" fill>
+        <div class="text-12 text-999">字体</div>
+        <a-select
+          v-model="currentShape.fontFamily"
+          size="mini"
+          :options="fontFamilyList"
+          style="width: 120px"
+          :field-names="{ label: 'title' }"
+        >
+        </a-select>
+      </a-space>
+    </a-space>
+
+    <x-list-item class="flex flex-wrap justify-between">
+      <a-checkbox v-model="currentShape.overflow">
+        <span class="text-12 text-999">超出隐藏</span>
+      </a-checkbox>
+      <a-checkbox v-model="currentShape.wordWrap">
+        <span class="text-12 text-999">单词换行</span>
+      </a-checkbox>
+      <a-checkbox v-model="currentShape.bold">
+        <span class="text-12 text-999">加粗</span>
+      </a-checkbox>
+    </x-list-item>
+    <a-divider></a-divider>
+
+    <div class="flex justify-between mt-1 align-top px-16 text-position">
+      <div class="text-12 text-999 flex flex-col">
+        字体大小
+        <a-input-number
+          v-model="currentShape.fontSize"
+          style="width: 100px"
+          size="mini"
+        >
+        </a-input-number>
+      </div>
+      <TextPosition v-model:value="currentShape.textPosition" />
+    </div>
+    <x-div bg="#eee" h="1px"></x-div>
+    <x-list-item class="px-16 flex justify-between align-center">
+      <x-button primary @click="openTextConfig"> 高级配置 </x-button>
+      <x-button text @click="textCheckout">
+        单行校正
+        <x-icon name="fonts" color="var(--pink)"></x-icon>
+      </x-button>
+    </x-list-item>
+  </x-collapse>
 </template>
 
 <script setup lang="ts">
@@ -93,49 +98,18 @@ import { colorList, fontFamilyList } from "@/data/system/selection";
 import { currentShape } from "@/data/bus/shapes";
 import { unredo } from "@/store/undo.redo";
 import { getTextDomRect } from "@/utils/dom.utils";
-import { computed, onMounted, ref, watch } from "vue";
 import TextPosition from "./TextPosition.vue";
 /**
  * todo: 打开文本高级配置
  *
  * */
 
-const text = ref();
 const openTextConfig = () => {
   textPlugin.value = true;
 };
 function onChange() {
   unredo.save();
 }
-const sizeList = ref([
-  {
-    title: "大",
-    value: "20",
-  },
-  {
-    title: "中",
-    value: "14",
-  },
-  {
-    title: "小",
-    value: "12",
-  },
-]);
-
-const positionMap = ref([
-  {
-    title: "左",
-    value: "flex-a",
-  },
-  {
-    title: "中",
-    value: "flex-s",
-  },
-  {
-    title: "右",
-    value: "flex-d",
-  },
-]);
 
 function textCheckout() {
   var rect = getTextDomRect(currentShape.value as any);
@@ -148,19 +122,6 @@ function textCheckout() {
 <style lang="scss" scoped>
 .position-title {
   line-height: 1.5;
-}
-.textarea {
-  outline: none;
-  height: 100px;
-  border: 1px solid #eee;
-  border-radius: $radius-small;
-  padding: 4px 8px;
-  font-size: 12px;
-  line-height: 16px;
-  color: #999;
-  resize: none;
-  width: 100%;
-  overflow-y: scroll;
 }
 .warning-text {
   color: $warning;

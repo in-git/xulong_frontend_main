@@ -1,6 +1,12 @@
 <template>
   <a-layout class="main-layout">
-    <a-layout-sider :collapsible="false">
+    <a-layout-sider
+      :collapsible="false"
+      :width="280"
+      :resize-directions="['right']"
+      style="max-width: 400px; min-width: 300px"
+      v-if="showSidebar"
+    >
       <SidebarVue />
       <!-- trigger -->
       <template #trigger="{ collapsed }">
@@ -9,21 +15,22 @@
       </template>
     </a-layout-sider>
     <a-layout class="mx-4">
-      <a-layout-header class="px-20 border-bottom layout-header">
+      <a-layout-header class="px-16 border-bottom layout-header">
         <div class="flex justify-between">
           <div>
-            {{ currentNavigation.meta.title }}
+            <a-button size="small" shape="circle" @click="showSidebar=!showSidebar">
+              <IconList />
+            </a-button>
+            {{ t[currentNavigation.meta.title] }}
           </div>
-          <div>
-            <a-avatar></a-avatar>
-          </div>
+          <!-- 右侧 -->
+          <HeaderRight />
         </div>
       </a-layout-header>
       <a-layout>
         <a-layout-content>
           <component :is="realComponent"></component>
         </a-layout-content>
-        <!-- <a-layout-footer>Footer</a-layout-footer> -->
       </a-layout>
     </a-layout>
   </a-layout>
@@ -34,12 +41,17 @@ import SidebarVue from "./SidebarVue.vue";
 import { currentNavigation } from "@/data/bus/system";
 import { defineAsyncComponent, markRaw, ref } from "vue";
 import { watch } from "vue";
+import HeaderRight from "./components/HeaderRight.vue";
+import { onMounted } from "vue";
+import { useRoute } from "vue-router";
+import translate from "@/hook/useTranslate";
 
-type Module = { [key: string]: any };
-
+const t = translate("菜单");
+const route = useRoute();
 const realComponent = ref();
+const showSidebar =ref(true)
 /* 批量导入组件 */
-const localComponents: Record<string, Module> = import.meta.glob(
+const localComponents: Record<string, any> = import.meta.glob(
   "../service/**/*.vue"
 );
 
@@ -52,20 +64,19 @@ Object.keys(localComponents).forEach((key) => {
   const name: string = match[0];
   //组件实例
   const path: any = localComponents[key];
-  const component: Module = defineAsyncComponent(path);
-
+  const component: any = defineAsyncComponent(path);
   //全局注册
-
   components[name] = component;
 });
-
+onMounted(() => {
+  const componentName: string = route.query.module as string;
+  realComponent.value = markRaw(components[componentName]);
+});
 watch(currentNavigation, () => {
   const currentComponent = currentNavigation.value.component;
   const paths = currentComponent.split("/");
   if (paths.length > 0) {
     const componentName: any = paths[1];
-    console.log(components);
-
     realComponent.value = markRaw(components[componentName]);
   }
 });
@@ -78,12 +89,13 @@ watch(currentNavigation, () => {
   .layout-header {
     background-color: #343434 !important;
     color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
   }
 }
-.main-layout :deep(.arco-layout-sider) .logo {
+.main-layout v:deep(.arco-layout-sider) .logo {
   height: 32px;
-  margin: 12px 8px;
-  background: rgba(255, 255, 255, 0.2);
 }
 .main-layout :deep(.arco-layout-header) {
   height: 64px;

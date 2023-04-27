@@ -138,13 +138,13 @@
           ></el-switch>
         </template>
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         :label="t['可删除']"
         align="center"
         :formatter="yesnoFormat"
         prop="isDel"
         v-if="columns[4].visible"
-      />
+      /> -->
       <el-table-column
         :label="t['备注']"
         align="center"
@@ -185,6 +185,9 @@
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
       @pagination="getList"
+      :prev-text="tc['上一页']"
+      :next-text="tc['下一页']"
+      layout="prev, pager"
     />
 
     <!-- 添加或修改商品字段对话框 -->

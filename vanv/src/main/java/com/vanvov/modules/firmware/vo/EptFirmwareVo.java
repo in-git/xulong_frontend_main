@@ -44,7 +44,7 @@ public class EptFirmwareVo extends PramsVo implements Serializable {
      * 尺寸ID
      */
     @ApiModelProperty("尺寸ID")
-    @FieldExecuteAttr(required = "尺寸ID不能为空")
+    @FieldExecuteAttr(required = "size id not be null")
     @ExcelProperty("尺寸ID")
     private Long resolutionId;
 
@@ -60,7 +60,7 @@ public class EptFirmwareVo extends PramsVo implements Serializable {
      * 文件路径
      */
     @ApiModelProperty("文件路径")
-    @FieldExecuteAttr(required = "文件路径不能为空")
+    @FieldExecuteAttr(required = "file path not be null")
     @ExcelProperty("文件路径")
     private String fwFile;
 

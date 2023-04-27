@@ -7,8 +7,9 @@ CREATE TABLE `ept_resolution` (
   `height` smallint(5) NOT NULL DEFAULT 0 COMMENT '高度',
   `scale` float(5,2) DEFAULT 1.00 COMMENT '缩放比例（%）',
   `dpi` int(6) DEFAULT NULL COMMENT '价签DPI',
+  `mode` char(1) DEFAULT '0' COMMENT '颜色模式 (0：单色 1：全彩)',
   `description` varchar(50)  DEFAULT NULL COMMENT '尺寸描述',
-  `rotate` tinyint(1) NOT NULL DEFAULT 0 COMMENT '是否需要翻转（0：无须；1：需要）',
+  `rotate` tinyint(1) NOT NULL DEFAULT 0 COMMENT '是否需要翻转（0：无须 1：需要）',
   `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',
   `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
   `update_by` varchar(64)  DEFAULT NULL COMMENT '更新者',
@@ -117,8 +118,7 @@ CREATE TABLE `ept_goods_field` (
   `update_by` varchar(64)  DEFAULT NULL COMMENT '更新者',
   `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
   PRIMARY KEY (`field_id`) USING BTREE,
-  UNIQUE KEY `AK_field_code` (`field_code`) USING BTREE,
-  KEY `ept_goods_field_index` (`dept_id`,`field_code`) USING BTREE
+  UNIQUE KEY `ept_goods_field_index` (`dept_id`,`field_code`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='商品字段管理';
 
 --
@@ -129,7 +129,7 @@ CREATE TABLE `ept_goods_expand` (
   `expand_id` bigint(20) NOT NULL COMMENT 'Id',
   `goods_id` bigint(20) DEFAULT NULL COMMENT '商品Id',
   `field_id` bigint(20) DEFAULT NULL COMMENT '商品字段Id',
-  `value` varchar(50)  DEFAULT NULL COMMENT '扩展字段值',
+  `value` varchar(200)  DEFAULT NULL COMMENT '扩展字段值',
   PRIMARY KEY (`expand_id`) USING BTREE,
   UNIQUE KEY `AK_goods_field` (`field_id`,`goods_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='商品扩展信息';
@@ -152,7 +152,7 @@ CREATE TABLE `ept_template` (
   `update_by` varchar(64)  DEFAULT NULL COMMENT '更新者',
   `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
   PRIMARY KEY (`template_id`) USING BTREE,
-  UNIQUE KEY `AK_template_name` (`template_name`) USING BTREE,
+  UNIQUE KEY `ept_template_un` (`dept_id`,`template_name`) USING BTREE,
   KEY `ept_template_resolution_id` (`dept_id`,`resolution_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='模板管理表';
 
@@ -182,6 +182,7 @@ CREATE TABLE `ept_price_tag` (
   `power` float(5,2) DEFAULT NULL COMMENT '功率',
   `rate` float(5,2) DEFAULT NULL COMMENT '速率',
   `fw_version` varchar(20) DEFAULT NULL COMMENT '固件版本',
+  `n_last` BIGINT DEFAULT 0 NULL COMMENT '已刷新版本',
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
   `remark` varchar(50) DEFAULT NULL COMMENT '备注',
   `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
@@ -217,3 +218,39 @@ CREATE TABLE `ept_send_queue` (
   `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
   PRIMARY KEY (`queue_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='下发队列';
+
+--
+-- Table structure for table `ept_saas`
+--
+CREATE TABLE `ept_saas` (
+  `sid` varchar(32) NOT NULL COMMENT 'SID',
+  `encrypt` varchar(32) NOT NULL COMMENT '密钥',
+  `platform` varchar(20) NOT NULL COMMENT '名称',
+  `status` char(1) NOT NULL DEFAULT '0' COMMENT '状态 (0启用 1停用)',
+  `create_by` varchar(64)  DEFAULT 'SUNLUX' COMMENT '创建者',
+  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `update_by` varchar(64)  DEFAULT 'SUNLUX' COMMENT '更新者',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP() ON UPDATE CURRENT_TIMESTAMP() COMMENT '更新时间',
+  PRIMARY KEY (`sid`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='saas平台信息';
+
+--
+-- Table structure for table `ept_saas_map`
+--
+CREATE TABLE `ept_saas_map` (
+  `uid` varchar(32) NOT NULL COMMENT '商户UID',
+  `parent_uid` varchar(32) NULL COMMENT '总商户UID',
+  `platform` varchar(20) NOT NULL COMMENT '平台标识',
+  `extend_params` text DEFAULT NULL COMMENT '自定义参数',
+  `user_id` bigint(20) NULL COMMENT '账号ID',
+  `retry_tm` INT DEFAULT -1 NULL COMMENT '下次通知时间',
+  `notice` varchar(255) NULL COMMENT '激活回调',
+  `sid` varchar(32) NOT NULL COMMENT 'SID',
+  `status` char(1) NOT NULL DEFAULT '1' COMMENT '状态 (0已注册 1审核中 2已注销)',
+  `create_by` varchar(64)  DEFAULT 'SUNLUX' COMMENT '创建者',
+  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `update_by` varchar(64)  DEFAULT 'SUNLUX' COMMENT '更新者',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP() ON UPDATE CURRENT_TIMESTAMP() COMMENT '更新时间',
+  PRIMARY KEY (`uid`) USING BTREE,
+  UNIQUE KEY (`user_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='平台注册信息';

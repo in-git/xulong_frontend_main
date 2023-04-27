@@ -10,7 +10,7 @@
       <div
         v-if="templateInfoConfig.show"
         data-drag
-        class="title px-16 py-2 text-bold text-16 border-bottom flex align-center justify-between"
+        class="title px-16 py-4 text-bold text-16 border-bottom flex align-center justify-between"
       >
         <div>
           <span>{{ templateInfoConfig.title }}</span>
@@ -26,7 +26,7 @@
         ></x-icon>
       </div>
       <div class="px-16 image my-4 flex flex-s">
-        <img  :src="templateInfoConfig.image" alt="" />
+        <img :src="templateInfoConfig.image" alt="" />
       </div>
       <hr />
       <div class="px-16 actions flex justify-between align-center">
@@ -74,7 +74,7 @@
 
 <script setup lang="ts">
 import { shapeList as List } from "@/data/bus/shapes";
-import { stageConfig } from "@/data/bus/stage"
+import { stageConfig } from "@/data/bus/stage";
 import { ref } from "vue";
 import { templateInfoConfig } from ".";
 // 价签信息对照表
@@ -108,8 +108,9 @@ const editTemplate = () => {
     List.value = templateList || shapeList;
     stageConfig.value = stage;
     templateInfoConfig.show = false;
+    stageConfig.value.id = templateInfoConfig.info.templateId;
   } catch (error) {
-    console.log("除了点错", error);
+    console.log("出了点错", error);
   }
 };
 </script>

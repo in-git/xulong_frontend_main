@@ -18,11 +18,8 @@ export default {
   data() {
     return {
       statusList: {
-        0: '加入队列',
-        1: '待更新',
-        2: '更新中',
-        3: '已更新',
-        4: '已过期'
+        1: '离线',
+        0: '在线',
       },
       /* 批量上传 */
       batchUpload: {
@@ -312,7 +309,7 @@ export default {
     handleAdd() {
       this.reset()
       this.open = true
-      this.title = '添加价签管理'
+      this.title = ''
     },
     /** 修改按钮操作 */
     handleUpdate(row) {

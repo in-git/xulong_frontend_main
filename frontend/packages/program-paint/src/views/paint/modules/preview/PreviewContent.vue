@@ -2,7 +2,7 @@
   <div class="h-100 image-container relative">
     <div class="flex-1 flex flex-col h-100 px-16 gr-2">
       <div class="w-100">
-        <div class="flex justify-between container-header py-2 px-16">
+        <div class="flex justify-between container-header py-4 px-16">
           <div class="text-14 text-bold">{{ stageConfig.name }}</div>
           <div class="flex gc-4 text-999">
             <div class="text-12">{{ stageConfig.w }}x{{ stageConfig.h }}</div>
@@ -14,20 +14,14 @@
         <img :src="previewImageSrc" alt="" />
         <div class="preview-actions flex align-center justify-between gc-2">
           <div>
-            <!-- <span v-tooltip.top="''">
-              <x-icon
-                name="arrow-repeat"
-                pointer
-                bg
-                color="var(--pink)"
-
-              ></x-icon>
-            </span> -->
-            <x-button text @click="previewImage" color="#999">
-              重新生成
-            </x-button>
+            <a-button size="mini" shape="circle" @click="previewImage">
+              <IconRefresh />
+            </a-button>
           </div>
-          <div class="dispatch cursor-pointer px-16" @click="save">保存</div>
+          <div class="dispatch cursor-pointer px-16" @click="save">
+            <span v-if="!stageConfig.id">保存</span>
+            <span v-else>修改</span>
+          </div>
         </div>
       </div>
     </div>
@@ -38,9 +32,9 @@
 import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import { onMounted, ref } from "vue";
-import { previewTpl, saveTpl } from "@/api/service/template/template";
-import { toast } from "@/plugins/toast";
+import {  previewTpl, saveTpl } from "@/api/service/template/template";
 import { previewImageSrc } from "./bus";
+import { Message } from "@arco-design/web-vue";
 
 const loading = ref(true);
 onMounted(() => {
@@ -51,13 +45,15 @@ onMounted(() => {
  *
  * */
 const save = async () => {
-  var result = await saveTpl({
+  const params = {
     stage: stageConfig.value,
     templateList: shapeList.value,
-  });
+  };
+  const result = await saveTpl(params);
   if (result.code === 200) {
-    toast("成功添加");
+    Message.success("操作成功");
   }
+  /* 添加 */
 };
 /**
  * todo: 生成预览
@@ -65,7 +61,7 @@ const save = async () => {
  * */
 const previewImage = async () => {
   loading.value = true;
-  var result = await previewTpl({
+  const result = await previewTpl({
     stage: stageConfig.value,
     templateList: shapeList.value,
   });

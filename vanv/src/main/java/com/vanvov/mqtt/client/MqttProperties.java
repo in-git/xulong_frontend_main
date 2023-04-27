@@ -13,14 +13,13 @@ import org.springframework.stereotype.Component;
 @Component
 @ConfigurationProperties(prefix = "mqtt")
 public class MqttProperties {
-
     private String url;
-
-    private String clientId;
 
     private String username;
 
     private String password;
 
     private String topic;
+
+    private Integer clients;
 }

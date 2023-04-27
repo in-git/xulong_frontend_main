@@ -52,7 +52,7 @@
             :resizable="item.resizable && !item.lock"
             :x="item.x"
             :y="item.y"
-            :grid="[1,1]"
+            :grid="[1, 1]"
             :z="item.z"
             :axis="item.axis"
             :minHeight="item.minHeight"
@@ -135,14 +135,12 @@
                       size="mini"
                       @click="uploadFile"
                     >
-                      双击
+                      <i class="el-icon-plus"></i>
                     </el-button>
-                    <div class="text-8">或</div>
-                    <div class="text-8">拖拽</div>
                   </div>
-                  <div class="mt-4 text-nowrap text-6 text-center text-gray">
-                    图片到这里上传
-                  </div>
+                  <div
+                    class="mt-4 text-nowrap text-6 text-center text-gray"
+                  ></div>
                 </div>
               </div>
 
@@ -182,11 +180,32 @@
                 'fixed w-100 h-100 flex flex-s barcode',
               ]"
             >
-              <div v-if="item.preivew">条形码图片</div>
+              <div v-if="item.preivew"></div>
               <div v-else>
                 <!-- <img :src="item.preview" alt="" /> -->
               </div>
             </div>
+            <!-- 视频 -->
+            <div
+              v-if="item.type === 'video'"
+              :id="item.id"
+              :class="[
+                { 'item-active': item.isActive },
+                'fixed w-100 h-100 flex flex-s barcode',
+              ]"
+              @dblclick="uploadVideo"
+            >
+              <video
+                v-if="item.src"
+                :width="item.w"
+                :height="item.h"
+                autoplay
+              >
+                <source :src="item.src" type="video/mp4" />
+              </video>
+              <div v-else>视频</div>
+            </div>
+
             <!-- 动态图形 -->
             <div
               v-if="item.type === 'd-image'"
@@ -196,7 +215,7 @@
                 'w-100 h-100 flex flex-s p-1 dynamic-shape fixed',
               ]"
             >
-              动态商品图片
+              {{ t["图片"] }}
             </div>
             <!-- 动态二维码图片 -->
             <div
@@ -207,7 +226,7 @@
                 'w-100 h-100 flex flex-s p-1 dynamic-shape fixed',
               ]"
             >
-              动态二维码图片
+              {{ t["二维码"] }}
             </div>
             <!-- 动态条形码图片 -->
             <div
@@ -218,7 +237,7 @@
                 'fixed dynamic-shape w-100 h-100 flex flex-s p-1',
               ]"
             >
-              动态条形码图片
+              {{ t["条形码"] }}
             </div>
             <!-- 动态文字 -->
             <div
@@ -336,7 +355,9 @@
       :link="'http://192.168.0.31:9099/start.html'"
     ></x-help>
     <!-- 文件上传 -->
-    <input type="file" ref="staticImage" hidden :key="id" />
+    <form id="fileForm">
+      <input type="file" ref="staticImage" hidden :key="id" />
+    </form>
 
     <image-box v-if="imageBox.show" />
 
@@ -377,10 +398,16 @@ import { getById } from "../mixin/store.utils";
 import { setPageType } from "../mixin/addon.store";
 import XHelp from "@/components/Help/index";
 import staticImage from "../data/static";
+import Axios from "axios";
+import { getToken } from "@/utils/auth";
+
 let timeout; /* 全局变量用于清除百分比显示 */
 export default {
   mixins: [subitemMixin, stageMixin],
   components: { boardTools, VueDraggableResizable, ManNav, XHelp, ImageBox },
+  created() {
+    this.t = this.$t("模板模块");
+  },
   data() {
     return {
       /* 显示缩放百分比 */
@@ -437,6 +464,40 @@ export default {
     },
   },
   methods: {
+    uploadVideo() {
+      const fileForm = document.getElementById("fileForm");
+      const staticImage = this.$refs.staticImage;
+      fileForm.reset();
+      staticImage.accept = "video/*";
+      staticImage.click();
+      staticImage.oninput = () => {
+        const files = staticImage.files;
+        if (files.length > 0) {
+          const video = files[0];
+          console.log(video);
+
+          const form = new FormData();
+          form.append("file", video);
+          const uploadURL = `/v2/sys/api/upload`;
+          console.log(getToken());
+          Axios.post(
+            process.env.VUE_APP_BASE_HOST + "/epts-api" + uploadURL,
+            form,
+            {
+              headers: {
+                Authorization: "Bearer " + getToken(),
+                ContentType: "multipart/form-data",
+              },
+            }
+          ).then((res) => {
+            const src = res.data.data;
+            setById.call(this, this.id, {
+              src,
+            });
+          });
+        }
+      };
+    },
     /* 点击上传文件 */
     uploadFile() {
       const staticImage = this.$refs.staticImage;
@@ -548,7 +609,7 @@ export default {
         var tempImage = new Image();
         tempImage.src = base64;
         tempImage.onload = () => {
-          var size = tempImage.width >800;
+          var size = tempImage.width > 800;
           if (size) {
             this.$message("图片过大");
           }
@@ -594,11 +655,11 @@ export default {
               var tempImage = new Image();
               tempImage.src = base64;
               tempImage.onload = () => {
-                if (tempImage.width > this.stage.w) {
-                  this.$message.warning(
-                    "你选择的图片像素过大，渲染需要花费很长时间，建议更换图片"
-                  );
-                }
+                // if (tempImage.width > this.stage.w) {
+                //   this.$message.warning(
+                //     "你选择的图片像素过大，渲染需要花费很长时间，建议更换图片"
+                //   );
+                // }
                 var { width, height } = tempImage;
                 var ratio = width / height;
                 image.config.src = base64;

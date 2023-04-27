@@ -437,7 +437,6 @@ export default {
         this.form.parentId = 0;
       }
       this.open = true;
-      this.title = "添加菜单";
     },
     /** 修改按钮操作 */
     handleUpdate(row) {
@@ -446,7 +445,6 @@ export default {
       getMenu(row.menuId).then((response) => {
         this.form = response.data;
         this.open = true;
-        this.title = "修改菜单";
       });
     },
     /** 提交按钮 */

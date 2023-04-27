@@ -10,7 +10,7 @@ export interface IResolution {
   scale: number;
   toRotate: number;
 }
-export function listResolution(query?:IQueryParams):Promise<ITableResponse<IResolution>> {
+export function listResolution(query?: IQueryParams): Promise<ITableResponse<IResolution>> {
   return http.request({
     url: '/resolution/resolution/list',
     method: 'get',

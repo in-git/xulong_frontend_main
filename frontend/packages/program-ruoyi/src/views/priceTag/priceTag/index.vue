@@ -10,7 +10,6 @@
       <el-form-item :label="t['价签ID']" prop="tagCode">
         <el-input
           v-model="queryParams.tagCode"
-          placeholder="请输入价签编码"
           clearable
           size="small"
           @keyup.enter.native="handleQuery"
@@ -242,7 +241,7 @@
         v-if="columns[10].visible"
       >
         <template slot-scope="scope">
-          <span>{{ tc[statusList[scope.row.status]] }}</span>
+          <span>{{ t[statusList[scope.row.status]] }}</span>
           <!-- <span>{{ tc[statusList[scope.row.status]] }}</span> -->
         </template>
       </el-table-column>
@@ -322,6 +321,9 @@
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
       @pagination="getList"
+      :prev-text="tc['上一页']"
+      :next-text="tc['下一页']"
+      layout="prev, pager"
     />
 
     <!-- 添加或修改价签管理对话框 -->
@@ -329,15 +331,10 @@
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="140px">
         <el-form-item :label="t['价签ID']" prop="tagCode">
-          <el-input v-model="form.tagCode" placeholder="请输入价签编码" />
+          <el-input v-model="form.tagCode" />
         </el-form-item>
         <el-form-item :label="t['价签分辨率']" prop="tagResolution">
-          <el-select
-            v-model="form.tagResolution"
-            :placeholder="t['请选择价签分辨率']"
-            clearable
-            size="small"
-          >
+          <el-select v-model="form.tagResolution" clearable size="small">
             <el-option
               :key="item.value"
               :label="item.label"
@@ -347,15 +344,10 @@
           </el-select>
         </el-form-item>
         <el-form-item :label="t['价签颜色']" prop="tagColor">
-          <el-select
-            v-model="form.tagColor"
-            :placeholder="t['请选择价签颜色']"
-            clearable
-            size="small"
-          >
+          <el-select v-model="form.tagColor" clearable size="small">
             <el-option
               :key="item.value"
-              :label="item.label"
+              :label="tc[item.label]"
               :value="item.value"
               v-for="item in colorList"
             />
@@ -393,13 +385,17 @@
             :placeholder="t['请输入内容']"
           />
         </el-form-item>
-        <el-form-item label="绑定模式" prop="remark">
-          <el-switch
+        <el-form-item :label="t['绑定模式']" prop="remark">
+          <!-- <el-switch
             v-model="form.bindMode"
-            active-text="自动"
-            inactive-text="手动"
+            :inactive-text="t['手动']"
+            :active-text="t['自动']"
           >
-          </el-switch>
+          </el-switch> -->
+          <el-radio-group v-model="form.bindMode">
+            <el-radio :label="true">{{t['手动']}}</el-radio>
+            <el-radio :label="false">{{t['自动']}}</el-radio>
+          </el-radio-group>
         </el-form-item>
       </el-form>
       <span slot="footer" class="dialog-footer">

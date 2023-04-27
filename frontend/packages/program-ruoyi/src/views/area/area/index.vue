@@ -175,6 +175,9 @@
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
       @pagination="getList"
+      :prev-text="tc['上一页']"
+      :next-text="tc['下一页']"
+      layout="prev, pager"
     />
 
     <!-- 添加或修改area对话框 -->
@@ -339,7 +342,6 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
-      this.title = "添加area";
     },
     /** 修改按钮操作 */
     handleUpdate(row) {

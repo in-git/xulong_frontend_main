@@ -28,14 +28,26 @@
         </div>
       </div>
     </config-panel>
-    <config-panel :title="t['适配价签颜色']" :inline="true">
+    <config-panel :title="t['适配价签颜色']" :inline="false">
+      <el-radio-group v-model="templateColor">
+        <el-radio :label="'黑白'">{{ t["黑白"] }}</el-radio>
+        <el-radio :label="'黑白红'">{{ t["黑白红"] }}</el-radio>
+        <el-radio :label="'黑白黄'">{{ t["黑白黄"] }}</el-radio>
+      </el-radio-group></config-panel
+    >
+    <!-- <config-panel title="屏幕类型" :inline="true">
       <div class="flex justify-right">
-        <slider-switch
-          :list="comDeviceColorList"
-          :active.sync="templateColor"
-        ></slider-switch>
+        <el-select v-model="type" @change="selectType">
+          <el-option
+            v-for="item in screenTypes"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
+          >
+          </el-option>
+        </el-select>
       </div>
-    </config-panel>
+    </config-panel> -->
     <!-- <div class="px-4 w-100 mt-8">
       <el-button size="mini" type="primary" class="w-100" @click="openPreview">
         {{ t["下发"] }}
@@ -55,7 +67,6 @@ import {
   setStage,
   setTemplateList,
   stageToCenter,
-  resetStage,
 } from "../mixin/store";
 import { listResolution } from "@/api/resolution/resolution";
 import { openPreview } from "../mixin/addon.store";
@@ -66,6 +77,17 @@ export default {
       active: 0,
       /* 价签尺寸列表 */
       stageList: [],
+      type: "0",
+      screenTypes: [
+        {
+          label: "水墨屏",
+          value: "0",
+        },
+        {
+          label: "LCD",
+          value: "1",
+        },
+      ],
       /* 价签支持显示的颜色,值是颜色首字母缩写 */
       deviceColorList: [
         {
@@ -89,16 +111,19 @@ export default {
     };
   },
   methods: {
+    selectType(type) {
+      setStage.call(this, {
+        type,
+      });
+    },
     openPreview() {
       openPreview.call(this);
     },
     setParentInfo() {
       const stage = this.$refs.stage;
-      let w = stage.offsetWidth;
-      let h = stage.offsetHeight;
       setStage.call(this, {
-        pw: w,
-        ph: h,
+        pw: stage.offsetWidth,
+        ph: stage.offsetHeight,
       });
     },
     selectSize(v, k) {
@@ -134,7 +159,7 @@ export default {
     },
     /*获取尺寸列表 */
     listResolution() {
-    return  listResolution().then((res) => {
+      return listResolution().then((res) => {
         for (const key in res.rows) {
           var row = res.rows[key];
           let item = {
@@ -156,7 +181,8 @@ export default {
   computed: {
     comDeviceColorList() {
       return this.deviceColorList.filter((item) => {
-        item.text = this.t[item.text];
+        item.text = this.tc[item.text];
+        console.log(item.text);
         return item;
       });
     },

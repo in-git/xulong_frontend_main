@@ -125,7 +125,7 @@ public class LogAspect {
         // 设置标题
         operaLog.setTitle(log.title());
         // 设置操作人类别
-        operaLog.setOperatorType(log.operatorType().ordinal());
+        operaLog.setOperatorType(log.operatorType());
         // 是否需要保存request，参数和值
         if (log.isSaveRequestData()) {
             // 获取参数的信息，传入到数据库中。

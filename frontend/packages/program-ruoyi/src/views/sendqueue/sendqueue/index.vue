@@ -91,7 +91,8 @@
           @click="handleExport"
           v-hasPermi="['sendqueue:sendqueue:export']"
         >
-          {{ tc["导出"] }}</el-button>
+          {{ tc["导出"] }}</el-button
+        >
       </el-col>
       <right-toolbar
         :showSearch.sync="showSearch"
@@ -202,8 +203,8 @@
             :disabled="scope.row.status != '4'"
             @click="handleReissue(scope.row)"
             v-hasPermi="['sendqueue:sendqueue:reissue']"
-            >重新下发</el-button
-          >
+            >{{ t["重新下发"] }}
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -214,103 +215,12 @@
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
       @pagination="getList"
+      :prev-text="tc['上一页']"
+      :next-text="tc['下一页']"
+      layout="prev, pager"
+      :small="true"
+      :background="true"
     />
-
-    <!-- 添加或修改下发队列对话框 -->
-    <!-- <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="价签编码" prop="tagCode">
-          <el-input v-model="form.tagCode" placeholder="请输入价签编码" />
-        </el-form-item>
-        <el-form-item label="价签尺寸" prop="tagSize">
-          <el-input v-model="form.tagSize" placeholder="请输入价签尺寸" />
-        </el-form-item>
-        <el-form-item label="商品名称" prop="goodsName">
-          <el-input v-model="form.goodsName" placeholder="请输入商品名称" />
-        </el-form-item>
-        <el-form-item label="条形码" prop="barCode">
-          <el-input v-model="form.barCode" placeholder="请输入条形码" />
-        </el-form-item>
-        <el-form-item label="零售价" prop="retailPrice">
-          <el-input v-model="form.retailPrice" placeholder="请输入零售价" />
-        </el-form-item>
-        <el-form-item label="反馈基站编号" prop="stationNum">
-          <el-input v-model="form.stationNum" placeholder="请输入基站编号" />
-        </el-form-item>
-        <el-form-item label="下发时间" prop="sendTime">
-          <el-date-picker
-            clearable
-            size="small"
-            v-model="form.sendTime"
-            type="datetime"
-            value-format="yyyy-MM-dd HH:mm:ss"
-            placeholder="选择下发时间"
-          >
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="完成时间" prop="doneTime">
-          <el-date-picker
-            clearable
-            size="small"
-            v-model="form.doneTime"
-            type="datetime"
-            value-format="yyyy-MM-dd HH:mm:ss"
-            placeholder="选择完成时间"
-          >
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item
-          label="刷新状态(1待更新 2更新中 3已更新 4已过期)"
-          prop="status"
-        >
-          <el-select
-            v-model="form.status"
-            placeholder="请选择刷新状态(1待更新 2更新中 3已更新 4已过期)"
-          >
-            <el-option label="请选择字典生成" value="" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="下发的数据" prop="sendJson">
-          <el-input
-            v-model="form.sendJson"
-            type="textarea"
-            placeholder="请输入内容"
-          />
-        </el-form-item>
-        <el-form-item label="创建者" prop="createBy">
-          <el-input v-model="form.createBy" placeholder="请输入创建者" />
-        </el-form-item>
-        <el-form-item label="创建时间" prop="createTime">
-          <el-date-picker
-            clearable
-            size="small"
-            v-model="form.createTime"
-            type="datetime"
-            value-format="yyyy-MM-dd HH:mm:ss"
-            placeholder="选择创建时间"
-          >
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="更新者" prop="updateBy">
-          <el-input v-model="form.updateBy" placeholder="请输入更新者" />
-        </el-form-item>
-        <el-form-item label="更新时间" prop="updateTime">
-          <el-date-picker
-            clearable
-            size="small"
-            v-model="form.updateTime"
-            type="datetime"
-            value-format="yyyy-MM-dd HH:mm:ss"
-            placeholder="选择更新时间"
-          >
-          </el-date-picker>
-        </el-form-item>
-      </el-form>
-      <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
-      </div>
-    </el-dialog> -->
   </div>
 </template>
 

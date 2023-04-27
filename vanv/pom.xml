@@ -22,16 +22,16 @@
         <druid.version>1.2.16</druid.version>
         <knife4j.version>3.0.3</knife4j.version>
         <swagger-annotations.version>1.6.9</swagger-annotations.version>
-        <fastjson.version>2.0.24</fastjson.version>
+        <fastjson.version>2.0.25</fastjson.version>
         <poi.version>5.2.3</poi.version>
         <velocity.version>1.7</velocity.version>
         <jwt.version>0.9.1</jwt.version>
         <kaptcha.version>2.3.2</kaptcha.version>
         <mybatis-plus.version>3.5.3.1</mybatis-plus.version>
-        <hutool.version>5.8.12</hutool.version>
+        <hutool.version>5.8.15</hutool.version>
         <jsoup.version>1.15.4</jsoup.version>
         <bitwalker.version>1.21</bitwalker.version>
-        <jetbrains.version>23.1.0</jetbrains.version>
+        <jetbrains.version>24.0.1</jetbrains.version>
         <feign.version>3.1.5</feign.version>
         <feign-okhttp.version>12.1</feign-okhttp.version>
         <mqtt.version>1.2.5</mqtt.version>
@@ -169,12 +169,12 @@
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-core</artifactId>
-            <version>9.15.0</version>
+            <version>9.16.0</version>
         </dependency>
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-mysql</artifactId>
-            <version>9.15.0</version>
+            <version>9.16.0</version>
         </dependency>
 
         <!-- Spring框架基本的核心工具 -->
@@ -399,7 +399,29 @@
             <artifactId>imageio-bmp</artifactId>
             <version>${imageio.version}</version>
         </dependency>
-
+        <!-- 视频解码 -->
+        <dependency>
+            <groupId>org.bytedeco</groupId>
+            <artifactId>javacv</artifactId>
+            <version>1.5.8</version>
+        </dependency>
+        <dependency>
+            <groupId>org.bytedeco</groupId>
+            <artifactId>javacpp-platform</artifactId>
+            <version>1.5.8</version>
+        </dependency>
+        <dependency>
+            <groupId>org.bytedeco</groupId>
+            <artifactId>ffmpeg</artifactId>
+            <version>5.1.2-1.5.8</version>
+            <classifier>linux-x86_64</classifier>
+        </dependency>
+        <dependency>
+            <groupId>org.bytedeco</groupId>
+            <artifactId>ffmpeg</artifactId>
+            <version>5.1.2-1.5.8</version>
+            <classifier>windows-x86_64</classifier>
+        </dependency>
     </dependencies>
 
     <build>
@@ -482,24 +504,17 @@
 
     <profiles>
         <profile>
-            <id>dev</id>
-            <properties>
-                <!-- 环境标识，需要与配置文件的名称相对应 -->
-                <profiles.active>dev</profiles.active>
-                <logging.level>debug</logging.level>
-                <server.port>9020</server.port>
-            </properties>
-        </profile>
-        <profile>
             <id>test</id>
             <properties>
-                <!-- 环境标识，需要与配置文件的名称相对应 -->
                 <profiles.active>test</profiles.active>
                 <logging.level>info</logging.level>
                 <server.port>9020</server.port>
+                <remote.ipv4>127.0.0.1</remote.ipv4>
+                <redis.index>14</redis.index>
+                <mqtt.pwd>123456</mqtt.pwd>
+                <mqtt.num>3</mqtt.num>
             </properties>
             <activation>
-                <!-- 默认环境 -->
                 <activeByDefault>true</activeByDefault>
             </activation>
         </profile>
@@ -509,7 +524,31 @@
                 <profiles.active>prod</profiles.active>
                 <logging.level>info</logging.level>
                 <server.port>9020</server.port>
+                <remote.ipv4>127.0.0.1</remote.ipv4>
+                <redis.index>0</redis.index>
+                <mqtt.pwd>_sunlux_2023@V430490</mqtt.pwd>
+                <mqtt.num>10</mqtt.num>
             </properties>
+            <!--<activation>
+                &lt;!&ndash; 默认环境 &ndash;&gt;
+                <activeByDefault>true</activeByDefault>
+            </activation>-->
+        </profile>
+        <profile>
+            <id>dev</id>
+            <properties>
+                <!-- 环境标识，需要与配置文件的名称相对应 -->
+                <profiles.active>dev</profiles.active>
+                <logging.level>info</logging.level>
+                <server.port>9020</server.port>
+                <remote.ipv4>192.168.0.166</remote.ipv4>
+                <redis.index>15</redis.index>
+                <mqtt.pwd>123456</mqtt.pwd>
+                <mqtt.num>3</mqtt.num>
+            </properties>
+            <!--<activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>-->
         </profile>
     </profiles>
 

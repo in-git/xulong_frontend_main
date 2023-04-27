@@ -1,62 +1,66 @@
 <template>
+  <div class="mt-8">
+    <a-space size="small" direction="vertical" fill style="line-height: 22px">
+      <a-space size="large" fill>
+        <a-input-number size="mini" v-model="currentShape.x">
+          <template #prefix>
+            <span class="text-12 text-999">x</span>
+          </template>
+        </a-input-number>
+        <a-input-number size="mini" v-model="currentShape.y">
+          <template #prefix>
+            <span class="text-12 text-999">y</span>
+          </template>
+        </a-input-number>
+      </a-space>
+      <a-space size="large" fill>
+        <a-input-number size="mini" v-model="currentShape.w">
+          <template #prefix>
+            <span class="text-12 text-999">宽</span>
+          </template>
+        </a-input-number>
+        <a-input-number size="mini" v-model="currentShape.h">
+          <template #prefix>
+            <span class="text-12 text-999">高</span>
+          </template>
+        </a-input-number>
+      </a-space>
+    </a-space>
+  </div>
+  <a-divider class="mb-12"></a-divider>
   <div>
-    <x-list-item>
-      <x-number-input title="x" v-model:value="currentShape.x"></x-number-input>
-      <x-number-input title="y" v-model:value="currentShape.y"></x-number-input>
-
-      <div class="flex flex-nowrap align-center">
-        <x-number-input
-          title="宽"
-          v-model:value="currentShape.w"
-        ></x-number-input>
-        <x-number-input
-          title="高"
-          v-model:value="currentShape.h"
-        ></x-number-input>
-        <x-switch-icon
-          :value="currentShape.lockAspectRatio"
-          off="link"
-          on="link-45deg"
-          v-tooltip.top="'锁定宽高'"
-          class="cursor-pointer"
-          @click="currentShape.lockAspectRatio = !currentShape.lockAspectRatio"
-        ></x-switch-icon>
-      </div>
-    </x-list-item>
-    <x-list-item class="flex-wrap">
-      <x-checkbox
-        title="拖拽"
-        v-model:value="currentShape.draggable"
-      ></x-checkbox>
-      <x-checkbox
-        title="调整"
-        v-model:value="currentShape.resizable"
-      ></x-checkbox>
-      <x-checkbox title="锁死" v-model:value="currentShape.lock"></x-checkbox>
-    </x-list-item>
-    <div>
-      <x-checkbox
-        title="边框"
-        v-model:value="currentShape.hasBorder"
-      ></x-checkbox>
-      <x-checkbox
-        title="出界"
-        v-tooltip.top="'不建议关闭'"
-        v-model:value="currentShape.parent"
-      ></x-checkbox>
-    </div>
-    <hr />
-    <div class="px-16 flex align-center">
-      <x-button link title="更新这个组件的信息" :disabled="!enableUpdate">
-        <span>组件更新</span>
-        <x-icon name="cloud-upload"></x-icon>
-      </x-button>
-    </div>
+    <a-space size="mini" wrap class="w-100">
+      <a-checkbox v-model="currentShape.lockAspectRatio">
+        <span class="text-12 text-999 text-nowrap">锁定宽高</span>
+      </a-checkbox>
+      <a-checkbox v-model="currentShape.lock">
+        <span class="text-12 text-999">锁死</span>
+      </a-checkbox>
+      <a-checkbox v-model="currentShape.resizable">
+        <span class="text-12 text-999">调整</span>
+      </a-checkbox>
+      <a-checkbox v-model="currentShape.draggable">
+        <span class="text-12 text-999">拖拽</span>
+      </a-checkbox>
+      <a-checkbox v-model="currentShape.hasBorder">
+        <span class="text-12 text-999">边框</span>
+      </a-checkbox>
+      <a-checkbox v-model="currentShape.parent">
+        <span class="text-12 text-999">出界</span>
+      </a-checkbox>
+    </a-space>
+  </div>
+  <div>
+    <a-button size="mini" :disabled="!enableUpdate">
+      <IconRefresh />
+      <span>组件更新</span>
+    </a-button>
   </div>
 </template>
 
 <script setup lang="ts">
 import { currentShape } from "@/data/bus/shapes";
+import { IconRefresh } from "@arco-design/web-vue/es/icon";
 import { ref, watch } from "vue";
 const enableUpdate = ref(false);
 watch(

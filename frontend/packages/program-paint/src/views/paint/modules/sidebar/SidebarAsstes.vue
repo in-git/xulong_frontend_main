@@ -11,50 +11,43 @@
       </span>
       <div class="flex">
         <!-- 搜索列表 -->
-        <div v-if="!searchMode" class="flex relative">
-          <x-icon name="search" pointer bg @click="searchMode = true"></x-icon>
-          <x-icon
-            name="grid-3x3"
-            v-tooltip.left="'切换显示模式'"
-            pointer
-            bg
-            @click="viewMode = !viewMode"
-          ></x-icon>
+        <div v-if="!searchMode" class="flex relative gc-6">
+          <a-button size="mini" shape="circle" @click="searchMode = true">
+            <IconSearch />
+          </a-button>
+          <a-button size="mini" shape="circle" @click="viewMode = !viewMode">
+            <icon-mind-mapping />
+          </a-button>
         </div>
 
         <SearchTemplate @onSearch="onSearch" v-else />
       </div>
     </div>
-    <ul class="pl-2 mt-8 template-list">
+    <ul class="pl-4 mt-8 template-list">
       <li
         v-for="(item, key) in templateTabel.rows"
-        class="text-12 px-16 mb-1 flex py-1 justify-between align-center relative flex-col"
+        class="text-12 flex justify-between align-center relative flex-col"
         :class="[{ active: key === active }]"
         @click="selectItem(item, key)"
         @mouseenter="item.showAcions = true"
         @mouseleave="item.showAcions = false"
       >
-        <!-- 文本模式 -->
         <div class="text-mode">
-          <div class="flex justify-between text-item">
-            <div class="text-bold" v-ellipsis>{{ item.templateName }}</div>
-            <div>{{ item.resolutionDesc }}</div>
-          </div>
-          <hr />
-          <div class="image flex flex-s" v-if="viewMode">
-            <img draggable="false" :src="item.imgSrc" class="w-100" alt="" />
-          </div>
-          <div class="text-detail" v-else>
-            <ul>
+          <a-card :title="item.templateName" size="small" :bordered="false">
+            <div class="image flex flex-s" v-if="viewMode">
+              <img draggable="false" :src="item.imgSrc" class="w-100" />
+            </div>
+            <ul v-else>
               <li class="flex justify-between" v-for="info in infoMap">
-                <div class="text-999">
-                  <x-icon :name="info.icon" class="mr-1"></x-icon>
-                  <span class="text-12">{{ info.text }}</span>
+                <div class="text-12 text-999">
+                  {{ info.text }}
                 </div>
-                <div class="text-12 text-333">{{ item[info.key] }}</div>
+                <div class="text-12 text-333 text-center" style="width: 60px">
+                  {{ item[info.key] }}
+                </div>
               </li>
             </ul>
-          </div>
+          </a-card>
         </div>
       </li>
     </ul>
@@ -70,11 +63,12 @@
 </template>
 
 <script setup lang="ts">
-import { getTemplate, listTemplate } from "@/api/service/template/template";
+import { listTemplate } from "@/api/service/template/template";
 import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
-import { setTemplateInfo, templateInfoConfig } from "@/plugins/template-info";
+import { setTemplateInfo } from "@/plugins/template-info";
 import { onMounted, ref } from "vue";
 import SearchTemplate from "./SearchTemplate.vue";
+import { ITemplate } from "@/api/service/template/types";
 let infoMap = ref([
   {
     key: "templateColor",
@@ -99,8 +93,8 @@ let infoMap = ref([
 ]);
 const viewMode = ref(false);
 /* 模板数据 */
-const templateTabel = ref<ITableResponse>({
-  rows: [] as any,
+const templateTabel = ref({
+  rows: [] as Array<any>,
   total: 0,
   code: 200,
   msg: "",
@@ -118,7 +112,7 @@ const searchMode = ref(false);
  *
  * */
 const loadTemplate = async () => {
-  var result: ITableResponse = await listTemplate(queryParam.value);
+  var result: ITableResponse<ITemplate> = await listTemplate(queryParam.value);
   if (!result.rows) return;
   result.rows.forEach((item) => {
     templateTabel.value.rows.push(item);
@@ -165,6 +159,8 @@ const onSearch = (rows: Array<any>) => {
 
   .template-list {
     display: grid;
+    column-gap: 10px;
+    row-gap: 10px;
     grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
     li {
       border-radius: $radius-small;
@@ -186,10 +182,6 @@ const onSearch = (rows: Array<any>) => {
         }
       }
     }
-    li.active {
-      border: 1px solid $primary;
-      background-color: $primary;
-    }
   }
 
   .sidebar-header {
@@ -209,13 +201,7 @@ const onSearch = (rows: Array<any>) => {
   /* 文本模式 */
   .text-mode {
     width: 100%;
-    padding: 4px 8px;
     background-color: #f8f8f8;
-
-    padding: 8px;
-    .text-item {
-      padding: 0 4px;
-    }
     .text-detail {
       background-color: white;
       padding: 4px 4px;

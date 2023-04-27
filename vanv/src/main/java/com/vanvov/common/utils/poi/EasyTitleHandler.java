@@ -53,7 +53,7 @@ public class EasyTitleHandler implements SheetWriteHandler {
             //2.循环赋值（为了防止下拉框的行数与隐藏域的行数相对应，将隐藏域加到结束行之后）
             for (int i = 0, length = strings.length; i < length; i++) {
                 // 3:表示你开始的行数  3表示 你开始的列数
-                hidden.createRow(i).createCell(celIndex).setCellValue(strings[i]);
+                hidden.createRow(i).createCell(0).setCellValue(strings[i]);
             }
 
             Name category1Name = workbook.createName();

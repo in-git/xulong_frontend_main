@@ -23,7 +23,7 @@
       :data="contextmenu.data"
     />
     <!-- 全局提示框 -->
-    <Toast />
+    <!-- <Toast /> -->
     <!-- 动态组件 -->
     <DynamicShape />
 

@@ -8,11 +8,7 @@ import com.alibaba.excel.annotation.write.style.ContentStyle;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.vanvov.common.converter.CustomDateConverter;
-import com.vanvov.common.serializer.BoolToStrDeserializer;
-import com.vanvov.common.serializer.StrToBoolSerializer;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
@@ -56,7 +52,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @Pattern(regexp = "^[1-9][0-9]{17}$", message = "tagCode incorrect format, it consists of 18 numbers！ (eg: 220729002032068101)")
     @ApiModelProperty("价签code")
-    @FieldExecuteAttr(required = "价签code不能为空")
+    @FieldExecuteAttr(required = "tag code not be null")
     @ExcelProperty("价签编码")
     private String tagCode;
 
@@ -89,7 +85,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 价签分辨率
      */
     @ApiModelProperty("价签分辨率")
-    @FieldExecuteAttr(required = "价签分辨率不能为空")
+    @FieldExecuteAttr(required = "tag size not be null")
     @ExcelIgnore
     private Long tagResolution;
 
@@ -105,14 +101,15 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 价签颜色
      */
     @ApiModelProperty("价签颜色")
-    @FieldExecuteAttr(required = "价签颜色不能为空")
+    @FieldExecuteAttr(required = "tag color not be null")
     @ExcelProperty("价签颜色")
     private String tagColor;
 
+    /**
+     * 绑定模式（0自动 1手动）
+     */
     @ApiModelProperty("绑定模式")
     @ExcelProperty("绑定模式")
-    @JsonSerialize(using = StrToBoolSerializer.class)
-    @JsonDeserialize(using = BoolToStrDeserializer.class)
     private String bindMode;
 
     /**
@@ -216,6 +213,12 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(value = 1)
     @ExcelProperty("固件版本")
     private String fwVersion;
+
+    /**
+     * 最后刷新版本
+     */
+    private Integer nLast;
+
     /**
      * 门店
      */

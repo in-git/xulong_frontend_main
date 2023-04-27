@@ -262,7 +262,6 @@ export default {
         this.form.parentId = row.deptId;
       }
       this.open = true;
-      this.title = "添加机构";
       listDept().then(response => {
 	        this.deptOptions = this.handleTree(response.data, "deptId");
       });

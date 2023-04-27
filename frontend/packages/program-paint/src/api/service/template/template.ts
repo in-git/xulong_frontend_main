@@ -1,6 +1,8 @@
 import { IQueryParams, IResponse, ITableResponse } from '@/interface/http/IAxios'
 import http from '../../config/http'
 import { ITemplate } from './types';
+import { IStage } from '@/interface/shape/IStage';
+import { IShapeProps } from '@/interface/shape/IShape';
 
 // 查询模板管理列表
 export function listTemplate(query?: IQueryParams):Promise<ITableResponse<ITemplate>> {
@@ -21,6 +23,16 @@ export function previewTpl(data:any) {
   });
 }
 
+export function addTpl(data:{
+  stage:IStage,
+  templateList:Array<IShapeProps>
+}) {
+  return http.request({
+    url: "/template/template/addTpl",
+    method: "post",
+    data: data,
+  });
+}
 
 // 查询模板管理详细
 export function getTemplate(id:string) {
@@ -30,7 +42,10 @@ export function getTemplate(id:string) {
   });
 }
 // 新增模板管理
-export function saveTpl(data:ITemplate) {
+export function saveTpl(data:{
+  stage:IStage,
+  templateList:Array<IShapeProps>
+}) {
   return http.request({
     url: "/template/template/saveTpl",
     method: "post",
@@ -49,7 +64,7 @@ export function updateTemplate(data:ITemplate):Promise<ITableResponse<ITemplate>
 
 
 // 删除模板管理
-export function delTemplate(id:Array<string>):Promise<IResponse> {
+export function delTemplate(id:Array<string>):Promise<IResponse<ITemplate>> {
   return http.request({
     url: "/template/template/" + id,
     method: "delete",

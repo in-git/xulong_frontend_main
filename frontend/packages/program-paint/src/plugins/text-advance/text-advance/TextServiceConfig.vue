@@ -1,8 +1,8 @@
 <template>
-  <div id="service ">
-    <h2 class="px-16 mt-4 mb-2">
-      <x-icon size="14px" class="mr-1" name="diamond"></x-icon> 场景配置
-    </h2>
+  <div id="service">
+    <div class="px-16 mt-4 mb-2 text-bold">
+      <x-icon size="14px" class="mr-2" name="diamond"></x-icon> 场景配置
+    </div>
     <x-list-item class="px-16">
       <div class="x-input flex justify-between">
         <div class="text-999 text-nowrap text-12">选择时间</div>

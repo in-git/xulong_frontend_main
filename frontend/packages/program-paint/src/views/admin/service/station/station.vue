@@ -1,0 +1,216 @@
+<template>
+  <div class="p-16">
+    <div class="flex justify-between">
+      <div>
+        <a-button type="primary" @click="openModal">{{ tc["新增"] }}</a-button>
+      </div>
+      <div>
+        <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
+      </div>
+    </div>
+    <a-divider></a-divider>
+    <a-table
+      v-bind="comTableConfig"
+      page-position="bottom"
+      :bordered="{ cell: true }"
+      :columns="watchColumn"
+      :data="tableData"
+      :row-selection="rowSelection"
+      v-model:selectedKeys="selectedKeys"
+      @page-change="pageChange"
+      row-key="stationId"
+      :pagination="{
+        pageSize: tableConfig.pageSize,
+        total: tableConfig.total,
+        current: tableConfig.current,
+      }"
+    >
+      <template #optional="{ record }">
+        <div>
+          <a-button size="mini" shape="circle" @click="editItem(record)">
+            <IconEdit />
+          </a-button>
+        </div>
+      </template>
+      <template #status="{ record }">
+        <a-tag :color="record.status === '0' ? 'green' : 'red'">
+          {{ isOnline(record.status) }}
+        </a-tag>
+      </template>
+    </a-table>
+
+    <a-modal
+      v-model:visible="form.model"
+      :draggable="true"
+      :title="t['操作']"
+      :footer="false"
+      :mask-closable="false"
+      width="800px"
+    >
+      <a-row :gutter="24">
+        <a-col :span="12">
+          <a-card
+            title="选择基站"
+            :bordered="false"
+            :body-style="{ padding: `10px 0` }"
+          >
+            <a-table
+              v-bind="comTableConfig"
+              :columns="newColumns"
+              :data="newStationList"
+            >
+              <template #option="{ record }">
+                <a-button
+                  shape="circle"
+                  size="small"
+                  @click="selectNewStation(record)"
+                >
+                  <IconCheck />
+                </a-button>
+              </template>
+            </a-table>
+          </a-card>
+        </a-col>
+        <a-col :span="12">
+          <a-form
+            @submit-success="handleSubmit"
+            :model="form"
+            layout="vertical"
+          >
+            <a-form-item
+              field="stationName"
+              :rules="{ required: true, message: tc['校验失败'] }"
+              :label="t['基站名称']"
+              message="必填"
+            >
+              <a-input v-model="form.stationName" />
+            </a-form-item>
+            <a-form-item
+              field="stationNum"
+              :rules="{ required: true, message: tc['校验失败'] }"
+              :label="t['基站编码']"
+            >
+              <a-input v-model="form.stationNum" />
+            </a-form-item>
+            <a-form-item field="stationIp" :label="t['基站IP']">
+              <a-auto-complete :data="IPData" v-model="form.stationIp" />
+            </a-form-item>
+            <a-form-item
+              field="mac"
+              :rules="{ required: true, message: tc['校验失败'] }"
+              :label="t['MAC地址']"
+            >
+              <a-auto-complete :data="MacData" v-model="form.mac" />
+            </a-form-item>
+            <a-form-item>
+              <a-button type="outline" html-type="submit">{{
+                t["确定"]
+              }}</a-button>
+            </a-form-item>
+          </a-form>
+        </a-col>
+      </a-row>
+    </a-modal>
+  </div>
+</template>
+
+<script setup lang="ts">
+import {
+  listStation,
+  delStation,
+  addStation,
+  updateStation,
+  getStationNews,
+} from "@/api/service/station/station";
+import useTableConfig from "@/hook/useTableConfig";
+import { onMounted, ref } from "vue";
+import InDelete from "../../components/InDelete.vue";
+import { columns, form, newStationColumns } from "./form";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
+import { getResult } from "@/utils/form";
+import { resetForm } from "@/utils/form";
+import { NewStation, Station } from "@/api/service/station/types";
+import { isOnline } from "@/data/system/status";
+const watchColumn = useTranslateTable("基站管理", columns);
+const newColumns = useTranslateTable("基站管理", newStationColumns);
+const t = translate("基站管理");
+const tc = translate("公共模块");
+const IPData = ["192.168.0.164"];
+const MacData = ["46:90:52:5D:32:1E"];
+const newStationList = ref<Array<NewStation>>();
+/**
+ * todo:编辑模块
+ *
+ * */
+const editItem = (item: Station) => {
+  form.value = {
+    ...item,
+    model: true,
+  };
+};
+/**
+ * todo:提交校验
+ *
+ * */
+const handleSubmit = async (val: any) => {
+  if (form.value.stationId) {
+    const res = await updateStation(form.value);
+    getResult(res, getList, form.value);
+  } else {
+    const res = await addStation(form.value);
+    getResult(res, getList, form.value);
+  }
+};
+/**
+ * todo:
+ *
+ * */
+const openModal = () => {
+  resetForm(form.value);
+  form.value.model = true;
+};
+const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
+  useTableConfig(columns);
+const tableData = ref([] as Array<Station>);
+
+function getList() {
+  listStation({
+    pageNum: tableConfig.value.current,
+    pageSize: tableConfig.value.pageSize,
+  }).then((res) => {
+    tableData.value = res.rows;
+    tableConfig.value.total = res.total;
+  });
+}
+
+function pageChange(index: number) {
+  tableConfig.value.current = index;
+  getList();
+}
+
+function delByIds() {
+  delStation(selectedKeys.value).then((res) => {
+    if (res.code === 200) {
+      getResult(res, getList, form.value);
+    }
+  });
+}
+getStationNews().then((res) => {
+  console.log(res);
+  newStationList.value = res.data;
+});
+onMounted(() => {
+  getList();
+});
+/**
+ * todo:
+ *
+ * */
+const selectNewStation = (item: NewStation) => {
+  form.value.stationIp = item.stationIp;
+  form.value.stationNum = item.stationNum;
+  form.value.mac = item.mac;
+};
+</script>
+
+<style lang="scss" scoped></style>

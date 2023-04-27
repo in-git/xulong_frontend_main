@@ -1,0 +1,15 @@
+export interface Goods {
+  goodsId: string;
+  goodsName: string;
+  barCode: string;
+  salesUnit: string;
+  retailPrice: number;
+  memberPrice: number;
+  salePrice: number;
+  qrcodeUrl:  string;
+  refreshTimes: string;
+  goodsPhoto:  string;
+  deptId: string;
+  createTime: string;
+  expands:  any; // 或具体定义 expends 的结构
+}

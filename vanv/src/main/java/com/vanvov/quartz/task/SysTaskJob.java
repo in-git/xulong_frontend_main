@@ -14,6 +14,7 @@ import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.modules.saas.service.IEptSaasMapService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
@@ -47,11 +48,9 @@ import java.util.concurrent.TimeUnit;
 public class SysTaskJob {
     private final IEptStationService stationService;
     private final IEptPriceTagService tagService;
-
+    private final IEptSaasMapService mapService;
     private final IEptSendQueueService queueService;
-
     private final RedisCacheService redisCacheService;
-
     private final MqttService mqttService;
 
     private final HashMap<String, JSONObject> files = new HashMap<>();
@@ -91,6 +90,7 @@ public class SysTaskJob {
             // 读取主题内容
             TagQueue topic = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + t.getQueueId());
             if (topic == null) {
+                log.error("Job TIMEOUT ERROR: {} NO_CACHE", t.getTagCode());
                 return;
             }
             // 标识超时
@@ -98,6 +98,8 @@ public class SysTaskJob {
             // 发送超时消息
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
                 log.info("Job TIMEOUT: {} 价签超时下发: {}", topic.getTagCode(), topic);
+            } else {
+                log.error("Job TIMEOUT ERROR: {} NOT_SEND", topic.getTagCode());
             }
         });
     }
@@ -145,7 +147,7 @@ public class SysTaskJob {
     /**
      * @param file 读取文件路径
      */
-    public synchronized void func(String file) {
+    public void func(String file) {
         if (StringUtils.isBlank(file)) return;
 
         if (!files.containsKey(file)) {
@@ -197,5 +199,12 @@ public class SysTaskJob {
                 }
             }
         }
+    }
+
+    /**
+     * 定时消息重推
+     */
+    public void notice() {
+        mapService.noticeRetry();
     }
 }

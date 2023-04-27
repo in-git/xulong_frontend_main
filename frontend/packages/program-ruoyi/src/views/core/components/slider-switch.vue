@@ -7,7 +7,7 @@
       :class="[{ active: active === item.value, mini }]"
       @click="change(item)"
     >
-      <div v-text="item.text" class="flex flex-s"></div>
+      <div v-text="t[item.text]" class="flex flex-s"></div>
     </li>
   </ul>
 </template>
@@ -17,8 +17,8 @@ export default {
   props: {
     /* 激活的颜色 */
     active: {},
-    /* 
-    列表 
+    /*
+    列表
     {
       text:"文本",
       value:"值类型"
@@ -33,10 +33,18 @@ export default {
       type: Boolean,
     },
   },
+  data() {
+    return {
+      t: null,
+    };
+  },
   methods: {
     change(item) {
       this.$emit("update:active", item.value);
     },
+  },
+  created() {
+    this.t = this.$t("公共模块");
   },
 };
 </script>

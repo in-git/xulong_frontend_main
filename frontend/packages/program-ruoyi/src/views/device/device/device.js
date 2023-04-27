@@ -160,7 +160,7 @@ export default {
         imageLoading: true,
         goods: {
           total: 0,
-          pageSize: 100,
+          pageSize: 10,
           pageNum: 1
         }
       },
@@ -403,6 +403,7 @@ export default {
     clickTplPreviewWithGoods(v) {
       this.binding.data.templateId = v.templateId
       this.binding.imageLoading = true
+      this.binding.goods.pageNum=1
       clickTplPreviewWithGoods({
         templateId: v.templateId,
         goodsId: this.binding.data.goodsId
@@ -420,6 +421,7 @@ export default {
     /* 选择商品,绑定商品 */
     selectGoods(row) {
       this.selectedGoods = row
+      this.binding.goods.pageNum=1
       updatePriceTag(this.binding.data).then((res) => {
         if (res.code === 200) {
           this.showBinding()
@@ -483,7 +485,7 @@ export default {
     listGoods() {
       listGoods({
         pageSize: 10,
-        pageNum:this.binding.goods.pageNum
+        pageNum: this.binding.goods.pageNum
       }).then((res) => {
         this.goodsList = []
         this.goodsList = res.rows
@@ -517,8 +519,10 @@ export default {
     },
     /* 获取对应尺寸的模板 */
     listTemplate(item) {
+      console.log(item);
       listTemplate({
-        pageSize: 100
+        pageSize: 500,
+        templateResolution: item.tagResolution
       }).then((res) => {
         this.template.list = []
         this.template.active = -1
@@ -526,6 +530,8 @@ export default {
           return (
             e.resolutionDesc === item.resolutionDesc &&
             item.resolutionHeight === e.resolutionHeight
+            &&
+            item.resolutionWidth === e.resolutionWidth
           )
         })
       })
@@ -635,6 +641,7 @@ export default {
       this.binding.data = item
       this.binding.show = true
       this.binding.preview = ''
+      this.binding.goods.pageNum=1
       /* 当未绑定商品信息 */
       if (!this.binding.data.goodsId) {
         this.showUnbind()

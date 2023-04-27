@@ -1,7 +1,10 @@
 package com.vanvov.modules.goods.goods.service.impl;
 
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.core.domain.entity.SysUser;
@@ -11,6 +14,7 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
@@ -22,14 +26,13 @@ import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsPriceUpdate;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -46,6 +49,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     private final IEptGoodsExpandService iEptGoodsExpandService;
 
     private final TokenService tokenService;
+
+    private final IModuleService iModuleService;
 
     /**
      * 商品 分页查询接口
@@ -83,7 +88,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
         Map<Long, EptGoodsExpand> mExpand = iEptGoodsExpandService.list(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goods.getGoodsId())).stream().collect(Collectors.toMap(EptGoodsExpand::getFieldId, t -> t, (t1, t2) -> t1));
 
-        LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0");
+        LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0").eq(EptGoodsField::getDeptId, obj.getDeptId());
         List<EptGoodsField> list = iEptGoodsFieldService.list(wrapper);
         goods.setExpands(list.stream().map(t -> {
             EptGoodsExpandVo vo = new EptGoodsExpandVo();
@@ -112,11 +117,10 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         if (vos.size() == 0) {
             throw new CustomException("goods.batch.price.barcode.notnull");
         }
-
         StringBuilder failure = new StringBuilder();
 
+        List<Long> tags = new ArrayList<>();
         int count = 0;
-
         for (EptGoodsPriceUpdate t : vos) {
             if (t.getRetailPrice() == null) {
                 failure.append("<br/>").append(MessageUtils.message("goods.batch.price.notfound", t.getBarCode())).append("、");
@@ -135,9 +139,12 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             eptGoods.setSalePrice(t.getSalePrice());
             if (!updateById(eptGoods)) {
                 failure.append("<br/>").append(MessageUtils.message("goods.batch.price.detail", eptGoods.getGoodsName())).append("、");
+            } else {
+                tags.addAll(iModuleService.relationTagList(EptPriceTag::getGoodsId, eptGoods.getGoodsId()).stream().map(EptPriceTag::getTagId).filter(Objects::nonNull).collect(Collectors.toList()));
             }
             count++;
         }
+        iModuleService.renderBachBind(tags.toArray(Long[]::new));
 
         String message = failure.toString();
         message = message.length() > 0 ? message.substring(0, message.length() - 1) : "";
@@ -155,9 +162,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
      * @param mFields 有效属性
      */
     private static List<EptGoodsExpand> map2GoodsExpand(long goodId, Map<String, String> expands, Map<String, Long> mFields) {
-
         List<EptGoodsExpand> expandList = new ArrayList<>();
-
         for (Map.Entry<String, String> entry : expands.entrySet()) {
             if (mFields.containsKey(entry.getKey())) {
                 EptGoodsExpand expand = new EptGoodsExpand();
@@ -167,7 +172,6 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 expandList.add(expand);
             }
         }
-
         return expandList;
     }
 
@@ -235,9 +239,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                     failure.append(MessageUtils.message("input.insert.err", vo.getGoodsName())).append("、");
                     continue;
                 }
-
                 count++;
-
                 // 新增扩展字段
                 if (vo.getExpands() != null) {
                     List<EptGoodsExpand> expandList = map2GoodsExpand(goods.getGoodsId(), vo.getExpands(), mFields);
@@ -247,16 +249,13 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 }
                 continue;
             }
-
             // 执行更新
             goods.setGoodsId(eptGoods.getGoodsId());
             goods.setUpdateBy(username);
             if (!updateById(goods)) {
                 failure.append(MessageUtils.message("input.update.err", vo.getGoodsName())).append("、");
             }
-
             update++;
-
             // 更新扩展字段
             if (vo.getExpands() != null) {
                 // 删除原有的扩展字段
@@ -267,14 +266,111 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 }
             }
         }
-
         String message = failure.toString();
         message = message.length() > 0 ? message.substring(0, message.length() - 1) : "";
 
         if ((list.size() - count - update) > 0) {
             throw new CustomException(MessageUtils.message("goods.batch.err", message));
         }
-
         return MessageUtils.message("goods.batch.success", count, update, count + update, message);
+    }
+
+    @GenParamValue(scope = true)
+    @Override
+    public Map<String, Object> saasGoodsList(EptGoodsVo vo, List<EptGoodsVo> list) {
+        Map<String, Object> res = new HashMap<>();
+        res.put("msg", "[]");
+        res.put("suc", "[]");
+        if (list == null || list.size() == 0) return res;
+        // 查询已经存在的数据
+        Set<String> hash = new HashSet<>(lambdaQuery().select(EptGoods::getBarCode).eq(EptGoods::getDeptId, vo.getDeptId()).list()).stream().map(EptGoods::getBarCode).collect(Collectors.toSet());
+        List<String> strings = new ArrayList<>();
+        List<EptGoodsVo> voList = new ArrayList<>();
+        // 写入数据
+        for (EptGoodsVo t : list) {
+            if (StringUtils.isBlank(t.getBarCode())) {
+                strings.add(t.getGoodsName() + ": barcode is null");
+                continue;
+            }
+            if (hash.contains(t.getBarCode())) {
+                strings.add(t.getGoodsName() + ": barcode already exists");
+                continue;
+            }
+            EptGoods eptGoods = CglibBeanCopierUtils.copyProperties(t, EptGoods.class);
+            eptGoods.setDeptId(vo.getDeptId());
+            try {
+                if (!save(eptGoods)) {
+                    strings.add(t.getGoodsName() + ": insert error");
+                    continue;
+                }
+                voList.add(CglibBeanCopierUtils.copyProperties(eptGoods, EptGoodsVo.class));
+
+                if (StringUtils.isNotBlank(t.getExtendParams())) {
+                    // 查询扩展字段
+                    Map<String, Long> mFields = iEptGoodsFieldService.lambdaQuery().eq(EptGoodsField::getDeptId, eptGoods.getDeptId()).list().stream().collect(Collectors.toMap(EptGoodsField::getFieldCode, EptGoodsField::getFieldId, (v1, v2) -> v1));
+                    if (mFields.size() == 0) continue;
+
+                    Long goodsId = eptGoods.getGoodsId();
+                    // 删除原有的扩展字段
+                    iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goodsId));
+                    try {
+                        Map<String, String> mHash = JSON.parseObject(t.getExtendParams(), new TypeReference<Map<String, String>>() {
+                        });
+                        List<EptGoodsExpand> mExpands = mHash.entrySet().stream().map(tt -> {
+                            EptGoodsExpand expand = new EptGoodsExpand();
+                            expand.setGoodsId(goodsId);
+                            expand.setFieldId(mFields.get(tt.getKey()));
+                            expand.setValue(tt.getValue());
+                            return expand;
+                        }).collect(Collectors.toList());
+                        iEptGoodsExpandService.saveBatch(mExpands);
+                    } catch (Exception ignored) {
+                    }
+                }
+            } catch (Exception e) {
+                strings.add(t.getGoodsName() + ": " + e.getMessage());
+            }
+        }
+        res.put("msg", strings);
+        res.put("suc", voList);
+        return res;
+    }
+
+    @GenParamValue(scope = true)
+    @Override
+    public Map<String, Object> saasGoodsPriceList(EptGoodsVo vo, List<EptGoodsVo> list) {
+        Map<String, Object> res = new HashMap<>();
+        res.put("msg", "[]");
+        res.put("suc", "[]");
+        if (list == null || list.size() == 0) return res;
+        List<String> strings = new ArrayList<>();
+        List<EptGoodsVo> voList = new ArrayList<>();
+        List<Long> tags = new ArrayList<>();
+        // 查询已经存在的数据
+        Set<Long> hash = new HashSet<>(lambdaQuery().select(EptGoods::getGoodsId).eq(EptGoods::getDeptId, vo.getDeptId()).list()).stream().map(EptGoods::getGoodsId).collect(Collectors.toSet());
+        for (EptGoodsVo t : list) {
+            if (!hash.contains(t.getGoodsId())) {
+                strings.add(t.getGoodsId() + ": NOT_EXISTS");
+                continue;
+            }
+            boolean retail = t.getRetailPrice() == null;
+            boolean member = t.getMemberPrice() == null;
+            boolean sale = t.getSalePrice() == null;
+            if (retail && member && sale) {
+                strings.add(t.getGoodsId() + ": PRICE_ALL_NULL");
+                continue;
+            }
+            LambdaUpdateChainWrapper<EptGoods> wrapper = lambdaUpdate().set(!retail, EptGoods::getRetailPrice, t.getRetailPrice()).set(!member, EptGoods::getMemberPrice, t.getMemberPrice()).set(!sale, EptGoods::getSalePrice, t.getSalePrice());
+            if (!wrapper.eq(EptGoods::getGoodsId, t.getGoodsId()).update()) {
+                strings.add(t.getGoodsId() + ": UPDATE_FAILED");
+            } else {
+                voList.add(t);
+                tags.addAll(iModuleService.relationTagList(EptPriceTag::getGoodsId, t.getGoodsId()).stream().map(EptPriceTag::getTagId).filter(Objects::nonNull).collect(Collectors.toList()));
+            }
+        }
+        iModuleService.renderBachBind(tags.toArray(Long[]::new));
+        res.put("msg", strings);
+        res.put("suc", voList);
+        return res;
     }
 }

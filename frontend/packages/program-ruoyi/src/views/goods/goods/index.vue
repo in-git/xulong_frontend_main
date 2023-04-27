@@ -10,36 +10,9 @@
       <el-form-item label="" prop="goodsName">
         <el-input
           v-model="queryParams.goodsName"
-          placeholder="请输入商品名称"
           clearable
           size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="" prop="barCode">
-        <el-input
-          v-model="queryParams.barCode"
-          :placeholder="t['请输入条形码']"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="" prop="salesUnit">
-        <el-input
-          v-model="queryParams.salesUnit"
-          placeholder="请输入计价单位"
-          clearable
-          size="small"
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="" prop="retailPrice">
-        <el-input
-          v-model="queryParams.retailPrice"
-          placeholder="请输入零售价"
-          clearable
-          size="small"
+          :placeholder="t['商品名称']"
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
@@ -238,18 +211,21 @@
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
       @pagination="getList"
+      :prev-text="tc['上一页']"
+      :next-text="tc['下一页']"
+      layout="prev, pager"
     />
 
     <!-- 添加或修改商品信息对话框 -->
     <el-dialog
       :title="title"
       :visible.sync="open"
-      width="600px"
+      width="700px"
       append-to-body
       :close-on-click-modal="false"
     >
       <el-form ref="form" :model="form" :rules="rules" label-width="85px">
-        <el-form-item label="商品图片" prop="remark">
+        <el-form-item :label="tc['商品图片']" prop="remark">
           <imageUpload
             :limit="1"
             v-model="form.goodsPhoto"
@@ -261,20 +237,12 @@
         <el-row>
           <el-col :span="12">
             <el-form-item :label="t['商品名称']" prop="goodsName">
-              <el-input
-                v-model="form.goodsName"
-                placeholder="请输入商品名称"
-                size="small"
-              />
+              <el-input v-model="form.goodsName" size="small" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item :label="t['条形码']" prop="barCode">
-              <el-input
-                v-model="form.barCode"
-                placeholder="请输入条形码"
-                size="small"
-              />
+              <el-input v-model="form.barCode" size="small" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -306,11 +274,7 @@
         </el-row>
 
         <el-form-item :label="t['二维码URL']" prop="qrcodeUrl">
-          <el-input
-            v-model="form.qrcodeUrl"
-            placeholder="请输入二维码URL"
-            size="small"
-          />
+          <el-input v-model="form.qrcodeUrl" size="small" />
         </el-form-item>
 
         <!-- 动态生成 v-if="item.status == '0'" -->
@@ -321,18 +285,16 @@
               :key="item.fieldCode"
               :prop="item.fieldCode"
             >
-              <el-input
-                v-model="item.value"
-                :placeholder="'请输入' + item.fieldName"
-                size="small"
-              ></el-input>
+              <el-input v-model="item.value" size="small"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">确 定</el-button>
-        <el-button @click="cancel('f')">取 消</el-button>
+        <el-button type="primary" @click="submitForm">{{
+          tc["确定"]
+        }}</el-button>
+        <el-button @click="cancel('f')">{{ tc["取消"] }}</el-button>
       </div>
     </el-dialog>
     <!--导入商品信息-->
@@ -640,7 +602,6 @@ export default {
       // });
       this.reset();
       this.open = true;
-      this.title = "添加";
     },
     /** 修改按钮操作 */
     handleUpdate(row) {

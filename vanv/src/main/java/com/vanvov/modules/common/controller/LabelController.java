@@ -1,0 +1,151 @@
+package com.vanvov.modules.common.controller;
+
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
+import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.Constants;
+import com.vanvov.common.enums.OnlineStatus;
+import com.vanvov.common.utils.paint.ImageDrawUtils;
+import com.vanvov.modules.common.domain.EptAttribute;
+import com.vanvov.modules.common.domain.EptCanvas;
+import com.vanvov.modules.common.domain.EptTemplateJson;
+import com.vanvov.modules.common.service.IModuleService;
+import com.vanvov.modules.common.utils.FileUtils;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.imageio.ImageIO;
+import javax.servlet.http.HttpServletResponse;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.time.LocalDateTime;
+
+/**
+ * @author HuangYongLang
+ * @version 1.0
+ * @description
+ * @date 2023/4/10
+ */
+@Slf4j
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RestController
+@RequestMapping("/v2/sunlux/esl/item")
+public class LabelController {
+    private final IEptPriceTagService iEptPriceTagService;
+
+    private final IModuleService moduleService;
+
+    @GetMapping(value = "fetch")
+    public void fetch(HttpServletResponse resp, @RequestParam("appid") String id, @RequestParam("clientid") String client, @RequestParam("nlast") Integer nlast, Long ts, @RequestParam("sign") String sign) throws IOException {
+        JSONObject object = new JSONObject();
+        object.put("State", "Done");
+        object.put("Message", "GET SUCCESS");
+        object.put("Number", "");
+        object.put("Level", 0);
+        object.put("ErrorColumn", null);
+
+        JSONObject data = new JSONObject();
+        data.put("Id", "D5E7D1A9BBE1");
+        data.put("ItemCode", "D5E7D1A9BBE1");
+        data.put("ItemName", "RGB LCD Demo");
+        data.put("Nlast", nlast);
+        iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagCode, id).update();
+        EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, id).one();
+        if (tag != null && !tag.getNLast().equals(nlast)) {
+
+            EptTemplateJson template = moduleService.readCacheTemplate(tag.getTemplateId());
+            EptCanvas canvas = template.getStage();
+            // 读取视频控件
+            EptAttribute attr = template.getAttributes().stream().filter(t -> "video".equals(t.getType())).findFirst().orElse(null);
+            int offsetY = 0;
+            String iUrl = tag.getImgSrc();
+            String[] strings = iUrl.split("/");
+            String pictureName = strings[strings.length - 1];
+            int bgHeight = canvas.getHeight();
+            // 有视频
+            JSONObject video = new JSONObject();
+            // 读取宽高Y轴坐标，截取图片
+            if (attr != null) {
+                // 底边
+                int bottom = attr.getY() + attr.getHeight();
+                // 底边距
+                int mBottom = canvas.getHeight() - bottom;
+                int height = attr.getY();
+                // 裁剪顶部
+                if (attr.getY() < mBottom) {
+                    offsetY = bottom;
+                    height = mBottom;
+                    bgHeight = bgHeight - bottom;
+                } else {
+                    bgHeight = attr.getY();
+                }
+                // 读取图片
+                BufferedImage image = ImageIO.read(new File(VanvConfig.getTemplateTagPath() + "/" + pictureName));
+                BufferedImage cache = new BufferedImage(image.getWidth(), height, BufferedImage.TYPE_INT_RGB);
+                for (int i = 0; i < cache.getWidth(); i++) {
+                    for (int j = 0; j < cache.getHeight(); j++) {
+                        int rgb = image.getRGB(i, j + offsetY);
+                        cache.setRGB(i, j, rgb);
+                    }
+                }
+                iUrl = iUrl.replace(pictureName, "CUT_" + pictureName);
+                pictureName = "CUT_" + pictureName;
+                ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getTemplateTagPath() + "/" + pictureName));
+                // 原地址
+                String vUrl = attr.getImg();
+                String[] vStrings = vUrl.split("/");
+                String filename = FileUtils.prefixName(vStrings[vStrings.length - 1]) + ".mp4";
+                //重新定向视频地址
+                vUrl = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile()) + "/" + filename;
+                // 新地址
+                video.put("X", attr.getX());
+                video.put("Y", attr.getY());
+                video.put("Width", attr.getWidth());
+                video.put("Height", attr.getHeight());
+
+                JSONArray videoList = new JSONArray();
+                JSONObject t = new JSONObject();
+                t.put("VideoNo", 1);
+                t.put("VideoUrl", vUrl);
+                t.put("VideoName", vStrings[vStrings.length - 1]);
+                t.put("VideoMD5", "");
+                videoList.add(t);
+
+                video.put("VideoList", videoList);
+                data.put("LabelVideo", video);
+            }
+            JSONObject picture = new JSONObject();
+            picture.put("X", 0);
+            picture.put("Y", offsetY);
+            picture.put("Width", canvas.getWidth());
+            picture.put("Height", bgHeight);
+
+
+            picture.put("PictureUrl", iUrl);
+            picture.put("PictureName", pictureName);
+            picture.put("PictureMD5", "");
+            data.put("LabelPicture", picture);
+            data.put("Nlast", tag.getNLast());
+
+        }
+        object.put("Data", data.toJSONString());
+
+        byte[] bytes = JSON.toJSONBytes(object);
+        resp.reset();
+        resp.addHeader("Content-Length", "" + bytes.length);
+        resp.setHeader("Connection", "keep-alive");
+        resp.setContentType("application/octet-stream;charset=UTF-8");
+        resp.getOutputStream().write(bytes);
+
+        log.info("{},{},{},{},{},{}", ts, sign, id, client, nlast, object);
+    }
+}

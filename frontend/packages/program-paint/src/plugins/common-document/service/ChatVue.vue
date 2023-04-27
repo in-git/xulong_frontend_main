@@ -1,7 +1,7 @@
 <template>
   <div class="chat-room h-100 flex flex-col gr-2">
     <div
-      class="text-bold flex justify-between align-center chat-title py-2 px-16"
+      class="text-bold flex justify-between align-center chat-title py-4 px-16"
     >
       <div>
         <x-icon name="person" size="16px" class="mr-2"></x-icon>
@@ -61,13 +61,13 @@
               {{ item.content }}
             </div>
             <!-- 图片 -->
-            <div v-if="item.type == MessageType.IMAGE" class="flex flex-s py-2">
+            <div v-if="item.type == MessageType.IMAGE" class="flex flex-s py-4">
               <img draggable="true" :src="item.content" alt="" width="100" />
             </div>
             <!-- JSON -->
             <div
               v-if="item.type == MessageType.JSON"
-              class="flex flex-s py-2"
+              class="flex flex-s py-4"
               draggable="true"
               @dragstart="dragstart(item)"
             >
@@ -81,7 +81,7 @@
       </div>
     </div>
     <!-- 输入框 -->
-    <div class="chat-input flex align-center py-2">
+    <div class="chat-input flex align-center py-4">
       <div class="flex-1 relative">
         <input
           type="text"
@@ -120,11 +120,11 @@ import {
   updateFile,
 } from "@/api/service/utils";
 import { RedisEnum } from "@/data/system/redis.enum";
-import { toast } from "@/plugins/toast";
-import { getNickname } from "@/store/utils/user";
+import { getNickname } from '@/store/modules/user/utils';
 import { isJson, useUploadFile } from "@/utils/file";
 import { isImage } from "@/utils/reg";
 import { copyText, formatDate } from "@/utils/utils";
+import { Message } from '@arco-design/web-vue';
 import { nextTick, onMounted, onUnmounted, ref } from "vue";
 enum MessageType {
   TEXT = "TEXT",
@@ -137,7 +137,7 @@ enum MessageType {
  * */
 const copy = (text: string) => {
   copyText(text);
-  toast("成功复制");
+ Message.success("成功复制")
 };
 /**
  * todo: 添加消息

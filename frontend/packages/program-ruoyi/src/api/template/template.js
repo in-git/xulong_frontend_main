@@ -2,6 +2,7 @@ import request from "@/utils/request";
 
 // 查询模板管理列表
 export function listTemplate(query) {
+  console.log(query,'==============');
   return request({
     url: "/template/template/list",
     method: "get",
@@ -53,14 +54,14 @@ export function getTemplate(id) {
 }
 
 
-// // 新增模板管理
-// export function addTpl(data) {
-//   return request({
-//     url: "/template/template/addTpl",
-//     method: "post",
-//     data: data,
-//   });
-// }
+// 新增模板管理
+export function addTpl(data) {
+  return request({
+    url: "/template/template/addTpl",
+    method: "post",
+    data: data,
+  });
+}
 
 // 新增模板管理
 export function saveTpl(data) {

@@ -144,7 +144,7 @@
         v-if="columns[5].visible"
       >
         <template slot-scope="scope">
-          <span>{{ tc[statusList[scope.row.status]] }}</span>
+          <span>{{ t[statusList[scope.row.status]] }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -219,6 +219,9 @@
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
       @pagination="getList"
+      :prev-text="tc['上一页']"
+      :next-text="tc['下一页']"
+      layout="prev, pager"
     />
 
     <!-- 添加或修改基站管理对话框 -->

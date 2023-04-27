@@ -25,6 +25,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * @description: 基站连接后按间隔 10s 周期上报
@@ -87,7 +88,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         tags.forEach(t -> {
             // 队列状态更新
             if (tCount > 0) {
-                EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getPacketSn, t.getPacketSn() - 1).eq(EptSendQueue::getDeptId, deptId).apply("tag_code REGEXP '^([0-9]{8}){0,1}" + t.getTagCode() + "$'").one();
+                EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getPacketSn, t.getPacketSn() - 1).eq(EptSendQueue::getDeptId, deptId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING).apply("tag_code REGEXP '^([0-9]{8}){0,1}" + t.getTagCode() + "$'").one();
                 if (queue != null) {
                     // 设置为已更新
                     if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
@@ -101,45 +102,43 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                 }
             }
             // 价签状态变更
-            EptPriceTag tag = priceTagService.lambdaQuery().select(EptPriceTag::getStationId, EptPriceTag::getTagId, EptPriceTag::getRssi, EptPriceTag::getBindMode).eq(EptPriceTag::getDeptId, deptId).apply("tag_code REGEXP '^([0-9]{8}){0,1}" + t.getTagCode() + "$'").one();
-            if (tag != null) {
-                Long id = tag.getTagId();
-                // 更换信号强度更高的基站
-                boolean mode = "0".equals(tag.getBindMode()) && (tag.getRssi() < t.getRssi()) && (!stationId.equals(tag.getStationId()));
-                if (mode) {
-                    String sNum = stationService.lambdaQuery().select(EptStation::getStationNum).eq(EptStation::getStationId, tag.getStationId()).oneOpt().map(EptStation::getStationNum).orElse("未知");
-                    log.info("{} 基站变更 {}:{} --> {}:{}", t.getTagCode(), sNum, tag.getRssi(), stationNum, t.getRssi());
-                }
-                // 更新价签在线状态
-                LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate().set(mode, EptPriceTag::getStationId, stationId).set(EptPriceTag::getRssi, t.getRssi()).set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
-                // 电量+温度+功率+速率
-                if ("1".equals(t.getFlag())) {
-                    // 电量
-                    Integer soc = t.getValue0();
-                    // 温度
-                    Integer centigrade = t.getValue1();
-                    // 功率
-                    Integer power = t.getValue2();
-                    // 速率
-                    Integer rate = t.getValue3();
-                    wrapper.set(soc != null, EptPriceTag::getSoc, soc).set(centigrade != null, EptPriceTag::getCentigrade, centigrade).set(power != null, EptPriceTag::getPower, power).set(rate != null, EptPriceTag::getRate, rate).update();
-                    return;
-                }
-                // 固件版本
-                if ("2".equals(t.getFlag())) {
-                    if (t.getValue0() > 0) return;
-                    String fwVersion = String.format("%d.%d.%d", t.getValue1(), t.getValue2(), t.getValue3());
-                    wrapper.set(EptPriceTag::getFwVersion, fwVersion).update();
-                    return;
-                }
-                // 屏参数（尺寸+IC+颜色+温度）
-                if ("3".equals(t.getFlag())) {
-                    log.debug("屏参数: {}", tags);
-                    return;
-                }
-                // 硬件参数（IC+NFC+灯颜色）
-                if ("4".equals(t.getFlag())) {
-                    log.debug("硬件参数: {}", tags);
+            List<EptPriceTag> tagList = priceTagService.lambdaQuery().select(EptPriceTag::getStationId, EptPriceTag::getTagId, EptPriceTag::getRssi, EptPriceTag::getBindMode).eq(EptPriceTag::getDeptId, deptId).apply("tag_code REGEXP '^([0-9]{8}){0,1}" + t.getTagCode() + "$'").list();
+
+            if (tagList != null && tagList.size() > 0) {
+                for (EptPriceTag tag : tagList) {
+                    Long id = tag.getTagId();
+                    // 更换信号强度更高的基站
+                    boolean auto = "0".equals(tag.getBindMode()) && (tag.getRssi() < t.getRssi()) && (!stationId.equals(tag.getStationId()));
+                    if (auto) {
+                        String sNum = stationService.lambdaQuery().select(EptStation::getStationNum).eq(EptStation::getStationId, tag.getStationId()).oneOpt().map(EptStation::getStationNum).orElse("未知");
+                        log.info("{} 基站变更 {}:{} --> {}:{}", t.getTagCode(), sNum, tag.getRssi(), stationNum, t.getRssi());
+                    }
+                    // 修改状态
+                    boolean modify = auto || Objects.equals(stationId, tag.getStationId());
+                    LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate().set(auto, EptPriceTag::getStationId, stationId).set(modify, EptPriceTag::getRssi, t.getRssi()).set(modify, EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
+                    // 电量+温度+功率+速率
+                    if ("1".equals(t.getFlag())) {
+                        // 电量
+                        Integer soc = t.getValue0();
+                        // 温度
+                        Integer centigrade = t.getValue1();
+                        // 功率
+                        Integer power = t.getValue2();
+                        // 速率
+                        Integer rate = t.getValue3();
+                        wrapper.set(soc != null, EptPriceTag::getSoc, soc).set(centigrade != null, EptPriceTag::getCentigrade, centigrade).set(power != null, EptPriceTag::getPower, power).set(rate != null, EptPriceTag::getRate, rate);
+                    } else if ("2".equals(t.getFlag())) {// 固件版本
+                        if (t.getValue0() > 0) {
+                            return;
+                        }
+                        String fwVersion = String.format("%d.%d.%d", t.getValue1(), t.getValue2(), t.getValue3());
+                        wrapper.set(EptPriceTag::getFwVersion, fwVersion);
+                    } else if ("3".equals(t.getFlag())) {// 屏参数（尺寸+IC+颜色+温度）
+                        log.debug("屏参数: {}", tags);
+                    } else if ("4".equals(t.getFlag())) {// 硬件参数（IC+NFC+灯颜色）
+                        log.debug("硬件参数: {}", tags);
+                    }
+                    wrapper.update();
                 }
             }
             // 更新下发次数

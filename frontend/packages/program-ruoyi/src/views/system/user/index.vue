@@ -276,6 +276,9 @@
           :page.sync="queryParams.pageNum"
           :limit.sync="queryParams.pageSize"
           @pagination="getList"
+          :prev-text="tc['上一页']"
+          :next-text="tc['下一页']"
+          layout="prev, pager"
         />
       </el-col>
     </el-row>
@@ -292,26 +295,19 @@
         <el-row>
           <el-col :span="12">
             <el-form-item :label="t['姓名']" prop="nickName">
-              <el-input v-model="form.nickName" placeholder="请输入姓名" />
+              <el-input v-model="form.nickName" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item :label="t['职位']" prop="position">
-              <el-input v-model="form.position" placeholder="请输入职位" />
+              <el-input v-model="form.position" />
             </el-form-item>
-            <!--<el-form-item label="归属组织" prop="deptId">
-              <treeselect v-model="form.deptId" :options="deptOptions" :show-count="true" placeholder="请选择归属组织" />
-            </el-form-item>-->
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="12">
             <el-form-item :label="t['邮箱']" prop="email">
-              <el-input
-                v-model="form.email"
-                :placeholder="t['请输入邮箱']"
-                maxlength="50"
-              />
+              <el-input v-model="form.email" maxlength="50" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -320,31 +316,18 @@
               :label="t['手机号']"
               prop="userName"
             >
-              <el-input
-                v-model="form.userName"
-                :placeholder="t['请输入手机号码']"
-                maxlength="11"
-              />
+              <el-input v-model="form.userName" maxlength="11" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
-          <!--<el-col :span="12">
-            <el-form-item v-if="form.userId == undefined" label="用户名称" prop="userName">
-              <el-input v-model="form.userName" placeholder="请输入用户名称" />
-            </el-form-item>
-          </el-col>-->
           <el-col :span="12">
             <el-form-item
               v-if="form.userId == undefined"
               :label="t['密码']"
               prop="password"
             >
-              <el-input
-                v-model="form.password"
-                :placeholder="t['请输入用户密码']"
-                type="password"
-              />
+              <el-input v-model="form.password" type="password" />
             </el-form-item>
           </el-col>
           <!--        </el-row>
@@ -368,8 +351,8 @@
                   v-for="dict in statusOptions"
                   :key="dict.dictValue"
                   :label="dict.dictValue"
-                  >{{ dict.dictLabel }}</el-radio
-                >
+                  >{{ t[dict.dictLabel] }}
+                </el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
@@ -380,7 +363,6 @@
               <el-select
                 v-model="form.roleIds"
                 multiple
-                :placeholder="t['请选择']"
                 style="width: 100%"
               >
                 <el-option
@@ -407,9 +389,9 @@
         </el-row>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">{{
-          tc["确定"]
-        }}</el-button>
+        <el-button type="primary" @click="submitForm">
+          {{ tc["确定"] }}
+        </el-button>
         <el-button @click="cancel">{{ tc["取消"] }}</el-button>
       </div>
     </el-dialog>
@@ -705,7 +687,6 @@ export default {
       getUser().then((response) => {
         this.roleOptions = response.data.roles;
         this.open = true;
-        this.title = "添加用户";
         this.form.password = this.initPassword;
       });
     },

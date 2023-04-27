@@ -2,18 +2,29 @@
   <div class="container-layout flex flex-col relative">
     <HeaderVue />
     <div class="flex w-100 h-100 flex-1 gc-4">
-      <!-- 边栏区 -->
-      <SidebarVue
-        :style="{ width: leftFlex + 'px' }"
-        v-model:leftFlex="leftFlex"
-      />
-      <!-- 内容区 -->
-      <ContentVue class="flex-1" />
-      <!-- 属性=区 -->
-      <PropsVue
-        :style="{ width: rightFlex + 'px' }"
-        v-model:rightFlex="rightFlex"
-      />
+      <a-split v-model:size="left" class="w-100" :max="400" :min="300">
+        <template #first>
+          <!-- 边栏区 -->
+          <SidebarVue />
+        </template>
+        <template #second>
+          <a-split
+            v-model:size="right"
+            class="w-100 h-100 relative"
+            :max="1200"
+            :min="800"
+          >
+            <template #first>
+              <!-- 图层区域 -->
+              <ContentVue class="h-100" />
+            </template>
+            <template #second>
+              <!-- 属性区 -->
+              <PropsVue />
+            </template>
+          </a-split>
+        </template>
+      </a-split>
       <!-- <ShapeTools /> -->
       <PreviewVue v-if="showPreview" />
       <!-- 登陆区 -->
@@ -37,18 +48,43 @@ import LoginVue from "./LoginVue.vue";
 import PluginVue from "./PluginVue.vue";
 import { showNotepad } from "@/plugins/notepad";
 import { tips } from "@/data/system/tips";
-import { initNickname, loadResolution, loadTemplate } from "./init";
+import { initNickname, loadResolution, resolutionlist } from "./init";
 import { toggleTips } from "@/store/modules/system/system.utils";
 import { systemStore } from "@/store/modules/system/system";
 import { storeToRefs } from "pinia";
+import { getTemplate } from "@/api/service/template/template";
+import { shapeList } from "@/data/bus/shapes";
+import { stageConfig, setStageSize, setStageInfo } from "@/data/bus/stage";
+import { fullscreenLoading } from "@/plugins/fullscreen-loading";
+import { useRoute } from "vue-router";
+
+const left = ref(0.2);
+const right = ref(0.8);
+const router = useRoute();
+const loadTemplate = async () => {
+  const id = router.query.id as string;
+  /* 如果存在模板就加载模板，否则加载本地模板 */
+  if (id) {
+    var templateInfo = await getTemplate(id);
+    var { templateData } = templateInfo.data;
+    shapeList.value = JSON.parse(templateData).templateList;
+    stageConfig.value = JSON.parse(templateData).stage;
+    stageConfig.value.id = id;
+  } else {
+    /* 加载本地模板 */
+    if (resolutionlist.value.length === 0) return;
+    var { width, height, scale, resolutionId } = resolutionlist.value[0];
+    setStageSize(width, height, Number(scale));
+    setStageInfo(resolutionId);
+  }
+  fullscreenLoading.value = false;
+};
 onMounted(async () => {
   initNickname();
   /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
   await loadResolution();
   loadTemplate();
 });
-const leftFlex = ref(300);
-const rightFlex = ref(300);
 
 if (storeToRefs(systemStore()).showTips.value) {
   showNotepad("快捷键提示", tips);

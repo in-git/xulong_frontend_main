@@ -1,0 +1,85 @@
+import http from "@/api/config/http";
+import {
+  IQueryParams,
+  IResponse,
+  ITableResponse,
+} from "@/interface/http/IAxios";
+import { Tag } from "./types";
+
+// 查询价签管理列表
+export function listPriceTag(
+  query?: IQueryParams
+): Promise<ITableResponse<Tag>> {
+  return http.request({
+    url: "/priceTag/priceTag/list",
+    method: "get",
+    params: query,
+  });
+}
+// 删除价签管理
+export function delPriceTag(tagId: Array<string>): Promise<IResponse<Tag>> {
+  return http.request({
+    url: "/priceTag/priceTag/" + tagId,
+    method: "delete",
+  });
+}
+// 修改价签管理
+export function updatePriceTag(data: Partial<Tag>) {
+  return http.request({
+    url: "/priceTag/priceTag",
+    method: "put",
+    data,
+  });
+}
+// 新增价签管理
+export function addPriceTag(data: Tag) {
+  return http.request({
+    url: "/priceTag/priceTag",
+    method: "post",
+    data,
+  });
+}
+type Firmware = {
+  resolutionId: string;
+  version: string;
+};
+
+type VersionType = {
+  tags: string[];
+  firmware: Firmware;
+};
+/* 硬件升级 */
+export function upgradeVersion(data: VersionType) {
+  return http.request({
+    url: "/firmware/firmware/upgrade",
+    method: "post",
+    data,
+  });
+}
+/* 硬件升级 */
+export function upgradeFirmware(data: { tags: Array<string> }) {
+  return http.request({
+    url: "/firmware/firmware/upgrade",
+    method: "post",
+    data,
+  });
+}
+/* 硬件升级 */
+export function listFw(resolutionId: string) {
+  return http.request({
+    url: "/firmware/firmware/listFw?resolutionId=" + resolutionId,
+    method: "get",
+  });
+}
+// 批量绑定模板接口
+export function light(query: {
+  times: number;
+  color: string;
+  tagCode: string;
+}) {
+  return http.request({
+    url: "priceTag/priceTag/light",
+    method: "get",
+    params: query,
+  });
+}

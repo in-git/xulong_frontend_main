@@ -73,7 +73,7 @@ public class StartManager implements CommandLineRunner {
         File file = new File(VanvConfig.getLanguagePath() + "/language.json");
         if (!file.isFile() || !file.exists()) {
             // 初始化语言
-            Resource resource = new ClassPathResource("翻译文件.xlsx");
+            Resource resource = new ClassPathResource("NEW_LANGUAGE_FILE.xlsx");
             homeService.parseLanguage(resource.getInputStream());
         }
     }

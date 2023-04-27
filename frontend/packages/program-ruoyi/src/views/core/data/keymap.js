@@ -7,180 +7,175 @@ import {
   setUndo,
   deleteSelectedShapes,
   setSelectedGroup,
-  resetSelectedGroup,
-  setById,
-} from "../mixin/store";
-import { uuid } from "../mixin/utils";
-import { closePreview, openPreview, togglePreview } from "../mixin/addon.store";
-import { getById } from "../mixin/store.utils";
+  resetSelectedGroup
+} from '../mixin/store'
+import { uuid } from '../mixin/utils'
+import { closePreview, openPreview } from '../mixin/addon.store'
+import { getById } from '../mixin/store.utils'
 
 export function keyMap() {
   return {
     space: {
       keydown: () => {
-        setStage.call(this, { draggable: true });
+        setStage.call(this, { draggable: true })
       },
       keyup: () => {
-        setStage.call(this, { draggable: false });
+        setStage.call(this, { draggable: false })
       },
-      desc: "拖拽画布移动",
-      keys: ["空格"],
+      desc: '拖拽画布移动',
+      keys: ['空格']
     },
     esc: {
       keydown: () => {},
       keyup: () => {
-        setStage.call(this, { draggable: false });
-        closePreview.call(this);
+        setStage.call(this, { draggable: false })
+        closePreview.call(this)
       },
-      desc: "长按取消各种弹窗",
-      keys: ["esc"],
+      desc: '长按取消各种弹窗',
+      keys: ['esc']
     },
-    "shift+a": {
+    'shift+a': {
       keydown: () => {
         setShapeConfig.call(this, {
-          axis: "x",
-        });
+          axis: 'x'
+        })
       },
-      desc: "长按横轴移动",
-      keys: ["shift", "a"],
+      desc: '长按横轴移动',
+      keys: ['shift', 'a']
     },
-    "shift+s": {
+    'shift+s': {
       keydown: () => {
         setShapeConfig.call(this, {
-          axis: "y",
-        });
+          axis: 'y'
+        })
       },
-      desc: "长按竖轴移动",
-      keys: ["shift", "s"],
+      desc: '长按竖轴移动',
+      keys: ['shift', 's']
     },
     /* 复制 */
-    "ctrl+c": {
+    'ctrl+c': {
       keydown: () => {
-        copyShape.call(this);
+        copyShape.call(this)
       },
-      desc: "复制并粘贴图形",
-      keys: ["ctrl", "c"],
+      desc: '复制并粘贴图形',
+      keys: ['ctrl', 'c']
     },
-    "ctrl+x": {
+    'ctrl+x': {
       keydown: () => {
-        deleteCurrentShape.call(this);
+        deleteCurrentShape.call(this)
       },
-      desc: "剪切当前图形",
-      keys: ["ctrl", "x"],
+      desc: '剪切当前图形',
+      keys: ['ctrl', 'x']
     },
-    "ctrl+v": {
+    'ctrl+v': {
       keydown: (evt) => {
         // copyShape.call(this);
-        var input = document.createElement("input");
-        document.body.append(input);
-        input.addEventListener("paste", (e) => {
-          const clipboardData =
-            e?.clipboardData || e.originalEvent?.clipboardData;
-        });
-        input.focus();
-        document.execCommand("paste");
-        input?.dispatchEvent(new Event("paste", { bubbles: true }));
+        var input = document.createElement('input')
+        document.body.append(input)
+        input.focus()
+        document.execCommand('paste')
+        input?.dispatchEvent(new Event('paste', { bubbles: true }))
       },
-      desc: "粘贴图形",
-      keys: ["ctrl", "v"],
+      desc: '粘贴图形',
+      keys: ['ctrl', 'v']
     },
     /* 撤销 */
-    "ctrl+z": {
+    'ctrl+z': {
       keydown: () => {
-        setUndo.call(this);
+        setUndo.call(this)
       },
-      desc: "撤销",
-      keys: ["ctrl", "z"],
+      desc: '撤销',
+      keys: ['ctrl', 'z']
     },
-    "ctrl+shift+z": {
+    'ctrl+shift+z': {
       keydown: () => {
-        setRedo.call(this);
+        setRedo.call(this)
       },
-      desc: "反撤销",
-      keys: ["ctrl", "shift", "z"],
+      desc: '反撤销',
+      keys: ['ctrl', 'shift', 'z']
     },
     /* 删除 */
     delete: {
       /* 删除框选中的图形 */
       keydown: () => {
         if (this.selectedGroup.list.length > 0) {
-          deleteSelectedShapes.call(this);
+          deleteSelectedShapes.call(this)
           setSelectedGroup.call(this, {
-            show: false,
-          });
+            show: false
+          })
         } else {
           /* 删除单个激活的图形 */
-          deleteCurrentShape.call(this);
+          deleteCurrentShape.call(this)
         }
-        resetSelectedGroup.call(this);
+        resetSelectedGroup.call(this)
       },
-      desc: "删除选中的图案",
-      keys: ["delete"],
+      desc: '删除选中的图案',
+      keys: ['delete']
     },
     /* 箭头移动 */
     left: {
       keydown: () => {
-        move.call(this, "x", -1);
+        move.call(this, 'x', -1)
       },
-      desc: "图形左移",
-      keys: ["←"],
+      desc: '图形左移',
+      keys: ['←']
     },
     right: {
       keydown: () => {
-        move.call(this, "x", 1);
+        move.call(this, 'x', 1)
       },
-      desc: "图形右移",
-      keys: ["→"],
+      desc: '图形右移',
+      keys: ['→']
     },
     up: {
       keydown: () => {
-        move.call(this, "y", -1);
+        move.call(this, 'y', -1)
       },
-      desc: "图形上移",
-      keys: ["↑"],
+      desc: '图形上移',
+      keys: ['↑']
     },
     down: {
       keydown: () => {
-        move.call(this, "y", 1);
+        move.call(this, 'y', 1)
       },
-      desc: "图形下移",
-      keys: ["↓"],
+      desc: '图形下移',
+      keys: ['↓']
     },
-    "ctrl+s": {
+    'ctrl+s': {
       keydown: () => {
-        openPreview.call(this);
-      },
+        openPreview.call(this)
+      }
     },
-    "ctrl+a": {
-      keydown: () => {},
-    },
-  };
+    'ctrl+a': {
+      keydown: () => {}
+    }
+  }
 }
 export default {
   computed: {
     keyMap() {
-      return keyMap.call(this);
-    },
-  },
-};
+      return keyMap.call(this)
+    }
+  }
+}
 function copyShape() {
-  if (!this.id) return;
+  if (!this.id) return
   else {
-    var item = getById.call(this, this.id);
-    var newItem = JSON.parse(JSON.stringify(item));
-    newItem.id = uuid();
-    newItem.x += 5;
-    newItem.y += 5;
-    add.call(this, newItem);
+    var item = getById.call(this, this.id)
+    var newItem = JSON.parse(JSON.stringify(item))
+    newItem.id = uuid()
+    newItem.x += 5
+    newItem.y += 5
+    add.call(this, newItem)
   }
 }
 
 /* 根据方向[direction]移动 [step] */
 function move(direction, step) {
   if (this.id) {
-    var item = getById.call(this, this.id);
+    var item = getById.call(this, this.id)
     setShapeConfig.call(this, {
-      [direction]: item[direction] + step,
-    });
+      [direction]: item[direction] + step
+    })
   }
 }

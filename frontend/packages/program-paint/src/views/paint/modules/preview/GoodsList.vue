@@ -1,23 +1,16 @@
 <template>
   <div class="goods-list flex flex-col">
     <div
-      class="py-2 text-666 border-bottom sticky-top header flex justify-between px-16"
+      class="py-4 text-666 border-bottom sticky-top header flex justify-between px-16"
     >
       <div class="flex align-center">
         <x-icon name="list"></x-icon>
         <span>商品列表[{{ goods.total }}]</span>
       </div>
-      <div>
-        <x-icon
-          name="arrow-left-right"
-          pointer
-          v-tooltip.left="'随机'"
-        ></x-icon>
-      </div>
     </div>
     <ul class="mt-8 list-container px-16 flex-1">
       <li
-        class="px-16 mb-1"
+        class="px-16 mb-4 py-2"
         v-for="item in goods.list"
         :class="{ active: active == item }"
         @click="selectItem(item)"
@@ -33,12 +26,12 @@
 </template>
 
 <script setup lang="ts">
-import { listGoods } from "@/api/service/goods";
 import { previewTpl } from "@/api/service/template/template";
 import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import { onMounted, ref } from "vue";
 import { previewImageSrc } from "./bus";
+import { listGoods } from '@/api/service/goods/goods';
 var goods = ref({
   list: [] as any,
   total: 0,
@@ -80,7 +73,6 @@ const selectItem = async (item: any) => {
   }
   li {
     line-height: $item-height;
-    height: $item-height;
     border-radius: 4px;
     cursor: pointer;
     &:hover {

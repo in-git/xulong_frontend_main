@@ -1,22 +1,23 @@
 <template>
   <div>
-    <x-collapse expand title="专有配置">
-      <div class="px-16">
-        <x-list-item>
-          <textarea
-            @keydown.enter="setSrc"
-            v-model="src"
-            placeholder="输入图片地址,按enter确认"
-            class="p-2"
-            v-noPaste
-          ></textarea>
-        </x-list-item>
-        <x-list-item class="justify-between flex align-center">
+    <x-collapse expand title="私有配置">
+      <div>
+        <a-textarea
+          :autoSize="false"
+          allowClear
+          @keydown.enter="setSrc"
+          v-model="src"
+        ></a-textarea>
+        <div class="justify-between flex align-center">
           <x-checkbox
             @onChange="showSource"
             title="原图"
             v-model:value="source"
           ></x-checkbox>
+          <!-- <a-checkbox
+            @change="showSource"
+            v-model="source"
+          >原图</a-checkbox> -->
 
           <div v-if="!source">
             <label class="inline-flex justify-between mr-4">
@@ -28,17 +29,8 @@
                 :value="isDithered"
               />
             </label>
-            <!-- <label class="inline-flex justify-between">
-            <span class="text-12 mr-1">黑白</span>
-            <input
-              type="radio"
-              @change="setImageisDithered"
-              name="image"
-              :value="isDithered"
-            />
-          </label> -->
           </div>
-        </x-list-item>
+        </div>
       </div>
     </x-collapse>
   </div>

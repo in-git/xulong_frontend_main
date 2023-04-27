@@ -61,7 +61,7 @@ public class EptGoodsFieldController {
     @ApiOperation("获取商品字段详细信息")
     @PreAuthorize("@ss.hasPermi('goods:field:query')")
     @GetMapping("/{fieldId}")
-    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("fieldId") Long fieldId) {
+    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("fieldId") Long fieldId) {
         EptGoodsField obj = iEptGoodsFieldService.getById(fieldId);
         if (obj == null) {
             throw new CustomI18nException("notfound.data.with", fieldId);
@@ -78,7 +78,7 @@ public class EptGoodsFieldController {
     @PostMapping
     public Object add(@RequestBody @Valid EptGoodsFieldVo vo) {
         if (!iEptGoodsFieldService.addVo(vo, EptGoodsField.class)) {
-            throw new CustomException("商品字段添加失败");
+            throw new CustomException("commodity attribute add failed");
         }
         // 重置商品扩展属性
         goodsUtils.upgradeFields(vo.getDeptId());
@@ -93,7 +93,7 @@ public class EptGoodsFieldController {
     @PutMapping
     public Object edit(@RequestBody @Valid EptGoodsFieldVo vo) {
         if (!iEptGoodsFieldService.editVo(vo, EptGoodsField.class)) {
-            throw new CustomException("商品字段修改失败");
+            throw new CustomException("commodity attribute update failed");
         }
         // 重置商品扩展属性
         goodsUtils.upgradeFields(vo.getDeptId());
@@ -106,12 +106,12 @@ public class EptGoodsFieldController {
     @ApiOperation("删除商品字段")
     @PreAuthorize("@ss.hasPermi('goods:field:remove')")
     @DeleteMapping("/{fieldIds}")
-    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] fieldIds) {
+    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] fieldIds) {
         // 查询相关联的字段
         List<EptGoodsField> fields = iEptGoodsFieldService.lambdaQuery().select(EptGoodsField::getFieldId).eq(EptGoodsField::getIsDel, "Y").eq(fieldIds.length == 1, EptGoodsField::getFieldId, fieldIds[0]).in(fieldIds.length > 1, EptGoodsField::getFieldId, Arrays.stream(fieldIds).collect(Collectors.toSet())).list();
         if (fields.size() > 0) {
             if (!iEptGoodsFieldService.removeByIds(fields.stream().map(EptGoodsField::getFieldId).collect(Collectors.toSet()))) {
-                throw new CustomException("商品字段删除失败");
+                throw new CustomException("commodity attribute delete failed");
             }
             return "drop fields " + fields.size() + " rows!";
         }
@@ -138,10 +138,11 @@ public class EptGoodsFieldController {
      *
      * @param vo 字段信息
      */
+    @GenParamValue(scope = true)
     @ApiOperation("验证字段代码唯一")
     @PreAuthorize("@ss.hasPermi('goods:field:edit')")
     @GetMapping("/verifyFieldCode")
     public Object exist(@Validated EptGoodsFieldVo vo) {
-        return iEptGoodsFieldService.lambdaQuery().ne(vo.getFieldId() != null, EptGoodsField::getFieldId, vo.getFieldId()).eq(EptGoodsField::getFieldCode, vo.getFieldCode()).count() > 0;
+        return iEptGoodsFieldService.lambdaQuery().eq(EptGoodsField::getDeptId, vo.getDeptId()).eq(EptGoodsField::getFieldCode, vo.getFieldCode()).count() > 0;
     }
 }

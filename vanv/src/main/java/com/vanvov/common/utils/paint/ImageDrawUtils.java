@@ -1,21 +1,24 @@
 package com.vanvov.common.utils.paint;
 
 import com.google.zxing.WriterException;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomException;
-import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateBytes;
+import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
+import org.bytedeco.ffmpeg.global.avcodec;
+import org.bytedeco.javacv.FFmpegFrameGrabber;
+import org.bytedeco.javacv.FFmpegFrameRecorder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.stream.Collectors;
 
 /**
  * @authoer: HuangYongLang
@@ -25,15 +28,18 @@ import java.util.stream.Collectors;
 public final class ImageDrawUtils {
     private static final Logger log = LoggerFactory.getLogger(ImageDrawUtils.class);
     /**
-     * 图片格式
+     * 位图默认格式
      */
     public final static String IMAGE_FORMAT = "bmp";
+    /**
+     * RGB图片默认格斯
+     */
+    public final static String IMAGE_JPEG_FORMAT = "jpeg";
 
     /**
      * 逆时针90度（单位：角度）
      */
     public final static int IMAGE_DEGREE = -90;
-
 
     /**
      * 纯色比率（红/黄/白/黑）
@@ -125,6 +131,57 @@ public final class ImageDrawUtils {
                 eptTemplateBytes.add(new EptTemplateBytes(attribute, shape));
                 continue;
             }
+            // 根据视频大小绘制一张黑底白字图
+            if ("video".equalsIgnoreCase(type)) {
+                attribute.setText("VIDEO");
+                attribute.setBgColor("black");
+                attribute.setTextColor("white");
+                attribute.setPosition("flex-s");
+                attribute.setBold(true);
+                attribute.setFontSize(String.valueOf(attribute.getHeight() / 4));
+                BufferedImage text = ImageUtils.drawText(attribute);
+                if (text == null) continue;
+                eptTemplateBytes.add(new EptTemplateBytes(attribute, text));
+                // 读取视频
+                String vURL = attribute.getImg();
+                if (StrUtils.isURL(vURL)) {
+                    final String format = "mp4";
+                    // 原视频路径
+                    String[] strings = vURL.split("/");
+                    // 视频文件名
+                    String filename = strings[strings.length - 1];
+                    // 存储到价签路径
+                    String output = VanvConfig.getTemplateTagPath() + "/" + FileUtils.prefixName(filename) + "." + format;
+                    // 读取文件名
+                    try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(new URL(vURL)); FFmpegFrameRecorder recorder = new FFmpegFrameRecorder(output, attribute.getWidth(), attribute.getHeight(), ff.getAudioChannels())) {
+                        // 异步转码
+                        ff.start();
+                        recorder.setVideoCodec(avcodec.AV_CODEC_ID_H264);
+                        recorder.setFormat(format);
+                        recorder.setFrameRate(ff.getFrameRate());
+                        recorder.setVideoBitrate(ff.getVideoBitrate());
+                        recorder.setAspectRatio(ff.getAspectRatio());
+                        recorder.setAudioBitrate(ff.getAudioBitrate());
+                        recorder.setAudioOptions(ff.getAudioOptions());
+                        recorder.setSampleRate(ff.getSampleRate());
+                        recorder.setAudioCodec(avcodec.AV_CODEC_ID_AAC);
+                        recorder.start();
+                        // 转码
+                        org.bytedeco.javacv.Frame frame;
+                        do {
+                            frame = ff.grabFrame();
+                            recorder.record(frame);
+                        } while (frame != null);
+                        recorder.stop();
+                        recorder.release();
+                        ff.stop();
+                        ff.release();
+                    } catch (IOException e) {
+                        log.error("CUT VIDEO:", e);
+                    }
+                }
+                continue;
+            }
             // 图片
             if ("image".equalsIgnoreCase(type) || "d-image".equalsIgnoreCase(type)) {
                 try {
@@ -158,71 +215,5 @@ public final class ImageDrawUtils {
             }
         }
         return eptTemplateBytes;
-    }
-
-    /**
-     * 绘制公共部分
-     *
-     * @param eptAttributes 绘制姓曾几何
-     * @param maxSize       最大尺寸
-     * @param deviceColor   颜色
-     */
-    public static List<EptTemplateBytes> drawShareElements(List<EptAttribute> eptAttributes, int maxSize, String deviceColor) throws WriterException {
-        if (eptAttributes == null) return new ArrayList<>();
-
-        List<EptAttribute> list = eptAttributes.stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(EptAttribute::isShow).filter(t -> !t.getType().contains("d-")).collect(Collectors.toList());
-        if (list.size() == 0) return new ArrayList<>();
-
-        return drawElements(list, maxSize, deviceColor);
-    }
-
-    /**
-     * 绘制动态部分
-     *
-     * @param eptAttributes 绘制形状集合
-     * @param obj           填充数据
-     * @param maxSize       最大尺寸
-     * @param deviceColor   颜色
-     */
-    public static List<EptTemplateBytes> drawDynamicElements(List<EptAttribute> eptAttributes, Map<String, Object> obj, int maxSize, String deviceColor) throws WriterException {
-        if (eptAttributes == null) return new ArrayList<>();
-
-        List<EptAttribute> list = new ArrayList<>();
-        for (EptAttribute t : eptAttributes.stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(t -> t.getType().contains("d-")).toArray(EptAttribute[]::new)) {
-            // 深拷贝
-            EptAttribute attribute = CglibBeanCopierUtils.copyProperties(t, EptAttribute.class);
-            String value = " ";
-            String name = attribute.getFieldName();
-            if (obj.containsKey(name)) {
-                value = String.valueOf(Optional.ofNullable(obj.get(name)).orElse(" "));
-            }
-            String type = attribute.getType();
-            if ("d-barcode".equalsIgnoreCase(type)) {
-                Object barCode = obj.get("barCode");
-                if (barCode == null || "".equals(barCode)) {
-                    continue;
-                }
-                attribute.setText((String) barCode);
-            } else if ("d-qrcode".equalsIgnoreCase(type)) {
-                Object qrcodeUrl = obj.get("qrcodeUrl");
-                if (qrcodeUrl == null || "".equals(qrcodeUrl)) {
-                    continue;
-                }
-                attribute.setText((String) qrcodeUrl);
-            } else if ("d-image".equalsIgnoreCase(type)) {
-                // 测试动态图片String str = "https://img2.baidu.com/it/u=1979633876,2912484447&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500";
-                Object photo = obj.get("goodsPhoto");
-                if (photo == null) {
-                    continue;
-                }
-                attribute.setImg((String) photo);
-            } else {
-                String text = attribute.getText();
-                // 替换商品内容
-                attribute.setText(text.replaceAll("\\{\\{.+}}", value));
-            }
-            list.add(attribute);
-        }
-        return drawElements(list, maxSize, deviceColor);
     }
 }

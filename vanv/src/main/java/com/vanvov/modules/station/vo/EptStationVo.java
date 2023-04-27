@@ -46,7 +46,7 @@ public class EptStationVo extends PramsVo implements Serializable {
      * 基站编号
      */
     @ApiModelProperty("基站编号")
-    @FieldExecuteAttr(required = "基站编号不能为空")
+    @FieldExecuteAttr(required = "gateway num not be null")
     @ExcelProperty("基站编号")
     private String stationNum;
 
@@ -54,7 +54,7 @@ public class EptStationVo extends PramsVo implements Serializable {
      * 基站名称
      */
     @ApiModelProperty("基站名称")
-    @FieldExecuteAttr(required = "基站名称不能为空")
+    @FieldExecuteAttr(required = "gateway name not be null")
     @ExcelProperty("基站名称")
     private String stationName;
 

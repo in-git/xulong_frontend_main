@@ -1,11 +1,13 @@
 <template>
-  <div class="x-drag-header py-2 px-16">
+  <div class="x-drag-header py-6 px-16">
     <div class="flex justify-between align-center" data-drag>
       <div>
         <x-icon :name="icon" v-if="icon"></x-icon>
         <span>{{ title }}</span>
       </div>
-      <x-icon light bg pointer name="x-lg" @click="$emit('onClose')"></x-icon>
+      <a-button size="mini" @click="$emit('onClose')" shape="circle">
+        <IconClose />
+      </a-button>
     </div>
   </div>
 </template>

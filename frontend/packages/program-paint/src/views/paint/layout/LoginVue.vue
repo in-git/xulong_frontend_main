@@ -64,10 +64,9 @@
 
 <script setup lang="ts">
 import { getUserProfile, login } from "@/api/service/user";
-import { clearToken, getToken, setToken } from "@/store/utils/user";
-import { setUserInfo } from "@/store/utils/user";
 import { computed, ref } from "vue";
 import { showLogin, showPreview, showUserInfo } from "./bus";
+import { getToken, clearToken, setToken, setUserInfo } from '@/store/modules/user/utils';
 var hasToken = computed(() => {
   return getToken();
 });

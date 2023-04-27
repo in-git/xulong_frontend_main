@@ -216,14 +216,13 @@ CREATE TABLE `sys_role_menu` (
 
 CREATE TABLE `sys_user` (
   `user_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '用户ID',
-  `user_name` varchar(30) NOT NULL COMMENT '用户账号',
-  `nick_name` varchar(30) NOT NULL COMMENT '用户昵称',
-  `user_type` varchar(2) DEFAULT '00' COMMENT '用户类型（00系统用户）',
+  `user_name` varchar(32) NOT NULL COMMENT '账号',
+  `password` varchar(64) DEFAULT '' COMMENT '密码',
+  `nick_name` varchar(20) NOT NULL COMMENT '用户昵称',
   `email` varchar(50) DEFAULT '' COMMENT '用户邮箱',
   `telephone` varchar(15) DEFAULT '' COMMENT '手机号码',
   `sex` char(1) DEFAULT '0' COMMENT '用户性别（0男 1女 2未知）',
   `avatar` varchar(100) DEFAULT '' COMMENT '头像地址',
-  `password` varchar(100) DEFAULT '' COMMENT '密码',
   `status` char(1) DEFAULT '0' COMMENT '帐号状态（0正常 1停用）',
   `dept_id` bigint(20) DEFAULT 0 COMMENT '门店ID',
   `login_ip` varchar(128) DEFAULT '' COMMENT '最后登录IP',
@@ -234,7 +233,7 @@ CREATE TABLE `sys_user` (
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`user_id`) USING BTREE,
   UNIQUE KEY `sys_user_uk` (`user_name`),
-  KEY `sys_user_store_id_user_type_del_flag_index` (`dept_id`,`user_type`)
+  KEY `sys_user_store_id_index` (`dept_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='用户信息表';
 --
 -- Table structure for table `sys_user_role`

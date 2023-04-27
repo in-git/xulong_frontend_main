@@ -79,7 +79,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
 
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public EptStoreVo createStoreAccount(EptStoreVo vo) {
+    public EptStoreVo createStoreAccount(EptStoreVo vo, boolean auto) {
         if (StringUtils.isAnyBlank(vo.getStoreName(), vo.getUsername(), vo.getPassword())) {
             throw new CustomI18nException("other.store.param.invalid");
         }
@@ -93,7 +93,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
         Set<String> set = sysUser.getRoles().stream().map(SysRole::getRoleKey).collect(Collectors.toSet());
         // 主控账号角色,设置新增的账号为总店账号
-        if (set.stream().anyMatch(t -> "admin".equals(t) || "common".equals(t) || "manager".equals(t))) {
+        if (auto || set.stream().anyMatch(t -> "admin".equals(t) || "common".equals(t) || "manager".equals(t))) {
             vo.setParentId(0L);
             userRole.setRoleId(100L);
         } else if (set.stream().anyMatch("major"::equals)) {
@@ -109,7 +109,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         }
         // 创建新门店
         if (!addVo(vo, EptStore.class)) {
-            throw new CustomException("门店数据写入失败");
+            throw new CustomException("store data write error");
         }
         // 创建新账号
         SysUser user = new SysUser();
@@ -122,14 +122,15 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         user.setNickName(StringUtils.isBlank(vo.getStoreManager()) ? vo.getStoreName() : vo.getStoreManager());
         user.setPassword(SecurityUtils.encryptPassword(vo.getPassword()));
         if (!userService.save(user)) {
-            throw new CustomException("门店账号创建失败");
+            throw new CustomException("create store account failed");
         }
         // 设置为分店账号
         userRole.setUserId(user.getUserId());
         if (userRoleMapper.insert(userRole) == 0) {
-            throw new CustomException("无法为账户设定角色");
+            throw new CustomException("can't set role for account");
         }
-
+        vo.setUserId(user.getUserId());
+        vo.setId(user.getDeptId());
         return vo;
     }
 
@@ -177,7 +178,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         }
         // 删除门店数据
         if (!removeByIds(ids)) {
-            throw new CustomException("门店删除失败");
+            throw new CustomException("store delete failed");
         }
 
         return true;

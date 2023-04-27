@@ -51,19 +51,12 @@ public class GenUtils {
             column.setHtmlType(GenConstants.HTML_DATETIME);
         } else if (arraysContains(GenConstants.COLUMNTYPE_NUMBER, dataType)) {
             column.setHtmlType(GenConstants.HTML_INPUT);
-
-            // 如果是浮点型 统一用BigDecimal
-            String[] str = StrUtil.subBetween(column.getColumnType(), "(", ")").split(",");
-            if (str.length == 2 && Integer.parseInt(str[1]) > 0) {
-                column.setJavaType(GenConstants.TYPE_BIGDECIMAL);
-            }
-            // 如果是整形
-            else if (str.length == 1 && Integer.parseInt(str[0]) <= 10) {
+            if (column.getColumnType().toLowerCase().startsWith("int")) {
                 column.setJavaType(GenConstants.TYPE_INTEGER);
-            }
-            // 长整形
-            else {
+            } else if (column.getColumnType().toLowerCase().startsWith("bigint")) {
                 column.setJavaType(GenConstants.TYPE_LONG);
+            } else {
+                column.setJavaType(GenConstants.TYPE_BIGDECIMAL);
             }
         }
 

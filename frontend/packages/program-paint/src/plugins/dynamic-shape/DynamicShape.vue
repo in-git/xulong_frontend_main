@@ -10,49 +10,10 @@
 </template>
 
 <script setup lang="ts">
-import { listField } from "@/api/service/goods";
 import DynamicShapeContainer from "@/views/paint/modules/sidebar/DynamicShapeContainer.vue";
-import {
-  createDynamicBarcode,
-  createDynamicImage,
-  createDynamicQrcode,
-  createDynamicText,
-} from "@/store/events/shape.create";
 import { onMounted, ref } from "vue";
 import { dynamicShapeConfig } from ".";
-
-const tab = ref(0);
-const tabbar = ref([
-  {
-    title: "动态文字",
-  },
-  {
-    title: "动态图片",
-  },
-]);
-const dynamicImageList = ref([
-  {
-    text: "动态条形码",
-    icon: "upc-scan",
-    event() {
-      createDynamicBarcode();
-    },
-  },
-  {
-    text: "动态二维码",
-    icon: "qr-code",
-    event() {
-      createDynamicQrcode();
-    },
-  },
-  {
-    text: "动态图片",
-    icon: "image-alt",
-    event() {
-      createDynamicImage();
-    },
-  },
-]);
+import { listField } from "@/api/service/field/field";
 
 const filedList = ref([] as Array<any>);
 onMounted(async () => {
@@ -61,14 +22,6 @@ onMounted(async () => {
     filedList.value = fields.rows;
   }
 });
-
-/**
- * todo: 创建动态字段
- *
- * */
-const createText = (item: any) => {
-  createDynamicText(`{{${item.fieldName}}}`, item.fieldCode, item.fieldId);
-};
 </script>
 
 <style lang="scss" scoped>

@@ -1,0 +1,53 @@
+import { TableColumnData, TableRowSelection } from "@arco-design/web-vue";
+
+export const columns: Array<TableColumnData> = [
+  {
+    title: "模板名称",
+    dataIndex: "templateName",
+  },
+  {
+    title: "预览图",
+    dataIndex: "imgSrc",
+    slotName: "imgSrc",
+  },
+  // {
+  //   title: "缩放",
+  //   dataIndex: "scale",
+  // },
+  {
+    title: "价签分辨率",
+    dataIndex: "resolutionDesc",
+  },
+  {
+    title: "宽",
+    dataIndex: "resolutionWidth",
+  },
+  {
+    title: "高",
+    dataIndex: "resolutionHeight",
+  },
+  {
+    title: "模板ID",
+    dataIndex: "templateId",
+  },
+  {
+    title: "操作",
+    dataIndex: "optional",
+    fixed: "right",
+    width: 140,
+  },
+];
+
+export const initColums = (): Array<any> => {
+  return columns.map((item) => {
+    return {
+      fixed: true,
+      ellipsis: true,
+      tooltip: true,
+      align: "center",
+      width: 100,
+      slotName: item.dataIndex,
+      ...item,
+    };
+  });
+};

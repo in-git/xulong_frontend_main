@@ -1,29 +1,29 @@
 <template>
   <div class="content-shortcut relative px-32 flex align-center">
     <ul class="flex gc-12 justify-between align-center nav-ul">
-      <li
-        v-for="item in allShapeNav"
-        class="px-1"
-        v-tooltip.top="item.title"
-        @click="selectNav(item)"
-        @mouseenter="item.showSubItems = true"
-        :key="item.title"
-      >
-        <!-- 底部导航 -->
-        <x-icon :name="item.icon" size="18px"></x-icon>
-      </li>
+      <template v-for="item in allShapeNav">
+        <a-tooltip :content="t[item.title]">
+          <li
+            class="px-2"
+            @click="selectNav(item)"
+            @mouseenter="item.showSubItems = true"
+            :key="item.title"
+          >
+            <!-- 底部导航 -->
+            <x-icon :name="item.icon" size="18px"></x-icon>
+          </li>
+        </a-tooltip>
+      </template>
       <!-- 分割线 -->
       <x-div minH="20px" w="2px" h="100%" bg="#eee"></x-div>
       <li>
-        <div class="save" @click="preview">预览</div>
+        <div class="save" @click="preview">{{ t["预览"] }}</div>
       </li>
     </ul>
   </div>
 </template>
 
 <script setup lang="ts">
-import { getUserInfo } from "@/store/utils/user";
-
 import {
   createBarcode,
   createImage,
@@ -35,8 +35,10 @@ import { createRect } from "@/store/events/shape.create";
 import { reactive } from "vue";
 import { IType } from "@/interface/shape/IStage";
 import { mediaPlugin } from "@/plugins/media";
-import { showLogin, showPreview } from '@/views/paint/layout/bus';
-
+import { showLogin, showPreview } from "@/views/paint/layout/bus";
+import { getUserInfo } from "@/store/modules/user/utils";
+import translate from "@/hook/useTranslate";
+const t = translate("模板模块");
 /**
  * todo: 选择触发
  *
@@ -69,20 +71,9 @@ const allShapeNav = reactive([
       mediaPlugin.value = true;
     },
   },
-  // {
-  //   icon: "pencil",
-  //   title: "手绘",
-  //   showIcon: false,
-  //   type: ShapeTypeEnum.rect,
-  //   hotkey: "ALT + Q",
-  //   showSubItems: false,
-  //   event() {
-  //     addPanelComponent(PanelEnum.CANVAS);
-  //   },
-  // },
   {
     icon: "upc-scan",
-    title: "条形码",
+    title: t.value["条形码"],
     showIcon: false,
     type: IType.BARCODE,
     hotkey: "ALT + E",
@@ -93,7 +84,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "image-alt",
-    title: "图片",
+    title: t.value["图片"],
     showIcon: false,
     type: IType.IMAGE,
     hotkey: "ALT + E",
@@ -104,7 +95,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "qr-code",
-    title: "二维码",
+    title: t.value["二维码"],
     showIcon: false,
     type: IType.QRCODE,
     hotkey: "ALT + Q",
@@ -115,7 +106,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "square",
-    title: "矩形",
+    title: t.value["矩形"],
     showIcon: false,
     type: IType.RECT,
     hotkey: "ALT + R",
@@ -126,7 +117,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "fonts",
-    title: "文本",
+    title: t.value["文本"],
     showIcon: false,
     type: IType.TEXT,
     hotkey: "ALT + T",

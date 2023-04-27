@@ -270,7 +270,7 @@ public final class ImageUtils {
      * @param attribute 文本组件信息
      */
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public static BufferedImage drawText(EptAttribute attribute) {
+    public synchronized static BufferedImage drawText(EptAttribute attribute) {
         // 换行类型
         String wrap = attribute.getWrap();
         // 不换行
@@ -344,23 +344,25 @@ public final class ImageUtils {
                 case "flex-c":
                     vAlign = JLabel.BOTTOM;
             }
-            JLabel label = new JLabel();
-            label.setOpaque(true);
-            label.setForeground(color);
-            label.setBackground(bgColor);
-            label.setText(text);
-            label.setSize(new Dimension(tWidth, height));
-            label.setFont(font);
+            JLabel jText = new JLabel();
+
+            jText.setOpaque(true);
+            jText.setForeground(color);
+            jText.setBackground(bgColor);
+            jText.setText(text);
+            jText.setSize(new Dimension(tWidth, height));
+            jText.setFont(font);
             // 默认居左
-            label.setHorizontalAlignment(JLabel.LEFT);
-            label.setVerticalAlignment(vAlign);
+            jText.setHorizontalAlignment(JLabel.LEFT);
+            jText.setVerticalAlignment(vAlign);
             // 组件大小
             BufferedImage t = new BufferedImage(tWidth, height, BufferedImage.TYPE_INT_ARGB);
             Graphics2D graphics = t.createGraphics();
-            label.paint(graphics);
+            jText.paint(graphics);
             graphics.dispose();
+            int offsetX = offsetX(flex, width, tWidth);
             // 根据计算偏移文本横坐标
-            g2d.drawImage(t, offsetX(flex, width, tWidth), 0, null);
+            g2d.drawImage(t, offsetX, 0, null);
         } else {
             JTextArea jText = new JTextArea();
             jText.setOpaque(true);

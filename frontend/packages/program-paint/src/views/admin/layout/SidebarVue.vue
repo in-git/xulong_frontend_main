@@ -1,18 +1,23 @@
 <template>
   <div>
-    <div class="logo"></div>
+    <div class="text-center">
+      <a-image fit="fill" :preview="false" :src="logURL" width="300" />
+    </div>
     <a-menu>
+      <a-menu-item @click="onClickMenuItem(home)">
+        {{ t["首页"] }}
+      </a-menu-item>
       <template v-for="item in comMenus">
         <a-sub-menu v-if="item.children.length > 1">
-          <template #title> {{ item.meta.title }} </template>
+          <template #title> {{ t[item.meta.title] }} </template>
           <template :key="n.id" v-for="n in item.children">
             <a-menu-item @click.stop="onClickMenuItem(n)">
-              {{ n.meta.title }}
+              {{ t[n.meta.title] }}
             </a-menu-item>
           </template>
         </a-sub-menu>
         <a-menu-item :key="item.id" v-else @click="onClickMenuItem(item)">
-          {{ item.meta.title }}
+          {{ t[item.meta.title] }}
         </a-menu-item>
       </template>
     </a-menu>
@@ -23,8 +28,41 @@
 import { getRouters } from "@/api/service/system/menu";
 import { navItem } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";
+import translate from "@/hook/useTranslate";
+import { importAssets } from "@/utils/utils";
 import { computed, onMounted, ref } from "vue";
+import { useRouter } from "vue-router";
+const router = useRouter();
+const t = translate("菜单");
+const logURL = importAssets("/image/logo.jpg");
 const menuList = ref([] as Array<any>);
+
+const home: navItem = {
+  path: "/",
+  hidden: false,
+  component: "home/home/index",
+  children: [
+    {
+      name: "Station",
+      path: "station",
+      hidden: false,
+      component: "station/station/index",
+      meta: {
+        title: "首页",
+        icon: "form",
+        noCache: true,
+      },
+    },
+  ],
+  meta: {
+    title: "首页",
+    icon: "form",
+    noCache: true,
+  },
+  alwaysShow: false,
+  name: "",
+  redirect: "",
+};
 
 const treeSet = (arr: Array<any>) => {
   return arr.filter((item) => {
@@ -38,8 +76,9 @@ const treeSet = (arr: Array<any>) => {
     if (!item.hidden) return item;
   });
 };
-onMounted(async () => {
+onMounted(() => {
   getRouters().then((res) => {
+    if(res.code===200)
     menuList.value = treeSet(res.data);
   });
 });
@@ -51,12 +90,16 @@ const comMenus = computed(() => {
 
 const onClickMenuItem = async (item: navItem) => {
   currentNavigation.value = item;
+  console.log(item);
+
+  router.push({
+    path: "/home/",
+    query: {
+      module: item.component.split("/")[1],
+    },
+  });
+  console.log(item.component);
 };
 </script>
 
-<style lang="scss" scoped>
-.logo {
-  background-color: #999 !important;
-  height: 100px;
-}
-</style>
+<style lang="scss" scoped></style>
