@@ -17,8 +17,8 @@
               <a-button type="secondary">{{ t["批量绑定"] }}</a-button>
             </template>
           </a-upload>
-
         </div>
+
       </div>
       <div class="flex">
         <a-button @click="getTagList">
@@ -106,40 +106,6 @@
             </a-space>
           </template>
         </a-card-meta>
-        <a-divider class="my-12" />
-        <a-popover
-          trigger="click"
-          position="bottom"
-          :title="t['闪灯']"
-          v-model:popup-visible="item.light"
-        >
-          <a-button
-            @dblclick.stop=""
-            @click="lightConfig.tagCode = item.tagCode"
-            size="mini"
-          >
-            {{ t["闪灯"] }}
-          </a-button>
-          <template #content>
-            <a-row style="width: 200px">
-              <a-col>
-                <a-space direction="vertical" size="medium">
-                  <a-input-number
-                    v-model="lightConfig.times"
-                    :placeholder="t['闪灯次数']"
-                  ></a-input-number>
-                  <a-select
-                    v-model="lightConfig.color"
-                    :options="lightColor"
-                    :placeholder="t['颜色']"
-                    :field-names="{ label: 'title' }"
-                  ></a-select>
-                  <a-button @click="sendLight(item)">确定</a-button>
-                </a-space>
-              </a-col>
-            </a-row>
-          </template>
-        </a-popover>
       </a-card>
     </div>
     <a-modal
@@ -183,7 +149,6 @@ const query = ref({
   total: 0,
 });
 
-const hardwareVersion = ref([] as Array<string>);
 const nextPage = () => {
   const pages = Math.ceil(query.value.total / 20);
 
@@ -225,16 +190,6 @@ const getTagList = () => {
 };
 
 
-/**
- * todo: 闪灯
- *
- * */
-const sendLight = (item: Tag) => {
-  light(lightConfig.value).then((res) => {
-    item.light = false;
-    getResult(res, null, null);
-  });
-};
 </script>
 
 <style lang="scss" scoped>

@@ -7,7 +7,7 @@
       <template #content>
         <a-space style="width: 400px" fill direction="vertical" size="medium">
           <a-row :align="'center'">
-            <a-col :span="8"> 分辨率 </a-col>
+            <a-col :span="8"> 尺寸 </a-col>
             <a-col :span="16" class="flex">
               <a-select
                 v-model="queryConfig.tagResolution"
@@ -32,7 +32,7 @@
               >
                 <a-radio :value="'1'">离线</a-radio>
                 <a-radio :value="'0'">在线</a-radio>
-                <a-radio :value="''">默认</a-radio>
+                <a-radio :value="''">全部</a-radio>
               </a-radio-group>
             </a-col>
           </a-row>

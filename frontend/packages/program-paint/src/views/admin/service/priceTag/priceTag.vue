@@ -289,6 +289,8 @@ const openModal = () => {
   resetForm();
   form.value.modal = true;
 };
+
+
 </script>
 
 <style lang="scss" scoped></style>
