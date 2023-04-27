@@ -13,7 +13,7 @@
         <a-input-search
           @search="getList"
           search-button
-          v-model="tagCode"
+          v-model="query.tagCode"
           @keydown.enter="getList"
         ></a-input-search>
         <!-- 过滤 -->
@@ -204,7 +204,6 @@ import Upgrade from "./upgrade.vue";
 
 const t = translate("价签管理");
 const tc = translate("公共模块");
-const tagCode = ref();
 const { rowSelection, selectedKeys, comTableConfig, loading } =
   useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
@@ -212,7 +211,7 @@ const watchColumn = useTranslateTable("价签管理", columns);
 const ratioList = ref<Array<SelectOption>>([]);
 const stationList = ref<Array<SelectOption>>([]);
 const query = ref({
-  tagCode: tagCode.value,
+  tagCode: "",
   tagResolution: "",
   status: "",
   pageNum: 1,
@@ -241,6 +240,7 @@ listStation().then((res) => {
 function getList() {
   loading.value = true;
   // selectedKeys.value = [];
+  console.log(query.value);
   listPriceTag(query.value).then((res) => {
     tableData.value = res.rows;
     query.value.total = res.total;
