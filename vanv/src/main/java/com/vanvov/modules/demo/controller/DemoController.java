@@ -13,10 +13,7 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -68,12 +65,17 @@ public class DemoController {
         Set<String> keys = redisTemplate.keys(RedisKey.COUNT_TAG + "*");
         if (keys == null) return "[]";
 
-        return keys.stream().map(t -> {
+        List<Map<String, Object>> maps = keys.stream().map(t -> {
             String key = t.substring(RedisKey.COUNT_TAG.length());
             Object svr = redisTemplate.opsForValue().get(t);
             Object value = redisTemplate.opsForValue().get(RedisKey.COUNT_TAG_RECEIVE + key);
-            return key + " srv:" + Optional.ofNullable(svr).orElse(0L) + " rev:" + Optional.ofNullable(value).orElse(0L);
-        }).collect(Collectors.toList());
+            if (svr == null || value == null) return null;
+            if ((int) value == 0) return null;
+            Map<String, Object> obj = new HashMap<>();
+            obj.put(key, "srv:" + svr + " rev:" + value);
+            return obj;
+        }).filter(Objects::nonNull).collect(Collectors.toList());
+        return JSON.toJSONString(maps);
 
     }
 }
