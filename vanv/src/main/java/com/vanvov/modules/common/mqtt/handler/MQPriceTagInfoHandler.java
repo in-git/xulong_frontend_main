@@ -88,13 +88,13 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         tags.forEach(t -> {
             // 队列状态更新
             if (tCount > 0) {
-                String str = RedisKey.TAG_MAP_QUEUE + t.getTagCode() + "_" + (t.getPacketSn() - 1);
+                String str = RedisKey.TAG_QUEUE + t.getTagCode() + "_" + (t.getPacketSn() - 1);
                 // 查询价签code
                 String queueId = redisCacheService.getObjectCache(str);
                 if (queueId != null) {
                     EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getQueueId, queueId).eq(EptSendQueue::getDeptId, deptId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING).one();
                     if (queue != null) {
-                        String tagCode = redisCacheService.getObjectCache(RedisKey.QUEUE_MAP_TAG + queueId);
+                        String tagCode = redisCacheService.getObjectCache(RedisKey.QUEUE_TAG + queueId);
                         // 设置为已更新
                         if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
                             // 主动移除redis缓存
@@ -148,8 +148,8 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                 }
             }
             // 属于统计数据
-            if (redisCacheService.setHashKey(RedisKey.COUNT_TAG_SET, t.getTagCode())) {
-                redisCacheService.increment(RedisKey.COUNT_TAG_RECEIVE + t.getTagCode(), 1, 1);
+            if (redisCacheService.setHashKey(RedisKey.TAG_SET, t.getTagCode())) {
+                redisCacheService.increment(RedisKey.TAG_COUNT_RECEIVE + t.getTagCode(), 1, 1);
             }
         });
     }

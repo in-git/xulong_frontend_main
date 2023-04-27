@@ -196,11 +196,11 @@ public class ModuleServiceImpl implements IModuleService {
 
                 String sn = topic.getTagCode() + "_" + topic.getPacketSn();
                 // 价签映射队列
-                redisCacheService.setExpireObjectCache(RedisKey.TAG_MAP_QUEUE + sn, topic.getQueueId(), 30, TimeUnit.MINUTES);
+                redisCacheService.setExpireObjectCache(RedisKey.TAG_QUEUE + sn, topic.getQueueId(), 30, TimeUnit.MINUTES);
                 // 队列映射价签
-                redisCacheService.setExpireObjectCache(RedisKey.QUEUE_MAP_TAG + topic.getQueueId(), t.getTagCode(), 30, TimeUnit.MINUTES);
+                redisCacheService.setExpireObjectCache(RedisKey.QUEUE_TAG + topic.getQueueId(), queue.getTagCode(), 30, TimeUnit.MINUTES);
                 // 下发次数
-                redisCacheService.increment(RedisKey.COUNT_TAG + topic.getTagCode(), 1, 1);
+                redisCacheService.increment(RedisKey.TAG_COUNT_SVR + topic.getTagCode(), 1, 1);
             } else {
                 // 消息发送失败
                 queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, queueId).update();

@@ -36,7 +36,7 @@ public class MQTagQueueHandler implements MqttMessageHandler {
         if (queueId == null) {
             return;
         }
-        if (!redisCacheService.hashObject(RedisKey.QUEUE_MAP_TAG + queueId)) {
+        if (!redisCacheService.hashObject(RedisKey.QUEUE_TAG + queueId)) {
             return;
         }
         // 设置更新中状态

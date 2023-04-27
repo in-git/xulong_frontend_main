@@ -62,15 +62,14 @@ public class DemoController {
     @SuppressWarnings(value = {"unchecked"})
     @GetMapping("t_redis")
     public Object redis() {
-        Set<String> keys = redisTemplate.keys(RedisKey.COUNT_TAG + "*");
+        Set<String> keys = redisTemplate.keys(RedisKey.TAG_COUNT_SVR + "*");
         if (keys == null) return "[]";
 
         List<Map<String, Object>> maps = keys.stream().map(t -> {
-            String key = t.substring(RedisKey.COUNT_TAG.length());
+            String key = t.substring(RedisKey.TAG_COUNT_SVR.length());
             Object svr = redisTemplate.opsForValue().get(t);
-            Object value = redisTemplate.opsForValue().get(RedisKey.COUNT_TAG_RECEIVE + key);
+            Object value = redisTemplate.opsForValue().get(RedisKey.TAG_COUNT_RECEIVE + key);
             if (svr == null || value == null) return null;
-            if ((int) value == 0) return null;
             Map<String, Object> obj = new HashMap<>();
             obj.put(key, "srv:" + svr + " rev:" + value);
             return obj;

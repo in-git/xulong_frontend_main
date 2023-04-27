@@ -58,28 +58,29 @@ public class RedisKey {
     /**
      * 下发队列
      */
-    public static final String QUEUE_CACHE = PREFIX + "queue_cache";
+    public static final String QUEUE_CACHE = PREFIX + "queue_cache:";
 
-    /**
-     * 价签计数列表
-     */
-    public static final String COUNT_TAG_SET = PREFIX + "count_tag_set";
     /**
      * 已下发
      */
-    public static final String COUNT_TAG = PREFIX + "count_tag:";
+    public static final String TAG_COUNT_SVR = PREFIX + "tag_count_svr:";
+
     /**
      * 已刷新
      */
-    public static final String COUNT_TAG_RECEIVE = PREFIX + "count_tag_rev:";
+    public static final String TAG_COUNT_RECEIVE = PREFIX + "tag_count_rev:";
 
     /**
      * 价签映射队列
      */
-    public static final String TAG_MAP_QUEUE = PREFIX + "tag_map_queue:";
+    public static final String TAG_QUEUE = PREFIX + "tag_queue:";
 
     /**
      * 队列映射价签
      */
-    public static final String QUEUE_MAP_TAG = PREFIX + "queue_map_tag:";
+    public static final String QUEUE_TAG = PREFIX + "queue_tag:";
+    /**
+     * 价签计数列表
+     */
+    public static final String TAG_SET = PREFIX + "tag_set";
 }
