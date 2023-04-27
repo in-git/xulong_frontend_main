@@ -284,10 +284,10 @@ feign:
 mqtt:
   # 这里配置MQTT服务端的IP（硬件须与其保持一致）
   url: tcp://@remote.ipv4@:1883
-  clientId: ${random.value}
   username: admin
   password: @mqtt.pwd@
-  topic: '/epts/c2s/#'
+  topic: '$share/SUNLUX//epts/c2s/#'
+  clients: @mqtt.num@
 
 # 多语言解析预定义
 languages:
