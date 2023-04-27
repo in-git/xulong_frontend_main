@@ -79,6 +79,7 @@ public abstract class ESLMqttService extends MqttClient implements MqttCallbackE
         MqttConnectOptions options = getOptions(username, password);
         try {
             this.connect(options);
+            this.setCallback(this);
         } catch (MqttException e) {
             log.error("mqtt连接错误 {}", uri, e);
         }
