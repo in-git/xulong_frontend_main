@@ -10,53 +10,29 @@
         <a-button @click="getList">
           <IconRefresh />
         </a-button>
-        <a-input-search
-          @search="getList"
-          search-button
-          v-model="query.tagCode"
-          @keydown.enter="getList"
-        ></a-input-search>
+        <a-input-search @search="getList" search-button v-model="query.tagCode" @keydown.enter="getList"></a-input-search>
         <!-- 过滤 -->
-        <tag-filter
-          :ratio-list="ratioList"
-          v-model:query="query"
-          @ok="getList"
-        />
+        <tag-filter :ratio-list="ratioList" v-model:query="query" @ok="getList" />
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
     <a-divider></a-divider>
-    <a-table
-      v-bind="comTableConfig"
-      :scroll="{ x: '160%', y: '720px' }"
-      :bordered="{ cell: true }"
-      :columns="watchColumn"
-      :data="tableData"
-      :row-selection="rowSelection"
-      v-model:selectedKeys="selectedKeys"
-      @page-change="pageChange"
-      :loading="loading"
-      row-key="tagId"
-      :pagination="{
-        pageSize: query.pageSize,
-        total: query.total,
-        current: query.pageNum,
-      }"
-    >
+    <a-table v-bind="comTableConfig" :scroll="{ x: '160%', y: '720px' }" :bordered="{ cell: true }" :columns="watchColumn"
+      :data="tableData" :row-selection="rowSelection" v-model:selectedKeys="selectedKeys" @page-change="pageChange"
+      :loading="loading" row-key="tagId" :pagination="{
+          pageSize: query.pageSize,
+          total: query.total,
+          current: query.pageNum,
+        }">
       <template #imgSrc="{ record }">
-        <a-image
-          v-if="record.imgSrc"
-          :src="record.imgSrc"
-          width="100"
-          height="45"
-        ></a-image>
+        <a-image v-if="record.imgSrc" :src="record.imgSrc" width="100" height="45"></a-image>
       </template>
       <template #rssi="{ record }">
         <a-progress :percent="record.rssi / 100" size="small" type="circle"></a-progress>
       </template>
-      <template #soc="{ record }" >
+      <template #soc="{ record }">
         <a-progress :percent="record.soc / 100" size="small" type="circle"></a-progress>
       </template>
       <template #tagCode="{ record }">
@@ -78,12 +54,7 @@
           <a-button size="mini" @click="openFormModal(record)" shape="circle">
             <IconEdit />
           </a-button>
-          <a-popconfirm
-            :content="t['执行操作']"
-            @ok="delByIds(record.tagId)"
-            :ok-text="t['确定']"
-            :cancle-text="t['取消']"
-          >
+          <a-popconfirm :content="t['执行操作']" @ok="delByIds(record.tagId)" :ok-text="t['确定']" :cancle-text="t['取消']">
             <a-button status="danger" size="mini" shape="circle">
               <IconDelete />
             </a-button>
@@ -103,63 +74,29 @@
             <a-tag>{{ selectedKeys.length }}</a-tag>
           </div>
           <div>
-            <a-button size="mini" @click="selectedKeys = []"
-              ><IconRefresh
-            /></a-button>
+            <a-button size="mini" @click="selectedKeys = []">
+              <IconRefresh />
+            </a-button>
           </div>
         </div>
       </template>
     </a-table>
 
     <!-- 模态框 -->
-    <a-modal
-      v-model:visible="form.modal"
-      :draggable="true"
-      :title="tc['操作']"
-      :footer="false"
-      :mask-closable="false"
-    >
+    <a-modal v-model:visible="form.modal" :draggable="true" :title="tc['操作']" :footer="false" :mask-closable="false">
       <a-form :model="form" layout="vertical" @submit="updateTag">
-        <a-form-item
-          field="tagCode"
-          :rules="{ required: true, length: 18, message: tc['校验失败'] }"
-          :label="t['价签编码']"
-        >
-          <a-input
-            allow-clear
-            :max-length="18"
-            show-word-limit
-            v-model="form.tagCode"
-          />
+        <a-form-item field="tagCode" :rules="{ required: true, length: 18, message: tc['校验失败'] }" :label="t['价签编码']">
+          <a-input allow-clear :max-length="18" show-word-limit v-model="form.tagCode" />
         </a-form-item>
         <!--  -->
-        <a-form-item
-          field="tagResolution"
-          :rules="{ required: true, message: tc['校验失败'] }"
-          :label="t['价签分辨率']"
-        >
-          <a-select
-            :options="ratioList"
-            v-model="form.tagResolution"
-          ></a-select>
+        <a-form-item field="tagResolution" :rules="{ required: true, message: tc['校验失败'] }" :label="t['价签分辨率']">
+          <a-select :options="ratioList" v-model="form.tagResolution"></a-select>
         </a-form-item>
         <!--  -->
-        <a-form-item
-          field="tagColor"
-          :rules="{ required: true, message: tc['校验失败'] }"
-          :label="t['价签颜色']"
-        >
-          <a-select
-            :options="deviceColorList"
-            v-model="form.tagColor"
-            :field-names="{ label: 'title' }"
-          ></a-select>
+        <a-form-item field="tagColor" :rules="{ required: true, message: tc['校验失败'] }" :label="t['价签颜色']">
+          <a-select :options="deviceColorList" v-model="form.tagColor" :field-names="{ label: 'title' }"></a-select>
         </a-form-item>
-        <a-form-item
-          field="stationId"
-          :rules="{ required: true, message: tc['校验失败'] }"
-          :label="t['选取基站']"
-        >
+        <a-form-item field="stationId" :rules="{ required: true, message: tc['校验失败'] }" :label="t['选取基站']">
           <a-select :options="stationList" v-model="form.stationId"></a-select>
         </a-form-item>
 
@@ -272,7 +209,7 @@ async function delByIds(id: string) {
   }
 }
 /**
- * todo:
+ * todo: 
  *
  * */
 const updateTag = async () => {
@@ -289,8 +226,4 @@ const openModal = () => {
   resetForm();
   form.value.modal = true;
 };
-
-
 </script>
-
-<style lang="scss" scoped></style>
