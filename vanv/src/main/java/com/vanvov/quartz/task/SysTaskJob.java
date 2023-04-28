@@ -1,20 +1,27 @@
 package com.vanvov.quartz.task;
 
+import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
 import com.alibaba.fastjson.serializer.SerializerFeature;
+import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.DateUtils;
+import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.service.RedisCacheService;
+import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.modules.resolution.domain.EptResolution;
+import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.saas.service.IEptSaasMapService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
@@ -27,6 +34,8 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -37,6 +46,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 /**
  * @author HuangYongLang
@@ -48,6 +58,7 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Component("sysTask")
 public class SysTaskJob {
+    private final IEptResolutionService resolutionService;
     private final IEptStationService stationService;
     private final IEptPriceTagService tagService;
     private final IEptSaasMapService mapService;
@@ -212,6 +223,82 @@ public class SysTaskJob {
                 } else {
                     log.error("[FUNC] 价签刷新下发失败 {}", topic);
                 }
+            }
+        }
+    }
+
+    public void t_func(Long id, String num) {
+        EptResolution res = resolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getToRotate).eq(EptResolution::getResolutionId, id).one();
+        int width = res.getWidth();
+        int height = res.getHeight();
+        Integer rotate = res.getToRotate();
+        int degree = (rotate == null || rotate == 0) ? 0 : ImageDrawUtils.IMAGE_DEGREE;
+
+        String key = "FUNC_D5E7D1A9BBE1";
+        redisCacheService.increment(key, 1, 1);
+        int t = redisCacheService.getObjectCache(key);
+        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g2d = image.createGraphics();
+        g2d.setColor(Color.RED);
+        g2d.fillRect(0, 0, width, height);
+        g2d.setColor(Color.WHITE);
+        // 设置渲染字体
+        Font font = new Font("微软雅黑", Font.BOLD, 24);
+        g2d.setFont(font);
+        String format = String.format("第%03d次", t);
+        g2d.drawString(format, width / 2 - 50, height / 2 + 10);
+        g2d.dispose();
+        if (degree != 0) {
+            image = (BufferedImage) ImgUtil.rotate(image, degree);
+        }
+        // 前置URL
+        String pre = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
+
+        BufferedImage cache1 = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_BYTE_BINARY);
+        BufferedImage cache2 = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_BYTE_BINARY);
+        for (int i = 0; i < image.getWidth(); i++) {
+            for (int j = 0; j < image.getHeight(); j++) {
+                if (Color.RED.getRGB() == image.getRGB(i, j)) {
+                    cache1.setRGB(i, j, Color.BLACK.getRGB());
+                } else {
+                    cache1.setRGB(i, j, Color.WHITE.getRGB());
+                }
+                cache2.setRGB(i, j, Color.WHITE.getRGB());
+            }
+        }
+
+        String str = pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), key + "_0", ImageDrawUtils.IMAGE_FORMAT, cache1, VanvConfig.getProfile());
+        str += "#" + pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), key + "_1", ImageDrawUtils.IMAGE_FORMAT, cache2, VanvConfig.getProfile());
+
+        List<String> list = tagService.lambdaQuery().select(EptPriceTag::getTagCode).eq(EptPriceTag::getTagResolution, id).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).list().stream().map(EptPriceTag::getTagCode).collect(Collectors.toList());
+
+        TagQueue topic;
+        for (String s : list) {
+            topic = new TagQueue(s);
+            topic.setQueueId(StrUtils.snowStr());
+            topic.setPacketSn(StrUtils.shortId());
+            topic.setImageStr(str);
+            topic.setStatus((byte) 0);
+            topic.setStationNum(num);
+
+            if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
+                log.info("[FUNC] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
+                // 记录价签CODE
+                String tagCode = topic.getTagCode();
+                if (!mTagsCode.containsKey(tagCode)) {
+                    redisCacheService.setHashSet(RedisKey.TAG_SET, tagCode);
+                    mTagsCode.put(tagCode, DateUtils.dateTime());
+                    log.debug("[FUNC] 价签:{} 下发次数加入redis统计", tagCode);
+                }
+                String sn = tagCode + "_" + topic.getPacketSn();
+                // 价签映射队列
+                redisCacheService.setExpireObjectCache(RedisKey.TAG_QUEUE + sn, topic.getQueueId(), 30, TimeUnit.MINUTES);
+                // 队列映射价签
+                redisCacheService.setExpireObjectCache(RedisKey.QUEUE_TAG + topic.getQueueId(), s, 30, TimeUnit.MINUTES);
+                // 下发次数
+                redisCacheService.increment(RedisKey.TAG_COUNT_SVR + topic.getTagCode(), 1, 1);
+            } else {
+                log.error("[FUNC] 价签刷新下发失败 {}", topic);
             }
         }
     }

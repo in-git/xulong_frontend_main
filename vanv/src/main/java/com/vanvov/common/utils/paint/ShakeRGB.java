@@ -12,7 +12,7 @@ public final class ShakeRGB {
         /**
          * 抖动的颜色: 黑白、黑白红、黑白黄
          */
-        BLACK_WITHE, BLACK_WITHE_RED, BLACK_WITHE_YELLOW
+        BLACK_WITHE, BLACK_WITHE_RED, BLACK_WITHE_YELLOW, BLACK_WITHE_RED_YELLOW;
     }
 
     /**
@@ -23,6 +23,8 @@ public final class ShakeRGB {
         if ("黑白红".equals(color)) return ShakeColor.BLACK_WITHE_RED;
 
         if ("黑白黄".equals(color)) return ShakeColor.BLACK_WITHE_YELLOW;
+
+        if ("黑白红黄".equals(color)) return ShakeColor.BLACK_WITHE_RED_YELLOW;
 
         return ShakeColor.BLACK_WITHE;
     }
@@ -51,6 +53,9 @@ public final class ShakeRGB {
         }
         if (color == ShakeColor.BLACK_WITHE_YELLOW) {
             return new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255), new RGBTriple(255, 255, 0)};
+        }
+        if (color == ShakeColor.BLACK_WITHE_RED_YELLOW) {
+            return new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255), new RGBTriple(255, 0, 0), new RGBTriple(255, 255, 0)};
         }
         return new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255)};
     }
@@ -163,6 +168,12 @@ public final class ShakeRGB {
                     // 处理红色
                     output.setRGB(i, j, (255 << 24) + (255 << 16));
                 } else if (to[i][j] == 2 && color == ShakeColor.BLACK_WITHE_YELLOW) {
+                    // 处理黄色
+                    output.setRGB(i, j, (255 << 24) + (255 << 16) + (255 << 8));
+                } else if (to[i][j] == 2 && color == ShakeColor.BLACK_WITHE_RED_YELLOW) {
+                    // 处理红色
+                    output.setRGB(i, j, (255 << 24) + (255 << 16));
+                } else if (to[i][j] == 3 && color == ShakeColor.BLACK_WITHE_RED_YELLOW) {
                     // 处理黄色
                     output.setRGB(i, j, (255 << 24) + (255 << 16) + (255 << 8));
                 }

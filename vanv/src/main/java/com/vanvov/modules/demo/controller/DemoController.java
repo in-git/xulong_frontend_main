@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
 public class DemoController {
     private final MqttService mqttService;
 
-    public final RedisTemplate redisTemplate;
+    private final RedisTemplate redisTemplate;
 
     /**
      * @param num 基站编号
@@ -75,6 +75,5 @@ public class DemoController {
             return obj;
         }).filter(Objects::nonNull).collect(Collectors.toList());
         return JSON.toJSONString(maps);
-
     }
 }
