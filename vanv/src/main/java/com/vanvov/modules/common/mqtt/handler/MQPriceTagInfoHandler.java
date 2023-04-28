@@ -86,9 +86,9 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         long tCount = queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getStationNum, stationNum).eq(EptSendQueue::getDeptId, deptId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING).count();
         // 遍历价签
         tags.forEach(t -> {
+            String str = RedisKey.TAG_QUEUE + t.getTagCode() + "_" + (t.getPacketSn() - 1);
             // 队列状态更新
             if (tCount > 0) {
-                String str = RedisKey.TAG_QUEUE + t.getTagCode() + "_" + (t.getPacketSn() - 1);
                 // 查询价签code
                 String queueId = redisCacheService.getObjectCache(str);
                 if (queueId != null) {
@@ -148,7 +148,8 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                 }
             }
             // 属于统计数据
-            if (redisCacheService.setHashKey(RedisKey.TAG_SET, t.getTagCode())) {
+            if (redisCacheService.setHashKey(RedisKey.TAG_SET, t.getTagCode()) && redisCacheService.hashObject(str)) {
+                redisCacheService.deleteObject(str);
                 redisCacheService.increment(RedisKey.TAG_COUNT_RECEIVE + t.getTagCode(), 1, 1);
             }
         });
