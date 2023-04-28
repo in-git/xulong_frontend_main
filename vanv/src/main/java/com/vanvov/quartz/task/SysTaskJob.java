@@ -9,6 +9,7 @@ import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.utils.DateUtils;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -198,6 +199,7 @@ public class SysTaskJob {
                     String tagCode = topic.getTagCode();
                     if (!mTagsCode.containsKey(tagCode)) {
                         redisCacheService.setHashSet(RedisKey.TAG_SET, tagCode);
+                        mTagsCode.put(tagCode, DateUtils.dateTime());
                         log.debug("[FUNC] 价签:{} 下发次数加入redis统计", tagCode);
                     }
                     String sn = tagCode + "_" + topic.getPacketSn();
