@@ -110,25 +110,28 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         List<EptPriceTagInsertVo> list = excelCommonService.parseExcelData(bytes, EptPriceTagInsertVo.class, "价签批量新增");
         if (list.size() == 0) return;
         // 已有价签
-        Map<String, EptPriceTag> mPriceTag = list().stream().collect(Collectors.toMap(EptPriceTag::getTagCode, t -> t, (v1, v2) -> v1));
+        Map<String, EptPriceTag> mPriceTag = lambdaQuery().eq(EptPriceTag::getDeptId, deptId).list().stream().collect(Collectors.toMap(EptPriceTag::getTagCode, t -> t, (v1, v2) -> v1));
         // 基站
-        Map<String, Long> mStation = iEptStationService.list().stream().collect(Collectors.toMap(EptStation::getStationNum, EptStation::getStationId, (v1, v2) -> v1));
+        Map<String, Long> mStation = iEptStationService.lambdaQuery().eq(EptStation::getDeptId, deptId).list().stream().collect(Collectors.toMap(EptStation::getStationNum, EptStation::getStationId, (v1, v2) -> v1));
         // 尺寸
         Map<String, Long> mResolution = iEptResolutionService.list().stream().collect(Collectors.toMap(t -> String.format("%s(%d*%d)", t.getDescription(), t.getWidth(), t.getHeight()), EptResolution::getResolutionId, (v1, v2) -> v2));
 
         // 过滤掉无效的数据,留下待新增的价签
-        List<EptPriceTag> tagList = list.stream().filter(t -> StringUtils.isNotEmpty(t.getColor())).filter(t -> StringUtils.isNotEmpty(t.getTagCode())).filter(t -> mStation.containsKey(t.getStationNum())).filter(t -> mResolution.containsKey(t.getResolution())).map(t -> {
+        List<EptPriceTag> tagList = list.stream().filter(t -> StringUtils.isNotEmpty(t.getColor())).filter(t -> StringUtils.isNotEmpty(t.getTagCode()))/*.filter(t -> mStation.containsKey(t.getStationNum()))*/.filter(t -> mResolution.containsKey(t.getResolution())).map(t -> {
             EptPriceTag target = new EptPriceTag();
             target.setTagCode(t.getTagCode());
             if (mPriceTag.containsKey(t.getTagCode())) {
                 CglibBeanCopierUtils.copyProperties(mPriceTag.get(t.getTagCode()), target);
             }
             // 基站
-            target.setStationId(mStation.get(t.getStationNum()));
+            Long id = mStation.get(t.getStationNum());
+            target.setStationId(id == null ? -1L : id);
             // 尺寸
             target.setTagResolution(mResolution.get(t.getResolution()));
             // 颜色
             target.setTagColor(t.getColor());
+            // 绑定模式
+            target.setBindMode(id == null ? "0" : "1");
             // 设置所属店铺
             target.setDeptId(deptId);
 
