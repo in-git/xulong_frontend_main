@@ -1,2 +1,2 @@
-import { reactive, ref } from 'vue';
+import {  ref } from 'vue';
 export let mediaPlugin = ref(false)

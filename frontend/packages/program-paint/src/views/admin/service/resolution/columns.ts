@@ -6,4 +6,5 @@ export default [
   { title: "DPI", dataIndex: "dpi" },
   { title: "缩放比例", dataIndex: "scale" },
   { title: "旋转", dataIndex: "toRotate" },
+  { title: "操作", dataIndex: "optional" },
 ];
