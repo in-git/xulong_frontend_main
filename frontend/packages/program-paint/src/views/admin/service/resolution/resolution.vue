@@ -121,7 +121,6 @@ import columns from "./columns";
 import { getResult } from "@/utils/form";
 import { formModal, resetForm, rotateOptions } from "./form";
 import translate from "@/hook/useTranslate";
-import { getBoolean } from "@/data/system/status";
 import { filterBoolean } from "@/utils/utils";
 const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
   useTableConfig(columns);
