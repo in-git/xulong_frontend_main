@@ -206,3 +206,10 @@ export function getAngle(x1: number, y1: number, x2: number, y2: number) {
   var angle = (Math.atan2(det, dot) / Math.PI) * 180;
   return (angle + 360) % 360;
 }
+
+export function praseStrEmpty(str:string) {
+	if (!str || str == "undefined" || str == "null") {
+		return "";
+	}
+	return str;
+}

@@ -8,7 +8,9 @@ const formData ={
     telephone: "",
     admin: false,
     password:"",
-    roles:[]
+    roles:[] as Array<string>,
+    userId:"",
+    roleIds:[] as Array<string>,
 }
 export const formModal = ref(formData);
 

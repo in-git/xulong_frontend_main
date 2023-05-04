@@ -27,10 +27,10 @@
     >
       <template #actions="{ record }">
         <div class="flex justify-center gc-4">
-          <a-button size="mini" shape="circle">
+          <a-button size="mini" shape="circle" @click="editUser(record)">
             <IconEdit></IconEdit>
           </a-button>
-          <InDelete @ok="delUser(record.userId)" size="mini" shape="circle">
+          <InDelete @ok="delByIds(record.userId)" size="mini" shape="circle">
             <IconDelete />
           </InDelete>
         </div>
@@ -44,6 +44,13 @@
       :mask-closable="false"
     >
       <a-form :model="formModal" @submit="save">
+        <a-form-item
+          :rules="{ required: true, message: tc['校验失败'] }"
+          field="nickName"
+          label="昵称"
+        >
+          <a-input v-model="formModal.nickName" />
+        </a-form-item>
         <a-form-item
           :rules="{ required: true, message: tc['校验失败'] }"
           field="userName"
@@ -68,12 +75,12 @@
 
         <a-form-item
           :rules="{ required: true, message: tc['校验失败'] }"
-          field="roles"
+          field="roleIds"
           label="角色"
         >
           <a-select
             multiple
-            v-model="formModal.roles"
+            v-model="formModal.roleIds"
             :options="roleOptions"
             placeholder="请选择角色"
           ></a-select>
@@ -93,7 +100,13 @@ import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import columns from "./columns";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { addUser, listUser, delUser } from "@/api/service/user/user";
+import {
+  addUser,
+  listUser,
+  delUser,
+  updateUser,
+  getUser,
+} from "@/api/service/user/user";
 import { IUser } from "@/api/service/user/types";
 import { formModal, resetForm } from "./form";
 import { listRole } from "@/api/service/user/roles";
@@ -115,49 +128,65 @@ function getList() {
   }).then((res) => {
     tableData.value = res.rows;
     tableConfig.value.total = res.total;
-    console.log(res);
   });
 }
 
-listRole().then((res) => {
-  console.log(res);
-  roleOptions.value = res.rows.map((pres) => {
+/**
+ * todo: 获取角色信息
+ *
+ * */
+const getRoles = async () => {
+  const result = await listRole();
+  roleOptions.value = result.rows.map((pres) => {
     return {
-      label: pres.remark,
+      label: pres.roleName,
       value: pres.roleId,
     };
   });
-});
+};
 onMounted(() => {
   getList();
+  getRoles();
 });
 function pageChange(index: number) {
   tableConfig.value.current = index;
   getList();
 }
-function updateAll() {}
+async function editUser(user: IUser) {
+  const result = await getUser(user.userId as string);
+  const data = result.data;
+  formModal.value = {
+    ...data.user,
+  };
+  formModal.value.roleIds = [];
+  formModal.value.show = true;
+  data.roleIds.forEach((role: any) => {
+    formModal.value.roleIds.push(role);
+  });
+}
 async function delByIds(id?: string) {
-  console.log("de-");
   let ids = [];
   if (id) {
     ids = [id];
   } else {
     ids = selectedKeys.value;
   }
-  delUser(ids).then((res) => {
-    getResult(res, getList, formModal.value);
-  });
+  const result = await delUser(ids);
+  getResult(result, getList, formModal.value);
 }
 
 /**
  * todo: 上传
  *
  * */
-const save = () => {
-  addUser(formModal.value).then((res) => {
-    console.log(res);
-    getResult(res, getList, formModal.value);
-  });
+const save = async () => {
+  let result = undefined;
+  if (formModal.value.userId) {
+    result = await updateUser(formModal.value);
+  } else {
+    result = await addUser(formModal.value);
+  }
+  getResult(result, getList, formModal.value);
 };
 
 /**

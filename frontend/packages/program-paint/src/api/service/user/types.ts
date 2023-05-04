@@ -15,6 +15,7 @@ export interface IUser {
   updateTime?: string;
   params?: any;
   roles: any[];
-  roleIds?: null;
+  roleIds: Array<string>;
   admin?: boolean;
+  password?: string;
 }
