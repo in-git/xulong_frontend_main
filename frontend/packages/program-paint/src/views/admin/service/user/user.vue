@@ -146,7 +146,7 @@ const getRoles = async () => {
 };
 onMounted(() => {
   getList();
-  getRoles();
+
 });
 function pageChange(index: number) {
   tableConfig.value.current = index;
@@ -155,6 +155,7 @@ function pageChange(index: number) {
 async function editUser(user: IUser) {
   const result = await getUser(user.userId as string);
   const data = result.data;
+  getRoles();
   formModal.value = {
     ...data.user,
   };
