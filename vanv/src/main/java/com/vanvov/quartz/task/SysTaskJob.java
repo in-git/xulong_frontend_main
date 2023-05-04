@@ -118,7 +118,7 @@ public class SysTaskJob {
         if (queues == null || queues.size() == 0) return;
         // 过滤无效的数据
         queues.stream().filter(Objects::nonNull).filter(t -> t.getQueueId() != null).forEach(t -> {
-            TagQueue topic = redisCacheService.getHashMap(RedisKey.QUEUE_CACHE, t.getQueueId());
+            TagQueue topic = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + t.getQueueId());
             // 缓存已过期,标记为已被删除
             if (topic == null) {
                 queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED).set(EptSendQueue::getErr, QueueError.CACHE_DELETE).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
