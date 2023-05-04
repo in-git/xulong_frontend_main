@@ -79,8 +79,14 @@ public class RedisKey {
      * 队列映射价签
      */
     public static final String QUEUE_TAG = PREFIX + "queue_tag:";
+
     /**
      * 价签计数列表
      */
     public static final String TAG_SET = PREFIX + "tag_set";
+
+    /**
+     * 价签名单
+     */
+    public static final String TAG_LIST = PREFIX + "tag_white_list";
 }
