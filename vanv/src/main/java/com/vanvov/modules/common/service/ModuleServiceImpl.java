@@ -319,7 +319,7 @@ public class ModuleServiceImpl implements IModuleService {
                     int offsetY_0 = (y + j);
 
                     int offsetX = rotate ? (y + j) : (x + i);
-                    int offsetY = rotate ? (width - i - 1 - x) : (y + j);
+                    int offsetY = rotate ? (width - x - i) : (y + j);
                     // 效果图
                     if (offsetX_0 < width && offsetY_0 < height) {
                         if (near == 0) {
