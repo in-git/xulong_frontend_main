@@ -153,7 +153,6 @@ public class SysTaskJob {
     }
 
     public void t_func(Long id, String num) {
-
         EptResolution res = resolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getToRotate).eq(EptResolution::getResolutionId, id).one();
         int width = res.getWidth();
         int height = res.getHeight();

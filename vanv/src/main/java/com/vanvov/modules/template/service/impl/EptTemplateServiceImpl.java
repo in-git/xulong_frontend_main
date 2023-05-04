@@ -23,6 +23,7 @@ import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -41,6 +42,7 @@ import java.util.concurrent.TimeUnit;
  * @description 模版业务层处理
  * @date 2022-12-23
  */
+@Slf4j
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTemplate> implements IEptTemplateService {
@@ -134,8 +136,8 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     public IPage<EptTemplateVo> copyTemplateList(EptTemplateVo vo) {
         vo.setDeptId(0L);
         IPage<EptTemplateVo> page = new Page<>();
-        page.setCurrent(vo.getPageNum());
-        page.setSize(vo.getPageSize());
+        page.setCurrent(1);
+        page.setSize(Short.MAX_VALUE);
         IPage<EptTemplateVo> iPage = baseMapper.mListPage(page, vo);
         return iPage == null ? page : iPage;
     }
@@ -143,11 +145,13 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     @GenParamValue(scope = true)
     @Override
     public long copyTemplate(EptTemplateVo vo, Serializable... id) {
-        if (id == null) return 0;
-        List<EptTemplate> templates = lambdaQuery().select(EptTemplate::getTemplateData).eq(id.length == 1, EptTemplate::getTemplateId, id[0]).in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id)).list();
+        int count = 0;
+        if (id == null || id.length == 0) return count;
 
+        List<EptTemplate> templates = lambdaQuery().select(EptTemplate::getTemplateData).eq(id.length == 1, EptTemplate::getTemplateId, id[0]).in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id)).list();
         if (templates.size() > 0) {
-            return templates.parallelStream().map(EptTemplate::getTemplateData).map(t -> {
+            for (EptTemplate eptTemplate : templates) {
+                String t = eptTemplate.getTemplateData();
                 JSONObject object = JSON.parseObject(t);
                 JSONObject stage = object.getJSONObject("stage");
                 long tid = StrUtils.snowId();
@@ -167,14 +171,14 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 //TODO 生成预览
                 String picture = iModuleService.render(object.toJavaObject(EptTemplateJson.class), t1 -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t1, VanvConfig.getProfile()));
                 template.setImgSrc(picture);
-                if (!save(template)) {
-                    return 0;
-                }
+                if (!save(template)) continue;
+
+                count++;
                 // 缓存模板数据
                 redisCacheService.setObjectCache(RedisKey.TEMPLATE_CACHE + tid, object);
-                return 1;
-            }).count();
+            }
+            return count;
         }
-        return 0;
+        return count;
     }
 }

@@ -216,12 +216,13 @@ public class EptTemplateController {
         return iEptTemplateService.saveTemplate(new EptTemplateVo(), jo);
     }
 
+    @GenParamValue
     @SuccessHandle
     @ApiOperation("公共模版列表")
     @PreAuthorize("@ss.hasPermi('template:template:list')")
     @GetMapping("copyList")
-    public Object cTemplateList() {
-        return iEptTemplateService.copyTemplateList(new EptTemplateVo());
+    public Object cTemplateList(EptTemplateVo param) {
+        return iEptTemplateService.copyTemplateList(param);
     }
 
     @SuccessHandle
