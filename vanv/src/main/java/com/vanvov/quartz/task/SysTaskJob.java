@@ -2,8 +2,6 @@ package com.vanvov.quartz.task;
 
 import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
-import com.alibaba.fastjson.TypeReference;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
@@ -11,7 +9,6 @@ import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.DateUtils;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
@@ -30,20 +27,16 @@ import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.time.LocalDateTime;
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -65,9 +58,6 @@ public class SysTaskJob {
     private final IEptSendQueueService queueService;
     private final RedisCacheService redisCacheService;
     private final MqttService mqttService;
-
-    private final HashMap<String, JSONObject> files = new HashMap<>();
-
     private final ConcurrentHashMap<String, String> mTagsCode = new ConcurrentHashMap<>();
 
     /**
@@ -162,72 +152,8 @@ public class SysTaskJob {
         });
     }
 
-
-    /**
-     * @param file 读取文件路径
-     */
-    public void func(String file) {
-        if (StringUtils.isBlank(file)) return;
-
-        if (!files.containsKey(file)) {
-            try (InputStream in = (file.equalsIgnoreCase("cache")) ? getClass().getClassLoader().getResourceAsStream("cache.json") : Files.newInputStream(Paths.get(file))) {
-                if (in == null) throw new CustomException("[FUNC] inputStream is null");
-
-                byte[] bytes = new byte[1024];
-                int len;
-                StringBuilder builder = new StringBuilder();
-                while ((len = in.read(bytes)) != -1) {
-                    builder.append(new String(bytes, 0, len));
-                }
-                JSONObject object = JSON.parseObject(builder.toString());
-                files.put(file, object);
-            } catch (IOException e) {
-                files.put(file, null);
-            }
-        }
-
-        if (files.containsKey(file) && files.get(file) != null) {
-            JSONObject object = files.get(file);
-
-            String photo = object.getString("photo");
-
-            String num = object.getString("num");
-            List<String> id = object.getObject("id", new TypeReference<List<String>>() {
-            });
-
-            TagQueue topic;
-            for (String s : id) {
-                topic = new TagQueue(s);
-                topic.setQueueId(StrUtils.snowStr());
-                topic.setPacketSn(StrUtils.shortId());
-                topic.setImageStr(photo);
-                topic.setStatus((byte) 0);
-                topic.setStationNum(num);
-
-                if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
-                    log.info("[FUNC] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
-                    // 记录价签CODE
-                    String tagCode = topic.getTagCode();
-                    if (!mTagsCode.containsKey(tagCode)) {
-                        redisCacheService.setHashSet(RedisKey.TAG_SET, tagCode);
-                        mTagsCode.put(tagCode, DateUtils.dateTime());
-                        log.debug("[FUNC] 价签:{} 下发次数加入redis统计", tagCode);
-                    }
-                    String sn = tagCode + "_" + topic.getPacketSn();
-                    // 价签映射队列
-                    redisCacheService.setExpireObjectCache(RedisKey.TAG_QUEUE + sn, topic.getQueueId(), 30, TimeUnit.MINUTES);
-                    // 队列映射价签
-                    redisCacheService.setExpireObjectCache(RedisKey.QUEUE_TAG + topic.getQueueId(), s, 30, TimeUnit.MINUTES);
-                    // 下发次数
-                    redisCacheService.increment(RedisKey.TAG_COUNT_SVR + topic.getTagCode(), 1, 1);
-                } else {
-                    log.error("[FUNC] 价签刷新下发失败 {}", topic);
-                }
-            }
-        }
-    }
-
     public void t_func(Long id, String num) {
+
         EptResolution res = resolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getToRotate).eq(EptResolution::getResolutionId, id).one();
         int width = res.getWidth();
         int height = res.getHeight();
@@ -271,9 +197,16 @@ public class SysTaskJob {
         str += "#" + pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), key + "_1", ImageDrawUtils.IMAGE_FORMAT, cache2, VanvConfig.getProfile());
 
         List<String> list = tagService.lambdaQuery().select(EptPriceTag::getTagCode).eq(EptPriceTag::getTagResolution, id).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).list().stream().map(EptPriceTag::getTagCode).collect(Collectors.toList());
-
+        // 读取名单
+        Set<String> whitelist = redisCacheService.getObjectCache(RedisKey.TAG_LIST);
+        if (whitelist == null) {
+            whitelist = new HashSet<>();
+        }
         TagQueue topic;
         for (String s : list) {
+            // 忽略名单
+            if (whitelist.contains(s)) continue;
+
             topic = new TagQueue(s);
             topic.setQueueId(StrUtils.snowStr());
             topic.setPacketSn(StrUtils.shortId());
