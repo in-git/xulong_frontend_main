@@ -165,7 +165,7 @@ public class SysTaskJob {
         int t = redisCacheService.getObjectCache(key);
         BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         Graphics2D g2d = image.createGraphics();
-        g2d.setColor(Color.RED);
+        g2d.setColor(Color.BLACK);
         g2d.fillRect(0, 0, width, height);
         g2d.setColor(Color.WHITE);
         // 设置渲染字体
@@ -184,7 +184,7 @@ public class SysTaskJob {
         BufferedImage cache2 = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_BYTE_BINARY);
         for (int i = 0; i < image.getWidth(); i++) {
             for (int j = 0; j < image.getHeight(); j++) {
-                if (Color.RED.getRGB() == image.getRGB(i, j)) {
+                if (Color.BLACK.getRGB() == image.getRGB(i, j)) {
                     cache1.setRGB(i, j, Color.BLACK.getRGB());
                 } else {
                     cache1.setRGB(i, j, Color.WHITE.getRGB());
@@ -194,7 +194,11 @@ public class SysTaskJob {
         }
 
         String str = pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), key + "_0", ImageDrawUtils.IMAGE_FORMAT, cache1, VanvConfig.getProfile());
-        str += "#" + pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), key + "_1", ImageDrawUtils.IMAGE_FORMAT, cache2, VanvConfig.getProfile());
+        if (t % 2 == 0) {
+            str += "#" + pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), key + "_1", ImageDrawUtils.IMAGE_FORMAT, cache2, VanvConfig.getProfile());
+        } else {
+            str = pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), key + "_1", ImageDrawUtils.IMAGE_FORMAT, cache2, VanvConfig.getProfile()) + "#" + str;
+        }
 
         List<String> list = tagService.lambdaQuery().select(EptPriceTag::getTagCode).eq(EptPriceTag::getTagResolution, id).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).list().stream().map(EptPriceTag::getTagCode).collect(Collectors.toList());
         // 读取名单
