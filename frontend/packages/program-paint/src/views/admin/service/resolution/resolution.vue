@@ -22,10 +22,12 @@
       }"
     >
       <template #toRotate="{ record }">
-        <a-tag>{{ record.toRotate == "1" ? "0°" : "90°" }}</a-tag>
+        <a-tag :color="filterBoolean(record.toRotate == '1', '', 'green')">
+          {{ filterBoolean(record.toRotate == "1", "未旋转", "已旋转") }}
+        </a-tag>
       </template>
       <template #optional="{ record }">
-        <div class="flex gc-4">
+        <div class="flex gc-4 justify-center">
           <a-button size="mini" shape="circle" @click="editItem(record)">
             <IconEdit />
           </a-button>
@@ -90,7 +92,6 @@
           :rules="{ required: true, message: tc['校验失败'] }"
         >
           <a-input-number
-            :options="rotateOptions"
             v-model="formModal.description"
             :max="40"
             :min="0.5"
@@ -111,6 +112,7 @@ import {
   delResolution,
   listResolution,
   addResolution,
+  updateResolution,
 } from "@/api/service/resolution/resolution";
 import useTableConfig from "@/hook/useTableConfig";
 import { onMounted, ref } from "vue";
@@ -119,6 +121,8 @@ import columns from "./columns";
 import { getResult } from "@/utils/form";
 import { formModal, resetForm, rotateOptions } from "./form";
 import translate from "@/hook/useTranslate";
+import { getBoolean } from "@/data/system/status";
+import { filterBoolean } from "@/utils/utils";
 const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
   useTableConfig(columns);
 const tc = translate("公共模块");
@@ -159,7 +163,12 @@ async function delByIds(id: string) {
  * */
 const save = async (val: any) => {
   if (!val.errors) {
-    const result = await addResolution(formModal.value);
+    let result = null;
+    if (formModal.value.resolutionId) {
+      result = await updateResolution(formModal.value);
+    } else {
+      result = await addResolution(formModal.value);
+    }
     getResult(result, getList, formModal.value);
   }
 };
@@ -179,6 +188,6 @@ const newItem = () => {
  * */
 const editItem = (item: any) => {
   formModal.value = item;
-  formModal.value.show=true
+  formModal.value.show = true;
 };
 </script>

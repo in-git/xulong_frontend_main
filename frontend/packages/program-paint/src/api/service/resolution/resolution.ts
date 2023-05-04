@@ -35,3 +35,11 @@ export function addResolution(data:Resolution) {
     data: data
   })
 }
+// 修改resolution
+export function updateResolution(data:Resolution) {
+  return http.request({
+    url: '/resolution/resolution',
+    method: 'put',
+    data: data
+  })
+}
