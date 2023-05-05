@@ -73,8 +73,6 @@ watch(form, () => {
 });
 const getList = () => {
   loading.value = true;
-  console.log(query.value);
-
   listTemplate(query.value).then((res) => {
     templateList.value = res.rows;
     query.value.total = res.total;
@@ -90,8 +88,6 @@ const prePage = () => {
 };
 const nextPage = () => {
   const pages = Math.ceil(query.value.total / query.value.pageSize);
-  console.log(pages > query.value.pageNum);
-
   if (query.value.pageNum < pages) {
     templateList.value = [];
     query.value.pageNum++;
@@ -104,7 +100,6 @@ const nextPage = () => {
  * */
 const selectItem = (item: ITemplate) => {
   form.value.templateId = item.templateId;
-  console.log(form.value.goodsId);
 
   if (!form.value.goodsId) {
     Message.info("请选择商品");
@@ -112,7 +107,6 @@ const selectItem = (item: ITemplate) => {
   }
   clickTplPreviewWithGoods(form.value).then((res) => {
     form.value.imgSrc = res.data;
-    console.log(form.value.imgSrc);
   });
 };
 </script>

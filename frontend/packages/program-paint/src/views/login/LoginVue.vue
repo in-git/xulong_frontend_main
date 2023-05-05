@@ -102,8 +102,8 @@ const onFinish = async (values: any) => {
         module: "home",
       },
     });
-  } else {
   }
+  loading.value = false
 };
 
 const onFinishFailed = (errorInfo: any) => {

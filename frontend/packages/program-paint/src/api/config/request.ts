@@ -47,7 +47,6 @@ export class Interceptors {
             请求URL: response.config.url,
             消息: res.msg,
           };
-          console.log("===", report);
           Message.warning(res.msg);
           setHttpWarning("请求错误", report);
         }

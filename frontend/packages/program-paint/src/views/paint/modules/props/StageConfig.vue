@@ -147,7 +147,6 @@ watch(stageConfig.value, () => {
  *
  * */
 const selectResolution = (id: any) => {
-  console.log("change", resolutionlist.value);
   const res = resolutionlist.value.find((e) => {
     if (e.resolutionId === id) {
       return e;

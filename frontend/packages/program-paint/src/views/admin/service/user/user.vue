@@ -4,7 +4,10 @@
       <div class="flex gc-4">
         <a-button type="primary" @click="newItem">{{ t["新增"] }}</a-button>
       </div>
-      <div>
+      <div class="flex gc-4">
+        <a-button shape="circle" @click="getList">
+          <IconRefresh />
+        </a-button>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -111,6 +114,7 @@ import { IUser } from "@/api/service/user/types";
 import { formModal, resetForm } from "./form";
 import { listRole } from "@/api/service/user/roles";
 import { getResult } from "@/utils/form";
+import { getUserInfo } from '@/store/modules/user/utils';
 
 const tc = translate("公共模块");
 const watchColumn = useTranslateTable("用户管理", columns);
@@ -146,6 +150,7 @@ const getRoles = async () => {
 };
 onMounted(() => {
   getList();
+ console.log( getUserInfo());
 
 });
 function pageChange(index: number) {

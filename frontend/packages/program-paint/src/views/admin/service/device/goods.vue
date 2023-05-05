@@ -75,7 +75,6 @@ const selectGoods = (item: Goods) => {
   selectedKeys.value.push(item.goodsId);
   clickTplPreviewWithGoods(form.value).then((res) => {
     form.value.imgSrc = res.data;
-    console.log(form.value.imgSrc);
   });
 };
 onMounted(() => {

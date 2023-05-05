@@ -33,8 +33,6 @@ export const resetForm = (form: any) => {
 form:用于重置表单
 */
 export const getResult = (res: IResponse<string>, list: any, form: any) => {
-  console.log(res);
-
   if (res.code === 200) {
     Message.success("操作成功");
 

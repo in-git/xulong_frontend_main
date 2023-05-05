@@ -30,7 +30,7 @@ export const onDrop = async (e: DragEvent) => {
             shapeList.value = data.shapeList || data.templateList;
             stageConfig.value = data.stage
         } catch (error) {
-            console.log("没有导入正确的数据");
+            // 没有导入正确的数据
         }
     }
     Array.from(files).forEach(async (file) => {

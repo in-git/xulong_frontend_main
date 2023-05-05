@@ -178,9 +178,7 @@ const draw = (item: ITemplate) => {
 };
 
 const getList = () => {
-  console.log(query.value);
   listTemplate(query.value).then((res) => {
-    console.log(res);
 
     query.value.total = res.total;
     tableData.value = res.rows;

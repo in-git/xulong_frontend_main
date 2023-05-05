@@ -66,7 +66,6 @@ const updateTranslationFile = async () => {
   );
   const url = "/v2/sys/api/language";
   const res = await updateFile(file, url);
-  console.log(res);
   if (res.status === 200 && res.data.code === 200) {
     Message.success("操作成功");
   } else {

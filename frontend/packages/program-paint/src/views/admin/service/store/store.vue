@@ -50,7 +50,6 @@ const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
 const tableData = ref([] as Array<Tag>);
 const tc = translate("公共模块");
 const watchColumn = useTranslateTable("门店管理", columns);
-console.log(watchColumn.value);
 
 function getList() {
   listStore({

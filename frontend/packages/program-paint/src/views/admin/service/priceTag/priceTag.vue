@@ -177,7 +177,6 @@ listStation().then((res) => {
 function getList() {
   loading.value = true;
   // selectedKeys.value = [];
-  console.log(query.value);
   listPriceTag(query.value).then((res) => {
     tableData.value = res.rows;
     query.value.total = res.total;
@@ -209,7 +208,7 @@ async function delByIds(id: string) {
   }
 }
 /**
- * todo: 
+ * todo:
  *
  * */
 const updateTag = async () => {

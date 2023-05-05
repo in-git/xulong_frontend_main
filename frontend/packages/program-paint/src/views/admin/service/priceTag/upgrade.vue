@@ -105,13 +105,12 @@ const upgradeHardware = async () => {
  *
  * */
 const getVersionList = () => {
-  console.log(upgrade.value.resolution);
   listFw(upgrade.value.resolution)
     .then((res) => {
       upgrade.value.versionList = res.data;
     })
     .catch((err) => {
-      console.log(err);
+      // err
     });
 };
 const oneKeyUpgrade = () => {

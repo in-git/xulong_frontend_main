@@ -3,8 +3,6 @@ import { setLanguage } from "./store/modules/system/system.utils";
 const host = import.meta.env.VITE_BASEURL;
 /* 获取语言列表 */
 export async function getLangList() {
-  console.log(host);
-
   const mapUrl = `${host}/profile/language/language.json`;
   const { data } = await axois.get(mapUrl);
   return data;

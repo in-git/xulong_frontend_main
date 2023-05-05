@@ -22,10 +22,8 @@ const router = createRouter({
   routes,
 });
 router.beforeEach((to, from) => {
-  console.log(to, from);
   const token = getToken();
   if (to.path === "/home" && !token) {
-    console.log("驳回");
     return { name: "login" };
   }
 });
