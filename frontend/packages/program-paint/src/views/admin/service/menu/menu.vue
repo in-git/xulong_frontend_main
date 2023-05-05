@@ -5,16 +5,22 @@
       :data="treeData"
       v-model:expandedKeys="expandedKeys"
       row-key="menuId"
-    ></a-table>
+    >
+      <template #actions>
+        <InDelete size="mini" shape="circle">
+          <IconDelete />
+        </InDelete>
+      </template>
+    </a-table>
   </div>
 </template>
 
 <script setup lang="ts">
 import { listMenu } from "@/api/service/system/menu";
-import {  ref } from "vue";
+import { ref } from "vue";
 import { onMounted } from "vue";
 import { columns } from "./columns";
-
+import InDelete from "../../../admin/components/InDelete.vue";
 /**
  * todo:构造递归结构
  *
@@ -27,8 +33,8 @@ function buildTree(data: Array<any>, parentId = "0") {
   for (const item of data) {
     if (item.parentId === parentId) {
       item.children = buildTree(data, item.menuId);
-      if(item.children.length===0){
-        delete item.children
+      if (item.children.length === 0) {
+        delete item.children;
       }
       result.push(item);
     }

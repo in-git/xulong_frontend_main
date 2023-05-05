@@ -191,9 +191,11 @@ function pageChange(index: number) {
   query.value.pageNum = index;
   getList();
 }
+
 function openFormModal(tag: Tag) {
   form.value = { ...tag, modal: true };
 }
+
 async function delByIds(id: string) {
   let ids = [];
   if (id) {

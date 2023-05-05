@@ -136,6 +136,7 @@ function getList() {
     tableConfig.value.total = res.total;
   });
 }
+
 onMounted(() => {
   getList();
 });

@@ -52,4 +52,10 @@ export const columns = [
     key: "createTime",
     dataIndex: "createTime",
   },
+  {
+    title: "操作",
+    key: "actions",
+    dataIndex: "actions",
+    slotName: "actions",
+  },
 ];
