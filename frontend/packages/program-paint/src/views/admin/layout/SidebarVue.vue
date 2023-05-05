@@ -90,6 +90,8 @@ const comMenus = computed(() => {
 
 const onClickMenuItem = async (item: navItem) => {
   currentNavigation.value = item;
+  console.log(item.component.split("/")[1]);
+
   router.push({
     path: "/home/",
     query: {

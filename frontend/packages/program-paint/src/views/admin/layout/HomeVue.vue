@@ -70,6 +70,8 @@ Object.keys(localComponents).forEach((key) => {
 });
 onMounted(() => {
   const componentName: string = route.query.module as string;
+  console.log(components);
+
   realComponent.value = markRaw(components[componentName]);
 });
 watch(currentNavigation, () => {

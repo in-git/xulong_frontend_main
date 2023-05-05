@@ -114,7 +114,7 @@ import { IUser } from "@/api/service/user/types";
 import { formModal, resetForm } from "./form";
 import { listRole } from "@/api/service/user/roles";
 import { getResult } from "@/utils/form";
-import { getUserInfo } from '@/store/modules/user/utils';
+import { getUserInfo } from "@/store/modules/user/utils";
 
 const tc = translate("公共模块");
 const watchColumn = useTranslateTable("用户管理", columns);
@@ -135,23 +135,9 @@ function getList() {
   });
 }
 
-/**
- * todo: 获取角色信息
- *
- * */
-const getRoles = async () => {
-  const result = await listRole();
-  roleOptions.value = result.rows.map((pres) => {
-    return {
-      label: pres.roleName,
-      value: pres.roleId,
-    };
-  });
-};
 onMounted(() => {
   getList();
- console.log( getUserInfo());
-
+  console.log(getUserInfo());
 });
 function pageChange(index: number) {
   tableConfig.value.current = index;
@@ -160,10 +146,15 @@ function pageChange(index: number) {
 async function editUser(user: IUser) {
   const result = await getUser(user.userId as string);
   const data = result.data;
-  getRoles();
   formModal.value = {
     ...data.user,
   };
+  roleOptions.value = data.roles.map((pres: any) => {
+    return {
+      label: pres.roleName,
+      value: pres.roleId,
+    };
+  });
   formModal.value.roleIds = [];
   formModal.value.show = true;
   data.roleIds.forEach((role: any) => {

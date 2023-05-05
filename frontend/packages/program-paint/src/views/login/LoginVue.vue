@@ -83,7 +83,7 @@ interface FormState {
 const loading = ref(false);
 var router = useRouter();
 const formState = reactive<FormState>({
-  username: "gz001",
+  username: "super_xl",
   password: "yQUukZiRveNrIvjP",
   remember: true,
 });
