@@ -281,11 +281,10 @@ public class ModuleServiceImpl implements IModuleService {
         // 查找色
         final ShakeRGB.RGBTriple[] triples = new ShakeRGB.RGBTriple[]{new ShakeRGB.RGBTriple(0, 0, 0), new ShakeRGB.RGBTriple(255, (shakeColor.ordinal() == 1) ? 0 : 255, 0), new ShakeRGB.RGBTriple(255, 255, 255)};
         // 白色
-        final int white = (255 << 24) + (244 << 16) + (255 << 8) + 255;
+        final int white = (255 << 24) + (255 << 16) + (255 << 8) + 255;
         // 黑色
         final int black = 255 << 24;
-        // 红色
-        final int red = (255 << 24) + (255 << 16);
+
         // 效果图
         BufferedImage[] cache = new BufferedImage[3];
         cache[0] = ImageUtils.createWhiteBufferImage(width, height);
@@ -317,24 +316,24 @@ public class ModuleServiceImpl implements IModuleService {
                     // 坐标偏移量
                     int offsetX_0 = (x + i);
                     int offsetY_0 = (y + j);
-
-                    int offsetX = rotate ? (y + j) : (x + i);
-                    int offsetY = rotate ? (width - x - i) : (y + j);
-                    // 效果图
+                    // 预览效果
                     if (offsetX_0 < width && offsetY_0 < height) {
                         if (near == 0) {
                             cache[0].setRGB(offsetX_0, offsetY_0, black);// 提取黑色
                         } else if (near == 1) {
-                            cache[0].setRGB(offsetX_0, offsetY_0, red);// 提取红色/黄色
+                            cache[0].setRGB(offsetX_0, offsetY_0, rgb);// 保持颜色
                         } else {
                             cache[0].setRGB(offsetX_0, offsetY_0, white);
                         }
                     }
-                    // 下发图
+                    int offsetX = rotate ? (y + j) : (x + i);
+                    int offsetY = rotate ? (width - x - i) : (y + j);
+                    // 二值化效果
                     for (int index = 1; index < cache.length; index++) {
                         if (offsetX >= cache[index].getWidth() || offsetY >= cache[index].getHeight()) continue;
+
                         if (index == 1 && near == 0) {
-                            cache[index].setRGB(offsetX, offsetY, rgb);// 黑色
+                            cache[index].setRGB(offsetX, offsetY, black);// 黑色
                         } else if (index == 1) {
                             cache[index].setRGB(offsetX, offsetY, white);// 白色
                         } else {
@@ -364,8 +363,7 @@ public class ModuleServiceImpl implements IModuleService {
         final int white = (255 << 24) + (244 << 16) + (255 << 8) + 255;
         // 黑色
         final int black = 255 << 24;
-        // 红色
-        final int red = (255 << 24) + (255 << 16);
+
         for (EptTemplateBytes t : bytes.stream().sorted(Comparator.comparingInt(EptTemplateBytes::getZ)).toArray(EptTemplateBytes[]::new)) {
             BufferedImage buffer = t.getBuffer();
             int tWidth = buffer.getWidth();
@@ -393,7 +391,7 @@ public class ModuleServiceImpl implements IModuleService {
                     if (near == 0) {
                         cache.setRGB(offsetX, offsetY, black);// 提取黑色
                     } else if (near == 1) {
-                        cache.setRGB(offsetX, offsetY, red);// 提取红色/黄色
+                        cache.setRGB(offsetX, offsetY, rgb);// 提取红色/黄色
                     } else {
                         cache.setRGB(offsetX, offsetY, white);
                     }

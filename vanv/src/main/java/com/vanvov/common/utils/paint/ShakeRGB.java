@@ -110,13 +110,13 @@ public final class ShakeRGB {
 
         for (int y = 0; y < image.length; y++) {
             for (int x = 0; x < image[y].length; x++) {
-                RGBTriple currentPixel = image[y][x];
-                byte index = findNearestColor(currentPixel, palette);
+                RGBTriple current = image[y][x];
+                byte index = findNearestColor(current, palette);
                 bytes[y][x] = index;
                 // RGB 三通道
                 for (int i = 0; i < 3; i++) {
                     // 当前像素颜色通道与目标颜色通道的差值
-                    int error = (currentPixel.channels[i] & 0xff) - (palette[index].channels[i] & 0xff);
+                    int error = (current.channels[i] & 0xff) - (palette[index].channels[i] & 0xff);
                     if (x + 1 < image[y].length) {
                         image[y][x + 1].channels[i] = plus_truncate_uchar(image[y][x + 1].channels[i], (error * 7) >> 4);
                         if (y + 1 < image.length) {
