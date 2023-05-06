@@ -134,7 +134,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
     @Override
     public IPage<EptTemplateVo> copyTemplateList(EptTemplateVo vo) {
-        vo.setDeptId(0L);
+        vo.setDeptId(vo.getDeptId() == null ? 0L : vo.getDeptId());
         IPage<EptTemplateVo> page = new Page<>();
         page.setCurrent(1);
         page.setSize(Short.MAX_VALUE);
