@@ -14,30 +14,122 @@
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
-      row-key="resolutionId"
+      row-key="roleId"
       :pagination="{
         pageSize: tableConfig.pageSize,
         total: tableConfig.total,
         current: tableConfig.current,
       }"
     >
+      <template #actions="{ record }">
+        <div class="flex gc-4 justify-center">
+          <a-button @click="editRole(record)" size="mini" shape="circle">
+            <IconEdit />
+          </a-button>
+          <InDelete size="mini" shape="circle" @ok="delByIds(record.roleId)">
+            <IconDelete />
+          </InDelete>
+        </div>
+      </template>
     </a-table>
+
+    <a-modal
+      v-model:visible="formModal.show"
+      title="操作"
+      :footer="false"
+      draggable
+      width="800px"
+    >
+      <div class="flex gc-12">
+        <a-row class="flex-1">
+          <a-card title="基本信息" size="small" class="w-100" :bordered="false">
+            <a-col>
+              <a-form :model="formModal" @submit="save" size="mini">
+                <a-form-item label="角色名">
+                  <a-input v-model="formModal.roleName"></a-input>
+                </a-form-item>
+                <a-form-item label="权限字符">
+                  <a-input v-model="formModal.roleKey"></a-input>
+                </a-form-item>
+                <a-form-item label="顺序">
+                  <a-input v-model="formModal.roleSort"></a-input>
+                </a-form-item>
+                <a-form-item label="备注">
+                  <a-input v-model="formModal.remark"></a-input>
+                </a-form-item>
+                <a-form-item label="状态">
+                  <a-radio-group v-model="formModal.status">
+                    <a-radio value="0">可用</a-radio>
+                    <a-radio value="1">禁用</a-radio>
+                  </a-radio-group>
+                </a-form-item>
+                <a-form-item>
+                  <a-button html-type="submit">保存</a-button>
+                </a-form-item>
+              </a-form>
+            </a-col>
+          </a-card>
+        </a-row>
+        <a-row class="flex-1">
+          <a-col>
+            <a-card title="路由选择" size="small" :bordered="false">
+              <a-scrollbar style="height: 400px; overflow: auto">
+                <a-tree
+                  :checkable="true"
+                  v-model:checked-keys="formModal.menuIds"
+                  :data="treeData"
+                />
+              </a-scrollbar>
+            </a-card>
+          </a-col>
+        </a-row>
+      </div>
+    </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
 import useTableConfig from "@/hook/useTableConfig";
-import { resetForm } from "@/utils/form";
+import { getResult, resetForm } from "@/utils/form";
 import { formModal } from "./form";
 import { columns } from "./columns";
 import { ref } from "vue";
-import { listRole } from "@/api/service/user/roles";
+import { addRole, delRole, listRole } from "@/api/service/user/roles";
 import InDelete from "../../components/InDelete.vue";
 import { onMounted } from "vue";
+import { listMenu } from "@/api/service/system/menu";
 const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
   useTableConfig(columns);
-
+const treeData = ref();
 const tableData = ref();
+const checkedKeys = ref([]);
+
+function buildTree(data: Array<any>, parentId = "0") {
+  const result = [];
+  for (const item of data) {
+    if (item.parentId === parentId) {
+      item.children = buildTree(data, item.menuId);
+      if (item.children.length === 0) {
+        delete item.children;
+      }
+
+      result.push({
+        key: item.menuId,
+        title: item.menuName,
+        children: item.children,
+      });
+    }
+  }
+  return result;
+}
+const getMenuList = () => {
+  listMenu().then((res) => {
+    console.log(res.data);
+
+    const result = buildTree(res.data);
+    treeData.value = result;
+  });
+};
 /**
  * todo: 新增一项
  *
@@ -61,10 +153,37 @@ function pageChange(index: number) {
   getList();
 }
 
-async function delByIds(id: string) {}
+async function delByIds(id: string) {
+  const result = await delRole([id]);
+  getResult(result, getList, formModal.value);
+}
 onMounted(() => {
   getList();
+  getMenuList();
 });
+
+/**
+ * todo:
+ *
+ * */
+const save = async () => {
+  /* 存在就更新 */
+  if (formModal.value.roleId) {
+  } else {
+    /* 新增 */
+    const result = await addRole(formModal.value);
+    getResult(result, getList, formModal.value);
+  }
+};
+
+/**
+ * todo: 编辑角色
+ *
+ * */
+const editRole = (role: any) => {
+  formModal.value = role;
+  formModal.value.show = true;
+};
 </script>
 
 <style lang="scss" scoped></style>
