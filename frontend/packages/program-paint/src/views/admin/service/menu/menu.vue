@@ -1,17 +1,53 @@
 <template>
-  <div>
+  <div class="p-16">
+    <div class="flex justify-between">
+      <div>
+        <a-button type="primary" @click="newMenu">新增</a-button>
+      </div>
+      <div class="flex">
+        <a-button @click="getList">
+          <IconRefresh />
+        </a-button>
+      </div>
+    </div>
+    <a-divider></a-divider>
     <a-table
-      :columns="columns"
+      :columns="initColums()"
       :data="treeData"
       v-model:expandedKeys="expandedKeys"
       row-key="menuId"
     >
-      <template #actions>
-        <InDelete size="mini" shape="circle">
-          <IconDelete />
-        </InDelete>
+      <template #actions="{ record }">
+        <div class="flex gc-4">
+          <a-button @click="editMenu(record)" size="mini" shape="circle">
+            <IconEdit />
+          </a-button>
+          <InDelete size="mini" shape="circle" @ok="deleteById(record.menuId)">
+            <IconDelete />
+          </InDelete>
+        </div>
       </template>
     </a-table>
+
+    <a-modal v-model:visible="formData.show" title="操作" :footer="false" draggable >
+      <a-form :model="formData" @submit="save" size="mini">
+        <a-form-item label="菜单名">
+          <a-input v-model="formData.menuName"></a-input>
+        </a-form-item>
+        <a-form-item label="显示顺序">
+          <a-input v-model="formData.orderNum"></a-input>
+        </a-form-item>
+        <a-form-item label="路由地址">
+          <a-input v-model="formData.path"></a-input>
+        </a-form-item>
+        <a-form-item label="组件路径">
+          <a-input v-model="formData.component"></a-input>
+        </a-form-item>
+        <a-form-item>
+          <a-button html-type="submit">保存</a-button>
+        </a-form-item>
+      </a-form>
+    </a-modal>
   </div>
 </template>
 
@@ -21,11 +57,15 @@ import { ref } from "vue";
 import { onMounted } from "vue";
 import { columns } from "./columns";
 import InDelete from "../../../admin/components/InDelete.vue";
+import { delMenu } from "@/api/service/menu/menu";
+import { getResult, resetForm } from "@/utils/form";
+import useTableConfig from "@/hook/useTableConfig";
+import { formData } from "./form";
 /**
  * todo:构造递归结构
  *
  * */
-
+const { initColums } = useTableConfig(columns);
 const treeData = ref();
 const expandedKeys = ref([]);
 function buildTree(data: Array<any>, parentId = "0") {
@@ -48,14 +88,45 @@ function buildTree(data: Array<any>, parentId = "0") {
 const getList = () => {
   listMenu().then((res) => {
     const result = buildTree(res.data);
-    console.log(result);
     treeData.value = result;
   });
 };
-
+/**
+ * todo:
+ *
+ * */
+const deleteById = async (id: string) => {
+  if (id) {
+    const result = await delMenu([id]);
+    getResult(result, getList, null);
+  }
+};
 onMounted(() => {
   getList();
 });
+
+/**
+ * todo: 新的菜单
+ *
+ * */
+const editMenu = (item: any) => {
+  formData.value = item;
+  formData.value.show = true;
+};
+
+/**
+ * todo: 新的菜单
+ *
+ * */
+const newMenu = ()=>{
+  resetForm(formData.value);
+  formData.value.show = true;
+}
+/**
+ * todo: 保存
+ *
+ * */
+const save = () => {};
 </script>
 
 <style lang="scss" scoped></style>

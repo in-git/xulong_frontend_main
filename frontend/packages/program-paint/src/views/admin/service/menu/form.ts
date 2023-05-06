@@ -1,0 +1,25 @@
+import { ref } from 'vue';
+
+export const formData =ref( {
+    show: false,
+    menuId: "",
+    menuName: "",
+    parentName: null,
+    parentId: 2041,
+    orderNum: '',
+    path: "",
+    component: '',
+    isFrame: true,
+    isCache: false,
+    menuType: "目录",
+    visible: false,
+    status: 0,
+    perms: [],
+    icon: "#",
+    createBy: "",
+    createTime: "",
+    updateBy: null,
+    updateTime: null,
+    remark: "",
+    params: {},
+  });

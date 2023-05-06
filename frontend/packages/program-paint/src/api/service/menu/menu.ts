@@ -1,11 +1,18 @@
-import http from '@/api/config/http';
-import { IQueryParams } from '@/interface/http/IAxios';
+import http from "@/api/config/http";
+import { IQueryParams } from "@/interface/http/IAxios";
 
 // 查询菜单列表
-export function listMenu(query:IQueryParams) {
+export function listMenu(query: IQueryParams) {
   return http.request({
     url: "/system/menu/list",
     method: "get",
     params: query,
+  });
+}
+// 删除菜单
+export function delMenu(menuId: string[]) {
+  return http.request({
+    url: "/system/menu/" + menuId,
+    method: "delete",
   });
 }

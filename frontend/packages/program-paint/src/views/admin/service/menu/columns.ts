@@ -24,23 +24,21 @@ export const columns = [
     key: "component",
     dataIndex: "component",
   },
-  {
-    title: "是否为外部链接",
-    key: "isFrame",
-    dataIndex: "isFrame",
-    //   render: (text) => (text === '1' ? '是' : '否'),
-  },
+  // {
+  //   title: "是否为外部链接",
+  //   key: "isFrame",
+  //   dataIndex: "isFrame",
+  //   //   render: (text) => (text === '1' ? '是' : '否'),
+  // },
   {
     title: "菜单类型",
     key: "menuType",
     dataIndex: "menuType",
-    //   render: (text) => (text === 'M' ? '目录' : '菜单'),
   },
   {
     title: "是否显示",
     key: "visible",
     dataIndex: "visible",
-    //   render: (text) => (text === '1' ? '是' : '否'),
   },
   {
     title: "图标",
