@@ -2,18 +2,19 @@
   <div class="dynamic-tempalte">
     <x-collapse expand :title="t['静态模板']" class="px-16">
       <ul class="item-list">
-        <li
-          v-for="item in allShapeNav"
-          class="px-1 text-center cursor-pointer mt-8"
-          v-tooltip.top="item.title"
-          @click="selectNav(item)"
-          @mouseenter="item.showSubItems = true"
-          :key="item.title"
-        >
-          <!-- 底部导航 -->
-          <x-icon :name="item.icon" size="20px"></x-icon>
-          <div class="text-999 text-12 item-desc">{{ item.title }}</div>
-        </li>
+        <template v-for="item in allShapeNav" :key="item.title">
+          <a-tooltip :content="item.title">
+            <li
+              class="px-1 text-center cursor-pointer mt-8"
+              @click="selectNav(item)"
+              @mouseenter="item.showSubItems = true"
+            >
+              <!-- 底部导航 -->
+              <x-icon :name="item.icon" size="20px"></x-icon>
+              <div class="text-999 text-12 item-desc">{{ item.title }}</div>
+            </li>
+          </a-tooltip>
+        </template>
       </ul>
     </x-collapse>
     <x-collapse expand :title="t['动态模板']" class="px-16">

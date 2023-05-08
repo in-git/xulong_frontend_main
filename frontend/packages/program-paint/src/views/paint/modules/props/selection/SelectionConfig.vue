@@ -4,14 +4,16 @@
       <PositionAlign />
       <div class="text-12 text-666">分布</div>
       <x-list-item class="flex px-16">
-        <x-icon
-          :name="item.icon"
-          v-for="item in alignList"
-          @click="item.event()"
-          v-tooltip.top="item.desc"
-          class="cursor-pointer"
-          :key="item.icon"
-        ></x-icon>
+        <template v-for="item in alignList">
+          <a-tooltip :content="item.desc">
+            <x-icon
+              :name="item.icon"
+              @click="item.event()"
+              class="cursor-pointer"
+              :key="item.icon"
+            ></x-icon>
+          </a-tooltip>
+        </template>
       </x-list-item>
     </x-collapse>
   </div>
@@ -20,7 +22,7 @@
 <script setup lang="ts">
 import { findShapeById } from "@/store/events/shape.actions";
 import { selectSet, dragBoxConfig } from "@/data/bus/shapes";
-import { stageConfig } from "@/data/bus/stage"
+import { stageConfig } from "@/data/bus/stage";
 import { ref } from "vue";
 import PositionAlign from "./PositionAlign.vue";
 const alignList = ref([

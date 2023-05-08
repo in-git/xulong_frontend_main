@@ -1,15 +1,21 @@
 <template>
   <div class="px-16">
     <div class="text-12 text-666">框内对齐</div>
-    <x-list-item :disabled="!dragBoxConfig.show" hasBorder class="flex justify-between">
-      <x-icon
-        :name="item.icon"
-        v-for="item in alignList"
-        @click="item.event()"
-        v-tooltip.top="item.desc"
-        class="cursor-pointer"
-        :key="item.icon"
-      ></x-icon>
+    <x-list-item
+      :disabled="!dragBoxConfig.show"
+      hasBorder
+      class="flex justify-between"
+    >
+      <template v-for="item in alignList">
+        <a-tooltip :content="item.desc">
+          <x-icon
+            :name="item.icon"
+            @click="item.event()"
+            class="cursor-pointer"
+            :key="item.icon"
+          ></x-icon>
+        </a-tooltip>
+      </template>
     </x-list-item>
   </div>
 </template>
@@ -17,7 +23,7 @@
 <script setup lang="ts">
 import { findShapeById } from "@/store/events/shape.actions";
 import { ref } from "vue";
-import { stageConfig } from "@/data/bus/stage"
+import { stageConfig } from "@/data/bus/stage";
 import { selectSet, dragBoxConfig } from "@/data/bus/shapes";
 const alignList = ref([
   {

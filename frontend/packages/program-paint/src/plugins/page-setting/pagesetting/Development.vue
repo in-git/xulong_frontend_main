@@ -9,16 +9,12 @@
           >
             <div class="text-12">{{ item.text }}</div>
             <div class="actions">
-              <x-icon
-                name="eye"
-                v-tooltip.top="'查看'"
-                @click="item.lookup()"
-              ></x-icon>
-              <x-icon
-                name="cloud-download"
-                v-tooltip.top="'下载'"
-                @click="item.download()"
-              ></x-icon>
+              <a-tooltip content="查看">
+                <x-icon name="eye" @click="item.lookup()"></x-icon>
+              </a-tooltip>
+              <a-tooltip content="下载">
+                <x-icon name="cloud-download" @click="item.download()"></x-icon>
+              </a-tooltip>
             </div>
           </li>
         </ul>

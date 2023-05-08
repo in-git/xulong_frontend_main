@@ -3,10 +3,11 @@
     <li
       class="inline-flex flex-s"
       v-for="item in iconList"
-      v-tooltip.top="item.desc"
       @click="item.event"
     >
-      <i :class="['bi', `bi-${item.icon}`]"></i>
+      <a-tooltip :content="item.desc">
+        <i :class="['bi', `bi-${item.icon}`]"></i>
+      </a-tooltip>
     </li>
   </ul>
 </template>
