@@ -10,6 +10,7 @@ import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.utils.DateUtils;
+import com.vanvov.common.utils.YmlUtil;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.service.RedisCacheService;
@@ -153,6 +154,9 @@ public class SysTaskJob {
     }
 
     public void t_func(Long id, String num) {
+        String prefix = YmlUtil.getPrefix();
+        if (!"epts:test:".equals(prefix)) return;
+
         EptResolution res = resolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getToRotate).eq(EptResolution::getResolutionId, id).one();
         int width = res.getWidth();
         int height = res.getHeight();

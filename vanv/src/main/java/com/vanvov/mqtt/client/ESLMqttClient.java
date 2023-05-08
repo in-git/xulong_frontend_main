@@ -48,16 +48,12 @@ public class ESLMqttClient extends ESLMqttService {
         String msg = new String(payload);
 
         if (!JSON.isValidObject(msg)) {
-            log.warn("无效的JSON格式 {} => {}", topic, msg);
-        }
-
-        JSONObject object;
-        try {
-            object = JSON.parseObject(msg);
-        } catch (Exception e) {
-            log.error("JSON_EX: {}", msg, e);
+            log.error("无效的JSON格式 {} => {}", topic, msg);
             return;
         }
+
+        JSONObject object = JSON.parseObject(msg);
+
         String action = object.getString("action");
 
         MqttMessageHandler handler = MqttMessageHandlerFactory.getHandler(action);
