@@ -494,7 +494,7 @@ public class ModuleServiceImpl implements IModuleService {
             throw new CustomException("Template config not be null");
         }
         EptCanvas stage = jo.getStage();
-        BufferedImage cache = ImageUtils.createAlphaBufferImage(stage.getWidth(), stage.getHeight());
+        BufferedImage cache = ImageUtils.createWhiteBufferImage(stage.getWidth(), stage.getHeight());
         // 渲染颜色模式
         boolean mode = resolutionService.lambdaQuery().select(EptResolution::getMode).eq(EptResolution::getResolutionId, stage.getResolutionId()).oneOpt().map(t -> "0".equals(t.getMode())).orElse(false);
         // 有效组件

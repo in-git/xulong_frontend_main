@@ -11,6 +11,5 @@ public class ESL {
      * @param color 取色板
      * @param rgb   颜色值
      */
-    public native int rgb(String color, int rgb);
-
+    public static native int rgb(String color, int rgb);
 }

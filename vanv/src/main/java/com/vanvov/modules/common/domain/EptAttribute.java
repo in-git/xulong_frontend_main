@@ -260,11 +260,11 @@ public final class EptAttribute implements Serializable {
     public String getBgColor() {
         // 二维码
         if (StringUtils.isNotBlank(type) && type.contains("qrcode")) {
-            return Optional.ofNullable(qrCode).map(EptQrCode::getBgColor).orElse(null);
+            return Optional.ofNullable(qrCode).map(EptQrCode::getBgColor).orElse(bgColor);
         }
         // 条形码
         if (StringUtils.isNotBlank(type) && type.contains("barcode")) {
-            return Optional.ofNullable(barCode).map(EptBarCode::getBgColor).orElse(null);
+            return Optional.ofNullable(barCode).map(EptBarCode::getBgColor).orElse(bgColor);
         }
         return bgColor;
     }
@@ -282,11 +282,11 @@ public final class EptAttribute implements Serializable {
     public String getTextColor() {
         // 二维码
         if (StringUtils.isNotBlank(type) && type.contains("qrcode")) {
-            return Optional.ofNullable(qrCode).map(EptQrCode::getFwColor).orElse(null);
+            return Optional.ofNullable(qrCode).map(EptQrCode::getFwColor).orElse(textColor);
         }
         // 条形码
         if (StringUtils.isNotBlank(type) && type.contains("barcode")) {
-            return Optional.ofNullable(barCode).map(EptBarCode::getLineColor).orElse(null);
+            return Optional.ofNullable(barCode).map(EptBarCode::getLineColor).orElse(textColor);
         }
         return lineColor == null ? textColor : lineColor;
     }
@@ -301,11 +301,11 @@ public final class EptAttribute implements Serializable {
     public int getWidth() {
         // 二维码
         if (StringUtils.isNotBlank(type) && type.contains("qrcode")) {
-            return Optional.ofNullable(qrCode).map(EptQrCode::getSize).orElse(0);
+            return Optional.ofNullable(qrCode).map(EptQrCode::getSize).orElse(size);
         }
         // 条形码
         if (StringUtils.isNotBlank(type) && type.contains("barcode")) {
-            return Optional.ofNullable(barCode).map(EptBarCode::getWidth).orElse(0);
+            return Optional.ofNullable(barCode).map(EptBarCode::getWidth).orElse(width);
         }
         return size == 0 ? width : size;
     }
@@ -313,11 +313,11 @@ public final class EptAttribute implements Serializable {
     public int getHeight() {
         // 二维码
         if (StringUtils.isNotBlank(type) && type.contains("qrcode")) {
-            return Optional.ofNullable(qrCode).map(EptQrCode::getSize).orElse(0);
+            return Optional.ofNullable(qrCode).map(EptQrCode::getSize).orElse(size);
         }
         // 条形码
         if (StringUtils.isNotBlank(type) && type.contains("barcode")) {
-            return Optional.ofNullable(barCode).map(EptBarCode::getHeight).orElse(0);
+            return Optional.ofNullable(barCode).map(EptBarCode::getHeight).orElse(height);
         }
         return size == 0 ? height : size;
     }
