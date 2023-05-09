@@ -28,7 +28,7 @@
         current: tableConfig.current,
       }"
     >
-      <template #actions="{ record }">
+      <template #more="{ record }">
         <div class="flex justify-center gc-4">
           <a-button size="mini" shape="circle" @click="editUser(record)">
             <IconEdit></IconEdit>
@@ -42,36 +42,36 @@
 
     <a-modal
       v-model:visible="formModal.show"
-      title="操作"
+      :title="t['操作']"
       :footer="false"
       :mask-closable="false"
     >
-      <a-form :model="formModal" @submit="save">
+      <a-form :model="formModal" @submit="save" :auto-label-width="true">
         <a-form-item
           :rules="{ required: true, message: tc['校验失败'] }"
           field="nickName"
-          label="昵称"
+          :label="t['昵称']"
         >
           <a-input v-model="formModal.nickName" />
         </a-form-item>
         <a-form-item
           :rules="{ required: true, message: tc['校验失败'] }"
           field="userName"
-          label="用户名"
+          :label="t['姓名']"
         >
           <a-input v-model="formModal.userName" />
         </a-form-item>
         <a-form-item
           :rules="{ required: true, message: tc['校验失败'] }"
           field="telephone"
-          label="手机号"
+          :label="t['手机号']"
         >
           <a-input v-model="formModal.telephone" />
         </a-form-item>
         <a-form-item
           :rules="{ required: true, message: tc['校验失败'] }"
           field="password"
-          label="密码"
+          :label="t['密码']"
         >
           <a-input-password v-model="formModal.password" />
         </a-form-item>
@@ -79,18 +79,17 @@
         <a-form-item
           :rules="{ required: true, message: tc['校验失败'] }"
           field="roleIds"
-          label="角色"
+          :label="t['角色']"
         >
           <a-select
             multiple
             v-model="formModal.roleIds"
             :options="roleOptions"
-            placeholder="请选择角色"
           ></a-select>
         </a-form-item>
 
         <a-form-item>
-          <a-button html-type="submit">{{ tc['保存'] }}</a-button>
+          <a-button html-type="submit">{{ t["保存"] }}</a-button>
         </a-form-item>
       </a-form>
     </a-modal>
@@ -112,9 +111,7 @@ import {
 } from "@/api/service/user/user";
 import { IUser } from "@/api/service/user/types";
 import { formModal, resetForm } from "./form";
-import { listRole } from "@/api/service/user/roles";
 import { getResult } from "@/utils/form";
-import { getUserInfo } from "@/store/modules/user/utils";
 
 const tc = translate("公共模块");
 const watchColumn = useTranslateTable("用户管理", columns);
@@ -137,7 +134,6 @@ function getList() {
 
 onMounted(() => {
   getList();
-  console.log(getUserInfo());
 });
 function pageChange(index: number) {
   tableConfig.value.current = index;

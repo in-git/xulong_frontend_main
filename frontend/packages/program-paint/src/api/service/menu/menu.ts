@@ -16,3 +16,10 @@ export function delMenu(menuId: string[]) {
     method: "delete",
   });
 }
+// 根据角色ID查询菜单下拉树结构
+export function roleMenuTreeselect(roleId:string) {
+  return http.request({
+    url: '/system/menu/roleMenuTreeselect/' + roleId,
+    method: 'get'
+  })
+}

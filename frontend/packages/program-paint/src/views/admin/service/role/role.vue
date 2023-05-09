@@ -75,9 +75,11 @@
             <a-card title="路由选择" size="small" :bordered="false">
               <a-scrollbar style="height: 400px; overflow: auto">
                 <a-tree
+                  checkedStrategy="all"
                   :checkable="true"
                   v-model:checked-keys="formModal.menuIds"
                   :data="treeData"
+                  v-model:selected-keys="formModal.menuIds"
                 />
               </a-scrollbar>
             </a-card>
@@ -102,12 +104,11 @@ import {
 } from "@/api/service/user/roles";
 import InDelete from "../../components/InDelete.vue";
 import { onMounted } from "vue";
-import { listMenu } from "@/api/service/system/menu";
+import { listMenu, roleMenuTreeselect } from "@/api/service/system/menu";
 const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
   useTableConfig(columns);
 const treeData = ref();
 const tableData = ref();
-const checkedKeys = ref([]);
 
 function buildTree(data: Array<any>, parentId = "0") {
   const result = [];
@@ -164,19 +165,18 @@ onMounted(() => {
   getList();
   getMenuList();
 });
-
 /**
  * todo:
  *
  * */
 const save = async () => {
   /* 存在就更新 */
-  let result =undefined
+  let result = undefined;
   if (formModal.value.roleId) {
-     result = await updateRole(formModal.value);
+    result = await updateRole(formModal.value);
   } else {
     /* 新增 */
-     result = await addRole(formModal.value);
+    result = await addRole(formModal.value);
   }
   getResult(result, getList, formModal.value);
 };
@@ -186,7 +186,12 @@ const save = async () => {
  *
  * */
 const editRole = (role: any) => {
-  formModal.value = role;
+  formModal.value = { ...role };
+  formModal.value.menuIds = [];
+  roleMenuTreeselect(role.roleId).then((res) => {
+    const checkedKeys = res.data.checkedKeys;
+    formModal.value.menuIds = checkedKeys.map((id: any) => id + "");
+  });
   formModal.value.show = true;
 };
 </script>
