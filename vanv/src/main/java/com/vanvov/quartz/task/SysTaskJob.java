@@ -238,9 +238,10 @@ public class SysTaskJob {
         if (id == null) return;
         // 按尺寸分组
         for (Map.Entry<Long, List<EptPriceTag>> entry : tagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getTagResolution).eq(EptPriceTag::getStationId, id).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).list().stream().collect(Collectors.groupingBy(EptPriceTag::getTagResolution)).entrySet()) {
-            EptResolution r = resolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getToRotate).eq(EptResolution::getResolutionId, id).one();
+            Long rid = entry.getKey();
+            EptResolution r = resolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getToRotate).eq(EptResolution::getResolutionId, rid).one();
             Set<String> strings = entry.getValue().stream().map(EptPriceTag::getTagCode).collect(Collectors.toSet());
-            task("FUNC_D5E7D1A9BBE1_" + r.getResolutionId(), num, r, strings);
+            task("FUNC_D5E7D1A9BBE1_" + rid, num, r, strings);
         }
     }
 
