@@ -34,10 +34,8 @@ import org.springframework.stereotype.Component;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.time.LocalDateTime;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -153,17 +151,14 @@ public class SysTaskJob {
         });
     }
 
-    public void t_func(Long id, String num) {
-        String prefix = YmlUtil.getPrefix();
-        if (!"epts:test:".equals(prefix)) return;
+    private void task(String key, String num, EptResolution res, Set<String> strings) {
+        if (strings.size() == 0) return;
 
-        EptResolution res = resolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getToRotate).eq(EptResolution::getResolutionId, id).one();
         int width = res.getWidth();
         int height = res.getHeight();
         Integer rotate = res.getToRotate();
         int degree = (rotate == null || rotate == 0) ? 0 : ImageDrawUtils.IMAGE_DEGREE;
 
-        String key = "FUNC_D5E7D1A9BBE1";
         redisCacheService.increment(key, 1, 1);
         int t = redisCacheService.getObjectCache(key);
         BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
@@ -203,16 +198,8 @@ public class SysTaskJob {
             str = pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), key + "_1", ImageDrawUtils.IMAGE_FORMAT, cache2, VanvConfig.getProfile()) + "#" + str;
         }
 
-        List<String> list = tagService.lambdaQuery().select(EptPriceTag::getTagCode).eq(EptPriceTag::getTagResolution, id).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).list().stream().map(EptPriceTag::getTagCode).collect(Collectors.toList());
-        // 读取名单
-        Set<String> whitelist = redisCacheService.getObjectCache(RedisKey.TAG_LIST);
-        if (whitelist == null) {
-            whitelist = new HashSet<>();
-        }
         TagQueue topic;
-        for (String s : list) {
-            // 忽略名单
-            if (whitelist.contains(s)) continue;
+        for (String s : strings) {
 
             topic = new TagQueue(s);
             topic.setQueueId(StrUtils.snowStr());
@@ -241,6 +228,42 @@ public class SysTaskJob {
                 log.error("[FUNC] 价签刷新下发失败 {}", topic);
             }
         }
+    }
+
+    public void func(String num) {
+        String prefix = YmlUtil.getPrefix();
+        if (!"epts:prod:".equals(prefix)) return;
+
+        Long id = stationService.lambdaQuery().select(EptStation::getStationId).eq(EptStation::getStationNum, num).oneOpt().map(EptStation::getStationId).orElse(null);
+        if (id == null) return;
+        // 按尺寸分组
+        for (Map.Entry<Long, List<EptPriceTag>> entry : tagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getTagResolution).eq(EptPriceTag::getStationId, id).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).list().stream().collect(Collectors.groupingBy(EptPriceTag::getTagResolution)).entrySet()) {
+            EptResolution r = resolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getToRotate).eq(EptResolution::getResolutionId, id).one();
+            Set<String> strings = entry.getValue().stream().map(EptPriceTag::getTagCode).collect(Collectors.toSet());
+            task("FUNC_D5E7D1A9BBE1_" + r.getResolutionId(), num, r, strings);
+        }
+    }
+
+    public void t_func(Long id, String num) {
+        String prefix = YmlUtil.getPrefix();
+        if (!"epts:test:".equals(prefix)) return;
+
+        EptResolution res = resolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getToRotate).eq(EptResolution::getResolutionId, id).one();
+        // 读取名单
+        Set<String> whitelist = redisCacheService.getObjectCache(RedisKey.TAG_LIST);
+        if (whitelist == null) {
+            whitelist = new HashSet<>();
+        }
+        Set<String> strings = new HashSet<>();
+        List<String> list = tagService.lambdaQuery().select(EptPriceTag::getTagCode).eq(EptPriceTag::getTagResolution, id).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).list().stream().map(EptPriceTag::getTagCode).collect(Collectors.toList());
+        for (String s : list) {
+            if (!whitelist.contains(s)) {
+                continue;
+            }
+            strings.add(s);
+        }
+
+        task("FUNC_D5E7D1A9BBE1", num, res, strings);
     }
 
     /**

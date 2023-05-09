@@ -25,7 +25,7 @@ public class ESLMqttClient extends ESLMqttService {
     }
 
     @Override
-    boolean send(String topic, byte[] bytes) {
+    public boolean send(String topic, byte[] bytes) {
         if (this.isConnected()) {
             try {
                 MqttTopic mqttTopic = this.getTopic(topic);

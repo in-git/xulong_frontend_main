@@ -31,7 +31,7 @@ public abstract class ESLMqttService extends MqttClient implements MqttCallbackE
      * @param topic 主题
      * @param bytes 内容
      */
-    abstract boolean send(String topic, byte[] bytes);
+    abstract public boolean send(String topic, byte[] bytes);
 
     @Override
     public void connectComplete(boolean reconnect, String serverURI) {

@@ -299,26 +299,10 @@ public final class EptAttribute implements Serializable {
     private int size;
 
     public int getWidth() {
-        // 二维码
-        if (StringUtils.isNotBlank(type) && type.contains("qrcode")) {
-            return Optional.ofNullable(qrCode).map(EptQrCode::getSize).orElse(size);
-        }
-        // 条形码
-        if (StringUtils.isNotBlank(type) && type.contains("barcode")) {
-            return Optional.ofNullable(barCode).map(EptBarCode::getWidth).orElse(width);
-        }
-        return size == 0 ? width : size;
+        return width == 0 ? size : width;
     }
 
     public int getHeight() {
-        // 二维码
-        if (StringUtils.isNotBlank(type) && type.contains("qrcode")) {
-            return Optional.ofNullable(qrCode).map(EptQrCode::getSize).orElse(size);
-        }
-        // 条形码
-        if (StringUtils.isNotBlank(type) && type.contains("barcode")) {
-            return Optional.ofNullable(barCode).map(EptBarCode::getHeight).orElse(height);
-        }
-        return size == 0 ? height : size;
+        return height == 0 ? size : height;
     }
 }

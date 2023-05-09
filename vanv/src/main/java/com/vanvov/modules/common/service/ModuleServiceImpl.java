@@ -360,7 +360,7 @@ public class ModuleServiceImpl implements IModuleService {
         // 查找色
         final ShakeRGB.RGBTriple[] triples = new ShakeRGB.RGBTriple[]{new ShakeRGB.RGBTriple(0, 0, 0), new ShakeRGB.RGBTriple(255, (shakeColor.ordinal() == 1) ? 0 : 255, 0), new ShakeRGB.RGBTriple(255, 255, 255)};
         // 白色
-        final int white = (255 << 24) + (244 << 16) + (255 << 8) + 255;
+        final int white = (255 << 24) + (255 << 16) + (255 << 8) + 255;
         // 黑色
         final int black = 255 << 24;
 

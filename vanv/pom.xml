@@ -541,10 +541,10 @@
                 <profiles.active>dev</profiles.active>
                 <logging.level>info</logging.level>
                 <server.port>9020</server.port>
-                <remote.ipv4>192.168.0.166</remote.ipv4>
+                <remote.ipv4>192.168.0.31</remote.ipv4>
                 <redis.index>15</redis.index>
                 <mqtt.pwd>123456</mqtt.pwd>
-                <mqtt.num>3</mqtt.num>
+                <mqtt.num>1</mqtt.num>
             </properties>
             <!--<activation>
                 <activeByDefault>true</activeByDefault>
