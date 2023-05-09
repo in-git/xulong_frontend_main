@@ -47,7 +47,7 @@ export class TextShape extends BaseShape {
 
     constructor() {
         super(IType.TEXT);
-        this.text = "文本输入"
+        this.text = "TEXT"
         this.bgcolor = IColor.TRASNPARENT
         this.fontSize = 12
         this.textColor = IColor.BLACK
@@ -60,7 +60,7 @@ export class TextShape extends BaseShape {
         this.decoration = "none"
         this.textPosition = ""
         this.bold = false
-        this.fontFamily = "微软雅黑"
+        this.fontFamily = "Microsoft Yahei"
         this.verticalAlign = "baseline"
         this.icon = "fonts"
         this.wordBreak = false

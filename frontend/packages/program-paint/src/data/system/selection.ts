@@ -69,8 +69,8 @@ export const deviceType = computed(() => {
 /* 字体列表 */
 export const fontFamilyList = ref([
   {
-    title: "微软雅黑",
-    value: "微软雅黑",
+    title: "Microsoft Yahei",
+    value: "Microsoft Yahei",
   },
   {
     title: "zfull",

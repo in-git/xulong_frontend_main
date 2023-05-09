@@ -2,7 +2,7 @@
 /**
  * 描述:测试文本宽度
  *  */
-export const getTextWidth = (text: string, font: string = "12px 微软雅黑") => {
+export const getTextWidth = (text: string, font: string = "12px Microsoft Yahei") => {
     var canvas = document.createElement("canvas")
     canvas.id = "__canvas__"
     document.body.append(canvas);

@@ -90,7 +90,7 @@
         </a-form-item>
 
         <a-form-item>
-          <a-button html-type="submit">保存</a-button>
+          <a-button html-type="submit">{{ tc['保存'] }}</a-button>
         </a-form-item>
       </a-form>
     </a-modal>

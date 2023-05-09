@@ -6,7 +6,7 @@
           <div class="text-14 text-bold">{{ stageConfig.name }}</div>
           <div class="flex gc-4 text-999">
             <div class="text-12">{{ stageConfig.w }}x{{ stageConfig.h }}</div>
-            <div class="text-12 tags">{{ stageConfig.deviceColor }}</div>
+            <div class="text-12 tags">{{ tc[stageConfig.deviceColor] }}</div>
           </div>
         </div>
       </div>
@@ -19,8 +19,7 @@
             </a-button>
           </div>
           <div class="dispatch cursor-pointer px-16" @click="save">
-            <span v-if="!stageConfig.id">保存</span>
-            <span v-else>修改</span>
+            <span>{{ t["保存"] }}</span>
           </div>
         </div>
       </div>
@@ -32,10 +31,12 @@
 import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import { onMounted, ref } from "vue";
-import {  previewTpl, saveTpl } from "@/api/service/template/template";
+import { previewTpl, saveTpl } from "@/api/service/template/template";
 import { previewImageSrc } from "./bus";
 import { Message } from "@arco-design/web-vue";
-
+import translate from "@/hook/useTranslate";
+const t = translate("模板模块");
+const tc = translate("公共模块");
 const loading = ref(true);
 onMounted(() => {
   previewImage();

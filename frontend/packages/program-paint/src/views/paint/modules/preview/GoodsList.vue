@@ -5,7 +5,7 @@
     >
       <div class="flex align-center">
         <x-icon name="list"></x-icon>
-        <span>商品列表[{{ goods.total }}]</span>
+        <span>{{ t['商品列表'] }} [{{ goods.total }}]</span>
       </div>
     </div>
     <ul class="mt-8 list-container px-16 flex-1">
@@ -32,6 +32,9 @@ import { stageConfig } from "@/data/bus/stage";
 import { onMounted, ref } from "vue";
 import { previewImageSrc } from "./bus";
 import { listGoods } from '@/api/service/goods/goods';
+import translate from '@/hook/useTranslate';
+
+const t = translate("模板模块");
 var goods = ref({
   list: [] as any,
   total: 0,
