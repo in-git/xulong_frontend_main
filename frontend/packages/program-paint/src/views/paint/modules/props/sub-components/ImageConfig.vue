@@ -1,6 +1,6 @@
 <template>
   <div>
-    <x-collapse expand title="私有配置">
+    <x-collapse expand :title="t['私有配置']">
       <div>
         <a-textarea
           :autoSize="false"
@@ -21,7 +21,7 @@
 
           <div v-if="!source">
             <label class="inline-flex justify-between mr-4">
-              <span class="text-12 mr-1">抖动</span>
+              <span class="text-12 mr-1">{{t['抖动']}}</span>
               <input
                 type="checkbox"
                 @change="setImageisDithered"
@@ -40,11 +40,12 @@
 import { dithered } from "@/api/service/utils";
 import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
+import translate from '@/hook/useTranslate';
 import { ref } from "vue";
 const source = ref();
 const isDithered = ref();
 const src = ref();
-
+const t = translate("模板模块")
 /**
  * todo: 确定
  *

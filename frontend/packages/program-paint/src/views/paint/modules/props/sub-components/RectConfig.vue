@@ -1,8 +1,8 @@
 <template>
-  <x-collapse expand title="私有配置">
+  <x-collapse expand :title="t['私有配置']">
     <a-space fill direction="vertical">
       <a-space class="flex justify-between px-16" fill>
-        <div class="text-12 text-999 text-nowrap">背景颜色</div>
+        <div class="text-12 text-999 text-nowrap">{{ t['背景颜色'] }}</div>
         <a-select
           :field-names="{ label: 'title' }"
           :options="colorList"
@@ -12,7 +12,7 @@
         ></a-select>
       </a-space>
       <a-space class="flex justify-between px-16" fill>
-        <div class="text-12 text-999 text-nowrap">边框颜色</div>
+        <div class="text-12 text-999 text-nowrap">{{ t['边框颜色'] }}</div>
         <a-select
           :field-names="{ label: 'title' }"
           :options="colorList"
@@ -28,6 +28,8 @@
 <script setup lang="ts">
 import { colorList } from "@/data/system/selection";
 import { currentShape } from "@/data/bus/shapes";
+import translate from '@/hook/useTranslate';
+const t = translate("模板模块");
 </script>
 
 <style lang="scss" scoped></style>

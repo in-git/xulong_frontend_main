@@ -57,7 +57,7 @@
       </a-space>
     </x-collapse>
 
-    <x-collapse title="辅助功能配置" expand class="px-16">
+    <x-collapse :title="t['其他配置']" expand class="px-16">
       <x-list-item class="flex justify-between">
         <!-- 是否显示标尺 -->
         <a-checkbox v-model="stageConfig.showRule">
@@ -74,7 +74,7 @@
       </x-list-item>
     </x-collapse>
 
-    <x-collapse title="硬件配置" expand class="px-16">
+    <x-collapse :title="t['硬件配置']" expand class="px-16">
       <a-space fill direction="vertical">
         <a-space class="flex justify-between" fill>
           <div class="text-12 text-999">{{ t['设备颜色'] }}</div>

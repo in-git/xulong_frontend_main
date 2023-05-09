@@ -1,5 +1,5 @@
 <template>
-  <x-collapse expand title="私有配置">
+  <x-collapse expand :title="t['私有配置']">
     <a-space fill direction="vertical" class="mt-8">
       <!-- 编辑区域 -->
       <div>
@@ -12,7 +12,7 @@
         </a-textarea>
         <div v-if="currentShape.type === 'd-text'" class="text-12">
           <a-typography-text type="warning">
-            <IconInfoCircle /> 动态字段,谨慎修改这里的内容
+            <IconInfoCircle /> {{ t['谨慎修改'] }}
           </a-typography-text>
         </div>
       </div>
@@ -20,7 +20,7 @@
     <a-divider />
     <a-space fill direction="vertical">
       <a-space class="flex justify-between" fill>
-        <div class="text-12 text-999">背景颜色</div>
+        <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
         <a-select
           v-model="currentShape.bgcolor"
           size="mini"
@@ -32,7 +32,7 @@
       </a-space>
 
       <a-space class="flex justify-between" fill>
-        <div class="text-12 text-999">字体颜色</div>
+        <div class="text-12 text-999">{{ t["字体颜色"] }}</div>
         <a-select
           v-model="currentShape.textColor"
           size="mini"
@@ -44,7 +44,7 @@
       </a-space>
 
       <a-space class="flex justify-between" fill>
-        <div class="text-12 text-999">字体</div>
+        <div class="text-12 text-999">{{ t["字体"] }}</div>
         <a-select
           v-model="currentShape.fontFamily"
           size="mini"
@@ -58,20 +58,20 @@
 
     <x-list-item class="flex flex-wrap justify-between">
       <a-checkbox v-model="currentShape.overflow">
-        <span class="text-12 text-999">超出隐藏</span>
+        <span class="text-12 text-999">{{ t["超出隐藏"] }}</span>
       </a-checkbox>
       <a-checkbox v-model="currentShape.wordWrap">
-        <span class="text-12 text-999">单词换行</span>
+        <span class="text-12 text-999">{{ t["单词换行"] }}</span>
       </a-checkbox>
       <a-checkbox v-model="currentShape.bold">
-        <span class="text-12 text-999">加粗</span>
+        <span class="text-12 text-999">{{ t["加粗"] }}</span>
       </a-checkbox>
     </x-list-item>
     <a-divider></a-divider>
 
     <div class="flex justify-between mt-1 align-top px-16 text-position">
       <div class="text-12 text-999 flex flex-col">
-        字体大小
+        {{ t["字体大小"] }}
         <a-input-number
           v-model="currentShape.fontSize"
           style="width: 100px"
@@ -83,10 +83,9 @@
     </div>
     <x-div bg="#eee" h="1px"></x-div>
     <x-list-item class="px-16 flex justify-between align-center">
-      <x-button primary @click="openTextConfig"> 高级配置 </x-button>
-      <x-button text @click="textCheckout">
-        单行校正
-        <x-icon name="fonts" color="var(--pink)"></x-icon>
+      <x-button primary @click="openTextConfig"> {{ t["高级配置"] }} </x-button>
+      <x-button  @click="textCheckout">
+        {{ t['自动宽高'] }}
       </x-button>
     </x-list-item>
   </x-collapse>
@@ -96,20 +95,17 @@
 import { textPlugin } from "@/plugins/text-advance";
 import { colorList, fontFamilyList } from "@/data/system/selection";
 import { currentShape } from "@/data/bus/shapes";
-import { unredo } from "@/store/undo.redo";
 import { getTextDomRect } from "@/utils/dom.utils";
 import TextPosition from "./TextPosition.vue";
+import translate from "@/hook/useTranslate";
 /**
  * todo: 打开文本高级配置
  *
  * */
-
+const t = translate("模板模块");
 const openTextConfig = () => {
   textPlugin.value = true;
 };
-function onChange() {
-  unredo.save();
-}
 
 function textCheckout() {
   var rect = getTextDomRect(currentShape.value as any);

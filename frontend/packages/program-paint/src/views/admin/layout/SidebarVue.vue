@@ -3,20 +3,20 @@
     <div class="text-center">
       <a-image fit="fill" :preview="false" :src="logURL" width="300" />
     </div>
-    <a-menu>
-      <a-menu-item @click="onClickMenuItem(home)">
+    <a-menu :default-selected-keys="['首页']">
+      <a-menu-item @click="onClickMenuItem(home)" key="首页">
         {{ t["首页"] }}
       </a-menu-item>
       <template v-for="item in comMenus">
         <a-sub-menu v-if="item.children.length > 1">
           <template #title> {{ t[item.meta.title] }} </template>
-          <template :key="n.id" v-for="n in item.children">
+          <template :key="n.meta.title" v-for="n in item.children">
             <a-menu-item @click.stop="onClickMenuItem(n)">
               {{ t[n.meta.title] }}
             </a-menu-item>
           </template>
         </a-sub-menu>
-        <a-menu-item :key="item.id" v-else @click="onClickMenuItem(item)">
+        <a-menu-item :key="item.meta.title" v-else @click="onClickMenuItem(item)">
           {{ t[item.meta.title] }}
         </a-menu-item>
       </template>
@@ -90,6 +90,8 @@ const comMenus = computed(() => {
 
 const onClickMenuItem = async (item: navItem) => {
   currentNavigation.value = item;
+  console.log(item);
+
   router.push({
     path: "/home/",
     query: {

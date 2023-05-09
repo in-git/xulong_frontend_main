@@ -3,7 +3,7 @@
     <x-collapse expand :title="t['私有配置']">
       <x-list-item class="px-16">
         <div class="barcode-text flex justify-between">
-          <div class="text-999 text-12">文字</div>
+          <div class="text-999 text-12">{{ t['文字'] }}</div>
           <div>
             <input
               @change="changeText"

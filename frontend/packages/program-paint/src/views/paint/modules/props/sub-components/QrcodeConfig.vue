@@ -1,9 +1,9 @@
 <template>
   <div>
-    <x-collapse expand title="私有配置">
+    <x-collapse expand :title="t['私有配置']">
       <a-space fill direction="vertical">
         <a-space class="flex justify-between px-16" fill>
-          <div class="text-12 text-999 text-nowrap">文字</div>
+          <div class="text-12 text-999 text-nowrap">{{ t["文字"] }}</div>
           <a-input
             :options="colorList"
             v-model="currentShape.text"
@@ -12,7 +12,7 @@
           ></a-input>
         </a-space>
         <a-space class="flex justify-between px-16" fill>
-          <div class="text-12 text-999 text-nowrap">尺寸</div>
+          <div class="text-12 text-999 text-nowrap">{{ t["分辨率"] }}</div>
           <a-input-number
             :options="colorList"
             v-model="currentShape.size"
@@ -21,7 +21,7 @@
           ></a-input-number>
         </a-space>
         <a-space class="flex justify-between px-16" fill>
-          <div class="text-12 text-999 text-nowrap">背景颜色</div>
+          <div class="text-12 text-999 text-nowrap">{{ t["背景颜色"] }}</div>
           <a-select
             :field-names="{ label: 'title' }"
             :options="colorList"
@@ -31,7 +31,7 @@
           ></a-select>
         </a-space>
         <a-space class="flex justify-between px-16" fill>
-          <div class="text-12 text-999 text-nowrap">文本颜色</div>
+          <div class="text-12 text-999 text-nowrap">{{ t["字体颜色"] }}</div>
           <a-select
             :field-names="{ label: 'title' }"
             :options="colorList"
@@ -49,7 +49,9 @@
 import { previewQrCode } from "@/api/service/utils";
 import { colorList } from "@/data/system/selection";
 import { currentShape } from "@/data/bus/shapes";
+import translate from "@/hook/useTranslate";
 
+const t = translate("模板模块");
 const bgColor = async (color: string) => {
   currentShape.value.bgcolor = color;
   var qrimage = await preview();
