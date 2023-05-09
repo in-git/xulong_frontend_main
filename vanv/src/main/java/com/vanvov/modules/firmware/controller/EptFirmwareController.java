@@ -201,7 +201,7 @@ public class EptFirmwareController {
         String endstring = string.substring(1);
         String size = string.charAt(0) + (endstring.length() > 0 ? (".") : "") + endstring;
         Long id = -1L;
-        regex = "^" + size + "\\D+";
+        regex = "^" + size + "\\D*";
         pattern = Pattern.compile(regex);
         for (EptResolution t : resolutionService.list()) {
             matcher = pattern.matcher(t.getDescription());
