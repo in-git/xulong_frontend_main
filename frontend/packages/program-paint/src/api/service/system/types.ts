@@ -11,4 +11,5 @@ export type navItem = {
   name: string;
   path: string;
   redirect: string;
+  params?: any;
 };

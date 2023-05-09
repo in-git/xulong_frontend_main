@@ -94,7 +94,12 @@ import { getResult, resetForm } from "@/utils/form";
 import { formModal } from "./form";
 import { columns } from "./columns";
 import { ref } from "vue";
-import { addRole, delRole, listRole } from "@/api/service/user/roles";
+import {
+  addRole,
+  delRole,
+  listRole,
+  updateRole,
+} from "@/api/service/user/roles";
 import InDelete from "../../components/InDelete.vue";
 import { onMounted } from "vue";
 import { listMenu } from "@/api/service/system/menu";
@@ -124,8 +129,6 @@ function buildTree(data: Array<any>, parentId = "0") {
 }
 const getMenuList = () => {
   listMenu().then((res) => {
-    console.log(res.data);
-
     const result = buildTree(res.data);
     treeData.value = result;
   });
@@ -168,12 +171,14 @@ onMounted(() => {
  * */
 const save = async () => {
   /* 存在就更新 */
+  let result =undefined
   if (formModal.value.roleId) {
+     result = await updateRole(formModal.value);
   } else {
     /* 新增 */
-    const result = await addRole(formModal.value);
-    getResult(result, getList, formModal.value);
+     result = await addRole(formModal.value);
   }
+  getResult(result, getList, formModal.value);
 };
 
 /**

@@ -5,6 +5,9 @@
         <a-button type="primary" @click="newAddly">{{ tc["新增"] }}</a-button>
       </div>
       <div>
+        <FilterVue @resetQuery="getList" v-model:query="query" @ok="getList"/>
+      </div>
+      <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -72,21 +75,28 @@ import StaticForm from "./static-form.vue";
 import ExtendsForm from "./extends-form.vue";
 import { form } from "./form";
 import { getResult, resetForm } from "@/utils/form";
+import SearchVue from "./search-vue.vue";
+import FilterVue from "./filter-vue.vue";
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");
 const tc = translate("公共模块");
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig([]);
 const tableData = ref([] as Array<Goods>);
+const query = ref({
+  goodsName: "",
+  pageNum: tableConfig.value.current,
+  pageSize: tableConfig.value.pageSize,
+});
 function getList() {
   listGoods({
-    pageNum: tableConfig.value.current,
-    pageSize: tableConfig.value.pageSize,
+    ...query.value,
   }).then((res) => {
     tableData.value = res.rows;
     tableConfig.value.total = res.total;
   });
 }
+
 onMounted(() => {
   getList();
 });

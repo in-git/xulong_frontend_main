@@ -18,7 +18,6 @@
             </template>
           </a-upload>
         </div>
-
       </div>
       <div class="flex">
         <a-button @click="getTagList">
@@ -45,7 +44,7 @@
         </a-button-group>
       </div>
     </div>
-    <div class="grid tag-container mt-16">
+    <div class="grid tag-container justify-around mt-16">
       <a-card
         hoverable
         v-for="(item, key) in tagList"
@@ -128,20 +127,15 @@ import { ref } from "vue";
 import Dispatch from "./dispatch.vue";
 import { form } from "./form";
 import translate from "@/hook/useTranslate";
-import { getResult } from "@/utils/form";
 
 import { isOnline } from "@/data/system/status";
-import { lightColor } from "@/data/system/selection";
+import { currentNavigation } from "@/data/bus/system";
 const tc = translate("公共模块");
 
 const t = translate("绑定下发");
 const showDispatchUI = ref(false);
 const tagList = ref<Array<Tag>>([]);
-const lightConfig = ref({
-  times: 1,
-  color: "0",
-  tagCode: "",
-});
+
 const query = ref({
   tagCode: "",
   pageSize: 20,
@@ -166,6 +160,9 @@ const prePage = () => {
   }
 };
 onMounted(() => {
+  const params = currentNavigation.value.params;
+  console.log(params);
+
   getTagList();
 });
 /**
@@ -188,8 +185,6 @@ const getTagList = () => {
     query.value.total = res.total;
   });
 };
-
-
 </script>
 
 <style lang="scss" scoped>

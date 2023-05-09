@@ -1,24 +1,32 @@
 <template>
-  <div>
-    <x-collapse expand title="私有配置">
-      <x-dropdown
-        class="px-16"
-        :list="colorList"
-        title="背景颜色"
-        v-model:value="currentShape.bgcolor"
-      ></x-dropdown>
-      <x-dropdown
-        class="px-16"
-        :list="colorList"
-        title="边框颜色"
-        v-model:value="currentShape.borderColor"
-      ></x-dropdown>
-    </x-collapse>
-  </div>
+  <x-collapse expand title="私有配置">
+    <a-space fill direction="vertical">
+      <a-space class="flex justify-between px-16" fill>
+        <div class="text-12 text-999 text-nowrap">背景颜色</div>
+        <a-select
+          :field-names="{ label: 'title' }"
+          :options="colorList"
+          v-model="currentShape.bgcolor"
+          style="width: 120px"
+          size="mini"
+        ></a-select>
+      </a-space>
+      <a-space class="flex justify-between px-16" fill>
+        <div class="text-12 text-999 text-nowrap">边框颜色</div>
+        <a-select
+          :field-names="{ label: 'title' }"
+          :options="colorList"
+          v-model="currentShape.borderColor"
+          style="width: 120px"
+          size="mini"
+        ></a-select>
+      </a-space>
+    </a-space>
+  </x-collapse>
 </template>
 
 <script setup lang="ts">
-import { colorList } from "@/data/system/selection"
+import { colorList } from "@/data/system/selection";
 import { currentShape } from "@/data/bus/shapes";
 </script>
 

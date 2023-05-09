@@ -24,3 +24,11 @@ export function delRole(roleId:string[]) {
     method: 'delete'
   })
 }
+// 修改角色
+export function updateRole(data:any) {
+  return http.request({
+    url: '/system/role',
+    method: 'put',
+    data: data
+  })
+}

@@ -83,7 +83,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { getResolution, resolutionList } from "./data";
 import { columns } from "./columns";
@@ -105,7 +105,6 @@ const query = ref<IQueryParams>({
   pageNum: 1,
   templateName: "",
 });
-const rowSelection = {};
 const tableData = ref();
 const modelBox = ref(false);
 const watchColumn = useTranslateTable("模板模块", columns);
@@ -116,6 +115,7 @@ function pageChange(index: number) {
 }
 /* 编辑模板 */
 function editTemplate(record: ITemplate) {
+  getResolution();
   form.value = record;
   modelBox.value = true;
 }
@@ -123,7 +123,6 @@ function editTemplate(record: ITemplate) {
 const selectedKeys = ref([]);
 
 onMounted(() => {
-  getResolution();
   getList();
 });
 
@@ -179,7 +178,6 @@ const draw = (item: ITemplate) => {
 
 const getList = () => {
   listTemplate(query.value).then((res) => {
-
     query.value.total = res.total;
     tableData.value = res.rows;
   });

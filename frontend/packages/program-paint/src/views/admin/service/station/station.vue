@@ -196,7 +196,7 @@ function delByIds() {
   });
 }
 getStationNews().then((res) => {
-  console.log(res);
+
   newStationList.value = res.data;
 });
 onMounted(() => {

@@ -1,6 +1,6 @@
 <template>
   <div class="mt-8">
-    <a-space size="small" direction="vertical" fill style="line-height: 22px">
+    <a-space size="small" direction="vertical" fill >
       <a-space size="large" fill>
         <a-input-number size="mini" v-model="currentShape.x">
           <template #prefix>
@@ -29,7 +29,7 @@
   </div>
   <a-divider class="mb-12"></a-divider>
   <div>
-    <a-space size="mini" wrap class="w-100">
+    <a-space size="medium" wrap class="w-100">
       <a-checkbox v-model="currentShape.lockAspectRatio">
         <span class="text-12 text-999 text-nowrap">锁定宽高</span>
       </a-checkbox>

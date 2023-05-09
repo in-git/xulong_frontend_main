@@ -1,55 +1,46 @@
 <template>
   <div>
     <x-collapse expand title="私有配置">
-      <x-list-item class="px-16">
-        <div class="qrcode-text flex justify-between">
-          <div class="text-999 text-12">文字</div>
-          <div>
-            <input
-              @change="changeText"
-              v-model.number.lazy="currentShape.text"
-              type="text"
-              v-noPaste
-            />
-          </div>
-        </div>
-      </x-list-item>
-      <x-list-item class="px-16">
-        <div class="qrcode-text flex justify-between">
-          <div class="text-999 text-12">尺寸</div>
-          <div>
-            <input
-              @change="changeSize"
-              v-model.number="currentShape.size"
-              type="number"
-            />
-          </div>
-        </div>
-      </x-list-item>
-      <x-list-item class="px-16">
-        <div class="qrcode-text flex justify-between">
-          <div class="text-999 text-12">背景颜色</div>
-          <div>
-            <x-dropdown
-              @onChange="bgColor"
-              :list="colorList"
-              v-model:value="currentShape.bgcolor"
-            ></x-dropdown>
-          </div>
-        </div>
-      </x-list-item>
-      <x-list-item class="px-16">
-        <div class="qrcode-text flex justify-between">
-          <div class="text-999 text-12">文本颜色</div>
-          <div>
-            <x-dropdown
-              @onChange="textColor"
-              :list="colorList"
-              v-model:value="currentShape.textColor"
-            ></x-dropdown>
-          </div>
-        </div>
-      </x-list-item>
+      <a-space fill direction="vertical">
+        <a-space class="flex justify-between px-16" fill>
+          <div class="text-12 text-999 text-nowrap">文字</div>
+          <a-input
+            :options="colorList"
+            v-model="currentShape.text"
+            style="width: 120px"
+            size="mini"
+          ></a-input>
+        </a-space>
+        <a-space class="flex justify-between px-16" fill>
+          <div class="text-12 text-999 text-nowrap">尺寸</div>
+          <a-input-number
+            :options="colorList"
+            v-model="currentShape.size"
+            style="width: 120px"
+            size="mini"
+          ></a-input-number>
+        </a-space>
+        <a-space class="flex justify-between px-16" fill>
+          <div class="text-12 text-999 text-nowrap">背景颜色</div>
+          <a-select
+            :field-names="{ label: 'title' }"
+            :options="colorList"
+            v-model="currentShape.bgcolor"
+            style="width: 120px"
+            size="mini"
+          ></a-select>
+        </a-space>
+        <a-space class="flex justify-between px-16" fill>
+          <div class="text-12 text-999 text-nowrap">文本颜色</div>
+          <a-select
+            :field-names="{ label: 'title' }"
+            :options="colorList"
+            v-model="currentShape.textColor"
+            style="width: 120px"
+            size="mini"
+          ></a-select>
+        </a-space>
+      </a-space>
     </x-collapse>
   </div>
 </template>

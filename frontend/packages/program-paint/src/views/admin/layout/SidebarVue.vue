@@ -30,6 +30,7 @@ import { navItem } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
 import { importAssets } from "@/utils/utils";
+import { watch } from "vue";
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 const router = useRouter();
@@ -78,8 +79,7 @@ const treeSet = (arr: Array<any>) => {
 };
 onMounted(() => {
   getRouters().then((res) => {
-    if(res.code===200)
-    menuList.value = treeSet(res.data);
+    if (res.code === 200) menuList.value = treeSet(res.data);
   });
 });
 const comMenus = computed(() => {
@@ -90,8 +90,6 @@ const comMenus = computed(() => {
 
 const onClickMenuItem = async (item: navItem) => {
   currentNavigation.value = item;
-  console.log(item.component.split("/")[1]);
-
   router.push({
     path: "/home/",
     query: {

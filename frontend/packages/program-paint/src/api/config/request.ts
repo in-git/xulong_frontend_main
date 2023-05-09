@@ -64,11 +64,12 @@ export class Interceptors {
           const refresh_token = headers["refresh-token"];
           if (token && refresh_token) {
           }
+
+
           return res;
         }
       },
       (error) => {
-        console.log(error);
 
         if (error.message === "Request failed with status code 500") {
           return;
