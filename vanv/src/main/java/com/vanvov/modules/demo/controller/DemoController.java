@@ -70,12 +70,13 @@ public class DemoController {
             Object svr = redisTemplate.opsForValue().get(t);
             Object value = redisTemplate.opsForValue().get(RedisKey.TAG_COUNT_RECEIVE + key);
             if (svr == null || value == null) return null;
-            Map<String, Object> obj = new HashMap<>();
+            Map<String, Object> obj = new LinkedHashMap<>();
             obj.put("code", key);
             obj.put("srv", svr);
             obj.put("rev", value);
             return obj;
         }).filter(Objects::nonNull).sorted(Comparator.comparingInt(v -> ((Integer) v.get("rev")))).collect(Collectors.toList());
+
         return JSON.toJSONString(maps, SerializerFeature.PrettyFormat);
     }
 }
