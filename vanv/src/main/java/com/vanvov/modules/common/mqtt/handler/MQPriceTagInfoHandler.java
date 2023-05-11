@@ -83,7 +83,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         // 基站ID
         Long stationId = station.getStationId();
         // 更新中数量
-        long tCount = queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getStationNum, stationNum).eq(EptSendQueue::getDeptId, deptId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING).count();
+        long tCount = queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getStationNum, stationNum).eq(EptSendQueue::getDeptId, deptId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.SENDING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATING)).count();
         // 遍历价签
         tags.forEach(t -> {
             String str = RedisKey.TAG_QUEUE + t.getTagCode() + "_" + (t.getPacketSn() - 1);
@@ -92,7 +92,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                 // 查询价签code
                 String queueId = redisCacheService.getObjectCache(str);
                 if (queueId != null) {
-                    EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getQueueId, queueId).eq(EptSendQueue::getDeptId, deptId).eq(EptSendQueue::getStatus, QueueStatus.UPDATING).one();
+                    EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getQueueId, queueId).eq(EptSendQueue::getDeptId, deptId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.SENDING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATING)).one();
                     if (queue != null) {
                         String tagCode = redisCacheService.getObjectCache(RedisKey.QUEUE_TAG + queueId);
                         // 设置为已更新

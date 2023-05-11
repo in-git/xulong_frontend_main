@@ -52,7 +52,7 @@ public abstract class ESLMqttService extends MqttClient implements MqttCallbackE
 
     @Override
     public void connectionLost(Throwable cause) {
-        log.error("mqtt连接丢失", cause);
+        log.error("mqtt连接丢失{}", getClientId(), cause);
     }
 
     private MqttConnectOptions getOptions(@NotNull String username, String password) {

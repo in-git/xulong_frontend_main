@@ -544,7 +544,7 @@
                 <remote.ipv4>192.168.0.166</remote.ipv4>
                 <redis.index>15</redis.index>
                 <mqtt.pwd>123456</mqtt.pwd>
-                <mqtt.num>1</mqtt.num>
+                <mqtt.num>3</mqtt.num>
             </properties>
             <!--<activation>
                 <activeByDefault>true</activeByDefault>

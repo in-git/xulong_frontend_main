@@ -25,13 +25,14 @@ public class ESLMqttClient extends ESLMqttService {
     }
 
     @Override
-    public boolean send(String topic, byte[] bytes) {
+    public /*synchronized*/ boolean send(String topic, byte[] bytes) {
         if (this.isConnected()) {
             try {
+                //TimeUnit.MILLISECONDS.sleep(50);
                 MqttTopic mqttTopic = this.getTopic(topic);
                 mqttTopic.publish(bytes, 1, false);
                 return true;
-            } catch (MqttException e) {
+            } catch (MqttException /*| InterruptedException*/ e) {
                 log.error("mqtt发送消息失败", e);
             }
         }

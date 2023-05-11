@@ -50,7 +50,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 价签code
      */
-    @Pattern(regexp = "^[1-9][0-9]{17}$", message = "tagCode incorrect format, it consists of 18 numbers！ (eg: 220729002032068101)")
+    @Pattern(regexp = "^[1-9](([0-9]{15})|([0-9]{17}))$", message = "tagCode incorrect format, it consists of 16 numbers！ (eg: 2207292032068101)")
     @ApiModelProperty("价签code")
     @FieldExecuteAttr(required = "tag code not be null")
     @ExcelProperty("价签编码")
