@@ -10,7 +10,7 @@
       <div
         v-if="templateInfoConfig.show"
         data-drag
-        class="title px-16 py-4 text-bold text-16 border-bottom flex align-center justify-between"
+        class="title px-16 py-8 text-bold text-16 border-bottom flex align-center justify-between"
       >
         <div>
           <span>{{ templateInfoConfig.title }}</span>
@@ -26,47 +26,11 @@
         ></x-icon>
       </div>
       <div class="px-16 image my-4 flex flex-s">
-        <img :src="templateInfoConfig.image" alt="" />
+        <img :src="templateInfoConfig.image"  />
       </div>
       <hr />
-      <div class="px-16 actions flex justify-between align-center">
-        <div class="flex gc-2">
-          <div class="relative">
-            <div
-              class="icon-item flex gc-2 cursor-pointer"
-              @click="templateInfoConfig.showDropdown = true"
-            >
-              <x-icon pointer name="info-circle" size="16px"></x-icon>
-              <!-- 下拉信息菜单 -->
-            </div>
-
-            <ul class="dropdown" v-if="templateInfoConfig.showDropdown">
-              <li>
-                <span class="text-14 text-bold">
-                  {{ templateInfoConfig.info.templateName }}
-                </span>
-                <div>
-                  <x-icon
-                    @click="templateInfoConfig.showDropdown = false"
-                    bg
-                    light
-                    pointer
-                    name="x-lg"
-                  ></x-icon>
-                </div>
-              </li>
-              <hr />
-              <li v-for="item in infoMap">
-                <div class="text-eee">{{ item.text }}</div>
-                <div>{{ templateInfoConfig.desc[item.key] }}</div>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div>
-          <x-button primary @click="editTemplate">编辑模板</x-button>
-        </div>
+      <div class="px-16 actions flex justify-right">
+        <x-button primary @click="editTemplate">编辑模板</x-button>
       </div>
     </div>
   </div>
@@ -75,27 +39,7 @@
 <script setup lang="ts">
 import { shapeList as List } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
-import { ref } from "vue";
 import { templateInfoConfig } from ".";
-// 价签信息对照表
-let infoMap = ref([
-  {
-    key: "templateColor",
-    text: "价签颜色",
-  },
-  {
-    key: "resolutionWidth",
-    text: "价签宽度",
-  },
-  {
-    key: "resolutionHeight",
-    text: "价签高度",
-  },
-  {
-    key: "resolutionDesc",
-    text: "价签尺寸",
-  },
-]);
 
 /**
  * todo: 编辑模板
@@ -127,10 +71,6 @@ const editTemplate = () => {
   z-index: 40;
   white-space: initial;
   border-radius: $radius-small;
-  .content {
-    background-color: white;
-    height: fit-content;
-  }
   .image {
     width: 100%;
     height: 180px;
@@ -139,29 +79,6 @@ const editTemplate = () => {
       width: 80%;
       object-fit: contain;
       height: 100%;
-    }
-  }
-  .dropdown {
-    background-color: #333;
-    color: white;
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
-    border-radius: $radius-small;
-    align-items: center;
-    width: 200px;
-    padding: 10px;
-    li {
-      display: flex;
-      justify-content: space-between;
-      align-content: center;
-      line-height: 24px;
-      div {
-        font-size: 12px;
-      }
-      & div:first-child {
-        color: #aaa;
-      }
     }
   }
   .actions {

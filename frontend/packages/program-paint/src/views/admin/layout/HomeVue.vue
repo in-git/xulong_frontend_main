@@ -16,15 +16,10 @@
     </a-layout-sider>
     <a-layout class="mx-4">
       <a-layout-header class="px-16 border-bottom layout-header">
-        <div class="flex justify-between">
-          <div>
-            <a-button
-              size="small"
-              shape="circle"
-              @click="showSidebar = !showSidebar"
-            >
-              <IconList />
-            </a-button>
+        <div class="flex justify-between align-center">
+          <div class="flex flex-s gc-4">
+            <icon-menu-fold v-if="showSidebar" class="cursor-pointer" @click="showSidebar = !showSidebar" :size="18" />
+            <icon-menu-unfold v-else class="cursor-pointer" @click="showSidebar = !showSidebar" :size="18" />
             {{ t[currentNavigation.meta.title] }}
           </div>
           <!-- 右侧 -->
@@ -80,7 +75,7 @@ watch(
   currentNavigation,
   () => {
     const currentComponent = currentNavigation.value.component;
-    if(!currentComponent)return
+    if (!currentComponent) return;
     const paths = currentComponent.split("/");
     if (paths.length > 0) {
       const componentName: any = paths[1];
@@ -89,7 +84,7 @@ watch(
   },
   {
     deep: true,
-    immediate:true
+    immediate: true,
   }
 );
 </script>

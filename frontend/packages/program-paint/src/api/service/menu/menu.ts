@@ -23,3 +23,11 @@ export function roleMenuTreeselect(roleId:string) {
     method: 'get'
   })
 }
+// 修改菜单
+export function updateMenu(data:any) {
+  return http.request({
+    url: '/system/menu',
+    method: 'put',
+    data: data
+  })
+}

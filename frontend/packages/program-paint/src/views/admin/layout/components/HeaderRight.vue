@@ -35,7 +35,6 @@
 import { deleteUserInfo } from "@/store/modules/user/utils";
 import { ref } from "vue";
 import { useRouter } from "vue-router";
-import { onMounted } from "vue";
 import { getLangList, setLang } from "@/i18n";
 import translate from "@/hook/useTranslate";
 import { useUploadFile } from "@/utils/file";

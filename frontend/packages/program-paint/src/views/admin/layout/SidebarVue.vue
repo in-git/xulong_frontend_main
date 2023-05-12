@@ -16,7 +16,11 @@
             </a-menu-item>
           </template>
         </a-sub-menu>
-        <a-menu-item :key="item.meta.title" v-else @click="onClickMenuItem(item)">
+        <a-menu-item
+          :key="item.meta.title"
+          v-else
+          @click="onClickMenuItem(item)"
+        >
           {{ t[item.meta.title] }}
         </a-menu-item>
       </template>
@@ -30,7 +34,6 @@ import { navItem } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
 import { importAssets } from "@/utils/utils";
-import { watch } from "vue";
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 const router = useRouter();
@@ -42,19 +45,7 @@ const home: navItem = {
   path: "/",
   hidden: false,
   component: "home/home/index",
-  children: [
-    {
-      name: "Station",
-      path: "station",
-      hidden: false,
-      component: "station/station/index",
-      meta: {
-        title: "首页",
-        icon: "form",
-        noCache: true,
-      },
-    },
-  ],
+  children: [],
   meta: {
     title: "首页",
     icon: "form",
@@ -74,12 +65,16 @@ const treeSet = (arr: Array<any>) => {
     if (item.children) {
       treeSet(item.children);
     }
-    if (!item.hidden) return item;
+    if (!item.hidden) {
+      return item;
+    }
   });
 };
 onMounted(() => {
   getRouters().then((res) => {
-    if (res.code === 200) menuList.value = treeSet(res.data);
+    if (res.code === 200) {
+      menuList.value = treeSet(res.data);
+    }
   });
 });
 const comMenus = computed(() => {
@@ -90,8 +85,6 @@ const comMenus = computed(() => {
 
 const onClickMenuItem = async (item: navItem) => {
   currentNavigation.value = item;
-  console.log(item);
-
   router.push({
     path: "/home/",
     query: {

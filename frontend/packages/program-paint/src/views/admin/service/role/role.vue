@@ -121,7 +121,7 @@ function buildTree(data: Array<any>, parentId = "0") {
 
       result.push({
         key: item.menuId,
-        title: item.menuName,
+        title: item.menuName+item.menuId,
         children: item.children,
       });
     }
@@ -190,6 +190,8 @@ const editRole = (role: any) => {
   formModal.value.menuIds = [];
   roleMenuTreeselect(role.roleId).then((res) => {
     const checkedKeys = res.data.checkedKeys;
+    console.log(checkedKeys);
+
     formModal.value.menuIds = checkedKeys.map((id: any) => id + "");
   });
   formModal.value.show = true;

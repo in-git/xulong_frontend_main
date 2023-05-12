@@ -29,7 +29,12 @@
       </template>
     </a-table>
 
-    <a-modal v-model:visible="formData.show" title="操作" :footer="false" draggable >
+    <a-modal
+      v-model:visible="formData.show"
+      title="操作"
+      :footer="false"
+      draggable
+    >
       <a-form :model="formData" @submit="save" size="mini">
         <a-form-item label="菜单名">
           <a-input v-model="formData.menuName"></a-input>
@@ -42,6 +47,12 @@
         </a-form-item>
         <a-form-item label="组件路径">
           <a-input v-model="formData.component"></a-input>
+        </a-form-item>
+        <a-form-item label="是否显示">
+          <a-radio-group v-model="formData.visible">
+            <a-radio value="0">是</a-radio>
+            <a-radio value="1">否</a-radio>
+          </a-radio-group>
         </a-form-item>
         <a-form-item>
           <a-button html-type="submit">保存</a-button>
@@ -57,10 +68,11 @@ import { ref } from "vue";
 import { onMounted } from "vue";
 import { columns } from "./columns";
 import InDelete from "../../../admin/components/InDelete.vue";
-import { delMenu } from "@/api/service/menu/menu";
+import { delMenu, updateMenu } from "@/api/service/menu/menu";
 import { getResult, resetForm } from "@/utils/form";
 import useTableConfig from "@/hook/useTableConfig";
 import { formData } from "./form";
+import { formModal } from "../resolution/form";
 /**
  * todo:构造递归结构
  *
@@ -110,7 +122,11 @@ onMounted(() => {
  *
  * */
 const editMenu = (item: any) => {
-  formData.value = item;
+  console.log(item);
+
+  formData.value = {
+    ...item,
+  };
   formData.value.show = true;
 };
 
@@ -118,15 +134,18 @@ const editMenu = (item: any) => {
  * todo: 新的菜单
  *
  * */
-const newMenu = ()=>{
+const newMenu = () => {
   resetForm(formData.value);
   formData.value.show = true;
-}
+};
 /**
  * todo: 保存
  *
  * */
-const save = () => {};
+const save = async () => {
+  const result = await updateMenu(formData.value);
+  getResult(result, getList, formData.value);
+};
 </script>
 
 <style lang="scss" scoped></style>

@@ -66,7 +66,7 @@
         </template>
         <template #cover>
           <div class="text-center py-8" style="background-color: #f8f8f8">
-            <a-image alt="暂无图片" :src="item.imgSrc" height="100px" />
+            <a-image :src="item.imgSrc" height="100px" />
           </div>
         </template>
         <a-card-meta>

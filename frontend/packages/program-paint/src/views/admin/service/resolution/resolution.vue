@@ -91,12 +91,12 @@
           label="尺寸"
           :rules="{ required: true, message: tc['校验失败'] }"
         >
-          <a-input-number
+          <a-input
             v-model="formModal.description"
             :max="40"
             :min="0.5"
             :step="0.1"
-          ></a-input-number>
+          ></a-input>
         </a-form-item>
         <a-form-item>
           <a-button html-type="submit">{{ tc['保存'] }}</a-button>
