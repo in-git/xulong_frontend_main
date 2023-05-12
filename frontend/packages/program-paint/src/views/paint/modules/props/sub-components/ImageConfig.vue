@@ -1,37 +1,38 @@
 <template>
   <div>
     <x-collapse expand :title="t['私有配置']">
-      <div>
+      <a-space direction="vertical">
         <a-textarea
           :autoSize="false"
           allowClear
           @keydown.enter="setSrc"
           v-model="src"
+          placeholder="Image Src"
         ></a-textarea>
-        <div class="justify-between flex align-center">
-          <x-checkbox
-            @onChange="showSource"
-            title="原图"
-            v-model:value="source"
-          ></x-checkbox>
-          <!-- <a-checkbox
-            @change="showSource"
-            v-model="source"
-          >原图</a-checkbox> -->
-
-          <div v-if="!source">
-            <label class="inline-flex justify-between mr-4">
-              <span class="text-12 mr-1">{{t['抖动']}}</span>
-              <input
-                type="checkbox"
-                @change="setImageisDithered"
-                name="image"
-                :value="isDithered"
-              />
-            </label>
-          </div>
+        <div class="justify-between flex-col flex">
+          <div>抖动</div>
+          <a-radio-group @change="setImageisDithered">
+            <a-radio value="A">
+              <span class="text-12 text-999">{{ t["原图"] }}</span>
+            </a-radio>
+            <a-radio value="B">
+              <span class="text-12 text-999">{{ t["抖动"] }}</span>
+            </a-radio>
+          </a-radio-group>
         </div>
-      </div>
+        <a-space fill direction="vertical">
+          <span>旋转角度</span>
+          <a-slider
+            :default-value="0"
+            v-model="currentShape.rotate"
+            :max="360"
+            :step="180"
+          />
+        </a-space>
+        <a-space>
+          <a-button shape="circle" size="mini" @click="deleteImage"><icon-delete /></a-button>
+        </a-space>
+      </a-space>
     </x-collapse>
   </div>
 </template>
@@ -40,12 +41,12 @@
 import { dithered } from "@/api/service/utils";
 import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
-import translate from '@/hook/useTranslate';
+import translate from "@/hook/useTranslate";
 import { ref } from "vue";
 const source = ref();
 const isDithered = ref();
 const src = ref();
-const t = translate("模板模块")
+const t = translate("模板模块");
 /**
  * todo: 确定
  *
@@ -74,14 +75,13 @@ const setImageisDithered = async () => {
   currentShape.value.keep = isDithered.value;
 };
 /**
- * todo: 是否显示原图
+ * todo:
  *
  * */
-const showSource = () => {
-  if (source.value) {
-    currentShape.value.cacheSrc = currentShape.value.src;
-  }
-};
+const deleteImage = ()=>{
+  currentShape.value.cacheSrc=''
+  currentShape.value.rotate=0
+}
 </script>
 
 <style lang="scss" scoped>

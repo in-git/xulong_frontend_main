@@ -3,8 +3,8 @@
     <div class="flex justify-between align-center px-4">
       <div class="flex flex-1">
         <div class="mr-4 flex gc-4 x-button px-16 align-center">
-          <a-button shape="circle" size="mini" href="/home?module=home">
-            <IconHome />
+          <a-button shape="circle" size="mini" type="secondary" @click="goBack">
+            <IconCaretLeft />
           </a-button>
         </div>
 
@@ -27,7 +27,7 @@
         <div class="pr-4 relative">
           <div class="flex flex-s cursor-pointer" @click="displayUserInfo">
             <a-avatar :size="32">
-              <IconUser/>
+              <IconUser />
             </a-avatar>
           </div>
           <UserInfo v-model:show="showUserInfo" />
@@ -44,13 +44,13 @@ import { stageConfig } from "@/data/bus/stage";
 import { nanoid } from "nanoid";
 import { computed, ref } from "vue";
 import { getUserInfo, getToken } from "@/store/modules/user/utils";
+import { useRouter } from "vue-router";
+import { IconCaretLeft } from '@arco-design/web-vue/es/icon';
 /**
  * todo: 打开用户信息,如果登陆了，就显示用户信息，否则提示登陆
  *
  * */
-const userInfo = computed(() => {
-  return getUserInfo();
-});
+const router = useRouter();
 const displayUserInfo = () => {
   var userInfo = getUserInfo();
   var isExist = getToken();
@@ -60,7 +60,13 @@ const displayUserInfo = () => {
     showUserInfo.value = true;
   }
 };
-
+/**
+ * todo:
+ *
+ * */
+const goBack = () => {
+  router.go(-1);
+};
 /**
  * todo: 随机名字
  *

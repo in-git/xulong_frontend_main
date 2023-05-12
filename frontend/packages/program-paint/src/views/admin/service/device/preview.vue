@@ -15,7 +15,7 @@
         </div>
       </a-card>
     </div>
-    <a-image :src="image" alt="没有图片或者加载失败"> </a-image>
+    <a-image :src="image" alt="NULL"> </a-image>
   </div>
 </template>
 

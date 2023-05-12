@@ -1,6 +1,6 @@
 <template>
-  <div class="h-100 image-container relative">
-    <div class="flex-1 flex flex-col h-100 px-16 gr-2">
+  <div class="h-100 image-container relative flex-1">
+    <div class="flex flex-col h-100 gr-2">
       <div class="w-100">
         <div class="flex justify-between container-header py-4 px-16">
           <div class="text-14 text-bold">{{ stageConfig.name }}</div>
@@ -10,18 +10,20 @@
           </div>
         </div>
       </div>
-      <div class="image flex flex-s px-16 mb-2" v-loading="loading">
-        <img :src="previewImageSrc" alt="" />
-        <div class="preview-actions flex align-center justify-between gc-2">
-          <div>
-            <a-button size="mini" shape="circle" @click="previewImage">
-              <IconRefresh />
-            </a-button>
-          </div>
-          <div class="dispatch cursor-pointer px-16" @click="save">
-            <span>{{ t["保存"] }}</span>
-          </div>
+      <div class="flex-1" v-loading="loading">
+        <div class="w-100 h-100 flex flex-s">
+          <img class="w-80 h-80" :src="previewImageSrc" />
         </div>
+      </div>
+    </div>
+    <div class="preview-actions flex align-center justify-between gc-2">
+      <div>
+        <a-button size="mini" shape="circle" @click="previewImage">
+          <IconRefresh />
+        </a-button>
+      </div>
+      <div class="dispatch cursor-pointer px-16" @click="save">
+        <span>{{ t["保存"] }}</span>
       </div>
     </div>
   </div>
@@ -75,6 +77,7 @@ const previewImage = async () => {
 .image-container {
   background-color: #f8f8f8;
   color: black;
+  max-height: 500px;
   .container-header {
     background-color: white;
     line-height: 24px;
@@ -87,17 +90,6 @@ const previewImage = async () => {
     height: 24px;
     line-height: 24px;
   }
-  .image {
-    width: 100%;
-    border: 1px solid #eee;
-    background-color: #eee;
-    position: relative;
-    height: calc(100% - 94px);
-    img {
-      width: 100%;
-      object-fit: cover;
-    }
-  }
   .preview-actions {
     box-shadow: $shadow;
     height: 36px;
@@ -107,9 +99,14 @@ const previewImage = async () => {
     position: absolute;
     bottom: 20px;
     left: 50%;
+    transform: translate(-50%);
+    z-index: 100;
     padding: 0 20px;
     transform: translateX(-50%);
     border-radius: 20px;
+  }
+  img {
+    object-fit: contain;
   }
   .tags {
     background-color: #333;

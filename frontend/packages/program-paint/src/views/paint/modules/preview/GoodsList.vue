@@ -67,8 +67,8 @@ const selectItem = async (item: any) => {
 
 <style lang="scss" scoped>
 .goods-list {
-  width: 300px;
-  height: calc(100%);
+  width: 200px;
+  height: 100%;
   background-color: white;
   overflow-y: auto;
   .header {

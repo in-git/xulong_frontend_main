@@ -30,7 +30,9 @@
       </div>
       <hr />
       <div class="px-16 actions flex justify-right">
-        <x-button primary @click="editTemplate">编辑模板</x-button>
+        <x-button primary @click="editTemplate">
+          <IconEdit/>
+        </x-button>
       </div>
     </div>
   </div>

@@ -184,7 +184,7 @@
         >
           <div data-contextmenu>上传</div>
         </div>
-        <div v-else>
+        <div v-else :style="{ transform: `rotate(${item.rotate}deg)`,}">
           <img :src="item.cacheSrc" :width="item.w" :height="item.h" alt="" />
         </div>
       </div>
