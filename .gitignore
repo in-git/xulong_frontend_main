@@ -48,7 +48,7 @@ rebel.xml
 xulong-pc/test/
 xulong-pc/node_modules
 xulong-pc/dist
-
+frontend/**/dist/*
 
 packages\program-admin\components.d.ts
 packages\program-admin\src\auto-import.d.ts
@@ -56,7 +56,6 @@ packages\program-admin\src\auto-import.d.ts
 
 xulong-app/unpackage/
 xulong-app/node_modules
-node-test/
 xulong-getway/plan-b/express/node_modules/
 *.zip
 xulong-vue3/.VSCodeCounter/

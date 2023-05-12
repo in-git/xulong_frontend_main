@@ -56,14 +56,14 @@
           </div>
         </a-form>
       </div>
-      <div class="tips flex justify-between">
+      <!-- <div class="tips flex justify-between">
         <div>我们将使用你的localstoreage进行数据缓存</div>
         <div>
           <a-button ghost danger size="small" block html-type="submit">
             拒绝
           </a-button>
         </div>
-      </div>
+      </div> -->
     </div>
   </div>
 </template>
@@ -83,7 +83,7 @@ interface FormState {
 const loading = ref(false);
 var router = useRouter();
 const formState = reactive<FormState>({
-  username: "super_xl",
+  username: "gz001",
   password: "yQUukZiRveNrIvjP",
   remember: true,
 });
