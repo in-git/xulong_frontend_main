@@ -53,7 +53,7 @@ import {
 import { watch } from "vue";
 import translate from "@/hook/useTranslate";
 import { getHomePageState } from "@/api/service/home";
-import { deviceData, queueData, tagData } from "./data";
+import { deviceData, queueData, stationData, tagData } from "./data";
 
 const t = translate("系统主页");
 
@@ -92,8 +92,9 @@ const echartsList = [
  * */
 const init = () => {
   getHomePageState().then((res) => {
+    const { tag, hz, queue, station } = res.data;
+    console.log(res.data);
 
-    const { tag, hz, queue } = res.data;
     tagData.value.series.forEach((item) => {
       item.data[0].value = tag.offline;
       item.data[1].value = tag.online;
@@ -105,6 +106,10 @@ const init = () => {
     });
     deviceData.value.series.forEach((item) => {
       item.data = Object.values(hz).map((e: any) => parseInt(e));
+    });
+    stationData.value.series.forEach((item) => {
+      item.data[0].value = station.offline;
+      item.data[1].value = station.online;
     });
 
     echartsList.forEach((item) => {

@@ -63,3 +63,29 @@ export const queueData = ref({
     },
   ],
 });
+export const stationData = ref({
+  title: {
+    text: t.value["基站状态"],
+    left: "center",
+  },
+  tooltip: {
+    trigger: "item",
+  },
+  series: [
+    {
+      type: "pie",
+      radius: "50%",
+      data: [
+        { value: 1048, name: t.value["在线"] },
+        { value: 735, name: t.value["离线"] },
+      ],
+      emphasis: {
+        itemStyle: {
+          shadowBlur: 10,
+          shadowOffsetX: 0,
+          shadowColor: "rgba(0, 0, 0, 0.5)",
+        },
+      },
+    },
+  ],
+})
