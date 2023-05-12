@@ -59,15 +59,15 @@
       </template>
     </a-table>
 
-    <a-modal draggable v-model:visible="modelBox" :footer="false">
-      <a-form :model="form" @submit="saveOrUpdate">
+    <a-modal draggable v-model:visible="modelBox" :footer="false" :title="t['操作']">
+      <a-form :model="form" @submit="saveOrUpdate" auto-label-width>
         <a-form-item field="templateName" :label="t['模板名称']">
           <a-input v-model="form.templateName" />
         </a-form-item>
         <a-form-item field="templateColor" :label="t['模板颜色']">
           <a-input v-model="form.templateColor" :disabled="true" />
         </a-form-item>
-        <a-form-item field="name" :label="t['分辨率']">
+        <a-form-item field="name" :label="t['价签分辨率']">
           <a-select v-model="form.templateResolution">
             <a-option v-for="item in resolutionList" :value="item.value">
               {{ item.label }}
@@ -75,7 +75,9 @@
           </a-select>
         </a-form-item>
         <a-form-item>
-          <a-button long type="primary" html-type="submit">保存</a-button>
+          <a-button long type="primary" html-type="submit">
+            {{ t["保存"] }}
+          </a-button>
         </a-form-item>
       </a-form>
     </a-modal>
@@ -158,7 +160,7 @@ async function delSelectItems(id: string) {
 }
 
 function success() {
-  Message.info("操作成功");
+  Message.info("Success");
   selectedKeys.value = [];
   getList();
 }

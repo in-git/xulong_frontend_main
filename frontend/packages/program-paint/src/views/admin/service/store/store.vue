@@ -70,7 +70,7 @@ function pageChange(index: number) {
 async function delByIds() {
   const result = await delStore(selectedKeys.value);
   if (result.code === 200) {
-    Message.success("操作成功");
+    Message.success(result.msg);
     getList();
   }
 }

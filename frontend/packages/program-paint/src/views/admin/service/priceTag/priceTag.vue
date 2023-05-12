@@ -297,7 +297,7 @@ async function delByIds(id: string) {
   }
   const result = await delPriceTag(ids);
   if (result.code === 200) {
-    Message.success("操作成功");
+    Message.success(result.msg);
     getList();
   }
 }

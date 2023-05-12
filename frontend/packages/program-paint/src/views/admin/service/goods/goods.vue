@@ -118,7 +118,7 @@ const newAddly = () => {
 async function delByIds() {
   const result = await delGoods(selectedKeys.value);
   if (result.code === 200) {
-    Message.success("操作成功");
+    Message.success(result.msg);
     getList();
   }
 }

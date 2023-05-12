@@ -36,8 +36,9 @@
           v-for="item in filedList"
           @click="createDText(item)"
           :key="item.fieldName"
+          class="flex flex-s cursor-pointer"
         >
-          <div class="text-button cursor-pointer text-12">
+          <div class="text-button text-wrap cursor-pointer text-12">
             {{ item.fieldName }}
           </div>
         </li>
@@ -53,6 +54,7 @@ import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { IType } from "@/interface/shape/IStage";
 import { mediaPlugin } from "@/plugins/media";
 const t = translate("模板模块");
+const tm = translate("商品信息");
 import {
   createBarcode,
   createDynamicBarcode,
@@ -65,6 +67,7 @@ import {
   createText,
 } from "@/store/events/shape.create";
 import { onMounted, reactive, ref } from "vue";
+
 const dynamicImageList = ref([
   {
     text: t.value["条形码"],
@@ -91,7 +94,7 @@ const dynamicImageList = ref([
 const allShapeNav = reactive([
   {
     icon: "camera-video",
-    title:t.value["多媒体"],
+    title: t.value["多媒体"],
     showIcon: false,
     type: IType.SVG,
     hotkey: "ALT + Q",
@@ -157,10 +160,16 @@ const allShapeNav = reactive([
   },
 ]);
 const filedList = ref([] as Array<any>);
+
 onMounted(async () => {
   var fields = await listField();
   if (fields.code === 200) {
-    filedList.value = fields.rows;
+    filedList.value = fields.rows.map((item) => {
+      if (item.isDel === "N") {
+        item.fieldName = tm.value[item.fieldName];
+      }
+      return item;
+    });
   }
 });
 /**
@@ -186,16 +195,14 @@ const createDText = (item: any) => {
   background-color: white;
   right: 20%;
   top: 40%;
-  .text-button {
-    border: 1px solid #eee;
-  }
   ul.filed-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, 80px);
+    grid-template-columns: repeat(auto-fit, 100px);
+    justify-content: space-between;
     li {
       text-align: center;
-      line-height: $item-height;
-      white-space: nowrap;
+      height: 50px;
+      border: 1px solid #eee;
     }
   }
   .item-list {

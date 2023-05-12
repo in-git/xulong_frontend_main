@@ -54,7 +54,7 @@ const save = async () => {
   };
   const result = await saveTpl(params);
   if (result.code === 200) {
-    Message.success("操作成功");
+    Message.success(result.msg);
   }
   /* 添加 */
 };
