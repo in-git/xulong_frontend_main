@@ -62,7 +62,7 @@ const preview = () => {
 const allShapeNav = reactive([
   {
     icon: "camera-video",
-    title: "多媒体图形",
+    title: t.value["多媒体"],
     showIcon: false,
     type: IType.SVG,
     hotkey: "ALT + Q",

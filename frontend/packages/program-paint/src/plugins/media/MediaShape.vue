@@ -1,7 +1,7 @@
 <template>
   <x-drag
     class="media-panel"
-    title="多媒体"
+    :title="t['多媒体']"
     v-if="mediaPlugin"
     @onClose="mediaPlugin = false"
   >
@@ -43,23 +43,25 @@ import { arrow, star, triangle } from "@/data/shapes/svg.path";
 import { SvgShape } from "@/types/SvgShape";
 import { PathSvgShape } from "@/types/svg-children/PathSvgShape";
 import { createShape, createVideo } from "@/store/events/shape.create";
+import translate from "@/hook/useTranslate";
+const t = translate("模板模块");
 let svgList = ref([
   {
-    title: "矩形",
+    title: t.value["矩形"],
     src: importImage(`/src/assets/svg/rect.svg`),
     event() {
       createSvgRect();
     },
   },
   {
-    title: "圆形",
+    title: t.value["圆形"],
     src: importImage(`/src/assets/svg/circle.svg`),
     event() {
       createSvgCircle();
     },
   },
   {
-    title: "星星",
+    title: t.value["星星"],
     src: importImage(`/src/assets/svg/star.svg`),
     event() {
       var svgConfig = new SvgShape({
@@ -78,14 +80,14 @@ let svgList = ref([
     },
   },
   {
-    title: "箭头",
+    title: t.value["箭头"],
     src: importImage(`/src/assets/svg/arrow.svg`),
     event() {
       createSvgPath({ d: arrow, w: 45, h: 25 }, 45, 25, false);
     },
   },
   {
-    title: "三角形",
+    title: t.value["三角形"],
     src: importImage(`/src/assets/svg/triangle.svg`),
     event() {
       createSvgPath({ d: triangle, w: 36, h: 34 });
@@ -99,7 +101,7 @@ const tabbar = ref([
     title: "SVG",
   },
   {
-    title: "视频",
+    title: t.value["视频"],
   },
 ]);
 
@@ -107,9 +109,9 @@ const tabbar = ref([
  * todo:
  *
  * */
-const newVideo = ()=>{
-  createVideo()
-}
+const newVideo = () => {
+  createVideo();
+};
 </script>
 
 <style lang="scss" scoped>
@@ -141,6 +143,7 @@ const newVideo = ()=>{
   width: 64px;
   height: 64px;
   border-radius: $radius-small;
+  border: 1px dashed #cccccc;
   cursor: pointer;
   &:hover {
     background-color: #eee;

@@ -91,7 +91,7 @@ const dynamicImageList = ref([
 const allShapeNav = reactive([
   {
     icon: "camera-video",
-    title: "多媒体",
+    title:t.value["多媒体"],
     showIcon: false,
     type: IType.SVG,
     hotkey: "ALT + Q",
@@ -196,12 +196,6 @@ const createDText = (item: any) => {
       text-align: center;
       line-height: $item-height;
       white-space: nowrap;
-    }
-  }
-  .image-item {
-    border: 1px solid transparent;
-    &:hover {
-      border: 1px solid #eee;
     }
   }
   .item-list {

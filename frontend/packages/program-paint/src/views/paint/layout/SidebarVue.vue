@@ -6,7 +6,7 @@
         <DynamicShapeContainer />
       </a-tab-pane>
       <a-tab-pane key="2" :title="t['图层配置']"> <SidebarLayer /> </a-tab-pane>
-      <a-tab-pane key="3" title="模板列表">
+      <a-tab-pane key="3" :title="t['模板列表']">
         <SidebarAsstes />
       </a-tab-pane>
     </a-tabs>

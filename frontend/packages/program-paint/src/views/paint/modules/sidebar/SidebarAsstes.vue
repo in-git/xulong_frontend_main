@@ -6,7 +6,10 @@
       <span class="flex align-center mr-2">
         <x-icon name="list"></x-icon>
         <span class="text-12 text-999">
-          模板列表 [ {{ templateTabel.rows.length }}/{{ templateTabel.total }} ]
+          {{ t["模板列表"] }}
+          [
+            {{ templateTabel.rows.length }}/{{ templateTabel.total }}
+          ]
         </span>
       </span>
       <div class="flex">
@@ -69,12 +72,15 @@ import { setTemplateInfo } from "@/plugins/template-info";
 import { onMounted, ref } from "vue";
 import SearchTemplate from "./SearchTemplate.vue";
 import { ITemplate } from "@/api/service/template/types";
+import translate from "@/hook/useTranslate";
+const t = translate("模板模块");
+const tc = translate("公共模块");
 let infoMap = ref([
-  {
-    key: "templateColor",
-    text: "价签颜色",
-    icon: "palette",
-  },
+  // {
+  //   key: "templateColor",
+  //   text: t.value["价签颜色"],
+  //   icon: "palette",
+  // },
   {
     key: "resolutionWidth",
     text: "价签宽度",
