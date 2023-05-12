@@ -18,7 +18,10 @@ import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
-import com.vanvov.modules.common.domain.*;
+import com.vanvov.modules.common.domain.EptAttribute;
+import com.vanvov.modules.common.domain.EptCanvas;
+import com.vanvov.modules.common.domain.EptTemplateBytes;
+import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.GoodsUtils;
@@ -231,10 +234,6 @@ public class ModuleServiceImpl implements IModuleService {
                     if (barCode == null || "".equals(barCode)) {
                         continue;
                     }
-                    //noinspection deprecation
-                    EptBarCode eptBarCode = attribute.getBarCode();
-                    eptBarCode.setBarText(null);
-                    attribute.setBarCode(eptBarCode);
                     attribute.setText((String) barCode);
                     break;
                 case "d-qrcode":
@@ -242,10 +241,6 @@ public class ModuleServiceImpl implements IModuleService {
                     if (qrcodeUrl == null || "".equals(qrcodeUrl)) {
                         continue;
                     }
-                    //noinspection deprecation
-                    EptQrCode qrCode = attribute.getQrCode();
-                    qrCode.setContext(null);
-                    attribute.setQrCode(qrCode);
                     attribute.setText((String) qrcodeUrl);
                     break;
                 case "d-image":
