@@ -1,7 +1,7 @@
 <template>
   <div class="p-16">
     <div class="flex justify-between">
-      <a-button type="primary" @click="newItem">新增</a-button>
+      <a-button type="primary" @click="newItem">{{ t['新增'] }}</a-button>
       <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
     </div>
     <a-divider></a-divider>
@@ -9,7 +9,7 @@
       v-bind="comTableConfig"
       page-position="bottom"
       :bordered="{ cell: true }"
-      :columns="initColums()"
+      :columns="watchColumn"
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
@@ -23,7 +23,7 @@
     >
       <template #toRotate="{ record }">
         <a-tag :color="filterBoolean(record.toRotate == '1', '', 'green')">
-          {{ filterBoolean(record.toRotate == "1", "未旋转", "已旋转") }}
+          {{ filterBoolean(record.toRotate == "1", t["否"], t["是"]) }}
         </a-tag>
       </template>
       <template #optional="{ record }">
@@ -41,33 +41,33 @@
         </div>
       </template>
     </a-table>
-    <a-modal v-model:visible="formModal.show" title="操作" :footer="false">
+    <a-modal v-model:visible="formModal.show" :title="t['操作']" :footer="false">
       <a-form :model="formModal" @submit="save" size="mini">
         <a-form-item
           :rules="{ required: true, message: tc['校验失败'] }"
           field="width"
-          label="宽度"
+          :label="t['宽度']"
         >
           <a-input-number :max="2000" v-model="formModal.width" :min="50" />
         </a-form-item>
         <a-form-item
           :rules="{ required: true, message: tc['校验失败'] }"
           field="height"
-          label="高度"
+          :label="t['高度']"
         >
           <a-input-number :max="2000" v-model="formModal.height" :min="50" />
         </a-form-item>
         <a-form-item
           field="dpi"
-          label="dpi"
           :rules="{ required: true, message: tc['校验失败'] }"
+          label="DPI"
         >
           <a-input-number v-model="formModal.dpi" :min="50" />
         </a-form-item>
         <a-form-item
           field="scale"
-          label="缩放"
           :rules="{ required: true, message: tc['校验失败'] }"
+          :label="t['缩放']"
         >
           <a-input-number
             v-model="formModal.scale"
@@ -78,7 +78,7 @@
         </a-form-item>
         <a-form-item
           field="scale"
-          label="旋转"
+          :label="t['旋转']"
           :rules="{ required: true, message: tc['校验失败'] }"
         >
           <a-select
@@ -88,7 +88,7 @@
         </a-form-item>
         <a-form-item
           field="scale"
-          label="尺寸"
+          :label="t['描述']"
           :rules="{ required: true, message: tc['校验失败'] }"
         >
           <a-input
@@ -99,7 +99,7 @@
           ></a-input>
         </a-form-item>
         <a-form-item>
-          <a-button html-type="submit">{{ tc['保存'] }}</a-button>
+          <a-button html-type="submit">{{ tc["保存"] }}</a-button>
         </a-form-item>
       </a-form>
     </a-modal>
@@ -120,13 +120,14 @@ import InDelete from "../../components/InDelete.vue";
 import columns from "./columns";
 import { getResult } from "@/utils/form";
 import { formModal, resetForm, rotateOptions } from "./form";
-import translate from "@/hook/useTranslate";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { filterBoolean } from "@/utils/utils";
 const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
   useTableConfig(columns);
+const t = translate("尺寸管理");
 const tc = translate("公共模块");
 const tableData = ref([] as Array<IResolution>);
-
+const watchColumn = useTranslateTable("尺寸管理", columns);
 function getList() {
   listResolution({
     pageNum: tableConfig.value.current,

@@ -1,5 +1,6 @@
+import translate from '@/hook/useTranslate';
 import { ref } from "vue";
-
+const t = translate("尺寸管理");
 const formData = {
   show: false,
   resolutionId: "",
@@ -18,11 +19,11 @@ export const resetForm = () => {
 
 export const rotateOptions = [
   {
-    label: "旋转",
+    label: t.value["是"],
     value: 0,
   },
   {
-    label: "不旋转",
+    label: t.value["否"],
     value: 1,
   },
 ];

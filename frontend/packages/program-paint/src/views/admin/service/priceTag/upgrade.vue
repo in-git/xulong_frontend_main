@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="flex flex-nowrap">
     <a-popover trigger="click" :title="t['升级']">
       <a-button :disabled="selectedKeys.length == 0">
         {{ t["升级固件"] }}
@@ -35,7 +35,7 @@
       </template>
     </a-popover>
     <a-popover trigger="click" position="bottom" :title="t['闪灯']">
-      <a-button :disabled="selectedKeys.length == 0"> 闪灯 </a-button>
+      <a-button :disabled="selectedKeys.length == 0"> {{ t['闪灯'] }} </a-button>
       <template #content>
         <a-row style="width: 200px">
           <a-col>
@@ -50,7 +50,7 @@
                 :placeholder="t['颜色']"
                 :field-names="{ label: 'title' }"
               ></a-select>
-              <a-button @click="sendLight">确定</a-button>
+              <a-button @click="sendLight">{{ t['确定'] }}</a-button>
             </a-space>
           </a-col>
         </a-row>

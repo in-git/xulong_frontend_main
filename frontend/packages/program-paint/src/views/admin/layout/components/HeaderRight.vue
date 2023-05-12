@@ -22,10 +22,10 @@
       <template #content>
         <a-doption>
           <a :href="langFile" download="file.xlsx" target="_blank">
-            {{ t["翻译文件"] }}</a
-          >
+            {{ t["翻译文件"] }}
+          </a>
         </a-doption>
-        <a-doption @click="logout">{{ t['退出登录'] }}</a-doption>
+        <a-doption @click="logout">{{ t["退出登录"] }}</a-doption>
       </template>
     </a-dropdown>
   </div>

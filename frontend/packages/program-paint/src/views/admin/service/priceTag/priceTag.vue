@@ -5,8 +5,8 @@
         <a-button type="primary" @click="openModal">{{ t["新增"] }}</a-button>
         <!-- 升级 -->
         <a-button :disabled="selectedKeys.length === 0" @click="bindAndSend"
-          >绑定下发</a-button
-        >
+          >{{ t["绑定下发"] }}
+        </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
       </div>
       <div class="flex align-center">
@@ -104,13 +104,13 @@
       <template #footer>
         <div class="flex gc-12">
           <div>
-            <span>总计：</span>
+            <span>{{ t["总计"] }}</span>
             <span>
               <a-tag>{{ query.total }}</a-tag>
             </span>
           </div>
           <div>
-            <span>选中:</span>
+            <span>{{ t["已选中"] }}</span>
             <a-tag>{{ selectedKeys.length }}</a-tag>
           </div>
           <div>
