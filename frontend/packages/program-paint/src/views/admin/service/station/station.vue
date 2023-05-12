@@ -50,7 +50,7 @@
       <a-row :gutter="24">
         <a-col :span="12">
           <a-card
-            title="选择基站"
+            :title="t['基站列表']"
             :bordered="false"
             :body-style="{ padding: `10px 0` }"
           >

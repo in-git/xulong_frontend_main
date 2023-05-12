@@ -15,7 +15,7 @@
         </a-tooltip>
       </template>
       <!-- 分割线 -->
-      <x-div minH="20px" w="2px" h="100%" bg="#eee"></x-div>
+      <a-divider direction="vertical"></a-divider>
       <li>
         <div class="save" @click="preview">{{ t["预览"] }}</div>
       </li>
@@ -62,7 +62,7 @@ const preview = () => {
 const allShapeNav = reactive([
   {
     icon: "camera-video",
-    title: t.value["多媒体"],
+    title: "多媒体",
     showIcon: false,
     type: IType.SVG,
     hotkey: "ALT + Q",
@@ -73,7 +73,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "upc-scan",
-    title: t.value["条形码"],
+    title: "条形码",
     showIcon: false,
     type: IType.BARCODE,
     hotkey: "ALT + E",
@@ -84,7 +84,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "image-alt",
-    title: t.value["图片"],
+    title: "图片",
     showIcon: false,
     type: IType.IMAGE,
     hotkey: "ALT + E",
@@ -95,7 +95,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "qr-code",
-    title: t.value["二维码"],
+    title: "二维码",
     showIcon: false,
     type: IType.QRCODE,
     hotkey: "ALT + Q",
@@ -106,7 +106,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "square",
-    title: t.value["矩形"],
+    title: "矩形",
     showIcon: false,
     type: IType.RECT,
     hotkey: "ALT + R",
@@ -117,7 +117,7 @@ const allShapeNav = reactive([
   },
   {
     icon: "fonts",
-    title: t.value["文本"],
+    title: "文本",
     showIcon: false,
     type: IType.TEXT,
     hotkey: "ALT + T",
