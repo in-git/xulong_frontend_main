@@ -1,10 +1,5 @@
 export const columns = [
   {
-    key: "roleId",
-    title: "角色ID",
-    dataIndex: "roleId",
-  },
-  {
     key: "roleName",
     title: "角色名称",
     dataIndex: "roleName",
@@ -16,22 +11,13 @@ export const columns = [
   },
   {
     key: "roleSort",
-    title: "显示顺序",
+    title: "排序",
     dataIndex: "roleSort",
   },
-//   {
-//     key: "dataScope",
-//     title: "数据范围",
-//     dataIndex: "dataScope",
-//   },
-  {
-    key: "menuCheckStrictly",
-    title: "菜单选择权限",
-    dataIndex: "menuCheckStrictly",
-  },
+
   {
     key: "status",
-    title: "角色状态",
+    title: "状态",
     dataIndex: "status",
   },
   {
@@ -40,9 +26,24 @@ export const columns = [
     dataIndex: "remark",
   },
   {
+    key: "roleId",
+    title: "ID",
+    dataIndex: "roleId",
+  },
+  {
     key: "actions",
     title: "操作",
-    dataIndex: "remark",
+    dataIndex: "actions",
     slotName:"actions"
   },
+  //   {
+//     key: "dataScope",
+//     title: "数据范围",
+//     dataIndex: "dataScope",
+//   },
+  // {
+  //   key: "menuCheckStrictly",
+  //   title: "菜单选择权限",
+  //   dataIndex: "menuCheckStrictly",
+  // },
 ];

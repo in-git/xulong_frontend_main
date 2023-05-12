@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button type="primary" @click="newMenu">新增</a-button>
+        <a-button type="primary" @click="newMenu">{{ t["新增"] }}</a-button>
       </div>
       <div class="flex">
         <a-button @click="getList">
@@ -12,11 +12,20 @@
     </div>
     <a-divider></a-divider>
     <a-table
-      :columns="initColums()"
+      :columns="watchColumn"
       :data="treeData"
       v-model:expandedKeys="expandedKeys"
       row-key="menuId"
     >
+      <!-- <template #visible="{ record }">
+        <a-radio-group v-model="record.visible" disabled>
+          <a-radio value="1">否</a-radio>
+          <a-radio value="0">是</a-radio>
+        </a-radio-group>
+      </template> -->
+      <template #menuName="{record}">
+        {{ tc[record.menuName] }}
+      </template>
       <template #actions="{ record }">
         <div class="flex gc-4">
           <a-button @click="editMenu(record)" size="mini" shape="circle">
@@ -31,18 +40,18 @@
 
     <a-modal
       v-model:visible="formData.show"
-      title="操作"
+      :title="t['操作']"
       :footer="false"
       draggable
     >
       <a-form :model="formData" @submit="save" size="mini">
-        <a-form-item label="菜单名">
+        <a-form-item :label="t['菜单名称']">
           <a-input v-model="formData.menuName"></a-input>
         </a-form-item>
-        <a-form-item label="显示顺序">
+        <a-form-item :label="t['顺序']">
           <a-input v-model="formData.orderNum"></a-input>
         </a-form-item>
-        <a-form-item label="路由地址">
+        <a-form-item :label="t['路径']">
           <a-input v-model="formData.path"></a-input>
         </a-form-item>
         <a-form-item label="组件路径">
@@ -50,12 +59,12 @@
         </a-form-item>
         <a-form-item label="是否显示">
           <a-radio-group v-model="formData.visible">
-            <a-radio value="0">是</a-radio>
-            <a-radio value="1">否</a-radio>
+            <a-radio value="0">{{ t['是'] }}</a-radio>
+            <a-radio value="1">{{ t['否'] }}</a-radio>
           </a-radio-group>
         </a-form-item>
         <a-form-item>
-          <a-button html-type="submit">保存</a-button>
+          <a-button html-type="submit">{{ t['保存'] }}</a-button>
         </a-form-item>
       </a-form>
     </a-modal>
@@ -70,14 +79,15 @@ import { columns } from "./columns";
 import InDelete from "../../../admin/components/InDelete.vue";
 import { delMenu, updateMenu } from "@/api/service/menu/menu";
 import { getResult, resetForm } from "@/utils/form";
-import useTableConfig from "@/hook/useTableConfig";
 import { formData } from "./form";
-import { formModal } from "../resolution/form";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
 /**
  * todo:构造递归结构
  *
  * */
-const { initColums } = useTableConfig(columns);
+const watchColumn = useTranslateTable("菜单管理", columns);
+const t = translate("菜单管理");
+const tc = translate("菜单");
 const treeData = ref();
 const expandedKeys = ref([]);
 function buildTree(data: Array<any>, parentId = "0") {

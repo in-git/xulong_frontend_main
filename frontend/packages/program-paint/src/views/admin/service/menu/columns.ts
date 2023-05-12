@@ -1,44 +1,26 @@
 export const columns = [
-  {
-    title: "菜单ID",
-    key: "menuId",
-    dataIndex: "menuId",
-  },
+
   {
     title: "菜单名称",
     key: "menuName",
     dataIndex: "menuName",
+    slotName: "menuName",
   },
   {
-    title: "排序号",
+    title: "排序",
     key: "orderNum",
     dataIndex: "orderNum",
   },
   {
-    title: "跳转路径",
+    title: "路径",
     key: "path",
     dataIndex: "path",
   },
   {
-    title: "组件路径",
-    key: "component",
-    dataIndex: "component",
-  },
-  // {
-  //   title: "是否为外部链接",
-  //   key: "isFrame",
-  //   dataIndex: "isFrame",
-  //   //   render: (text) => (text === '1' ? '是' : '否'),
-  // },
-  {
-    title: "菜单类型",
-    key: "menuType",
-    dataIndex: "menuType",
-  },
-  {
-    title: "是否显示",
+    title: "显示状态",
     key: "visible",
     dataIndex: "visible",
+    slotName: "visible",
   },
   {
     title: "图标",
@@ -46,9 +28,9 @@ export const columns = [
     dataIndex: "icon",
   },
   {
-    title: "创建时间",
-    key: "createTime",
-    dataIndex: "createTime",
+    title: "ID",
+    key: "menuId",
+    dataIndex: "menuId",
   },
   {
     title: "操作",
@@ -56,4 +38,26 @@ export const columns = [
     dataIndex: "actions",
     slotName: "actions",
   },
+
+  // {
+  //   title: "组件路径",
+  //   key: "component",
+  //   dataIndex: "component",
+  // },
+  // {
+  //   title: "是否为外部链接",
+  //   key: "isFrame",
+  //   dataIndex: "isFrame",
+  //   //   render: (text) => (text === '1' ? '是' : '否'),
+  // },
+  // {
+  //   title: "菜单类型",
+  //   key: "menuType",
+  //   dataIndex: "menuType",
+  // },
+  // {
+  //   title: "创建时间",
+  //   key: "createTime",
+  //   dataIndex: "createTime",
+  // },
 ];

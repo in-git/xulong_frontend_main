@@ -9,7 +9,7 @@
       v-bind="comTableConfig"
       page-position="bottom"
       :bordered="{ cell: true }"
-      :columns="initColums()"
+      :columns="watchColumn"
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
@@ -105,8 +105,10 @@ import {
 import InDelete from "../../components/InDelete.vue";
 import { onMounted } from "vue";
 import { listMenu, roleMenuTreeselect } from "@/api/service/system/menu";
-const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
+import { useTranslateTable } from "@/hook/useTranslate";
+const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
+const watchColumn = useTranslateTable("角色管理", columns);
 const treeData = ref();
 const tableData = ref();
 
@@ -121,7 +123,7 @@ function buildTree(data: Array<any>, parentId = "0") {
 
       result.push({
         key: item.menuId,
-        title: item.menuName+item.menuId,
+        title: item.menuName + item.menuId,
         children: item.children,
       });
     }
