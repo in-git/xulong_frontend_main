@@ -44,7 +44,7 @@
       :footer="false"
       draggable
     >
-      <a-form :model="formData" @submit="save" size="mini">
+      <a-form :model="formData" @submit="save" size="mini" auto-label-width>
         <a-form-item :label="t['菜单名称']">
           <a-input v-model="formData.menuName"></a-input>
         </a-form-item>
@@ -54,10 +54,10 @@
         <a-form-item :label="t['路径']">
           <a-input v-model="formData.path"></a-input>
         </a-form-item>
-        <a-form-item label="组件路径">
+        <a-form-item :label="t['组件路径']">
           <a-input v-model="formData.component"></a-input>
         </a-form-item>
-        <a-form-item label="是否显示">
+        <a-form-item :label="t['是否显示']">
           <a-radio-group v-model="formData.visible">
             <a-radio value="0">{{ t['是'] }}</a-radio>
             <a-radio value="1">{{ t['否'] }}</a-radio>

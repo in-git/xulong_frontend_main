@@ -25,6 +25,14 @@
         current: tableConfig.current,
       }"
     >
+      <template #fieldName="{ record }">
+        <span v-if="record.isDel === 'N'">
+          {{ tm[record.fieldName] }}
+        </span>
+        <span>
+          {{ t[record.fieldName] }}
+        </span>
+      </template>
       <template #status="{ record }">
         <a-tag>{{ getBoolean(record.status) }}</a-tag>
       </template>
@@ -104,6 +112,7 @@ import { resetForm } from "@/utils/form";
 import { getBoolean } from "@/data/system/status";
 const watchColumn = useTranslateTable("商品字段", columns);
 const t = translate("商品字段");
+const tm = translate("商品信息");
 const tc = translate("公共模块");
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);

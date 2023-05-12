@@ -5,7 +5,7 @@
         <a-button type="primary" @click="newAddly">{{ tc["新增"] }}</a-button>
       </div>
       <div>
-        <FilterVue @resetQuery="getList" v-model:query="query" @ok="getList"/>
+        <FilterVue @resetQuery="getList" v-model:query="query" @ok="getList" />
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -29,8 +29,9 @@
         current: tableConfig.current,
       }"
     >
+
       <template #optional="{ record }">
-        <a-button size="mini" @click="editItem(record)">编辑</a-button>
+        <a-button shape="circle" size="mini" @click="editItem(record)"><IconEdit /></a-button>
       </template>
     </a-table>
     <a-modal
@@ -41,15 +42,15 @@
       width="700px"
     >
       <a-tabs default-active-key="1" style="min-height: 400px" size="small">
-        <a-tab-pane key="1" title="基础字段">
+        <a-tab-pane key="1" :title="t['基础字段']">
           <static-form />
         </a-tab-pane>
-        <a-tab-pane key="2" title="拓展字段">
+        <a-tab-pane key="2" :title="t['拓展字段']">
           <extends-form />
         </a-tab-pane>
       </a-tabs>
       <template #footer>
-        <a-button @click="submit">保存</a-button>
+        <a-button @click="submit">{{ t['保存'] }}</a-button>
       </template>
     </a-modal>
   </div>
@@ -75,7 +76,6 @@ import StaticForm from "./static-form.vue";
 import ExtendsForm from "./extends-form.vue";
 import { form } from "./form";
 import { getResult, resetForm } from "@/utils/form";
-import SearchVue from "./search-vue.vue";
 import FilterVue from "./filter-vue.vue";
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");

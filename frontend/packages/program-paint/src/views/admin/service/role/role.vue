@@ -1,7 +1,7 @@
 <template>
   <div class="p-16">
     <div class="flex justify-between">
-      <a-button type="primary" @click="newItem">新增</a-button>
+      <a-button type="primary" @click="newItem">{{ t["新增"] }}</a-button>
       <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
     </div>
     <a-divider></a-divider>
@@ -44,27 +44,32 @@
         <a-row class="flex-1">
           <a-card title="基本信息" size="small" class="w-100" :bordered="false">
             <a-col>
-              <a-form :model="formModal" @submit="save" size="mini">
-                <a-form-item label="角色名">
+              <a-form
+                :model="formModal"
+                @submit="save"
+                size="mini"
+                auto-label-width
+              >
+                <a-form-item :label="t['角色名称']">
                   <a-input v-model="formModal.roleName"></a-input>
                 </a-form-item>
-                <a-form-item label="权限字符">
+                <a-form-item :label="t['权限字符']">
                   <a-input v-model="formModal.roleKey"></a-input>
                 </a-form-item>
-                <a-form-item label="顺序">
+                <a-form-item :label="t['排序']">
                   <a-input v-model="formModal.roleSort"></a-input>
                 </a-form-item>
-                <a-form-item label="备注">
+                <a-form-item :label="t['备注']">
                   <a-input v-model="formModal.remark"></a-input>
                 </a-form-item>
-                <a-form-item label="状态">
+                <a-form-item :label="t['状态']">
                   <a-radio-group v-model="formModal.status">
-                    <a-radio value="0">可用</a-radio>
-                    <a-radio value="1">禁用</a-radio>
+                    <a-radio value="0">{{ t['可用'] }}</a-radio>
+                    <a-radio value="1">{{ t['禁用'] }}</a-radio>
                   </a-radio-group>
                 </a-form-item>
                 <a-form-item>
-                  <a-button html-type="submit">保存</a-button>
+                  <a-button html-type="submit">{{ t["保存"] }}</a-button>
                 </a-form-item>
               </a-form>
             </a-col>
@@ -72,7 +77,7 @@
         </a-row>
         <a-row class="flex-1">
           <a-col>
-            <a-card title="路由选择" size="small" :bordered="false">
+            <a-card :title="t['路径选择']" size="small" :bordered="false">
               <a-scrollbar style="height: 400px; overflow: auto">
                 <a-tree
                   checkedStrategy="all"
@@ -105,10 +110,12 @@ import {
 import InDelete from "../../components/InDelete.vue";
 import { onMounted } from "vue";
 import { listMenu, roleMenuTreeselect } from "@/api/service/system/menu";
-import { useTranslateTable } from "@/hook/useTranslate";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
 const watchColumn = useTranslateTable("角色管理", columns);
+const t = translate("角色管理");
+const tm = translate("菜单");
 const treeData = ref();
 const tableData = ref();
 
@@ -123,7 +130,7 @@ function buildTree(data: Array<any>, parentId = "0") {
 
       result.push({
         key: item.menuId,
-        title: item.menuName + item.menuId,
+        title: tm.value[item.menuName],
         children: item.children,
       });
     }
