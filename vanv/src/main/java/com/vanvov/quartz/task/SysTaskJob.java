@@ -258,7 +258,7 @@ public class SysTaskJob {
         Set<String> strings = new HashSet<>();
         List<String> list = tagService.lambdaQuery().select(EptPriceTag::getTagCode).eq(EptPriceTag::getTagResolution, id).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).list().stream().map(EptPriceTag::getTagCode).collect(Collectors.toList());
         for (String s : list) {
-            if (!whitelist.contains(s)) {
+            if (whitelist.contains(s)) {
                 continue;
             }
             strings.add(s);
