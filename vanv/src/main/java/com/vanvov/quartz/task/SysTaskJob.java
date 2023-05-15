@@ -34,6 +34,7 @@ import org.springframework.stereotype.Component;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -224,6 +225,8 @@ public class SysTaskJob {
                 redisCacheService.setExpireObjectCache(RedisKey.QUEUE_TAG + topic.getQueueId(), s, 30, TimeUnit.MINUTES);
                 // 下发次数
                 redisCacheService.increment(RedisKey.TAG_COUNT_SVR + topic.getTagCode(), 1, 1);
+                // 最后下发时间
+                redisCacheService.setHashMap(RedisKey.TAG_COUNT_SVR_TM, tagCode, LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
             } else {
                 log.error("[FUNC] 价签刷新下发失败 {}", topic);
             }

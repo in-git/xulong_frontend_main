@@ -89,4 +89,9 @@ public class RedisKey {
      * 价签名单
      */
     public static final String TAG_LIST = PREFIX + "tag_white_list";
+
+    /**
+     * 最后下发时间
+     */
+    public static final String TAG_COUNT_SVR_TM = PREFIX + "tag_count_svr_tm:";
 }

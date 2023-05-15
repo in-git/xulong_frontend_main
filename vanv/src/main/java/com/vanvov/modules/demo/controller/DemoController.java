@@ -5,6 +5,8 @@ import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -13,6 +15,7 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -30,6 +33,8 @@ public class DemoController {
     private final MqttService mqttService;
 
     private final RedisTemplate redisTemplate;
+
+    private final IEptPriceTagService tagService;
 
     /**
      * @param num 基站编号
@@ -70,10 +75,14 @@ public class DemoController {
             Object svr = redisTemplate.opsForValue().get(t);
             Object value = redisTemplate.opsForValue().get(RedisKey.TAG_COUNT_RECEIVE + key);
             if (svr == null || value == null) return null;
+            Object tm = redisTemplate.opsForHash().get(RedisKey.TAG_COUNT_SVR_TM, key);
             Map<String, Object> obj = new LinkedHashMap<>();
             obj.put("code", key);
             obj.put("srv", svr);
             obj.put("rev", value);
+            BigDecimal dec = tagService.lambdaQuery().select(EptPriceTag::getSoc).likeLeft(EptPriceTag::getTagCode, key).oneOpt().map(EptPriceTag::getSoc).orElse(new BigDecimal("0"));
+            obj.put("soc", dec);
+            obj.put("tm", tm == null ? "" : tm);
             return obj;
         }).filter(Objects::nonNull).sorted(Comparator.comparingInt(v -> ((Integer) v.get("rev")))).collect(Collectors.toList());
 
