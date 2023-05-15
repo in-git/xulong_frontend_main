@@ -15,7 +15,6 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -70,6 +69,8 @@ public class DemoController {
         Set<String> keys = redisTemplate.keys(RedisKey.TAG_COUNT_SVR + "*");
         if (keys == null) return "[]";
 
+        Map<String, String> mMap = tagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getSoc).eq(EptPriceTag::getDeptId, 1L).isNotNull(EptPriceTag::getSoc).list().stream().collect(Collectors.toMap(t -> StrUtils.subAfterStr(t.getTagCode(), 10), t -> String.valueOf(t.getSoc().floatValue()), (v1, v2) -> v1));
+
         List<Map<String, Object>> maps = keys.stream().map(t -> {
             String key = t.substring(RedisKey.TAG_COUNT_SVR.length());
             Object svr = redisTemplate.opsForValue().get(t);
@@ -80,8 +81,8 @@ public class DemoController {
             obj.put("code", key);
             obj.put("srv", svr);
             obj.put("rev", value);
-            BigDecimal dec = tagService.lambdaQuery().select(EptPriceTag::getSoc).likeLeft(EptPriceTag::getTagCode, key).oneOpt().map(EptPriceTag::getSoc).orElse(new BigDecimal("0"));
-            obj.put("soc", dec);
+
+            obj.put("soc", Optional.ofNullable(mMap.get(key)).orElse("0"));
             obj.put("tm", tm == null ? "" : tm);
             return obj;
         }).filter(Objects::nonNull).sorted(Comparator.comparingInt(v -> ((Integer) v.get("rev")))).collect(Collectors.toList());
