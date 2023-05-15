@@ -10,5 +10,5 @@ export const form = ref({
   equipmentCount: null,
   createTime: "",
   password:"",
-  account:""
+  username:""
 });

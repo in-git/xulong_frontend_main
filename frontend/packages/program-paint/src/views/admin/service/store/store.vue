@@ -32,12 +32,14 @@
         <a-switch v-model:model-value="record.bindMode"></a-switch>
       </template>
       <template #actions="{ record }">
-        <a-button size="mini" shape="circle" @click="edititem(record)">
-          <IconEdit />
-        </a-button>
-        <InDelete size="mini" shape="circle">
-          <IconDelete />
-        </InDelete>
+        <div class="flex justify-center gc-4">
+          <a-button size="mini" shape="circle" @click="edititem(record)">
+            <IconEdit />
+          </a-button>
+          <InDelete size="mini" shape="circle" @ok="delByIds(record.id)">
+            <IconDelete />
+          </InDelete>
+        </div>
       </template>
     </a-table>
 
@@ -51,7 +53,7 @@
     >
       <a-form @submit-success="handleSubmit" :model="form" auto-label-width>
         <a-form-item
-          field="stationName"
+          field="storeName"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['门店名称']"
         >
@@ -72,11 +74,11 @@
           <a-input v-model="form.telephone" />
         </a-form-item>
         <a-form-item
-          field="account"
+          field="username"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['用户名']"
         >
-          <a-input v-model="form.account" />
+          <a-input v-model="form.username" />
         </a-form-item>
         <a-form-item
           field="password"
@@ -102,10 +104,15 @@ import InDelete from "../../components/InDelete.vue";
 import columns from "./data";
 import { Tag } from "@/api/service/priceTag/types";
 import { Message } from "@arco-design/web-vue";
-import { listStore, delStore } from "@/api/service/store/store";
+import {
+  listStore,
+  delStore,
+  updateStore,
+  addStore,
+} from "@/api/service/store/store";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { form } from "./form";
-import { resetForm } from "@/utils/form";
+import { getResult, resetForm } from "@/utils/form";
 const t = translate("门店管理");
 
 const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
@@ -121,7 +128,6 @@ function getList() {
   }).then((res) => {
     tableData.value = res.rows;
     tableConfig.value.total = res.total;
-    console.log(res);
   });
 }
 onMounted(() => {
@@ -145,8 +151,14 @@ const edititem = (item: any) => {
   form.value = { ...item };
   form.value.modal = true;
 };
-async function delByIds() {
-  const result = await delStore(selectedKeys.value);
+async function delByIds(id: string) {
+  let ids = [];
+  if (id) {
+    ids = [id];
+  } else {
+    ids = selectedKeys.value;
+  }
+  const result = await delStore(ids);
   if (result.code === 200) {
     Message.success(result.msg);
     getList();
@@ -157,7 +169,15 @@ async function delByIds() {
  * todo: 提交
  *
  * */
-const handleSubmit = () => {};
+const handleSubmit = async () => {
+  let result = null;
+  if (form.value.id) {
+    result = await updateStore(form.value);
+  } else {
+    result = await addStore(form.value);
+  }
+  getResult(result, getList, form.value);
+};
 </script>
 
 <style lang="scss" scoped></style>
