@@ -73,7 +73,7 @@
           field="password"
           :label="t['密码']"
         >
-          <a-input-password v-model="formModal.password" />
+          <a-input-password  v-model="formModal.password" />
         </a-form-item>
 
         <a-form-item

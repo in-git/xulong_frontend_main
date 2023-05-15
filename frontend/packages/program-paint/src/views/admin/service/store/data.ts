@@ -6,7 +6,8 @@ export default [
   { title: "创建时间", dataIndex: "createTime" },
   { title: "用户名", dataIndex: "user.userName" },
   { title: "ID", dataIndex: "id" },
-    // { title: "更新时间", dataIndex: "updateTime" },
+  { title: "操作", dataIndex: "actions", slotName: "actions" },
+  // { title: "更新时间", dataIndex: "updateTime" },
   // { title: "用户ID", dataIndex: "user.userId" },
   // { title: "父级ID", dataIndex: "parentId" },
 ];

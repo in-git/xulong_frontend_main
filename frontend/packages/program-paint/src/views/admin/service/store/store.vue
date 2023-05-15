@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button type="primary">{{ tc["新增"] }}</a-button>
+        <a-button type="primary" @click="newItem">{{ tc["新增"] }}</a-button>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -25,13 +25,73 @@
         current: tableConfig.current,
       }"
     >
-      <template #imgSrc="{ rowIndex, record }">
+      <template #imgSrc="{ record }">
         <a-image :src="record.imgSrc" width="100" height="45"></a-image>
       </template>
-      <template #bindMode="{ rowIndex, record }">
+      <template #bindMode="{ record }">
         <a-switch v-model:model-value="record.bindMode"></a-switch>
       </template>
+      <template #actions="{ record }">
+        <a-button size="mini" shape="circle" @click="edititem(record)">
+          <IconEdit />
+        </a-button>
+        <InDelete size="mini" shape="circle">
+          <IconDelete />
+        </InDelete>
+      </template>
     </a-table>
+
+    <a-modal
+      v-model:visible="form.modal"
+      :draggable="true"
+      :title="tc['操作']"
+      :footer="false"
+      :mask-closable="false"
+      width="600px"
+    >
+      <a-form @submit-success="handleSubmit" :model="form" auto-label-width>
+        <a-form-item
+          field="stationName"
+          :rules="{ required: true, message: tc['校验失败'] }"
+          :label="t['门店名称']"
+        >
+          <a-input v-model="form.storeName" />
+        </a-form-item>
+        <a-form-item
+          field="storeManager"
+          :rules="{ required: true, message: tc['校验失败'] }"
+          :label="t['门店管理者']"
+        >
+          <a-input v-model="form.storeManager" />
+        </a-form-item>
+        <a-form-item
+          field="telephone"
+          :rules="{ required: true, message: tc['校验失败'] }"
+          :label="t['联系电话']"
+        >
+          <a-input v-model="form.telephone" />
+        </a-form-item>
+        <a-form-item
+          field="account"
+          :rules="{ required: true, message: tc['校验失败'] }"
+          :label="t['用户名']"
+        >
+          <a-input v-model="form.account" />
+        </a-form-item>
+        <a-form-item
+          field="password"
+          :rules="{ required: true, message: tc['校验失败'] }"
+          :label="t['密码']"
+        >
+          <a-input-password v-model="form.password" />
+        </a-form-item>
+        <a-form-item>
+          <a-button type="outline" html-type="submit">
+            {{ tc["确定"] }}
+          </a-button>
+        </a-form-item>
+      </a-form>
+    </a-modal>
   </div>
 </template>
 
@@ -44,6 +104,9 @@ import { Tag } from "@/api/service/priceTag/types";
 import { Message } from "@arco-design/web-vue";
 import { listStore, delStore } from "@/api/service/store/store";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
+import { form } from "./form";
+import { resetForm } from "@/utils/form";
+const t = translate("门店管理");
 
 const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
   useTableConfig(columns);
@@ -58,6 +121,7 @@ function getList() {
   }).then((res) => {
     tableData.value = res.rows;
     tableConfig.value.total = res.total;
+    console.log(res);
   });
 }
 onMounted(() => {
@@ -67,6 +131,20 @@ function pageChange(index: number) {
   tableConfig.value.current = index;
   getList();
 }
+
+/**
+ * todo:
+ *
+ * */
+const newItem = () => {
+  resetForm(form.value);
+  form.value.modal = true;
+};
+
+const edititem = (item: any) => {
+  form.value = { ...item };
+  form.value.modal = true;
+};
 async function delByIds() {
   const result = await delStore(selectedKeys.value);
   if (result.code === 200) {
@@ -74,6 +152,12 @@ async function delByIds() {
     getList();
   }
 }
+
+/**
+ * todo: 提交
+ *
+ * */
+const handleSubmit = () => {};
 </script>
 
 <style lang="scss" scoped></style>

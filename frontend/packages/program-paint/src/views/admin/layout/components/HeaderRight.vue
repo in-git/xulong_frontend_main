@@ -16,8 +16,8 @@
       {{ t["更新翻译"] }}
     </a-button>
     <a-dropdown :popup-max-height="false" position="br">
-      <a-avatar class="cursor-pointer" :size="32">
-        <IconUser />
+      <a-avatar class="cursor-pointer" :size="32" shape="square">
+        {{ userInfo.userName }}
       </a-avatar>
       <template #content>
         <a-doption>
@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-import { deleteUserInfo } from "@/store/modules/user/utils";
+import { deleteUserInfo, getUserInfo } from "@/store/modules/user/utils";
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { getLangList, setLang } from "@/i18n";
@@ -42,6 +42,7 @@ import { updateFile } from "@/api/service/utils";
 import { Message } from "@arco-design/web-vue";
 import { onBeforeMount } from "vue";
 
+const userInfo = getUserInfo()
 const router = useRouter();
 const t = translate("系统主页");
 /**
