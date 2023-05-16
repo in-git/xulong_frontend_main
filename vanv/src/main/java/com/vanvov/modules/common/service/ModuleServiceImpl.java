@@ -624,7 +624,7 @@ public class ModuleServiceImpl implements IModuleService {
      */
     @Override
     public void renderBachBind(Long... id) {
-        if (id == null) {
+        if (id == null || id.length == 0) {
             log.warn("BIND RENDER ERROR，NOT ANY ID NEED RENDER.");
             return;
         }
