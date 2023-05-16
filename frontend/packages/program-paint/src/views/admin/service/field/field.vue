@@ -29,8 +29,8 @@
         <span v-if="record.isDel === 'N'">
           {{ tm[record.fieldName] }}
         </span>
-        <span>
-          {{ t[record.fieldName] }}
+        <span v-else>
+          {{ record.fieldName }}
         </span>
       </template>
       <template #status="{ record }">

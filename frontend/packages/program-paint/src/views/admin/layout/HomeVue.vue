@@ -4,7 +4,7 @@
       :collapsible="false"
       :width="280"
       :resize-directions="['right']"
-      style="max-width: 400px; min-width: 300px"
+      style="max-width: 400px; min-width: 200px"
       v-if="showSidebar"
     >
       <SidebarVue />
