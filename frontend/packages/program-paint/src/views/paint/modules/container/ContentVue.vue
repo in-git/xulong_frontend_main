@@ -2,7 +2,7 @@
   <div
     class="layout-content w-100 relative"
     @mousedown.left="mousedown"
-    @wheel.passive="wheel"
+    @wheel="wheel"
     data-contextmenu
     @contextmenu.capture="contextmenu"
     @drop="onDrop"

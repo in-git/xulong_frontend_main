@@ -1,16 +1,17 @@
 <template>
   <div>
     <x-collapse expand :title="t['私有配置']">
-      <a-space direction="vertical">
+      <a-space direction="vertical" fill>
         <a-textarea
           :autoSize="false"
           allowClear
           @keydown.enter="setSrc"
           v-model="src"
           placeholder="Image Src"
+          class="w-100"
         ></a-textarea>
         <div class="justify-between flex-col flex">
-          <div>抖动</div>
+          <div>{{ t["抖动"] }}</div>
           <a-radio-group @change="setImageisDithered">
             <a-radio value="A">
               <span class="text-12 text-999">{{ t["原图"] }}</span>
@@ -21,7 +22,7 @@
           </a-radio-group>
         </div>
         <a-space fill direction="vertical">
-          <span>旋转角度</span>
+          <span>{{ t["旋转"] }}</span>
           <a-slider
             :default-value="0"
             v-model="currentShape.rotate"
@@ -30,7 +31,9 @@
           />
         </a-space>
         <a-space>
-          <a-button shape="circle" size="mini" @click="deleteImage"><icon-delete /></a-button>
+          <a-button shape="circle" size="mini" @click="deleteImage">
+            <icon-delete />
+          </a-button>
         </a-space>
       </a-space>
     </x-collapse>
@@ -78,10 +81,10 @@ const setImageisDithered = async () => {
  * todo:
  *
  * */
-const deleteImage = ()=>{
-  currentShape.value.cacheSrc=''
-  currentShape.value.rotate=0
-}
+const deleteImage = () => {
+  currentShape.value.cacheSrc = "";
+  currentShape.value.rotate = 0;
+};
 </script>
 
 <style lang="scss" scoped>

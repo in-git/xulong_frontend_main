@@ -201,7 +201,7 @@ const createDText = (item: any) => {
     justify-content: space-between;
     li {
       text-align: center;
-      height: 50px;
+      height: 32px;
       border: 1px solid #eee;
     }
   }

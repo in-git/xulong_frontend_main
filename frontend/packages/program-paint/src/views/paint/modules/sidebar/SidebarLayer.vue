@@ -12,7 +12,7 @@
       >
         <div>
           <x-icon :name="item.icon" class="mr-1"></x-icon>
-          {{ item.type }}-{{ item.icon }}
+          {{ item.type }}-{{ item.z }}
         </div>
         <div v-show="item.showIcon" class="flex">
           <x-icon
@@ -66,14 +66,6 @@ const selectItem = (item: ShapConfigType) => {
   addIdInSet(item);
 };
 
-/**
- * todo: 1.鼠标移动进来激活操作
- *       2.高亮当前图形
- *
- * */
-const mouseenter = (item: ShapConfigType) => {
-  item.showIcon = true;
-};
 
 const comList = computed(() => {
   return shapeList.value;

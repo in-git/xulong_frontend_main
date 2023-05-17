@@ -6,7 +6,7 @@
         <a-space fill direction="vertical">
           <a-button size="mini">
             <a :href="langFile" download="file.xlsx" target="_blank">
-              {{ t["翻译文件"] }}
+              {{ t["翻译文件"] }}<icon-download />
             </a>
           </a-button>
 

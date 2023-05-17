@@ -47,22 +47,6 @@
       </a-form-item>
       <!--  -->
       <a-form-item
-        field="qrcodeUrl"
-        :rules="{ required: true, message: tc['校验失败'] }"
-        :label="t['二维码URL']"
-      >
-        <a-input allow-clear v-model="form.qrcodeUrl" show-word-limit />
-      </a-form-item>
-      <!--  -->
-      <a-form-item
-        field="barCode"
-        :rules="{ required: true, message: tc['条形码'] }"
-        :label="t['条形码']"
-      >
-        <a-input allow-clear v-model="form.barCode" show-word-limit />
-      </a-form-item>
-      <!--  -->
-      <a-form-item
         field="salePrice"
         :rules="{ required: true, message: tc['校验失败'] }"
         :label="t['促销价']"
@@ -74,6 +58,23 @@
           show-word-limit
         />
       </a-form-item>
+      <!--  -->
+      <a-form-item
+        field="qrcodeUrl"
+        :rules="{ required: true, message: tc['校验失败'] }"
+        :label="t['二维码']"
+      >
+        <a-input allow-clear v-model="form.qrcodeUrl" show-word-limit />
+      </a-form-item>
+      <!--  -->
+      <a-form-item
+        field="barCode"
+        :rules="{ required: true, message: tc['条形码'] }"
+        :label="t['条形码']"
+      >
+        <a-input allow-clear v-model="form.barCode" show-word-limit />
+      </a-form-item>
+
       <!--  -->
       <a-form-item
         field="salesUnit"

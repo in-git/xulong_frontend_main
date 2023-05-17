@@ -54,7 +54,9 @@
         <video autoplay :width="item.w" :height="item.h" v-if="!!item.src">
           <source :src="item.src" />
         </video>
-        <div class="no-video w-100 h-100 flex flex-s" v-else>上传</div>
+        <div class="no-video w-100 h-100 flex flex-s" v-else>
+          {{ t["上传"] }}
+        </div>
       </div>
       <!-- 文字 -->
       <div
@@ -179,13 +181,16 @@
         <div
           v-if="!item.cacheSrc"
           class="text-12 flex flex-s no-image"
-          @dblclick="uploadFile"
+          @dblclick="uploadFile('image/*')"
           data-contextmenu
         >
-          <div data-contextmenu>上传</div>
+          <div data-contextmenu>{{ t["上传"] }}</div>
         </div>
-        <div v-else :style="{ transform: `rotate(${item.rotate}deg)`,}">
-          <img :src="item.cacheSrc" :width="item.w" :height="item.h" alt="" />
+        <div
+          v-else
+          :style="{ transform: `rotate(${item.rotate}deg)` }"
+        >
+          <img :src="item.cacheSrc" data-contextmenu :width="item.w" :height="item.h" alt="" />
         </div>
       </div>
       <!-- 动态图片 -->
@@ -240,10 +245,14 @@ import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
 import SublineVue from "./SublineVue.vue";
 import { filterBoolean } from "@/utils/utils";
-import { CSSProperties, nextTick, ref } from "vue";
+import { CSSProperties, nextTick } from "vue";
 import { setMenuData } from "@/plugins/contextmenu/contextmenu";
 import SvgContainer from "./SvgContainer.vue";
 import { shapeContextmenu } from "@/data/shapes/contextmenu";
+import translate from "@/hook/useTranslate";
+
+const t = translate("模板模块");
+
 /**
  * todo: 激活触发
  *
