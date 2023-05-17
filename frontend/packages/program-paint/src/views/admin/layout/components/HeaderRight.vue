@@ -1,30 +1,41 @@
 <template>
   <div class="flex gc-8 align-center">
-    <a-dropdown :popup-max-height="false" position="bottom">
-      <a-button size="mini">
-        <!-- {{ message["语言选择"] }} -->
-        {{ t["语言选择"] }}
-        <icon-caret-down />
-      </a-button>
+    <a-popover position="bottom" trigger="click">
+      <a-button size="mini"> 翻译 </a-button>
       <template #content>
-        <a-doption @click="setLang(item.key)" v-for="item in langList">
-          {{ item.value }}
-        </a-doption>
+        <a-space fill direction="vertical">
+          <a-button size="mini">
+            <a :href="langFile" download="file.xlsx" target="_blank">
+              {{ t["翻译文件"] }}
+            </a>
+          </a-button>
+
+          <a-button @click="updateTranslationFile" size="mini">
+            {{ t["更新翻译"] }}
+          </a-button>
+
+          <a-dropdown :popup-max-height="false" position="bottom">
+            <a-button size="mini">
+              <!-- {{ message["语言选择"] }} -->
+              {{ t["语言选择"] }}
+              <icon-caret-down />
+            </a-button>
+            <template #content>
+              <a-doption @click="setLang(item.key)" v-for="item in langList">
+                {{ item.value }}
+              </a-doption>
+            </template>
+          </a-dropdown>
+        </a-space>
       </template>
-    </a-dropdown>
-    <a-button @click="updateTranslationFile" size="mini">
-      {{ t["更新翻译"] }}
-    </a-button>
+    </a-popover>
+
     <a-dropdown :popup-max-height="false" position="br">
       <a-avatar class="cursor-pointer" :size="32" shape="square">
         {{ userInfo.userName }}
       </a-avatar>
       <template #content>
-        <a-doption>
-          <a :href="langFile" download="file.xlsx" target="_blank">
-            {{ t["翻译文件"] }}
-          </a>
-        </a-doption>
+        <a-doption>{{ t["个人中心"] }}</a-doption>
         <a-doption @click="logout">{{ t["退出登录"] }}</a-doption>
       </template>
     </a-dropdown>
@@ -42,7 +53,7 @@ import { updateFile } from "@/api/service/utils";
 import { Message } from "@arco-design/web-vue";
 import { onBeforeMount } from "vue";
 
-const userInfo = getUserInfo()
+const userInfo = getUserInfo();
 const router = useRouter();
 const t = translate("系统主页");
 /**

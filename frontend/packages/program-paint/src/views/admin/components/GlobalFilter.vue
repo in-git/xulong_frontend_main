@@ -1,6 +1,5 @@
 <template>
   <div>
-
     <a-popover trigger="click" position="bottom" :title="t['筛选']">
       <a-button>
         <IconFilter />
@@ -13,6 +12,7 @@
               size="mini"
               v-model="queryConfig.pageSize"
               direction="horizontal"
+              @change="ok"
             >
               <a-radio :value="10 * item" v-for="item in 3" :key="item">
                 {{ 10 * item }}
@@ -42,16 +42,6 @@
             >
             </a-radio-group>
           </a-space>
-
-          <a-space>
-            <div class="filter-title"></div>
-            <a-button size="small" @click="reset" status="warning">
-              <IconRefresh />
-            </a-button>
-            <a-button long size="small" type="outline" @click="ok">
-              {{ t["保存"] }}
-            </a-button>
-          </a-space>
         </a-space>
       </template>
     </a-popover>
@@ -62,6 +52,7 @@
 import translate from "@/hook/useTranslate";
 import { onMounted } from "vue";
 import { ref } from "vue";
+import SearchVue from "./SearchVue.vue";
 
 const t = translate("公共模块");
 const queryConfig = ref({
@@ -80,17 +71,6 @@ const emit = defineEmits(["update:query", "update:orderByColumn", "ok"]);
 onMounted(() => {
   queryConfig.value = props.query;
 });
-/**
- * todo:
- *
- * */
-const reset = () => {
-  queryConfig.value = {
-    pageSize: 10,
-    orderByColumn: "",
-    isAsc: "asc",
-  };
-};
 const ok = () => {
   emit("update:query", { ...queryConfig.value });
   emit("ok");

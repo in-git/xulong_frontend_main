@@ -5,7 +5,11 @@
         <a-button type="primary" @click="newAddly">{{ tc["新增"] }}</a-button>
       </div>
       <div class="flex">
-        <FilterVue @resetQuery="getList" v-model:query="query" @ok="getList" />
+        <SearchVue
+          v-model:query="query"
+          @ok="getList"
+          :keyword="query.keyword"
+        />
         <GlobalFilter
           v-model:query="query"
           @ok="getList"
@@ -103,8 +107,8 @@ import StaticForm from "./static-form.vue";
 import ExtendsForm from "./extends-form.vue";
 import { form } from "./form";
 import { getResult, resetForm } from "@/utils/form";
-import FilterVue from "./filter-vue.vue";
 import GlobalFilter from "../../components/GlobalFilter.vue";
+import SearchVue from "../../components/SearchVue.vue";
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");
 const tc = translate("公共模块");
@@ -112,12 +116,12 @@ const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig([]);
 const tableData = ref([] as Array<Goods>);
 const query = ref({
-  goodsName: "",
   pageNum: tableConfig.value.current,
   pageSize: tableConfig.value.pageSize,
   total: 0,
   current: 1,
   orderByColumn: "goods_name",
+  keyword: "goodsName",
 });
 
 const orderList = [
