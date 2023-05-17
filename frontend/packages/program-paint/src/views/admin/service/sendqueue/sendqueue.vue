@@ -30,9 +30,9 @@
       @page-change="pageChange"
       row-key="queueId"
       :pagination="{
-        pageSize: tableConfig.pageSize,
-        total: tableConfig.total,
-        current: tableConfig.current,
+        pageSize: query.pageSize,
+        total: query.total,
+        current: query.pageNum,
       }"
     >
       <template #status="{ record }">
@@ -55,8 +55,7 @@ import { columns } from "./columns";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { getQueueStatus } from "@/data/system/status";
 
-const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
-  useTableConfig(columns);
+const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("下发队列");
 /* 翻译后的表格列 */
@@ -65,18 +64,19 @@ const query = ref({
   tagCode: "",
   pageNum: 1,
   pageSize: 10,
+  total: 10,
 });
 function getList() {
   listSendqueue(query.value).then((res) => {
     tableData.value = res.rows;
-    tableConfig.value.total = res.total;
+    query.value.total = res.total;
   });
 }
 onMounted(() => {
   getList();
 });
 function pageChange(index: number) {
-  tableConfig.value.current = index;
+  query.value.pageNum = index;
   getList();
 }
 
