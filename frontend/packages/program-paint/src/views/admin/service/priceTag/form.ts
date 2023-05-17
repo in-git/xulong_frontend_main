@@ -55,7 +55,7 @@ const formData: Tag & { modal: boolean } = {
   tagResolution: "",
   stationId: "",
   tagColor: "",
-  bindMode: 0,
+  bindMode: '0',
   bindingTime: "",
   lastUpdateTime: "",
   lastOnlineTime: "",

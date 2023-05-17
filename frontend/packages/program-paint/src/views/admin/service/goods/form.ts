@@ -22,8 +22,12 @@ export const form = ref<Goods & { modal: boolean }>({
 
 export const keywordOptions = [
   {
-    label: t.value["商品名"],
+    label: t.value["商品名称"],
     value: "goodsName",
+  },
+  {
+    label: t.value["条形码"],
+    value: "barCode",
   },
 ];
 export const orderOptions = [

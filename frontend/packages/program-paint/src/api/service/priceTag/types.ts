@@ -7,7 +7,7 @@ export interface Tag {
   tagResolution: string;
   stationId: string;
   tagColor: string;
-  bindMode: number;
+  bindMode: string;
   bindingTime: string;
   lastUpdateTime: string;
   lastOnlineTime: string;

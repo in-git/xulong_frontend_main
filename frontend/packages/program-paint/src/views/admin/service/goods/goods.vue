@@ -125,9 +125,9 @@ const query = ref({
   keyword: "goodsName",
 });
 
-
-
 function getList() {
+  console.log(query.value);
+
   listGoods({
     ...query.value,
   }).then((res) => {
@@ -141,6 +141,7 @@ onMounted(() => {
 });
 function pageChange(index: number) {
   query.value.current = index;
+  query.value.pageNum = index;
   getList();
 }
 /**
