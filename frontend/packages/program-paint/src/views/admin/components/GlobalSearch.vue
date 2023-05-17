@@ -1,18 +1,20 @@
 <template>
-  <a-input-group>
-    <a-select
-      :options="options"
-      :style="{ width: '140px' }"
-      v-model="keyword"
-      @change="setKeyword"
-    />
-    <a-input-search
-      @search="search"
-      search-button
-      v-model="inputValue"
-      @keydown.enter="search"
-    ></a-input-search>
-  </a-input-group>
+  <div class="flex">
+    <a-input-group>
+      <a-select
+        :options="options"
+        :style="{ width: '140px' }"
+        v-model="keyword"
+        @change="setKeyword"
+      />
+      <a-input-search
+        @search="search"
+        search-button
+        v-model="inputValue"
+        @keydown.enter="search"
+      ></a-input-search>
+    </a-input-group>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -42,9 +44,8 @@ const search = () => {
     queryConfig.value[_key] = "";
   }
   queryConfig.value[keyword.value] = inputValue.value;
-  console.log(queryConfig.value);
-
   emit("ok", queryConfig.value);
   emit("update:query", queryConfig.value);
 };
+
 </script>

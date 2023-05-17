@@ -6,23 +6,16 @@
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
       </div>
       <div class="flex align-center">
-        <a-button @click="getList">
-          <IconRefresh />
-        </a-button>
-        <a-input-search
-          @search="getList"
-          search-button
-          v-model="query.tagCode"
-          @keydown.enter="getList"
-        ></a-input-search>
+        <GlobalSearch
+          v-model:query="query"
+          @ok="getList"
+          :keyword="query.keyword"
+          :options="keywordOptions"
+        />
+
         <!-- 过滤 -->
 
         <tag-filter :ratio-list="ratioList" v-model:query="query" />
-        <GlobalFilter
-          @ok="getList"
-          v-model:query="query"
-          :order-list="orderOptions"
-        />
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -205,7 +198,7 @@ import { deviceColorList } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
 import TagFilter from "./tag-filter.vue";
 import Upgrade from "./upgrade.vue";
-import GlobalFilter from "../../components/GlobalFilter.vue";
+import GlobalSearch from "../../components/GlobalSearch.vue";
 
 const t = translate("价签管理");
 const tc = translate("公共模块");
@@ -222,11 +215,12 @@ const query = ref({
   pageNum: 1,
   pageSize: 10,
   total: 0,
+  keyword: "tagCode",
 });
-const orderOptions = [
+const keywordOptions = [
   {
-    label: "在线",
-    value: "status",
+    label: "价签编码",
+    value: "tagCode",
   },
 ];
 

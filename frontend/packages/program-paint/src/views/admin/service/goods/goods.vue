@@ -5,10 +5,11 @@
         <a-button type="primary" @click="newAddly">{{ tc["新增"] }}</a-button>
       </div>
       <div class="flex">
-        <SearchVue
+        <GlobalSearch
           v-model:query="query"
           @ok="getList"
           :keyword="query.keyword"
+
           :options="keywordOptions"
         />
         <GlobalFilter
@@ -52,7 +53,7 @@
       :pagination="{
         pageSize: query.pageSize,
         total: query.total,
-        current: query.current,
+        current: query.pageNum,
       }"
     >
       <template #optional="{ record }">
@@ -109,7 +110,7 @@ import ExtendsForm from "./extends-form.vue";
 import { form, keywordOptions, orderOptions } from "./form";
 import { getResult, resetForm } from "@/utils/form";
 import GlobalFilter from "../../components/GlobalFilter.vue";
-import SearchVue from "../../components/SearchVue.vue";
+import GlobalSearch from "../../components/GlobalSearch.vue";
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");
 const tc = translate("公共模块");
@@ -117,10 +118,9 @@ const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig([]);
 const tableData = ref([] as Array<Goods>);
 const query = ref({
-  pageNum: tableConfig.value.current,
-  pageSize: tableConfig.value.pageSize,
+  pageNum: 1,
+  pageSize: 10,
   total: 0,
-  current: 1,
   orderByColumn: "goods_name",
   keyword: "goodsName",
 });
@@ -140,7 +140,6 @@ onMounted(() => {
   getList();
 });
 function pageChange(index: number) {
-  query.value.current = index;
   query.value.pageNum = index;
   getList();
 }
@@ -194,6 +193,23 @@ const submit = async () => {
     const res = await addGoods(form.value);
     getResult(res, getList, form.value);
   }
+};
+
+/**
+ * todo:
+ *
+ * */
+const refresh = () => {
+  console.log("run");
+
+  query.value = {
+    pageNum: 1,
+    pageSize: 10,
+    total: 0,
+    orderByColumn: "goods_name",
+    keyword: "goodsName",
+  };
+  getList();
 };
 </script>
 

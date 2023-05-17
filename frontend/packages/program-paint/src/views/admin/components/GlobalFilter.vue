@@ -5,6 +5,7 @@
         <IconFilter />
       </a-button>
       <template #content>
+        <a-divider class="my-12" />
         <a-space style="width: 400px" fill direction="vertical" size="medium">
           <a-space>
             <div class="filter-title">{{ t["每页数量"] }}</div>
@@ -43,6 +44,13 @@
             </a-radio-group>
           </a-space>
         </a-space>
+        <a-divider class="my-12" />
+        <a-space>
+          <div class="filter-title"></div>
+          <a-button @click="emit('ok')" size="mini">
+            刷新 <IconRefresh />
+          </a-button>
+        </a-space>
       </template>
     </a-popover>
   </div>
@@ -74,7 +82,6 @@ const ok = () => {
   emit("update:query", { ...queryConfig.value });
   emit("ok");
 };
-
 const orderRuleOptions = [
   {
     label: "升序",
