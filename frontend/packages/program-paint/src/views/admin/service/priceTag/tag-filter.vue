@@ -13,11 +13,12 @@
                 v-model="queryConfig.tagResolution"
                 :options="ratioList"
                 size="small"
+                @change="ok"
               ></a-select>
               <a-button
                 size="small"
                 status="warning"
-                @click="queryConfig.tagResolution = ''"
+                @click="(queryConfig.tagResolution = ''), ok()"
                 ><IconRefresh
               /></a-button>
             </a-col>
@@ -29,6 +30,7 @@
                 size="mini"
                 v-model="queryConfig.status"
                 direction="horizontal"
+                @change="ok"
               >
                 <a-radio :value="'1'">{{ t["离线"] }}</a-radio>
                 <a-radio :value="'0'">{{ t["在线"] }}</a-radio>
@@ -42,6 +44,7 @@
               <a-radio-group
                 size="mini"
                 v-model="queryConfig.pageSize"
+                @change="ok"
                 direction="horizontal"
               >
                 <a-radio :value="10 * item" v-for="item in 3" :key="item">
@@ -50,7 +53,7 @@
               </a-radio-group>
             </a-col>
           </a-row>
-          <a-row :align="'center'">
+          <!-- <a-row :align="'center'">
             <a-col :span="8"> </a-col>
             <a-col class="flex" :span="16">
               <a-button size="small" @click="reset" status="warning">
@@ -60,7 +63,7 @@
                 {{ t["保存"] }}
               </a-button>
             </a-col>
-          </a-row>
+          </a-row> -->
         </a-space>
       </template>
     </a-popover>
@@ -87,19 +90,8 @@ const emit = defineEmits(["update:query", "ok"]);
 onMounted(() => {
   queryConfig.value = props.query;
 });
-/**
- * todo:
- *
- * */
-const reset = () => {
-  queryConfig.value = {
-    tagResolution: "",
-    status: "",
-    pageSize: 10,
-  };
-};
 const ok = () => {
-  emit("update:query", { ...queryConfig.value });
+  emit("update:query", queryConfig.value);
   emit("ok");
 };
 </script>

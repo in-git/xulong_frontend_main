@@ -2,6 +2,7 @@ import { Tag } from "@/api/service/priceTag/types";
 import { TableColumnData } from "@arco-design/web-vue";
 import { ref } from "vue";
 export const columns: Array<TableColumnData> = [
+  { title: "index", dataIndex: "index", width: 60, slotName: "index" },
   {
     title: "价签图片",
     dataIndex: "imgSrc",

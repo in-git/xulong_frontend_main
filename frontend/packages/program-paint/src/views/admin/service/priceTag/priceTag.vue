@@ -15,7 +15,11 @@
 
         <!-- 过滤 -->
 
-        <tag-filter :ratio-list="ratioList" v-model:query="query" />
+        <tag-filter
+          @ok="getList"
+          :ratio-list="ratioList"
+          v-model:query="query"
+        />
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -39,6 +43,9 @@
         current: query.pageNum,
       }"
     >
+      <template #index="{ rowIndex }">
+        <span>{{ rowIndex+1 }}</span>
+      </template>
       <template #imgSrc="{ record }">
         <a-image
           v-if="record.imgSrc"
