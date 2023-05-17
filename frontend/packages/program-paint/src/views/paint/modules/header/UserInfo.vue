@@ -38,8 +38,8 @@
           <x-icon name="arrow-right"></x-icon>
         </div>
       </x-list-item>
-    </div>
-    <a-divider class="mb-16 mt-6" /> -->
+    </div> -->
+    <!-- <a-divider class="mb-16 mt-6" /> -->
     <div class="flex">
       <!-- <div class="flex-1 text-12 logout" @click="exit">退出登陆</div> -->
       <div class="link flex-1" @click="onClose">

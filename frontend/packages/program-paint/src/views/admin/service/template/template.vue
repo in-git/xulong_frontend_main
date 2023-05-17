@@ -37,6 +37,9 @@
         current: query.pageNum,
       }"
     >
+      <template #index="{ rowIndex }">
+        <span>{{ rowIndex + 1 }}</span>
+      </template>
       <template #imgSrc="{ record }">
         <a-image :width="100" :height="45" :src="record.imgSrc" />
       </template>
@@ -59,7 +62,12 @@
       </template>
     </a-table>
 
-    <a-modal draggable v-model:visible="modelBox" :footer="false" :title="t['操作']">
+    <a-modal
+      draggable
+      v-model:visible="modelBox"
+      :footer="false"
+      :title="t['操作']"
+    >
       <a-form :model="form" @submit="saveOrUpdate" auto-label-width>
         <a-form-item field="templateName" :label="t['模板名称']">
           <a-input v-model="form.templateName" />

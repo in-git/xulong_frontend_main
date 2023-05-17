@@ -9,7 +9,7 @@ export const form = ref<Partial<Tag>>({
   tagResolution: "",
   stationId: "",
   tagColor: "",
-  bindMode: false,
+  bindMode: "1",
   bindingTime: "",
   lastUpdateTime: "",
   lastOnlineTime: "",

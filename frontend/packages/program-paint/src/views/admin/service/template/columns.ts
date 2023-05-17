@@ -2,6 +2,12 @@ import { TableColumnData, TableRowSelection } from "@arco-design/web-vue";
 
 export const columns: Array<TableColumnData> = [
   {
+    title: "index",
+    dataIndex: "index",
+    slotName: "index",
+    width:50,
+  },
+  {
     title: "模板名称",
     dataIndex: "templateName",
   },

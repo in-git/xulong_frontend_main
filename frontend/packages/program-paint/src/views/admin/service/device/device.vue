@@ -161,8 +161,6 @@ const prePage = () => {
 };
 onMounted(() => {
   const params = currentNavigation.value.params;
-  console.log(params);
-
   getTagList();
 });
 /**
@@ -171,7 +169,7 @@ onMounted(() => {
  * */
 const bind = (item: Tag) => {
   showDispatchUI.value = true;
-  form.value = item;
+  form.value = {...item};
 };
 /**
  * todo:获取列表

@@ -53,7 +53,7 @@
   <div>
     <a-button size="mini" :disabled="!enableUpdate">
       <IconRefresh />
-      <span>{{ t['更新'] }}</span>
+      <span>{{ t["更新"] }}</span>
     </a-button>
   </div>
 </template>

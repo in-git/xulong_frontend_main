@@ -52,7 +52,6 @@
 import translate from "@/hook/useTranslate";
 import { onMounted } from "vue";
 import { ref } from "vue";
-import SearchVue from "./SearchVue.vue";
 
 const t = translate("公共模块");
 const queryConfig = ref({

@@ -72,6 +72,8 @@ const loadTemplate = async () => {
     stageConfig.value.id = id;
   } else {
     /* 加载本地模板 */
+    shapeList.value = [];
+    stageConfig.value.id = "";
     if (resolutionlist.value.length === 0) return;
     var { width, height, scale, resolutionId } = resolutionlist.value[0];
     setStageSize(width, height, Number(scale));

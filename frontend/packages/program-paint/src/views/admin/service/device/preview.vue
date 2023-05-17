@@ -10,7 +10,7 @@
             type="primary"
             @click="save"
           >
-            {{ t['下发'] }}
+            {{ t["下发"] }}
           </a-button>
         </div>
       </a-card>
@@ -38,12 +38,16 @@ const image = computed(() => {
  * */
 const save = () => {
   loading.value = true;
-  saveAndSend(form.value).then((res) => {
-    if (res.code === 200) {
-      loading.value = false;
-      Message.success(res.msg);
-    }
-  });
+  try {
+    saveAndSend(form.value).then((res) => {
+      if (res.code === 200) {
+        loading.value = false;
+        Message.success(res.msg);
+      }
+    });
+  } catch (error) {
+    loading.value = false;
+  }
 };
 </script>
 

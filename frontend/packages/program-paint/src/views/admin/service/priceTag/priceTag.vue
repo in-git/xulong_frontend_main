@@ -17,10 +17,11 @@
         ></a-input-search>
         <!-- 过滤 -->
 
-        <tag-filter
-          :ratio-list="ratioList"
-          v-model:query="query"
+        <tag-filter :ratio-list="ratioList" v-model:query="query" />
+        <GlobalFilter
           @ok="getList"
+          v-model:query="query"
+          :order-list="orderOptions"
         />
       </div>
       <div>
@@ -204,10 +205,8 @@ import { deviceColorList } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
 import TagFilter from "./tag-filter.vue";
 import Upgrade from "./upgrade.vue";
-import { useRouter } from "vue-router";
-import { currentNavigation } from "@/data/bus/system";
+import GlobalFilter from "../../components/GlobalFilter.vue";
 
-const router = useRouter();
 const t = translate("价签管理");
 const tc = translate("公共模块");
 const { rowSelection, selectedKeys, comTableConfig, loading } =
@@ -224,21 +223,12 @@ const query = ref({
   pageSize: 10,
   total: 0,
 });
-
-/**
- * todo:
- *
- * */
-const bindAndSend = () => {
-  currentNavigation.value.params = selectedKeys.value;
-  currentNavigation.value.component = "device/device/index";
-  router.push({
-    path: "/home/",
-    query: {
-      module: currentNavigation.value.component.split("/")[1],
-    },
-  });
-};
+const orderOptions = [
+  {
+    label: "在线",
+    value: "status",
+  },
+];
 
 /* 价签尺寸列表 */
 listResolution().then((res) => {

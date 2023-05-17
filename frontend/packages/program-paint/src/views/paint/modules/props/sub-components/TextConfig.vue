@@ -3,16 +3,17 @@
     <a-space fill direction="vertical" class="mt-8">
       <!-- 编辑区域 -->
       <div>
-        <a-textarea
+        <textarea
           placeholder="在这里输入文字"
           class="textarea"
           v-noPaste
           v-model="currentShape.text"
+          v-focus
         >
-        </a-textarea>
+        </textarea>
         <div v-if="currentShape.type === 'd-text'" class="text-12">
           <a-typography-text type="warning">
-            <IconInfoCircle /> {{ t['谨慎修改'] }}
+            <IconInfoCircle /> {{ t["谨慎修改"] }}
           </a-typography-text>
         </div>
       </div>
@@ -84,8 +85,8 @@
     <x-div bg="#eee" h="1px"></x-div>
     <x-list-item class="px-16 flex justify-between align-center">
       <x-button primary @click="openTextConfig"> {{ t["高级配置"] }} </x-button>
-      <x-button  @click="textCheckout">
-        {{ t['自动宽高'] }}
+      <x-button @click="textCheckout">
+        {{ t["自动宽高"] }}
       </x-button>
     </x-list-item>
   </x-collapse>
@@ -125,5 +126,12 @@ function textCheckout() {
   position: absolute;
   bottom: calc(0% + 10px);
   left: 5px;
+}
+textarea {
+  width: 100%;
+  border: 1px solid #eee;
+  padding: 8px;
+  resize: vertical;
+  outline: none;
 }
 </style>

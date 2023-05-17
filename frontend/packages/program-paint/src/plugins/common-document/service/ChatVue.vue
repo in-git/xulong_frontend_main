@@ -110,7 +110,6 @@
               name="textarea"
               pointer
               size="20px"
-              v-tooltip.top="'多文本输入'"
             ></x-icon>
           </a-tooltip>
         </div>
