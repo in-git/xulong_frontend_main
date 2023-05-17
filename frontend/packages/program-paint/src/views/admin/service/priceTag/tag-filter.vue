@@ -53,17 +53,14 @@
               </a-radio-group>
             </a-col>
           </a-row>
-          <!-- <a-row :align="'center'">
+          <a-row :align="'center'">
             <a-col :span="8"> </a-col>
             <a-col class="flex" :span="16">
-              <a-button size="small" @click="reset" status="warning">
-                <IconRefresh />
-              </a-button>
-              <a-button long size="small" type="outline" @click="ok">
-                {{ t["保存"] }}
+              <a-button size="mini" type="outline" @click="ok">
+                刷新
               </a-button>
             </a-col>
-          </a-row> -->
+          </a-row>
         </a-space>
       </template>
     </a-popover>

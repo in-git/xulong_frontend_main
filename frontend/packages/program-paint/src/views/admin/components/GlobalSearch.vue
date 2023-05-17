@@ -12,7 +12,8 @@
         search-button
         v-model="inputValue"
         @keydown.enter="search"
-      ></a-input-search>
+      >
+      </a-input-search>
     </a-input-group>
   </div>
 </template>
@@ -47,5 +48,4 @@ const search = () => {
   emit("ok", queryConfig.value);
   emit("update:query", queryConfig.value);
 };
-
 </script>
