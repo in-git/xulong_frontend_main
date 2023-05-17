@@ -1,5 +1,5 @@
 <template>
-  <div class="user-info pb-8" v-if="show && !!userInfo" v-draggable="true">
+  <div class="user-info" v-if="show && !!userInfo" v-draggable="true">
     <div
       class="p-16 flex flex-col gr-4 text-center base-info"
       data-drag
@@ -28,7 +28,7 @@
         <div class="text-666 text-12">{{ userInfo.telephone }}</div>
       </div>
     </div>
-    <div class="mt-4 mb-4 px-16">
+    <!-- <div class="mt-4 mb-4 px-16">
       <x-list-item class="files-share px-16">
         <div
           class="flex justify-between align-center"
@@ -39,9 +39,9 @@
         </div>
       </x-list-item>
     </div>
-    <a-divider class="mb-16 mt-6" />
-    <div class="flex px-16">
-      <div class="flex-1 text-12 logout" @click="exit">退出登陆</div>
+    <a-divider class="mb-16 mt-6" /> -->
+    <div class="flex">
+      <!-- <div class="flex-1 text-12 logout" @click="exit">退出登陆</div> -->
       <div class="link flex-1" @click="onClose">
         <div class="text-12">关闭窗口</div>
       </div>

@@ -117,15 +117,24 @@ const query = ref({
   pageSize: tableConfig.value.pageSize,
   total: 0,
   current: 1,
-  // orderByColumn: "",
+  orderByColumn: "goods_name",
 });
 
 const orderList = [
   {
-    label: "会员价",
-    value:"memberPrice"
+    label: t.value["会员价"],
+    value: "member_price",
+  },
+  {
+    label: t.value["促销价"],
+    value: "sale_price",
+  },
+  {
+    label: t.value["创建时间"],
+    value: "create_time",
   },
 ];
+
 function getList() {
   listGoods({
     ...query.value,

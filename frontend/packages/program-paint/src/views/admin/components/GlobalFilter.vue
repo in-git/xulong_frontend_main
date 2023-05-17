@@ -1,49 +1,57 @@
 <template>
   <div>
+
     <a-popover trigger="click" position="bottom" :title="t['筛选']">
       <a-button>
         <IconFilter />
       </a-button>
       <template #content>
         <a-space style="width: 400px" fill direction="vertical" size="medium">
-          <a-row :align="'center'">
-            <a-col :span="8"> {{ t["每页数量"] }} </a-col>
-            <a-col :span="16">
-              <a-radio-group
-                size="mini"
-                v-model="queryConfig.pageSize"
-                direction="horizontal"
-              >
-                <a-radio :value="10 * item" v-for="item in 3" :key="item">
-                  {{ 10 * item }}
-                </a-radio>
-              </a-radio-group>
-            </a-col>
-          </a-row>
-          <a-row :align="'center'">
-            <a-col :span="8"> 排序 </a-col>
-            <a-col :span="16">
-              <a-radio-group
-                size="mini"
-                v-model="queryConfig.orderByColumn"
-                direction="horizontal"
-                @change="ok"
-                :options="orderList"
-              >
-              </a-radio-group>
-            </a-col>
-          </a-row>
-          <a-row :align="'center'">
-            <a-col :span="8"> </a-col>
-            <a-col class="flex" :span="16">
-              <a-button size="small" @click="reset" status="warning">
-                <IconRefresh />
-              </a-button>
-              <a-button long size="small" type="outline" @click="ok">
-                {{ t["保存"] }}
-              </a-button>
-            </a-col>
-          </a-row>
+          <a-space>
+            <div class="filter-title">{{ t["每页数量"] }}</div>
+            <a-radio-group
+              size="mini"
+              v-model="queryConfig.pageSize"
+              direction="horizontal"
+            >
+              <a-radio :value="10 * item" v-for="item in 3" :key="item">
+                {{ 10 * item }}
+              </a-radio>
+            </a-radio-group>
+          </a-space>
+
+          <a-space>
+            <div class="filter-title">{{ t["排序"] }}</div>
+            <a-radio-group
+              size="mini"
+              v-model="queryConfig.orderByColumn"
+              direction="horizontal"
+              @change="ok"
+              :options="orderList"
+            >
+            </a-radio-group>
+          </a-space>
+          <a-space>
+            <div class="filter-title">{{ t["排序规则"] }}</div>
+            <a-radio-group
+              size="mini"
+              v-model="queryConfig.isAsc"
+              direction="horizontal"
+              @change="ok"
+              :options="orderRuleOptions"
+            >
+            </a-radio-group>
+          </a-space>
+
+          <a-space>
+            <div class="filter-title"></div>
+            <a-button size="small" @click="reset" status="warning">
+              <IconRefresh />
+            </a-button>
+            <a-button long size="small" type="outline" @click="ok">
+              {{ t["保存"] }}
+            </a-button>
+          </a-space>
         </a-space>
       </template>
     </a-popover>
@@ -52,14 +60,14 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { RadioOption } from "@arco-design/web-vue/es/radio/interface";
 import { onMounted } from "vue";
 import { ref } from "vue";
 
-const t = translate("价签管理");
+const t = translate("公共模块");
 const queryConfig = ref({
   pageSize: 10,
   orderByColumn: "",
+  isAsc: "asc",
 });
 var props = defineProps<{
   query: any;
@@ -80,12 +88,28 @@ const reset = () => {
   queryConfig.value = {
     pageSize: 10,
     orderByColumn: "",
+    isAsc: "asc",
   };
 };
 const ok = () => {
   emit("update:query", { ...queryConfig.value });
   emit("ok");
 };
+
+const orderRuleOptions = [
+  {
+    label: "升序",
+    value: "desc",
+  },
+  {
+    label: "降序",
+    value: "asc",
+  },
+];
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.filter-title {
+  width: 100px;
+}
+</style>
