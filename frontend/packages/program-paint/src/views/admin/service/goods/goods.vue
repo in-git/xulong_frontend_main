@@ -9,11 +9,12 @@
           v-model:query="query"
           @ok="getList"
           :keyword="query.keyword"
+          :options="keywordOptions"
         />
         <GlobalFilter
           v-model:query="query"
           @ok="getList"
-          :order-list="orderList"
+          :order-list="orderOptions"
         >
           <a-row :align="'center'">
             <a-col :span="8"> {{ t["每页数量"] }} </a-col>
@@ -105,7 +106,7 @@ import { Goods } from "@/api/service/goods/types";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import StaticForm from "./static-form.vue";
 import ExtendsForm from "./extends-form.vue";
-import { form } from "./form";
+import { form, keywordOptions, orderOptions } from "./form";
 import { getResult, resetForm } from "@/utils/form";
 import GlobalFilter from "../../components/GlobalFilter.vue";
 import SearchVue from "../../components/SearchVue.vue";
@@ -124,20 +125,7 @@ const query = ref({
   keyword: "goodsName",
 });
 
-const orderList = [
-  {
-    label: t.value["会员价"],
-    value: "member_price",
-  },
-  {
-    label: t.value["促销价"],
-    value: "sale_price",
-  },
-  {
-    label: t.value["创建时间"],
-    value: "create_time",
-  },
-];
+
 
 function getList() {
   listGoods({
