@@ -4,8 +4,8 @@
       <div class="flex gc-4">
         <a-button type="primary" @click="openModal">{{ t["新增"] }}</a-button>
         <!-- 升级 -->
-        <a-button :disabled="selectedKeys.length === 0" @click="bindAndSend"
-          >{{ t["绑定下发"] }}
+        <a-button :disabled="selectedKeys.length === 0" @click="bindAndSend">
+          {{ t["绑定下发"] }}
         </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
       </div>
@@ -20,6 +20,7 @@
           @keydown.enter="getList"
         ></a-input-search>
         <!-- 过滤 -->
+
         <tag-filter
           :ratio-list="ratioList"
           v-model:query="query"
@@ -112,11 +113,6 @@
           <div>
             <span>{{ t["已选中"] }}</span>
             <a-tag>{{ selectedKeys.length }}</a-tag>
-          </div>
-          <div>
-            <a-button size="mini" @click="selectedKeys = []">
-              <IconRefresh />
-            </a-button>
           </div>
         </div>
       </template>

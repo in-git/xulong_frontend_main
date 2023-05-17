@@ -15,6 +15,8 @@ export const generateColumns = (columns: Array<any>) => {
   });
 };
 export const resetForm = (form: any) => {
+  console.log(form);
+
   for (const key in form) {
     if (typeof form[key] === "string") {
       form[key] = "";

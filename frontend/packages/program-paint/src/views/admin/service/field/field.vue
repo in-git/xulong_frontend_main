@@ -38,6 +38,9 @@
       </template>
       <template #optional="{ record }">
         <a-space>
+          <InDelete @ok="delByIds(record.goodsId)" shape="circle" size="mini">
+            <IconDelete />
+          </InDelete>
           <a-button
             size="mini"
             @click="editItem(record)"
@@ -135,8 +138,14 @@ function pageChange(index: number) {
   getList();
 }
 
-function delByIds() {
-  delField(selectedKeys.value).then((res) => {
+function delByIds(id: string) {
+  let ids = [];
+  if (id) {
+    ids = [id];
+  } else {
+    ids = selectedKeys.value;
+  }
+  delField(ids).then((res) => {
     if (res.code === 200) {
       success(res.msg);
     }

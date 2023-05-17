@@ -3,12 +3,8 @@
     <div class="login-background h-100"></div>
     <div class="login-form relative flex-1 flex flex-s">
       <div class="form">
-        <h3 class="text-bold text-36 mb-4">旭龙物联</h3>
-        <div class="text-999">
-          广东旭龙物联科技股份有限公司成立于2006年 是一家从事自动识别技术和
-          设备研发、生产、销售、服务为一
-          体的高新科技企业，是国内条码识别领域挂牌企业先
-        </div>
+        <h3 class="text-bold text-36 mb-4">价签管理系统</h3>
+
         <a-divider></a-divider>
 
         <a-form
@@ -21,27 +17,17 @@
           <a-form-item
             field="username"
             label="username"
-            :rules="[
-              { required: true, message: 'Please input your username!' },
-            ]"
+            :rules="[{ required: true, message: '' }]"
           >
             <a-input v-model="formState.username" />
           </a-form-item>
 
           <a-form-item
-            label="Password"
+            label="password"
             name="password"
-            :rules="[
-              { required: true, message: 'Please input your password!' },
-            ]"
+            :rules="[{ required: true, message: '' }]"
           >
             <a-input-password v-model="formState.password" />
-          </a-form-item>
-
-          <a-form-item name="remember">
-            <a-checkbox v-model:checked="formState.remember"
-              >Remember me</a-checkbox
-            >
           </a-form-item>
 
           <div>
@@ -103,7 +89,7 @@ const onFinish = async (values: any) => {
       },
     });
   }
-  loading.value = false
+  loading.value = false;
 };
 
 const onFinishFailed = (errorInfo: any) => {

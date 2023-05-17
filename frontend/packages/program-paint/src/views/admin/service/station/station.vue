@@ -26,7 +26,10 @@
       }"
     >
       <template #optional="{ record }">
-        <div>
+        <div class="flex justify-center gc-4">
+          <InDelete size="mini" shape="circle" @ok="delByIds(record.stationId)">
+            <IconDelete />
+          </InDelete>
           <a-button size="mini" shape="circle" @click="editItem(record)">
             <IconEdit />
           </a-button>
@@ -103,9 +106,9 @@
               <a-auto-complete :data="MacData" v-model="form.mac" />
             </a-form-item>
             <a-form-item>
-              <a-button type="outline" html-type="submit">{{
-                t["确定"]
-              }}</a-button>
+              <a-button type="outline" html-type="submit">
+                {{ t["确定"] }}
+              </a-button>
             </a-form-item>
           </a-form>
         </a-col>
@@ -188,15 +191,20 @@ function pageChange(index: number) {
   getList();
 }
 
-function delByIds() {
-  delStation(selectedKeys.value).then((res) => {
+function delByIds(id: string) {
+  let ids = [];
+  if (id) {
+    ids = [id];
+  } else {
+    ids = selectedKeys.value;
+  }
+  delStation(ids).then((res) => {
     if (res.code === 200) {
       getResult(res, getList, form.value);
     }
   });
 }
 getStationNews().then((res) => {
-
   newStationList.value = res.data;
 });
 onMounted(() => {

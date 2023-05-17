@@ -1,12 +1,10 @@
 <template>
-  <div class="flex">
-    <a-input-search
-      @search="search"
-      search-button
-      v-model="queryConfig.goodsName"
-      @keydown.enter="search"
-    ></a-input-search>
-  </div>
+  <a-input-search
+    @search="search"
+    search-button
+    v-model="queryConfig.goodsName"
+    @keydown.enter="search"
+  ></a-input-search>
 </template>
 
 <script setup lang="ts">

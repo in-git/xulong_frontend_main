@@ -4,8 +4,28 @@
       <div>
         <a-button type="primary" @click="newAddly">{{ tc["新增"] }}</a-button>
       </div>
-      <div>
+      <div class="flex">
         <FilterVue @resetQuery="getList" v-model:query="query" @ok="getList" />
+        <GlobalFilter
+          v-model:query="query"
+          @ok="getList"
+          :order-list="orderList"
+        >
+          <a-row :align="'center'">
+            <a-col :span="8"> {{ t["每页数量"] }} </a-col>
+            <a-col :span="16">
+              <a-radio-group
+                size="mini"
+                v-model="query.pageSize"
+                direction="horizontal"
+              >
+                <a-radio :value="10 * item" v-for="item in 3" :key="item">
+                  {{ 10 * item }}
+                </a-radio>
+              </a-radio-group>
+            </a-col>
+          </a-row>
+        </GlobalFilter>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -16,6 +36,7 @@
       v-bind="comTableConfig"
       page-position="bottom"
       :bordered="{ cell: true }"
+      style="height: 720px"
       :columns="watchColumn"
       :data="tableData"
       :row-selection="rowSelection"
@@ -24,14 +45,20 @@
       :scroll="{ x: '120%' }"
       row-key="goodsId"
       :pagination="{
-        pageSize: tableConfig.pageSize,
-        total: tableConfig.total,
-        current: tableConfig.current,
+        pageSize: query.pageSize,
+        total: query.total,
+        current: query.current,
       }"
     >
-
       <template #optional="{ record }">
-        <a-button shape="circle" size="mini" @click="editItem(record)"><IconEdit /></a-button>
+        <div class="flex gc-4 justify-center">
+          <InDelete @ok="delByIds(record.goodsId)" shape="circle" size="mini">
+            <IconDelete />
+          </InDelete>
+          <a-button shape="circle" size="mini" @click="editItem(record)">
+            <IconEdit />
+          </a-button>
+        </div>
       </template>
     </a-table>
     <a-modal
@@ -50,7 +77,7 @@
         </a-tab-pane>
       </a-tabs>
       <template #footer>
-        <a-button @click="submit">{{ t['保存'] }}</a-button>
+        <a-button @click="submit">{{ t["保存"] }}</a-button>
       </template>
     </a-modal>
   </div>
@@ -77,6 +104,7 @@ import ExtendsForm from "./extends-form.vue";
 import { form } from "./form";
 import { getResult, resetForm } from "@/utils/form";
 import FilterVue from "./filter-vue.vue";
+import GlobalFilter from "../../components/GlobalFilter.vue";
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");
 const tc = translate("公共模块");
@@ -87,13 +115,23 @@ const query = ref({
   goodsName: "",
   pageNum: tableConfig.value.current,
   pageSize: tableConfig.value.pageSize,
+  total: 0,
+  current: 1,
+  // orderByColumn: "",
 });
+
+const orderList = [
+  {
+    label: "会员价",
+    value:"memberPrice"
+  },
+];
 function getList() {
   listGoods({
     ...query.value,
   }).then((res) => {
     tableData.value = res.rows;
-    tableConfig.value.total = res.total;
+    query.value.total = res.total;
   });
 }
 
@@ -101,7 +139,7 @@ onMounted(() => {
   getList();
 });
 function pageChange(index: number) {
-  tableConfig.value.current = index;
+  query.value.current = index;
   getList();
 }
 /**
@@ -115,8 +153,14 @@ const newAddly = () => {
     form.value.expands = res.data;
   });
 };
-async function delByIds() {
-  const result = await delGoods(selectedKeys.value);
+async function delByIds(id: string) {
+  let ids = [];
+  if (id) {
+    ids = [id];
+  } else {
+    ids = selectedKeys.value;
+  }
+  const result = await delGoods(ids);
   if (result.code === 200) {
     Message.success(result.msg);
     getList();
