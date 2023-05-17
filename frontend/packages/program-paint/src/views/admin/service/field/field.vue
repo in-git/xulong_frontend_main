@@ -38,7 +38,7 @@
       </template>
       <template #optional="{ record }">
         <a-space>
-          <InDelete @ok="delByIds(record.goodsId)" shape="circle" size="mini">
+          <InDelete @ok="delByIds(record.fieldId)" shape="circle" size="mini">
             <IconDelete />
           </InDelete>
           <a-button

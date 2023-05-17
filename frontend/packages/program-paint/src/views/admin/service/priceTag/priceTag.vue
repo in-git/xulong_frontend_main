@@ -3,10 +3,6 @@
     <div class="flex justify-between">
       <div class="flex gc-4">
         <a-button type="primary" @click="openModal">{{ t["新增"] }}</a-button>
-        <!-- 升级 -->
-        <a-button :disabled="selectedKeys.length === 0" @click="bindAndSend">
-          {{ t["绑定下发"] }}
-        </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
       </div>
       <div class="flex align-center">

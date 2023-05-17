@@ -23,10 +23,10 @@
       </a-table>
       <template #extra>
         <a-input-search
-          @keydown.enter="getList"
+          @keydown.enter="search"
           :placeholder="t['商品名称']"
           v-model="query.goodsName"
-          @search="getList"
+          @search="search"
         ></a-input-search>
       </template>
     </a-card>
@@ -61,8 +61,7 @@ const columns: Array<TableColumnData> = [
   },
 ];
 
-const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
-  useTableConfig(columns);
+const { tableConfig, selectedKeys } = useTableConfig(columns);
 const watchColumn = useTranslateTable("商品信息", columns);
 const goodsData = ref<Array<Goods>>([]);
 /**
@@ -96,6 +95,11 @@ const getList = () => {
  * */
 const pageChange = (index: number) => {
   query.value.pageNum = index;
+  getList();
+};
+
+const search = () => {
+  query.value.pageNum = 1;
   getList();
 };
 </script>
