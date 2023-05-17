@@ -58,6 +58,7 @@ import { getQueueStatus } from "@/data/system/status";
 const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("下发队列");
+
 /* 翻译后的表格列 */
 const watchColumn = useTranslateTable("下发队列", columns);
 const query = ref({

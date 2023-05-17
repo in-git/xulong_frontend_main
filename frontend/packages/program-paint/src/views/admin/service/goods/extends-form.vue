@@ -1,12 +1,7 @@
 <template>
   <div class="filed-list px-16">
     <a-scrollbar style="height: 320px; overflow: auto">
-      <a-form
-        size="mini"
-        :model="form"
-        :wrapper-col-props="{ span: 16 }"
-      :label-col-props="{ span: 8 }"
-      >
+      <a-form size="mini" :model="form" auto-label-width>
         <a-form-item
           field="goodsName"
           :rules="{ required: true, message: tc['校验失败'] }"

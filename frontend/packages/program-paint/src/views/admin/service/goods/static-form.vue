@@ -1,12 +1,6 @@
 <template>
   <div>
-    <a-form
-      size="mini"
-      :model="form"
-      @submit="updateItem"
-      :wrapper-col-props="{ span: 16 }"
-      :label-col-props="{ span: 8 }"
-    >
+    <a-form size="mini" :model="form" @submit="updateItem" auto-label-width>
       <a-form-item
         field="goodsName"
         :rules="{ required: true, message: tc['校验失败'] }"
