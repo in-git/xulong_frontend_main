@@ -126,12 +126,12 @@
       <a-form :model="form" layout="vertical" @submit="updateTag">
         <a-form-item
           field="tagCode"
-          :rules="{ required: true, length: 18, message: tc['校验失败'] }"
+          :rules="{ required: true, length: 16, message: tc['校验失败'] }"
           :label="t['价签编码']"
         >
           <a-input
             allow-clear
-            :max-length="18"
+            :max-length="16"
             show-word-limit
             v-model="form.tagCode"
           />
