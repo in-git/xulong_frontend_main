@@ -158,7 +158,7 @@ const save = async () => {
   if (formData.value.menuId) {
     result = await updateMenu(formData.value);
   } else {
-    result =await addMenu(formData.value);
+    result = await addMenu(formData.value);
   }
   getResult(result, getList, formData.value);
 };

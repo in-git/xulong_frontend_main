@@ -93,8 +93,6 @@ const echartsList = [
 const init = () => {
   getHomePageState().then((res) => {
     const { tag, hz, queue, station } = res.data;
-    console.log(res.data);
-
     tagData.value.series.forEach((item) => {
       item.data[0].value = tag.offline;
       item.data[1].value = tag.online;

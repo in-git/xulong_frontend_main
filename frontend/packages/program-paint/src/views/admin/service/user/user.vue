@@ -73,7 +73,7 @@
           field="password"
           :label="t['密码']"
         >
-          <a-input-password  v-model="formModal.password" />
+          <a-input-password v-model="formModal.password" />
         </a-form-item>
 
         <a-form-item
@@ -112,6 +112,7 @@ import {
 import { IUser } from "@/api/service/user/types";
 import { formModal, resetForm } from "./form";
 import { getResult } from "@/utils/form";
+import { listRole } from "@/api/service/user/roles";
 
 const tc = translate("公共模块");
 const watchColumn = useTranslateTable("用户管理", columns);
@@ -186,9 +187,15 @@ const save = async () => {
  * todo:
  *
  * */
-const newItem = () => {
+const newItem = async () => {
   resetForm();
   formModal.value.show = true;
+  roleOptions.value = (await listRole()).rows.map((e) => {
+    return {
+      label: e.roleName,
+      value: e.roleId,
+    };
+  });
 };
 </script>
 
