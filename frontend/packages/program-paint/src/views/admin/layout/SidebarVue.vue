@@ -4,9 +4,7 @@
       <a-image fit="fill" :preview="false" :src="logURL" width="300" />
     </div>
     <a-menu :default-selected-keys="['首页']">
-      <a-menu-item @click="onClickMenuItem(home)" key="首页">
-        {{ t["首页"] }}
-      </a-menu-item>
+
       <template v-for="item in comMenus">
         <a-sub-menu v-if="item.children.length > 1">
           <template #title> {{ t[item.meta.title] }} </template>
@@ -36,25 +34,10 @@ import translate from "@/hook/useTranslate";
 import { importAssets } from "@/utils/utils";
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
-const router = useRouter();
 const t = translate("菜单");
 const logURL = importAssets("/image/logo.jpg");
 const menuList = ref([] as Array<any>);
 
-const home: navItem = {
-  path: "/",
-  hidden: false,
-  component: "home/home/index",
-  children: [],
-  meta: {
-    title: "首页",
-    icon: "form",
-    noCache: true,
-  },
-  alwaysShow: false,
-  name: "",
-  redirect: "",
-};
 
 const treeSet = (arr: Array<any>) => {
   return arr.filter((item) => {
@@ -85,12 +68,6 @@ const comMenus = computed(() => {
 
 const onClickMenuItem = async (item: navItem) => {
   currentNavigation.value = item;
-  router.push({
-    path: "/home/",
-    query: {
-      module: item.component.split("/")[1],
-    },
-  });
 };
 </script>
 

@@ -23,11 +23,11 @@
           <a-radio value="0">是</a-radio>
         </a-radio-group>
       </template> -->
-      <template #menuName="{record}">
+      <template #menuName="{ record }">
         {{ tc[record.menuName] }}
       </template>
       <template #actions="{ record }">
-        <div class="flex gc-4">
+        <div class="flex gc-4 justify-center">
           <a-button @click="editMenu(record)" size="mini" shape="circle">
             <IconEdit />
           </a-button>
@@ -59,12 +59,12 @@
         </a-form-item>
         <a-form-item :label="t['是否显示']">
           <a-radio-group v-model="formData.visible">
-            <a-radio value="0">{{ t['是'] }}</a-radio>
-            <a-radio value="1">{{ t['否'] }}</a-radio>
+            <a-radio value="0">{{ t["是"] }}</a-radio>
+            <a-radio value="1">{{ t["否"] }}</a-radio>
           </a-radio-group>
         </a-form-item>
         <a-form-item>
-          <a-button html-type="submit">{{ t['保存'] }}</a-button>
+          <a-button html-type="submit">{{ t["保存"] }}</a-button>
         </a-form-item>
       </a-form>
     </a-modal>
@@ -77,7 +77,7 @@ import { ref } from "vue";
 import { onMounted } from "vue";
 import { columns } from "./columns";
 import InDelete from "../../../admin/components/InDelete.vue";
-import { delMenu, updateMenu } from "@/api/service/menu/menu";
+import { addMenu, delMenu, updateMenu } from "@/api/service/menu/menu";
 import { getResult, resetForm } from "@/utils/form";
 import { formData } from "./form";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
@@ -132,8 +132,6 @@ onMounted(() => {
  *
  * */
 const editMenu = (item: any) => {
-  console.log(item);
-
   formData.value = {
     ...item,
   };
@@ -146,6 +144,9 @@ const editMenu = (item: any) => {
  * */
 const newMenu = () => {
   resetForm(formData.value);
+  formData.value.visible = "0";
+  formData.value.menuType = "C";
+  formData.value.parentId = "0";
   formData.value.show = true;
 };
 /**
@@ -153,7 +154,12 @@ const newMenu = () => {
  *
  * */
 const save = async () => {
-  const result = await updateMenu(formData.value);
+  let result = null;
+  if (formData.value.menuId) {
+    result = await updateMenu(formData.value);
+  } else {
+    result =await addMenu(formData.value);
+  }
   getResult(result, getList, formData.value);
 };
 </script>

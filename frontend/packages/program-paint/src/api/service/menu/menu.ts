@@ -30,4 +30,11 @@ export function updateMenu(data:any) {
     method: 'put',
     data: data
   })
+}// 新增菜单
+export function addMenu(data:any) {
+  return http.request({
+    url: '/system/menu',
+    method: 'post',
+    data: data
+  })
 }
