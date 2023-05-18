@@ -285,7 +285,7 @@ public class EptFirmwareController {
             } else {
                 upgrade.setEptScreenSize(matcher.group());
             }
-            List<TagUpgrade.TagsCode> upgradeList = new ArrayList<>();
+            List<EptPriceTag> upgradeList = new ArrayList<>();
             Integer[] v1 = Arrays.stream(firmware.getFwVersion().split("\\.")).map(Integer::parseInt).toArray(Integer[]::new);
             // 过滤出升级文件
             for (EptPriceTag tag : entry.getValue()) {
@@ -293,8 +293,11 @@ public class EptFirmwareController {
                 Integer[] v2 = Optional.ofNullable(tag.getFwVersion()).map(t -> Arrays.stream(t.split("\\.")).map(Integer::parseInt).toArray(Integer[]::new)).orElse(null);
                 // 升级
                 if (v2 == null) {
-                    tag.setFwVersion(fwVersion);
-                    upgradeList.add(new TagUpgrade.TagsCode(tag.getTagCode()));
+                    EptPriceTag t = new EptPriceTag();
+                    t.setTagId(tag.getTagId());
+                    t.setTagCode(tag.getTagCode());
+                    t.setFwTarget(fwVersion);
+                    upgradeList.add(t);
                 } else {
                     int check = 0;
                     int length = Math.min(v1.length, v2.length);
@@ -307,15 +310,19 @@ public class EptFirmwareController {
                         }
                     }
                     if (check == 0 || check != length) {
-                        tag.setFwVersion(fwVersion);
-                        upgradeList.add(new TagUpgrade.TagsCode(tag.getTagCode()));
+                        EptPriceTag t = new EptPriceTag();
+                        t.setTagId(tag.getTagId());
+                        t.setTagCode(tag.getTagCode());
+                        t.setFwTarget(fwVersion);
+                        upgradeList.add(t);
                     }
                 }
             }
             if (upgradeList.size() > 0) {
-                upgrade.setTags(upgradeList);
+                upgrade.setTags(upgradeList.stream().map(t -> new TagUpgrade.TagsCode(t.getTagCode())).collect(Collectors.toList()));
                 log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, SerializerFeature.NotWriteDefaultValue));
                 if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, SerializerFeature.NotWriteDefaultValue))) {
+                    priceTagService.updateBatchById(upgradeList);
                     count += upgradeList.size();
                 }
             }

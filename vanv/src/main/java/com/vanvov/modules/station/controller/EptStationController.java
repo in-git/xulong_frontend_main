@@ -189,13 +189,12 @@ public class EptStationController {
             throw new CustomException("not found gateway what num is [{}]", num);
         }
 
-        String format = FileUtils.suffixName(file);
         String name = file.getOriginalFilename();
-        File temp = FileUtils.touchFile(VanvConfig.getCommonPath(), name, format);
+        File temp = FileUtils.touchFile(VanvConfig.getCommonPath(), name, null);
         String uri;
         // 存储文件
         try {
-            FileUtils.writeFile(temp.getParent(), name, format, file.getBytes());
+            FileUtils.writeFile(temp.getParent(), name, null, file.getBytes());
             String relativePath = FileUtils.relativePath(temp.getPath(), VanvConfig.getProfile());
             uri = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath;
         } catch (IOException e) {
