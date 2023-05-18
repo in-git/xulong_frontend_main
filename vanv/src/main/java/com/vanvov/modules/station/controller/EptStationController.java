@@ -25,6 +25,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -188,13 +189,13 @@ public class EptStationController {
         if (iEptStationService.lambdaQuery().eq(EptStation::getStationNum, num).count() == 0) {
             throw new CustomException("not found gateway what num is [{}]", num);
         }
-
-        String name = file.getOriginalFilename();
-        File temp = FileUtils.touchFile(VanvConfig.getCommonPath(), name, null);
+        String format = "bin";
+        String name = RandomStringUtils.randomAlphabetic(6).toLowerCase();
+        File temp = FileUtils.touchFile(VanvConfig.getCommonPath(), name, format);
         String uri;
         // 存储文件
         try {
-            FileUtils.writeFile(temp.getParent(), name, null, file.getBytes());
+            FileUtils.writeFile(temp.getParent(), name, format, file.getBytes());
             String relativePath = FileUtils.relativePath(temp.getPath(), VanvConfig.getProfile());
             uri = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath;
         } catch (IOException e) {
