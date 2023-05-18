@@ -328,7 +328,7 @@ public final class ImageUtils {
         FontMetrics metrics = g2d.getFontMetrics(font);
         int tWidth = metrics.stringWidth(text) + fontStyle;
         // 不换行
-        if ("nowrap".equals(wrap) || tWidth <= width || ("pre".equals(wrap) && (!text.contains("\n")))) {
+        if ("nowrap".equals(wrap) || (!"pre".equals(wrap) && tWidth <= width) || ("pre".equals(wrap) && (!text.contains("\n")))) {
             // 使用控件定位文本,默认中对齐
             int vAlign = JLabel.CENTER;
             switch (flex) {

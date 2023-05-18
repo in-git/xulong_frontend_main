@@ -18,13 +18,13 @@
         <result property="status" column="status"/>
         <result property="rssi" column="rssi"/>
         <result property="refreshTimes" column="refresh_times"/>
-        <result property="currentFwcode" column="current_fwcode"/>
         <result property="imgSrc" column="img_src"/>
         <result property="soc" column="soc"/>
         <result property="centigrade" column="centigrade"/>
         <result property="power" column="power"/>
         <result property="rate" column="rate"/>
-        <result property="fw_version" column="fwVersion"/>
+        <result property="fwVersion" column="fw_version"/>
+        <result property="fwTarget" column="fw_target"/>
         <result property="nLast" column="n_last"/>
         <result property="deptId" column="dept_id"/>
         <!-- 基站 -->
@@ -54,7 +54,7 @@
         tag_id
         , tag_code , goods_id , template_id , mac , resolution_id , station_id , tag_color , tag_model , binding_time ,
         bind_mode , last_update_time , last_online_time , status , create_by , create_time , rssi , remark ,
-        refresh_times , img_src , soc , power, rate , fw_version, centigrade , n_last , dept_id
+        refresh_times , img_src , soc , power, rate , fw_version , fw_target , centigrade , n_last , dept_id
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">

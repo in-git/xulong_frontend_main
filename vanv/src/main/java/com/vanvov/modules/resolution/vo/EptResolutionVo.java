@@ -58,6 +58,20 @@ public class EptResolutionVo extends PramsVo implements Serializable {
     private Integer height;
 
     /**
+     * 型号编码
+     */
+    @ApiModelProperty("型号代码")
+    @ExcelProperty("型号代码")
+    private String code;
+
+    /**
+     * 颜色
+     */
+    @ApiModelProperty("颜色")
+    @ExcelProperty("颜色")
+    private String color;
+
+    /**
      * 尺寸描述
      */
     @Pattern(regexp = "^(\\d+.)?\\d+[^.]*$", message = "Description incorrect format! it need start with number. (eg: 2.9寸)")

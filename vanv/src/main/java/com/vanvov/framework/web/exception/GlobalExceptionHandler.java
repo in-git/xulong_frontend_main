@@ -20,16 +20,15 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.jdbc.BadSqlGrammarException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AccountExpiredException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.validation.BindException;
-import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
 import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -40,6 +39,9 @@ import javax.validation.ConstraintViolationException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * @authoer: HuangYongLang
@@ -51,11 +53,12 @@ import java.util.Map;
 public class GlobalExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
+    private final Pattern pattern = Pattern.compile("(?<=Duplicate entry\\s)\\S+");
+
     @ExceptionHandler({Exception.class})
     public Map<String, Object> handler(Exception e) {
         // 记录日志
         log.error("Ex:", e);
-
         Map<String, Object> rep = new HashMap<>();
         //设置状态码
         rep.put("code", HttpStatus.INTERNAL_SERVER_ERROR.value());
@@ -126,16 +129,8 @@ public class GlobalExceptionHandler {
             rep.put("msg", message);
             return rep;
         }
-
-        if (e instanceof MethodArgumentNotValidException) {
-            BindingResult error = ((MethodArgumentNotValidException) e).getBindingResult();
-            String message = MessageUtils.message("request.param.invalid");
-            if (error.hasErrors()) {
-                List<ObjectError> errors = error.getAllErrors();
-                rep.put("msg", (errors.size() > 0) ? errors.get(0).getDefaultMessage() : message);
-                return rep;
-            }
-            rep.put("msg", message);
+        if (e instanceof BadSqlGrammarException) {
+            rep.put("msg", ((BadSqlGrammarException) e).getSQLException().getMessage());
             return rep;
         }
 
@@ -156,7 +151,15 @@ public class GlobalExceptionHandler {
 
         // 数据库
         if (e instanceof DuplicateKeyException) {
-            rep.put("msg", MessageUtils.message("sql.unique.key.repeat"));
+            String tip = Optional.ofNullable(e.getMessage()).map(str -> {
+                Matcher matcher = pattern.matcher(str);
+                if (matcher.find()) {
+                    return " " + matcher.group();
+                }
+                return "";
+            }).orElse("");
+
+            rep.put("msg", MessageUtils.message("sql.unique.key.repeat") + tip);
             return rep;
         }
 
@@ -164,6 +167,12 @@ public class GlobalExceptionHandler {
             rep.put("msg", MessageUtils.message("sql.execute.err"));
             return rep;
         }
+
+        if (e instanceof ArrayIndexOutOfBoundsException) {
+            rep.put("msg", MessageUtils.message(e.getMessage()));
+            return rep;
+        }
+
         // 未知
         rep.put("msg", MessageUtils.message("sys.unknown.error"));
         return rep;

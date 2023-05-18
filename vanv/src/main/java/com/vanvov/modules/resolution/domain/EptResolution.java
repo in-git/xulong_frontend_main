@@ -44,6 +44,16 @@ public class EptResolution implements Serializable {
     private Integer height;
 
     /**
+     * 型号代码
+     */
+    private String code;
+
+    /**
+     * 颜色
+     */
+    private String color;
+
+    /**
      * 缩放比例（%）
      */
     private BigDecimal scale;

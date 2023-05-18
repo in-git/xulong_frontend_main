@@ -61,6 +61,13 @@ public class StrUtils extends StringUtils {
     }
 
     /**
+     * @param str 价签编号
+     */
+    public static boolean isNewCodeRule(String str) {
+        return Pattern.compile("^[1-9](0?[1-9]|1[0-2])\\d{13}$").matcher(str).matches();
+    }
+
+    /**
      * 判断是不是URL
      */
     public static boolean isURL(String str) {

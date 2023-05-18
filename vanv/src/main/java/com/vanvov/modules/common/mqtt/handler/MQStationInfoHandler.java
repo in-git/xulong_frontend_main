@@ -32,7 +32,6 @@ public class MQStationInfoHandler implements MqttMessageHandler {
     @Override
     public void process(JSONObject jo) {
         MQStationInfo object = jo.toJavaObject(MQStationInfo.class);
-
         if (StringUtils.isBlank(object.getStationNum())) {
             log.warn("基站编号丢失 {}", jo);
             return;
@@ -47,7 +46,8 @@ public class MQStationInfoHandler implements MqttMessageHandler {
         // 更新基站在线状态
         stationService.lambdaUpdate()
                 .set(EptStation::getStationIp, object.getStationIp())
-                //TODO .set(EptStation::getMac, object.getMac())
+                .set(EptStation::getMac, object.getMac())
+                .set(EptStation::getFwVersion, object.getVersion())
                 .set(EptStation::getStatus, OnlineStatus.ON_LINE)
                 .set(EptStation::getUpdateTime, LocalDateTime.now())
                 .eq(EptStation::getStationNum, object.getStationNum())

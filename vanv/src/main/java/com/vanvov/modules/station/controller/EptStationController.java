@@ -1,6 +1,9 @@
 package com.vanvov.modules.station.controller;
 
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.QueueStatus;
@@ -8,22 +11,29 @@ import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.mqtt.topic.GatewayUpgrade;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.station.vo.EptStationVo;
+import com.vanvov.mqtt.client.MqttService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.Serializable;
@@ -38,6 +48,7 @@ import java.util.UUID;
  * @date 2022-12-23
  */
 
+@Slf4j
 @Api(value = "基站控制器", tags = {"基站管理"})
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
@@ -48,6 +59,8 @@ public class EptStationController {
     private final RedisCache redisCache;
 
     private final IEptSendQueueService sendQueueService;
+
+    private final MqttService mqttService;
 
     /**
      * 查询基站
@@ -162,5 +175,43 @@ public class EptStationController {
         if (one == null) return "Not found station[" + id + "]";
         sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED).eq(EptSendQueue::getStationNum, one.getStationNum()).eq(EptSendQueue::getStatus, QueueStatus.SENDING).update();
         return "SUCCESS";
+    }
+
+    @ApiOperation("基站固件更新")
+    @SuccessHandle
+    @PostMapping("/upgrade")
+    public Object upgrade(MultipartFile file, String num, Byte type) {
+        if (file == null) {
+            throw new CustomI18nException("firmware file not be null");
+        }
+
+        if (iEptStationService.lambdaQuery().eq(EptStation::getStationNum, num).count() == 0) {
+            throw new CustomException("not found gateway what num is [{}]", num);
+        }
+
+        String format = FileUtils.suffixName(file);
+        String name = file.getOriginalFilename();
+        File temp = FileUtils.touchFile(VanvConfig.getCommonPath(), name, format);
+        String uri;
+        // 存储文件
+        try {
+            FileUtils.writeFile(temp.getParent(), name, format, file.getBytes());
+            String relativePath = FileUtils.relativePath(temp.getPath(), VanvConfig.getProfile());
+            uri = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath;
+        } catch (IOException e) {
+            throw new CustomI18nException("upload.file.error", e);
+        }
+
+        GatewayUpgrade upgrade = new GatewayUpgrade();
+        upgrade.setStationNum(num);
+        upgrade.setUpgradeTarget(type);
+        upgrade.setBinUrl(uri);
+
+        log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, SerializerFeature.NotWriteDefaultValue));
+        if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, SerializerFeature.NotWriteDefaultValue))) {
+            return upgrade;
+        }
+
+        throw new CustomException("upgrade error");
     }
 }

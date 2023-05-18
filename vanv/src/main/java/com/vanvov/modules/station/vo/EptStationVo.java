@@ -77,6 +77,14 @@ public class EptStationVo extends PramsVo implements Serializable {
     private String mac;
 
     /**
+     * 固件版本
+     */
+    @ApiModelProperty("固件版本")
+    @FieldExecuteAttr
+    @ExcelProperty("固件版本")
+    private String fwVersion;
+
+    /**
      * 状态（0在线 1离线）
      */
     @ApiModelProperty("状态（0在线 1离线）")

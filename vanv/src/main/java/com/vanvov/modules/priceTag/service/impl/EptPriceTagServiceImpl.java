@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.vanvov.common.enums.TargetColor;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
@@ -11,6 +12,7 @@ import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.service.ExcelCommonService;
 import com.vanvov.modules.common.service.IModuleService;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -86,6 +88,43 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         return list == null ? new ArrayList<>() : list;
     }
 
+    @Override
+    public boolean addVo(EptPriceTagVo vo, Class<EptPriceTag> eptPriceTagClass) {
+        EptResolution r;
+        if (StrUtils.isNewCodeRule(vo.getTagCode())) {
+            Map<String, EptResolution> mMap = iEptResolutionService.list().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(EptResolution::getCode, t -> t, (v1, v2) -> v1));
+            String key = vo.getTagCode().substring(4, 6);
+            r = mMap.get(key);
+            if (r == null) throw new CustomException("invalid product model [{}]", key);
+        } else {
+            r = iEptResolutionService.getById(vo.getTagResolution());
+            if (r == null) throw new CustomException("invalid size id.");
+        }
+        // 尺寸
+        vo.setTagResolution(r.getResolutionId());
+        // 型号
+        vo.setTagModel(r.getCode());
+        // 颜色
+        vo.setTagColor(TargetColor.findColor(r.getColor()));
+
+        return IEptPriceTagService.super.addVo(vo, eptPriceTagClass);
+    }
+
+    @Override
+    public EptPriceTag parseTagRule(String key, EptPriceTag target, Map<String, EptResolution> mMap) {
+        if (!mMap.containsKey(key)) return null;
+
+        EptResolution r = mMap.get(key);
+        // 尺寸
+        target.setTagResolution(r.getResolutionId());
+        // 型号
+        target.setTagModel(r.getCode());
+        // 颜色
+        target.setTagColor(TargetColor.findColor(r.getColor()));
+
+        return target;
+    }
+
     /**
      * @param vo 操作的价签
      */
@@ -113,11 +152,14 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         Map<String, EptPriceTag> mPriceTag = lambdaQuery().eq(EptPriceTag::getDeptId, deptId).list().stream().collect(Collectors.toMap(EptPriceTag::getTagCode, t -> t, (v1, v2) -> v1));
         // 基站
         Map<String, Long> mStation = iEptStationService.lambdaQuery().eq(EptStation::getDeptId, deptId).list().stream().collect(Collectors.toMap(EptStation::getStationNum, EptStation::getStationId, (v1, v2) -> v1));
-        // 尺寸
-        Map<String, Long> mResolution = iEptResolutionService.list().stream().collect(Collectors.toMap(t -> String.format("%s(%d*%d)", t.getDescription(), t.getWidth(), t.getHeight()), EptResolution::getResolutionId, (v1, v2) -> v2));
+        // TODO 尺寸
+        List<EptResolution> resolutions = iEptResolutionService.list();
+        Map<String, EptResolution> mResolution = resolutions.stream().collect(Collectors.toMap(t -> String.format("%s(%d*%d)", t.getDescription(), t.getWidth(), t.getHeight()), t -> t, (v1, v2) -> v2));
+        Map<String, EptResolution> mResolutionObj = resolutions.stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(EptResolution::getCode, t -> t, (v1, v2) -> v1));
+        mResolution.putAll(mResolutionObj);
 
         // 过滤掉无效的数据,留下待新增的价签
-        List<EptPriceTag> tagList = list.stream().filter(t -> StringUtils.isNotEmpty(t.getColor())).filter(t -> StringUtils.isNotEmpty(t.getTagCode()))/*.filter(t -> mStation.containsKey(t.getStationNum()))*/.filter(t -> mResolution.containsKey(t.getResolution())).map(t -> {
+        List<EptPriceTag> tagList = list.stream().filter(t -> StringUtils.isNotBlank(t.getTagCode()))/*.filter(t -> mResolution.containsKey(t.getResolution()))*/.map(t -> {
             EptPriceTag target = new EptPriceTag();
             target.setTagCode(t.getTagCode());
             if (mPriceTag.containsKey(t.getTagCode())) {
@@ -126,17 +168,23 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             // 基站
             Long id = mStation.get(t.getStationNum());
             target.setStationId(id == null ? -1L : id);
-            // 尺寸
-            target.setTagResolution(mResolution.get(t.getResolution()));
-            // 颜色
-            target.setTagColor(t.getColor());
+
+            String key;
+            if (StrUtils.isNewCodeRule(t.getTagCode())) {
+                key = t.getTagCode().substring(4, 6);
+            } else {
+                key = t.getResolution();
+            }
+
+            target = parseTagRule(key, target, mResolution);
+            if (target == null) return null;
             // 绑定模式
             target.setBindMode(id == null ? "0" : "1");
             // 设置所属店铺
             target.setDeptId(deptId);
 
             return target;
-        }).collect(Collectors.toList());
+        }).filter(Objects::nonNull).collect(Collectors.toList());
 
         if (tagList.size() == 0) return;
 

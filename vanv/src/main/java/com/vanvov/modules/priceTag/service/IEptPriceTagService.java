@@ -3,6 +3,7 @@ package com.vanvov.modules.priceTag.service;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
+import com.vanvov.modules.resolution.domain.EptResolution;
 
 import java.util.List;
 import java.util.Map;
@@ -14,6 +15,13 @@ import java.util.Map;
  * @date 2022-12-25
  */
 public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPriceTagVo> {
+    /**
+     * @param key    索引值
+     * @param target 价签
+     * @param mMap   尺寸数据
+     */
+    EptPriceTag parseTagRule(String key, EptPriceTag target, Map<String, EptResolution> mMap);
+
     /**
      * 绑定与下发
      *

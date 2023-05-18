@@ -142,6 +142,11 @@ public class EptPriceTag implements Serializable {
     private String fwVersion;
 
     /**
+     * 升级版本
+     */
+    private String fwTarget;
+
+    /**
      * 最后刷新版本
      */
     private Integer nLast;

@@ -85,7 +85,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 价签分辨率
      */
     @ApiModelProperty("价签分辨率")
-    @FieldExecuteAttr(required = "tag size not be null")
     @ExcelIgnore
     private Long tagResolution;
 
@@ -101,9 +100,15 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 价签颜色
      */
     @ApiModelProperty("价签颜色")
-    @FieldExecuteAttr(required = "tag color not be null")
     @ExcelProperty("价签颜色")
     private String tagColor;
+
+    /**
+     * 价签型号
+     */
+    @ApiModelProperty("价签型号")
+    @ExcelProperty("价签型号")
+    private String tagModel;
 
     /**
      * 绑定模式（0自动 1手动）
@@ -213,6 +218,15 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(value = 1)
     @ExcelProperty("固件版本")
     private String fwVersion;
+
+    /**
+     * 升级版本
+     */
+    @ApiModelProperty("升级版本")
+    @FieldExecuteAttr
+    @ExcelProperty("升级版本")
+    private String fwTarget;
+
 
     /**
      * 最后刷新版本
