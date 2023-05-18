@@ -21,6 +21,7 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.jdbc.BadSqlGrammarException;
+import org.springframework.jdbc.UncategorizedSQLException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AccountExpiredException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -170,6 +171,11 @@ public class GlobalExceptionHandler {
 
         if (e instanceof ArrayIndexOutOfBoundsException) {
             rep.put("msg", MessageUtils.message(e.getMessage()));
+            return rep;
+        }
+
+        if (e instanceof UncategorizedSQLException) {
+            rep.put("msg", ((UncategorizedSQLException) e).getSQLException());
             return rep;
         }
 
