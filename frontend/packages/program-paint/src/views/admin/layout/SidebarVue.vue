@@ -6,16 +6,17 @@
     <a-menu :default-selected-keys="['1']">
       <div v-for="item in menuList">
         <a-sub-menu
-          :title="item.meta.title"
+          :title="t[item.meta.title]"
           :key="item.meta.title"
           v-if="item.name"
+          v-show="!item.hidden"
         >
           <a-menu-item
             :key="m.meta.title"
             @click="onClickMenuItem(m)"
             v-for="(m, n) in item.children"
           >
-            {{ m.meta.title }}
+            {{ t[m.meta.title] }}
           </a-menu-item>
         </a-sub-menu>
         <a-menu-item
@@ -24,7 +25,7 @@
           @click="onClickMenuItem(item.children[0])"
           v-show="!item.hidden"
         >
-          {{ item.children[0].meta.title }}
+          {{ t[item.children[0].meta.title] }}
         </a-menu-item>
       </div>
     </a-menu>
@@ -39,6 +40,8 @@ import translate from "@/hook/useTranslate";
 import { importAssets } from "@/utils/utils";
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
+
+const t = translate("菜单");
 const router = useRouter();
 const logURL = importAssets("/image/logo.jpg");
 const menuList = ref([] as Array<any>);
