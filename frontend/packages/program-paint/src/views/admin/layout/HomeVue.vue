@@ -18,8 +18,18 @@
       <a-layout-header class="px-16 border-bottom layout-header">
         <div class="flex justify-between align-center">
           <div class="flex flex-s gc-4">
-            <icon-menu-fold v-if="showSidebar" class="cursor-pointer" @click="showSidebar = !showSidebar" :size="18" />
-            <icon-menu-unfold v-else class="cursor-pointer" @click="showSidebar = !showSidebar" :size="18" />
+            <icon-menu-fold
+              v-if="showSidebar"
+              class="cursor-pointer"
+              @click="showSidebar = !showSidebar"
+              :size="18"
+            />
+            <icon-menu-unfold
+              v-else
+              class="cursor-pointer"
+              @click="showSidebar = !showSidebar"
+              :size="18"
+            />
             {{ t[currentNavigation.meta.title] }}
           </div>
           <!-- 右侧 -->
@@ -42,11 +52,12 @@ import { defineAsyncComponent, markRaw, ref } from "vue";
 import { watch } from "vue";
 import HeaderRight from "./components/HeaderRight.vue";
 import { onMounted } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import translate from "@/hook/useTranslate";
 
 const t = translate("菜单");
 const route = useRoute();
+const router = useRouter();
 const realComponent = ref();
 const showSidebar = ref(true);
 /* 批量导入组件 */
@@ -69,6 +80,10 @@ Object.keys(localComponents).forEach((key) => {
 });
 onMounted(() => {
   const componentName: string = route.query.module as string;
+  if (!componentName) {
+    router.push("/home?module=home");
+    return;
+  }
   realComponent.value = markRaw(components[componentName]);
 });
 watch(
@@ -79,6 +94,10 @@ watch(
     const paths = currentComponent.split("/");
     if (paths.length > 0) {
       const componentName: any = paths[1];
+      if (!componentName) {
+        router.push("/home?module=home");
+        return;
+      }
       realComponent.value = markRaw(components[componentName]);
     }
   },

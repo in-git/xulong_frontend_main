@@ -4,12 +4,28 @@
       <a-image fit="fill" :preview="false" :src="logURL" width="300" />
     </div>
     <a-menu :default-selected-keys="['1']">
-      <template>      <a-menu-item :key="item.name" v-for="item in menuList">Home</a-menu-item></template>
-
-      <a-sub-menu key="2_2" title="Navigation 4">
-        <a-menu-item key="2_2_0">Menu 1</a-menu-item>
-        <a-menu-item key="2_2_1">Menu 2</a-menu-item>
-      </a-sub-menu>
+      <div v-for="item in menuList">
+        <a-sub-menu
+          :title="item.meta.title"
+          :key="item.meta.title"
+          v-if="item.name"
+        >
+          <a-menu-item
+            :key="m.meta.title"
+            @click="onClickMenuItem(m)"
+            v-for="(m, n) in item.children"
+          >
+            {{ m.meta.title }}
+          </a-menu-item>
+        </a-sub-menu>
+        <a-menu-item
+          v-if="!item.name"
+          :key="getTitle(item)"
+          @click="onClickMenuItem(item.children[0])"
+        >
+          {{ item.children[0].meta.title }}
+        </a-menu-item>
+      </div>
     </a-menu>
   </div>
 </template>
@@ -23,39 +39,8 @@ import { importAssets } from "@/utils/utils";
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 const router = useRouter();
-const t = translate("菜单");
 const logURL = importAssets("/image/logo.jpg");
 const menuList = ref([] as Array<any>);
-
-const home: navItem = {
-  path: "/",
-  hidden: false,
-  component: "home/home/index",
-  children: [],
-  meta: {
-    title: "首页",
-    icon: "form",
-    noCache: true,
-  },
-  alwaysShow: false,
-  name: "",
-  redirect: "",
-};
-
-const treeSet = (arr: Array<any>) => {
-  return arr.filter((item) => {
-    if (item.path == "/") {
-      item.meta = item.children[0].meta;
-      item.component = item.children[0].component;
-    }
-    if (item.children) {
-      treeSet(item.children);
-    }
-    if (!item.hidden) {
-      return item;
-    }
-  });
-};
 onMounted(() => {
   getRouters().then((res) => {
     if (res.code === 200) {
@@ -64,11 +49,6 @@ onMounted(() => {
       // menuList.value = treeSet(res.data);
       menuList.value = res.data;
     }
-  });
-});
-const comMenus = computed(() => {
-  return menuList.value.sort((a, b) => {
-    return a.orderNum - b.orderNum;
   });
 });
 
@@ -80,6 +60,10 @@ const onClickMenuItem = async (item: navItem) => {
       module: item.component.split("/")[1],
     },
   });
+};
+
+const getTitle = (item: any) => {
+  return item.children[0].meta.title;
 };
 </script>
 
