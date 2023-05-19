@@ -72,7 +72,10 @@ const selectGoods = (item: Goods) => {
   selectedKeys.value = [];
   form.value.goodsId = item.goodsId;
   selectedKeys.value.push(item.goodsId);
-  clickTplPreviewWithGoods(form.value).then((res) => {
+  clickTplPreviewWithGoods({
+    goodsId: form.value.goodsId,
+    templateId: form.value.templateId,
+  }).then((res) => {
     form.value.imgSrc = res.data;
   });
 };

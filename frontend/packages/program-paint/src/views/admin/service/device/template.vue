@@ -3,7 +3,8 @@
     <a-card>
       <template #title>
         <div class="card-header">
-          <span>{{ t['模板列表'] }}</span> <a-tag>{{ form.resolutionDesc }}</a-tag>
+          <span>{{ t["模板列表"] }}</span>
+          <a-tag>{{ form.resolutionDesc }}</a-tag>
           <a-tag>
             {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
           </a-tag>
@@ -105,7 +106,10 @@ const selectItem = (item: ITemplate) => {
     Message.info("请选择商品");
     return;
   }
-  clickTplPreviewWithGoods(form.value).then((res) => {
+  clickTplPreviewWithGoods({
+    templateId: form.value.templateId,
+    goodsId: form.value.goodsId,
+  }).then((res) => {
     form.value.imgSrc = res.data;
   });
 };
