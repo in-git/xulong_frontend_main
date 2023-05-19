@@ -108,7 +108,7 @@
       </a-card>
     </div>
     <a-modal
-      :title="t['绑定下发']"
+      :title="t['操作']"
       v-model:visible="showDispatchUI"
       fullscreen
       :footer="false"

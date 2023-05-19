@@ -1,7 +1,6 @@
 <template>
-  <div class="login flex">
-    <div class="login-background h-100"></div>
-    <div class="login-form relative flex-1 flex flex-s">
+  <div class="login-container flex flex-s">
+    <div class="login-form flex-1 flex flex-s">
       <div class="form">
         <h3 class="text-bold text-36 mb-4">价签管理系统</h3>
 
@@ -29,7 +28,7 @@
           >
             <a-input-password v-model="formState.password" />
           </a-form-item>
-
+          <a-divider />
           <div>
             <a-button
               style="background-color: #111; color: white"
@@ -42,21 +41,18 @@
           </div>
         </a-form>
       </div>
-      <!-- <div class="tips flex justify-between">
-        <div>我们将使用你的localstoreage进行数据缓存</div>
-        <div>
-          <a-button ghost danger size="small" block html-type="submit">
-            拒绝
-          </a-button>
-        </div>
-      </div> -->
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { getUserProfile, login } from "@/api/service/user";
-import { clearToken, setToken, setUserInfo } from "@/store/modules/user/utils";
+import {
+  clearToken,
+  getToken,
+  setToken,
+  setUserInfo,
+} from "@/store/modules/user/utils";
 import { message } from "ant-design-vue";
 import { ref } from "vue";
 import { onMounted, reactive } from "vue";
@@ -82,44 +78,54 @@ const onFinish = async (values: any) => {
     setToken(result.data.token);
     const userInfo = await getUserProfile();
     setUserInfo(userInfo.data.user);
-    router.push({
-      path: "/home",
-      query: {
-        module: "home",
-      },
-    });
+    gotoHome();
   }
   loading.value = false;
 };
-
+/**
+ * todo: 去首页
+ *
+ * */
+const gotoHome = () => {
+  router.push({
+    path: "/home",
+    query: {
+      module: "home",
+    },
+  });
+};
 const onFinishFailed = (errorInfo: any) => {
   message.warn("登陆失败");
 };
 onMounted(() => {
+  const token = getToken();
+  if (token) {
+    gotoHome();
+    return;
+  }
   clearToken();
 });
 </script>
 
 <style lang="scss" scoped>
-.login {
+.login-container {
   width: 100vw;
   height: 100vh;
   position: relative;
+  background-color: #f8f8f8;
   .login-form {
-    min-width: 500px;
-  }
-  .login-background {
-    width: 30%;
-    min-width: clamp(400px, 40%, 600px);
-    background-image: url("../../assets/image/login-background.webp");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    background-color: #999;
+    background-color: white;
+    width: 600px;
+    height: 500px;
+    position: absolute;
+    margin: auto;
+    box-shadow: 0 0 25px rgba(128, 128, 128, 0.185);
+    border-radius: 12px;
   }
   .form {
-    width: 300px;
+    width: 400px;
   }
+
   .tips {
     position: absolute;
     bottom: 0;
