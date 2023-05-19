@@ -22,6 +22,7 @@
           v-if="!item.name"
           :key="getTitle(item)"
           @click="onClickMenuItem(item.children[0])"
+          v-show="!item.hidden"
         >
           {{ item.children[0].meta.title }}
         </a-menu-item>
