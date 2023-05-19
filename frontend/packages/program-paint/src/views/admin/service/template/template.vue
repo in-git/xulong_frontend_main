@@ -5,15 +5,8 @@
         <a-button @click="addNew" type="primary"> {{ t["新增"] }} </a-button>
       </div>
       <div class="flex">
-        <a-button @click="getList">
-          <IconRefresh />
-        </a-button>
-        <a-input-search
-          v-model="query.templateName"
-          search-button
-          @keydown.enter="getList"
-          @search="getList"
-        ></a-input-search>
+        <GlobalSearch @ok="getList" :options="searchOptions" v-model:query="query"/>
+        <GlobalFilter v-model:query="query" :on-ok="getList" :order-list="orderList"/>
       </div>
       <InDelete @ok="delSelectItems" :disabled="selectedKeys.length <= 0" />
     </div>
@@ -97,7 +90,7 @@ import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { getResolution, resolutionList } from "./data";
 import { columns } from "./columns";
-import { form } from "./form";
+import { form ,orderList,searchOptions} from "./form";
 import {
   delTemplate,
   listTemplate,
@@ -108,16 +101,22 @@ import InDelete from "../../components/InDelete.vue";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { ITemplate } from "@/api/service/template/types";
 import { IQueryParams } from "@/interface/http/IAxios";
+import GlobalFilter from '../../components/GlobalFilter.vue';
+import GlobalSearch from '../../components/GlobalSearch.vue';
 const t = translate("模板模块");
 const router = useRouter();
 const query = ref<IQueryParams>({
   pageSize: 10,
   pageNum: 1,
   templateName: "",
+  keyword:"templateName"
 });
 const tableData = ref();
 const modelBox = ref(false);
 const watchColumn = useTranslateTable("模板模块", columns);
+
+
+
 /*  */
 function pageChange(index: number) {
   query.value.pageNum = index;

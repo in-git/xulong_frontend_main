@@ -24,6 +24,7 @@ import { ref } from "vue";
 
 const emit = defineEmits(["update:query", "ok"]);
 const props = defineProps<{
+  /* 传递待搜索的选项 */
   options: any[];
   query: any;
 }>();
@@ -32,7 +33,9 @@ const props = defineProps<{
  *
  * */
 const queryConfig = ref();
-const setKeyword = () => {};
+const setKeyword = () => {
+
+};
 const keyword = ref();
 const inputValue = ref();
 onMounted(() => {

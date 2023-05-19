@@ -21,7 +21,7 @@
             </a-radio-group>
           </a-space>
 
-          <a-space>
+          <a-space v-if="orderList?.length===0">
             <div class="filter-title">{{ t["排序"] }}</div>
             <a-radio-group
               size="mini"

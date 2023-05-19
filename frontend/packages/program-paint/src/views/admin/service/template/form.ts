@@ -49,3 +49,10 @@ export const form = ref<ITemplate>({
       resolutionHeight: 0,
     };
   }
+export const orderList =[]
+export const searchOptions = [
+  {
+    label:"模板名称",
+    value:"templateName"
+  }
+]

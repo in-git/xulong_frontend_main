@@ -11,7 +11,7 @@ const colums: Array<TableColumnData> = [
   { title: "二维码", dataIndex: "qrcodeUrl" },
   { title: "商品图片", dataIndex: "goodsPhoto" },
   { title: "创建时间", dataIndex: "createTime" },
-  { title: "扩展字段", dataIndex: "expands" },
+  // { title: "扩展字段", dataIndex: "expands" },
   { title: "ID", dataIndex: "goodsId" },
   {
     title: "操作",
