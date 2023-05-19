@@ -381,16 +381,17 @@ public final class ImageUtils {
                 // 总行数
                 int row = strings.length;
                 // 最宽文本
-                String mString = Arrays.stream(strings).max(Comparator.comparingInt(o -> o.stripTrailing().length())).orElse(strings[0]);
-                jText.setSize(new Dimension(width, row * metrics.getHeight()));
+                String mString = Arrays.stream(strings).max(Comparator.comparingInt(o -> metrics.stringWidth(o.stripTrailing()))).orElse(strings[0]);
+                int maxWidth = metrics.stringWidth(mString);
+                jText.setSize(new Dimension(maxWidth, row * metrics.getHeight()));
                 jText.setText(text);
 
                 tHeight = row * metrics.getHeight();
-                t = new BufferedImage(width, tHeight, BufferedImage.TYPE_INT_ARGB);
+                t = new BufferedImage(maxWidth, tHeight, BufferedImage.TYPE_INT_ARGB);
                 Graphics2D graphics = t.createGraphics();
                 jText.paint(graphics);
                 graphics.dispose();
-                offsetX = offsetX(flex, width, width);
+                offsetX = offsetX(flex, width, maxWidth);
             } else {
                 // 默认单词换行
                 boolean styleWord = attribute.getWordWrap() == null || attribute.getWordWrap();
