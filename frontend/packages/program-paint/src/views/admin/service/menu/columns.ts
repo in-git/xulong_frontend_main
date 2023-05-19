@@ -1,5 +1,4 @@
 export const columns = [
-
   {
     title: "菜单名称",
     key: "menuName",

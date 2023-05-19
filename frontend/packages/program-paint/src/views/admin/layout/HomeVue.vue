@@ -5,7 +5,7 @@
       :width="280"
       :resize-directions="['right']"
       style="max-width: 400px; min-width: 200px"
-      v-if="showSidebar"
+      v-if="collapsed"
     >
       <SidebarVue />
       <!-- trigger -->
@@ -19,15 +19,15 @@
         <div class="flex justify-between align-center">
           <div class="flex flex-s gc-4">
             <icon-menu-fold
-              v-if="showSidebar"
+              v-if="collapsed"
               class="cursor-pointer"
-              @click="showSidebar = !showSidebar"
+              @click="collapsed = !collapsed"
               :size="18"
             />
             <icon-menu-unfold
               v-else
               class="cursor-pointer"
-              @click="showSidebar = !showSidebar"
+              @click="collapsed = !collapsed"
               :size="18"
             />
             {{ t[currentNavigation.meta.title] }}
@@ -59,7 +59,7 @@ const t = translate("菜单");
 const route = useRoute();
 const router = useRouter();
 const realComponent = ref();
-const showSidebar = ref(true);
+const collapsed = ref(true);
 /* 批量导入组件 */
 const localComponents: Record<string, any> = import.meta.glob(
   "../service/**/*.vue"

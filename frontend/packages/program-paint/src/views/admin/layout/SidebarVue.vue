@@ -11,11 +11,17 @@
           v-if="item.name"
           v-show="!item.hidden"
         >
+          <template #icon>
+            <component :is="getIcon(item.meta.icon)"></component>
+          </template>
           <a-menu-item
             :key="m.meta.title"
             @click="onClickMenuItem(m)"
             v-for="(m, n) in item.children"
           >
+            <template #icon>
+              <component :is="getIcon(m.meta.icon)"></component>
+            </template>
             {{ t[m.meta.title] }}
           </a-menu-item>
         </a-sub-menu>
@@ -25,6 +31,9 @@
           @click="onClickMenuItem(item.children[0])"
           v-show="!item.hidden"
         >
+          <template #icon>
+            <component :is="getIcon(item.children[0].meta.icon)"></component>
+          </template>
           {{ t[item.children[0].meta.title] }}
         </a-menu-item>
       </div>
@@ -38,6 +47,8 @@ import { navItem } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
 import { importAssets } from "@/utils/utils";
+import { IconHome } from "@arco-design/web-vue/es/icon";
+import { markRaw } from "vue";
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 
@@ -45,6 +56,8 @@ const t = translate("菜单");
 const router = useRouter();
 const logURL = importAssets("/image/logo.jpg");
 const menuList = ref([] as Array<any>);
+import iconMap  from "./icons";
+
 onMounted(() => {
   getRouters().then((res) => {
     if (res.code === 200) {
@@ -69,6 +82,7 @@ const onClickMenuItem = async (item: navItem) => {
 const getTitle = (item: any) => {
   return item.children[0].meta.title;
 };
+const getIcon = (icon: string) => {
+  return iconMap[icon];
+};
 </script>
-
-<style lang="scss" scoped></style>

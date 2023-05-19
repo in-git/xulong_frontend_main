@@ -57,6 +57,9 @@
         <a-form-item :label="t['组件路径']">
           <a-input v-model="formData.component"></a-input>
         </a-form-item>
+        <a-form-item :label="t['图标']">
+          <a-input v-model="formData.icon"></a-input>
+        </a-form-item>
         <a-form-item :label="t['是否显示']">
           <a-radio-group v-model="formData.visible">
             <a-radio value="0">{{ t["是"] }}</a-radio>
@@ -163,5 +166,3 @@ const save = async () => {
   getResult(result, getList, formData.value);
 };
 </script>
-
-<style lang="scss" scoped></style>

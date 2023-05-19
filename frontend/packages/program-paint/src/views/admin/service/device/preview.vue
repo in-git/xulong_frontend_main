@@ -41,9 +41,9 @@ const save = () => {
   try {
     saveAndSend(form.value).then((res) => {
       if (res.code === 200) {
-        loading.value = false;
         Message.success(res.msg);
       }
+      loading.value = false;
     });
   } catch (error) {
     loading.value = false;
