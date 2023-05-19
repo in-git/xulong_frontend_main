@@ -54,6 +54,7 @@ import HeaderRight from "./components/HeaderRight.vue";
 import { onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import translate from "@/hook/useTranslate";
+import { defaultKey } from "./bus";
 
 const t = translate("菜单");
 const route = useRoute();
@@ -78,6 +79,7 @@ Object.keys(localComponents).forEach((key) => {
   //全局注册
   components[name] = component;
 });
+
 onMounted(() => {
   const componentName: string = route.query.module as string;
   if (!componentName) {
@@ -86,10 +88,12 @@ onMounted(() => {
   }
   realComponent.value = markRaw(components[componentName]);
 });
+
 watch(
   currentNavigation,
   () => {
     const currentComponent = currentNavigation.value.component;
+    defaultKey.value.push(currentNavigation.value.meta.title);
     if (!currentComponent) return;
     const paths = currentComponent.split("/");
     if (paths.length > 0) {
@@ -106,6 +110,7 @@ watch(
     immediate: true,
   }
 );
+
 </script>
 <style scoped lang="scss">
 .main-layout {

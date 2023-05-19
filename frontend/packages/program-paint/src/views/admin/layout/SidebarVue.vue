@@ -3,7 +3,7 @@
     <div class="text-center">
       <a-image fit="fill" :preview="false" :src="logURL" width="300" />
     </div>
-    <a-menu :default-selected-keys="['1']">
+    <a-menu :default-selected-keys="defaultKey">
       <div v-for="item in menuList">
         <a-sub-menu
           :title="t[item.meta.title]"
@@ -47,8 +47,6 @@ import { navItem } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
 import { importAssets } from "@/utils/utils";
-import { IconHome } from "@arco-design/web-vue/es/icon";
-import { markRaw } from "vue";
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 
@@ -56,8 +54,8 @@ const t = translate("菜单");
 const router = useRouter();
 const logURL = importAssets("/image/logo.jpg");
 const menuList = ref([] as Array<any>);
-import iconMap  from "./icons";
-
+import iconMap from "./icons";
+import { defaultKey } from './bus';
 onMounted(() => {
   getRouters().then((res) => {
     if (res.code === 200) {

@@ -1,3 +1,4 @@
-import { ref } from 'vue';
+import { ref } from "vue";
 
-export const collapsed= ref(false)
+export const collapsed = ref(false);
+export const defaultKey = ref(["Home"]);
