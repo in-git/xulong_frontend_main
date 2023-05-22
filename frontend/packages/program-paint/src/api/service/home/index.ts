@@ -8,3 +8,9 @@ export function getHomePageState() {
     method: 'get'
   })
 }
+export const getFonts = ()=>{
+  return http.request({
+    url: '/v2/sys/api/fonts',
+    method: 'get'
+  })
+}
