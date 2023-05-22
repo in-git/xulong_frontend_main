@@ -46,7 +46,7 @@ public class EptGoodsExpandController {
     @ApiOperation("获取商品扩展属性详细信息")
     @PreAuthorize("@ss.hasPermi('goods:expand:query')")
     @GetMapping("/{expandId}")
-    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("expandId") Long expandId) {
+    public Object getInfo(@NotNull(message = "Primary key cannot be empty") @PathVariable("expandId") Long expandId) {
         EptGoodsExpand obj = iEptGoodsExpandService.getById(expandId);
         if (obj == null) {
             throw new CustomI18nException("notfound.data.with", expandId);

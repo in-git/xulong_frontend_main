@@ -40,11 +40,13 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.annotation.Resource;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
-import java.util.Optional;
+import java.util.List;
+import java.util.*;
 
 /**
  * @author HuangYongLang
@@ -224,6 +226,34 @@ public class EptSysController {
     @GetMapping("state")
     public Object homeState() {
         return homeService.homeState();
+    }
+
+    /**
+     * 字体列表
+     */
+    @SuccessHandle
+    @GetMapping("fonts")
+    public Object getFonts() {
+        File dir = new File(VanvConfig.getProfile() + "/fonts");
+        if (!dir.exists()) {
+            return "[]";
+        }
+        File[] files = dir.listFiles();
+        if (files == null) {
+            return "[]";
+        }
+        List<Map<String, String>> list = new ArrayList<>();
+        String str = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + "/fonts/";
+        for (Map.Entry<String, Font> entry : ImageUtils.mFonts.entrySet()) {
+            Map<String, String> obj = new HashMap<>();
+            Font value = entry.getValue();
+            obj.put("label", value.getFamily());
+            obj.put("value", value.getFontName());
+            obj.put("url", str + entry.getKey());
+
+            list.add(obj);
+        }
+        return list;
     }
 
     /**

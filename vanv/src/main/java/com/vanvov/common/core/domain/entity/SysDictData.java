@@ -46,30 +46,30 @@ public class SysDictData implements Serializable {
      * 字典标签
      */
     @Excel(name = "字典标签")
-    @NotBlank(message = "字典标签不能为空")
-    @Size(min = 0, max = 100, message = "字典标签长度不能超过100个字符")
+    @NotBlank(message = "Dictionary label cannot be empty")
+    @Size(max = 100, message = "Dictionary label length cannot exceed 100 characters")
     private String dictLabel;
 
     /**
      * 字典键值
      */
     @Excel(name = "字典键值")
-    @NotBlank(message = "字典键值不能为空")
-    @Size(min = 0, max = 100, message = "字典键值长度不能超过100个字符")
+    @NotBlank(message = "Dictionary key value cannot be empty")
+    @Size(max = 100, message = "Dictionary key length cannot exceed 100 characters")
     private String dictValue;
 
     /**
      * 字典类型
      */
     @Excel(name = "字典类型")
-    @NotBlank(message = "字典类型不能为空")
-    @Size(min = 0, max = 100, message = "字典类型长度不能超过100个字符")
+    @NotBlank(message = "Dictionary type cannot be empty")
+    @Size(max = 100, message = "The dictionary type cannot exceed 100 characters in length")
     private String dictType;
 
     /**
      * 样式属性（其他样式扩展）
      */
-    @Size(min = 0, max = 100, message = "样式属性长度不能超过100个字符")
+    @Size(max = 100, message = "Style attribute length cannot exceed 100 characters")
     private String cssClass;
 
     /**

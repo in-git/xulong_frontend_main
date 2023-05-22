@@ -66,7 +66,8 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         }
         Long id = station.getStationId();
         // 更新基站信号范围内价签个数
-        stationService.lambdaUpdate().set(EptStation::getRangeTag, object.getRangeTag()).eq(EptStation::getStationId, id).update();
+        long range = object.getTags().stream().map(MQPriceTagInfo.TagInfo::getTagCode).distinct().count();
+        stationService.lambdaUpdate().set(EptStation::getRangeTag, range).eq(EptStation::getStationId, id).update();
         // 处理数据
         handler(station, object.getTags());
     }

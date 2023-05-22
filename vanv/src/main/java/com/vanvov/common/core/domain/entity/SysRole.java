@@ -39,23 +39,23 @@ public class SysRole implements Serializable {
      * 角色名称
      */
     @Excel(name = "角色名称")
-    @NotBlank(message = "角色名称不能为空")
-    @Size(min = 0, max = 30, message = "角色名称长度不能超过30个字符")
+    @NotBlank(message = "The role name cannot be empty")
+    @Size(max = 30, message = "The length of the role name cannot exceed 30 characters")
     private String roleName;
 
     /**
      * 角色权限
      */
     @Excel(name = "角色权限")
-    @NotBlank(message = "权限字符不能为空")
-    @Size(min = 0, max = 100, message = "权限字符长度不能超过100个字符")
+    @NotBlank(message = "Permission characters cannot be empty")
+    @Size(max = 100, message = "The length of permission characters cannot exceed 100 characters")
     private String roleKey;
 
     /**
      * 角色排序
      */
     @Excel(name = "角色排序")
-    @NotBlank(message = "显示顺序不能为空")
+    @NotBlank(message = "Display order cannot be empty")
     private String roleSort;
 
     /**

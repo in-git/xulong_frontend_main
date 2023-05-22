@@ -9,6 +9,7 @@ import com.google.zxing.client.j2se.MatrixToImageWriter;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.oned.Code128Writer;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomException;
 import com.vanvov.modules.common.domain.EptAttribute;
@@ -24,13 +25,14 @@ import java.awt.*;
 import java.awt.font.TextAttribute;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 /**
  * @authoer: HuangYongLang
@@ -43,23 +45,36 @@ public final class ImageUtils {
      * 默认字体
      */
     public final static String DEFAULT_TEXT_FONT_FAMILY = "微软雅黑";
+
     /**
-     * 系统已知的字体
+     * 支持的字体
      */
-    public static volatile Set<String> sysFonts;
+    public static volatile Map<String, Font> mFonts;
 
     /**
      * 初始化系统字体列表
      */
-    public static void initSysFonts() {
+    public static void initSysFonts() throws IOException, FontFormatException {
         // 缓存系统中的字体
-        if (sysFonts == null) {
+        if (mFonts == null) {
             synchronized (ImageDrawUtils.class) {
-                if (sysFonts == null) {
-                    // 系统环境
-                    GraphicsEnvironment environment = GraphicsEnvironment.getLocalGraphicsEnvironment();
-                    // 系统字体
-                    sysFonts = Arrays.stream(environment.getAvailableFontFamilyNames()).collect(Collectors.toSet());
+                if (mFonts == null) {
+                    mFonts = new ConcurrentHashMap<>();
+
+                    File dir = new File(VanvConfig.getProfile() + "/fonts");
+                    if (!dir.exists() || !dir.isDirectory()) {
+                        return;
+                    }
+                    File[] files = dir.listFiles();
+                    if (files == null) {
+                        return;
+                    }
+                    for (File file : files) {
+                        if (file.isFile()) {
+                            Font font = Font.createFonts(file)[0];
+                            mFonts.put(font.getFontName(), font);
+                        }
+                    }
                 }
             }
         }
@@ -302,9 +317,15 @@ public final class ImageUtils {
         // 字体
         String family = attribute.getFontFamily();
         // 设置渲染字体
-        Font font = new Font(sysFonts.contains(family) ? family : DEFAULT_TEXT_FONT_FAMILY, fontStyle, fontSize);
-
+        Font font;
+        if (mFonts.containsKey(family)) {
+            font = mFonts.get(family);
+            font = font.deriveFont(fontStyle);
+        } else {
+            font = new Font(DEFAULT_TEXT_FONT_FAMILY, fontStyle, fontSize);
+        }
         Map attr = font.getAttributes();
+        attr.put(TextAttribute.SIZE, fontSize);
         String decoration = Optional.ofNullable(attribute.getDecoration()).orElse("");
         if (decoration.startsWith("underline")) {
             attr.put(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
