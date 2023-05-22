@@ -42,7 +42,7 @@
 
     <a-modal
       v-model:visible="formModal.show"
-      :title="t['操作']"
+      :title="tc['操作']"
       :footer="false"
       :mask-closable="false"
     >
@@ -89,7 +89,9 @@
         </a-form-item>
 
         <a-form-item>
-          <a-button html-type="submit">{{ t["保存"] }}</a-button>
+          <div class="justify-right flex w-100">
+            <a-button size="small" type="primary" html-type="submit">{{ t["保存"] }}</a-button>
+          </div>
         </a-form-item>
       </a-form>
     </a-modal>

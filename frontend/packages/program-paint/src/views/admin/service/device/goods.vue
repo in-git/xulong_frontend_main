@@ -66,16 +66,11 @@ const columns: Array<TableColumnData> = [
 const { tableConfig, selectedKeys } = useTableConfig(columns);
 const watchColumn = useTranslateTable("商品信息", columns);
 const goodsData = ref<Array<Goods>>([]);
-/**
- * todo:
- *
- * */
+
 const selectGoods = (item: Goods) => {
   selectedKeys.value = [];
   form.value.goodsId = item.goodsId;
   selectedKeys.value.push(item.goodsId);
-  console.log(item.goodsId);
-
   clickTplPreviewWithGoods({
     goodsId: form.value.goodsId,
     templateId: form.value.templateId,

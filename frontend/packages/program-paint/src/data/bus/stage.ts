@@ -154,13 +154,13 @@ export const stageContextmenu = ref([
     },
     icon: "geo-alt",
   },
-  {
-    title: "打开记事本",
-    exec: () => {
-      showNotepad("新的记事本", "");
-    },
-    icon: "book",
-  },
+  // {
+  //   title: "打开记事本",
+  //   exec: () => {
+  //     showNotepad("新的记事本", "");
+  //   },
+  //   icon: "book",
+  // },
   {
     title: "辅助功能",
     exec: () => {},
