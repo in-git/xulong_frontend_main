@@ -19,6 +19,18 @@
       </div>
     </a-space>
     <a-divider />
+
+    <a-space class="flex justify-between" fill>
+        <div class="text-12 text-999">{{ t["字体"] }}</div>
+        <a-select
+          v-model="currentShape.fontFamily"
+          size="mini"
+          :options="fontFamilyList"
+          style="width: 140px"
+          :field-names="{ label: 'title' }"
+        >
+        </a-select>
+      </a-space>
     <a-space fill direction="vertical">
       <a-space class="flex justify-between" fill>
         <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
@@ -26,7 +38,7 @@
           v-model="currentShape.bgcolor"
           size="mini"
           :options="colorList"
-          style="width: 120px"
+          style="width: 140px"
           :field-names="{ label: 'title' }"
         >
         </a-select>
@@ -38,23 +50,12 @@
           v-model="currentShape.textColor"
           size="mini"
           :options="colorList"
-          style="width: 120px"
+          style="width: 140px"
           :field-names="{ label: 'title' }"
         >
         </a-select>
       </a-space>
 
-      <a-space class="flex justify-between" fill>
-        <div class="text-12 text-999">{{ t["字体"] }}</div>
-        <a-select
-          v-model="currentShape.fontFamily"
-          size="mini"
-          :options="fontFamilyList"
-          style="width: 120px"
-          :field-names="{ label: 'title' }"
-        >
-        </a-select>
-      </a-space>
     </a-space>
 
     <x-list-item class="flex flex-wrap justify-between">
@@ -94,11 +95,14 @@
 
 <script setup lang="ts">
 import { textPlugin } from "@/plugins/text-advance";
-import { colorList, fontFamilyList } from "@/data/system/selection";
+import { colorList } from "@/data/system/selection";
 import { currentShape } from "@/data/bus/shapes";
 import { getTextDomRect } from "@/utils/dom.utils";
 import TextPosition from "./TextPosition.vue";
 import translate from "@/hook/useTranslate";
+import { onMounted } from "vue";
+import { getFonts } from "@/api/service/home";
+import { ref } from 'vue';
 /**
  * todo: 打开文本高级配置
  *
@@ -107,13 +111,23 @@ const t = translate("模板模块");
 const openTextConfig = () => {
   textPlugin.value = true;
 };
-
+/**
+ * todo:
+ *
+ * */
+const fontFamilyList=ref()
 function textCheckout() {
   var rect = getTextDomRect(currentShape.value as any);
   currentShape.value.w = Math.round(rect.width);
   currentShape.value.h = Math.round(rect.height);
   currentShape.value.lineHeight = rect.height;
 }
+onMounted(() => {
+  getFonts().then((res) => {
+    console.log(res.data);
+    fontFamilyList.value=res.data
+  });
+});
 </script>
 
 <style lang="scss" scoped>
