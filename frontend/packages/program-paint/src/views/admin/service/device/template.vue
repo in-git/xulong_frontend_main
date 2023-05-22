@@ -103,7 +103,7 @@ const selectItem = (item: ITemplate) => {
   form.value.templateId = item.templateId;
 
   if (!form.value.goodsId) {
-    Message.info("请选择商品");
+    Message.info(t["选择商品"]);
     return;
   }
   clickTplPreviewWithGoods({

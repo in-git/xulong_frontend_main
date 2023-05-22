@@ -2,11 +2,17 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button @click="addNew" type="primary"> {{ t["新增"] }} </a-button>
+        <a-button size="small" @click="addNew" type="primary">
+          {{ t["新增"] }}
+        </a-button>
       </div>
       <div class="flex">
-        <GlobalSearch @ok="getList" :options="searchOptions" v-model:query="query"/>
-        <GlobalFilter v-model:query="query" :on-ok="getList" :order-list="orderList"/>
+        <a-input-search
+          size="small"
+          v-model="query.templateName"
+          search-button
+          @search="getList"
+        ></a-input-search>
       </div>
       <InDelete @ok="delSelectItems" :disabled="selectedKeys.length <= 0" />
     </div>
@@ -66,7 +72,7 @@
           <a-input v-model="form.templateName" />
         </a-form-item>
         <a-form-item field="templateColor" :label="t['模板颜色']">
-          <a-input v-model="form.templateColor" :disabled="true" />
+          <a-input :model-value="t[form.templateColor]" :disabled="true" />
         </a-form-item>
         <a-form-item field="name" :label="t['价签分辨率']">
           <a-select v-model="form.templateResolution">
@@ -90,7 +96,7 @@ import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { getResolution, resolutionList } from "./data";
 import { columns } from "./columns";
-import { form ,orderList,searchOptions} from "./form";
+import { form, orderList } from "./form";
 import {
   delTemplate,
   listTemplate,
@@ -101,21 +107,16 @@ import InDelete from "../../components/InDelete.vue";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { ITemplate } from "@/api/service/template/types";
 import { IQueryParams } from "@/interface/http/IAxios";
-import GlobalFilter from '../../components/GlobalFilter.vue';
-import GlobalSearch from '../../components/GlobalSearch.vue';
 const t = translate("模板模块");
 const router = useRouter();
 const query = ref<IQueryParams>({
   pageSize: 10,
   pageNum: 1,
   templateName: "",
-  keyword:"templateName"
 });
 const tableData = ref();
 const modelBox = ref(false);
 const watchColumn = useTranslateTable("模板模块", columns);
-
-
 
 /*  */
 function pageChange(index: number) {

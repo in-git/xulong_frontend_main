@@ -20,8 +20,7 @@
               </a-radio>
             </a-radio-group>
           </a-space>
-
-          <a-space v-if="orderList?.length===0">
+          <a-space v-if="!orderList">
             <div class="filter-title">{{ t["排序"] }}</div>
             <a-radio-group
               size="mini"
@@ -48,7 +47,7 @@
         <a-space>
           <div class="filter-title"></div>
           <a-button @click="emit('ok')" size="mini">
-            刷新 <IconRefresh />
+            {{ t['刷新'] }} <IconRefresh />
           </a-button>
         </a-space>
       </template>
@@ -84,11 +83,11 @@ const ok = () => {
 };
 const orderRuleOptions = [
   {
-    label: "升序",
+    label: t.value["升序"],
     value: "desc",
   },
   {
-    label: "降序",
+    label:t.value["降序"],
     value: "asc",
   },
 ];

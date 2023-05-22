@@ -101,26 +101,12 @@
           >
           </a-select>
         </a-space>
-
-        <a-space class="flex justify-between" fill>
-          <div class="text-12 text-999">{{t['选择屏幕']}}</div>
-          <a-select
-            v-model="stageConfig.type"
-            size="mini"
-            :options="deviceType"
-            style="width: 120px"
-            :field-names="{ label: 'title' }"
-            @change="selectResolution"
-          >
-          </a-select>
-        </a-space>
       </a-space>
     </x-collapse>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { deviceType } from '@/data/system/selection';
 
 import {
   setChildCenter,

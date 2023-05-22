@@ -114,6 +114,9 @@
           </div>
         </div>
       </template>
+      <template #tagColor="{ record }">
+        {{ tc[record.tagColor] }}
+      </template>
     </a-table>
 
     <!-- 模态框 -->

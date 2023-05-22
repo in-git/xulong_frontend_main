@@ -3,7 +3,7 @@
     <div class="text-center">
       <a-image fit="fill" :preview="false" :src="logURL" width="300" />
     </div>
-    <a-menu :default-selected-keys="defaultKey">
+    <a-menu>
       <div v-for="item in menuList">
         <a-sub-menu
           :title="t[item.meta.title]"

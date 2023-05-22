@@ -5,13 +5,7 @@
         <a-button type="primary" @click="newAddly">{{ tc["新增"] }}</a-button>
       </div>
       <div class="flex">
-        <GlobalSearch
-          v-model:query="query"
-          @ok="getList"
-          :keyword="query.keyword"
-
-          :options="keywordOptions"
-        />
+        <a-input-search search-button v-model="query.goodsName" />
         <GlobalFilter
           v-model:query="query"
           @ok="getList"
@@ -114,20 +108,18 @@ import GlobalSearch from "../../components/GlobalSearch.vue";
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");
 const tc = translate("公共模块");
-const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
-  useTableConfig([]);
+const { rowSelection, selectedKeys, comTableConfig } = useTableConfig([]);
 const tableData = ref([] as Array<Goods>);
 const query = ref({
   pageNum: 1,
   pageSize: 10,
   total: 0,
-  orderByColumn: "goods_name",
-  keyword: "goodsName",
+  orderByColumn: "create_time",
+  goodsName: "",
+  isAsc: "desc",
 });
 
 function getList() {
-  console.log(query.value);
-
   listGoods({
     ...query.value,
   }).then((res) => {
@@ -206,8 +198,9 @@ const refresh = () => {
     pageNum: 1,
     pageSize: 10,
     total: 0,
-    orderByColumn: "goods_name",
-    keyword: "goodsName",
+    orderByColumn: "create_time",
+    goodsName: "",
+    isAsc: "desc",
   };
   getList();
 };

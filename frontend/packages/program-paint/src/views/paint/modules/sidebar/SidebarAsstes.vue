@@ -83,17 +83,17 @@ let infoMap = ref([
   // },
   {
     key: "resolutionWidth",
-    text: "价签宽度",
+    text: "宽度",
     icon: "chevron-expand",
   },
   {
     key: "resolutionHeight",
-    text: "价签高度",
+    text: "高度",
     icon: "arrows-angle-expand",
   },
   {
     key: "resolutionDesc",
-    text: "价签尺寸",
+    text: "分辨率",
     icon: "textarea-resize",
   },
 ]);

@@ -72,6 +72,8 @@ const selectGoods = (item: Goods) => {
   selectedKeys.value = [];
   form.value.goodsId = item.goodsId;
   selectedKeys.value.push(item.goodsId);
+  console.log(item.goodsId);
+
   clickTplPreviewWithGoods({
     goodsId: form.value.goodsId,
     templateId: form.value.templateId,
