@@ -4,8 +4,11 @@
       <div>
         <a-button type="primary" @click="newAddly">{{ tc["新增"] }}</a-button>
       </div>
-      <div class="flex">
-        <a-input-search search-button v-model="query.goodsName" />
+      <div class="flex align-center">
+        <a-button size="small" @click="refresh">
+          <IconRefresh />
+        </a-button>
+        <a-input-search  size="small" search-button v-model="query.goodsName" />
         <GlobalFilter
           v-model:query="query"
           @ok="getList"
@@ -192,8 +195,6 @@ const submit = async () => {
  *
  * */
 const refresh = () => {
-  console.log("run");
-
   query.value = {
     pageNum: 1,
     pageSize: 10,

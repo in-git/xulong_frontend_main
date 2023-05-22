@@ -72,8 +72,11 @@
         ></a-progress>
       </template>
       <template #tagCode="{ record }">
-        <a-typography-paragraph copyable>
+        <a-typography-paragraph copyable >
           {{ record.tagCode }}
+          <template #copy-tooltip>
+            {{ t['复制'] }}
+          </template>
         </a-typography-paragraph>
       </template>
       <template #bindMode="{ record }">

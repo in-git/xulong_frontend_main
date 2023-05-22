@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-popover trigger="click" position="bottom" :title="t['筛选']">
-      <a-button>
+      <a-button size="small">
         <IconFilter />
       </a-button>
       <template #content>
@@ -47,7 +47,7 @@
         <a-space>
           <div class="filter-title"></div>
           <a-button @click="emit('ok')" size="mini">
-            {{ t['刷新'] }} <IconRefresh />
+            {{ t["刷新"] }} <IconRefresh />
           </a-button>
         </a-space>
       </template>
@@ -87,7 +87,7 @@ const orderRuleOptions = [
     value: "desc",
   },
   {
-    label:t.value["降序"],
+    label: t.value["降序"],
     value: "asc",
   },
 ];

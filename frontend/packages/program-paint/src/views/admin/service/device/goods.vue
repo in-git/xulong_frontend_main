@@ -45,10 +45,12 @@ import { clickTplPreviewWithGoods } from "@/api/service/device/device";
 import useTableConfig from "@/hook/useTableConfig";
 const t = translate("绑定下发");
 const query = ref({
-  pageSize: 10,
   pageNum: 1,
+  pageSize: 10,
   total: 0,
+  orderByColumn: "create_time",
   goodsName: "",
+  isAsc: "desc",
 });
 const columns: Array<TableColumnData> = [
   { title: "商品名称", dataIndex: "goodsName" },
