@@ -9,11 +9,11 @@ export const columns = [
     title: "权限字符",
     dataIndex: "roleKey",
   },
-  {
-    key: "roleSort",
-    title: "排序",
-    dataIndex: "roleSort",
-  },
+  // {
+  //   key: "roleSort",
+  //   title: "排序",
+  //   dataIndex: "roleSort",
+  // },
 
   {
     key: "status",

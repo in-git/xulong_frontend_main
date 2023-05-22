@@ -2,24 +2,27 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button type="primary" @click="openModal">{{ t["新增"] }}</a-button>
+        <a-button size="small" type="primary" @click="openModal">
+          {{ t["新增"] }}
+        </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
       </div>
       <div class="flex align-center">
-        <GlobalSearch
-          v-model:query="query"
-          @ok="getList"
-          :keyword="query.keyword"
-          :options="keywordOptions"
-        />
-
-        <!-- 过滤 -->
-
         <tag-filter
           @ok="getList"
           :ratio-list="ratioList"
           v-model:query="query"
         />
+        <a-input-search
+          v-model="query.tagCode"
+          @search="getList"
+          search-button
+          size="small"
+        ></a-input-search>
+        <!-- 过滤 -->
+        <a-button status="danger" size="small" @click="resetQuery">
+          <IconRefresh />
+        </a-button>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -44,7 +47,7 @@
       }"
     >
       <template #index="{ rowIndex }">
-        <span>{{ rowIndex+1 }}</span>
+        <span>{{ rowIndex + 1 }}</span>
       </template>
       <template #imgSrc="{ record }">
         <a-image
@@ -87,16 +90,14 @@
           <a-button size="mini" @click="openFormModal(record)" shape="circle">
             <IconEdit />
           </a-button>
-          <a-popconfirm
-            :content="t['执行操作']"
+          <InDelete
+            status="danger"
+            size="mini"
+            shape="circle"
             @ok="delByIds(record.tagId)"
-            :ok-text="t['确定']"
-            :cancle-text="t['取消']"
           >
-            <a-button status="danger" size="mini" shape="circle">
-              <IconDelete />
-            </a-button>
-          </a-popconfirm>
+            <IconDelete />
+          </InDelete>
         </div>
       </template>
       <template #footer>
@@ -205,7 +206,6 @@ import { deviceColorList } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
 import TagFilter from "./tag-filter.vue";
 import Upgrade from "./upgrade.vue";
-import GlobalSearch from "../../components/GlobalSearch.vue";
 
 const t = translate("价签管理");
 const tc = translate("公共模块");
@@ -222,7 +222,6 @@ const query = ref({
   pageNum: 1,
   pageSize: 10,
   total: 0,
-  keyword: "tagCode",
 });
 const keywordOptions = [
   {
@@ -296,6 +295,14 @@ const updateTag = async () => {
     const res = await addPriceTag(form.value);
     getResult(res, getList, form.value);
   }
+};
+/**
+ * todo: 重置搜索
+ *
+ * */
+const resetQuery = () => {
+  query.value.tagCode = "";
+  getList();
 };
 /* 打开模态框 */
 const openModal = () => {

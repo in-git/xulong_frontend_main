@@ -1,95 +1,107 @@
 <template>
   <div class="flex flex-nowrap">
-    <a-popover trigger="click" :title="t['升级']">
-      <a-button :disabled="selectedKeys.length == 0">
-        {{ t["升级固件"] }}
-      </a-button>
-
+    <a-dropdown :popup-max-height="false">
+      <a-button size="small">{{ t["硬件"] }} <icon-down /></a-button>
       <template #content>
-        <a-space direction="vertical">
+        <a-doption
+          :disabled="selectedKeys.length == 0"
+          @click="hardwareModel = true"
+          >{{ t["升级固件"] }}
+        </a-doption>
+        <a-doption
+          :disabled="selectedKeys.length == 0"
+          @click="flashModal = true"
+          >{{ t["闪灯"] }}
+        </a-doption>
+        <a-doption @click="upgradeHardware"> {{ t["上传固件"] }}</a-doption>
+      </template>
+    </a-dropdown>
+    <a-modal :title="t['操作']" v-model:visible="hardwareModel" :footer="false">
+      <a-space direction="vertical" fill>
+        <a-select
+          size="small"
+          @change="getVersionList"
+          :options="ratioList"
+          v-model="upgrade.resolution"
+          :placeholder="t['价签分辨率']"
+        >
+        </a-select>
+        <div>
           <a-select
-            :style="{ width: '220px' }"
-            @change="getVersionList"
-            :options="ratioList"
-            v-model="upgrade.resolution"
-            :placeholder="t['价签分辨率']"
+            size="small"
+            @change="() => {}"
+            :options="upgrade.versionList"
+            v-model="upgrade.version"
+            :placeholder="t['固件版本']"
           >
           </a-select>
-
-          <div>
+        </div>
+        <div class="flex justify-between">
+          <a-button type="primary" @click="oneKeyUpgrade" long size="small">
+            {{ t["升级"] }}
+          </a-button>
+        </div>
+      </a-space>
+    </a-modal>
+    <a-modal
+      draggable
+      :title="t['操作']"
+      v-model:visible="flashModal"
+      :footer="false"
+    >
+      <a-row>
+        <a-col>
+          <a-space direction="vertical" fill>
+            <a-input-number
+              v-model="lightConfig.times"
+              :placeholder="t['闪灯次数']"
+            ></a-input-number>
             <a-select
-              :style="{ width: '220px' }"
-              @change="() => {}"
-              :options="upgrade.versionList"
-              v-model="upgrade.version"
-              :placeholder="t['固件版本']"
-            >
-            </a-select>
-          </div>
-          <div class="flex justify-between">
-            <a-button type="primary" @click="oneKeyUpgrade" long size="small">
-              {{ t["升级"] }}
-            </a-button>
-          </div>
-        </a-space>
-      </template>
-    </a-popover>
-    <a-popover trigger="click" position="bottom" :title="t['闪灯']">
-      <a-button :disabled="selectedKeys.length == 0"> {{ t['闪灯'] }} </a-button>
-      <template #content>
-        <a-row style="width: 200px">
-          <a-col>
-            <a-space direction="vertical" size="medium">
-              <a-input-number
-                v-model="lightConfig.times"
-                :placeholder="t['闪灯次数']"
-              ></a-input-number>
-              <a-select
-                v-model="lightConfig.color"
-                :options="lightColor"
-                :placeholder="t['颜色']"
-                :field-names="{ label: 'title' }"
-              ></a-select>
-              <a-button @click="sendLight">{{ t['确定'] }}</a-button>
-            </a-space>
-          </a-col>
-        </a-row>
-      </template>
-    </a-popover>
-    <a-button type="secondary" @click.self="upgradeHardware">
-      {{ t["上传固件"] }}
-    </a-button>
+              v-model="lightConfig.color"
+              :options="lightColor"
+              :placeholder="t['颜色']"
+              :field-names="{ label: 'title' }"
+            ></a-select>
+            <div class="text-right">
+              <a-button size="small" type="primary" @click="sendLight">
+                {{ t["确定"] }}
+              </a-button>
+            </div>
+          </a-space>
+        </a-col>
+      </a-row>
+    </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
 import { light, listFw, upgradeVersion } from "@/api/service/priceTag/priceTag";
 import { updateFile } from "@/api/service/utils";
+import { lightColor } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
 import { SelectOption } from "@arco-design/web-vue";
 import { ref } from "vue";
-import { lightColor } from "@/data/system/selection";
 const t = translate("价签管理");
+
 const lightConfig = ref({
   times: 1,
   color: "0",
   tagCode: "",
 });
+const hardwareModel = ref(false);
+const flashModal = ref(false);
 const upgrade = ref({
   versionList: [],
   resolution: "",
   version: "",
 });
-/**
- * todo:
- *
- * */
 const props = defineProps<{
   selectedKeys: string[];
   ratioList: Array<SelectOption>;
 }>();
+
 /**
  * todo: 升级固件
  *
