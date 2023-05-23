@@ -20,7 +20,8 @@
     </a-space>
     <a-divider />
 
-    <a-space class="flex justify-between" fill>
+    <a-space fill direction="vertical">
+      <a-space class="flex justify-between" fill>
         <div class="text-12 text-999">{{ t["字体"] }}</div>
         <a-select
           v-model="currentShape.fontFamily"
@@ -31,7 +32,6 @@
         >
         </a-select>
       </a-space>
-    <a-space fill direction="vertical">
       <a-space class="flex justify-between" fill>
         <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
         <a-select
@@ -55,7 +55,6 @@
         >
         </a-select>
       </a-space>
-
     </a-space>
 
     <x-list-item class="flex flex-wrap justify-between">
@@ -102,7 +101,7 @@ import TextPosition from "./TextPosition.vue";
 import translate from "@/hook/useTranslate";
 import { onMounted } from "vue";
 import { getFonts } from "@/api/service/home";
-import { ref } from 'vue';
+import { ref } from "vue";
 /**
  * todo: 打开文本高级配置
  *
@@ -115,7 +114,7 @@ const openTextConfig = () => {
  * todo:
  *
  * */
-const fontFamilyList=ref()
+const fontFamilyList = ref();
 function textCheckout() {
   var rect = getTextDomRect(currentShape.value as any);
   currentShape.value.w = Math.round(rect.width);
@@ -124,7 +123,7 @@ function textCheckout() {
 }
 onMounted(() => {
   getFonts().then((res) => {
-    fontFamilyList.value=res.data
+    fontFamilyList.value = res.data;
   });
 });
 </script>

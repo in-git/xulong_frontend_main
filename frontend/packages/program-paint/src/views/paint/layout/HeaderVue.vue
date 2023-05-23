@@ -10,17 +10,11 @@
 
         <!-- 顶部图形工具栏 -->
       </div>
-      <div class="flex align-center">
+      <div class="flex align-center gc-4">
         <span>
           <input type="text" v-model="stageConfig.name" v-noPaste />
         </span>
-        <x-icon
-          pointer
-          @click="randomName"
-          name="arrow-repeat"
-          class="ml-2"
-          size="16px"
-        ></x-icon>
+        <IconRefresh class="cursor-pointer" :size="20" @click="randomName" />
       </div>
       <div class="flex-1 flex justify-right">
         <!-- 个人中心 -->
@@ -42,10 +36,9 @@ import UserInfo from "@/views/paint/modules/header/UserInfo.vue";
 import { showLogin, showUserInfo } from "./bus";
 import { stageConfig } from "@/data/bus/stage";
 import { nanoid } from "nanoid";
-import { computed, ref } from "vue";
 import { getUserInfo, getToken } from "@/store/modules/user/utils";
 import { useRouter } from "vue-router";
-import { IconCaretLeft } from '@arco-design/web-vue/es/icon';
+import { IconCaretLeft } from "@arco-design/web-vue/es/icon";
 /**
  * todo: 打开用户信息,如果登陆了，就显示用户信息，否则提示登陆
  *
@@ -101,11 +94,7 @@ const randomName = () => {
     font-weight: bold;
     line-height: $item-height;
     border-radius: $radius-small;
-    &:hover,
-    &:focus,
-    &:active {
-      background-color: #999;
-    }
+    background-color: #999;
   }
 }
 </style>

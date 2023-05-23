@@ -38,7 +38,7 @@
           :key="item.fieldName"
           class="flex flex-s cursor-pointer"
         >
-          <div class="text-button text-wrap cursor-pointer text-12">
+          <div class="text-button text-wrap cursor-pointer text-12 text-666">
             {{ item.fieldName }}
           </div>
         </li>
