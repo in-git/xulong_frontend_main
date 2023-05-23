@@ -75,11 +75,11 @@ export const decorationList = ref([
   //     value: "underline dotted",
   // },
   {
-    title: "删除线",
+    title: "line-through",
     value: "line-through",
   },
   {
-    title: "下划线",
+    title: "underline",
     value: "underline",
   },
   // {
@@ -87,7 +87,7 @@ export const decorationList = ref([
   //     value: "underline wavy",
   // },
   {
-    title: "没有线",
+    title: "none",
     value: "none",
   },
 ]);
@@ -97,11 +97,11 @@ export const decorationList = ref([
  * */
 export const fontStyleList = ref([
   {
-    title: "倾斜",
+    title: "italic",
     value: "italic",
   },
   {
-    title: "正常",
+    title: "normal",
     value: "normal",
   },
 ]);

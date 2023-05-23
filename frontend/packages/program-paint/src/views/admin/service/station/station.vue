@@ -25,20 +25,22 @@
         current: tableConfig.current,
       }"
     >
-      <template #optional="{ record }">
-        <div class="flex justify-center gc-4">
-          <InDelete size="mini" shape="circle" @ok="delByIds(record.stationId)">
-            <IconDelete />
-          </InDelete>
-          <a-button size="mini" shape="circle" @click="editItem(record)">
-            <IconEdit />
-          </a-button>
-        </div>
-      </template>
+
       <template #status="{ record }">
         <a-tag :color="record.status === '0' ? 'green' : 'red'">
           {{ isOnline(record.status) }}
         </a-tag>
+      </template>
+      <template #optional="{ record }">
+        <div class="flex justify-center gc-4">
+          <a-button size="mini" shape="circle" @click="editItem(record)">
+            <IconEdit />
+          </a-button>
+          <InDelete size="mini" shape="circle" @ok="delByIds(record.stationId)">
+            <IconDelete />
+          </InDelete>
+
+        </div>
       </template>
     </a-table>
 

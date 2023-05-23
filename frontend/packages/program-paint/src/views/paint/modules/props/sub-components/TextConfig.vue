@@ -124,7 +124,6 @@ function textCheckout() {
 }
 onMounted(() => {
   getFonts().then((res) => {
-    console.log(res.data);
     fontFamilyList.value=res.data
   });
 });

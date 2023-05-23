@@ -59,7 +59,7 @@
       v-if="templateTabel.total > templateTabel.rows.length"
       @click="loadMore"
     >
-      <span>加载更多</span>
+      <span>{{ t['加载更多'] }}</span>
       <x-icon name="cloud-arrow-down"></x-icon>
     </div>
   </div>
@@ -74,7 +74,6 @@ import SearchTemplate from "./SearchTemplate.vue";
 import { ITemplate } from "@/api/service/template/types";
 import translate from "@/hook/useTranslate";
 const t = translate("模板模块");
-const tc = translate("公共模块");
 let infoMap = ref([
   // {
   //   key: "templateColor",
@@ -83,17 +82,17 @@ let infoMap = ref([
   // },
   {
     key: "resolutionWidth",
-    text: "宽度",
+    text:t.value["宽度"],
     icon: "chevron-expand",
   },
   {
     key: "resolutionHeight",
-    text: "高度",
+    text: t.value["高度"],
     icon: "arrows-angle-expand",
   },
   {
     key: "resolutionDesc",
-    text: "分辨率",
+    text:t.value["分辨率"],
     icon: "textarea-resize",
   },
 ]);

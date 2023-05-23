@@ -50,7 +50,7 @@
         </a-row>
         <a-row>
           <a-col :span="12">
-            <span class="text-999 text-12">单词间距</span>
+            <span class="text-999 text-12">{{ t['单词间距'] }}</span>
           </a-col>
           <a-col :span="12">
             <a-input-number
@@ -62,7 +62,7 @@
         </a-row>
         <a-row>
           <a-col :span="12">
-            <span class="text-999 text-12">字符间距</span>
+            <span class="text-999 text-12">{{ t['字符间距'] }}</span>
           </a-col>
           <a-col :span="12">
             <a-input-number
