@@ -19,7 +19,7 @@
           <div class="text-999 text-12">{{ t['背景颜色'] }}</div>
           <div>
             <x-dropdown
-              @onChange="changeBg"
+              @onChange="setBackground"
               :list="colorList"
               v-model:value="currentShape.bgcolor"
             ></x-dropdown>
@@ -64,7 +64,7 @@ async function changeText() {
   currentShape.value.src = barcode.data;
   currentShape.value.lockAspectRatio = true;
 }
-async function changeBg(color: string) {
+async function setBackground(color: string) {
   currentShape.value.bgcolor = color;
   var barcode = await preview();
   currentShape.value.src = barcode.data;

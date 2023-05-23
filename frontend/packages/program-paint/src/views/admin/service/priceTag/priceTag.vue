@@ -75,7 +75,7 @@
         <a-typography-paragraph copyable >
           {{ record.tagCode }}
           <template #copy-tooltip>
-            {{ t['复制'] }}
+            {{ t['已复制'] }}
           </template>
         </a-typography-paragraph>
       </template>
@@ -229,12 +229,6 @@ const query = ref({
   pageSize: 10,
   total: 0,
 });
-const keywordOptions = [
-  {
-    label: "价签编码",
-    value: "tagCode",
-  },
-];
 
 /* 价签尺寸列表 */
 listResolution().then((res) => {
