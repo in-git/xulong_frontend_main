@@ -15,6 +15,7 @@ export const loadResolution = async () => {
     var list = await listResolution();
 
     if (list.code === 200) {
+        resolutionlist.value=[]
         list.rows.forEach((item: any) => {
             resolutionlist.value.push({
                 title: item.description,

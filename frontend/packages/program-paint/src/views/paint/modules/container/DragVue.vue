@@ -32,7 +32,7 @@
       :draggable="
         item.draggable && !stageConfig.draggable && !item.lock && !item.edit
       "
-      @onContextmenu="createContextmenu"
+      @onContextmenu="createContextmenu(item)"
       :key="item.id"
       :resizable="item.resizable && !item.lock"
       :style="dragParentStyle(item)"
@@ -153,12 +153,10 @@
       <div
         v-if="item.type === 'd-qrcode'"
         data-shape="qrcode"
-        data-contextmenu
         class="d-qrcode w-100 h-100 flex flex-s"
+        data-contextmenu
       >
-        <div>
-          <x-icon name="qr-code" class="w-100 h-100" size="24px"></x-icon>
-        </div>
+        <IconQrcode />
       </div>
       <!-- 条形码 -->
       <div
@@ -186,11 +184,14 @@
         >
           <div data-contextmenu>{{ t["上传"] }}</div>
         </div>
-        <div
-          v-else
-          :style="{ transform: `rotate(${item.rotate}deg)` }"
-        >
-          <img :src="item.cacheSrc" data-contextmenu :width="item.w" :height="item.h" alt="" />
+        <div v-else :style="{ transform: `rotate(${item.rotate}deg)` }">
+          <img
+            :src="item.cacheSrc"
+            data-contextmenu
+            :width="item.w"
+            :height="item.h"
+            alt=""
+          />
         </div>
       </div>
       <!-- 动态图片 -->
@@ -324,7 +325,8 @@ const dragParentStyle = (item: IShapeProps): CSSProperties => {
  * todo: 创建组件的右键菜单
  *
  * */
-const createContextmenu = () => {
+const createContextmenu = (shape: IShapeProps) => {
+  currentShape.value = shape;
   setMenuData(shapeContextmenu.value);
 };
 </script>

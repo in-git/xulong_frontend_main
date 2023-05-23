@@ -1,4 +1,4 @@
-import { ContextmenuItemType } from '@/interface/component/IVContextmenu';
+import { currentShape } from '@/data/bus/shapes';
 import { reactive } from 'vue';
 
 /*
@@ -17,7 +17,7 @@ import { reactive } from 'vue';
 /* 全局只需要引用一次即可 */
 export let contextmenu = reactive({
     /* 对应的菜单数据 */
-    data: [] as Array<ContextmenuItemType>,
+    data: [] as Array<any>,
     /* 右键菜单的临时数据 */
     tempdata: null as any,
     /* 显示菜单 */
@@ -30,12 +30,16 @@ export let contextmenu = reactive({
 export const showContextmenu = () => {
     contextmenu.show = true
 }
+
 /**
  * 描述:设置右键菜单的数据
  *  */
-export const setMenuData = (data: Array<ContextmenuItemType>) => {
+export const setMenuData = (data: Array<any>) => {
     contextmenu.data = data
     contextmenu.show = true
+    // currentShape.value=
+    console.log(data);
+
 }
 
 /**
