@@ -4,9 +4,6 @@
       <div class="text-14 text-bold flex gc-16 align-center">
         <div>
           {{ t["列表"] }}
-          <a-tag>
-            {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
-          </a-tag>
         </div>
         <div class="flex gc-8">
           <a-upload
@@ -14,32 +11,41 @@
             accept=".xls,application/vnd.ms-excel"
           >
             <template #upload-button>
-              <a-button type="secondary">{{ t["批量绑定"] }}</a-button>
+              <a-button size="small" type="secondary">
+                {{ t["批量绑定"] }}
+              </a-button>
             </template>
           </a-upload>
         </div>
       </div>
       <div class="flex">
-        <a-button @click="getTagList">
+        <a-button @click="getList" size="small">
           <IconRefresh />
         </a-button>
         <a-input-search
+          size="small"
           :button-text="tc['搜索']"
           search-button
-          @search="getTagList"
+          @search="getList"
           v-model="query.tagCode"
-          @keydown.enter="getTagList"
+          @keydown.enter="getList"
+        />
+        <tagFilterVue
+          @ok="getList"
+          :ratio-list="ratioList"
+          v-model:query="query"
         />
       </div>
       <div class="flex gc-4 align-center">
-        <a-button-group>
+        <a-tag>
+          {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
+        </a-tag>
+        <a-button-group size="small">
           <a-button @click="prePage">
-            <icon-left />
-            {{ t["上一页"] }}
+            <IconDoubleLeft />
           </a-button>
           <a-button type="primary" @click="nextPage">
-            {{ t["下一页"] }}
-            <icon-right />
+            <IconDoubleRight />
           </a-button>
         </a-button-group>
       </div>
@@ -127,11 +133,12 @@ import { ref } from "vue";
 import Dispatch from "./dispatch.vue";
 import { form } from "./form";
 import translate from "@/hook/useTranslate";
-
+import tagFilterVue from "../../components/tag-filter.vue";
 import { isOnline } from "@/data/system/status";
-import { currentNavigation } from "@/data/bus/system";
+import { listResolution } from "@/api/service/resolution/resolution";
+import { SelectOptionData } from "@arco-design/web-vue";
 const tc = translate("公共模块");
-
+const ratioList = ref<Array<SelectOptionData>>([]);
 const t = translate("绑定下发");
 const showDispatchUI = ref(false);
 const tagList = ref<Array<Tag>>([]);
@@ -149,33 +156,42 @@ const nextPage = () => {
   if (query.value.pageNum < pages) {
     tagList.value = [];
     query.value.pageNum += 1;
-    getTagList();
+    getList();
   }
 };
 const prePage = () => {
   if (query.value.pageNum >= 2) {
     query.value.pageNum--;
     tagList.value = [];
-    getTagList();
+    getList();
   }
 };
 onMounted(() => {
-  const params = currentNavigation.value.params;
-  getTagList();
+  getList();
 });
+
+listResolution().then((res) => {
+  ratioList.value = res.rows.map((item) => {
+    return {
+      label: item.description,
+      value: item.resolutionId,
+    };
+  });
+});
+
 /**
  * todo:绑定
  *
  * */
 const bind = (item: Tag) => {
   showDispatchUI.value = true;
-  form.value = {...item};
+  form.value = { ...item };
 };
 /**
  * todo:获取列表
  *
  * */
-const getTagList = () => {
+const getList = () => {
   listPriceTag(query.value).then((res) => {
     tagList.value = res.rows.filter((item) => {
       return item;

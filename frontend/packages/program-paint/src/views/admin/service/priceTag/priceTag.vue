@@ -210,7 +210,7 @@ import { listStation } from "@/api/service/station/station";
 import { getResult } from "@/utils/form";
 import { deviceColorList } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
-import TagFilter from "./tag-filter.vue";
+import TagFilter from "../../components/tag-filter.vue";
 import Upgrade from "./upgrade.vue";
 
 const t = translate("价签管理");

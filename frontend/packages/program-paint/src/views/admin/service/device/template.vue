@@ -99,11 +99,11 @@ const nextPage = () => {
  * todo:
  *
  * */
-const selectItem = (item: ITemplate) => {
+const selectItem = async (item: ITemplate) => {
   form.value.templateId = item.templateId;
 
   if (!form.value.goodsId) {
-    Message.info(t["选择商品"]);
+    Message.info(t["请选择商品"]);
     return;
   }
   clickTplPreviewWithGoods({
