@@ -16,6 +16,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
 
 import java.io.File;
+import java.util.Locale;
 
 /**
  * @description: 启动初始化数据
@@ -25,6 +26,7 @@ import java.io.File;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Component
 public class StartManager implements CommandLineRunner {
+    public static Locale LOCALE;
 
     private final ISysConfigService sysConfigService;
 
@@ -46,6 +48,9 @@ public class StartManager implements CommandLineRunner {
         sysJobService.init();
 
         mqttService.init();
+
+        // 设置默认语言
+        LOCALE = "true".equals(System.getProperty("zh", "false")) ? Locale.CHINA : Locale.US;
 
         // 初始化系统字体列表
         ImageUtils.initSysFonts();

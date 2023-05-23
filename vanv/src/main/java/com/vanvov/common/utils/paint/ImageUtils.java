@@ -58,13 +58,6 @@ public final class ImageUtils {
         // 缓存系统中的字体
         if (mFonts == null) {
             synchronized (ImageDrawUtils.class) {
-                // 设置默认语言
-                if ("false".equals(System.getProperty("zh", "false"))) {
-                    Locale.setDefault(Locale.US);
-                } else {
-                    Locale.setDefault(Locale.CHINA);
-                }
-
                 if (mFonts == null) {
                     mFonts = new ConcurrentHashMap<>();
 
