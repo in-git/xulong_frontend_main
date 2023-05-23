@@ -10,8 +10,8 @@
           placeholder="Image Src"
           class="w-100"
         ></a-textarea>
-        <div class="justify-between flex-col flex">
-          <div>{{ t["抖动"] }}</div>
+        <div class="justify-between flex">
+          <div class="text-999 text-12">{{ t["抖动"] }}</div>
           <a-radio-group @change="setImageisDithered">
             <a-radio value="A">
               <span class="text-12 text-999">{{ t["原图"] }}</span>
@@ -21,20 +21,20 @@
             </a-radio>
           </a-radio-group>
         </div>
-        <a-space fill direction="vertical">
-          <span>{{ t["旋转"] }}</span>
-          <a-slider
-            :default-value="0"
-            v-model="currentShape.rotate"
-            :max="360"
-            :step="180"
-          />
-        </a-space>
-        <a-space>
+        <!-- <div class="justify-between flex align-center">
+          <span class="text-999">{{ t["旋转"] }}</span>
+          <a-switch
+            v-model="isRotate"
+            @change="setRotate"
+            size="small"
+          ></a-switch>
+        </div> -->
+        <div class="justify-between flex align-center">
+          <div class="text-999 text-12">删除图片</div>
           <a-button shape="circle" size="mini" @click="deleteImage">
             <icon-delete />
           </a-button>
-        </a-space>
+        </div>
       </a-space>
     </x-collapse>
   </div>
@@ -46,10 +46,10 @@ import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
-const source = ref();
 const isDithered = ref();
 const src = ref();
 const t = translate("模板模块");
+const isRotate = ref(false);
 /**
  * todo: 确定
  *
@@ -84,6 +84,13 @@ const setImageisDithered = async () => {
 const deleteImage = () => {
   currentShape.value.cacheSrc = "";
   currentShape.value.rotate = 0;
+};
+/**
+ * todo: 设置旋转
+ *
+ * */
+const setRotate = () => {
+  currentShape.value.rotate = !isRotate.value ? 0 : 90;
 };
 </script>
 

@@ -13,7 +13,31 @@
           search-button
           @search="getList"
         ></a-input-search>
+        <a-popover trigger="click" position="bottom">
+          <a-button size="small">
+            <IconFilter></IconFilter>
+          </a-button>
+          <template #content>
+            <a-space fill direction="vertical">
+              <div class="flex align-center gc-4">
+                <div class="text-nowrap">{{ t["价签分辨率"] }}</div>
+                <a-select
+                  style="width: 120px"
+                  :options="ratioList"
+                  size="mini"
+                  v-model="query.templateResolution"
+                ></a-select>
+              </div>
+              <div class="text-right">
+                <a-button size="mini" type="primary" @click="getList">
+                  查询
+                </a-button>
+              </div>
+            </a-space>
+          </template>
+        </a-popover>
       </div>
+
       <InDelete @ok="delSelectItems" :disabled="selectedKeys.length <= 0" />
     </div>
     <a-divider />
@@ -96,28 +120,32 @@ import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { getResolution, resolutionList } from "./data";
 import { columns } from "./columns";
-import { form, orderList } from "./form";
+import { form } from "./form";
 import {
   delTemplate,
   listTemplate,
   updateTemplate,
 } from "@/api/service/template/template";
-import { Message } from "@arco-design/web-vue";
+import { Message, SelectOptionData } from "@arco-design/web-vue";
 import InDelete from "../../components/InDelete.vue";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { ITemplate } from "@/api/service/template/types";
 import { IQueryParams } from "@/interface/http/IAxios";
+import {
+  listResolution,
+} from "@/api/service/resolution/resolution";
 const t = translate("模板模块");
 const router = useRouter();
 const query = ref<IQueryParams>({
   pageSize: 10,
   pageNum: 1,
   templateName: "",
+  templateResolution: "",
 });
 const tableData = ref();
 const modelBox = ref(false);
 const watchColumn = useTranslateTable("模板模块", columns);
-
+const ratioList = ref<Array<SelectOptionData>>([]);
 /*  */
 function pageChange(index: number) {
   query.value.pageNum = index;
@@ -131,7 +159,19 @@ function editTemplate(record: ITemplate) {
 }
 /* 已经选择的值 */
 const selectedKeys = ref([]);
-
+/* 价签尺寸列表 */
+listResolution().then((res) => {
+  ratioList.value = res.rows.map((item) => {
+    return {
+      label: item.description,
+      value: item.resolutionId,
+    };
+  });
+  ratioList.value.unshift({
+    label: "所有",
+    value: "",
+  });
+});
 onMounted(() => {
   getList();
 });

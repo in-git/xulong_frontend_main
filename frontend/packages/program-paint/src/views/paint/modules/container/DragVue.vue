@@ -184,7 +184,7 @@
         >
           <div data-contextmenu>{{ t["上传"] }}</div>
         </div>
-        <div v-else :style="{ transform: `rotate(${item.rotate}deg)` }">
+        <div v-else :style="{ transform: `rotate(${item.rotate}deg)` }" @dblclick="uploadFile('image/*')">
           <img
             :src="item.cacheSrc"
             data-contextmenu
