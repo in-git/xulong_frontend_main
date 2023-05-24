@@ -72,10 +72,10 @@
         ></a-progress>
       </template>
       <template #tagCode="{ record }">
-        <a-typography-paragraph copyable >
+        <a-typography-paragraph copyable>
           {{ record.tagCode }}
           <template #copy-tooltip>
-            {{ t['已复制'] }}
+            {{ t["已复制"] }}
           </template>
         </a-typography-paragraph>
       </template>
@@ -133,15 +133,10 @@
       <a-form :model="form" layout="vertical" @submit="updateTag">
         <a-form-item
           field="tagCode"
-          :rules="{ required: true, length: 16, message: tc['校验失败'] }"
+          :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['价签编码']"
         >
-          <a-input
-            allow-clear
-            :max-length="16"
-            show-word-limit
-            v-model="form.tagCode"
-          />
+          <a-input allow-clear show-word-limit v-model="form.tagCode" />
         </a-form-item>
         <!--  -->
         <a-form-item
