@@ -5,9 +5,11 @@
         <a-button type="primary" @click="newAddly">{{ tc["新增"] }}</a-button>
       </div>
       <div class="flex align-center">
-        <a-button size="small" @click="refresh">
-          <IconRefresh />
-        </a-button>
+        <GlobalFilter
+          v-model:query="query"
+          @ok="getList"
+          :order-list="orderOptions"
+        >
         <a-input-search
           size="small"
           search-button
@@ -15,11 +17,10 @@
           @search="getList"
           @keydown.enter="getList"
         />
-        <GlobalFilter
-          v-model:query="query"
-          @ok="getList"
-          :order-list="orderOptions"
-        >
+
+        <a-button size="small" @click="refresh">
+          <IconRefresh />
+        </a-button>
           <a-row :align="'center'">
             <a-col :span="8"> {{ t["每页数量"] }} </a-col>
             <a-col :span="16">

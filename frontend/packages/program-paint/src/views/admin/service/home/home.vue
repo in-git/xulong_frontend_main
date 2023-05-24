@@ -98,9 +98,9 @@ const init = () => {
       item.data[1].value = tag.online;
     });
     queueData.value.series.forEach((item) => {
-      item.data[0].value = queue.timeout;
+      item.data[2].value = queue.timeout;
       item.data[1].value = queue.updated;
-      item.data[2].value = queue.updating;
+      item.data[0].value = queue.updating;
     });
     deviceData.value.series.forEach((item) => {
       item.data = Object.values(hz).map((e: any) => parseInt(e));

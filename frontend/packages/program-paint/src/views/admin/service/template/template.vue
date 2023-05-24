@@ -166,10 +166,11 @@ listResolution().then((res) => {
     };
   });
   ratioList.value.unshift({
-    label: "所有",
+    label: t.value["所有"],
     value: "",
   });
 });
+
 onMounted(() => {
   getList();
 });

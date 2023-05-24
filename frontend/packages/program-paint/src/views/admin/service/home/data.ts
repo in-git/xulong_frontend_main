@@ -45,13 +45,12 @@ export const queueData = ref({
   },
   series: [
     {
-      name: "Access From",
       type: "pie",
       radius: "50%",
       data: [
-        { value: 1048, name: t.value["更新中"] },
-        { value: 735, name: t.value["已完成"] },
-        { value: 580, name: t.value["已过期"] },
+        { value: 0, name: t.value["更新中"] },
+        { value: 0, name: t.value["已完成"] },
+        { value: 0, name: t.value["已过期"] },
       ],
       emphasis: {
         itemStyle: {
