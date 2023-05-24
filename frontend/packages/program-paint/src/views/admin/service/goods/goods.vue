@@ -10,6 +10,7 @@
           @ok="getList"
           :order-list="orderOptions"
         >
+        </GlobalFilter>
         <a-input-search
           size="small"
           search-button
@@ -18,24 +19,9 @@
           @keydown.enter="getList"
         />
 
-        <a-button size="small" @click="refresh">
+        <a-button size="small" status="danger" @click="refresh">
           <IconRefresh />
         </a-button>
-          <a-row :align="'center'">
-            <a-col :span="8"> {{ t["每页数量"] }} </a-col>
-            <a-col :span="16">
-              <a-radio-group
-                size="mini"
-                v-model="query.pageSize"
-                direction="horizontal"
-              >
-                <a-radio :value="10 * item" v-for="item in 3" :key="item">
-                  {{ 10 * item }}
-                </a-radio>
-              </a-radio-group>
-            </a-col>
-          </a-row>
-        </GlobalFilter>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -114,7 +100,6 @@ import ExtendsForm from "./extends-form.vue";
 import { form, keywordOptions, orderOptions } from "./form";
 import { getResult, resetForm } from "@/utils/form";
 import GlobalFilter from "../../components/GlobalFilter.vue";
-import GlobalSearch from "../../components/GlobalSearch.vue";
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");
 const tc = translate("公共模块");

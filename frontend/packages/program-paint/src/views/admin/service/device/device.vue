@@ -19,9 +19,12 @@
         </div>
       </div>
       <div class="flex">
-        <a-button @click="getList" size="small">
-          <IconRefresh />
-        </a-button>
+        <tagFilterVue
+          @ok="getList"
+          :ratio-list="ratioList"
+          v-model:query="query"
+        />
+
         <a-input-search
           size="small"
           :button-text="tc['搜索']"
@@ -30,11 +33,9 @@
           v-model="query.tagCode"
           @keydown.enter="getList"
         />
-        <tagFilterVue
-          @ok="getList"
-          :ratio-list="ratioList"
-          v-model:query="query"
-        />
+        <a-button status="danger" @click="getList" size="small">
+          <IconRefresh />
+        </a-button>
       </div>
       <div class="flex gc-4 align-center">
         <a-tag>

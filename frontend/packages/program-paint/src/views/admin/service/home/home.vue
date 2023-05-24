@@ -116,7 +116,6 @@ const init = () => {
       if (!dom.querySelector("canvas")) {
         charts = echarts.init(dom);
       }
-
       charts.setOption(item.options.value, true);
     });
   });

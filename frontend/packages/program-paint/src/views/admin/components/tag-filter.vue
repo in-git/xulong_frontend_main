@@ -53,12 +53,6 @@
               </a-radio-group>
             </a-col>
           </a-row>
-          <a-row :align="'center'">
-            <a-col :span="8"> </a-col>
-            <a-col class="flex" :span="16">
-              <a-button size="small" type="outline" @click="ok"> {{ t['刷新'] }} </a-button>
-            </a-col>
-          </a-row>
         </a-space>
       </template>
     </a-popover>

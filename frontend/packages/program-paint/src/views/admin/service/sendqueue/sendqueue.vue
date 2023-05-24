@@ -3,7 +3,7 @@
     <div class="flex justify-between">
       <div></div>
       <div class="flex">
-        <a-button @click="getList">
+        <a-button @click="resetQuery">
           <IconRefresh />
         </a-button>
         <a-input-search
@@ -48,7 +48,6 @@
 import { delSendqueue, listSendqueue } from "@/api/service/sendqueue/sendqueue";
 import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
-import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
@@ -87,6 +86,20 @@ async function delByIds() {
   const result = await delSendqueue(selectedKeys.value);
   getResult(result, getList, null);
 }
+
+/**
+ * todo:
+ *
+ * */
+const resetQuery = () => {
+  query.value = {
+    tagCode: "",
+    pageNum: 1,
+    pageSize: 10,
+    total: 10,
+  };
+  getList()
+};
 </script>
 
 <style lang="scss" scoped></style>
