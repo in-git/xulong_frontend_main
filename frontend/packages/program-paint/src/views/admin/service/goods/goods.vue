@@ -8,7 +8,13 @@
         <a-button size="small" @click="refresh">
           <IconRefresh />
         </a-button>
-        <a-input-search  size="small" search-button v-model="query.goodsName" />
+        <a-input-search
+          size="small"
+          search-button
+          v-model="query.goodsName"
+          @search="getList"
+          @keydown.enter="getList"
+        />
         <GlobalFilter
           v-model:query="query"
           @ok="getList"

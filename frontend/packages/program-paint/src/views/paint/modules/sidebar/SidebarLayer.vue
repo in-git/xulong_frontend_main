@@ -17,26 +17,16 @@
         <div v-show="item.showIcon" class="flex">
           <x-icon
             name="arrow-bar-up"
-            title="上移一层"
             @click="moveUp(item.z)"
             :v-show="getMaxIndex() !== item.z"
           ></x-icon>
-          <x-icon
-            name="arrow-bar-down"
-            title="下移一层"
-            @click="moveDown(item.z)"
-          ></x-icon>
+          <x-icon name="arrow-bar-down" @click="moveDown(item.z)"></x-icon>
 
           <x-icon
             :name="item.show ? 'eye' : 'eye-slash'"
-            title="显示/隐藏图层"
             @click="toggleById(item.id)"
           ></x-icon>
-          <x-icon
-            name="trash"
-            title="删除图层"
-            @click="deleteShapeById(item.id)"
-          ></x-icon>
+          <x-icon name="trash" @click="deleteShapeById(item.id)"></x-icon>
         </div>
       </li>
     </ul>
@@ -65,7 +55,6 @@ type ShapConfigType = IShapeProps & { [key: string]: any };
 const selectItem = (item: ShapConfigType) => {
   addIdInSet(item);
 };
-
 
 const comList = computed(() => {
   return shapeList.value;

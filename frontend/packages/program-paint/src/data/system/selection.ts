@@ -203,15 +203,15 @@ export const verticalAlignList = ref([
 
 export const whiteSpaceList = ref([
   {
-    title: "自动",
+    title: "normal",
     value: "normal",
   },
   {
-    title: "不换行",
+    title: "nowrap",
     value: "nowrap",
   },
   {
-    title: "原始格式",
+    title: "pre",
     value: "pre",
   },
 ]);

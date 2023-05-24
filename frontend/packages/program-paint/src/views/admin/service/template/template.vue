@@ -7,12 +7,6 @@
         </a-button>
       </div>
       <div class="flex">
-        <a-input-search
-          size="small"
-          v-model="query.templateName"
-          search-button
-          @search="getList"
-        ></a-input-search>
         <a-popover trigger="click" position="bottom">
           <a-button size="small">
             <IconFilter></IconFilter>
@@ -26,16 +20,21 @@
                   :options="ratioList"
                   size="mini"
                   v-model="query.templateResolution"
+                  @change="getList"
                 ></a-select>
-              </div>
-              <div class="text-right">
-                <a-button size="mini" type="primary" @click="getList">
-                  查询
-                </a-button>
               </div>
             </a-space>
           </template>
         </a-popover>
+        <a-input-search
+          size="small"
+          v-model="query.templateName"
+          search-button
+          @search="getList"
+        ></a-input-search>
+        <a-button size="small" @click="resetQuery">
+          <IconRefresh />
+        </a-button>
       </div>
 
       <InDelete @ok="delSelectItems" :disabled="selectedKeys.length <= 0" />
@@ -131,9 +130,7 @@ import InDelete from "../../components/InDelete.vue";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { ITemplate } from "@/api/service/template/types";
 import { IQueryParams } from "@/interface/http/IAxios";
-import {
-  listResolution,
-} from "@/api/service/resolution/resolution";
+import { listResolution } from "@/api/service/resolution/resolution";
 const t = translate("模板模块");
 const router = useRouter();
 const query = ref<IQueryParams>({
@@ -141,6 +138,7 @@ const query = ref<IQueryParams>({
   pageNum: 1,
   templateName: "",
   templateResolution: "",
+  total: 0,
 });
 const tableData = ref();
 const modelBox = ref(false);
@@ -225,7 +223,20 @@ const draw = (item: ITemplate) => {
     },
   });
 };
-
+/**
+ * todo:
+ *
+ * */
+const resetQuery = () => {
+  query.value = {
+    pageSize: 10,
+    pageNum: 1,
+    templateName: "",
+    templateResolution: "",
+    total: 0,
+  };
+  getList();
+};
 const getList = () => {
   listTemplate(query.value).then((res) => {
     query.value.total = res.total;

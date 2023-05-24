@@ -152,10 +152,6 @@ const newItem = () => {
   formModal.value.show = true;
 };
 
-/**
- * todo:
- *
- * */
 const getList = () => {
   listRole().then((res) => {
     tableData.value = res.rows;

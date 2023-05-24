@@ -43,6 +43,13 @@
           </div>
         </li>
       </ul>
+      <div
+        class="load-more text-999 text-center cursor-pointer"
+        @click="loadMore"
+        v-if="query.pageSize !== query.total"
+      >
+        加载全部
+      </div>
     </x-collapse>
   </div>
 </template>
@@ -55,6 +62,10 @@ import { IType } from "@/interface/shape/IStage";
 import { mediaPlugin } from "@/plugins/media";
 const t = translate("模板模块");
 const tm = translate("商品信息");
+const query = ref({
+  total: 0,
+  pageSize: 10,
+});
 import {
   createBarcode,
   createDynamicBarcode,
@@ -91,6 +102,13 @@ const dynamicImageList = ref([
     },
   },
 ]);
+/**
+ * todo:
+ *
+ * */
+const loadMore = () => {
+  query.value.pageSize = query.value.total;
+};
 const allShapeNav = reactive([
   {
     icon: "camera-video",
@@ -162,8 +180,9 @@ const allShapeNav = reactive([
 const filedList = ref([] as Array<any>);
 
 onMounted(async () => {
-  var fields = await listField();
+  var fields = await listField(query.value);
   if (fields.code === 200) {
+    query.value.total = fields.total;
     filedList.value = fields.rows.map((item) => {
       if (item.isDel === "N") {
         item.fieldName = tm.value[item.fieldName];
@@ -214,5 +233,11 @@ const createDText = (item: any) => {
       line-height: 16px;
     }
   }
+}
+.load-more {
+  font-size: 12px;
+  line-height: 24px;
+  border: 1px solid #eee;
+  margin-top: 12px;
 }
 </style>

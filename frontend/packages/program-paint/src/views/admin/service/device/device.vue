@@ -63,6 +63,9 @@
             <span class="text-12">
               {{ item.tagCode }}
             </span>
+            <template #copy-tooltip>
+              {{ t["已复制"] }}
+            </template>
           </a-typography-paragraph>
         </template>
         <template #extra>

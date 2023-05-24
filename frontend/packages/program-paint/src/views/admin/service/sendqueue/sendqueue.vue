@@ -54,6 +54,7 @@ import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { getQueueStatus } from "@/data/system/status";
+import { getResult } from "@/utils/form";
 
 const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
@@ -76,22 +77,15 @@ function getList() {
 onMounted(() => {
   getList();
 });
+
 function pageChange(index: number) {
   query.value.pageNum = index;
   getList();
 }
 
-function delByIds() {
-  delSendqueue(selectedKeys.value).then((res) => {
-    if (res.code === 200) {
-      success();
-    }
-  });
-}
-
-function success() {
-  Message.success("成功删除");
-  getList();
+async function delByIds() {
+  const result = await delSendqueue(selectedKeys.value);
+  getResult(result, getList, null);
 }
 </script>
 
