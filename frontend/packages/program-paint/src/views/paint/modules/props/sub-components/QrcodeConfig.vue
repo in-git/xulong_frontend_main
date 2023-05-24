@@ -9,6 +9,7 @@
             v-model="currentShape.text"
             style="width: 120px"
             size="mini"
+            @change="changeText"
           ></a-input>
         </a-space>
         <a-space class="flex justify-between px-16" fill>
@@ -26,16 +27,18 @@
             :field-names="{ label: 'title' }"
             :options="colorList"
             v-model="currentShape.bgcolor"
+            @change="setbackgroundColor"
             style="width: 120px"
             size="mini"
           ></a-select>
         </a-space>
         <a-space class="flex justify-between px-16" fill>
-          <div class="text-12 text-999 text-nowrap">{{ t["字体颜色"] }}</div>
+          <div class="text-12 text-999 text-nowrap">{{ t["线条颜色"] }}</div>
           <a-select
             :field-names="{ label: 'title' }"
             :options="colorList"
             v-model="currentShape.textColor"
+            @change="setLineColor"
             style="width: 120px"
             size="mini"
           ></a-select>
@@ -52,21 +55,16 @@ import { currentShape } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
 
 const t = translate("模板模块");
-const bgColor = async (color: string) => {
+const setbackgroundColor = async (color: any) => {
   currentShape.value.bgcolor = color;
   var qrimage = await preview();
   currentShape.value.src = qrimage.data;
 };
-const textColor = async (color: string) => {
+const setLineColor = async (color: any) => {
   currentShape.value.textColor = color;
   var qrimage = await preview();
   currentShape.value.src = qrimage.data;
 };
-async function changeSize() {
-  var size = currentShape.value.size;
-  currentShape.value.w = size;
-  currentShape.value.h = size;
-}
 async function changeText() {
   var qrimage = await preview();
   currentShape.value.src = qrimage.data;
@@ -74,7 +72,7 @@ async function changeText() {
 
 const preview = async () => {
   return await previewQrCode({
-    text: "",
+    text:  currentShape.value.text,
     /* 二维码的大小 */
     size: currentShape.value.size,
     bgcolor: currentShape.value.bgcolor,
