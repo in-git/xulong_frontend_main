@@ -33,7 +33,7 @@
           v-model="query.tagCode"
           @keydown.enter="getList"
         />
-        <a-button status="danger" @click="getList" size="small">
+        <a-button status="danger" @click="resetQuery" size="small">
           <IconRefresh />
         </a-button>
       </div>
@@ -202,6 +202,16 @@ const getList = () => {
     });
     query.value.total = res.total;
   });
+};
+
+const resetQuery = () => {
+  query.value = {
+    tagCode: "",
+    pageSize: 20,
+    pageNum: 1,
+    total: 0,
+  };
+  getList()
 };
 </script>
 

@@ -48,7 +48,7 @@
         @click="loadMore"
         v-if="query.pageSize !== query.total"
       >
-        加载全部
+        {{ t["加载全部"] }}
       </div>
     </x-collapse>
   </div>
@@ -102,13 +102,7 @@ const dynamicImageList = ref([
     },
   },
 ]);
-/**
- * todo:
- *
- * */
-const loadMore = () => {
-  query.value.pageSize = query.value.total;
-};
+
 const allShapeNav = reactive([
   {
     icon: "camera-video",
@@ -178,8 +172,11 @@ const allShapeNav = reactive([
   },
 ]);
 const filedList = ref([] as Array<any>);
-
-onMounted(async () => {
+/**
+ * todo:
+ *
+ * */
+const getList =async ()=>{
   var fields = await listField(query.value);
   if (fields.code === 200) {
     query.value.total = fields.total;
@@ -190,7 +187,18 @@ onMounted(async () => {
       return item;
     });
   }
+}
+onMounted(async () => {
+  getList()
 });
+/**
+ * todo:加载更多
+ *
+ * */
+const loadMore = () => {
+  query.value.pageSize = query.value.total;
+  getList();
+};
 /**
  * todo: 选择触发
  *
