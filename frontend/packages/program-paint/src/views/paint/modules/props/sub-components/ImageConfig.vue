@@ -30,7 +30,7 @@
           ></a-switch>
         </div> -->
         <div class="justify-between flex align-center">
-          <div class="text-999 text-12">删除图片</div>
+          <div class="text-999 text-12">{{ t['删除图片'] }}</div>
           <a-button shape="circle" size="mini" @click="deleteImage">
             <icon-delete />
           </a-button>
