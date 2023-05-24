@@ -42,6 +42,23 @@
     >
       <div class="flex gc-12">
         <a-row class="flex-1">
+          <a-col>
+            <a-card :title="t['路径选择']" size="small" :bordered="false">
+              <a-scrollbar style="height: 400px; overflow: auto">
+                <a-tree
+                  :checkable="true"
+                  block-node
+                  v-model:checked-keys="formModal.menuIds"
+                  :data="treeData"
+                  v-model:selected-keys="formModal.menuIds"
+                  showLine
+                  ref="tree"
+                />
+              </a-scrollbar>
+            </a-card>
+          </a-col>
+        </a-row>
+        <a-row class="flex-1">
           <a-card title="基本信息" size="small" class="w-100" :bordered="false">
             <a-col>
               <a-form
@@ -64,31 +81,18 @@
                 </a-form-item>
                 <a-form-item :label="t['状态']">
                   <a-radio-group v-model="formModal.status">
-                    <a-radio value="0">{{ t['正常'] }}</a-radio>
-                    <a-radio value="1">{{ t['禁用'] }}</a-radio>
+                    <a-radio value="0">{{ t["正常"] }}</a-radio>
+                    <a-radio value="1">{{ t["禁用"] }}</a-radio>
                   </a-radio-group>
                 </a-form-item>
                 <a-form-item>
-                  <a-button html-type="submit">{{ t["保存"] }}</a-button>
+                  <a-button html-type="submit" type="primary">{{
+                    t["保存"]
+                  }}</a-button>
                 </a-form-item>
               </a-form>
             </a-col>
           </a-card>
-        </a-row>
-        <a-row class="flex-1">
-          <a-col>
-            <a-card :title="t['路径选择']" size="small" :bordered="false">
-              <a-scrollbar style="height: 400px; overflow: auto">
-                <a-tree
-                  checkedStrategy="all"
-                  :checkable="true"
-                  v-model:checked-keys="formModal.menuIds"
-                  :data="treeData"
-                  v-model:selected-keys="formModal.menuIds"
-                />
-              </a-scrollbar>
-            </a-card>
-          </a-col>
         </a-row>
       </div>
     </a-modal>
@@ -115,10 +119,9 @@ const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
 const watchColumn = useTranslateTable("角色管理", columns);
 const t = translate("角色管理");
-const tm = translate("菜单");
 const treeData = ref();
 const tableData = ref();
-
+const tree = ref();
 function buildTree(data: Array<any>, parentId = "0") {
   const result = [];
   for (const item of data) {
@@ -127,16 +130,23 @@ function buildTree(data: Array<any>, parentId = "0") {
       if (item.children.length === 0) {
         delete item.children;
       }
-
       result.push({
         key: item.menuId,
-        title: tm.value[item.menuName],
+        title: item.menuName,
         children: item.children,
       });
     }
   }
   return result;
 }
+interface Node {
+  key: string;
+  title: string;
+  children?: Node[];
+}
+
+
+
 const getMenuList = () => {
   listMenu().then((res) => {
     const result = buildTree(res.data);
@@ -175,7 +185,6 @@ onMounted(() => {
  *
  * */
 const save = async () => {
-  /* 存在就更新 */
   let result = undefined;
   if (formModal.value.roleId) {
     result = await updateRole(formModal.value);
@@ -195,8 +204,6 @@ const editRole = (role: any) => {
   formModal.value.menuIds = [];
   roleMenuTreeselect(role.roleId).then((res) => {
     const checkedKeys = res.data.checkedKeys;
-    console.log(checkedKeys);
-
     formModal.value.menuIds = checkedKeys.map((id: any) => id + "");
   });
   formModal.value.show = true;

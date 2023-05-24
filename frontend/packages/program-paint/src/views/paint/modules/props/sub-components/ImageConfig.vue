@@ -12,11 +12,11 @@
         ></a-textarea>
         <div class="justify-between flex">
           <div class="text-999 text-12">{{ t["抖动"] }}</div>
-          <a-radio-group @change="setImageisDithered">
-            <a-radio value="A">
+          <a-radio-group @change="setImageisDithered" v-model="isDithered">
+            <a-radio value="0">
               <span class="text-12 text-999">{{ t["原图"] }}</span>
             </a-radio>
-            <a-radio value="B">
+            <a-radio value="1">
               <span class="text-12 text-999">{{ t["抖动"] }}</span>
             </a-radio>
           </a-radio-group>
@@ -46,7 +46,7 @@ import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
-const isDithered = ref();
+const isDithered = ref('1');
 const src = ref();
 const t = translate("模板模块");
 const isRotate = ref(false);
@@ -63,7 +63,7 @@ const setSrc = () => {
  *
  * */
 const setImageisDithered = async () => {
-  if (!isDithered.value && !!currentShape.value.cacheSrc) {
+  if (isDithered.value==='1' ) {
     var image = await dithered({
       color: stageConfig.value.deviceColor,
       height: currentShape.value.h,
@@ -74,7 +74,8 @@ const setImageisDithered = async () => {
   } else {
     currentShape.value.cacheSrc = currentShape.value.src;
   }
-  isDithered.value = !isDithered.value;
+  console.log(isDithered.value);
+
   currentShape.value.keep = isDithered.value;
 };
 /**

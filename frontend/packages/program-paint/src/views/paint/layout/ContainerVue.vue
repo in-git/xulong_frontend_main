@@ -67,9 +67,12 @@ const loadTemplate = async () => {
   if (id) {
     var templateInfo = await getTemplate(id);
     var { templateData } = templateInfo.data;
+    console.log(templateInfo);
+    const templateName = templateInfo.data.templateName;
     shapeList.value = JSON.parse(templateData).templateList;
     stageConfig.value = JSON.parse(templateData).stage;
     stageConfig.value.id = id;
+    stageConfig.value.name = templateName;
   } else {
     /* 加载本地模板 */
     shapeList.value = [];
@@ -81,6 +84,7 @@ const loadTemplate = async () => {
   }
   fullscreenLoading.value = false;
 };
+
 onMounted(async () => {
   initNickname();
   /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
@@ -92,6 +96,7 @@ if (storeToRefs(systemStore()).showTips.value) {
   showNotepad("快捷键提示", tips);
   toggleTips(false);
 }
+
 </script>
 <style lang="scss" scoped>
 .container-layout {
