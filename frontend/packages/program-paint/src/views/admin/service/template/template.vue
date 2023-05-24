@@ -131,6 +131,7 @@ import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { ITemplate } from "@/api/service/template/types";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { listResolution } from "@/api/service/resolution/resolution";
+import { getResult } from "@/utils/form";
 const t = translate("模板模块");
 const router = useRouter();
 const query = ref<IQueryParams>({
@@ -139,6 +140,7 @@ const query = ref<IQueryParams>({
   templateName: "",
   templateResolution: "",
   total: 0,
+  orderByColumn: "create_time",
 });
 const tableData = ref();
 const modelBox = ref(false);
@@ -200,10 +202,8 @@ async function delSelectItems(id: string) {
   } else {
     list = selectedKeys.value;
   }
-  const delResult = await delTemplate(list);
-  if (delResult.code === 200) {
-    success();
-  }
+  const result = await delTemplate(list);
+  getResult(result, getList, form.value);
 }
 
 function success() {
@@ -235,6 +235,7 @@ const resetQuery = () => {
     templateName: "",
     templateResolution: "",
     total: 0,
+    orderByColumn: "create_time",
   };
   getList();
 };

@@ -20,9 +20,9 @@
       @page-change="pageChange"
       row-key="fieldId"
       :pagination="{
-        pageSize: tableConfig.pageSize,
-        total: tableConfig.total,
-        current: tableConfig.current,
+        pageSize: query.pageSize,
+        total: query.total,
+        current: query.pageNum,
       }"
     >
       <template #fieldName="{ record }">
@@ -98,7 +98,7 @@
 
 <script setup lang="ts">
 import useTableConfig from "@/hook/useTableConfig";
-import { Message, ValidatedError } from "@arco-design/web-vue";
+import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
@@ -117,24 +117,27 @@ const watchColumn = useTranslateTable("商品字段", columns);
 const t = translate("商品字段");
 const tm = translate("商品信息");
 const tc = translate("公共模块");
-const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
+const {  rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
 const tableData = ref([] as Array<Field>);
+const query = ref({
+  orderByColumn: "create_time",
+  pageNum: 1,
+  pageSize: 10,
+  total: 0,
+});
 
 function getList() {
-  listField({
-    pageNum: tableConfig.value.current,
-    pageSize: tableConfig.value.pageSize,
-  }).then((res) => {
+  listField(query.value).then((res) => {
     tableData.value = res.rows;
-    tableConfig.value.total = res.total;
+    query.value.total = res.total;
   });
 }
 onMounted(() => {
   getList();
 });
 function pageChange(index: number) {
-  tableConfig.value.current = index;
+  query.value.pageNum = index;
   getList();
 }
 
