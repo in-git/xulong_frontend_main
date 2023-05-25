@@ -18,6 +18,7 @@
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
+      :scroll="{ x: '100%', y: '720px' }"
       row-key="fieldId"
       :pagination="{
         pageSize: query.pageSize,

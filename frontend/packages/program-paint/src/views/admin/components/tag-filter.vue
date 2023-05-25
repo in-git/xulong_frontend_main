@@ -7,7 +7,7 @@
       <template #content>
         <a-space style="width: 400px" fill direction="vertical" size="medium">
           <a-row :align="'center'">
-            <a-col :span="8"> {{ t["价签尺寸"] }} </a-col>
+            <a-col :span="8"> {{ t["价签分辨率"] }} </a-col>
             <a-col :span="16" class="flex">
               <a-select
                 v-model="queryConfig.tagResolution"
@@ -15,12 +15,6 @@
                 size="small"
                 @change="ok"
               ></a-select>
-              <a-button
-                size="small"
-                status="warning"
-                @click="(queryConfig.tagResolution = ''), ok()"
-                ><IconRefresh
-              /></a-button>
             </a-col>
           </a-row>
           <a-row :align="'center'">

@@ -19,13 +19,13 @@
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
       row-key="stationId"
+      :scroll="{ x: '160%', y: '720px' }"
       :pagination="{
         pageSize: tableConfig.pageSize,
         total: tableConfig.total,
         current: tableConfig.current,
       }"
     >
-
       <template #status="{ record }">
         <a-tag :color="record.status === '0' ? 'green' : 'red'">
           {{ isOnline(record.status) }}
@@ -39,7 +39,6 @@
           <InDelete size="mini" shape="circle" @ok="delByIds(record.stationId)">
             <IconDelete />
           </InDelete>
-
         </div>
       </template>
     </a-table>
@@ -143,6 +142,11 @@ const tc = translate("公共模块");
 const IPData = ["192.168.0.164"];
 const MacData = ["46:90:52:5D:32:1E"];
 const newStationList = ref<Array<NewStation>>();
+
+const query = ref({
+  pageSize: 10,
+  pageNum: 1,
+});
 /**
  * todo:编辑模块
  *

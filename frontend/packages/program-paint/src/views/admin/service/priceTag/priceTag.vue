@@ -230,7 +230,7 @@ const query = ref({
   total: 0,
 });
 
-/* 价签尺寸列表 */
+/* 价签分辨率列表 */
 listResolution().then((res) => {
   ratioList.value = res.rows.map((item) => {
     return {
