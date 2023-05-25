@@ -115,6 +115,9 @@
             </a-space>
           </template>
         </a-card-meta>
+        <template #actions>
+          <a-button size="mini">解绑</a-button>
+        </template>
       </a-card>
     </div>
     <a-modal
@@ -156,7 +159,6 @@ const query = ref({
 
 const nextPage = () => {
   const pages = Math.ceil(query.value.total / 20);
-
   if (query.value.pageNum < pages) {
     tagList.value = [];
     query.value.pageNum += 1;
