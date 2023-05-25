@@ -1,12 +1,8 @@
 <template>
   <div class="p-16">
     <div class="flex justify-between">
-      <div>
-        <a-button @click="addNew" type="primary">{{ t["新增"] }}</a-button>
-      </div>
-      <div>
-        <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
-      </div>
+      <a-button @click="addNew" type="primary">{{ t["新增"] }}</a-button>
+      <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
     </div>
     <a-divider></a-divider>
     <a-table
@@ -39,9 +35,6 @@
       </template>
       <template #optional="{ record }">
         <a-space>
-          <InDelete @ok="delByIds(record.fieldId)" shape="circle" size="mini">
-            <IconDelete />
-          </InDelete>
           <a-button
             size="mini"
             @click="editItem(record)"
@@ -49,6 +42,14 @@
             shape="circle"
             ><IconEdit />
           </a-button>
+          <InDelete
+            :disabled="record.isDel === 'N'"
+            @ok="delByIds(record.fieldId)"
+            shape="circle"
+            size="mini"
+          >
+            <IconDelete />
+          </InDelete>
         </a-space>
       </template>
     </a-table>
@@ -62,6 +63,7 @@
       <a-form
         :model="form"
         @submit="submit"
+        size="small"
         :wrapper-col-props="{ span: 16 }"
         :label-col-props="{ span: 8 }"
       >
@@ -88,6 +90,16 @@
             v-model="form.fieldName"
             show-word-limit
           />
+        </a-form-item>
+        <a-form-item
+          field="fieldName"
+          :rules="{ required: true, message: tc['校验失败'] }"
+          :label="t['使用状态']"
+        >
+          <a-radio-group v-model="form.status">
+            <a-radio value="0">是</a-radio>
+            <a-radio value="1">否</a-radio>
+          </a-radio-group>
         </a-form-item>
         <a-form-item>
           <a-button type="primary" html-type="submit">{{ t["保存"] }}</a-button>
@@ -118,14 +130,14 @@ const watchColumn = useTranslateTable("商品字段", columns);
 const t = translate("商品字段");
 const tm = translate("商品信息");
 const tc = translate("公共模块");
-const {  rowSelection, selectedKeys, comTableConfig } =
-  useTableConfig(columns);
+const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<Field>);
 const query = ref({
   orderByColumn: "create_time",
   pageNum: 1,
   pageSize: 10,
   total: 0,
+  isAsc: "desc",
 });
 
 function getList() {
@@ -201,5 +213,3 @@ const editItem = (item: Field) => {
   };
 };
 </script>
-
-<style lang="scss" scoped></style>

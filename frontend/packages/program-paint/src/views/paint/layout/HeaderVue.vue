@@ -38,6 +38,7 @@ import { stageConfig } from "@/data/bus/stage";
 import { nanoid } from "nanoid";
 import { getUserInfo, getToken } from "@/store/modules/user/utils";
 import { useRouter } from "vue-router";
+
 /**
  * todo: 打开用户信息,如果登陆了，就显示用户信息，否则提示登陆
  *

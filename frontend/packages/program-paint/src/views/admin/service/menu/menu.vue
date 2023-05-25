@@ -24,7 +24,7 @@
         </a-radio-group>
       </template> -->
       <template #menuName="{ record }">
-        {{ tc[record.menuName] }}
+        {{ record.menuName }}
       </template>
       <template #actions="{ record }">
         <div class="flex gc-4 justify-center">

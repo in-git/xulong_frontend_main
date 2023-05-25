@@ -18,7 +18,7 @@ export class Qrcode extends BaseShape {
     constructor() {
         super(IType.QRCODE);
         this.src = ""
-        this.text = "123"
+        this.text = "1010"
         this.size = 40
         this.bgcolor = IColor.WHITE
         this.textColor = IColor.BLACK

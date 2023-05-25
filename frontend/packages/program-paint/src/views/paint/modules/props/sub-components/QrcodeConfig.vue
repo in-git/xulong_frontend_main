@@ -5,7 +5,6 @@
         <a-space class="flex justify-between px-16" fill>
           <div class="text-12 text-999 text-nowrap">{{ t["文字"] }}</div>
           <a-input
-            :options="colorList"
             v-model="currentShape.text"
             style="width: 120px"
             size="mini"
@@ -13,7 +12,7 @@
           ></a-input>
         </a-space>
         <a-space class="flex justify-between px-16" fill>
-          <div class="text-12 text-999 text-nowrap">{{ t["分辨率"] }}</div>
+          <div class="text-12 text-999 text-nowrap">{{ t["大小"] }}</div>
           <a-input-number
             :options="colorList"
             v-model="currentShape.size"

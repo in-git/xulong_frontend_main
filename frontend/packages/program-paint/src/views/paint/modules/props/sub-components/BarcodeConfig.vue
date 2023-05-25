@@ -8,7 +8,7 @@
             <a-input
               @change="changeText"
               style="width: 120px"
-              v-model.number.lazy="currentShape.text"
+              v-model.lazy="currentShape.text"
               type="text"
               size="mini"
             />

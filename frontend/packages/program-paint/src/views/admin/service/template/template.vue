@@ -118,7 +118,6 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import { useRouter } from "vue-router";
 import { getResolution, resolutionList } from "./data";
 import { columns } from "./columns";
 import { form } from "./form";
@@ -135,6 +134,7 @@ import { IQueryParams } from "@/interface/http/IAxios";
 import { listResolution } from "@/api/service/resolution/resolution";
 import { getResult } from "@/utils/form";
 import { openLink } from "@/utils/utils";
+import router from "@/router";
 const t = translate("模板模块");
 const query = ref<IQueryParams>({
   pageSize: 10,
@@ -208,16 +208,18 @@ async function delSelectItems(id: string) {
  *
  * */
 const draw = (item?: ITemplate) => {
-  if (item) openLink("/#/paint" + "?id=" + item.templateId);
-  else {
-    openLink("/#/paint");
+  if (item) {
+    router.push({
+      path: "/paint",
+      query: {
+        id: item.templateId,
+      },
+    });
+  } else {
+    router.push({
+      path: "/paint",
+    });
   }
-  // router.push({
-  //   path: "/paint",
-  //   query: {
-  //     id: item.templateId,
-  //   },
-  // });
 };
 /**
  * todo:
