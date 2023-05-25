@@ -2,21 +2,18 @@ package com.vanvov.modules.demo.controller;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
-import com.vanvov.common.constant.RedisKey;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.utils.StrUtils;
-import com.vanvov.modules.priceTag.domain.EptPriceTag;
-import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.modules.demo.service.impl.DemoService;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.LinkedList;
+import java.util.List;
 
 /**
  * @author HuangYongLang
@@ -24,16 +21,13 @@ import java.util.stream.Collectors;
  * @description
  * @date 2023/3/30
  */
-@SuppressWarnings(value = {"unchecked", "rawtypes"})
+
 @Slf4j
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 public class DemoController {
     private final MqttService mqttService;
-
-    private final RedisTemplate redisTemplate;
-
-    private final IEptPriceTagService tagService;
+    private final DemoService demoService;
 
     /**
      * @param num 基站编号
@@ -63,30 +57,9 @@ public class DemoController {
         return strings;
     }
 
-    @SuppressWarnings(value = {"unchecked"})
     @GetMapping("t_redis")
     public Object redis() {
-        Set<String> keys = redisTemplate.keys(RedisKey.TAG_COUNT_SVR + "*");
-        if (keys == null) return "[]";
-
-        Map<String, String> mMap = tagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getSoc).eq(EptPriceTag::getDeptId, 1L).isNotNull(EptPriceTag::getSoc).list().stream().collect(Collectors.toMap(t -> StrUtils.subAfterStr(t.getTagCode(), 10), t -> String.valueOf(t.getSoc().floatValue()), (v1, v2) -> v1));
-
-        List<Map<String, Object>> maps = keys.stream().map(t -> {
-            String key = t.substring(RedisKey.TAG_COUNT_SVR.length());
-            Object svr = redisTemplate.opsForValue().get(t);
-            Object value = redisTemplate.opsForValue().get(RedisKey.TAG_COUNT_RECEIVE + key);
-            if (svr == null || value == null) return null;
-            Object tm = redisTemplate.opsForHash().get(RedisKey.TAG_COUNT_SVR_TM, key);
-            Map<String, Object> obj = new LinkedHashMap<>();
-            obj.put("code", key);
-            obj.put("srv", svr);
-            obj.put("rev", value);
-
-            obj.put("soc", Optional.ofNullable(mMap.get(key)).orElse("0"));
-            obj.put("tm", tm == null ? "" : tm);
-            return obj;
-        }).filter(Objects::nonNull).sorted(Comparator.comparingInt(v -> ((Integer) v.get("rev")))).collect(Collectors.toList());
-
-        return JSON.toJSONString(maps, SerializerFeature.PrettyFormat);
+        Object redis = demoService.redis();
+        return JSON.toJSONString(redis, SerializerFeature.PrettyFormat);
     }
 }

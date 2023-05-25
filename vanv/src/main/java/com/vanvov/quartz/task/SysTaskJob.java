@@ -16,6 +16,7 @@ import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.demo.service.impl.DemoService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.resolution.domain.EptResolution;
@@ -58,7 +59,10 @@ public class SysTaskJob {
     private final IEptSendQueueService queueService;
     private final RedisCacheService redisCacheService;
     private final MqttService mqttService;
+    private final DemoService demoService;
     private final ConcurrentHashMap<String, String> mTagsCode = new ConcurrentHashMap<>();
+
+    private volatile boolean save = true;
 
     /**
      * 价签/基站在线时间小于 N分钟前为离线
@@ -252,6 +256,15 @@ public class SysTaskJob {
         String prefix = YmlUtil.getPrefix();
         if (!"epts:test:".equals(prefix)) return;
 
+        LocalDateTime now = LocalDateTime.now();
+        if (save && now.getHour() == 0) {
+            // 存储到磁盘
+            Object redis = demoService.redis();
+            FileUtils.writeFile(VanvConfig.getDownloadPath(), now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")), "txt", JSON.toJSONBytes(redis, SerializerFeature.NotWriteDefaultValue));
+            save = false;
+        } else if (now.getHour() == 1) {
+            save = true;
+        }
         EptResolution res = resolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getToRotate).eq(EptResolution::getResolutionId, id).one();
         // 读取名单
         Set<String> whitelist = redisCacheService.getObjectCache(RedisKey.TAG_LIST);

@@ -322,7 +322,7 @@ public final class ImageUtils {
             font = mFonts.get(family);
             font = font.deriveFont(fontStyle);
         } else {
-            font = new Font(DEFAULT_TEXT_FONT_FAMILY, fontStyle, fontSize);
+            font = new Font(family, fontStyle, fontSize);
         }
         Map attr = font.getAttributes();
         attr.put(TextAttribute.SIZE, fontSize);
