@@ -38,7 +38,6 @@ export class Qrcode extends BaseShape {
 export class DQrcode extends Qrcode {
     constructor() {
         super()
-        this.text=""
         this.type = IType.DQRCODE
     }
 }
