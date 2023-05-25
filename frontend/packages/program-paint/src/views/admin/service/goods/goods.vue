@@ -47,12 +47,14 @@
     >
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
-          <InDelete @ok="delByIds(record.goodsId)" shape="circle" size="mini">
-            <IconDelete />
-          </InDelete>
+
           <a-button shape="circle" size="mini" @click="editItem(record)">
             <IconEdit />
           </a-button>
+
+          <InDelete @ok="delByIds(record.goodsId)" shape="circle" size="mini">
+            <IconDelete />
+          </InDelete>
         </div>
       </template>
     </a-table>

@@ -59,6 +59,8 @@ const setbackgroundColor = async (color: any) => {
   var qrimage = await preview();
   currentShape.value.src = qrimage.data;
 };
+
+
 const setLineColor = async (color: any) => {
   currentShape.value.textColor = color;
   var qrimage = await preview();
@@ -71,7 +73,7 @@ async function changeText() {
 
 const preview = async () => {
   return await previewQrCode({
-    text:  currentShape.value.text,
+    text: currentShape.value.text,
     /* 二维码的大小 */
     size: currentShape.value.size,
     bgcolor: currentShape.value.bgcolor,

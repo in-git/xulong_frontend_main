@@ -14,11 +14,7 @@
         />
       </a-form-item>
       <!--  -->
-      <a-form-item
-        field="retailPrice"
-        :rules="{ required: true, message: tc['校验失败'] }"
-        :label="t['零售价']"
-      >
+      <a-form-item field="retailPrice" :label="t['零售价']">
         <a-input-number
           allow-clear
           :max-length="18"
@@ -27,11 +23,7 @@
         />
       </a-form-item>
       <!--  -->
-      <a-form-item
-        field="memberPrice"
-        :rules="{ required: true, message: tc['校验失败'] }"
-        :label="t['会员价']"
-      >
+      <a-form-item field="memberPrice" :label="t['会员价']">
         <a-input-number
           allow-clear
           :max-length="18"
@@ -40,11 +32,7 @@
         />
       </a-form-item>
       <!--  -->
-      <a-form-item
-        field="salePrice"
-        :rules="{ required: true, message: tc['校验失败'] }"
-        :label="t['促销价']"
-      >
+      <a-form-item field="salePrice" :label="t['促销价']">
         <a-input-number
           allow-clear
           :max-length="18"
@@ -53,28 +41,15 @@
         />
       </a-form-item>
       <!--  -->
-      <a-form-item
-        field="qrcodeUrl"
-        :rules="{ required: true, message: tc['校验失败'] }"
-        :label="t['二维码']"
-      >
+      <a-form-item field="qrcodeUrl" :label="t['二维码']">
         <a-input allow-clear v-model="form.qrcodeUrl" show-word-limit />
       </a-form-item>
       <!--  -->
-      <a-form-item
-        field="barCode"
-        :rules="{ required: true, message: tc['条形码'] }"
-        :label="t['条形码']"
-      >
+      <a-form-item field="barCode" :label="t['条形码']">
         <a-input allow-clear v-model="form.barCode" show-word-limit />
       </a-form-item>
-
       <!--  -->
-      <a-form-item
-        field="salesUnit"
-        :rules="{ required: true, message: tc['校验失败'] }"
-        :label="t['计价单位']"
-      >
+      <a-form-item field="salesUnit" :label="t['计价单位']">
         <a-input
           allow-clear
           :max-length="18"
@@ -89,14 +64,14 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { form } from "./form";
+import { ref } from "vue";
 
 const t = translate("商品信息");
 const tc = translate("公共模块");
 
-/**
- * todo:
- *
- * */
+const goodsName = ref({
+  message: "",
+});
 const updateItem = () => {};
 </script>
 

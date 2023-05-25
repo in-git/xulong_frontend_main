@@ -19,7 +19,6 @@ export const form = ref<Goods & { modal: boolean }>({
   createTime: "",
   expands: {} as any,
 });
-
 export const keywordOptions = [
   {
     label: t.value["商品名称"],

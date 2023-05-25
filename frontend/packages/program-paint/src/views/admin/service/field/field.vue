@@ -124,7 +124,7 @@ import {
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { form } from "./form";
 import { Field } from "@/api/service/field/type";
-import { resetForm } from "@/utils/form";
+import { getResult, resetForm } from "@/utils/form";
 import { getBoolean } from "@/data/system/status";
 const watchColumn = useTranslateTable("商品字段", columns);
 const t = translate("商品字段");
@@ -154,18 +154,15 @@ function pageChange(index: number) {
   getList();
 }
 
-function delByIds(id: string) {
+async function delByIds(id: string) {
   let ids = [];
   if (id) {
     ids = [id];
   } else {
     ids = selectedKeys.value;
   }
-  delField(ids).then((res) => {
-    if (res.code === 200) {
-      success(res.msg);
-    }
-  });
+  const result = await delField(ids);
+  getResult(result, getList, form.value);
 }
 /**
  * todo: 获取状态

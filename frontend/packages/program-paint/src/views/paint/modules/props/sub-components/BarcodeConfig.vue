@@ -39,7 +39,7 @@
             <a-select
               size="mini"
               :options="colorList"
-              v-model="currentShape.lineColor"
+              v-model="currentShape.textColor"
               style="width: 120px"
               :field-names="{ label: 'title' }"
               @change="changeTextColor"

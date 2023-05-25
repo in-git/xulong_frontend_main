@@ -4,7 +4,7 @@
       <a-form size="mini" :model="form" auto-label-width>
         <a-form-item
           field="goodsName"
-          :rules="{ required: true, message: tc['校验失败'] }"
+          :rules="{  message: tc['校验失败'] }"
           :label="item.fieldName"
           v-for="item in form.expands"
         >
@@ -23,7 +23,6 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { form } from "./form";
-const t = translate("商品信息");
 const tc = translate("公共模块");
 </script>
 
