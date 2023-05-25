@@ -23,7 +23,7 @@
           @change="getVersionList"
           :options="ratioList"
           v-model="upgrade.resolution"
-          :placeholder="t['价签分辨率']"
+          :placeholder="t['价签尺寸']"
         >
         </a-select>
         <div>

@@ -21,7 +21,7 @@ export const columns: Array<TableColumnData> = [
   //   dataIndex: "scale",
   // },
   {
-    title: "价签分辨率",
+    title: "价签尺寸",
     dataIndex: "resolutionDesc",
   },
   {

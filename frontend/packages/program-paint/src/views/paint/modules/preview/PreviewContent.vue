@@ -54,7 +54,7 @@ const save = async () => {
   };
   const result = await saveTpl(params);
   if (result.code === 200) {
-    stageConfig.value.id=result.data.templateId
+    stageConfig.value.id = result.data.templateId;
     Message.success(result.msg);
   }
   /* 添加 */

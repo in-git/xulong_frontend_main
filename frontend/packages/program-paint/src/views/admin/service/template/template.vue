@@ -14,7 +14,7 @@
           <template #content>
             <a-space fill direction="vertical">
               <div class="flex align-center gc-4">
-                <div class="text-nowrap">{{ t["价签分辨率"] }}</div>
+                <div class="text-nowrap">{{ t["价签尺寸"] }}</div>
                 <a-select
                   style="width: 120px"
                   :options="ratioList"
@@ -63,6 +63,7 @@
       <template #index="{ rowIndex }">
         <span>{{ rowIndex + 1 }}</span>
       </template>
+      <template #tooltip> </template>
       <template #imgSrc="{ record }">
         <a-image :width="100" :height="45" :src="record.imgSrc" />
       </template>
@@ -98,7 +99,7 @@
         <a-form-item field="templateColor" :label="t['模板颜色']">
           <a-input :model-value="t[form.templateColor]" :disabled="true" />
         </a-form-item>
-        <a-form-item field="name" :label="t['价签分辨率']">
+        <a-form-item field="name" :label="t['价签尺寸']">
           <a-select v-model="form.templateResolution">
             <a-option v-for="item in resolutionList" :value="item.value">
               {{ item.label }}
@@ -135,7 +136,6 @@ import { listResolution } from "@/api/service/resolution/resolution";
 import { getResult } from "@/utils/form";
 import { openLink } from "@/utils/utils";
 const t = translate("模板模块");
-const router = useRouter();
 const query = ref<IQueryParams>({
   pageSize: 10,
   pageNum: 1,
@@ -231,6 +231,7 @@ const resetQuery = () => {
     templateResolution: "",
     total: 0,
     orderByColumn: "create_time",
+    isAsc: "desc",
   };
   getList();
 };

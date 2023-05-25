@@ -1,10 +1,6 @@
 <template>
   <ul class="icon-list gc-4 flex flex-1">
-    <li
-      class="inline-flex flex-s"
-      v-for="item in iconList"
-      @click="item.event"
-    >
+    <li class="inline-flex flex-s" v-for="item in iconList" @click="item.event">
       <a-tooltip :content="item.desc">
         <i :class="['bi', `bi-${item.icon}`]"></i>
       </a-tooltip>
@@ -13,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps({
+defineProps({
   iconList: Array as any,
   bg: {
     type: String,

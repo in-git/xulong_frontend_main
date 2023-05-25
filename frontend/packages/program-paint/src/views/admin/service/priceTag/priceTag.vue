@@ -147,7 +147,7 @@
         <a-form-item
           field="tagResolution"
           :rules="{ required: true, message: tc['校验失败'] }"
-          :label="t['价签分辨率']"
+          :label="t['价签尺寸']"
         >
           <a-select
             :options="ratioList"
@@ -230,7 +230,7 @@ const query = ref({
   total: 0,
 });
 
-/* 价签分辨率列表 */
+/* 价签尺寸列表 */
 listResolution().then((res) => {
   ratioList.value = res.rows.map((item) => {
     return {

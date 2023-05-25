@@ -7,7 +7,7 @@
       <template #content>
         <a-space style="width: 400px" fill direction="vertical" size="medium">
           <a-row :align="'center'">
-            <a-col :span="8"> {{ t["价签分辨率"] }} </a-col>
+            <a-col :span="8"> {{ t["价签尺寸"] }} </a-col>
             <a-col :span="16" class="flex">
               <a-select
                 v-model="queryConfig.tagResolution"
