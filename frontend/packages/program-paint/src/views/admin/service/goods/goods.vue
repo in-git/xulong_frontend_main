@@ -32,13 +32,12 @@
       v-bind="comTableConfig"
       page-position="bottom"
       :bordered="{ cell: true }"
-      style="height: 720px"
+      :scroll="{ x: '160%', y: '720px' }"
       :columns="watchColumn"
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
-      :scroll="{ x: '120%' }"
       row-key="goodsId"
       :pagination="{
         pageSize: query.pageSize,
@@ -97,7 +96,7 @@ import { Goods } from "@/api/service/goods/types";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import StaticForm from "./static-form.vue";
 import ExtendsForm from "./extends-form.vue";
-import { form, keywordOptions, orderOptions } from "./form";
+import { form, orderOptions } from "./form";
 import { getResult, resetForm } from "@/utils/form";
 import GlobalFilter from "../../components/GlobalFilter.vue";
 const watchColumn = useTranslateTable("商品信息", columns);

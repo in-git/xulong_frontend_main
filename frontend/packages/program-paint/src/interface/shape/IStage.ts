@@ -68,7 +68,7 @@ export interface IStage {
   deviceColor: IDeviceColor;
   /* 模板名 */
   name: string;
-  /* 价签尺寸ID */
+  /* 价签分辨率ID */
   templateResolution: string;
   /* 如果存服务器上加载,则会填写这个字段 */
   templateId: string;

@@ -20,7 +20,7 @@ export default function translate(module: string): any {
 }
 export function useTranslateTable(
   module: string,
-  columns: Array<TableColumnData>
+  columns: Array<any>
 ) {
   const t = translate(module);
   const _columns_ = ref();
@@ -30,7 +30,6 @@ export function useTranslateTable(
       _columns_.value = columns.map((item): TableColumnData => {
         const title = t.value[item.title as string];
         return {
-          fixed: "left",
           ellipsis: true,
           tooltip: true,
           align: "center",
@@ -38,6 +37,7 @@ export function useTranslateTable(
           dataIndex: item.dataIndex,
           slotName: item.dataIndex,
           title,
+          width:100
         };
       });
     },

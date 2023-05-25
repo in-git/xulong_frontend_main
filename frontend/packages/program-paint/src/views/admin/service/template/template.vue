@@ -182,9 +182,7 @@ onMounted(() => {
 
 /* 添加新的模板 */
 function addNew() {
-  router.push({
-    path: "/paint",
-  });
+  draw();
 }
 
 /* 保存或者更新 */
@@ -205,18 +203,15 @@ async function delSelectItems(id: string) {
   getResult(result, getList, form.value);
 }
 
-function success() {
-  Message.info("Success");
-  selectedKeys.value = [];
-  getList();
-}
-
 /**
  * todo:
  *
  * */
-const draw = (item: ITemplate) => {
-  openLink("/#/paint" + "?id=" + item.templateId);
+const draw = (item?: ITemplate) => {
+  if (item) openLink("/#/paint" + "?id=" + item.templateId);
+  else {
+    openLink("/#/paint");
+  }
   // router.push({
   //   path: "/paint",
   //   query: {

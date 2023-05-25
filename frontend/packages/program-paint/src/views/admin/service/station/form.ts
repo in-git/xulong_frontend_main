@@ -7,10 +7,17 @@ export const columns = [
   { title: "信号范围内价签", dataIndex: "rangeTag" },
   { title: "发送次数", dataIndex: "sendTimes" },
   { title: "基站IP", dataIndex: "stationIp" },
+  { title: "版本", dataIndex: "fwVersion" },
   { title: "基站ID", dataIndex: "stationId" },
   { title: "MAC地址", dataIndex: "mac" },
   { title: "创建时间", dataIndex: "createTime" },
-  { title: "操作", dataIndex: "optional", slotName: "optional" },
+  {
+    title: "操作",
+    dataIndex: "optional",
+    slotName: "optional",
+    fixed: "right",
+    width: 200,
+  },
 ];
 /* 表单元素 */
 export const form = ref<Station & { model: boolean }>({
