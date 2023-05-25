@@ -259,8 +259,10 @@ public class SysTaskJob {
         LocalDateTime now = LocalDateTime.now();
         if (save && now.getHour() == 0) {
             // 存储到磁盘
-            Object redis = demoService.redis();
-            FileUtils.writeFile(VanvConfig.getDownloadPath(), now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")), "txt", JSON.toJSONBytes(redis, SerializerFeature.NotWriteDefaultValue));
+            byte[] redis = demoService.redis();
+            if (redis.length > 0) {
+                FileUtils.writeFile(VanvConfig.getDownloadPath(), now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")), "txt", redis);
+            }
             save = false;
         } else if (now.getHour() == 1) {
             save = true;

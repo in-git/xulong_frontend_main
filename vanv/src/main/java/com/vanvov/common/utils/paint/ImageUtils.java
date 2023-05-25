@@ -217,7 +217,7 @@ public final class ImageUtils {
      */
     public static BufferedImage drawQRCode(@NotNull(message = "qrcode json unable null") EptAttribute attribute) throws WriterException {
         String context = attribute.getText();
-        context = StringUtils.isBlank(context) ? "http://www.xl-scan.cn/" : context;
+        if (context == null || context.length() == 0) return null;
         return drawQRCode(context, attribute.getWidth(), attribute.getHeight(), attribute.getMargin(), str2color(attribute.getTextColor()), str2color(attribute.getBgColor()));
     }
 
@@ -250,8 +250,13 @@ public final class ImageUtils {
      * @param attribute 条码属性
      */
     public static BufferedImage drawBarCode(@NotNull(message = "bar_code json unable null") EptAttribute attribute) throws WriterException {
-        String barText = Optional.ofNullable(attribute.getText()).filter(t -> Pattern.compile("\\w+").matcher(t).matches()).orElse("D0C0");
-        return drawBarCode(barText, attribute.getWidth(), attribute.getHeight(), attribute.getMargin(), str2color(attribute.getTextColor()), str2color(attribute.getBgColor()));
+        String text = attribute.getText();
+        if (text == null || text.length() == 0) return null;
+        if (!Pattern.compile("\\w+").matcher(text).matches()) {
+            log.error("输入的条码不符合规范 {}", text);
+            return null;
+        }
+        return drawBarCode(text, attribute.getWidth(), attribute.getHeight(), attribute.getMargin(), str2color(attribute.getTextColor()), str2color(attribute.getBgColor()));
     }
 
     /**

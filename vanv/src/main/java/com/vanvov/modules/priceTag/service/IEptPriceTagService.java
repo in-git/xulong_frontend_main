@@ -1,10 +1,12 @@
 package com.vanvov.modules.priceTag.service;
 
+import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.resolution.domain.EptResolution;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
@@ -49,4 +51,12 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      * @param t 参数集
      */
     List<Map<String, Object>> powerState(EptPriceTag t);
+
+    /**
+     * 解绑
+     *
+     * @param column       模版或商品ID
+     * @param serializable 关联的ID
+     */
+    void refObject(SFunction<EptPriceTag, ?> column, Serializable[] serializable);
 }

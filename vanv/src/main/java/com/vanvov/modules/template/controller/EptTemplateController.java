@@ -16,6 +16,8 @@ import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
@@ -52,11 +54,9 @@ import java.util.stream.Collectors;
 @RequestMapping("/template/template")
 public class EptTemplateController {
     private final IEptTemplateService iEptTemplateService;
-
+    private final IEptPriceTagService iEptPriceTagService;
     private final RedisCacheService redisCacheService;
-
     private final ScheduledExecutorService executorService;
-
     private final IModuleService iModuleService;
 
     /**
@@ -144,6 +144,8 @@ public class EptTemplateController {
         }
         Set<String> strings = Arrays.stream(templateIds).map(t -> RedisKey.TEMPLATE_CACHE + t).collect(Collectors.toSet());
         System.out.println("delete redis cache size: " + redisCacheService.deleteObject(strings));
+        // 解绑
+        iEptPriceTagService.refObject(EptPriceTag::getTemplateId, templateIds);
         return "template deleted";
     }
 
@@ -218,7 +220,7 @@ public class EptTemplateController {
 
     @GenParamValue
     @SuccessHandle
-    @ApiOperation("公共模版列表")
+    @ApiOperation("复制列表")
     @PreAuthorize("@ss.hasPermi('template:template:list')")
     @GetMapping("copyList")
     public Object cTemplateList(EptTemplateVo param) {

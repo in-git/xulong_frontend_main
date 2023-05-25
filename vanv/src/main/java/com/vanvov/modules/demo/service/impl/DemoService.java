@@ -28,9 +28,9 @@ public class DemoService {
 
     private final IEptPriceTagService tagService;
 
-    public Object redis() {
+    public byte[] redis() {
         Set<String> keys = redisTemplate.keys(RedisKey.TAG_COUNT_SVR + "*");
-        if (keys == null) return "[]";
+        if (keys == null) return new byte[0];
 
         Map<String, String> mMap = tagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getSoc).eq(EptPriceTag::getDeptId, 1L).isNotNull(EptPriceTag::getSoc).list().stream().collect(Collectors.toMap(t -> StrUtils.subAfterStr(t.getTagCode(), 10), t -> String.valueOf(t.getSoc().floatValue()), (v1, v2) -> v1));
 
@@ -51,7 +51,7 @@ public class DemoService {
             obj.put("tm", tm);
             return obj;
         }).filter(Objects::nonNull).sorted(Comparator.comparingInt(v -> ((Integer) v.get("rev")))).collect(Collectors.toList());
-
-        return JSON.toJSONString(maps, SerializerFeature.PrettyFormat);
+        // 返回byte
+        return JSON.toJSONBytes(maps, SerializerFeature.NotWriteDefaultValue);
     }
 }

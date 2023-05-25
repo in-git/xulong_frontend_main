@@ -113,6 +113,8 @@ public class EptGoodsFieldController {
             if (!iEptGoodsFieldService.removeByIds(fields.stream().map(EptGoodsField::getFieldId).collect(Collectors.toSet()))) {
                 throw new CustomException("commodity attribute delete failed");
             }
+            // 删除关联的数据
+            iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().in(EptGoodsExpand::getFieldId, Arrays.asList(fieldIds)));
             return "drop fields " + fields.size() + " rows!";
         }
         return "can't drop fields!please check they allow delete!";
@@ -126,10 +128,6 @@ public class EptGoodsFieldController {
     @PreAuthorize("@ss.hasPermi('goods:field:edit')")
     @PutMapping("/changeStatus")
     public Object changeStatus(@Validated @RequestBody EptGoodsField obj) {
-        //当停用时,删除所有使用此字段的值
-        if ("1".equals(obj.getStatus())) {
-            iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getFieldId, obj.getFieldId()));
-        }
         return iEptGoodsFieldService.lambdaUpdate().set(EptGoodsField::getStatus, obj.getStatus()).eq(EptGoodsField::getFieldId, obj.getFieldId()).update();
     }
 
@@ -143,6 +141,6 @@ public class EptGoodsFieldController {
     @PreAuthorize("@ss.hasPermi('goods:field:edit')")
     @GetMapping("/verifyFieldCode")
     public Object exist(@Validated EptGoodsFieldVo vo) {
-        return iEptGoodsFieldService.lambdaQuery().eq(EptGoodsField::getDeptId, vo.getDeptId()).eq(EptGoodsField::getFieldCode, vo.getFieldCode()).count() > 0;
+        return iEptGoodsFieldService.lambdaQuery().ne(vo.getFieldId() != null, EptGoodsField::getFieldId, vo.getFieldId()).eq(EptGoodsField::getDeptId, vo.getDeptId()).eq(EptGoodsField::getFieldCode, vo.getFieldCode()).count() > 0;
     }
 }

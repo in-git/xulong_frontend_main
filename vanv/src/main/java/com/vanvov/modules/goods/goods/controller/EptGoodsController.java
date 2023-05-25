@@ -23,6 +23,7 @@ import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
 import com.vanvov.modules.goods.goods.vo.EptGoodsPriceUpdate;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -37,6 +38,7 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.Serializable;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -53,13 +55,10 @@ import java.util.stream.Collectors;
 @RequestMapping("/goods/goods")
 public class EptGoodsController {
     private final IEptGoodsService iEptGoodsService;
-
     private final IEptGoodsFieldService iEptGoodsFieldService;
-
     private final IEptGoodsExpandService iEptGoodsExpandService;
-
+    private final IEptPriceTagService iEptPriceTagService;
     private final TokenService tokenService;
-
     private final IModuleService iModuleService;
 
     /**
@@ -169,8 +168,10 @@ public class EptGoodsController {
         if (!iEptGoodsService.removeByIds(Arrays.asList(goodsIds))) {
             throw new CustomException("commodity delete failed");
         }
-        // 删除拓展属性值
+        // 删除其他属性值
         iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().in(EptGoodsExpand::getGoodsId, Arrays.asList(goodsIds)));
+        // 解绑
+        iEptPriceTagService.refObject(EptPriceTag::getGoodsId, goodsIds);
         return "commodity deleted";
     }
 
@@ -191,12 +192,12 @@ public class EptGoodsController {
     /**
      * 验证条形码唯一
      */
-    @SuccessHandle
+    @GenParamValue(scope = true)
     @ApiOperation("验证条形码唯一")
     @PreAuthorize("@ss.hasPermi('goods:goods:edit')")
     @GetMapping("/verifyBarCode")
-    public Object verifyBarCode(EptGoods obj) {
-        LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<EptGoods>().ne(obj.getGoodsId() != null, EptGoods::getGoodsId, obj.getGoodsId()).eq(EptGoods::getBarCode, obj.getBarCode());
+    public Object exist(EptGoods obj) {
+        LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<EptGoods>().ne(obj.getGoodsId() != null, EptGoods::getGoodsId, obj.getGoodsId()).eq(EptGoods::getDeptId, obj.getDeptId()).eq(EptGoods::getBarCode, obj.getBarCode());
         return iEptGoodsService.count(wrapper) > 0;
     }
 
@@ -312,8 +313,10 @@ public class EptGoodsController {
         if (!iEptGoodsService.removeByIds(goodsIds)) {
             return new ArrayList<>();
         }
-        // 删除拓展属性值
+        // 删除其他属性值
         iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().in(EptGoodsExpand::getGoodsId, goodsIds));
+        // 解绑
+        iEptPriceTagService.refObject(EptPriceTag::getGoodsId, goodsIds.toArray(Serializable[]::new));
         return goodsIds;
     }
 }

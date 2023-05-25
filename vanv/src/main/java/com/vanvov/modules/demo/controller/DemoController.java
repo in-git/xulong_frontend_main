@@ -59,7 +59,6 @@ public class DemoController {
 
     @GetMapping("t_redis")
     public Object redis() {
-        Object redis = demoService.redis();
-        return JSON.toJSONString(redis, SerializerFeature.PrettyFormat);
+        return JSON.toJSONString(demoService.redis(), SerializerFeature.PrettyFormat);
     }
 }

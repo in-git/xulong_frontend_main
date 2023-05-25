@@ -1,6 +1,8 @@
 package com.vanvov.modules.priceTag.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -33,6 +35,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -258,5 +261,18 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             }).collect(Collectors.toList());
         }
         return new ArrayList<>();
+    }
+
+    /**
+     * @param column       模版或商品ID
+     * @param serializable 关联的ID
+     */
+    @Override
+    public void refObject(SFunction<EptPriceTag, ?> column, Serializable[] serializable) {
+        if (serializable == null || serializable.length == 0) return;
+        LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
+        // 置空解绑
+        wrapper.set(column, null).eq(serializable.length == 1, column, serializable[0]).in(serializable.length > 1, column, Arrays.asList(serializable));
+        update(wrapper);
     }
 }
