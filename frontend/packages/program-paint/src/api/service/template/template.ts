@@ -54,7 +54,7 @@ export function saveTpl(data:{
 }
 
 // 修改模板管理
-export function updateTemplate(data:ITemplate):Promise<ITableResponse<ITemplate>> {
+export function updateTemplate(data:ITemplate):Promise<IResponse<any>> {
   return http.request({
     url: "/template/template",
     method: "put",

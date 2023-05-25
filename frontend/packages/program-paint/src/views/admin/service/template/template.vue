@@ -106,7 +106,7 @@
           </a-select>
         </a-form-item>
         <a-form-item>
-          <a-button long type="primary" html-type="submit">
+          <a-button type="primary" html-type="submit" size="small">
             {{ t["保存"] }}
           </a-button>
         </a-form-item>
@@ -133,6 +133,7 @@ import { ITemplate } from "@/api/service/template/types";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { listResolution } from "@/api/service/resolution/resolution";
 import { getResult } from "@/utils/form";
+import { openLink } from "@/utils/utils";
 const t = translate("模板模块");
 const router = useRouter();
 const query = ref<IQueryParams>({
@@ -142,6 +143,7 @@ const query = ref<IQueryParams>({
   templateResolution: "",
   total: 0,
   orderByColumn: "create_time",
+  isAsc: "desc",
 });
 const tableData = ref();
 const modelBox = ref(false);
@@ -186,13 +188,9 @@ function addNew() {
 }
 
 /* 保存或者更新 */
-function saveOrUpdate() {
-  updateTemplate(form.value).then((res) => {
-    if (res.code === 200) {
-      modelBox.value = false;
-      success();
-    }
-  });
+async function saveOrUpdate() {
+  const result = await updateTemplate(form.value);
+  getResult(result, getList, form.value);
 }
 
 /* 删除选中的项目 */
@@ -218,12 +216,13 @@ function success() {
  *
  * */
 const draw = (item: ITemplate) => {
-  router.push({
-    path: "/paint",
-    query: {
-      id: item.templateId,
-    },
-  });
+  openLink("/#/paint" + "?id=" + item.templateId);
+  // router.push({
+  //   path: "/paint",
+  //   query: {
+  //     id: item.templateId,
+  //   },
+  // });
 };
 /**
  * todo:
