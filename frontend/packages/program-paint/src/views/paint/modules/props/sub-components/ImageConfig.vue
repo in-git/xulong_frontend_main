@@ -46,7 +46,7 @@ import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
-const isDithered = ref('1');
+const isDithered = ref('0');
 const src = ref();
 const t = translate("模板模块");
 const isRotate = ref(false);
