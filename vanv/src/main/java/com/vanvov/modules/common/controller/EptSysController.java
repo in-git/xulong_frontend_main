@@ -256,6 +256,13 @@ public class EptSysController {
         return list;
     }
 
+    @SuccessHandle
+    @GetMapping("redirect")
+    public Object redirect() {
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        return "http://sunlux.cn/#/login?token=" + tokenService.createToken(loginUser);
+    }
+
     /**
      * @param keyword 键
      */
