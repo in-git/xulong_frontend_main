@@ -232,6 +232,7 @@ public class ModuleServiceImpl implements IModuleService {
                 case "d-barcode":
                     Object barCode = obj.get("barCode");
                     if (barCode == null || "".equals(barCode)) {
+                        attribute.setText(null);
                         continue;
                     }
                     attribute.setText((String) barCode);
@@ -239,6 +240,7 @@ public class ModuleServiceImpl implements IModuleService {
                 case "d-qrcode":
                     Object qrcodeUrl = obj.get("qrcodeUrl");
                     if (qrcodeUrl == null || "".equals(qrcodeUrl)) {
+                        attribute.setText(null);
                         continue;
                     }
                     attribute.setText((String) qrcodeUrl);
