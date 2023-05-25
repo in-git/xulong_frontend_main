@@ -13,10 +13,10 @@
         <div class="justify-between flex">
           <div class="text-999 text-12">{{ t["抖动"] }}</div>
           <a-radio-group @change="setImageisDithered" v-model="isDithered">
-            <a-radio value="0">
+            <a-radio :value="false">
               <span class="text-12 text-999">{{ t["原图"] }}</span>
             </a-radio>
-            <a-radio value="1">
+            <a-radio :value="true">
               <span class="text-12 text-999">{{ t["抖动"] }}</span>
             </a-radio>
           </a-radio-group>
@@ -30,7 +30,7 @@
           ></a-switch>
         </div> -->
         <div class="justify-between flex align-center">
-          <div class="text-999 text-12">{{ t['删除图片'] }}</div>
+          <div class="text-999 text-12">{{ t["删除图片"] }}</div>
           <a-button shape="circle" size="mini" @click="deleteImage">
             <icon-delete />
           </a-button>
@@ -46,7 +46,7 @@ import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
-const isDithered = ref('0');
+const isDithered = ref(false);
 const src = ref();
 const t = translate("模板模块");
 const isRotate = ref(false);
@@ -63,7 +63,7 @@ const setSrc = () => {
  *
  * */
 const setImageisDithered = async () => {
-  if (isDithered.value==='1' ) {
+  if (isDithered.value) {
     var image = await dithered({
       color: stageConfig.value.deviceColor,
       height: currentShape.value.h,

@@ -26,12 +26,12 @@
         ></x-icon>
       </div>
       <div class="px-16 image my-4 flex flex-s">
-        <img :src="templateInfoConfig.image"  />
+        <img :src="templateInfoConfig.image" />
       </div>
       <hr />
       <div class="px-16 actions flex justify-right">
         <x-button primary @click="editTemplate">
-          <IconEdit/>
+          <IconEdit />
         </x-button>
       </div>
     </div>
@@ -55,6 +55,7 @@ const editTemplate = () => {
     stageConfig.value = stage;
     templateInfoConfig.show = false;
     stageConfig.value.id = templateInfoConfig.info.templateId;
+    stageConfig.value.name = templateInfoConfig.title;
   } catch (error) {
     console.log("出了点错", error);
   }
