@@ -83,7 +83,7 @@
 import { getCodeImg } from "@/api/login";
 import Cookies from "js-cookie";
 import { encrypt, decrypt } from "@/utils/jsencrypt";
-
+import { setToken } from "@/utils/auth";
 export default {
   name: "Login",
   data() {
@@ -128,6 +128,11 @@ export default {
   created() {
     // this.getCode();
     this.getCookie();
+    console.log(this.$route.query.token);
+    if (this.$route.query.token) {
+      setToken(this.$route.query.token)
+      this.$router.push({ path: this.redirect || "/" }).catch(() => {});
+    }
   },
   methods: {
     getCode() {
