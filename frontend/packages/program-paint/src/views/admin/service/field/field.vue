@@ -12,7 +12,11 @@
           <template #content>
             <div class="flex">
               <div>在线</div>
-              <a-radio-group size="small" v-model="query.status" @change="getList">
+              <a-radio-group
+                size="small"
+                v-model="query.status"
+                @change="getList"
+              >
                 <a-radio value="">所有</a-radio>
                 <a-radio value="0">正常</a-radio>
                 <a-radio value="1">停用</a-radio>
@@ -26,6 +30,9 @@
           size="mini"
           @search="getList"
         ></a-input-search>
+        <a-button size="mini" status="danger" @click="resetQuery">
+          <IconRefresh />
+        </a-button>
       </div>
       <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
     </div>
@@ -121,7 +128,7 @@
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['使用状态']"
         >
-          <a-radio-group v-model="form.status" >
+          <a-radio-group v-model="form.status">
             <a-radio value="0">是</a-radio>
             <a-radio value="1">否</a-radio>
           </a-radio-group>
@@ -227,7 +234,22 @@ const submit = async (validate: any) => {
     }
   }
 };
-
+/**
+ * todo:重置筛选
+ *
+ * */
+const resetQuery = () => {
+  query.value = {
+    orderByColumn: "create_time",
+    pageNum: 1,
+    pageSize: 10,
+    total: 0,
+    isAsc: "desc",
+    status: "",
+    fieldName: "",
+  };
+  selectedKeys.value = [];
+};
 /**
  * todo: 编辑
  *

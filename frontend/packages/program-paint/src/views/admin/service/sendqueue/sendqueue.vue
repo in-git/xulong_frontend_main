@@ -2,17 +2,18 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div></div>
-      <div class="flex">
-        <a-button @click="resetQuery">
-          <IconRefresh />
-        </a-button>
+      <div class="flex gc-4">
         <a-input-search
           search-button
+          size="mini"
           v-model="query.tagCode"
           @click="getList"
           @keydown.enter="getList"
           :placeholder="t['价签编码']"
         />
+        <a-button size="mini" @click="resetQuery" status="danger">
+          <IconRefresh />
+        </a-button>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -98,7 +99,7 @@ const resetQuery = () => {
     pageSize: 10,
     total: 10,
   };
-  getList()
+  getList();
 };
 </script>
 

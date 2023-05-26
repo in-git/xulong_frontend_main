@@ -33,7 +33,7 @@
           search-button
           @search="getList"
         ></a-input-search>
-        <a-button size="mini" @click="resetQuery">
+        <a-button size="mini" status="danger" @click="resetQuery">
           <IconRefresh />
         </a-button>
       </div>

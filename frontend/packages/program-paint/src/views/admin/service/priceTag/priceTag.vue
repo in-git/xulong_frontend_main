@@ -20,7 +20,7 @@
           size="mini"
         ></a-input-search>
         <!-- 过滤 -->
-        <a-button status="danger" size="mini" @click="resetQuery">
+        <a-button size="mini" status="danger" @click="resetQuery">
           <IconRefresh />
         </a-button>
       </div>
@@ -71,7 +71,7 @@
       <template #soc="{ record }">
         <a-progress
           :percent="record.soc / 100"
-          size="mini"
+          size="small"
           type="circle"
         ></a-progress>
       </template>

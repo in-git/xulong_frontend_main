@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button type="primary" @click="newItem">{{ tc["新增"] }}</a-button>
+        <a-button size="mini" type="primary" @click="newItem">{{ tc["新增"] }}</a-button>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
