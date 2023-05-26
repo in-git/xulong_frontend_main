@@ -12,7 +12,7 @@
           <template #content>
             <div class="flex">
               <div>在线</div>
-              <a-radio-group v-model="query.status" @change="getList">
+              <a-radio-group size="small" v-model="query.status" @change="getList">
                 <a-radio value="">所有</a-radio>
                 <a-radio value="0">正常</a-radio>
                 <a-radio value="1">停用</a-radio>

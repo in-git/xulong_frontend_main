@@ -6,7 +6,7 @@
           {{ t["新增"] }}
         </a-button>
       </div>
-      <div class="flex">
+      <div class="flex gc-4">
         <a-popover trigger="click" position="bl">
           <a-button size="mini">
             <IconFilter></IconFilter>

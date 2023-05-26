@@ -7,7 +7,7 @@
         </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
       </div>
-      <div class="flex align-center">
+      <div class="flex align-center gc-4">
         <tag-filter
           @ok="getList"
           :ratio-list="ratioList"
