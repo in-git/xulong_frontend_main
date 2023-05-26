@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button size="small" type="primary" @click="openModal">
+        <a-button size="mini" type="primary" @click="openModal">
           {{ t["新增"] }}
         </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
@@ -17,10 +17,10 @@
           v-model="query.tagCode"
           @search="getList"
           search-button
-          size="small"
+          size="mini"
         ></a-input-search>
         <!-- 过滤 -->
-        <a-button status="danger" size="small" @click="resetQuery">
+        <a-button status="danger" size="mini" @click="resetQuery">
           <IconRefresh />
         </a-button>
       </div>
@@ -60,14 +60,14 @@
       <template #rssi="{ record }">
         <a-progress
           :percent="record.rssi / 100"
-          size="small"
+          size="mini"
           type="circle"
         ></a-progress>
       </template>
       <template #soc="{ record }">
         <a-progress
           :percent="record.soc / 100"
-          size="small"
+          size="mini"
           type="circle"
         ></a-progress>
       </template>

@@ -2,13 +2,13 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button size="small" @click="addNew" type="primary">
+        <a-button size="mini" @click="addNew" type="primary">
           {{ t["新增"] }}
         </a-button>
       </div>
       <div class="flex">
         <a-popover trigger="click" position="bottom">
-          <a-button size="small">
+          <a-button size="mini">
             <IconFilter></IconFilter>
           </a-button>
           <template #content>
@@ -28,12 +28,12 @@
         </a-popover>
 
         <a-input-search
-          size="small"
+          size="mini"
           v-model="query.templateName"
           search-button
           @search="getList"
         ></a-input-search>
-        <a-button size="small" @click="resetQuery">
+        <a-button size="mini" @click="resetQuery">
           <IconRefresh />
         </a-button>
       </div>
@@ -42,6 +42,7 @@
     </div>
     <a-divider />
     <a-table
+      size="small"
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="watchColumn"
@@ -107,7 +108,7 @@
           </a-select>
         </a-form-item>
         <a-form-item>
-          <a-button type="primary" html-type="submit" size="small">
+          <a-button type="primary" html-type="submit" size="mini">
             {{ t["保存"] }}
           </a-button>
         </a-form-item>

@@ -2,7 +2,9 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button type="primary" @click="openModal">{{ tc["新增"] }}</a-button>
+        <a-button type="primary" @click="openModal" size="mini">
+          {{ tc["新增"] }}
+        </a-button>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -10,6 +12,7 @@
     </div>
     <a-divider></a-divider>
     <a-table
+      size="small"
       v-bind="comTableConfig"
       page-position="bottom"
       :bordered="{ cell: true }"

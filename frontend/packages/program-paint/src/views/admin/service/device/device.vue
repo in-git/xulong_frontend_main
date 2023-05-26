@@ -11,7 +11,7 @@
             accept=".xls,application/vnd.ms-excel"
           >
             <template #upload-button>
-              <a-button size="small" type="secondary">
+              <a-button size="mini" type="secondary">
                 {{ t["批量绑定"] }}
               </a-button>
             </template>
@@ -26,22 +26,22 @@
         />
 
         <a-input-search
-          size="small"
+          size="mini"
           :button-text="tc['搜索']"
           search-button
           @search="getList"
           v-model="query.tagCode"
           @keydown.enter="getList"
         />
-        <a-button status="danger" @click="resetQuery" size="small">
+        <a-button status="danger" @click="resetQuery" size="mini">
           <IconRefresh />
         </a-button>
       </div>
       <div class="flex gc-4 align-center">
-        <a-tag>
+        <a-tag size="small">
           {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
         </a-tag>
-        <a-button-group size="small">
+        <a-button-group size="mini">
           <a-button @click="prePage">
             <IconDoubleLeft />
           </a-button>
@@ -213,7 +213,7 @@ const resetQuery = () => {
     pageNum: 1,
     total: 0,
   };
-  getList()
+  getList();
 };
 </script>
 

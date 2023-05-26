@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-nowrap">
     <a-dropdown :popup-max-height="false">
-      <a-button size="small">{{ t["硬件"] }} <icon-down /></a-button>
+      <a-button size="mini">{{ t["硬件"] }} <icon-down /></a-button>
       <template #content>
         <a-doption
           :disabled="selectedKeys.length == 0"
@@ -19,7 +19,7 @@
     <a-modal :title="t['操作']" v-model:visible="hardwareModel" :footer="false">
       <a-space direction="vertical" fill>
         <a-select
-          size="small"
+          size="mini"
           @change="getVersionList"
           :options="ratioList"
           v-model="upgrade.resolution"
@@ -28,7 +28,7 @@
         </a-select>
         <div>
           <a-select
-            size="small"
+            size="mini"
             @change="() => {}"
             :options="upgrade.versionList"
             v-model="upgrade.version"
@@ -37,7 +37,7 @@
           </a-select>
         </div>
         <div class="flex justify-between">
-          <a-button type="primary" @click="oneKeyUpgrade" long size="small">
+          <a-button type="primary" @click="oneKeyUpgrade" long size="mini">
             {{ t["升级"] }}
           </a-button>
         </div>
@@ -63,7 +63,7 @@
               :field-names="{ label: 'title' }"
             ></a-select>
             <div class="text-right">
-              <a-button size="small" type="primary" @click="sendLight">
+              <a-button size="mini" type="primary" @click="sendLight">
                 {{ t["确定"] }}
               </a-button>
             </div>

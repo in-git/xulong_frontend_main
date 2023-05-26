@@ -1,7 +1,7 @@
 <template>
   <div class="p-16">
     <div class="flex justify-between">
-      <a-button type="primary" @click="newItem">{{ t['新增'] }}</a-button>
+      <a-button type="primary" @click="newItem" size="mini">{{ t['新增'] }}</a-button>
       <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
     </div>
     <a-divider></a-divider>
