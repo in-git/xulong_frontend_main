@@ -7,7 +7,7 @@
         </a-button>
       </div>
       <div class="flex">
-        <a-popover trigger="click" position="bottom">
+        <a-popover trigger="click" position="bl">
           <a-button size="mini">
             <IconFilter></IconFilter>
           </a-button>

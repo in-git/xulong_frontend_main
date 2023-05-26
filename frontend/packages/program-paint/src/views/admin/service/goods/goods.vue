@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button type="primary" @click="newAddly">{{ tc["新增"] }}</a-button>
+        <a-button size="mini" type="primary" @click="newAddly">{{ tc["新增"] }}</a-button>
       </div>
       <div class="flex align-center">
         <GlobalFilter
@@ -23,7 +23,8 @@
           <IconRefresh />
         </a-button>
       </div>
-      <div>
+      <div class="flex gc-4">
+        <GlobalTemplate type="goods"/>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -101,6 +102,7 @@ import ExtendsForm from "./extends-form.vue";
 import { form, orderOptions } from "./form";
 import { getResult, resetForm } from "@/utils/form";
 import GlobalFilter from "../../components/GlobalFilter.vue";
+import GlobalTemplate from '../../components/GlobalTemplate.vue';
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");
 const tc = translate("公共模块");
