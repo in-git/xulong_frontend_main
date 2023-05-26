@@ -135,7 +135,8 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                         short rate = 0;
                         if (0xff == t.getValue0()) {
                             centigrade = t.getValue1();
-                            soc = (short) ((t.getValue2() & 0x0f << 8) + t.getValue3());
+                            soc = (short) ((t.getValue2() & 0xff << 8) + t.getValue3());
+                            System.out.println("soc = " + soc);
                         } else {
                             soc = t.getValue0();
                             centigrade = t.getValue1();
