@@ -1,7 +1,7 @@
 <template>
   <div>
-    <a-popover trigger="click" position="bottom" :title="t['筛选']">
-      <a-button size="small">
+    <a-popover trigger="click" position="bl" :title="t['筛选']">
+      <a-button size="mini">
         <IconFilter />
       </a-button>
       <template #content>
@@ -44,12 +44,6 @@
           </a-space>
         </a-space>
         <a-divider class="my-12" />
-        <a-space>
-          <div class="filter-title"></div>
-          <a-button @click="emit('ok')" size="mini">
-            {{ t["刷新"] }} <IconRefresh />
-          </a-button>
-        </a-space>
       </template>
     </a-popover>
   </div>

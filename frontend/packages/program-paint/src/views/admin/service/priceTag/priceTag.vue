@@ -6,31 +6,8 @@
           {{ t["新增"] }}
         </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
-        <div class="flex gc-8">
-          <a-dropdown :popup-max-height="false">
-            <a-button size="mini" type="secondary">
-              批量绑定 <IconCaretDown />
-            </a-button>
-            <template #content>
-              <a-doption>
-                <a-upload
-                  action="/priceTag/priceTag/upload"
-                  accept=".xls,application/vnd.ms-excel"
-                >
-                  <template #upload-button>
-                    <a-button size="mini"><IconUpload /> 上传</a-button>
-                  </template>
-                </a-upload>
-              </a-doption>
-
-              <a-doption>
-                <a-button @click="download" size="mini">下载模板</a-button>
-              </a-doption>
-            </template>
-          </a-dropdown>
-        </div>
       </div>
-      <div class="flex align-center">
+      <div class="flex align-center gc-4">
         <tag-filter
           @ok="getList"
           :ratio-list="ratioList"
@@ -47,7 +24,10 @@
           <IconRefresh />
         </a-button>
       </div>
-      <div>
+      <div class="flex gc-4">
+        <div class="flex gc-8">
+       <GlobalTemplate type="bind"/>
+        </div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -84,7 +64,7 @@
       <template #rssi="{ record }">
         <a-progress
           :percent="record.rssi / 100"
-          size="mini"
+          size="small"
           type="circle"
         ></a-progress>
       </template>
@@ -236,7 +216,7 @@ import { deviceColorList } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
 import TagFilter from "../../components/tag-filter.vue";
 import Upgrade from "./upgrade.vue";
-import { downloadSystemFile, downloadTemplate } from "@/api/service/utils";
+import GlobalTemplate from '../../components/GlobalTemplate.vue';
 
 const t = translate("价签管理");
 const tc = translate("公共模块");
@@ -275,7 +255,6 @@ listStation().then((res) => {
 /* 获取价签列表 */
 function getList() {
   loading.value = true;
-  // selectedKeys.value = [];
   listPriceTag(query.value).then((res) => {
     tableData.value = res.rows;
     query.value.total = res.total;
@@ -327,6 +306,7 @@ const updateTag = async () => {
  * */
 const resetQuery = () => {
   query.value.tagCode = "";
+  selectedKeys.value=[]
   getList();
 };
 /* 打开模态框 */
@@ -335,13 +315,5 @@ const openModal = () => {
   form.value.modal = true;
 };
 
-/**
- * todo:
- *
- * */
-const download = () => {
-  downloadTemplate({ type: "bind" }).then((res) => {
-    downloadSystemFile(res.msg)
-  });
-};
+
 </script>

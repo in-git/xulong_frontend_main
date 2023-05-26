@@ -2,9 +2,9 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button type="primary" @click="newAddly">{{ tc["新增"] }}</a-button>
+        <a-button size="mini" type="primary" @click="newAddly">{{ tc["新增"] }}</a-button>
       </div>
-      <div class="flex align-center">
+      <div class="flex align-center gc-4">
         <GlobalFilter
           v-model:query="query"
           @ok="getList"
@@ -12,18 +12,19 @@
         >
         </GlobalFilter>
         <a-input-search
-          size="small"
+          size="mini"
           search-button
           v-model="query.goodsName"
           @search="getList"
           @keydown.enter="getList"
         />
 
-        <a-button size="small" status="danger" @click="refresh">
+        <a-button size="mini" status="danger" @click="refresh">
           <IconRefresh />
         </a-button>
       </div>
-      <div>
+      <div class="flex gc-4">
+        <GlobalTemplate type="goods"/>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -65,7 +66,7 @@
       :mask-closable="false"
       width="700px"
     >
-      <a-tabs default-active-key="1" style="min-height: 400px" size="small">
+      <a-tabs default-active-key="1" style="min-height: 400px" size="mini">
         <a-tab-pane key="1" :title="t['基础字段']">
           <static-form />
         </a-tab-pane>
@@ -101,6 +102,7 @@ import ExtendsForm from "./extends-form.vue";
 import { form, orderOptions } from "./form";
 import { getResult, resetForm } from "@/utils/form";
 import GlobalFilter from "../../components/GlobalFilter.vue";
+import GlobalTemplate from '../../components/GlobalTemplate.vue';
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");
 const tc = translate("公共模块");

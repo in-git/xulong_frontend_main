@@ -1,7 +1,32 @@
 <template>
   <div class="p-16">
     <div class="flex justify-between">
-      <a-button @click="addNew" type="primary">{{ t["新增"] }}</a-button>
+      <a-button size="mini" @click="addNew" type="primary">
+        {{ t["新增"] }}
+      </a-button>
+      <div class="flex gc-4">
+        <a-popover trigger="click" position="bl">
+          <a-button size="mini">
+            <IconFilter />
+          </a-button>
+          <template #content>
+            <div class="flex">
+              <div>在线</div>
+              <a-radio-group size="small" v-model="query.status" @change="getList">
+                <a-radio value="">所有</a-radio>
+                <a-radio value="0">正常</a-radio>
+                <a-radio value="1">停用</a-radio>
+              </a-radio-group>
+            </div>
+          </template>
+        </a-popover>
+        <a-input-search
+          v-model="query.fieldName"
+          search-button
+          size="mini"
+          @search="getList"
+        ></a-input-search>
+      </div>
       <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
     </div>
     <a-divider></a-divider>
@@ -96,13 +121,15 @@
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['使用状态']"
         >
-          <a-radio-group v-model="form.status">
+          <a-radio-group v-model="form.status" >
             <a-radio value="0">是</a-radio>
             <a-radio value="1">否</a-radio>
           </a-radio-group>
         </a-form-item>
         <a-form-item>
-          <a-button type="primary" html-type="submit">{{ t["保存"] }}</a-button>
+          <a-button size="mini" type="primary" html-type="submit">{{
+            t["保存"]
+          }}</a-button>
         </a-form-item>
       </a-form>
     </a-modal>
@@ -138,6 +165,8 @@ const query = ref({
   pageSize: 10,
   total: 0,
   isAsc: "desc",
+  status: "",
+  fieldName: "",
 });
 
 function getList() {

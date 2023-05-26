@@ -7,7 +7,7 @@
         </div>
 
       </div>
-      <div class="flex">
+      <div class="flex gc-4">
         <tagFilterVue
           @ok="getList"
           :ratio-list="ratioList"
