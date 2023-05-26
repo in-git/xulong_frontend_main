@@ -71,7 +71,7 @@ let actionList = ref([
         shapeList: shapeList.value,
         stage: stageConfig.value,
       };
-      downloadText(JSON.stringify(json, null, 2), nanoid() + "json");
+      downloadText(JSON.stringify(json, null, 2), nanoid() + ".json");
     },
   },
   {

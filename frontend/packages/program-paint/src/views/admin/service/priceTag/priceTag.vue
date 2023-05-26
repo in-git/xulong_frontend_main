@@ -25,7 +25,6 @@
         </a-button>
       </div>
       <div class="flex gc-4">
-
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -46,6 +45,8 @@
         pageSize: query.pageSize,
         total: query.total,
         current: query.pageNum,
+        showTotal: true,
+        showMore: true,
       }"
     >
       <template #index="{ rowIndex }">
@@ -95,13 +96,13 @@
           <a-button size="mini" @click="editTag(record)" shape="circle">
             <IconEdit />
           </a-button>
-          <a-dropdown trigger="click" position="br">
+          <!-- <a-dropdown trigger="click" position="br">
             <a-button size="mini" shape="circle"> <IconUnlock /> </a-button>
             <template #content>
               <a-doption @click="unbindGoods(record)">解绑商品</a-doption>
               <a-doption @click="unbindTemplate(record)">解绑模板</a-doption>
             </template>
-          </a-dropdown>
+          </a-dropdown> -->
           <InDelete
             status="danger"
             size="mini"
@@ -110,20 +111,6 @@
           >
             <IconDelete />
           </InDelete>
-        </div>
-      </template>
-      <template #footer>
-        <div class="flex gc-12">
-          <div>
-            <span>{{ t["总计"] }}</span>
-            <span>
-              <a-tag>{{ query.total }}</a-tag>
-            </span>
-          </div>
-          <div>
-            <span>{{ t["已选中"] }}</span>
-            <a-tag>{{ selectedKeys.length }}</a-tag>
-          </div>
         </div>
       </template>
       <template #tagColor="{ record }">
@@ -193,7 +180,9 @@
           </a-radio-group>
         </a-form-item>
         <a-form-item>
-          <a-button html-type="submit" size="mini" type="primary">{{ t["保存"] }}</a-button>
+          <a-button html-type="submit" size="mini" type="primary">{{
+            t["保存"]
+          }}</a-button>
         </a-form-item>
       </a-form>
     </a-modal>
@@ -232,7 +221,7 @@ const tc = translate("公共模块");
 const unbindGoods = async (item: Tag) => {
   item.goodsId = "";
   const result = await updatePriceTag(item);
-  getResult(result, null, null);
+  getResult(result, getList, null);
 };
 /**
  * todo: 解绑模板
@@ -241,7 +230,7 @@ const unbindGoods = async (item: Tag) => {
 const unbindTemplate = async (item: Tag) => {
   item.templateId = "";
   const result = await updatePriceTag(item);
-  getResult(result, null, null);
+  getResult(result, getList, null);
 };
 
 const { rowSelection, selectedKeys, comTableConfig, loading } =

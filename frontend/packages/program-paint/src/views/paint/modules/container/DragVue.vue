@@ -21,11 +21,11 @@
       :class="['drag-item', filterBoolean(item.hasBorder, '', 'no-border')]"
       classNameActive="drag-active"
       @activated="activated(item)"
-      @mouseup="mouseup"
+      @mouseup="mouseup(item)"
       @dragging="dragging"
       @resizing="onResize"
-      @mousedown.left="mousedown"
       @deactivated="deactivated"
+      @resize-stop="resizeStop"
       v-show="item.show"
       :data-id="item.id"
       data-shape
@@ -184,7 +184,11 @@
         >
           <div data-contextmenu>{{ t["上传"] }}</div>
         </div>
-        <div v-else :style="{ transform: `rotate(${item.rotate}deg)` }" @dblclick="uploadFile('image/*')">
+        <div
+          v-else
+          :style="{ transform: `rotate(${item.rotate}deg)` }"
+          @dblclick="uploadFile('image/*')"
+        >
           <img
             :src="item.cacheSrc"
             data-contextmenu
@@ -273,18 +277,34 @@ const dragging = (x: number, y: number) => {
   currentShape.value.x = Math.ceil(x);
   currentShape.value.y = Math.ceil(y);
 };
+
+/**
+ * todo: 调整大小结束
+ *
+ * */
+const resizeStop = (x: number, y: number, w: number, h: number) => {
+  if (
+    currentShape.value.type === "qrcode" ||
+    currentShape.value.type === "d-qrcode"
+  ) {
+    console.log(   currentShape.value.size );
+    currentShape.value.size = (w + h) / 2;
+    console.log( currentShape.value.size,(w + h) / 2 );
+
+  }
+};
 /**
  * todo: 鼠标抬起触发
  *
  * */
-const mouseup = () => {
+const mouseup = (item: any) => {
+
   currentShape.value.resizable = true;
   nextTick(() => {
     setHandleScale();
   });
   updateShape(currentShape.value);
 };
-function mousedown() {}
 /**
  * todo: 调整大小触发
  *

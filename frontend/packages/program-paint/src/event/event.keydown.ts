@@ -140,6 +140,12 @@ const keyup = (e: KeyboardEvent) => {
     mutipleSelectMode.value = false;
   }
   currentShape.value.axis = "both";
+  if (
+    currentShape.value.type === "qrcode" ||
+    currentShape.value.type === "d-qrcode"
+  ) {
+    currentShape.value.lockAspectRatio = true;
+  }
 };
 /* 键盘按下的快捷键 */
 window.addEventListener("keydown", keydown);
