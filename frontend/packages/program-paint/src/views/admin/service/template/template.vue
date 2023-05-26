@@ -134,7 +134,6 @@ import { ITemplate } from "@/api/service/template/types";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { listResolution } from "@/api/service/resolution/resolution";
 import { getResult } from "@/utils/form";
-import { openLink } from "@/utils/utils";
 import router from "@/router";
 const t = translate("模板模块");
 const query = ref<IQueryParams>({
@@ -190,6 +189,7 @@ function addNew() {
 async function saveOrUpdate() {
   const result = await updateTemplate(form.value);
   getResult(result, getList, form.value);
+  modelBox.value=false
 }
 
 /* 删除选中的项目 */

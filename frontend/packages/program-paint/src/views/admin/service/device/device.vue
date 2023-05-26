@@ -5,18 +5,7 @@
         <div>
           {{ t["列表"] }}
         </div>
-        <div class="flex gc-8">
-          <a-upload
-            action="/priceTag/priceTag/upload"
-            accept=".xls,application/vnd.ms-excel"
-          >
-            <template #upload-button>
-              <a-button size="mini" type="secondary">
-                {{ t["批量绑定"] }}
-              </a-button>
-            </template>
-          </a-upload>
-        </div>
+
       </div>
       <div class="flex">
         <tagFilterVue
@@ -27,7 +16,6 @@
 
         <a-input-search
           size="mini"
-          :button-text="tc['搜索']"
           search-button
           @search="getList"
           v-model="query.tagCode"
@@ -144,6 +132,7 @@ import tagFilterVue from "../../components/tag-filter.vue";
 import { isOnline } from "@/data/system/status";
 import { listResolution } from "@/api/service/resolution/resolution";
 import { SelectOptionData } from "@arco-design/web-vue";
+import { IconCaretDown } from "@arco-design/web-vue/es/icon";
 const tc = translate("公共模块");
 const ratioList = ref<Array<SelectOptionData>>([]);
 const t = translate("绑定下发");

@@ -48,7 +48,7 @@
         </div>
       </x-list-item>
 
-      <x-list-item class="px-16">
+      <!-- <x-list-item class="px-16">
         <div class="qrcode-text flex justify-between align-center">
           <div class="text-999 text-12">{{ t["显示文字"] }}</div>
           <a-switch
@@ -57,7 +57,7 @@
             @change="showText"
           ></a-switch>
         </div>
-      </x-list-item>
+      </x-list-item> -->
     </x-collapse>
   </div>
 </template>

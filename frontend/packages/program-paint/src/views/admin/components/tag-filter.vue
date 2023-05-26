@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-popover trigger="click" position="bottom" :title="t['筛选']">
+    <a-popover trigger="click" position="bl" :title="t['筛选']">
       <a-button size="mini">
         <IconFilter />
       </a-button>

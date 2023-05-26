@@ -6,6 +6,29 @@
           {{ t["新增"] }}
         </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
+        <div class="flex gc-8">
+          <a-dropdown :popup-max-height="false">
+            <a-button size="mini" type="secondary">
+              批量绑定 <IconCaretDown />
+            </a-button>
+            <template #content>
+              <a-doption>
+                <a-upload
+                  action="/priceTag/priceTag/upload"
+                  accept=".xls,application/vnd.ms-excel"
+                >
+                  <template #upload-button>
+                    <a-button size="mini"><IconUpload /> 上传</a-button>
+                  </template>
+                </a-upload>
+              </a-doption>
+
+              <a-doption>
+                <a-button @click="download" size="mini">下载模板</a-button>
+              </a-doption>
+            </template>
+          </a-dropdown>
+        </div>
       </div>
       <div class="flex align-center">
         <tag-filter
@@ -40,6 +63,7 @@
       @page-change="pageChange"
       :loading="loading"
       row-key="tagId"
+      size="small"
       :pagination="{
         pageSize: query.pageSize,
         total: query.total,
@@ -212,6 +236,7 @@ import { deviceColorList } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
 import TagFilter from "../../components/tag-filter.vue";
 import Upgrade from "./upgrade.vue";
+import { downloadSystemFile, downloadTemplate } from "@/api/service/utils";
 
 const t = translate("价签管理");
 const tc = translate("公共模块");
@@ -308,5 +333,15 @@ const resetQuery = () => {
 const openModal = () => {
   resetForm();
   form.value.modal = true;
+};
+
+/**
+ * todo:
+ *
+ * */
+const download = () => {
+  downloadTemplate({ type: "bind" }).then((res) => {
+    downloadSystemFile(res.msg)
+  });
 };
 </script>
