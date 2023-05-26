@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="text-center">
-      <a-image fit="fill" :preview="false" :src="logURL" width="300" />
+      <img fit="fill" :preview="false" :src="logURL" class="w-100" />
     </div>
     <a-menu>
       <div v-for="item in menuList">
@@ -55,7 +55,6 @@ const router = useRouter();
 const logURL = importAssets("/image/logo.jpg");
 const menuList = ref([] as Array<any>);
 import iconMap from "./icons";
-import { defaultKey } from './bus';
 onMounted(() => {
   getRouters().then((res) => {
     if (res.code === 200) {

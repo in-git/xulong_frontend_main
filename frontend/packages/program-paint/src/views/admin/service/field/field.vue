@@ -129,14 +129,14 @@
           :label="t['使用状态']"
         >
           <a-radio-group v-model="form.status">
-            <a-radio value="0">{{ t['是'] }}</a-radio>
-            <a-radio value="1">{{ t['否'] }}</a-radio>
+            <a-radio value="0">{{ t["是"] }}</a-radio>
+            <a-radio value="1">{{ t["否"] }}</a-radio>
           </a-radio-group>
         </a-form-item>
         <a-form-item>
-          <a-button size="mini" type="primary" html-type="submit">{{
-            t["保存"]
-          }}</a-button>
+          <a-button size="mini" type="primary" html-type="submit">
+            {{ t["保存"] }}
+          </a-button>
         </a-form-item>
       </a-form>
     </a-modal>
