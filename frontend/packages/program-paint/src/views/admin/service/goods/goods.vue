@@ -2,7 +2,9 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button size="mini" type="primary" @click="newAddly">{{ tc["新增"] }}</a-button>
+        <a-button size="mini" type="primary" @click="newAddly">{{
+          tc["新增"]
+        }}</a-button>
       </div>
       <div class="flex align-center gc-4">
         <GlobalFilter
@@ -24,7 +26,7 @@
         </a-button>
       </div>
       <div class="flex gc-4">
-        <GlobalTemplate type="goods"/>
+        <GlobalUpload type="goods" />
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -46,9 +48,9 @@
         current: query.pageNum,
       }"
     >
+      <template #index="{ rowIndex }">{{ rowIndex }}</template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
-
           <a-button shape="circle" size="mini" @click="editItem(record)">
             <IconEdit />
           </a-button>
@@ -102,7 +104,7 @@ import ExtendsForm from "./extends-form.vue";
 import { form, orderOptions } from "./form";
 import { getResult, resetForm } from "@/utils/form";
 import GlobalFilter from "../../components/GlobalFilter.vue";
-import GlobalTemplate from '../../components/GlobalTemplate.vue';
+import GlobalUpload from "../../components/GlobalUpload.vue";
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");
 const tc = translate("公共模块");

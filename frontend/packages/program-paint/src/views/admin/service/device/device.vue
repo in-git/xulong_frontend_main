@@ -109,7 +109,14 @@
       v-model:visible="showDispatchUI"
       fullscreen
       :footer="false"
-      body-class="h-100"
+      body-class="p-0"
+      style="
+        width: 94%;
+        height: 94%;
+        left: 3%;
+        top: 3%;
+        box-shadow: 0 0  125px #3a3a3a8e;
+      "
     >
       <Dispatch />
     </a-modal>

@@ -25,9 +25,7 @@
         </a-button>
       </div>
       <div class="flex gc-4">
-        <div class="flex gc-8">
-          <GlobalTemplate type="bind" />
-        </div>
+
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -223,7 +221,6 @@ import { deviceColorList } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
 import TagFilter from "../../components/tag-filter.vue";
 import Upgrade from "./upgrade.vue";
-import GlobalTemplate from "../../components/GlobalTemplate.vue";
 
 const t = translate("价签管理");
 const tc = translate("公共模块");

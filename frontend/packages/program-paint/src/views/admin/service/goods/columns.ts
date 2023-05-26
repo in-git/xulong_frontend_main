@@ -1,6 +1,7 @@
 import { TableColumnData } from "@arco-design/web-vue/es/table/interface";
 
-const colums: Array<TableColumnData> = [
+const columns: Array<TableColumnData> = [
+  { title: "index", dataIndex: "index",slotName:"index" },
   { title: "商品名称", dataIndex: "goodsName" ,slotName:"goodsName"},
   { title: "刷新次数", dataIndex: "refreshTimes" },
   { title: "条形码", dataIndex: "barCode" },
@@ -22,4 +23,4 @@ const colums: Array<TableColumnData> = [
   },
 ];
 
-export default colums;
+export default columns;
