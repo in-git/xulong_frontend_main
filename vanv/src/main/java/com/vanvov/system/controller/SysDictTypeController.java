@@ -1,14 +1,13 @@
 package com.vanvov.system.controller;
 
-import com.vanvov.common.annotation.Log;
 import com.vanvov.common.constant.UserConstants;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.entity.SysDictType;
-import com.vanvov.common.core.page.TableDataInfo;
-import com.vanvov.common.enums.BusinessType;
+import com.vanvov.common.exception.CustomTipsException;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
+import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.system.service.ISysDictTypeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -22,19 +21,20 @@ import java.util.List;
  *
  * @author vanv
  */
+@Deprecated
 @RestController
 @RequestMapping("/system/dict/type")
 public class SysDictTypeController extends BaseController {
     @Autowired
     private ISysDictTypeService dictTypeService;
 
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('system:dict:list')")
     @GetMapping("/list")
-    public TableDataInfo list(SysDictType dictType) {
+    public Object list(SysDictType dictType) {
         return dictTypeService.selectPageDictTypeList(dictType);
     }
 
-    @Log(title = "字典类型", businessType = BusinessType.EXPORT)
     @PreAuthorize("@ss.hasPermi('system:dict:export')")
     @GetMapping("/export")
     public AjaxResult export(SysDictType dictType) {
@@ -46,68 +46,69 @@ public class SysDictTypeController extends BaseController {
     /**
      * 查询字典类型详细
      */
+    @SuccessHandle(1)
     @PreAuthorize("@ss.hasPermi('system:dict:query')")
     @GetMapping(value = "/{dictId}")
-    public AjaxResult getInfo(@PathVariable Long dictId) {
-        return AjaxResult.success(dictTypeService.selectDictTypeById(dictId));
+    public Object getInfo(@PathVariable Long dictId) {
+        return dictTypeService.selectDictTypeById(dictId);
     }
 
     /**
      * 新增字典类型
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('system:dict:add')")
-    @Log(title = "字典类型", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@Validated @RequestBody SysDictType dict) {
+    public Object add(@Validated @RequestBody SysDictType dict) {
         if (UserConstants.NOT_UNIQUE.equals(dictTypeService.checkDictTypeUnique(dict))) {
-            return AjaxResult.error("新增字典'" + dict.getDictName() + "'失败，字典类型已存在");
+            throw new CustomTipsException("新增字典'" + dict.getDictName() + "'失败，字典类型已存在");
         }
         dict.setCreateBy(SecurityUtils.getUsername());
-        return toAjax(dictTypeService.insertDictType(dict));
+        return dictTypeService.insertDictType(dict);
     }
 
     /**
      * 修改字典类型
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('system:dict:edit')")
-    @Log(title = "字典类型", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@Validated @RequestBody SysDictType dict) {
+    public Object edit(@Validated @RequestBody SysDictType dict) {
         if (UserConstants.NOT_UNIQUE.equals(dictTypeService.checkDictTypeUnique(dict))) {
-            return AjaxResult.error("修改字典'" + dict.getDictName() + "'失败，字典类型已存在");
+            throw new CustomTipsException("修改字典'" + dict.getDictName() + "'失败，字典类型已存在");
         }
+
         dict.setUpdateBy(SecurityUtils.getUsername());
-        return toAjax(dictTypeService.updateDictType(dict));
+        return dictTypeService.updateDictType(dict);
     }
 
     /**
      * 删除字典类型
      */
+    @SuccessHandle(1)
     @PreAuthorize("@ss.hasPermi('system:dict:remove')")
-    @Log(title = "字典类型", businessType = BusinessType.DELETE)
     @DeleteMapping("/{dictIds}")
-    public AjaxResult remove(@PathVariable Long[] dictIds) {
+    public Object remove(@PathVariable Long[] dictIds) {
         dictTypeService.deleteDictTypeByIds(dictIds);
-        return success();
+        return "SUCCESS";
     }
 
     /**
      * 刷新字典缓存
      */
+    @SuccessHandle(1)
     @PreAuthorize("@ss.hasPermi('system:dict:remove')")
-    @Log(title = "字典类型", businessType = BusinessType.CLEAN)
     @DeleteMapping("/refreshCache")
-    public AjaxResult refreshCache() {
-        dictTypeService.resetDictCache();
-        return AjaxResult.success();
+    public Object refreshCache() {
+        return "SUCCESS[@Deprecated]";
     }
 
     /**
      * 获取字典选择框列表
      */
+    @SuccessHandle
     @GetMapping("/optionselect")
-    public AjaxResult optionselect() {
-        List<SysDictType> dictTypes = dictTypeService.selectDictTypeAll();
-        return AjaxResult.success(dictTypes);
+    public Object optionSelect() {
+        return dictTypeService.selectDictTypeAll();
     }
 }

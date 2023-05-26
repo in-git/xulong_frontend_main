@@ -13,7 +13,7 @@ import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
@@ -118,7 +118,7 @@ public class ModuleServiceImpl implements IModuleService {
             String str = Optional.ofNullable(value).map(EptTemplate::getTemplateData).filter(JSON::isValidObject).orElse("{}");
             object = JSON.parseObject(str);
             if (object.size() == 0) {
-                throw new CustomException("not found template [" + id + "] data");
+                throw new CustomI18nException("template.data.not.found", id);
             }
             redisCacheService.setObjectCache(key, object);
         }
@@ -485,10 +485,10 @@ public class ModuleServiceImpl implements IModuleService {
      * @param jo 模版
      */
     @Override
-    public <T> T render(@NotNull(message = "Template not be null") EptTemplateJson jo, Function<BufferedImage, T> func) {
+    public <T> T render(@NotNull(message = "template.data.empty") EptTemplateJson jo, Function<BufferedImage, T> func) {
         // 画板属性
         if (jo.getStage() == null) {
-            throw new CustomException("Template config not be null");
+            throw new CustomI18nException("template.config.empty");
         }
         EptCanvas stage = jo.getStage();
         BufferedImage cache = ImageUtils.createWhiteBufferImage(stage.getWidth(), stage.getHeight());
@@ -513,7 +513,7 @@ public class ModuleServiceImpl implements IModuleService {
             }
         } catch (WriterException e) {
             log.error("RENDER", e);
-            throw new CustomException("Template render error! Please contact Administrators!");
+            throw new CustomI18nException("template.render.error");
         }
         return func.apply(cache);
     }

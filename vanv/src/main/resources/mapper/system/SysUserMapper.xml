@@ -7,12 +7,13 @@
     <resultMap type="SysUser" id="SysUserResult">
         <id property="userId" column="user_id"/>
         <result property="userName" column="user_name"/>
+        <result property="password" column="password"/>
         <result property="nickName" column="nick_name"/>
         <result property="email" column="email"/>
         <result property="telephone" column="telephone"/>
         <result property="sex" column="sex"/>
         <result property="avatar" column="avatar"/>
-        <result property="password" column="password"/>
+        <result property="lang" column="lang"/>
         <result property="status" column="status"/>
         <result property="deptId" column="dept_id"/>
         <result property="loginIp" column="login_ip"/>
@@ -37,7 +38,7 @@
 
     <sql id="selectSysUserVo">
         user_id
-        ,user_name,nick_name,email,telephone,sex,avatar,password,status,dept_id,login_ip,login_date,create_by,create_time,update_by,update_time
+        ,user_name,password,nick_name,email,telephone,sex,avatar,lang,status,dept_id,login_ip,login_date,create_by,create_time,update_by,update_time
     </sql>
 
     <select id="selectUserList" parameterType="SysUser" resultMap="SysUserResult">
@@ -47,7 +48,7 @@
         sys_user
         <where>
             user_id != 1 AND dept_id = 0
-            <if test="ew.userName != null and ewuserName != ''">
+            <if test="ew.userName != null and ew.userName != ''">
                 AND (user_name LIKE concat('%', #{ew.userName}, '%') OR
                 telephone LIKE concat('%', #{ew.userName}, '%') )
             </if>
@@ -70,11 +71,12 @@
         SELECT u.user_id,
         u.dept_id,
         u.user_name,
+        u.password,
         u.nick_name,
         u.email,
         u.avatar,
+        u.lang,
         u.telephone,
-        u.password,
         u.sex,
         u.status,
         u.login_ip,

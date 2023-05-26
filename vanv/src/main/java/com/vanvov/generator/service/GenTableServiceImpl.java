@@ -11,7 +11,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.GenConstants;
 import com.vanvov.common.core.page.TableDataInfo;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomTipsException;
 import com.vanvov.common.utils.PageUtils;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.file.FileUtils;
@@ -187,7 +187,7 @@ public class GenTableServiceImpl extends ServiceImpl<GenTableMapper, GenTable> i
                 }
             }
         } catch (Exception e) {
-            throw new CustomException("导入失败：" + e.getMessage());
+            throw new CustomTipsException("导入失败：" + e.getMessage());
         }
     }
 
@@ -267,7 +267,7 @@ public class GenTableServiceImpl extends ServiceImpl<GenTableMapper, GenTable> i
                     String path = getGenPath(table, template);
                     FileUtils.writeStringToFile(new File(path), sw.toString(), Constants.UTF8);
                 } catch (IOException e) {
-                    throw new CustomException("渲染模板失败，表名：" + table.getTableName());
+                    throw new CustomTipsException("渲染模板失败，表名：" + table.getTableName());
                 }
             }
         }
@@ -287,7 +287,7 @@ public class GenTableServiceImpl extends ServiceImpl<GenTableMapper, GenTable> i
 
         List<GenTableColumn> dbTableColumns = genTableColumnMapper.selectDbTableColumnsByName(tableName);
         if (Validator.isEmpty(dbTableColumns)) {
-            throw new CustomException("同步数据失败，原表结构不存在");
+            throw new CustomTipsException("同步数据失败，原表结构不存在");
         }
         List<String> dbTableColumnNames = dbTableColumns.stream().map(GenTableColumn::getColumnName).collect(Collectors.toList());
 
@@ -368,16 +368,16 @@ public class GenTableServiceImpl extends ServiceImpl<GenTableMapper, GenTable> i
             String options = JSON.toJSONString(genTable.getParams());
             JSONObject paramsObj = JSONObject.parseObject(options);
             if (Validator.isEmpty(paramsObj.getString(GenConstants.TREE_CODE))) {
-                throw new CustomException("树编码字段不能为空");
+                throw new CustomTipsException("树编码字段不能为空");
             } else if (Validator.isEmpty(paramsObj.getString(GenConstants.TREE_PARENT_CODE))) {
-                throw new CustomException("树父编码字段不能为空");
+                throw new CustomTipsException("树父编码字段不能为空");
             } else if (Validator.isEmpty(paramsObj.getString(GenConstants.TREE_NAME))) {
-                throw new CustomException("树名称字段不能为空");
+                throw new CustomTipsException("树名称字段不能为空");
             } else if (GenConstants.TPL_SUB.equals(genTable.getTplCategory())) {
                 if (Validator.isEmpty(genTable.getSubTableName())) {
-                    throw new CustomException("关联子表的表名不能为空");
+                    throw new CustomTipsException("关联子表的表名不能为空");
                 } else if (Validator.isEmpty(genTable.getSubTableFkName())) {
-                    throw new CustomException("子表关联的外键名不能为空");
+                    throw new CustomTipsException("子表关联的外键名不能为空");
                 }
             }
         }

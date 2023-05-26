@@ -11,7 +11,7 @@ import com.google.zxing.oned.Code128Writer;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.utils.StrUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -42,11 +42,6 @@ import java.util.regex.Pattern;
 public final class ImageUtils {
     private static final Logger log = LoggerFactory.getLogger(ImageUtils.class);
     /**
-     * 默认字体
-     */
-    public final static String DEFAULT_TEXT_FONT_FAMILY = "微软雅黑";
-
-    /**
      * 支持的字体
      */
     public static volatile Map<String, Font> mFonts;
@@ -55,7 +50,6 @@ public final class ImageUtils {
      * 初始化系统字体列表
      */
     public static void initSysFonts() throws IOException, FontFormatException {
-        // 缓存系统中的字体
         if (mFonts == null) {
             synchronized (ImageDrawUtils.class) {
                 if (mFonts == null) {
@@ -215,7 +209,7 @@ public final class ImageUtils {
     /**
      * @param attribute 二维码属性
      */
-    public static BufferedImage drawQRCode(@NotNull(message = "qrcode json unable null") EptAttribute attribute) throws WriterException {
+    public static BufferedImage drawQRCode(@NotNull(message = "template.data.qr.empty") EptAttribute attribute) throws WriterException {
         String context = attribute.getText();
         if (context == null || context.length() == 0) return null;
         return drawQRCode(context, attribute.getWidth(), attribute.getHeight(), attribute.getMargin(), str2color(attribute.getTextColor()), str2color(attribute.getBgColor()));
@@ -249,7 +243,7 @@ public final class ImageUtils {
     /**
      * @param attribute 条码属性
      */
-    public static BufferedImage drawBarCode(@NotNull(message = "bar_code json unable null") EptAttribute attribute) throws WriterException {
+    public static BufferedImage drawBarCode(@NotNull(message = "template.data.bar.empty") EptAttribute attribute) throws WriterException {
         String text = attribute.getText();
         if (text == null || text.length() == 0) return null;
         if (!Pattern.compile("\\w+").matcher(text).matches()) {
@@ -535,7 +529,8 @@ public final class ImageUtils {
      * @param src 图片
      */
     public static BufferedImage readImageSrc(String src, final int maxSize) {
-        if (StringUtils.isBlank(src)) throw new CustomException("image: data not be null!");
+        if (src == null || src.length() == 0) return null;
+
         try {
             BufferedImage image;
             if (src.startsWith(Constants.HTTP) || src.startsWith(Constants.HTTPS)) {
@@ -543,7 +538,7 @@ public final class ImageUtils {
             } else {
                 src = src.startsWith("data:image") ? src.substring(src.indexOf(",") + 1) : src;
                 byte[] bytes = Base64.getDecoder().decode(src);
-                if (src.length() == 0) throw new CustomException("bytes size is zero!");
+                if (src.length() == 0) throw new CustomI18nException("template.image.data.empty");
                 image = ImageIO.read(new ByteArrayInputStream(bytes));
             }
             return Optional.ofNullable(image).map(t -> {
@@ -557,7 +552,7 @@ public final class ImageUtils {
                 return t;
             }).orElse(null);
         } catch (IOException e) {
-            throw new CustomException("image: read data error!", e);
+            throw new CustomI18nException("template.image.read", e);
         }
     }
 }

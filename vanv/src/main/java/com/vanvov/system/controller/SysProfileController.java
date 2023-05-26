@@ -11,7 +11,7 @@ import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.enums.BusinessType;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.TokenService;
@@ -123,6 +123,6 @@ public class SysProfileController extends BaseController {
                 return avatar;
             }
         }
-        throw new CustomException("上传图片异常，请联系管理员");
+        throw new CustomI18nException("io.output.error");
     }
 }

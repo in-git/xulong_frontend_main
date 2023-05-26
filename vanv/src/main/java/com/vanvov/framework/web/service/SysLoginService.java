@@ -5,7 +5,7 @@ import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.core.redis.RedisCache;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.exception.user.CaptchaException;
 import com.vanvov.common.exception.user.CaptchaExpireException;
 import com.vanvov.common.exception.user.UserPasswordNotMatchException;
@@ -63,11 +63,11 @@ public class SysLoginService {
             String captcha = redisCache.getCacheObject(verifyKey);
             redisCache.deleteObject(verifyKey);
             if (captcha == null) {
-                AsyncManager.me().execute(AsyncFactory.recordLoginInfo(username, Constants.LOGIN_FAIL, MessageUtils.message("jcaptcha.expire")));
+                AsyncManager.me().execute(AsyncFactory.recordLoginInfo(username, Constants.LOGIN_FAIL, MessageUtils.message("sys.captcha.expire")));
                 throw new CaptchaExpireException();
             }
             if (!code.equalsIgnoreCase(captcha)) {
-                AsyncManager.me().execute(AsyncFactory.recordLoginInfo(username, Constants.LOGIN_FAIL, MessageUtils.message("jcaptcha.err")));
+                AsyncManager.me().execute(AsyncFactory.recordLoginInfo(username, Constants.LOGIN_FAIL, MessageUtils.message("sys.captcha.err")));
                 throw new CaptchaException();
             }
         }
@@ -82,7 +82,7 @@ public class SysLoginService {
                 throw new UserPasswordNotMatchException();
             } else {
                 AsyncManager.me().execute(AsyncFactory.recordLoginInfo(username, Constants.LOGIN_FAIL, e.getMessage()));
-                throw new CustomException(e.getMessage());
+                throw new CustomI18nException("sys.unknown.error", e);
             }
         }
         AsyncManager.me().execute(AsyncFactory.recordLoginInfo(username, Constants.LOGIN_SUCCESS, MessageUtils.message("user.login.success")));

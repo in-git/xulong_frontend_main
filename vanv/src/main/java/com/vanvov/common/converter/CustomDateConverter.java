@@ -40,7 +40,7 @@ public class CustomDateConverter implements Converter<Date> {
         try {
             return SIMPLE_DATE_FORMAT.parse(value);
         } catch (ParseException e) {
-            throw new CustomI18nException("datetime.format.error", value);
+            throw new CustomI18nException("data.format.invalid", value);
         }
     }
 

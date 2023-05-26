@@ -7,7 +7,6 @@ import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.QueueStatus;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
@@ -89,7 +88,7 @@ public class EptStationController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("gateway data export failed");
+            throw new CustomI18nException("data.output.error", e);
         }
     }
 
@@ -99,10 +98,10 @@ public class EptStationController {
     @ApiOperation("获取基站详细信息")
     @PreAuthorize("@ss.hasPermi('station:station:query')")
     @GetMapping("/{stationId}")
-    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("stationId") Long stationId) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("stationId") Long stationId) {
         EptStation obj = iEptStationService.getById(stationId);
         if (obj == null) {
-            throw new CustomI18nException("notfound.data.with", stationId);
+            throw new CustomI18nException("data.queue.empty", stationId);
         }
         return obj;
     }
@@ -123,7 +122,7 @@ public class EptStationController {
             redisCache.deleteMapField(RedisKey.STATION_NEWS, target.getStationNum());
         }
         if (!iEptStationService.save(target)) {
-            throw new CustomException("gateway add failed");
+            throw new CustomI18nException();
         }
         return target;
     }
@@ -136,7 +135,7 @@ public class EptStationController {
     @PutMapping
     public Object edit(@RequestBody @Valid EptStationVo vo) {
         if (!iEptStationService.editVo(vo, EptStation.class)) {
-            throw new CustomException("gateway update failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -147,11 +146,11 @@ public class EptStationController {
     @ApiOperation("删除基站")
     @PreAuthorize("@ss.hasPermi('station:station:remove')")
     @DeleteMapping("/{stationIds}")
-    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] stationIds) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] stationIds) {
         if (!iEptStationService.removeByIds(Arrays.asList(stationIds))) {
-            throw new CustomException("gateway delete failed");
+            throw new CustomI18nException();
         }
-        return "gateway deleted";
+        return "SUCCESS";
     }
 
     /**
@@ -183,11 +182,10 @@ public class EptStationController {
     @PostMapping("/upgrade")
     public Object upgrade(MultipartFile file, String num, Byte type) {
         if (file == null) {
-            throw new CustomI18nException("firmware file not be null");
+            throw new CustomI18nException("upload.unselect.file");
         }
-
         if (iEptStationService.lambdaQuery().eq(EptStation::getStationNum, num).count() == 0) {
-            throw new CustomException("not found gateway what num is [{}]", num);
+            throw new CustomI18nException("data.queue.empty", num);
         }
         String format = "bin";
         String name = RandomStringUtils.randomAlphabetic(6).toLowerCase();
@@ -199,7 +197,7 @@ public class EptStationController {
             String relativePath = FileUtils.relativePath(temp.getPath(), VanvConfig.getProfile());
             uri = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath;
         } catch (IOException e) {
-            throw new CustomI18nException("upload.file.error", e);
+            throw new CustomI18nException("io.output.error", e);
         }
 
         GatewayUpgrade upgrade = new GatewayUpgrade();
@@ -212,6 +210,6 @@ public class EptStationController {
             return upgrade;
         }
 
-        throw new CustomException("upgrade error");
+        throw new CustomI18nException();
     }
 }

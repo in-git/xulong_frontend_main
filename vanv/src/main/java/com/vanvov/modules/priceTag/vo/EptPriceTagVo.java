@@ -50,9 +50,8 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 价签code
      */
-    @Pattern(regexp = "^[1-9](([0-9]{15})|([0-9]{17}))$", message = "tagCode incorrect format, it consists of 16 numbers！ (eg: 2207292032068101)")
+    @Pattern(regexp = "^(([0-9]{16})|([0-9]{18}))$", message = "tag.code.invalid")
     @ApiModelProperty("价签code")
-    @FieldExecuteAttr(required = "tag code not be null")
     @ExcelProperty("价签编码")
     private String tagCode;
 
@@ -75,7 +74,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * MAC地址
      */
-    @Pattern(regexp = "^([0-9a-fA-F]{2}:)+[0-9a-fA-F]{2}$", message = "MAC incorrect format! (eg: A0:80:E8:95:E5)")
+    @Pattern(regexp = "^([0-9a-fA-F]{2}:)+[0-9a-fA-F]{2}$", message = "sunlux.mac.invalid")
     @ApiModelProperty("MAC地址")
     @FieldExecuteAttr(value = 1)
     @ExcelProperty("MAC地址")
@@ -182,7 +181,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(value = 1)
     @ExcelProperty("电量(%)")
     @ContentStyle(dataFormat = 2)
-    private BigDecimal soc;
+    private Integer soc;
 
     /**
      * 摄氏温度

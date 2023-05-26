@@ -11,7 +11,7 @@ import com.vanvov.common.core.domain.TreeSelect;
 import com.vanvov.common.core.domain.entity.SysDept;
 import com.vanvov.common.core.domain.entity.SysRole;
 import com.vanvov.common.core.domain.entity.SysUser;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomTipsException;
 import com.vanvov.system.mapper.SysDeptMapper;
 import com.vanvov.system.mapper.SysRoleMapper;
 import com.vanvov.system.mapper.SysUserMapper;
@@ -170,7 +170,7 @@ public class SysDeptServiceImpl extends ServiceImpl<SysDeptMapper, SysDept> impl
         SysDept info = getById(dept.getParentId());
         // 如果父节点不为正常状态,则不允许新增子节点
         if (!UserConstants.DEPT_NORMAL.equals(info.getStatus())) {
-            throw new CustomException("部门停用，不允许新增");
+            throw new CustomTipsException("部门停用，不允许新增");
         }
         dept.setAncestors(info.getAncestors() + "," + dept.getParentId());
         return baseMapper.insert(dept);

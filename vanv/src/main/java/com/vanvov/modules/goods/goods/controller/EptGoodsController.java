@@ -3,7 +3,6 @@ package com.vanvov.modules.goods.goods.controller;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.model.LoginUser;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
@@ -87,7 +86,7 @@ public class EptGoodsController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("commodity data export failed");
+            throw new CustomI18nException("data.output.error");
         }
     }
 
@@ -97,10 +96,10 @@ public class EptGoodsController {
     @ApiOperation("获取商品详细信息")
     @PreAuthorize("@ss.hasPermi('goods:goods:query')")
     @GetMapping("/{goodsId}")
-    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("goodsId") Long goodsId) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("goodsId") Long goodsId) {
         EptGoods obj = iEptGoodsService.getById(goodsId);
         if (obj == null) {
-            throw new CustomI18nException("notfound.data.with", goodsId);
+            throw new CustomI18nException("data.queue.empty", goodsId);
         }
         return iEptGoodsService.getGoods(obj);
     }
@@ -115,7 +114,7 @@ public class EptGoodsController {
     @PostMapping
     public Object add(@RequestBody @Valid EptGoodsVo vo) {
         if (!iEptGoodsService.addVo(vo, EptGoods.class)) {
-            throw new CustomException("commodity add failed");
+            throw new CustomI18nException();
         }
         if (vo.getExpands() != null) {
             List<EptGoodsExpand> expands = vo.getExpands().stream().map(t -> {
@@ -139,7 +138,7 @@ public class EptGoodsController {
     @PutMapping
     public Object edit(@RequestBody @Valid EptGoodsVo vo) {
         if (!iEptGoodsService.editVo(vo, EptGoods.class)) {
-            throw new CustomException("commodity update failed");
+            throw new CustomI18nException();
         }
         iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, vo.getGoodsId()));
         if (vo.getExpands() != null) {
@@ -164,9 +163,9 @@ public class EptGoodsController {
     @ApiOperation("删除商品")
     @PreAuthorize("@ss.hasPermi('goods:goods:remove')")
     @DeleteMapping("/{goodsIds}")
-    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] goodsIds) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] goodsIds) {
         if (!iEptGoodsService.removeByIds(Arrays.asList(goodsIds))) {
-            throw new CustomException("commodity delete failed");
+            throw new CustomI18nException();
         }
         // 删除其他属性值
         iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().in(EptGoodsExpand::getGoodsId, Arrays.asList(goodsIds)));
@@ -205,10 +204,10 @@ public class EptGoodsController {
     @ApiOperation("根据商品条码查询商品信息")
     @PreAuthorize("@ss.hasPermi('goods:goods:query')")
     @GetMapping("/findGoodsByBarcode")
-    public Object findGoodsByBarcode(@NotNull(message = "cannot ignore the barcode") String barCode) {
+    public Object findGoodsByBarcode(@NotNull(message = "goods.input.barcode.empty") String barCode) {
         EptGoods goods = iEptGoodsService.getOne(new LambdaQueryWrapper<EptGoods>().eq(EptGoods::getBarCode, barCode));
         if (goods == null) {
-            throw new CustomI18nException("notfound.data.with", barCode);
+            throw new CustomI18nException("data.queue.empty", barCode);
         }
         return iEptGoodsService.getGoods(goods);
     }

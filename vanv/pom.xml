@@ -514,9 +514,9 @@
                 <mqtt.pwd>123456</mqtt.pwd>
                 <mqtt.num>3</mqtt.num>
             </properties>
-            <activation>
+            <!--<activation>
                 <activeByDefault>true</activeByDefault>
-            </activation>
+            </activation>-->
         </profile>
         <profile>
             <id>prod</id>
@@ -546,9 +546,9 @@
                 <mqtt.pwd>123456</mqtt.pwd>
                 <mqtt.num>3</mqtt.num>
             </properties>
-            <!--<activation>
+            <activation>
                 <activeByDefault>true</activeByDefault>
-            </activation>-->
+            </activation>
         </profile>
     </profiles>
 

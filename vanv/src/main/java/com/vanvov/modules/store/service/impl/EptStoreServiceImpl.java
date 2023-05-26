@@ -7,7 +7,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.core.domain.entity.SysRole;
 import com.vanvov.common.core.domain.entity.SysUser;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.ServletUtils;
@@ -99,7 +98,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         } else if (set.stream().anyMatch("major"::equals)) {
             EptStore store = getBaseMapper().selectOne(new LambdaQueryWrapper<EptStore>().eq(EptStore::getId, sysUser.getDeptId()));
             if (store == null) {
-                throw new CustomI18nException("notfound.data.with", vo.getUsername());
+                throw new CustomI18nException("data.queue.empty", vo.getUsername());
             }
             // 设置关联总店
             vo.setParentId(store.getId());
@@ -109,7 +108,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         }
         // 创建新门店
         if (!addVo(vo, EptStore.class)) {
-            throw new CustomException("store data write error");
+            throw new CustomI18nException("store.data.save.failed");
         }
         // 创建新账号
         SysUser user = new SysUser();
@@ -122,12 +121,12 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         user.setNickName(StringUtils.isBlank(vo.getStoreManager()) ? vo.getStoreName() : vo.getStoreManager());
         user.setPassword(SecurityUtils.encryptPassword(vo.getPassword()));
         if (!userService.save(user)) {
-            throw new CustomException("create store account failed");
+            throw new CustomI18nException("store.user.create.failed");
         }
         // 设置为分店账号
         userRole.setUserId(user.getUserId());
         if (userRoleMapper.insert(userRole) == 0) {
-            throw new CustomException("can't set role for account");
+            throw new CustomI18nException("store.user.role.setting.failed");
         }
         vo.setUserId(user.getUserId());
         vo.setId(user.getDeptId());
@@ -146,11 +145,11 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
             LambdaUpdateChainWrapper<SysUser> update = userService.lambdaUpdate().set(StringUtils.isNotBlank(vo.getUsername()), SysUser::getUserName, vo.getUsername()).set(StringUtils.isNotBlank(encrypt), SysUser::getPassword, encrypt).eq(SysUser::getUserId, vo.getUserId());
 
             if (!update.update()) {
-                throw new CustomException("can't update password!");
+                throw new CustomI18nException("user.password.update.failed");
             }
         }
         if (!editVo(vo, EptStore.class)) {
-            throw new CustomException("store update failed!");
+            throw new CustomI18nException("store.data.update.failed");
         }
         return true;
     }
@@ -178,9 +177,8 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         }
         // 删除门店数据
         if (!removeByIds(ids)) {
-            throw new CustomException("store delete failed");
+            throw new CustomI18nException("store.data.delete.failed");
         }
-
         return true;
     }
 }

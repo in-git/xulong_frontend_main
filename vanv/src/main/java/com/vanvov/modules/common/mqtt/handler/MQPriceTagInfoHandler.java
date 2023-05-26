@@ -125,25 +125,18 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate().set(auto, EptPriceTag::getStationId, stationId).set(modify, EptPriceTag::getRssi, t.getRssi()).set(modify, EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
                     // 电量+温度+功率+速率
                     if (((byte) 1) == t.getFlag()) {
+                        // 温度
+                        wrapper.set(EptPriceTag::getCentigrade, t.getValue1());
                         // 电量
                         short soc;
-                        // 温度
-                        short centigrade;
-                        // 功率
-                        short power = 0;
-                        // 速率
-                        short rate = 0;
                         if (0xff == t.getValue0()) {
-                            centigrade = t.getValue1();
-                            soc = (short) ((t.getValue2() & 0xff << 8) + t.getValue3());
-                            System.out.println("soc = " + soc);
+                            soc = (short) (((t.getValue2() & 0xff) << 8) | t.getValue3());
                         } else {
                             soc = t.getValue0();
-                            centigrade = t.getValue1();
-                            power = t.getValue2();
-                            rate = t.getValue3();
+                            // 速率功率
+                            wrapper.set(EptPriceTag::getPower, t.getValue2()).set(EptPriceTag::getRate, t.getValue3());
                         }
-                        wrapper.set(soc != 0, EptPriceTag::getSoc, soc).set(centigrade != 0, EptPriceTag::getCentigrade, centigrade).set(power != 0, EptPriceTag::getPower, power).set(rate != 0, EptPriceTag::getRate, rate);
+                        wrapper.set(EptPriceTag::getSoc, soc);
                     } else if (((byte) 2) == t.getFlag()) {// 固件版本
                         if (t.getValue0() > 0) {
                             return;

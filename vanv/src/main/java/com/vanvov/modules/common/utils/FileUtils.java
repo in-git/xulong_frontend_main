@@ -1,7 +1,7 @@
 package com.vanvov.modules.common.utils;
 
 import cn.hutool.core.io.FileUtil;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.imageio.ImageIO;
@@ -143,7 +143,7 @@ public final class FileUtils extends FileUtil {
                 offset = length;
             }
             if (builder.length() == 0) {
-                throw new CustomException("can't read the file,it's size is zero");
+                throw new CustomI18nException("io.file.read.size.zero");
             }
             return builder;
         }
@@ -161,7 +161,7 @@ public final class FileUtils extends FileUtil {
         try (BufferedOutputStream out = new BufferedOutputStream(Files.newOutputStream(Paths.get(correctPath(path) + name + correctFormat(format))))) {
             out.write(bytes);
         } catch (IOException e) {
-            throw new CustomException("can't write zero bytes to file", e);
+            throw new CustomI18nException("io.file.read.size.zero", e);
         }
     }
 
@@ -202,7 +202,7 @@ public final class FileUtils extends FileUtil {
         try {
             ImageIO.write(image, format, file);
         } catch (IOException e) {
-            throw new CustomException("image bytes to  file error", e);
+            throw new CustomI18nException("io.output.error", e);
         }
         return relativePath(file.getPath(), cropPath);
     }

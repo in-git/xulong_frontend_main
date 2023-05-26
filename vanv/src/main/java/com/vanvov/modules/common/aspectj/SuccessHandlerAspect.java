@@ -1,7 +1,6 @@
 package com.vanvov.modules.common.aspectj;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import lombok.extern.slf4j.Slf4j;
@@ -61,7 +60,7 @@ public class SuccessHandlerAspect {
         long start = System.currentTimeMillis();
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         HttpServletRequest request = Objects.requireNonNull(attributes).getRequest();
-        log.info("Remote：{} {} URL:{}   ", request.getRemoteAddr(), request.getMethod(), request.getRequestURL());
+        log.info("Remote：{} {} URL:{}", request.getRemoteAddr(), request.getMethod(), request.getRequestURL());
         log.info("响应方法：{}", jp.getSignature());
         log.debug("请求参数：{}", Arrays.toString(jp.getArgs()));
         // 解析分页查询结果
@@ -70,7 +69,7 @@ public class SuccessHandlerAspect {
         IPage<Object> object;
         //noinspection unchecked
         object = (IPage<Object>) jp.proceed();
-        map.put("msg", "查询成功");
+        map.put("msg", "SUCCESS");
         map.put("total", (int) object.getTotal());
         map.put("rows", object.getRecords());
         // 执行结束
@@ -102,7 +101,7 @@ public class SuccessHandlerAspect {
                         if (required != null && required.length() > 0) {
                             Object o = field.get(args[0]);
                             if (o == null || ((o instanceof String) && (((String) o).length() == 0))) {
-                                throw new CustomException(required);
+                                throw new CustomI18nException(required);
                             }
                         }
                     } else {
@@ -116,7 +115,7 @@ public class SuccessHandlerAspect {
                         if (required != null && required.length() > 0) {
                             Object o = field.get(args[0]);
                             if (o == null || ((o instanceof String) && (((String) o).length() == 0))) {
-                                throw new CustomException(required);
+                                throw new CustomI18nException(required);
                             }
                         }
                     } else {

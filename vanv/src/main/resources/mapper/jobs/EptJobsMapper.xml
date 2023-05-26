@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.modules.jobs.mapper.EptJobsMapper">
+    <!-- 查询列表字段 -->
+    <resultMap id="EptJobsResult" type="com.vanvov.modules.jobs.vo.EptJobsVo">
+        <id property="id" column="id"/>
+                                                        <result property="name" column="name"/>
+                                                <result property="type" column="type"/>
+                                                <result property="start" column="start"/>
+                                                <result property="stop" column="stop"/>
+                                                <result property="details" column="details"/>
+                                                <result property="status" column="status"/>
+                                                <result property="deptId" column="dept_id"/>
+                                                                                                        </resultMap>
+    <!-- 列表字段 -->
+    <sql id="EptJobs_Column_List">
+             id , name , type , start , stop , details , status , dept_id , create_by , create_time , update_by , update_time     </sql>
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="EptJobsResult">
+        select
+        <include refid="EptJobs_Column_List"/>
+        from ept_jobs
+        <where>
+                                                                                                                <if test="ew.name != null  and ew.name != ''">
+                            and name like concat('%', #{ew.name}, '%')
+                        </if>
+                                                                                                            <if test="ew.type != null  and ew.type != ''">
+                            and type = #{ew.type}
+                        </if>
+                                                                                                            <if test="ew.start != null ">
+                            and start = #{ew.start}
+                        </if>
+                                                                                                            <if test="ew.stop != null ">
+                            and stop = #{ew.stop}
+                        </if>
+                                                                                                            <if test="ew.details != null  and ew.details != ''">
+                            and details = #{ew.details}
+                        </if>
+                                                                                                            <if test="ew.status != null  and ew.status != ''">
+                            and status = #{ew.status}
+                        </if>
+                                                                                                            <if test="ew.deptId != null ">
+                            and dept_id = #{ew.deptId}
+                        </if>
+                                                                                                                                                                        </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
+        </if>
+    </select>
+</mapper>

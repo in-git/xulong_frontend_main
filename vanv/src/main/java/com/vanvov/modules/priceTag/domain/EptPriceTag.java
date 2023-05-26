@@ -120,7 +120,7 @@ public class EptPriceTag implements Serializable {
     /**
      * 剩余电量
      */
-    private BigDecimal soc;
+    private Integer soc;
 
     /**
      * 摄氏温度

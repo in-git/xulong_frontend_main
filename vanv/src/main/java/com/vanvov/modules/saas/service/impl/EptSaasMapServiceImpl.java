@@ -4,7 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.http.HttpUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
@@ -79,7 +79,7 @@ public class EptSaasMapServiceImpl extends ServiceImpl<EptSaasMapMapper, EptSaas
     @Override
     public String active(EptSaasMapVo param) {
         if (lambdaQuery().select(EptSaasMap::getUid).eq(EptSaasMap::getStatus, "1").eq(EptSaasMap::getUid, param.getUid()).count() == 0) {
-            throw new CustomException("[" + param.getUid() + "] 不在待激活列表中.");
+            throw new CustomI18nException("saas.uid.active.list.not", param.getUid());
         }
         String platform = StringUtils.isBlank(param.getPlatform()) ? "NOT" : param.getPlatform();
 
@@ -92,7 +92,7 @@ public class EptSaasMapServiceImpl extends ServiceImpl<EptSaasMapMapper, EptSaas
         Long id = storeVo.getUserId();
         if (!lambdaUpdate().set(EptSaasMap::getUserId, id).set(EptSaasMap::getStatus, "0").eq(EptSaasMap::getUid, param.getUid()).update()) {
             storeService.destroyStoreAccount(List.of(id));
-            throw new CustomException("[" + param.getUid() + "]激活失败");
+            throw new CustomI18nException("saas.uid.active.failed", param.getUid());
         }
         // 扩展属性
         if (StringUtils.isNotBlank(param.getExtendParams())) {

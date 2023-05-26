@@ -85,6 +85,11 @@ public class SysUser implements Serializable {
     private String avatar;
 
     /**
+     * 语言
+     */
+    private String lang;
+
+    /**
      * 密码
      */
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)

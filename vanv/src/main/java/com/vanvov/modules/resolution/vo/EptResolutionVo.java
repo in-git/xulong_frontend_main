@@ -45,7 +45,7 @@ public class EptResolutionVo extends PramsVo implements Serializable {
      * 宽度
      */
     @ApiModelProperty("宽度")
-    @FieldExecuteAttr(required = "width not be null")
+    @FieldExecuteAttr(required = "size.width")
     @ExcelProperty("宽度")
     private Integer width;
 
@@ -53,7 +53,7 @@ public class EptResolutionVo extends PramsVo implements Serializable {
      * 高度
      */
     @ApiModelProperty("高度")
-    @FieldExecuteAttr(required = "height not be null")
+    @FieldExecuteAttr(required = "size.height")
     @ExcelProperty("高度")
     private Integer height;
 
@@ -74,7 +74,7 @@ public class EptResolutionVo extends PramsVo implements Serializable {
     /**
      * 尺寸描述
      */
-    @Pattern(regexp = "^(\\d+.)?\\d+[^.]*$", message = "Description incorrect format! it need start with number. (eg: 2.9寸)")
+    @Pattern(regexp = "^(\\d+.)?\\d+[^.]*$", message = "size.desc")
     @ApiModelProperty("尺寸描述")
     @FieldExecuteAttr
     @ExcelProperty("尺寸描述")
@@ -100,7 +100,6 @@ public class EptResolutionVo extends PramsVo implements Serializable {
      * 缩放尺寸
      */
     @ApiModelProperty("缩放尺寸")
-    @FieldExecuteAttr(required = "scale not be null")
     @ExcelProperty("缩放尺寸")
     @ContentStyle(dataFormat = 2)
     private BigDecimal scale;
@@ -109,7 +108,6 @@ public class EptResolutionVo extends PramsVo implements Serializable {
      * 是否需要翻转（0：无须；1：需要）
      */
     @ApiModelProperty("是否需要翻转（0：无须；1：需要）")
-    @FieldExecuteAttr(required = "rotate not be null")
     @ExcelProperty("是否需要翻转（0：无须；1：需要）")
     @ColumnWidth(20)
     private Integer toRotate;

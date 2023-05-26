@@ -77,6 +77,38 @@ public class EptStoreVo extends PramsVo implements Serializable {
     private String telephone;
 
     /**
+     * 状态（0正常 1过期）
+     */
+    @ApiModelProperty("状态")
+    @FieldExecuteAttr(1)
+    @ExcelProperty("状态")
+    private String status;
+
+    /**
+     * 续费日期
+     */
+    @ApiModelProperty("续费日期")
+    @FieldExecuteAttr(1)
+    @ExcelProperty("续费日期")
+    private Date renew;
+
+    /**
+     * 到期日期
+     */
+    @ApiModelProperty("到期日期")
+    @FieldExecuteAttr(1)
+    @ExcelProperty("到期日期")
+    private Date expire;
+
+    /**
+     * 自定义参数
+     */
+    @ApiModelProperty("自定义参数")
+    @FieldExecuteAttr
+    @ExcelProperty("自定义参数")
+    private String details;
+
+    /**
      * 门店设备数
      */
     @ApiModelProperty("门店设备数")

@@ -1,7 +1,7 @@
 package com.vanvov.modules.saas.controller;
 
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.saas.domain.EptSaas;
@@ -65,7 +65,7 @@ public class EptSaasController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("saas平台信息数据导出失败");
+            throw new CustomI18nException("data.output.error");
         }
     }
 
@@ -75,10 +75,10 @@ public class EptSaasController {
     @ApiOperation("获取saas平台信息详细信息")
     @PreAuthorize("@ss.hasPermi('saas:saas:query')")
     @GetMapping("/{sid}")
-    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("sid") String sid) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("sid") String sid) {
         EptSaas obj = iEptSaasService.getById(sid);
         if (obj == null) {
-            throw new CustomException("没有查询到与[" + sid + "]相关的saas平台信息");
+            throw new CustomI18nException("data.queue.empty", sid);
         }
         return obj;
     }
@@ -91,7 +91,7 @@ public class EptSaasController {
     @PostMapping
     public Object add(@RequestBody EptSaasVo vo) {
         if (!iEptSaasService.addVo(vo, EptSaas.class)) {
-            throw new CustomException("saas平台信息add failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -104,7 +104,7 @@ public class EptSaasController {
     @PutMapping
     public Object edit(@RequestBody EptSaasVo vo) {
         if (!iEptSaasService.editVo(vo, EptSaas.class)) {
-            throw new CustomException("saas平台信息修改失败");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -115,11 +115,11 @@ public class EptSaasController {
     @ApiOperation("删除saas平台信息")
     @PreAuthorize("@ss.hasPermi('saas:saas:remove')")
     @DeleteMapping("/{sids}")
-    public Object remove(@NotEmpty(message = "id not be null") @PathVariable String[] sids) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable String[] sids) {
         if (!iEptSaasService.removeByIds(Arrays.asList(sids))) {
-            throw new CustomException("saas平台信息删除失败");
+            throw new CustomI18nException();
         }
-        return "saas平台信息删除成功";
+        return "SUCCESS";
     }
 
     /**
@@ -132,18 +132,18 @@ public class EptSaasController {
     @PostMapping("/create")
     public Object create(@RequestBody @Validated EptSaasVo saas) {
         if (iEptSaasService.lambdaQuery().eq(EptSaas::getPlatform, saas.getPlatform()).count() > 0) {
-            throw new CustomException("platform already exists.");
+            throw new CustomI18nException("saas.platform.exists", saas.getPlatform());
         }
         String sid = RandomStringUtils.random(32, true, true);
         saas.setSid(sid);
         try {
             saas.setEncrypt(StrUtils.sidEncrypt(sid, saas.getPlatform()));
         } catch (NoSuchAlgorithmException e) {
-            throw new CustomException("execute error，please contact administrators.", e);
+            throw new CustomI18nException(e);
         }
         if (iEptSaasService.addVo(saas, EptSaas.class)) {
             return saas;
         }
-        throw new CustomException("create saas error，please contact administrators.");
+        throw new CustomI18nException();
     }
 }

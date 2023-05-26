@@ -7,7 +7,6 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.entity.SysUser;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
@@ -106,7 +105,7 @@ public class EptPriceTagController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("tag data export failed");
+            throw new CustomI18nException("data.output.error");
         }
     }
 
@@ -116,10 +115,10 @@ public class EptPriceTagController {
     @ApiOperation("获取价签详细信息")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
     @GetMapping("/{tagId}")
-    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("tagId") Long tagId) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("tagId") Long tagId) {
         EptPriceTag obj = iEptPriceTagService.getById(tagId);
         if (obj == null) {
-            throw new CustomI18nException("notfound.data.with", tagId);
+            throw new CustomI18nException("data.queue.empty", tagId);
         }
         return obj;
     }
@@ -133,7 +132,7 @@ public class EptPriceTagController {
     @PostMapping
     public Object add(@RequestBody @Valid EptPriceTagVo vo) {
         if (!iEptPriceTagService.addVo(vo, EptPriceTag.class)) {
-            throw new CustomException("tag add failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -146,7 +145,7 @@ public class EptPriceTagController {
     @PutMapping
     public Object edit(@RequestBody @Valid EptPriceTagVo vo) {
         if (!iEptPriceTagService.editVo(vo, EptPriceTag.class)) {
-            throw new CustomException("tag update failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -157,11 +156,11 @@ public class EptPriceTagController {
     @ApiOperation("删除价签")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:remove')")
     @DeleteMapping("/{tagIds}")
-    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] tagIds) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] tagIds) {
         if (!iEptPriceTagService.removeByIds(Arrays.asList(tagIds))) {
-            throw new CustomException("tag delete failed");
+            throw new CustomI18nException();
         }
-        return "tag deleted";
+        return "SUCCESS";
     }
 
     /**
@@ -183,7 +182,7 @@ public class EptPriceTagController {
     @ApiOperation("设备管理-价签-统计已绑定价签数量")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @GetMapping("/countEPTsUnderTpl")
-    public Object countTemplateBind(@NotNull(message = "template id not be null") @RequestParam("templateId") Long id) {
+    public Object countTemplateBind(@NotNull(message = "form.input.key.empty") @RequestParam("templateId") Long id) {
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getTemplateId, id);
         return iEptPriceTagService.count(wrapper);
     }
@@ -197,11 +196,11 @@ public class EptPriceTagController {
     @ApiOperation("获取价签管理详细信息（根据价签编码）")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
     @GetMapping("/getTagInfoByCode")
-    public Object getTagInfoByCode(@NotNull(message = "tag code not be null") String tagCode) {
+    public Object getTagInfoByCode(@NotNull(message = "tag.code.empty") String tagCode) {
 
         EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).one();
         if (tag == null) {
-            throw new CustomI18nException("notfound.data.with", tagCode);
+            throw new CustomI18nException("data.queue.empty", tagCode);
         }
         EptPriceTagVo vo = CglibBeanCopierUtils.copyProperties(tag, EptPriceTagVo.class);
 
@@ -220,7 +219,7 @@ public class EptPriceTagController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @SuccessHandle
     @GetMapping("/clickTplPreviewWithGoods")
-    public Object tplGoodsEPTTie(@NotNull(message = "template id not be null") @RequestParam("templateId") Long tplId, @NotNull(message = "commodity id not be null") @RequestParam("goodsId") Long goodsId) throws WriterException {
+    public Object tplGoodsEPTTie(@NotNull(message = "form.input.key.empty") @RequestParam("templateId") Long tplId, @NotNull(message = "form.input.key.empty") @RequestParam("goodsId") Long goodsId) throws WriterException {
         EptTemplateJson json = iModuleService.readCacheTemplate(tplId);
         if (json == null) {
             throw new CustomI18nException("request.param.invalid");
@@ -261,7 +260,6 @@ public class EptPriceTagController {
             map.put(3, color);
             return excelCommonService.exportExcelData(null, EptPriceTagInsertVo.class, "价签批量新增模板", map);
         }
-
         throw new CustomI18nException("other.undef.opera", type);
     }
 
@@ -279,11 +277,11 @@ public class EptPriceTagController {
         SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
         if ("import".equals(type)) {
             iEptPriceTagService.bachWrite(file.getBytes(), sysUser.getDeptId());
-            return "data all done";
+            return "SUCCESS";
         }
         if ("bind".equals(type)) {
             int row = iEptPriceTagService.bachBind(file.getBytes(), sysUser.getDeptId(), file.getOriginalFilename());
-            return "batch bind success [" + row + "] row";
+            return "BIND [" + row + "] ROWS";
         }
         throw new CustomI18nException("other.undef.opera", type);
     }
@@ -312,11 +310,11 @@ public class EptPriceTagController {
     public Object tagLight(int color, int times, String tagCode) {
         EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).one();
         if (tag == null) {
-            throw new CustomI18nException("notfound.data.with", tagCode);
+            throw new CustomI18nException("data.queue.empty", tagCode);
         }
         EptStation station = iEptStationService.getById(tag.getStationId());
         if (station == null) {
-            throw new CustomI18nException("tag.notfound.station", tagCode);
+            throw new CustomI18nException("tag.gateway.not.found", tagCode);
         }
 
         FlashLight light = new FlashLight(tag.getTagCode());

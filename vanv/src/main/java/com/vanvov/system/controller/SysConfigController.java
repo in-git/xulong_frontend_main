@@ -1,14 +1,13 @@
 package com.vanvov.system.controller;
 
-import com.vanvov.common.annotation.Log;
 import com.vanvov.common.annotation.RepeatSubmit;
 import com.vanvov.common.constant.UserConstants;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
-import com.vanvov.common.core.page.TableDataInfo;
-import com.vanvov.common.enums.BusinessType;
+import com.vanvov.common.exception.CustomTipsException;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
+import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.system.domain.SysConfig;
 import com.vanvov.system.service.ISysConfigService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,13 +31,13 @@ public class SysConfigController extends BaseController {
     /**
      * 获取参数配置列表
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('system:config:list')")
     @GetMapping("/list")
-    public TableDataInfo list(SysConfig config) {
+    public Object list(SysConfig config) {
         return configService.selectPageConfigList(config);
     }
 
-    @Log(title = "参数管理", businessType = BusinessType.EXPORT)
     @PreAuthorize("@ss.hasPermi('system:config:export')")
     @GetMapping("/export")
     public AjaxResult export(SysConfig config) {
@@ -50,68 +49,71 @@ public class SysConfigController extends BaseController {
     /**
      * 根据参数编号获取详细信息
      */
+    @SuccessHandle(1)
     @PreAuthorize("@ss.hasPermi('system:config:query')")
     @GetMapping(value = "/{configId}")
-    public AjaxResult getInfo(@PathVariable Long configId) {
-        return AjaxResult.success(configService.selectConfigById(configId));
+    public Object getInfo(@PathVariable Long configId) {
+        return configService.selectConfigById(configId);
     }
 
     /**
      * 根据参数键名查询参数值
      */
+    @SuccessHandle(1)
     @GetMapping(value = "/configKey/{configKey}")
-    public AjaxResult getConfigKey(@PathVariable String configKey) {
-        return AjaxResult.success(configService.selectConfigByKey(configKey));
+    public Object getConfigKey(@PathVariable String configKey) {
+        return configService.selectConfigByKey(configKey);
     }
 
     /**
      * 新增参数配置
      */
+    @SuccessHandle(1)
     @PreAuthorize("@ss.hasPermi('system:config:add')")
-    @Log(title = "参数管理", businessType = BusinessType.INSERT)
     @PostMapping
     @RepeatSubmit
-    public AjaxResult add(@Validated @RequestBody SysConfig config) {
+    public Object add(@Validated @RequestBody SysConfig config) {
         if (UserConstants.NOT_UNIQUE.equals(configService.checkConfigKeyUnique(config))) {
-            return AjaxResult.error("新增参数'" + config.getConfigName() + "'失败，参数键名已存在");
+            throw new CustomTipsException("新增参数'" + config.getConfigName() + "'失败，参数键名已存在");
         }
+
         config.setCreateBy(SecurityUtils.getUsername());
-        return toAjax(configService.insertConfig(config));
+        return configService.insertConfig(config);
     }
 
     /**
      * 修改参数配置
      */
+    @SuccessHandle(1)
     @PreAuthorize("@ss.hasPermi('system:config:edit')")
-    @Log(title = "参数管理", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@Validated @RequestBody SysConfig config) {
+    public Object edit(@Validated @RequestBody SysConfig config) {
         if (UserConstants.NOT_UNIQUE.equals(configService.checkConfigKeyUnique(config))) {
-            return AjaxResult.error("修改参数'" + config.getConfigName() + "'失败，参数键名已存在");
+            throw new CustomTipsException("修改参数'" + config.getConfigName() + "'失败，参数键名已存在");
         }
+
         config.setUpdateBy(SecurityUtils.getUsername());
-        return toAjax(configService.updateConfig(config));
+        return configService.updateConfig(config);
     }
 
     /**
      * 删除参数配置
      */
+    @SuccessHandle(1)
     @PreAuthorize("@ss.hasPermi('system:config:remove')")
-    @Log(title = "参数管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/{configIds}")
-    public AjaxResult remove(@PathVariable Long[] configIds) {
+    public Object remove(@PathVariable Long[] configIds) {
         configService.deleteConfigByIds(configIds);
-        return success();
+        return "SUCCESS";
     }
 
     /**
-     * 刷新参数缓存
+     * 刷新缓存
      */
+    @SuccessHandle(1)
     @PreAuthorize("@ss.hasPermi('system:config:remove')")
-    @Log(title = "参数管理", businessType = BusinessType.CLEAN)
     @DeleteMapping("/refreshCache")
-    public AjaxResult refreshCache() {
-        configService.resetConfigCache();
-        return AjaxResult.success();
+    public Object refreshCache() {
+        return "SUCCESS[@Deprecated]";
     }
 }

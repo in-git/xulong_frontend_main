@@ -15,7 +15,7 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = false)
 @Data
 public class EptUpgrade {
-    @NotNull(message = "upgrade list not be null")
+    @NotNull(message = "firmware.upgrade.list.empty")
     private List<Long> tags;
 
     private EptUpgradeFw firmware;

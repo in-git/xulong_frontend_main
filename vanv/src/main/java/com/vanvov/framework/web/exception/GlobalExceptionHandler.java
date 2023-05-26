@@ -1,12 +1,11 @@
 package com.vanvov.framework.web.exception;
 
 import com.mysql.cj.jdbc.exceptions.MysqlDataTruncation;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.exception.CustomTipsException;
 import com.vanvov.common.exception.file.FileNameLengthLimitExceededException;
 import com.vanvov.common.exception.file.FileSizeLimitExceededException;
 import com.vanvov.common.exception.file.InvalidExtensionException;
-import com.vanvov.common.exception.job.TaskException;
 import com.vanvov.common.exception.user.CaptchaException;
 import com.vanvov.common.exception.user.CaptchaExpireException;
 import com.vanvov.common.exception.user.UserException;
@@ -56,31 +55,38 @@ public class GlobalExceptionHandler {
 
     private final Pattern pattern = Pattern.compile("(?<=Duplicate entry\\s)\\S+");
 
+    private final Pattern space = Pattern.compile("\\S+");
+
     @ExceptionHandler({Exception.class})
     public Map<String, Object> handler(Exception e) {
-        // 记录日志
-        log.error("Ex:", e);
         Map<String, Object> rep = new HashMap<>();
         //设置状态码
         rep.put("code", HttpStatus.INTERNAL_SERVER_ERROR.value());
-        // 自定义异常
-        if (e instanceof FileNameLengthLimitExceededException | e instanceof FileSizeLimitExceededException | e instanceof CaptchaException | e instanceof CaptchaExpireException | e instanceof UserPasswordNotMatchException | e instanceof UserException | e instanceof CustomI18nException | e instanceof CustomException) {
+        if (e instanceof CustomTipsException) {
             rep.put("msg", e.getMessage());
             return rep;
         }
-        if (e instanceof MultipartException) {
-            rep.put("msg", "file upload error,the file must be not null");
+        // 自定义异常
+        if (e instanceof FileNameLengthLimitExceededException | e instanceof FileSizeLimitExceededException | e instanceof CaptchaException | e instanceof CaptchaExpireException | e instanceof UserPasswordNotMatchException | e instanceof UserException | e instanceof CustomI18nException) {
+            Matcher matcher = space.matcher(e.getMessage());
+            if (matcher.find()) {
+                rep.put("msg", e.getMessage());
+            } else {
+                rep.put("msg", MessageUtils.message(e.getMessage(), ((CustomI18nException) e).getArgs()));
+            }
             return rep;
         }
+        // 记录日志
+        log.error("Ex:", e);
 
-        if (e instanceof TaskException) {
-            rep.put("msg", e.getMessage() == null ? MessageUtils.message("sys.unknown.error") : e.getMessage());
+        if (e instanceof MultipartException) {
+            rep.put("msg", MessageUtils.message("io.output.error"));
             return rep;
         }
 
         if (e instanceof HttpRequestMethodNotSupportedException) {
             String method = ((HttpRequestMethodNotSupportedException) e).getMethod();
-            rep.put("msg", MessageUtils.message("request.method.not.support", method));
+            rep.put("msg", MessageUtils.message("request.method.support", method));
             return rep;
         }
 
@@ -106,7 +112,7 @@ public class GlobalExceptionHandler {
 
         // 请求body
         if (e instanceof HttpMessageNotReadableException) {
-            rep.put("msg", MessageUtils.message("request.not.readable"));
+            rep.put("msg", MessageUtils.message("request.readable.invalid"));
             return rep;
         }
 
@@ -146,7 +152,7 @@ public class GlobalExceptionHandler {
         }
 
         if (e instanceof NoHandlerFoundException) {
-            rep.put("msg", MessageUtils.message("sys.dir.exist"));
+            rep.put("msg", MessageUtils.message("path.not.found"));
             return rep;
         }
 
@@ -160,7 +166,7 @@ public class GlobalExceptionHandler {
                 return "";
             }).orElse("");
 
-            rep.put("msg", MessageUtils.message("sql.unique.key.repeat") + tip);
+            rep.put("msg", MessageUtils.message("sql.unique.key.repeat", tip));
             return rep;
         }
 
@@ -170,7 +176,7 @@ public class GlobalExceptionHandler {
         }
 
         if (e instanceof ArrayIndexOutOfBoundsException) {
-            rep.put("msg", MessageUtils.message(e.getMessage()));
+            rep.put("msg", "Array index out of bounds");
             return rep;
         }
 

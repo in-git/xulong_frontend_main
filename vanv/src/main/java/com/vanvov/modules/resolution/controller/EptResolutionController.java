@@ -1,7 +1,6 @@
 package com.vanvov.modules.resolution.controller;
 
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.resolution.domain.EptResolution;
@@ -63,7 +62,7 @@ public class EptResolutionController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("size data export failed");
+            throw new CustomI18nException("data.output.error");
         }
     }
 
@@ -73,10 +72,10 @@ public class EptResolutionController {
     @ApiOperation("获取尺寸详细信息")
     @PreAuthorize("@ss.hasPermi('resolution:resolution:query')")
     @GetMapping("/{resolutionId}")
-    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("resolutionId") Long resolutionId) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("resolutionId") Long resolutionId) {
         EptResolution obj = iEptResolutionService.getById(resolutionId);
         if (obj == null) {
-            throw new CustomI18nException("notfound.data.with", resolutionId);
+            throw new CustomI18nException("data.queue.empty", resolutionId);
         }
         return obj;
     }
@@ -89,7 +88,7 @@ public class EptResolutionController {
     @PostMapping
     public Object add(@RequestBody @Valid EptResolutionVo vo) {
         if (!iEptResolutionService.addVo(vo, EptResolution.class)) {
-            throw new CustomException("size add failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -102,7 +101,7 @@ public class EptResolutionController {
     @PutMapping
     public Object edit(@RequestBody @Valid EptResolutionVo vo) {
         if (!iEptResolutionService.editVo(vo, EptResolution.class)) {
-            throw new CustomException("size update failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -113,10 +112,10 @@ public class EptResolutionController {
     @ApiOperation("删除尺寸")
     @PreAuthorize("@ss.hasPermi('resolution:resolution:remove')")
     @DeleteMapping("/{resolutionIds}")
-    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] resolutionIds) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] resolutionIds) {
         if (!iEptResolutionService.removeByIds(Arrays.asList(resolutionIds))) {
-            throw new CustomException("size delete failed");
+            throw new CustomI18nException();
         }
-        return "size deleted";
+        return "SUCCESS";
     }
 }

@@ -6,7 +6,6 @@ import com.alibaba.fastjson.JSONObject;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
@@ -85,7 +84,7 @@ public class EptTemplateController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("template data export failed");
+            throw new CustomI18nException();
         }
     }
 
@@ -95,10 +94,10 @@ public class EptTemplateController {
     @ApiOperation("获取模版详细信息")
     @PreAuthorize("@ss.hasPermi('template:template:query')")
     @GetMapping("/{templateId}")
-    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("templateId") Long id) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("templateId") Long id) {
         EptTemplate obj = iEptTemplateService.getById(id);
         if (obj == null) {
-            throw new CustomI18nException("notfound.data.with", id);
+            throw new CustomI18nException("data.queue.empty", id);
         }
         // 异步缓存
         executorService.schedule(() -> redisCacheService.setObjectCache(RedisKey.TEMPLATE_CACHE + id, JSON.parseObject(obj.getTemplateData())), 500, TimeUnit.MILLISECONDS);
@@ -114,7 +113,7 @@ public class EptTemplateController {
     @PostMapping
     public Object add(@RequestBody EptTemplateVo vo) {
         if (!iEptTemplateService.addVo(vo, EptTemplate.class)) {
-            throw new CustomException("template add failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -127,7 +126,7 @@ public class EptTemplateController {
     @PutMapping
     public Object edit(@RequestBody EptTemplateVo vo) {
         if (!iEptTemplateService.editVo(vo, EptTemplate.class)) {
-            throw new CustomException("template update failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -138,15 +137,15 @@ public class EptTemplateController {
     @ApiOperation("删除模版")
     @PreAuthorize("@ss.hasPermi('template:template:remove')")
     @DeleteMapping("/{templateIds}")
-    public Object remove(@NotEmpty(message = "template id not be null") @PathVariable Long[] templateIds) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] templateIds) {
         if (!iEptTemplateService.removeByIds(Arrays.asList(templateIds))) {
-            throw new CustomException("template delete failed");
+            throw new CustomI18nException();
         }
         Set<String> strings = Arrays.stream(templateIds).map(t -> RedisKey.TEMPLATE_CACHE + t).collect(Collectors.toSet());
         System.out.println("delete redis cache size: " + redisCacheService.deleteObject(strings));
         // 解绑
         iEptPriceTagService.refObject(EptPriceTag::getTemplateId, templateIds);
-        return "template deleted";
+        return "SUCCESS";
     }
 
     /**
@@ -174,9 +173,9 @@ public class EptTemplateController {
         try {
             bufferedImage = ImageUtils.drawBarCode(attribute);
         } catch (WriterException e) {
-            throw new CustomI18nException("template.draw.barcode.err", e);
+            throw new CustomI18nException("template.draw.barcode.invalid", e);
         }
-        return ImgUtil.toBase64DataUri(bufferedImage, ImgUtil.IMAGE_TYPE_PNG);
+        return bufferedImage == null ? "#" : ImgUtil.toBase64DataUri(bufferedImage, ImgUtil.IMAGE_TYPE_PNG);
     }
 
     /**
@@ -191,9 +190,9 @@ public class EptTemplateController {
         try {
             bufferedImage = ImageUtils.drawQRCode(attribute);
         } catch (WriterException e) {
-            throw new CustomI18nException("template.draw.qrcode.err", e);
+            throw new CustomI18nException("template.draw.qrcode.invalid", e);
         }
-        return ImgUtil.toBase64DataUri(bufferedImage, ImgUtil.IMAGE_TYPE_PNG);
+        return bufferedImage == null ? "#" : ImgUtil.toBase64DataUri(bufferedImage, ImgUtil.IMAGE_TYPE_PNG);
     }
 
     /**

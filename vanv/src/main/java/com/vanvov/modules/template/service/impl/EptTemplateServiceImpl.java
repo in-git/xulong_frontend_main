@@ -8,7 +8,6 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.domain.EptCanvas;
@@ -90,21 +89,21 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         EptTemplateJson value = jo.toJavaObject(EptTemplateJson.class);
         // 判断画板属性
         if (value.getStage() == null) {
-            throw new CustomException("template config not be null");
+            throw new CustomI18nException("template.config.empty");
         }
         // 画布名称校验
         EptCanvas canvas = value.getStage();
         if (StringUtils.isBlank(canvas.getName())) {
-            throw new CustomException("please input the template name");
+            throw new CustomI18nException("template.data.input.name.empty");
         }
         // 画布尺寸校验
         if (!StrUtils.isInteger(canvas.getResolutionId())) {
-            throw new CustomException("please input the template size");
+            throw new CustomI18nException("template.data.input.size.empty");
         }
         Long id = canvas.getId();
         // 新增校验模版名称的唯一性
         if (id == null && lambdaQuery().eq(EptTemplate::getTemplateName, canvas.getName()).eq(EptTemplate::getDeptId, vo.getDeptId()).count() > 0) {
-            throw new CustomI18nException("input.exists.data", canvas.getName());
+            throw new CustomI18nException("form.input.exists", canvas.getName());
         }
         EptTemplate template = new EptTemplate();
         template.setTemplateId(id == null ? StrUtils.snowId() : id);
@@ -118,7 +117,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         String picture = iModuleService.render(value, t -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
         template.setImgSrc(picture);
         if (!saveOrUpdate(template)) {
-            throw new CustomException("template opera error");
+            throw new CustomI18nException("template.data.save.failed");
         }
         // 缓存模板数据
         redisCacheService.setObjectCache(RedisKey.TEMPLATE_CACHE + id, jo);

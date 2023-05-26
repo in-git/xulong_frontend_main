@@ -9,6 +9,6 @@ public class CaptchaExpireException extends UserException {
     private static final long serialVersionUID = 1L;
 
     public CaptchaExpireException() {
-        super("jcaptcha.expire", null);
+        super("sys.captcha.expire", null);
     }
 }

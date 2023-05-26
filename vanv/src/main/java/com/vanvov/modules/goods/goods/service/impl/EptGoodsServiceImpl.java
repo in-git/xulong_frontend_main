@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWra
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.core.domain.entity.SysUser;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
@@ -105,7 +105,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     @Override
     public String batchChangePrice(List<EptGoodsPriceUpdate> goodsList, boolean isUpdateSupport, String opera) {
         if (goodsList == null || goodsList.size() == 0) {
-            throw new CustomException(MessageUtils.message("poi.read.invalid"));
+            throw new CustomI18nException("poi.read.invalid");
         }
         List<EptGoodsPriceUpdate> vos = goodsList.stream().filter(t -> {
             // 空值
@@ -115,7 +115,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }).collect(Collectors.toList());
 
         if (vos.size() == 0) {
-            throw new CustomException("goods.batch.price.barcode.notnull");
+            throw new CustomI18nException("goods.batch.price.barcode.notnull");
         }
         StringBuilder failure = new StringBuilder();
 
@@ -149,7 +149,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         String message = failure.toString();
         message = message.length() > 0 ? message.substring(0, message.length() - 1) : "";
         if (count == 0) {
-            throw new CustomException(MessageUtils.message("goods.batch.price.err", message));
+            throw new CustomI18nException("goods.batch.price.err", message);
         }
         return MessageUtils.message("goods.batch.price.success", count, (vos.size() - count), vos.size(), message);
     }
@@ -178,7 +178,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     @Override
     public String importGoods(List<EptGoodsImportTemplateVo> goodsList, boolean isUpdateSupport, String username) {
         if (goodsList == null || goodsList.size() == 0) {
-            throw new CustomException(MessageUtils.message("poi.read.invalid"));
+            throw new CustomI18nException("poi.read.invalid");
         }
         // 查询出已存在的商品
         Map<String, EptGoods> mGoods = list().stream().collect(Collectors.toMap(EptGoods::getBarCode, t -> t, (v1, v2) -> v1));
@@ -208,7 +208,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
             //有条码但不允许更新操作
             if (!isUpdateSupport && mGoods.containsKey(t.getBarCode())) {
-                failure.append("<br/>").append(MessageUtils.message("input.exists.data", t.getGoodsName())).append("、");
+                failure.append("<br/>").append(MessageUtils.message("form.input.exists", t.getGoodsName())).append("、");
                 return false;
             }
             return true;
@@ -216,7 +216,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
         if (list.size() == 0) {
             String message = failure.toString();
-            throw new CustomException(MessageUtils.message("goods.batch.err", goodsList.size(), message.substring(0, message.length() - 1)));
+            throw new CustomI18nException("goods.batch.err", goodsList.size(), message.substring(0, message.length() - 1));
         }
         // 门店
         SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
@@ -270,7 +270,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         message = message.length() > 0 ? message.substring(0, message.length() - 1) : "";
 
         if ((list.size() - count - update) > 0) {
-            throw new CustomException(MessageUtils.message("goods.batch.err", message));
+            throw new CustomI18nException("goods.batch.err", message);
         }
         return MessageUtils.message("goods.batch.success", count, update, count + update, message);
     }

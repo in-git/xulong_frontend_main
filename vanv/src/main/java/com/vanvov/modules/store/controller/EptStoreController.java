@@ -1,7 +1,6 @@
 package com.vanvov.modules.store.controller;
 
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.store.domain.EptStore;
@@ -62,7 +61,7 @@ public class EptStoreController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("store data export failed");
+            throw new CustomI18nException("data.output.error", e);
         }
     }
 
@@ -72,10 +71,10 @@ public class EptStoreController {
     @ApiOperation("获取门店详细信息")
     @PreAuthorize("@ss.hasPermi('store:store:query')")
     @GetMapping("/{id}")
-    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("id") Long id) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("id") Long id) {
         EptStore obj = iEptStoreService.getById(id);
         if (obj == null) {
-            throw new CustomI18nException("notfound.data.with", id);
+            throw new CustomI18nException("data.queue.empty", id);
         }
         return obj;
     }
@@ -98,7 +97,7 @@ public class EptStoreController {
     @PutMapping
     public Object edit(@RequestBody EptStoreVo vo) {
         if (!iEptStoreService.updateStoreAccount(vo)) {
-            throw new CustomException("store update failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -109,10 +108,10 @@ public class EptStoreController {
     @ApiOperation("删除门店")
     @PreAuthorize("@ss.hasPermi('store:store:remove')")
     @DeleteMapping("/{ids}")
-    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] ids) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
         if (!iEptStoreService.destroyStoreAccount(Arrays.asList(ids))) {
-            throw new CustomException("store delete failed");
+            throw new CustomI18nException();
         }
-        return "store deleted";
+        return "SUCCESS";
     }
 }

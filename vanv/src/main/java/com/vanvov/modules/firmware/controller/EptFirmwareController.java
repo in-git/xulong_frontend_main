@@ -4,8 +4,9 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.exception.file.InvalidExtensionException;
+import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.file.FileUploadUtils;
 import com.vanvov.common.utils.file.MimeTypeUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
@@ -94,7 +95,7 @@ public class EptFirmwareController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("固件版本数据导出失败");
+            throw new CustomI18nException("data.output.error", e);
         }
     }
 
@@ -104,10 +105,10 @@ public class EptFirmwareController {
     @ApiOperation("获取固件版本详细信息")
     @PreAuthorize("@ss.hasPermi('firmware:firmware:query')")
     @GetMapping("/{firmwareId}")
-    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("firmwareId") Long firmwareId) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("firmwareId") Long firmwareId) {
         EptFirmware obj = iEptFirmwareService.getById(firmwareId);
         if (obj == null) {
-            throw new CustomException("没有查询到与[" + firmwareId + "]相关的固件版本");
+            throw new CustomI18nException("data.queue.empty", firmwareId);
         }
         return obj;
     }
@@ -120,7 +121,7 @@ public class EptFirmwareController {
     @PostMapping
     public Object add(@RequestBody EptFirmwareVo vo) {
         if (!iEptFirmwareService.addVo(vo, EptFirmware.class)) {
-            throw new CustomException("固件版本add failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -133,7 +134,7 @@ public class EptFirmwareController {
     @PutMapping
     public Object edit(@RequestBody EptFirmwareVo vo) {
         if (!iEptFirmwareService.editVo(vo, EptFirmware.class)) {
-            throw new CustomException("固件版本修改失败");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -144,11 +145,11 @@ public class EptFirmwareController {
     @ApiOperation("删除固件版本")
     @PreAuthorize("@ss.hasPermi('firmware:firmware:remove')")
     @DeleteMapping("/{firmwareIds}")
-    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] firmwareIds) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] firmwareIds) {
         if (!iEptFirmwareService.removeByIds(Arrays.asList(firmwareIds))) {
-            throw new CustomException("固件版本删除失败");
+            throw new CustomI18nException();
         }
-        return "固件版本删除成功";
+        return "SUCCESS";
     }
 
     @ApiOperation("固件版本列表")
@@ -176,24 +177,22 @@ public class EptFirmwareController {
     @ApiOperation("固件上传")
     @SuccessHandle
     @PostMapping("/upload")
-    public Object fwFileUpload(@NotNull MultipartFile file) throws InvalidExtensionException {
+    public Object fileUpload(@NotNull MultipartFile file) throws InvalidExtensionException {
         FileUploadUtils.assertAllowed(file, MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION);
+        //文件名
+        String filename = Optional.ofNullable(file.getOriginalFilename()).orElse("");
 
-        String filename = file.getOriginalFilename();
-        if (StringUtils.isBlank(filename)) {
-            throw new CustomException("not found upgrade file name!");
-        }
         // 根据文件名解析尺寸版本
         String regex = "(?<=ESL)(\\d+-[\\d.]+\\d)";
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(filename);
         if (!matcher.find()) {
-            throw new CustomException("can't not parse file name:" + filename + "（eg:ESL29-1.0.1)");
+            throw new CustomI18nException("firmware.parse.filename.failed", filename);
         }
         String group = matcher.group();
         String[] strings = group.split("-");
         if (strings.length < 2) {
-            throw new CustomException("lack resolution or version:" + Arrays.toString(strings) + "（eg:ESL29-1.0.1)");
+            throw new CustomI18nException("firmware.size.unset", Arrays.toString(strings));
         }
         String version = strings[1];
         // 查询尺寸对应的价签
@@ -212,7 +211,7 @@ public class EptFirmwareController {
             }
         }
         if (id == -1) {
-            throw new CustomException("not found which resolution of file!");
+            throw new CustomI18nException("firmware.size.not.match");
         }
         EptFirmware firmware = iEptFirmwareService.lambdaQuery().eq(EptFirmware::getFwVersion, version).eq(EptFirmware::getResolutionId, id).oneOpt().orElse(new EptFirmware());
         // 读取后缀
@@ -227,10 +226,10 @@ public class EptFirmwareController {
             firmware.setFwFile(download);
             firmware.setFwVersion(version);
         } catch (IOException e) {
-            throw new CustomException("file write to disk error!");
+            throw new CustomI18nException("io.output.error", e);
         }
         if (!iEptFirmwareService.saveOrUpdate(firmware)) {
-            throw new CustomException("can't not save upgrade file version message to database!");
+            throw new CustomI18nException();
         }
         return CglibBeanCopierUtils.copyProperties(firmware, EptFirmwareVo.class);
     }
@@ -264,14 +263,14 @@ public class EptFirmwareController {
             String desc = resolutionService.lambdaQuery().select(EptResolution::getDescription).eq(EptResolution::getResolutionId, strings[1]).oneOpt().map(EptResolution::getDescription).orElse("[Not Description]");
             // 没有对应的尺寸固件
             if (firmware == null) {
-                message.append("not found upgrade file of ").append(desc).append(";");
+                message.append(MessageUtils.message("firmware.file.not.found", desc)).append(";");
                 continue;
             }
             // 查询基站
             EptStation station = stationService.lambdaQuery().select(EptStation::getStationNum).eq(EptStation::getStationId, strings[0]).one();
             String num = Optional.ofNullable(station).map(EptStation::getStationNum).orElse(null);
             if (StringUtils.isBlank(num)) {
-                log.warn("not found station: [" + strings[0] + "]");
+                message.append(MessageUtils.message("firmware.gateway.not.found", strings[0]));
                 continue;
             }
             String fwVersion = firmware.getFwVersion();

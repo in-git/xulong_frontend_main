@@ -7,9 +7,7 @@ import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWra
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.enums.TargetColor;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.service.ExcelCommonService;
@@ -98,10 +96,10 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             Map<String, EptResolution> mMap = iEptResolutionService.list().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(EptResolution::getCode, t -> t, (v1, v2) -> v1));
             String key = vo.getTagCode().substring(4, 6);
             r = mMap.get(key);
-            if (r == null) throw new CustomException("invalid product model [{}]", key);
+            if (r == null) throw new CustomI18nException("tag.parse.mode.failed", key);
         } else {
             r = iEptResolutionService.getById(vo.getTagResolution());
-            if (r == null) throw new CustomException("invalid size id.");
+            if (r == null) throw new CustomI18nException("tag.size.unset", ktUpdate());
         }
         // 尺寸
         vo.setTagResolution(r.getResolutionId());
@@ -135,15 +133,14 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     public void bind(EptPriceTagVo vo) {
         EptPriceTag tag = getById(vo.getTagId());
         if (tag == null) {
-            throw new CustomI18nException("notfound.data.with", vo.getTagId());
+            throw new CustomI18nException("data.queue.empty", vo.getTagId());
         }
         if (iEptTemplateService.lambdaQuery().eq(EptTemplate::getTemplateId, vo.getTemplateId()).count() == 0) {
-            throw new CustomI18nException("tag.notfound.template", vo.getTagCode());
+            throw new CustomI18nException("tag.template.bind.failed", vo.getTagCode());
         }
         if (!lambdaUpdate().set(EptPriceTag::getGoodsId, vo.getGoodsId()).set(EptPriceTag::getTemplateId, vo.getTemplateId()).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, vo.getTagId()).update()) {
-            throw new CustomException("tag bind error!");
+            throw new CustomI18nException("tag.goods.bind.failed");
         }
-
         iModuleService.renderBachBind(vo.getTagId());
     }
 
@@ -192,7 +189,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         if (tagList.size() == 0) return;
 
         if (!saveOrUpdateBatch(tagList)) {
-            throw new CustomException(MessageUtils.message("poi.read.batch.parse.err"));
+            throw new CustomI18nException("data.parse.error");
         }
     }
 
