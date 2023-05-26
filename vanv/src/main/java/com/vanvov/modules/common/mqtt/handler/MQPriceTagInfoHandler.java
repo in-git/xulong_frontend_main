@@ -124,25 +124,34 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     boolean modify = auto || Objects.equals(stationId, tag.getStationId());
                     LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate().set(auto, EptPriceTag::getStationId, stationId).set(modify, EptPriceTag::getRssi, t.getRssi()).set(modify, EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
                     // 电量+温度+功率+速率
-                    if ("1".equals(t.getFlag())) {
+                    if (((byte) 1) == t.getFlag()) {
                         // 电量
-                        Integer soc = t.getValue0();
+                        short soc;
                         // 温度
-                        Integer centigrade = t.getValue1();
+                        short centigrade;
                         // 功率
-                        Integer power = t.getValue2();
+                        short power = 0;
                         // 速率
-                        Integer rate = t.getValue3();
-                        wrapper.set(soc != null, EptPriceTag::getSoc, soc).set(centigrade != null, EptPriceTag::getCentigrade, centigrade).set(power != null, EptPriceTag::getPower, power).set(rate != null, EptPriceTag::getRate, rate);
-                    } else if ("2".equals(t.getFlag())) {// 固件版本
+                        short rate = 0;
+                        if (0xff == t.getValue0()) {
+                            centigrade = t.getValue1();
+                            soc = (short) ((t.getValue2() & 0xf << 8) + t.getValue3());
+                        } else {
+                            soc = t.getValue0();
+                            centigrade = t.getValue1();
+                            power = t.getValue2();
+                            rate = t.getValue3();
+                        }
+                        wrapper.set(soc != 0, EptPriceTag::getSoc, soc).set(centigrade != 0, EptPriceTag::getCentigrade, centigrade).set(power != 0, EptPriceTag::getPower, power).set(rate != 0, EptPriceTag::getRate, rate);
+                    } else if (((byte) 2) == t.getFlag()) {// 固件版本
                         if (t.getValue0() > 0) {
                             return;
                         }
                         String fwVersion = String.format("%d.%d.%d", t.getValue1(), t.getValue2(), t.getValue3());
                         wrapper.set(EptPriceTag::getFwVersion, fwVersion);
-                    } else if ("3".equals(t.getFlag())) {// 屏参数（尺寸+IC+颜色+温度）
+                    } else if (((byte) 3) == t.getFlag()) {// 屏参数（尺寸+IC+颜色+温度）
                         log.debug("屏参数: {}", tags);
-                    } else if ("4".equals(t.getFlag())) {// 硬件参数（IC+NFC+灯颜色）
+                    } else if (((byte) 4) == t.getFlag()) {// 硬件参数（IC+NFC+灯颜色）
                         log.debug("硬件参数: {}", tags);
                     }
                     wrapper.update();

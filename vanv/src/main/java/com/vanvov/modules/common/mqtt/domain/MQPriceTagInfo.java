@@ -37,11 +37,11 @@ public class MQPriceTagInfo extends MQBody {
         /**
          * 信号强度
          */
-        private Integer rssi;
+        private byte rssi;
         /**
          * 下发队列任务执行流水号(+1)
          */
-        private int packetSn;
+        private short packetSn;
         /**
          * 指明后续数据域业务含义
          * 1 电量+温度+功率+速率
@@ -49,23 +49,22 @@ public class MQPriceTagInfo extends MQBody {
          * 3 屏参数（尺寸+IC+颜色+温度）
          * 4 硬件参数（IC+NFC+灯颜色）
          */
-        private String flag;
+        private byte flag;
         /**
          * 电量
          */
-        private Integer value0;
+        private short value0;
         /**
          * 温度
          */
-        private Integer value1;
+        private short value1;
         /**
          * 功率
          */
-        private Integer value2;
+        private short value2;
         /**
          * 速率
          */
-        private Integer value3;
+        private short value3;
     }
-
 }
