@@ -26,7 +26,7 @@
       </div>
       <div class="flex gc-4">
         <div class="flex gc-8">
-       <GlobalTemplate type="bind"/>
+          <GlobalTemplate type="bind" />
         </div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
@@ -93,10 +93,17 @@
         </a-tag>
       </template>
       <template #optional="{ record }">
-        <div class="flex gc-4">
-          <a-button size="mini" @click="openFormModal(record)" shape="circle">
+        <div class="flex gc-4 justify-center">
+          <a-button size="mini" @click="editTag(record)" shape="circle">
             <IconEdit />
           </a-button>
+          <a-dropdown trigger="click" position="br">
+            <a-button size="mini" shape="circle"> <IconUnlock /> </a-button>
+            <template #content>
+              <a-doption @click="unbindGoods(record)">解绑商品</a-doption>
+              <a-doption @click="unbindTemplate(record)">解绑模板</a-doption>
+            </template>
+          </a-dropdown>
           <InDelete
             status="danger"
             size="mini"
@@ -188,7 +195,7 @@
           </a-radio-group>
         </a-form-item>
         <a-form-item>
-          <a-button html-type="submit" type="primary">{{ t["保存"] }}</a-button>
+          <a-button html-type="submit" size="mini" type="primary">{{ t["保存"] }}</a-button>
         </a-form-item>
       </a-form>
     </a-modal>
@@ -216,10 +223,30 @@ import { deviceColorList } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
 import TagFilter from "../../components/tag-filter.vue";
 import Upgrade from "./upgrade.vue";
-import GlobalTemplate from '../../components/GlobalTemplate.vue';
+import GlobalTemplate from "../../components/GlobalTemplate.vue";
 
 const t = translate("价签管理");
 const tc = translate("公共模块");
+
+/**
+ * todo: 解绑商品
+ *
+ * */
+const unbindGoods = async (item: Tag) => {
+  item.goodsId = "";
+  const result = await updatePriceTag(item);
+  getResult(result, null, null);
+};
+/**
+ * todo: 解绑模板
+ *
+ * */
+const unbindTemplate = async (item: Tag) => {
+  item.templateId = "";
+  const result = await updatePriceTag(item);
+  getResult(result, null, null);
+};
+
 const { rowSelection, selectedKeys, comTableConfig, loading } =
   useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
@@ -270,7 +297,9 @@ function pageChange(index: number) {
   getList();
 }
 
-function openFormModal(tag: Tag) {
+function editTag(tag: Tag) {
+  console.log(tag);
+
   form.value = { ...tag, modal: true };
 }
 
@@ -306,7 +335,7 @@ const updateTag = async () => {
  * */
 const resetQuery = () => {
   query.value.tagCode = "";
-  selectedKeys.value=[]
+  selectedKeys.value = [];
   getList();
 };
 /* 打开模态框 */
@@ -314,6 +343,4 @@ const openModal = () => {
   resetForm();
   form.value.modal = true;
 };
-
-
 </script>

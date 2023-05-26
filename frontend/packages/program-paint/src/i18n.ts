@@ -13,5 +13,6 @@ export function setLang(lang: string) {
   axois.get(url).then((ares) => {
     const { data } = ares;
     setLanguage(lang, data);
+    window.location.reload()
   });
 }

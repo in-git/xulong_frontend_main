@@ -2,8 +2,8 @@ import translate from "@/hook/useTranslate";
 
 const t = translate("公共模块");
 
-export const getBindMode = (flag: boolean) => {
-  return flag ? t.value["自动"] : t.value["手动"];
+export const getBindMode = (flag: string) => {
+  return flag==='0' ? t.value["自动"] : t.value["手动"];
 };
 
 export const isOnline = (flag: string) => {

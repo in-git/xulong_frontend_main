@@ -5,7 +5,6 @@
         <div>
           {{ t["列表"] }}
         </div>
-
       </div>
       <div class="flex gc-4">
         <tagFilterVue
@@ -26,15 +25,15 @@
         </a-button>
       </div>
       <div class="flex gc-4 align-center">
-        <a-tag size="small">
-          {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
-        </a-tag>
         <a-button-group size="mini">
           <a-button @click="prePage">
-            <IconDoubleLeft />
+            <IconLeft />
           </a-button>
+          <a-tag>
+            {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
+          </a-tag>
           <a-button type="primary" @click="nextPage">
-            <IconDoubleRight />
+            <IconRight />
           </a-button>
         </a-button-group>
       </div>
@@ -103,9 +102,6 @@
             </a-space>
           </template>
         </a-card-meta>
-        <template #actions>
-          <a-button size="mini">解绑</a-button>
-        </template>
       </a-card>
     </div>
     <a-modal

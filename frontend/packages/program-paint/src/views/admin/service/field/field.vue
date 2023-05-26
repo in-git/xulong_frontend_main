@@ -10,16 +10,16 @@
             <IconFilter />
           </a-button>
           <template #content>
-            <div class="flex">
-              <div>在线</div>
+            <div class="flex align-center gc-4">
+              <div>{{ t["使用状态"] }}</div>
               <a-radio-group
                 size="small"
                 v-model="query.status"
                 @change="getList"
               >
-                <a-radio value="">所有</a-radio>
-                <a-radio value="0">正常</a-radio>
-                <a-radio value="1">停用</a-radio>
+                <a-radio value="">{{ t["所有"] }}</a-radio>
+                <a-radio value="0">{{ t["正常"] }}</a-radio>
+                <a-radio value="1">{{ t["停用"] }}</a-radio>
               </a-radio-group>
             </div>
           </template>
@@ -129,8 +129,8 @@
           :label="t['使用状态']"
         >
           <a-radio-group v-model="form.status">
-            <a-radio value="0">是</a-radio>
-            <a-radio value="1">否</a-radio>
+            <a-radio value="0">{{ t['是'] }}</a-radio>
+            <a-radio value="1">{{ t['否'] }}</a-radio>
           </a-radio-group>
         </a-form-item>
         <a-form-item>

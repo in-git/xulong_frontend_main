@@ -2,25 +2,25 @@
   <div class="template-list">
     <a-card>
       <template #title>
-        <div class="card-header">
+        <div class="card-header flex gc-4">
           <span>{{ t["模板列表"] }}</span>
           <a-tag>{{ form.resolutionDesc }}</a-tag>
-          <a-tag>
-            {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
-          </a-tag>
         </div>
       </template>
       <template #extra>
-        <a-button-group size="mini">
-          <a-button @click="prePage">
-            <icon-left />
-            {{ t["上一页"] }}
-          </a-button>
-          <a-button type="primary" @click="nextPage">
-            {{ t["下一页"] }}
-            <icon-right />
-          </a-button>
-        </a-button-group>
+        <div class="flex gc-4">
+          <a-button-group size="mini">
+            <a-button @click="prePage">
+              <icon-left />
+            </a-button>
+            <a-tag>
+            {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
+          </a-tag>
+            <a-button type="primary" @click="nextPage">
+              <icon-right />
+            </a-button>
+          </a-button-group>
+        </div>
       </template>
       <a-spin :loading="loading" class="w-100 h-100">
         <ul class="grid-list" v-if="templateList.length">
