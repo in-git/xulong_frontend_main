@@ -287,10 +287,7 @@ const resizeStop = (x: number, y: number, w: number, h: number) => {
     currentShape.value.type === "qrcode" ||
     currentShape.value.type === "d-qrcode"
   ) {
-    console.log(   currentShape.value.size );
     currentShape.value.size = (w + h) / 2;
-    console.log( currentShape.value.size,(w + h) / 2 );
-
   }
 };
 /**
@@ -298,7 +295,6 @@ const resizeStop = (x: number, y: number, w: number, h: number) => {
  *
  * */
 const mouseup = (item: any) => {
-
   currentShape.value.resizable = true;
   nextTick(() => {
     setHandleScale();
@@ -310,6 +306,10 @@ const mouseup = (item: any) => {
  *
  * */
 const onResize = (left: number, top: number, width: number, height: number) => {
+  currentShape.value.x = Math.ceil(left);
+  currentShape.value.y = Math.ceil(top);
+  currentShape.value.w = Math.ceil(width);
+  currentShape.value.h = Math.ceil(height);
   if (currentShape.value.lockAspectRatio) {
     currentShape.value.w = width;
     currentShape.value.h = height;
@@ -319,10 +319,7 @@ const onResize = (left: number, top: number, width: number, height: number) => {
     }
     return;
   }
-  currentShape.value.x = Math.ceil(left);
-  currentShape.value.y = Math.ceil(top);
-  currentShape.value.w = Math.ceil(width);
-  currentShape.value.h = Math.ceil(height);
+
 };
 /**
  * todo: 失焦触发

@@ -47,11 +47,15 @@
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
       :scroll="{ x: '100%', y: '720px' }"
+      @page-size-change="pageSizeChange"
       row-key="fieldId"
       :pagination="{
         pageSize: query.pageSize,
         total: query.total,
         current: query.pageNum,
+        showJumper: true,
+        showPageSize: true,
+        showTotal:true,
       }"
     >
       <template #fieldName="{ record }">
@@ -199,6 +203,17 @@ async function delByIds(id: string) {
   }
   const result = await delField(ids);
   getResult(result, getList, form.value);
+}
+
+/**
+ * todo: 更改页数
+ *
+ * */
+const pageSizeChange = (size:number)=>{
+  console.log("run",size);
+  query.value.pageSize=size
+  getList()
+
 }
 /**
  * todo: 获取状态

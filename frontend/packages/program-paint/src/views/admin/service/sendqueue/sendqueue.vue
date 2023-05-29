@@ -34,6 +34,9 @@
         pageSize: query.pageSize,
         total: query.total,
         current: query.pageNum,
+        showJumper: true,
+        showPageSize: true,
+        showTotal:true,
       }"
     >
       <template #status="{ record }">

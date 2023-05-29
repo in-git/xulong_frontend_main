@@ -46,9 +46,12 @@
         pageSize: query.pageSize,
         total: query.total,
         current: query.pageNum,
+        showJumper: true,
+        showPageSize: true,
+        showTotal: true,
       }"
     >
-      <template #index="{ rowIndex }">{{ rowIndex+1 }}</template>
+      <template #index="{ rowIndex }">{{ rowIndex + 1 }}</template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
           <a-button shape="circle" size="mini" @click="editItem(record)">

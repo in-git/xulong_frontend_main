@@ -26,6 +26,9 @@
         pageSize: tableConfig.pageSize,
         total: tableConfig.total,
         current: tableConfig.current,
+        showJumper: true,
+        showPageSize: true,
+        showTotal:true,
       }"
     >
       <template #more="{ record }">

@@ -45,8 +45,9 @@
         pageSize: query.pageSize,
         total: query.total,
         current: query.pageNum,
-        showTotal: true,
-        showMore: true,
+        showJumper: true,
+        showPageSize: true,
+        showTotal:true,
       }"
     >
       <template #index="{ rowIndex }">
