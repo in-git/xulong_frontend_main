@@ -1,6 +1,6 @@
 <template>
   <div class="template-list">
-    <a-card>
+    <a-card :bordered="false">
       <template #title>
         <div class="card-header flex gc-4">
           <span>{{ t["模板列表"] }}</span>
@@ -14,8 +14,8 @@
               <icon-left />
             </a-button>
             <a-tag>
-            {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
-          </a-tag>
+              {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
+            </a-tag>
             <a-button type="primary" @click="nextPage">
               <icon-right />
             </a-button>
@@ -127,11 +127,10 @@ const selectItem = async (item: ITemplate) => {
   .grid-list {
     height: calc(100vh - 190px);
     overflow-y: auto;
-    width: fit-content;
     display: grid;
-    grid-template-columns: repeat(2, 200px);
-    grid-template-rows: repeat(2, 100px);
-    column-gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(150px,1fr ));
+    grid-template-rows: repeat(auto-fit, 100px);
+    column-gap: 10px;
     row-gap: 20px;
   }
   li.active,

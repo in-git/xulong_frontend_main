@@ -20,3 +20,8 @@ export function isMp4(fileName: string) {
     var regular = new RegExp(`.*\.${suffix}`)
     return regular.test(fileName)
 }
+
+
+export function camelToUnderline(str:string) {
+    return str.replace(/([A-Z])/g, "_$1").toLowerCase();
+  }

@@ -8,11 +8,11 @@
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
       </div>
       <div class="flex align-center gc-4">
-        <tag-filter
+        <!-- <tag-filter
           @ok="getList"
           :ratio-list="ratioList"
           v-model:query="query"
-        />
+        /> -->
         <a-input-search
           v-model="query.tagCode"
           @search="getList"
@@ -40,8 +40,9 @@
       @page-change="pageChange"
       :loading="loading"
       row-key="tagId"
-      @page-size-change="(size:number)=>query.pageSize=size"
+      @page-size-change="pageSizeChange"
       size="small"
+      @sorter-change="sorterChange"
       :pagination="{
         pageSize: query.pageSize,
         total: query.total,
@@ -212,6 +213,8 @@ import { deviceColorList } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
 import TagFilter from "../../components/tag-filter.vue";
 import Upgrade from "./upgrade.vue";
+import { IQueryParams } from "@/interface/http/IAxios";
+import { camelToUnderline } from "@/utils/reg";
 
 const t = translate("价签管理");
 const tc = translate("公共模块");
@@ -241,13 +244,13 @@ const tableData = ref([] as Array<Tag>);
 const watchColumn = useTranslateTable("价签管理", columns);
 const ratioList = ref<Array<SelectOption>>([]);
 const stationList = ref<Array<SelectOption>>([]);
-const query = ref({
+const query = ref<IQueryParams>({
   tagCode: "",
-  tagResolution: "",
-  status: "",
   pageNum: 1,
   pageSize: 10,
   total: 0,
+  isAsc: "asc",
+  orderByColumn: "tag_code",
 });
 
 /* 价签尺寸列表 */
@@ -271,7 +274,7 @@ listStation().then((res) => {
 function getList() {
   loading.value = true;
   listPriceTag(query.value).then((res) => {
-    tableData.value = res.rows;
+    tableData.value = res.rows
     query.value.total = res.total;
     loading.value = false;
   });
@@ -286,8 +289,6 @@ function pageChange(index: number) {
 }
 
 function editTag(tag: Tag) {
-  console.log(tag);
-
   form.value = { ...tag, modal: true };
 }
 
@@ -324,6 +325,19 @@ const updateTag = async () => {
 const resetQuery = () => {
   query.value.tagCode = "";
   selectedKeys.value = [];
+  getList();
+};
+/**
+ * todo:
+ *
+ * */
+const sorterChange = (columnName: string, asc: string) => {
+  query.value.isAsc = asc;
+  query.value.orderByColumn = camelToUnderline(columnName);
+  getList();
+};
+const pageSizeChange = (size: number) => {
+  query.value.pageSize = size;
   getList();
 };
 /* 打开模态框 */

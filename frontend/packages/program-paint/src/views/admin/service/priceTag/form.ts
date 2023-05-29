@@ -13,8 +13,22 @@ export const columns: Array<TableColumnData> = [
   { title: "价签编码", dataIndex: "tagCode", width: 220, slotName: "tagCode" },
   { title: "价签状态", dataIndex: "status" },
   { title: "价签尺寸", dataIndex: "resolutionDesc" },
-  { title: "信号", dataIndex: "rssi" },
-  { title: "刷新次数", dataIndex: "refreshTimes" },
+  {
+    title: "信号",
+    dataIndex: "rssi",
+    sortable: {
+      sortDirections: ["ascend", "descend"],
+      sorter: true,
+    },
+  },
+  {
+    title: "刷新次数",
+    dataIndex: "refreshTimes",
+    sortable: {
+      sortDirections: ["ascend", "descend"],
+      sorter: true,
+    },
+  },
   { title: "固件版本", dataIndex: "fwVersion" },
   { title: "剩余电量", dataIndex: "soc" },
   { title: "摄氏温度", dataIndex: "centigrade" },

@@ -5,7 +5,7 @@ export const columns: Array<TableColumnData> = [
     title: "index",
     dataIndex: "index",
     slotName: "index",
-    width:50,
+    width: 50,
   },
   {
     title: "模板名称",

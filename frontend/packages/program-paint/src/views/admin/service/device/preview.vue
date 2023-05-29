@@ -53,9 +53,10 @@ const save = () => {
 
 <style lang="scss" scoped>
 .preview {
-  min-width: 600px;
+  min-width: 400px;
   background-color: #eee;
   position: relative;
+  overflow: hidden;
   .dispatch {
     position: absolute;
     top: 0;
