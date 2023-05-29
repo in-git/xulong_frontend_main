@@ -55,7 +55,7 @@ public class GlobalExceptionHandler {
 
     private final Pattern pattern = Pattern.compile("(?<=Duplicate entry\\s)\\S+");
 
-    private final Pattern space = Pattern.compile("\\S+");
+    private final Pattern space = Pattern.compile("(\\w+\\.)+\\w+$");
 
     @ExceptionHandler({Exception.class})
     public Map<String, Object> handler(Exception e) {
@@ -70,9 +70,9 @@ public class GlobalExceptionHandler {
         if (e instanceof FileNameLengthLimitExceededException | e instanceof FileSizeLimitExceededException | e instanceof CaptchaException | e instanceof CaptchaExpireException | e instanceof UserPasswordNotMatchException | e instanceof UserException | e instanceof CustomI18nException) {
             Matcher matcher = space.matcher(e.getMessage());
             if (matcher.find()) {
-                rep.put("msg", e.getMessage());
-            } else {
                 rep.put("msg", MessageUtils.message(e.getMessage(), ((CustomI18nException) e).getArgs()));
+            } else {
+                rep.put("msg", e.getMessage());
             }
             return rep;
         }
