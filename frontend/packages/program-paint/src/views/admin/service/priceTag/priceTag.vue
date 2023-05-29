@@ -42,6 +42,7 @@
       row-key="tagId"
       @page-size-change="pageSizeChange"
       size="small"
+      @filter-change="filterChange"
       @sorter-change="sorterChange"
       :pagination="{
         pageSize: query.pageSize,
@@ -242,6 +243,7 @@ const { rowSelection, selectedKeys, comTableConfig, loading } =
   useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
 const watchColumn = useTranslateTable("价签管理", columns);
+
 const ratioList = ref<Array<SelectOption>>([]);
 const stationList = ref<Array<SelectOption>>([]);
 const query = ref<IQueryParams>({
@@ -251,17 +253,22 @@ const query = ref<IQueryParams>({
   total: 0,
   isAsc: "asc",
   orderByColumn: "tag_code",
+  tagResolution: "",
 });
 
-/* 价签尺寸列表 */
-listResolution().then((res) => {
-  ratioList.value = res.rows.map((item) => {
+/**
+ * todo:价签尺寸列表
+ *
+ * */
+const getResolutions = async () => {
+  const result = await listResolution();
+  ratioList.value = result.rows.map((item) => {
     return {
       label: item.description,
       value: item.resolutionId,
     };
   });
-});
+};
 listStation().then((res) => {
   stationList.value = res.rows.map((item) => {
     return {
@@ -271,16 +278,27 @@ listStation().then((res) => {
   });
 });
 /* 获取价签列表 */
-function getList() {
+async function getList() {
   loading.value = true;
-  listPriceTag(query.value).then((res) => {
-    tableData.value = res.rows
-    query.value.total = res.total;
-    loading.value = false;
+  const result = await listPriceTag(query.value);
+  tableData.value = result.rows;
+  query.value.total = result.total;
+  loading.value = false;
+  columns.map((item) => {
+    if (item.dataIndex === "resolutionDesc" && item.filterable) {
+      item.filterable.filter=null as any
+      item.filterable.filters = ratioList.value.map((item: any) => {
+        return {
+          text: item.label,
+          value: item.value,
+        };
+      });
+    }
   });
 }
 
 onMounted(() => {
+  getResolutions();
   getList();
 });
 function pageChange(index: number) {
@@ -332,7 +350,7 @@ const resetQuery = () => {
  *
  * */
 const sorterChange = (columnName: string, asc: string) => {
-  query.value.isAsc = asc;
+  query.value.isAsc = asc.replace("end", "");
   query.value.orderByColumn = camelToUnderline(columnName);
   getList();
 };
@@ -344,5 +362,17 @@ const pageSizeChange = (size: number) => {
 const openModal = () => {
   resetForm();
   form.value.modal = true;
+};
+
+/**
+ * todo:
+ *
+ * */
+const filterChange = (dataIndex: string, filteredValues: string[]) => {
+  if (dataIndex === "resolutionDesc") {
+    dataIndex = "tagResolution";
+  }
+  query.value[dataIndex] = filteredValues[0];
+  getList()
 };
 </script>

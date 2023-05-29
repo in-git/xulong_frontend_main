@@ -1,6 +1,7 @@
 import { Tag } from "@/api/service/priceTag/types";
 import { TableColumnData } from "@arco-design/web-vue";
 import { ref } from "vue";
+
 export const columns: Array<TableColumnData> = [
   { title: "index", dataIndex: "index", width: 60, slotName: "index" },
   {
@@ -12,7 +13,21 @@ export const columns: Array<TableColumnData> = [
   },
   { title: "价签编码", dataIndex: "tagCode", width: 220, slotName: "tagCode" },
   { title: "价签状态", dataIndex: "status" },
-  { title: "价签尺寸", dataIndex: "resolutionDesc" },
+  {
+    title: "价签尺寸",
+    dataIndex: "resolutionDesc",
+    filterable: {
+      filters: [
+      ],
+      filter: (value, record) =>{
+        return  record.resolutionDesc === value
+      },
+      multiple: false,
+      triggerProps: {
+        showArrow: true,
+      },
+    },
+  },
   {
     title: "信号",
     dataIndex: "rssi",
@@ -30,7 +45,14 @@ export const columns: Array<TableColumnData> = [
     },
   },
   { title: "固件版本", dataIndex: "fwVersion" },
-  { title: "剩余电量", dataIndex: "soc" },
+  {
+    title: "剩余电量",
+    dataIndex: "soc",
+    sortable: {
+      sortDirections: ["ascend", "descend"],
+      sorter: true,
+    },
+  },
   { title: "摄氏温度", dataIndex: "centigrade" },
   { title: "绑定时间", dataIndex: "bindingTime" },
   { title: "价签颜色", dataIndex: "tagColor" },
@@ -55,7 +77,7 @@ export const columns: Array<TableColumnData> = [
     dataIndex: "optional",
     slotName: "optional",
     fixed: "right",
-    width: 200,
+    width: 60,
   },
 ];
 const formData: Tag & { modal: boolean } = {
