@@ -15,6 +15,7 @@ import org.mybatis.spring.MyBatisSystemException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.InvalidPropertyException;
+import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
@@ -55,7 +56,7 @@ public class GlobalExceptionHandler {
 
     private final Pattern pattern = Pattern.compile("(?<=Duplicate entry\\s)\\S+");
 
-    private final Pattern space = Pattern.compile("(\\w+\\.)+\\w+$");
+    private final Pattern msg = Pattern.compile("(\\w+\\.)+\\w+$");
 
     @ExceptionHandler({Exception.class})
     public Map<String, Object> handler(Exception e) {
@@ -68,7 +69,7 @@ public class GlobalExceptionHandler {
         }
         // 自定义异常
         if (e instanceof FileNameLengthLimitExceededException | e instanceof FileSizeLimitExceededException | e instanceof CaptchaException | e instanceof CaptchaExpireException | e instanceof UserPasswordNotMatchException | e instanceof UserException | e instanceof CustomI18nException) {
-            Matcher matcher = space.matcher(e.getMessage());
+            Matcher matcher = msg.matcher(e.getMessage());
             if (matcher.find()) {
                 rep.put("msg", MessageUtils.message(e.getMessage(), ((CustomI18nException) e).getArgs()));
             } else {
@@ -131,7 +132,13 @@ public class GlobalExceptionHandler {
             String message = MessageUtils.message("request.param.invalid");
             if (((BindException) e).hasErrors()) {
                 List<ObjectError> errors = ((BindException) e).getAllErrors();
-                message = errors.get(0) == null ? MessageUtils.message("request.param.invalid") : errors.get(0).getDefaultMessage();
+                if (errors.size() > 0) {
+                    String s = Optional.ofNullable(errors.get(0)).map(DefaultMessageSourceResolvable::getDefaultMessage).orElse("request.param.invalid");
+                    Matcher matcher = msg.matcher(s);
+                    if (matcher.find()) {
+                        message = MessageUtils.message(s, errors.get(0).getArguments());
+                    }
+                }
             }
             rep.put("msg", message);
             return rep;
@@ -158,7 +165,7 @@ public class GlobalExceptionHandler {
 
         // 数据库
         if (e instanceof DuplicateKeyException) {
-            String tip = Optional.ofNullable(e.getMessage()).map(str -> {
+            String message = Optional.ofNullable(e.getMessage()).map(str -> {
                 Matcher matcher = pattern.matcher(str);
                 if (matcher.find()) {
                     return " " + matcher.group();
@@ -166,7 +173,7 @@ public class GlobalExceptionHandler {
                 return "";
             }).orElse("");
 
-            rep.put("msg", MessageUtils.message("sql.unique.key.repeat", tip));
+            rep.put("msg", MessageUtils.message("sql.unique.key.repeat", message));
             return rep;
         }
 

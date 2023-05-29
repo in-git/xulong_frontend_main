@@ -57,7 +57,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 条形码
      */
-    @Pattern(regexp = "^\\d{0,32}", message = "barcode only support integer!")
+    @Pattern(regexp = "^\\d{0,32}", message = "goods.input.barcode.regex")
     @ApiModelProperty("条形码")
     @FieldExecuteAttr
     @ExcelProperty("条形码")
