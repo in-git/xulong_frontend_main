@@ -37,7 +37,7 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
      */
     @ExcelIgnore
     @ApiModelProperty("商户UID")
-    @Pattern(regexp = "^\\w{32}$", message = "uid incorrect format! (eg: 6619b5d676ab4b63aed48856d6a10878)!")
+    @Pattern(regexp = "^\\w{32}$", message = "saas.sid.invalid")
     private String uid;
 
     /**
@@ -46,7 +46,7 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
     @ApiModelProperty("总商户UID")
     @FieldExecuteAttr
     @ExcelProperty("总商户UID")
-    @Pattern(regexp = "^\\w{32}$", message = "parent uid incorrect format! (eg: 6619b5d676ab4b63aed48856d6a10878)!")
+    @Pattern(regexp = "^\\w{32}$", message = "saas.parent.invalid")
     private String parentUid;
 
     /**

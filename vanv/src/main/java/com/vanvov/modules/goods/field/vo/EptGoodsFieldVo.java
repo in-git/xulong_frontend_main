@@ -34,7 +34,7 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
     /**
      * 字段code
      */
-    @Pattern(regexp = "^[a-zA-Z]\\w+", message = "fieldCode need start with character and support number. (eg: username88)")
+    @Pattern(regexp = "^[a-zA-Z]\\w+", message = "goods.field.input.format")
     @ApiModelProperty("字段code")
     @FieldExecuteAttr
     private String fieldCode;
