@@ -12,6 +12,8 @@ import org.eclipse.paho.client.mqttv3.MqttTopic;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.regex.Pattern;
+
 /**
  * @author HuangYongLang
  * @version 1.0
@@ -20,19 +22,20 @@ import org.jetbrains.annotations.NotNull;
  */
 @Slf4j
 public class ESLMqttClient extends ESLMqttService {
+    private final Pattern pattern = Pattern.compile("svr_\\d{19}$");
+
     public ESLMqttClient(@NotNull String uri, @NotNull String clientId, @NotNull MemoryPersistence memory, String[] topicFilters) throws MqttException {
         super(uri, clientId, memory, topicFilters);
     }
 
     @Override
-    public /*synchronized*/ boolean send(String topic, byte[] bytes) {
+    public boolean send(String topic, byte[] bytes) {
         if (this.isConnected()) {
             try {
-                //TimeUnit.MILLISECONDS.sleep(50);
                 MqttTopic mqttTopic = this.getTopic(topic);
                 mqttTopic.publish(bytes, 1, false);
                 return true;
-            } catch (MqttException /*| InterruptedException*/ e) {
+            } catch (MqttException e) {
                 log.error("mqtt发送消息失败", e);
             }
         }
@@ -52,16 +55,26 @@ public class ESLMqttClient extends ESLMqttService {
             log.error("无效的JSON格式 {} => {}", topic, msg);
             return;
         }
-
+        String action;
         JSONObject object = JSON.parseObject(msg);
-
-        String action = object.getString("action");
+        // 客户端上下线
+        if (topic.endsWith("connected")) {
+            // 服务器
+            String clientid = object.getString("clientid");
+            if (pattern.matcher(clientid).matches()) {
+                return;
+            }
+            action = "event";
+        } else {
+            action = object.getString("action");
+        }
 
         MqttMessageHandler handler = MqttMessageHandlerFactory.getHandler(action);
         if (handler == null) {
             log.warn("未订阅的主题消息 {} : {}", topic, message);
             return;
         }
+
         try {
             handler.process(object);
         } catch (Exception e) {

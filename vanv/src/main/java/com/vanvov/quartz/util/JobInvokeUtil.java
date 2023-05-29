@@ -28,9 +28,6 @@ public class JobInvokeUtil {
         List<Object[]> methodParams = getMethodParams(invokeTarget);
 
         if (!isValidClassName(beanName)) {
-            //fixme 不处理旧的定时任务
-            if ("priceTagStatusCheck".equalsIgnoreCase(beanName)) return;
-            if ("sendQueueTask".equalsIgnoreCase(beanName)) return;
             Object bean = SpringUtils.getBean(beanName);
             invokeMethod(bean, methodName, methodParams);
         } else {
