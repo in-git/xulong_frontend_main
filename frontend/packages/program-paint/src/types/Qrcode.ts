@@ -30,6 +30,7 @@ export class Qrcode extends BaseShape {
     this.type = IType.QRCODE;
     this.lockAspectRatio = true;
     this.icon = "qr-code";
+    this.handles = ["tr", "tl", "bl", "br"];
   }
 }
 
@@ -40,5 +41,6 @@ export class DQrcode extends Qrcode {
     super();
     this.size = 40;
     this.type = IType.DQRCODE;
+    this.handles = ["tr", "tl", "bl", "br"];
   }
 }

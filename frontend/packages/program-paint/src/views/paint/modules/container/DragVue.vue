@@ -26,6 +26,7 @@
       @resizing="onResize"
       @deactivated="deactivated"
       @resize-stop="resizeStop"
+      :handles="item.handles"
       v-show="item.show"
       :data-id="item.id"
       data-shape
@@ -313,7 +314,7 @@ const onResize = (left: number, top: number, width: number, height: number) => {
   if (currentShape.value.lockAspectRatio) {
     currentShape.value.w = width;
     currentShape.value.h = height;
-    if (isNaN(width)) {
+    if (isNaN(width)||isNaN(height)) {
       currentShape.value.h = height;
       currentShape.value.w = height;
     }

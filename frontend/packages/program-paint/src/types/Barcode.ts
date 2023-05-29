@@ -26,6 +26,7 @@ export class Barcode extends BaseShape {
     this.h = 20;
     this.lockAspectRatio = true;
     this.icon = "upc-scan";
+    this.handles = ["tr", "tl", "bl", "br"];
   }
 }
 /* 动态条形码 */
@@ -33,5 +34,6 @@ export class DBarcode extends Barcode {
   constructor() {
     super();
     this.type = IType.DBARCODE;
+    this.handles = ["tr", "tl", "bl", "br"];
   }
 }

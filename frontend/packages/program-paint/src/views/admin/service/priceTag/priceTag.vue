@@ -40,6 +40,7 @@
       @page-change="pageChange"
       :loading="loading"
       row-key="tagId"
+      @page-size-change="(size:number)=>query.pageSize=size"
       size="small"
       :pagination="{
         pageSize: query.pageSize,
@@ -47,7 +48,7 @@
         current: query.pageNum,
         showJumper: true,
         showPageSize: true,
-        showTotal:true,
+        showTotal: true,
       }"
     >
       <template #index="{ rowIndex }">
