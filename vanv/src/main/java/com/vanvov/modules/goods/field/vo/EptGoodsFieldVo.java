@@ -49,8 +49,8 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
     /**
      * 帐号状态（0正常 1停用）
      */
-    @ApiModelProperty("帐号状态（0正常 1停用）")
-    @FieldExecuteAttr(value = 1)
+    @ApiModelProperty("使用状态（0正常 1停用）")
+    @FieldExecuteAttr
     private String status;
 
     /**
