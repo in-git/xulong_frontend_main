@@ -55,7 +55,7 @@
         current: query.pageNum,
         showJumper: true,
         showPageSize: true,
-        showTotal:true,
+        showTotal: true,
       }"
     >
       <template #fieldName="{ record }">
@@ -67,7 +67,9 @@
         </span>
       </template>
       <template #status="{ record }">
-        <a-tag>{{ getBoolean(record.status) }}</a-tag>
+        <a-tag :color="record.status === '1' ? 'red' : 'green'">
+          {{ getBoolean(record.status) }}
+        </a-tag>
       </template>
       <template #optional="{ record }">
         <a-space>
@@ -128,7 +130,7 @@
           />
         </a-form-item>
         <a-form-item
-          field="fieldName"
+          field="status"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['使用状态']"
         >
@@ -137,6 +139,7 @@
             <a-radio value="1">{{ t["否"] }}</a-radio>
           </a-radio-group>
         </a-form-item>
+
         <a-form-item>
           <a-button size="mini" type="primary" html-type="submit">
             {{ t["保存"] }}
@@ -209,22 +212,11 @@ async function delByIds(id: string) {
  * todo: 更改页数
  *
  * */
-const pageSizeChange = (size:number)=>{
-  console.log("run",size);
-  query.value.pageSize=size
-  getList()
-
-}
-/**
- * todo: 获取状态
- *
- * */
-
-function success(msg: string) {
-  Message.success(msg);
+const pageSizeChange = (size: number) => {
+  console.log("run", size);
+  query.value.pageSize = size;
   getList();
-  resetForm(form.value);
-}
+};
 /**
  * todo:
  *
@@ -242,10 +234,10 @@ const submit = async (validate: any) => {
   if (!validate.errors) {
     if (!form.value.fieldId) {
       const res = await addField(form.value);
-      success(res.msg);
+      getResult(res, getList, form.value);
     } else {
       const res = await updateField(form.value);
-      success(res.msg);
+      getResult(res, getList, form.value);
     }
   }
 };

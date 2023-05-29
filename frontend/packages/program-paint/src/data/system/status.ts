@@ -13,8 +13,8 @@ export const isOnline = (flag: string) => {
   };
   return statusList[flag];
 };
-export const getBoolean = (num: number) => {
-  return num !== 0 ? t.value["是"] : t.value["否"];
+export const getBoolean = (num: string) => {
+  return num === '0' ? t.value["是"] : t.value["否"];
 };
 export const getQueueStatus = (status: number) => {
   let statusList: any = {
