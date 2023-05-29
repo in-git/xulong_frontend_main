@@ -62,7 +62,7 @@
               :placeholder="t['颜色']"
               :field-names="{ label: 'title' }"
             ></a-select>
-            <div class="text-right">
+            <div>
               <a-button size="mini" type="primary" @click="sendLight">
                 {{ t["确定"] }}
               </a-button>

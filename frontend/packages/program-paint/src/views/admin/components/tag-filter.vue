@@ -32,21 +32,6 @@
               </a-radio-group>
             </a-col>
           </a-row>
-          <a-row :align="'center'">
-            <a-col :span="8"> {{ t["每页数量"] }} </a-col>
-            <a-col :span="16">
-              <a-radio-group
-                size="mini"
-                v-model="queryConfig.pageSize"
-                @change="ok"
-                direction="horizontal"
-              >
-                <a-radio :value="10 * item" v-for="item in 3" :key="item">
-                  {{ 10 * item }}
-                </a-radio>
-              </a-radio-group>
-            </a-col>
-          </a-row>
         </a-space>
       </template>
     </a-popover>

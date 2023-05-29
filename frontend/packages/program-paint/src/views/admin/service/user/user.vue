@@ -89,7 +89,7 @@
         </a-form-item>
 
         <a-form-item>
-          <div class="justify-right flex w-100">
+          <div class="flex w-100">
             <a-button size="small" type="primary" html-type="submit">{{ t["保存"] }}</a-button>
           </div>
         </a-form-item>

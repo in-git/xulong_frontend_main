@@ -69,7 +69,7 @@
         <a-image :width="100" :height="45" :src="record.imgSrc" />
       </template>
       <template #optional="{ record }">
-        <div class="flex gc-4">
+        <div class="flex gc-4 justify-center">
           <a-button size="mini" shape="circle" @click="draw(record)">
             <icon-bg-colors />
           </a-button>

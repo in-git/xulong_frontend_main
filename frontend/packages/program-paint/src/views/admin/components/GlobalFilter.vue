@@ -7,19 +7,6 @@
       <template #content>
         <a-divider class="my-12" />
         <a-space style="width: 400px" fill direction="vertical" size="medium">
-          <a-space>
-            <div class="filter-title">{{ t["每页数量"] }}</div>
-            <a-radio-group
-              size="mini"
-              v-model="queryConfig.pageSize"
-              direction="horizontal"
-              @change="ok"
-            >
-              <a-radio :value="10 * item" v-for="item in 3" :key="item">
-                {{ 10 * item }}
-              </a-radio>
-            </a-radio-group>
-          </a-space>
           <a-space v-if="!orderList">
             <div class="filter-title">{{ t["排序"] }}</div>
             <a-radio-group
