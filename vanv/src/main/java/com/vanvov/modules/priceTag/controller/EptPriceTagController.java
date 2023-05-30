@@ -325,7 +325,7 @@ public class EptPriceTagController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
     @PostMapping("/light")
     public Object light(@RequestBody EptTagLight light) {
-        Long[] ids = light.getTags();
+        String[] ids = light.getTags();
         if (ids == null || ids.length == 0) {
             throw new CustomI18nException("tag.code.empty");
         }

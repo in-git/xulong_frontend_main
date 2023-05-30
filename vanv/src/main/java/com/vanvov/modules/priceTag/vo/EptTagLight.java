@@ -23,5 +23,5 @@ public class EptTagLight {
     /**
      * 价签编码
      */
-    private Long[] tags;
+    private String[] tags;
 }
