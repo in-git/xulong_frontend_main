@@ -55,16 +55,16 @@ public class ESLMqttClient extends ESLMqttService {
             log.error("无效的JSON格式 {} => {}", topic, msg);
             return;
         }
-        String action;
+
+        String action = "event";
         JSONObject object = JSON.parseObject(msg);
         // 客户端上下线
         if (topic.endsWith("connected")) {
-            // 服务器
             String clientid = object.getString("clientid");
             if (pattern.matcher(clientid).matches()) {
+                log.info("SVR: {} --> {}", clientid, msg);
                 return;
             }
-            action = "event";
         } else {
             action = object.getString("action");
         }
