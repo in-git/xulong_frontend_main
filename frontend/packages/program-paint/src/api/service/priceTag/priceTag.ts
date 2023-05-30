@@ -75,7 +75,7 @@ export function listFw(resolutionId: string) {
 export function light(data: {
   times: number;
   color: string;
-  tagCode: string[];
+  tags: string[];
 }) {
   return http.request({
     url: "priceTag/priceTag/light",

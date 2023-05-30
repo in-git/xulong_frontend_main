@@ -48,7 +48,11 @@
     >
       <template #index="{ rowIndex }">{{ rowIndex + 1 }}</template>
       <template #goodsPhoto="{ record }">
-        <a-image v-if="record.goodsPhoto" :src="record.goodsPhoto" height="60"></a-image>
+        <a-image
+          v-if="record.goodsPhoto"
+          :src="record.goodsPhoto"
+          height="60"
+        ></a-image>
       </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
@@ -102,9 +106,8 @@ import { Goods } from "@/api/service/goods/types";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import StaticForm from "./static-form.vue";
 import ExtendsForm from "./extends-form.vue";
-import { form, orderOptions } from "./form";
+import { form, fileList } from "./form";
 import { getResult, resetForm } from "@/utils/form";
-import GlobalFilter from "../../components/GlobalFilter.vue";
 import GlobalUpload from "../../components/GlobalUpload.vue";
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");
@@ -168,11 +171,11 @@ async function delByIds(id: string) {
 const editItem = async (item: Goods) => {
   form.value.modal = true;
   const res = await getGoods(item.goodsId);
-
   form.value = {
     ...res.data,
     modal: true,
   };
+  fileList.value.push(form.value.goodsPhoto)
 };
 /**
  * todo: 保存

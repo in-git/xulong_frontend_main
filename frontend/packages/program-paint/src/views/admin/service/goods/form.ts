@@ -45,3 +45,5 @@ export const orderOptions = [
 ];
 
 export const staticForm = ref()
+
+export const fileList = ref<any[]>([]);

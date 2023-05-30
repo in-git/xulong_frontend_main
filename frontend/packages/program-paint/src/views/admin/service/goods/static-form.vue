@@ -59,20 +59,25 @@
         />
       </a-form-item>
       <a-form-item field="goodsPhoto" :label="t['商品图片']">
-        <a-upload
-          @success="uploaded"
-          :action="uploadConfig.host"
-          :default-file-list="fileList"
-          list-type="picture"
-          :limit="1"
-          :headers="uploadConfig.headers"
-        >
-          <template #remove-icon>
-            <a-button size="mini" shape="circle" @click="removeFile">
-              <icon-delete  />
+        <div>
+          <div v-if="form.goodsPhoto" class="cursor-pointer">
+            <a-image
+              height="100"
+              :src="form.goodsPhoto"
+              @click="uploadImage"
+              :preview="false"
+
+            ></a-image>
+            <a-button status="danger" type="text" @click="form.goodsPhoto=''" shape="circle">
+              <icon-close />
             </a-button>
-          </template>
-        </a-upload>
+          </div>
+          <div v-else>
+            <a-button type="primary" @click="uploadImage"
+              >上传文件<icon-upload
+            /></a-button>
+          </div>
+        </div>
       </a-form-item>
     </a-form>
   </div>
@@ -80,27 +85,30 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { form, staticForm } from "./form";
+import { form, staticForm, fileList } from "./form";
 import { ref } from "vue";
 import { getToken } from "@/store/modules/user/utils";
-import { IResponse } from "@/interface/http/IAxios";
 import { FileItem } from "@arco-design/web-vue";
+import { updateFile } from "@/api/service/utils";
+import { useUploadFile } from "@/utils/file";
 
 const uploadConfig = ref({
-  host: import.meta.env.VITE_BASEURL + "/v2/sys/api/upload",
+  host: "/v2/sys/api/upload",
   headers: {
     Authorization: "Bearer " + getToken(),
   },
 });
-const fileList = ref([]);
+
 const t = translate("商品信息");
 const tc = translate("公共模块");
 /**
  * todo:
  *
  * */
-const uploaded = (info: FileItem) => {
-  form.value.goodsPhoto = info.response.data;
+const uploadImage = async () => {
+  const file = await useUploadFile("image/*");
+  const result = await updateFile(file, uploadConfig.value.host);
+  form.value.goodsPhoto = result.data.data;
 };
 
 /**
@@ -109,7 +117,7 @@ const uploaded = (info: FileItem) => {
  * */
 const removeFile = () => {
   console.log("update");
-  form.value.goodsPhoto=""
+  form.value.goodsPhoto = "";
 };
 </script>
 
