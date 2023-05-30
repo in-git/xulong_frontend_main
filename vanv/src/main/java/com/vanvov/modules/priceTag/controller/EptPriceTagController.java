@@ -84,8 +84,10 @@ public class EptPriceTagController {
     public Object list(EptPriceTagVo param) {
         IPage<EptPriceTagVo> iPage = iEptPriceTagService.mListPage(param);
         iPage.setRecords(iPage.getRecords().stream().peek(t -> {
-            int soc = t.getSoc() > 100 ? ((int) ((t.getSoc() - 2500) / (float) (3200 - 2500))) * 100 : t.getSoc();
-            t.setSoc(soc);
+            if (t.getSoc() != null) {
+                int soc = t.getSoc() > 100 ? ((int) ((t.getSoc() - 2500) / (float) (3200 - 2500))) * 100 : t.getSoc();
+                t.setSoc(soc);
+            }
         }).collect(Collectors.toList()));
         return iPage;
     }
