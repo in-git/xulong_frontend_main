@@ -1,5 +1,7 @@
 package com.vanvov.modules.priceTag.service.impl;
 
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
@@ -10,6 +12,7 @@ import com.vanvov.common.enums.TargetColor;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.mqtt.topic.FlashLight;
 import com.vanvov.modules.common.service.ExcelCommonService;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -27,6 +30,7 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
+import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -49,16 +53,12 @@ import java.util.stream.Collectors;
 @Service
 public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPriceTag> implements IEptPriceTagService {
     private final IEptResolutionService iEptResolutionService;
-
     private final IEptStationService iEptStationService;
-
     private final IEptTemplateService iEptTemplateService;
-
     private final IEptGoodsService goodsService;
-
     private final IModuleService iModuleService;
-
     private final ExcelCommonService excelCommonService;
+    private final MqttService mqttService;
 
     /**
      * 价签 分页查询接口
@@ -271,5 +271,34 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 置空解绑
         wrapper.set(column, null).eq(serializable.length == 1, column, serializable[0]).in(serializable.length > 1, column, Arrays.asList(serializable));
         update(wrapper);
+    }
+
+    /**
+     * @param color   颜色
+     * @param times   次数
+     * @param tagCode 价签编号
+     */
+    @Override
+    public void light(int color, int times, String[] tagCode) {
+        List<EptPriceTag> tags = lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStationId).eq(tagCode.length == 1, EptPriceTag::getTagCode, tagCode[0]).in(tagCode.length > 1, EptPriceTag::getTagCode, Arrays.asList(tagCode)).list();
+        if (tags.size() == 0) {
+            throw new CustomI18nException("data.queue.empty", Arrays.asList(tagCode));
+        }
+        // 基站
+        Map<Long, String> mStation = iEptStationService.lambdaQuery().eq(tags.size() == 1, EptStation::getStationId, tags.get(0).getStationId()).in(tags.size() > 1, EptStation::getStationId, tags.stream().map(EptPriceTag::getStationId).collect(Collectors.toSet())).list().stream().collect(Collectors.toMap(EptStation::getStationId, EptStation::getStationNum, (v1, v2) -> v1));
+        if (mStation.size() == 0) {
+            throw new CustomI18nException("tag.gateway.not.found", Arrays.asList(tagCode));
+        }
+        for (EptPriceTag t : tags) {
+            FlashLight light = new FlashLight(t.getTagCode());
+            light.setStationNum(mStation.get(t.getStationId()));
+            light.setQueueId("" + StrUtils.snowId());
+            light.setColorLight(color);
+            light.setFlashTimes(times);
+            light.setPacketSn(StrUtils.shortId());
+            log.info("主题：{}  内容:{}", light.sendAddr(), JSON.toJSONString(light, SerializerFeature.NotWriteDefaultValue));
+            // TODO 记录闪灯
+            mqttService.send(light.sendAddr(), JSON.toJSONBytes(light));
+        }
     }
 }

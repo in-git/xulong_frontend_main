@@ -1,8 +1,6 @@
 package com.vanvov.modules.priceTag.controller;
 
 import cn.hutool.core.img.ImgUtil;
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.google.zxing.WriterException;
@@ -15,11 +13,9 @@ import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.domain.EptTemplateJson;
-import com.vanvov.modules.common.mqtt.topic.FlashLight;
 import com.vanvov.modules.common.service.ExcelCommonService;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
-import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -32,7 +28,6 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
-import com.vanvov.mqtt.client.MqttService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -78,8 +73,6 @@ public class EptPriceTagController {
     private final TokenService tokenService;
 
     private final ExcelCommonService excelCommonService;
-
-    private final MqttService mqttService;
 
     /**
      * 查询价签
@@ -315,25 +308,11 @@ public class EptPriceTagController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
     @GetMapping("/light")
     public Object tagLight(int color, int times, String tagCode) {
-        EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).one();
-        if (tag == null) {
-            throw new CustomI18nException("data.queue.empty", tagCode);
+        String[] strings = Optional.ofNullable(tagCode).map(t -> t.split(",")).orElse(new String[]{});
+        if (strings.length == 0) {
+            throw new CustomI18nException("tag.code.empty");
         }
-        EptStation station = iEptStationService.getById(tag.getStationId());
-        if (station == null) {
-            throw new CustomI18nException("tag.gateway.not.found", tagCode);
-        }
-
-        FlashLight light = new FlashLight(tag.getTagCode());
-        light.setStationNum(station.getStationNum());
-        light.setQueueId("" + StrUtils.snowId());
-        light.setColorLight(color);
-        light.setFlashTimes(times);
-        light.setPacketSn(StrUtils.shortId());
-        log.info("主题：{}  内容:{}", light.sendAddr(), JSON.toJSONString(light, SerializerFeature.NotWriteDefaultValue));
-        // TODO 记录闪灯
-        mqttService.send(light.sendAddr(), JSON.toJSONBytes(light));
-
+        iEptPriceTagService.light(color, times, strings);
         return "SUCCESS";
     }
 }

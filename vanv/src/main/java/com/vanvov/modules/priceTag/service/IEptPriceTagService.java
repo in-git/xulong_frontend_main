@@ -59,4 +59,13 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      * @param serializable 关联的ID
      */
     void refObject(SFunction<EptPriceTag, ?> column, Serializable[] serializable);
+
+    /**
+     * 闪灯
+     *
+     * @param color   颜色
+     * @param times   次数
+     * @param tagCode 价签编号
+     */
+    void light(int color, int times, String[] tagCode);
 }
