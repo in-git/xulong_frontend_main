@@ -65,29 +65,16 @@
         ></a-image>
       </template>
       <template #rssi="{ record }">
-        <!-- <a-progress
-          :percent="record.rssi / 100"
-          size="small"
-          type="circle"
-        ></a-progress> -->
-        {{ record.rssi }}%
+        <a-progress :percent="record.rssi / 100" size="small"></a-progress>
       </template>
       <template #soc="{ record }">
-        <!-- <a-progress
-          :percent="record.soc / 100"
-          size="small"
-          type="circle"
-        ></a-progress> -->
-        {{ record.soc }}%
+        <a-progress :percent="record.soc / 100" size="small"></a-progress>
       </template>
-      <!-- <template #tagCode="{ record }">
-        <a-typography-paragraph copyable>
+      <template #tagCode="{ record }">
+        <div class="cursor-pointer" @click="copyText(record.tagCode)">
           {{ record.tagCode }}
-          <template #copy-tooltip>
-            {{ t["已复制"] }}
-          </template>
-        </a-typography-paragraph>
-      </template> -->
+        </div>
+      </template>
       <template #bindMode="{ record }">
         <a-tag>{{ getBindMode(record.bindMode) }}</a-tag>
       </template>
@@ -214,14 +201,13 @@ import { listStation } from "@/api/service/station/station";
 import { getResult } from "@/utils/form";
 import { deviceColorList } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
-import TagFilter from "../../components/tag-filter.vue";
 import Upgrade from "./upgrade.vue";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { camelToUnderline } from "@/utils/reg";
+import { copyText } from "@/utils/utils";
 
 const t = translate("价签管理");
 const tc = translate("公共模块");
-
 /**
  * todo: 解绑商品
  *
