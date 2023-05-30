@@ -3,7 +3,7 @@
     <div class="text-center">
       <img fit="fill" :preview="false" :src="logURL" class="w-100" />
     </div>
-    <a-menu>
+    <a-menu :selectKeys="useKeys">
       <div v-for="item in menuList">
         <a-sub-menu
           :title="t[item.meta.title]"
@@ -70,7 +70,7 @@ const onClickMenuItem = async (item: navItem) => {
   router.push({
     path: "/home/",
     query: {
-      module: item.component.split("/")[1],
+      module: item.component,
     },
   });
 };
@@ -86,6 +86,8 @@ watch(
   () => {
     const componentName: any = router.currentRoute.value.query.module;
     if (!componentName) return;
+    console.log(componentName);
+
   },
   {
     deep: true,
