@@ -4,6 +4,7 @@ import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.entity.SysUser;
@@ -48,6 +49,7 @@ import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -86,7 +88,12 @@ public class EptPriceTagController {
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:list')")
     @GetMapping("/list")
     public Object list(EptPriceTagVo param) {
-        return iEptPriceTagService.mListPage(param);
+        IPage<EptPriceTagVo> iPage = iEptPriceTagService.mListPage(param);
+        iPage.setRecords(iPage.getRecords().stream().peek(t -> {
+            int rssi = t.getRssi() > 100 ? ((int) ((t.getRssi() - 2500) / (float) (3200 - 2500))) * 100 : t.getRssi();
+            t.setRssi(rssi);
+        }).collect(Collectors.toList()));
+        return iPage;
     }
 
     /**

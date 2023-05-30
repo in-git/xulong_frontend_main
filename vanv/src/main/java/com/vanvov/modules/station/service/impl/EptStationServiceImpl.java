@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
+import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.mqtt.domain.MQStationInfo;
 import com.vanvov.modules.station.domain.EptStation;
@@ -18,10 +19,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.regex.Pattern;
 
 /**
@@ -33,10 +31,9 @@ import java.util.regex.Pattern;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStation> implements IEptStationService {
-
     private final RedisCache redisCache;
-
     private final ISysConfigService sysConfigService;
+    private final HashSet<String> keys = new HashSet<>();
 
     /**
      * 基站 分页查询接口
@@ -88,5 +85,21 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
             }
         }
         return list;
+    }
+
+    /**
+     * @param num    基站编号
+     * @param status 状态
+     */
+    @Override
+    public void listen(String num, OnlineStatus status) {
+        synchronized (EptStationServiceImpl.class) {
+            if (keys.contains(num)) return;
+            keys.add(num);
+        }
+        if (lambdaQuery().eq(EptStation::getStationNum, num).count() > 0) {
+            lambdaUpdate().set(EptStation::getStatus, status).eq(EptStation::getStationNum, num).update();
+        }
+        keys.remove(num);
     }
 }

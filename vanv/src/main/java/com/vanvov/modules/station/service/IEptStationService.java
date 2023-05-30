@@ -1,5 +1,6 @@
 package com.vanvov.modules.station.service;
 
+import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.modules.common.mqtt.domain.MQStationInfo;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.station.domain.EptStation;
@@ -18,4 +19,10 @@ public interface IEptStationService extends ICommonService<EptStation, EptStatio
      * 基站缓存
      */
     List<MQStationInfo> listNews();
+
+    /**
+     * @param num    基站编号
+     * @param status 状态
+     */
+    void listen(String num, OnlineStatus status);
 }
