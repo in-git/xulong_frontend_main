@@ -66,7 +66,13 @@
           list-type="picture"
           :limit="1"
           :headers="uploadConfig.headers"
-        />
+        >
+          <template #remove-icon>
+            <a-button size="mini" shape="circle" @click="removeFile">
+              <icon-delete  />
+            </a-button>
+          </template>
+        </a-upload>
       </a-form-item>
     </a-form>
   </div>
@@ -78,7 +84,7 @@ import { form, staticForm } from "./form";
 import { ref } from "vue";
 import { getToken } from "@/store/modules/user/utils";
 import { IResponse } from "@/interface/http/IAxios";
-import { FileItem } from '@arco-design/web-vue';
+import { FileItem } from "@arco-design/web-vue";
 
 const uploadConfig = ref({
   host: import.meta.env.VITE_BASEURL + "/v2/sys/api/upload",
@@ -94,7 +100,16 @@ const tc = translate("公共模块");
  *
  * */
 const uploaded = (info: FileItem) => {
-  form.value.goodsPhoto=info.response.data
+  form.value.goodsPhoto = info.response.data;
+};
+
+/**
+ * todo: 更新文件
+ *
+ * */
+const removeFile = () => {
+  console.log("update");
+  form.value.goodsPhoto=""
 };
 </script>
 

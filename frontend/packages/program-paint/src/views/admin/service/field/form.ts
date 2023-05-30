@@ -5,6 +5,6 @@ export const form = ref({
   fieldId: "",
   fieldCode: "",
   fieldName: "",
-  status: "",
+  status: "0",
   isDel: "N",
 });

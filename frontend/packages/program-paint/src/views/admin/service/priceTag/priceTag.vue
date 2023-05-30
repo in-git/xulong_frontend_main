@@ -86,7 +86,10 @@
       </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-button size="mini" @click="editTag(record)" shape="circle">
+          <a-button size="mini" shape="circle" @click="send(record)">
+            <IconSend />
+          </a-button>
+          <a-button size="mini" shape="circle" @click="editTag(record)">
             <IconEdit />
           </a-button>
           <!-- <a-dropdown trigger="click" position="br">
@@ -179,6 +182,22 @@
         </a-form-item>
       </a-form>
     </a-modal>
+    <a-modal
+      :title="t['操作']"
+      v-model:visible="showDispatch"
+      fullscreen
+      :footer="false"
+      body-class="p-0"
+      style="
+        width: 94%;
+        height: 94%;
+        left: 3%;
+        top: 3%;
+        box-shadow: 0 0  125px #3a3a3a8e;
+      "
+    >
+      <Dispatch />
+    </a-modal>
   </div>
 </template>
 
@@ -205,9 +224,12 @@ import Upgrade from "./upgrade.vue";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { camelToUnderline } from "@/utils/reg";
 import { copyText } from "@/utils/utils";
-
+import Dispatch from "../device/dispatch.vue";
+import { form as deviceForm } from "../device/form";
 const t = translate("价签管理");
 const tc = translate("公共模块");
+
+const showDispatch = ref(false);
 /**
  * todo: 解绑商品
  *
@@ -362,5 +384,14 @@ const filterChange = (dataIndex: string, filteredValues: string[]) => {
   }
   query.value[dataIndex] = filteredValues[0];
   getList();
+};
+
+/**
+ * todo: 下发
+ *
+ * */
+const send = (item: Tag) => {
+  showDispatch.value = true;
+  deviceForm.value = item;
 };
 </script>

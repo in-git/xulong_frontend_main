@@ -7,14 +7,6 @@
         </a-button>
       </div>
       <div class="flex align-center gc-4">
-
-        <GlobalFilter
-          v-model:query="query"
-          @ok="getList"
-          :order-list="orderOptions"
-        >
-        </GlobalFilter>
-
         <a-input-search
           size="mini"
           search-button

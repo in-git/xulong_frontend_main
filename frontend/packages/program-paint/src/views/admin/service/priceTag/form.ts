@@ -92,7 +92,7 @@ export const columns: Array<TableColumnData> = [
     dataIndex: "optional",
     slotName: "optional",
     fixed: "right",
-    width: 100,
+    width: 120,
   },
 ];
 const formData: Tag & { modal: boolean } = {

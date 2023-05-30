@@ -142,7 +142,7 @@ const oneKeyUpgrade = () => {
 const sendLight = () => {
   light({
     ...lightConfig.value,
-    tagCode: [...props.selectedKeys].join(","),
+    tagCode: [...props.selectedKeys],
   }).then((res) => {
     getResult(res, null, null);
   });

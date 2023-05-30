@@ -35,7 +35,6 @@ form:用于重置表单
 export const getResult = (res: IResponse<any>, list: any, form: any) => {
   if (res.code === 200) {
     Message.success(res.msg);
-
     !!list && list();
     resetForm(form);
   } else {

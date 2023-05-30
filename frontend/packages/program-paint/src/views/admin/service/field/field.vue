@@ -5,25 +5,6 @@
         {{ t["新增"] }}
       </a-button>
       <div class="flex gc-4">
-        <a-popover trigger="click" position="bl">
-          <a-button size="mini">
-            <IconFilter />
-          </a-button>
-          <template #content>
-            <div class="flex align-center gc-4">
-              <div>{{ t["使用状态"] }}</div>
-              <a-radio-group
-                size="small"
-                v-model="query.status"
-                @change="getList"
-              >
-                <a-radio value="">{{ t["所有"] }}</a-radio>
-                <a-radio value="0">{{ t["正常"] }}</a-radio>
-                <a-radio value="1">{{ t["停用"] }}</a-radio>
-              </a-radio-group>
-            </div>
-          </template>
-        </a-popover>
         <a-input-search
           v-model="query.fieldName"
           search-button
@@ -222,6 +203,7 @@ const pageSizeChange = (size: number) => {
  * */
 const addNew = () => {
   resetForm(form.value);
+  form.value.status="0"
   form.value.modal = true;
 };
 
