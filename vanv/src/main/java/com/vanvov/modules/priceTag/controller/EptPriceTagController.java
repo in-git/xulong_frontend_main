@@ -23,6 +23,7 @@ import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagBindVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagInsertVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
+import com.vanvov.modules.priceTag.vo.EptTagLight;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
@@ -303,16 +304,35 @@ public class EptPriceTagController {
         return iEptPriceTagService.powerState(new EptPriceTag());
     }
 
-    @SuccessHandle(1)
+    @Deprecated
+    @SuccessHandle
     @ApiOperation("价签闪灯")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
     @GetMapping("/light")
     public Object tagLight(int color, int times, String tagCode) {
-        String[] strings = Optional.ofNullable(tagCode).map(t -> t.split(",")).orElse(new String[]{});
-        if (strings.length == 0) {
+        if (tagCode == null || tagCode.length() == 0) {
             throw new CustomI18nException("tag.code.empty");
         }
-        iEptPriceTagService.light(color, times, strings);
-        return "SUCCESS";
+        EptPriceTag[] tags = iEptPriceTagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStationId).eq(EptPriceTag::getTagCode, tagCode).oneOpt().map(t -> new EptPriceTag[]{t}).orElse(new EptPriceTag[0]);
+        if (tags.length == 0) {
+            throw new CustomI18nException("data.queue.empty", tagCode);
+        }
+        return iEptPriceTagService.light(color, times, tags);
+    }
+
+    @SuccessHandle
+    @ApiOperation("价签闪灯")
+    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
+    @PostMapping("/light")
+    public Object light(@RequestBody EptTagLight light) {
+        Long[] ids = light.getTags();
+        if (ids == null || ids.length == 0) {
+            throw new CustomI18nException("tag.code.empty");
+        }
+        List<EptPriceTag> tags = iEptPriceTagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStationId).eq(ids.length == 1, EptPriceTag::getTagId, ids[0]).in(ids.length > 1, EptPriceTag::getTagId, Arrays.asList(ids)).list();
+        if (tags.size() == 0) {
+            throw new CustomI18nException("data.queue.empty", Arrays.asList(ids));
+        }
+        return iEptPriceTagService.light(light.getColor(), light.getTimes(), tags.toArray(EptPriceTag[]::new));
     }
 }

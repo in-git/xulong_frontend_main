@@ -63,9 +63,9 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
     /**
      * 闪灯
      *
-     * @param color   颜色
-     * @param times   次数
-     * @param tagCode 价签编号
+     * @param color 颜色
+     * @param times 次数
+     * @param tags  价签
      */
-    void light(int color, int times, String[] tagCode);
+    int light(int color, int times, EptPriceTag[] tags);
 }

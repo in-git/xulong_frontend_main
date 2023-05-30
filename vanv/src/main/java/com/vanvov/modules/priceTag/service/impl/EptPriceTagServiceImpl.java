@@ -274,21 +274,18 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     }
 
     /**
-     * @param color   颜色
-     * @param times   次数
-     * @param tagCode 价签编号
+     * @param color 颜色
+     * @param times 次数
+     * @param tags  价签
      */
     @Override
-    public void light(int color, int times, String[] tagCode) {
-        List<EptPriceTag> tags = lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStationId).eq(tagCode.length == 1, EptPriceTag::getTagCode, tagCode[0]).in(tagCode.length > 1, EptPriceTag::getTagCode, Arrays.asList(tagCode)).list();
-        if (tags.size() == 0) {
-            throw new CustomI18nException("data.queue.empty", Arrays.asList(tagCode));
-        }
+    public int light(int color, int times, EptPriceTag[] tags) {
         // 基站
-        Map<Long, String> mStation = iEptStationService.lambdaQuery().eq(tags.size() == 1, EptStation::getStationId, tags.get(0).getStationId()).in(tags.size() > 1, EptStation::getStationId, tags.stream().map(EptPriceTag::getStationId).collect(Collectors.toSet())).list().stream().collect(Collectors.toMap(EptStation::getStationId, EptStation::getStationNum, (v1, v2) -> v1));
+        Map<Long, String> mStation = iEptStationService.lambdaQuery().eq(tags.length == 1, EptStation::getStationId, tags[0].getStationId()).in(tags.length > 1, EptStation::getStationId, Arrays.stream(tags).map(EptPriceTag::getStationId).collect(Collectors.toSet())).list().stream().collect(Collectors.toMap(EptStation::getStationId, EptStation::getStationNum, (v1, v2) -> v1));
         if (mStation.size() == 0) {
-            throw new CustomI18nException("tag.gateway.not.found", Arrays.asList(tagCode));
+            throw new CustomI18nException("tag.gateway.not.found", Arrays.stream(tags).map(EptPriceTag::getTagCode).collect(Collectors.toList()));
         }
+        int count = 0;
         for (EptPriceTag t : tags) {
             FlashLight light = new FlashLight(t.getTagCode());
             light.setStationNum(mStation.get(t.getStationId()));
@@ -298,7 +295,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             light.setPacketSn(StrUtils.shortId());
             log.info("主题：{}  内容:{}", light.sendAddr(), JSON.toJSONString(light, SerializerFeature.NotWriteDefaultValue));
             // TODO 记录闪灯
-            mqttService.send(light.sendAddr(), JSON.toJSONBytes(light));
+            if (mqttService.send(light.sendAddr(), JSON.toJSONBytes(light))) count++;
         }
+        return count;
     }
 }
