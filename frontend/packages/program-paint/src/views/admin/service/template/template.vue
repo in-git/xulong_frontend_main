@@ -63,7 +63,7 @@
         current: query.pageNum,
         showJumper: true,
         showPageSize: true,
-        showTotal:true,
+        showTotal: true,
       }"
     >
       <template #index="{ rowIndex }">
@@ -140,6 +140,7 @@ import { IQueryParams } from "@/interface/http/IAxios";
 import { listResolution } from "@/api/service/resolution/resolution";
 import { getResult } from "@/utils/form";
 import router from "@/router";
+import { onBeforeRouteUpdate } from "vue-router";
 const t = translate("模板模块");
 const query = ref<IQueryParams>({
   pageSize: 10,
@@ -194,7 +195,7 @@ function addNew() {
 async function saveOrUpdate() {
   const result = await updateTemplate(form.value);
   getResult(result, getList, form.value);
-  modelBox.value=false
+  modelBox.value = false;
 }
 
 /* 删除选中的项目 */
@@ -209,20 +210,17 @@ async function delSelectItems(id: string) {
   getResult(result, getList, form.value);
 }
 
-/**
- * todo:
- *
- * */
+
 const draw = (item?: ITemplate) => {
   if (item) {
-    router.push({
+    router.replace({
       path: "/paint",
       query: {
         id: item.templateId,
       },
     });
   } else {
-    router.push({
+    router.replace({
       path: "/paint",
     });
   }
@@ -231,10 +229,10 @@ const draw = (item?: ITemplate) => {
  * todo:
  *
  * */
-const pageSizeChange = (size:number)=>{
-  query.value.pageSize=size
-  getList()
-}
+const pageSizeChange = (size: number) => {
+  query.value.pageSize = size;
+  getList();
+};
 /**
  * todo:重置筛选
  *

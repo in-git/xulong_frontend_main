@@ -222,10 +222,7 @@ getStationNews().then((res) => {
 onMounted(() => {
   getList();
 });
-/**
- * todo:
- *
- * */
+
 const selectNewStation = (item: NewStation) => {
   form.value.stationIp = item.stationIp;
   form.value.stationNum = item.stationNum;
