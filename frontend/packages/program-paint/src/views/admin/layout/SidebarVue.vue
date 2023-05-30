@@ -47,20 +47,19 @@ import { navItem } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
 import { importAssets } from "@/utils/utils";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 
 const t = translate("菜单");
 const router = useRouter();
 const logURL = importAssets("/image/logo.jpg");
+
+const useKeys = ref(["绑定下发"]);
 const menuList = ref([] as Array<any>);
 import iconMap from "./icons";
 onMounted(() => {
   getRouters().then((res) => {
     if (res.code === 200) {
-      console.log(res.data);
-
-      // menuList.value = treeSet(res.data);
       menuList.value = res.data;
     }
   });
@@ -82,4 +81,14 @@ const getTitle = (item: any) => {
 const getIcon = (icon: string) => {
   return iconMap[icon];
 };
+watch(
+  router.currentRoute,
+  () => {
+    const componentName: any = router.currentRoute.value.query.module;
+    if (!componentName) return;
+  },
+  {
+    deep: true,
+  }
+);
 </script>

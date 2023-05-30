@@ -16,9 +16,24 @@
         }"
       >
         <template #optional="{ record }">
-          <a-button size="mini" @click="selectGoods(record)" shape="circle">
-            <icon-check />
-          </a-button>
+          <div class="flex gc-4 justify-center">
+            <a-button
+              size="mini"
+              @click="editGoods()"
+              shape="circle"
+            >
+              <icon-edit />
+            </a-button>
+            <a-button
+              size="mini"
+              :status="record.goodsId !== form.goodsId ? 'normal' : 'success'"
+              @click="selectGoods(record)"
+              shape="circle"
+            >
+              <icon-check />
+            </a-button>
+
+          </div>
         </template>
       </a-table>
       <template #extra>
@@ -43,6 +58,8 @@ import { ref } from "vue";
 import { form } from "./form";
 import { clickTplPreviewWithGoods } from "@/api/service/device/device";
 import useTableConfig from "@/hook/useTableConfig";
+import { useRouter } from "vue-router";
+const router = useRouter();
 const t = translate("绑定下发");
 const query = ref({
   pageNum: 1,
@@ -81,6 +98,19 @@ const selectGoods = (item: Goods) => {
 onMounted(() => {
   getList();
 });
+
+/**
+ * todo:
+ *
+ * */
+const editGoods = () => {
+  router.push({
+    path:"/home",
+    query:{
+      module:"goods"
+    }
+  })
+};
 /**
  * todo:
  *

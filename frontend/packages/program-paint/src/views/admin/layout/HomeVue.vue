@@ -54,8 +54,6 @@ import HeaderRight from "./components/HeaderRight.vue";
 import { onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import translate from "@/hook/useTranslate";
-import { defaultKey } from "./bus";
-
 const t = translate("菜单");
 const route = useRoute();
 const router = useRouter();
@@ -90,27 +88,16 @@ onMounted(() => {
 });
 
 watch(
-  currentNavigation,
+  router.currentRoute,
   () => {
-    const currentComponent = currentNavigation.value.component;
-    defaultKey.value.push(currentNavigation.value.meta.title);
-    if (!currentComponent) return;
-    const paths = currentComponent.split("/");
-    if (paths.length > 0) {
-      const componentName: any = paths[1];
-      if (!componentName) {
-        router.push("/home?module=home");
-        return;
-      }
-      realComponent.value = markRaw(components[componentName]);
-    }
+    const componentName:any = router.currentRoute.value.query.module;
+    if(!componentName)return
+    realComponent.value = markRaw(components[componentName]);
   },
   {
     deep: true,
-    immediate: true,
   }
 );
-
 </script>
 <style scoped lang="scss">
 .main-layout {

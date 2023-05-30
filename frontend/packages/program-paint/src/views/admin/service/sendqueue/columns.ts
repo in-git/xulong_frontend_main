@@ -28,6 +28,10 @@ export const columns: Array<TableColumnData> = [
     slotName: "status",
   },
   {
+    title: "错误",
+    dataIndex: "err",
+  },
+  {
     title: "重试次数",
     dataIndex: "retryTimes",
   },
@@ -43,10 +47,7 @@ export const columns: Array<TableColumnData> = [
     title: "队列ID",
     dataIndex: "queueId",
   },
-   //   {
-  //     title: "错误",
-  //     dataIndex: "err",
-  //   },
+
   // {
   //   title: "条形码",
   //   dataIndex: "barCode",
