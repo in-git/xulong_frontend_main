@@ -14,6 +14,8 @@ import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.mqtt.topic.GatewayUpgrade;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.FileUtils;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
@@ -55,12 +57,10 @@ import java.util.UUID;
 @RequestMapping("/station/station")
 public class EptStationController {
     private final IEptStationService iEptStationService;
-
     private final RedisCache redisCache;
-
     private final IEptSendQueueService sendQueueService;
-
     private final MqttService mqttService;
+    private final IEptPriceTagService priceTagService;
 
     /**
      * 查询基站
@@ -150,6 +150,8 @@ public class EptStationController {
         if (!iEptStationService.removeByIds(Arrays.asList(stationIds))) {
             throw new CustomI18nException();
         }
+        // 价签解绑
+        priceTagService.refObject(EptPriceTag::getStationId, stationIds);
         return "SUCCESS";
     }
 
