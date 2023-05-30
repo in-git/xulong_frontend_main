@@ -15,7 +15,7 @@
         </div>
       </a-card>
     </div>
-    <a-image :src="image" alt="NULL"> </a-image>
+    <a-image :src="image" alt="NULL" :preview="false"> </a-image>
   </div>
 </template>
 

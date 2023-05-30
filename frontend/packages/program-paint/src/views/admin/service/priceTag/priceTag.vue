@@ -1,5 +1,5 @@
 <template>
-  <div class="p-16">
+  <div class="p-16" v-if="mode">
     <div class="flex justify-between">
       <div class="flex gc-4">
         <a-button size="mini" type="primary" @click="openModal">
@@ -8,23 +8,22 @@
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
       </div>
       <div class="flex align-center gc-4">
-        <!-- <tag-filter
-          @ok="getList"
-          :ratio-list="ratioList"
-          v-model:query="query"
-        /> -->
         <a-input-search
           v-model="query.tagCode"
           @search="getList"
           search-button
           size="mini"
         ></a-input-search>
+
         <!-- 过滤 -->
         <a-button size="mini" status="danger" @click="resetQuery">
           <IconRefresh />
         </a-button>
       </div>
       <div class="flex gc-4">
+        <a-button @click="mode = !mode" size="mini" >
+          <icon-list />
+        </a-button>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -60,6 +59,7 @@
         <a-image
           v-if="record.imgSrc"
           :src="record.imgSrc"
+          :preview="false"
           width="100"
           height="45"
         ></a-image>
@@ -193,11 +193,14 @@
         height: 94%;
         left: 3%;
         top: 3%;
-        box-shadow: 0 0  125px #3a3a3a8e;
+        box-shadow: 0 0 125px #3a3a3a8e;
       "
     >
       <Dispatch />
     </a-modal>
+  </div>
+  <div v-else>
+    <Device  v-model:mode="mode"/>
   </div>
 </template>
 
@@ -226,6 +229,7 @@ import { camelToUnderline } from "@/utils/reg";
 import { copyText } from "@/utils/utils";
 import Dispatch from "../device/dispatch.vue";
 import { form as deviceForm } from "../device/form";
+import Device from "../device/device.vue";
 const t = translate("价签管理");
 const tc = translate("公共模块");
 
@@ -254,6 +258,7 @@ const { rowSelection, selectedKeys, comTableConfig, loading } =
 const tableData = ref([] as Array<Tag>);
 const watchColumn = useTranslateTable("价签管理", columns);
 
+const mode = ref(true);
 const ratioList = ref<Array<SelectOption>>([]);
 const stationList = ref<Array<SelectOption>>([]);
 const query = ref<IQueryParams>({

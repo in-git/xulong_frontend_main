@@ -25,6 +25,12 @@
         </a-button>
       </div>
       <div class="flex gc-4 align-center">
+        <a-button
+          @click="$emit('update:mode', !mode)"
+          size="mini"
+        >
+          <icon-list />
+        </a-button>
         <a-button-group size="mini">
           <a-button @click="prePage">
             <IconLeft />
@@ -63,7 +69,7 @@
         </template>
         <template #cover>
           <div class="text-center py-8" style="background-color: #f8f8f8">
-            <a-image :src="item.imgSrc" height="100px" />
+            <a-image :preview="false" :src="item.imgSrc" height="100px" />
           </div>
         </template>
         <a-card-meta>
@@ -115,7 +121,7 @@
         height: 94%;
         left: 3%;
         top: 3%;
-        box-shadow: 0 0  125px #3a3a3a8e;
+        box-shadow: 0 0 125px #3a3a3a8e;
       "
     >
       <Dispatch />
@@ -136,12 +142,14 @@ import { isOnline } from "@/data/system/status";
 import { listResolution } from "@/api/service/resolution/resolution";
 import { SelectOptionData } from "@arco-design/web-vue";
 import { IconCaretDown } from "@arco-design/web-vue/es/icon";
-const tc = translate("公共模块");
 const ratioList = ref<Array<SelectOptionData>>([]);
 const t = translate("绑定下发");
 const showDispatchUI = ref(false);
 const tagList = ref<Array<Tag>>([]);
 
+var props = defineProps<{
+  mode: boolean;
+}>();
 const query = ref({
   tagCode: "",
   pageSize: 20,

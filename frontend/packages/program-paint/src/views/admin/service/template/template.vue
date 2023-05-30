@@ -51,7 +51,12 @@
       </template>
       <template #tooltip> </template>
       <template #imgSrc="{ record }">
-        <a-image :width="100" :height="45" :src="record.imgSrc" />
+        <a-image
+          :preview="false"
+          :width="100"
+          :height="45"
+          :src="record.imgSrc"
+        />
       </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
@@ -120,7 +125,7 @@ import { IQueryParams } from "@/interface/http/IAxios";
 import { listResolution } from "@/api/service/resolution/resolution";
 import { getResult } from "@/utils/form";
 import router from "@/router";
-import { onBeforeRouteUpdate } from "vue-router";
+
 const t = translate("模板模块");
 const query = ref<IQueryParams>({
   pageSize: 10,
@@ -131,8 +136,10 @@ const query = ref<IQueryParams>({
   orderByColumn: "create_time",
   isAsc: "desc",
 });
+
 const tableData = ref();
 const modelBox = ref(false);
+
 const watchColumn = useTranslateTable("模板模块", columns);
 const ratioList = ref<Array<SelectOptionData>>([]);
 /*  */
@@ -189,7 +196,6 @@ async function delSelectItems(id: string) {
   const result = await delTemplate(list);
   getResult(result, getList, form.value);
 }
-
 
 const draw = (item?: ITemplate) => {
   if (item) {

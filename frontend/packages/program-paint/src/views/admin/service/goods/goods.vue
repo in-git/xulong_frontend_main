@@ -52,6 +52,7 @@
           v-if="record.goodsPhoto"
           :src="record.goodsPhoto"
           height="60"
+          :preview="false"
         ></a-image>
       </template>
       <template #optional="{ record }">

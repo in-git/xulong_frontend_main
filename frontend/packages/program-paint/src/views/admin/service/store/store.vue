@@ -31,7 +31,7 @@
       }"
     >
       <template #imgSrc="{ record }">
-        <a-image :src="record.imgSrc" width="100" height="45"></a-image>
+        <a-image :preview="false" :src="record.imgSrc" width="100" height="45"></a-image>
       </template>
       <template #bindMode="{ record }">
         <a-switch v-model:model-value="record.bindMode"></a-switch>
