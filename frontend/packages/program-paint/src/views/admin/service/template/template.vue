@@ -47,6 +47,7 @@
       :bordered="{ cell: true }"
       :columns="watchColumn"
       :data="tableData"
+      :scroll="{ x: '100%', y: '720px' }"
       :row-selection="{
         type: 'checkbox',
         showCheckedAll: true,
@@ -54,6 +55,7 @@
       }"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
+      @page-size-change="pageSizeChange"
       row-key="templateId"
       :pagination="{
         pageSize: query.pageSize,
@@ -227,6 +229,14 @@ const draw = (item?: ITemplate) => {
 };
 /**
  * todo:
+ *
+ * */
+const pageSizeChange = (size:number)=>{
+  query.value.pageSize=size
+  getList()
+}
+/**
+ * todo:重置筛选
  *
  * */
 const resetQuery = () => {

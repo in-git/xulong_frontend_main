@@ -41,6 +41,7 @@
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
+      @page-size-change="pageSizeChange"
       row-key="goodsId"
       :pagination="{
         pageSize: query.pageSize,
@@ -205,6 +206,11 @@ const refresh = () => {
   };
   getList();
 };
+
+const pageSizeChange = (size:number)=>{
+  query.value.pageSize=size
+  getList()
+}
 </script>
 
 <style lang="scss" scoped></style>

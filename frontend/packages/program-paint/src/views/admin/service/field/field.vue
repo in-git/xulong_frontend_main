@@ -213,7 +213,6 @@ async function delByIds(id: string) {
  *
  * */
 const pageSizeChange = (size: number) => {
-  console.log("run", size);
   query.value.pageSize = size;
   getList();
 };

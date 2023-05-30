@@ -12,15 +12,30 @@ export const columns: Array<TableColumnData> = [
     tooltip: false,
   },
   { title: "价签编码", dataIndex: "tagCode", width: 220, slotName: "tagCode" },
-  { title: "价签状态", dataIndex: "status" },
+  {
+    title: "价签状态",
+    dataIndex: "status",
+    filterable: {
+      filters: [
+        {
+          text: "在线",
+          value: "0",
+        },
+        {
+          text: "离线",
+          value: "1",
+        },
+      ],
+      filter:null as any,
+    },
+  },
   {
     title: "价签尺寸",
     dataIndex: "resolutionDesc",
     filterable: {
-      filters: [
-      ],
-      filter: (value, record) =>{
-        return  record.resolutionDesc === value
+      filters: [],
+      filter: (value, record) => {
+        return record.resolutionDesc === value;
       },
       multiple: false,
       triggerProps: {

@@ -21,7 +21,9 @@
     </div>
     <a-divider></a-divider>
     <a-table
+      @page-size-change="pageSizeChange"
       v-bind="comTableConfig"
+      :scroll="{ x: '100%', y: '720px' }"
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="watchColumn"
@@ -36,7 +38,7 @@
         current: query.pageNum,
         showJumper: true,
         showPageSize: true,
-        showTotal:true,
+        showTotal: true,
       }"
     >
       <template #status="{ record }">
@@ -102,6 +104,11 @@ const resetQuery = () => {
     pageSize: 10,
     total: 10,
   };
+  getList();
+};
+
+const pageSizeChange = (size: number) => {
+  query.value.pageSize = size;
   getList();
 };
 </script>

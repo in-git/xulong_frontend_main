@@ -4,7 +4,7 @@ export const columns: Array<TableColumnData> = [
   {
     title: "价签编码",
     dataIndex: "tagCode",
-    width: 220,
+    width: 200,
   },
   {
     title: "商品名称",
@@ -31,18 +31,6 @@ export const columns: Array<TableColumnData> = [
     title: "重试次数",
     dataIndex: "retryTimes",
   },
-  //   {
-  //     title: "错误",
-  //     dataIndex: "err",
-  //   },
-  // {
-  //   title: "条形码",
-  //   dataIndex: "barCode",
-  // },
-  // {
-  //   title: "零售价",
-  //   dataIndex: "retailPrice",
-  // },
   {
     title: "基站编码",
     dataIndex: "stationNum",
@@ -55,4 +43,16 @@ export const columns: Array<TableColumnData> = [
     title: "队列ID",
     dataIndex: "queueId",
   },
+   //   {
+  //     title: "错误",
+  //     dataIndex: "err",
+  //   },
+  // {
+  //   title: "条形码",
+  //   dataIndex: "barCode",
+  // },
+  // {
+  //   title: "零售价",
+  //   dataIndex: "retailPrice",
+  // },
 ];
