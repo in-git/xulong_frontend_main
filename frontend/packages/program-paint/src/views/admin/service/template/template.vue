@@ -7,26 +7,6 @@
         </a-button>
       </div>
       <div class="flex gc-4">
-        <a-popover trigger="click" position="bl">
-          <a-button size="mini">
-            <IconFilter></IconFilter>
-          </a-button>
-          <template #content>
-            <a-space fill direction="vertical">
-              <div class="flex align-center gc-4">
-                <div class="text-nowrap">{{ t["价签尺寸"] }}</div>
-                <a-select
-                  style="width: 120px"
-                  :options="ratioList"
-                  size="mini"
-                  v-model="query.templateResolution"
-                  @change="getList"
-                ></a-select>
-              </div>
-            </a-space>
-          </template>
-        </a-popover>
-
         <a-input-search
           size="mini"
           v-model="query.templateName"

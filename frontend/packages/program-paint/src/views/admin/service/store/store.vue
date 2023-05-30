@@ -2,7 +2,9 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button size="mini" type="primary" @click="newItem">{{ tc["新增"] }}</a-button>
+        <a-button size="mini" type="primary" @click="newItem">{{
+          tc["新增"]
+        }}</a-button>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -20,9 +22,12 @@
       @page-change="pageChange"
       row-key="id"
       :pagination="{
-        pageSize: tableConfig.pageSize,
-        total: tableConfig.total,
-        current: tableConfig.current,
+        pageSize: query.pageSize,
+        total: query.total,
+        current: query.pageNum,
+        showJumper: true,
+        showPageSize: true,
+        showTotal: true,
       }"
     >
       <template #imgSrc="{ record }">
@@ -113,28 +118,35 @@ import {
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { form } from "./form";
 import { getResult, resetForm } from "@/utils/form";
+import { IQueryParams } from "@/interface/http/IAxios";
 const t = translate("门店管理");
 
-const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
+const {  rowSelection, selectedKeys, comTableConfig, initColums } =
   useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
 const tc = translate("公共模块");
 const watchColumn = useTranslateTable("门店管理", columns);
+const query = ref<IQueryParams>({
+  pageNum: 1,
+  pageSize: 10,
+  total: 0,
+  isAsc: "asc",
+});
 
 function getList() {
   listStore({
-    pageNum: tableConfig.value.current,
-    pageSize: tableConfig.value.pageSize,
+    pageNum: query.value.current,
+    pageSize: query.value.pageSize,
   }).then((res) => {
     tableData.value = res.rows;
-    tableConfig.value.total = res.total;
+    query.value.total = res.total;
   });
 }
 onMounted(() => {
   getList();
 });
 function pageChange(index: number) {
-  tableConfig.value.current = index;
+  query.value.current = index;
   getList();
 }
 

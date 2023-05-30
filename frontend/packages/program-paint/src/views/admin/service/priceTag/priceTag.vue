@@ -65,27 +65,29 @@
         ></a-image>
       </template>
       <template #rssi="{ record }">
-        <a-progress
+        <!-- <a-progress
           :percent="record.rssi / 100"
           size="small"
           type="circle"
-        ></a-progress>
+        ></a-progress> -->
+        {{ record.rssi }}%
       </template>
       <template #soc="{ record }">
-        <a-progress
+        <!-- <a-progress
           :percent="record.soc / 100"
           size="small"
           type="circle"
-        ></a-progress>
+        ></a-progress> -->
+        {{ record.soc }}%
       </template>
-      <template #tagCode="{ record }">
+      <!-- <template #tagCode="{ record }">
         <a-typography-paragraph copyable>
           {{ record.tagCode }}
           <template #copy-tooltip>
             {{ t["已复制"] }}
           </template>
         </a-typography-paragraph>
-      </template>
+      </template> -->
       <template #bindMode="{ record }">
         <a-tag>{{ getBindMode(record.bindMode) }}</a-tag>
       </template>
@@ -286,7 +288,7 @@ async function getList() {
   loading.value = false;
   columns.map((item) => {
     if (item.dataIndex === "resolutionDesc" && item.filterable) {
-      item.filterable.filter=null as any
+      item.filterable.filter = null as any;
       item.filterable.filters = ratioList.value.map((item: any) => {
         return {
           text: item.label,
@@ -373,6 +375,6 @@ const filterChange = (dataIndex: string, filteredValues: string[]) => {
     dataIndex = "tagResolution";
   }
   query.value[dataIndex] = filteredValues[0];
-  getList()
+  getList();
 };
 </script>
