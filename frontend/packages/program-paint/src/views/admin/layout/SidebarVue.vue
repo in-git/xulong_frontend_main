@@ -3,11 +3,11 @@
     <div class="text-center">
       <img fit="fill" :preview="false" :src="logURL" class="w-100" />
     </div>
-    <a-menu :selectKeys="useKeys">
+    <a-menu :selected-keys="useKeys">
       <div v-for="item in menuList">
         <a-sub-menu
           :title="t[item.meta.title]"
-          :key="item.meta.title"
+          :key="item.meta.path"
           v-if="item.name"
           v-show="!item.hidden"
         >
@@ -15,9 +15,10 @@
             <component :is="getIcon(item.meta.icon)"></component>
           </template>
           <a-menu-item
-            :key="m.meta.title"
+            :key="m.component"
             @click="onClickMenuItem(m)"
             v-for="(m, n) in item.children"
+            v-show="!m.hidden"
           >
             <template #icon>
               <component :is="getIcon(m.meta.icon)"></component>
@@ -27,7 +28,7 @@
         </a-sub-menu>
         <a-menu-item
           v-if="!item.name"
-          :key="getTitle(item)"
+          :key="getPath(item)"
           @click="onClickMenuItem(item.children[0])"
           v-show="!item.hidden"
         >
@@ -54,7 +55,7 @@ const t = translate("菜单");
 const router = useRouter();
 const logURL = importAssets("/image/logo.jpg");
 
-const useKeys = ref(["绑定下发"]);
+const useKeys = ref<string[]>([]);
 const menuList = ref([] as Array<any>);
 import iconMap from "./icons";
 onMounted(() => {
@@ -75,8 +76,8 @@ const onClickMenuItem = async (item: navItem) => {
   });
 };
 
-const getTitle = (item: any) => {
-  return item.children[0].meta.title;
+const getPath = (item: any) => {
+  return item.children[0].component;
 };
 const getIcon = (icon: string) => {
   return iconMap[icon];
@@ -84,13 +85,14 @@ const getIcon = (icon: string) => {
 watch(
   router.currentRoute,
   () => {
+    useKeys.value = [];
     const componentName: any = router.currentRoute.value.query.module;
     if (!componentName) return;
-    console.log(componentName);
-
+    useKeys.value.push(componentName);
   },
   {
     deep: true,
+    immediate: true,
   }
 );
 </script>
