@@ -88,7 +88,6 @@ const t = translate("价签管理");
 const lightConfig = ref({
   times: 1,
   color: "0",
-  tagCode: "",
 });
 const hardwareModel = ref(false);
 const flashModal = ref(false);
@@ -141,10 +140,11 @@ const oneKeyUpgrade = () => {
  *
  * */
 const sendLight = () => {
-  light(lightConfig.value).then((res) => {
+  light({
+    ...lightConfig.value,
+    tagCode: [...props.selectedKeys].join(","),
+  }).then((res) => {
     getResult(res, null, null);
   });
 };
 </script>
-
-<style lang="scss" scoped></style>

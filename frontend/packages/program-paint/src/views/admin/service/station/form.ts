@@ -16,7 +16,7 @@ export const columns = [
     dataIndex: "optional",
     slotName: "optional",
     fixed: "right",
-    width: 60,
+    width: 100,
   },
 ];
 /* 表单元素 */

@@ -43,3 +43,5 @@ export const orderOptions = [
     value: "create_time",
   },
 ];
+
+export const staticForm = ref()

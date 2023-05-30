@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-form size="mini" :model="form" @submit="updateItem" auto-label-width>
+    <a-form size="mini" :model="form" auto-label-width ref="staticForm">
       <a-form-item
         field="goodsName"
         :rules="{ required: true, message: tc['校验失败'] }"
@@ -48,6 +48,7 @@
       <a-form-item field="barCode" :label="t['条形码']">
         <a-input allow-clear v-model="form.barCode" show-word-limit />
       </a-form-item>
+
       <!--  -->
       <a-form-item field="salesUnit" :label="t['计价单位']">
         <a-input
@@ -57,22 +58,44 @@
           show-word-limit
         />
       </a-form-item>
+      <a-form-item field="goodsPhoto" :label="t['商品图片']">
+        <a-upload
+          @success="uploaded"
+          :action="uploadConfig.host"
+          :default-file-list="fileList"
+          list-type="picture"
+          :limit="1"
+          :headers="uploadConfig.headers"
+        />
+      </a-form-item>
     </a-form>
   </div>
 </template>
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { form } from "./form";
+import { form, staticForm } from "./form";
 import { ref } from "vue";
+import { getToken } from "@/store/modules/user/utils";
+import { IResponse } from "@/interface/http/IAxios";
+import { FileItem } from '@arco-design/web-vue';
 
+const uploadConfig = ref({
+  host: import.meta.env.VITE_BASEURL + "/v2/sys/api/upload",
+  headers: {
+    Authorization: "Bearer " + getToken(),
+  },
+});
+const fileList = ref([]);
 const t = translate("商品信息");
 const tc = translate("公共模块");
-
-const goodsName = ref({
-  message: "",
-});
-const updateItem = () => {};
+/**
+ * todo:
+ *
+ * */
+const uploaded = (info: FileItem) => {
+  form.value.goodsPhoto=info.response.data
+};
 </script>
 
 <style lang="scss" scoped></style>

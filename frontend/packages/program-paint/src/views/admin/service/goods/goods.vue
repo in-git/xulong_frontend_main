@@ -2,17 +2,19 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button size="mini" type="primary" @click="newAddly">{{
-          tc["新增"]
-        }}</a-button>
+        <a-button size="mini" type="primary" @click="newAddly">
+          {{ tc["新增"] }}
+        </a-button>
       </div>
       <div class="flex align-center gc-4">
+
         <GlobalFilter
           v-model:query="query"
           @ok="getList"
           :order-list="orderOptions"
         >
         </GlobalFilter>
+
         <a-input-search
           size="mini"
           search-button
@@ -53,6 +55,9 @@
       }"
     >
       <template #index="{ rowIndex }">{{ rowIndex + 1 }}</template>
+      <template #goodsPhoto="{ record }">
+        <a-image v-if="record.goodsPhoto" :src="record.goodsPhoto" height="60"></a-image>
+      </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
           <a-button shape="circle" size="mini" @click="editItem(record)">
@@ -207,10 +212,10 @@ const refresh = () => {
   getList();
 };
 
-const pageSizeChange = (size:number)=>{
-  query.value.pageSize=size
-  getList()
-}
+const pageSizeChange = (size: number) => {
+  query.value.pageSize = size;
+  getList();
+};
 </script>
 
 <style lang="scss" scoped></style>

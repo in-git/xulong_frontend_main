@@ -149,10 +149,6 @@ const IPData = ["192.168.0.164"];
 const MacData = ["46:90:52:5D:32:1E"];
 const newStationList = ref<Array<NewStation>>();
 
-const query = ref({
-  pageSize: 10,
-  pageNum: 1,
-});
 /**
  * todo:编辑模块
  *
