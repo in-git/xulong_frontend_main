@@ -86,7 +86,7 @@ public class EptPriceTagController {
         iPage.setRecords(iPage.getRecords().stream().peek(t -> {
             if (t.getSoc() != null) {
                 int soc = t.getSoc() > 100 ? ((int) ((t.getSoc() - 2500) / (float) (3200 - 2500))) * 100 : t.getSoc();
-                t.setSoc(soc);
+                t.setSoc(Math.max(soc, 0));
             }
         }).collect(Collectors.toList()));
         return iPage;
