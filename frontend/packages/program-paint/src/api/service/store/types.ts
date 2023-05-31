@@ -7,8 +7,6 @@ export interface IStore {
   telephone: string;
   equipmentCount: number | null;
   createTime: string;
-  user:{
-    userName:string,
-    password:string
-  }
+  username: string;
+  password: string;
 }

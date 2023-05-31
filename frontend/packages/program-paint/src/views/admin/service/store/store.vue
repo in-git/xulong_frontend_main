@@ -84,18 +84,18 @@
           <a-input v-model="form.telephone" />
         </a-form-item>
         <a-form-item
-          field="form.userName"
+          field="username"
           :rules="{ message: tc['校验失败'] }"
           :label="t['用户名']"
         >
-          <a-input v-model="form.user.userName" />
+          <a-input v-model="form.username" />
         </a-form-item>
         <a-form-item
           field="password"
           :rules="{ message: tc['校验失败'] }"
           :label="t['密码']"
         >
-          <a-input-password v-model="form.user.password" />
+          <a-input-password v-model="form.password" />
         </a-form-item>
         <a-form-item>
           <a-button type="outline" html-type="submit">
@@ -113,7 +113,6 @@ import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import columns from "./data";
 import { Tag } from "@/api/service/priceTag/types";
-import { Message } from "@arco-design/web-vue";
 import {
   listStore,
   delStore,
@@ -161,16 +160,14 @@ function pageChange(index: number) {
  * */
 const newItem = () => {
   resetForm(form.value);
-  form.value.user={
-    userName:"",
-    password:""
-  }
   form.value.modal = true;
 };
 
 const edititem = (item: any) => {
   form.value = { ...item };
   form.value.modal = true;
+  form.value.username=item.user.userName;
+  form.value.password=item.user.password ||'';
 };
 async function delByIds(id: string) {
   let ids = [];
@@ -190,6 +187,8 @@ async function delByIds(id: string) {
  * */
 const handleSubmit = async () => {
   let result = null;
+  console.log(form.value.password);
+
   if (form.value.id) {
     result = await updateStore(form.value);
   } else {

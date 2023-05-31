@@ -1,7 +1,6 @@
 import { ref } from "vue";
 
 export const form = ref({
-
   modal: false,
   id: "",
   parentId: "",
@@ -10,8 +9,6 @@ export const form = ref({
   telephone: "",
   equipmentCount: null,
   createTime: "",
-  user: {
-    password: "",
-    userName: "",
-  },
+  password: "",
+  username: "",
 });
