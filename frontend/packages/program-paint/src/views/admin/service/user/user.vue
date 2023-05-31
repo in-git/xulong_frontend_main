@@ -172,6 +172,7 @@ async function delByIds(id?: string) {
   }
   const result = await delUser(ids);
   getResult(result, getList, formModal.value);
+  selectedKeys.value = [];
 }
 
 /**

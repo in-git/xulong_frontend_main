@@ -178,6 +178,7 @@ function pageChange(index: number) {
 async function delByIds(id: string) {
   const result = await delRole([id]);
   getResult(result, getList, formModal.value);
+  selectedKeys.value=[]
 }
 onMounted(() => {
   getList();

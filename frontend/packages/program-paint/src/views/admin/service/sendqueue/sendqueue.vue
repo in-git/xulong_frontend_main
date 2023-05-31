@@ -90,7 +90,9 @@ function pageChange(index: number) {
 
 async function delByIds() {
   const result = await delSendqueue(selectedKeys.value);
+  selectedKeys.value=[]
   getResult(result, getList, null);
+  selectedKeys.value=[]
 }
 
 /**

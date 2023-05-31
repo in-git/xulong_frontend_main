@@ -29,7 +29,7 @@
         current: tableConfig.current,
         showJumper: true,
         showPageSize: true,
-        showTotal:true,
+        showTotal: true,
       }"
     >
       <template #status="{ record }">
@@ -199,18 +199,16 @@ function pageChange(index: number) {
   getList();
 }
 
-function delByIds(id: string) {
+async function delByIds(id: string) {
   let ids = [];
   if (id) {
     ids = [id];
   } else {
     ids = selectedKeys.value;
   }
-  delStation(ids).then((res) => {
-    if (res.code === 200) {
-      getResult(res, getList, form.value);
-    }
-  });
+  const result = await delStation(ids);
+  getResult(result, getList, form.value);
+  selectedKeys.value = [];
 }
 getStationNews().then((res) => {
   newStationList.value = res.data;

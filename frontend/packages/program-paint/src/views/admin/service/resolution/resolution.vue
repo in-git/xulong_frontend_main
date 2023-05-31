@@ -158,6 +158,7 @@ async function delByIds(id: string) {
   }
   const result = await delResolution(ids);
   getResult(result, getList, formModal.value);
+  selectedKeys.value=[]
 }
 
 /**

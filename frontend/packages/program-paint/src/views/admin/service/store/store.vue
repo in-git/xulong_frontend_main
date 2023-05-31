@@ -31,7 +31,12 @@
       }"
     >
       <template #imgSrc="{ record }">
-        <a-image :preview="false" :src="record.imgSrc" width="100" height="45"></a-image>
+        <a-image
+          :preview="false"
+          :src="record.imgSrc"
+          width="100"
+          height="45"
+        ></a-image>
       </template>
       <template #bindMode="{ record }">
         <a-switch v-model:model-value="record.bindMode"></a-switch>
@@ -121,7 +126,7 @@ import { getResult, resetForm } from "@/utils/form";
 import { IQueryParams } from "@/interface/http/IAxios";
 const t = translate("门店管理");
 
-const {  rowSelection, selectedKeys, comTableConfig, initColums } =
+const { rowSelection, selectedKeys, comTableConfig, initColums } =
   useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
 const tc = translate("公共模块");
@@ -171,10 +176,8 @@ async function delByIds(id: string) {
     ids = selectedKeys.value;
   }
   const result = await delStore(ids);
-  if (result.code === 200) {
-    Message.success(result.msg);
-    getList();
-  }
+  getResult(result, getList, form.value);
+  selectedKeys.value = [];
 }
 
 /**

@@ -1,6 +1,6 @@
 <template>
   <div class="filed-list px-16">
-    <a-scrollbar style="height: 320px; overflow: auto">
+    <a-scrollbar style="height: 100%; overflow: auto">
       <a-form size="mini" :model="form" auto-label-width>
         <a-form-item
           field="goodsName"

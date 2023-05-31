@@ -73,8 +73,9 @@
       :title="tc['操作']"
       :mask-closable="false"
       width="700px"
+      :body-style="{ height: '600px' }"
     >
-      <a-tabs default-active-key="1" style="min-height: 400px" size="mini">
+      <a-tabs default-active-key="1" size="mini">
         <a-tab-pane key="1" :title="t['基础字段']">
           <static-form />
         </a-tab-pane>
@@ -163,6 +164,7 @@ async function delByIds(id: string) {
     Message.success(result.msg);
     getList();
   }
+  selectedKeys.value=[]
 }
 
 /**
@@ -176,7 +178,7 @@ const editItem = async (item: Goods) => {
     ...res.data,
     modal: true,
   };
-  fileList.value.push(form.value.goodsPhoto)
+  fileList.value.push(form.value.goodsPhoto);
 };
 /**
  * todo: 保存

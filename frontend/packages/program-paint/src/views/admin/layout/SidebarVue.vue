@@ -17,7 +17,7 @@
           <a-menu-item
             :key="m.component"
             @click="onClickMenuItem(m)"
-            v-for="(m, n) in item.children"
+            v-for="m in item.children"
             v-show="!m.hidden"
           >
             <template #icon>

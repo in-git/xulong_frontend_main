@@ -337,6 +337,7 @@ async function delByIds(id: string) {
     Message.success(result.msg);
     getList();
   }
+  selectedKeys.value=[]
 }
 /**
  * todo:
@@ -365,6 +366,8 @@ const resetQuery = () => {
  *
  * */
 const sorterChange = (columnName: string, asc: string) => {
+  console.log(columnName,asc);
+
   query.value.isAsc = asc.replace("end", "");
   query.value.orderByColumn = camelToUnderline(columnName);
   getList();

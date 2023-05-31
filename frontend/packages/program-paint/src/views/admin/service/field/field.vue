@@ -187,6 +187,7 @@ async function delByIds(id: string) {
   }
   const result = await delField(ids);
   getResult(result, getList, form.value);
+  selectedKeys.value=[]
 }
 
 /**
