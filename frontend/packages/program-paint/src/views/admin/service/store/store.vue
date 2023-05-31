@@ -166,8 +166,8 @@ const newItem = () => {
 const edititem = (item: any) => {
   form.value = { ...item };
   form.value.modal = true;
-  form.value.username=item.user.userName;
-  form.value.password=item.user.password ||'';
+  form.value.username = item.user.userName;
+  form.value.userId = item.user.userId;
 };
 async function delByIds(id: string) {
   let ids = [];
@@ -187,8 +187,6 @@ async function delByIds(id: string) {
  * */
 const handleSubmit = async () => {
   let result = null;
-  console.log(form.value.password);
-
   if (form.value.id) {
     result = await updateStore(form.value);
   } else {
