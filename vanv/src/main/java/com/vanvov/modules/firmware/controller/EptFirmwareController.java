@@ -177,42 +177,29 @@ public class EptFirmwareController {
     @ApiOperation("固件上传")
     @SuccessHandle
     @PostMapping("/upload")
-    public Object fileUpload(@NotNull MultipartFile file) throws InvalidExtensionException {
+    public Object upload(@NotNull MultipartFile file) throws InvalidExtensionException {
         FileUploadUtils.assertAllowed(file, MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION);
         //文件名
         String filename = Optional.ofNullable(file.getOriginalFilename()).orElse("");
 
-        // 根据文件名解析尺寸版本
-        String regex = "(?<=ESL)(\\d+-[\\d.]+\\d)";
-        Pattern pattern = Pattern.compile(regex);
-        Matcher matcher = pattern.matcher(filename);
+        // 校验文件名称格式
+        String regex = "(?<=(ESL|QS|WP|ES))(\\d+(-[RWBY]+)?-[\\d.]+\\d)";
+        Matcher matcher = Pattern.compile(regex).matcher(filename);
         if (!matcher.find()) {
             throw new CustomI18nException("firmware.parse.filename.failed", filename);
         }
-        String group = matcher.group();
-        String[] strings = group.split("-");
-        if (strings.length < 2) {
-            throw new CustomI18nException("firmware.size.unset", Arrays.toString(strings));
-        }
-        String version = strings[1];
-        // 查询尺寸对应的价签
+        // eg:QS154-RW-1.0.1-20230531.bin => 154-RW-1.0.1
+        String[] strings = matcher.group().split("-");
+        // 固件尺寸
         String string = strings[0];
-        String endstring = string.substring(1);
-        String size = string.charAt(0) + (endstring.length() > 0 ? (".") : "") + endstring;
-        Long id = -1L;
+        String size = string.charAt(0) + Optional.of(string.substring(1)).filter(t -> t.length() > 0).map(t -> "." + t).orElse("");
         regex = "^" + size + "\\D*";
-        pattern = Pattern.compile(regex);
-        for (EptResolution t : resolutionService.list()) {
-            matcher = pattern.matcher(t.getDescription());
-            // 全匹配
-            if (matcher.matches()) {
-                id = t.getResolutionId();
-                break;
-            }
-        }
+        Long id = resolutionService.lambdaQuery().apply("description REGEXP '" + regex + "'").list().stream().findFirst().map(EptResolution::getResolutionId).orElse(-1L);
         if (id == -1) {
             throw new CustomI18nException("firmware.size.not.match");
         }
+        // 固件版本
+        String version = strings[2];
         EptFirmware firmware = iEptFirmwareService.lambdaQuery().eq(EptFirmware::getFwVersion, version).eq(EptFirmware::getResolutionId, id).oneOpt().orElse(new EptFirmware());
         // 读取后缀
         String format = Optional.ofNullable(FileUtils.suffixName(filename)).orElse("bin");

@@ -132,7 +132,11 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                         if (0xff == t.getValue0()) {
                             soc = (short) (((t.getValue2() & 0xff) << 8) | t.getValue3());
                         } else {
-                            soc = t.getValue0();
+                            if (t.getValue0() > 100) {
+                                soc = 3200;
+                            } else {
+                                soc = (short) ((t.getValue0() / 100.f) * (3200 - 2500));
+                            }
                             // 速率功率
                             wrapper.set(EptPriceTag::getPower, t.getValue2()).set(EptPriceTag::getRate, t.getValue3());
                         }

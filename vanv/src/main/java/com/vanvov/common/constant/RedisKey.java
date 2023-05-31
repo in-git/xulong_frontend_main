@@ -51,11 +51,6 @@ public class RedisKey {
     public static final String TEMPLATE_CACHE = PREFIX + "template_cache:";
 
     /**
-     * 前端redis
-     */
-    public static final String CLIENT_REDIS = PREFIX + "client_redis:";
-
-    /**
      * 下发队列
      */
     public static final String QUEUE_CACHE = PREFIX + "queue_cache:";
