@@ -24,7 +24,6 @@ import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
-import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -87,11 +86,11 @@ public class HomeServiceImpl implements HomeService {
 
         List<Long> deptList = new ArrayList<>();
         if (!sysUser.isAdmin()) {
-            if (sysUser.getRoles().stream().anyMatch(t -> "major".equals(t.getRoleKey()))) {
+            /*if (sysUser.getRoles().stream().anyMatch(t -> "major".equals(t.getRoleKey()))) {
                 deptList = storeService.lambdaQuery().select(EptStore::getId).eq(EptStore::getParentId, sysUser.getDeptId()).list().stream().map(EptStore::getId).collect(Collectors.toList());
-            }
+            }*/
             deptList.add(sysUser.getDeptId());
-            deptList = deptList.stream().distinct().collect(Collectors.toList());
+            //deptList = deptList.stream().distinct().collect(Collectors.toList());
         }
 
         Map<String, Object> map = new HashMap<>();

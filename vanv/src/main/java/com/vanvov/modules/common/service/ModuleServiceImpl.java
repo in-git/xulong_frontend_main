@@ -640,7 +640,7 @@ public class ModuleServiceImpl implements IModuleService {
                 return;
             }
             // 并行渲染
-            tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId)).entrySet().parallelStream().forEach(t -> renderTemplate(t.getKey(), t.getValue()));
+            tags.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptPriceTag::getTemplateId)).entrySet().parallelStream().forEach(t -> renderTemplate(t.getKey(), t.getValue()));
         }, 500, TimeUnit.MILLISECONDS);
     }
 }
