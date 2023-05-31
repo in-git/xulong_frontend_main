@@ -40,7 +40,7 @@ export const orderOptions = [
   },
   {
     label: t.value["创建时间"],
-    value: "create_time",
+    value: "goods_id",
   },
 ];
 

@@ -65,7 +65,7 @@ const query = ref({
   pageNum: 1,
   pageSize: 10,
   total: 0,
-  orderByColumn: "create_time",
+  orderByColumn: "goods_id",
   goodsName: "",
   isAsc: "desc",
 });

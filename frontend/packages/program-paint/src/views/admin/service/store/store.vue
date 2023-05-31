@@ -84,18 +84,18 @@
           <a-input v-model="form.telephone" />
         </a-form-item>
         <a-form-item
-          field="username"
-          :rules="{ required: true, message: tc['校验失败'] }"
+          field="form.userName"
+          :rules="{ message: tc['校验失败'] }"
           :label="t['用户名']"
         >
-          <a-input v-model="form.username" />
+          <a-input v-model="form.user.userName" />
         </a-form-item>
         <a-form-item
           field="password"
-          :rules="{ required: true, message: tc['校验失败'] }"
+          :rules="{ message: tc['校验失败'] }"
           :label="t['密码']"
         >
-          <a-input-password v-model="form.password" />
+          <a-input-password v-model="form.user.password" />
         </a-form-item>
         <a-form-item>
           <a-button type="outline" html-type="submit">
@@ -161,6 +161,10 @@ function pageChange(index: number) {
  * */
 const newItem = () => {
   resetForm(form.value);
+  form.value.user={
+    userName:"",
+    password:""
+  }
   form.value.modal = true;
 };
 

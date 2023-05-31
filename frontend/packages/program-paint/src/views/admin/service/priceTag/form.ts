@@ -63,10 +63,10 @@ export const columns: Array<TableColumnData> = [
   {
     title: "剩余电量",
     dataIndex: "soc",
-    sortable: {
-      sortDirections: ["ascend", "descend"],
-      sorter: true,
-    },
+    // sortable: {
+    //   sortDirections: ["ascend", "descend"],
+    //   sorter: true,
+    // },
   },
   { title: "摄氏温度", dataIndex: "centigrade" },
   { title: "绑定时间", dataIndex: "bindingTime" },

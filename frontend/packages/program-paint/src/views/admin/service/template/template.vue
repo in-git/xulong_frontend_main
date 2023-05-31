@@ -133,7 +133,7 @@ const query = ref<IQueryParams>({
   templateName: "",
   templateResolution: "",
   total: 0,
-  orderByColumn: "create_time",
+  orderByColumn: "template_id",
   isAsc: "desc",
 });
 
@@ -230,7 +230,7 @@ const resetQuery = () => {
     templateName: "",
     templateResolution: "",
     total: 0,
-    orderByColumn: "create_time",
+    orderByColumn: "template_id",
     isAsc: "desc",
   };
   getList();

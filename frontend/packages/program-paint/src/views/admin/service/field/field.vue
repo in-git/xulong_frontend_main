@@ -155,7 +155,7 @@ const tc = translate("公共模块");
 const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<Field>);
 const query = ref({
-  orderByColumn: "create_time",
+  orderByColumn: "field_id",
   pageNum: 1,
   pageSize: 10,
   total: 0,
@@ -229,7 +229,7 @@ const submit = async (validate: any) => {
  * */
 const resetQuery = () => {
   query.value = {
-    orderByColumn: "create_time",
+    orderByColumn: "field_id",
     pageNum: 1,
     pageSize: 10,
     total: 0,
