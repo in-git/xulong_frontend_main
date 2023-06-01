@@ -2,7 +2,6 @@ package com.vanvov.modules.common.service;
 
 import cn.hutool.core.util.ReflectUtil;
 import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
@@ -110,19 +109,25 @@ public class ModuleServiceImpl implements IModuleService {
      * @param id 模板ID
      */
     @Override
-    public EptTemplateJson readCacheTemplate(Serializable id) {
-        String key = RedisKey.TEMPLATE_CACHE + id;
-        JSONObject object = redisCacheService.getObjectCache(key);
-        if (object == null) {
+    public EptTemplateJson readCacheTemplate(Long id) {
+        String str = redisCacheService.getHashMap(RedisKey.TEMPLATE_CACHE, String.valueOf(id));
+        if (str == null || str.length() == 0) {
             EptTemplate value = templateMapper.selectById(id);
-            String str = Optional.ofNullable(value).map(EptTemplate::getTemplateData).filter(JSON::isValidObject).orElse("{}");
-            object = JSON.parseObject(str);
-            if (object.size() == 0) {
-                throw new CustomI18nException("template.data.not.found", id);
-            }
-            redisCacheService.setObjectCache(key, object);
+            str = Optional.ofNullable(value).map(EptTemplate::getTemplateData).filter(JSON::isValidObject).orElse(null);
+            if (str == null) throw new CustomI18nException("template.data.not.found", id);
+            writeCacheTemplate(id, str);
         }
-        return object.toJavaObject(EptTemplateJson.class);
+        return JSON.parseObject(str, EptTemplateJson.class);
+    }
+
+    @Override
+    public void writeCacheTemplate(Long id, String data) {
+        redisCacheService.setHashMap(RedisKey.TEMPLATE_CACHE, String.valueOf(id), data);
+    }
+
+    @Override
+    public int deleteCacheTemplate(Long[] serializables) {
+        return redisCacheService.removeHashMap(RedisKey.TEMPLATE_CACHE, Arrays.stream(serializables).map(String::valueOf).collect(Collectors.toList()));
     }
 
     /**
@@ -633,14 +638,14 @@ public class ModuleServiceImpl implements IModuleService {
         // 延迟500ms执行
         executorService.schedule(() -> {
             LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getTagResolution, EptPriceTag::getNLast).eq(id.length == 1, EptPriceTag::getTagId, id[0]).in(id.length > 1, EptPriceTag::getTagId, Arrays.asList(id));
+            wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getTagResolution, EptPriceTag::getNLast).isNotNull(EptPriceTag::getTemplateId).eq(id.length == 1, EptPriceTag::getTagId, id[0]).in(id.length > 1, EptPriceTag::getTagId, Arrays.asList(id));
             List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
             if (tags == null || tags.size() == 0) {
                 log.warn("BIND RENDER ERROR，NOT FOUND TEMPLATE");
                 return;
             }
             // 并行渲染
-            tags.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptPriceTag::getTemplateId)).entrySet().parallelStream().forEach(t -> renderTemplate(t.getKey(), t.getValue()));
+            tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId)).entrySet().parallelStream().forEach(t -> renderTemplate(t.getKey(), t.getValue()));
         }, 500, TimeUnit.MILLISECONDS);
     }
 }

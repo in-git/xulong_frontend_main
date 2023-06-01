@@ -7,7 +7,6 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Component;
 
-import java.io.Serializable;
 import java.util.Collection;
 import java.util.concurrent.TimeUnit;
 
@@ -84,7 +83,7 @@ public class RedisCacheService {
     /**
      * @param key 键名
      */
-    public boolean hashObject(Serializable key) {
+    public boolean hashObject(String key) {
         Boolean aBoolean = redisTemplate.hasKey(key);
         return aBoolean != null && aBoolean;
     }
@@ -129,6 +128,7 @@ public class RedisCacheService {
      * @param unit    时间单位
      * @param <T>     值类型
      */
+
     public <T> void setHashMap(String key, String hashKey, T object, int expire, TimeUnit unit) {
         redisTemplate.opsForHash().put(key, hashKey, object);
         if (expire > 0) {
@@ -148,10 +148,20 @@ public class RedisCacheService {
 
     /**
      * @param key     索引键
+     * @param hashKey hash键
+     */
+    public int removeHashMap(String key, Object... hashKey) {
+        if (hashKey == null) return 0;
+        redisTemplate.opsForHash().delete(key, hashKey);
+        return hashKey.length;
+    }
+
+    /**
+     * @param key     索引键
      * @param hashKey hash键名
      * @param <T>     值类型
      */
-    public <T> T getHashMap(String key, Serializable hashKey) {
+    public <T> T getHashMap(String key, String hashKey) {
         return (T) redisTemplate.opsForHash().get(key, hashKey);
     }
 }

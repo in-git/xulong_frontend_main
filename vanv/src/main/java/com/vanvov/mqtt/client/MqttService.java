@@ -20,6 +20,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class MqttService {
     private final MqttProperties properties;
     private final ConcurrentHashMap<Integer, ESLMqttClient> clients = new ConcurrentHashMap<>();
+    private volatile int current = 0;
 
     /**
      * 实例化MQTT客户端
@@ -57,17 +58,34 @@ public class MqttService {
         initMQTT(num, "增加");
     }
 
-    public final boolean send(String topic, byte[] bytes) {
-        int num = (int) (Math.random() * clients.size());
-        ESLMqttClient mqtt = clients.get(num);
+    public final synchronized boolean send(String topic, byte[] bytes) {
+        ESLMqttClient mqtt = clients.get(current);
+        // 已断开连接
         if (!mqtt.isConnected()) {
-            for (ESLMqttClient value : clients.values()) {
-                if (value.isConnected()) {
-                    mqtt = value;
+            int index = current;
+            // 往后查询
+            for (int i = current + 1; i < clients.size(); i++) {
+                mqtt = clients.get(i);
+                if (mqtt.isConnected()) {
+                    current = i;
                     break;
                 }
             }
+            // 查找前半段
+            if (!mqtt.isConnected()) {
+                current = 0;
+                for (int i = 0; i < index; i++) {
+                    mqtt = clients.get(i);
+                    if (mqtt.isConnected()) {
+                        current = i;
+                        break;
+                    }
+                }
+            }
+        } else {
+            current++;
         }
+        current = current == clients.size() ? 0 : current;
         return mqtt.isConnected() && mqtt.send(topic, bytes);
     }
 }

@@ -7,13 +7,11 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
-import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.domain.EptCanvas;
 import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.service.IModuleService;
-import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -46,7 +44,6 @@ import java.util.concurrent.TimeUnit;
 @Service
 public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTemplate> implements IEptTemplateService {
     private final IModuleService iModuleService;
-    private final RedisCacheService redisCacheService;
     private final ScheduledExecutorService executorService;
 
     /**
@@ -120,7 +117,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             throw new CustomI18nException("template.data.save.failed");
         }
         // 缓存模板数据
-        redisCacheService.setObjectCache(RedisKey.TEMPLATE_CACHE + id, jo);
+        iModuleService.writeCacheTemplate(id, template.getTemplateData());
         // 延迟500ms
         executorService.schedule(() -> {
             // 模版绑定的价签
@@ -174,7 +171,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
                 count++;
                 // 缓存模板数据
-                redisCacheService.setObjectCache(RedisKey.TEMPLATE_CACHE + tid, object);
+                iModuleService.writeCacheTemplate(tid, template.getTemplateData());
             }
             return count;
         }

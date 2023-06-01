@@ -1,11 +1,9 @@
 package com.vanvov.modules.template.controller;
 
 import cn.hutool.core.img.ImgUtil;
-import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
@@ -13,7 +11,6 @@ import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.service.IModuleService;
-import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
@@ -34,11 +31,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -54,7 +49,6 @@ import java.util.stream.Collectors;
 public class EptTemplateController {
     private final IEptTemplateService iEptTemplateService;
     private final IEptPriceTagService iEptPriceTagService;
-    private final RedisCacheService redisCacheService;
     private final ScheduledExecutorService executorService;
     private final IModuleService iModuleService;
 
@@ -100,7 +94,7 @@ public class EptTemplateController {
             throw new CustomI18nException("data.queue.empty", id);
         }
         // 异步缓存
-        executorService.schedule(() -> redisCacheService.setObjectCache(RedisKey.TEMPLATE_CACHE + id, JSON.parseObject(obj.getTemplateData())), 500, TimeUnit.MILLISECONDS);
+        executorService.schedule(() -> iModuleService.writeCacheTemplate(id, obj.getTemplateData()), 500, TimeUnit.MILLISECONDS);
         return obj;
     }
 
@@ -141,8 +135,7 @@ public class EptTemplateController {
         if (!iEptTemplateService.removeByIds(Arrays.asList(templateIds))) {
             throw new CustomI18nException();
         }
-        Set<String> strings = Arrays.stream(templateIds).map(t -> RedisKey.TEMPLATE_CACHE + t).collect(Collectors.toSet());
-        System.out.println("delete redis cache size: " + redisCacheService.deleteObject(strings));
+        System.out.println("delete redis cache size: " + iModuleService.deleteCacheTemplate(templateIds));
         // 解绑
         iEptPriceTagService.refObject(EptPriceTag::getTemplateId, templateIds);
         return "SUCCESS";

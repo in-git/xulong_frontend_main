@@ -8,7 +8,6 @@ import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 
 import java.awt.image.BufferedImage;
-import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -25,7 +24,21 @@ public interface IModuleService {
      *
      * @param id 模板ID
      */
-    EptTemplateJson readCacheTemplate(Serializable id);
+    EptTemplateJson readCacheTemplate(Long id);
+
+    /**
+     * 将模板缓存到Redis
+     *
+     * @param id 模版ID
+     */
+    void writeCacheTemplate(Long id, String data);
+
+    /**
+     * 删除模版
+     *
+     * @param serializables 模版ID
+     */
+    int deleteCacheTemplate(Long[] serializables);
 
     /**
      * @param t     价签信息

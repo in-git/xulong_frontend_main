@@ -45,10 +45,6 @@ public class RedisKey {
      * 没注册的基站上报信息
      */
     public static final String STATION_NEWS = PREFIX + "station_news:";
-    /**
-     * 模版数据
-     */
-    public static final String TEMPLATE_CACHE = PREFIX + "template_cache:";
 
     /**
      * 下发队列
@@ -74,6 +70,11 @@ public class RedisKey {
      * 队列映射价签
      */
     public static final String QUEUE_TAG = PREFIX + "queue_tag:";
+
+    /**
+     * 模版数据
+     */
+    public static final String TEMPLATE_CACHE = PREFIX + "template_cache";
 
     /**
      * 价签计数列表
