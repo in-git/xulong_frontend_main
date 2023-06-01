@@ -52,6 +52,7 @@ import { previewQrCode } from "@/api/service/utils";
 import { colorList } from "@/data/system/selection";
 import { currentShape } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
+import { watch } from "vue";
 
 const t = translate("模板模块");
 const setbackgroundColor = async (color: any) => {
@@ -59,7 +60,6 @@ const setbackgroundColor = async (color: any) => {
   var qrimage = await preview();
   currentShape.value.src = qrimage.data;
 };
-
 
 const setLineColor = async (color: any) => {
   currentShape.value.textColor = color;
@@ -81,6 +81,21 @@ const preview = async () => {
     margin: 0,
   });
 };
+
+watch(
+  currentShape,
+  () => {
+    const { type,w,h } = currentShape.value;
+    if(type==='d-qrcode'||type==='qrcode'){
+      currentShape.value.size = (w + h) / 2;
+    }
+
+  },
+  {
+    immediate: true,
+    deep: true,
+  }
+);
 </script>
 
 <style lang="scss" scoped>

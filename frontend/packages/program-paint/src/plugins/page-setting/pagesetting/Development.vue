@@ -82,7 +82,7 @@ let actionList = ref([
     download() {
       downloadText(
         JSON.stringify(stageConfig.value, null, 2),
-        nanoid() + "json"
+        nanoid() + ".json"
       );
     },
   },
@@ -92,7 +92,10 @@ let actionList = ref([
       showNotepad("简单级记事本", JSON.stringify(shapeList.value, null, 2));
     },
     download() {
-      downloadText(JSON.stringify(shapeList.value, null, 2), nanoid() + "json");
+      downloadText(
+        JSON.stringify(shapeList.value, null, 2),
+        nanoid() + ".json"
+      );
     },
   },
 ]);

@@ -284,12 +284,12 @@ const dragging = (x: number, y: number) => {
  *
  * */
 const resizeStop = (x: number, y: number, w: number, h: number) => {
-  const { type } = currentShape.value;
-  console.log( type);
+  // const { type } = currentShape.value;
+  // console.log( type);
 
-  if (type === "qrcode" || type === "d-qrcode") {
-    currentShape.value.size = (w + h) / 2;
-  }
+  // if (type === "qrcode" || type === "d-qrcode") {
+  //   currentShape.value.size = (w + h) / 2;
+  // }
 };
 /**
  * todo: 鼠标抬起触发
