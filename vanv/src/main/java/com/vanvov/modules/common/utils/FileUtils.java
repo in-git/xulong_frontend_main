@@ -2,6 +2,7 @@ package com.vanvov.modules.common.utils;
 
 import cn.hutool.core.io.FileUtil;
 import com.vanvov.common.exception.CustomI18nException;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.imageio.ImageIO;
@@ -107,7 +108,7 @@ public final class FileUtils extends FileUtil {
      * @param format 格式
      */
     public static String correctFormat(String format) {
-        if (format == null) return "";
+        if (StringUtils.isBlank(format)) return "";
         format = format.startsWith(".") ? format : ("." + format);
         return format;
     }

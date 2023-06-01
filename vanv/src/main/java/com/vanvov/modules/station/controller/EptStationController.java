@@ -3,7 +3,6 @@ package com.vanvov.modules.station.controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.QueueStatus;
@@ -13,35 +12,35 @@ import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.mqtt.topic.GatewayUpgrade;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
-import com.vanvov.modules.common.utils.FileUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
+import com.vanvov.modules.station.vo.EptStationUpgrade;
 import com.vanvov.modules.station.vo.EptStationVo;
 import com.vanvov.mqtt.client.MqttService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * @author vanv
@@ -182,36 +181,26 @@ public class EptStationController {
     @ApiOperation("基站固件更新")
     @SuccessHandle
     @PostMapping("/upgrade")
-    public Object upgrade(MultipartFile file, String num, Byte type) {
-        if (file == null) {
-            throw new CustomI18nException("upload.unselect.file");
+    public Object upgrade(@RequestBody EptStationUpgrade object) {
+        String num = iEptStationService.lambdaQuery().eq(EptStation::getStationId, object.getId()).oneOpt().map(EptStation::getStationNum).orElse(null);
+        if (num == null) {
+            throw new CustomI18nException("data.queue.empty", object.getId());
         }
-        if (iEptStationService.lambdaQuery().eq(EptStation::getStationNum, num).count() == 0) {
-            throw new CustomI18nException("data.queue.empty", num);
+        if (!StrUtils.isURL(object.getUri())) {
+            throw new CustomI18nException("station.upgrade.uri");
         }
-        String format = "bin";
-        String name = RandomStringUtils.randomAlphabetic(6).toLowerCase();
-        File temp = FileUtils.touchFile(VanvConfig.getCommonPath(), name, format);
-        String uri;
-        // 存储文件
-        try {
-            FileUtils.writeFile(temp.getParent(), name, format, file.getBytes());
-            String relativePath = FileUtils.relativePath(temp.getPath(), VanvConfig.getProfile());
-            uri = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath;
-        } catch (IOException e) {
-            throw new CustomI18nException("io.output.error", e);
+        Matcher matcher = Pattern.compile("^[0-2]$").matcher(object.getType());
+        if (!matcher.matches()) {
+            throw new CustomI18nException("station.upgrade.type");
         }
-
         GatewayUpgrade upgrade = new GatewayUpgrade();
         upgrade.setStationNum(num);
-        upgrade.setUpgradeTarget(type);
-        upgrade.setBinUrl(uri);
-
+        upgrade.setBinUrl(object.getUri());
+        object.setType(object.getType());
         log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, SerializerFeature.NotWriteDefaultValue));
         if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, SerializerFeature.NotWriteDefaultValue))) {
             return upgrade;
         }
-
         throw new CustomI18nException();
     }
 }
