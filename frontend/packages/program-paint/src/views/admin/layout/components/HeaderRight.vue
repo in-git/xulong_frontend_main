@@ -1,31 +1,27 @@
 <template>
   <div class="flex gc-8 align-center">
-    <a-popover position="bottom" trigger="click">
-      <a-button size="mini"> 翻译 <icon-caret-down/> </a-button>
+    <a-popover position="br" trigger="click">
+      <a-button size="mini"> 翻译 <icon-caret-down /> </a-button>
       <template #content>
-        <a-space fill direction="vertical">
-          <a-button size="mini">
+        <a-space fill direction="vertical" style="width: 120px;" class="text-center">
+          <a-button size="mini" long>
             <a :href="langFile" download="file.xlsx" target="_blank">
               {{ t["翻译文件"] }}<icon-download />
             </a>
           </a-button>
 
-          <a-button @click="updateTranslationFile" size="mini">
+          <a-button @click="updateTranslationFile" size="mini" long>
             {{ t["更新翻译"] }}
           </a-button>
-
-          <a-dropdown :popup-max-height="false" position="bottom">
-            <a-button size="mini">
-              <!-- {{ message["语言选择"] }} -->
-              {{ t["语言选择"] }}
-              <icon-caret-down />
-            </a-button>
-            <template #content>
-              <a-doption @click="setLang(item.key)" v-for="item in langList">
-                {{ item.value }}
-              </a-doption>
-            </template>
-          </a-dropdown>
+          <a-divider :type="'double'"><span class="text-12 text-nowrap">{{ t["语言选择"] }}</span></a-divider>
+          <a-button
+          long
+            size="mini"
+            @click="setLang(item.key)"
+            v-for="item in langList"
+          >
+            {{ item.value }}
+          </a-button>
         </a-space>
       </template>
     </a-popover>
