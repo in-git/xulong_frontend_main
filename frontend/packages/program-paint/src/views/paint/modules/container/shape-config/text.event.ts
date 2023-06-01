@@ -3,6 +3,7 @@ import { IShapeProps } from '@/interface/shape/IShape';
 import { findShapeById } from '@/store/events/shape.actions';
 import { getTextDomRect } from '@/utils/dom.utils';
 import { CSSProperties, nextTick } from 'vue';
+import { allowPaste } from '@/data/bus/stage';
 
 /**
  * todo: 字体组件失焦触发
@@ -80,4 +81,5 @@ export const onDblClick = (item: IShapeProps) => {
  * */
 export const onTextFocus = (item: IShapeProps)=>{
     item.resizable=false
+    allowPaste.value=false
 }
