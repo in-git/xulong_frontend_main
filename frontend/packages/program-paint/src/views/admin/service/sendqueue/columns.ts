@@ -19,10 +19,6 @@ export const columns: Array<TableColumnData> = [
     dataIndex: "doneTime",
   },
   {
-    title: "包流号",
-    dataIndex: "packetSn",
-  },
-  {
     title: "状态",
     dataIndex: "status",
     slotName: "status",
@@ -47,7 +43,10 @@ export const columns: Array<TableColumnData> = [
     title: "队列ID",
     dataIndex: "queueId",
   },
-
+  {
+    title: "包流号",
+    dataIndex: "packetSn",
+  },
   // {
   //   title: "条形码",
   //   dataIndex: "barCode",

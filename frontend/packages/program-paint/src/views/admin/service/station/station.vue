@@ -22,7 +22,7 @@
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
       row-key="stationId"
-      :scroll="{ x: '160%', y: '720px' }"
+      :scroll="{ x: '100%', y: '720px' }"
       :pagination="{
         pageSize: tableConfig.pageSize,
         total: tableConfig.total,
@@ -113,9 +113,40 @@
               <a-auto-complete :data="MacData" v-model="form.mac" />
             </a-form-item>
             <a-form-item>
-              <a-button type="outline" html-type="submit" size="mini">
-                {{ t["确定"] }}
-              </a-button>
+              <div class="flex justify-between w-100">
+                <a-button type="outline" size="mini">
+                  {{ t["确定"] }}
+                </a-button>
+                <a-popover trigger="click" position="br">
+                  <template #content>
+                    <div style="width: 400px">
+
+                      <div class="flex flex-col gr-4">
+                        <h3>更新基站</h3>
+                        <a-button size="mini" @click="upload"
+                          >上传文件
+                          <IconUpload />
+                        </a-button>
+                        <div class="flex flex-nowrap">
+                          <div class="text-nowrap">文件：</div>
+                          <a-tag>
+                            {{ upgradeConfig.file || "未上传" }}
+                          </a-tag>
+                        </div>
+                        <a-select
+                          v-model="upgradeConfig.type"
+                          :options="updateOptions"
+                          size="mini"
+                        ></a-select>
+                        <a-button type="primary" size="mini">更新</a-button>
+                      </div>
+                    </div>
+                  </template>
+                  <a-button size="mini" @click="upgrade">
+                    更新<IconCaretDown />
+                  </a-button>
+                </a-popover>
+              </div>
             </a-form-item>
           </a-form>
         </a-col>
@@ -131,6 +162,7 @@ import {
   addStation,
   updateStation,
   getStationNews,
+  upgradeStation,
 } from "@/api/service/station/station";
 import useTableConfig from "@/hook/useTableConfig";
 import { onMounted, ref } from "vue";
@@ -150,6 +182,30 @@ const tc = translate("公共模块");
 const IPData = ["192.168.0.164"];
 const MacData = ["46:90:52:5D:32:1E"];
 const newStationList = ref<Array<NewStation>>();
+/**
+ * todo:
+ *
+ * */
+const updateOptions = [
+  {
+    label: "网关应用",
+    value: 0,
+  },
+  {
+    label: "基站射频",
+    value: 1,
+  },
+  {
+    label: "webSocket",
+    value: 2,
+  },
+];
+
+const upgradeConfig = ref({
+  type: "0",
+  file: null,
+  num: "",
+});
 
 /**
  * todo:编辑模块
@@ -224,16 +280,19 @@ const selectNewStation = (item: NewStation) => {
   form.value.stationNum = item.stationNum;
   form.value.mac = item.mac;
 };
-
+const upload = async () => {
+  const file = await useUploadFile();
+  const result = await updateFile(file);
+  upgradeConfig.value.file = result.data.data as any;
+};
 /**
  * todo: 基站升级
  *
  * */
 const upgrade = async () => {
-  const file = await useUploadFile();
-  const result = await updateFile(file, "station/station/upgrade");
-  console.log(result);
-
+  // upgradeConfig.value.num=form.value.stationId;
+  const result = await upgradeStation(upgradeConfig.value);
+  getResult(result, getList, form.value);
 };
 </script>
 

@@ -13,24 +13,23 @@
           @search="getList"
           search-button
           size="mini"
+          button-text="搜索"
         ></a-input-search>
 
-        <!-- 过滤 -->
         <a-button size="mini" status="danger" @click="resetQuery">
           <IconRefresh />
+          重置
         </a-button>
       </div>
       <div class="flex gc-4">
-        <a-button @click="mode = !mode" size="mini" >
-          <icon-list />
-        </a-button>
+        <a-button @click="mode = !mode" size="mini"> 切换布局 </a-button>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
     <a-divider></a-divider>
     <a-table
       v-bind="comTableConfig"
-      :scroll="{ x: '160%', y: '720px' }"
+      :scroll="{ x: '100%', y: '720px' }"
       :bordered="{ cell: true }"
       :columns="watchColumn"
       :data="tableData"
@@ -86,12 +85,8 @@
       </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-button size="mini" shape="circle" @click="send(record)">
-            <IconSend />
-          </a-button>
-          <a-button size="mini" shape="circle" @click="editTag(record)">
-            <IconEdit />
-          </a-button>
+          <a-button size="mini" @click="send(record)"> 下发 </a-button>
+          <a-button size="mini" @click="editTag(record)"> 编辑 </a-button>
           <!-- <a-dropdown trigger="click" position="br">
             <a-button size="mini" shape="circle"> <IconUnlock /> </a-button>
             <template #content>
@@ -200,7 +195,7 @@
     </a-modal>
   </div>
   <div v-else>
-    <Device  v-model:mode="mode"/>
+    <Device v-model:mode="mode" />
   </div>
 </template>
 
@@ -337,7 +332,7 @@ async function delByIds(id: string) {
     Message.success(result.msg);
     getList();
   }
-  selectedKeys.value=[]
+  selectedKeys.value = [];
 }
 /**
  * todo:
@@ -366,7 +361,7 @@ const resetQuery = () => {
  *
  * */
 const sorterChange = (columnName: string, asc: string) => {
-  console.log(columnName,asc);
+  console.log(columnName, asc);
 
   query.value.isAsc = asc.replace("end", "");
   query.value.orderByColumn = camelToUnderline(columnName);

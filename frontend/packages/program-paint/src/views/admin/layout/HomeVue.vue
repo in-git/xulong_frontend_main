@@ -59,6 +59,7 @@ const route = useRoute();
 const router = useRouter();
 const realComponent = ref();
 const collapsed = ref(true);
+
 /* 批量导入组件 */
 const localComponents: Record<string, any> = import.meta.glob(
   "../service/**/*.vue"

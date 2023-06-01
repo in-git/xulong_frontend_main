@@ -6,10 +6,10 @@ export const columns = [
   { title: "状态", dataIndex: "status", slotName: "status" },
   { title: "信号范围内价签", dataIndex: "rangeTag" },
   { title: "发送次数", dataIndex: "sendTimes" },
-  { title: "基站IP", dataIndex: "stationIp" },
-  { title: "版本", dataIndex: "fwVersion" },
+  // { title: "基站IP", dataIndex: "stationIp" },
+  // { title: "版本", dataIndex: "fwVersion" },
   { title: "基站ID", dataIndex: "stationId" },
-  { title: "MAC地址", dataIndex: "mac" },
+  // { title: "MAC地址", dataIndex: "mac" },
   { title: "创建时间", dataIndex: "createTime" },
   {
     title: "操作",
