@@ -53,7 +53,7 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
      * 平台标识
      */
     @ApiModelProperty("平台标识")
-    @FieldExecuteAttr(required = "平台标识不能为空")
+    @FieldExecuteAttr(required = "Platform not be null")
     @ExcelProperty("平台标识")
     private String platform;
 
@@ -101,7 +101,6 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
      * 状态 (0已注册 1审核中 2已注销)
      */
     @ApiModelProperty("状态 (0已注册 1审核中 2已注销)")
-    @FieldExecuteAttr(required = "状态 不能为空")
     @ExcelProperty("状态 (0已注册 1审核中 2已注销)")
     private String status;
 

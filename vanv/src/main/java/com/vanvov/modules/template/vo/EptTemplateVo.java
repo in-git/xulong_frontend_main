@@ -45,7 +45,7 @@ public class EptTemplateVo extends PramsVo implements Serializable {
      * 模板名称
      */
     @ApiModelProperty("模板名称")
-    @FieldExecuteAttr(required = "template name not be null")
+    @FieldExecuteAttr(required = "template.data.input.name.empty")
     @ExcelProperty("模板名称")
     private String templateName;
 
@@ -53,7 +53,7 @@ public class EptTemplateVo extends PramsVo implements Serializable {
      * 价签分辨率
      */
     @ApiModelProperty("价签分辨率")
-    @FieldExecuteAttr(required = "tag size not be null")
+    @FieldExecuteAttr(required = "template.data.input.size.empty")
     @ExcelProperty(value = "价签分辨率", converter = CustomLongConverter.class)
     private Long templateResolution;
 
@@ -61,7 +61,7 @@ public class EptTemplateVo extends PramsVo implements Serializable {
      * 价签颜色
      */
     @ApiModelProperty("价签颜色")
-    @FieldExecuteAttr(required = "tag color not be null")
+    @FieldExecuteAttr(required = "template.data.input.color.empty")
     @ExcelProperty("价签颜色")
     private String templateColor;
 

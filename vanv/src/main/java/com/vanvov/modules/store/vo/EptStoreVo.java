@@ -56,7 +56,7 @@ public class EptStoreVo extends PramsVo implements Serializable {
      * 门店名称
      */
     @ApiModelProperty("门店名称")
-    @FieldExecuteAttr(required = "store name not be null")
+    @FieldExecuteAttr(required = "store.data.input.name.empty")
     @ExcelProperty("门店名称")
     private String storeName;
 
@@ -137,7 +137,7 @@ public class EptStoreVo extends PramsVo implements Serializable {
      */
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ApiModelProperty("账号")
-    @FieldExecuteAttr(required = "username not be null")
+    @FieldExecuteAttr(required = "store.data.input.username.empty")
     @ExcelIgnore
     private String username;
 

@@ -127,7 +127,7 @@ public class ModuleServiceImpl implements IModuleService {
 
     @Override
     public int deleteCacheTemplate(Long[] serializables) {
-        return redisCacheService.removeHashMap(RedisKey.TEMPLATE_CACHE, Arrays.stream(serializables).map(String::valueOf).collect(Collectors.toList()));
+        return redisCacheService.removeHashMap(RedisKey.TEMPLATE_CACHE, Arrays.stream(serializables).map(String::valueOf).toArray(Object[]::new));
     }
 
     /**
