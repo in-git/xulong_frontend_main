@@ -45,8 +45,8 @@ export class BaseShape implements IShapeProps {
     this.grid = [1, 1];
     this.id = "";
     this.z = 0;
-    this.minWidth = 0;
-    this.minHeight = 0;
+    this.minWidth = 1;
+    this.minHeight = 1;
     this.active = true;
     this.draggable = true;
     this.lockAspectRatio = false;

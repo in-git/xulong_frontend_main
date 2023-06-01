@@ -11,7 +11,7 @@
               v-model="stageConfig.w"
             >
               <template #prefix>
-                <span class="text-999 text-12">{{ t['宽'] }}</span>
+                <span class="text-999 text-12">{{ t["宽"] }}</span>
               </template>
             </a-input-number>
             <a-input-number
@@ -20,20 +20,20 @@
               v-model="stageConfig.h"
             >
               <template #prefix>
-                <span class="text-999 text-12">{{ t['高'] }}</span>
+                <span class="text-999 text-12">{{ t["高"] }}</span>
               </template>
             </a-input-number>
           </a-space>
         </div>
         <div>
           <a-checkbox v-model="stageConfig.customSize">
-            <span class="text-12 text-999">{{ t['自定义'] }}</span>
+            <span class="text-12 text-999">{{ t["自定义"] }}</span>
           </a-checkbox>
         </div>
       </a-space>
       <a-divider class="my-12" />
       <a-space class="flex justify-between" fill>
-        <div class="text-12 text-999">{{ t['背景颜色'] }}</div>
+        <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
         <a-select
           v-model="stageConfig.backgroundColor"
           size="mini"
@@ -61,15 +61,15 @@
       <x-list-item class="flex justify-between">
         <!-- 是否显示标尺 -->
         <a-checkbox v-model="stageConfig.showRule">
-          <span class="text-12 text-999">{{ t['标尺'] }}</span>
+          <span class="text-12 text-999">{{ t["标尺"] }}</span>
         </a-checkbox>
         <!-- 显示坐标信息 -->
         <a-checkbox v-model="stageConfig.showSubline">
-          <span class="text-12 text-999">{{ t['辅助线'] }}</span>
+          <span class="text-12 text-999">{{ t["辅助线"] }}</span>
         </a-checkbox>
         <!-- 镂空手柄 -->
         <a-checkbox v-model="stageConfig.ghostHandle"
-          ><span class="text-12 text-999">{{ t['镂空手柄'] }}</span>
+          ><span class="text-12 text-999">{{ t["镂空手柄"] }}</span>
         </a-checkbox>
       </x-list-item>
     </x-collapse>
@@ -77,7 +77,7 @@
     <x-collapse :title="t['硬件配置']" expand class="px-16">
       <a-space fill direction="vertical">
         <a-space class="flex justify-between" fill>
-          <div class="text-12 text-999">{{ t['设备颜色'] }}</div>
+          <div class="text-12 text-999">{{ t["设备颜色"] }}</div>
           <a-select
             v-model="stageConfig.deviceColor"
             size="mini"
@@ -90,7 +90,7 @@
         </a-space>
         <!-- 选择尺寸 -->
         <a-space class="flex justify-between" fill>
-          <div class="text-12 text-999">{{ t['选择尺寸'] }}</div>
+          <div class="text-12 text-999">{{ t["选择尺寸"] }}</div>
           <a-select
             v-model="stageConfig.templateResolution"
             size="mini"
@@ -107,7 +107,6 @@
 </template>
 
 <script lang="ts" setup>
-
 import {
   setChildCenter,
   setGhostHandle,
@@ -118,8 +117,10 @@ import {
 import { colorList, deviceColorList } from "@/data/system/selection";
 import { resolutionlist } from "@/views/paint/layout/init";
 import { watch } from "vue";
-import translate from '@/hook/useTranslate';
-const t = translate("模板模块")
+import translate from "@/hook/useTranslate";
+import { Modal } from "@arco-design/web-vue";
+import { shapeList } from "@/data/bus/shapes";
+const t = translate("模板模块");
 /**
  * todo: watch属性
  *
@@ -133,15 +134,22 @@ watch(stageConfig.value, () => {
  *
  * */
 const selectResolution = (id: any) => {
-  const res = resolutionlist.value.find((e) => {
-    if (e.resolutionId === id) {
-      return e;
-    }
+  Modal.warning({
+    title: "警告",
+    content: "切换尺寸将会清空数据",
+    onOk() {
+      shapeList.value = [];
+      const res = resolutionlist.value.find((e) => {
+        if (e.resolutionId === id) {
+          return e;
+        }
+      });
+      if (res) {
+        var { width, height, scale } = res;
+        setStageSize(width, height, Number(scale));
+      }
+    },
   });
-  if (res) {
-    var { width, height, scale } = res;
-    setStageSize(width, height, Number(scale));
-  }
 };
 </script>
 

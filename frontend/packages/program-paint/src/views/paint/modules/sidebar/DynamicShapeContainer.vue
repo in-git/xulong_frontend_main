@@ -176,7 +176,7 @@ const filedList = ref([] as Array<any>);
  * todo:
  *
  * */
-const getList =async ()=>{
+const getList = async () => {
   var fields = await listField(query.value);
   if (fields.code === 200) {
     query.value.total = fields.total;
@@ -187,9 +187,9 @@ const getList =async ()=>{
       return item;
     });
   }
-}
+};
 onMounted(async () => {
-  getList()
+  getList();
 });
 /**
  * todo:加载更多
@@ -224,7 +224,7 @@ const createDText = (item: any) => {
   top: 40%;
   ul.filed-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, 100px);
+    grid-template-columns: repeat(auto-fit, minmax(100px, 0.5fr));
     justify-content: space-between;
     li {
       text-align: center;
@@ -234,8 +234,9 @@ const createDText = (item: any) => {
   }
   .item-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, 60px);
+    grid-template-columns: repeat(auto-fit, minmax(60px, 0.5fr));
     flex-wrap: wrap;
+    justify-content: start;
     column-gap: 10px;
     .item-desc {
       line-height: 16px;

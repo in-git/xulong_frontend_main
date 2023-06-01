@@ -1,12 +1,12 @@
-import { currentShape } from '@/data/bus/shapes';
-import { toBase64 } from '@/utils/file';
-import { useUploadFile } from '@/utils/file';
-import { isImage } from '@/utils/reg';
-export const uploadFile = async (accept:string) => {
-    var file = await useUploadFile(accept)
-    if (isImage(file.name)) {
-        var base64 = await toBase64(file)
-        currentShape.value.src = base64
-        currentShape.value.cacheSrc = base64
-    }
-}
+import { currentShape } from "@/data/bus/shapes";
+import { toBase64 } from "@/utils/file";
+import { useUploadFile } from "@/utils/file";
+import { isImage } from "@/utils/reg";
+export const uploadFile = async (accept: string) => {
+  var file = await useUploadFile(accept);
+  if (isImage(file.name)) {
+    var base64 = await toBase64(file);
+    currentShape.value.src = base64;
+    currentShape.value.cacheSrc = base64;
+  }
+};
