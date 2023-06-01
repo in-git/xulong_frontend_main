@@ -1,7 +1,7 @@
 <template>
   <div class="p-16">
     <div class="flex justify-between">
-      <div>
+      <div class="flex gc-4">
         <a-button type="primary" @click="openModal" size="mini">
           {{ tc["新增"] }}
         </a-button>
@@ -113,7 +113,7 @@
               <a-auto-complete :data="MacData" v-model="form.mac" />
             </a-form-item>
             <a-form-item>
-              <a-button type="outline" html-type="submit">
+              <a-button type="outline" html-type="submit" size="mini">
                 {{ t["确定"] }}
               </a-button>
             </a-form-item>
@@ -141,6 +141,8 @@ import { getResult } from "@/utils/form";
 import { resetForm } from "@/utils/form";
 import { NewStation, Station } from "@/api/service/station/types";
 import { isOnline } from "@/data/system/status";
+import { useUploadFile } from "@/utils/file";
+import { updateFile } from "@/api/service/utils";
 const watchColumn = useTranslateTable("基站管理", columns);
 const newColumns = useTranslateTable("基站管理", newStationColumns);
 const t = translate("基站管理");
@@ -221,6 +223,17 @@ const selectNewStation = (item: NewStation) => {
   form.value.stationIp = item.stationIp;
   form.value.stationNum = item.stationNum;
   form.value.mac = item.mac;
+};
+
+/**
+ * todo: 基站升级
+ *
+ * */
+const upgrade = async () => {
+  const file = await useUploadFile();
+  const result = await updateFile(file, "station/station/upgrade");
+  console.log(result);
+
 };
 </script>
 

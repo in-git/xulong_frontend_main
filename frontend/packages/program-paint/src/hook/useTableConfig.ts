@@ -14,7 +14,6 @@ export default (columns: Array<any>) => {
         ellipsis: true,
         tooltip: true,
         align: "center",
-        width: 100,
         slotName: item.dataIndex,
         ...item,
       };

@@ -284,10 +284,10 @@ const dragging = (x: number, y: number) => {
  *
  * */
 const resizeStop = (x: number, y: number, w: number, h: number) => {
-  if (
-    currentShape.value.type === "qrcode" ||
-    currentShape.value.type === "d-qrcode"
-  ) {
+  const { type } = currentShape.value;
+  console.log( type);
+
+  if (type === "qrcode" || type === "d-qrcode") {
     currentShape.value.size = (w + h) / 2;
   }
 };
@@ -314,13 +314,12 @@ const onResize = (left: number, top: number, width: number, height: number) => {
   if (currentShape.value.lockAspectRatio) {
     currentShape.value.w = width;
     currentShape.value.h = height;
-    if (isNaN(width)||isNaN(height)) {
+    if (isNaN(width) || isNaN(height)) {
       currentShape.value.h = height;
       currentShape.value.w = height;
     }
     return;
   }
-
 };
 /**
  * todo: 失焦触发
