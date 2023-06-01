@@ -46,7 +46,7 @@ export function updateStation(data:Station) {
 export function upgradeStation(data:any) {
   return http.request({
     url: "/station/station/upgrade",
-    method: "put",
+    method: "post",
     data,
   });
 }

@@ -114,37 +114,35 @@
             </a-form-item>
             <a-form-item>
               <div class="flex justify-between w-100">
-                <a-button type="outline" size="mini">
+                <a-button type="outline" size="mini" html-type="submit">
                   {{ t["确定"] }}
                 </a-button>
-                <a-popover trigger="click" position="br">
+                <a-popover trigger="click" position="tr">
                   <template #content>
-                    <div style="width: 400px">
-
+                    <div style="width: 300px">
                       <div class="flex flex-col gr-4">
                         <h3>更新基站</h3>
-                        <a-button size="mini" @click="upload"
-                          >上传文件
-                          <IconUpload />
-                        </a-button>
-                        <div class="flex flex-nowrap">
-                          <div class="text-nowrap">文件：</div>
-                          <a-tag>
-                            {{ upgradeConfig.file || "未上传" }}
-                          </a-tag>
-                        </div>
                         <a-select
                           v-model="upgradeConfig.type"
                           :options="updateOptions"
                           size="mini"
                         ></a-select>
-                        <a-button type="primary" size="mini">更新</a-button>
+                        <a-button size="mini" @click="upload">
+                          上传文件
+                          <IconUpload />
+                        </a-button>
+                        <div class="flex flex-nowrap">
+                          <div class="text-nowrap">文件：</div>
+                          <a-tag>
+                            {{ upgradeConfig.uri || "未上传" }}
+                          </a-tag>
+                        </div>
+
+                        <a-button type="primary" size="mini" @click="upgrade">上传</a-button>
                       </div>
                     </div>
                   </template>
-                  <a-button size="mini" @click="upgrade">
-                    更新<IconCaretDown />
-                  </a-button>
+                  <a-button size="mini" v-if="form.stationId"> 更新<IconCaretUp /> </a-button>
                 </a-popover>
               </div>
             </a-form-item>
@@ -202,9 +200,9 @@ const updateOptions = [
 ];
 
 const upgradeConfig = ref({
-  type: "0",
-  file: null,
-  num: "",
+  type: 0,
+  uri: null,
+  id: "",
 });
 
 /**
@@ -283,14 +281,14 @@ const selectNewStation = (item: NewStation) => {
 const upload = async () => {
   const file = await useUploadFile();
   const result = await updateFile(file);
-  upgradeConfig.value.file = result.data.data as any;
+  upgradeConfig.value.uri = result.data.data as any;
 };
 /**
  * todo: 基站升级
  *
  * */
 const upgrade = async () => {
-  // upgradeConfig.value.num=form.value.stationId;
+  upgradeConfig.value.id=form.value.stationId;
   const result = await upgradeStation(upgradeConfig.value);
   getResult(result, getList, form.value);
 };

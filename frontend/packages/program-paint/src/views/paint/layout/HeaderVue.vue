@@ -39,7 +39,7 @@ import { nanoid } from "nanoid";
 import { getUserInfo, getToken } from "@/store/modules/user/utils";
 import { useRouter } from "vue-router";
 import { Modal } from "@arco-design/web-vue";
-import { shapeList } from '@/data/bus/shapes';
+import { shapeList } from "@/data/bus/shapes";
 
 /**
  * todo: 打开用户信息,如果登陆了，就显示用户信息，否则提示登陆
@@ -60,13 +60,13 @@ const displayUserInfo = () => {
  *
  * */
 const goBack = () => {
-  Modal.info({
+  Modal.warning({
     title: "是否退出",
     onOk() {
-      shapeList.value=[]
+      shapeList.value = [];
       router.push("/home?module=template");
     },
-    content:"将会清空模板"
+    content: "将会清空模板",
   });
 };
 /**

@@ -3,6 +3,7 @@ import { copySet, currentShape, selectSet } from "../../data/bus/shapes";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { shapeList } from "../../data/bus/shapes";
 import { unredo } from "../undo.redo";
+import { allowPaste } from "@/data/bus/stage";
 
 /**
  * todo: 根据ID删除一个图形
@@ -53,12 +54,12 @@ export const findShapeById = (id: string): IShapeProps => {
 /* 复制一个组件 */
 export const copyShape = () => {
   if (!currentShape.value.id) return;
-
   copySet.value = currentShape.value;
 };
 
 /* 粘贴一个图形 */
 export const pasteShape = () => {
+  if (!allowPaste.value) return;
   if (!copySet.value) return;
   var newShape = JSON.parse(JSON.stringify(copySet.value));
   newShape.id = nanoid();

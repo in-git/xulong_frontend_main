@@ -97,7 +97,6 @@
           <InDelete
             status="danger"
             size="mini"
-            shape="circle"
             @ok="delByIds(record.tagId)"
           >
             <IconDelete />

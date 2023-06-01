@@ -128,10 +128,16 @@ const selectItem = async (item: ITemplate) => {
     height: calc(100vh - 190px);
     overflow-y: auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 0.5fr));
     grid-template-rows: repeat(auto-fit, 100px);
     column-gap: 10px;
     row-gap: 20px;
+  }
+  @media screen and (max-width: 1400px) {
+    /* 样式代码 */
+    .grid-list {
+      grid-template-columns: 1fr;
+    }
   }
   li.active,
   li:hover {
