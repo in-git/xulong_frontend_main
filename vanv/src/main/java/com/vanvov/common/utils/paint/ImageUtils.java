@@ -551,7 +551,7 @@ public final class ImageUtils {
                 if (width > maxSize || height > maxSize) {
                     float rate = Math.max(width / (float) maxSize, height / (float) maxSize);
                     log.info("[READ IMAGE SRC]image scale {}", rate);
-                    return imageScale(image, (int) (width * rate), (int) (height * rate));
+                    return imageScale(image, (int) (width / rate), (int) (height / rate));
                 }
                 return t;
             }).orElse(null);

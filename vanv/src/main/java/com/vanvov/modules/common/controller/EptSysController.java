@@ -45,6 +45,8 @@ import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
 import java.util.List;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * @author HuangYongLang
@@ -90,6 +92,20 @@ public class EptSysController {
         } catch (IOException e) {
             throw new CustomI18nException("io.output.error", e);
         }
+    }
+
+    @SuccessHandle
+    @PostMapping("image/compress")
+    public Object compress(@RequestBody JSONObject data) {
+        String src = data.getString("str");
+        Pattern pattern = Pattern.compile("(?<=data:image/)\\w+");
+        Matcher matcher = pattern.matcher(src);
+        String format = "png";
+        if (matcher.find()) {
+            format = matcher.group();
+        }
+        BufferedImage image = ImageUtils.readImageSrc(src, data.getInteger("max"));
+        return image == null ? "#" : ImgUtil.toBase64DataUri(image, format);
     }
 
     /**
