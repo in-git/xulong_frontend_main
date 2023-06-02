@@ -46,6 +46,8 @@ public final class ImageUtils {
      */
     public static volatile Map<String, Font> mFonts;
 
+    public static volatile Map<String, String> mFontsFile;
+
     /**
      * 初始化系统字体列表
      */
@@ -54,6 +56,7 @@ public final class ImageUtils {
             synchronized (ImageDrawUtils.class) {
                 if (mFonts == null) {
                     mFonts = new ConcurrentHashMap<>();
+                    mFontsFile = new ConcurrentHashMap<>();
 
                     File dir = new File(VanvConfig.getProfile() + "/fonts");
                     if (!dir.exists() || !dir.isDirectory()) {
@@ -67,6 +70,7 @@ public final class ImageUtils {
                         if (file.isFile()) {
                             Font font = Font.createFonts(file)[0];
                             mFonts.put(font.getFontName(), font);
+                            mFontsFile.put(font.getFontName(), file.getName());
                         }
                     }
                 }
