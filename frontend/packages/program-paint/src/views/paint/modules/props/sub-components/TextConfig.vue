@@ -29,6 +29,7 @@
           :options="fontFamilyList"
           style="width: 140px"
           :field-names="{ label: 'title' }"
+          @change="setFontFamily"
         >
         </a-select>
       </a-space>
@@ -102,6 +103,7 @@ import translate from "@/hook/useTranslate";
 import { onMounted } from "vue";
 import { getFonts } from "@/api/service/home";
 import { ref } from "vue";
+import { host } from "@/api/config/http";
 /**
  * todo: 打开文本高级配置
  *
@@ -114,7 +116,7 @@ const openTextConfig = () => {
  * todo:
  *
  * */
-const fontFamilyList = ref();
+const fontFamilyList = ref<Array<any>>([]);
 function textCheckout() {
   var rect = getTextDomRect(currentShape.value as any);
   currentShape.value.w = Math.round(rect.width);
@@ -126,6 +128,28 @@ onMounted(() => {
     fontFamilyList.value = res.data;
   });
 });
+/**
+ * todo: 设置字体
+ *
+ * */
+const setFontFamily = (fontFamily: any) => {
+  const target = fontFamilyList.value.find((item) => {
+    if (item.value === fontFamily) {
+      return item;
+    }
+  });
+  const head = document.querySelector("head") as HTMLHeadElement;
+  const style = document.createElement("style");
+  style.append(
+    ` @font-face{
+        font-family:'${target.value}';
+        src:url('${target.url}');
+      }
+    `
+  );
+  head.append(style);
+  currentShape.value.fontFamily=target.value
+};
 </script>
 
 <style lang="scss" scoped>

@@ -6,7 +6,7 @@ import http from "../config/http";
 import { getToken } from "@/store/modules/user/utils";
 import { RedisEnum } from "@/data/system/redis.enum";
 
-const BASE_URL = import.meta.env.VITE_BASEURL
+const BASE_URL = import.meta.env.VITE_BASEURL;
 type qrcode = {
   text: string;
   /* 二维码的大小 */
@@ -123,6 +123,19 @@ export function downloadTemplate(query: { type: string }) {
   });
 }
 // 通用下载方法
-export function downloadSystemFile(fileName:string) {
-	window.location.href = BASE_URL + "/common/download?fileName=" + encodeURI(fileName) + "&delete=" + true;
+export function downloadSystemFile(fileName: string) {
+  window.location.href =
+    BASE_URL +
+    "/common/download?fileName=" +
+    encodeURI(fileName) +
+    "&delete=" +
+    true;
+}
+
+/* 获取版本信息 */
+export function getVersion() {
+  return http.request({
+    url: "/common/version",
+    method: "get",
+  });
 }
