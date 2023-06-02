@@ -10,6 +10,7 @@
           search-button
           size="mini"
           @search="getList"
+          @keydown.enter="getList"
         ></a-input-search>
         <a-button size="mini" status="danger" @click="resetQuery">
           <IconRefresh />
@@ -58,16 +59,15 @@
             size="mini"
             @click="editItem(record)"
             :disabled="record.isDel === 'N'"
-            shape="circle"
-            ><IconEdit />
+          >
+            编辑
           </a-button>
           <InDelete
             :disabled="record.isDel === 'N'"
             @ok="delByIds(record.fieldId)"
-            shape="circle"
             size="mini"
           >
-            <IconDelete />
+            删除
           </InDelete>
         </a-space>
       </template>
@@ -187,7 +187,7 @@ async function delByIds(id: string) {
   }
   const result = await delField(ids);
   getResult(result, getList, form.value);
-  selectedKeys.value=[]
+  selectedKeys.value = [];
 }
 
 /**
@@ -204,7 +204,7 @@ const pageSizeChange = (size: number) => {
  * */
 const addNew = () => {
   resetForm(form.value);
-  form.value.status="0"
+  form.value.status = "0";
   form.value.modal = true;
 };
 

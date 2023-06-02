@@ -43,11 +43,11 @@
       </template>
       <template #actions="{ record }">
         <div class="flex justify-center gc-4">
-          <a-button size="mini" shape="circle" @click="edititem(record)">
-            <IconEdit />
+          <a-button size="mini" @click="edititem(record)">
+            编辑
           </a-button>
-          <InDelete size="mini" shape="circle" @ok="delByIds(record.id)">
-            <IconDelete />
+          <InDelete size="mini" @ok="delByIds(record.id)">
+            删除
           </InDelete>
         </div>
       </template>

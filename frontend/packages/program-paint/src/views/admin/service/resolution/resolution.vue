@@ -1,7 +1,9 @@
 <template>
   <div class="p-16">
     <div class="flex justify-between">
-      <a-button type="primary" @click="newItem" size="mini">{{ t['新增'] }}</a-button>
+      <a-button type="primary" @click="newItem" size="mini">{{
+        t["新增"]
+      }}</a-button>
       <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
     </div>
     <a-divider></a-divider>
@@ -21,7 +23,7 @@
         current: tableConfig.current,
         showJumper: true,
         showPageSize: true,
-        showTotal:true,
+        showTotal: true,
       }"
     >
       <template #toRotate="{ record }">
@@ -31,20 +33,18 @@
       </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-button size="mini" shape="circle" @click="editItem(record)">
-            <IconEdit />
-          </a-button>
-          <InDelete
-            size="mini"
-            shape="circle"
-            @ok="delByIds(record.resolutionId)"
-          >
-            <IconDelete />
+          <a-button size="mini" @click="editItem(record)"> 编辑 </a-button>
+          <InDelete size="mini" @ok="delByIds(record.resolutionId)">
+            删除
           </InDelete>
         </div>
       </template>
     </a-table>
-    <a-modal v-model:visible="formModal.show" :title="t['操作']" :footer="false">
+    <a-modal
+      v-model:visible="formModal.show"
+      :title="t['操作']"
+      :footer="false"
+    >
       <a-form :model="formModal" @submit="save" size="mini">
         <a-form-item
           :rules="{ required: true, message: tc['校验失败'] }"
@@ -158,7 +158,7 @@ async function delByIds(id: string) {
   }
   const result = await delResolution(ids);
   getResult(result, getList, formModal.value);
-  selectedKeys.value=[]
+  selectedKeys.value = [];
 }
 
 /**

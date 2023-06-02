@@ -11,10 +11,12 @@
           size="mini"
           v-model="query.templateName"
           search-button
+          @keydown.enter="getList"
           @search="getList"
+          :button-text="'搜索'"
         ></a-input-search>
         <a-button size="mini" status="danger" @click="resetQuery">
-          <IconRefresh />
+          重置
         </a-button>
       </div>
 
@@ -60,17 +62,9 @@
       </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-button size="mini" shape="circle" @click="draw(record)">
-            <icon-bg-colors />
-          </a-button>
-          <a-button size="mini" shape="circle" @click="editTemplate(record)">
-            <IconEdit />
-          </a-button>
-          <InDelete
-            size="mini"
-            shape="circle"
-            @ok="delSelectItems(record.templateId)"
-          >
+          <a-button size="mini" @click="draw(record)"> 绘制 </a-button>
+          <a-button size="mini" @click="editTemplate(record)"> 编辑 </a-button>
+          <InDelete size="mini" @ok="delSelectItems(record.templateId)">
             <IconDelete />
           </InDelete>
         </div>

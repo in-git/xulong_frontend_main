@@ -57,13 +57,9 @@
       </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-button shape="circle" size="mini" @click="editItem(record)">
-            <IconEdit />
-          </a-button>
+          <a-button size="mini" @click="editItem(record)"> 编辑 </a-button>
 
-          <InDelete @ok="delByIds(record.goodsId)" shape="circle" size="mini">
-            <IconDelete />
-          </InDelete>
+          <InDelete @ok="delByIds(record.goodsId)" size="mini"> 删除 </InDelete>
         </div>
       </template>
     </a-table>
@@ -164,7 +160,7 @@ async function delByIds(id: string) {
     Message.success(result.msg);
     getList();
   }
-  selectedKeys.value=[]
+  selectedKeys.value = [];
 }
 
 /**

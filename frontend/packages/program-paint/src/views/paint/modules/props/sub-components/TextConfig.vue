@@ -19,7 +19,6 @@
       </div>
     </a-space>
     <a-divider />
-
     <a-space fill direction="vertical">
       <a-space class="flex justify-between" fill>
         <div class="text-12 text-999">{{ t["字体"] }}</div>
@@ -103,7 +102,6 @@ import translate from "@/hook/useTranslate";
 import { onMounted } from "vue";
 import { getFonts } from "@/api/service/home";
 import { ref } from "vue";
-import { host } from "@/api/config/http";
 /**
  * todo: 打开文本高级配置
  *

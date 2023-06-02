@@ -39,11 +39,9 @@
       </template>
       <template #optional="{ record }">
         <div class="flex justify-center gc-4">
-          <a-button size="mini" shape="circle" @click="editItem(record)">
-            <IconEdit />
-          </a-button>
-          <InDelete size="mini" shape="circle" @ok="delByIds(record.stationId)">
-            <IconDelete />
+          <a-button size="mini" @click="editItem(record)"> 编辑 </a-button>
+          <InDelete size="mini" @ok="delByIds(record.stationId)">
+            删除
           </InDelete>
         </div>
       </template>
@@ -138,11 +136,15 @@
                           </a-tag>
                         </div>
 
-                        <a-button type="primary" size="mini" @click="upgrade">上传</a-button>
+                        <a-button type="primary" size="mini" @click="upgrade"
+                          >上传</a-button
+                        >
                       </div>
                     </div>
                   </template>
-                  <a-button size="mini" v-if="form.stationId"> 更新<IconCaretUp /> </a-button>
+                  <a-button size="mini" v-if="form.stationId">
+                    更新<IconCaretUp />
+                  </a-button>
                 </a-popover>
               </div>
             </a-form-item>
@@ -288,7 +290,7 @@ const upload = async () => {
  *
  * */
 const upgrade = async () => {
-  upgradeConfig.value.id=form.value.stationId;
+  upgradeConfig.value.id = form.value.stationId;
   const result = await upgradeStation(upgradeConfig.value);
   getResult(result, getList, form.value);
 };

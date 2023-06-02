@@ -14,6 +14,7 @@
           search-button
           size="mini"
           button-text="搜索"
+          @keydown.enter="getList"
         ></a-input-search>
 
         <a-button size="mini" status="danger" @click="resetQuery">
@@ -87,13 +88,6 @@
         <div class="flex gc-4 justify-center">
           <a-button size="mini" @click="send(record)"> 下发 </a-button>
           <a-button size="mini" @click="editTag(record)"> 编辑 </a-button>
-          <!-- <a-dropdown trigger="click" position="br">
-            <a-button size="mini" shape="circle"> <IconUnlock /> </a-button>
-            <template #content>
-              <a-doption @click="unbindGoods(record)">解绑商品</a-doption>
-              <a-doption @click="unbindTemplate(record)">解绑模板</a-doption>
-            </template>
-          </a-dropdown> -->
           <InDelete
             status="danger"
             size="mini"
