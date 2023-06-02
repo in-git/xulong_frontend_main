@@ -175,7 +175,11 @@
         data-contextmenu
       ></div>
       <!-- 图片 -->
-      <div v-if="item.type === 'image'" data-shape="image" data-contextmenu>
+      <div
+        v-if="item.type === 'image'"
+        data-shape="image"
+        data-contextmenu
+      >
         <!-- 没有图片 -->
         <div
           v-if="!item.cacheSrc"
@@ -195,7 +199,7 @@
             data-contextmenu
             :width="item.w"
             :height="item.h"
-            alt=""
+            @load="compressImg(item.src)"
           />
         </div>
       </div>
@@ -231,7 +235,7 @@ import {
   onTextKeyDown,
   onTextFocus,
 } from "./shape-config/text.event";
-import { uploadFile } from "./shape-config/image.event";
+import { compressImg, uploadFile } from "./shape-config/image.event";
 import { rectStyle } from "./shape-config/rect.event";
 
 import {
@@ -258,7 +262,6 @@ import { shapeContextmenu } from "@/data/shapes/contextmenu";
 import translate from "@/hook/useTranslate";
 
 const t = translate("模板模块");
-
 /**
  * todo: 激活触发
  *
@@ -286,7 +289,6 @@ const dragging = (x: number, y: number) => {
 const resizeStop = (x: number, y: number, w: number, h: number) => {
   // const { type } = currentShape.value;
   // console.log( type);
-
   // if (type === "qrcode" || type === "d-qrcode") {
   //   currentShape.value.size = (w + h) / 2;
   // }

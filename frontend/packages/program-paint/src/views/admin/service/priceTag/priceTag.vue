@@ -19,7 +19,6 @@
 
         <a-button size="mini" status="danger" @click="resetQuery">
           重置
-          <IconRefresh />
         </a-button>
       </div>
       <div class="flex gc-4">

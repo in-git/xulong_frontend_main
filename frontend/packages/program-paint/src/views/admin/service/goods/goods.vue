@@ -13,10 +13,11 @@
           v-model="query.goodsName"
           @search="getList"
           @keydown.enter="getList"
+          :button-text="'搜索'"
         />
 
         <a-button size="mini" status="danger" @click="refresh">
-          <IconRefresh />
+          重置
         </a-button>
       </div>
       <div class="flex gc-4">

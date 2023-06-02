@@ -9,10 +9,11 @@
           v-model="query.tagCode"
           @click="getList"
           @keydown.enter="getList"
+          :button-text="'搜索'"
           :placeholder="t['价签编码']"
         />
         <a-button size="mini" @click="resetQuery" status="danger">
-          <IconRefresh />
+          重置
         </a-button>
       </div>
       <div>

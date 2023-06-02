@@ -11,9 +11,10 @@
           size="mini"
           @search="getList"
           @keydown.enter="getList"
+          :button-text="'搜索'"
         ></a-input-search>
         <a-button size="mini" status="danger" @click="resetQuery">
-          <IconRefresh />
+          重置
         </a-button>
       </div>
       <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />

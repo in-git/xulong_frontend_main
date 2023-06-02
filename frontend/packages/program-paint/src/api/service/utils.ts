@@ -139,3 +139,11 @@ export function getVersion() {
     method: "get",
   });
 }
+
+export const compressImage = (data: { str: string; max: number }) => {
+  return http.request({
+    url: "/v2/sys/api/image/compress",
+    method: "post",
+    data,
+  });
+};
