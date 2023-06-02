@@ -241,12 +241,13 @@ public class EptSysController {
         }
         List<Map<String, String>> list = new ArrayList<>();
         String str = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + "/fonts/";
+        Map<String, String> mFontsFile = ImageUtils.mFontsFile;
         for (Map.Entry<String, Font> entry : ImageUtils.mFonts.entrySet()) {
             Map<String, String> obj = new HashMap<>();
             Font value = entry.getValue();
             obj.put("label", value.getFamily());
             obj.put("value", value.getFontName());
-            obj.put("url", str + entry.getKey());
+            obj.put("url", str + mFontsFile.get(entry.getKey()));
 
             list.add(obj);
         }
