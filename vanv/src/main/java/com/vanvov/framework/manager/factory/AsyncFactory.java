@@ -5,14 +5,16 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.ip.AddressUtils;
 import com.vanvov.common.utils.ip.IpUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
-import com.vanvov.system.domain.SysLogininfor;
-import com.vanvov.system.domain.SysOperLog;
-import com.vanvov.system.service.ISysLogininforService;
-import com.vanvov.system.service.ISysOperLogService;
+import com.vanvov.framework.manager.AsyncManager;
+import com.vanvov.system.domain.SysLoginLog;
+import com.vanvov.system.domain.SysOperaLog;
+import com.vanvov.system.service.ISysLoginLogService;
+import com.vanvov.system.service.ISysOperaLogService;
 import eu.bitwalker.useragentutils.UserAgent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Optional;
 import java.util.TimerTask;
 
 /**
@@ -28,62 +30,58 @@ public class AsyncFactory {
     }
 
     /**
-     * 记录登录信息
+     * 登录日志
      *
      * @param username 用户名
      * @param status   状态
      * @param message  消息
-     * @param args     列表
-     * @return 任务task
      */
-    public static TimerTask recordLoginInfo(final String username, final String status, final String message, final Object... args) {
+    public static void recordLoginLog(final String username, final String status, final String message) {
         final UserAgent userAgent = UserAgent.parseUserAgentString(ServletUtils.getRequest().getHeader("User-Agent"));
         final String ip = IpUtils.getIpAddr(ServletUtils.getRequest());
-        return new TimerTask() {
+        AsyncManager.me().execute(new TimerTask() {
             @Override
             public void run() {
                 String address = AddressUtils.getRealAddressByIP(ip);
-                String s = getBlock(ip) + address + getBlock(username) + getBlock(status) + getBlock(message);
+                String str = getBlock(ip) + address + getBlock(username) + getBlock(message);
                 // 打印信息到日志
-                sys_user_logger.info(s, args);
+                sys_user_logger.info(str);
                 // 获取客户端操作系统
                 String os = userAgent.getOperatingSystem().getName();
                 // 获取客户端浏览器
                 String browser = userAgent.getBrowser().getName();
                 // 封装对象
-                SysLogininfor loginInfo = new SysLogininfor();
-                loginInfo.setUserName(username);
-                loginInfo.setIpaddr(ip);
-                loginInfo.setLoginLocation(address);
-                loginInfo.setBrowser(browser);
-                loginInfo.setOs(os);
-                loginInfo.setMsg(message);
+                SysLoginLog log = new SysLoginLog();
+                log.setUserName(username);
+                log.setIpaddr(ip);
+                log.setLocation(address);
+                log.setBrowser(browser);
+                log.setOs(os);
                 // 日志状态
                 if (Constants.LOGIN_SUCCESS.equals(status) || Constants.LOGOUT.equals(status)) {
-                    loginInfo.setStatus(Constants.SUCCESS);
+                    log.setStatus(Constants.SUCCESS);
                 } else if (Constants.LOGIN_FAIL.equals(status)) {
-                    loginInfo.setStatus(Constants.FAIL);
+                    log.setStatus(Constants.FAIL);
                 }
-                // 插入数据
-                SpringUtils.getBean(ISysLogininforService.class).insertLogininfor(loginInfo);
+                log.setMsg(message);
+                SpringUtils.getBean(ISysLoginLogService.class).save(log);
             }
-        };
+        });
     }
 
     /**
      * 操作日志记录
      *
      * @param log 操作日志信息
-     * @return 任务task
      */
-    public static TimerTask recordOpera(final SysOperLog log) {
-        return new TimerTask() {
+    public static void recordOperaLog(final SysOperaLog log) {
+        Optional.ofNullable(log).ifPresent(t -> AsyncManager.me().execute(new TimerTask() {
             @Override
             public void run() {
                 // 远程查询操作地点
-                log.setOperLocation(AddressUtils.getRealAddressByIP(log.getOperIp()));
-                SpringUtils.getBean(ISysOperLogService.class).insertOperlog(log);
+                log.setLocation(AddressUtils.getRealAddressByIP(log.getIp()));
+                SpringUtils.getBean(ISysOperaLogService.class).save(log);
             }
-        };
+        }));
     }
 }

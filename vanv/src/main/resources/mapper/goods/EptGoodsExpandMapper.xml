@@ -18,7 +18,8 @@
     <!-- 列表字段 -->
     <sql id="selectEptGoodsExpandVo">
         expand_id
-        , goods_id , field_id , `value`     </sql>
+        , goods_id , field_id , `value`
+    </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
         select

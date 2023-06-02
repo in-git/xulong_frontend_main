@@ -14,9 +14,9 @@ import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.ip.IpUtils;
 import com.vanvov.framework.config.properties.CaptchaProperties;
-import com.vanvov.framework.manager.AsyncManager;
 import com.vanvov.framework.manager.factory.AsyncFactory;
 import com.vanvov.system.service.ISysUserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -24,29 +24,19 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
-
 /**
  * 登录校验方法
  *
  * @author vanv
  */
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Component
 public class SysLoginService {
-    @Autowired
-    private TokenService tokenService;
-
-    @Resource
-    private AuthenticationManager authenticationManager;
-
-    @Autowired
-    private RedisCache redisCache;
-
-    @Autowired
-    private CaptchaProperties captchaProperties;
-
-    @Autowired
-    private ISysUserService userService;
+    private final TokenService tokenService;
+    private final AuthenticationManager authenticationManager;
+    private final RedisCache redisCache;
+    private final CaptchaProperties captchaProperties;
+    private final ISysUserService userService;
 
     /**
      * 登录验证
@@ -63,11 +53,11 @@ public class SysLoginService {
             String captcha = redisCache.getCacheObject(verifyKey);
             redisCache.deleteObject(verifyKey);
             if (captcha == null) {
-                AsyncManager.me().execute(AsyncFactory.recordLoginInfo(username, Constants.LOGIN_FAIL, MessageUtils.message("sys.captcha.expire")));
+                AsyncFactory.recordLoginLog(username, Constants.LOGIN_FAIL, MessageUtils.message("sys.captcha.expire"));
                 throw new CaptchaExpireException();
             }
             if (!code.equalsIgnoreCase(captcha)) {
-                AsyncManager.me().execute(AsyncFactory.recordLoginInfo(username, Constants.LOGIN_FAIL, MessageUtils.message("sys.captcha.err")));
+                AsyncFactory.recordLoginLog(username, Constants.LOGIN_FAIL, MessageUtils.message("sys.captcha.err"));
                 throw new CaptchaException();
             }
         }
@@ -78,14 +68,14 @@ public class SysLoginService {
             authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
         } catch (Exception e) {
             if (e instanceof BadCredentialsException) {
-                AsyncManager.me().execute(AsyncFactory.recordLoginInfo(username, Constants.LOGIN_FAIL, MessageUtils.message("user.password.not.match")));
+                AsyncFactory.recordLoginLog(username, Constants.LOGIN_FAIL, MessageUtils.message("user.password.not.match"));
                 throw new UserPasswordNotMatchException();
             } else {
-                AsyncManager.me().execute(AsyncFactory.recordLoginInfo(username, Constants.LOGIN_FAIL, e.getMessage()));
+                AsyncFactory.recordLoginLog(username, Constants.LOGIN_FAIL, e.getMessage());
                 throw new CustomI18nException("sys.unknown.error", e);
             }
         }
-        AsyncManager.me().execute(AsyncFactory.recordLoginInfo(username, Constants.LOGIN_SUCCESS, MessageUtils.message("user.login.success")));
+        AsyncFactory.recordLoginLog(username, Constants.LOGIN_SUCCESS, MessageUtils.message("user.login.success"));
         LoginUser loginUser = (LoginUser) authentication.getPrincipal();
         recordLoginInfo(loginUser.getUser());
         // 生成token

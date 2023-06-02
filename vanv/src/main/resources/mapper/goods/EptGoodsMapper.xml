@@ -19,7 +19,9 @@
     <!-- 列表字段 -->
     <sql id="selectEptGoodsVo">
         goods_id
-        , goods_name , bar_code , sales_unit , retail_price , member_price , sale_price , qrcode_url , refresh_times , goods_photo , dept_id ,  create_by , create_time , update_by , update_time     </sql>
+        , goods_name , bar_code , sales_unit , retail_price , member_price , sale_price , qrcode_url , refresh_times ,
+        goods_photo , dept_id , create_by , create_time , update_by , update_time
+    </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
         select

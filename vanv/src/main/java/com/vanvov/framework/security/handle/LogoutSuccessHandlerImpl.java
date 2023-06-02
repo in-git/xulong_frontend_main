@@ -7,7 +7,6 @@ import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
-import com.vanvov.framework.manager.AsyncManager;
 import com.vanvov.framework.manager.factory.AsyncFactory;
 import com.vanvov.framework.web.service.TokenService;
 import lombok.RequiredArgsConstructor;
@@ -43,7 +42,7 @@ public class LogoutSuccessHandlerImpl implements LogoutSuccessHandler {
             // 删除用户缓存记录
             tokenService.delLoginUser(loginUser.getToken());
             // 记录用户退出日志
-            AsyncManager.me().execute(AsyncFactory.recordLoginInfo(userName, Constants.LOGOUT, message));
+            AsyncFactory.recordLoginLog(userName, Constants.LOGOUT, message);
         }
         ServletUtils.renderString(response, JSON.toJSONString(AjaxResult.error(HttpStatus.OK.value(), message)));
     }

@@ -62,7 +62,7 @@ public class EptSysController {
     private final ISysUserService iSysUserService;
     private final IEptSaasService iEptSaasService;
     private final IEptSaasMapService iEptSaasMapService;
-    private AuthenticationManager manager;
+    private final AuthenticationManager manager;
 
     @PreAuthorize("@ss.hasPermi('admin')")
     @SuccessHandle
