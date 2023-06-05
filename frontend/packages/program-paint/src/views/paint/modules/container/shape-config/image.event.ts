@@ -4,7 +4,6 @@ import { stageConfig } from "@/data/bus/stage";
 import { toBase64 } from "@/utils/file";
 import { useUploadFile } from "@/utils/file";
 import { isImage } from "@/utils/reg";
-import { Message } from "@arco-design/web-vue";
 
 export const compressImg = async (base64: string) => {
   const { w, h } = stageConfig.value;
@@ -12,11 +11,10 @@ export const compressImg = async (base64: string) => {
     str: base64,
     max: Math.max(w, h),
   });
-  currentShape.value.src = newBase64;
-  currentShape.value.cacheSrc = newBase64;
-  Message.success(
-    `已被压缩至：${((newBase64.length / base64.length) * 100).toFixed(2)}%`
-  );
+  if (newBase64 !== currentShape.value.cacheSrc) {
+    currentShape.value.src = newBase64;
+    currentShape.value.cacheSrc = newBase64;
+  }
 };
 
 export const uploadFile = async (accept: string) => {

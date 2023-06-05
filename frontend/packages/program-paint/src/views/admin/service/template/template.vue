@@ -29,7 +29,7 @@
       :bordered="{ cell: true }"
       :columns="watchColumn"
       :data="tableData"
-      :scroll="{ x: '100%', y: '720px' }"
+      :scroll="{ y: '720px' }"
       :row-selection="{
         type: 'checkbox',
         showCheckedAll: true,
