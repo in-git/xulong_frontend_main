@@ -4,7 +4,7 @@
 
     <Selection v-if="mode" />
     <div v-else class="overflow">
-      <x-collapse :title="t['基本配置']" :expand=false>
+      <x-collapse :title="t['基本配置']" :expand=true>
         <BaseInfo />
       </x-collapse>
       <!-- 动态组件 -->

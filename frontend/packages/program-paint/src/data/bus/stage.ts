@@ -23,6 +23,7 @@ export const stageConfig = ref<IStage>({
   templateId: "",
   goodsId: "",
   type: 0,
+  showOutline:true
 });
 /* 是否允许粘贴 */
 export const allowPaste = ref(true);

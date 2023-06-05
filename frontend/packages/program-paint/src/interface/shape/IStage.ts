@@ -78,4 +78,6 @@ export interface IStage {
   goodsId: string;
   /* 屏幕类型 */
   type: 0 | 1;
+  /* 是否显示虚线 */
+  showOutline: boolean;
 }

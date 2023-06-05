@@ -59,7 +59,7 @@ export class BaseShape implements IShapeProps {
     this.classNameActive = "";
     this.classNameHandle = "";
     this.classNameResizing = "";
-    this.hasBorder = true;
+    this.hasBorder = false;
     this.type = type;
     this.icon = "";
   }

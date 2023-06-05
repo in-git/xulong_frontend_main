@@ -38,6 +38,10 @@
       :resizable="item.resizable && !item.lock"
       :style="dragParentStyle(item)"
     >
+      <div
+        class="auxiliary-line w-100 h-100"
+        v-if="stageConfig.showOutline"
+      ></div>
       <!-- 矩形 -->
       <div
         v-if="item.type === 'rect'"
@@ -157,7 +161,7 @@
         class="d-qrcode w-100 h-100 flex flex-s"
         data-contextmenu
       >
-        <IconQrcode class="w-100 h-100"/>
+        <IconQrcode class="w-100 h-100" />
       </div>
       <!-- 条形码 -->
       <div
@@ -175,11 +179,7 @@
         data-contextmenu
       ></div>
       <!-- 图片 -->
-      <div
-        v-if="item.type === 'image'"
-        data-shape="image"
-        data-contextmenu
-      >
+      <div v-if="item.type === 'image'" data-shape="image" data-contextmenu>
         <!-- 没有图片 -->
         <div
           v-if="!item.cacheSrc"
@@ -334,8 +334,11 @@ const deactivated = () => {
  *
  * */
 const dragParentStyle = (item: IShapeProps): CSSProperties => {
+  console.log(item.hasBorder);
+
   return {
     outlineColor: item.borderColor,
+    border: item.hasBorder ? "1px solid #000 !important" : "none",
   };
 };
 

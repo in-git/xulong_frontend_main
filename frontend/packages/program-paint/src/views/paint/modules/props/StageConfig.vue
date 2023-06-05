@@ -68,8 +68,11 @@
           <span class="text-12 text-999">{{ t["辅助线"] }}</span>
         </a-checkbox>
         <!-- 镂空手柄 -->
-        <a-checkbox v-model="stageConfig.ghostHandle"
-          ><span class="text-12 text-999">{{ t["镂空手柄"] }}</span>
+        <a-checkbox v-model="stageConfig.ghostHandle">
+          <span class="text-12 text-999">{{ t["镂空手柄"] }}</span>
+        </a-checkbox>
+        <a-checkbox v-model="stageConfig.showOutline">
+          <span class="text-12 text-999">显示虚线</span>
         </a-checkbox>
       </x-list-item>
     </x-collapse>
