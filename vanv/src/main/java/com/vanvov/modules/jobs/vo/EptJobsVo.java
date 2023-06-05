@@ -5,7 +5,7 @@ import com.alibaba.excel.annotation.ExcelProperty;
 import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
-import com.vanvov.common.converter.CustomDateConverter;
+import com.vanvov.common.converter.CustomLocalTimeConverter;
 import com.vanvov.common.converter.CustomLongConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
@@ -15,7 +15,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalTime;
 
 /**
  * @authoer: vanv
@@ -60,16 +60,16 @@ public class EptJobsVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("开始时间")
     @FieldExecuteAttr
-    @ExcelProperty(value = "开始时间", converter = CustomDateConverter.class)
-    private Date start;
+    @ExcelProperty(value = "开始时间", converter = CustomLocalTimeConverter.class)
+    private LocalTime start;
 
     /**
      * 结束时间
      */
     @ApiModelProperty("结束时间")
     @FieldExecuteAttr
-    @ExcelProperty(value = "结束时间", converter = CustomDateConverter.class)
-    private Date stop;
+    @ExcelProperty(value = "结束时间", converter = CustomLocalTimeConverter.class)
+    private LocalTime stop;
 
     /**
      * 自定义参数

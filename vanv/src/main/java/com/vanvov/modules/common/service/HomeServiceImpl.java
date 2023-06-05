@@ -224,7 +224,12 @@ public class HomeServiceImpl implements HomeService {
                     out.close();
                 }
                 out = new BufferedOutputStream(Files.newOutputStream(FileUtils.touchFile(dir, Constants.LANGUAGE_MAP_NAME, "json").toPath()));
-                out.write(JSON.toJSONBytes(mLang, SerializerFeature.WriteMapNullValue, SerializerFeature.WriteNullStringAsEmpty));
+                // 语言文件版本
+                Map<String, Object> obj = new HashMap<>();
+                obj.put("version", System.currentTimeMillis());
+                obj.put("data", mLang);
+
+                out.write(JSON.toJSONBytes(obj, SerializerFeature.WriteMapNullValue, SerializerFeature.WriteNullStringAsEmpty));
                 out.close();
             }
 

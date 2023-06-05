@@ -4,6 +4,8 @@ import com.vanvov.common.constant.ScheduleConstants;
 import com.vanvov.common.exception.job.TaskException;
 import com.vanvov.common.exception.job.TaskException.Code;
 import com.vanvov.quartz.domain.SysJob;
+import com.vanvov.quartz.jobs.ConcurrentJob;
+import com.vanvov.quartz.jobs.DisallowConcurrentJob;
 import org.quartz.*;
 
 /**
@@ -20,7 +22,7 @@ public class ScheduleUtils {
      */
     private static Class<? extends Job> getQuartzJobClass(SysJob sysJob) {
         boolean isConcurrent = "0".equals(sysJob.getConcurrent());
-        return isConcurrent ? QuartzJobExecution.class : QuartzDisallowConcurrentExecution.class;
+        return isConcurrent ? ConcurrentJob.class : DisallowConcurrentJob.class;
     }
 
     /**

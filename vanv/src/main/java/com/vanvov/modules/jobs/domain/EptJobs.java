@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
+import java.time.LocalTime;
 import java.util.Date;
 
 /**
@@ -45,12 +46,12 @@ public class EptJobs implements Serializable {
     /**
      * 开始时间
      */
-    private Date start;
+    private LocalTime start;
 
     /**
      * 结束时间
      */
-    private Date stop;
+    private LocalTime stop;
 
     /**
      * 自定义参数
