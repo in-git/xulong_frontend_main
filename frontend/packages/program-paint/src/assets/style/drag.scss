@@ -25,7 +25,7 @@ $wh: 12px;
 
 /* 激活后的组件 */
 .drag-active {
-    outline: 1px solid $primary;
+    outline: 1px solid #49b6ff67 !important;
 }
 .handle {
     box-sizing: border-box;

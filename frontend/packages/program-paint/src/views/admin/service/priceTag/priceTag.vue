@@ -87,11 +87,7 @@
         <div class="flex gc-4 justify-center">
           <a-button size="mini" @click="send(record)"> 下发 </a-button>
           <a-button size="mini" @click="editTag(record)"> 编辑 </a-button>
-          <InDelete
-            status="danger"
-            size="mini"
-            @ok="delByIds(record.tagId)"
-          >
+          <InDelete status="danger" size="mini" @ok="delByIds(record.tagId)">
             <IconDelete />
           </InDelete>
         </div>
@@ -163,9 +159,9 @@
           </a-radio-group>
         </a-form-item>
         <a-form-item>
-          <a-button html-type="submit" size="mini" type="primary">{{
-            t["保存"]
-          }}</a-button>
+          <a-button html-type="submit" size="mini" type="primary">
+            {{ t["保存"] }}
+          </a-button>
         </a-form-item>
       </a-form>
     </a-modal>

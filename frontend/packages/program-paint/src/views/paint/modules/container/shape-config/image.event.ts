@@ -18,9 +18,9 @@ export const compressImg = async (base64: string) => {
 };
 
 export const uploadFile = async (accept: string) => {
-  var file = await useUploadFile(accept);
+  let file = await useUploadFile(accept);
   if (isImage(file.name)) {
-    var base64 = await toBase64(file);
+    let base64 = await toBase64(file);
     compressImg(base64);
   }
 };

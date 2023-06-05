@@ -145,6 +145,7 @@ const sendLight = () => {
     tags: [...props.selectedKeys],
   }).then((res) => {
     getResult(res, null, null);
+    flashModal.value=false
   });
 };
 </script>

@@ -71,10 +71,12 @@
 }
 /* 没有选中的组件，默认灰色 */
 .drag-item {
-    outline: 1px solid #000;
     border: none !important;
     *::-webkit-scrollbar {
         display: none;
+    }
+    &:hover {
+        outline: 1px dashed #b4b4b4;
     }
     /* 包含边距总共一起的宽度 */
     [data-shape] {
@@ -87,7 +89,7 @@
 }
 .no-border {
     border: none !important;
-    outline: 1px dashed #aaa;
+    // outline: 1px dashed #aaa;
 }
 .no-video {
     background-color: #eee;

@@ -157,7 +157,7 @@
         class="d-qrcode w-100 h-100 flex flex-s"
         data-contextmenu
       >
-        <IconQrcode />
+        <IconQrcode class="w-100 h-100"/>
       </div>
       <!-- 条形码 -->
       <div
@@ -199,7 +199,6 @@
             data-contextmenu
             :width="item.w"
             :height="item.h"
-            @load="compressImg(item.src)"
           />
         </div>
       </div>

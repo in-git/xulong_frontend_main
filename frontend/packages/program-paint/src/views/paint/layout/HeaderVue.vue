@@ -66,7 +66,7 @@ const goBack = () => {
       shapeList.value = [];
       router.push("/home?module=template");
     },
-    content: "将会清空模板",
+    content: "请保存后退出",
   });
 };
 /**
