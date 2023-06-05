@@ -12,7 +12,6 @@ $wh: 12px;
 }
 
 .vdr {
-    border: 1px solid $primary;
     touch-action: none;
     position: absolute;
     box-sizing: border-box;
@@ -81,6 +80,7 @@ $wh: 12px;
     background-color: transparent;
     border: none;
 }
+
 /* 下左 */
 .handle-bl {
     top: 100%;

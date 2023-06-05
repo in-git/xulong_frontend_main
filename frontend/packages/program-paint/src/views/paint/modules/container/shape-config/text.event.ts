@@ -59,9 +59,7 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
     letterSpacing: item.letterSpacing + "px",
     wordSpacing: item.wordSpacing + "px",
     wordBreak: !item.wordWrap ? "break-all" : "normal",
-    fontFamily: item.fontFamily,
-    border: item.hasBorder ? "1px solid !important" : "none",
-    borderColor: item.borderColor || "#000",
+    fontFamily: item.fontFamily
   };
 };
 

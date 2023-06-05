@@ -43,12 +43,8 @@
       </template>
       <template #actions="{ record }">
         <div class="flex justify-center gc-4">
-          <a-button size="mini" @click="edititem(record)">
-            编辑
-          </a-button>
-          <InDelete size="mini" @ok="delByIds(record.id)">
-            删除
-          </InDelete>
+          <a-button size="mini" @click="edititem(record)"> 编辑 </a-button>
+          <InDelete size="mini" @ok="delByIds(record.id)"> 删除 </InDelete>
         </div>
       </template>
     </a-table>
@@ -139,7 +135,7 @@ const query = ref<IQueryParams>({
 
 function getList() {
   listStore({
-    pageNum: query.value.current,
+    pageNum: query.value.pageNum,
     pageSize: query.value.pageSize,
   }).then((res) => {
     tableData.value = res.rows;
@@ -150,7 +146,7 @@ onMounted(() => {
   getList();
 });
 function pageChange(index: number) {
-  query.value.current = index;
+  query.value.pageNum = index;
   getList();
 }
 

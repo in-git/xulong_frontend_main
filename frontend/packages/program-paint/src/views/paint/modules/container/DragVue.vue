@@ -336,6 +336,10 @@ const deactivated = () => {
 const dragParentStyle = (item: IShapeProps): CSSProperties => {
   return {
     outlineColor: item.borderColor,
+    border: item.hasBorder
+      ? `1px solid ${item.borderColor} !important`
+      : "none",
+    // borderColor: item.borderColor || "#000",
   };
 };
 

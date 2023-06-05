@@ -9,12 +9,10 @@ export async function getLangList() {
   const { version: newVersion, data } = langConfig.data;
   const lang = getLanguage().value;
   const { version } = lang;
-
   /* 当本地与服务器不匹配时更新版本 */
   if (newVersion !== version) {
     lang.version = newVersion;
     setLanguage(lang.local, null);
-    return;
   }
   return data;
 }
