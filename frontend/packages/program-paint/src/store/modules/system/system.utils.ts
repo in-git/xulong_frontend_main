@@ -2,7 +2,6 @@ import { INavType } from "@/interface/component/ITabbar";
 import { storeToRefs } from "pinia";
 import { systemStore } from "./system";
 
-
 /**
  * todo: 交换位置
  * 任意两个ID
@@ -38,7 +37,7 @@ export const getTableConfig = () => {
 };
 
 export const getLanguage = () => {
-  return storeToRefs(systemStore()).language.value;
+  return storeToRefs(systemStore()).language;
 };
 
 export const setLanguage = (local: string, message: any) => {

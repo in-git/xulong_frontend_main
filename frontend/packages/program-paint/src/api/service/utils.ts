@@ -122,6 +122,7 @@ export function downloadTemplate(query: { type: string }) {
     params: query,
   });
 }
+
 // 通用下载方法
 export function downloadSystemFile(fileName: string) {
   window.location.href =

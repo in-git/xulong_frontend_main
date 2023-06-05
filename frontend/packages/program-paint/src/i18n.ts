@@ -1,11 +1,21 @@
 import axois from "axios";
-import { setLanguage } from "./store/modules/system/system.utils";
+import { getLanguage, setLanguage } from "./store/modules/system/system.utils";
 import { updateLang } from "./api/service/user";
 const host = import.meta.env.VITE_BASEURL;
 /* 获取语言列表 */
 export async function getLangList() {
   const mapUrl = `${host}/profile/language/language.json`;
-  const { data } = await axois.get(mapUrl);
+  const langConfig = await axois.get<any>(mapUrl);
+  const { version: newVersion, data } = langConfig.data;
+  const lang = getLanguage().value;
+  const { version } = lang;
+
+  /* 当本地与服务器不匹配时更新版本 */
+  if (newVersion !== version) {
+    lang.version = newVersion;
+    setLanguage(lang.local, null);
+    return;
+  }
   return data;
 }
 

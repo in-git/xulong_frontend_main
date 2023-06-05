@@ -12,12 +12,13 @@ import zhCN from "@arco-design/web-vue/es/locale/lang/zh-cn";
 import enUS from "@arco-design/web-vue/es/locale/lang/en-us";
 import { ref, computed } from "vue";
 import { getLanguage } from "./store/modules/system/system.utils";
+const lang = getLanguage().value
 const locales: any = {
   zh: zhCN,
   en: enUS,
 };
 const locale = computed(() => {
-  return locales[getLanguage().local] || zhCN;
+  return locales[lang.local] || zhCN;
 });
 </script>
 

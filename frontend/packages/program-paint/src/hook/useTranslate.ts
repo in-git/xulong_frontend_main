@@ -7,15 +7,15 @@ import { computed, watch } from "vue";
 export default function translate(module: string): any {
   return computed(() => {
     const lang = getLanguage();
-    if (!lang.message) {
-      const { message, local } = getLanguage();
+    if (!lang.value.message) {
+      const { message, local } = lang.value;
       if (message) {
         setLang(local);
       } else {
         setLang("zh");
       }
     }
-    return getLanguage().message[module];
+    return lang.value.message[module];
   });
 }
 export function useTranslateTable(

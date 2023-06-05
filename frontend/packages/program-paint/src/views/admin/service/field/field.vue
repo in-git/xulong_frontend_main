@@ -239,6 +239,7 @@ const resetQuery = () => {
     fieldName: "",
   };
   selectedKeys.value = [];
+  getList()
 };
 /**
  * todo: 编辑
