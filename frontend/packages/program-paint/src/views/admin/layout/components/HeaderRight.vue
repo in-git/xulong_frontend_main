@@ -1,7 +1,7 @@
 <template>
   <div class="flex gc-8 align-center">
     <a-popover position="br" trigger="click">
-      <a-button size="mini"> {{ t["翻译"] }} <icon-caret-down /> </a-button>
+      <a-button size="mini"> 翻译/Translate <icon-caret-down /> </a-button>
       <template #content>
         <a-space
           fill

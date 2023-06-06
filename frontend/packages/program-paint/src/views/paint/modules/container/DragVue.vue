@@ -161,7 +161,7 @@
         class="d-qrcode w-100 h-100 flex flex-s"
         data-contextmenu
       >
-        <IconQrcode class="w-100 h-100" />
+        <IconQrcode class="w-100 h-100" style="pointer-events: none" />
       </div>
       <!-- 条形码 -->
       <div

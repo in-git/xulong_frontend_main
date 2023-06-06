@@ -22,7 +22,7 @@
         </a-button>
       </div>
       <div class="flex gc-4">
-        <a-button @click="mode = !mode" size="mini"> {{ t['切换布局'] }} </a-button>
+        <a-button @click="mode = !mode" size="mini"> <IconSwap/> </a-button>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>

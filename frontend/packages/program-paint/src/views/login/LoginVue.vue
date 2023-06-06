@@ -2,7 +2,7 @@
   <div class="login-container flex flex-s">
     <div class="login-form flex-1 flex flex-s">
       <div class="form">
-        <h3 class="text-bold text-36 mb-4">{{ t['价签管理系统'] }}</h3>
+        <h3 class="text-bold text-36 mb-4">ESL Management</h3>
 
         <a-divider></a-divider>
 
@@ -15,7 +15,7 @@
         >
           <a-form-item
             field="username"
-            :label="t['用户名']"
+            label="Username"
             :rules="[{ required: true, message: '' }]"
           >
             <a-input v-model="formState.username" />
@@ -23,7 +23,7 @@
 
           <a-form-item
             name="password"
-            :label="t['密码']"
+            label="Password"
             :rules="[{ required: true, message: '' }]"
           >
             <a-input-password v-model="formState.password" />
@@ -36,7 +36,7 @@
               html-type="submit"
               :loading="loading"
             >
-              {{t['登陆']}}
+            Login
             </a-button>
           </div>
         </a-form>
@@ -54,7 +54,7 @@ import {
   setToken,
   setUserInfo,
 } from "@/store/modules/user/utils";
-import { Message } from '@arco-design/web-vue';
+import { message } from "ant-design-vue";
 import { ref } from "vue";
 import { onMounted, reactive } from "vue";
 import { useRouter } from "vue-router";
@@ -98,7 +98,7 @@ const gotoHome = () => {
   });
 };
 const onFinishFailed = (errorInfo: any) => {
-  Message.warning("登陆失败");
+  message.warn("登陆失败");
 };
 onMounted(() => {
   const token = getToken();

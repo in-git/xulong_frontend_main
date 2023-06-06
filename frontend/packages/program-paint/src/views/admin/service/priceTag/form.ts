@@ -1,7 +1,8 @@
 import { Tag } from "@/api/service/priceTag/types";
+import translate from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue";
 import { ref } from "vue";
-
+const t = translate("价签管理");
 export const columns: Array<TableColumnData> = [
   { title: "index", dataIndex: "index", width: 60, slotName: "index" },
   {
@@ -18,15 +19,15 @@ export const columns: Array<TableColumnData> = [
     filterable: {
       filters: [
         {
-          text: "在线",
+          text: t.value["在线"],
           value: "0",
         },
         {
-          text: "离线",
+          text: t.value["离线"],
           value: "1",
         },
       ],
-      filter:null as any,
+      filter: null as any,
     },
   },
   {
