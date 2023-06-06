@@ -103,7 +103,7 @@ export function downloadTemplate(query) {
     params: query
   })
 }
-// 批量绑定模板接口
+// 闪灯
 export function light(query) {
   return request({
     url: 'priceTag/priceTag/light',

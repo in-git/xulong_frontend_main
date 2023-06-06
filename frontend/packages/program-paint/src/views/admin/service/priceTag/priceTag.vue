@@ -6,6 +6,7 @@
           {{ t["新增"] }}
         </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
+        <GlobalUpload type="bind" upload-url="/goods/goods/importGoods" downloadMethod=""/>
       </div>
       <div class="flex align-center gc-4">
         <a-input-search
@@ -217,6 +218,7 @@ import { copyText } from "@/utils/utils";
 import Dispatch from "../device/dispatch.vue";
 import { form as deviceForm } from "../device/form";
 import Device from "../device/device.vue";
+import GlobalUpload from '../../components/GlobalUpload.vue';
 const t = translate("价签管理");
 const tc = translate("公共模块");
 

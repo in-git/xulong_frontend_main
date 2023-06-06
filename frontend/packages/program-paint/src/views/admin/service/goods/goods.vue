@@ -21,7 +21,7 @@
         </a-button>
       </div>
       <div class="flex gc-4">
-        <GlobalUpload type="goods" />
+        <GlobalUpload type="goods" :download-method="downloadTemplate" upload-url="/goods/goods/importGoods"/>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -100,6 +100,7 @@ import { Message } from "@arco-design/web-vue";
 import {
   addGoods,
   delGoods,
+  exportGoods,
   findGoodsExpandFields,
   getGoods,
   listGoods,
@@ -112,6 +113,7 @@ import ExtendsForm from "./extends-form.vue";
 import { form, fileList } from "./form";
 import { getResult, resetForm } from "@/utils/form";
 import GlobalUpload from "../../components/GlobalUpload.vue";
+import { downloadSystemFile } from '@/api/service/utils';
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");
 const tc = translate("公共模块");
@@ -210,7 +212,15 @@ const refresh = () => {
   };
   getList();
 };
-
+/**
+ * todo:
+ *
+ * */
+const downloadTemplate = ()=>{
+  exportGoods().then(res=>{
+    downloadSystemFile(res.msg)
+  })
+}
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();

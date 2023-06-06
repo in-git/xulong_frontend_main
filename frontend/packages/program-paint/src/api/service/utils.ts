@@ -115,9 +115,9 @@ export const delFromRedis = (keyword: RedisEnum) => {
 };
 
 // 批量绑定模板接口
-export function downloadTemplate(query: { type: string }) {
+export function downloadTemplate(query: { type: string,uploadUrl:string }) {
   return http.request({
-    url: "/priceTag/priceTag/template",
+    url:query.uploadUrl,
     method: "get",
     params: query,
   });

@@ -3,6 +3,9 @@
 #### INTRO
 
 ```
+Before development, please create a new branch.
+There may be some updates in the future.
+The operation of pushing down to tags cannot be implemented currently.
 VUE3 , TS , ARCO-UI
 ```
 
@@ -14,7 +17,7 @@ npm i
 npm run dev
 ```
 
-#### API
+#### Backend
 
 ```
 China : http://47.104.145.175:9020/epts-api

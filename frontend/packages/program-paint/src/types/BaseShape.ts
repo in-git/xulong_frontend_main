@@ -1,5 +1,5 @@
 import { IShapeProps } from "./../interface/shape/IShape";
-import { IType } from "@/interface/shape/IStage";
+import { IColor, IType } from "@/interface/shape/IStage";
 export type Handles = "tl" | "tm" | "tr" | "mr" | "br" | "bm" | "bl" | "ml";
 export class BaseShape implements IShapeProps {
   x: number;
@@ -31,6 +31,7 @@ export class BaseShape implements IShapeProps {
   classNameResizing: string;
   hasBorder: boolean;
   icon: string;
+  borderColor: IColor;
 
   constructor(type: IType) {
     this.x = 0;
@@ -62,5 +63,6 @@ export class BaseShape implements IShapeProps {
     this.hasBorder = false;
     this.type = type;
     this.icon = "";
+    this.borderColor= IColor.BLACK
   }
 }
