@@ -13,16 +13,16 @@
           @search="getList"
           search-button
           size="mini"
-          button-text="搜索"
+          :button-text="tc['搜索']"
           @keydown.enter="getList"
         ></a-input-search>
 
         <a-button size="mini" status="danger" @click="resetQuery">
-          重置
+          {{ tc["重置"] }}
         </a-button>
       </div>
       <div class="flex gc-4">
-        <a-button @click="mode = !mode" size="mini"> 切换布局 </a-button>
+        <a-button @click="mode = !mode" size="mini"> {{ t['切换布局'] }} </a-button>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -85,8 +85,12 @@
       </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-button size="mini" @click="send(record)"> 下发 </a-button>
-          <a-button size="mini" @click="editTag(record)"> 编辑 </a-button>
+          <a-button size="mini" @click="send(record)">
+            {{ t["下发"] }}
+          </a-button>
+          <a-button size="mini" @click="editTag(record)">
+            {{ t["编辑"] }}
+          </a-button>
           <InDelete status="danger" size="mini" @ok="delByIds(record.tagId)">
             <IconDelete />
           </InDelete>

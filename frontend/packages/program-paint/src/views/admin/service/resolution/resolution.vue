@@ -33,9 +33,9 @@
       </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-button size="mini" @click="editItem(record)"> 编辑 </a-button>
+          <a-button size="mini" @click="editItem(record)"> {{ tc['编辑'] }} </a-button>
           <InDelete size="mini" @ok="delByIds(record.resolutionId)">
-            删除
+            {{ tc['删除'] }}
           </InDelete>
         </div>
       </template>
@@ -125,7 +125,7 @@ import { getResult } from "@/utils/form";
 import { formModal, resetForm, rotateOptions } from "./form";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { filterBoolean } from "@/utils/utils";
-const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
+const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
 const t = translate("尺寸管理");
 const tc = translate("公共模块");

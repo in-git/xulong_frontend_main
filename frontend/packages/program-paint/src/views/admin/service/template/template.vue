@@ -16,7 +16,7 @@
           :button-text="'搜索'"
         ></a-input-search>
         <a-button size="mini" status="danger" @click="resetQuery">
-          重置
+          {{ tc["重置"] }}
         </a-button>
       </div>
 
@@ -62,8 +62,12 @@
       </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-button size="mini" @click="draw(record)"> 绘制 </a-button>
-          <a-button size="mini" @click="editTemplate(record)"> 编辑 </a-button>
+          <a-button size="mini" @click="draw(record)">
+            {{ t["绘制"] }}
+          </a-button>
+          <a-button size="mini" @click="editTemplate(record)">
+            {{ tc["编辑"] }}
+          </a-button>
           <InDelete size="mini" @ok="delSelectItems(record.templateId)">
             <IconDelete />
           </InDelete>
@@ -121,6 +125,7 @@ import { getResult } from "@/utils/form";
 import router from "@/router";
 
 const t = translate("模板模块");
+const tc = translate("公共模块");
 const query = ref<IQueryParams>({
   pageSize: 10,
   pageNum: 1,

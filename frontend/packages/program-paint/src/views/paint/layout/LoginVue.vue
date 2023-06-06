@@ -9,24 +9,20 @@
         <x-icon name="person" size="32px" />
       </div>
       <div>
-        <div class="text-bold text-14">用户名</div>
+        <div class="text-bold text-14">{{ t['用户名'] }}</div>
         <div class="mt-8">
           <input v-noPaste type="text" v-model="user.username" />
         </div>
       </div>
       <div>
-        <div class="text-bold text-14">密码</div>
+        <div class="text-bold text-14">{{ t['密码'] }}</div>
         <div class="mt-8">
           <input type="password" v-model="user.password" />
         </div>
       </div>
       <hr />
       <div>
-        <div class="login-button button-primary" @click="loginIn">登陆</div>
-      </div>
-      <div class="flex justify-between align-center">
-        <x-checkbox title="缓存账号"></x-checkbox>
-        <span class="text-12 link">联系管理员</span>
+        <div class="login-button button-primary" @click="loginIn">{{ t['登陆'] }}</div>
       </div>
     </div>
     <!-- 登陆成功的逻辑 -->
@@ -67,9 +63,11 @@ import { getUserProfile, login } from "@/api/service/user";
 import { computed, ref } from "vue";
 import { showLogin, showPreview, showUserInfo } from "./bus";
 import { getToken, clearToken, setToken, setUserInfo } from '@/store/modules/user/utils';
+import translate from '@/hook/useTranslate';
 var hasToken = computed(() => {
   return getToken();
 });
+const t = translate("系统主页")
 const loading = ref(false);
 const user = ref({
   username: "gz001",

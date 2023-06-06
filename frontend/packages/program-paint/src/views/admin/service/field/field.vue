@@ -11,10 +11,10 @@
           size="mini"
           @search="getList"
           @keydown.enter="getList"
-          :button-text="'搜索'"
+          :button-text="tc['搜索']"
         ></a-input-search>
         <a-button size="mini" status="danger" @click="resetQuery">
-          重置
+          {{ tc['重置'] }}
         </a-button>
       </div>
       <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -61,14 +61,14 @@
             @click="editItem(record)"
             :disabled="record.isDel === 'N'"
           >
-            编辑
+            {{ tc['编辑'] }}
           </a-button>
           <InDelete
             :disabled="record.isDel === 'N'"
             @ok="delByIds(record.fieldId)"
             size="mini"
           >
-            删除
+            {{ tc['删除'] }}
           </InDelete>
         </a-space>
       </template>
@@ -134,7 +134,6 @@
 
 <script setup lang="ts">
 import useTableConfig from "@/hook/useTableConfig";
-import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";

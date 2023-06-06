@@ -39,9 +39,9 @@
       </template>
       <template #optional="{ record }">
         <div class="flex justify-center gc-4">
-          <a-button size="mini" @click="editItem(record)"> 编辑 </a-button>
+          <a-button size="mini" @click="editItem(record)"> {{ tc['编辑'] }} </a-button>
           <InDelete size="mini" @ok="delByIds(record.stationId)">
-            删除
+            {{ tc['删除'] }}
           </InDelete>
         </div>
       </template>
@@ -89,7 +89,7 @@
               field="stationName"
               :rules="{ required: true, message: tc['校验失败'] }"
               :label="t['基站名称']"
-              message="必填"
+              :message="tc['必填']"
             >
               <a-input v-model="form.stationName" />
             </a-form-item>
@@ -119,14 +119,14 @@
                   <template #content>
                     <div style="width: 300px">
                       <div class="flex flex-col gr-4">
-                        <h3>更新基站</h3>
+                        <h3>{{ t['更新基站'] }}</h3>
                         <a-select
                           v-model="upgradeConfig.type"
                           :options="updateOptions"
                           size="mini"
                         ></a-select>
                         <a-button size="mini" @click="upload">
-                          上传文件
+                          {{ tc['上传文件'] }}
                           <IconUpload />
                         </a-button>
                         <div class="flex flex-nowrap">
@@ -143,7 +143,7 @@
                     </div>
                   </template>
                   <a-button size="mini" v-if="form.stationId">
-                    更新<IconCaretUp />
+                    {{ tc['更新'] }}<IconCaretUp />
                   </a-button>
                 </a-popover>
               </div>

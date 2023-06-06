@@ -9,11 +9,11 @@
           v-model="query.tagCode"
           @click="getList"
           @keydown.enter="getList"
-          :button-text="'搜索'"
+          :button-text="tc['搜索']"
           :placeholder="t['价签编码']"
         />
         <a-button size="mini" @click="resetQuery" status="danger">
-          重置
+          {{ tc['重置'] }}
         </a-button>
       </div>
       <div>
@@ -65,6 +65,7 @@ import { getResult } from "@/utils/form";
 const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("下发队列");
+const tc = translate("公共模块");
 
 /* 翻译后的表格列 */
 const watchColumn = useTranslateTable("下发队列", columns);

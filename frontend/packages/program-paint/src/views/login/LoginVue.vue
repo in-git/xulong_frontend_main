@@ -2,7 +2,7 @@
   <div class="login-container flex flex-s">
     <div class="login-form flex-1 flex flex-s">
       <div class="form">
-        <h3 class="text-bold text-36 mb-4">价签管理系统</h3>
+        <h3 class="text-bold text-36 mb-4">{{ t['价签管理系统'] }}</h3>
 
         <a-divider></a-divider>
 
@@ -15,15 +15,15 @@
         >
           <a-form-item
             field="username"
-            label="username"
+            :label="t['用户名']"
             :rules="[{ required: true, message: '' }]"
           >
             <a-input v-model="formState.username" />
           </a-form-item>
 
           <a-form-item
-            label="password"
             name="password"
+            :label="t['密码']"
             :rules="[{ required: true, message: '' }]"
           >
             <a-input-password v-model="formState.password" />
@@ -36,7 +36,7 @@
               html-type="submit"
               :loading="loading"
             >
-              登陆
+              {{t['登陆']}}
             </a-button>
           </div>
         </a-form>
@@ -47,6 +47,7 @@
 
 <script setup lang="ts">
 import { getUserProfile, login } from "@/api/service/user";
+import translate from "@/hook/useTranslate";
 import {
   clearToken,
   getToken,
@@ -57,6 +58,8 @@ import { message } from "ant-design-vue";
 import { ref } from "vue";
 import { onMounted, reactive } from "vue";
 import { useRouter } from "vue-router";
+
+const t = translate("系统主页");
 interface FormState {
   username: string;
   password: string;

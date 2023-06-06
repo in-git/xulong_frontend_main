@@ -1,5 +1,4 @@
 import { getTableConfig } from "@/store/modules/system/system.utils";
-import { TableColumnData } from "@arco-design/web-vue";
 import { ref, computed } from "vue";
 
 export default (columns: Array<any>) => {

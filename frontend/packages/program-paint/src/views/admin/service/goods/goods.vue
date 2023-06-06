@@ -13,11 +13,11 @@
           v-model="query.goodsName"
           @search="getList"
           @keydown.enter="getList"
-          :button-text="'搜索'"
+          :button-text="tc['搜索']"
         />
 
         <a-button size="mini" status="danger" @click="refresh">
-          重置
+          {{ tc["重置"] }}
         </a-button>
       </div>
       <div class="flex gc-4">
@@ -58,9 +58,13 @@
       </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-button size="mini" @click="editItem(record)"> 编辑 </a-button>
+          <a-button size="mini" @click="editItem(record)">
+            {{ tc["编辑"] }}
+          </a-button>
 
-          <InDelete @ok="delByIds(record.goodsId)" size="mini"> 删除 </InDelete>
+          <InDelete @ok="delByIds(record.goodsId)" size="mini">
+            {{ tc["删除"] }}
+          </InDelete>
         </div>
       </template>
     </a-table>
@@ -212,5 +216,3 @@ const pageSizeChange = (size: number) => {
   getList();
 };
 </script>
-
-<style lang="scss" scoped></style>
