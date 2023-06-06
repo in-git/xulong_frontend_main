@@ -40,9 +40,9 @@ import { getUserInfo, getToken } from "@/store/modules/user/utils";
 import { useRouter } from "vue-router";
 import { Modal } from "@arco-design/web-vue";
 import { shapeList } from "@/data/bus/shapes";
-import translate from '@/hook/useTranslate';
+import translate from "@/hook/useTranslate";
 
-const t= translate("模板模块")
+const t = translate("模板模块");
 /**
  * todo: 打开用户信息,如果登陆了，就显示用户信息，否则提示登陆
  *
@@ -63,12 +63,12 @@ const displayUserInfo = () => {
  * */
 const goBack = () => {
   Modal.warning({
-    title: t['"是否退出"'],
+    title: t.value["是否退出"],
     onOk() {
       shapeList.value = [];
       router.push("/home?module=template");
     },
-    content:t['是否退出'],
+    content: t.value["请保存后退出"],
   });
 };
 /**

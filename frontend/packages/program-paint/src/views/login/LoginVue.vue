@@ -54,7 +54,7 @@ import {
   setToken,
   setUserInfo,
 } from "@/store/modules/user/utils";
-import { message } from "ant-design-vue";
+import { Message } from '@arco-design/web-vue';
 import { ref } from "vue";
 import { onMounted, reactive } from "vue";
 import { useRouter } from "vue-router";
@@ -98,7 +98,7 @@ const gotoHome = () => {
   });
 };
 const onFinishFailed = (errorInfo: any) => {
-  message.warn("登陆失败");
+  Message.warning("登陆失败");
 };
 onMounted(() => {
   const token = getToken();
