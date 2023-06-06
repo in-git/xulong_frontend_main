@@ -17,15 +17,11 @@
 </template>
 
 <script setup lang="ts">
-import { host } from "@/api/config/http";
 import {
-  downloadSystemFile,
-  downloadTemplate,
   updateFile,
 } from "@/api/service/utils";
 import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
-import { Message } from "@arco-design/web-vue";
 var props = defineProps<{
   type: string;
   /* 上传的地址 */
@@ -41,9 +37,6 @@ var props = defineProps<{
 const upload = async () => {
   const file = await useUploadFile(".xls,.xlsx");
   const result = await updateFile(file, props.uploadUrl);
-  console.log(result);
   getResult(result.data, null, null);
 };
 </script>
-
-<style lang="scss" scoped></style>

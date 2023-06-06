@@ -61,3 +61,11 @@ export function findGoodsExpandFields(): Promise<IResponse<Array<any>>> {
     method: "get",
   });
 }
+
+// 下载导入模板
+export function goodsTemplate() {
+  return http.request({
+    url: '/goods/goods/downImportTemplate',
+    method: 'get'
+  })
+}
