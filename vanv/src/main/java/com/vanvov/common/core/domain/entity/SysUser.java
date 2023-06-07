@@ -3,7 +3,6 @@ package com.vanvov.common.core.domain.entity;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.baomidou.mybatisplus.annotation.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -92,7 +91,6 @@ public class SysUser implements Serializable {
     /**
      * 密码
      */
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     /**

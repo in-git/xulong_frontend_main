@@ -35,6 +35,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -267,7 +268,7 @@ public class EptPriceTagController {
                 bytes = EasyExcelUtils.exportExcel(null, EptPriceTagBindVo.class, name, map);
             }
             resp.setContentType("application/octet-stream;charset=utf-8");
-            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(name + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(String.format("%s_%s.xlsx", name, RandomStringUtils.randomNumeric(5)), StandardCharsets.UTF_8));
             resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
             out.write(bytes);
             out.flush();

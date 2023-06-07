@@ -12,6 +12,8 @@ ALTER TABLE `ept_store` CHANGE `expire` `expire` datetime COMMENT '到期日期'
 ALTER TABLE `ept_store` ADD details varchar(255) DEFAULT '' NULL COMMENT '自定义参数';
 ALTER TABLE `ept_store` CHANGE details details varchar(255) DEFAULT '' NULL COMMENT '自定义参数' AFTER `expire`;
 
+-- 基站
+ALTER TABLE `ept_station` ADD  UNIQUE KEY `UK_station_num`(`station_num`) USING BTREE;
 -- 价签
 ALTER TABLE `ept_price_tag` MODIFY COLUMN soc int(11) NULL COMMENT '剩余电量';
 
