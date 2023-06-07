@@ -7,6 +7,7 @@ import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
@@ -39,11 +40,16 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -232,9 +238,66 @@ public class EptPriceTagController {
     }
 
     /**
+     * @param type 0批量商品 1批量改价
+     */
+    @ApiOperation("价签模板下载")
+    @GetMapping("xlsx")
+    public void exportTemplate(HttpServletRequest request, HttpServletResponse resp, String type) {
+        SysUser sysUser = tokenService.getLoginUser(request).getUser();
+        try (OutputStream out = resp.getOutputStream()) {
+            byte[] bytes;
+            String name = "价签模版";
+            // 商品模版
+            if ("0".equals(type)) {
+                String[] station = iEptStationService.list(new LambdaQueryWrapper<EptStation>().eq(EptStation::getDeptId, sysUser.getDeptId())).stream().map(EptStation::getStationNum).toArray(String[]::new);
+                String[] resolution = iEptResolutionService.list().stream().map(t -> String.format("%s(%d*%d)", t.getDescription(), t.getWidth(), t.getHeight())).toArray(String[]::new);
+                String[] color = new String[]{"黑白红", "黑白黄", "黑白"};
+
+                Map<Integer, String[]> map = new HashMap<>();
+                map.put(0, station);
+                map.put(2, resolution);
+                map.put(3, color);
+                bytes = EasyExcelUtils.exportExcel(null, EptPriceTagInsertVo.class, name, map);
+            } else {
+                name = "价签绑定模版";
+                String[] objects = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getDeptId, sysUser.getDeptId())).stream().map(EptTemplate::getTemplateName).toArray(String[]::new);
+
+                Map<Integer, String[]> map = new HashMap<>();
+                map.put(0, objects);
+                bytes = EasyExcelUtils.exportExcel(null, EptPriceTagBindVo.class, name, map);
+            }
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(name + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            out.write(bytes);
+            out.flush();
+        } catch (IOException e) {
+            throw new CustomI18nException("poi.sheet.write.err", e);
+        }
+    }
+
+    /**
+     * @param file 文件
+     * @param type 0批量商品 1批量改价
+     */
+    @SuccessHandle(1)
+    @PostMapping("xlsx")
+    public Object readTemplate(HttpServletRequest request, @NotNull MultipartFile file, String type) throws Exception {
+        SysUser sysUser = tokenService.getLoginUser(request).getUser();
+        if ("0".equals(type)) {
+            int i = iEptPriceTagService.bachWrite(file.getBytes(), sysUser.getDeptId());
+            return MessageUtils.message("tag.batch.success", i);
+        } else {
+            int i = iEptPriceTagService.bachBind(file.getBytes(), sysUser.getDeptId(), file.getOriginalFilename());
+            return MessageUtils.message("tag.batch.bind.success", i);
+        }
+    }
+
+    /**
      * @param type 价签模板下载聚合接口 bing:批量绑定模板、import:价签批量导入模板
      * @author HuangYongLang
      */
+    @Deprecated
     @ApiOperation("商品价签批量导入与批量绑定模板下载")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:import')")
     @SuccessHandle(value = 1)
@@ -271,6 +334,7 @@ public class EptPriceTagController {
      * @param type 价签聚合接口 bing:价签批量绑定、import:价签批量导入
      * @author HuangYongLang
      */
+    @Deprecated
     @SneakyThrows
     @ApiOperation("价签批量绑定、价签批量导入")
     @SuccessHandle(1)
