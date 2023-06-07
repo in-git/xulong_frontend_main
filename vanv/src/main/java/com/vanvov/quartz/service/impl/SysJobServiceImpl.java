@@ -10,8 +10,10 @@ import com.vanvov.common.utils.PageUtils;
 import com.vanvov.quartz.domain.SysJob;
 import com.vanvov.quartz.mapper.SysJobMapper;
 import com.vanvov.quartz.service.ISysJobService;
+import com.vanvov.quartz.task.QuartzJobs;
 import com.vanvov.quartz.util.CronUtils;
 import com.vanvov.quartz.util.ScheduleUtils;
+import lombok.RequiredArgsConstructor;
 import org.quartz.JobDataMap;
 import org.quartz.JobKey;
 import org.quartz.Scheduler;
@@ -27,10 +29,12 @@ import java.util.List;
  *
  * @author vanv
  */
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class SysJobServiceImpl extends ServiceImpl<SysJobMapper, SysJob> implements ISysJobService {
-    @Autowired
-    private Scheduler scheduler;
+    private final Scheduler scheduler;
+
+    private final QuartzJobs quartzJobs;
 
     /**
      * 项目启动时，初始化定时器 主要是防止手动修改数据库导致未同步到定时任务处理（注：不能手动修改数据库ID和任务组名，否则会导致脏数据）
@@ -41,6 +45,7 @@ public class SysJobServiceImpl extends ServiceImpl<SysJobMapper, SysJob> impleme
         for (SysJob job : jobList) {
             ScheduleUtils.createScheduleJob(scheduler, job);
         }
+        quartzJobs.startup();
     }
 
     @Override
@@ -53,7 +58,6 @@ public class SysJobServiceImpl extends ServiceImpl<SysJobMapper, SysJob> impleme
      * 获取quartz调度器的计划任务列表
      *
      * @param job 调度信息
-     * @return
      */
     @Override
     public List<SysJob> selectJobList(SysJob job) {

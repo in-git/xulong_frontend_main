@@ -36,7 +36,7 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      *
      * @param bytes 字节
      */
-    void bachWrite(byte[] bytes, Long deptId);
+    int bachWrite(byte[] bytes, Long deptId);
 
     /**
      * 批量绑定价签

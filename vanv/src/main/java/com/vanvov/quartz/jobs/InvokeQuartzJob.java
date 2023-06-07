@@ -8,7 +8,9 @@ import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.quartz.domain.SysJob;
 import com.vanvov.quartz.domain.SysJobLog;
 import com.vanvov.quartz.service.ISysJobLogService;
+import com.vanvov.quartz.task.QuartzJobs;
 import com.vanvov.quartz.util.JobInvokeUtil;
+import lombok.extern.slf4j.Slf4j;
 import org.quartz.JobExecutionContext;
 
 import java.util.Date;
@@ -19,18 +21,32 @@ import java.util.Date;
  * @description
  * @date 2023/6/5
  */
+@Slf4j
 public class InvokeQuartzJob extends AbstractQuartzJob {
     @Override
-    protected void doExecute(JobExecutionContext context) throws Exception {
-        Object o = context.getJobDetail().getJobDataMap().get(ScheduleConstants.TASK_PROPERTIES);
-        if (o == null) return;
-        // 解析待执行的方法
-        if (o instanceof SysJob) JobInvokeUtil.invokeMethod((SysJob) o);
+    protected String key() {
+        return ScheduleConstants.TASK_PROPERTIES;
     }
 
     @Override
-    protected void complete(JobExecutionContext context, long timestamp, Exception... exceptions) {
-        Object o = context.getJobDetail().getJobDataMap().get(ScheduleConstants.TASK_PROPERTIES);
+    protected void doExecute(JobExecutionContext context) throws Exception {
+        Object o = getObject(context);
+        if (o == null) {
+            log.warn("未设置任务参数 {}", context);
+            return;
+        }
+        // 解析待执行的方法
+        if (o instanceof SysJob) JobInvokeUtil.invokeMethod((SysJob) o);
+        // 计划任务
+        if (o instanceof String) {
+            String[] strings = ((String) o).split(",");
+            ((QuartzJobs) SpringUtils.getBean("quartzJobs")).execute(strings[0], strings[1]);
+        }
+    }
+
+    @Override
+    protected void doComplete(JobExecutionContext context, long timestamp, Exception... exceptions) {
+        Object o = getObject(context);
         if (o == null) return;
         // 解析待执行的方法
         if (o instanceof SysJob) {
@@ -48,7 +64,7 @@ public class InvokeQuartzJob extends AbstractQuartzJob {
                 if (exceptions != null && exceptions.length > 0) {
                     sysJobLog.setExceptionInfo(StrUtil.sub(ExceptionUtil.stacktraceToString(exceptions[0]), 0, 2000));
                 }
-                // 写入数据库当中
+                // 写入数据库中
                 SpringUtils.getBean(ISysJobLogService.class).addJobLog(sysJobLog);
             }
         }

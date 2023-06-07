@@ -145,9 +145,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     }
 
     @Override
-    public void bachWrite(byte[] bytes, Long deptId) {
+    public int bachWrite(byte[] bytes, Long deptId) {
         List<EptPriceTagInsertVo> list = excelCommonService.parseExcelData(bytes, EptPriceTagInsertVo.class, "价签批量新增");
-        if (list.size() == 0) return;
+        if (list.size() == 0) return 0;
         // 已有价签
         Map<String, EptPriceTag> mPriceTag = lambdaQuery().eq(EptPriceTag::getDeptId, deptId).list().stream().collect(Collectors.toMap(EptPriceTag::getTagCode, t -> t, (v1, v2) -> v1));
         // 基站
@@ -186,11 +186,12 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             return target;
         }).filter(Objects::nonNull).collect(Collectors.toList());
 
-        if (tagList.size() == 0) return;
+        if (tagList.size() == 0) return 0;
 
         if (!saveOrUpdateBatch(tagList)) {
             throw new CustomI18nException("data.parse.error");
         }
+        return tagList.size();
     }
 
     /**

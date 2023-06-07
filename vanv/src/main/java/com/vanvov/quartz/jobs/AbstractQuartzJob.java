@@ -11,14 +11,28 @@ import org.quartz.JobExecutionContext;
  */
 public abstract class AbstractQuartzJob implements Job {
     @Override
-    public void execute(JobExecutionContext jobExecutionContext) {
+    public void execute(JobExecutionContext context) {
         long timestamp = System.currentTimeMillis();
         try {
-            doExecute(jobExecutionContext);
-            complete(jobExecutionContext, timestamp);
+            doExecute(context);
+            doComplete(context, timestamp);
         } catch (Exception e) {
-            complete(jobExecutionContext, timestamp, e);
+            doComplete(context, timestamp, e);
         }
+    }
+
+    /**
+     * @return 数据索引
+     */
+    protected abstract String key();
+
+    /**
+     * 读取任务数据
+     *
+     * @param context 上下文对象
+     */
+    protected Object getObject(JobExecutionContext context) {
+        return context.getJobDetail().getJobDataMap().get(key());
     }
 
     /**
@@ -35,5 +49,5 @@ public abstract class AbstractQuartzJob implements Job {
      * @param timestamp  时间戳
      * @param exceptions 异常
      */
-    protected abstract void complete(JobExecutionContext context, long timestamp, Exception... exceptions);
+    protected abstract void doComplete(JobExecutionContext context, long timestamp, Exception... exceptions);
 }

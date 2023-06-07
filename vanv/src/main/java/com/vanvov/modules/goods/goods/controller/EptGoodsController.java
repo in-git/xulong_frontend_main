@@ -26,18 +26,24 @@ import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.io.Serializable;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -171,7 +177,7 @@ public class EptGoodsController {
         iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().in(EptGoodsExpand::getGoodsId, Arrays.asList(goodsIds)));
         // 解绑
         iEptPriceTagService.refObject(EptPriceTag::getGoodsId, goodsIds);
-        return "commodity deleted";
+        return "SUCCESS";
     }
 
     /**
@@ -213,8 +219,55 @@ public class EptGoodsController {
     }
 
     /**
+     * @param type 0批量商品 1批量改价
+     */
+    @ApiOperation("商品模板下载")
+    @GetMapping("xlsx")
+    public void exportTemplate(HttpServletResponse resp, String type) {
+        try (OutputStream out = resp.getOutputStream()) {
+            byte[] bytes;
+            String name = "商品批量模版";
+            // 商品模版
+            if ("0".equals(type)) {
+                List<List<String>> header = iEptGoodsFieldService.lambdaQuery().eq(EptGoodsField::getStatus, "0").list().stream().map(EptGoodsField::getFieldName).map(Arrays::asList).collect(Collectors.toList());
+                bytes = EasyExcelUtils.exportExcel(name, header);
+            } else {
+                name = "商品改价模版";
+                bytes = EasyExcelUtils.exportExcel(null, EptGoodsPriceUpdate.class, name, null);
+            }
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(String.format("%s_%s.xlsx", name, RandomStringUtils.randomNumeric(5)), StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            out.write(bytes);
+            out.flush();
+        } catch (IOException e) {
+            throw new CustomI18nException("0".equals(type) ? "goods.batch.price.template" : "goods.batch.template", e);
+        }
+    }
+
+    /**
+     * @param file 文件
+     * @param type 0批量商品 1批量改价
+     */
+    @SuccessHandle(1)
+    @PostMapping("xlsx")
+    public Object readTemplate(HttpServletRequest request, @NotNull MultipartFile file, String type) throws Exception {
+        String username = tokenService.getLoginUser(request).getUsername();
+        if ("0".equals(type)) {
+            // TODO change export func
+            ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<>(EptGoodsImportTemplateVo.class);
+            List<EptGoodsImportTemplateVo> goodsList = util.importExcel(file.getInputStream());
+            return iEptGoodsService.importGoods(goodsList, true, username);
+        } else {
+            List<EptGoodsPriceUpdate> updates = EasyExcelUtils.parseExcel(file.getBytes(), EptGoodsPriceUpdate.class);
+            return iEptGoodsService.batchChangePrice(updates, true, username);
+        }
+    }
+
+    /**
      * 商品改价模板下载
      */
+    @Deprecated
     @SuccessHandle(1)
     @ApiOperation("商品改价模板下载")
     @PreAuthorize("@ss.hasPermi('goods:goods:batchChangePrice')")
@@ -235,6 +288,7 @@ public class EptGoodsController {
     /**
      * 商品模板下载
      */
+    @Deprecated
     @SuccessHandle(1)
     @ApiOperation("商品模板下载")
     @PreAuthorize("@ss.hasPermi('goods:goods:batchChangePrice')")
@@ -265,6 +319,7 @@ public class EptGoodsController {
      * @author mds
      * 商品数据导入、批量改价
      */
+    @Deprecated
     @ApiOperation("商品数据导入、批量改价")
     @SuccessHandle(value = 1)
     @PreAuthorize("@ss.hasAnyPermi('goods:goods:import, goods:goods:batchChangePrice')")

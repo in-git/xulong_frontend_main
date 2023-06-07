@@ -53,11 +53,16 @@ public class StrUtils extends StringUtils {
 
     /**
      * 判断是否为整数
-     *
-     * @param str 字符串
      */
-    public static boolean isInteger(String str) {
-        return Pattern.compile("[0-9]+").matcher(str).matches();
+    public static boolean isInteger(Object obj) {
+        return obj != null && Pattern.compile("[0-9]+").matcher(String.valueOf(obj)).matches();
+    }
+
+    /**
+     * 判断是否为数值
+     */
+    public static boolean isFloat(Object obj) {
+        return obj != null && Pattern.compile("^\\d+(\\.\\d+)?$").matcher(String.valueOf(obj)).matches();
     }
 
     /**
