@@ -35,6 +35,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -242,7 +243,7 @@ public class EptPriceTagController {
      */
     @ApiOperation("价签模板下载")
     @GetMapping("xlsx")
-    public void exportTemplate(HttpServletRequest request, HttpServletResponse resp, String type) {
+    public void downloadTemplate(HttpServletRequest request, HttpServletResponse resp, String type) {
         SysUser sysUser = tokenService.getLoginUser(request).getUser();
         try (OutputStream out = resp.getOutputStream()) {
             byte[] bytes;
@@ -267,7 +268,7 @@ public class EptPriceTagController {
                 bytes = EasyExcelUtils.exportExcel(null, EptPriceTagBindVo.class, name, map);
             }
             resp.setContentType("application/octet-stream;charset=utf-8");
-            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(name + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(String.format("%s_%s.xlsx", name, RandomStringUtils.randomNumeric(5)), StandardCharsets.UTF_8));
             resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
             out.write(bytes);
             out.flush();
@@ -282,7 +283,7 @@ public class EptPriceTagController {
      */
     @SuccessHandle(1)
     @PostMapping("xlsx")
-    public Object readTemplate(HttpServletRequest request, @NotNull MultipartFile file, String type) throws Exception {
+    public Object parseTemplate(HttpServletRequest request, @NotNull MultipartFile file, String type) throws Exception {
         SysUser sysUser = tokenService.getLoginUser(request).getUser();
         if ("0".equals(type)) {
             int i = iEptPriceTagService.bachWrite(file.getBytes(), sysUser.getDeptId());

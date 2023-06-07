@@ -58,8 +58,8 @@ public class EptGoodsImportTemplateVo {
     /**
      * 二维码URL
      */
-    @Excel(name = "二维码URL")
-    @ApiModelProperty("二维码URL")
+    @Excel(name = "二维码")
+    @ApiModelProperty("二维码")
     private String qrcodeUrl;
     /**
      * 扩展字段
