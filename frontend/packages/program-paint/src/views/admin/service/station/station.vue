@@ -28,7 +28,6 @@
         total: tableConfig.total,
         current: tableConfig.current,
         showJumper: true,
-        showPageSize: true,
         showTotal: true,
       }"
     >
@@ -294,6 +293,7 @@ const upgrade = async () => {
   const result = await upgradeStation(upgradeConfig.value);
   getResult(result, getList, form.value);
 };
+
 </script>
 
 <style lang="scss" scoped></style>

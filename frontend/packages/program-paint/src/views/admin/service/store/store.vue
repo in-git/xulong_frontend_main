@@ -20,6 +20,7 @@
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
+      @pageSizeChange="pageSizeChange"
       row-key="id"
       :pagination="{
         pageSize: query.pageSize,
@@ -181,7 +182,10 @@ async function delByIds(id: string) {
   getResult(result, getList, form.value);
   selectedKeys.value = [];
 }
-
+const pageSizeChange = (size: number) => {
+  query.value.pageSize = size;
+  getList();
+};
 /**
  * todo: 提交
  *
