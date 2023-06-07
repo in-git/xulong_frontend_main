@@ -4,9 +4,16 @@
 
 ```
 Before development, please create a new branch.
+
 There may be some updates in the future.
+
 The operation of pushing down to tags cannot be implemented currently.
-VUE3 , TS , ARCO-UI
+
+There are many Chinese characters in the source code at present, in order to facilitate the implementation of multilingual translation. The corresponding translations can be downloaded from the upper left corner of the homepage.
+
+Some translations have not been completed yet.
+
+Some Api function have not been completed yet.
 ```
 
 ARCO WEBSITE:https://arco.design/vue/docs/start

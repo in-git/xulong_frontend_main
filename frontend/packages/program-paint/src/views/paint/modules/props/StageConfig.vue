@@ -72,7 +72,7 @@
           <span class="text-12 text-999">{{ t["镂空手柄"] }}</span>
         </a-checkbox>
         <a-checkbox v-model="stageConfig.showOutline">
-          <span class="text-12 text-999">显示虚线</span>
+          <span class="text-12 text-999">dashed</span>
         </a-checkbox>
       </x-list-item>
     </x-collapse>

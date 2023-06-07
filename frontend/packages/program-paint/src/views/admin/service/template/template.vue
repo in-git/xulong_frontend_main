@@ -13,7 +13,7 @@
           search-button
           @keydown.enter="getList"
           @search="getList"
-          :button-text="'搜索'"
+          :button-text="t['搜索']"
         ></a-input-search>
         <a-button size="mini" status="danger" @click="resetQuery">
           {{ tc["重置"] }}
