@@ -262,7 +262,7 @@ const uploadArray = [
   },
   {
     text: "批量绑定",
-    type: 0,
+    type: 1,
   },
 ];
 

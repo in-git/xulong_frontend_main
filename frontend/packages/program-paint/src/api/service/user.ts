@@ -32,6 +32,18 @@ export function updateUserProfile(data: any) {
   });
 }
 
+// 用户密码重置
+export function updateUserPwd(oldPassword:string, newPassword:string) {
+  const data = {
+    oldPassword,
+    newPassword
+  }
+  return http.request({
+    url: '/system/user/profile/updatePwd',
+    method: 'put',
+    params: data
+  })
+}
 // 用户头像上传
 export function uploadAvatar(data: File): Promise<IResponse<any>> {
   return new Promise((response) => {

@@ -1,44 +1,78 @@
 <template>
   <div>
-    <a-modal v-model:visible="showUser">
-      <a-form :model="form">
+    <a-modal draggable v-model:visible="showUser" title="操作" :footer="false">
+      <a-form :model="form" size="mini">
         <a-form-item
-          field="username"
-          :label="t['用户名']"
+          field="nickName"
+          label="昵称"
           :rules="[{ required: true, message: '' }]"
         >
-          <a-input v-model="form.username" />
+          <a-input v-model="form.nickName" />
         </a-form-item>
-        <a-form-item
-          field="password"
-          :label="t['密码']"
+        <!-- <a-form-item
+          field="userName"
+          label="用户名"
           :rules="[{ required: true, message: '' }]"
         >
-          <a-input v-model="form.username" />
+          <a-input v-model="form.userName" />
+        </a-form-item> -->
+        <a-form-item
+          field="oldPassword"
+          label="旧密码"
+          :rules="[{ message: '', minLength: 6, maxLength: 16 }]"
+        >
+          <a-input-password v-model="form.oldPassword" />
         </a-form-item>
-        <a-button html-type='submit' @click="submit" ></a-button>
+        <a-form-item
+          field="newPassword"
+          label="新密码"
+          :rules="[
+            { required: false, message: '', minLength: 4, maxLength: 16 },
+          ]"
+        >
+          <a-input-password v-model="form.newPassword" />
+        </a-form-item>
+        <a-form-item>
+          <a-button html-type="submit" @click="submit"> 保存 </a-button>
+        </a-form-item>
       </a-form>
     </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { ref } from "vue";
-import { showUser } from './bus';
-const t = translate("用户设置");
+import { showUser } from "./bus";
+import {
+  getUserProfile,
+  updateUserProfile,
+  updateUserPwd,
+} from "@/api/service/user";
+import { getResult } from "@/utils/form";
 const form = ref({
-  username: "",
-  password: "",
+  userName: "",
+  oldPassword: "",
+  nickName: "",
+  newPassword: "",
+  userId: "",
 });
-
+/* Get userinfo */
+getUserProfile().then((res) => {
+  const { data } = res;
+  form.value.userName = data.user.userName;
+  form.value.nickName = data.user.nickName;
+  form.value.userId = data.user.userId;
+});
 /**
  * todo:
  *
  * */
-const submit = ()=>{
+const submit = async () => {
+  const modifyUserinfo = await updateUserProfile(form.value);
 
-}
+  await updateUserPwd(form.value.oldPassword, form.value.newPassword);
+  getResult(modifyUserinfo, null, null);
+};
 </script>
 
 <style lang="scss" scoped></style>

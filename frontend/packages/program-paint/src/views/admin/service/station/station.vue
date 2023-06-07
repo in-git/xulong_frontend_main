@@ -38,9 +38,11 @@
       </template>
       <template #optional="{ record }">
         <div class="flex justify-center gc-4">
-          <a-button size="mini" @click="editItem(record)"> {{ tc['编辑'] }} </a-button>
+          <a-button size="mini" @click="editItem(record)">
+            {{ tc["编辑"] }}
+          </a-button>
           <InDelete size="mini" @ok="delByIds(record.stationId)">
-            {{ tc['删除'] }}
+            {{ tc["删除"] }}
           </InDelete>
         </div>
       </template>
@@ -118,14 +120,14 @@
                   <template #content>
                     <div style="width: 300px">
                       <div class="flex flex-col gr-4">
-                        <h3>{{ t['更新基站'] }}</h3>
+                        <h3>{{ t["更新基站"] }}</h3>
                         <a-select
                           v-model="upgradeConfig.type"
                           :options="updateOptions"
                           size="mini"
                         ></a-select>
                         <a-button size="mini" @click="upload">
-                          {{ tc['上传文件'] }}
+                          {{ tc["上传文件"] }}
                           <IconUpload />
                         </a-button>
                         <div class="flex flex-nowrap">
@@ -142,7 +144,7 @@
                     </div>
                   </template>
                   <a-button size="mini" v-if="form.stationId">
-                    {{ tc['更新'] }}<IconCaretUp />
+                    {{ tc["更新"] }}<IconCaretUp />
                   </a-button>
                 </a-popover>
               </div>
@@ -293,7 +295,6 @@ const upgrade = async () => {
   const result = await upgradeStation(upgradeConfig.value);
   getResult(result, getList, form.value);
 };
-
 </script>
 
 <style lang="scss" scoped></style>
