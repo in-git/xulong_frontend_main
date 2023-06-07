@@ -242,7 +242,7 @@ public class EptPriceTagController {
      */
     @ApiOperation("价签模板下载")
     @GetMapping("xlsx")
-    public void exportTemplate(HttpServletRequest request, HttpServletResponse resp, String type) {
+    public void downloadTemplate(HttpServletRequest request, HttpServletResponse resp, String type) {
         SysUser sysUser = tokenService.getLoginUser(request).getUser();
         try (OutputStream out = resp.getOutputStream()) {
             byte[] bytes;
@@ -282,7 +282,7 @@ public class EptPriceTagController {
      */
     @SuccessHandle(1)
     @PostMapping("xlsx")
-    public Object readTemplate(HttpServletRequest request, @NotNull MultipartFile file, String type) throws Exception {
+    public Object parseTemplate(HttpServletRequest request, @NotNull MultipartFile file, String type) throws Exception {
         SysUser sysUser = tokenService.getLoginUser(request).getUser();
         if ("0".equals(type)) {
             int i = iEptPriceTagService.bachWrite(file.getBytes(), sysUser.getDeptId());

@@ -2,6 +2,7 @@ package com.vanvov.modules.goods.goods.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.ServletUtils;
@@ -223,13 +224,14 @@ public class EptGoodsController {
      */
     @ApiOperation("商品模板下载")
     @GetMapping("xlsx")
-    public void exportTemplate(HttpServletResponse resp, String type) {
+    public void downloadTemplate(HttpServletRequest request, HttpServletResponse resp, String type) {
+        SysUser sysUser = tokenService.getLoginUser(request).getUser();
         try (OutputStream out = resp.getOutputStream()) {
             byte[] bytes;
             String name = "商品批量模版";
             // 商品模版
             if ("0".equals(type)) {
-                List<List<String>> header = iEptGoodsFieldService.lambdaQuery().eq(EptGoodsField::getStatus, "0").list().stream().map(EptGoodsField::getFieldName).map(Arrays::asList).collect(Collectors.toList());
+                List<List<String>> header = iEptGoodsFieldService.lambdaQuery().eq(EptGoodsField::getStatus, "0").eq(EptGoodsField::getDeptId, sysUser.getDeptId()).isNull(EptGoodsField::getDeptId).list().stream().map(EptGoodsField::getFieldName).map(Arrays::asList).collect(Collectors.toList());
                 bytes = EasyExcelUtils.exportExcel(name, header);
             } else {
                 name = "商品改价模版";
@@ -251,7 +253,7 @@ public class EptGoodsController {
      */
     @SuccessHandle(1)
     @PostMapping("xlsx")
-    public Object readTemplate(HttpServletRequest request, @NotNull MultipartFile file, String type) throws Exception {
+    public Object parseTemplate(HttpServletRequest request, @NotNull MultipartFile file, String type) throws Exception {
         String username = tokenService.getLoginUser(request).getUsername();
         if ("0".equals(type)) {
             // TODO change export func
