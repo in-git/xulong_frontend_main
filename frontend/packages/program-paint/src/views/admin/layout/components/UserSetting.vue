@@ -1,6 +1,11 @@
 <template>
   <div>
-    <a-modal draggable v-model:visible="showUserModal" title="操作" :footer="false">
+    <a-modal
+      draggable
+      v-model:visible="showUserModal"
+      title="操作"
+      :footer="false"
+    >
       <a-form :model="form" size="mini">
         <a-form-item
           field="nickName"
@@ -72,7 +77,7 @@ const submit = async () => {
 
   await updateUserPwd(form.value.oldPassword, form.value.newPassword);
   getResult(modifyUserinfo, null, null);
-  showUserModal.value=false
+  showUserModal.value = false;
 };
 </script>
 
