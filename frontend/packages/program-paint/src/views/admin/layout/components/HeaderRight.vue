@@ -40,7 +40,7 @@
         {{ userInfo.userName.charAt(0).toUpperCase() }}
       </a-avatar>
       <template #content>
-        <a-doption @click="showUser = true">{{ t["个人中心"] }}</a-doption>
+        <a-doption @click="showUserModal = true">{{ t["个人中心"] }}</a-doption>
         <a-doption @click="logout">{{ t["退出登录"] }}</a-doption>
       </template>
     </a-dropdown>
@@ -58,7 +58,7 @@ import { useUploadFile } from "@/utils/file";
 import { updateFile } from "@/api/service/utils";
 import { Message } from "@arco-design/web-vue";
 import { onBeforeMount } from "vue";
-import { showUser } from "./bus";
+import { showUserModal } from "./bus";
 import UserSetting from './UserSetting.vue';
 const userInfo = getUserInfo();
 const router = useRouter();

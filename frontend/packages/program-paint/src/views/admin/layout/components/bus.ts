@@ -1,3 +1,3 @@
 import { ref } from 'vue';
 
-export const showUser =ref(false)
+export const showUserModal =ref(false)
