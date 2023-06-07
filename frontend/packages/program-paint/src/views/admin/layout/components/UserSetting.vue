@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-modal v-model:visible="visible">
+    <a-modal v-model:visible="showUser">
       <a-form :model="form">
         <a-form-item
           field="username"
@@ -25,9 +25,8 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
+import { showUser } from './bus';
 const t = translate("用户设置");
-const visible = ref(false);
-
 const form = ref({
   username: "",
   password: "",

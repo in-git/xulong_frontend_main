@@ -21,7 +21,11 @@
         </a-button>
       </div>
       <div class="flex gc-4">
-        <GlobalUpload type="goods" :download-method="download" upload-url="/goods/goods/importGoods"/>
+        <GlobalUpload
+          :download-array="downloadArray"
+          :upload-array="uploadArray"
+          url="/goods/goods/xlsx"
+        />
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -100,7 +104,6 @@ import { Message } from "@arco-design/web-vue";
 import {
   addGoods,
   delGoods,
-  goodsTemplate,
   findGoodsExpandFields,
   getGoods,
   listGoods,
@@ -113,7 +116,27 @@ import ExtendsForm from "./extends-form.vue";
 import { form, fileList } from "./form";
 import { getResult, resetForm } from "@/utils/form";
 import GlobalUpload from "../../components/GlobalUpload.vue";
-import { downloadSystemFile, downloadTemplate } from '@/api/service/utils';
+const downloadArray = [
+  {
+    text: "商品新增模版",
+    type: 0,
+  },
+  {
+    text: "商品改价模版",
+    type: 1,
+  },
+];
+
+const uploadArray = [
+  {
+    text: "商品新增模版",
+    type: 0,
+  },
+  {
+    text: "商品改价模版",
+    type: 1,
+  },
+];
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");
 const tc = translate("公共模块");
@@ -212,15 +235,8 @@ const refresh = () => {
   };
   getList();
 };
-/**
- * todo:
- *
- * */
-const download = ()=>{
-  goodsTemplate().then(res=>{
-    downloadSystemFile(res.msg)
-  })
-}
+
+const download = async () => {};
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();

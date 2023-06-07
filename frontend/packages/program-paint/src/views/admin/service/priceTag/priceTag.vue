@@ -6,7 +6,6 @@
           {{ t["新增"] }}
         </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
-        <GlobalUpload type="bind" upload-url="/goods/goods/importGoods" downloadMethod=""/>
       </div>
       <div class="flex align-center gc-4">
         <a-input-search
@@ -23,7 +22,12 @@
         </a-button>
       </div>
       <div class="flex gc-4">
-        <a-button @click="mode = !mode" size="mini"> <IconSwap/> </a-button>
+        <a-button @click="mode = !mode" size="mini"> <IconSwap /> </a-button>
+        <GlobalUpload
+          url="/priceTag/priceTag/xlsx"
+          :download-array="downloadArray"
+          :upload-array="uploadArray"
+        />
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -218,7 +222,7 @@ import { copyText } from "@/utils/utils";
 import Dispatch from "../device/dispatch.vue";
 import { form as deviceForm } from "../device/form";
 import Device from "../device/device.vue";
-import GlobalUpload from '../../components/GlobalUpload.vue';
+import GlobalUpload from "../../components/GlobalUpload.vue";
 const t = translate("价签管理");
 const tc = translate("公共模块");
 
@@ -241,6 +245,26 @@ const unbindTemplate = async (item: Tag) => {
   const result = await updatePriceTag(item);
   getResult(result, getList, null);
 };
+const downloadArray = [
+  {
+    text: "批量新增模板",
+    type: 0,
+  },
+  {
+    text: "批量绑定模板",
+    type: 1,
+  },
+];
+const uploadArray = [
+  {
+    text: "批量新增",
+    type: 0,
+  },
+  {
+    text: "批量绑定",
+    type: 0,
+  },
+];
 
 const { rowSelection, selectedKeys, comTableConfig, loading } =
   useTableConfig(columns);

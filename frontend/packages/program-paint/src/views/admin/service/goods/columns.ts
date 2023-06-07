@@ -19,7 +19,7 @@ const columns: Array<TableColumnData> = [
     dataIndex: "optional",
     slotName: "optional",
     fixed: "right",
-    width: 80,
+    width: 120,
   },
 ];
 

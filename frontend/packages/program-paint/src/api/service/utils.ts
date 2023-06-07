@@ -2,7 +2,7 @@ import { IResponse } from "./../../interface/http/IAxios";
 import Axios, { AxiosResponse } from "axios";
 // 生成条形码
 import { IColor } from "@/interface/shape/IStage";
-import http from "../config/http";
+import http, { host } from "../config/http";
 import { getToken } from "@/store/modules/user/utils";
 import { RedisEnum } from "@/data/system/redis.enum";
 
@@ -63,10 +63,15 @@ const uploadURL = `/v2/sys/api/upload`;
 /* 上传文件 */
 export function updateFile(
   file: File,
-  url: string = uploadURL
+  url: string = uploadURL,
+  type?: number | string
 ): Promise<AxiosResponse<IResponse<any>>> {
   var formData = new FormData();
   formData.append("file", file);
+  if (type) {
+    formData.append("type", type.toString());
+  }
+
   return Axios.post(BASE_URL + url, formData, {
     headers: {
       Authorization: "Bearer " + getToken(),
@@ -115,11 +120,31 @@ export const delFromRedis = (keyword: RedisEnum) => {
 };
 
 // 批量绑定模板接口
-export function downloadTemplate(query: { type: string,uploadUrl:string }) {
-  return http.request({
-    url:query.uploadUrl,
-    method: "get",
-    params: query,
+export function fileTemplate(url: string, type?: string) {
+  return Axios.get(BASE_URL + url, {
+    headers: {
+      Authorization: "Bearer " + getToken(),
+      ContentType: "multipart/form-data",
+    },
+    responseType: "arraybuffer",
+    params: {
+      type,
+    },
+  }).then((res) => {
+    let blob = new Blob([res.data], {
+      type: "application/vnd.ms-excel",
+    }); // 2.获取请求返回的response对象中的blob 设置文件类型，这里以excel为例
+    let url = window.URL.createObjectURL(blob); // 3.创建一个临时的url指向blob对象
+    const fileName = decodeURI(
+      res.headers["content-disposition"].split("=")[1]
+    );
+    // 4.创建url之后可以模拟对此文件对象的一系列操作，例如：预览、下载
+    let a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    a.click();
+    // 5.释放这个临时的对象url
+    window.URL.revokeObjectURL(url);
   });
 }
 
@@ -127,7 +152,7 @@ export function downloadTemplate(query: { type: string,uploadUrl:string }) {
 export function downloadSystemFile(fileName: string) {
   window.location.href =
     BASE_URL +
-    "/common/download?fileName=" +
+    "/common/xlsx?fileName=" +
     encodeURI(fileName) +
     "&delete=" +
     true;

@@ -36,14 +36,15 @@
     </a-popover>
 
     <a-dropdown :popup-max-height="false" position="br">
-      <a-avatar class="cursor-pointer" :size="32" shape="square">
-        {{ userInfo.userName }}
+      <a-avatar class="cursor-pointer" :size="32" shape="circle">
+        {{ userInfo.userName.charAt(0).toUpperCase() }}
       </a-avatar>
       <template #content>
-        <a-doption>{{ t["个人中心"] }}</a-doption>
+        <a-doption @click="showUser = true">{{ t["个人中心"] }}</a-doption>
         <a-doption @click="logout">{{ t["退出登录"] }}</a-doption>
       </template>
     </a-dropdown>
+    <user-setting/>
   </div>
 </template>
 
@@ -57,7 +58,8 @@ import { useUploadFile } from "@/utils/file";
 import { updateFile } from "@/api/service/utils";
 import { Message } from "@arco-design/web-vue";
 import { onBeforeMount } from "vue";
-
+import { showUser } from "./bus";
+import UserSetting from './UserSetting.vue';
 const userInfo = getUserInfo();
 const router = useRouter();
 const t = translate("系统主页");

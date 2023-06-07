@@ -1,42 +1,48 @@
 <template>
-  <div>
-    <a-dropdown :popup-max-height="false">
-      <a-button size="mini" type="secondary">
-        批量绑定 <IconCaretDown />
-      </a-button>
-      <template #content>
-        <a-doption>
-          <a-button @click="downloadMethod" size="mini">下载模板</a-button>
-        </a-doption>
-        <a-doption>
-          <a-button size="mini" @click="upload"><IconUpload /> 上传</a-button>
-        </a-doption>
-      </template>
-    </a-dropdown>
-  </div>
+  <a-dropdown :popup-max-height="false">
+    <a-button size="mini" type="secondary">
+      批量操作 <IconCaretDown />
+    </a-button>
+    <template #content>
+      <a-doption v-for="item in downloadArray" :key="item.type">
+        <a-button @click="download(item)" size="mini"
+          ><IconDownload /> {{ item.text }}
+        </a-button>
+      </a-doption>
+      <a-doption v-for="item in uploadArray" :key="item.type">
+        <a-button size="mini" @click="upload(item)">
+          <IconUpload /> {{ item.text }}
+        </a-button>
+      </a-doption>
+    </template>
+  </a-dropdown>
 </template>
 
 <script setup lang="ts">
-import {
-  updateFile,
-} from "@/api/service/utils";
+import { fileTemplate, updateFile } from "@/api/service/utils";
 import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
+
+interface Config {
+  type: string | number;
+  text: string;
+}
 var props = defineProps<{
-  type: string;
-  /* 上传的地址 */
-  uploadUrl: string;
-  /* 下载的地址 */
-  downloadMethod: any;
+  uploadArray: Array<Config>;
+  downloadArray: Array<Config>;
+  url: string;
 }>();
 
 /**
  * todo:
  *
  * */
-const upload = async () => {
+const download = (item: Config) => {
+  fileTemplate(props.url, item.type.toString());
+};
+const upload = async (item: Config) => {
   const file = await useUploadFile(".xls,.xlsx");
-  const result = await updateFile(file, props.uploadUrl);
+  const result = await updateFile(file, props.url, item.type.toString());
   getResult(result.data, null, null);
 };
 </script>
