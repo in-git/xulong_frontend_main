@@ -69,7 +69,7 @@ const loading = ref(false);
 var router = useRouter();
 const formState = reactive<FormState>({
   username: "gz001",
-  password: "",
+  password: "430490",
   remember: true,
 });
 const onFinish = async (values: any) => {

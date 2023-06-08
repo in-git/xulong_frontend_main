@@ -9,6 +9,7 @@
           ><IconDownload /> {{ item.text }}
         </a-button>
       </a-doption>
+      <a-divider class="my-8"/>
       <a-doption v-for="item in uploadArray" :key="item.type">
         <a-button size="mini" @click="upload(item)">
           <IconUpload /> {{ item.text }}

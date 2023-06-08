@@ -66,16 +66,21 @@
               :src="form.goodsPhoto"
               @click="uploadImage"
               :preview="false"
-
             ></a-image>
-            <a-button status="danger" type="text" @click="form.goodsPhoto=''" shape="circle">
+            <a-button
+              status="danger"
+              type="text"
+              @click="form.goodsPhoto = ''"
+              shape="circle"
+            >
               <icon-close />
             </a-button>
           </div>
           <div v-else>
-            <a-button type="primary" @click="uploadImage"
-              >上传文件<icon-upload
-            /></a-button>
+            <a-button size="mini" type="primary" @click="uploadImage">
+              {{ t["点击上传"] }}
+              <icon-upload />
+            </a-button>
           </div>
         </div>
       </a-form-item>
@@ -88,7 +93,6 @@ import translate from "@/hook/useTranslate";
 import { form, staticForm, fileList } from "./form";
 import { ref } from "vue";
 import { getToken } from "@/store/modules/user/utils";
-import { FileItem } from "@arco-design/web-vue";
 import { updateFile } from "@/api/service/utils";
 import { useUploadFile } from "@/utils/file";
 

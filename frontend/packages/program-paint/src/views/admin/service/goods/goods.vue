@@ -116,27 +116,7 @@ import ExtendsForm from "./extends-form.vue";
 import { form, fileList } from "./form";
 import { getResult, resetForm } from "@/utils/form";
 import GlobalUpload from "../../components/GlobalUpload.vue";
-const downloadArray = [
-  {
-    text: "商品新增模版",
-    type: 0,
-  },
-  {
-    text: "商品改价模版",
-    type: 1,
-  },
-];
 
-const uploadArray = [
-  {
-    text: "商品新增模版",
-    type: 0,
-  },
-  {
-    text: "商品改价模版",
-    type: 1,
-  },
-];
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");
 const tc = translate("公共模块");
@@ -159,7 +139,27 @@ function getList() {
     query.value.total = res.total;
   });
 }
+const downloadArray = [
+  {
+    text: t.value["商品新增模版"],
+    type: 0,
+  },
+  {
+    text: t.value["商品改价模板"],
+    type: 1,
+  },
+];
 
+const uploadArray = [
+  {
+    text: t.value["商品批量新增"],
+    type: 0,
+  },
+  {
+    text: t.value["商品批量改价"],
+    type: 1,
+  },
+];
 onMounted(() => {
   getList();
 });

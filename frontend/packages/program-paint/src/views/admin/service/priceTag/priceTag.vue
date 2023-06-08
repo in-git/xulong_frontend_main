@@ -247,21 +247,21 @@ const unbindTemplate = async (item: Tag) => {
 };
 const downloadArray = [
   {
-    text: "批量新增模板",
+    text: t.value[' "批量新增模板"'],
     type: 0,
   },
   {
-    text: "批量绑定模板",
+    text: t.value["批量绑定模板"],
     type: 1,
   },
 ];
 const uploadArray = [
   {
-    text: "批量新增",
+    text: t.value["批量新增"],
     type: 0,
   },
   {
-    text: "批量绑定",
+    text: t.value["批量绑定"],
     type: 1,
   },
 ];
@@ -370,8 +370,16 @@ const updateTag = async () => {
  *
  * */
 const resetQuery = () => {
-  query.value.tagCode = "";
   selectedKeys.value = [];
+  query.value = {
+    tagCode: "",
+    pageNum: 1,
+    pageSize: 10,
+    total: 0,
+    isAsc: "asc",
+    orderByColumn: "tag_code",
+    tagResolution: "",
+  };
   getList();
 };
 /**
