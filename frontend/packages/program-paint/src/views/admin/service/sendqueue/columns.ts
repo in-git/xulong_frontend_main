@@ -47,6 +47,11 @@ export const columns: Array<TableColumnData> = [
     title: "包流号",
     dataIndex: "packetSn",
   },
+  {
+    title: "操作",
+    dataIndex: "actions",
+    slotName:'actions'
+  },
   // {
   //   title: "条形码",
   //   dataIndex: "barCode",

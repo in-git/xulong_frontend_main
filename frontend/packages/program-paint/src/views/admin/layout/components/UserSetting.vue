@@ -32,7 +32,7 @@
           field="newPassword"
           label="新密码"
           :rules="[
-            { required: false, message: '', minLength: 4, maxLength: 16 },
+            { required: false, message: '', minLength: 6, maxLength: 16 },
           ]"
         >
           <a-input-password v-model="form.newPassword" />

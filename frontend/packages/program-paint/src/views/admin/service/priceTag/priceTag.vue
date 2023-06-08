@@ -300,7 +300,7 @@ const getResolutions = async () => {
 listStation().then((res) => {
   stationList.value = res.rows.map((item) => {
     return {
-      label: item.stationName,
+      label: item.stationNum,
       value: item.stationId,
     };
   });

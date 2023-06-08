@@ -13,7 +13,7 @@
           :placeholder="t['价签编码']"
         />
         <a-button size="mini" @click="resetQuery" status="danger">
-          {{ tc['重置'] }}
+          {{ tc["重置"] }}
         </a-button>
       </div>
       <div>
@@ -47,6 +47,9 @@
           {{ getQueueStatus(record.status)?.text }}
         </a-tag>
       </template>
+      <template #actions="{ record }">
+        <a-button size="mini" @click="retry(record)" :disabled="record.status!=='4'">重发</a-button>
+      </template>
     </a-table>
   </div>
 </template>
@@ -61,6 +64,7 @@ import { columns } from "./columns";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { getQueueStatus } from "@/data/system/status";
 import { getResult } from "@/utils/form";
+import { reissue } from "@/api/service/sendqueue/sendqueue";
 
 const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
@@ -92,11 +96,18 @@ function pageChange(index: number) {
 
 async function delByIds() {
   const result = await delSendqueue(selectedKeys.value);
-  selectedKeys.value=[]
-  getResult(result, getList, null);
-  selectedKeys.value=[]
+  selectedKeys.value = [];
+  getResult(result, getList, tableData.value);
+  selectedKeys.value = [];
 }
-
+/**
+ * todo:
+ *
+ * */
+const retry = async (item: QueueItem) => {
+  const result = await reissue(item.queueId);
+  getResult(result, getList, tableData.value);
+};
 /**
  * todo:
  *
