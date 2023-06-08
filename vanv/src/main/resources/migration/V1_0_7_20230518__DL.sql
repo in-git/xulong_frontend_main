@@ -14,8 +14,10 @@ ALTER TABLE `ept_store` CHANGE details details varchar(255) DEFAULT '' NULL COMM
 
 -- 基站
 ALTER TABLE `ept_station` ADD  UNIQUE KEY `UK_station_num`(`station_num`) USING BTREE;
+
 -- 价签
 ALTER TABLE `ept_price_tag` MODIFY COLUMN soc int(11) NULL COMMENT '剩余电量';
+ALTER TABLE ept_price_tag MODIFY COLUMN station_id bigint(20) NULL COMMENT '所属基站/网关';
 
 --
 -- Table structure for table `ept_fonts`

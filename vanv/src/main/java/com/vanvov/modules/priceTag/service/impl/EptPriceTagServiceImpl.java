@@ -167,7 +167,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             }
             // 基站
             Long id = mStation.get(t.getStationNum());
-            target.setStationId(id == null ? -1L : id);
+            target.setStationId(id);
 
             String key;
             if (StrUtils.isNewCodeRule(t.getTagCode())) {
