@@ -75,7 +75,7 @@ public class SysTaskJob {
         // 正在更新中状态并且时间比 safe 还早
         tagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.OFF_LINE).lt(EptPriceTag::getLastOnlineTime, safe).update();
         // 当前为在线状态并且时间比 safe 还早
-        stationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.OFF_LINE).lt(EptStation::getUpdateTime, safe).eq(EptStation::getStatus, OnlineStatus.ON_LINE).update();
+        // stationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.OFF_LINE).lt(EptStation::getUpdateTime, safe).eq(EptStation::getStatus, OnlineStatus.ON_LINE).update();
     }
 
     /**
