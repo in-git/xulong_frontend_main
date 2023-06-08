@@ -107,7 +107,7 @@ public class EptSendQueueController {
         if (!iEptSendQueueService.removeByIds(Arrays.asList(queueIds))) {
             throw new CustomI18nException();
         }
-        return "queue deleted" + Arrays.asList(queueIds);
+        return "SUCCESS";
     }
 
     /**

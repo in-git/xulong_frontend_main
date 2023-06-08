@@ -247,7 +247,7 @@ const unbindTemplate = async (item: Tag) => {
 };
 const downloadArray = [
   {
-    text: t.value[' "批量新增模板"'],
+    text: t.value["批量新增模板"],
     type: 0,
   },
   {
