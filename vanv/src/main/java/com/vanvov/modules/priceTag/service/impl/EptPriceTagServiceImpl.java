@@ -141,7 +141,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         if (!lambdaUpdate().set(EptPriceTag::getGoodsId, vo.getGoodsId()).set(EptPriceTag::getTemplateId, vo.getTemplateId()).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, vo.getTagId()).update()) {
             throw new CustomI18nException("tag.goods.bind.failed");
         }
-        iModuleService.renderBachBind(vo.getTagId());
+        iModuleService.renderBachBind(null, vo.getTagId());
     }
 
     @Override
@@ -234,7 +234,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             return null;
         }).filter(Objects::nonNull).distinct().toArray(Long[]::new);
 
-        iModuleService.renderBachBind(tags);
+        iModuleService.renderBachBind(null, tags);
 
         return tags.length;
     }

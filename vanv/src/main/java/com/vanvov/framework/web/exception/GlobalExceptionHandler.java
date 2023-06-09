@@ -12,6 +12,7 @@ import com.vanvov.common.exception.user.UserException;
 import com.vanvov.common.exception.user.UserPasswordNotMatchException;
 import com.vanvov.common.utils.MessageUtils;
 import org.mybatis.spring.MyBatisSystemException;
+import org.quartz.SchedulerException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.InvalidPropertyException;
@@ -192,6 +193,10 @@ public class GlobalExceptionHandler {
             return rep;
         }
 
+        if (e instanceof SchedulerException) {
+            rep.put("msg", "Timer execute error");
+            return rep;
+        }
         // 未知
         rep.put("msg", MessageUtils.message("sys.unknown.error"));
         return rep;

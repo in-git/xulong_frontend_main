@@ -15,7 +15,7 @@ import com.vanvov.common.enums.BusinessType;
 import ${packageName}.vo.${ClassName}Vo;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.service.I${ClassName}Service;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
@@ -66,7 +66,7 @@ public class ${ClassName}Controller {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("${functionName}数据导出失败");
+            throw new CustomI18nException("data.output.error");
         }
     }
 
@@ -79,7 +79,7 @@ public class ${ClassName}Controller {
     public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("${pkColumn.javaField}") ${pkColumn.javaType} ${pkColumn.javaField}) {
         ${ClassName} obj = i${ClassName}Service.getById(${pkColumn.javaField});
         if (obj == null) {
-            throw new CustomException("没有查询到与[" + ${pkColumn.javaField} +"]相关的${functionName}");
+            throw new CustomI18nException("data.queue.empty", id);
         }
         return obj;
     }
@@ -92,7 +92,7 @@ public class ${ClassName}Controller {
     @PostMapping
     public Object add(@RequestBody ${ClassName}Vo vo) {
         if (!i${ClassName}Service.addVo(vo,${ClassName}. class)){
-            throw new CustomException("${functionName}添加失败");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -105,7 +105,7 @@ public class ${ClassName}Controller {
     @PutMapping
     public Object edit(@RequestBody ${ClassName}Vo vo) {
         if (!i${ClassName}Service.editVo(vo,${ClassName}. class)){
-            throw new CustomException("${functionName}修改失败");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -118,8 +118,8 @@ public class ${ClassName}Controller {
     @DeleteMapping("/{${pkColumn.javaField}s}")
     public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable ${pkColumn.javaType}[] ${pkColumn.javaField}s) {
         if (!i${ClassName}Service.removeByIds(Arrays.asList(${pkColumn.javaField}s))) {
-            throw new CustomException("${functionName}删除失败");
+            throw new CustomI18nException();
         }
-        return "${functionName}删除成功";
+        return "SUCCESS";
     }
 }

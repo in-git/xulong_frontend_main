@@ -123,7 +123,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             // 模版绑定的价签
             List<EptPriceTag> tags = iModuleService.relationTagList(EptPriceTag::getTemplateId, id);
             // 执行下发操作
-            iModuleService.renderTemplate(id, tags);
+            iModuleService.renderTemplate(id, tags, null);
         }, 500, TimeUnit.MILLISECONDS);
         return template;
     }
