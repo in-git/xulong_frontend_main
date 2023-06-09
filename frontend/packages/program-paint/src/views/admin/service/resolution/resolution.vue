@@ -33,9 +33,11 @@
       </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-button size="mini" @click="editItem(record)"> {{ tc['编辑'] }} </a-button>
+          <a-button size="mini" @click="editItem(record)">
+            {{ tc["编辑"] }}
+          </a-button>
           <InDelete size="mini" @ok="delByIds(record.resolutionId)">
-            {{ tc['删除'] }}
+            {{ tc["删除"] }}
           </InDelete>
         </div>
       </template>
@@ -61,6 +63,13 @@
           <a-input-number :max="2000" v-model="formModal.height" :min="50" />
         </a-form-item>
         <a-form-item
+          :rules="{ required: true, maxLength: 2, message: tc['校验失败'] }"
+          field="code"
+          :label="t['Code']"
+        >
+          <a-input max-length="2" :max="2000" v-model="formModal.code" :min="50" />
+        </a-form-item>
+        <a-form-item
           field="dpi"
           :rules="{ required: true, message: tc['校验失败'] }"
           label="DPI"
@@ -80,7 +89,7 @@
           />
         </a-form-item>
         <a-form-item
-          field="scale"
+          field="toRotate"
           :label="t['旋转']"
           :rules="{ required: true, message: tc['校验失败'] }"
         >
@@ -89,11 +98,7 @@
             v-model="formModal.toRotate"
           ></a-select>
         </a-form-item>
-        <a-form-item
-          field="scale"
-          :label="t['描述']"
-          :rules="{ required: true, message: tc['校验失败'] }"
-        >
+        <a-form-item field="description" :label="t['描述']">
           <a-input
             v-model="formModal.description"
             :max="40"

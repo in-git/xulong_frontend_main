@@ -4,6 +4,7 @@ export default [
   { title: "描述", dataIndex: "description" },
   { title: "DPI", dataIndex: "dpi" },
   { title: "缩放", dataIndex: "scale" },
+  { title: "Code", dataIndex: "code" },
   { title: "旋转", dataIndex: "toRotate" },
   { title: "ID", dataIndex: "resolutionId" },
   { title: "操作", dataIndex: "optional" },

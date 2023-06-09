@@ -48,7 +48,7 @@ export class Interceptors {
             消息: res.msg,
           };
           Message.warning(res.msg);
-          setHttpWarning("请求错误", report);
+          // setHttpWarning("请求错误", report);
         }
         /* 成功返回 */
         if (res.code !== 200) {
@@ -64,8 +64,6 @@ export class Interceptors {
           const refresh_token = headers["refresh-token"];
           if (token && refresh_token) {
           }
-
-
           return res;
         }
       },

@@ -5,7 +5,6 @@ import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
 import directives from "./directives/index";
 import MyComponents from "@/components/index";
 import plugins from "./plugins";
-import { setCommand } from "./plugins/command";
 import router from "./router/index";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import ArcoVue from "@arco-design/web-vue/es/arco-vue";
@@ -19,9 +18,9 @@ import "@/api/service/index";
 const pinia = createPinia();
 var app = createApp(App);
 /* 全局错误 */
-app.config.errorHandler = (err: any) => {
-  setCommand(err);
-};
+// app.config.errorHandler = (err: any) => {
+//   setCommand(err);
+// };
 
 pinia.use(piniaPluginPersistedstate);
 

@@ -1,4 +1,4 @@
-import translate from '@/hook/useTranslate';
+import translate from "@/hook/useTranslate";
 import { ref } from "vue";
 const t = translate("尺寸管理");
 const formData = {
@@ -11,6 +11,7 @@ const formData = {
   mode: "0",
   scale: 1,
   toRotate: 1,
+  code: "",
 };
 export const formModal = ref(formData);
 export const resetForm = () => {
