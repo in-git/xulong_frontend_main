@@ -52,6 +52,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.*;
@@ -436,7 +437,7 @@ public class ModuleServiceImpl implements IModuleService {
      * @param tags 价签列表
      */
     @Override
-    public Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags) {
+    public Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags, Map<String, String> fields) {
         if (tags == null || tags.size() == 0) return new HashMap<>();
         // 查询商品
         Long[] gList = tags.stream().map(EptPriceTag::getGoodsId).filter(Objects::nonNull).toArray(Long[]::new);
@@ -469,8 +470,18 @@ public class ModuleServiceImpl implements IModuleService {
             for (String t : strings) {
                 // 方法名
                 String method = String.format("get%s%s", t.toUpperCase().charAt(0), t.substring(1));
+                // 值
+                Object value = ReflectUtil.invoke(eptGoods, method);
                 // 赋值
-                obj.put(t, ReflectUtil.invoke(eptGoods, method));
+                if (fields.containsKey(t) && StrUtils.isFloat(value)) {
+                    if ("1.00".equals(value)) {
+                        obj.put(t, value);
+                    } else {
+                        obj.put(t, new BigDecimal(value.toString()).multiply(new BigDecimal(fields.get(t))).setScale(2, RoundingMode.UP));
+                    }
+                } else {
+                    obj.put(t, value);
+                }
             }
             Map<Long, String> eptGoodsExpands = mExpands.get(eptGoods.getGoodsId());
             // 此商品扩展属性有值
@@ -529,7 +540,7 @@ public class ModuleServiceImpl implements IModuleService {
      */
     @SneakyThrows
     @Override
-    public void renderTemplate(Long id, List<EptPriceTag> tags) {
+    public void renderTemplate(Long id, List<EptPriceTag> tags, final Map<String, String> fields) {
         if (tags.size() == 0) {
             log.info("未绑定任何价签：{}", id);
             return;
@@ -547,7 +558,7 @@ public class ModuleServiceImpl implements IModuleService {
             log.warn("模版中没有有效的组件: {}", jo);
             return;
         }
-        Map<Long, Map<String, Object>> mGoods = relationGoodsList(tags);
+        Map<Long, Map<String, Object>> mGoods = relationGoodsList(tags, fields == null ? new HashMap<>() : fields);
         // 公共组件
         List<EptAttribute> attributes = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
         List<EptTemplateBytes> bytes = ImageDrawUtils.drawElements(attributes, 1920, stage.getDeviceColor());
@@ -630,7 +641,7 @@ public class ModuleServiceImpl implements IModuleService {
      * @param id 价签ID
      */
     @Override
-    public void renderBachBind(Long... id) {
+    public void renderBachBind(final Map<String, String> fields, Long... id) {
         if (id == null || id.length == 0) {
             log.warn("BIND RENDER ERROR，NOT ANY ID NEED RENDER.");
             return;
@@ -645,7 +656,7 @@ public class ModuleServiceImpl implements IModuleService {
                 return;
             }
             // 并行渲染
-            tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId)).entrySet().parallelStream().forEach(t -> renderTemplate(t.getKey(), t.getValue()));
+            tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId)).entrySet().parallelStream().forEach(t -> renderTemplate(t.getKey(), t.getValue(), fields));
         }, 500, TimeUnit.MILLISECONDS);
     }
 }

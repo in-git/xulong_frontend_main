@@ -51,7 +51,7 @@ public class EptSaasMapController {
      * 查询平台注册信息
      */
     @ApiOperation("查询平台注册信息")
-    //@PreAuthorize("@ss.hasPermi('saas:map:list')")
+    @PreAuthorize("@ss.hasPermi('saas:map:list')")
     @GetMapping("/list")
     public Object list(EptSaasMapVo param) {
         return iEptSaasMapService.mListPage(param);

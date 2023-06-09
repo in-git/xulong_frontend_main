@@ -159,7 +159,7 @@ public class EptGoodsController {
         }
         // 下发关联的价签
         Long[] tags = iModuleService.relationTagList(EptPriceTag::getGoodsId, vo.getGoodsId()).stream().map(EptPriceTag::getTagId).filter(Objects::nonNull).toArray(Long[]::new);
-        iModuleService.renderBachBind(tags);
+        iModuleService.renderBachBind(null, tags);
         return vo;
     }
 

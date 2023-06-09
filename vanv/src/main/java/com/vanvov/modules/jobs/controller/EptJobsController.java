@@ -6,9 +6,11 @@ import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.jobs.domain.EptJobs;
 import com.vanvov.modules.jobs.service.IEptJobsService;
 import com.vanvov.modules.jobs.vo.EptJobsVo;
+import com.vanvov.quartz.task.QuartzJobs;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import org.quartz.SchedulerException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -34,6 +36,7 @@ import java.util.UUID;
 @RequestMapping("/jobs/jobs")
 public class EptJobsController {
     private final IEptJobsService iEptJobsService;
+    private final QuartzJobs quartzJobs;
 
     /**
      * 查询计划任务
@@ -85,10 +88,12 @@ public class EptJobsController {
     @ApiOperation("新增计划任务")
     @PreAuthorize("@ss.hasPermi('jobs:jobs:add')")
     @PostMapping
-    public Object add(@RequestBody EptJobsVo vo) {
+    public Object add(@RequestBody EptJobsVo vo) throws SchedulerException {
+        vo.setDetails(iEptJobsService.flatFields(vo));
         if (!iEptJobsService.addVo(vo, EptJobs.class)) {
             throw new CustomI18nException();
         }
+        quartzJobs.join(vo);
         return vo;
     }
 
@@ -98,10 +103,12 @@ public class EptJobsController {
     @ApiOperation("修改计划任务")
     @PreAuthorize("@ss.hasPermi('jobs:jobs:edit')")
     @PutMapping
-    public Object edit(@RequestBody EptJobsVo vo) {
+    public Object edit(@RequestBody EptJobsVo vo) throws SchedulerException {
+        vo.setDetails(iEptJobsService.flatFields(vo));
         if (!iEptJobsService.editVo(vo, EptJobs.class)) {
             throw new CustomI18nException();
         }
+        quartzJobs.join(vo);
         return vo;
     }
 
@@ -111,10 +118,13 @@ public class EptJobsController {
     @ApiOperation("删除计划任务")
     @PreAuthorize("@ss.hasPermi('jobs:jobs:remove')")
     @DeleteMapping("/{ids}")
-    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) throws SchedulerException {
+        List<EptJobs> eptJobs = iEptJobsService.listByIds(Arrays.asList(ids));
         if (!iEptJobsService.removeByIds(Arrays.asList(ids))) {
             throw new CustomI18nException();
         }
+        // 移除计划任务
+        quartzJobs.remove(eptJobs.toArray(EptJobs[]::new));
         return "SUCCESS";
     }
 }

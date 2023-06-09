@@ -144,7 +144,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
             count++;
         }
-        iModuleService.renderBachBind(tags.toArray(Long[]::new));
+        iModuleService.renderBachBind(null, tags.toArray(Long[]::new));
 
         String message = failure.toString();
         message = message.length() > 0 ? message.substring(0, message.length() - 1) : "";
@@ -368,7 +368,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 tags.addAll(iModuleService.relationTagList(EptPriceTag::getGoodsId, t.getGoodsId()).stream().map(EptPriceTag::getTagId).filter(Objects::nonNull).collect(Collectors.toList()));
             }
         }
-        iModuleService.renderBachBind(tags.toArray(Long[]::new));
+        iModuleService.renderBachBind(null, tags.toArray(Long[]::new));
         res.put("msg", strings);
         res.put("suc", voList);
         return res;

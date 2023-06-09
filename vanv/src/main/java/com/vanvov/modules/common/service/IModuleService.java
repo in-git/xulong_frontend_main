@@ -87,9 +87,10 @@ public interface IModuleService {
     /**
      * 根据价签查询商品
      *
-     * @param tags 价签列表
+     * @param tags   价签列表
+     * @param fields 变价属性
      */
-    Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags);
+    Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags, Map<String, String> fields);
 
     /**
      * 渲染
@@ -100,14 +101,16 @@ public interface IModuleService {
     <T> T render(EptTemplateJson jo, Function<BufferedImage, T> func);
 
     /**
-     * @param id   模版ID
-     * @param tags 价签
+     * @param id     模版ID
+     * @param tags   价签
+     * @param fields 变价属性
      */
-    void renderTemplate(Long id, List<EptPriceTag> tags);
+    void renderTemplate(Long id, List<EptPriceTag> tags, Map<String, String> fields);
 
     /**
-     * @param id 价签ID
+     * @param fields 变价属性
+     * @param id     价签ID
      */
-    void renderBachBind(Long... id);
+    void renderBachBind(Map<String, String> fields, Long... id);
 
 }
