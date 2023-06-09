@@ -199,7 +199,7 @@ public class EptFirmwareController {
             throw new CustomI18nException("firmware.size.not.match");
         }
         // 固件版本
-        String version = strings[2];
+        String version = strings[strings.length - 1];
         EptFirmware firmware = iEptFirmwareService.lambdaQuery().eq(EptFirmware::getFwVersion, version).eq(EptFirmware::getResolutionId, id).oneOpt().orElse(new EptFirmware());
         // 读取后缀
         String format = Optional.ofNullable(FileUtils.suffixName(filename)).orElse("bin");
