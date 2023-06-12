@@ -22,7 +22,7 @@
         </a-button>
       </div>
       <div class="flex gc-4">
-        <a-button @click="mode = !mode" size="mini"> <IconSwap /> </a-button>
+        <a-button @click="mode = !mode" size="mini"> 卡片布局 </a-button>
         <GlobalUpload
           url="/priceTag/priceTag/xlsx"
           :download-array="downloadArray"
@@ -66,7 +66,10 @@
           :preview="false"
           width="100"
           height="45"
-        ></a-image>
+          alt="没有图片"
+          @error="onError(record)"
+        >
+        </a-image>
       </template>
       <template #rssi="{ record }">
         <a-progress :percent="record.rssi / 100" size="small"></a-progress>
@@ -218,7 +221,7 @@ import { getBindMode, isOnline } from "@/data/system/status";
 import Upgrade from "./upgrade.vue";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { camelToUnderline } from "@/utils/reg";
-import { copyText } from "@/utils/utils";
+import { copyText, importAssets, importImage } from "@/utils/utils";
 import Dispatch from "../device/dispatch.vue";
 import { form as deviceForm } from "../device/form";
 import Device from "../device/device.vue";
@@ -265,7 +268,13 @@ const uploadArray = [
     type: 1,
   },
 ];
-
+/**
+ * todo:
+ *
+ * */
+const onError = (item: Tag) => {
+  item.imgSrc = importAssets("image/error.png");
+};
 const { rowSelection, selectedKeys, comTableConfig, loading } =
   useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);

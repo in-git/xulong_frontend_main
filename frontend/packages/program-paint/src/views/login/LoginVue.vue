@@ -1,8 +1,11 @@
 <template>
-  <div class="login-container flex flex-s">
+  <div class="login-container flex flex-d">
+    <div class="background"></div>
     <div class="login-form flex-1 flex flex-s">
       <div class="form">
-        <h3 class="text-bold text-36 mb-4">ESL Management</h3>
+        <h3 class="text-bold text-36 mb-4" style="color: #030303">
+          ESL Management
+        </h3>
 
         <a-divider></a-divider>
 
@@ -15,7 +18,7 @@
         >
           <a-form-item
             field="username"
-            label="Username"
+            label="Username/用户名"
             :rules="[{ required: true, message: '' }]"
           >
             <a-input v-model="formState.username" />
@@ -23,7 +26,7 @@
 
           <a-form-item
             name="password"
-            label="Password"
+            label="Password/密码"
             :rules="[{ required: true, message: '' }]"
           >
             <a-input-password v-model="formState.password" />
@@ -31,12 +34,12 @@
           <a-divider />
           <div>
             <a-button
-              style="background-color: #111; color: white"
+              style="background-color: #030303; color: white"
               long
               html-type="submit"
               :loading="loading"
             >
-            Login
+              Login
             </a-button>
           </div>
         </a-form>
@@ -54,7 +57,7 @@ import {
   setToken,
   setUserInfo,
 } from "@/store/modules/user/utils";
-import { Message } from '@arco-design/web-vue';
+import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
 import { onMounted, reactive } from "vue";
 import { useRouter } from "vue-router";
@@ -72,7 +75,7 @@ const formState = reactive<FormState>({
   password: "430490",
   remember: true,
 });
-const onFinish = async (values: any) => {
+const onFinish = async () => {
   loading.value = true;
   let result = await login(formState.username, formState.password);
 
@@ -111,32 +114,35 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
+.background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  background: url("../../assets/image/background.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: brightness(90%);
+}
 .login-container {
   width: 100vw;
   height: 100vh;
   position: relative;
-  background-color: #f8f8f8;
+
   .login-form {
-    background-color: white;
-    width: 600px;
-    height: 500px;
+    background-color: #ffffffc9;
+    backdrop-filter: blur(1px);
+    width: 500px;
+    height: 400px;
     position: absolute;
     margin: auto;
-    box-shadow: 0 0 25px rgba(128, 128, 128, 0.185);
+    box-shadow: 0 0 25px #80808085;
     border-radius: 12px;
+    margin-right: 100px;
   }
   .form {
     width: 400px;
-  }
-
-  .tips {
-    position: absolute;
-    bottom: 0;
-    background-color: #222;
-    color: white;
-    width: 100%;
-    line-height: 36px;
-    padding: 0 24px;
   }
 }
 </style>

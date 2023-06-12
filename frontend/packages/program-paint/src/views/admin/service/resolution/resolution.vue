@@ -16,11 +16,12 @@
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
+      @page-size-change="pageSizeChange"
       row-key="resolutionId"
       :pagination="{
-        pageSize: tableConfig.pageSize,
-        total: tableConfig.total,
-        current: tableConfig.current,
+        pageSize: query.pageSize,
+        total: query.total,
+        current: query.pageNum,
         showJumper: true,
         showPageSize: true,
         showTotal: true,
@@ -67,7 +68,12 @@
           field="code"
           :label="t['Code']"
         >
-          <a-input max-length="2" :max="2000" v-model="formModal.code" :min="50" />
+          <a-input
+            :max-length="2"
+            :max="2000"
+            v-model="formModal.code"
+            :min="50"
+          />
         </a-form-item>
         <a-form-item
           field="dpi"
@@ -130,19 +136,24 @@ import { getResult } from "@/utils/form";
 import { formModal, resetForm, rotateOptions } from "./form";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { filterBoolean } from "@/utils/utils";
-const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
+const { rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
 const t = translate("尺寸管理");
 const tc = translate("公共模块");
 const tableData = ref([] as Array<IResolution>);
 const watchColumn = useTranslateTable("尺寸管理", columns);
+const query = ref({
+  pageSize: 10,
+  pageNum: 1,
+  total: 0,
+});
 function getList() {
   listResolution({
-    pageNum: tableConfig.value.current,
-    pageSize: tableConfig.value.pageSize,
+    pageNum: query.value.pageNum,
+    pageSize: query.value.pageSize,
   }).then((res) => {
     tableData.value = res.rows;
-    tableConfig.value.total = res.total;
+    query.value.total = res.total;
   });
 }
 
@@ -150,17 +161,12 @@ onMounted(() => {
   getList();
 });
 function pageChange(index: number) {
-  tableConfig.value.current = index;
+  query.value.pageNum = index;
   getList();
 }
 
 async function delByIds(id: string) {
-  let ids = [];
-  if (id) {
-    ids = [id];
-  } else {
-    ids = selectedKeys.value;
-  }
+  let ids = id ? [id] : selectedKeys.value;
   const result = await delResolution(ids);
   getResult(result, getList, formModal.value);
   selectedKeys.value = [];
@@ -181,7 +187,9 @@ const save = async (val: any) => {
     getResult(result, getList, formModal.value);
   }
 };
-
+const pageSizeChange = (size:number)=>{
+  query.value.pageSize=size
+}
 /**
  * todo: 新增一项
  *

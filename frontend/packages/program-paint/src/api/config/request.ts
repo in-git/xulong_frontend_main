@@ -1,5 +1,9 @@
 // 首先引入axios和上一步封装的cookie方法
-import { clearToken, deleteUserInfo, getToken } from "@/store/modules/user/utils";
+import {
+  clearToken,
+  deleteUserInfo,
+  getToken,
+} from "@/store/modules/user/utils";
 import axios, { AxiosInstance } from "axios";
 import { setHttpWarning } from "@/plugins/http-warning";
 import { showLogin } from "@/views/paint/layout/bus";
@@ -68,8 +72,10 @@ export class Interceptors {
         }
       },
       (error) => {
-
-        if (error.message === "Request failed with status code 500") {
+        console.log(error);
+        if (error.message === "Network Error") {
+          // clearToken()
+          // window.location.href = "/";
           return;
         }
         let code = -110;
@@ -77,6 +83,8 @@ export class Interceptors {
           code = error.response.status;
           // 登陆过期
           if (code === 401 || code === -3) {
+            deleteUserInfo();
+            window.location.href = "/";
           }
         } else {
           // let report = {

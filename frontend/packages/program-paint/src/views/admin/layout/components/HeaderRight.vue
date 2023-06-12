@@ -1,5 +1,14 @@
 <template>
   <div class="flex gc-8 align-center">
+    <a-dropdown>
+      <a-button size="mini">切换主题 <icon-caret-down /> </a-button>
+      <template #content>
+        <div style="width: 80px">
+          <a-doption @click="setTheme('light')">明亮</a-doption>
+          <a-doption @click="setTheme('dark')">暗黑</a-doption>
+        </div>
+      </template>
+    </a-dropdown>
     <a-popover position="br" trigger="click">
       <a-button size="mini"> 翻译/Translate <icon-caret-down /> </a-button>
       <template #content>
@@ -44,7 +53,7 @@
         <a-doption @click="logout">{{ t["退出登录"] }}</a-doption>
       </template>
     </a-dropdown>
-    <user-setting/>
+    <user-setting />
   </div>
 </template>
 
@@ -59,7 +68,7 @@ import { updateFile } from "@/api/service/utils";
 import { Message } from "@arco-design/web-vue";
 import { onBeforeMount } from "vue";
 import { showUserModal } from "./bus";
-import UserSetting from './UserSetting.vue';
+import UserSetting from "./UserSetting.vue";
 const userInfo = getUserInfo();
 const router = useRouter();
 const t = translate("系统主页");
@@ -90,6 +99,15 @@ const updateTranslationFile = async () => {
     Message.warning(res.data.msg);
   }
 };
+
+/**
+ * todo:切换主题
+ *
+ * */
+const setTheme = (theme: string) => {
+  document.body.setAttribute("arco-theme", theme || "dark");
+};
+
 onBeforeMount(async () => {
   langList.value = await getLangList();
 });

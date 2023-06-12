@@ -8,7 +8,6 @@
       >
         <a-input
           allow-clear
-          :max-length="18"
           v-model="form.goodsName"
           show-word-limit
         />

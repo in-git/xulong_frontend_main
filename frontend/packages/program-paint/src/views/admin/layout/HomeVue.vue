@@ -14,8 +14,8 @@
         <IconCaretLeft v-else></IconCaretLeft>
       </template>
     </a-layout-sider>
-    <a-layout class="mx-4">
-      <a-layout-header class="px-16 border-bottom layout-header">
+    <a-layout>
+      <a-layout-header class="px-16 layout-header">
         <div class="flex justify-between align-center">
           <div class="flex flex-s gc-4">
             <icon-menu-fold
@@ -91,8 +91,8 @@ onMounted(() => {
 watch(
   router.currentRoute,
   () => {
-    const componentName:any = router.currentRoute.value.query.module;
-    if(!componentName)return
+    const componentName: any = router.currentRoute.value.query.module;
+    if (!componentName) return;
     realComponent.value = markRaw(components[componentName]);
   },
   {
@@ -106,8 +106,8 @@ watch(
   background: var(--color-fill-2);
   border: 1px solid var(--color-border);
   .layout-header {
-    background-color: #343434 !important;
-    color: white;
+    // background-color: #232324 !important;
+    // color: white;
     position: sticky;
     top: 0;
     z-index: 100;
