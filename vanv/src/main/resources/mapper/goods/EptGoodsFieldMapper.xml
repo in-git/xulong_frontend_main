@@ -40,6 +40,14 @@
             <if test="ew.status != null  and ew.status != ''">
                 and status = #{ew.status}
             </if>
+            <choose>
+                <when test="ew.deptId == null">
+                    and dept_id = 0
+                </when>
+                <otherwise>
+                    and dept_id = #{ew.deptId}
+                </otherwise>
+            </choose>
         </where>
         <if test="ew.orderByColumn!=null">
             order by ${ew.orderByColumn}

@@ -28,21 +28,17 @@
             <if test="ew.type != null  and ew.type != ''">
                 and type = #{ew.type}
             </if>
-            <if test="ew.start != null ">
-                and start = #{ew.start}
-            </if>
-            <if test="ew.stop != null ">
-                and stop = #{ew.stop}
-            </if>
-            <if test="ew.details != null  and ew.details != ''">
-                and details = #{ew.details}
-            </if>
-            <if test="ew.status != null  and ew.status != ''">
+            <if test="ew.status != null">
                 and status = #{ew.status}
             </if>
-            <if test="ew.deptId != null ">
-                and dept_id = #{ew.deptId}
-            </if>
+            <choose>
+                <when test="ew.deptId == null">
+                    and dept_id = 0
+                </when>
+                <otherwise>
+                    and dept_id = #{ew.deptId}
+                </otherwise>
+            </choose>
         </where>
         <if test="ew.orderByColumn!=null">
             order by ${ew.orderByColumn}

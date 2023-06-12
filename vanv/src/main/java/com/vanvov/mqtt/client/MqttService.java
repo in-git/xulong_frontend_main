@@ -1,6 +1,11 @@
 package com.vanvov.mqtt.client;
 
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.serializer.SerializerFeature;
+import com.vanvov.modules.common.mqtt.topic.NoticeGwPush;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.station.domain.EptStation;
+import com.vanvov.modules.station.service.IEptStationService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.paho.client.mqttv3.MqttException;
@@ -17,6 +22,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class MqttService {
     private final MqttProperties properties;
+    private final IEptStationService iEptStationService;
     private volatile AnnularContainer<ESLMqttClient> container;
 
     /**
@@ -59,6 +65,12 @@ public class MqttService {
      */
     public final void init() {
         initMQTT(properties.getClients(), "初始化");
+        // 通知基站上报消息
+        iEptStationService.lambdaQuery().select(EptStation::getStationNum).isNotNull(EptStation::getStationNum).list().stream().map(t -> {
+            NoticeGwPush topic = new NoticeGwPush();
+            topic.setStationNum(t.getStationNum());
+            return topic;
+        }).forEach(topic -> send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue)));
     }
 
     /**

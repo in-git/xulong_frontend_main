@@ -65,9 +65,9 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
             return;
         }
         Long id = station.getStationId();
-        // 更新基站信号范围内价签个数
+        // 更新基站信号范围内价签个数与基站的状态
         long range = object.getTags().stream().map(MQPriceTagInfo.TagInfo::getTagCode).distinct().count();
-        stationService.lambdaUpdate().set(EptStation::getRangeTag, range).eq(EptStation::getStationId, id).update();
+        stationService.lambdaUpdate().set(EptStation::getRangeTag, range).set(EptStation::getStatus, OnlineStatus.ON_LINE).eq(EptStation::getStationId, id).update();
         // 处理数据
         handler(station, object.getTags());
     }
