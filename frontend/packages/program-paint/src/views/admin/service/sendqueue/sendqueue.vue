@@ -7,8 +7,8 @@
           search-button
           size="mini"
           v-model="query.tagCode"
-          @click="getList"
-          @keydown.enter="getList"
+          @click="search"
+          @keydown.enter="search"
           :button-text="tc['搜索']"
           :placeholder="t['价签编码']"
         />
@@ -49,7 +49,12 @@
         </a-tag>
       </template>
       <template #actions="{ record }">
-        <a-button size="mini" @click="retry(record)" :disabled="record.status!=='4'">{{t['重新下发']}}</a-button>
+        <a-button
+          size="mini"
+          @click="retry(record)"
+          :disabled="record.status !== '4'"
+          >{{ t["重新下发"] }}</a-button
+        >
       </template>
     </a-table>
   </div>
@@ -74,7 +79,7 @@ const tc = translate("公共模块");
 
 /* 翻译后的表格列 */
 const watchColumn = useTranslateTable("下发队列", columns);
-const query = ref<{[key:string]:any}>({
+const query = ref<{ [key: string]: any }>({
   tagCode: "",
   pageNum: 1,
   pageSize: 10,
@@ -131,6 +136,11 @@ const filterChange = (dataIndex: string, filteredValues: string[]) => {
 };
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
+  getList();
+};
+
+const search = () => {
+  query.value.pageNum = 1;
   getList();
 };
 </script>

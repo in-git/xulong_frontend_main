@@ -9,8 +9,8 @@
           v-model="query.fieldName"
           search-button
           size="mini"
-          @search="getList"
-          @keydown.enter="getList"
+          @search="search"
+          @keydown.enter="search"
           :button-text="tc['搜索']"
         ></a-input-search>
         <a-button size="mini" status="danger" @click="resetQuery">
@@ -239,6 +239,10 @@ const resetQuery = () => {
   };
   selectedKeys.value = [];
   getList()
+};
+const search = () => {
+  query.value.pageNum = 1;
+  getList();
 };
 /**
  * todo: 编辑

@@ -11,8 +11,8 @@
           size="mini"
           search-button
           v-model="query.goodsName"
-          @search="getList"
-          @keydown.enter="getList"
+          @search="search"
+          @keydown.enter="search"
           :button-text="tc['搜索']"
         />
 
@@ -235,7 +235,10 @@ const refresh = () => {
   };
   getList();
 };
-
+const search = () => {
+  query.value.pageNum = 1;
+  getList();
+};
 const download = async () => {};
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;

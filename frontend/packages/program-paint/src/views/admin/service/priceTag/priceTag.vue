@@ -10,12 +10,12 @@
       <div class="flex align-center gc-4">
         <a-input-search
           v-model="query.tagCode"
-          @search="getList"
+          @search="search"
           search-button
           :placeholder="t['请输入价签编码']"
           size="mini"
           :button-text="tc['搜索']"
-          @keydown.enter="getList"
+          @keydown.enter="search"
         ></a-input-search>
 
         <a-button size="mini" status="danger" @click="resetQuery">
@@ -317,6 +317,10 @@ listStation().then((res) => {
     };
   });
 });
+const search = () => {
+  query.value.pageNum = 1;
+  getList();
+};
 /* 获取价签列表 */
 async function getList() {
   loading.value = true;

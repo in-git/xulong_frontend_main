@@ -11,8 +11,8 @@
           size="mini"
           v-model="query.templateName"
           search-button
-          @keydown.enter="getList"
-          @search="getList"
+          @keydown.enter="search"
+          @search="search"
           :button-text="t['搜索']"
           :placeholder="t['请输入模板名称']"
         ></a-input-search>
@@ -240,5 +240,9 @@ const getList = () => {
     query.value.total = res.total;
     tableData.value = res.rows;
   });
+};
+const search = () => {
+  query.value.pageNum = 1;
+  getList();
 };
 </script>
