@@ -12,6 +12,7 @@ import com.vanvov.modules.jobs.mapper.EptJobsMapper;
 import com.vanvov.modules.jobs.vo.EptJobsVo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.quartz.jobs.InvokeQuartzJob;
+import com.vanvov.quartz.util.CronUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.quartz.*;
@@ -130,12 +131,20 @@ public class QuartzJobs {
         }
         // 定时器表达式
         corn = corn + corn(type, strings);
-        log.info("定时器表达式 {}", corn);
-        CronTrigger trigger = builder.withSchedule(CronScheduleBuilder.cronSchedule(corn)).build();
-        scheduler.scheduleJob(detail, trigger);
-        // 暂停任务
-        if (jobs.getStatus().equals("1")) {
-            scheduler.pauseJob(JobKey.jobKey(name, group));
+        if (CronUtils.isValid(corn)) {
+            Date date = CronUtils.getNextExecution(corn);
+            if (date == null) {
+                log.info("已过期的表达式 {}", corn);
+                return;
+            }
+            CronTrigger trigger = builder.withSchedule(CronScheduleBuilder.cronSchedule(corn)).build();
+            scheduler.scheduleJob(detail, trigger);
+            // 暂停任务
+            if (jobs.getStatus().equals("1")) {
+                scheduler.pauseJob(JobKey.jobKey(name, group));
+            }
+        } else {
+            log.info("无效的表达式 {}", corn);
         }
     }
 
