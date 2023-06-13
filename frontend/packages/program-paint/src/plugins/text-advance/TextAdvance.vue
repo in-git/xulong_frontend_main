@@ -49,7 +49,8 @@ const t = translate("模板模块");
   }
 
   .type-content {
-    background-color: #f8f8f8;
+    color: var(--color-text-1);
+    background: var(--color-bg-3);
     min-height: 200px;
     .tab-content {
       height: calc(100% - 30px);

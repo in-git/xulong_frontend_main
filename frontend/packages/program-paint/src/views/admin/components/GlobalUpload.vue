@@ -1,7 +1,7 @@
 <template>
   <a-dropdown :popup-max-height="false">
     <a-button size="mini" type="secondary">
-      批量操作 <IconCaretDown />
+      {{  t['批量操作'] }} <IconCaretDown />
     </a-button>
     <template #content>
       <a-doption v-for="item in downloadArray" :key="item.type">
@@ -21,9 +21,11 @@
 
 <script setup lang="ts">
 import { fileTemplate, updateFile } from "@/api/service/utils";
+import translate from '@/hook/useTranslate';
 import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
 
+const t = translate("公共模块")
 interface Config {
   type: string | number;
   text: string;

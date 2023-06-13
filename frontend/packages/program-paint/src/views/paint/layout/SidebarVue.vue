@@ -23,10 +23,11 @@ const t = translate("模板模块");
 
 <style lang="scss" scoped>
 .layout-sidebar {
-  background-color: white;
+  color: var(--color-text-1);
+  background: var(--color-bg-3);
   .left-divider {
     height: 100%;
-    background-color: #eee;
+
     width: 4px;
     cursor: ew-resize;
     position: absolute;

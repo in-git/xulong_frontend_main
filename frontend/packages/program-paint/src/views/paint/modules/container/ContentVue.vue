@@ -443,7 +443,8 @@ watch(
 
 <style lang="scss" scoped>
 .layout-content {
-  background-color: #f8f8f8;
+  color: var(--color-text-1);
+  background: var(--color-bg-3);
   min-width: 750px;
   overflow: hidden;
   width: 100%;

@@ -33,7 +33,7 @@
             </a-col>
           </a-row>
           <a-row :align="'center'">
-            <a-col :span="8"> 页数</a-col>
+            <a-col :span="8"> {{ t['页数'] }}</a-col>
             <a-col :span="16">
               <a-radio-group
                 size="mini"

@@ -84,10 +84,10 @@
     </div>
     <x-div bg="#eee" h="1px"></x-div>
     <x-list-item class="px-16 flex justify-between align-center">
-      <x-button primary @click="openTextConfig"> {{ t["高级配置"] }} </x-button>
-      <x-button @click="textCheckout">
+      <a-button size="mini" primary @click="openTextConfig"> {{ t["高级配置"] }} </a-button>
+      <a-button size="mini" @click="textCheckout">
         {{ t["自动宽高"] }}
-      </x-button>
+      </a-button>
     </x-list-item>
   </x-collapse>
 </template>

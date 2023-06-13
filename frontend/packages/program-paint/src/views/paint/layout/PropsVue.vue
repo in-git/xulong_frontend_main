@@ -19,7 +19,8 @@ const t = translate("模板模块");
 
 <style lang="scss" scoped>
 .layout-props {
-  background-color: white;
+  color: var(--color-text-1);
+  background: var(--color-bg-3);
   min-width: 260px;
 }
 </style>

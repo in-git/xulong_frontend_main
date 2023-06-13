@@ -3,13 +3,13 @@
     <a-modal
       draggable
       v-model:visible="showUserModal"
-      title="操作"
+      :title="tc['操作']"
       :footer="false"
     >
       <a-form :model="form" size="mini">
         <a-form-item
           field="nickName"
-          label="昵称"
+          :label="t['昵称']"
           :rules="[{ required: true, message: '' }]"
         >
           <a-input v-model="form.nickName" />
@@ -23,14 +23,14 @@
         </a-form-item> -->
         <a-form-item
           field="oldPassword"
-          label="旧密码"
+          :label="t['旧密码']"
           :rules="[{ message: '', minLength: 6, maxLength: 16 }]"
         >
           <a-input-password v-model="form.oldPassword" />
         </a-form-item>
         <a-form-item
           field="newPassword"
-          label="新密码"
+          :label="t['新密码']"
           :rules="[
             { required: false, message: '', minLength: 6, maxLength: 16 },
           ]"
@@ -38,7 +38,9 @@
           <a-input-password v-model="form.newPassword" />
         </a-form-item>
         <a-form-item>
-          <a-button html-type="submit" @click="submit"> 保存 </a-button>
+          <a-button html-type="submit" @click="submit">
+            {{ tc["保存"] }}
+          </a-button>
         </a-form-item>
       </a-form>
     </a-modal>
@@ -54,6 +56,11 @@ import {
   updateUserPwd,
 } from "@/api/service/user";
 import { getResult } from "@/utils/form";
+import translate from "@/hook/useTranslate";
+
+const t = translate("用户管理");
+const tc = translate("公共模块");
+
 const form = ref({
   userName: "",
   oldPassword: "",

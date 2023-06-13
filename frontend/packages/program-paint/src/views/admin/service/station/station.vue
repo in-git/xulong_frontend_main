@@ -131,15 +131,15 @@
                           <IconUpload />
                         </a-button>
                         <div class="flex flex-nowrap">
-                          <div class="text-nowrap">文件：</div>
+                          <div class="text-nowrap">{{ t["文件"] }}</div>
                           <a-tag>
-                            {{ upgradeConfig.uri || "未上传" }}
+                            {{ upgradeConfig.uri || t["未上传"] }}
                           </a-tag>
                         </div>
 
-                        <a-button type="primary" size="mini" @click="upgrade"
-                          >上传</a-button
-                        >
+                        <a-button type="primary" size="mini" @click="upgrade">
+                          {{ t["上传"] }}
+                        </a-button>
                       </div>
                     </div>
                   </template>
@@ -189,15 +189,15 @@ const newStationList = ref<Array<NewStation>>();
  * */
 const updateOptions = [
   {
-    label: "网关应用",
+    label: t.value["网关应用"],
     value: 0,
   },
   {
-    label: "基站射频",
+    label: t.value["基站射频"],
     value: 1,
   },
   {
-    label: "webSocket",
+    label: 'webSocket',
     value: 2,
   },
 ];

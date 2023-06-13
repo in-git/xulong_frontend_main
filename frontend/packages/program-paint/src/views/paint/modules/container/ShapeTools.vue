@@ -135,7 +135,8 @@ const allShapeNav = reactive([
   bottom: 60px;
   left: 50%;
   transform: translateX(-50%);
-  background-color: white;
+  color: var(--color-text-1);
+  background: var(--color-bg-3);
   border: 1px solid #eee;
   height: 48px;
   border-radius: 24px;

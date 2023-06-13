@@ -37,7 +37,7 @@
     <a-divider></a-divider>
     <a-table
       v-bind="comTableConfig"
-      :scroll="{ x: '100%', y: '720px' }"
+      :scroll="{ x: '140%', y: '720px' }"
       :bordered="{ cell: true }"
       :columns="watchColumn"
       :data="tableData"

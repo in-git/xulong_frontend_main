@@ -71,12 +71,15 @@ const comList = computed(() => {
     line-height: 32px;
     border: 1px solid transparent;
     margin-bottom: 1px;
+    color: var(--color-text-1);
+    background: var(--color-bg-3);
     &:hover {
       border: 1px solid $primary;
     }
   }
   li.active {
-    background-color: rgb(229, 244, 255);
+    color: var(--color-text-1);
+    background: var(--color-bg-1);
     border: 1px solid transparent;
   }
 }

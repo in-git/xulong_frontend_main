@@ -60,7 +60,7 @@ export const columns: Array<TableColumnData> = [
       sorter: true,
     },
   },
-  { title: "固件版本", dataIndex: "fwVersion" },
+
   {
     title: "剩余电量",
     dataIndex: "soc",
@@ -74,6 +74,7 @@ export const columns: Array<TableColumnData> = [
   { title: "价签颜色", dataIndex: "tagColor" },
   { title: "绑定模式", dataIndex: "bindMode", slotName: "bindMode" },
   { title: "价签ID", dataIndex: "tagId" },
+  { title: "固件版本", dataIndex: "fwVersion" },
   // { title: "剩余电量", dataIndex: "power" },
   // { title: "基站名称", dataIndex: "stationName" },
   // { title: "最后在线时间", dataIndex: "lastOnlineTime" },

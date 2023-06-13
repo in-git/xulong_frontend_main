@@ -219,7 +219,8 @@ const createDText = (item: any) => {
 <style lang="scss" scoped>
 .dynamic-tempalte {
   width: 100%;
-  background-color: white;
+  color: var(--color-text-1);
+  background: var(--color-bg-3);
   right: 20%;
   top: 40%;
   ul.filed-list {

@@ -138,8 +138,8 @@ watch(stageConfig.value, () => {
  * */
 const selectResolution = (id: any) => {
   Modal.warning({
-    title: "警告",
-    content: "切换尺寸将会清空数据",
+    title: t.value["警告"],
+    content: t.value["将会清空画布"],
     onOk() {
       shapeList.value = [];
       const res = resolutionlist.value.find((e) => {
