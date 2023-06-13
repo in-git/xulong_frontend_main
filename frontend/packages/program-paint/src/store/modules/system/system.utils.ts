@@ -45,3 +45,7 @@ export const setLanguage = (local: string, message: any) => {
   store.local = local;
   store.message = message;
 };
+
+export const getTheme = () => {
+  return storeToRefs(systemStore()).theme;
+};

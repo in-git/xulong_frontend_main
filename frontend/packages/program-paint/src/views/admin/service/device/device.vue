@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="p-16 flex justify-between tag-header">
-      <div class="text-14 text-bold flex gc-16 align-center">
+      <div class="text-14 text-bold flex gc-16 align-center ">
         <div>
           {{ t["列表"] }}
         </div>
@@ -226,6 +226,7 @@ const resetQuery = () => {
   position: sticky;
   top: 64px;
   z-index: 10;
-  background-color: white;
+  background: var(--color-fill-2);
+  color: var(--color-text-1);
 }
 </style>

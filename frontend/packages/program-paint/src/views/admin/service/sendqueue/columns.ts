@@ -1,3 +1,5 @@
+import { getQueueStatus } from "@/data/system/status";
+import translate from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue";
 
 export const columns: Array<TableColumnData> = [
@@ -22,6 +24,15 @@ export const columns: Array<TableColumnData> = [
     title: "状态",
     dataIndex: "status",
     slotName: "status",
+    filterable: {
+      filters: new Array(5).fill(0).map((_, i) => {
+        return {
+          text: getQueueStatus(i)?.text,
+          value: i.toString(),
+        };
+      }),
+      filter: null as any,
+    },
   },
   {
     title: "错误",
@@ -50,7 +61,9 @@ export const columns: Array<TableColumnData> = [
   {
     title: "操作",
     dataIndex: "actions",
-    slotName:'actions'
+    slotName: "actions",
+    width:120,
+    fixed:'right'
   },
   // {
   //   title: "条形码",

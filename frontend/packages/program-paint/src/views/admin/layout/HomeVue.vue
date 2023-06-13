@@ -108,6 +108,7 @@ watch(
   .layout-header {
     // background-color: #232324 !important;
     // color: white;
+    color: var(--color-text-1);
     position: sticky;
     top: 0;
     z-index: 100;

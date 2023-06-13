@@ -28,6 +28,7 @@
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="watchColumn"
+      @filter-change="filterChange"
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
@@ -73,7 +74,7 @@ const tc = translate("公共模块");
 
 /* 翻译后的表格列 */
 const watchColumn = useTranslateTable("下发队列", columns);
-const query = ref({
+const query = ref<{[key:string]:any}>({
   tagCode: "",
   pageNum: 1,
   pageSize: 10,
@@ -121,7 +122,13 @@ const resetQuery = () => {
   };
   getList();
 };
-
+const filterChange = (dataIndex: string, filteredValues: string[]) => {
+  if (dataIndex === "resolutionDesc") {
+    dataIndex = "tagResolution";
+  }
+  query.value[dataIndex] = filteredValues[0];
+  getList();
+};
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();

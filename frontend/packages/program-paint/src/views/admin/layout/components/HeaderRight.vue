@@ -69,6 +69,8 @@ import { Message } from "@arco-design/web-vue";
 import { onBeforeMount } from "vue";
 import { showUserModal } from "./bus";
 import UserSetting from "./UserSetting.vue";
+import { getTheme } from "@/store/modules/system/system.utils";
+import { onMounted } from "vue";
 const userInfo = getUserInfo();
 const router = useRouter();
 const t = translate("系统主页");
@@ -106,8 +108,13 @@ const updateTranslationFile = async () => {
  * */
 const setTheme = (theme: string) => {
   document.body.setAttribute("arco-theme", theme || "dark");
+  const themeConfig = getTheme();
+  themeConfig.value = theme;
 };
-
+onMounted(() => {
+  const themeConfig = getTheme();
+  document.body.setAttribute("arco-theme", themeConfig.value);
+});
 onBeforeMount(async () => {
   langList.value = await getLangList();
 });

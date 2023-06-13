@@ -17,9 +17,10 @@ export const systemStore = defineStore("system", {
       },
       language: {
         message: undefined as any,
-        local:'zh',
-        version:''
+        local: "zh",
+        version: "",
       },
+      theme: "light",
     };
   },
   persist: true,
