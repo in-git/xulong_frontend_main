@@ -176,7 +176,7 @@ public class ModuleServiceImpl implements IModuleService {
         }
         // 未绑定基站
         if ("".equals(num)) {
-            queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED).set(EptSendQueue::getErr, QueueError.NOT_BIND_STATION).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
+            queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.DELETED).set(EptSendQueue::getErr, QueueError.NOT_BIND_STATION).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
             return;
         }
         // 构建下发数据
