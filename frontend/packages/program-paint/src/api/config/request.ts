@@ -72,7 +72,6 @@ export class Interceptors {
         }
       },
       (error) => {
-        console.log(error);
         if (error.message === "Network Error") {
           // clearToken()
           // window.location.href = "/";

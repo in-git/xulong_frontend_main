@@ -37,9 +37,6 @@ export const showContextmenu = () => {
 export const setMenuData = (data: Array<any>) => {
     contextmenu.data = data
     contextmenu.show = true
-    // currentShape.value=
-    console.log(data);
-
 }
 
 /**

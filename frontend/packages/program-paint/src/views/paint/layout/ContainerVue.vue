@@ -67,7 +67,6 @@ const loadTemplate = async () => {
   if (id) {
     var templateInfo = await getTemplate(id);
     var { templateData } = templateInfo.data;
-    console.log(templateInfo);
     const templateName = templateInfo.data.templateName;
     shapeList.value = JSON.parse(templateData).templateList;
     stageConfig.value = JSON.parse(templateData).stage;

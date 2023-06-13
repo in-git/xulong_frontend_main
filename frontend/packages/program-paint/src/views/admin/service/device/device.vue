@@ -222,11 +222,11 @@ const resetQuery = () => {
   padding: 0 10px;
 }
 .tag-header {
-  box-shadow: 0 0 25px #80808062;
+  box-shadow: 0 0 25px #8080802a;
   position: sticky;
   top: 64px;
   z-index: 10;
-  background: var(--color-fill-2);
+  background: var(--color-fill-6);
   color: var(--color-text-1);
 }
 </style>

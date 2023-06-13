@@ -119,7 +119,6 @@ const uploadImage = async () => {
  *
  * */
 const removeFile = () => {
-  console.log("update");
   form.value.goodsPhoto = "";
 };
 </script>

@@ -74,8 +74,6 @@ const setImageisDithered = async () => {
   } else {
     currentShape.value.cacheSrc = currentShape.value.src;
   }
-  console.log(isDithered.value);
-
   currentShape.value.keep = isDithered.value;
 };
 /**

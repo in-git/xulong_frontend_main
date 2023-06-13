@@ -287,7 +287,6 @@ const dragging = (x: number, y: number) => {
  * */
 const resizeStop = (x: number, y: number, w: number, h: number) => {
   // const { type } = currentShape.value;
-  // console.log( type);
   // if (type === "qrcode" || type === "d-qrcode") {
   //   currentShape.value.size = (w + h) / 2;
   // }
@@ -334,8 +333,6 @@ const deactivated = () => {
  *
  * */
 const dragParentStyle = (item: IShapeProps): CSSProperties => {
-  console.log(item.borderColor);
-
   return {
     outlineColor: item.borderColor,
     border: item.hasBorder

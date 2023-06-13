@@ -1,7 +1,7 @@
 <template>
   <div class="development">
     <div class="pt-4">
-      <ListHorizontal title="导出JSON">
+      <ListHorizontal :title="t['导出JSON']">
         <ul class="actions-list">
           <li
             class="flex justify-between align-center py-8 mb-6 pl-8"
@@ -9,10 +9,10 @@
           >
             <div class="text-12">{{ item.text }}</div>
             <div class="actions">
-              <a-tooltip content="查看">
+              <a-tooltip :content="t['查看']">
                 <x-icon name="eye" @click="item.lookup()"></x-icon>
               </a-tooltip>
-              <a-tooltip content="下载">
+              <a-tooltip :content="t['下载']">
                 <x-icon name="cloud-download" @click="item.download()"></x-icon>
               </a-tooltip>
             </div>
@@ -21,11 +21,11 @@
       </ListHorizontal>
     </div>
     <a-divider />
-    <ListHorizontal title="信息查看">
+    <ListHorizontal :title="t['信息查看']">
       <IconListVue :icon-list="infoList"></IconListVue>
     </ListHorizontal>
     <a-divider style="background-color: var(--pink)" />
-    <ListHorizontal title="清空缓存" title-color="var(--pink)">
+    <ListHorizontal :title="t['清空缓存']" title-color="var(--pink)">
       <IconListVue bg="var(--pink)" :icon-list="storeList"></IconListVue>
     </ListHorizontal>
 
@@ -48,8 +48,11 @@ import { tips } from "@/data/system/tips";
 import ListHorizontal from "@/views/paint/modules/components/list-horizontal/ListHorizontal.vue";
 import IconListVue from "@/views/paint/modules/components/icon-list/IconList.vue";
 import ComfirmBox from "@/views/paint/modules/components/comfirm-box/ComfirmBox.vue";
-import { commandConfig, setCommand } from "@/plugins/command";
+import { setCommand } from "@/plugins/command";
 import { deleteUserInfo, getUserInfo } from "@/store/modules/user/utils";
+import translate from "@/hook/useTranslate";
+
+const t = translate("模板模块");
 const comfirmBox = ref({
   show: false,
   confirm: null as any,
@@ -58,13 +61,13 @@ const comfirmBox = ref({
 });
 let actionList = ref([
   {
-    text: "所有JSON",
+    text: t.value["所有JSON"],
     lookup() {
       let json = {
         shapeList: shapeList.value,
         stage: stageConfig.value,
       };
-      showNotepad("简单级记事本", JSON.stringify(json, null, 2));
+      showNotepad("", JSON.stringify(json, null, 2));
     },
     download() {
       let json = {
@@ -75,9 +78,9 @@ let actionList = ref([
     },
   },
   {
-    text: "画布JSON",
+    text: t.value["画布JSON"],
     lookup() {
-      showNotepad("简单级记事本", JSON.stringify(stageConfig.value, null, 2));
+      showNotepad("", JSON.stringify(stageConfig.value, null, 2));
     },
     download() {
       downloadText(
@@ -87,9 +90,9 @@ let actionList = ref([
     },
   },
   {
-    text: "图形JSON",
+    text:t.value["图形JSON"],
     lookup() {
-      showNotepad("简单级记事本", JSON.stringify(shapeList.value, null, 2));
+      showNotepad("", JSON.stringify(shapeList.value, null, 2));
     },
     download() {
       downloadText(
@@ -102,21 +105,21 @@ let actionList = ref([
 let infoList = ref([
   {
     icon: "person",
-    desc: "查看用户信息",
+    desc: t.value["查看用户信息"],
     event() {
-      showNotepad("简单级记事本", JSON.stringify(getUserInfo(), null, 2));
+      showNotepad("", JSON.stringify(getUserInfo(), null, 2));
     },
   },
   {
     icon: "info-circle",
-    desc: "查看快捷键提示",
+    desc: t.value["查看快捷键提示"],
     event() {
       showNotepad("快捷键提示", tips);
     },
   },
   {
     icon: "command",
-    desc: "命令行",
+    desc: t.value["命令行"],
     event() {
       setCommand("");
     },
@@ -125,19 +128,19 @@ let infoList = ref([
 let storeList = ref([
   {
     icon: "person-fill-x",
-    desc: "删除用户信息",
+    desc: t.value["删除用户信息"],
     event() {
       // deleteUserInfo();
       comfirmBox.value.show = true;
-      comfirmBox.value.desc = "将会清除所有用户信息";
+      comfirmBox.value.desc = t.value["将会清除所有用户信息"];
       comfirmBox.value.confirm = deleteUserInfo;
     },
   },
   {
     icon: "terminal-x",
-    desc: "重置系统",
+    desc: t.value["重置系统"],
     event() {
-      comfirmBox.value.desc = "将会清除所有系统设置";
+      comfirmBox.value.desc = t.value["将会清除所有系统设置"];
       comfirmBox.value.confirm = function () {
         localStorage.setItem("system", "");
       };

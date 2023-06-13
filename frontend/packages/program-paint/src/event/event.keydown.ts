@@ -54,8 +54,6 @@ let ctrlMap: any = {
     unredo.undo();
   },
   v() {
-    console.log(allowPaste.value);
-
     if (allowPaste.value) {
       pasteShape();
     }

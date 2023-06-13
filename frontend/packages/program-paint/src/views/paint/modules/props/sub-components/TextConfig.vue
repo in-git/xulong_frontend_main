@@ -77,6 +77,8 @@
           v-model="currentShape.fontSize"
           style="width: 100px"
           size="mini"
+          :max="100"
+          :min="12"
         >
         </a-input-number>
       </div>

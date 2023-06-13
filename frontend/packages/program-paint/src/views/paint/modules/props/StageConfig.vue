@@ -87,7 +87,6 @@
             :options="deviceColorList"
             style="width: 120px"
             :field-names="{ label: 'title' }"
-            @change="selectResolution"
           >
           </a-select>
         </a-space>
@@ -155,5 +154,3 @@ const selectResolution = (id: any) => {
   });
 };
 </script>
-
-<style lang="scss" scoped></style>
