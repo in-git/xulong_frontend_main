@@ -3,6 +3,7 @@ package com.vanvov.modules.fonts.service.impl;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.fonts.domain.EptFonts;
 import com.vanvov.modules.fonts.mapper.EptFontsMapper;
 import com.vanvov.modules.fonts.service.IEptFontsService;
@@ -25,6 +26,7 @@ public class EptFontsServiceImpl extends ServiceImpl<EptFontsMapper, EptFonts> i
      *
      * @param vo 查询条件
      */
+    @GenParamValue(scope = true)
     @Override
     public IPage<EptFontsVo> mListPage(EptFontsVo vo) {
         IPage<EptFontsVo> page = new Page<>();

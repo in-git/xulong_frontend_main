@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.jobs.domain.EptJobs;
 import com.vanvov.modules.jobs.mapper.EptJobsMapper;
@@ -30,6 +31,7 @@ public class EptJobsServiceImpl extends ServiceImpl<EptJobsMapper, EptJobs> impl
      *
      * @param vo 查询条件
      */
+    @GenParamValue(scope = true)
     @Override
     public IPage<EptJobsVo> mListPage(EptJobsVo vo) {
         IPage<EptJobsVo> page = new Page<>();
