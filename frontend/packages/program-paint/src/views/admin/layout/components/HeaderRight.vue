@@ -1,11 +1,11 @@
 <template>
   <div class="flex gc-8 align-center">
     <a-dropdown>
-      <a-button size="mini">切换主题 <icon-caret-down /> </a-button>
+      <a-button size="mini">{{ t['主题'] }} <icon-caret-down /> </a-button>
       <template #content>
         <div style="width: 80px">
-          <a-doption @click="setTheme('light')">明亮</a-doption>
-          <a-doption @click="setTheme('dark')">暗黑</a-doption>
+          <a-doption @click="setTheme('light')">{{ t['明亮'] }}</a-doption>
+          <a-doption @click="setTheme('dark')">{{ t['黑暗'] }}</a-doption>
         </div>
       </template>
     </a-dropdown>

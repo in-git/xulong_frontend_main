@@ -12,6 +12,7 @@
           v-model="query.tagCode"
           @search="getList"
           search-button
+          :placeholder="t['请输入价签编码']"
           size="mini"
           :button-text="tc['搜索']"
           @keydown.enter="getList"
@@ -22,7 +23,9 @@
         </a-button>
       </div>
       <div class="flex gc-4">
-        <a-button @click="mode = !mode" size="mini"> 卡片布局 </a-button>
+        <a-button @click="mode = !mode" size="mini">
+          {{ t["卡片"] }}
+        </a-button>
         <GlobalUpload
           url="/priceTag/priceTag/xlsx"
           :download-array="downloadArray"

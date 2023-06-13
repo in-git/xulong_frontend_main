@@ -49,7 +49,7 @@
         </a-tag>
       </template>
       <template #actions="{ record }">
-        <a-button size="mini" @click="retry(record)" :disabled="record.status!=='4'">重发</a-button>
+        <a-button size="mini" @click="retry(record)" :disabled="record.status!=='4'">{{t['重新下发']}}</a-button>
       </template>
     </a-table>
   </div>

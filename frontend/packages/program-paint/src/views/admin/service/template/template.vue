@@ -14,6 +14,7 @@
           @keydown.enter="getList"
           @search="getList"
           :button-text="t['搜索']"
+          :placeholder="t['请输入模板名称']"
         ></a-input-search>
         <a-button size="mini" status="danger" @click="resetQuery">
           {{ tc["重置"] }}

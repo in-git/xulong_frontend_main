@@ -26,7 +26,7 @@
       </div>
       <div class="flex gc-4 align-center">
         <a-button @click="$emit('update:mode', !mode)" size="mini">
-          表格布局
+          {{ t['表格'] }}
         </a-button>
         <a-button-group size="mini">
           <a-button @click="prePage">
