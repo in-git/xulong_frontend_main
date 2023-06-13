@@ -11,7 +11,7 @@ import com.vanvov.modules.jobs.domain.EptJobs;
 import com.vanvov.modules.jobs.mapper.EptJobsMapper;
 import com.vanvov.modules.jobs.vo.EptJobsVo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
-import com.vanvov.quartz.jobs.InvokeQuartzJob;
+import com.vanvov.quartz.jobs.DisallowConcurrentJob;
 import com.vanvov.quartz.util.CronUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -98,7 +98,7 @@ public class QuartzJobs {
 
         JobDataMap jobDataMap = new JobDataMap();
         jobDataMap.put(ScheduleConstants.TASK_PROPERTIES, jobs.getId() + "," + i);
-        JobDetail detail = JobBuilder.newJob(InvokeQuartzJob.class).withIdentity(name, group).storeDurably().setJobData(jobDataMap).build();
+        JobDetail detail = JobBuilder.newJob(DisallowConcurrentJob.class).withIdentity(name, group).storeDurably().setJobData(jobDataMap).build();
         // corn表达式秒分时
         String corn = time.getSecond() + " " + time.getMinute() + " " + time.getHour() + " ";
         // 日期、周
