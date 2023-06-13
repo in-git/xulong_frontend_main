@@ -35,6 +35,7 @@ import org.springframework.stereotype.Component;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.*;
@@ -65,61 +66,33 @@ public class SysTaskJob {
     private volatile boolean save = true;
 
     /**
-     * 价签/基站在线时间小于 N分钟前为离线
-     *
-     * @param minute 分钟
+     * @param offline 离线
+     * @param retry   重试
+     * @param timeout 超时
      */
-    public void offline(Integer minute) {
-        // 默认20分钟
-        LocalDateTime safe = LocalDateTime.now().minusMinutes(minute > 0 ? minute : 20);
-        // 正在更新中状态并且时间比 safe 还早
+    public void timer(Integer offline, Integer retry, Integer timeout) {
+        // 检测价签离线,默认20分钟
+        LocalDateTime safe = LocalDateTime.now().minusMinutes(offline > 0 ? offline : 20);
+        // 最后更新时间早于 safe 设置为离线
         tagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.OFF_LINE).lt(EptPriceTag::getLastOnlineTime, safe).update();
-    }
 
-    /**
-     * 价签【下发中】状态的队列下发时间小于 N分钟前为过期
-     *
-     * @param minute 分钟
-     */
-    public void overtime(Integer minute) {
-        // 默认10分钟
-        LocalDateTime safe = LocalDateTime.now().minusMinutes((minute > 0 ? minute : 10));
-        List<EptSendQueue> queues = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getStatus).lt(EptSendQueue::getSendTime, safe).and(ew -> ew.eq(EptSendQueue::getStatus, QueueStatus.READY).or().eq(EptSendQueue::getStatus, QueueStatus.SENDING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATING)).list();
-        if (queues == null || queues.size() == 0) return;
-        queues.stream().filter(t -> t != null && t.getQueueId() != null).forEach(t -> {
-            // 更新状态为已超时
-            if (!queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.OVERDUE).eq(EptSendQueue::getQueueId, t.getQueueId()).update()) {
-                return;
-            }
-            if (QueueStatus.READY.equals(t.getStatus())) {
-                return;
-            }
-            // 读取主题内容
-            TagQueue topic = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + t.getQueueId());
-            if (topic == null) {
-                log.error("Job TIMEOUT ERROR: {} NO_CACHE", t.getTagCode());
-                return;
-            }
-            // 标识超时
-            topic.setStatus((byte) 1);
-            // 发送超时消息
-            if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
-                log.info("Job TIMEOUT: {} 价签超时下发: {}", topic.getTagCode(), topic);
-            } else {
-                log.error("Job TIMEOUT ERROR: {} NOT_SEND", topic.getTagCode());
-            }
-        });
-    }
+        // 准备就绪、已发送、更新中
+        List<EptSendQueue> queues = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getTagCode, EptSendQueue::getDeptId, EptSendQueue::getRetryTimes).in(EptSendQueue::getStatus, QueueStatus.READY, QueueStatus.SENDING, QueueStatus.UPDATING).list().stream().filter(Objects::nonNull).collect(Collectors.toList());
 
-    /**
-     * 定时发送未完成的下发任务重新下发
-     */
-    public void retry() {
-        // 查询未发送成功的队列
-        List<EptSendQueue> queues = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getTagCode, EptSendQueue::getDeptId, EptSendQueue::getRetryTimes).eq(EptSendQueue::getStatus, QueueStatus.READY).list();
-        if (queues == null || queues.size() == 0) return;
-        // 过滤无效的数据
-        queues.stream().filter(Objects::nonNull).filter(t -> t.getQueueId() != null).forEach(t -> {
+        // 重发
+        queues.stream().filter(t -> {
+            if (QueueStatus.READY.equals(t.getStatus())) return true;
+            // 已发出
+            LocalDateTime send = LocalDateTime.ofInstant(t.getSendTime().toInstant(), ZoneId.systemDefault());
+            // 重发阈值
+            LocalDateTime retryTm = send.plusMinutes(retry);
+            // 超时阈值
+            LocalDateTime tm = send.plusMinutes(timeout);
+            // 当前时间
+            LocalDateTime now = LocalDateTime.now();
+            // 在重发阈值之后超时阈值之前
+            return now.isAfter(retryTm) && now.isBefore(tm);
+        }).forEach(t -> {
             TagQueue topic = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + t.getQueueId());
             // 缓存已过期,标记为已被删除
             if (topic == null) {
@@ -136,7 +109,7 @@ public class SysTaskJob {
             // 推送主题
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
                 // 设置状态为更新中
-                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getSendTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING)/*.set(EptSendQueue::getSendTime, LocalDateTime.now())*/.eq(EptSendQueue::getQueueId, t.getQueueId()).update();
                 log.info("Job Retry:{} -> 主题：{}  内容:{}", retryTimes, topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
 
                 String sn = topic.getTagCode() + "_" + topic.getPacketSn();
@@ -152,6 +125,40 @@ public class SysTaskJob {
                 log.error("Job Retry: {} 价签刷新下发失败: {}", retryTimes, topic);
             }
         });
+
+        // 超时处理
+        List<EptSendQueue> timeoutList = queues.stream().filter(t -> !QueueStatus.READY.equals(t.getStatus())).filter(t -> {
+            // 发送时间
+            LocalDateTime send = LocalDateTime.ofInstant(t.getSendTime().toInstant(), ZoneId.systemDefault());
+            // 超时阈值
+            LocalDateTime tm = send.plusMinutes(timeout);
+            // 已超时
+            return LocalDateTime.now().isAfter(tm);
+        }).map(t -> {
+            TagQueue topic = redisCacheService.getObjectCache(RedisKey.QUEUE_CACHE + t.getQueueId());
+            if (topic == null) {
+                EptSendQueue queue = new EptSendQueue();
+                queue.setQueueId(t.getQueueId());
+                queue.setStatus(QueueStatus.DELETED);
+                log.error("Job TIMEOUT ERROR: {} NO_CACHE", t.getTagCode());
+                return queue;
+            }
+            // 标识超时
+            topic.setStatus((byte) 1);
+            // 发送超时
+            if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
+                EptSendQueue queue = new EptSendQueue();
+                queue.setQueueId(t.getQueueId());
+                queue.setStatus(QueueStatus.OVERDUE);
+                log.info("Job TIMEOUT: {} 价签超时下发: {}", topic.getTagCode(), topic);
+                return queue;
+            }
+            // 发送失败
+            log.error("Job TIMEOUT ERROR: {} NOT_SEND", topic.getTagCode());
+            return null;
+        }).filter(Objects::nonNull).collect(Collectors.toList());
+        // 批量更新超时
+        queueService.updateBatchById(timeoutList);
     }
 
     private void task(String key, String num, EptResolution res, Set<String> strings) {

@@ -13,7 +13,7 @@ import lombok.ToString;
 @Getter
 @Setter
 @ToString
-public class GatewayUpgrade extends Topic {
+public class GwUpdate extends Topic {
 
     /**
      * 升级对象标志0:网关应用；1:基站射频；2:webSocket
@@ -25,7 +25,7 @@ public class GatewayUpgrade extends Topic {
      */
     private String binUrl;
 
-    public GatewayUpgrade() {
+    public GwUpdate() {
         super("gwApUpgrade");
     }
 

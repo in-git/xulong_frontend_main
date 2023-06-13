@@ -10,7 +10,9 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
-import com.vanvov.modules.common.mqtt.topic.GatewayUpgrade;
+import com.vanvov.modules.common.mqtt.topic.GwApi;
+import com.vanvov.modules.common.mqtt.topic.GwReset;
+import com.vanvov.modules.common.mqtt.topic.GwUpdate;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -193,13 +195,49 @@ public class EptStationController {
         if (!matcher.matches()) {
             throw new CustomI18nException("station.upgrade.type");
         }
-        GatewayUpgrade upgrade = new GatewayUpgrade();
+        GwUpdate upgrade = new GwUpdate();
         upgrade.setStationNum(num);
         upgrade.setBinUrl(object.getUri());
         object.setType(object.getType());
         log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, SerializerFeature.NotWriteDefaultValue));
         if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, SerializerFeature.NotWriteDefaultValue))) {
             return upgrade;
+        }
+        throw new CustomI18nException();
+    }
+
+    @ApiOperation("基站信息")
+    @PostMapping("/resp")
+    public Object resp(@RequestBody GwApi object) {
+        object.setReqTarget((byte) 0);
+        log.info("主题：{}  内容:{}", object.sendAddr(), JSON.toJSONString(object, SerializerFeature.NotWriteDefaultValue));
+        if (mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, SerializerFeature.NotWriteDefaultValue))) {
+            return object;
+        }
+        throw new CustomI18nException();
+    }
+
+    @ApiOperation("基站MQTT配置")
+    @PostMapping("/mqtt")
+    public Object mqtt(@RequestBody GwReset object) {
+        object.setReqTarget((byte) 1);
+        String port = object.getPort();
+        port = port == null ? "1883" : port;
+        object.setPort(port);
+        log.info("主题：{}  内容:{}", object.sendAddr(), JSON.toJSONString(object, SerializerFeature.NotWriteDefaultValue));
+        if (mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, SerializerFeature.NotWriteDefaultValue))) {
+            return object;
+        }
+        throw new CustomI18nException();
+    }
+
+    @ApiOperation("基站运行状态")
+    @PostMapping("/state")
+    public Object state(@RequestBody GwApi object) {
+        object.setReqTarget((byte) 2);
+        log.info("主题：{}  内容:{}", object.sendAddr(), JSON.toJSONString(object, SerializerFeature.NotWriteDefaultValue));
+        if (mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, SerializerFeature.NotWriteDefaultValue))) {
+            return object;
         }
         throw new CustomI18nException();
     }
