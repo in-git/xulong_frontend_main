@@ -58,7 +58,7 @@ public class GoodsUtils {
     public Map<String, Long> goodsExpandFields(Long id) {
         Map<String, Long> fields = mFields.get(id);
         if (fields == null) {
-            fields = goodsFieldService.list(new LambdaQueryWrapper<EptGoodsField>().select(EptGoodsField::getFieldId, EptGoodsField::getFieldCode, EptGoodsField::getFieldName).eq(EptGoodsField::getDeptId, id).or().eq(id != null, EptGoodsField::getDeptId, id)).stream().filter(t -> StringUtils.isNotBlank(t.getFieldCode())).collect(Collectors.toMap(EptGoodsField::getFieldCode, EptGoodsField::getFieldId, (v1, v2) -> v1));
+            fields = goodsFieldService.list(new LambdaQueryWrapper<EptGoodsField>().select(EptGoodsField::getFieldId, EptGoodsField::getFieldCode, EptGoodsField::getFieldName).eq(EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0").eq(EptGoodsField::getDeptId, id).or().isNull(EptGoodsField::getDeptId)).stream().filter(t -> StringUtils.isNotBlank(t.getFieldCode())).collect(Collectors.toMap(EptGoodsField::getFieldCode, EptGoodsField::getFieldId, (v1, v2) -> v1));
             mFields.put(id, fields);
         }
         return fields;

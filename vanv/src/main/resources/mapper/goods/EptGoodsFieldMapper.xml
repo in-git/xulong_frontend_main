@@ -42,10 +42,10 @@
             </if>
             <choose>
                 <when test="ew.deptId == null">
-                    and dept_id = 0
+                    and (dept_id = 0 or dept_id is null)
                 </when>
                 <otherwise>
-                    and dept_id = #{ew.deptId}
+                    and (dept_id = #{ew.deptId} or dept_id is null)
                 </otherwise>
             </choose>
         </where>

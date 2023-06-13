@@ -190,7 +190,7 @@ public class EptGoodsController {
     public Object findGoodsExpandFields() {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         Long deptId = loginUser.getUser().getDeptId();
-        LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0").eq(EptGoodsField::getDeptId, deptId);
+        LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0").eq(EptGoodsField::getDeptId, deptId).or().isNull(EptGoodsField::getDeptId);
         List<EptGoodsField> list = iEptGoodsFieldService.list(wrapper);
         return list == null ? new ArrayList<>() : list;
     }
