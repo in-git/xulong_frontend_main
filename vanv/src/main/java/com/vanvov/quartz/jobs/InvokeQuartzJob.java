@@ -5,6 +5,7 @@ import cn.hutool.core.util.StrUtil;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.ScheduleConstants;
 import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.modules.jobs.domain.EptJobs;
 import com.vanvov.quartz.domain.SysJob;
 import com.vanvov.quartz.domain.SysJobLog;
 import com.vanvov.quartz.service.ISysJobLogService;
@@ -12,6 +13,7 @@ import com.vanvov.quartz.task.QuartzJobs;
 import com.vanvov.quartz.util.JobInvokeUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.quartz.JobExecutionContext;
+import org.quartz.JobKey;
 
 import java.util.Date;
 
@@ -36,11 +38,14 @@ public class InvokeQuartzJob extends AbstractQuartzJob {
             return;
         }
         // 解析待执行的方法
-        if (o instanceof SysJob) JobInvokeUtil.invokeMethod((SysJob) o);
+        if (o instanceof SysJob) {
+            JobInvokeUtil.invokeMethod((SysJob) o);
+            return;
+        }
         // 计划任务
-        if (o instanceof String) {
-            String[] strings = ((String) o).split(",");
-            ((QuartzJobs) SpringUtils.getBean("quartzJobs")).execute(strings[0], strings[1]);
+        if (o instanceof EptJobs) {
+            String[] strings = context.getJobDetail().getKey().getName().split("_");
+            ((QuartzJobs) SpringUtils.getBean("quartzJobs")).execute(((EptJobs) o).getId(), strings[strings.length - 1]);
         }
     }
 
@@ -67,6 +72,26 @@ public class InvokeQuartzJob extends AbstractQuartzJob {
                 // 写入数据库中
                 SpringUtils.getBean(ISysJobLogService.class).addJobLog(sysJobLog);
             }
+            return;
+        }
+        if (o instanceof EptJobs) {
+            JobKey jobKey = context.getTrigger().getJobKey();
+            SysJobLog sysJobLog = new SysJobLog();
+            sysJobLog.setJobName(jobKey.getName());
+            sysJobLog.setJobGroup(jobKey.getGroup());
+            sysJobLog.setInvokeTarget("quartzJob_" + ((EptJobs) o).getId());
+            sysJobLog.setStartTime(new Date(timestamp));
+            sysJobLog.setStopTime(new Date());
+
+            long runMs = sysJobLog.getStopTime().getTime() - sysJobLog.getStartTime().getTime();
+            sysJobLog.setJobMessage(sysJobLog.getJobName() + " 耗时：" + runMs + "ms");
+
+            sysJobLog.setStatus(exceptions == null ? Constants.SUCCESS : Constants.FAIL);
+            if (exceptions != null && exceptions.length > 0) {
+                sysJobLog.setExceptionInfo(StrUtil.sub(ExceptionUtil.stacktraceToString(exceptions[0]), 0, 2000));
+            }
+            // 写入数据库中
+            SpringUtils.getBean(ISysJobLogService.class).addJobLog(sysJobLog);
         }
     }
 }

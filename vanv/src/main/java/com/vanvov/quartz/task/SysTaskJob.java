@@ -109,7 +109,7 @@ public class SysTaskJob {
             // 推送主题
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
                 // 设置状态为更新中
-                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING)/*.set(EptSendQueue::getSendTime, LocalDateTime.now())*/.eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
                 log.info("Job Retry:{} -> 主题：{}  内容:{}", retryTimes, topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
 
                 String sn = topic.getTagCode() + "_" + topic.getPacketSn();

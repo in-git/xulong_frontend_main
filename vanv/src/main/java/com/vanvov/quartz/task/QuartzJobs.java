@@ -11,7 +11,7 @@ import com.vanvov.modules.jobs.domain.EptJobs;
 import com.vanvov.modules.jobs.mapper.EptJobsMapper;
 import com.vanvov.modules.jobs.vo.EptJobsVo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
-import com.vanvov.quartz.jobs.DisallowConcurrentJob;
+import com.vanvov.quartz.jobs.InvokeQuartzJob;
 import com.vanvov.quartz.util.CronUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -97,8 +97,8 @@ public class QuartzJobs {
         TriggerBuilder<Trigger> builder = TriggerBuilder.newTrigger().withIdentity(name, group);
 
         JobDataMap jobDataMap = new JobDataMap();
-        jobDataMap.put(ScheduleConstants.TASK_PROPERTIES, jobs.getId() + "," + i);
-        JobDetail detail = JobBuilder.newJob(DisallowConcurrentJob.class).withIdentity(name, group).storeDurably().setJobData(jobDataMap).build();
+        jobDataMap.put(ScheduleConstants.TASK_PROPERTIES, jobs);
+        JobDetail detail = JobBuilder.newJob(InvokeQuartzJob.class).withIdentity(name, group).storeDurably().setJobData(jobDataMap).build();
         // corn表达式秒分时
         String corn = time.getSecond() + " " + time.getMinute() + " " + time.getHour() + " ";
         // 日期、周
@@ -153,9 +153,9 @@ public class QuartzJobs {
      */
     public void join(EptJobsVo vo) throws SchedulerException {
         EptJobs jobs = CglibBeanCopierUtils.copyProperties(vo, EptJobs.class);
-        // 开始
+        // 改价
         trigger(jobs, "0");
-        // 结束
+        // 还原
         trigger(jobs, "1");
     }
 
@@ -215,7 +215,7 @@ public class QuartzJobs {
      * @param id   计划ID
      * @param type 计划类型 (0变价 1还原)
      */
-    public void execute(String id, String type) {
+    public void execute(Long id, String type) {
         EptJobs jobs = jobsMapper.selectById(id);
         if (jobs == null) {
             log.info("计划任务不存在 {}", id);

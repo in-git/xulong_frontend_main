@@ -53,7 +53,6 @@ import java.awt.image.BufferedImage;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -170,13 +169,16 @@ public class ModuleServiceImpl implements IModuleService {
         queue.setStationNum(num);
         // 下发尺寸
         queue.setResolutionId(t.getTagResolution());
+        // 下发时间
+        queue.setSendTime(new Date());
+
         if (!queueService.save(queue)) {
             log.error("价签刷新下发任务存储失败 {} : {}", t.getTagCode(), goods.get("goodsName"));
             return;
         }
         // 未绑定基站
         if ("".equals(num)) {
-            queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.DELETED).set(EptSendQueue::getErr, QueueError.NOT_BIND_STATION).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
+            queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED).set(EptSendQueue::getErr, QueueError.NOT_BIND_STATION).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
             return;
         }
         // 构建下发数据
@@ -200,7 +202,7 @@ public class ModuleServiceImpl implements IModuleService {
         if (priceTagMapper.selectCount(wrapper) > 0) {
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
                 // 设置状态为更新中
-                queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.SENDING).eq(EptSendQueue::getQueueId, queueId).update();
+                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).eq(EptSendQueue::getQueueId, queueId).update();
                 log.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
 
                 String sn = topic.getTagCode() + "_" + topic.getPacketSn();
@@ -212,12 +214,12 @@ public class ModuleServiceImpl implements IModuleService {
                 redisCacheService.increment(RedisKey.TAG_COUNT_SVR + topic.getTagCode(), 1, 1);
             } else {
                 // 消息发送失败
-                queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, queueId).update();
+                queueService.lambdaUpdate().set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, queueId).update();
                 log.error("[TASK] 价签刷新下发失败: {}", topic);
             }
         } else {
             // 价签不在线
-            queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getErr, QueueError.OFFLINE).eq(EptSendQueue::getQueueId, queueId).update();
+            queueService.lambdaUpdate().set(EptSendQueue::getErr, QueueError.OFFLINE).eq(EptSendQueue::getQueueId, queueId).update();
             log.error("[TASK] 价签不在线: {}", t.getTagCode());
         }
     }
