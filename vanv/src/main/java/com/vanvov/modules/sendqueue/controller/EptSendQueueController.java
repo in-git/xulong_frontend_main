@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -118,8 +119,10 @@ public class EptSendQueueController {
     @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:remove')")
     @PutMapping("/reissue/{queueId}")
     public Object reissue(@NotEmpty(message = "form.input.key.empty") @PathVariable Long queueId) {
-        EptSendQueue sendQueue = iEptSendQueueService.getById(queueId);
-        sendQueue.setStatus(QueueStatus.READY);
-        return iEptSendQueueService.updateById(sendQueue);
+        EptSendQueue queue = iEptSendQueueService.getById(queueId);
+        queue.setStatus(QueueStatus.READY);
+        // 重置下发时间
+        queue.setSendTime(new Date());
+        return iEptSendQueueService.updateById(queue);
     }
 }

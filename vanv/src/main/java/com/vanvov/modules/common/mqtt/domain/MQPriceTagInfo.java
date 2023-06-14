@@ -41,7 +41,7 @@ public class MQPriceTagInfo extends MQBody {
         /**
          * 下发队列任务执行流水号(+1)
          */
-        private short packetSn;
+        private int packetSn;
         /**
          * 指明后续数据域业务含义
          * 1 电量+温度+功率+速率
