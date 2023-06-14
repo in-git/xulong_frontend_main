@@ -77,7 +77,7 @@ public class SysTaskJob {
         tagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.OFF_LINE).lt(EptPriceTag::getLastOnlineTime, safe).update();
 
         // 准备就绪、已发送、更新中
-        List<EptSendQueue> queues = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getTagCode, EptSendQueue::getDeptId, EptSendQueue::getRetryTimes).in(EptSendQueue::getStatus, QueueStatus.READY, QueueStatus.SENDING, QueueStatus.UPDATING).list().stream().filter(Objects::nonNull).collect(Collectors.toList());
+        List<EptSendQueue> queues = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getTagCode, EptSendQueue::getDeptId, EptSendQueue::getSendTime, EptSendQueue::getRetryTimes).in(EptSendQueue::getStatus, QueueStatus.READY, QueueStatus.SENDING, QueueStatus.UPDATING).list().stream().filter(Objects::nonNull).collect(Collectors.toList());
 
         // 重发
         queues.stream().filter(t -> {
