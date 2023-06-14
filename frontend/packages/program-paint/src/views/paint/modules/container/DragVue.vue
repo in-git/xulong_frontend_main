@@ -1,5 +1,9 @@
 <template>
-  <div class="drag-parent relative w-100 h-100" id="drag-parent">
+  <div
+    class="drag-parent relative w-100 h-100"
+    id="drag-parent"
+    @mousedown="parentMousdown"
+  >
     <DynoItem
       v-for="item in shapeList"
       :w="item.w"
@@ -238,6 +242,7 @@ import { compressImg, uploadFile } from "./shape-config/image.event";
 import { rectStyle } from "./shape-config/rect.event";
 
 import {
+  propMode,
   setComponentMode,
   setHandleScale,
   stageConfig,
@@ -348,6 +353,15 @@ const dragParentStyle = (item: IShapeProps): CSSProperties => {
 const createContextmenu = (shape: IShapeProps) => {
   currentShape.value = shape;
   setMenuData(shapeContextmenu.value);
+};
+
+/**
+ * todo:
+ *
+ * */
+const parentMousdown = (e: MouseEvent) => {
+  const target = e.target as HTMLElement;
+  propMode.value = target.id === "drag-parent";
 };
 </script>
 <script lang="ts">

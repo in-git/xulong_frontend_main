@@ -2,6 +2,9 @@ import { showNotepad } from "./../../plugins/notepad/index";
 import { ref, nextTick } from "vue";
 import { IStage, IColor, IDeviceColor } from "@/interface/shape/IStage";
 import { nanoid } from "nanoid";
+
+/* 切换侧边栏模式 */
+export const propMode =ref(false)
 export const stageConfig = ref<IStage>({
   w: 240,
   h: 128,

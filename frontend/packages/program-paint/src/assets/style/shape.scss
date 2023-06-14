@@ -86,8 +86,9 @@
         height: 100%;
         outline: none;
     }
+    /* 轮廓线 */
     .auxiliary-line {
-        border: 1px solid #eeeeee98;
+        border: 1px dashed #3333334d;
         position: absolute;
         top: 0;
         left: 0;

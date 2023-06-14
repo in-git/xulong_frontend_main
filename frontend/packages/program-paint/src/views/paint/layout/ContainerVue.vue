@@ -2,7 +2,7 @@
   <div class="container-layout flex flex-col relative">
     <HeaderVue />
     <div class="flex w-100 h-100 flex-1 gc-4">
-      <a-split v-model:size="left" class="w-100" :max="400" :min="300">
+      <a-split v-model:size="left" class="w-100" :max="600" :min="300">
         <template #first>
           <!-- 边栏区 -->
           <SidebarVue />
