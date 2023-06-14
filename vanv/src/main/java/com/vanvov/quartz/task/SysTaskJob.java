@@ -82,10 +82,12 @@ public class SysTaskJob {
         // 重发
         queues.stream().filter(t -> {
             if (QueueStatus.READY.equals(t.getStatus())) return true;
+            // 已重发次数
+            long retryTimes = t.getRetryTimes();
             // 已发出
             LocalDateTime send = LocalDateTime.ofInstant(t.getSendTime().toInstant(), ZoneId.systemDefault());
             // 重发阈值
-            LocalDateTime retryTm = send.plusMinutes(retry);
+            LocalDateTime retryTm = send.plusMinutes(retry * (retryTimes + 1));
             // 超时阈值
             LocalDateTime tm = send.plusMinutes(timeout);
             // 当前时间
