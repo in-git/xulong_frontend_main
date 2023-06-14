@@ -2,6 +2,7 @@ package com.vanvov.modules.common.service;
 
 
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
+import com.vanvov.common.enums.TriggerType;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateBytes;
 import com.vanvov.modules.common.domain.EptTemplateJson;
@@ -41,11 +42,12 @@ public interface IModuleService {
     int deleteCacheTemplate(Long[] serializables);
 
     /**
-     * @param t     价签信息
-     * @param goods 绑定的商品
-     * @param photo 下发图片
+     * @param t           价签信息
+     * @param goods       绑定的商品
+     * @param triggerType 类型 0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发
+     * @param photo       下发图片
      */
-    void rQueue(EptPriceTag t, Map<String, Object> goods, String photo);
+    void rQueue(EptPriceTag t, Map<String, Object> goods, TriggerType triggerType, String photo);
 
     /**
      * 替换商品属性
@@ -101,16 +103,18 @@ public interface IModuleService {
     <T> T render(EptTemplateJson jo, Function<BufferedImage, T> func);
 
     /**
-     * @param id     模版ID
-     * @param tags   价签
-     * @param fields 变价属性
+     * @param id          模版ID
+     * @param tags        价签
+     * @param fields      变价属性
+     * @param triggerType 类型 0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发
      */
-    void renderTemplate(Long id, List<EptPriceTag> tags, Map<String, String> fields);
+    void renderTemplate(Long id, List<EptPriceTag> tags, Map<String, String> fields, TriggerType triggerType);
 
     /**
-     * @param fields 变价属性
-     * @param id     价签ID
+     * @param fields      变价属性
+     * @param triggerType 类型 0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发
+     * @param id          价签ID
      */
-    void renderBachBind(Map<String, String> fields, Long... id);
+    void renderBachBind(Map<String, String> fields, TriggerType triggerType, Long... id);
 
 }

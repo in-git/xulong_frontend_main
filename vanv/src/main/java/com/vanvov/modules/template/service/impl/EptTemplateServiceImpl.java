@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
+import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.domain.EptCanvas;
@@ -123,7 +124,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             // 模版绑定的价签
             List<EptPriceTag> tags = iModuleService.relationTagList(EptPriceTag::getTemplateId, id);
             // 执行下发操作
-            iModuleService.renderTemplate(id, tags, null);
+            iModuleService.renderTemplate(id, tags, null, TriggerType.TEMPLATE_UPDATE);
         }, 500, TimeUnit.MILLISECONDS);
         return template;
     }

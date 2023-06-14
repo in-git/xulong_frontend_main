@@ -85,7 +85,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         // 基站ID
         Long stationId = station.getStationId();
         // 更新中数量
-        long tCount = queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getStationNum, stationNum).eq(EptSendQueue::getDeptId, deptId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.SENDING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATING)).count();
+        long tCount = queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getStationNum, stationNum).eq(EptSendQueue::getDeptId, deptId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.SENDING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATING).or(qwr -> qwr.in(EptSendQueue::getStatus, QueueStatus.OVERDUE, QueueStatus.DELETED).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusMinutes(30)))).count();
         // 遍历价签
         tags.forEach(t -> {
             String str = RedisKey.TAG_QUEUE + String.format(Locale.CHINA, "%010d", Long.parseLong(t.getTagCode())) + "_" + (t.getPacketSn() - 1);
@@ -93,20 +93,20 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
             if (tCount > 0) {
                 // 查询价签code
                 String queueId = redisCacheService.getObjectCache(str);
-                if (queueId != null) {
-                    EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getQueueId, queueId).eq(EptSendQueue::getDeptId, deptId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.SENDING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATING)).one();
-                    if (queue != null) {
-                        String tagCode = redisCacheService.getObjectCache(RedisKey.QUEUE_TAG + queueId);
-                        // 设置为已更新
-                        if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
-                            // 主动移除redis缓存
-                            redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
-                            // 商品刷新次数
-                            goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
-                            // 价签刷新次数
-                            priceTagService.lambdaUpdate().set(EptPriceTag::getLastUpdateTime, new Date()).setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptPriceTag::getTagCode, tagCode).eq(EptPriceTag::getDeptId, deptId).update();
-                        }
-                    }
+                if (queueId == null) return;
+
+                EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getQueueId, queueId).eq(EptSendQueue::getDeptId, deptId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.SENDING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATING).or(qwr -> qwr.in(EptSendQueue::getStatus, QueueStatus.OVERDUE, QueueStatus.DELETED).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusMinutes(30)))).one();
+                if (queue == null) return;
+
+                String tagCode = redisCacheService.getObjectCache(RedisKey.QUEUE_TAG + queueId);
+                // 设置为已更新
+                if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
+                    // 主动移除redis缓存
+                    redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
+                    // 商品刷新次数
+                    goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
+                    // 价签刷新次数
+                    priceTagService.lambdaUpdate().set(EptPriceTag::getLastUpdateTime, new Date()).setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptPriceTag::getTagCode, tagCode).eq(EptPriceTag::getDeptId, deptId).update();
                 }
             }
             // 价签状态变更

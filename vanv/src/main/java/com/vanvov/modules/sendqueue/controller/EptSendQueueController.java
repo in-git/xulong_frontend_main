@@ -1,9 +1,10 @@
 package com.vanvov.modules.sendqueue.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
+import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
@@ -49,10 +50,8 @@ public class EptSendQueueController {
         param.setIsAsc("desc");
         IPage<EptSendQueueVo> iPage = iEptSendQueueService.mListPage(param);
         iPage.setRecords(iPage.getRecords().stream().peek(t -> {
-            if (t.getErr() != null) {
-                String message = MessageUtils.message("queue.error." + t.getErr());
-                t.setErr(message);
-            }
+            t.setErr(QueueError.findErr(t.getErr()));
+            t.setTriggerType(TriggerType.findTrigger(t.getTriggerType()));
         }).collect(Collectors.toList()));
         return iPage;
     }

@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.domain.model.LoginUser;
+import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
@@ -159,7 +160,7 @@ public class EptGoodsController {
         }
         // 下发关联的价签
         Long[] tags = iModuleService.relationTagList(EptPriceTag::getGoodsId, vo.getGoodsId()).stream().map(EptPriceTag::getTagId).filter(Objects::nonNull).toArray(Long[]::new);
-        iModuleService.renderBachBind(null, tags);
+        iModuleService.renderBachBind(null, TriggerType.GOODS_UPDATE, tags);
         return vo;
     }
 
