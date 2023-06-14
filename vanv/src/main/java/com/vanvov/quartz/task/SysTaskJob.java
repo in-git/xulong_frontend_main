@@ -83,7 +83,7 @@ public class SysTaskJob {
         queues.stream().filter(t -> {
             if (QueueStatus.READY.equals(t.getStatus())) return true;
             // 已重发次数
-            long retryTimes = t.getRetryTimes();
+            long retryTimes = Optional.ofNullable(t.getRetryTimes()).orElse(0);
             // 已发出
             LocalDateTime send = LocalDateTime.ofInstant(t.getSendTime().toInstant(), ZoneId.systemDefault());
             // 重发阈值
