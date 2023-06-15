@@ -445,7 +445,6 @@ watch(
 .layout-content {
   color: var(--color-text-1);
   background: var(--color-bg-3);
-  min-width: 750px;
   overflow: hidden;
   width: 100%;
 }
