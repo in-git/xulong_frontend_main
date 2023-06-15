@@ -25,7 +25,6 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 
 /**
@@ -88,7 +87,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         long tCount = queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getStationNum, stationNum).eq(EptSendQueue::getDeptId, deptId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.SENDING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATING).or(qwr -> qwr.in(EptSendQueue::getStatus, QueueStatus.OVERDUE, QueueStatus.DELETED).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusMinutes(30)))).count();
         // 遍历价签
         tags.forEach(t -> {
-            String str = RedisKey.TAG_QUEUE + String.format(Locale.CHINA, "%010d", Long.parseLong(t.getTagCode())) + "_" + (t.getPacketSn() - 1);
+            String str = RedisKey.TAG_QUEUE + String.format("%010d", Long.parseLong(t.getTagCode())) + "_" + (t.getPacketSn() - 1);
             // 队列状态更新
             if (tCount > 0) {
                 // 查询价签code
@@ -110,7 +109,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                 }
             }
             // 价签状态变更
-            List<EptPriceTag> tagList = priceTagService.lambdaQuery().select(EptPriceTag::getStationId, EptPriceTag::getTagId, EptPriceTag::getRssi, EptPriceTag::getBindMode).eq(EptPriceTag::getDeptId, deptId).apply("tag_code REGEXP '^(([0-9]{6})|([0-9]{8})){0,1}" + t.getTagCode() + "$'").list();
+            List<EptPriceTag> tagList = priceTagService.lambdaQuery().select(EptPriceTag::getStationId, EptPriceTag::getTagId, EptPriceTag::getRssi, EptPriceTag::getBindMode).eq(EptPriceTag::getDeptId, deptId).apply("tag_code REGEXP '^(([0-9]{6})|([0-9]{8})){0,1}" + String.format("%010d", Long.parseLong(t.getTagCode())) + "$'").list();
 
             if (tagList != null && tagList.size() > 0) {
                 for (EptPriceTag tag : tagList) {
