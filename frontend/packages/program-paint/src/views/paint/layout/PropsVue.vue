@@ -29,6 +29,7 @@ watch(
   propMode,
   () => {
     mode.value = propMode.value ? "1" : "2";
+    console.log("change");
   },
   {
     deep: true,

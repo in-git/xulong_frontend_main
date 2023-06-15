@@ -110,6 +110,7 @@
 
 <script lang="ts" setup>
 import {
+  propMode,
   setChildCenter,
   setGhostHandle,
   setPerfectScale,
@@ -141,6 +142,7 @@ const selectResolution = (id: any) => {
     content: t.value["将会清空画布"],
     onOk() {
       shapeList.value = [];
+      propMode.value = true;
       const res = resolutionlist.value.find((e) => {
         if (e.resolutionId === id) {
           return e;
