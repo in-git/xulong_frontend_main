@@ -18,6 +18,7 @@ import { ref, watch } from "vue";
 import { propMode } from "@/data/bus/stage";
 const t = translate("模板模块");
 const mode = ref("1");
+
 /**
  * todo:
  *
@@ -25,10 +26,11 @@ const mode = ref("1");
 const change = (index: any) => {
   mode.value = index;
 };
+
 watch(
   propMode,
   () => {
-    mode.value = propMode.value ? "1" : "2";
+    mode.value = propMode.value ? "2" : "1";
     console.log("change");
   },
   {
