@@ -9,6 +9,7 @@ import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWra
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.enums.TargetColor;
+import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
@@ -141,7 +142,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         if (!lambdaUpdate().set(EptPriceTag::getGoodsId, vo.getGoodsId()).set(EptPriceTag::getTemplateId, vo.getTemplateId()).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, vo.getTagId()).update()) {
             throw new CustomI18nException("tag.goods.bind.failed");
         }
-        iModuleService.renderBachBind(null, vo.getTagId());
+        iModuleService.renderBachBind(null, TriggerType.BIND, vo.getTagId());
     }
 
     @Override
@@ -234,7 +235,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             return null;
         }).filter(Objects::nonNull).distinct().toArray(Long[]::new);
 
-        iModuleService.renderBachBind(null, tags);
+        iModuleService.renderBachBind(null, TriggerType.BIND, tags);
 
         return tags.length;
     }

@@ -17,7 +17,18 @@ ALTER TABLE `ept_station` ADD  UNIQUE KEY `UK_station_num`(`station_num`) USING 
 
 -- 价签
 ALTER TABLE `ept_price_tag` MODIFY COLUMN soc int(11) NULL COMMENT '剩余电量';
-ALTER TABLE ept_price_tag MODIFY COLUMN station_id bigint(20) NULL COMMENT '所属基站/网关';
+ALTER TABLE `ept_price_tag` MODIFY COLUMN station_id bigint(20) NULL COMMENT '所属基站/网关';
+
+-- 下发队列
+UPDATE `ept_send_queue` SET err = '0' WHERE err = 'offline';
+UPDATE `ept_send_queue` SET err = '1' WHERE err = 'send';
+UPDATE `ept_send_queue` SET err = '2' WHERE err = 'unanswered';
+UPDATE `ept_send_queue` SET err = '3' WHERE err = 'cache_deleted';
+UPDATE `ept_send_queue` SET err = '4' WHERE err = 'not_bind_station';
+
+ALTER TABLE `ept_send_queue` MODIFY COLUMN err char(1) DEFAULT NULL COMMENT '下发异常原因';
+ALTER TABLE `ept_send_queue` ADD `trigger_type` char(1) DEFAULT '0' COMMENT '触发类型(0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发)';
+ALTER TABLE `ept_send_queue` CHANGE `trigger_type` `trigger_type` char(1) DEFAULT '0' COMMENT '触发类型(0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发)' AFTER status;
 
 -- 修改字段
 ALTER TABLE `sys_logininfor` CHANGE `info_id` `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID';
@@ -42,6 +53,11 @@ TRUNCATE TABLE `sys_logininfor`;
 -- 更改表名
 ALTER TABLE `sys_oper_log`  RENAME TO sys_opera_log;
 ALTER TABLE `sys_logininfor`  RENAME TO sys_login_log;
+
+-- 合并定时任务
+INSERT INTO sys_job VALUES(100,'定时任务','DEFAULT','sysTask.timer(10,3,10)','0/30 * * * * ?','3','1','0','super_xl','2023-06-12 17:21:17',NULL,'2023-06-13 09:05:21','每30秒执行一次，定期检查离线、过期、重发任务');
+-- 停用其他任务
+UPDATE `sys_job` SET status = '1' WHERE job_id <> 100;
 
 --
 -- Table structure for table `ept_fonts`

@@ -12,6 +12,7 @@ import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
+import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
@@ -136,7 +137,7 @@ public class ModuleServiceImpl implements IModuleService {
      * @param photo 下发图片
      */
     @Override
-    public void rQueue(EptPriceTag t, Map<String, Object> goods, String photo) {
+    public void rQueue(EptPriceTag t, Map<String, Object> goods, TriggerType triggerType, String photo) {
         // 更新价签
         if (/*true || */priceTagMapper.updateById(t) == 0) {
             log.error("TEMPLATE RENDER: [{}] 更新失败", t.getTagCode());
@@ -171,6 +172,8 @@ public class ModuleServiceImpl implements IModuleService {
         queue.setResolutionId(t.getTagResolution());
         // 下发时间
         queue.setSendTime(new Date());
+        // 下发类型
+        queue.setTriggerType(triggerType);
 
         if (!queueService.save(queue)) {
             log.error("价签刷新下发任务存储失败 {} : {}", t.getTagCode(), goods.get("goodsName"));
@@ -542,7 +545,7 @@ public class ModuleServiceImpl implements IModuleService {
      */
     @SneakyThrows
     @Override
-    public void renderTemplate(Long id, List<EptPriceTag> tags, final Map<String, String> fields) {
+    public void renderTemplate(Long id, List<EptPriceTag> tags, final Map<String, String> fields, TriggerType triggerType) {
         if (tags.size() == 0) {
             log.info("未绑定任何价签：{}", id);
             return;
@@ -605,7 +608,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                 }
                 log.info("{} => {} MIX_渲染耗时:{}ms", jo.getStage().getName(), t.getTagCode(), (System.currentTimeMillis() - sec1));
-                rQueue(t, obj, builder.toString());
+                rQueue(t, obj, triggerType, builder.toString());
             });
         } else {
             // 缓存相同的渲染结果
@@ -633,7 +636,7 @@ public class ModuleServiceImpl implements IModuleService {
                 String imgSrc = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t.getTagId(), ImageDrawUtils.IMAGE_JPEG_FORMAT, buffer.get(key), VanvConfig.getProfile());
                 t.setImgSrc(pre + imgSrc);
                 log.info("{} => {} RGB_渲染耗时:{}ms", jo.getStage().getName(), t.getTagCode(), (System.currentTimeMillis() - sec1));
-                rQueue(t, obj, null);
+                rQueue(t, obj, triggerType, null);
             });
         }
         log.info("{} => {} T渲染耗时:{}ms", jo.getStage().getName(), tags.size(), (System.currentTimeMillis() - sec));
@@ -643,7 +646,7 @@ public class ModuleServiceImpl implements IModuleService {
      * @param id 价签ID
      */
     @Override
-    public void renderBachBind(final Map<String, String> fields, Long... id) {
+    public void renderBachBind(final Map<String, String> fields, TriggerType triggerType, Long... id) {
         if (id == null || id.length == 0) {
             log.warn("BIND RENDER ERROR，NOT ANY ID NEED RENDER.");
             return;
@@ -658,7 +661,7 @@ public class ModuleServiceImpl implements IModuleService {
                 return;
             }
             // 并行渲染
-            tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId)).entrySet().parallelStream().forEach(t -> renderTemplate(t.getKey(), t.getValue(), fields));
+            tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId)).entrySet().parallelStream().forEach(t -> renderTemplate(t.getKey(), t.getValue(), fields, triggerType));
         }, 500, TimeUnit.MILLISECONDS);
     }
 }

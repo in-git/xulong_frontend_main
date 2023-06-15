@@ -5,6 +5,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.constant.ScheduleConstants;
+import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.jobs.domain.EptJobs;
@@ -243,11 +244,11 @@ public class QuartzJobs {
         });
         // 变价
         if ("0".equals(type)) {
-            iModuleService.renderBachBind(fields, ids);
+            iModuleService.renderBachBind(fields, TriggerType.TIMER_UPDATE, ids);
             return;
         }
         // 还原
         Map<String, String> map = fields.entrySet().stream().peek(t -> fields.put(t.getKey(), "1.00")).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (v1, v2) -> v1));
-        iModuleService.renderBachBind(map, ids);
+        iModuleService.renderBachBind(map, TriggerType.TIMER_UPDATE, ids);
     }
 }
