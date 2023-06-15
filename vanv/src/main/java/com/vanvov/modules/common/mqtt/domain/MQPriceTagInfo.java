@@ -1,5 +1,6 @@
 package com.vanvov.modules.common.mqtt.domain;
 
+import com.vanvov.modules.common.utils.StrUtils;
 import lombok.*;
 
 import java.util.List;
@@ -66,5 +67,11 @@ public class MQPriceTagInfo extends MQBody {
          * 速率
          */
         private short value3;
+
+        public String getTagCode() {
+            if (!StrUtils.isInteger(tagCode)) return tagCode;
+            // 不足10位补0
+            return String.format("%010d", Long.parseLong(tagCode));
+        }
     }
 }
