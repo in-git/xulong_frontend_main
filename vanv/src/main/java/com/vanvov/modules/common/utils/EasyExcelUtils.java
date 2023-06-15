@@ -1,6 +1,8 @@
 package com.vanvov.modules.common.utils;
 
 import com.alibaba.excel.EasyExcel;
+import com.alibaba.excel.context.AnalysisContext;
+import com.alibaba.excel.event.AnalysisEventListener;
 import com.alibaba.excel.write.handler.CellWriteHandler;
 import com.alibaba.excel.write.handler.context.CellWriteHandlerContext;
 import com.alibaba.excel.write.metadata.style.WriteCellStyle;
@@ -15,6 +17,7 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -78,5 +81,35 @@ public final class EasyExcelUtils {
         try (ByteArrayInputStream in = new ByteArrayInputStream(bytes)) {
             return EasyExcel.read(in).head(tClass).sheet().doReadSync();
         }
+    }
+
+    public static List<Map<String, String>> parseExcel(byte[] bytes) throws IOException {
+        if (bytes == null || bytes.length == 0) return new ArrayList<>();
+
+        List<Map<String, String>> list = new ArrayList<>();
+        final Map<Integer, String> headerList = new HashMap<>();
+        try (ByteArrayInputStream in = new ByteArrayInputStream(bytes)) {
+            EasyExcel.read(in).sheet(0).registerReadListener(new AnalysisEventListener<Map<Integer, String>>() {
+                @Override
+                public void invokeHeadMap(Map<Integer, String> headMap, AnalysisContext context) {
+                    headerList.putAll(headMap);
+                }
+
+                @Override
+                public void invoke(Map<Integer, String> t, AnalysisContext context) {
+                    Map<String, String> obj = new HashMap<>();
+                    for (Integer i : t.keySet()) {
+                        obj.put(headerList.get(i), t.get(i));
+                    }
+                    list.add(obj);
+                }
+
+                @Override
+                public void doAfterAllAnalysed(AnalysisContext context) {
+
+                }
+            }).doReadSync();
+        }
+        return list;
     }
 }

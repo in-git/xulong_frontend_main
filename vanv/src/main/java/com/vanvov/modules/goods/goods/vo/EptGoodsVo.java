@@ -101,9 +101,9 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 二维码URL
      */
-    @ApiModelProperty("二维码URL")
+    @ApiModelProperty("二维码")
     @FieldExecuteAttr
-    @ExcelProperty("二维码URL")
+    @ExcelProperty("二维码")
     @ColumnWidth(25)
     private String qrcodeUrl;
 

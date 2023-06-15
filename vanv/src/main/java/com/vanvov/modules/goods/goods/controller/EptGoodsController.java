@@ -7,7 +7,6 @@ import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.ServletUtils;
-import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
@@ -20,8 +19,6 @@ import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
-import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
-import com.vanvov.modules.goods.goods.vo.EptGoodsPriceUpdate;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
@@ -227,16 +224,21 @@ public class EptGoodsController {
     @GetMapping("xlsx")
     public void downloadTemplate(HttpServletRequest request, HttpServletResponse resp, String type) {
         SysUser sysUser = tokenService.getLoginUser(request).getUser();
+        List<EptGoodsField> fields = iEptGoodsFieldService.fieldsList(sysUser.getDeptId(), null);
         try (OutputStream out = resp.getOutputStream()) {
             byte[] bytes;
             String name = "商品批量模版";
             // 商品模版
             if ("0".equals(type)) {
-                List<List<String>> header = iEptGoodsFieldService.lambdaQuery().eq(EptGoodsField::getStatus, "0").and(wr -> wr.eq(EptGoodsField::getDeptId, sysUser.getDeptId()).or().isNull(EptGoodsField::getDeptId)).list().stream().map(EptGoodsField::getFieldName).map(Arrays::asList).collect(Collectors.toList());
+                // 默认字段与本门店的字段
+                List<List<String>> header = fields.stream().sorted(Comparator.comparingLong(EptGoodsField::getFieldId)).map(EptGoodsField::getFieldName).map(Arrays::asList).collect(Collectors.toList());
                 bytes = EasyExcelUtils.exportExcel(name, header);
             } else {
                 name = "商品改价模版";
-                bytes = EasyExcelUtils.exportExcel(null, EptGoodsPriceUpdate.class, name, null);
+                String[] strings = new String[]{"barCode", "retailPrice", "memberPrice", "salePrice"};
+                List<String> stringList = Arrays.stream(strings).collect(Collectors.toList());
+                List<List<String>> header = fields.stream().filter(t -> stringList.contains(t.getFieldCode())).map(EptGoodsField::getFieldName).map(Arrays::asList).collect(Collectors.toList());
+                bytes = EasyExcelUtils.exportExcel(name, header);
             }
             resp.setContentType("application/octet-stream;charset=utf-8");
             resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(String.format("%s_%s.xlsx", name, RandomStringUtils.randomNumeric(5)), StandardCharsets.UTF_8));
@@ -255,94 +257,12 @@ public class EptGoodsController {
     @SuccessHandle(1)
     @PostMapping("xlsx")
     public Object parseTemplate(HttpServletRequest request, @NotNull MultipartFile file, String type) throws Exception {
-        String username = tokenService.getLoginUser(request).getUsername();
+        SysUser sysUser = tokenService.getLoginUser(request).getUser();
         if ("0".equals(type)) {
-            // TODO change export func
-            ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<>(EptGoodsImportTemplateVo.class);
-            List<EptGoodsImportTemplateVo> goodsList = util.importExcel(file.getInputStream());
-            return iEptGoodsService.importGoods(goodsList, true, username);
+            return iEptGoodsService.goodsUpdate(sysUser, file.getBytes());
         } else {
-            List<EptGoodsPriceUpdate> updates = EasyExcelUtils.parseExcel(file.getBytes(), EptGoodsPriceUpdate.class);
-            return iEptGoodsService.batchChangePrice(updates, true, username);
+            return iEptGoodsService.priceUpdate(sysUser, file.getBytes());
         }
-    }
-
-    /**
-     * 商品改价模板下载
-     */
-    @Deprecated
-    @SuccessHandle(1)
-    @ApiOperation("商品改价模板下载")
-    @PreAuthorize("@ss.hasPermi('goods:goods:batchChangePrice')")
-    @GetMapping("/downPriceTemplate")
-    public Object downPriceTemplate() {
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(null, EptGoodsPriceUpdate.class, "商品批量改价模板", null);
-            String name = UUID.randomUUID() + "_商品批量改价模板.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
-            out.write(bytes);
-            out.close();
-            return name;
-        } catch (IOException e) {
-            throw new CustomI18nException("goods.batch.price.template");
-        }
-    }
-
-    /**
-     * 商品模板下载
-     */
-    @Deprecated
-    @SuccessHandle(1)
-    @ApiOperation("商品模板下载")
-    @PreAuthorize("@ss.hasPermi('goods:goods:batchChangePrice')")
-    @GetMapping("/downImportTemplate")
-    public Object downImportTemplate() {
-        try {
-            String[] strings = {"商品名称", "条形码", "计价单位", "零售价", "会员价", "促销价", "二维码URL"};
-            List<List<String>> header = Arrays.stream(strings).map(Arrays::asList).collect(Collectors.toList());
-            LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0");
-            List<List<String>> fields = iEptGoodsFieldService.list(wrapper).stream().map(t -> Collections.singletonList(t.getFieldName())).collect(Collectors.toList());
-            header.addAll(fields);
-
-            byte[] bytes = EasyExcelUtils.exportExcel("商品批量导入模板", header);
-            String name = UUID.randomUUID() + "_商品批量导入模板.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
-            out.write(bytes);
-            out.close();
-            return name;
-        } catch (IOException e) {
-            throw new CustomI18nException("goods.batch.template");
-        }
-    }
-
-    /**
-     * @param file          excel文件
-     * @param updateSupport 是否支持更新操作
-     * @param type          导入数据类型 import:导入商品信息 price:批量改价
-     * @author mds
-     * 商品数据导入、批量改价
-     */
-    @Deprecated
-    @ApiOperation("商品数据导入、批量改价")
-    @SuccessHandle(value = 1)
-    @PreAuthorize("@ss.hasAnyPermi('goods:goods:import, goods:goods:batchChangePrice')")
-    @PostMapping("/importGoods")
-    public Object importGoods(MultipartFile file, int updateSupport, @RequestParam("utype") String type) throws Exception {
-
-        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-        String username = loginUser.getUsername();
-        if ("import".equals(type)) {
-            // todo change to easyExcel
-            ExcelUtil<EptGoodsImportTemplateVo> util = new ExcelUtil<>(EptGoodsImportTemplateVo.class);
-            List<EptGoodsImportTemplateVo> goodsList = util.importExcel(file.getInputStream());
-            return iEptGoodsService.importGoods(goodsList, updateSupport == 0, username);
-        }
-        if ("price".equals(type)) {
-            List<EptGoodsPriceUpdate> updates = EasyExcelUtils.parseExcel(file.getBytes(), EptGoodsPriceUpdate.class);
-            return iEptGoodsService.batchChangePrice(updates, updateSupport == 0, username);
-        }
-
-        return "未执定义的操作";
     }
 
     @ApiOperation("商品数据批量新增")

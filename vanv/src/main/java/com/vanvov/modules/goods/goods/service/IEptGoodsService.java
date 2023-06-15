@@ -1,11 +1,11 @@
 package com.vanvov.modules.goods.goods.service;
 
+import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
-import com.vanvov.modules.goods.goods.vo.EptGoodsImportTemplateVo;
-import com.vanvov.modules.goods.goods.vo.EptGoodsPriceUpdate;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
@@ -22,23 +22,18 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
     EptGoodsVo getGoods(EptGoods obj);
 
     /**
-     * 批量修改价格
+     * 批量改价
      *
-     * @param goodsList       改价数据
-     * @param isUpdateSupport 是否支持更新
-     * @param opera           操作人
+     * @param sysUser 用户
+     * @param bytes   表格数据
      */
-    String batchChangePrice(List<EptGoodsPriceUpdate> goodsList, boolean isUpdateSupport, String opera);
+    String priceUpdate(SysUser sysUser, byte[] bytes) throws IOException;
 
     /**
-     * 导入数据
-     *
-     * @param goodsList       商品数据列表
-     * @param isUpdateSupport 是否更新支持，如果已存在，则进行更新数据
-     * @param username        操作用户
-     * @return 结果
+     * @param sysUser 用户
+     * @param bytes   表格数据
      */
-    String importGoods(List<EptGoodsImportTemplateVo> goodsList, boolean isUpdateSupport, String username);
+    String goodsUpdate(SysUser sysUser, byte[] bytes) throws IOException;
 
     /**
      * saas批量新增
@@ -53,6 +48,4 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
      * @param list 商品数据
      */
     Map<String, Object> saasGoodsPriceList(EptGoodsVo vo, List<EptGoodsVo> list);
-
-
 }
