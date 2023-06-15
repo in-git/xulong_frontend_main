@@ -165,7 +165,10 @@
         class="d-qrcode w-100 h-100 flex flex-s"
         data-contextmenu
       >
-        <IconQrcode class="w-100 h-100" style="pointer-events: none" />
+        <IconQrcode
+          class="w-100 h-100"
+          style="pointer-events: none; color: black"
+        />
       </div>
       <!-- 条形码 -->
       <div
@@ -213,7 +216,12 @@
         class="flex flex-s"
         data-contextmenu
       >
-        <x-icon data-contextmenu name="image-alt" size="24px"></x-icon>
+        <IconImage
+          style="pointer-events: none; color: black"
+          data-contextmenu
+          class="w-100 h-100"
+          name="image-alt"
+        ></IconImage>
       </div>
     </DynoItem>
     <!-- position -->

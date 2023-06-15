@@ -49,7 +49,7 @@ import PluginVue from "./PluginVue.vue";
 import { showNotepad } from "@/plugins/notepad";
 import { tips } from "@/data/system/tips";
 import { initNickname, loadResolution, resolutionlist } from "./init";
-import { toggleTips } from "@/store/modules/system/system.utils";
+import { getTheme, toggleTips } from "@/store/modules/system/system.utils";
 import { systemStore } from "@/store/modules/system/system";
 import { storeToRefs } from "pinia";
 import { getTemplate } from "@/api/service/template/template";
@@ -89,6 +89,8 @@ onMounted(async () => {
   /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
   await loadResolution();
   loadTemplate();
+  const theme = getTheme()
+  document.body.setAttribute("arco-theme", theme.value || "dark");
 });
 
 if (storeToRefs(systemStore()).showTips.value) {

@@ -14,7 +14,7 @@
 import StageConfig from "@/views/paint/modules/props/StageConfig.vue";
 import PropsConfig from "@/views/paint/modules/props/PropsConfig.vue";
 import translate from "@/hook/useTranslate";
-import { ref, watch } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { propMode } from "@/data/bus/stage";
 const t = translate("模板模块");
 const mode = ref("1");
@@ -30,8 +30,7 @@ const change = (index: any) => {
 watch(
   propMode,
   () => {
-    mode.value = propMode.value ? "2" : "1";
-    console.log("change");
+    mode.value = propMode.value ? "1" : "2";
   },
   {
     deep: true,
