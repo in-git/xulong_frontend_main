@@ -11,8 +11,7 @@
           <a-split
             v-model:size="right"
             class="w-100 h-100 relative"
-            :max="1200"
-            :min="800"
+            :max="1100"
           >
             <template #first>
               <!-- 图层区域 -->
