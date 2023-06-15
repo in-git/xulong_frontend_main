@@ -241,7 +241,6 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                     codeList.add(goods.getGoodsName());
                     continue;
                 }
-                List<EptGoodsExpand> expands = map2GoodsExpand(goods.getGoodsId(), t, mFields);
                 if (goods.getGoodsId() == null) {
                     goods.setDeptId(sysUser.getDeptId());
                     goods.setCreateBy(sysUser.getUserName());
@@ -252,6 +251,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                     failList.add(goods.getGoodsName());
                     continue;
                 }
+                List<EptGoodsExpand> expands = map2GoodsExpand(goods.getGoodsId(), t, mFields);
                 count++;
                 tags.addAll(iModuleService.relationTagList(EptPriceTag::getGoodsId, goods.getGoodsId()).stream().map(EptPriceTag::getTagId).filter(Objects::nonNull).collect(Collectors.toList()));
                 // 删除原有的扩展字段
