@@ -1,7 +1,7 @@
 <template>
   <div class="inline text-image">
     <span class="text-image-img flex-s mr-2" :style="style">
-      {{ text.trim().split("")[0] }}
+      {{ text?.charAt(0) }}
     </span>
     {{ text }}
   </div>
