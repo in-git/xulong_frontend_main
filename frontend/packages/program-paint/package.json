@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build-eng": "vite build -m eng",
+    "build-test": "vite build -m eng"
   },
   "dependencies": {
     "@arco-design/web-vue": "^2.44.1",

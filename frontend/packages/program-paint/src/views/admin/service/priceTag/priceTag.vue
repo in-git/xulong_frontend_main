@@ -417,6 +417,7 @@ const resetQuery = () => {
     orderByColumn: "tag_code",
     tagResolution: "",
   };
+  keyword.value=""
   getList();
 };
 /**
