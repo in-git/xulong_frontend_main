@@ -18,14 +18,14 @@
       </div>
       <div class="flex-1 flex justify-right">
         <!-- 个人中心 -->
-        <div class="pr-4 relative">
+        <!-- <div class="pr-4 relative">
           <div class="flex flex-s cursor-pointer" @click="displayUserInfo">
             <a-avatar :size="32">
               <IconUser />
             </a-avatar>
           </div>
           <UserInfo v-model:show="showUserInfo" />
-        </div>
+        </div> -->
       </div>
     </div>
   </div>

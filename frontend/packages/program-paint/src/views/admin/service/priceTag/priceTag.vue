@@ -82,7 +82,12 @@
       </template>
       <template #tagCode="{ record }">
         <div class="cursor-pointer" @click="copyText(record.tagCode)">
-          {{ record.tagCode }}
+          <span
+            v-for="item in record.tagCode"
+            :class="{ 'text-active': query.tagCode.includes(item) }"
+          >
+            {{ item }}
+          </span>
         </div>
       </template>
       <template #bindMode="{ record }">
@@ -185,14 +190,14 @@
       v-model:visible="showDispatch"
       fullscreen
       :footer="false"
-      body-class="p-0"
-      style="
-        width: 94%;
-        height: 94%;
-        left: 3%;
-        top: 3%;
-        box-shadow: 0 0 125px #3a3a3a8e;
-      "
+      body-class="p-0 modal-class"
+      :style="{
+        width: '94%',
+        height: '94%',
+        left: '3%',
+        top: '3%',
+        'box-shadow': '0 0 125px #3a3a3a8e',
+      }"
     >
       <Dispatch />
     </a-modal>
@@ -438,3 +443,10 @@ const send = (item: Tag) => {
   deviceForm.value = item;
 };
 </script>
+
+<style scoped lang="scss">
+.text-active{
+  background-color: rgb(252, 0, 0);
+  color: white;
+}
+</style>

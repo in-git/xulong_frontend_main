@@ -6,16 +6,13 @@
   <x-drag
     class="setting-page shadow"
     id="setting-page"
-    title="设置中心"
     icon="gear"
     @onClose="pageSetting = false"
     v-if="pageSetting"
   >
-    <a-tabs default-active-key="1">
-      <a-tab-pane key="1" title="开发人员">
-        <Development class="mt-8 px-16" />
-      </a-tab-pane>
-    </a-tabs>
+    <a-card :bordered="false">
+      <Development class="mt-8 px-16" />
+    </a-card>
   </x-drag>
 </template>
 

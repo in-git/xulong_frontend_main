@@ -42,10 +42,10 @@
       }"
     >
       <template #fieldName="{ record }">
-        <span v-if="record.isDel === 'N'">
+        <!-- <span v-if="record.isDel === 'N'">
           {{ tm[record.fieldName] }}
-        </span>
-        <span v-else>
+        </span> -->
+        <span>
           {{ record.fieldName }}
         </span>
       </template>

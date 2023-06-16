@@ -69,15 +69,33 @@ interface FormState {
   remember: boolean;
 }
 const loading = ref(false);
+const isProduction = import.meta.env.VITE_APP_MODE === "development";
+
 var router = useRouter();
-const formState = reactive<FormState>({
-  username: "gz001",
-  password: "430490",
+let formState = ref<FormState>({
+  username: "",
+  password: "",
   remember: true,
 });
+/* 开发环境不显示密码 */
+
+if (!isProduction) {
+  formState.value = {
+    username: "",
+    password: "",
+    remember: true,
+  };
+} else {
+  formState.value = {
+    username: "gz001",
+    password: "430490",
+    remember: true,
+  };
+}
+
 const onFinish = async () => {
   loading.value = true;
-  let result = await login(formState.username, formState.password);
+  let result = await login(formState.value.username, formState.value.password);
 
   if (result.code === 200) {
     clearToken();

@@ -60,12 +60,6 @@ import translate from "@/hook/useTranslate";
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { IType } from "@/interface/shape/IStage";
 import { mediaPlugin } from "@/plugins/media";
-const t = translate("模板模块");
-const tm = translate("商品信息");
-const query = ref({
-  total: 0,
-  pageSize: 10,
-});
 import {
   createBarcode,
   createDynamicBarcode,
@@ -77,7 +71,17 @@ import {
   createRect,
   createText,
 } from "@/store/events/shape.create";
+
 import { onMounted, reactive, ref } from "vue";
+
+const t = translate("模板模块");
+const tm = translate("商品信息");
+const query = ref({
+  total: 0,
+  pageSize: 10,
+});
+
+
 
 const dynamicImageList = ref([
   {
@@ -180,12 +184,13 @@ const getList = async () => {
   var fields = await listField(query.value);
   if (fields.code === 200) {
     query.value.total = fields.total;
-    filedList.value = fields.rows.map((item) => {
-      if (item.isDel === "N") {
-        item.fieldName = tm.value[item.fieldName];
-      }
-      return item;
-    });
+    filedList.value = fields.rows
+    // filedList.value = fields.rows.map((item) => {
+    //   if (item.isDel === "N") {
+    //     item.fieldName = tm.value[item.fieldName];
+    //   }
+    //   return item;
+    // });
   }
 };
 onMounted(async () => {

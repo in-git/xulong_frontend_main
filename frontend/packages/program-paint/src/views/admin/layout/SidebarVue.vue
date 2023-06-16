@@ -50,14 +50,15 @@ import translate from "@/hook/useTranslate";
 import { importAssets } from "@/utils/utils";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
+import iconMap from "./icons";
 
 const t = translate("菜单");
 const router = useRouter();
-const logURL = importAssets("/image/logo.jpg");
+const logURL = importAssets("/image/logo.png");
 
 const useKeys = ref<string[]>([]);
 const menuList = ref([] as Array<any>);
-import iconMap from "./icons";
+
 onMounted(() => {
   getRouters().then((res) => {
     if (res.code === 200) {
