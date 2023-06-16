@@ -82,12 +82,14 @@
       </template>
       <template #tagCode="{ record }">
         <div class="cursor-pointer" @click="copyText(record.tagCode)">
-          <span
+          <!-- <span
             v-for="item in record.tagCode"
-            :class="{ 'text-active': query.tagCode.includes(item) }"
+            :class="{ 'highlight': keyword.includes(item) }"
           >
             {{ item }}
-          </span>
+          </span> -->
+          <span v-html="highLight(record.tagCode)"></span>
+          <!-- {{ record.tagCode }} -->
         </div>
       </template>
       <template #bindMode="{ record }">
@@ -237,6 +239,7 @@ import GlobalUpload from "../../components/GlobalUpload.vue";
 const t = translate("价签管理");
 const tc = translate("公共模块");
 
+const keyword = ref("");
 const showDispatch = ref(false);
 /**
  * todo: 解绑商品
@@ -322,8 +325,21 @@ listStation().then((res) => {
     };
   });
 });
+function highLight(text: string) {
+  // 创建匹配关键字的正则表达式，忽略大小写
+  const regex = new RegExp(keyword.value, "gi");
+  // 用 <span> 标签包裹匹配到的关键字
+  const highlightedText = text.replace(
+    regex,
+    (match) => `<span style='color:red'>${match}</span>`
+  );
+  return highlightedText;
+}
+
 const search = () => {
   query.value.pageNum = 1;
+  keyword.value = query.value.tagCode;
+
   getList();
 };
 /* 获取价签列表 */
@@ -445,8 +461,8 @@ const send = (item: Tag) => {
 </script>
 
 <style scoped lang="scss">
-.text-active{
-  background-color: rgb(252, 0, 0);
+.highlight {
+  background-color: #fc0000;
   color: white;
 }
 </style>
