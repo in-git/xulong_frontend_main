@@ -123,8 +123,11 @@ public class EptStationVo extends PramsVo implements Serializable {
     @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
     private Date createTime;
 
-
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer retainSend;
+
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String storeName;
 }

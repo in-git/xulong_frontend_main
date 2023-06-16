@@ -131,6 +131,10 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ExcelIgnore
     private Long deptId;
 
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String storeName;
+
     /**
      * 创建时间
      */
@@ -149,4 +153,5 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String extendParams;
+
 }

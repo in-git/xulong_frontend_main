@@ -19,6 +19,11 @@
                      javaType="java.lang.Integer"
                      select="com.vanvov.modules.sendqueue.mapper.EptSendQueueMapper.getTodo"
                      column="station_num=station_num"/>
+        <!-- 所属门店 -->
+        <association property="storeName"
+                     javaType="java.lang.String"
+                     select="com.vanvov.modules.store.mapper.EptStoreMapper.getStore"
+                     column="id=dept_id"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptStation_Column_List">

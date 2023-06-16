@@ -2,6 +2,7 @@ package com.vanvov.modules.store.controller;
 
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
@@ -13,13 +14,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.util.Arrays;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -34,6 +35,7 @@ import java.util.UUID;
 @RequestMapping("/store/store")
 public class EptStoreController {
     private final IEptStoreService iEptStoreService;
+    private final TokenService tokenService;
 
     /**
      * 查询门店
@@ -113,5 +115,20 @@ public class EptStoreController {
             throw new CustomI18nException();
         }
         return "SUCCESS";
+    }
+
+    @ApiOperation("子门店列表")
+    @PreAuthorize("@ss.hasPermi('store:store:list')")
+    @GetMapping("/options")
+    public Object options(HttpServletRequest request) {
+        Long id = tokenService.getLoginUser(request).getUser().getDeptId();
+        List<EptStore> list = iEptStoreService.lambdaQuery().select(EptStore::getId, EptStore::getStoreName).eq(EptStore::getParentId, id).list();
+        if (list.size() == 0) return "[]";
+        return list.stream().map(t -> {
+            Map<String, Object> m = new HashMap<>();
+            m.put("label", t.getStoreName());
+            m.put("value", t.getId());
+            return m;
+        }).collect(Collectors.toList());
     }
 }

@@ -17,6 +17,11 @@
                      javaType="com.vanvov.modules.resolution.vo.EptResolutionVo"
                      select="com.vanvov.modules.resolution.mapper.EptResolutionMapper.getResolution"
                      column="resolution_id=resolution_id"/>
+        <!-- 所属门店 -->
+        <association property="storeName"
+                     javaType="java.lang.String"
+                     select="com.vanvov.modules.store.mapper.EptStoreMapper.getStore"
+                     column="id=dept_id"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="selectEptTemplateVo">

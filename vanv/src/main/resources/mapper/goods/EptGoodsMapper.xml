@@ -15,6 +15,11 @@
         <result property="goodsPhoto" column="goods_photo"/>
         <result property="deptId" column="dept_id"/>
         <result property="createTime" column="create_time"/>
+        <!-- 所属门店 -->
+        <association property="storeName"
+                     javaType="java.lang.String"
+                     select="com.vanvov.modules.store.mapper.EptStoreMapper.getStore"
+                     column="id=dept_id"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="selectEptGoodsVo">

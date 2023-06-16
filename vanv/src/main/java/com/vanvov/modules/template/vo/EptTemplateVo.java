@@ -97,6 +97,9 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     @ExcelIgnore
     private Long deptId;
 
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String storeName;
 
     @ApiModelProperty("价签尺寸信息")
     @ExcelIgnore

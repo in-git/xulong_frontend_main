@@ -239,6 +239,10 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ExcelIgnore
     private Long deptId;
 
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String storeName;
+
     @ApiModelProperty("基站信息")
     @ExcelIgnore
     @JsonIgnore
@@ -247,7 +251,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ExcelIgnore
     @JsonIgnore
     private EptResolutionVo resolution;
-
 
     @ApiModelProperty("基站名称")
     @ExcelProperty("基站名称")
