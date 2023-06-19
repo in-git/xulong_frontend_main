@@ -171,7 +171,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 转换实体
         List<TagBatchVo> list = mList.stream().map(t -> {
             Set<Map.Entry<String, String>> entries = t.entrySet();
-            Map<String, String> tMap = entries.stream().filter(t1 -> mMap.containsKey(t1.getKey())).collect(Collectors.toMap(t1 -> mMap.get(t1.getKey()), Map.Entry::getValue, (v1, v2) -> v1));
+            Map<String, String> tMap = entries.stream().filter(t1 -> mMap.containsKey(t1.getKey())).collect(Collectors.toMap(t1 -> mMap.get(t1.getKey()), t1 -> t1.getValue() == null ? "" : t1.getValue(), (v1, v2) -> v1));
             return JSON.<TagBatchVo>parseObject(JSON.toJSONBytes(tMap), TagBatchVo.class);
         }).collect(Collectors.toList());
         // 门店所有价签
@@ -243,7 +243,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 转换实体
         List<TagBatchBindVo> list = mList.stream().map(t -> {
             Set<Map.Entry<String, String>> entries = t.entrySet();
-            Map<String, String> tMap = entries.stream().filter(t1 -> mMap.containsKey(t1.getKey())).collect(Collectors.toMap(t1 -> mMap.get(t1.getKey()), Map.Entry::getValue, (v1, v2) -> v1));
+            Map<String, String> tMap = entries.stream().filter(t1 -> mMap.containsKey(t1.getKey())).collect(Collectors.toMap(t1 -> mMap.get(t1.getKey()), t1 -> t1.getValue() == null ? "" : t1.getValue(), (v1, v2) -> v1));
             return JSON.<TagBatchBindVo>parseObject(JSON.toJSONBytes(tMap), TagBatchBindVo.class);
         }).collect(Collectors.toList());
 
