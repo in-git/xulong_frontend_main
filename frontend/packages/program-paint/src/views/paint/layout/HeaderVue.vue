@@ -3,7 +3,12 @@
     <div class="flex justify-between align-center px-4">
       <div class="flex flex-1">
         <div class="mr-4 flex gc-4 x-button px-16 align-center">
-          <a-button shape="circle" size="mini" type="secondary" @click="goBack">
+          <a-button
+            shape="circle"
+            size="mini"
+            type="secondary"
+            @click="modal.visiable = true"
+          >
             <IconHome />
           </a-button>
         </div>
@@ -29,47 +34,43 @@
       </div>
     </div>
   </div>
+  <a-modal
+    v-model:visible="modal.visiable"
+    @ok="clear"
+    :title="t['警告']"
+    :ok-text="t['确定']"
+    :cancel-text="t['取消']"
+  >
+    {{ t["将会清空画布"] }}
+  </a-modal>
 </template>
 
 <script setup lang="ts">
-import UserInfo from "@/views/paint/modules/header/UserInfo.vue";
-import { showLogin, showUserInfo } from "./bus";
 import { stageConfig } from "@/data/bus/stage";
 import { nanoid } from "nanoid";
-import { getUserInfo, getToken } from "@/store/modules/user/utils";
 import { useRouter } from "vue-router";
 import { Modal } from "@arco-design/web-vue";
 import { shapeList } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
+import { ref } from "vue";
 
+const modal = ref({
+  visiable: false,
+  id: "",
+});
 const t = translate("模板模块");
 /**
  * todo: 打开用户信息,如果登陆了，就显示用户信息，否则提示登陆
  *
  * */
 const router = useRouter();
-const displayUserInfo = () => {
-  var userInfo = getUserInfo();
-  var isExist = getToken();
-  if (!isExist) {
-    showLogin.value = true;
-  } else if (userInfo) {
-    showUserInfo.value = true;
-  }
-};
 /**
  * todo:
  *
  * */
-const goBack = () => {
-  Modal.warning({
-    title: t.value["是否退出"],
-    onOk() {
-      shapeList.value = [];
-      router.push("/home?module=template");
-    },
-    content: t.value["请保存后退出"],
-  });
+const clear = () => {
+  shapeList.value = [];
+  router.push("/home?module=template");
 };
 /**
  * todo: 随机名字

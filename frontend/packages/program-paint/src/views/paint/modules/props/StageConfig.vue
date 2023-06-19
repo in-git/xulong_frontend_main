@@ -105,6 +105,15 @@
         </a-space>
       </a-space>
     </x-collapse>
+    <a-modal
+      v-model:visible="modal.visiable"
+      @ok="clear"
+      :title="t['警告']"
+      :ok-text="t['确定']"
+      :cancel-text="t['取消']"
+    >
+      {{ t['将会清空画布'] }}
+    </a-modal>
   </div>
 </template>
 
@@ -119,11 +128,15 @@ import {
 } from "@/data/bus/stage";
 import { colorList, deviceColorList } from "@/data/system/selection";
 import { resolutionlist } from "@/views/paint/layout/init";
-import { watch } from "vue";
+import { ref, watch } from "vue";
 import translate from "@/hook/useTranslate";
-import { Modal } from "@arco-design/web-vue";
 import { shapeList } from "@/data/bus/shapes";
 const t = translate("模板模块");
+
+const modal = ref({
+  visiable: false,
+  id: "",
+});
 /**
  * todo: watch属性
  *
@@ -137,22 +150,24 @@ watch(stageConfig.value, () => {
  *
  * */
 const selectResolution = (id: any) => {
-  Modal.warning({
-    title: t.value["警告"],
-    content: t.value["将会清空画布"],
-    onOk() {
-      shapeList.value = [];
-      propMode.value = true;
-      const res = resolutionlist.value.find((e) => {
-        if (e.resolutionId === id) {
-          return e;
-        }
-      });
-      if (res) {
-        var { width, height, scale } = res;
-        setStageSize(width, height, Number(scale));
-      }
-    },
+  modal.value.visiable = true;
+  modal.value.id = id;
+};
+/**
+ * todo:
+ *
+ * */
+const clear = () => {
+  shapeList.value = [];
+  propMode.value = true;
+  const res = resolutionlist.value.find((e) => {
+    if (e.resolutionId === modal.value.id) {
+      return e;
+    }
   });
+  if (res) {
+    var { width, height, scale } = res;
+    setStageSize(width, height, Number(scale));
+  }
 };
 </script>

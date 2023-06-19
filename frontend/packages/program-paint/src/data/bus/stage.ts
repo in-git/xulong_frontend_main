@@ -1,10 +1,9 @@
-import { showNotepad } from "./../../plugins/notepad/index";
 import { ref, nextTick } from "vue";
 import { IStage, IColor, IDeviceColor } from "@/interface/shape/IStage";
 import { nanoid } from "nanoid";
 
 /* 切换侧边栏模式 */
-export const propMode =ref(false)
+export const propMode = ref(true);
 export const stageConfig = ref<IStage>({
   w: 240,
   h: 128,
@@ -26,7 +25,7 @@ export const stageConfig = ref<IStage>({
   templateId: "",
   goodsId: "",
   type: 0,
-  showOutline:true
+  showOutline: true,
 });
 /* 是否允许粘贴 */
 export const allowPaste = ref(true);
@@ -193,5 +192,4 @@ export const stageContextmenu = ref([
       },
     ],
   },
-
 ]);

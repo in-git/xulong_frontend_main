@@ -61,7 +61,6 @@ const openCommonDocument = () => {
   emits("update:show", false);
   commonDocument.value = true;
 };
-const showAvatar = ref(true);
 const userInfo = computed(() => {
   return getUserInfo();
 });
@@ -75,14 +74,6 @@ defineProps({
  * */
 const onClose = () => {
   emits("update:show", false);
-};
-/**
- * todo: 清空所有用户数据,并退出
- *
- * */
-const exit = () => {
-  deleteUserInfo();
-  onClose();
 };
 </script>
 

@@ -10,11 +10,12 @@
           search-button
           size="mini"
           @search="search"
+          :placeholder="t['请输入字段名']"
           @keydown.enter="search"
           :button-text="tc['搜索']"
         ></a-input-search>
         <a-button size="mini" status="danger" @click="resetQuery">
-          {{ tc['重置'] }}
+          {{ tc["重置"] }}
         </a-button>
       </div>
       <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -61,14 +62,14 @@
             @click="editItem(record)"
             :disabled="record.isDel === 'N'"
           >
-            {{ tc['编辑'] }}
+            {{ tc["编辑"] }}
           </a-button>
           <InDelete
             :disabled="record.isDel === 'N'"
             @ok="delByIds(record.fieldId)"
             size="mini"
           >
-            {{ tc['删除'] }}
+            {{ tc["删除"] }}
           </InDelete>
         </a-space>
       </template>
@@ -238,7 +239,7 @@ const resetQuery = () => {
     fieldName: "",
   };
   selectedKeys.value = [];
-  getList()
+  getList();
 };
 const search = () => {
   query.value.pageNum = 1;
