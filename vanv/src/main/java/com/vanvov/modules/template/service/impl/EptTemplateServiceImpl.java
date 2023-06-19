@@ -109,7 +109,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         template.setScale(canvas.getScale());
         template.setTemplateName(canvas.getName());
         template.setTemplateColor(Optional.ofNullable(canvas.getDeviceColor()).orElse("黑白红"));
-        template.setTemplateId(Long.valueOf(canvas.getResolutionId()));
+        template.setResolutionId(Long.valueOf(canvas.getResolutionId()));
         template.setTemplateData(jo.toJSONString());
         //TODO 生成预览
         String picture = iModuleService.render(value, t -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
