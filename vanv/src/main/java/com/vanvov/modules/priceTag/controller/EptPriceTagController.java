@@ -3,29 +3,25 @@ package com.vanvov.modules.priceTag.controller;
 import cn.hutool.core.img.ImgUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
-import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.domain.EptTemplateJson;
-import com.vanvov.modules.common.service.ExcelCommonService;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
-import com.vanvov.modules.priceTag.vo.EptPriceTagBindVo;
-import com.vanvov.modules.priceTag.vo.EptPriceTagInsertVo;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.priceTag.vo.EptTagLight;
-import com.vanvov.modules.resolution.service.IEptResolutionService;
+import com.vanvov.modules.priceTag.vo.TagBatchBindVo;
+import com.vanvov.modules.priceTag.vo.TagBatchVo;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
@@ -33,7 +29,6 @@ import com.vanvov.modules.template.service.IEptTemplateService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
-import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,8 +65,6 @@ public class EptPriceTagController {
 
     private final IEptStationService iEptStationService;
 
-    private final IEptResolutionService iEptResolutionService;
-
     private final IEptTemplateService iEptTemplateService;
 
     private final IEptGoodsService iEptGoodsService;
@@ -79,8 +72,6 @@ public class EptPriceTagController {
     private final IModuleService iModuleService;
 
     private final TokenService tokenService;
-
-    private final ExcelCommonService excelCommonService;
 
     /**
      * 查询价签
@@ -189,7 +180,7 @@ public class EptPriceTagController {
      * @param id 模板ID
      */
     @SuccessHandle
-    @ApiOperation("设备管理-价签-统计已绑定价签数量")
+    @ApiOperation("价签-统计已绑定价签数量")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @GetMapping("/countEPTsUnderTpl")
     public Object countTemplateBind(@NotNull(message = "form.input.key.empty") @RequestParam("templateId") Long id) {
@@ -225,11 +216,11 @@ public class EptPriceTagController {
      *
      * @return 预览URL
      */
-    @ApiOperation("设备管理-价签-绑定模板、商品")
+    @ApiOperation("绑定预览")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @SuccessHandle
     @GetMapping("/clickTplPreviewWithGoods")
-    public Object tplGoodsEPTTie(@NotNull(message = "form.input.key.empty") @RequestParam("templateId") Long tplId, @NotNull(message = "form.input.key.empty") @RequestParam("goodsId") Long goodsId) throws WriterException {
+    public Object tplGoodsEPTTie(@NotNull(message = "form.input.key.empty") @RequestParam("templateId") Long tplId, @NotNull(message = "form.input.key.empty") @RequestParam("goodsId") Long goodsId) {
         EptTemplateJson json = iModuleService.readCacheTemplate(tplId);
         if (json == null) {
             throw new CustomI18nException("request.param.invalid");
@@ -247,25 +238,28 @@ public class EptPriceTagController {
         SysUser sysUser = tokenService.getLoginUser(request).getUser();
         try (OutputStream out = resp.getOutputStream()) {
             byte[] bytes;
-            String name = "价签模版";
-            // 商品模版
+            String name = MessageUtils.message("tag.batch.file");
+            // 价签模版
             if ("0".equals(type)) {
                 String[] station = iEptStationService.list(new LambdaQueryWrapper<EptStation>().eq(EptStation::getDeptId, sysUser.getDeptId())).stream().map(EptStation::getStationNum).toArray(String[]::new);
-                String[] resolution = iEptResolutionService.list().stream().map(t -> String.format("%s(%d*%d)", t.getDescription(), t.getWidth(), t.getHeight())).toArray(String[]::new);
+                String[] size = iEptPriceTagService.mSizeList().keySet().stream().map(String::valueOf).toArray(String[]::new);
                 String[] color = new String[]{"黑白红", "黑白黄", "黑白"};
+                // 表头
+                List<List<String>> header = iEptPriceTagService.excelTitle(TagBatchVo.class, Map::values).stream().map(MessageUtils::message).map(Arrays::asList).collect(Collectors.toList());
 
                 Map<Integer, String[]> map = new HashMap<>();
                 map.put(0, station);
-                map.put(2, resolution);
+                map.put(2, size);
                 map.put(3, color);
-                bytes = EasyExcelUtils.exportExcel(null, EptPriceTagInsertVo.class, name, map);
+                bytes = EasyExcelUtils.exportExcel(name, header, map);
             } else {
-                name = "价签绑定模版";
+                name = MessageUtils.message("tag.batch.bind.file");
                 String[] objects = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getDeptId, sysUser.getDeptId())).stream().map(EptTemplate::getTemplateName).toArray(String[]::new);
-
+                // 表头
+                List<List<String>> header = iEptPriceTagService.excelTitle(TagBatchBindVo.class, Map::values).stream().map(MessageUtils::message).map(Arrays::asList).collect(Collectors.toList());
                 Map<Integer, String[]> map = new HashMap<>();
                 map.put(0, objects);
-                bytes = EasyExcelUtils.exportExcel(null, EptPriceTagBindVo.class, name, map);
+                bytes = EasyExcelUtils.exportExcel(name, header, map);
             }
             resp.setContentType("application/octet-stream;charset=utf-8");
             resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(String.format("%s_%s.xlsx", name, RandomStringUtils.randomNumeric(5)), StandardCharsets.UTF_8));
@@ -294,71 +288,12 @@ public class EptPriceTagController {
         }
     }
 
-    /**
-     * @param type 价签模板下载聚合接口 bing:批量绑定模板、import:价签批量导入模板
-     * @author HuangYongLang
-     */
-    @Deprecated
-    @ApiOperation("商品价签批量导入与批量绑定模板下载")
-    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:import')")
-    @SuccessHandle(value = 1)
-    @GetMapping("/template")
-    public Object template(@NotNull @RequestParam("type") String type) {
-        SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
-
-        if ("bind".equals(type)) {
-            String[] objects = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getDeptId, sysUser.getDeptId())).stream().map(EptTemplate::getTemplateName).toArray(String[]::new);
-
-            Map<Integer, String[]> map = new HashMap<>();
-            map.put(0, objects);
-            return excelCommonService.exportExcelData(null, EptPriceTagBindVo.class, "价签批量绑定模板", map);
-        }
-
-        if ("import".equals(type)) {
-            String[] station = iEptStationService.list(new LambdaQueryWrapper<EptStation>().eq(EptStation::getDeptId, sysUser.getDeptId())).stream().map(EptStation::getStationNum).toArray(String[]::new);
-
-            String[] resolution = iEptResolutionService.list().stream().map(t -> String.format("%s(%d*%d)", t.getDescription(), t.getWidth(), t.getHeight())).toArray(String[]::new);
-
-            String[] color = new String[]{"黑白红", "黑白黄", "黑白"};
-
-            Map<Integer, String[]> map = new HashMap<>();
-            map.put(0, station);
-            map.put(2, resolution);
-            map.put(3, color);
-            return excelCommonService.exportExcelData(null, EptPriceTagInsertVo.class, "价签批量新增模板", map);
-        }
-        throw new CustomI18nException("other.undef.opera", type);
-    }
-
-    /**
-     * @param file 文件
-     * @param type 价签聚合接口 bing:价签批量绑定、import:价签批量导入
-     * @author HuangYongLang
-     */
-    @Deprecated
-    @SneakyThrows
-    @ApiOperation("价签批量绑定、价签批量导入")
-    @SuccessHandle(1)
-    @PreAuthorize("@ss.hasAnyPermi('priceTag:priceTag:import')")
-    @PostMapping("/upload")
-    public Object uploadFile(@NotNull MultipartFile file, @NotNull String type) {
-        SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
-        if ("import".equals(type)) {
-            iEptPriceTagService.bachWrite(file.getBytes(), sysUser.getDeptId());
-            return "SUCCESS";
-        }
-        if ("bind".equals(type)) {
-            int row = iEptPriceTagService.bachBind(file.getBytes(), sysUser.getDeptId(), file.getOriginalFilename());
-            return "BIND [" + row + "] ROWS";
-        }
-        throw new CustomI18nException("other.undef.opera", type);
-    }
 
     @SuccessHandle(1)
     @ApiOperation("价签保存与下发")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
     @PutMapping("/saveAndSend")
-    public Object saveAndSend(@RequestBody EptPriceTagVo vo) {
+    public Object bind(@RequestBody EptPriceTagVo vo) {
         iEptPriceTagService.bind(vo);
         return "SUCCESS";
     }
@@ -367,7 +302,7 @@ public class EptPriceTagController {
     @SuccessHandle
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
     @GetMapping("/powerState")
-    public Object tagPowerState() {
+    public Object powerState() {
         return iEptPriceTagService.powerState(new EptPriceTag());
     }
 

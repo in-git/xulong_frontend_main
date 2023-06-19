@@ -6,6 +6,7 @@ import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
@@ -227,18 +228,18 @@ public class EptGoodsController {
         List<EptGoodsField> fields = iEptGoodsFieldService.fieldsList(sysUser.getDeptId(), null);
         try (OutputStream out = resp.getOutputStream()) {
             byte[] bytes;
-            String name = "商品批量模版";
             // 商品模版
+            String name = MessageUtils.message("goods.batch.file");
             if ("0".equals(type)) {
                 // 默认字段与本门店的字段
                 List<List<String>> header = fields.stream().sorted(Comparator.comparingLong(EptGoodsField::getFieldId)).map(EptGoodsField::getFieldName).map(Arrays::asList).collect(Collectors.toList());
-                bytes = EasyExcelUtils.exportExcel(name, header);
+                bytes = EasyExcelUtils.exportExcel(name, header, null);
             } else {
-                name = "商品改价模版";
+                name = MessageUtils.message("goods.batch.price.file");
                 String[] strings = new String[]{"barCode", "retailPrice", "memberPrice", "salePrice"};
                 List<String> stringList = Arrays.stream(strings).collect(Collectors.toList());
                 List<List<String>> header = fields.stream().filter(t -> stringList.contains(t.getFieldCode())).map(EptGoodsField::getFieldName).map(Arrays::asList).collect(Collectors.toList());
-                bytes = EasyExcelUtils.exportExcel(name, header);
+                bytes = EasyExcelUtils.exportExcel(name, header, null);
             }
             resp.setContentType("application/octet-stream;charset=utf-8");
             resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(String.format("%s_%s.xlsx", name, RandomStringUtils.randomNumeric(5)), StandardCharsets.UTF_8));

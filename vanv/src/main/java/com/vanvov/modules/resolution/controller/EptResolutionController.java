@@ -1,5 +1,6 @@
 package com.vanvov.modules.resolution.controller;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
@@ -18,9 +19,13 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -35,6 +40,8 @@ import java.util.UUID;
 @RequestMapping("/resolution/resolution")
 public class EptResolutionController {
     private final IEptResolutionService iEptResolutionService;
+    // 提取尺寸名
+    final Pattern pattern = Pattern.compile("[\\d.]+\\d");
 
     /**
      * 查询尺寸
@@ -43,7 +50,14 @@ public class EptResolutionController {
     @PreAuthorize("@ss.hasPermi('resolution:resolution:list')")
     @GetMapping("/list")
     public Object list(EptResolutionVo param) {
-        return iEptResolutionService.mListPage(param);
+        IPage<EptResolutionVo> iPage = iEptResolutionService.mListPage(param);
+        iPage.setRecords(iPage.getRecords().stream().sorted((o1, o2) -> {
+            Matcher m1 = pattern.matcher(o1.getDescription());
+            Matcher m2 = pattern.matcher(o2.getDescription());
+            if (!(m1.find() && m2.find())) return 0;
+            return new BigDecimal(m1.group()).compareTo(new BigDecimal(m2.group()));
+        }).collect(Collectors.toList()));
+        return iPage;
     }
 
     /**

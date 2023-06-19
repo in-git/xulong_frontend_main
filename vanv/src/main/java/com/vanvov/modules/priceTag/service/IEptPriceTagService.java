@@ -6,6 +6,7 @@ import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.resolution.domain.EptResolution;
 
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
@@ -18,13 +19,6 @@ import java.util.Map;
  */
 public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPriceTagVo> {
     /**
-     * @param key    索引值
-     * @param target 价签
-     * @param mMap   尺寸数据
-     */
-    EptPriceTag parseTagRule(String key, EptPriceTag target, Map<String, EptResolution> mMap);
-
-    /**
      * 绑定与下发
      *
      * @param vo 操作的价签
@@ -32,18 +26,28 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
     void bind(EptPriceTagVo vo);
 
     /**
+     * 模版表头
+     */
+    <T, R> R excelTitle(Class<T> tClass, SFunction<Map<String, String>, R> func);
+
+    /**
+     * 尺寸列表
+     */
+    Map<String, EptResolution> mSizeList();
+
+    /**
      * 批量导入
      *
      * @param bytes 字节
      */
-    int bachWrite(byte[] bytes, Long deptId);
+    int bachWrite(byte[] bytes, Long deptId) throws IOException;
 
     /**
      * 批量绑定价签
      *
      * @param bytes 字节流
      */
-    int bachBind(byte[] bytes, Long deptId, String originalFilename);
+    int bachBind(byte[] bytes, Long deptId, String originalFilename) throws IOException;
 
     /**
      * 电量提醒
