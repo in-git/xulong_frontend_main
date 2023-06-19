@@ -66,10 +66,10 @@ const query = ref({
   templateId: "",
   pageNum: 1,
   total: 0,
-  templateResolution: "",
+  resolutionId: "",
 });
 watch(form, () => {
-  query.value.templateResolution = form.value.tagResolution ?? "";
+  query.value.resolutionId = form.value.resolutionId ?? "";
   getList();
 });
 const getList = () => {

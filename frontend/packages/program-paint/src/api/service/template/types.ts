@@ -1,7 +1,7 @@
 export interface ITemplate {
   templateId?: string;
   templateName: string;
-  templateResolution?: string;
+  resolutionId?: string;
   templateColor: string;
   templateData: null | any; // 根据实际情况改变类型
   imgSrc: string;

@@ -94,7 +94,7 @@
         <a-space class="flex justify-between" fill>
           <div class="text-12 text-999">{{ t["选择尺寸"] }}</div>
           <a-select
-            v-model="stageConfig.templateResolution"
+            v-model="stageConfig.resolutionId"
             size="mini"
             :options="resolutionlist"
             style="width: 120px"

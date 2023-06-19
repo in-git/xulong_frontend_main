@@ -129,7 +129,7 @@ const resetQuery = () => {
 };
 const filterChange = (dataIndex: string, filteredValues: string[]) => {
   if (dataIndex === "resolutionDesc") {
-    dataIndex = "tagResolution";
+    dataIndex = "resolutionId";
   }
   query.value[dataIndex] = filteredValues[0];
   getList();

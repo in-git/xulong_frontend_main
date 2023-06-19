@@ -90,7 +90,7 @@
           <a-input :model-value="t[form.templateColor]" :disabled="true" />
         </a-form-item>
         <a-form-item field="name" :label="t['价签尺寸']">
-          <a-select v-model="form.templateResolution">
+          <a-select v-model="form.resolutionId">
             <a-option v-for="item in resolutionList" :value="item.value">
               {{ item.label }}
             </a-option>
@@ -131,7 +131,7 @@ const query = ref<IQueryParams>({
   pageSize: 10,
   pageNum: 1,
   templateName: "",
-  templateResolution: "",
+  resolutionId: "",
   total: 0,
   orderByColumn: "template_id",
   isAsc: "desc",
@@ -228,7 +228,7 @@ const resetQuery = () => {
     pageSize: 10,
     pageNum: 1,
     templateName: "",
-    templateResolution: "",
+    resolutionId: "",
     total: 0,
     orderByColumn: "template_id",
     isAsc: "desc",

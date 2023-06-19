@@ -142,13 +142,13 @@
         </a-form-item>
         <!--  -->
         <a-form-item
-          field="tagResolution"
+          field="resolutionId"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['价签尺寸']"
         >
           <a-select
             :options="ratioList"
-            v-model="form.tagResolution"
+            v-model="form.resolutionId"
           ></a-select>
         </a-form-item>
         <!--  -->
@@ -301,7 +301,7 @@ const query = ref<IQueryParams>({
   total: 0,
   isAsc: "asc",
   orderByColumn: "tag_code",
-  tagResolution: "",
+  resolutionId: "",
 });
 
 /**
@@ -415,7 +415,7 @@ const resetQuery = () => {
     total: 0,
     isAsc: "asc",
     orderByColumn: "tag_code",
-    tagResolution: "",
+    resolutionId: "",
   };
   keyword.value=""
   getList();
@@ -445,7 +445,7 @@ const openModal = () => {
  * */
 const filterChange = (dataIndex: string, filteredValues: string[]) => {
   if (dataIndex === "resolutionDesc") {
-    dataIndex = "tagResolution";
+    dataIndex = "resolutionId";
   }
   query.value[dataIndex] = filteredValues[0];
   getList();

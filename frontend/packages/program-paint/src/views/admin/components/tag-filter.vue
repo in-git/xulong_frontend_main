@@ -10,7 +10,7 @@
             <a-col :span="8"> {{ t["价签尺寸"] }} </a-col>
             <a-col :span="16" class="flex">
               <a-select
-                v-model="queryConfig.tagResolution"
+                v-model="queryConfig.resolutionId"
                 :options="ratioList"
                 size="mini"
                 @change="ok"
@@ -65,7 +65,7 @@ import { ref } from "vue";
 
 const t = translate("价签管理");
 const queryConfig = ref({
-  tagResolution: "",
+  resolutionId: "",
   status: "",
   pageSize: 10,
 });

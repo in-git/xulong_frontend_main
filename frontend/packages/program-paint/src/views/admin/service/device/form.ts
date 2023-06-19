@@ -6,7 +6,7 @@ export const form = ref<Partial<Tag>>({
   goodsId: "",
   templateId: "",
   mac: "",
-  tagResolution: "",
+  resolutionId: "",
   stationId: "",
   tagColor: "",
   bindMode: "1",
