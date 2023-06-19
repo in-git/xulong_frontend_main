@@ -93,6 +93,10 @@ public class EptTemplateController {
         if (obj == null) {
             throw new CustomI18nException("data.queue.empty", id);
         }
+        // TODO
+        String data = obj.getTemplateData();
+        obj.setTemplateData(data.replace("templateResolution", "resolutionId"));
+
         // 异步缓存
         executorService.schedule(() -> iModuleService.writeCacheTemplate(id, obj.getTemplateData()), 500, TimeUnit.MILLISECONDS);
         return obj;

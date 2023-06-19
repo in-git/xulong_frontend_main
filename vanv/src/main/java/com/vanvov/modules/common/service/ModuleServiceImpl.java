@@ -118,6 +118,8 @@ public class ModuleServiceImpl implements IModuleService {
             if (str == null) throw new CustomI18nException("template.data.not.found", id);
             writeCacheTemplate(id, str);
         }
+        // TODO
+        str = str.replace("templateResolution", "resolutionId");
         return JSON.parseObject(str, EptTemplateJson.class);
     }
 
