@@ -77,7 +77,7 @@ public class StationManageServiceImpl implements StationManageService {
 
             CglibBeanCopierUtils.copyProperties(t, target);
 
-            target.setResolution(map.get(t.getTagResolution()));
+            target.setResolution(map.get(t.getResolutionId()));
 
             return target;
 

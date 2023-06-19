@@ -251,7 +251,7 @@ public class SysTaskJob {
         Long id = stationService.lambdaQuery().select(EptStation::getStationId).eq(EptStation::getStationNum, num).oneOpt().map(EptStation::getStationId).orElse(null);
         if (id == null) return;
         // 按尺寸分组
-        for (Map.Entry<Long, List<EptPriceTag>> entry : tagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getTagResolution).eq(EptPriceTag::getStationId, id).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).list().stream().collect(Collectors.groupingBy(EptPriceTag::getTagResolution)).entrySet()) {
+        for (Map.Entry<Long, List<EptPriceTag>> entry : tagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getResolutionId).eq(EptPriceTag::getStationId, id).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).list().stream().collect(Collectors.groupingBy(EptPriceTag::getResolutionId)).entrySet()) {
             Long rid = entry.getKey();
             EptResolution r = resolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getToRotate).eq(EptResolution::getResolutionId, rid).one();
             Set<String> strings = entry.getValue().stream().map(EptPriceTag::getTagCode).collect(Collectors.toSet());
@@ -281,7 +281,7 @@ public class SysTaskJob {
             whitelist = new HashSet<>();
         }
         Set<String> strings = new HashSet<>();
-        List<String> list = tagService.lambdaQuery().select(EptPriceTag::getTagCode).eq(EptPriceTag::getTagResolution, id).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).list().stream().map(EptPriceTag::getTagCode).collect(Collectors.toList());
+        List<String> list = tagService.lambdaQuery().select(EptPriceTag::getTagCode).eq(EptPriceTag::getResolutionId, id).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).list().stream().map(EptPriceTag::getTagCode).collect(Collectors.toList());
         for (String s : list) {
             if (whitelist.contains(s)) {
                 continue;

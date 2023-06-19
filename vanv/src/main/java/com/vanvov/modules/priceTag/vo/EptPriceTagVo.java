@@ -85,7 +85,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("价签分辨率")
     @ExcelIgnore
-    private Long tagResolution;
+    private Long resolutionId;
 
     /**
      * 所属基站/网关

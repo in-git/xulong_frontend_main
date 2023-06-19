@@ -55,7 +55,7 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     @ApiModelProperty("价签分辨率")
     @FieldExecuteAttr(required = "template.data.input.size.empty")
     @ExcelProperty(value = "价签分辨率", converter = CustomLongConverter.class)
-    private Long templateResolution;
+    private Long resolutionId;
 
     /**
      * 价签颜色

@@ -39,7 +39,7 @@ public class EptTemplate implements Serializable {
      * 价签分辨率
      */
     @TableField("resolution_id")
-    private Long templateResolution;
+    private Long resolutionId;
 
     /**
      * 价签颜色

@@ -12,7 +12,6 @@ import com.vanvov.common.enums.TargetColor;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
-import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.I18n;
 import com.vanvov.modules.common.mqtt.topic.FlashLight;
@@ -102,11 +101,11 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             r = mMap.get(key);
             if (r == null) throw new CustomI18nException("tag.parse.mode.failed", key);
         } else {
-            r = iEptResolutionService.getById(vo.getTagResolution());
+            r = iEptResolutionService.getById(vo.getResolutionId());
             if (r == null) throw new CustomI18nException("tag.size.unset", ktUpdate());
         }
         // 尺寸
-        vo.setTagResolution(r.getResolutionId());
+        vo.setResolutionId(r.getResolutionId());
         // 型号
         vo.setTagModel(r.getCode());
         // 颜色
@@ -186,10 +185,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 过滤掉无效的数据,留下待新增的价签
         List<EptPriceTag> tagList = list.stream().filter(t -> StringUtils.isNotBlank(t.getTagCode())).map(t -> {
             EptPriceTag target = new EptPriceTag();
+            target.setTagId(mTags.get(t.getTagCode()));
             target.setTagCode(t.getTagCode());
-            if (mTags.containsKey(t.getTagCode())) {
-                CglibBeanCopierUtils.copyProperties(mTags.get(t.getTagCode()), target);
-            }
             // 基站
             Long id = mStation.get(t.getStationNum());
             target.setStationId(id);
@@ -209,7 +206,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             if (r == null) return null;
 
             // 尺寸
-            target.setTagResolution(r.getResolutionId());
+            target.setResolutionId(r.getResolutionId());
             // 型号
             target.setTagModel(r.getCode());
             // 颜色

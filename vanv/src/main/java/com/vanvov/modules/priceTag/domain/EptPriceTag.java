@@ -54,8 +54,7 @@ public class EptPriceTag implements Serializable {
     /**
      * 价签分辨率
      */
-    @TableField("resolution_id")
-    private Long tagResolution;
+    private Long resolutionId;
 
     /**
      * 所属基站/网关

@@ -8,7 +8,7 @@
         <result property="goodsId" column="goods_id"/>
         <result property="templateId" column="template_id"/>
         <result property="mac" column="mac"/>
-        <result property="tagResolution" column="resolution_id"/>
+        <result property="resolutionId" column="resolution_id"/>
         <result property="stationId" column="station_id"/>
         <result property="tagColor" column="tag_color"/>
         <result property="bindingTime" column="binding_time"/>
@@ -76,8 +76,8 @@
             <if test="ew.templateId != null ">
                 and template_id = #{ew.templateId}
             </if>
-            <if test="ew.tagResolution != null ">
-                and resolution_id = #{ew.tagResolution}
+            <if test="ew.resolutionId != null ">
+                and resolution_id = #{ew.resolutionId}
             </if>
             <if test="ew.stationId != null ">
                 and station_id = #{ew.stationId}

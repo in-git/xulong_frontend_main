@@ -169,7 +169,7 @@ public class ModuleServiceImpl implements IModuleService {
         // 下发基站
         queue.setStationNum(num);
         // 下发尺寸
-        queue.setResolutionId(t.getTagResolution());
+        queue.setResolutionId(t.getResolutionId());
         // 下发时间
         queue.setSendTime(new Date());
         // 下发类型
@@ -433,7 +433,7 @@ public class ModuleServiceImpl implements IModuleService {
     @Override
     public List<EptPriceTag> relationTagList(SFunction<EptPriceTag, ?> column, Object val) {
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getTagResolution, EptPriceTag::getNLast).eq(column, val);
+        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast).eq(column, val);
         List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
         return tags == null ? new ArrayList<>() : tags;
     }
@@ -654,7 +654,7 @@ public class ModuleServiceImpl implements IModuleService {
         // 延迟500ms执行
         executorService.schedule(() -> {
             LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getTagResolution, EptPriceTag::getNLast).isNotNull(EptPriceTag::getTemplateId).eq(id.length == 1, EptPriceTag::getTagId, id[0]).in(id.length > 1, EptPriceTag::getTagId, Arrays.asList(id));
+            wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast).isNotNull(EptPriceTag::getTemplateId).eq(id.length == 1, EptPriceTag::getTagId, id[0]).in(id.length > 1, EptPriceTag::getTagId, Arrays.asList(id));
             List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
             if (tags == null || tags.size() == 0) {
                 log.warn("BIND RENDER ERROR，NOT FOUND TEMPLATE");

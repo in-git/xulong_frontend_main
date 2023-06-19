@@ -52,8 +52,8 @@ public class EptCanvas {
     /**
      * 尺寸id
      */
-    @JSONField(name = "templateResolution")
-    @JsonProperty("templateResolution")
+    @JSONField(name = "resolutionId")
+    @JsonProperty("resolutionId")
     private String resolutionId;
 
     /**

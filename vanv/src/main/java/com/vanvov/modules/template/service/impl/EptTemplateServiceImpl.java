@@ -109,7 +109,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         template.setScale(canvas.getScale());
         template.setTemplateName(canvas.getName());
         template.setTemplateColor(Optional.ofNullable(canvas.getDeviceColor()).orElse("黑白红"));
-        template.setTemplateResolution(Long.valueOf(canvas.getResolutionId()));
+        template.setTemplateId(Long.valueOf(canvas.getResolutionId()));
         template.setTemplateData(jo.toJSONString());
         //TODO 生成预览
         String picture = iModuleService.render(value, t -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
@@ -163,7 +163,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 template.setScale(canvas.getScale());
                 template.setTemplateName(canvas.getName());
                 template.setTemplateColor(Optional.ofNullable(canvas.getDeviceColor()).orElse("黑白红"));
-                template.setTemplateResolution(Long.valueOf(canvas.getResolutionId()));
+                template.setTemplateId(Long.valueOf(canvas.getResolutionId()));
                 template.setTemplateData(object.toJSONString());
                 //TODO 生成预览
                 String picture = iModuleService.render(object.toJavaObject(EptTemplateJson.class), t1 -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t1, VanvConfig.getProfile()));
