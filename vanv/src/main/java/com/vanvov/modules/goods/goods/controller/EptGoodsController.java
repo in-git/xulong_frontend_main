@@ -111,7 +111,7 @@ public class EptGoodsController {
             throw new CustomI18nException("data.queue.empty", goodsId);
         }
         String photo = obj.getGoodsPhoto();
-        obj.setGoodsPhoto(photo == null ? "#" : StrUtils.preUrlReplace(VanvConfig.getHttpPreURL(), photo));
+        obj.setGoodsPhoto(photo == null ? "#" : StrUtils.preUrlReplace(VanvConfig.getHttpPre(), photo));
         return iEptGoodsService.getGoods(obj);
     }
 
