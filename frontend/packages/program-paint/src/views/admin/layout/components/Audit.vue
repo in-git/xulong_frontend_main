@@ -38,7 +38,6 @@ const getList = () => {
     pageNum: 1,
     pageSize: 10,
   }).then((res) => {
-    console.log(res);
     tableData.value = res.rows;
   });
 };

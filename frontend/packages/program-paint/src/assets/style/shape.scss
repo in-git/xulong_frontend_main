@@ -71,7 +71,7 @@
 }
 /* 没有选中的组件，默认灰色 */
 .drag-item {
-    box-sizing: content-box !important;
+    // box-sizing: content-box !important;
     *::-webkit-scrollbar {
         display: none;
     }
@@ -80,7 +80,7 @@
     }
     /* 包含边距总共一起的宽度 */
     [data-shape] {
-        border: none;
+        border: 1px solid transparent;
         position: absolute;
         width: 100%;
         height: 100%;

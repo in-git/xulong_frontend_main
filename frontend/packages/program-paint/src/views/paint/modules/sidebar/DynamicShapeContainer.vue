@@ -30,7 +30,7 @@
         </li>
       </ul>
     </x-collapse>
-    <x-collapse expand :title="t['文本属性']" class="px-16">
+    <x-collapse expand :title="t['动态文本']" class="px-16">
       <ul class="filed-list gc-2 gr-2">
         <li
           v-for="item in filedList"

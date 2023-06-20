@@ -89,7 +89,11 @@
         <a-form-item field="templateColor" :label="t['模板颜色']">
           <a-input :model-value="t[form.templateColor]" :disabled="true" />
         </a-form-item>
-        <a-form-item field="name" :label="t['价签尺寸']">
+        <a-form-item
+          field="name"
+          :label="t['价签尺寸']"
+          :disabled="!!form.templateId"
+        >
           <a-select v-model="form.resolutionId">
             <a-option v-for="item in resolutionList" :value="item.value">
               {{ item.label }}

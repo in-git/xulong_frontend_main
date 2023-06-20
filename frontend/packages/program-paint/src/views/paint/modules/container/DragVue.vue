@@ -50,7 +50,6 @@
       <div
         v-if="item.type === 'rect'"
         data-shape
-        :style="rectStyle(item)"
         data-contextmenu
       ></div>
       <!-- 视频类型 -->
