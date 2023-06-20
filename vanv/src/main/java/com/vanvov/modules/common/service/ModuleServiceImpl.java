@@ -327,7 +327,7 @@ public class ModuleServiceImpl implements IModuleService {
                     int offsetX_0 = (x + i);
                     int offsetY_0 = (y + j);
                     // 预览效果
-                    if (offsetX_0 < width && offsetY_0 < height) {
+                    if (offsetX_0 < width && offsetY_0 < height && offsetX_0 > 0 && offsetY_0 > 0) {
                         if (near == 0) {
                             cache[0].setRGB(offsetX_0, offsetY_0, black);// 提取黑色
                         } else if (near == 1) {
@@ -340,8 +340,9 @@ public class ModuleServiceImpl implements IModuleService {
                     int offsetY = rotate ? (width - x - i) : (y + j);
                     // 二值化效果
                     for (int index = 1; index < cache.length; index++) {
-                        if (offsetX >= cache[index].getWidth() || offsetY >= cache[index].getHeight()) continue;
-
+                        if (offsetX >= cache[index].getWidth() || offsetY >= cache[index].getHeight() || offsetX < 0 || offsetY < 0) {
+                            continue;
+                        }
                         if (index == 1 && near == 0) {
                             cache[index].setRGB(offsetX, offsetY, black);// 黑色
                         } else if (index == 1) {
