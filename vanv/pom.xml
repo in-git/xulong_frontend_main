@@ -513,6 +513,7 @@
                 <redis.index>14</redis.index>
                 <mqtt.pwd>123456</mqtt.pwd>
                 <mqtt.num>3</mqtt.num>
+                <conf.sso>false</conf.sso>
             </properties>
             <activation>
                 <activeByDefault>true</activeByDefault>
@@ -528,6 +529,7 @@
                 <redis.index>0</redis.index>
                 <mqtt.pwd>_sunlux_2023@V430490</mqtt.pwd>
                 <mqtt.num>10</mqtt.num>
+                <conf.sso>true</conf.sso>
             </properties>
             <!--<activation>
                 &lt;!&ndash; 默认环境 &ndash;&gt;
@@ -545,6 +547,7 @@
                 <redis.index>15</redis.index>
                 <mqtt.pwd>123456</mqtt.pwd>
                 <mqtt.num>3</mqtt.num>
+                <conf.sso>true</conf.sso>
             </properties>
             <!--<activation>
                 <activeByDefault>true</activeByDefault>

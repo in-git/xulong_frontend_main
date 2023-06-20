@@ -21,14 +21,14 @@ public class PramsVo {
      * 分页大小
      */
     @ExcelIgnore
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY, defaultValue = "1")
     private Integer pageSize;
 
     /**
      * 当前页数
      */
     @ExcelIgnore
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY, defaultValue = "10")
     private Integer pageNum;
 
     /**
