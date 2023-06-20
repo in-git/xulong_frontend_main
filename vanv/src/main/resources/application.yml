@@ -10,6 +10,8 @@ vanv:
   profile: /sunlux/epts
   # 获取ip地址开关
   addressEnabled: true
+  # 单点登录
+  sso: @conf.sso@
 
 captcha:
   # 验证码开关
