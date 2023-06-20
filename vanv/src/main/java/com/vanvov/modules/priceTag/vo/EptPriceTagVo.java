@@ -10,6 +10,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import com.vanvov.modules.station.vo.EptStationVo;
@@ -169,6 +170,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 价签图片url
      */
     @ApiModelProperty("价签图片url")
+    @ResourceURL
     @FieldExecuteAttr(value = 1)
     @ColumnWidth(40)
     @ExcelProperty("价签图片url")

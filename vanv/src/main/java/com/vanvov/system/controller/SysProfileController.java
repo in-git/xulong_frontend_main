@@ -4,7 +4,6 @@ import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
 import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.UserConstants;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
@@ -114,7 +113,7 @@ public class SysProfileController extends BaseController {
             String rename = RandomUtil.randomString(10);
             String filename = rename + "." + format;
             FileUtils.writeFile(VanvConfig.getAvatarPath(), rename, format, file.getBytes());
-            String avatar = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.relativePath(VanvConfig.getAvatarPath(), VanvConfig.getProfile()) + "/" + filename;
+            String avatar = VanvConfig.getHttpPre() + FileUtils.relativePath(VanvConfig.getAvatarPath(), VanvConfig.getProfile()) + "/" + filename;
             if (userService.updateUserAvatar(loginUser.getUsername(), avatar)) {
                 // 更新缓存用户头像
                 loginUser.getUser().setAvatar(avatar);

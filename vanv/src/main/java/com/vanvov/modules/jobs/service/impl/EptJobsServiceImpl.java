@@ -47,6 +47,7 @@ public class EptJobsServiceImpl extends ServiceImpl<EptJobsMapper, EptJobs> impl
     /**
      * @param vo 查询条件
      */
+    @GenParamValue(scope = true)
     @Override
     public List<EptJobsVo> mList(EptJobsVo vo) {
         if (vo == null) new EptJobsVo();

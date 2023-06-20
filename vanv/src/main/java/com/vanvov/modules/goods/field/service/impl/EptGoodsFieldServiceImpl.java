@@ -44,6 +44,7 @@ public class EptGoodsFieldServiceImpl extends ServiceImpl<EptGoodsFieldMapper, E
     /**
      * @param vo 查询条件
      */
+    @GenParamValue(scope = true)
     @Override
     public List<EptGoodsFieldVo> mList(EptGoodsFieldVo vo) {
         if (vo == null) new EptGoodsFieldVo();

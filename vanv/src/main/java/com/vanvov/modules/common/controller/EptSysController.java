@@ -5,7 +5,6 @@ import cn.hutool.core.lang.UUID;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
@@ -88,7 +87,7 @@ public class EptSysController {
         try {
             FileUtils.writeFile(temp.getParent(), name, format, file.getBytes());
             String relativePath = FileUtils.relativePath(temp.getPath(), VanvConfig.getProfile());
-            return VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath;
+            return VanvConfig.getHttpPre() + relativePath;
         } catch (IOException e) {
             throw new CustomI18nException("io.output.error", e);
         }
@@ -256,7 +255,7 @@ public class EptSysController {
             return "[]";
         }
         List<Map<String, String>> list = new ArrayList<>();
-        String str = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + "/fonts/";
+        String str = VanvConfig.getHttpPre() + "/fonts/";
         Map<String, String> mFontsFile = ImageUtils.mFontsFile;
         for (Map.Entry<String, Font> entry : ImageUtils.mFonts.entrySet()) {
             Map<String, String> obj = new HashMap<>();

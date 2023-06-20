@@ -7,7 +7,6 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueError;
@@ -571,7 +570,7 @@ public class ModuleServiceImpl implements IModuleService {
         List<EptAttribute> attributes = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
         List<EptTemplateBytes> bytes = ImageDrawUtils.drawElements(attributes, 1920, stage.getDeviceColor());
         // 前置URL
-        final String pre = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
+        final String httpPre = VanvConfig.getHttpPre();
         if (mode) {
             // 缓存相同的渲染结果
             ConcurrentHashMap<Long, BufferedImage[]> buffer = new ConcurrentHashMap<>();
@@ -600,12 +599,12 @@ public class ModuleServiceImpl implements IModuleService {
                     log.warn("TEMPLATE RENDER MIX_RGB EMPTY {}", stage.getName());
                     return;
                 }
-
-                t.setImgSrc(pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t.getTagId(), ImageDrawUtils.IMAGE_FORMAT, images[0], VanvConfig.getProfile()));
+                // FIXME 移除价签图片前缀
+                t.setImgSrc(FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t.getTagId(), ImageDrawUtils.IMAGE_FORMAT, images[0], VanvConfig.getProfile()));
                 StringBuilder builder = new StringBuilder();
                 for (int i = 1; i < images.length; i++) {
                     String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), String.format("%s_%d", t.getTagId(), i), ImageDrawUtils.IMAGE_FORMAT, images[i], VanvConfig.getProfile());
-                    builder.append(pre).append(str);
+                    builder.append(httpPre).append(str);
                     if (i < images.length - 1) {
                         builder.append("#");
                     }
@@ -637,7 +636,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                 }
                 String imgSrc = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t.getTagId(), ImageDrawUtils.IMAGE_JPEG_FORMAT, buffer.get(key), VanvConfig.getProfile());
-                t.setImgSrc(pre + imgSrc);
+                t.setImgSrc(httpPre + imgSrc);
                 log.info("{} => {} RGB_渲染耗时:{}ms", jo.getStage().getName(), t.getTagCode(), (System.currentTimeMillis() - sec1));
                 rQueue(t, obj, triggerType, null);
             });

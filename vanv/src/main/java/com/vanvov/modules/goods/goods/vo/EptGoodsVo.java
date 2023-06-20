@@ -9,6 +9,7 @@ import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import io.swagger.annotations.ApiModel;
@@ -119,6 +120,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 商品图片(多张用分号隔开)
      */
     @ApiModelProperty("商品图片(多张用分号隔开)")
+    @ResourceURL
     @FieldExecuteAttr
     @ExcelProperty("商品图片")
     @ColumnWidth(40)

@@ -515,9 +515,9 @@
                 <mqtt.num>3</mqtt.num>
                 <conf.sso>false</conf.sso>
             </properties>
-            <activation>
+            <!--<activation>
                 <activeByDefault>true</activeByDefault>
-            </activation>
+            </activation>-->
         </profile>
         <profile>
             <id>prod</id>
@@ -549,9 +549,9 @@
                 <mqtt.num>3</mqtt.num>
                 <conf.sso>true</conf.sso>
             </properties>
-            <!--<activation>
+            <activation>
                 <activeByDefault>true</activeByDefault>
-            </activation>-->
+            </activation>
         </profile>
     </profiles>
 
