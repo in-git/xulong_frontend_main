@@ -12,6 +12,7 @@ import com.vanvov.framework.manager.factory.AsyncFactory;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.annotation.ResourceURL;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.system.domain.SysOperaLog;
 import io.swagger.annotations.Api;
 import lombok.extern.slf4j.Slf4j;
@@ -28,8 +29,6 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 import javax.servlet.http.HttpServletRequest;
 import java.lang.reflect.Field;
 import java.util.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * @authoer: HuangYongLang
@@ -40,7 +39,6 @@ import java.util.regex.Pattern;
 @Aspect
 @Component
 public class SuccessHandlerAspect {
-    private final Pattern pattern = Pattern.compile("(?<=http(s)?.{0,60}(/epts-api)?/profile).+");
 
     /**
      * 查询
@@ -90,16 +88,12 @@ public class SuccessHandlerAspect {
         List<Object> records = object.getRecords();
         if (records.size() > 0 && ((MethodSignature) jp.getSignature()).getMethod().isAnnotationPresent(ResourceURL.class)) {
             Field[] fields = Arrays.stream(records.get(0).getClass().getDeclaredFields()).filter(t -> t.isAnnotationPresent(ResourceURL.class)).peek(t -> t.setAccessible(true)).toArray(Field[]::new);
+
             for (Object record : records) {
                 for (Field field : fields) {
                     String string = (String) field.get(record);
                     if (string == null) continue;
-                    Matcher matcher = pattern.matcher(string);
-                    if (matcher.find()) {
-                        field.set(record, baseUrl + matcher.group());
-                    } else {
-                        field.set(record, baseUrl + string);
-                    }
+                    field.set(record, StrUtils.preUrlReplace(baseUrl, string));
                 }
             }
         }
@@ -195,10 +189,7 @@ public class SuccessHandlerAspect {
                 }
                 if (field.isAnnotationPresent(ResourceURL.class)) {
                     String string = (String) field.get(args[0]);
-                    Matcher matcher = pattern.matcher(string);
-                    if (matcher.find()) {
-                        field.set(args[0], matcher.group());
-                    }
+                    field.set(args[0], StrUtils.preUrlReplace("", string));
                 }
             }
             ajax.put("code", HttpStatus.OK.value());
