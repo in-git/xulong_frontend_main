@@ -20,5 +20,4 @@ export class HttpServer {
 
 const http = new HttpServer()
 export const host  =import.meta.env.VITE_BASEURL
-export const ipAdress  =import.meta.env.VITE_HOST
 export default http

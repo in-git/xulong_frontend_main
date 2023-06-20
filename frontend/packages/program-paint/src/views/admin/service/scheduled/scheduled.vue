@@ -1,7 +1,9 @@
 <template>
   <div class="p-16">
     <div class="flex justify-between">
-      <div></div>
+      <div>
+        <a-button size="mini" @click="edit">添加</a-button>
+      </div>
       <div class="flex gc-4">
         <a-input-search
           search-button
@@ -47,15 +49,23 @@
           {{ getQueueStatus(record.status)?.text }}
         </a-tag>
       </template>
-      <template #actions="{ record }">
-        <a-button
-          size="mini"
-          @click="retry(record)"
-          :disabled="record.status !== '4'"
-          >{{ t["重新下发"] }}
-        </a-button>
-      </template>
     </a-table>
+
+    <a-modal
+      body-class="p-0 modal-class"
+      :style="{
+        width: '94%',
+        height: '94%',
+        left: '3%',
+        top: '3%',
+        'box-shadow': '0 0 125px #3a3a3a8e',
+      }"
+      v-model:visible="form.visible"
+      fullscreen
+      title="操作"
+    >
+      <new-scheduled></new-scheduled>
+    </a-modal>
   </div>
 </template>
 
@@ -68,9 +78,8 @@ import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { getQueueStatus } from "@/data/system/status";
-import { getResult } from "@/utils/form";
-import { reissue } from "@/api/service/sendqueue/sendqueue";
-
+import newScheduled from "./new-scheduled.vue";
+import { form } from ".";
 const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("定时任务");
@@ -78,6 +87,8 @@ const tc = translate("公共模块");
 
 /* 翻译后的表格列 */
 const watchColumn = useTranslateTable("定时任务", columns);
+console.log(watchColumn.value);
+
 const query = ref<{ [key: string]: any }>({
   tagCode: "",
   pageNum: 1,
@@ -111,14 +122,6 @@ async function delByIds() {
  * todo:
  *
  * */
-const retry = async (item: QueueItem) => {
-  const result = await reissue(item.queueId);
-  getResult(result, getList, tableData.value);
-};
-/**
- * todo:
- *
- * */
 const resetQuery = () => {
   query.value = {
     tagCode: "",
@@ -127,6 +130,14 @@ const resetQuery = () => {
     total: 10,
   };
   getList();
+};
+
+/**
+ * todo:
+ *
+ * */
+const edit = () => {
+  form.value.visible = true;
 };
 const filterChange = (dataIndex: string, filteredValues: string[]) => {
   if (dataIndex === "resolutionDesc") {
@@ -146,4 +157,7 @@ const search = () => {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.modal-class {
+}
+</style>

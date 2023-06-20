@@ -1,3 +1,4 @@
+import { ref } from 'vue';
 export const  weeks = [
     {
       label: "星期一",
@@ -28,3 +29,7 @@ export const  weeks = [
       value: "",
     },
   ]
+
+  export const form = ref({
+    visible:false
+  })
