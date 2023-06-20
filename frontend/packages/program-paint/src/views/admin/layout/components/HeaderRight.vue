@@ -1,11 +1,12 @@
 <template>
   <div class="flex gc-8 align-center">
+    <a-button size="mini" @click="audit.visiable=true" v-auth="userInfo"> 审核 </a-button>
     <a-dropdown>
-      <a-button size="mini">{{ t['主题'] }} <icon-caret-down /> </a-button>
+      <a-button size="mini">{{ t["主题"] }} <icon-caret-down /> </a-button>
       <template #content>
         <div style="width: 80px">
-          <a-doption @click="setTheme('light')">{{ t['明亮'] }}</a-doption>
-          <a-doption @click="setTheme('dark')">{{ t['黑暗'] }}</a-doption>
+          <a-doption @click="setTheme('light')">{{ t["明亮"] }}</a-doption>
+          <a-doption @click="setTheme('dark')">{{ t["黑暗"] }}</a-doption>
         </div>
       </template>
     </a-dropdown>
@@ -54,12 +55,16 @@
       </template>
     </a-dropdown>
     <user-setting />
+
+    <a-modal width="800px" v-model:visible="audit.visiable" title="操作" v-if="userInfo.admin">
+      <Audit />
+    </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
 import { deleteUserInfo, getUserInfo } from "@/store/modules/user/utils";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import { getLangList, setLang } from "@/i18n";
 import translate from "@/hook/useTranslate";
@@ -71,9 +76,13 @@ import { showUserModal } from "./bus";
 import UserSetting from "./UserSetting.vue";
 import { getTheme } from "@/store/modules/system/system.utils";
 import { onMounted } from "vue";
+import Audit from "./Audit.vue";
 const userInfo = getUserInfo();
 const router = useRouter();
 const t = translate("系统主页");
+const audit = ref({
+  visiable: false,
+});
 /**
  * todo:退出登陆
  *
@@ -83,6 +92,7 @@ const logout = () => {
   deleteUserInfo();
   router.push("/");
 };
+
 /**
  * todo:
  *

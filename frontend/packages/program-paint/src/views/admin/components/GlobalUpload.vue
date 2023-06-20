@@ -4,14 +4,14 @@
       {{  t['批量操作'] }} <IconCaretDown />
     </a-button>
     <template #content>
-      <a-doption v-for="item in downloadArray" :key="item.type">
-        <a-button @click="download(item)" size="mini"
+      <a-doption v-for="item in downloadArray" :key="item.type"  @click="download(item)">
+        <a-button size="mini"
           ><IconDownload /> {{ item.text }}
         </a-button>
       </a-doption>
       <a-divider class="my-8"/>
-      <a-doption v-for="item in uploadArray" :key="item.type">
-        <a-button size="mini" @click="upload(item)">
+      <a-doption v-for="item in uploadArray" :key="item.type" @click="upload(item)">
+        <a-button size="mini" >
           <IconUpload /> {{ item.text }}
         </a-button>
       </a-doption>
