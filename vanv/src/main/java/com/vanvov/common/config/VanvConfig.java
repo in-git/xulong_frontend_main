@@ -40,6 +40,11 @@ public class VanvConfig {
     private String copyrightYear;
 
     /**
+     * 单点登录
+     */
+    private boolean sso;
+
+    /**
      * 上传路径
      */
     @Getter
@@ -60,6 +65,7 @@ public class VanvConfig {
     public void setAddressEnabled(boolean addressEnabled) {
         VanvConfig.addressEnabled = addressEnabled;
     }
+
 
     /**
      * 初始化目录
