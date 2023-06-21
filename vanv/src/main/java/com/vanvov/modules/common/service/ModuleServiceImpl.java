@@ -274,12 +274,13 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     /**
-     * @param bytes 模版数据
-     * @param color 颜色
-     * @param func  消费端
+     * @param bgColor 画布背景色
+     * @param bytes   模版数据
+     * @param color   颜色
+     * @param func    消费端
      */
     @Override
-    public void mixRGBPixels(List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<BufferedImage[]> func) {
+    public void mixRGBPixels(Color bgColor, List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<BufferedImage[]> func) {
         if (bytes == null || bytes.size() == 0) {
             return;
         }
@@ -296,10 +297,10 @@ public class ModuleServiceImpl implements IModuleService {
 
         // 效果图
         BufferedImage[] cache = new BufferedImage[3];
-        cache[0] = ImageUtils.createWhiteBufferImage(width, height);
+        cache[0] = ImageUtils.defaultBufferImage(width, height, bgColor);
         // 画布
         for (int i = 1; i < cache.length; i++) {
-            cache[i] = ImageUtils.createWhiteBufferImage(rotate ? height : width, rotate ? width : height, BufferedImage.TYPE_BYTE_BINARY);
+            cache[i] = ImageUtils.createBufferImage(rotate ? height : width, rotate ? width : height, BufferedImage.TYPE_BYTE_BINARY, bgColor);
         }
         bytes.stream().sorted(Comparator.comparingInt(EptTemplateBytes::getZ)).forEach(t -> {
             BufferedImage buffer = t.getBuffer();
@@ -514,7 +515,8 @@ public class ModuleServiceImpl implements IModuleService {
             throw new CustomI18nException("template.config.empty");
         }
         EptCanvas stage = jo.getStage();
-        BufferedImage cache = ImageUtils.createWhiteBufferImage(stage.getWidth(), stage.getHeight());
+        String bg = Optional.ofNullable(stage.getBackgroundColor()).filter(t -> !"transparent".equals(t)).orElse("white");
+        BufferedImage cache = ImageUtils.defaultBufferImage(stage.getWidth(), stage.getHeight(), ImageUtils.str2color(bg));
         // 渲染颜色模式
         boolean mode = resolutionService.lambdaQuery().select(EptResolution::getMode).eq(EptResolution::getResolutionId, stage.getResolutionId()).oneOpt().map(t -> "0".equals(t.getMode())).orElse(false);
         // 有效组件
@@ -557,6 +559,8 @@ public class ModuleServiceImpl implements IModuleService {
 
         EptTemplateJson jo = readCacheTemplate(id);
         EptCanvas stage = jo.getStage();
+        String bg = Optional.ofNullable(stage.getBackgroundColor()).filter(t -> !"transparent".equals(t)).orElse("white");
+        final Color bgColor = ImageUtils.str2color(bg);
         // 渲染颜色模式
         boolean mode = resolutionService.lambdaQuery().select(EptResolution::getMode).eq(EptResolution::getResolutionId, stage.getResolutionId()).oneOpt().map(t -> "0".equals(t.getMode())).orElse(false);
         // 有效组件
@@ -588,7 +592,7 @@ public class ModuleServiceImpl implements IModuleService {
                         List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributeList, 1920, stage.getDeviceColor());
                         templateBytes.addAll(bytes);
 
-                        mixRGBPixels(templateBytes, stage.getDeviceColor(), degree, stage.getWidth(), stage.getHeight(), t1 -> buffer.put(key, t1));
+                        mixRGBPixels(bgColor, templateBytes, stage.getDeviceColor(), degree, stage.getWidth(), stage.getHeight(), t1 -> buffer.put(key, t1));
                     } catch (WriterException e) {
                         log.error("TEMPLATE RENDER MIX_RGB ERROR:", e);
                         return;
@@ -627,7 +631,7 @@ public class ModuleServiceImpl implements IModuleService {
                     try {
                         List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributeList, 1920, stage.getDeviceColor());
                         templateBytes.addAll(bytes);
-                        BufferedImage cache = ImageUtils.createWhiteBufferImage(stage.getWidth(), stage.getHeight());
+                        BufferedImage cache = ImageUtils.defaultBufferImage(stage.getWidth(), stage.getHeight(), bgColor);
                         RGB(templateBytes, cache);
                         buffer.put(key, cache);
                     } catch (WriterException e) {

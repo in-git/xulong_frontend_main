@@ -76,7 +76,7 @@ public class EptResolutionVo extends PramsVo implements Serializable {
      */
     @Pattern(regexp = "^(\\d+.)?\\d+[^.]*$", message = "size.desc")
     @ApiModelProperty("尺寸描述")
-    @FieldExecuteAttr
+    @FieldExecuteAttr(required = "size.desc")
     @ExcelProperty("尺寸描述")
     private String description;
 

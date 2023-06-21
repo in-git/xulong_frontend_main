@@ -8,6 +8,7 @@ import com.vanvov.modules.common.domain.EptTemplateBytes;
 import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.util.List;
 import java.util.Map;
@@ -57,11 +58,12 @@ public interface IModuleService {
     void rAttr(List<EptAttribute> attributes, Map<String, Object> obj, boolean skip);
 
     /**
-     * @param bytes 模版数据
-     * @param color 颜色
-     * @param func  消费端
+     * @param bgColor 画布背景色
+     * @param bytes   模版数据
+     * @param color   颜色
+     * @param func    消费端
      */
-    void mixRGBPixels(List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<BufferedImage[]> func);
+    void mixRGBPixels(Color bgColor, List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<BufferedImage[]> func);
 
     /**
      * 混色效果

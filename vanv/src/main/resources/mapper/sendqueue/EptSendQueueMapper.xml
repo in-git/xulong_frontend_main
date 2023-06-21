@@ -37,8 +37,11 @@
         <include refid="selectEptSendQueueVo"/>
         from ept_send_queue
         <where>
-            <if test="ew.tagCode != null  and ew.tagCode != ''">
+            <!--<if test="ew.tagCode != null  and ew.tagCode != ''">
                 and tag_code = #{ew.tagCode}
+            </if>-->
+            <if test="ew.tagCode != null  and ew.tagCode != ''">
+                and tag_code like concat('%', #{ew.tagCode})
             </if>
             <if test="ew.goodsId != null ">
                 and goods_id = #{ew.goodsId}

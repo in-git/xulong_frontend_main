@@ -92,19 +92,20 @@ public final class ImageUtils {
     }
 
     /**
-     * 绘制白底画布
+     * 绘制自定义颜色画布
      *
      * @param width   画布宽度
      * @param height  画布高度
-     * @param rgbType 画布颜色
+     * @param rgbType 颜色索引
+     * @param color   画布颜色
      */
-    public static BufferedImage createWhiteBufferImage(int width, int height, int rgbType) {
+    public static BufferedImage createBufferImage(int width, int height, int rgbType, Color color) {
         // 画布
         BufferedImage buffer = new BufferedImage(width, height, rgbType);
         // 画笔
         Graphics2D g2d = buffer.createGraphics();
         // 背景色
-        g2d.setColor(Color.WHITE);
+        g2d.setColor(color);
         // 填充画布
         g2d.fillRect(0, 0, width, height);
         // 释放画笔
@@ -112,14 +113,8 @@ public final class ImageUtils {
         return buffer;
     }
 
-    /**
-     * 绘制白底画布
-     *
-     * @param width  画布宽度
-     * @param height 画布高度
-     */
-    public static BufferedImage createWhiteBufferImage(int width, int height) {
-        return createWhiteBufferImage(width, height, BufferedImage.TYPE_INT_RGB);
+    public static BufferedImage defaultBufferImage(int width, int height, Color color) {
+        return createBufferImage(width, height, BufferedImage.TYPE_INT_RGB, color);
     }
 
     /**
