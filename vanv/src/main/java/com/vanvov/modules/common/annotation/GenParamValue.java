@@ -13,16 +13,6 @@ import java.lang.annotation.*;
 @Documented
 public @interface GenParamValue {
     /**
-     * 默认第一页
-     */
-    int current() default 1;
-
-    /**
-     * 默认10条数据
-     */
-    int size() default 10;
-
-    /**
      * 所查询的数据是否有范围限制(门店限制)
      */
     boolean scope() default false;
