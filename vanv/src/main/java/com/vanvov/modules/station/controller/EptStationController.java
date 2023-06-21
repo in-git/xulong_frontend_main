@@ -148,11 +148,21 @@ public class EptStationController {
     @PreAuthorize("@ss.hasPermi('station:station:remove')")
     @DeleteMapping("/{stationIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] stationIds) {
+        if (stationIds == null || stationIds.length == 0) return "SUCCESS";
+
+        String[] strings = iEptStationService.lambdaQuery().select(EptStation::getStationNum).in(stationIds.length > 1, EptStation::getStationId, Arrays.asList(stationIds)).eq(stationIds.length == 1, EptStation::getStationId, stationIds[0]).list().stream().map(EptStation::getStationNum).toArray(String[]::new);
         if (!iEptStationService.removeByIds(Arrays.asList(stationIds))) {
             throw new CustomI18nException();
         }
         // 价签解绑
         priceTagService.refObject(EptPriceTag::getStationId, stationIds);
+        // 通知基站重新上报
+        for (String string : strings) {
+            GwApi object = new GwApi();
+            object.setStationNum(string);
+            object.setReqTarget((byte) 0);
+            log.info("主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, SerializerFeature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, SerializerFeature.NotWriteDefaultValue)));
+        }
         return "SUCCESS";
     }
 
@@ -170,7 +180,7 @@ public class EptStationController {
     }
 
     /**
-     * 清除为发送任务
+     * 清除发送任务
      */
     @PostMapping("/cleanSendQueue")
     public Object cleanSendQueue(@RequestBody Serializable id) {
