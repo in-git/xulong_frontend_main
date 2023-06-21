@@ -529,11 +529,13 @@ public final class ImageUtils {
      */
     public static BufferedImage readImageSrc(String src, final int maxSize) {
         if (src == null || src.length() == 0) return null;
-
         try {
             BufferedImage image;
             if (src.startsWith(Constants.HTTP) || src.startsWith(Constants.HTTPS)) {
                 image = ImageIO.read(new URL(src));
+            } else if (src.startsWith("/")) {
+                String preURL = VanvConfig.getHttpPre();
+                image = ImageIO.read(new URL(preURL + src));
             } else {
                 src = src.startsWith("data:image") ? src.substring(src.indexOf(",") + 1) : src;
                 byte[] bytes = Base64.getDecoder().decode(src);

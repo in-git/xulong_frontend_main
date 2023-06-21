@@ -189,6 +189,7 @@ public class SuccessHandlerAspect {
                 }
                 if (field.isAnnotationPresent(ResourceURL.class)) {
                     String string = (String) field.get(args[0]);
+                    if (string == null) continue;
                     field.set(args[0], StrUtils.preUrlReplace("", string));
                 }
             }
