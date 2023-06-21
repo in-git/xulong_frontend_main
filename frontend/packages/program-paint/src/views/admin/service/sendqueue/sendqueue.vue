@@ -85,12 +85,14 @@ const query = ref<{ [key: string]: any }>({
   pageSize: 10,
   total: 10,
 });
+
 function getList() {
   listSendqueue(query.value).then((res) => {
     tableData.value = res.rows;
     query.value.total = res.total;
   });
 }
+
 onMounted(() => {
   getList();
 });

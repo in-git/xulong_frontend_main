@@ -22,7 +22,7 @@
       :preventDeactivation="item.preventDeactivation"
       :lockAspectRatio="item.lockAspectRatio"
       :grid="item.grid"
-      :class="['drag-item', filterBoolean(item.hasBorder, '', 'no-border')]"
+      :class="['drag-item']"
       classNameActive="drag-active"
       @activated="activated(item)"
       @mouseup="mouseup(item)"
@@ -40,7 +40,6 @@
       @onContextmenu="createContextmenu(item)"
       :key="item.id"
       :resizable="item.resizable && !item.lock"
-      :style="dragParentStyle(item)"
     >
       <div
         class="auxiliary-line w-100 h-100"
@@ -50,8 +49,8 @@
       <div
         v-if="item.type === 'rect'"
         data-shape="rect"
-        :style="{background:item.bgcolor}"
         data-contextmenu
+        :style="componentStyle(item)"
       ></div>
       <!-- 视频类型 -->
       <div
@@ -59,6 +58,7 @@
         data-shape
         data-contextmenu
         @dblclick="uploadVideo"
+        :style="componentStyle(item)"
       >
         <video autoplay :width="item.w" :height="item.h" v-if="!!item.src">
           <source :src="item.src" />
@@ -75,7 +75,14 @@
         @dblclick="onDblClick(item)"
         @keydown="onTextKeyDown(item.id)"
         data-contextmenu
-        :style="getTextStyle(item)"
+        :style="
+          (getTextStyle(item),
+          {
+            border: item.hasBorder
+              ? `1px solid ${item.borderColor} !important`
+              : 'none',
+          })
+        "
       >
         <div
           data-contextmenu
@@ -106,7 +113,14 @@
         @dblclick="onDblClick(item)"
         @keydown="onTextKeyDown(item.id)"
         data-contextmenu
-        :style="getTextStyle(item)"
+        :style="
+          (getTextStyle(item),
+          {
+            border: item.hasBorder
+              ? `1px solid ${item.borderColor} !important`
+              : 'none',
+          })
+        "
       >
         <div
           v-text="item.text"
@@ -132,7 +146,7 @@
       <div
         v-if="item.type === 'svg'"
         data-shape="svg"
-        :style="svgStyle(item)"
+        :style="(svgStyle(item), componentStyle(item))"
         :key="item.src"
         data-contextmenu
       >
@@ -154,7 +168,7 @@
       <div
         v-if="item.type === 'qrcode'"
         data-shape="qrcode"
-        :style="{ backgroundImage: `url(${item.src})` }"
+        :style="(componentStyle(item), { backgroundImage: `url(${item.src})` })"
         class="w-100 h-100 bgimage"
         data-contextmenu
       ></div>
@@ -164,6 +178,7 @@
         data-shape="qrcode"
         class="d-qrcode w-100 h-100 flex flex-s"
         data-contextmenu
+        :style="componentStyle(item)"
       >
         <IconQrcode
           class="w-100 h-100"
@@ -175,7 +190,7 @@
         v-if="item.type === 'barcode'"
         data-shape="barcode"
         data-contextmenu
-        :style="{ backgroundImage: `url(${item.src})` }"
+        :style="(componentStyle(item), { backgroundImage: `url(${item.src})` })"
         class="w-100 h-100 bg-init"
       ></div>
       <!-- 动态条形码 -->
@@ -183,10 +198,16 @@
         v-if="item.type === 'd-barcode'"
         data-shape="d-barcode"
         class="flex flex-s d-barcode"
+        :style="componentStyle(item)"
         data-contextmenu
       ></div>
       <!-- 图片 -->
-      <div v-if="item.type === 'image'" data-shape="image" data-contextmenu>
+      <div
+        :style="componentStyle(item)"
+        v-if="item.type === 'image'"
+        data-shape="image"
+        data-contextmenu
+      >
         <!-- 没有图片 -->
         <div
           v-if="!item.cacheSrc"
@@ -215,6 +236,7 @@
         data-shape="image"
         class="flex flex-s"
         data-contextmenu
+        :style="componentStyle(item)"
       >
         <IconImage
           style="pointer-events: none; color: black"
@@ -345,12 +367,13 @@ const deactivated = () => {
  * todo:主要用于显示边框
  *
  * */
-const dragParentStyle = (item: IShapeProps): CSSProperties => {
+const componentStyle = (item: IShapeProps): CSSProperties => {
   return {
     outlineColor: item.borderColor,
     border: item.hasBorder
       ? `1px solid ${item.borderColor} !important`
       : "none",
+      backgroundColor:item.bgcolor
   };
 };
 
