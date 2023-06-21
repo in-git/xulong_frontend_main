@@ -26,6 +26,7 @@
       v-bind="comTableConfig"
       :scroll="{ x: '100%', y: '720px' }"
       page-position="bottom"
+      class="my-table"
       :bordered="{ cell: true }"
       :columns="watchColumn"
       @filter-change="filterChange"
@@ -82,8 +83,8 @@ const watchColumn = useTranslateTable("下发队列", columns);
 const query = ref<{ [key: string]: any }>({
   tagCode: "",
   pageNum: 1,
-  pageSize: 10,
-  total: 10,
+  pageSize: 20,
+  total: 0,
 });
 
 function getList() {

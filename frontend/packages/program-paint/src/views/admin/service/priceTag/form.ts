@@ -13,6 +13,7 @@ export const columns: Array<TableColumnData> = [
     tooltip: false,
   },
   { title: "价签编码", dataIndex: "tagCode", width: 220, slotName: "tagCode" },
+  { title: "店名", dataIndex: "storeName" },
   {
     title: "价签状态",
     dataIndex: "status",
@@ -69,6 +70,7 @@ export const columns: Array<TableColumnData> = [
     //   sorter: true,
     // },
   },
+
   { title: "摄氏温度", dataIndex: "centigrade" },
   { title: "绑定时间", dataIndex: "bindingTime" },
   { title: "价签颜色", dataIndex: "tagColor" },

@@ -1,8 +1,9 @@
 import { TableColumnData } from "@arco-design/web-vue/es/table/interface";
 
 const columns: Array<TableColumnData> = [
-  { title: "index", dataIndex: "index",slotName:"index" },
-  { title: "商品名称", dataIndex: "goodsName" ,slotName:"goodsName"},
+  { title: "index", dataIndex: "index", slotName: "index", width: 40 },
+  { title: "商品名称", dataIndex: "goodsName", slotName: "goodsName" },
+  { title: "店名", dataIndex: "storeName" },
   { title: "刷新次数", dataIndex: "refreshTimes" },
   { title: "条形码", dataIndex: "barCode" },
   { title: "计价单位", dataIndex: "salesUnit" },

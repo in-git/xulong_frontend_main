@@ -4,6 +4,7 @@ export const columns = [
   { title: "基站名称", dataIndex: "stationName" },
   { title: "状态", dataIndex: "status", slotName: "status" },
   { title: "信号范围内价签", dataIndex: "rangeTag" },
+  { title: "店名", dataIndex: "storeName" },
   { title: "发送次数", dataIndex: "sendTimes" },
   { title: "基站ID", dataIndex: "stationId" },
   { title: "创建时间", dataIndex: "createTime" },

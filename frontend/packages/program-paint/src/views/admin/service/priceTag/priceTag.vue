@@ -37,6 +37,7 @@
     <a-divider></a-divider>
     <a-table
       v-bind="comTableConfig"
+      class="my-table"
       :scroll="{ x: '140%', y: '720px' }"
       :bordered="{ cell: true }"
       :columns="watchColumn"
@@ -63,16 +64,17 @@
         <span>{{ rowIndex + 1 }}</span>
       </template>
       <template #imgSrc="{ record }">
-        <a-image
-          v-if="record.imgSrc"
-          :src="record.imgSrc"
-          :preview="false"
-          width="100"
-          height="45"
-          alt="没有图片"
-          @error="onError(record)"
-        >
-        </a-image>
+        <div style="height: 60px" class="flex flex-s">
+          <a-image
+            v-if="record.imgSrc"
+            :src="record.imgSrc"
+            :preview="false"
+            :fit="'contain'"
+            width="100"
+            @error="onError(record)"
+          >
+          </a-image>
+        </div>
       </template>
       <template #rssi="{ record }">
         <a-progress :percent="record.rssi / 100" size="small"></a-progress>
@@ -146,10 +148,7 @@
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['价签尺寸']"
         >
-          <a-select
-            :options="ratioList"
-            v-model="form.resolutionId"
-          ></a-select>
+          <a-select :options="ratioList" v-model="form.resolutionId"></a-select>
         </a-form-item>
         <!--  -->
         <a-form-item
@@ -417,7 +416,7 @@ const resetQuery = () => {
     orderByColumn: "tag_code",
     resolutionId: "",
   };
-  keyword.value=""
+  keyword.value = "";
   getList();
 };
 /**

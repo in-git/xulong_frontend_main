@@ -1,7 +1,7 @@
 <template>
   <div class="login-container flex flex-d">
     <div class="background"></div>
-    <div class="login-form flex-1 flex flex-s">
+    <div class="login-form  flex flex-s">
       <div class="form">
         <h3 class="text-bold text-36 mb-4" style="color: #030303">
           ESL Management
@@ -151,13 +151,11 @@ onMounted(() => {
   .login-form {
     background-color: #ffffffc9;
     backdrop-filter: blur(1px);
-    width: 500px;
+    width: 500px ;
     height: 400px;
-    position: absolute;
     margin: auto;
     box-shadow: 0 0 25px #80808085;
     border-radius: 12px;
-    margin-right: 100px;
   }
   .form {
     width: 400px;

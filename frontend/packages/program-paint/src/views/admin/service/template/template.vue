@@ -25,6 +25,7 @@
     </div>
     <a-divider />
     <a-table
+      class="my-table"
       size="small"
       page-position="bottom"
       :bordered="{ cell: true }"
@@ -132,7 +133,7 @@ import router from "@/router";
 const t = translate("模板模块");
 const tc = translate("公共模块");
 const query = ref<IQueryParams>({
-  pageSize: 10,
+  pageSize: 20,
   pageNum: 1,
   templateName: "",
   resolutionId: "",
@@ -243,6 +244,7 @@ const getList = () => {
   listTemplate(query.value).then((res) => {
     query.value.total = res.total;
     tableData.value = res.rows;
+    console.log(res.rows);
   });
 };
 const search = () => {

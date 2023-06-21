@@ -36,6 +36,7 @@
       :bordered="{ cell: true }"
       :scroll="{ x: '160%', y: '720px' }"
       :columns="watchColumn"
+      class="my-table"
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
@@ -53,12 +54,15 @@
     >
       <template #index="{ rowIndex }">{{ rowIndex + 1 }}</template>
       <template #goodsPhoto="{ record }">
-        <a-image
-          v-if="record.goodsPhoto"
-          :src="record.goodsPhoto"
-          height="60"
-          :preview="false"
-        ></a-image>
+        <div style="height: 100px">
+          <a-image
+            v-if="record.goodsPhoto"
+            :src="record.goodsPhoto"
+            :preview="false"
+            fit="contain"
+            height="80"
+          ></a-image>
+        </div>
       </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">

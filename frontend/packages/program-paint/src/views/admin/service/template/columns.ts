@@ -16,6 +16,10 @@ export const columns: Array<TableColumnData> = [
     dataIndex: "imgSrc",
     slotName: "imgSrc",
   },
+  {
+    title: "店名",
+    dataIndex: "storeName",
+  },
   // {
   //   title: "缩放",
   //   dataIndex: "scale",
@@ -24,14 +28,14 @@ export const columns: Array<TableColumnData> = [
     title: "价签尺寸",
     dataIndex: "resolutionDesc",
   },
-  {
-    title: "宽",
-    dataIndex: "resolutionWidth",
-  },
-  {
-    title: "高",
-    dataIndex: "resolutionHeight",
-  },
+  // {
+  //   title: "宽",
+  //   dataIndex: "resolutionWidth",
+  // },
+  // {
+  //   title: "高",
+  //   dataIndex: "resolutionHeight",
+  // },
   {
     title: "模板ID",
     dataIndex: "templateId",

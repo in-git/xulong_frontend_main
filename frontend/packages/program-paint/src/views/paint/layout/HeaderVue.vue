@@ -16,6 +16,7 @@
         <!-- 顶部图形工具栏 -->
       </div>
       <div class="flex align-center gc-4">
+        {{ t['模板名称'] }}
         <span>
           <input type="text" v-model="stageConfig.name" v-noPaste />
         </span>
