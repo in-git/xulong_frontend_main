@@ -83,15 +83,8 @@
         <a-progress :percent="record.soc / 100" size="small"></a-progress>
       </template>
       <template #tagCode="{ record }">
-        <div class="cursor-pointer" @click="copyText(record.tagCode)">
-          <!-- <span
-            v-for="item in record.tagCode"
-            :class="{ 'highlight': keyword.includes(item) }"
-          >
-            {{ item }}
-          </span> -->
+        <div class="cursor-pointer" @click="getHistory(record)">
           <span v-html="highLight(record.tagCode)"></span>
-          <!-- {{ record.tagCode }} -->
         </div>
       </template>
       <template #bindMode="{ record }">
@@ -206,14 +199,31 @@
   <div v-else>
     <Device v-model:mode="mode" />
   </div>
+
+  <a-modal
+  fullscreen
+    body-class="p-0 modal-class"
+    :style="{
+      width: '94%',
+      height: '94%',
+      left: '3%',
+      top: '3%',
+      'box-shadow': '0 0 125px #3a3a3a8e',
+    }"
+    title="下发记录"
+    v-model:visible="historyModal.show"
+  >
+    <HistoryVue />
+  </a-modal>
 </template>
 
 <script setup lang="ts">
 import useTableConfig from "@/hook/useTableConfig";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import { columns, form, resetForm } from "./form";
+import { columns, form, resetForm, uploadArray, downloadArray } from "./form";
 import { Tag } from "@/api/service/priceTag/types";
+import HistoryVue from "../sendqueue/sendqueue.vue";
 import {
   listPriceTag,
   delPriceTag,
@@ -239,6 +249,10 @@ const t = translate("价签管理");
 const tc = translate("公共模块");
 
 const keyword = ref("");
+const historyModal = ref({
+  show: false,
+  id: "",
+});
 const showDispatch = ref(false);
 /**
  * todo: 解绑商品
@@ -258,26 +272,14 @@ const unbindTemplate = async (item: Tag) => {
   const result = await updatePriceTag(item);
   getResult(result, getList, null);
 };
-const downloadArray = [
-  {
-    text: t.value["批量新增模板"],
-    type: 0,
-  },
-  {
-    text: t.value["批量绑定模板"],
-    type: 1,
-  },
-];
-const uploadArray = [
-  {
-    text: t.value["批量新增"],
-    type: 0,
-  },
-  {
-    text: t.value["批量绑定"],
-    type: 1,
-  },
-];
+/**
+ * todo:
+ *
+ * */
+const getHistory = (record: { tagCode: string }) => {
+  copyText(record.tagCode);
+  historyModal.value.show = true;
+};
 /**
  * todo:
  *

@@ -137,3 +137,23 @@ export const form = ref(formData);
 export const resetForm = () => {
   form.value = formData;
 };
+export const downloadArray = [
+  {
+    text: t.value["批量新增模板"],
+    type: 0,
+  },
+  {
+    text: t.value["批量绑定模板"],
+    type: 1,
+  },
+];
+export const uploadArray = [
+  {
+    text: t.value["批量新增"],
+    type: 0,
+  },
+  {
+    text: t.value["批量绑定"],
+    type: 1,
+  },
+];
