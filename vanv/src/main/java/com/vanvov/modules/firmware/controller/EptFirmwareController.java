@@ -3,7 +3,6 @@ package com.vanvov.modules.firmware.controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.exception.file.InvalidExtensionException;
 import com.vanvov.common.utils.MessageUtils;
@@ -209,7 +208,7 @@ public class EptFirmwareController {
         // 存储文件
         try {
             FileUtils.writeFile(VanvConfig.getUpgradePath(), rename, format, file.getBytes());
-            String download = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.relativePath(VanvConfig.getUpgradePath(), VanvConfig.getProfile()) + "/" + filename;
+            String download = VanvConfig.getHttpPre() + FileUtils.relativePath(VanvConfig.getUpgradePath(), VanvConfig.getProfile()) + "/" + filename;
             firmware.setFwFile(download);
             firmware.setFwVersion(version);
         } catch (IOException e) {

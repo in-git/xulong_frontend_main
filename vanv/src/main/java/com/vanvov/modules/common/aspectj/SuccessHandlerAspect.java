@@ -2,6 +2,7 @@ package com.vanvov.modules.common.aspectj;
 
 import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
@@ -10,6 +11,8 @@ import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.manager.factory.AsyncFactory;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.ResourceURL;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.system.domain.SysOperaLog;
 import io.swagger.annotations.Api;
 import lombok.extern.slf4j.Slf4j;
@@ -17,6 +20,7 @@ import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
+import org.aspectj.lang.reflect.MethodSignature;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -35,6 +39,7 @@ import java.util.*;
 @Aspect
 @Component
 public class SuccessHandlerAspect {
+
     /**
      * 查询
      */
@@ -77,7 +82,22 @@ public class SuccessHandlerAspect {
         object = (IPage<Object>) jp.proceed();
         map.put("msg", "SUCCESS");
         map.put("total", (int) object.getTotal());
-        map.put("rows", object.getRecords());
+
+        final String baseUrl = VanvConfig.getHttpPre();
+        // 替换URL
+        List<Object> records = object.getRecords();
+        if (records.size() > 0 && ((MethodSignature) jp.getSignature()).getMethod().isAnnotationPresent(ResourceURL.class)) {
+            Field[] fields = Arrays.stream(records.get(0).getClass().getDeclaredFields()).filter(t -> t.isAnnotationPresent(ResourceURL.class)).peek(t -> t.setAccessible(true)).toArray(Field[]::new);
+
+            for (Object record : records) {
+                for (Field field : fields) {
+                    String string = (String) field.get(record);
+                    if (string == null) continue;
+                    field.set(record, StrUtils.preUrlReplace(baseUrl, string));
+                }
+            }
+        }
+        map.put("rows", records);
         // 执行结束
         log.info("查询总耗时: {} ms", (System.currentTimeMillis() - start));
         log.info("------------------------------------------------------");
@@ -166,6 +186,10 @@ public class SuccessHandlerAspect {
                             field.set(args[0], null);
                         }
                     }
+                }
+                if (field.isAnnotationPresent(ResourceURL.class)) {
+                    String string = (String) field.get(args[0]);
+                    field.set(args[0], StrUtils.preUrlReplace("", string));
                 }
             }
             ajax.put("code", HttpStatus.OK.value());

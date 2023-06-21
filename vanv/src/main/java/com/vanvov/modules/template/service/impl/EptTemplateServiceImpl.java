@@ -6,7 +6,6 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.annotation.GenParamValue;
@@ -111,8 +110,8 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         template.setTemplateColor(Optional.ofNullable(canvas.getDeviceColor()).orElse("黑白红"));
         template.setResolutionId(Long.valueOf(canvas.getResolutionId()));
         template.setTemplateData(jo.toJSONString());
-        //TODO 生成预览
-        String picture = iModuleService.render(value, t -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
+        //TODO 生成预览,移除前缀
+        String picture = iModuleService.render(value, t -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
         template.setImgSrc(picture);
         if (!saveOrUpdate(template)) {
             throw new CustomI18nException("template.data.save.failed");
@@ -165,8 +164,8 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 template.setTemplateColor(Optional.ofNullable(canvas.getDeviceColor()).orElse("黑白红"));
                 template.setTemplateId(Long.valueOf(canvas.getResolutionId()));
                 template.setTemplateData(object.toJSONString());
-                //TODO 生成预览
-                String picture = iModuleService.render(object.toJavaObject(EptTemplateJson.class), t1 -> VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t1, VanvConfig.getProfile()));
+                //TODO 生成预览,移除前缀
+                String picture = iModuleService.render(object.toJavaObject(EptTemplateJson.class), t1 -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t1, VanvConfig.getProfile()));
                 template.setImgSrc(picture);
                 if (!save(template)) continue;
 

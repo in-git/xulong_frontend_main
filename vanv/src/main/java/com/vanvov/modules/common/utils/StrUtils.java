@@ -7,6 +7,7 @@ import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -16,6 +17,18 @@ import java.util.regex.Pattern;
  * @date 2022/12/29
  */
 public class StrUtils extends StringUtils {
+    /**
+     * 资源路径前缀
+     */
+    private final static Pattern PRE_REGEX = Pattern.compile("(?<=http(s)?.{0,60}(/epts-api)?/profile).+");
+
+    public static String preUrlReplace(String preUrl, String source) {
+        Matcher matcher = PRE_REGEX.matcher(source);
+        if (matcher.find()) {
+            return preUrl + matcher.group();
+        }
+        return preUrl + source;
+    }
 
     /**
      * 生成 1-32767*2 的值

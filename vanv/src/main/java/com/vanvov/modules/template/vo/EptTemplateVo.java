@@ -8,6 +8,7 @@ import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomLongConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import io.swagger.annotations.ApiModel;
@@ -77,6 +78,7 @@ public class EptTemplateVo extends PramsVo implements Serializable {
      * 模板图片地址
      */
     @ApiModelProperty("模板图片地址")
+    @ResourceURL
     @FieldExecuteAttr
     @ExcelProperty("模板图片地址")
     @ColumnWidth(40)

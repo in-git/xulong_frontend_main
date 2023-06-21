@@ -42,6 +42,7 @@ public class EptFontsServiceImpl extends ServiceImpl<EptFontsMapper, EptFonts> i
     /**
      * @param vo 查询条件
      */
+    @GenParamValue(scope = true)
     @Override
     public List<EptFontsVo> mList(EptFontsVo vo) {
         if (vo == null) new EptFontsVo();

@@ -94,7 +94,7 @@ public class VanvConfig {
     }
 
     /**
-     * 访问前缀
+     * 访问IP协议前缀
      */
     public static String getHttpPreURL() {
         // 访问协议
@@ -121,6 +121,13 @@ public class VanvConfig {
             }
         }
         return ipv4;
+    }
+
+    /**
+     * 访问路径前缀
+     */
+    public static String getHttpPre() {
+        return getHttpPreURL() + Constants.RESOURCE_PREFIX;
     }
 
     /**

@@ -1,6 +1,7 @@
 package com.vanvov.modules.fonts.controller;
 
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.fonts.domain.EptFonts;
 import com.vanvov.modules.fonts.service.IEptFontsService;
 import com.vanvov.modules.fonts.vo.EptFontsVo;
@@ -56,6 +57,7 @@ public class EptFontsController {
     /**
      * 新增字体
      */
+    @ResourceURL
     @ApiOperation("新增字体")
     @PreAuthorize("@ss.hasPermi('fonts:fonts:add')")
     @PostMapping
@@ -69,6 +71,7 @@ public class EptFontsController {
     /**
      * 修改字体
      */
+    @ResourceURL
     @ApiOperation("修改字体")
     @PreAuthorize("@ss.hasPermi('fonts:fonts:edit')")
     @PutMapping

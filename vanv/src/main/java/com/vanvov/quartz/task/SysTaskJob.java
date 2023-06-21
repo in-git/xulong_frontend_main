@@ -4,7 +4,6 @@ import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueError;
@@ -188,7 +187,7 @@ public class SysTaskJob {
             image = (BufferedImage) ImgUtil.rotate(image, degree);
         }
         // 前置URL
-        String pre = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
+        String pre = VanvConfig.getHttpPre();
 
         BufferedImage cache1 = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_BYTE_BINARY);
         BufferedImage cache2 = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_BYTE_BINARY);

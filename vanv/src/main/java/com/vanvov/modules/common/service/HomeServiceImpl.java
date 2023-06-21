@@ -179,7 +179,7 @@ public class HomeServiceImpl implements HomeService {
         // 字节数据
         byte[] bytes = in.readAllBytes();
 
-        String preURL = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
+        String preURL = VanvConfig.getHttpPre();
         EasyExcel.read(new ByteArrayInputStream(bytes)).sheet(0).registerReadListener(new AnalysisEventListener<Map<Integer, String>>() {
             @Override
             public void invoke(Map<Integer, String> t, AnalysisContext context) {

@@ -10,6 +10,7 @@ import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.service.IModuleService;
@@ -77,6 +78,7 @@ public class EptPriceTagController {
      * 查询价签
      */
     @ApiOperation("查询价签")
+    @ResourceURL
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:list')")
     @GetMapping("/list")
     public Object list(EptPriceTagVo param) {
@@ -113,6 +115,7 @@ public class EptPriceTagController {
     /**
      * 获取价签详细信息
      */
+    @ResourceURL
     @ApiOperation("获取价签详细信息")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
     @GetMapping("/{tagId}")
@@ -127,6 +130,7 @@ public class EptPriceTagController {
     /**
      * 新增价签
      */
+    @ResourceURL
     @GenParamValue(scope = true)
     @ApiOperation("新增价签")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:add')")

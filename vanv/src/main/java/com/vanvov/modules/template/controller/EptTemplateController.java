@@ -7,6 +7,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateJson;
@@ -56,6 +57,7 @@ public class EptTemplateController {
      * 查询模版
      */
     @ApiOperation("查询模版")
+    @ResourceURL
     @PreAuthorize("@ss.hasPermi('template:template:list')")
     @GetMapping("/list")
     public Object list(EptTemplateVo param) {
@@ -105,6 +107,7 @@ public class EptTemplateController {
     /**
      * 新增模版
      */
+    @ResourceURL
     @GenParamValue(scope = true)
     @ApiOperation("新增模版")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
@@ -119,6 +122,7 @@ public class EptTemplateController {
     /**
      * 修改模版
      */
+    @ResourceURL
     @ApiOperation("修改模版")
     @PreAuthorize("@ss.hasPermi('template:template:edit')")
     @PutMapping

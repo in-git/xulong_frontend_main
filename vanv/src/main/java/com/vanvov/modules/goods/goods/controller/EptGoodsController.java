@@ -11,9 +11,11 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
@@ -70,6 +72,7 @@ public class EptGoodsController {
      * 查询商品
      */
     @ApiOperation("查询商品")
+    @ResourceURL
     @PreAuthorize("@ss.hasPermi('goods:goods:list')")
     @GetMapping("/list")
     public Object list(EptGoodsVo param) {
@@ -107,12 +110,15 @@ public class EptGoodsController {
         if (obj == null) {
             throw new CustomI18nException("data.queue.empty", goodsId);
         }
+        String photo = obj.getGoodsPhoto();
+        obj.setGoodsPhoto(photo == null ? "#" : StrUtils.preUrlReplace(VanvConfig.getHttpPre(), photo));
         return iEptGoodsService.getGoods(obj);
     }
 
     /**
      * 新增商品
      */
+    @ResourceURL
     @GenParamValue(scope = true)
     @Transactional(rollbackFor = Exception.class)
     @ApiOperation("新增商品")
@@ -138,6 +144,7 @@ public class EptGoodsController {
     /**
      * 修改商品
      */
+    @ResourceURL
     @Transactional(rollbackFor = Exception.class)
     @ApiOperation("修改商品")
     @PreAuthorize("@ss.hasPermi('goods:goods:edit')")
