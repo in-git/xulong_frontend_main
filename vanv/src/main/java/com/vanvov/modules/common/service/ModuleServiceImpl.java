@@ -280,7 +280,7 @@ public class ModuleServiceImpl implements IModuleService {
      * @param func    消费端
      */
     @Override
-    public void mixRGBPixels(Color bgColor, List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<BufferedImage[]> func) {
+    public void mixRGBPixels(String bgColor, List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<BufferedImage[]> func) {
         if (bytes == null || bytes.size() == 0) {
             return;
         }
@@ -297,10 +297,16 @@ public class ModuleServiceImpl implements IModuleService {
 
         // 效果图
         BufferedImage[] cache = new BufferedImage[3];
-        cache[0] = ImageUtils.defaultBufferImage(width, height, bgColor);
+        cache[0] = ImageUtils.defaultBufferImage(width, height, ImageUtils.str2color(bgColor));
         // 画布
         for (int i = 1; i < cache.length; i++) {
-            cache[i] = ImageUtils.createBufferImage(rotate ? height : width, rotate ? width : height, BufferedImage.TYPE_BYTE_BINARY, bgColor);
+            Color bgColour = null;
+            if (i == 1 && "black".equalsIgnoreCase(bgColor)) {
+                bgColour = Color.BLACK;
+            } else if (i == 2 && "red".equalsIgnoreCase(bgColor)) {
+                bgColour = Color.RED;
+            }
+            cache[i] = ImageUtils.createBufferImage(rotate ? height : width, rotate ? width : height, BufferedImage.TYPE_BYTE_BINARY, bgColour == null ? Color.WHITE : bgColour);
         }
         bytes.stream().sorted(Comparator.comparingInt(EptTemplateBytes::getZ)).forEach(t -> {
             BufferedImage buffer = t.getBuffer();
@@ -592,7 +598,7 @@ public class ModuleServiceImpl implements IModuleService {
                         List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributeList, 1920, stage.getDeviceColor());
                         templateBytes.addAll(bytes);
 
-                        mixRGBPixels(bgColor, templateBytes, stage.getDeviceColor(), degree, stage.getWidth(), stage.getHeight(), t1 -> buffer.put(key, t1));
+                        mixRGBPixels(bg, templateBytes, stage.getDeviceColor(), degree, stage.getWidth(), stage.getHeight(), t1 -> buffer.put(key, t1));
                     } catch (WriterException e) {
                         log.error("TEMPLATE RENDER MIX_RGB ERROR:", e);
                         return;
