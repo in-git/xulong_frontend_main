@@ -1,12 +1,10 @@
 package com.vanvov.system.controller;
 
 import cn.hutool.core.lang.Validator;
-import com.vanvov.common.annotation.Log;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.entity.SysDictData;
 import com.vanvov.common.core.page.TableDataInfo;
-import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.system.service.ISysDictDataService;
@@ -39,7 +37,6 @@ public class SysDictDataController extends BaseController {
         return dictDataService.selectPageDictDataList(dictData);
     }
 
-    @Log(title = "字典数据", businessType = BusinessType.EXPORT)
     @PreAuthorize("@ss.hasPermi('system:dict:export')")
     @GetMapping("/export")
     public AjaxResult export(SysDictData dictData) {
@@ -73,7 +70,6 @@ public class SysDictDataController extends BaseController {
      * 新增字典类型
      */
     @PreAuthorize("@ss.hasPermi('system:dict:add')")
-    @Log(title = "字典数据", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@Validated @RequestBody SysDictData dict) {
         dict.setCreateBy(SecurityUtils.getUsername());
@@ -84,7 +80,6 @@ public class SysDictDataController extends BaseController {
      * 修改保存字典类型
      */
     @PreAuthorize("@ss.hasPermi('system:dict:edit')")
-    @Log(title = "字典数据", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@Validated @RequestBody SysDictData dict) {
         dict.setUpdateBy(SecurityUtils.getUsername());
@@ -95,7 +90,6 @@ public class SysDictDataController extends BaseController {
      * 删除字典类型
      */
     @PreAuthorize("@ss.hasPermi('system:dict:remove')")
-    @Log(title = "字典类型", businessType = BusinessType.DELETE)
     @DeleteMapping("/{dictCodes}")
     public AjaxResult remove(@PathVariable Long[] dictCodes) {
         return toAjax(dictDataService.deleteDictDataByIds(dictCodes));
