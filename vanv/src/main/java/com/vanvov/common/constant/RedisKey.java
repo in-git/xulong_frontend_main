@@ -47,6 +47,12 @@ public class RedisKey {
     public static final String STATION_NEWS = PREFIX + "station_news:";
 
     /**
+     * 取消注册的基站(已删除但未断开连接)
+     */
+
+    public static final String STATION_DELETE = PREFIX + "station_delete:";
+
+    /**
      * 下发队列
      */
     public static final String QUEUE_CACHE = PREFIX + "queue_cache:";
