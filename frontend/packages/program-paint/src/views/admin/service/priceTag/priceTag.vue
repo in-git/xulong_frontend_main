@@ -132,6 +132,7 @@
             message: tc['校验失败'],
           }"
           :label="t['价签编码']"
+          help="16位编码自动匹配尺寸颜色"
         >
           <a-input allow-clear show-word-limit v-model="form.tagCode" />
         </a-form-item>
@@ -141,13 +142,18 @@
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['价签尺寸']"
         >
-          <a-select :options="ratioList" v-model="form.resolutionId"></a-select>
+          <a-select
+            :disabled="form.tagCode.length === 16"
+            :options="ratioList"
+            v-model="form.resolutionId"
+          ></a-select>
         </a-form-item>
         <!--  -->
         <a-form-item
           field="tagColor"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['价签颜色']"
+          :disabled="form.tagCode.length === 16"
         >
           <a-select
             :options="deviceColorList"
@@ -201,7 +207,7 @@
   </div>
 
   <a-modal
-  fullscreen
+    fullscreen
     body-class="p-0 modal-class"
     :style="{
       width: '94%',
@@ -213,7 +219,7 @@
     title="下发记录"
     v-model:visible="historyModal.show"
   >
-    <HistoryVue />
+    <HistoryVue :tagCode="historyModal.tagCode" />
   </a-modal>
 </template>
 
@@ -251,6 +257,7 @@ const tc = translate("公共模块");
 const keyword = ref("");
 const historyModal = ref({
   show: false,
+  tagCode: "",
   id: "",
 });
 const showDispatch = ref(false);
@@ -279,6 +286,7 @@ const unbindTemplate = async (item: Tag) => {
 const getHistory = (record: { tagCode: string }) => {
   copyText(record.tagCode);
   historyModal.value.show = true;
+  historyModal.value.tagCode = record.tagCode;
 };
 /**
  * todo:

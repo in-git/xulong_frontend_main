@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button size="mini" @click="addNew" type="primary">
+        <a-button size="mini" @click="draw()" type="primary">
           {{ t["新增"] }}
         </a-button>
       </div>
@@ -58,8 +58,9 @@
         <a-image
           :preview="false"
           :width="100"
-          :height="45"
+          :height="60"
           :src="record.imgSrc"
+          fit="contain"
         />
       </template>
       <template #optional="{ record }">
@@ -178,11 +179,6 @@ onMounted(() => {
   getList();
 });
 
-/* 添加新的模板 */
-function addNew() {
-  draw();
-}
-
 /* 保存或者更新 */
 async function saveOrUpdate() {
   const result = await updateTemplate(form.value);
@@ -215,6 +211,9 @@ const draw = (item?: ITemplate) => {
       path: "/paint",
     });
   }
+  setTimeout(()=>{
+    window.location.reload()
+  },50)
 };
 /**
  * todo:

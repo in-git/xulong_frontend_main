@@ -62,6 +62,8 @@ const right = ref(0.8);
 const router = useRoute();
 const loadTemplate = async () => {
   const id = router.query.id as string;
+  console.log("===");
+
   /* 如果存在模板就加载模板，否则加载本地模板 */
   if (id) {
     var templateInfo = await getTemplate(id);

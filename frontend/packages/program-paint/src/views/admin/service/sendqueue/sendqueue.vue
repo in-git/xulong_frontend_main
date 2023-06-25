@@ -65,7 +65,7 @@
 import { delSendqueue, listSendqueue } from "@/api/service/sendqueue/sendqueue";
 import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
@@ -78,6 +78,13 @@ const tableData = ref([] as Array<QueueItem>);
 const t = translate("下发队列");
 const tc = translate("公共模块");
 
+/**
+ * todo:
+ *
+ * */
+const props = defineProps<{
+  tagCode?: string;
+}>();
 /* 翻译后的表格列 */
 const watchColumn = useTranslateTable("下发队列", columns);
 const query = ref<{ [key: string]: any }>({
@@ -97,7 +104,14 @@ function getList() {
 onMounted(() => {
   getList();
 });
-
+watch(props, () => {
+  if (!props.tagCode) {
+    return;
+  } else {
+    query.value.tagCode = props.tagCode;
+  }
+  getList();
+});
 function pageChange(index: number) {
   query.value.pageNum = index;
   getList();
