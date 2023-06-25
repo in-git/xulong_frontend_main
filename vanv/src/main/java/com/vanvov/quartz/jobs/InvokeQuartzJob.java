@@ -67,6 +67,7 @@ public class InvokeQuartzJob extends AbstractQuartzJob {
 
                 sysJobLog.setStatus(exceptions == null ? Constants.SUCCESS : Constants.FAIL);
                 if (exceptions != null && exceptions.length > 0) {
+                    log.error("InvokeQuartz =>", exceptions[0]);
                     sysJobLog.setExceptionInfo(StrUtil.sub(ExceptionUtil.stacktraceToString(exceptions[0]), 0, 2000));
                 }
                 // 写入数据库中

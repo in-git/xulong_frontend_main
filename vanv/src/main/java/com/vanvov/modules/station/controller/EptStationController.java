@@ -160,10 +160,17 @@ public class EptStationController {
         // 通知基站重新上报
         long sec = LocalDateTime.now().plusMinutes(3).toEpochSecond(ZoneOffset.of("+8"));
         for (String string : strings) {
+<<<<<<< HEAD
             Map<String, Long> map = new HashMap<>();
             // 下次重发时间
             map.put("sec", sec);
             map.put("times", 0L);
+=======
+            Map<String, Integer> map = new HashMap<>();
+            // 下次重发时间
+            map.put("sec", (int) sec);
+            map.put("times", 0);
+>>>>>>> a75cdfcfbd029c66c9ac104d1debea4e8c9bf20d
             // 添加到已删除列表中
             redisCache.setCacheMapValue(RedisKey.STATION_DELETE, string, map);
             // 下发通知

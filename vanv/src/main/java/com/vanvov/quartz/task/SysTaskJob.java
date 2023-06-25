@@ -164,6 +164,7 @@ public class SysTaskJob {
         }).filter(Objects::nonNull).collect(Collectors.toList());
         // 批量更新超时
         queueService.updateBatchById(timeoutList);
+<<<<<<< HEAD
         // 重新上线
         Map<String, Map<String, Long>> mMap = redisCacheService.getObjectCache(RedisKey.STATION_DELETE);
         if (mMap == null || mMap.size() == 0) return;
@@ -175,6 +176,21 @@ public class SysTaskJob {
             String string = entry.getKey();
             Map<String, Long> value = entry.getValue();
             Long times = value.get("times");
+=======
+
+        RedisCache redisCache = SpringUtils.getBean(RedisCache.class);
+        // 重新上线
+        Map<String, Map<String, Integer>> mMap = redisCache.getCacheMap(RedisKey.STATION_DELETE);
+        if (mMap == null || mMap.size() == 0) return;
+        LocalDateTime now = LocalDateTime.now();
+        // 通知基站重新上报
+        long sec = (now.plusMinutes(3).toEpochSecond(ZoneOffset.of("+8")));
+        for (Map.Entry<String, Map<String, Integer>> entry : mMap.entrySet()) {
+            String string = entry.getKey();
+            Map<String, Integer> value = entry.getValue();
+
+            int times = value.get("times");
+>>>>>>> a75cdfcfbd029c66c9ac104d1debea4e8c9bf20d
             // 超过次数,移除出列表
             if (times > 30) {
                 log.info("已超过30次，移除出通知列表 {}", string);
@@ -184,9 +200,15 @@ public class SysTaskJob {
             LocalDateTime tm = LocalDateTime.ofEpochSecond(value.get("sec"), 0, ZoneOffset.of("+8"));
             if (tm.isBefore(now)) {
                 // 大于5次通知时间延长
+<<<<<<< HEAD
                 sec = times > 5 ? ((times - 5) * 15 * 60) : sec;
 
                 value.put("sec", sec);
+=======
+                sec = times > 5 ? (sec + ((times - 5) * 15 * 60)) : sec;
+
+                value.put("sec", (int) sec);
+>>>>>>> a75cdfcfbd029c66c9ac104d1debea4e8c9bf20d
                 value.put("times", times + 1);
                 redisCache.setCacheMapValue(RedisKey.STATION_DELETE, string, value);
                 // 下发通知
