@@ -5,6 +5,7 @@ import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
+import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
@@ -38,9 +39,9 @@ import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.Serializable;
-import java.util.Arrays;
-import java.util.List;
-import java.util.UUID;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -150,14 +151,22 @@ public class EptStationController {
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] stationIds) {
         if (stationIds == null || stationIds.length == 0) return "SUCCESS";
 
-        String[] strings = iEptStationService.lambdaQuery().select(EptStation::getStationNum).in(stationIds.length > 1, EptStation::getStationId, Arrays.asList(stationIds)).eq(stationIds.length == 1, EptStation::getStationId, stationIds[0]).list().stream().map(EptStation::getStationNum).toArray(String[]::new);
+        String[] strings = iEptStationService.lambdaQuery().select(EptStation::getStationNum, EptStation::getStatus).in(stationIds.length > 1, EptStation::getStationId, Arrays.asList(stationIds)).eq(stationIds.length == 1, EptStation::getStationId, stationIds[0]).list().stream().filter(t -> OnlineStatus.ON_LINE.getValue().equals(t.getStatus())).map(EptStation::getStationNum).toArray(String[]::new);
         if (!iEptStationService.removeByIds(Arrays.asList(stationIds))) {
             throw new CustomI18nException();
         }
         // 价签解绑
         priceTagService.refObject(EptPriceTag::getStationId, stationIds);
         // 通知基站重新上报
+        long sec = LocalDateTime.now().plusMinutes(3).toEpochSecond(ZoneOffset.of("+8"));
         for (String string : strings) {
+            Map<String, Integer> map = new HashMap<>();
+            // 下次重发时间
+            map.put("sec", (int) sec);
+            map.put("times", 0);
+            // 添加到已删除列表中
+            redisCache.setCacheMapValue(RedisKey.STATION_DELETE, string, map);
+            // 下发通知
             GwApi object = new GwApi();
             object.setStationNum(string);
             object.setReqTarget((byte) 0);

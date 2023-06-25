@@ -5,12 +5,15 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
+import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.utils.DateUtils;
 import com.vanvov.common.utils.YmlUtil;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
+import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.modules.common.mqtt.topic.GwApi;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
@@ -35,6 +38,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.*;
@@ -160,6 +164,40 @@ public class SysTaskJob {
         }).filter(Objects::nonNull).collect(Collectors.toList());
         // 批量更新超时
         queueService.updateBatchById(timeoutList);
+
+        RedisCache redisCache = SpringUtils.getBean(RedisCache.class);
+        // 重新上线
+        Map<String, Map<String, Integer>> mMap = redisCache.getCacheMap(RedisKey.STATION_DELETE);
+        if (mMap == null || mMap.size() == 0) return;
+        LocalDateTime now = LocalDateTime.now();
+        // 通知基站重新上报
+        long sec = (now.plusMinutes(3).toEpochSecond(ZoneOffset.of("+8")));
+        for (Map.Entry<String, Map<String, Integer>> entry : mMap.entrySet()) {
+            String string = entry.getKey();
+            Map<String, Integer> value = entry.getValue();
+
+            int times = value.get("times");
+            // 超过次数,移除出列表
+            if (times > 30) {
+                log.info("已超过30次，移除出通知列表 {}", string);
+                redisCache.deleteMapField(RedisKey.STATION_DELETE, string);
+                continue;
+            }
+            LocalDateTime tm = LocalDateTime.ofEpochSecond(value.get("sec"), 0, ZoneOffset.of("+8"));
+            if (tm.isBefore(now)) {
+                // 大于5次通知时间延长
+                sec = times > 5 ? (sec + ((times - 5) * 15 * 60)) : sec;
+
+                value.put("sec", (int) sec);
+                value.put("times", times + 1);
+                redisCache.setCacheMapValue(RedisKey.STATION_DELETE, string, value);
+                // 下发通知
+                GwApi object = new GwApi();
+                object.setStationNum(string);
+                object.setReqTarget((byte) 0);
+                log.info("主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, SerializerFeature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, SerializerFeature.NotWriteDefaultValue)));
+            }
+        }
     }
 
     private void task(String key, String num, EptResolution res, Set<String> strings) {
