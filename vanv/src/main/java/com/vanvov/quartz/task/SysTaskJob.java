@@ -164,34 +164,29 @@ public class SysTaskJob {
         }).filter(Objects::nonNull).collect(Collectors.toList());
         // 批量更新超时
         queueService.updateBatchById(timeoutList);
-
         // 重新上线
         Map<String, Map<String, Long>> mMap = redisCacheService.getObjectCache(RedisKey.STATION_DELETE);
         if (mMap == null || mMap.size() == 0) return;
         RedisCache redisCache = SpringUtils.getBean(RedisCache.class);
         LocalDateTime now = LocalDateTime.now();
-        // 三分钟以后重新通知
-        LocalDateTime time = now.plusMinutes(3);
+        // 通知基站重新上报
+        long sec = now.plusMinutes(3).toEpochSecond(ZoneOffset.of("+8"));
         for (Map.Entry<String, Map<String, Long>> entry : mMap.entrySet()) {
             String string = entry.getKey();
             Map<String, Long> value = entry.getValue();
             Long times = value.get("times");
             // 超过次数,移除出列表
             if (times > 30) {
+                log.info("已超过30次，移除出通知列表 {}", string);
                 redisCache.deleteMapField(RedisKey.STATION_DELETE, string);
                 continue;
             }
-            // 超过5次延长时间
-            if (times > 5) {
-                LocalDateTime delayTime = now.plusMinutes((times - 5) * 15);
-                value.put("tm", delayTime.toEpochSecond(ZoneOffset.UTC));
-                value.put("times", times + 1);
-                redisCache.setCacheMapValue(RedisKey.STATION_DELETE, string, value);
-                continue;
-            }
-            LocalDateTime tm = LocalDateTime.ofEpochSecond(value.get("tm"), 0, ZoneOffset.UTC);
+            LocalDateTime tm = LocalDateTime.ofEpochSecond(value.get("sec"), 0, ZoneOffset.of("+8"));
             if (tm.isBefore(now)) {
-                value.put("tm", time.toEpochSecond(ZoneOffset.UTC));
+                // 大于5次通知时间延长
+                sec = times > 5 ? ((times - 5) * 15 * 60) : sec;
+
+                value.put("sec", sec);
                 value.put("times", times + 1);
                 redisCache.setCacheMapValue(RedisKey.STATION_DELETE, string, value);
                 // 下发通知
@@ -201,7 +196,6 @@ public class SysTaskJob {
                 log.info("主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, SerializerFeature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, SerializerFeature.NotWriteDefaultValue)));
             }
         }
-
     }
 
     private void task(String key, String num, EptResolution res, Set<String> strings) {

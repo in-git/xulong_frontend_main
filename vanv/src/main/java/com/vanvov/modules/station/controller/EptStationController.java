@@ -158,13 +158,11 @@ public class EptStationController {
         // 价签解绑
         priceTagService.refObject(EptPriceTag::getStationId, stationIds);
         // 通知基站重新上报
-        LocalDateTime time = LocalDateTime.now();
-        // 三分钟以后重新通知
-        time = time.plusMinutes(3);
+        long sec = LocalDateTime.now().plusMinutes(3).toEpochSecond(ZoneOffset.of("+8"));
         for (String string : strings) {
             Map<String, Long> map = new HashMap<>();
             // 下次重发时间
-            map.put("tm", time.toEpochSecond(ZoneOffset.UTC));
+            map.put("sec", sec);
             map.put("times", 0L);
             // 添加到已删除列表中
             redisCache.setCacheMapValue(RedisKey.STATION_DELETE, string, map);
