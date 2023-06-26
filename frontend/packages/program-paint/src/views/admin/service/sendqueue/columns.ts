@@ -66,7 +66,7 @@ export const columns: Array<TableColumnData> = [
     title: "操作",
     dataIndex: "actions",
     slotName: "actions",
-    width:180,
+    width:100,
     fixed:'right'
   },
   // {

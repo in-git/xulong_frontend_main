@@ -72,7 +72,7 @@
 
     <div class="flex justify-between mt-1 align-top px-16 text-position">
       <div class="text-12 text-999 flex flex-col">
-        {{ t["字体大小"] }}
+        <span class="mb-12">{{ t["字体大小"] }}</span>
         <a-input-number
           v-model="currentShape.fontSize"
           style="width: 100px"

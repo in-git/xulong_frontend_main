@@ -34,7 +34,7 @@
       v-bind="comTableConfig"
       page-position="bottom"
       :bordered="{ cell: true }"
-      :scroll="{ x: '160%', y: '720px' }"
+      :scroll="{ x: '120%', y: '720px' }"
       :columns="watchColumn"
       class="my-table"
       :data="tableData"

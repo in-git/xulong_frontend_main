@@ -143,7 +143,7 @@
           :label="t['价签尺寸']"
         >
           <a-select
-            :disabled="form.tagCode.length === 16"
+            :disabled="!!form.tagCode&&form.tagCode.length === 16"
             :options="ratioList"
             v-model="form.resolutionId"
           ></a-select>
@@ -153,7 +153,7 @@
           field="tagColor"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['价签颜色']"
-          :disabled="form.tagCode.length === 16"
+          :disabled="!!form.tagCode&&form.tagCode.length === 16"
         >
           <a-select
             :options="deviceColorList"
