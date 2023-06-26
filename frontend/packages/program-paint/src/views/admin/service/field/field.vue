@@ -30,7 +30,7 @@
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
-      :scroll="{ x: '100%', y: '720px' }"
+      :scroll="{  y: '720px' }"
       @page-size-change="pageSizeChange"
       row-key="fieldId"
       :pagination="{
@@ -158,7 +158,7 @@ const tableData = ref([] as Array<Field>);
 const query = ref({
   orderByColumn: "field_id",
   pageNum: 1,
-  pageSize: 10,
+  pageSize: 20,
   total: 0,
   isAsc: "desc",
   status: "",

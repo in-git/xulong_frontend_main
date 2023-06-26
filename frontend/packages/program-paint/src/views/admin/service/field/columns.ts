@@ -7,5 +7,11 @@ export const columns: Array<TableColumnData> = [
   { title: "使用状态", dataIndex: "status", slotName: "status" },
   // { title: "备注", dataIndex: "remark" },
   { title: "ID", dataIndex: "fieldId" },
-  { title: "操作", dataIndex: "optional",slotName:"optional" },
+  {
+    title: "操作",
+    dataIndex: "optional",
+    slotName: "optional",
+    fixed: "right",
+    width:60
+  },
 ];

@@ -54,13 +54,13 @@
     >
       <template #index="{ rowIndex }">{{ rowIndex + 1 }}</template>
       <template #goodsPhoto="{ record }">
-        <div style="height: 100px">
+        <div style="height: 60px">
           <a-image
             v-if="record.goodsPhoto"
             :src="record.goodsPhoto"
             :preview="false"
             fit="contain"
-            height="80"
+            height="60"
           ></a-image>
         </div>
       </template>

@@ -211,9 +211,6 @@ const draw = (item?: ITemplate) => {
       path: "/paint",
     });
   }
-  setTimeout(()=>{
-    window.location.reload()
-  },50)
 };
 /**
  * todo:
