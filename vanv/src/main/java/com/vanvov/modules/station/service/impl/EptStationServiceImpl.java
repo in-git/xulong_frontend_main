@@ -1,7 +1,5 @@
 package com.vanvov.modules.station.service.impl;
 
-import cn.hutool.core.date.DateUnit;
-import cn.hutool.core.date.DateUtil;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -19,8 +17,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
-import java.util.regex.Pattern;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 
 /**
  * @author vanv
@@ -67,24 +67,8 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
     @Override
     public List<MQStationInfo> listNews() {
         Map<String, MQStationInfo> map = redisCache.getCacheMap(RedisKey.STATION_NEWS);
-
         if (map == null || map.size() == 0) return new ArrayList<>();
-
-        int minute = 5;
-        String validMinute = sysConfigService.selectConfigByKey("stationValidMinute");
-        if (Pattern.compile("[0-9]+").matcher(validMinute).matches()) {
-            minute = Integer.parseInt(validMinute);
-        }
-        List<MQStationInfo> list = new ArrayList<>();
-        Date now = new Date();
-        for (MQStationInfo value : map.values()) {
-            if (DateUtil.between(value.getTime(), now, DateUnit.MINUTE) < minute) {
-                list.add(value);
-            } else {
-                redisCache.deleteMapField(RedisKey.STATION_NEWS, value.getStationNum());
-            }
-        }
-        return list;
+        return new ArrayList<>(map.values());
     }
 
     /**

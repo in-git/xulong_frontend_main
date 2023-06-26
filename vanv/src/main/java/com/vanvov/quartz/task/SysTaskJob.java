@@ -78,6 +78,8 @@ public class SysTaskJob {
         LocalDateTime safe = LocalDateTime.now().minusMinutes(offline > 0 ? offline : 20);
         // 最后更新时间早于 safe 设置为离线
         tagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.OFF_LINE).lt(EptPriceTag::getLastOnlineTime, safe).update();
+        // 当前为在线状态并且时间比 safe 还早
+        stationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.OFF_LINE).lt(EptStation::getUpdateTime, safe).eq(EptStation::getStatus, OnlineStatus.ON_LINE).update();
 
         // 准备就绪、已发送、更新中
         List<EptSendQueue> queues = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getTagCode, EptSendQueue::getDeptId, EptSendQueue::getSendTime, EptSendQueue::getRetryTimes).in(EptSendQueue::getStatus, QueueStatus.READY, QueueStatus.SENDING, QueueStatus.UPDATING).list().stream().filter(Objects::nonNull).collect(Collectors.toList());
