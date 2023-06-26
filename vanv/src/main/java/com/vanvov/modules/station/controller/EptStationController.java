@@ -5,12 +5,12 @@ import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
-import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.mqtt.domain.MQStationInfo;
 import com.vanvov.modules.common.mqtt.topic.GwApi;
 import com.vanvov.modules.common.mqtt.topic.GwReset;
 import com.vanvov.modules.common.mqtt.topic.GwUpdate;
@@ -150,28 +150,39 @@ public class EptStationController {
     @DeleteMapping("/{stationIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] stationIds) {
         if (stationIds == null || stationIds.length == 0) return "SUCCESS";
-
-        String[] strings = iEptStationService.lambdaQuery().select(EptStation::getStationNum, EptStation::getStatus).in(stationIds.length > 1, EptStation::getStationId, Arrays.asList(stationIds)).eq(stationIds.length == 1, EptStation::getStationId, stationIds[0]).list().stream().filter(t -> OnlineStatus.ON_LINE.getValue().equals(t.getStatus())).map(EptStation::getStationNum).toArray(String[]::new);
+        // 待删除在线基站列表
+        List<EptStation> stations = iEptStationService.lambdaQuery().select(EptStation::getStationNum, EptStation::getStationIp, EptStation::getMac, EptStation::getFwVersion, EptStation::getStatus).in(stationIds.length > 1, EptStation::getStationId, Arrays.asList(stationIds)).eq(stationIds.length == 1, EptStation::getStationId, stationIds[0]).list();
         if (!iEptStationService.removeByIds(Arrays.asList(stationIds))) {
             throw new CustomI18nException();
         }
         // 价签解绑
         priceTagService.refObject(EptPriceTag::getStationId, stationIds);
-        // 通知基站重新上报
-        long sec = LocalDateTime.now().plusMinutes(3).toEpochSecond(ZoneOffset.of("+8"));
-        for (String string : strings) {
-            Map<String, Integer> map = new HashMap<>();
+        // 添加到待添加基站列表
+        stations.stream().filter(t -> "0".equals(t.getStatus())).map(t -> {
+            MQStationInfo info = new MQStationInfo();
+            info.setStationNum(t.getStationNum());
+            info.setStationIp(t.getStationIp());
+            info.setMac(t.getMac());
+            info.setVersion(t.getFwVersion());
+            info.setTime(new Date());
+            return info;
+        }).forEach(t -> redisCache.setCacheMapValue(RedisKey.STATION_NEWS, t.getStationNum(), t));
+
+        // 离线的重新通知基站重新上报
+        final long sec = LocalDateTime.now().plusMinutes(3).toEpochSecond(ZoneOffset.of("+8"));
+        stations.stream().filter(t -> "1".equals(t.getStatus())).forEach(t -> {
+            Map<String, Long> map = new HashMap<>();
             // 下次重发时间
-            map.put("sec", (int) sec);
-            map.put("times", 0);
+            map.put("sec", sec);
+            map.put("times", 0L);
             // 添加到已删除列表中
-            redisCache.setCacheMapValue(RedisKey.STATION_DELETE, string, map);
+            redisCache.setCacheMapValue(RedisKey.STATION_DELETE, t.getStationNum(), map);
             // 下发通知
             GwApi object = new GwApi();
-            object.setStationNum(string);
+            object.setStationNum(t.getStationNum());
             object.setReqTarget((byte) 0);
             log.info("主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, SerializerFeature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, SerializerFeature.NotWriteDefaultValue)));
-        }
+        });
         return "SUCCESS";
     }
 
