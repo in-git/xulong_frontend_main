@@ -61,7 +61,6 @@
 import { stageConfig } from "@/data/bus/stage";
 import { nanoid } from "nanoid";
 import { useRouter } from "vue-router";
-import { Modal } from "@arco-design/web-vue";
 import { shapeList } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";

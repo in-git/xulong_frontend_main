@@ -24,3 +24,6 @@ export const columns = [
     dataIndex: "status",
   },
 ];
+export const goodColumns = [
+  { title: "商品名称", dataIndex: "goodsName", slotName: "goodsName" },
+];

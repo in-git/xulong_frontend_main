@@ -1,67 +1,134 @@
 <template>
   <div class="px-16 flex gr-8 w-100">
-    <a-card class="flex-1" :bordered="false">
-      <div class="flex flex-col gr-8">
-        <h1 class="title">定时/修改计划</h1>
-        <div>定时计划名称:<a-input style="width: 400px" /></div>
-        <div>定时次数:<a-input style="width: 400px" /></div>
-        <div>
-          <div>
-            <span>定义时间段</span>
-            <a-date-picker show-time style="width: 200px" />
-            <a-date-picker show-time style="width: 200px" />
-          </div>
+    <a-card class="flex-1" :bordered="false" title="定时/修改计划">
+      <a-form size="small" :model="form" @submit="handleSubmit">
+        <a-form-item field="name" tooltip="任务名称" label="任务名">
+          <a-input v-model="form.name" />
+        </a-form-item>
+        <a-form-item>
+          <a-radio-group v-model="form.type" :options="planOptions" />
+        </a-form-item>
+
+        <div v-if="form.type === '1' || form.type === '4'">
+          <a-form-item label="开始时间">
+            <a-time-picker style="width: 194px" v-model="form.startTime" />
+          </a-form-item>
+          <a-form-item label="结束时间">
+            <a-time-picker v-model="form.endTime" />
+          </a-form-item>
         </div>
-        <div class="week">
-          <div v-for="item in weeks">
-            {{ item.label }}
-          </div>
+
+        <div v-if="form.type === '2'">
+          <a-form-item label="开始-结束">
+            <a-range-picker />
+          </a-form-item>
         </div>
-        <div class="flex gc-12">
-          <span>变价百分率</span>
-          <div class="flex flex-col gr-4">
-            <div class="text-nowrap flex align-center">
-              <div class="change-title">零售价</div>
-              <span> <a-input />% </span>
-            </div>
-            <div class="text-nowrap flex align-center">
-              <div class="change-title">会员价</div>
-              <span> <a-input />% </span>
-            </div>
-            <div class="text-nowrap flex align-center">
-              <div class="change-title">促销价</div>
-              <span> <a-input />% </span>
-            </div>
-          </div>
+        <div v-if="form.type === '3'">
+          <a-form-item label="周期">
+            <a-week-picker />
+          </a-form-item>
         </div>
-      </div>
+
+        <!-- 动态新增组件 -->
+        <template
+          v-for="(post, index) of form.posts"
+          :field="post.label"
+          :key="index"
+        >
+          <a-form-item>
+            <div class="flex gc-4">
+              <a-select
+                style="width: 180px"
+                :options="filedList"
+                v-model="post.label"
+                @dropdown-reach-bottom="handleScroll"
+              ></a-select>
+              <a-input v-model="post.value" />
+              <a-button @click="handleDelete(index)">删除 </a-button>
+            </div>
+          </a-form-item>
+        </template>
+        <a-form-item>
+          <a-button @click="addALine">新增一行</a-button>
+        </a-form-item>
+        <a-form-item>
+          <a-button html-type="submit" type="primary">添加</a-button>
+        </a-form-item>
+      </a-form>
     </a-card>
 
-    <a-card title="商品" class=" flex-1 mt-12">
-      <div class="flex gc-8">
-        <a-card title="待选择商品" class="flex-1"  :bordered="false">
-          <a-table :data="goodsData" :columns="goodColumns"></a-table>
-        </a-card>
-        <a-card title="任务商品" class="flex-1"  :bordered="false">
-          <a-table :data="scheduledData" :columns="goodColumns"></a-table>
-        </a-card>
-      </div>
+    <a-card title="商品" size="small" class="flex-1 mt-12" :bordered="false">
+      <a-transfer class="w-100" show-search :data="data" v-model:model-value="value" >
+      </a-transfer>
     </a-card>
   </div>
 </template>
 
 <script setup lang="ts">
+import { listField } from "@/api/service/field/field";
 import { listGoods } from "@/api/service/goods/goods";
-import { Goods } from "@/api/service/goods/types";
-import { ref } from "vue";
-import { weeks } from ".";
-const goodsData = ref<Goods[]>([]);
-const scheduledData = ref([]);
-const goodColumns = [
-  { title: "商品名称", dataIndex: "goodsName", slotName: "goodsName" },
-];
-listGoods().then((res) => {
-  goodsData.value = res.rows;
+import { SelectOptionData } from "@arco-design/web-vue";
+import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
+import { onMounted, ref } from "vue";
+import { planOptions, form } from ".";
+
+const data = ref();
+const value = ["option1", "option3", "option5"];
+const filedList = ref<SelectOptionData[]>([]);
+const filedPageNum = ref(1);
+
+/**
+ * todo:
+ *
+ * */
+const getFiled = () => {
+  listField({ pageNum: filedPageNum.value }).then((res) => {
+    res.rows.map((item) => {
+      filedList.value.push({
+        value: item.fieldCode,
+        label: item.fieldName,
+      });
+    });
+  });
+};
+/**
+ * todo:
+ *
+ * */
+const getGoods = () => {
+  listGoods().then((res) => {
+    data.value = res.rows.map((e) => {
+      return {
+        label: e.goodsName || "empty",
+        value: e.goodsId,
+        disabled: false,
+      };
+    });
+    console.log(data.value);
+  });
+};
+const addALine = () => {
+  form.value.posts.push({
+    label: "",
+    value: "",
+  });
+};
+const handleScroll = () => {
+  console.log("到底了");
+
+  filedPageNum.value++;
+  getFiled();
+};
+const handleSubmit = () => {
+  console.log(form.value);
+};
+const handleDelete = (index: number) => {
+  form.value.posts = form.value.posts.filter((_, i) => i !== index);
+};
+
+onMounted(() => {
+  getFiled();
+  getGoods();
 });
 </script>
 
