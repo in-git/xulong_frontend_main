@@ -16,11 +16,22 @@
         <!-- 顶部图形工具栏 -->
       </div>
       <div class="flex align-center gc-4">
-        {{ t['模板名称'] }}
+        {{ t["模板名称"] }}
         <span>
           <input type="text" v-model="stageConfig.name" v-noPaste />
         </span>
-        <IconRefresh class="cursor-pointer" :size="20" @click="randomName" />
+        <div class="flex align-center">
+          <a-button size="mini" class="random">
+            <IconRefresh
+              class="cursor-pointer"
+              :size="20"
+              @click="randomName"
+            />
+          </a-button>
+          <a-button size="mini" type="primary" @click="save">
+            <IconSave class="cursor-pointer" :size="20" @click="randomName" />
+          </a-button>
+        </div>
       </div>
       <div class="flex-1 flex justify-right">
         <!-- 个人中心 -->
@@ -54,29 +65,22 @@ import { Modal } from "@arco-design/web-vue";
 import { shapeList } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
+import { saveTemplate } from '../modules/preview/bus';
 
 const modal = ref({
   visiable: false,
   id: "",
 });
 const t = translate("模板模块");
-/**
- * todo: 打开用户信息,如果登陆了，就显示用户信息，否则提示登陆
- *
- * */
 const router = useRouter();
-/**
- * todo:
- *
- * */
 const clear = () => {
   shapeList.value = [];
   router.push("/home?module=template");
 };
-/**
- * todo: 随机名字
- *
- * */
+
+const save = ()=>{
+  saveTemplate()
+}
 const randomName = () => {
   stageConfig.value.id = "";
   stageConfig.value.name = nanoid().slice(0, 5);
@@ -106,9 +110,16 @@ const randomName = () => {
     text-align: center;
     font-size: 14px;
     font-weight: bold;
-    line-height: $item-height;
+    line-height: 24px;
     border-radius: $radius-small;
     background-color: #999;
+  }
+}
+.random {
+  background-color: transparent;
+  &:hover {
+    background-color: #eeeeee38;
+    color: white;
   }
 }
 </style>

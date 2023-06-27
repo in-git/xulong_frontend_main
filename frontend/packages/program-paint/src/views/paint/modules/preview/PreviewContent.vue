@@ -22,7 +22,7 @@
           <IconRefresh />
         </a-button>
       </div>
-      <div class="dispatch cursor-pointer px-16" @click="save">
+      <div class="dispatch cursor-pointer px-16" @click="saveTemplate">
         <span>{{ t["保存"] }}</span>
       </div>
     </div>
@@ -34,8 +34,10 @@ import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import { onMounted, ref } from "vue";
 import { previewTpl, saveTpl } from "@/api/service/template/template";
-import { previewImageSrc } from "./bus";
+import { previewImageSrc, saveTemplate } from "./bus";
 import { Message } from "@arco-design/web-vue";
+
+
 import translate from "@/hook/useTranslate";
 const t = translate("模板模块");
 const tc = translate("公共模块");
@@ -47,18 +49,7 @@ onMounted(() => {
  * todo: 保存
  *
  * */
-const save = async () => {
-  const params = {
-    stage: stageConfig.value,
-    templateList: shapeList.value,
-  };
-  const result = await saveTpl(params);
-  if (result.code === 200) {
-    stageConfig.value.id = result.data.templateId;
-    Message.success(result.msg);
-  }
-  /* 添加 */
-};
+
 /**
  * todo: 生成预览
  *

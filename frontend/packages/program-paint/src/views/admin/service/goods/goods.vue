@@ -113,6 +113,7 @@ import {
   listGoods,
   updateGoods,
 } from "@/api/service/goods/goods";
+
 import { Goods } from "@/api/service/goods/types";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import StaticForm from "./static-form.vue";
@@ -134,6 +135,8 @@ const query = ref({
   goodsName: "",
   isAsc: "desc",
 });
+
+
 
 function getList() {
   listGoods({

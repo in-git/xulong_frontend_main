@@ -1,9 +1,6 @@
 <template>
   <div class="user-info" v-if="show && !!userInfo" v-draggable="true">
-    <div
-      class="p-16 flex flex-col gr-4 text-center base-info"
-      data-drag
-    >
+    <div class="p-16 flex flex-col gr-4 text-center base-info" data-drag>
       <div>
         <a-avatar :size="64">
           <IconUser />
@@ -50,17 +47,8 @@
 </template>
 
 <script setup lang="ts">
-import { commonDocument } from "@/plugins/common-document";
-import { getUserInfo, deleteUserInfo } from "@/store/modules/user/utils";
+import { getUserInfo } from "@/store/modules/user/utils";
 import { computed, ref } from "vue";
-/**
- * todo:
- *
- * */
-const openCommonDocument = () => {
-  emits("update:show", false);
-  commonDocument.value = true;
-};
 const userInfo = computed(() => {
   return getUserInfo();
 });
