@@ -36,6 +36,7 @@ import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -95,7 +96,7 @@ public class HomeServiceImpl implements HomeService {
 
         Map<String, Object> map = new HashMap<>();
         // 下发队列
-        LambdaQueryWrapper<EptSendQueue> sendWrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getStatus).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.UPDATING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATED).or().eq(EptSendQueue::getStatus, QueueStatus.OVERDUE));
+        LambdaQueryWrapper<EptSendQueue> sendWrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getStatus).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.UPDATING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATED).or().eq(EptSendQueue::getStatus, QueueStatus.OVERDUE)).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusDays(7));
         settingDept(deptList, sendWrapper, EptSendQueue::getDeptId);
         // 所有状态
         Map<QueueStatus, List<EptSendQueue>> mQueue = sendQueueService.list(sendWrapper).stream().collect(Collectors.groupingBy(EptSendQueue::getStatus));

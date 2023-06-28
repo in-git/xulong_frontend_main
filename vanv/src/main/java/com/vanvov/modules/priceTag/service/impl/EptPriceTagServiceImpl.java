@@ -280,23 +280,28 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     /**
      * 电量提醒
      *
-     * @param t 参数集
+     * @param tag 价签
      */
     @GenParamValue(scope = true)
     @Override
-    public List<Map<String, Object>> powerState(EptPriceTag t) {
-        List<EptPriceTag> list = lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStatus, EptPriceTag::getPower, EptPriceTag::getLastOnlineTime).eq(EptPriceTag::getDeptId, t.getDeptId()).lt(EptPriceTag::getPower, 30).list();
-        if (list.size() > 0) {
-            return list.stream().map(tag -> {
-                Map<String, Object> m = new HashMap<>();
-                m.put("tagCode", tag.getTagCode());
-                m.put("power", tag.getPower());
-                m.put("status", tag.getStatus());
-                m.put("lastOnlineTime", tag.getLastOnlineTime());
-                return m;
-            }).collect(Collectors.toList());
-        }
-        return new ArrayList<>();
+    public List<Map<String, Object>> powerState(EptPriceTag tag) {
+        List<EptPriceTag> list = lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStatus, EptPriceTag::getPower, EptPriceTag::getLastOnlineTime).eq(EptPriceTag::getDeptId, tag.getDeptId()).list();
+        return list.stream().peek(t -> {
+            if (t.getSoc() == null) {
+                t.setSoc(0);
+                return;
+            }
+            // 电压转换百分比
+            int soc = t.getSoc() > 2500 ? (int) ((t.getSoc() - 2500) / (float) (3200 - 2500) * 100) : (t.getSoc() > 100 ? 100 : t.getSoc());
+            t.setSoc(Math.min(soc, 100));
+        }).filter(t -> t.getSoc() < 30).map(t -> {
+            Map<String, Object> m = new HashMap<>();
+            m.put("tagCode", t.getTagCode());
+            m.put("power", t.getSoc());
+            m.put("status", t.getStatus());
+            m.put("lastOnlineTime", t.getLastOnlineTime());
+            return m;
+        }).collect(Collectors.toList());
     }
 
     /**
