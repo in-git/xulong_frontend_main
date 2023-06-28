@@ -105,6 +105,7 @@ const init = () => {
     deviceData.value.series.forEach((item) => {
       item.data = Object.values(hz).map((e: any) => parseInt(e));
     });
+    deviceData.value.xAxis.data = Object.keys(hz).map((e: any) => e);
     stationData.value.series.forEach((item) => {
       item.data[0].value = station.offline;
       item.data[1].value = station.online;

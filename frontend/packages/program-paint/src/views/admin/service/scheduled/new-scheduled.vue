@@ -68,12 +68,11 @@
 import { listField } from "@/api/service/field/field";
 import { listGoods } from "@/api/service/goods/goods";
 import { SelectOptionData } from "@arco-design/web-vue";
-import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
 import { onMounted, ref } from "vue";
 import { planOptions, form } from ".";
 
 const data = ref();
-const value = ["option1", "option3", "option5"];
+const value = ref([]);
 const filedList = ref<SelectOptionData[]>([]);
 const filedPageNum = ref(1);
 

@@ -79,6 +79,13 @@ export function light(data: { times: number; color: string; tags: string[] }) {
     data,
   });
 }
+// 电量,battery
+export function powerState() {
+  return http.request({
+    url: "priceTag/priceTag/powerState",
+    method: "get",
+  });
+}
 
 // 批量绑定模板接口
 export function downloadTemplate(url:string) {

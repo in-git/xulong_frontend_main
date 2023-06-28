@@ -158,6 +158,5 @@ const search = () => {
 </script>
 
 <style lang="scss" scoped>
-.modal-class {
-}
+
 </style>
