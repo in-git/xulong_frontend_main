@@ -24,7 +24,6 @@ import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
-import com.vanvov.modules.store.service.IEptStoreService;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.apache.commons.lang3.StringUtils;
@@ -37,6 +36,7 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -52,8 +52,6 @@ import java.util.stream.Collectors;
 @Component
 public class HomeServiceImpl implements HomeService {
     private final TokenService tokenService;
-
-    private final IEptStoreService storeService;
 
     private final IEptSendQueueService sendQueueService;
 
@@ -81,7 +79,7 @@ public class HomeServiceImpl implements HomeService {
      * 首页统计
      */
     @Override
-    public Map<String, Object> homeState() {
+    public Map<String, Object> homeState(String type) {
         // 当前用户
         SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
 
@@ -95,11 +93,23 @@ public class HomeServiceImpl implements HomeService {
         }
 
         Map<String, Object> map = new HashMap<>();
+        LocalDateTime tTime = null;
+        if ("1".equals(type)) {
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTimeInMillis(System.currentTimeMillis());
+            calendar.set(Calendar.HOUR_OF_DAY, 0);
+            calendar.set(Calendar.MINUTE, 0);
+            calendar.set(Calendar.SECOND, 0);
+            tTime = LocalDateTime.ofInstant(calendar.toInstant(), ZoneId.systemDefault());
+        } else if ("2".equals(type)) {
+            tTime = LocalDateTime.now().minusHours(24);
+        }
         // 下发队列
-        LambdaQueryWrapper<EptSendQueue> sendWrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getStatus).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.UPDATING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATED).or().eq(EptSendQueue::getStatus, QueueStatus.OVERDUE)).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusDays(7));
+        LambdaQueryWrapper<EptSendQueue> sendWrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getStatus, EptSendQueue::getSendTime).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.UPDATING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATED).or().eq(EptSendQueue::getStatus, QueueStatus.OVERDUE)).ge(tTime != null, EptSendQueue::getSendTime, tTime);
         settingDept(deptList, sendWrapper, EptSendQueue::getDeptId);
         // 所有状态
-        Map<QueueStatus, List<EptSendQueue>> mQueue = sendQueueService.list(sendWrapper).stream().collect(Collectors.groupingBy(EptSendQueue::getStatus));
+        List<EptSendQueue> queues = sendQueueService.list(sendWrapper);
+        Map<QueueStatus, List<EptSendQueue>> mQueue = queues.stream().collect(Collectors.groupingBy(EptSendQueue::getStatus));
         Map<String, Integer> mQueueValue = new HashMap<>();
         // 待更新
         mQueueValue.put("updating", Optional.ofNullable(mQueue.get(QueueStatus.UPDATING)).map(List::size).orElse(0));

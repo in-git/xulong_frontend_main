@@ -235,9 +235,13 @@ public class EptSysController {
      * 首页统计
      */
     @SuccessHandle
-    @GetMapping("state")
-    public Object homeState() {
-        return homeService.homeState();
+    @GetMapping({"state", "state/{type}"})
+    public Object homeState(@PathVariable(required = false, value = "type") String type) {
+        final Set<String> strings = new HashSet<>();
+        strings.add("0");
+        strings.add("1");
+        strings.add("2");
+        return homeService.homeState(strings.contains(type) ? type : "0");
     }
 
     /**
