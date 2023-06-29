@@ -1,16 +1,17 @@
 <template>
   <div>
-    <a-form size="mini" :model="form" auto-label-width ref="staticForm">
+    <a-form size="medium" :model="form" auto-label-width ref="staticForm">
+      <!--  -->
+      <a-form-item field="barCode" :rules="rules" :label="t['条形码']">
+        <a-input-number allow-clear v-model="form.barCode" />
+      </a-form-item>
+
       <a-form-item
         field="goodsName"
-        :rules="{ required: true, message: tc['校验失败'] }"
         :label="t['商品名称']"
+        :rules="{ required: true }"
       >
-        <a-input
-          allow-clear
-          v-model="form.goodsName"
-          show-word-limit
-        />
+        <a-input allow-clear v-model="form.goodsName" show-word-limit />
       </a-form-item>
       <!--  -->
       <a-form-item field="retailPrice" :label="t['零售价']">
@@ -42,10 +43,6 @@
       <!--  -->
       <a-form-item field="qrcodeUrl" :label="t['二维码']">
         <a-input allow-clear v-model="form.qrcodeUrl" show-word-limit />
-      </a-form-item>
-      <!--  -->
-      <a-form-item field="barCode" :label="t['条形码']">
-        <a-input allow-clear v-model="form.barCode" show-word-limit />
       </a-form-item>
 
       <!--  -->
@@ -89,12 +86,71 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { form, staticForm, fileList } from "./form";
+import { form, fileList } from "./form";
 import { ref } from "vue";
 import { getToken } from "@/store/modules/user/utils";
 import { updateFile } from "@/api/service/utils";
 import { useUploadFile } from "@/utils/file";
+const staticForm = ref();
 
+import { useEventBus } from "@vueuse/core";
+import { addGoods, listGoods, updateGoods } from "@/api/service/goods/goods";
+import { getResult } from "@/utils/form";
+
+const bus = useEventBus("submit");
+const rules = [
+  {
+    validator: (value: any, cb: any) => {
+      return new Promise<void>((resolve) => {
+        console.log("1");
+
+        listGoods({ barCode: form.value.barCode }).then(async (res) => {
+          if (!value) {
+            cb("不能为空");
+            resolve();
+            return;
+          }
+          if (res.rows.length > 0) {
+            cb("已存在");
+            resolve();
+            return;
+          }
+
+          resolve();
+        });
+      });
+    },
+    require: true,
+    maxLength: 32,
+  },
+];
+/**
+ * todo:
+ *
+ * */
+const validate = async () => {
+  try {
+    console.log("2");
+    const result = await staticForm.value.validate();
+    if (!result) {
+      if (form.value.goodsId) {
+        const res = await updateGoods(form.value);
+        getResult(res, null, form.value);
+      } else {
+        const res = await addGoods(form.value);
+        getResult(res, null, form.value);
+      }
+    }
+  } catch (error) {
+    console.log(error);
+  }
+};
+// .then(async(res) => {
+
+// });
+bus.on(() => {
+  validate();
+});
 const uploadConfig = ref({
   host: "/v2/sys/api/upload",
   headers: {

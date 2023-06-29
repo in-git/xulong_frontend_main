@@ -21,6 +21,7 @@
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
       @pageSizeChange="pageSizeChange"
+      column-resizable
       row-key="id"
       :pagination="{
         pageSize: query.pageSize,

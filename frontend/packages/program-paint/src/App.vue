@@ -2,7 +2,11 @@
   <div>
     <a-config-provider :locale="locale">
       <RouterView />
-      <template #empty> NULL </template>
+      <template #empty>
+        <div class="text-center">
+          NULL
+        </div>
+      </template>
     </a-config-provider>
   </div>
 </template>
@@ -21,5 +25,3 @@ const locale = computed(() => {
   return locales[lang.local] || zhCN;
 });
 </script>
-
-<style lang="scss" scoped></style>

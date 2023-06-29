@@ -32,6 +32,7 @@ export function delGoods(goodsId: Array<string>) {
     method: "delete",
   });
 }
+
 // 查询商品信息详细
 export function getGoods(goodsId: string): Promise<IResponse<Goods>> {
   return http.request({

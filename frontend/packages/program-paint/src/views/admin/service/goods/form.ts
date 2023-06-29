@@ -7,7 +7,7 @@ export const form = ref<Goods & { modal: boolean }>({
   modal: false,
   goodsId: "",
   goodsName: "",
-  barCode: "",
+  barCode: 0,
   salesUnit: "",
   retailPrice: 0,
   memberPrice: 0,
@@ -44,6 +44,5 @@ export const orderOptions = [
   },
 ];
 
-export const staticForm = ref()
 
 export const fileList = ref<any[]>([]);

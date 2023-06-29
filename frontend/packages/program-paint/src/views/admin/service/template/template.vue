@@ -14,6 +14,7 @@
           @keydown.enter="search"
           @search="search"
           :button-text="t['搜索']"
+
           :placeholder="t['请输入模板名称']"
         ></a-input-search>
         <a-button size="mini" status="danger" @click="resetQuery">
@@ -27,11 +28,12 @@
     <a-table
       class="my-table"
       size="small"
+      column-resizable
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="watchColumn"
       :data="tableData"
-      :scroll="{ y: '720px',x:'100%' }"
+      :scroll="{ y: '720px', x: '100%' }"
       :row-selection="{
         type: 'checkbox',
         showCheckedAll: true,

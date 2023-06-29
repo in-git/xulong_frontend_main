@@ -57,9 +57,9 @@
       </a-form>
     </a-card>
 
+    
     <a-card title="商品" size="small" class="flex-1 mt-12" :bordered="false">
-      <a-transfer class="w-100" show-search :data="data" v-model:model-value="value" >
-      </a-transfer>
+      
     </a-card>
   </div>
 </template>

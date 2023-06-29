@@ -12,6 +12,7 @@
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="watchColumn"
+      column-resizable
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"

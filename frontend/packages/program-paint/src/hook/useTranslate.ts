@@ -33,7 +33,7 @@ export function useTranslateTable(
           ellipsis: true,
           tooltip: true,
           align: "center",
-          width:100,
+          // width:100,
           ...item,
           dataIndex: item.dataIndex,
           slotName: item.dataIndex,

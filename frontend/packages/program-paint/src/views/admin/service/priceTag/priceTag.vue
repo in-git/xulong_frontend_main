@@ -402,7 +402,8 @@ async function delByIds(id: string) {
  * todo:
  *
  * */
-const updateTag = async () => {
+const updateTag = async (val:any) => {
+  if(!val.errors)return
   if (form.value.tagId) {
     const res = await updatePriceTag(form.value);
     getResult(res, getList, form.value);

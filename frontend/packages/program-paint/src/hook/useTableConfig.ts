@@ -13,6 +13,7 @@ export default (columns: Array<any>) => {
         ellipsis: true,
         tooltip: true,
         align: "center",
+        columnResizable:true,
         slotName: item.dataIndex,
         ...item,
       };

@@ -56,7 +56,7 @@
       <template #goodsPhoto="{ record }">
         <div style="height: 60px">
           <a-image
-            v-if="record.goodsPhoto"
+            v-if="!!record.goodsPhoto"
             :src="record.goodsPhoto"
             :preview="false"
             fit="contain"
@@ -101,7 +101,7 @@
 
 <script setup lang="ts">
 import useTableConfig from "@/hook/useTableConfig";
-import { onMounted, ref } from "vue";
+import { nextTick, onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import columns from "./columns";
 import { Message } from "@arco-design/web-vue";
@@ -119,8 +119,11 @@ import translate, { useTranslateTable } from "@/hook/useTranslate";
 import StaticForm from "./static-form.vue";
 import ExtendsForm from "./extends-form.vue";
 import { form, fileList } from "./form";
-import { getResult, resetForm } from "@/utils/form";
+import {  resetForm } from "@/utils/form";
 import GlobalUpload from "../../components/GlobalUpload.vue";
+import { useEventBus } from "@vueuse/core";
+
+const bus = useEventBus<string>("submit");
 
 const watchColumn = useTranslateTable("商品信息", columns);
 const t = translate("商品信息");
@@ -135,8 +138,6 @@ const query = ref({
   goodsName: "",
   isAsc: "desc",
 });
-
-
 
 function getList() {
   listGoods({
@@ -218,13 +219,14 @@ const editItem = async (item: Goods) => {
  *
  * */
 const submit = async () => {
-  if (form.value.goodsId) {
-    const res = await updateGoods(form.value);
-    getResult(res, getList, form.value);
-  } else {
-    const res = await addGoods(form.value);
-    getResult(res, getList, form.value);
-  }
+  bus.emit("submit");
+  // if (form.value.goodsId) {
+  //   const res = await updateGoods(form.value);
+  //   getResult(res, getList, form.value);
+  // } else {
+  //   const res = await addGoods(form.value);
+  //   getResult(res, getList, form.value);
+  // }
 };
 
 /**

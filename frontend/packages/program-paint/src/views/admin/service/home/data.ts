@@ -1,6 +1,8 @@
+import { powerState } from '@/api/service/priceTag/priceTag';
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
 const t = translate("系统主页");
+powerState()
 export const tagData = ref({
   title: {
     text: t.value["标签状态"],
