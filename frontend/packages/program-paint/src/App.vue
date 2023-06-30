@@ -2,11 +2,11 @@
   <div>
     <a-config-provider :locale="locale">
       <RouterView />
-      <template #empty>
+      <!-- <template #empty>
         <div class="text-center">
           NULL
         </div>
-      </template>
+      </template> -->
     </a-config-provider>
   </div>
 </template>

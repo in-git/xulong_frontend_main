@@ -1,3 +1,4 @@
+import { TableColumnData } from '@arco-design/web-vue';
 export default [
   { title: "宽度", dataIndex: "width" },
   { title: "高度", dataIndex: "height" },
@@ -8,4 +9,4 @@ export default [
   { title: "旋转", dataIndex: "toRotate" },
   { title: "ID", dataIndex: "resolutionId" },
   { title: "操作", dataIndex: "optional", width: 150, fixed: "right" },
-];
+] as any[] ;

@@ -35,6 +35,7 @@ export default defineConfig({
         changeOrigin: true, // true/false, 默认值:false - 将主机报头的来源更改为目标URL
       },
     },
+    // https: true,
     hmr: true,
     open: true,
     port: 9999,

@@ -17,7 +17,17 @@
           {{ tc["重置"] }}
         </a-button>
       </div>
-      <div>
+      <div class="align-center flex">
+        <a-popover trigger="click">
+          <a-button size="mini"><IconSettings /></a-button>
+          <template #content>
+            <a-transfer
+              :data="transferColumns"
+              v-model:model-value="filter"
+              :title="['已隐藏', '已显示']"
+            />
+          </template>
+        </a-popover>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -28,13 +38,13 @@
       :scroll="{ x: '100%', y: '720px' }"
       page-position="bottom"
       :bordered="{ cell: true }"
-      :columns="watchColumn"
+      :columns="columnsData"
       @filter-change="filterChange"
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
-      row-key="queueId"
+      row-key="id"
       :pagination="{
         pageSize: query.pageSize,
         total: query.total,
@@ -73,22 +83,20 @@
 import { jobsList } from "@/api/service/scheduled/scheduled";
 import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import { columns } from "./columns";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
+import { columns, transferColumns } from "./columns";
+import translate from "@/hook/useTranslate";
 import { getQueueStatus } from "@/data/system/status";
 import newScheduled from "./new-scheduled.vue";
 import { form } from ".";
-const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
+const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("定时任务");
 const tc = translate("公共模块");
 
-/* 翻译后的表格列 */
-const watchColumn = useTranslateTable("定时任务", columns);
-console.log(watchColumn.value);
-
+const selectedKeys = ref([]);
+const filter = ref<any[]>(["name", "type", "start", "stop"]);
 const query = ref<{ [key: string]: any }>({
   tagCode: "",
   pageNum: 1,
@@ -97,12 +105,11 @@ const query = ref<{ [key: string]: any }>({
 });
 function getList() {
   jobsList(query.value).then((res) => {
-    console.log(res);
-
     tableData.value = res.rows;
     query.value.total = res.total;
   });
 }
+
 onMounted(() => {
   getList();
 });
@@ -131,7 +138,14 @@ const resetQuery = () => {
   };
   getList();
 };
-
+const columnsData = computed(() => {
+  return columns.filter((item) => {
+    item.title = t.value[item.title as string];
+    return (
+      Object.values(filter.value).findIndex((e) => e === item.dataIndex) > -1
+    );
+  });
+});
 /**
  * todo:
  *
@@ -157,6 +171,4 @@ const search = () => {
 };
 </script>
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>

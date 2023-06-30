@@ -16,19 +16,30 @@
           {{ tc["重置"] }}
         </a-button>
       </div>
-      <div>
+      <div class="flex align-center">
+        <a-popover trigger="click">
+          <a-button size="mini"><IconSettings /></a-button>
+          <template #content>
+            <a-transfer
+              :data="transferColumns()"
+              v-model:model-value="filter"
+              :title="['已隐藏', '已显示']"
+              @change="change"
+            />
+          </template>
+        </a-popover>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
     <a-divider></a-divider>
     <a-table
       @page-size-change="pageSizeChange"
-      v-bind="comTableConfig"
       :scroll="{ x: '100%', y: '720px' }"
+      table-layout-fixed
       page-position="bottom"
       class="my-table"
       :bordered="{ cell: true }"
-      :columns="watchColumn"
+      :columns="columnsData"
       @filter-change="filterChange"
       :data="tableData"
       :row-selection="rowSelection"
@@ -65,23 +76,20 @@
 import { delSendqueue, listSendqueue } from "@/api/service/sendqueue/sendqueue";
 import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
-import { onMounted, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import { columns } from "./columns";
+import { columns, transferColumns } from "./columns";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { getQueueStatus } from "@/data/system/status";
 import { getResult } from "@/utils/form";
 import { reissue } from "@/api/service/sendqueue/sendqueue";
 
-const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
+const { rowSelection, selectedKeys } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("下发队列");
 const tc = translate("公共模块");
+const filter = ref(["actions", "tagCode", "goodsName", "err", "status"]);
 
-/**
- * todo:
- *
- * */
 const props = defineProps<{
   tagCode?: string;
 }>();
@@ -100,7 +108,14 @@ function getList() {
     query.value.total = res.total;
   });
 }
-
+const columnsData = computed(() => {
+  return columns.filter((item) => {
+    item.title = t.value[item.title as string];
+    return (
+      Object.values(filter.value).findIndex((e) => e === item.dataIndex) > -1
+    );
+  });
+});
 onMounted(() => {
   getList();
 });
@@ -130,6 +145,12 @@ async function delByIds() {
 const retry = async (item: QueueItem) => {
   const result = await reissue(item.queueId);
   getResult(result, getList, tableData.value);
+};
+
+const change = () => {
+  if (filter.value.length === 0) {
+    filter.value = ["actions", "tagCode", "goodsName", "err", "status"];
+  }
 };
 /**
  * todo:

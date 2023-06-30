@@ -1,7 +1,7 @@
 <template>
   <div class="login-container flex flex-d">
     <div class="background"></div>
-    <div class="login-form  flex flex-s">
+    <div class="login-form flex flex-s">
       <div class="form">
         <h3 class="text-bold text-36 mb-4" style="color: #030303">
           ESL Management
@@ -95,16 +95,23 @@ if (!isProduction) {
 
 const onFinish = async () => {
   loading.value = true;
-  let result = await login(formState.value.username, formState.value.password);
+  try {
+    let result = await login(
+      formState.value.username,
+      formState.value.password
+    );
 
-  if (result.code === 200) {
-    clearToken();
-    setToken(result.data.token);
-    const userInfo = await getUserProfile();
-    setUserInfo(userInfo.data.user);
-    gotoHome();
+    if (result.code === 200) {
+      clearToken();
+      setToken(result.data.token);
+      const userInfo = await getUserProfile();
+      setUserInfo(userInfo.data.user);
+      gotoHome();
+    }
+    loading.value = false;
+  } catch (error) {
+    loading.value = false;
   }
-  loading.value = false;
 };
 /**
  * todo: 去首页
@@ -151,7 +158,7 @@ onMounted(() => {
   .login-form {
     background-color: #ffffff73;
     backdrop-filter: blur(1px);
-    width: 500px ;
+    width: 500px;
     height: 400px;
     margin: auto;
     box-shadow: 0 0 25px #80808085;

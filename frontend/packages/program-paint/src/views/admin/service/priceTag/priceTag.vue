@@ -45,6 +45,7 @@
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
+      page-position="bottom"
       :loading="loading"
       row-key="tagId"
       @page-size-change="pageSizeChange"
