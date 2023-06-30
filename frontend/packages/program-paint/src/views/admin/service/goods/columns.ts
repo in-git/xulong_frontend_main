@@ -1,4 +1,5 @@
 import { TableColumnData } from "@arco-design/web-vue/es/table/interface";
+import { TransferItem } from '@arco-design/web-vue/es/transfer/interface';
 
 const columns: Array<TableColumnData> = [
   { title: "index", dataIndex: "index", slotName: "index", width: 40 },
@@ -20,7 +21,17 @@ const columns: Array<TableColumnData> = [
     dataIndex: "optional",
     slotName: "optional",
     fixed: "right",
+    width:150
   },
 ];
+export const transferColumns = (): TransferItem[] => {
+  return columns.map((e: any) => {
+    return {
+      label: e.title,
+      value: e.dataIndex,
+      disabled: false,
+    };
+  });
+};
 
 export default columns;

@@ -149,9 +149,9 @@ const selectItem = async (item: ITemplate) => {
   li {
     height: fit-content;
     border: 2px solid transparent;
-    ::v-deep(.arco-image) {
-      // filter: grayscale(100%) !important;
-    }
+    // ::v-deep(.arco-image) {
+    //   filter: grayscale(100%) !important;
+    // }
   }
 }
 </style>

@@ -16,7 +16,7 @@ export const columns: Array<TableColumnData> = [
   {
     title: "价签编码",
     dataIndex: "tagCode",
-    width: 200,
+    width: 240,
     slotName: "tagCode",
   },
   { title: "店名", dataIndex: "storeName" },

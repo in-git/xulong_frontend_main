@@ -35,7 +35,6 @@
     <a-table
       @page-size-change="pageSizeChange"
       :scroll="{ x: '100%', y: '720px' }"
-      table-layout-fixed
       page-position="bottom"
       class="my-table"
       :bordered="{ cell: true }"
@@ -88,13 +87,13 @@ const { rowSelection, selectedKeys } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("下发队列");
 const tc = translate("公共模块");
-const filter = ref(["actions", "tagCode", "goodsName", "err", "status"]);
+const initFilter = ["actions", "tagCode", "goodsName", "err", "status"]
+const filter = ref(initFilter);
 
 const props = defineProps<{
   tagCode?: string;
 }>();
 /* 翻译后的表格列 */
-const watchColumn = useTranslateTable("下发队列", columns);
 const query = ref<{ [key: string]: any }>({
   tagCode: "",
   pageNum: 1,
@@ -111,6 +110,8 @@ function getList() {
 const columnsData = computed(() => {
   return columns.filter((item) => {
     item.title = t.value[item.title as string];
+    item.align = "center";
+    if (!item.width) item.width = 120;
     return (
       Object.values(filter.value).findIndex((e) => e === item.dataIndex) > -1
     );
@@ -149,7 +150,7 @@ const retry = async (item: QueueItem) => {
 
 const setColumns = () => {
   if (filter.value.length === 0) {
-    filter.value = ["actions", "tagCode", "goodsName", "err", "status"];
+    filter.value = initFilter;
   }
 };
 /**
@@ -182,5 +183,3 @@ const search = () => {
   getList();
 };
 </script>
-
-<style lang="scss" scoped></style>

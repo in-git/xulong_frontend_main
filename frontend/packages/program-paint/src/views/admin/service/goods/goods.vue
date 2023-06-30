@@ -26,16 +26,26 @@
           :upload-array="uploadArray"
           url="/goods/goods/xlsx"
         />
+        <a-popover trigger="click">
+          <a-button size="mini"><IconSettings /></a-button>
+          <template #content>
+            <a-transfer
+              :data="transferColumns()"
+              v-model:model-value="filter"
+              :title="['已隐藏', '已显示']"
+              @change="setColumns"
+            />
+          </template>
+        </a-popover>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
     <a-divider></a-divider>
     <a-table
-      v-bind="comTableConfig"
       page-position="bottom"
       :bordered="{ cell: true }"
-      :scroll="{ x: '120%', y: '720px' }"
-      :columns="watchColumn"
+      :scroll="{ x: '100%', y: '720px' }"
+      :columns="columnsData"
       class="my-table"
       :data="tableData"
       :row-selection="rowSelection"
@@ -53,7 +63,7 @@
       }"
     >
       <template #index="{ rowIndex }">{{ rowIndex + 1 }}</template>
-      <!-- <template #goodsPhoto="{ record }">
+      <template #goodsPhoto="{ record }">
         <div style="height: 60px">
           <a-image
             v-if="!!record.goodsPhoto"
@@ -63,7 +73,7 @@
             height="60"
           ></a-image>
         </div>
-      </template> -->
+      </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
           <a-button size="mini" @click="editItem(record)">
@@ -101,17 +111,15 @@
 
 <script setup lang="ts">
 import useTableConfig from "@/hook/useTableConfig";
-import { nextTick, onMounted, ref } from "vue";
+import { computed, nextTick, onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import columns from "./columns";
+import columns, { transferColumns } from "./columns";
 import { Message } from "@arco-design/web-vue";
 import {
-  addGoods,
   delGoods,
   findGoodsExpandFields,
   getGoods,
   listGoods,
-  updateGoods,
 } from "@/api/service/goods/goods";
 
 import { Goods } from "@/api/service/goods/types";
@@ -119,13 +127,15 @@ import translate, { useTranslateTable } from "@/hook/useTranslate";
 import StaticForm from "./static-form.vue";
 import ExtendsForm from "./extends-form.vue";
 import { form, fileList } from "./form";
-import {  resetForm } from "@/utils/form";
+import { resetForm } from "@/utils/form";
 import GlobalUpload from "../../components/GlobalUpload.vue";
 import { useEventBus } from "@vueuse/core";
 
 const bus = useEventBus<string>("submit");
 
-const watchColumn = useTranslateTable("商品信息", columns);
+const initFilter = ["optional", "index", "goodsName", "storeName", "barCode"];
+const filter = ref(initFilter);
+
 const t = translate("商品信息");
 const tc = translate("公共模块");
 const { rowSelection, selectedKeys, comTableConfig } = useTableConfig([]);
@@ -228,11 +238,22 @@ const submit = async () => {
   //   getResult(res, getList, form.value);
   // }
 };
-
-/**
- * todo:
- *
- * */
+const setColumns = () => {
+  if (filter.value.length === 0) {
+    filter.value = initFilter;
+  }
+};
+const columnsData = computed(() => {
+  return columns.filter((item) => {
+    item.title = t.value[item.title as string];
+    item.align = "center";
+    item.slotName = item.dataIndex;
+    if (!item.width) item.width = 120;
+    return (
+      Object.values(filter.value).findIndex((e) => e === item.dataIndex) > -1
+    );
+  });
+});
 const refresh = () => {
   query.value = {
     pageNum: 1,
@@ -248,7 +269,6 @@ const search = () => {
   query.value.pageNum = 1;
   getList();
 };
-const download = async () => {};
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();
