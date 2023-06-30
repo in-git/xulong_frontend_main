@@ -1,10 +1,11 @@
 import { Tag } from "@/api/service/priceTag/types";
 import translate from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue";
-import { ref } from "vue";
+import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
+import { computed, ref } from "vue";
 const t = translate("价签管理");
 export const columns: Array<TableColumnData> = [
-  { title: "index", dataIndex: "index", width: 60, slotName: "index" },
+  { title: "index", dataIndex: "index", width: 40, slotName: "index" },
   {
     title: "价签图片",
     dataIndex: "imgSrc",
@@ -12,11 +13,12 @@ export const columns: Array<TableColumnData> = [
     width: 120,
     tooltip: false,
   },
-  { title: "价签编码", dataIndex: "tagCode", width: 220, slotName: "tagCode" },
+  { title: "价签编码", dataIndex: "tagCode", width: 200, slotName: "tagCode" },
   { title: "店名", dataIndex: "storeName" },
   {
     title: "价签状态",
     dataIndex: "status",
+    width: 100,
     filterable: {
       filters: [
         {
@@ -44,10 +46,12 @@ export const columns: Array<TableColumnData> = [
         showArrow: true,
       },
     },
+    width: 120,
   },
   {
     title: "信号",
     dataIndex: "rssi",
+    width: 100,
     sortable: {
       sortDirections: ["ascend", "descend"],
       sorter: true,
@@ -60,18 +64,25 @@ export const columns: Array<TableColumnData> = [
       sortDirections: ["ascend", "descend"],
       sorter: true,
     },
+    width: 120,
   },
 
   {
     title: "剩余电量",
     dataIndex: "soc",
+    width: 120,
     // sortable: {
     //   sortDirections: ["ascend", "descend"],
     //   sorter: true,
     // },
   },
 
-  { title: "摄氏温度", dataIndex: "centigrade" },
+  {
+    title: "摄氏温度",
+    dataIndex: "centigrade",
+    slotName: "centigrade",
+    width: 120,
+  },
   { title: "绑定时间", dataIndex: "bindingTime" },
   { title: "价签颜色", dataIndex: "tagColor" },
   { title: "绑定模式", dataIndex: "bindMode", slotName: "bindMode" },
@@ -97,6 +108,7 @@ export const columns: Array<TableColumnData> = [
     slotName: "optional",
     fixed: "right",
     width: 180,
+    align: "center",
   },
 ];
 const formData: Tag & { modal: boolean } = {
@@ -157,3 +169,12 @@ export const uploadArray = [
     type: 1,
   },
 ];
+export const transferColumns = computed((): TransferItem[] => {
+  return columns.map((e: any) => {
+    return {
+      label: e.title,
+      value: e.dataIndex,
+      disabled: false,
+    };
+  });
+});

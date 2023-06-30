@@ -24,7 +24,7 @@
               :data="transferColumns()"
               v-model:model-value="filter"
               :title="['已隐藏', '已显示']"
-              @change="change"
+              @change="setColumns"
             />
           </template>
         </a-popover>
@@ -147,7 +147,7 @@ const retry = async (item: QueueItem) => {
   getResult(result, getList, tableData.value);
 };
 
-const change = () => {
+const setColumns = () => {
   if (filter.value.length === 0) {
     filter.value = ["actions", "tagCode", "goodsName", "err", "status"];
   }

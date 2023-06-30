@@ -133,7 +133,7 @@ const selectItem = async (item: ITemplate) => {
     column-gap: 10px;
     row-gap: 20px;
   }
-  @media screen and (max-width: 1400px) {
+  @media screen and (max-width: 1480px) {
     /* 样式代码 */
     .grid-list {
       grid-template-columns: 1fr;

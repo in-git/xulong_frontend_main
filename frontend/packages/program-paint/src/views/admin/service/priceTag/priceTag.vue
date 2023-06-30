@@ -26,21 +26,32 @@
         <a-button @click="mode = !mode" size="mini">
           {{ t["卡片"] }}
         </a-button>
+
         <GlobalUpload
           url="/priceTag/priceTag/xlsx"
           :download-array="downloadArray"
           :upload-array="uploadArray"
         />
+        <a-popover trigger="click">
+          <a-button size="mini"><IconSettings /></a-button>
+          <template #content>
+            <a-transfer
+              :data="transferColumns"
+              v-model:model-value="filter"
+              :title="['已隐藏', '已显示']"
+              @change="setColumns"
+            />
+          </template>
+        </a-popover>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
     <a-divider></a-divider>
     <a-table
-      v-bind="comTableConfig"
       class="my-table"
-      :scroll="{ x: '140%', y: '720px' }"
+      :scroll="{ x: '100%', y: '720px' }"
       :bordered="{ cell: true }"
-      :columns="watchColumn"
+      :columns="columnsData"
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
@@ -144,7 +155,7 @@
           :label="t['价签尺寸']"
         >
           <a-select
-            :disabled="!!form.tagCode&&form.tagCode.length === 16"
+            :disabled="!!form.tagCode && form.tagCode.length === 16"
             :options="ratioList"
             v-model="form.resolutionId"
           ></a-select>
@@ -154,7 +165,7 @@
           field="tagColor"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['价签颜色']"
-          :disabled="!!form.tagCode&&form.tagCode.length === 16"
+          :disabled="!!form.tagCode && form.tagCode.length === 16"
         >
           <a-select
             :options="deviceColorList"
@@ -226,9 +237,16 @@
 
 <script setup lang="ts">
 import useTableConfig from "@/hook/useTableConfig";
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import { columns, form, resetForm, uploadArray, downloadArray } from "./form";
+import {
+  columns,
+  form,
+  resetForm,
+  uploadArray,
+  downloadArray,
+  transferColumns,
+} from "./form";
 import { Tag } from "@/api/service/priceTag/types";
 import HistoryVue from "../sendqueue/sendqueue.vue";
 import {
@@ -255,6 +273,19 @@ import GlobalUpload from "../../components/GlobalUpload.vue";
 const t = translate("价签管理");
 const tc = translate("公共模块");
 
+const initFilter = [
+  "index",
+  "tagCode",
+  "refreshTimes",
+  "resolutionDesc",
+  "centigrade",
+  "rssi",
+  "soc",
+  "optional",
+];
+const selectedKeys = ref([]);
+
+const filter = ref<any[]>(initFilter);
 const keyword = ref("");
 const historyModal = ref({
   show: false,
@@ -296,10 +327,8 @@ const getHistory = (record: { tagCode: string }) => {
 const onError = (item: Tag) => {
   item.imgSrc = importAssets("image/error.png");
 };
-const { rowSelection, selectedKeys, comTableConfig, loading } =
-  useTableConfig(columns);
+const { rowSelection, comTableConfig, loading } = useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
-const watchColumn = useTranslateTable("价签管理", columns);
 
 const mode = ref(true);
 const ratioList = ref<Array<SelectOption>>([]);
@@ -307,7 +336,7 @@ const stationList = ref<Array<SelectOption>>([]);
 const query = ref<IQueryParams>({
   tagCode: "",
   pageNum: 1,
-  pageSize: 10,
+  pageSize: 20,
   total: 0,
   isAsc: "asc",
   orderByColumn: "tag_code",
@@ -385,6 +414,12 @@ function editTag(tag: Tag) {
   form.value = { ...tag, modal: true };
 }
 
+const setColumns = () => {
+  if (filter.value.length === 0) {
+    filter.value = initFilter;
+  }
+};
+
 async function delByIds(id: string) {
   let ids = [];
   if (id) {
@@ -403,8 +438,8 @@ async function delByIds(id: string) {
  * todo:
  *
  * */
-const updateTag = async (val:any) => {
-  if(!val.errors)return
+const updateTag = async (val: any) => {
+  if (!val.errors) return;
   if (form.value.tagId) {
     const res = await updatePriceTag(form.value);
     getResult(res, getList, form.value);
@@ -470,6 +505,17 @@ const send = (item: Tag) => {
   showDispatch.value = true;
   deviceForm.value = item;
 };
+
+const columnsData = computed(() => {
+  return columns.filter((item) => {
+    item.title = t.value[item.title as string];
+    item.align = "center";
+    if (!item.width) item.width = 120;
+    return (
+      Object.values(filter.value).findIndex((e) => e === item.dataIndex) > -1
+    );
+  });
+});
 </script>
 
 <style scoped lang="scss">

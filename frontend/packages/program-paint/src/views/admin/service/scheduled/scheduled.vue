@@ -25,6 +25,7 @@
               :data="transferColumns"
               v-model:model-value="filter"
               :title="['已隐藏', '已显示']"
+              @change="setColumns"
             />
           </template>
         </a-popover>
@@ -94,9 +95,9 @@ const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("定时任务");
 const tc = translate("公共模块");
-
+const initFilter = ["name", "type", "start", "stop"];
 const selectedKeys = ref([]);
-const filter = ref<any[]>(["name", "type", "start", "stop"]);
+const filter = ref<any[]>(initFilter);
 const query = ref<{ [key: string]: any }>({
   tagCode: "",
   pageNum: 1,
@@ -168,6 +169,12 @@ const pageSizeChange = (size: number) => {
 const search = () => {
   query.value.pageNum = 1;
   getList();
+};
+
+const setColumns = () => {
+  if (filter.value.length === 0) {
+    filter.value = initFilter;
+  }
 };
 </script>
 
