@@ -6,7 +6,6 @@
     data-contextmenu
     @contextmenu.capture="contextmenu"
     @drop="onDrop"
-
   >
     <div :style="style" class="canvas relative">
       <!--  -->

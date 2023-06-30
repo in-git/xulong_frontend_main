@@ -19,7 +19,7 @@
       </div>
     </a-space>
     <a-divider />
-    <a-space fill direction="vertical">
+    <a-space fill direction="vertical" size="medium">
       <a-space class="flex justify-between" fill>
         <div class="text-12 text-999">{{ t["字体"] }}</div>
         <a-select
@@ -34,26 +34,28 @@
       </a-space>
       <a-space class="flex justify-between" fill>
         <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
-        <a-select
+        <!-- <a-select
           v-model="currentShape.bgcolor"
           size="mini"
           :options="colorList"
           style="width: 140px"
           :field-names="{ label: 'title' }"
         >
-        </a-select>
+        </a-select> -->
+        <ColorPicker v-model="currentShape.bgcolor"></ColorPicker>
       </a-space>
 
       <a-space class="flex justify-between" fill>
         <div class="text-12 text-999">{{ t["字体颜色"] }}</div>
-        <a-select
+        <!-- <a-select
           v-model="currentShape.textColor"
           size="mini"
           :options="colorList"
           style="width: 140px"
           :field-names="{ label: 'title' }"
         >
-        </a-select>
+        </a-select> -->
+        <ColorPicker v-model="currentShape.textColor"></ColorPicker>
       </a-space>
     </a-space>
 
@@ -84,9 +86,11 @@
       </div>
       <TextPosition v-model:value="currentShape.textPosition" />
     </div>
-    <x-div bg="#eee" h="1px"></x-div>
+    <a-divider :direction="'vertical'"></a-divider>
     <x-list-item class="px-16 flex justify-between align-center">
-      <a-button size="mini" primary @click="openTextConfig"> {{ t["高级配置"] }} </a-button>
+      <a-button size="mini" primary @click="openTextConfig">
+        {{ t["高级配置"] }}
+      </a-button>
       <a-button size="mini" @click="textCheckout">
         {{ t["自动宽高"] }}
       </a-button>
@@ -104,6 +108,7 @@ import translate from "@/hook/useTranslate";
 import { onMounted } from "vue";
 import { getFonts } from "@/api/service/home";
 import { ref } from "vue";
+import ColorPicker from "../../components/color-picker/ColorPicker.vue";
 /**
  * todo: 打开文本高级配置
  *
@@ -148,7 +153,7 @@ const setFontFamily = (fontFamily: any) => {
     `
   );
   head.append(style);
-  currentShape.value.fontFamily=target.value
+  currentShape.value.fontFamily = target.value;
 };
 </script>
 

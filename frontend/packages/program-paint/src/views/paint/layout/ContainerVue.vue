@@ -53,7 +53,7 @@ import { systemStore } from "@/store/modules/system/system";
 import { storeToRefs } from "pinia";
 import { getTemplate } from "@/api/service/template/template";
 import { shapeList } from "@/data/bus/shapes";
-import { stageConfig, setStageSize, setStageInfo } from "@/data/bus/stage";
+import { stageConfig, setStageSize, setStageInfo, resetStage } from "@/data/bus/stage";
 import { fullscreenLoading } from "@/plugins/fullscreen-loading";
 import { useRoute } from "vue-router";
 
@@ -74,7 +74,8 @@ const loadTemplate = async () => {
   } else {
     /* 加载本地模板 */
     shapeList.value = [];
-    stageConfig.value.id = "";
+    // stageConfig.value.id = "";
+    resetStage()
     if (resolutionlist.value.length === 0) return;
     var { width, height, scale, resolutionId } = resolutionlist.value[0];
     setStageSize(width, height, Number(scale));

@@ -27,6 +27,32 @@ export const stageConfig = ref<IStage>({
   type: 0,
   showOutline: true,
 });
+
+export const resetStage = () => {
+  stageConfig.value = {
+    w: 240,
+    h: 128,
+    id: "",
+    backgroundColor: IColor.WHITE,
+    scale: 1.6,
+    rotate: 0,
+    draggable: false,
+    showRule: true,
+    customSize: false,
+    showSubline: false,
+    showSize: true,
+    ghostHandle: false,
+    deviceColor: IDeviceColor.BWR,
+    name: nanoid().slice(0, 8),
+    resolutionId: "",
+    /* 需要删除 */
+    templateColor: IColor.WHITE,
+    templateId: "",
+    goodsId: "",
+    type: 0,
+    showOutline: true,
+  };
+};
 /* 是否允许粘贴 */
 export const allowPaste = ref(true);
 /* 属性显示的模式，用于切换组件属性和画布属性 */
@@ -134,7 +160,7 @@ export const setPerfectScale = () => {
   setChildCenter();
 };
 /* 画布的菜单 */
-export const stageContextmenu = ref([
+export const stageContextmenu = ref<any[]>([
   {
     title: "尺寸自动适应",
     exec: () => {

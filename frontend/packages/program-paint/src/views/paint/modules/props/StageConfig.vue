@@ -6,6 +6,7 @@
         <div>
           <a-space size="medium" :fill="true">
             <a-input-number
+              style="width: 140px"
               :disabled="!stageConfig.customSize"
               size="mini"
               v-model="stageConfig.w"
@@ -15,6 +16,7 @@
               </template>
             </a-input-number>
             <a-input-number
+            style="width: 140px"
               :disabled="!stageConfig.customSize"
               size="mini"
               v-model="stageConfig.h"
@@ -34,14 +36,15 @@
       <a-divider class="my-12" />
       <a-space class="flex justify-between" fill>
         <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
-        <a-select
+        <ColorPicker v-model="stageConfig.backgroundColor"></ColorPicker>
+        <!-- <a-select
           v-model="stageConfig.backgroundColor"
           size="mini"
           :options="colorList"
           style="width: 120px"
           :field-names="{ label: 'title' }"
         >
-        </a-select>
+        </a-select> -->
       </a-space>
 
       <a-space class="mt-8" size="medium">
@@ -79,16 +82,12 @@
 
     <x-collapse :title="t['硬件配置']" expand class="px-16">
       <a-space fill direction="vertical">
-        <a-space class="flex justify-between" fill>
+        <a-space class="flex justify-between align-top" fill>
           <div class="text-12 text-999">{{ t["设备颜色"] }}</div>
-          <a-select
+          <list-horizontal
             v-model="stageConfig.deviceColor"
-            size="mini"
-            :options="deviceColorList"
-            style="width: 120px"
-            :field-names="{ label: 'title' }"
-          >
-          </a-select>
+            :list="deviceColorList"
+          ></list-horizontal>
         </a-space>
         <!-- 选择尺寸 -->
         <a-space class="flex justify-between" fill>
@@ -97,7 +96,7 @@
             v-model="stageConfig.resolutionId"
             size="mini"
             :options="resolutionlist"
-            style="width: 120px"
+            style="width: 140px"
             :field-names="{ label: 'title' }"
             @change="selectResolution"
           >
@@ -112,7 +111,7 @@
       :ok-text="t['确定']"
       :cancel-text="t['取消']"
     >
-      {{ t['将会清空画布'] }}
+      {{ t["将会清空画布"] }}
     </a-modal>
   </div>
 </template>
@@ -131,6 +130,8 @@ import { resolutionlist } from "@/views/paint/layout/init";
 import { ref, watch } from "vue";
 import translate from "@/hook/useTranslate";
 import { shapeList } from "@/data/bus/shapes";
+import ListHorizontal from "../components/list-horizontal/ListHorizontal.vue";
+import ColorPicker from "../components/color-picker/ColorPicker.vue";
 const t = translate("模板模块");
 
 const modal = ref({

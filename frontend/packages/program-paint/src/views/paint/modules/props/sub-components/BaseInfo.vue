@@ -2,24 +2,24 @@
   <div class="mt-8">
     <a-space size="small" direction="vertical" fill>
       <a-space size="large" fill>
-        <a-input-number size="mini" v-model="currentShape.x">
+        <a-input-number size="mini" v-model="currentShape.x" style="width: 120px;">
           <template #prefix>
             <span class="text-12 text-999">x</span>
           </template>
         </a-input-number>
-        <a-input-number size="mini" v-model="currentShape.y">
+        <a-input-number size="mini" v-model="currentShape.y" style="width: 120px;">
           <template #prefix>
             <span class="text-12 text-999">y</span>
           </template>
         </a-input-number>
       </a-space>
       <a-space size="large" fill>
-        <a-input-number size="mini" v-model="currentShape.w">
+        <a-input-number size="mini" v-model="currentShape.w" style="width: 120px;">
           <template #prefix>
             <span class="text-12 text-999">{{ t["宽"] }}</span>
           </template>
         </a-input-number>
-        <a-input-number size="mini" v-model="currentShape.h">
+        <a-input-number size="mini" v-model="currentShape.h" style="width: 120px;">
           <template #prefix>
             <span class="text-12 text-999">{{ t["高"] }}</span>
           </template>

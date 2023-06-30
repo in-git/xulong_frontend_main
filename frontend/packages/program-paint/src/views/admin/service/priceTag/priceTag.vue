@@ -95,12 +95,9 @@
         <a-progress :percent="record.soc / 100" size="small"></a-progress>
       </template>
       <template #tagCode="{ record }">
-        <div
-          class="cursor-pointer text-nowrap"
-          @click="getHistory(record)"
-        >
+        <div class="cursor-pointer text-nowrap" @click="getHistory(record)">
           <span v-html="highLight(record.tagCode)"></span>
-          <IconHistory class="mx-8"/>
+          <IconHistory class="mx-8" />
           <IconCopy @click.stop="copy(record.tagCode)" />
         </div>
       </template>
@@ -444,7 +441,7 @@ async function delByIds(id: string) {
  *
  * */
 const updateTag = async (val: any) => {
-  if (!val.errors) return;
+  if (!!val.errors) return;
   if (form.value.tagId) {
     const res = await updatePriceTag(form.value);
     getResult(res, getList, form.value);
