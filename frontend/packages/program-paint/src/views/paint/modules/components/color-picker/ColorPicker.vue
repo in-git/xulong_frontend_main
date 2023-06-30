@@ -10,14 +10,17 @@
 
 <script setup lang="ts">
 import { colorList } from "@/data/system/selection";
-import { onMounted, ref } from "vue";
+import { onMounted, onUpdated, ref, watch } from "vue";
 const emits = defineEmits(["update:modelValue"]);
 const props = defineProps<{
   modelValue: string;
 }>();
 const currentValue = ref();
-onMounted(() => {
+watch(props, () => {
   currentValue.value = props.modelValue;
+},{
+  deep:true,
+  immediate:true
 });
 const selectItem = (item: any) => {
   currentValue.value = item.value;

@@ -10,8 +10,8 @@
     @onClose="pageSetting = false"
     v-if="pageSetting"
   >
-    <a-card :bordered="false">
-      <Development class="mt-8 px-16" />
+    <a-card :bordered="false" :bodyStyle="{ padding: '8px 16px' }">
+      <Development />
     </a-card>
   </x-drag>
 </template>

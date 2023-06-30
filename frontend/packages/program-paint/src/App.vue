@@ -1,14 +1,12 @@
 <template>
-  <div>
-    <a-config-provider :locale="locale">
+  <a-config-provider :locale="locale">
       <RouterView />
-      <!-- <template #empty>
-        <div class="text-center">
+      <template #empty>
+        <div class="text-center w-100">
           NULL
         </div>
-      </template> -->
+      </template>
     </a-config-provider>
-  </div>
 </template>
 
 <script setup lang="ts">

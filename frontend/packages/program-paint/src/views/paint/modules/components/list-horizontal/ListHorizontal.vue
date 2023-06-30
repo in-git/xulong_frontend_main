@@ -14,21 +14,29 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { ref, watch } from "vue";
 const emits = defineEmits(["update:modelValue"]);
 const props = defineProps<{
   list: any[];
   modelValue: string;
 }>();
 const currentValue = ref();
-onMounted(() => {
-  currentValue.value = props.modelValue;
-});
 const selectItem = (item: any) => {
   console.log(item);
   currentValue.value = item.value;
   emits("update:modelValue", item.value);
 };
+
+watch(
+  props,
+  () => {
+    currentValue.value = props.modelValue;
+  },
+  {
+    immediate: true,
+    deep: true,
+  }
+);
 </script>
 
 <style lang="scss" scoped>
