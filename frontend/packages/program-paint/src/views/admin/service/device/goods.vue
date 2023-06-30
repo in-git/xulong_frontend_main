@@ -7,6 +7,7 @@
         row-key="goodsId"
         v-model:selectedKeys="selectedKeys"
         size="large"
+        :scroll="{y:'700px'}"
         v-bind="tableConfig"
         @page-change="pageChange"
         @cell-click="cellClick"
@@ -59,7 +60,7 @@ const router = useRouter();
 const t = translate("绑定下发");
 const query = ref({
   pageNum: 1,
-  pageSize: 10,
+  pageSize: 20,
   total: 0,
   orderByColumn: "goods_id",
   goodsName: "",

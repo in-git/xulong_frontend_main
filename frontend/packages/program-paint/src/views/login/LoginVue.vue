@@ -138,7 +138,7 @@ onMounted(() => {
   height: 100%;
   left: 0;
   top: 0;
-  background: url("../../assets/image/background.png");
+  background: url("../../assets/image/background.webp");
   background-repeat: no-repeat;
   background-size: cover;
   filter: brightness(90%);
@@ -149,7 +149,7 @@ onMounted(() => {
   position: relative;
 
   .login-form {
-    background-color: #ffffffc9;
+    background-color: #ffffff73;
     backdrop-filter: blur(1px);
     width: 500px ;
     height: 400px;
