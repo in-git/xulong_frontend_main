@@ -7,7 +7,7 @@ export const form = ref<Goods & { modal: boolean }>({
   modal: false,
   goodsId: "",
   goodsName: "",
-  barCode: 0,
+  barCode: "",
   salesUnit: "",
   retailPrice: 0,
   memberPrice: 0,

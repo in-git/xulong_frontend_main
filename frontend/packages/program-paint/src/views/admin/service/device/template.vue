@@ -141,16 +141,16 @@ const selectItem = async (item: ITemplate) => {
   }
   li.active,
   li:hover {
-    border: 1px dashed rgb(var(--primary-6));
+    border: 2px dashed rgb(var(--primary-6));
     ::v-deep(.arco-image) {
       filter: opacity(1) !important;
     }
   }
   li {
     height: fit-content;
-    border: 1px solid transparent;
+    border: 2px solid transparent;
     ::v-deep(.arco-image) {
-      filter: grayscale(100%) !important;
+      // filter: grayscale(100%) !important;
     }
   }
 }

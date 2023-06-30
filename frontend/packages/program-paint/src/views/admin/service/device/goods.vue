@@ -9,6 +9,7 @@
         size="large"
         v-bind="tableConfig"
         @page-change="pageChange"
+        @cell-click="cellClick"
         :pagination="{
           pageSize: query.pageSize,
           current: query.pageNum,
@@ -17,11 +18,7 @@
       >
         <template #optional="{ record }">
           <div class="flex gc-4 justify-center">
-            <a-button
-              size="mini"
-              @click="editGoods()"
-              shape="circle"
-            >
+            <a-button size="mini" @click="editGoods()" shape="circle">
               <icon-edit />
             </a-button>
             <a-button
@@ -32,7 +29,6 @@
             >
               <icon-check />
             </a-button>
-
           </div>
         </template>
       </a-table>
@@ -79,7 +75,14 @@ const columns: Array<TableColumnData> = [
     align: "center",
   },
 ];
-
+/**
+ * todo:
+ *
+ * */
+const cellClick = (object: any) => {
+  console.log(object);
+  selectGoods(object)
+};
 const { tableConfig, selectedKeys } = useTableConfig(columns);
 const watchColumn = useTranslateTable("商品信息", columns);
 const goodsData = ref<Array<Goods>>([]);
@@ -105,11 +108,11 @@ onMounted(() => {
  * */
 const editGoods = () => {
   router.push({
-    path:"/home",
-    query:{
-      module:"goods"
-    }
-  })
+    path: "/home",
+    query: {
+      module: "goods",
+    },
+  });
 };
 /**
  * todo:

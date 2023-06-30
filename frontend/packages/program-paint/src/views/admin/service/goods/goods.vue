@@ -53,7 +53,7 @@
       }"
     >
       <template #index="{ rowIndex }">{{ rowIndex + 1 }}</template>
-      <template #goodsPhoto="{ record }">
+      <!-- <template #goodsPhoto="{ record }">
         <div style="height: 60px">
           <a-image
             v-if="!!record.goodsPhoto"
@@ -63,7 +63,7 @@
             height="60"
           ></a-image>
         </div>
-      </template>
+      </template> -->
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
           <a-button size="mini" @click="editItem(record)">
@@ -132,7 +132,7 @@ const { rowSelection, selectedKeys, comTableConfig } = useTableConfig([]);
 const tableData = ref([] as Array<Goods>);
 const query = ref({
   pageNum: 1,
-  pageSize: 10,
+  pageSize: 20,
   total: 0,
   orderByColumn: "goods_id",
   goodsName: "",

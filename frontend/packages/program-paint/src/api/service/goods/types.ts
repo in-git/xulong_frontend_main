@@ -1,7 +1,7 @@
 export interface Goods {
   goodsId: string;
   goodsName: string;
-  barCode: number;
+  barCode: string;
   salesUnit: string;
   retailPrice: number;
   memberPrice: number;

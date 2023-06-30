@@ -3,7 +3,7 @@
     <a-form size="medium" :model="form" auto-label-width ref="staticForm">
       <!--  -->
       <a-form-item field="barCode" :rules="rules" :label="t['条形码']">
-        <a-input-number allow-clear v-model="form.barCode" />
+        <a-input allow-clear v-model="form.barCode" :max-length="32" />
       </a-form-item>
 
       <a-form-item
@@ -60,6 +60,7 @@
             <a-image
               height="100"
               :src="form.goodsPhoto"
+              v-if="!!form.goodsPhoto"
               @click="uploadImage"
               :preview="false"
             ></a-image>
@@ -86,7 +87,7 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { form, fileList } from "./form";
+import { form } from "./form";
 import { ref } from "vue";
 import { getToken } from "@/store/modules/user/utils";
 import { updateFile } from "@/api/service/utils";
@@ -102,8 +103,10 @@ const rules = [
   {
     validator: (value: any, cb: any) => {
       return new Promise<void>((resolve) => {
-        console.log("1");
-
+        if (form.value.goodsId) {
+          resolve()
+          return
+        }
         listGoods({ barCode: form.value.barCode }).then(async (res) => {
           if (!value) {
             cb("不能为空");
@@ -130,7 +133,6 @@ const rules = [
  * */
 const validate = async () => {
   try {
-    console.log("2");
     const result = await staticForm.value.validate();
     if (!result) {
       if (form.value.goodsId) {
