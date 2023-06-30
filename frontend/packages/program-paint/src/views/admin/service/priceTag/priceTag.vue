@@ -95,8 +95,13 @@
         <a-progress :percent="record.soc / 100" size="small"></a-progress>
       </template>
       <template #tagCode="{ record }">
-        <div class="cursor-pointer" @click="getHistory(record)">
+        <div
+          class="cursor-pointer text-nowrap"
+          @click="getHistory(record)"
+        >
           <span v-html="highLight(record.tagCode)"></span>
+          <IconHistory class="mx-8"/>
+          <IconCopy @click.stop="copy(record.tagCode)" />
         </div>
       </template>
       <template #bindMode="{ record }">
@@ -276,10 +281,10 @@ const tc = translate("公共模块");
 const initFilter = [
   "index",
   "tagCode",
+  "storeName",
   "refreshTimes",
   "resolutionDesc",
   "centigrade",
-  "rssi",
   "soc",
   "optional",
 ];
@@ -511,11 +516,21 @@ const columnsData = computed(() => {
     item.title = t.value[item.title as string];
     item.align = "center";
     if (!item.width) item.width = 120;
+    item.slotName = item.dataIndex;
     return (
       Object.values(filter.value).findIndex((e) => e === item.dataIndex) > -1
     );
   });
 });
+
+/**
+ * todo:
+ *
+ * */
+const copy = (text: string) => {
+  copyText(text);
+  Message.success("成功复制");
+};
 </script>
 
 <style scoped lang="scss">

@@ -13,7 +13,12 @@ export const columns: Array<TableColumnData> = [
     width: 120,
     tooltip: false,
   },
-  { title: "价签编码", dataIndex: "tagCode", width: 200, slotName: "tagCode" },
+  {
+    title: "价签编码",
+    dataIndex: "tagCode",
+    width: 200,
+    slotName: "tagCode",
+  },
   { title: "店名", dataIndex: "storeName" },
   {
     title: "价签状态",
