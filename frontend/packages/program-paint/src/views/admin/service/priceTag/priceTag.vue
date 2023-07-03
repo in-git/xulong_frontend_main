@@ -51,7 +51,7 @@
       class="my-table"
       :scroll="{ x: '100%', y: '720px' }"
       :bordered="{ cell: true }"
-      :columns="columnsData"
+      :columns="columnsWithFilter"
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
@@ -239,7 +239,7 @@
 
 <script setup lang="ts">
 import useTableConfig from "@/hook/useTableConfig";
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import {
   columns,
@@ -257,7 +257,7 @@ import {
   updatePriceTag,
   addPriceTag,
 } from "@/api/service/priceTag/priceTag";
-import { Message, SelectOption } from "@arco-design/web-vue";
+import { Message, SelectOption, TableColumnData } from "@arco-design/web-vue";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { listResolution } from "@/api/service/device/device";
 import { listStation } from "@/api/service/station/station";
@@ -277,6 +277,7 @@ import { getColumns } from "../../utils/form";
 const t = translate("价签管理");
 const tc = translate("公共模块");
 
+const columnsWithFilter = ref<TableColumnData[]>([]);
 const tagFiled = computed(() => {
   return getTagTableConfig();
 });
@@ -386,6 +387,8 @@ async function getList() {
   tableData.value = result.rows;
   query.value.total = result.total;
   loading.value = false;
+
+
   columns.map((item) => {
     if (item.dataIndex === "resolutionDesc" && item.filterable) {
       item.filterable.filter = null as any;
@@ -398,10 +401,30 @@ async function getList() {
     }
   });
 }
-
-onMounted(() => {
-  getResolutions();
-  getList();
+const setColumnsData = () => {
+  columnsWithFilter.value = getColumns(columns).filter((item) => {
+    item.title = t.value[item.title as string];
+    item.align = "center";
+    if (!item.width) item.width = 120;
+    item.slotName = item.dataIndex;
+    return (
+      Object.values(tagFiled.value.defaultField).findIndex(
+        (e) => e === item.dataIndex
+      ) > -1
+    );
+  });
+};
+watch(
+  tagFiled,
+  () => {
+    setColumnsData();
+  },
+  { deep: true }
+);
+onMounted(async () => {
+  await getResolutions();
+  await getList();
+  setColumnsData();
 });
 
 function pageChange(index: number) {
@@ -415,16 +438,16 @@ function editTag(tag: Tag) {
 
 const setColumns = () => {
   if (tagFiled.value.defaultField.length === 0) {
-    tagFiled.value.defaultField =  [
-          "index",
-          "tagCode",
-          "storeName",
-          "refreshTimes",
-          "resolutionDesc",
-          "centigrade",
-          "soc",
-          "optional",
-        ];
+    tagFiled.value.defaultField = [
+      "index",
+      "tagCode",
+      "storeName",
+      "refreshTimes",
+      "resolutionDesc",
+      "centigrade",
+      "soc",
+      "optional",
+    ];
   }
 };
 
@@ -504,20 +527,6 @@ const send = (item: Tag) => {
   showDispatch.value = true;
   deviceForm.value = item;
 };
-
-const columnsData = computed(() => {
-  return getColumns(columns).filter((item) => {
-    item.title = t.value[item.title as string];
-    item.align = "center";
-    if (!item.width) item.width = 120;
-    item.slotName = item.dataIndex;
-    return (
-      Object.values(tagFiled.value.defaultField).findIndex(
-        (e) => e === item.dataIndex
-      ) > -1
-    );
-  });
-});
 
 /**
  * todo:

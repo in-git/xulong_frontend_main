@@ -28,8 +28,8 @@
               @click="randomName"
             />
           </a-button>
-          <a-button size="mini" type="primary" @click="save">
-            <IconSave class="cursor-pointer" :size="20" @click="randomName" />
+          <a-button size="mini" type="primary" @click="saveTemplate">
+            <IconSave class="cursor-pointer" :size="20" />
           </a-button>
         </div>
       </div>
@@ -77,9 +77,6 @@ const clear = () => {
   router.push("/home?module=template");
 };
 
-const save = ()=>{
-  saveTemplate()
-}
 const randomName = () => {
   stageConfig.value.id = "";
   stageConfig.value.name = nanoid().slice(0, 5);

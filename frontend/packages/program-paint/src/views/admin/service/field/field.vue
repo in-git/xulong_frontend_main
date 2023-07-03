@@ -23,12 +23,12 @@
     <a-divider></a-divider>
     <a-table
       v-bind="comTableConfig"
-      page-position="bottom"
       :bordered="{ cell: true }"
       :columns="watchColumn"
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
+
       @page-change="pageChange"
       :scroll="{  y: '720px' }"
       @page-size-change="pageSizeChange"

@@ -5,6 +5,7 @@
         <a-button size="mini" type="primary" @click="newAddly">
           {{ tc["新增"] }}
         </a-button>
+
         <a-button
           size="mini"
           :disabled="selectedKeys.length !== 1"
@@ -12,7 +13,9 @@
         >
           编辑
         </a-button>
+
         <a-divider :direction="'vertical'" />
+
         <GlobalUpload
           :download-array="downloadArray"
           :upload-array="uploadArray"
@@ -22,12 +25,19 @@
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
       <div class="flex align-center gc-4">
-        <!-- <a-popover trigger="click" position="bottom">
+        <a-popover
+          trigger="click"
+          position="bottom"
+          :arrow-style="{ display: 'none' }"
+          content-class="p-8"
+        >
           <a-button size="mini">表配置</a-button>
           <template #content>
-            <GlobleTableConfig></GlobleTableConfig>
+            <GlobleTableConfig
+              :table-config="getGoodsTableConfig().tableConfig"
+            ></GlobleTableConfig>
           </template>
-        </a-popover> -->
+        </a-popover>
 
         <a-popover trigger="click" position="bottom">
           <a-button size="mini">列配置</a-button>
@@ -40,6 +50,7 @@
             />
           </template>
         </a-popover>
+
         <a-input-search
           size="mini"
           search-button
@@ -54,13 +65,20 @@
         </a-button>
       </div>
     </div>
+
     <a-divider></a-divider>
+
     <a-table
-      page-position="bottom"
-      :bordered="{ cell: true }"
       :scroll="{ x: '100%', y: '720px' }"
       :columns="columnsData"
-      :column-resizable="true"
+      v-bind="comTableConfig"
+      :page-position="comTableConfig.pagePosition"
+      :bordered="{
+        bodyCell: comTableConfig.bordered.bodyCell,
+        wrapper: comTableConfig.bordered.wrapper,
+        headerCell: comTableConfig.bordered.headerCell,
+        cell: comTableConfig.bordered.cell,
+      }"
       class="my-table"
       :data="tableData"
       :row-selection="{
@@ -68,6 +86,7 @@
         type: 'checkbox',
         onlyCurrent: false,
       }"
+
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
       @page-size-change="pageSizeChange"
@@ -118,7 +137,7 @@
     >
       <a-tabs default-active-key="1" size="mini">
         <a-tab-pane key="1" :title="t['基础字段']">
-          <static-form :getList="getList"/>
+          <static-form :getList="getList" />
         </a-tab-pane>
         <a-tab-pane key="2" :title="t['拓展字段']">
           <extends-form />
@@ -159,9 +178,7 @@ const bus = useEventBus<string>("submit");
 
 // const initFilter = ["optional", "index", "goodsName", "storeName", "barCode"];
 // const filter = ref(initFilter);
-const filed = computed(() => {
-  return getGoodsTableConfig();
-});
+
 const t = translate("商品信息");
 const tc = translate("公共模块");
 const { selectedKeys } = useTableConfig([]);
@@ -284,7 +301,12 @@ const setColumns = () => {
     ];
   }
 };
-
+const filed = computed(() => {
+  return getGoodsTableConfig();
+});
+const comTableConfig = computed(() => {
+  return getGoodsTableConfig().tableConfig;
+});
 const columnsData = computed(() => {
   return getColumns(columns).filter((item) => {
     item.title = t.value[item.title as string];

@@ -116,7 +116,10 @@ var keydown = (e: KeyboardEvent) => {
     !!altMap[e.key] && altMap[e.key]();
   }
   /* 直接响应的按键 */
-  !!keyMap[e.key] && keyMap[e.key]();
+  if (!!keyMap[e.key]) {
+    if(allowPaste.value)
+    keyMap[e.key]();
+  }
   if (e.shiftKey && mouseDirection.value) {
     currentShape.value.axis = "y";
   } else if (e.shiftKey) {

@@ -5,7 +5,7 @@ import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
 import { computed, ref } from "vue";
 const t = translate("价签管理");
 export const columns: Array<TableColumnData> = [
-  { title: "index", dataIndex: "index", width: 40, slotName: "index" },
+  { title: "index", dataIndex: "index", width: 60, slotName: "index" },
   {
     title: "价签图片",
     dataIndex: "imgSrc",

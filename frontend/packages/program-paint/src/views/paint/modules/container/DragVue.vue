@@ -4,6 +4,13 @@
     id="drag-parent"
     @mousedown="parentMousdown"
   >
+    <PositionInfo
+      v-show="
+        stageConfig.showSize &&
+        !dragBoxConfig.show &&
+        shapeList.length !== 0
+      "
+    />
     <DynoItem
       v-for="item in shapeList"
       :w="item.w"
@@ -247,9 +254,7 @@
       </div>
     </DynoItem>
     <!-- position -->
-    <PositionInfo
-      v-show="stageConfig.showSize && currentShape.id && !dragBoxConfig.show"
-    />
+
     <!-- subline -->
     <SublineVue
       v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show"
@@ -373,7 +378,7 @@ const componentStyle = (item: IShapeProps): CSSProperties => {
     border: item.hasBorder
       ? `1px solid ${item.borderColor} !important`
       : "none",
-      backgroundColor:item.bgcolor
+    backgroundColor: item.bgcolor,
   };
 };
 

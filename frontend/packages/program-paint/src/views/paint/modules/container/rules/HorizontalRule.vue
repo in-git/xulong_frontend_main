@@ -13,7 +13,9 @@
 </template>
 
 <script setup lang="ts">
+import { shapeList } from "@/data/bus/shapes";
 import { computed } from "vue";
+
 const props = defineProps({
   width: {
     type: Number,

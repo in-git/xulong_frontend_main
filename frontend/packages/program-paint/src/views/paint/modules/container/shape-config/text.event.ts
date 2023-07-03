@@ -81,4 +81,6 @@ export const onDblClick = (item: IShapeProps) => {
 export const onTextFocus = (item: IShapeProps) => {
   item.resizable = false;
   allowPaste.value = false;
+  console.log("run");
+
 };
