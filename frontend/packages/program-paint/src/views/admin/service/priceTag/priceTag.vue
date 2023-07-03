@@ -37,9 +37,8 @@
           <template #content>
             <a-transfer
               :data="transferColumns"
-              v-model:model-value="filter"
+              v-model:model-value="tagFiled.defaultField"
               :title="['已隐藏', '已显示']"
-              @change="setColumns"
             />
           </template>
         </a-popover>
@@ -272,22 +271,16 @@ import Dispatch from "../device/dispatch.vue";
 import { form as deviceForm } from "../device/form";
 import Device from "../device/device.vue";
 import GlobalUpload from "../../components/GlobalUpload.vue";
+import { getTagTableConfig } from "@/store/modules/form/form.utils";
 const t = translate("价签管理");
 const tc = translate("公共模块");
 
-const initFilter = [
-  "index",
-  "tagCode",
-  "storeName",
-  "refreshTimes",
-  "resolutionDesc",
-  "centigrade",
-  "soc",
-  "optional",
-];
+const tagFiled = computed(() => {
+  return getTagTableConfig();
+});
 const selectedKeys = ref([]);
 
-const filter = ref<any[]>(initFilter);
+// const filter = ref<any[]>(initFilter.value);
 const keyword = ref("");
 const historyModal = ref({
   show: false,
@@ -329,7 +322,7 @@ const getHistory = (record: { tagCode: string }) => {
 const onError = (item: Tag) => {
   item.imgSrc = importAssets("image/error.png");
 };
-const { rowSelection, comTableConfig, loading } = useTableConfig(columns);
+const { rowSelection, loading } = useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
 
 const mode = ref(true);
@@ -358,6 +351,7 @@ const getResolutions = async () => {
     };
   });
 };
+
 listStation().then((res) => {
   stationList.value = res.rows.map((item) => {
     return {
@@ -380,9 +374,9 @@ function highLight(text: string) {
 const search = () => {
   query.value.pageNum = 1;
   keyword.value = query.value.tagCode;
-
   getList();
 };
+
 /* 获取价签列表 */
 async function getList() {
   loading.value = true;
@@ -407,6 +401,7 @@ onMounted(() => {
   getResolutions();
   getList();
 });
+
 function pageChange(index: number) {
   query.value.pageNum = index;
   getList();
@@ -417,8 +412,8 @@ function editTag(tag: Tag) {
 }
 
 const setColumns = () => {
-  if (filter.value.length === 0) {
-    filter.value = initFilter;
+  if (tagFiled.value.defaultField.length=== 0) {
+    // tagFiled.value.defaultField = initFilter.value;
   }
 };
 
@@ -436,10 +431,7 @@ async function delByIds(id: string) {
   }
   selectedKeys.value = [];
 }
-/**
- * todo:
- *
- * */
+
 const updateTag = async (val: any) => {
   if (!!val.errors) return;
   if (form.value.tagId) {
@@ -468,29 +460,25 @@ const resetQuery = () => {
   keyword.value = "";
   getList();
 };
-/**
- * todo:
- *
- * */
+
 const sorterChange = (columnName: string, asc: string) => {
   query.value.isAsc = asc.replace("end", "");
   query.value.orderByColumn = camelToUnderline(columnName);
   getList();
 };
+
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();
 };
+
 /* 打开模态框 */
 const openModal = () => {
   resetForm();
   form.value.modal = true;
 };
 
-/**
- * todo:
- *
- * */
+
 const filterChange = (dataIndex: string, filteredValues: string[]) => {
   if (dataIndex === "resolutionDesc") {
     dataIndex = "resolutionId";
@@ -515,7 +503,7 @@ const columnsData = computed(() => {
     if (!item.width) item.width = 120;
     item.slotName = item.dataIndex;
     return (
-      Object.values(filter.value).findIndex((e) => e === item.dataIndex) > -1
+      Object.values(tagFiled.value.defaultField).findIndex((e) => e === item.dataIndex) > -1
     );
   });
 });

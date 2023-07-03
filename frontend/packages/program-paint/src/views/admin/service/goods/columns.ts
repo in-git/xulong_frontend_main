@@ -3,7 +3,7 @@ import { TransferItem } from '@arco-design/web-vue/es/transfer/interface';
 
 const columns: Array<TableColumnData> = [
   { title: "index", dataIndex: "index", slotName: "index", width: 40 },
-  { title: "商品图片", dataIndex: "goodsPhoto" },
+  { title: "商品图片", dataIndex: "goodsPhoto",width:180 },
   { title: "店名", dataIndex: "storeName" },
   { title: "刷新次数", dataIndex: "refreshTimes" },
   { title: "商品名称", dataIndex: "goodsName", slotName: "goodsName" },

@@ -1,12 +1,29 @@
 <template>
   <div class="p-16">
     <div class="flex justify-between">
-      <div>
+      <div class="flex gc-4">
         <a-button size="mini" type="primary" @click="newAddly">
           {{ tc["新增"] }}
         </a-button>
+        <GlobalUpload
+          :download-array="downloadArray"
+          :upload-array="uploadArray"
+          url="/goods/goods/xlsx"
+        />
+
+        <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
       <div class="flex align-center gc-4">
+        <a-popover trigger="click" position="bl">
+          <a-button size="mini">列配置</a-button>
+          <template #content>
+            <a-transfer
+              :data="transferColumns()"
+              v-model:model-value="getGoodsTableConfig().defaultField"
+              :title="['已隐藏', '已显示']"
+            />
+          </template>
+        </a-popover>
         <a-input-search
           size="mini"
           search-button
@@ -20,35 +37,21 @@
           {{ tc["重置"] }}
         </a-button>
       </div>
-      <div class="flex gc-4">
-        <GlobalUpload
-          :download-array="downloadArray"
-          :upload-array="uploadArray"
-          url="/goods/goods/xlsx"
-        />
-        <a-popover trigger="click">
-          <a-button size="mini"><IconSettings /></a-button>
-          <template #content>
-            <a-transfer
-              :data="transferColumns()"
-              v-model:model-value="filter"
-              :title="['已隐藏', '已显示']"
-              @change="setColumns"
-            />
-          </template>
-        </a-popover>
-        <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
-      </div>
     </div>
     <a-divider></a-divider>
     <a-table
       page-position="bottom"
       :bordered="{ cell: true }"
-      :scroll="{ x: '100%', y: '720px' }"
+      :scroll="{ x: '110%', y: '720px' }"
       :columns="columnsData"
+      :column-resizable="true"
       class="my-table"
       :data="tableData"
-      :row-selection="rowSelection"
+      :row-selection="{
+        showCheckedAll: true,
+        type: 'checkbox',
+        onlyCurrent: false,
+      }"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
       @page-size-change="pageSizeChange"
@@ -62,6 +65,9 @@
         showTotal: true,
       }"
     >
+      <template #empty>
+        <a-empty> MAYBE NULL </a-empty>
+      </template>
       <template #index="{ rowIndex }">{{ rowIndex + 1 }}</template>
       <template #goodsPhoto="{ record }">
         <div style="height: 60px">
@@ -130,15 +136,17 @@ import { form, fileList } from "./form";
 import { resetForm } from "@/utils/form";
 import GlobalUpload from "../../components/GlobalUpload.vue";
 import { useEventBus } from "@vueuse/core";
-
+import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 const bus = useEventBus<string>("submit");
 
-const initFilter = ["optional", "index", "goodsName", "storeName", "barCode"];
-const filter = ref(initFilter);
-
+// const initFilter = ["optional", "index", "goodsName", "storeName", "barCode"];
+// const filter = ref(initFilter);
+const filed = computed(() => {
+  return getGoodsTableConfig();
+});
 const t = translate("商品信息");
 const tc = translate("公共模块");
-const { rowSelection, selectedKeys, comTableConfig } = useTableConfig([]);
+const { selectedKeys } = useTableConfig([]);
 const tableData = ref([] as Array<Goods>);
 const query = ref({
   pageNum: 1,
@@ -238,11 +246,12 @@ const submit = async () => {
   //   getResult(res, getList, form.value);
   // }
 };
-const setColumns = () => {
-  if (filter.value.length === 0) {
-    filter.value = initFilter;
-  }
-};
+// const setColumns = () => {
+//   if (filed.value.defaultField.length === 0) {
+//     const config=getGoodsTableConfig()
+//     config.defaultField = initFilter;
+//   }
+// };
 const columnsData = computed(() => {
   return columns.filter((item) => {
     item.title = t.value[item.title as string];
@@ -250,7 +259,9 @@ const columnsData = computed(() => {
     item.slotName = item.dataIndex;
     if (!item.width) item.width = 120;
     return (
-      Object.values(filter.value).findIndex((e) => e === item.dataIndex) > -1
+      Object.values(filed.value.defaultField).findIndex(
+        (e) => e === item.dataIndex
+      ) > -1
     );
   });
 });

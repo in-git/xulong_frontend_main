@@ -16,12 +16,16 @@ const props = defineProps<{
   modelValue: string;
 }>();
 const currentValue = ref();
-watch(props, () => {
-  currentValue.value = props.modelValue;
-},{
-  deep:true,
-  immediate:true
-});
+watch(
+  props,
+  () => {
+    currentValue.value = props.modelValue;
+  },
+  {
+    deep: true,
+    immediate: true,
+  }
+);
 const selectItem = (item: any) => {
   currentValue.value = item.value;
   emits("update:modelValue", item.value);
