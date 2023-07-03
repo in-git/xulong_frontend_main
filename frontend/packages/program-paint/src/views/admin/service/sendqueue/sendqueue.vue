@@ -78,16 +78,17 @@ import useTableConfig from "@/hook/useTableConfig";
 import { computed, onMounted, ref, watch } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns, transferColumns } from "./columns";
+import { getColumns } from "@/views/admin/utils/form";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { getQueueStatus } from "@/data/system/status";
 import { getResult } from "@/utils/form";
 import { reissue } from "@/api/service/sendqueue/sendqueue";
-
+import { TableColumnData } from "@arco-design/web-vue";
 const { rowSelection, selectedKeys } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("下发队列");
 const tc = translate("公共模块");
-const initFilter = ["actions", "tagCode", "goodsName", "err", "status"]
+const initFilter = ["actions", "tagCode", "goodsName", "err", "status"];
 const filter = ref(initFilter);
 
 const props = defineProps<{
@@ -107,15 +108,24 @@ function getList() {
     query.value.total = res.total;
   });
 }
+
 const columnsData = computed(() => {
-  return columns.filter((item) => {
-    item.title = t.value[item.title as string];
-    item.align = "center";
-    if (!item.width) item.width = 120;
-    return (
-      Object.values(filter.value).findIndex((e) => e === item.dataIndex) > -1
-    );
+  let list: TableColumnData[] = [];
+  getColumns(columns).forEach((item: TableColumnData) => {
+    Object.values(filter.value).forEach((e) => {
+      if (e === item.dataIndex) {
+        console.log(item.title);
+
+        item.title = t.value[item.title as string];
+        item.align = "center";
+        if (!item.width) item.width = 120;
+        list.push({
+          ...item,
+        });
+      }
+    });
   });
+  return list;
 });
 onMounted(() => {
   getList();

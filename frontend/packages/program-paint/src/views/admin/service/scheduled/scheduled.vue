@@ -91,6 +91,8 @@ import translate from "@/hook/useTranslate";
 import { getQueueStatus } from "@/data/system/status";
 import newScheduled from "./new-scheduled.vue";
 import { form } from ".";
+import { getColumns } from "../../utils/form";
+
 const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("定时任务");
@@ -140,7 +142,7 @@ const resetQuery = () => {
   getList();
 };
 const columnsData = computed(() => {
-  return columns.filter((item) => {
+  return getColumns(columns).filter((item) => {
     item.title = t.value[item.title as string];
     return (
       Object.values(filter.value).findIndex((e) => e === item.dataIndex) > -1

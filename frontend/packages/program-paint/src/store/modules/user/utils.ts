@@ -26,7 +26,7 @@ export const getUserInfo = () => {
  * */
 export const deleteUserInfo = () => {
   var store = storeToRefs(userStore());
-  setLanguage("", "");
+  // setLanguage("", "");
   clearToken();
   store.userInfo.value = null;
 };

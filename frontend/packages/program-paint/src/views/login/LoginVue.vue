@@ -19,7 +19,7 @@
           <a-form-item
             field="username"
             label="Username/用户名"
-            :rules="[{ required: true, message: '' }]"
+            :rules="[{ required: true, message: '', maxLength: 16 }]"
           >
             <a-input v-model="formState.username" />
           </a-form-item>

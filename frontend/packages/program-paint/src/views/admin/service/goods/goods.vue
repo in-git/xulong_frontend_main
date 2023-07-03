@@ -22,7 +22,6 @@
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
       <div class="flex align-center gc-4">
-
         <!-- <a-popover trigger="click" position="bottom">
           <a-button size="mini">表配置</a-button>
           <template #content>
@@ -145,7 +144,7 @@ import {
   listGoods,
 } from "@/api/service/goods/goods";
 
-import GlobleTableConfig from "@/views/admin/components/GlobleTableConfig.vue"
+import GlobleTableConfig from "@/views/admin/components/GlobleTableConfig.vue";
 import { Goods } from "@/api/service/goods/types";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import StaticForm from "./static-form.vue";
@@ -155,6 +154,7 @@ import { resetForm } from "@/utils/form";
 import GlobalUpload from "../../components/GlobalUpload.vue";
 import { useEventBus } from "@vueuse/core";
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
+import { getColumns } from "../../utils/form";
 const bus = useEventBus<string>("submit");
 
 // const initFilter = ["optional", "index", "goodsName", "storeName", "barCode"];
@@ -286,7 +286,7 @@ const setColumns = () => {
 };
 
 const columnsData = computed(() => {
-  return columns.filter((item) => {
+  return getColumns(columns).filter((item) => {
     item.title = t.value[item.title as string];
     item.align = "center";
     item.slotName = item.dataIndex;

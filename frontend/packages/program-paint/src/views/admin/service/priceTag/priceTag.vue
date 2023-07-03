@@ -272,6 +272,7 @@ import { form as deviceForm } from "../device/form";
 import Device from "../device/device.vue";
 import GlobalUpload from "../../components/GlobalUpload.vue";
 import { getTagTableConfig } from "@/store/modules/form/form.utils";
+import { getColumns } from "../../utils/form";
 const t = translate("价签管理");
 const tc = translate("公共模块");
 
@@ -412,7 +413,7 @@ function editTag(tag: Tag) {
 }
 
 const setColumns = () => {
-  if (tagFiled.value.defaultField.length=== 0) {
+  if (tagFiled.value.defaultField.length === 0) {
     // tagFiled.value.defaultField = initFilter.value;
   }
 };
@@ -478,7 +479,6 @@ const openModal = () => {
   form.value.modal = true;
 };
 
-
 const filterChange = (dataIndex: string, filteredValues: string[]) => {
   if (dataIndex === "resolutionDesc") {
     dataIndex = "resolutionId";
@@ -497,13 +497,15 @@ const send = (item: Tag) => {
 };
 
 const columnsData = computed(() => {
-  return columns.filter((item) => {
+  return getColumns(columns).filter((item) => {
     item.title = t.value[item.title as string];
     item.align = "center";
     if (!item.width) item.width = 120;
     item.slotName = item.dataIndex;
     return (
-      Object.values(tagFiled.value.defaultField).findIndex((e) => e === item.dataIndex) > -1
+      Object.values(tagFiled.value.defaultField).findIndex(
+        (e) => e === item.dataIndex
+      ) > -1
     );
   });
 });

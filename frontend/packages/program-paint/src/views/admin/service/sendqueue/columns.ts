@@ -1,5 +1,4 @@
 import { getQueueStatus } from "@/data/system/status";
-import translate from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue";
 import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
 
@@ -80,6 +79,8 @@ export const columns: Array<TableColumnData> = [
   //   dataIndex: "retailPrice",
   // },
 ];
+
+
 export const transferColumns = (): TransferItem[] => {
   return columns.map((e: any) => {
     return {
