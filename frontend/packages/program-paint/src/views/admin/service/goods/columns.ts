@@ -2,7 +2,7 @@ import { TableColumnData } from "@arco-design/web-vue/es/table/interface";
 import { TransferItem } from '@arco-design/web-vue/es/transfer/interface';
 
 const columns: Array<TableColumnData> = [
-  { title: "index", dataIndex: "index", slotName: "index", width: 40 },
+  { title: "index", dataIndex: "index", slotName: "index", width: 50 },
   { title: "商品图片", dataIndex: "goodsPhoto",width:180 },
   { title: "店名", dataIndex: "storeName" },
   { title: "刷新次数", dataIndex: "refreshTimes" },

@@ -1,10 +1,18 @@
 <template>
   <div class="p-16">
     <div class="flex justify-between">
-      <div class="flex gc-4">
+      <div class="flex gc-4 align-center">
         <a-button size="mini" type="primary" @click="newAddly">
           {{ tc["新增"] }}
         </a-button>
+        <a-button
+          size="mini"
+          :disabled="selectedKeys.length !== 1"
+          @click="editItem()"
+        >
+          编辑
+        </a-button>
+        <a-divider :direction="'vertical'" />
         <GlobalUpload
           :download-array="downloadArray"
           :upload-array="uploadArray"
@@ -14,10 +22,19 @@
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
       <div class="flex align-center gc-4">
-        <a-popover trigger="click" position="bl">
+
+        <!-- <a-popover trigger="click" position="bottom">
+          <a-button size="mini">表配置</a-button>
+          <template #content>
+            <GlobleTableConfig></GlobleTableConfig>
+          </template>
+        </a-popover> -->
+
+        <a-popover trigger="click" position="bottom">
           <a-button size="mini">列配置</a-button>
           <template #content>
             <a-transfer
+              @change="setColumns"
               :data="transferColumns()"
               v-model:model-value="getGoodsTableConfig().defaultField"
               :title="['已隐藏', '已显示']"
@@ -42,7 +59,7 @@
     <a-table
       page-position="bottom"
       :bordered="{ cell: true }"
-      :scroll="{ x: '110%', y: '720px' }"
+      :scroll="{ x: '100%', y: '720px' }"
       :columns="columnsData"
       :column-resizable="true"
       class="my-table"
@@ -128,6 +145,7 @@ import {
   listGoods,
 } from "@/api/service/goods/goods";
 
+import GlobleTableConfig from "@/views/admin/components/GlobleTableConfig.vue"
 import { Goods } from "@/api/service/goods/types";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import StaticForm from "./static-form.vue";
@@ -204,7 +222,7 @@ const newAddly = () => {
     form.value.expands = res.data;
   });
 };
-async function delByIds(id: string) {
+async function delByIds(id?: any) {
   let ids = [];
   if (id) {
     ids = [id];
@@ -223,9 +241,15 @@ async function delByIds(id: string) {
  * todo: 编辑
  *
  * */
-const editItem = async (item: Goods) => {
+const editItem = async (item?: any) => {
+  let config = "";
+  if (!item) {
+    config = selectedKeys.value[0];
+  } else {
+    config = item.goodsId;
+  }
   form.value.modal = true;
-  const res = await getGoods(item.goodsId);
+  const res = await getGoods(config);
   form.value = {
     ...res.data,
     modal: true,
@@ -246,18 +270,27 @@ const submit = async () => {
   //   getResult(res, getList, form.value);
   // }
 };
-// const setColumns = () => {
-//   if (filed.value.defaultField.length === 0) {
-//     const config=getGoodsTableConfig()
-//     config.defaultField = initFilter;
-//   }
-// };
+const setColumns = () => {
+  const config = getGoodsTableConfig();
+  console.log(config.defaultField.length);
+
+  if (config.defaultField.length === 0) {
+    config.defaultField = [
+      "optional",
+      "index",
+      "goodsName",
+      "storeName",
+      "barCode",
+    ];
+  }
+};
+
 const columnsData = computed(() => {
   return columns.filter((item) => {
     item.title = t.value[item.title as string];
     item.align = "center";
     item.slotName = item.dataIndex;
-    if (!item.width) item.width = 120;
+    if (!item.width) item.width = 200;
     return (
       Object.values(filed.value.defaultField).findIndex(
         (e) => e === item.dataIndex
