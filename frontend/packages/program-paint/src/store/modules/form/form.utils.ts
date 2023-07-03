@@ -6,7 +6,12 @@ export const getTagTableConfig = () => {
   return store.tag.value;
 };
 
-export const  getGoodsTableConfig=()=>{
+export const getGoodsTableConfig = () => {
   const store = storeToRefs(formStore());
   return store.goods.value;
-}
+};
+
+export const getQueueTableConfig = () => {
+  const store = storeToRefs(formStore());
+  return store.queue.value;
+};

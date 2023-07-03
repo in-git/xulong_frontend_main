@@ -22,7 +22,7 @@
           <template #content>
             <a-transfer
               :data="transferColumns()"
-              v-model:model-value="filter"
+              v-model:model-value="tableConfig.defaultField"
               :title="['已隐藏', '已显示']"
               @change="setColumns"
             />
@@ -83,14 +83,12 @@ import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { getQueueStatus } from "@/data/system/status";
 import { getResult } from "@/utils/form";
 import { reissue } from "@/api/service/sendqueue/sendqueue";
-import { TableColumnData } from "@arco-design/web-vue";
+import { getQueueTableConfig } from "@/store/modules/form/form.utils";
 const { rowSelection, selectedKeys } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("下发队列");
 const tc = translate("公共模块");
-const initFilter = ["actions", "tagCode", "goodsName", "err", "status"];
-const filter = ref(initFilter);
-
+const tableConfig = getQueueTableConfig();
 const props = defineProps<{
   tagCode?: string;
 }>();
@@ -110,22 +108,17 @@ function getList() {
 }
 
 const columnsData = computed(() => {
-  let list: TableColumnData[] = [];
-  getColumns(columns).forEach((item: TableColumnData) => {
-    Object.values(filter.value).forEach((e) => {
-      if (e === item.dataIndex) {
-        console.log(item.title);
-
-        item.title = t.value[item.title as string];
-        item.align = "center";
-        if (!item.width) item.width = 120;
-        list.push({
-          ...item,
-        });
-      }
-    });
+  return getColumns(columns).filter((item) => {
+    item.title = t.value[item.title as string];
+    item.align = "center";
+    if (!item.width) item.width = 120;
+    item.slotName = item.dataIndex;
+    return (
+      Object.values(tableConfig.defaultField).findIndex(
+        (e) => e === item.dataIndex
+      ) > -1
+    );
   });
-  return list;
 });
 onMounted(() => {
   getList();
@@ -159,8 +152,8 @@ const retry = async (item: QueueItem) => {
 };
 
 const setColumns = () => {
-  if (filter.value.length === 0) {
-    filter.value = initFilter;
+  if (tableConfig.defaultField.length === 0) {
+    tableConfig.defaultField = ['tagCode','goodsName','status','err','sendTime','index','optional'];
   }
 };
 /**

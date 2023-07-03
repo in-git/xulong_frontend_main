@@ -118,7 +118,7 @@
     >
       <a-tabs default-active-key="1" size="mini">
         <a-tab-pane key="1" :title="t['基础字段']">
-          <static-form />
+          <static-form :getList="getList"/>
         </a-tab-pane>
         <a-tab-pane key="2" :title="t['拓展字段']">
           <extends-form />
@@ -260,7 +260,7 @@ const editItem = async (item?: any) => {
  * todo: 保存
  *
  * */
-const submit = async () => {
+const submit = () => {
   bus.emit("submit");
   // if (form.value.goodsId) {
   //   const res = await updateGoods(form.value);

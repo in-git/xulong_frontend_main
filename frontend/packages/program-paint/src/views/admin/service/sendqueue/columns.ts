@@ -80,7 +80,6 @@ export const columns: Array<TableColumnData> = [
   // },
 ];
 
-
 export const transferColumns = (): TransferItem[] => {
   return columns.map((e: any) => {
     return {

@@ -15,9 +15,19 @@ export const formStore = defineStore("form", {
           "optional",
         ],
       },
-      goods:{
-        defaultField:["optional", "index", "goodsName", "storeName", "barCode","retailPrice"]
-      }
+      goods: {
+        defaultField: [
+          "optional",
+          "index",
+          "goodsName",
+          "storeName",
+          "barCode",
+          "retailPrice",
+        ],
+      },
+      queue: {
+        defaultField: ['tagCode','goodsName','status','err','sendTime','index','optional'],
+      },
     };
   },
   persist: true,

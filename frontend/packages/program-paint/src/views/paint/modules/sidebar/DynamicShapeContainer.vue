@@ -81,8 +81,6 @@ const query = ref({
   pageSize: 10,
 });
 
-
-
 const dynamicImageList = ref([
   {
     text: t.value["条形码"],
@@ -184,7 +182,7 @@ const getList = async () => {
   var fields = await listField(query.value);
   if (fields.code === 200) {
     query.value.total = fields.total;
-    filedList.value = fields.rows
+    filedList.value = fields.rows;
     // filedList.value = fields.rows.map((item) => {
     //   if (item.isDel === "N") {
     //     item.fieldName = tm.value[item.fieldName];
@@ -240,9 +238,8 @@ const createDText = (item: any) => {
   }
   .item-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(60px, 0.5fr));
+    grid-template-columns: repeat(auto-fit, minmax(58px, 0.25fr));
     flex-wrap: wrap;
-    justify-content: start;
     column-gap: 10px;
     .item-desc {
       line-height: 16px;

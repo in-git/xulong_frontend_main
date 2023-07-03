@@ -98,14 +98,17 @@ import { useEventBus } from "@vueuse/core";
 import { addGoods, listGoods, updateGoods } from "@/api/service/goods/goods";
 import { getResult } from "@/utils/form";
 
+const props = defineProps<{
+  getList: any;
+}>();
 const bus = useEventBus("submit");
 const rules = [
   {
     validator: (value: any, cb: any) => {
       return new Promise<void>((resolve) => {
         if (form.value.goodsId) {
-          resolve()
-          return
+          resolve();
+          return;
         }
         listGoods({ barCode: form.value.barCode }).then(async (res) => {
           if (!value) {
@@ -142,6 +145,7 @@ const validate = async () => {
         const res = await addGoods(form.value);
         getResult(res, null, form.value);
       }
+      props.getList();
     }
   } catch (error) {
     console.log(error);

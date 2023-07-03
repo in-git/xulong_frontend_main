@@ -33,9 +33,10 @@
           :upload-array="uploadArray"
         />
         <a-popover trigger="click">
-          <a-button size="mini"><IconSettings /></a-button>
+          <a-button size="mini">列配置</a-button>
           <template #content>
             <a-transfer
+              @change="setColumns"
               :data="transferColumns"
               v-model:model-value="tagFiled.defaultField"
               :title="['已隐藏', '已显示']"
@@ -414,7 +415,16 @@ function editTag(tag: Tag) {
 
 const setColumns = () => {
   if (tagFiled.value.defaultField.length === 0) {
-    // tagFiled.value.defaultField = initFilter.value;
+    tagFiled.value.defaultField =  [
+          "index",
+          "tagCode",
+          "storeName",
+          "refreshTimes",
+          "resolutionDesc",
+          "centigrade",
+          "soc",
+          "optional",
+        ];
   }
 };
 
@@ -461,7 +471,6 @@ const resetQuery = () => {
   keyword.value = "";
   getList();
 };
-
 const sorterChange = (columnName: string, asc: string) => {
   query.value.isAsc = asc.replace("end", "");
   query.value.orderByColumn = camelToUnderline(columnName);
