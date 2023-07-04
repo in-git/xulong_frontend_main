@@ -9,7 +9,7 @@
       <a-form-item
         field="goodsName"
         :label="t['商品名称']"
-        :rules="{ required: true }"
+        :rules="{ required: true, message: '必填' }"
       >
         <a-input allow-clear v-model="form.goodsName" show-word-limit />
       </a-form-item>

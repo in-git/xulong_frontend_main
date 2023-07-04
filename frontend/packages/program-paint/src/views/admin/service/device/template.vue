@@ -102,10 +102,10 @@ const nextPage = () => {
 const selectItem = async (item: ITemplate) => {
   form.value.templateId = item.templateId;
 
-  if (!form.value.goodsId) {
-    Message.info(t.value["请选择商品"]);
-    return;
-  }
+  // if (!form.value.goodsId) {
+  //   Message.info(t.value["请选择商品"]);
+  //   return;
+  // }
   clickTplPreviewWithGoods({
     templateId: form.value.templateId,
     goodsId: form.value.goodsId,
@@ -133,7 +133,7 @@ const selectItem = async (item: ITemplate) => {
     column-gap: 10px;
     row-gap: 20px;
   }
-  @media screen and (max-width: 1480px) {
+  @media screen and (max-width: 1610px) {
     /* 样式代码 */
     .grid-list {
       grid-template-columns: 1fr;

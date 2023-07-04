@@ -51,6 +51,7 @@
 <script setup lang="ts">
 import { getUserProfile, login } from "@/api/service/user";
 import translate from "@/hook/useTranslate";
+import { setLang } from '@/i18n';
 import {
   clearToken,
   getToken,
@@ -106,6 +107,7 @@ const onFinish = async () => {
       setToken(result.data.token);
       const userInfo = await getUserProfile();
       setUserInfo(userInfo.data.user);
+      setLang(userInfo.data.user.lang);
       gotoHome();
     }
     loading.value = false;

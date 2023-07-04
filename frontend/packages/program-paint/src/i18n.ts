@@ -25,7 +25,7 @@ export async function setLang(lang: string) {
   const getLang = await axois.get(url);
   const { data } = getLang;
   const oldLang = getLanguage().value;
-  if (oldLang.local === lang) return;
+  if (oldLang.local === lang&&!!oldLang.message) return;
   setLanguage(lang, data);
   await updateLang(lang);
 

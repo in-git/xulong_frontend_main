@@ -52,16 +52,20 @@
       <a-row>
         <a-col>
           <a-space direction="vertical" fill>
+            <div>闪灯次数</div>
             <a-input-number
               v-model="lightConfig.times"
               :placeholder="t['闪灯次数']"
             ></a-input-number>
-            <a-select
-              v-model="lightConfig.color"
-              :options="lightColor"
-              :placeholder="t['颜色']"
-              :field-names="{ label: 'title' }"
-            ></a-select>
+            <div>
+              <div>闪灯颜色</div>
+              <a-select
+                v-model="lightConfig.color"
+                :options="lightColor"
+                :placeholder="t['颜色']"
+                :field-names="{ label: 'title' }"
+              ></a-select>
+            </div>
             <div>
               <a-button size="mini" type="primary" @click="sendLight">
                 {{ t["确定"] }}
@@ -145,7 +149,7 @@ const sendLight = () => {
     tags: [...props.selectedKeys],
   }).then((res) => {
     getResult(res, null, null);
-    flashModal.value=false
+    flashModal.value = false;
   });
 };
 </script>

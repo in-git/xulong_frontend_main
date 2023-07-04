@@ -78,7 +78,7 @@
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
       @page-size-change="pageSizeChange"
-      row-key="goodsId"
+      row-key="tagId"
       :pagination="{
         pageSize: query.pageSize,
         total: query.total,
@@ -174,18 +174,13 @@
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['价签尺寸']"
         >
-          <a-select
-            :disabled="!!form.tagCode && form.tagCode.length === 16"
-            :options="ratioList"
-            v-model="form.resolutionId"
-          ></a-select>
+          <a-select :options="ratioList" v-model="form.resolutionId"></a-select>
         </a-form-item>
         <!--  -->
         <a-form-item
           field="tagColor"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['价签颜色']"
-          :disabled="!!form.tagCode && form.tagCode.length === 16"
         >
           <a-select
             :options="deviceColorList"

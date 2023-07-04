@@ -15,8 +15,7 @@ export interface TableConfig {
   size: "mini" | "small" | "medium" | "large" | undefined;
   /* 是否显示表头 */
   showHeader: boolean;
-  /* 显示跳转页 */
-  showJumper: boolean;
+
   pagePosition: TablePagePosition;
   /* 分页配置 */
   pagination: PaginationProps;

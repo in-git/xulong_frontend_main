@@ -26,7 +26,7 @@ export const colorList = computed(() => {
 export const lightColor = computed(() => {
   return [
     {
-      title: t.value["白色"],
+      title: t.value["红色"],
       value: "0",
     },
     {

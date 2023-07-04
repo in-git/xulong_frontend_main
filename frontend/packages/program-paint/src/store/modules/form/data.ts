@@ -1,16 +1,15 @@
 export const tableConfigData = {
-  columnResizable: false,
-  showJumper: false,
+  columnResizable: true,
   /* 允许拖拽 */
   /* 是否显示边框 */
   bordered: {
     wrapper: false,
-    cell: false,
+    cell: true,
     headerCell: false,
     bodyCell: false,
   },
   /* 是否显示选中效果 */
-  hoverable: false,
+  hoverable: true,
 
   /* 固定宽高 */
   tableLayoutFixed: false,

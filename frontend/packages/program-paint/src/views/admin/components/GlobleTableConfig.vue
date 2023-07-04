@@ -87,15 +87,7 @@
       <a-tab-pane key="3" title="分页配置">
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
           <a-space direction="vertical" size="small">
-            <div class="flex align-center">
-              <div class="settings-title">分页位置</div>
-              <a-select
-                v-model="tableConfig.pagePosition"
-                :options="pagePositionList"
-                style="width: 120px"
-                size="mini"
-              ></a-select>
-            </div>
+
             <div class="flex align-center">
               <div class="settings-title">显示跳转</div>
               <a-switch
@@ -130,6 +122,15 @@
                 v-model="tableConfig.pagination.showMore"
                 :options="pagePositionList"
               ></a-switch>
+            </div>
+            <div class="flex align-center">
+              <div class="settings-title">分页位置</div>
+              <a-select
+                v-model="tableConfig.pagePosition"
+                :options="pagePositionList"
+                style="width: 120px"
+                size="mini"
+              ></a-select>
             </div>
             <a-divider margin="10px" />
             <div class="flex align-center">

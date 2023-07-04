@@ -125,7 +125,7 @@
       width="700px"
       :body-style="{ height: '600px' }"
     >
-      <a-tabs default-active-key="1" size="mini">
+      <a-tabs default-active-key="1" size="medium">
         <a-tab-pane key="1" :title="t['基础字段']">
           <static-form :getList="getList" />
         </a-tab-pane>

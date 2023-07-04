@@ -18,7 +18,7 @@
       </div>
       <div class="flex align-center">
         <a-popover trigger="click">
-          <a-button size="mini"><IconSettings /></a-button>
+          <a-button size="mini">列配置</a-button>
           <template #content>
             <a-transfer
               :data="transferColumns()"

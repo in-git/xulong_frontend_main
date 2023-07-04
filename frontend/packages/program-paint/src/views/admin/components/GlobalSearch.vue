@@ -62,6 +62,12 @@ const search = () => {
     right: 0;
     cursor: pointer;
     opacity: 0;
+    &:hover {
+      background-color: #333;
+    }
+    &:active {
+      background-color: #666;
+    }
   }
 }
 </style>

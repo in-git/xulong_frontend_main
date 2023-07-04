@@ -1,19 +1,22 @@
 <template>
   <div>
     <div class="p-16 flex justify-between tag-header">
-      <div class="text-14 text-bold flex gc-16 align-center ">
+      <div class="text-14 text-bold flex gc-16 align-center">
         <div>
           {{ t["列表"] }}
         </div>
+        <a-button @click="$emit('update:mode', !mode)" size="mini">
+          {{ t["表格"] }}
+        </a-button>
       </div>
       <div class="flex gc-4">
-        <tagFilterVue
+        <!-- <tagFilterVue
           @ok="getList"
           :ratio-list="ratioList"
           v-model:query="query"
-        />
+        /> -->
 
-        <a-input-search
+        <!-- <a-input-search
           size="mini"
           search-button
           @search="getList"
@@ -22,12 +25,14 @@
         />
         <a-button status="danger" @click="resetQuery" size="mini">
           <IconRefresh />
-        </a-button>
+        </a-button> -->
+        <GlobalSearch
+          v-model:keyword="query.tagCode"
+          :placeholder="t['请输入价签编码']"
+          @search="getList"
+        />
       </div>
       <div class="flex gc-4 align-center">
-        <a-button @click="$emit('update:mode', !mode)" size="mini">
-          {{ t['表格'] }}
-        </a-button>
         <a-button-group size="mini">
           <a-button @click="prePage">
             <IconLeft />
@@ -41,6 +46,7 @@
         </a-button-group>
       </div>
     </div>
+
     <div class="grid tag-container justify-around mt-16">
       <a-card
         hoverable
@@ -139,6 +145,7 @@ import { isOnline } from "@/data/system/status";
 import { listResolution } from "@/api/service/resolution/resolution";
 import { SelectOptionData } from "@arco-design/web-vue";
 import { IconCaretDown } from "@arco-design/web-vue/es/icon";
+import GlobalSearch from "../../components/GlobalSearch.vue";
 const ratioList = ref<Array<SelectOptionData>>([]);
 const t = translate("绑定下发");
 const showDispatchUI = ref(false);
