@@ -49,22 +49,6 @@
       </div>
     </div>
     <div class="flex flex-s">
-      <!-- <div class="flex align-center gc-4" style="width: 400px">
-        <a-input-search
-          v-model="query.tagCode"
-          @search="search"
-          search-button
-          :placeholder="t['请输入价签编码']"
-          size="mini"
-          :button-text="tc['搜索']"
-          @keydown.enter="search"
-        ></a-input-search>
-
-        <a-button size="mini" status="danger" @click="resetQuery">
-          {{ tc["重置"] }}
-        </a-button>
-      </div> -->
-
       <GlobalSearch
         v-model:keyword="query.tagCode"
         @search="search"
@@ -73,6 +57,8 @@
     </div>
     <a-divider></a-divider>
     <a-table
+      @filter-change="filterChange"
+      @sorter-change="sorterChange"
       :scroll="{ x: '100%', y: `${comTableConfig.height}px` }"
       :columns="columnsData"
       v-bind="comTableConfig"
@@ -363,7 +349,7 @@ const getHistory = (record: { tagCode: string }) => {
 const onError = (item: Tag) => {
   item.imgSrc = importAssets("image/error.png");
 };
-const { rowSelection, loading } = useTableConfig(columns);
+const { loading } = useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
 
 const mode = ref(true);

@@ -91,6 +91,7 @@ const langList = ref([] as Array<any>);
 const logout = () => {
   deleteUserInfo();
   router.push("/");
+  localStorage.setItem("lang","")
 };
 
 /**

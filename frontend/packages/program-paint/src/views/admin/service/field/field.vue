@@ -31,6 +31,7 @@
       @page-change="pageChange"
       :scroll="{ y: '720px' }"
       @page-size-change="pageSizeChange"
+      page-position="bottom"
       row-key="fieldId"
       :pagination="{
         pageSize: query.pageSize,

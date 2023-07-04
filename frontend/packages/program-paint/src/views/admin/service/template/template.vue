@@ -14,7 +14,6 @@
           @keydown.enter="search"
           @search="search"
           :button-text="t['搜索']"
-
           :placeholder="t['请输入模板名称']"
         ></a-input-search>
         <a-button size="mini" status="danger" @click="resetQuery">
@@ -29,6 +28,7 @@
       class="my-table"
       size="small"
       column-resizable
+      @filter-change="filterChange"
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="watchColumn"
@@ -242,11 +242,29 @@ const getList = () => {
   listTemplate(query.value).then((res) => {
     query.value.total = res.total;
     tableData.value = res.rows;
-    console.log(res.rows);
+    columns.map((item) => {
+      if (item.dataIndex === "resolutionDesc" && item.filterable) {
+        item.filterable.filter = null as any;
+        item.filterable.filters = ratioList.value.map((item: any) => {
+          return {
+            text: item.label,
+            value: item.value,
+          };
+        });
+      }
+    });
   });
 };
 const search = () => {
   query.value.pageNum = 1;
+  getList();
+};
+
+const filterChange = (dataIndex: string, filteredValues: string[]) => {
+  if (dataIndex === "resolutionDesc") {
+    dataIndex = "resolutionId";
+  }
+  query.value[dataIndex] = filteredValues[0];
   getList();
 };
 </script>

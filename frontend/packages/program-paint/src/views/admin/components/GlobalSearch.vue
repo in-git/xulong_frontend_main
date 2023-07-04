@@ -5,7 +5,6 @@
         v-model="keyword"
         v-focus
         :placeholder="placeholder"
-        @blur="search"
         @keydown.enter="search"
       />
       <!-- <a-button size="large" status="danger" @click="refresh">

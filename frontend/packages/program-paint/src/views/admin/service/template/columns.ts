@@ -27,6 +27,17 @@ export const columns: Array<TableColumnData> = [
   {
     title: "价签尺寸",
     dataIndex: "resolutionDesc",
+    filterable: {
+      filters: [],
+      filter: (value, record) => {
+        return record.resolutionDesc === value;
+      },
+      multiple: false,
+      triggerProps: {
+        showArrow: true,
+      },
+    },
+    width: 120,
   },
   // {
   //   title: "宽",
