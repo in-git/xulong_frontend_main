@@ -28,9 +28,8 @@
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
-
       @page-change="pageChange"
-      :scroll="{  y: '720px' }"
+      :scroll="{ y: '720px' }"
       @page-size-change="pageSizeChange"
       row-key="fieldId"
       :pagination="{

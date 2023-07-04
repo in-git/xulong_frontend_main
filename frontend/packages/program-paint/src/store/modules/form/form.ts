@@ -1,4 +1,5 @@
 import { defineStore } from "pinia";
+import { tableConfigData } from "./data";
 
 export const formStore = defineStore("form", {
   state: () => {
@@ -14,6 +15,7 @@ export const formStore = defineStore("form", {
           "soc",
           "optional",
         ],
+        tableConfig: tableConfigData,
       },
       goods: {
         defaultField: [
@@ -24,31 +26,7 @@ export const formStore = defineStore("form", {
           "barCode",
           "retailPrice",
         ],
-        tableConfig: {
-          columnResizable: false,
-          showJumper: false,
-          /* 允许拖拽 */
-          /* 是否显示边框 */
-          bordered: {
-            wrapper: false,
-            cell: false,
-            headerCell: false,
-            bodyCell: false,
-          },
-          /* 是否显示选中效果 */
-          hoverable: false,
-
-          /* 固定宽高 */
-          tableLayoutFixed: false,
-          /* 尺寸 */
-          size: "small" as any,
-          /* 是否显示表头 */
-          showHeader: true,
-          stripe:false,
-          /* 显示跳转页 */
-          pagination: {},
-          pagePosition: "bottom" as any,
-        },
+        tableConfig: tableConfigData,
       },
       queue: {
         defaultField: [

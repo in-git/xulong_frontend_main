@@ -13,17 +13,8 @@
         >
           编辑
         </a-button>
-
-        <a-divider :direction="'vertical'" />
-
-        <GlobalUpload
-          :download-array="downloadArray"
-          :upload-array="uploadArray"
-          url="/goods/goods/xlsx"
-        />
-
-        <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
+
       <div class="flex align-center gc-4">
         <a-popover
           trigger="click"
@@ -50,26 +41,35 @@
             />
           </template>
         </a-popover>
-
-        <a-input-search
-          size="mini"
-          search-button
-          v-model="query.goodsName"
-          @search="search"
-          @keydown.enter="search"
-          :button-text="tc['搜索']"
+        <a-divider direction="vertical" />
+        <GlobalUpload
+          :download-array="downloadArray"
+          :upload-array="uploadArray"
+          url="/goods/goods/xlsx"
         />
 
-        <a-button size="mini" status="danger" @click="refresh">
+        <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
+      </div>
+    </div>
+    <div class="flex flex-s">
+      <div class="flex search-input">
+        <input
+          v-model="query.goodsName"
+          v-focus
+          placeholder="请输入商品名"
+          @blur="search"
+          @keydown.enter="search"
+        />
+        <!-- <a-button size="large" status="danger" @click="refresh">
           {{ tc["重置"] }}
-        </a-button>
+        </a-button> -->
       </div>
     </div>
 
     <a-divider></a-divider>
 
     <a-table
-      :scroll="{ x: '100%', y: '720px' }"
+      :scroll="{ x: '100%', y: `${comTableConfig.height}px` }"
       :columns="columnsData"
       v-bind="comTableConfig"
       :page-position="comTableConfig.pagePosition"
@@ -79,14 +79,13 @@
         headerCell: comTableConfig.bordered.headerCell,
         cell: comTableConfig.bordered.cell,
       }"
-      class="my-table"
+      @row-dblclick="rowDblClick"
       :data="tableData"
       :row-selection="{
         showCheckedAll: true,
         type: 'checkbox',
         onlyCurrent: false,
       }"
-
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
       @page-size-change="pageSizeChange"
@@ -95,14 +94,13 @@
         pageSize: query.pageSize,
         total: query.total,
         current: query.pageNum,
-        showJumper: true,
-        showPageSize: true,
-        showTotal: true,
+        showJumper: comTableConfig.pagination.showJumper,
+        showPageSize: comTableConfig.pagination.showPageSize,
+        showTotal: comTableConfig.pagination.showTotal,
+        simple: comTableConfig.pagination.simple,
+        showMore: comTableConfig.pagination.showMore,
       }"
     >
-      <template #empty>
-        <a-empty> MAYBE NULL </a-empty>
-      </template>
       <template #index="{ rowIndex }">{{ rowIndex + 1 }}</template>
       <template #goodsPhoto="{ record }">
         <div style="height: 60px">
@@ -165,7 +163,7 @@ import {
 
 import GlobleTableConfig from "@/views/admin/components/GlobleTableConfig.vue";
 import { Goods } from "@/api/service/goods/types";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
+import translate from "@/hook/useTranslate";
 import StaticForm from "./static-form.vue";
 import ExtendsForm from "./extends-form.vue";
 import { form, fileList } from "./form";
@@ -174,11 +172,8 @@ import GlobalUpload from "../../components/GlobalUpload.vue";
 import { useEventBus } from "@vueuse/core";
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 import { getColumns } from "../../utils/form";
+
 const bus = useEventBus<string>("submit");
-
-// const initFilter = ["optional", "index", "goodsName", "storeName", "barCode"];
-// const filter = ref(initFilter);
-
 const t = translate("商品信息");
 const tc = translate("公共模块");
 const { selectedKeys } = useTableConfig([]);
@@ -200,6 +195,7 @@ function getList() {
     query.value.total = res.total;
   });
 }
+
 const downloadArray = [
   {
     text: t.value["商品新增模版"],
@@ -301,6 +297,15 @@ const setColumns = () => {
     ];
   }
 };
+/**
+ * todo: 双击行编辑
+ *
+ * */
+const rowDblClick = (record: Goods) => {
+  console.log("run");
+
+  editItem(record);
+};
 const filed = computed(() => {
   return getGoodsTableConfig();
 });
@@ -340,3 +345,20 @@ const pageSizeChange = (size: number) => {
   getList();
 };
 </script>
+<style scoped lang="scss">
+.search-input {
+  width: 400px;
+  input {
+    width: 300px;
+    border: 2px solid #111;
+    border-radius: 20px;
+    text-align: center;
+    color: #333;
+    line-height: 36px;
+  }
+  button {
+    border: none;
+    width: 60px;
+  }
+}
+</style>

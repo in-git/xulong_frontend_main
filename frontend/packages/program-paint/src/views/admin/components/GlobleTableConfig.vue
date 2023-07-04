@@ -1,38 +1,19 @@
 <template>
   <div>
-    <a-card
-      title="表配置"
-      :bordered="false"
-      style="width: 350px"
-      :body-style="{ padding: '0' }"
-    >
-      <a-collapse
-        :default-active-key="['1', '2', '3']"
-        destroy-on-hide
-        class="mt-8"
-      >
-        <a-collapse-item header="基本配置" key="1">
+    <a-tabs default-active-key="2" style="width: 350px">
+      <a-tab-pane key="1" title="基本配置">
+        <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
           <a-space fill direction="vertical" size="small">
             <div class="flex align-center">
               <div class="settings-title">斑马线</div>
-              <a-switch
-                size="small"
-                v-model="tableConfig.stripe"
-              ></a-switch>
-            </div>
-
-            <div class="flex align-center">
-              <div class="settings-title">允许拖拽</div>
-              <a-switch
-                size="small"
-                v-model="tableConfig.columnResizable"
-              ></a-switch>
+              <a-switch size="small" v-model="tableConfig.stripe"></a-switch>
             </div>
 
             <div class="flex align-center">
               <div class="settings-title">鼠标滑过</div>
               <a-switch size="small" v-model="tableConfig.hoverable"></a-switch>
             </div>
+
             <div class="flex align-center">
               <div class="settings-title">显示表头</div>
               <a-switch
@@ -40,6 +21,7 @@
                 v-model="tableConfig.showHeader"
               ></a-switch>
             </div>
+
             <div class="flex align-center">
               <div class="settings-title">尺寸</div>
               <a-radio-group
@@ -53,46 +35,115 @@
                 <a-radio value="large">最大</a-radio>
               </a-radio-group>
             </div>
+
+            <div class="flex align-center">
+              <div class="settings-title">表格高度</div>
+              <a-input-number
+                size="mini"
+                style="width: 120px;"
+                v-model="tableConfig.height"
+              ></a-input-number>
+            </div>
           </a-space>
-        </a-collapse-item>
+        </a-card>
+      </a-tab-pane>
+      <a-tab-pane key="2" title="边框配置">
+        <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
+          <a-space fill direction="vertical" size="small">
+            <div class="flex align-center">
+              <div class="settings-title">内边框</div>
+              <a-switch
+                size="small"
+                v-model="tableConfig.bordered.cell"
+              ></a-switch>
+            </div>
+            <div class="flex align-center">
+              <div class="settings-title">外边框</div>
+              <a-switch
+                size="small"
+                v-model="tableConfig.bordered.wrapper"
+              ></a-switch>
+            </div>
+            <div class="flex align-center">
+              <div class="settings-title">表头边框</div>
+              <a-switch
+                size="small"
+                v-model="tableConfig.bordered.headerCell"
+              ></a-switch>
+            </div>
 
-        <!--  边框配置 -->
-        <a-collapse-item header="边框配置" key="2">
-          <div class="flex align-center">
-            <div class="settings-title">内边框</div>
-            <a-switch
-              size="small"
-              v-model="tableConfig.bordered.cell"
-            ></a-switch>
-          </div>
-          <div class="flex align-center">
-            <div class="settings-title">外边框</div>
-            <a-switch
-              size="small"
-              v-model="tableConfig.bordered.wrapper"
-            ></a-switch>
-          </div>
-          <div class="flex align-center">
-            <div class="settings-title">表头边框</div>
-            <a-switch
-              size="small"
-              v-model="tableConfig.bordered.headerCell"
-            ></a-switch>
-          </div>
-        </a-collapse-item>
+            <a-divider margin="10px"></a-divider>
 
-        <!-- 分页配置 -->
-        <a-collapse-item header="分页配置" key="3">
-          <div class="flex align-center">
-            <div class="settings-title">分页位置</div>
-            <a-select
-              v-model="tableConfig.pagePosition"
-              :options="pagePositionList"
-            ></a-select>
-          </div>
-        </a-collapse-item>
-      </a-collapse>
-    </a-card>
+            <div class="flex align-center">
+              <div class="settings-title">允许拖拽</div>
+              <a-switch
+                size="small"
+                v-model="tableConfig.columnResizable"
+              ></a-switch>
+            </div>
+          </a-space>
+        </a-card>
+      </a-tab-pane>
+      <a-tab-pane key="3" title="分页配置">
+        <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
+          <a-space direction="vertical" size="small">
+            <div class="flex align-center">
+              <div class="settings-title">分页位置</div>
+              <a-select
+                v-model="tableConfig.pagePosition"
+                :options="pagePositionList"
+                style="width: 120px"
+                size="mini"
+              ></a-select>
+            </div>
+            <div class="flex align-center">
+              <div class="settings-title">显示跳转</div>
+              <a-switch
+                size="small"
+                v-model="tableConfig.pagination.showJumper"
+                :options="pagePositionList"
+              ></a-switch>
+            </div>
+
+            <div class="flex align-center">
+              <div class="settings-title">分页大小</div>
+              <a-switch
+                size="small"
+                v-model="tableConfig.pagination.showPageSize"
+                :options="pagePositionList"
+              ></a-switch>
+            </div>
+
+            <div class="flex align-center">
+              <div class="settings-title">显示总数</div>
+              <a-switch
+                size="small"
+                v-model="tableConfig.pagination.showTotal"
+                :options="pagePositionList"
+              ></a-switch>
+            </div>
+
+            <div class="flex align-center">
+              <div class="settings-title">显示更多</div>
+              <a-switch
+                size="small"
+                v-model="tableConfig.pagination.showMore"
+                :options="pagePositionList"
+              ></a-switch>
+            </div>
+            <a-divider margin="10px" />
+            <div class="flex align-center">
+              <div class="settings-title">简约</div>
+              <a-switch
+                size="small"
+                v-model="tableConfig.pagination.simple"
+                :options="pagePositionList"
+              ></a-switch>
+            </div>
+          </a-space>
+        </a-card>
+      </a-tab-pane>
+    </a-tabs>
   </div>
 </template>
 
@@ -116,8 +167,8 @@ const pagePositionList = [
     value: "bottom",
   },
   {
-    label: "右上",
-    value: "tr",
+    label: "左下",
+    value: "bl",
   },
   {
     label: "上方",

@@ -6,8 +6,50 @@
           {{ t["新增"] }}
         </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
+
+        <a-button @click="mode = !mode" size="mini">
+          {{ t["卡片"] }}
+        </a-button>
       </div>
-      <div class="flex align-center gc-4">
+
+      <div class="flex gc-4">
+        <a-popover
+          trigger="click"
+          position="bottom"
+          :arrow-style="{ display: 'none' }"
+          content-class="p-8"
+        >
+          <a-button size="mini">表配置</a-button>
+          <template #content>
+            <GlobleTableConfig
+              :table-config="getTagTableConfig().tableConfig"
+            ></GlobleTableConfig>
+          </template>
+        </a-popover>
+
+        <a-popover trigger="click">
+          <a-button size="mini">列配置</a-button>
+          <template #content>
+            <a-transfer
+              @change="setColumns"
+              :data="transferColumns"
+              v-model:model-value="tagTableConfig.defaultField"
+              :title="['已隐藏', '已显示']"
+            />
+          </template>
+        </a-popover>
+
+        <GlobalUpload
+          url="/priceTag/priceTag/xlsx"
+          :download-array="downloadArray"
+          :upload-array="uploadArray"
+        />
+
+        <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
+      </div>
+    </div>
+    <div class="flex flex-s">
+      <!-- <div class="flex align-center gc-4" style="width: 400px">
         <a-input-search
           v-model="query.tagCode"
           @search="search"
@@ -21,55 +63,52 @@
         <a-button size="mini" status="danger" @click="resetQuery">
           {{ tc["重置"] }}
         </a-button>
-      </div>
-      <div class="flex gc-4">
-        <a-button @click="mode = !mode" size="mini">
-          {{ t["卡片"] }}
-        </a-button>
+      </div> -->
 
-        <GlobalUpload
-          url="/priceTag/priceTag/xlsx"
-          :download-array="downloadArray"
-          :upload-array="uploadArray"
+      <div class="flex search-input">
+        <input
+          v-model="query.tagCode"
+          v-focus
+          :placeholder="t['请输入价签编码']"
+          @blur="search"
+          @keydown.enter="search"
         />
-        <a-popover trigger="click">
-          <a-button size="mini">列配置</a-button>
-          <template #content>
-            <a-transfer
-              @change="setColumns"
-              :data="transferColumns"
-              v-model:model-value="tagFiled.defaultField"
-              :title="['已隐藏', '已显示']"
-            />
-          </template>
-        </a-popover>
-        <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
+        <!-- <a-button size="large" status="danger" @click="refresh">
+          {{ tc["重置"] }}
+        </a-button> -->
       </div>
     </div>
     <a-divider></a-divider>
     <a-table
-      class="my-table"
-      :scroll="{ x: '100%', y: '720px' }"
-      :bordered="{ cell: true }"
-      :columns="columnsWithFilter"
+      :scroll="{ x: '100%', y: `${comTableConfig.height}px` }"
+      :columns="columnsData"
+      v-bind="comTableConfig"
+      :page-position="comTableConfig.pagePosition"
+      :bordered="{
+        bodyCell: comTableConfig.bordered.bodyCell,
+        wrapper: comTableConfig.bordered.wrapper,
+        headerCell: comTableConfig.bordered.headerCell,
+        cell: comTableConfig.bordered.cell,
+      }"
       :data="tableData"
-      :row-selection="rowSelection"
+      :row-selection="{
+        showCheckedAll: true,
+        type: 'checkbox',
+        onlyCurrent: false,
+      }"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
-      page-position="bottom"
-      :loading="loading"
-      row-key="tagId"
       @page-size-change="pageSizeChange"
-      size="small"
-      @filter-change="filterChange"
-      @sorter-change="sorterChange"
+      row-key="goodsId"
       :pagination="{
         pageSize: query.pageSize,
         total: query.total,
         current: query.pageNum,
-        showJumper: true,
-        showPageSize: true,
-        showTotal: true,
+        showJumper: comTableConfig.pagination.showJumper,
+        showPageSize: comTableConfig.pagination.showPageSize,
+        showTotal: comTableConfig.pagination.showTotal,
+        simple: comTableConfig.pagination.simple,
+        showMore: comTableConfig.pagination.showMore,
       }"
     >
       <template #index="{ rowIndex }">
@@ -274,11 +313,12 @@ import Device from "../device/device.vue";
 import GlobalUpload from "../../components/GlobalUpload.vue";
 import { getTagTableConfig } from "@/store/modules/form/form.utils";
 import { getColumns } from "../../utils/form";
+import GlobleTableConfig from "../../components/GlobleTableConfig.vue";
 const t = translate("价签管理");
 const tc = translate("公共模块");
 
-const columnsWithFilter = ref<TableColumnData[]>([]);
-const tagFiled = computed(() => {
+const columnsData = ref<TableColumnData[]>([]);
+const tagTableConfig = computed(() => {
   return getTagTableConfig();
 });
 const selectedKeys = ref([]);
@@ -291,6 +331,10 @@ const historyModal = ref({
   id: "",
 });
 const showDispatch = ref(false);
+
+const comTableConfig = computed(() => {
+  return getTagTableConfig().tableConfig;
+});
 /**
  * todo: 解绑商品
  *
@@ -388,7 +432,6 @@ async function getList() {
   query.value.total = result.total;
   loading.value = false;
 
-
   columns.map((item) => {
     if (item.dataIndex === "resolutionDesc" && item.filterable) {
       item.filterable.filter = null as any;
@@ -402,20 +445,20 @@ async function getList() {
   });
 }
 const setColumnsData = () => {
-  columnsWithFilter.value = getColumns(columns).filter((item) => {
+  columnsData.value = getColumns(columns).filter((item) => {
     item.title = t.value[item.title as string];
     item.align = "center";
     if (!item.width) item.width = 120;
     item.slotName = item.dataIndex;
     return (
-      Object.values(tagFiled.value.defaultField).findIndex(
+      Object.values(tagTableConfig.value.defaultField).findIndex(
         (e) => e === item.dataIndex
       ) > -1
     );
   });
 };
 watch(
-  tagFiled,
+  tagTableConfig,
   () => {
     setColumnsData();
   },
@@ -437,8 +480,8 @@ function editTag(tag: Tag) {
 }
 
 const setColumns = () => {
-  if (tagFiled.value.defaultField.length === 0) {
-    tagFiled.value.defaultField = [
+  if (tagTableConfig.value.defaultField.length === 0) {
+    tagTableConfig.value.defaultField = [
       "index",
       "tagCode",
       "storeName",
@@ -542,5 +585,21 @@ const copy = (text: string) => {
 .highlight {
   background-color: #fc0000;
   color: white;
+}
+
+.search-input {
+  width: 400px;
+  input {
+    width: 300px;
+    border: 2px solid #111;
+    border-radius: 20px;
+    text-align: center;
+    color: #333;
+    line-height: 36px;
+  }
+  button {
+    border: none;
+    width: 60px;
+  }
 }
 </style>
