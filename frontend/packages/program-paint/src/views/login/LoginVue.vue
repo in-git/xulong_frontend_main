@@ -59,7 +59,7 @@ import {
 } from "@/store/modules/user/utils";
 import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
-import { onMounted, reactive } from "vue";
+import { onMounted } from "vue";
 import { useRouter } from "vue-router";
 
 const t = translate("系统主页");

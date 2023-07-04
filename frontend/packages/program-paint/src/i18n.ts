@@ -4,7 +4,6 @@ import { updateLang } from "./api/service/user";
 const host = import.meta.env.VITE_BASEURL;
 /* 获取语言列表 */
 export async function getLangList() {
-
   const mapUrl = `${host}/profile/language/language.json`;
   const langConfig = await axois.get<any>(mapUrl);
   const { version: newVersion, data } = langConfig.data;
@@ -15,7 +14,7 @@ export async function getLangList() {
 
   if (newVersion !== version) {
     lang.version = newVersion;
-    if(!version)return data
+    if (!version) return data;
     setLanguage(lang.local, null);
   }
   return data;
@@ -25,7 +24,10 @@ export async function setLang(lang: string) {
   const url = `${host}/profile/language/${lang}.json`;
   const getLang = await axois.get(url);
   const { data } = getLang;
+  const oldLang = getLanguage().value;
+  if (oldLang.local === lang) return;
   setLanguage(lang, data);
   await updateLang(lang);
+
   window.location.reload();
 }

@@ -1,6 +1,7 @@
 import { IResponse } from "./../../interface/http/IAxios";
 import http from "../config/http";
 import { updateFile } from "./utils";
+import { IUser } from "./user/types";
 // 登录方法
 export function login(username: string, password: string) {
   const data = {
@@ -16,7 +17,7 @@ export function login(username: string, password: string) {
   });
 }
 
-export function getUserProfile() {
+export function getUserProfile(): Promise<IResponse<any>> {
   return http.request({
     url: "/system/user/profile",
     method: "get",
@@ -33,16 +34,16 @@ export function updateUserProfile(data: any) {
 }
 
 // 用户密码重置
-export function updateUserPwd(oldPassword:string, newPassword:string) {
+export function updateUserPwd(oldPassword: string, newPassword: string) {
   const data = {
     oldPassword,
-    newPassword
-  }
+    newPassword,
+  };
   return http.request({
-    url: '/system/user/profile/updatePwd',
-    method: 'put',
-    params: data
-  })
+    url: "/system/user/profile/updatePwd",
+    method: "put",
+    params: data,
+  });
 }
 // 用户头像上传
 export function uploadAvatar(data: File): Promise<IResponse<any>> {
@@ -52,7 +53,7 @@ export function uploadAvatar(data: File): Promise<IResponse<any>> {
     });
   });
 }
-export const updateLang = (lang:string) => {
+export const updateLang = (lang: string) => {
   return http.request({
     url: "v2/sys/api/lang/" + lang,
   });

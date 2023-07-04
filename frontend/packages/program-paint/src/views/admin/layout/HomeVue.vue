@@ -54,6 +54,9 @@ import HeaderRight from "./components/HeaderRight.vue";
 import { onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import translate from "@/hook/useTranslate";
+import { getUserProfile } from "@/api/service/user";
+import { setLang } from "@/i18n";
+import { setUserInfo } from "@/store/modules/user/utils";
 const t = translate("菜单");
 const route = useRoute();
 const router = useRouter();
@@ -64,6 +67,17 @@ const collapsed = ref(true);
 const localComponents: Record<string, any> = import.meta.glob(
   "../service/**/*.vue"
 );
+
+/**
+ * todo: 初始化语言
+ *
+ * */
+const initLang = async () => {
+  const userInfo = await getUserProfile();
+  const { lang } = userInfo.data.user;
+  setUserInfo(userInfo.data.user);
+  setLang(lang);
+};
 
 let components: any = {};
 Object.keys(localComponents).forEach((key) => {
@@ -80,6 +94,7 @@ Object.keys(localComponents).forEach((key) => {
 });
 
 onMounted(() => {
+  initLang();
   const componentName: string = route.query.module as string;
   if (!componentName) {
     router.push("/home?module=home");
