@@ -65,18 +65,11 @@
         </a-button>
       </div> -->
 
-      <div class="flex search-input">
-        <input
-          v-model="query.tagCode"
-          v-focus
-          :placeholder="t['请输入价签编码']"
-          @blur="search"
-          @keydown.enter="search"
-        />
-        <!-- <a-button size="large" status="danger" @click="refresh">
-          {{ tc["重置"] }}
-        </a-button> -->
-      </div>
+      <GlobalSearch
+        v-model:keyword="query.tagCode"
+        @search="search"
+        :placeholder="t['请输入价签编码']"
+      />
     </div>
     <a-divider></a-divider>
     <a-table
@@ -314,6 +307,7 @@ import GlobalUpload from "../../components/GlobalUpload.vue";
 import { getTagTableConfig } from "@/store/modules/form/form.utils";
 import { getColumns } from "../../utils/form";
 import GlobleTableConfig from "../../components/GlobleTableConfig.vue";
+import GlobalSearch from "../../components/GlobalSearch.vue";
 const t = translate("价签管理");
 const tc = translate("公共模块");
 

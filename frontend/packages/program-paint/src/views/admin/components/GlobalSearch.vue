@@ -1,54 +1,68 @@
 <template>
-  <div class="flex">
-    <a-input-group>
-      <a-select
-        :options="options"
-        :style="{ width: '140px' }"
+  <div class="flex flex-s">
+    <div class="flex search-input">
+      <input
         v-model="keyword"
-        @change="setKeyword"
-      />
-      <a-input-search
-        @search="search"
-        search-button
-        v-model="inputValue"
+        v-focus
+        :placeholder="placeholder"
+        @blur="search"
         @keydown.enter="search"
-      >
-      </a-input-search>
-    </a-input-group>
+      />
+      <!-- <a-button size="large" status="danger" @click="refresh">
+          {{ tc["重置"] }}
+        </a-button> -->
+      <div class="search-button text-white flex flex-s" @click="search">
+        <IconSearch :size="16" />
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted } from "vue";
+import { onMounted, watch } from "vue";
 import { ref } from "vue";
 
-const emit = defineEmits(["update:query", "ok"]);
-const props = defineProps<{
-  /* 传递待搜索的选项 */
-  options: any[];
-  query: any;
-}>();
-/**
- * todo: 设置关键字
- *
- * */
-const queryConfig = ref();
-const setKeyword = () => {
+const emit = defineEmits(["search", "update:keyword"]);
 
-};
 const keyword = ref();
-const inputValue = ref();
-onMounted(() => {
-  queryConfig.value = props.query;
-  keyword.value = props.query.keyword;
-});
+const props = defineProps<{
+  keyword: any;
+  placeholder: string;
+}>();
+
 const search = () => {
-  for (const key in props.options) {
-    const _key: any = props.options[key].value;
-    queryConfig.value[_key] = "";
-  }
-  queryConfig.value[keyword.value] = inputValue.value;
-  emit("ok", queryConfig.value);
-  emit("update:query", queryConfig.value);
+  emit("update:keyword", keyword.value);
+  emit("search", keyword.value);
 };
 </script>
+
+<style scoped lang="scss">
+.search-input {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  &:hover {
+    .search-button {
+      opacity: 1;
+    }
+  }
+  input {
+    width: 300px;
+    border: 2px solid #111;
+    border-radius: 20px;
+    text-align: center;
+    color: #333;
+    line-height: 36px;
+  }
+
+  .search-button {
+    position: absolute;
+    width: 42px;
+    height: 100%;
+    background-color: #111;
+    right: 0;
+    cursor: pointer;
+    opacity: 0;
+  }
+}
+</style>

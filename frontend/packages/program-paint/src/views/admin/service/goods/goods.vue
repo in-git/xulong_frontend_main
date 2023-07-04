@@ -51,20 +51,11 @@
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
-    <div class="flex flex-s">
-      <div class="flex search-input">
-        <input
-          v-model="query.goodsName"
-          v-focus
-          placeholder="请输入商品名"
-          @blur="search"
-          @keydown.enter="search"
-        />
-        <!-- <a-button size="large" status="danger" @click="refresh">
-          {{ tc["重置"] }}
-        </a-button> -->
-      </div>
-    </div>
+    <GlobalSearch
+      v-model:keyword="query.goodsName"
+      @search="search"
+      placeholder="请输入商品名称"
+    />
 
     <a-divider></a-divider>
 
@@ -72,6 +63,7 @@
       :scroll="{ x: '100%', y: `${comTableConfig.height}px` }"
       :columns="columnsData"
       v-bind="comTableConfig"
+      :loading="tableLoading"
       :page-position="comTableConfig.pagePosition"
       :bordered="{
         bodyCell: comTableConfig.bordered.bodyCell,
@@ -172,10 +164,13 @@ import GlobalUpload from "../../components/GlobalUpload.vue";
 import { useEventBus } from "@vueuse/core";
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 import { getColumns } from "../../utils/form";
+import GlobalSearch from "../../components/GlobalSearch.vue";
 
 const bus = useEventBus<string>("submit");
 const t = translate("商品信息");
 const tc = translate("公共模块");
+
+const tableLoading = ref(false);
 const { selectedKeys } = useTableConfig([]);
 const tableData = ref([] as Array<Goods>);
 const query = ref({
@@ -188,12 +183,16 @@ const query = ref({
 });
 
 function getList() {
+  tableLoading.value = true;
   listGoods({
     ...query.value,
   }).then((res) => {
     tableData.value = res.rows;
     query.value.total = res.total;
-  });
+    tableLoading.value=false
+  }).catch(()=>{
+    tableLoading.value=false
+  })
 }
 
 const downloadArray = [
