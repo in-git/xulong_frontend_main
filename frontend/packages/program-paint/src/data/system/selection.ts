@@ -75,11 +75,11 @@ export const decorationList = ref([
   //     value: "underline dotted",
   // },
   {
-    title: "line-through",
+    title: "中划线",
     value: "line-through",
   },
   {
-    title: "underline",
+    title: "下划线",
     value: "underline",
   },
   // {
@@ -87,7 +87,7 @@ export const decorationList = ref([
   //     value: "underline wavy",
   // },
   {
-    title: "none",
+    title: "无",
     value: "none",
   },
 ]);
@@ -97,11 +97,11 @@ export const decorationList = ref([
  * */
 export const fontStyleList = ref([
   {
-    title: "italic",
+    title: "倾斜",
     value: "italic",
   },
   {
-    title: "normal",
+    title: "普通",
     value: "normal",
   },
 ]);
@@ -203,15 +203,15 @@ export const verticalAlignList = ref([
 
 export const whiteSpaceList = ref([
   {
-    title: "normal",
+    title: "普通",
     value: "normal",
   },
   {
-    title: "nowrap",
+    title: "不换行",
     value: "nowrap",
   },
   {
-    title: "pre",
+    title: "原始格式",
     value: "pre",
   },
 ]);

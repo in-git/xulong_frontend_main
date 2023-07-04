@@ -88,9 +88,9 @@
     </div>
     <a-divider :direction="'vertical'"></a-divider>
     <x-list-item class="px-16 flex justify-between align-center">
-      <!-- <a-button size="mini" primary @click="openTextConfig">
+      <a-button size="mini" primary @click="openTextConfig">
         {{ t["高级配置"] }}
-      </a-button> -->
+      </a-button>
       <a-button size="mini" @click="textCheckout">
         {{ t["自动宽高"] }}
       </a-button>
@@ -100,7 +100,6 @@
 
 <script setup lang="ts">
 import { textPlugin } from "@/plugins/text-advance";
-import { colorList } from "@/data/system/selection";
 import { currentShape } from "@/data/bus/shapes";
 import { getTextDomRect } from "@/utils/dom.utils";
 import TextPosition from "./TextPosition.vue";
