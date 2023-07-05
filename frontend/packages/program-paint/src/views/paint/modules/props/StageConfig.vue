@@ -110,7 +110,7 @@
       </x-list-item>
     </x-collapse>
 
-    <a-modal
+    <!-- <a-modal
       v-model:visible="modal.visiable"
       @ok="clear"
       :title="t['警告']"
@@ -118,7 +118,7 @@
       :cancel-text="t['取消']"
     >
       {{ t["将会清空画布"] }}
-    </a-modal>
+    </a-modal> -->
   </div>
 </template>
 
@@ -157,19 +157,10 @@ watch(stageConfig.value, () => {
  *
  * */
 const selectResolution = (id: any) => {
-  clear();
-  // modal.value.visiable = true;
-  modal.value.id = id;
-};
-/**
- * todo:
- *
- * */
-const clear = () => {
   shapeList.value = [];
   propMode.value = true;
   const res = resolutionlist.value.find((e) => {
-    if (e.resolutionId === modal.value.id) {
+    if (e.resolutionId === id) {
       return e;
     }
   });
@@ -178,4 +169,9 @@ const clear = () => {
     setStageSize(width, height, Number(scale));
   }
 };
+/**
+ * todo:
+ *
+ * */
+const selectItem = () => {};
 </script>

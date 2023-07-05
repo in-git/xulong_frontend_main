@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-tabs default-active-key="2" style="width: 450px">
+    <a-tabs default-active-key="2" style="width: 350px">
       <a-tab-pane key="1" :title="t['基本配置']">
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
           <a-space fill direction="vertical" size="small">
@@ -24,16 +24,14 @@
 
             <div class="flex align-center">
               <div class="settings-title">{{ t["尺寸"] }}</div>
-              <a-radio-group
+              <a-select
                 type="button"
                 size="mini"
+                style="width: 120px"
                 v-model="tableConfig.size"
+                :options="sizeOption"
               >
-                <a-radio value="mini">{{ t["迷你"] }}</a-radio>
-                <a-radio value="small">{{ t["小"] }}</a-radio>
-                <a-radio value="medium">{{ t["中"] }}</a-radio>
-                <a-radio value="large">{{ t["大"] }}</a-radio>
-              </a-radio-group>
+              </a-select>
             </div>
 
             <div class="flex align-center">
@@ -173,7 +171,7 @@ const pagePositionList = [
     value: "bl",
   },
   {
-    label: t.value["上方"],
+    label: t.value["上面"],
     value: "top",
   },
   {
@@ -183,6 +181,25 @@ const pagePositionList = [
   {
     label: t.value["右上"],
     value: "tr",
+  },
+];
+
+const sizeOption = [
+  {
+    label: t.value["迷你"],
+    value: "mini",
+  },
+  {
+    label: t.value["小"],
+    value: "small",
+  },
+  {
+    label: t.value["中"],
+    value: "medium",
+  },
+  {
+    label: t.value["大"],
+    value: "large",
   },
 ];
 </script>
