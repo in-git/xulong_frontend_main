@@ -22,7 +22,6 @@ const props = defineProps<{
 }>();
 const currentValue = ref();
 const selectItem = (item: any) => {
-  console.log(item);
   currentValue.value = item.value;
   emits("update:modelValue", item.value);
   emits("change", item.value);

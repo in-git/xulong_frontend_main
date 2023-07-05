@@ -11,7 +11,7 @@
 <script setup lang="ts">
 import { colorList } from "@/data/system/selection";
 import { onMounted, onUpdated, ref, watch } from "vue";
-const emits = defineEmits(["update:modelValue"]);
+const emits = defineEmits(["update:modelValue", "change"]);
 const props = defineProps<{
   modelValue: string;
 }>();
@@ -28,6 +28,7 @@ watch(
 );
 const selectItem = (item: any) => {
   currentValue.value = item.value;
+  emits("change",item.value);
   emits("update:modelValue", item.value);
 };
 </script>

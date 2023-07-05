@@ -22,11 +22,19 @@
         </a-space>
         <a-space class="flex justify-between px-16" fill>
           <div class="text-12 text-999 text-nowrap">{{ t["背景颜色"] }}</div>
-          <color-picker style="width: 120px" v-model="currentShape.bgcolor"></color-picker>
+          <color-picker
+            style="width: 120px"
+            @change="setbackgroundColor"
+            v-model="currentShape.bgcolor"
+          ></color-picker>
         </a-space>
         <a-space class="flex justify-between px-16" fill>
           <div class="text-12 text-999 text-nowrap">{{ t["线条颜色"] }}</div>
-          <color-picker style="width: 120px" v-model="currentShape.textColor"></color-picker>
+          <color-picker
+            style="width: 120px"
+            @change="setLineColor"
+            v-model="currentShape.textColor"
+          ></color-picker>
         </a-space>
       </a-space>
     </x-collapse>

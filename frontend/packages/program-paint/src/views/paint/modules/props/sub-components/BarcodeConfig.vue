@@ -20,6 +20,7 @@
         <div class="qrcode-text flex justify-between">
           <div class="text-999 text-12">{{ t["背景颜色"] }}</div>
           <color-picker
+            @change="setBackgroundColor"
             v-model="currentShape.bgcolor"
             style="width: 120px"
           ></color-picker>
@@ -30,6 +31,7 @@
         <div class="qrcode-text flex justify-between">
           <div class="text-999 text-12">{{ t["线条颜色"] }}</div>
           <color-picker
+            @change="changeTextColor"
             v-model="currentShape.textColor"
             style="width: 120px"
           ></color-picker>
