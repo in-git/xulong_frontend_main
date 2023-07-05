@@ -93,7 +93,11 @@ public class SuccessHandlerAspect {
                 for (Field field : fields) {
                     String string = (String) field.get(record);
                     if (string == null) continue;
-                    field.set(record, StrUtils.preUrlReplace(baseUrl, string));
+                    if (string.length() == 0 || "#".equals(string)) {
+                        field.set(record, null);
+                    } else {
+                        field.set(record, StrUtils.preUrlReplace(baseUrl, string));
+                    }
                 }
             }
         }
@@ -190,7 +194,11 @@ public class SuccessHandlerAspect {
                 if (field.isAnnotationPresent(ResourceURL.class)) {
                     String string = (String) field.get(args[0]);
                     if (string == null) continue;
-                    field.set(args[0], StrUtils.preUrlReplace("", string));
+                    if (string.length() == 0 || "#".equals(string)) {
+                        field.set(args[0], null);
+                    } else {
+                        field.set(args[0], StrUtils.preUrlReplace("", string));
+                    }
                 }
             }
             ajax.put("code", HttpStatus.OK.value());
