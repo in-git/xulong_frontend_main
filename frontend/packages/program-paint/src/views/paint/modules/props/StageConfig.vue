@@ -1,5 +1,35 @@
 <template>
   <div>
+    <x-collapse :title="t['硬件配置']" expand class="px-16">
+      <a-space fill direction="vertical">
+        <a-space class="flex justify-between align-top" fill>
+          <div class="text-12 text-999">{{ t["设备颜色"] }}</div>
+          <list-horizontal
+            v-model="stageConfig.deviceColor"
+            :list="deviceColorList"
+          ></list-horizontal>
+        </a-space>
+        <!-- 选择尺寸 -->
+        <a-space class="flex justify-between align-top" fill>
+          <div class="text-12 text-999">{{ t["选择尺寸"] }}</div>
+          <list-horizontal
+            v-model="stageConfig.resolutionId"
+            @change="selectResolution"
+            :list="resolutionlist"
+            model
+          ></list-horizontal>
+          <!-- <a-select
+            v-model="stageConfig.resolutionId"
+            size="mini"
+            :options="resolutionlist"
+            style="width: 140px"
+            :field-names="{ label: 'title' }"
+            @change="selectResolution"
+          >
+          </a-select> -->
+        </a-space>
+      </a-space>
+    </x-collapse>
     <!-- 对画布的配置 -->
     <x-collapse expand :title="t['画布配置']" class="px-16">
       <a-space fill direction="vertical" class="mt-8" size="medium">
@@ -16,7 +46,7 @@
               </template>
             </a-input-number>
             <a-input-number
-            style="width: 140px"
+              style="width: 140px"
               :disabled="!stageConfig.customSize"
               size="mini"
               v-model="stageConfig.h"
@@ -80,30 +110,6 @@
       </x-list-item>
     </x-collapse>
 
-    <x-collapse :title="t['硬件配置']" expand class="px-16">
-      <a-space fill direction="vertical">
-        <a-space class="flex justify-between align-top" fill>
-          <div class="text-12 text-999">{{ t["设备颜色"] }}</div>
-          <list-horizontal
-            v-model="stageConfig.deviceColor"
-            :list="deviceColorList"
-          ></list-horizontal>
-        </a-space>
-        <!-- 选择尺寸 -->
-        <a-space class="flex justify-between" fill>
-          <div class="text-12 text-999">{{ t["选择尺寸"] }}</div>
-          <a-select
-            v-model="stageConfig.resolutionId"
-            size="mini"
-            :options="resolutionlist"
-            style="width: 140px"
-            :field-names="{ label: 'title' }"
-            @change="selectResolution"
-          >
-          </a-select>
-        </a-space>
-      </a-space>
-    </x-collapse>
     <a-modal
       v-model:visible="modal.visiable"
       @ok="clear"
@@ -151,7 +157,8 @@ watch(stageConfig.value, () => {
  *
  * */
 const selectResolution = (id: any) => {
-  modal.value.visiable = true;
+  clear();
+  // modal.value.visiable = true;
   modal.value.id = id;
 };
 /**

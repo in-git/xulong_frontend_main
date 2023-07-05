@@ -177,7 +177,7 @@ export const uploadArray = [
 export const transferColumns = computed((): TransferItem[] => {
   return columns.map((e: any) => {
     return {
-      label: e.title,
+      label: t.value[e.title],
       value: e.dataIndex,
       disabled: false,
     };

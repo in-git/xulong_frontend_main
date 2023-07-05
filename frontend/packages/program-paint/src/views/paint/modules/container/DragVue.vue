@@ -4,13 +4,13 @@
     id="drag-parent"
     @mousedown="parentMousdown"
   >
-    <PositionInfo
+    <!-- <PositionInfo
       v-show="
         stageConfig.showSize &&
         !dragBoxConfig.show &&
         shapeList.length !== 0
       "
-    />
+    /> -->
     <DynoItem
       v-for="item in shapeList"
       :w="item.w"

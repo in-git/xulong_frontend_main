@@ -11,7 +11,7 @@
           :disabled="selectedKeys.length !== 1"
           @click="editItem()"
         >
-          编辑
+          {{ t["编辑"] }}
         </a-button>
       </div>
 
@@ -22,7 +22,7 @@
           :arrow-style="{ display: 'none' }"
           content-class="p-8"
         >
-          <a-button size="mini">表配置</a-button>
+          <a-button size="mini">{{ t["表配置"] }}</a-button>
           <template #content>
             <GlobleTableConfig
               :table-config="getGoodsTableConfig().tableConfig"
@@ -31,13 +31,13 @@
         </a-popover>
 
         <a-popover trigger="click" position="bottom">
-          <a-button size="mini">列配置</a-button>
+          <a-button size="mini">{{ t["列配置"] }}</a-button>
           <template #content>
             <a-transfer
               @change="setColumns"
               :data="transferColumns()"
               v-model:model-value="getGoodsTableConfig().defaultField"
-              :title="['已隐藏', '已显示']"
+              :title="[t['已隐藏'],t[ '已显示']]"
             />
           </template>
         </a-popover>
@@ -54,7 +54,7 @@
     <GlobalSearch
       v-model:keyword="query.goodsName"
       @search="search"
-      placeholder="请输入商品名称"
+      :placeholder="t['请输入商品名称']"
     />
 
     <a-divider></a-divider>
@@ -142,7 +142,7 @@
 
 <script setup lang="ts">
 import useTableConfig from "@/hook/useTableConfig";
-import { computed, nextTick, onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import columns, { transferColumns } from "./columns";
 import { Message } from "@arco-design/web-vue";
@@ -186,13 +186,15 @@ function getList() {
   tableLoading.value = true;
   listGoods({
     ...query.value,
-  }).then((res) => {
-    tableData.value = res.rows;
-    query.value.total = res.total;
-    tableLoading.value=false
-  }).catch(()=>{
-    tableLoading.value=false
   })
+    .then((res) => {
+      tableData.value = res.rows;
+      query.value.total = res.total;
+      tableLoading.value = false;
+    })
+    .catch(() => {
+      tableLoading.value = false;
+    });
 }
 
 const downloadArray = [

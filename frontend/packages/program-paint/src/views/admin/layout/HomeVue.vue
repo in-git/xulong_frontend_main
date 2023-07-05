@@ -107,8 +107,6 @@ watch(
   router.currentRoute,
   () => {
     const componentName: any = router.currentRoute.value.query.module;
-    console.log(componentName);
-
     if (!componentName) return;
     realComponent.value = markRaw(components[componentName]);
   },

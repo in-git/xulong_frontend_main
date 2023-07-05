@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from "vue";
-const emits = defineEmits(["update:modelValue"]);
+const emits = defineEmits(["update:modelValue", "change","before-change"]);
 const props = defineProps<{
   list: any[];
   modelValue: string;
@@ -25,6 +25,7 @@ const selectItem = (item: any) => {
   console.log(item);
   currentValue.value = item.value;
   emits("update:modelValue", item.value);
+  emits("change", item.value);
 };
 
 watch(

@@ -19,32 +19,20 @@
       <x-list-item class="px-16">
         <div class="qrcode-text flex justify-between">
           <div class="text-999 text-12">{{ t["背景颜色"] }}</div>
-          <div>
-            <a-select
-              size="mini"
-              :options="colorList"
-              v-model="currentShape.bgcolor"
-              style="width: 120px"
-              :field-names="{ label: 'title' }"
-              @change="setBackgroundColor"
-            ></a-select>
-          </div>
+          <color-picker
+            v-model="currentShape.bgcolor"
+            style="width: 120px"
+          ></color-picker>
         </div>
       </x-list-item>
 
       <x-list-item class="px-16">
         <div class="qrcode-text flex justify-between">
           <div class="text-999 text-12">{{ t["线条颜色"] }}</div>
-          <div>
-            <a-select
-              size="mini"
-              :options="colorList"
-              v-model="currentShape.textColor"
-              style="width: 120px"
-              :field-names="{ label: 'title' }"
-              @change="changeTextColor"
-            ></a-select>
-          </div>
+          <color-picker
+            v-model="currentShape.textColor"
+            style="width: 120px"
+          ></color-picker>
         </div>
       </x-list-item>
 
@@ -67,6 +55,7 @@ import { previewBarCode } from "@/api/service/utils";
 import { colorList } from "@/data/system/selection";
 import { currentShape } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
+import ColorPicker from "../../components/color-picker/ColorPicker.vue";
 
 const t = translate("模板模块");
 

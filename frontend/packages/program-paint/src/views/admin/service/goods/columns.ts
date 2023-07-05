@@ -1,9 +1,11 @@
+import translate from '@/hook/useTranslate';
 import { TableColumnData } from "@arco-design/web-vue/es/table/interface";
-import { TransferItem } from '@arco-design/web-vue/es/transfer/interface';
+import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
 
+const t = translate("商品信息");
 const columns: Array<TableColumnData> = [
   { title: "index", dataIndex: "index", slotName: "index", width: 50 },
-  { title: "商品图片", dataIndex: "goodsPhoto",width:180 },
+  { title: "商品图片", dataIndex: "goodsPhoto", width: 180 },
   { title: "店名", dataIndex: "storeName" },
   { title: "刷新次数", dataIndex: "refreshTimes" },
   { title: "商品名称", dataIndex: "goodsName", slotName: "goodsName" },
@@ -21,13 +23,13 @@ const columns: Array<TableColumnData> = [
     dataIndex: "optional",
     slotName: "optional",
     fixed: "right",
-    width:150
+    width: 150,
   },
 ];
 export const transferColumns = (): TransferItem[] => {
   return columns.map((e: any) => {
     return {
-      label: e.title,
+      label:t.value[e.title] ,
       value: e.dataIndex,
       disabled: false,
     };

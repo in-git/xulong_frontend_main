@@ -22,25 +22,11 @@
         </a-space>
         <a-space class="flex justify-between px-16" fill>
           <div class="text-12 text-999 text-nowrap">{{ t["背景颜色"] }}</div>
-          <a-select
-            :field-names="{ label: 'title' }"
-            :options="colorList"
-            v-model="currentShape.bgcolor"
-            @change="setbackgroundColor"
-            style="width: 120px"
-            size="mini"
-          ></a-select>
+          <color-picker style="width: 120px" v-model="currentShape.bgcolor"></color-picker>
         </a-space>
         <a-space class="flex justify-between px-16" fill>
           <div class="text-12 text-999 text-nowrap">{{ t["线条颜色"] }}</div>
-          <a-select
-            :field-names="{ label: 'title' }"
-            :options="colorList"
-            v-model="currentShape.textColor"
-            @change="setLineColor"
-            style="width: 120px"
-            size="mini"
-          ></a-select>
+          <color-picker style="width: 120px" v-model="currentShape.textColor"></color-picker>
         </a-space>
       </a-space>
     </x-collapse>
@@ -53,6 +39,7 @@ import { colorList } from "@/data/system/selection";
 import { currentShape } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
 import { watch } from "vue";
+import ColorPicker from "../../components/color-picker/ColorPicker.vue";
 
 const t = translate("模板模块");
 const setbackgroundColor = async (color: any) => {
@@ -85,11 +72,10 @@ const preview = async () => {
 watch(
   currentShape,
   () => {
-    const { type,w,h } = currentShape.value;
-    if(type==='d-qrcode'||type==='qrcode'){
+    const { type, w, h } = currentShape.value;
+    if (type === "d-qrcode" || type === "qrcode") {
       currentShape.value.size = (w + h) / 2;
     }
-
   },
   {
     immediate: true,
