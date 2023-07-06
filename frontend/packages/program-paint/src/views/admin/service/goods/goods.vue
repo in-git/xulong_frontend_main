@@ -13,9 +13,7 @@
         >
           {{ tc["编辑"] }}
         </a-button>
-      </div>
 
-      <div class="flex align-center gc-4">
         <a-popover
           trigger="click"
           position="bottom"
@@ -41,7 +39,18 @@
             />
           </template>
         </a-popover>
-        <a-divider direction="vertical" />
+        <a-input-search
+          search-button
+          :button-text="tc['搜索']"
+          :placeholder="t['请输入条形码']"
+          style="width: 220px"
+          v-model="query.barCode"
+          @search="search"
+          size="mini"
+        ></a-input-search>
+      </div>
+
+      <div class="flex align-center gc-4">
         <GlobalUpload
           :download-array="downloadArray"
           :upload-array="uploadArray"
@@ -55,9 +64,8 @@
       v-model:keyword="query.goodsName"
       @search="search"
       :placeholder="t['请输入商品名称']"
+      class="py-24"
     />
-
-    <a-divider></a-divider>
 
     <a-table
       :scroll="{ x: '100%', y: `${comTableConfig.height}px` }"
@@ -180,6 +188,7 @@ const query = ref({
   orderByColumn: "goods_id",
   goodsName: "",
   isAsc: "desc",
+  barCode: "",
 });
 
 function getList() {
@@ -326,17 +335,18 @@ const columnsData = computed(() => {
     );
   });
 });
-const refresh = () => {
-  query.value = {
-    pageNum: 1,
-    pageSize: 10,
-    total: 0,
-    orderByColumn: "goods_id",
-    goodsName: "",
-    isAsc: "desc",
-  };
-  getList();
-};
+// const refresh = () => {
+//   query.value = {
+//     pageNum: 1,
+//     pageSize: 10,
+//     total: 0,
+//     orderByColumn: "goods_id",
+//     goodsName: "",
+//     isAsc: "desc",
+//     barcode: "",
+//   };
+//   getList();
+// };
 const search = () => {
   query.value.pageNum = 1;
   getList();

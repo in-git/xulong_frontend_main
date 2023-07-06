@@ -4,8 +4,8 @@
       :collapsible="false"
       :width="280"
       :resize-directions="['right']"
-      style="max-width: 400px; min-width: 200px"
-      v-if="collapsed"
+      style="max-width: 600px; min-width: 150px"
+      v-show="collapsed"
     >
       <SidebarVue />
       <!-- trigger -->

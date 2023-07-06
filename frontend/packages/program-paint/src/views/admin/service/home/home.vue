@@ -1,8 +1,8 @@
 <template>
-  <div class="flex flex-col h-100 gr-16">
-    <a-row :gutter="16" class="flex-1">
+  <div class="flex flex-col gr-16">
+    <a-row :gutter="16">
       <a-col :span="16">
-        <a-row>
+        <a-row :gutter="16">
           <a-col :span="12">
             <a-card :title="t['标签状态']">
               <div id="tag"></div>
@@ -149,7 +149,7 @@ watch(
   min-height: 300px;
 }
 #device {
-  min-height: 400px;
+  min-height: 330px;
   height: 100%;
 }
 </style>

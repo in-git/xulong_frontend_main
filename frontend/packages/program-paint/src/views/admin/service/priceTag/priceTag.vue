@@ -10,9 +10,7 @@
         <a-button @click="mode = !mode" size="mini">
           {{ t["卡片"] }}
         </a-button>
-      </div>
 
-      <div class="flex gc-4 align-center">
         <a-popover
           trigger="click"
           position="bottom"
@@ -38,7 +36,9 @@
             />
           </template>
         </a-popover>
-        <a-divider direction="vertical" />
+      </div>
+
+      <div class="flex gc-4 align-center">
         <GlobalUpload
           url="/priceTag/priceTag/xlsx"
           :download-array="downloadArray"
@@ -48,7 +48,7 @@
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
-    <div class="flex flex-s mb-24">
+    <div class="flex flex-s my-24">
       <GlobalSearch
         v-model:keyword="query.tagCode"
         @search="search"
@@ -56,94 +56,94 @@
       />
     </div>
     <a-table
-        @filter-change="filterChange"
-        @sorter-change="sorterChange"
-        :scroll="{ x: '100%', y: `${comTableConfig.height}px` }"
-        :columns="columnsData"
-        v-bind="comTableConfig"
-        :page-position="comTableConfig.pagePosition"
-        :bordered="{
-          bodyCell: comTableConfig.bordered.bodyCell,
-          wrapper: comTableConfig.bordered.wrapper,
-          headerCell: comTableConfig.bordered.headerCell,
-          cell: comTableConfig.bordered.cell,
-        }"
-        :data="tableData"
-        :row-selection="{
-          showCheckedAll: true,
-          type: 'checkbox',
-          onlyCurrent: false,
-        }"
-        v-model:selectedKeys="selectedKeys"
-        @page-change="pageChange"
-        @page-size-change="pageSizeChange"
-        row-key="tagId"
-        :pagination="{
-          pageSize: query.pageSize,
-          total: query.total,
-          current: query.pageNum,
-          showJumper: comTableConfig.pagination.showJumper,
-          showPageSize: comTableConfig.pagination.showPageSize,
-          showTotal: comTableConfig.pagination.showTotal,
-          simple: comTableConfig.pagination.simple,
-          showMore: comTableConfig.pagination.showMore,
-        }"
-      >
-        <template #index="{ rowIndex }">
-          <span>{{ rowIndex + 1 }}</span>
-        </template>
-        <template #imgSrc="{ record }">
-          <div style="height: 60px" class="flex flex-s">
-            <a-image
-              v-if="record.imgSrc"
-              :src="record.imgSrc"
-              :preview="false"
-              :fit="'contain'"
-              width="100"
-              @error="onError(record)"
-            >
-            </a-image>
-          </div>
-        </template>
-        <template #rssi="{ record }">
-          <a-progress :percent="record.rssi / 100" size="small"></a-progress>
-        </template>
-        <template #soc="{ record }">
-          <a-progress :percent="record.soc / 100" size="small"></a-progress>
-        </template>
-        <template #tagCode="{ record }">
-          <div class="cursor-pointer text-nowrap" @click="getHistory(record)">
-            <span v-html="highLight(record.tagCode)"></span>
-            <IconHistory class="mx-8" />
-            <IconCopy @click.stop="copy(record.tagCode)" />
-          </div>
-        </template>
-        <template #bindMode="{ record }">
-          <a-tag>{{ getBindMode(record.bindMode) }}</a-tag>
-        </template>
-        <!-- 状态 -->
-        <template #status="{ record }">
-          <a-tag :color="record.status === '1' ? 'red' : 'green'">
-            {{ isOnline(record.status) }}
-          </a-tag>
-        </template>
-        <template #optional="{ record }">
-          <div class="flex gc-4 justify-center">
-            <a-button size="mini" @click="send(record)">
-              {{ t["下发"] }}
-            </a-button>
-            <a-button size="mini" @click="editTag(record)">
-              {{ t["编辑"] }}
-            </a-button>
-            <InDelete status="danger" size="mini" @ok="delByIds(record.tagId)">
-              <IconDelete />
-            </InDelete>
-          </div>
-        </template>
-        <template #tagColor="{ record }">
-          {{ tc[record.tagColor] }}
-        </template>
-      </a-table>
+      @filter-change="filterChange"
+      @sorter-change="sorterChange"
+      :scroll="{ x: '100%', y: `${comTableConfig.height}px` }"
+      :columns="columnsData"
+      v-bind="comTableConfig"
+      :page-position="comTableConfig.pagePosition"
+      :bordered="{
+        bodyCell: comTableConfig.bordered.bodyCell,
+        wrapper: comTableConfig.bordered.wrapper,
+        headerCell: comTableConfig.bordered.headerCell,
+        cell: comTableConfig.bordered.cell,
+      }"
+      :data="tableData"
+      :row-selection="{
+        showCheckedAll: true,
+        type: 'checkbox',
+        onlyCurrent: false,
+      }"
+      v-model:selectedKeys="selectedKeys"
+      @page-change="pageChange"
+      @page-size-change="pageSizeChange"
+      row-key="tagId"
+      :pagination="{
+        pageSize: query.pageSize,
+        total: query.total,
+        current: query.pageNum,
+        showJumper: comTableConfig.pagination.showJumper,
+        showPageSize: comTableConfig.pagination.showPageSize,
+        showTotal: comTableConfig.pagination.showTotal,
+        simple: comTableConfig.pagination.simple,
+        showMore: comTableConfig.pagination.showMore,
+      }"
+    >
+      <template #index="{ rowIndex }">
+        <span>{{ rowIndex + 1 }}</span>
+      </template>
+      <template #imgSrc="{ record }">
+        <div style="height: 60px" class="flex flex-s">
+          <a-image
+            v-if="record.imgSrc"
+            :src="record.imgSrc"
+            :preview="false"
+            :fit="'contain'"
+            width="100"
+            @error="onError(record)"
+          >
+          </a-image>
+        </div>
+      </template>
+      <template #rssi="{ record }">
+        <a-progress :percent="record.rssi / 100" size="small"></a-progress>
+      </template>
+      <template #soc="{ record }">
+        <a-progress :percent="record.soc / 100" size="small"></a-progress>
+      </template>
+      <template #tagCode="{ record }">
+        <div class="cursor-pointer text-nowrap" @click="getHistory(record)">
+          <span v-html="highLight(record.tagCode)"></span>
+          <IconHistory class="mx-8" />
+          <IconCopy @click.stop="copy(record.tagCode)" />
+        </div>
+      </template>
+      <template #bindMode="{ record }">
+        <a-tag>{{ getBindMode(record.bindMode) }}</a-tag>
+      </template>
+      <!-- 状态 -->
+      <template #status="{ record }">
+        <a-tag :color="record.status === '1' ? 'red' : 'green'">
+          {{ isOnline(record.status) }}
+        </a-tag>
+      </template>
+      <template #optional="{ record }">
+        <div class="flex gc-4 justify-center">
+          <a-button size="mini" @click="send(record)">
+            {{ t["下发"] }}
+          </a-button>
+          <a-button size="mini" @click="editTag(record)">
+            {{ t["编辑"] }}
+          </a-button>
+          <InDelete status="danger" size="mini" @ok="delByIds(record.tagId)">
+            <IconDelete />
+          </InDelete>
+        </div>
+      </template>
+      <template #tagColor="{ record }">
+        {{ tc[record.tagColor] }}
+      </template>
+    </a-table>
 
     <!-- 模态框 -->
     <a-modal
