@@ -1,5 +1,5 @@
 <template>
-  <div class="p-16">
+  <div class="table-container">
     <div class="flex justify-between">
       <a-button type="primary" @click="newItem" size="mini">
         {{ t["新增"] }}

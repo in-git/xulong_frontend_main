@@ -1,5 +1,5 @@
 <template>
-  <div class="p-16">
+<div class="table-container">
     <div class="flex justify-between">
       <div class="flex gc-4 align-center">
         <a-button size="mini" type="primary" @click="newAddly">
@@ -45,6 +45,7 @@
           :placeholder="t['请输入条形码']"
           style="width: 220px"
           v-model="query.barCode"
+          @keydown.enter="search"
           @search="search"
           size="mini"
         ></a-input-search>
@@ -295,8 +296,6 @@ const submit = () => {
 };
 const setColumns = () => {
   const config = getGoodsTableConfig();
-  console.log(config.defaultField.length);
-
   if (config.defaultField.length === 0) {
     config.defaultField = [
       "optional",
@@ -312,8 +311,6 @@ const setColumns = () => {
  *
  * */
 const rowDblClick = (record: Goods) => {
-  console.log("run");
-
   editItem(record);
 };
 const filed = computed(() => {

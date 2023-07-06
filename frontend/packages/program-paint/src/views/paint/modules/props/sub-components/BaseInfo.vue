@@ -51,7 +51,7 @@
   <div>
     <a-space size="medium" wrap class="w-100">
       <a-checkbox v-model="currentShape.lockAspectRatio">
-        <span class="text-12 text-999 text-nowrap">{{ t["锁定"] }}</span>
+        <span class="text-12 text-999 text-nowrap">{{ t["宽高比"] }}</span>
       </a-checkbox>
       <a-checkbox v-model="currentShape.lock">
         <span class="text-12 text-999">{{ t["禁用"] }}</span>

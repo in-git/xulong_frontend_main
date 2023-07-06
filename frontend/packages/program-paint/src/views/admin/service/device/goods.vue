@@ -50,7 +50,7 @@ import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue";
-import { onMounted } from "vue";
+import { onMounted,watch } from "vue";
 import { ref } from "vue";
 import { form } from "./form";
 import { clickTplPreviewWithGoods } from "@/api/service/device/device";
@@ -81,7 +81,6 @@ const columns: Array<TableColumnData> = [
  *
  * */
 const cellClick = (object: any) => {
-  console.log(object);
   selectGoods(object)
 };
 const { tableConfig, selectedKeys } = useTableConfig(columns);
@@ -102,7 +101,9 @@ const selectGoods = (item: Goods) => {
 onMounted(() => {
   getList();
 });
-
+watch(form,()=>{
+  query.value.goodsName = "";
+})
 /**
  * todo:
  *

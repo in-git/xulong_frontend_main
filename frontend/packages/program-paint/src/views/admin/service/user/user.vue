@@ -1,5 +1,5 @@
 <template>
-  <div class="p-16">
+  <div>
     <div class="flex justify-between">
       <div class="flex gc-4">
         <a-button type="primary" @click="newItem">{{ t["新增"] }}</a-button>
@@ -28,7 +28,7 @@
         current: tableConfig.current,
         showJumper: true,
         showPageSize: true,
-        showTotal:true,
+        showTotal: true,
       }"
     >
       <template #more="{ record }">
@@ -93,7 +93,9 @@
 
         <a-form-item>
           <div class="flex w-100">
-            <a-button size="small" type="primary" html-type="submit">{{ t["保存"] }}</a-button>
+            <a-button size="small" type="primary" html-type="submit">{{
+              t["保存"]
+            }}</a-button>
           </div>
         </a-form-item>
       </a-form>

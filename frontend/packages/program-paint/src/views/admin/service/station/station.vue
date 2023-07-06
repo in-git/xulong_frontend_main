@@ -1,5 +1,5 @@
 <template>
-  <div class="p-16">
+  <div class="table-container">
     <div class="flex justify-between">
       <div class="flex gc-4">
         <a-button type="primary" @click="openModal" size="mini">

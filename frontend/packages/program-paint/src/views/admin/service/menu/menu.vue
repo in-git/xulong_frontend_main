@@ -1,5 +1,5 @@
 <template>
-  <div class="p-16">
+  <div>
     <div class="flex justify-between">
       <div>
         <a-button type="primary" @click="newMenu">{{ t["新增"] }}</a-button>

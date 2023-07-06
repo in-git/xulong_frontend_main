@@ -1,5 +1,5 @@
 <template>
-  <div class="p-16">
+  <div >
     <div class="flex justify-between">
       <a-button type="primary" @click="newItem">{{ t["新增"] }}</a-button>
       <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />

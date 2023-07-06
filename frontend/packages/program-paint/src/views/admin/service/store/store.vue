@@ -1,5 +1,5 @@
 <template>
-  <div class="p-16">
+  <div >
     <div class="flex justify-between">
       <div class="flex gc-4">
         <a-button size="mini" type="primary" @click="newItem">{{
@@ -87,14 +87,14 @@
         </a-form-item>
         <a-form-item
           field="username"
-          :rules="{ message: tc['校验失败'] }"
+          :rules="{ message: tc['校验失败'], minLength: 6, maxLength: 16 }"
           :label="t['用户名']"
         >
           <a-input v-model="form.username" />
         </a-form-item>
         <a-form-item
           field="password"
-          :rules="{ message: tc['校验失败'] }"
+          :rules="{ message: tc['校验失败'], minLength: 6, maxLength: 16 }"
           :label="t['密码']"
         >
           <a-input-password v-model="form.password" />
@@ -191,7 +191,10 @@ const pageSizeChange = (size: number) => {
  * todo: 提交
  *
  * */
-const handleSubmit = async () => {
+const handleSubmit = async (val: any) => {
+  if (val.errors) {
+    return;
+  }
   let result = null;
   if (form.value.id) {
     result = await updateStore(form.value);

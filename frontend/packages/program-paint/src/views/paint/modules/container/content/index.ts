@@ -15,8 +15,6 @@ export const onDrop = async (e: DragEvent) => {
   try {
     var templateFile = JSON.parse(e.dataTransfer.getData("template-data"));
     shapeList.value = templateFile.shapeList;
-    console.log(templateFile);
-
     stageConfig.value = templateFile.stage;
   } catch (error) {}
 

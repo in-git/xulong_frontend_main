@@ -1,5 +1,5 @@
 <template>
-  <div class="p-16">
+  <div class="table-container">
     <div class="flex justify-between">
       <div></div>
       <div class="flex gc-4">

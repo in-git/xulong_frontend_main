@@ -1,5 +1,5 @@
 <template>
-  <div class="p-16">
+  <div class="table-container">
     <div class="flex justify-between">
       <a-button size="mini" @click="addNew" type="primary">
         {{ t["新增"] }}
@@ -29,7 +29,7 @@
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
-      :scroll="{ y: '740px' }"
+      :scroll="{ y: '760px' }"
       @page-size-change="pageSizeChange"
       page-position="bottom"
       row-key="fieldId"

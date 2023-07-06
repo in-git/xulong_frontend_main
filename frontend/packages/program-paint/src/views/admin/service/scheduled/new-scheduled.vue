@@ -57,9 +57,9 @@
       </a-form>
     </a-card>
 
-    
+
     <a-card title="商品" size="small" class="flex-1 mt-12" :bordered="false">
-      
+
     </a-card>
   </div>
 </template>
@@ -113,7 +113,6 @@ const addALine = () => {
   });
 };
 const handleScroll = () => {
-  console.log("到底了");
 
   filedPageNum.value++;
   getFiled();

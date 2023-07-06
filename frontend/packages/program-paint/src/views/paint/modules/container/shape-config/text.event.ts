@@ -71,7 +71,7 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
 export const onDblClick = (item: IShapeProps) => {
   // dragBoxConfig.value.show = false
   item.edit = true;
-  item.resizable = false;
+  // item.resizable = false;
 };
 
 /**
@@ -79,8 +79,6 @@ export const onDblClick = (item: IShapeProps) => {
  *
  * */
 export const onTextFocus = (item: IShapeProps) => {
-  item.resizable = false;
+  // item.resizable = false;
   allowPaste.value = false;
-  console.log("run");
-
 };

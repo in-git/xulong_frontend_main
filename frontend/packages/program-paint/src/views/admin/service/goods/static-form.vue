@@ -112,12 +112,12 @@ const rules = [
         }
         listGoods({ barCode: form.value.barCode }).then(async (res) => {
           if (!value) {
-            cb("不能为空");
+            cb(t.value["不能为空"]);
             resolve();
             return;
           }
           if (res.rows.length > 0) {
-            cb("已存在");
+            cb(t.value["已存在"]);
             resolve();
             return;
           }

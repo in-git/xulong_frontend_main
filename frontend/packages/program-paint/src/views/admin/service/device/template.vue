@@ -60,10 +60,9 @@
 <script setup lang="ts">
 import { listTemplate } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
-import { ref } from "vue";
+import { onMounted, onUpdated, ref } from "vue";
 import { form } from "./form";
 import { clickTplPreviewWithGoods } from "@/api/service/device/device";
-import { Message } from "@arco-design/web-vue";
 import { watch } from "vue";
 import translate from "@/hook/useTranslate";
 const t = translate("绑定下发");
@@ -79,6 +78,7 @@ const query = ref({
 });
 watch(form, () => {
   query.value.resolutionId = form.value.resolutionId ?? "";
+  query.value.templateName = "";
   getList();
 });
 const getList = () => {
@@ -96,6 +96,7 @@ const prePage = () => {
     getList();
   }
 };
+
 const nextPage = () => {
   const pages = Math.ceil(query.value.total / query.value.pageSize);
   if (query.value.pageNum < pages) {

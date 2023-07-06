@@ -1,5 +1,5 @@
 <template>
-  <div class="p-16" v-if="mode">
+  <div v-if="mode" class="table-container">
     <div class="flex justify-between">
       <div class="flex gc-4">
         <a-button size="mini" type="primary" @click="openModal">
@@ -32,7 +32,7 @@
               @change="setColumns"
               :data="transferColumns"
               v-model:model-value="tagTableConfig.defaultField"
-              :title="['已隐藏', '已显示']"
+              :title="[tc['已隐藏'], tc['已显示']]"
             />
           </template>
         </a-popover>

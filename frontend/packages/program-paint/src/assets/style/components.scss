@@ -34,12 +34,12 @@ hr {
   background-repeat: no-repeat;
 }
 @media screen and (min-width: 1280px) {
-  .my-table {
-    height: 800px !important;
+  .table-container {
+    height: 830px !important;
   }
 }
 @media screen and (max-width: 1280px) {
-  .my-table {
-    height: 740px !important;
+  .table-container {
+    min-height: 760px !important;
   }
 }

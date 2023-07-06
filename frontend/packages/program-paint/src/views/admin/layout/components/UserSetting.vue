@@ -79,9 +79,14 @@ const submit = async (val: any) => {
     return;
   }
   const modifyUserinfo = await updateUserProfile(form.value);
-  await updateUserPwd(form.value.oldPassword, form.value.newPassword);
-  getResult(modifyUserinfo, null, null);
-  showUserModal.value = false;
+  const result = await updateUserPwd(
+    form.value.oldPassword,
+    form.value.newPassword
+  );
+  if (result.code === 200) {
+    getResult(modifyUserinfo, null, null);
+    showUserModal.value = false;
+  }
 };
 </script>
 
