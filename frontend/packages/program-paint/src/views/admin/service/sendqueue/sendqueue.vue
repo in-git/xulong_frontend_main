@@ -16,14 +16,14 @@
           {{ tc["重置"] }}
         </a-button>
       </div>
-      <div class="flex align-center">
+      <div class="flex align-center gc-4">
         <a-popover trigger="click">
-          <a-button size="mini">列配置</a-button>
+          <a-button size="mini">{{ tc['列配置'] }}</a-button>
           <template #content>
             <a-transfer
               :data="transferColumns()"
               v-model:model-value="tableConfig.defaultField"
-              :title="['已隐藏', '已显示']"
+              :title="[tc['已隐藏'], tc['已显示']]"
               @change="setColumns"
             />
           </template>
@@ -34,9 +34,8 @@
     <a-divider></a-divider>
     <a-table
       @page-size-change="pageSizeChange"
-      :scroll="{ x: '100%', y: '720px' }"
+      :scroll="{ x: '100%', y: '740px' }"
       page-position="bottom"
-      class="my-table"
       :bordered="{ cell: true }"
       :columns="columnsData"
       @filter-change="filterChange"
@@ -153,7 +152,15 @@ const retry = async (item: QueueItem) => {
 
 const setColumns = () => {
   if (tableConfig.defaultField.length === 0) {
-    tableConfig.defaultField = ['tagCode','goodsName','status','err','sendTime','index','optional'];
+    tableConfig.defaultField = [
+      "tagCode",
+      "goodsName",
+      "status",
+      "err",
+      "sendTime",
+      "index",
+      "optional",
+    ];
   }
 };
 /**

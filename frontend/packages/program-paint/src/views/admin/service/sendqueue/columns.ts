@@ -1,7 +1,8 @@
 import { getQueueStatus } from "@/data/system/status";
 import { TableColumnData } from "@arco-design/web-vue";
 import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
-
+import translate from "@/hook/useTranslate";
+const t = translate("下发队列");
 export const columns: Array<TableColumnData> = [
   {
     title: "价签编码",
@@ -83,7 +84,7 @@ export const columns: Array<TableColumnData> = [
 export const transferColumns = (): TransferItem[] => {
   return columns.map((e: any) => {
     return {
-      label: e.title,
+      label: t.value[e.title],
       value: e.dataIndex,
       disabled: false,
     };

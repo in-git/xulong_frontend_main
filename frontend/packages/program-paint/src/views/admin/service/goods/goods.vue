@@ -11,7 +11,7 @@
           :disabled="selectedKeys.length !== 1"
           @click="editItem()"
         >
-          {{ t["编辑"] }}
+          {{ tc["编辑"] }}
         </a-button>
       </div>
 
@@ -37,7 +37,7 @@
               @change="setColumns"
               :data="transferColumns()"
               v-model:model-value="getGoodsTableConfig().defaultField"
-              :title="[t['已隐藏'],t[ '已显示']]"
+              :title="[t['已隐藏'], t['已显示']]"
             />
           </template>
         </a-popover>
@@ -122,7 +122,7 @@
       :draggable="true"
       :title="tc['操作']"
       :mask-closable="false"
-      width="700px"
+      width="740px"
       :body-style="{ height: '600px' }"
     >
       <a-tabs default-active-key="1" size="medium">

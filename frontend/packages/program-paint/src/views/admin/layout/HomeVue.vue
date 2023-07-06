@@ -38,7 +38,9 @@
       </a-layout-header>
       <a-layout>
         <a-layout-content>
-          <component :is="realComponent"></component>
+          <a-card :bordered="false">
+            <component :is="realComponent"></component>
+          </a-card>
         </a-layout-content>
       </a-layout>
     </a-layout>
@@ -146,6 +148,7 @@ watch(
 .main-layout :deep(.arco-layout-content) {
   font-weight: 400;
   font-size: 14px;
-  background: var(--color-bg-3);
+  background: var(--color-neutral-2);
+  padding: 16px;
 }
 </style>

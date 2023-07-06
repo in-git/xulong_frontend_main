@@ -29,7 +29,7 @@
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
-      :scroll="{ y: '720px' }"
+      :scroll="{ y: '740px' }"
       @page-size-change="pageSizeChange"
       page-position="bottom"
       row-key="fieldId"

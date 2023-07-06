@@ -18,7 +18,6 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, watch } from "vue";
 import { ref } from "vue";
 
 const emit = defineEmits(["search", "update:keyword"]);

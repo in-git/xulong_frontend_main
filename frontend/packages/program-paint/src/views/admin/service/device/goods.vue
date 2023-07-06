@@ -7,7 +7,7 @@
         row-key="goodsId"
         v-model:selectedKeys="selectedKeys"
         size="large"
-        :scroll="{y:'700px'}"
+        :scroll="{y:'740px'}"
         v-bind="tableConfig"
         @page-change="pageChange"
         @cell-click="cellClick"

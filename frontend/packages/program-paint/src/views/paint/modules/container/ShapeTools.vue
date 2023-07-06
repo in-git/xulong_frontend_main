@@ -60,17 +60,17 @@ const preview = () => {
 };
 
 const allShapeNav = reactive([
-  {
-    icon: "camera-video",
-    title: "多媒体",
-    showIcon: false,
-    type: IType.SVG,
-    hotkey: "ALT + Q",
-    showSubItems: false,
-    event() {
-      mediaPlugin.value = true;
-    },
-  },
+  // {
+  //   icon: "camera-video",
+  //   title: "多媒体",
+  //   showIcon: false,
+  //   type: IType.SVG,
+  //   hotkey: "ALT + Q",
+  //   showSubItems: false,
+  //   event() {
+  //     mediaPlugin.value = true;
+  //   },
+  // },
   {
     icon: "upc-scan",
     title: "条形码",

@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { tableConfigData } from "./data";
+import { getTableConfig } from "./data";
 
 export const formStore = defineStore("form", {
   state: () => {
@@ -15,7 +15,7 @@ export const formStore = defineStore("form", {
           "soc",
           "optional",
         ],
-        tableConfig: tableConfigData,
+        tableConfig: getTableConfig(),
       },
       goods: {
         defaultField: [
@@ -26,7 +26,7 @@ export const formStore = defineStore("form", {
           "barCode",
           "retailPrice",
         ],
-        tableConfig: tableConfigData,
+        tableConfig: getTableConfig(),
       },
       queue: {
         defaultField: [

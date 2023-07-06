@@ -23,7 +23,7 @@
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
       row-key="stationId"
-      :scroll="{ x: '100%', y: '720px' }"
+      :scroll="{ x: '100%', y: '740px' }"
       :pagination="{
         pageSize: tableConfig.pageSize,
         total: tableConfig.total,

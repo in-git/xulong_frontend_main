@@ -156,7 +156,7 @@ export const resetForm = () => {
 };
 export const downloadArray = [
   {
-    text: t.value["批量新增模板"],
+    text: t.value["批量新增价签"],
     type: 0,
   },
   {

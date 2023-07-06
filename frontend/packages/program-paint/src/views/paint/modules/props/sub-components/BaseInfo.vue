@@ -76,6 +76,7 @@
       <span>{{ t["更新"] }}</span>
     </a-button>
   </div>
+
 </template>
 
 <script setup lang="ts">
@@ -84,6 +85,8 @@ import translate from "@/hook/useTranslate";
 import { IconRefresh } from "@arco-design/web-vue/es/icon";
 import { ref, watch } from "vue";
 const enableUpdate = ref(false);
+
+
 
 const t = translate("模板模块");
 watch(

@@ -46,7 +46,7 @@
       "
       @onContextmenu="createContextmenu(item)"
       :key="item.id"
-      :resizable="item.resizable && !item.lock"
+      :resizable="!item.lock && item.resizable"
     >
       <div
         class="auxiliary-line w-100 h-100"
@@ -273,8 +273,7 @@ import {
   onTextKeyDown,
   onTextFocus,
 } from "./shape-config/text.event";
-import { compressImg, uploadFile } from "./shape-config/image.event";
-import { rectStyle } from "./shape-config/rect.event";
+import { uploadFile } from "./shape-config/image.event";
 
 import {
   propMode,
@@ -336,7 +335,7 @@ const resizeStop = (x: number, y: number, w: number, h: number) => {
  *
  * */
 const mouseup = (item: any) => {
-  currentShape.value.resizable = true;
+  // currentShape.value.resizable = true;
   nextTick(() => {
     setHandleScale();
   });

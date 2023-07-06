@@ -30,6 +30,10 @@ export const tableConfigData = {
     /* 简单模式 */
     simple: true,
   },
-  height: 750,
+  height: 700,
   pagePosition: "bottom" as any,
 };
+
+export const getTableConfig = ()=>{
+  return JSON.parse(JSON.stringify(tableConfigData))
+}

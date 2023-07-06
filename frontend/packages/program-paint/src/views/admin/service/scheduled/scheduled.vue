@@ -36,7 +36,7 @@
     <a-table
       @page-size-change="pageSizeChange"
       v-bind="comTableConfig"
-      :scroll="{ x: '100%', y: '720px' }"
+      :scroll="{ x: '100%', y: '740px' }"
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="columnsData"

@@ -86,7 +86,7 @@
       </div>
       <TextPosition v-model:value="currentShape.textPosition" />
     </div>
-    <a-divider :direction="'vertical'"></a-divider>
+    <a-divider></a-divider>
     <x-list-item class="px-16 flex justify-between align-center">
       <a-button size="mini" primary @click="openTextConfig">
         {{ t["高级配置"] }}

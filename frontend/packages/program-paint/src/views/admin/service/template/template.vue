@@ -25,7 +25,6 @@
     </div>
     <a-divider />
     <a-table
-      class="my-table"
       size="small"
       column-resizable
       @filter-change="filterChange"

@@ -1,6 +1,6 @@
 <template>
   <a-dropdown :popup-max-height="false">
-    <a-button size="mini" type="secondary">
+    <a-button size="mini" type="primary">
       {{  t['批量操作'] }} <IconCaretDown />
     </a-button>
     <template #content>
