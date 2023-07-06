@@ -22,6 +22,14 @@
           </a-button-group>
         </div>
       </template>
+      <a-input-search
+        size="small"
+        :placeholder="t['请输入模板名称']"
+        v-model="query.templateName"
+        @keydown.enter="getList"
+        @search="getList"
+        class="mb-8"
+      ></a-input-search>
       <a-spin :loading="loading" class="w-100 h-100">
         <ul class="grid-list" v-if="templateList.length">
           <li
@@ -67,6 +75,7 @@ const query = ref({
   pageNum: 1,
   total: 0,
   resolutionId: "",
+  templateName: "",
 });
 watch(form, () => {
   query.value.resolutionId = form.value.resolutionId ?? "";
@@ -122,10 +131,10 @@ const selectItem = async (item: ITemplate) => {
     top: 0;
   }
   .empty {
-    height: calc(100vh - 190px);
+    height: calc(100vh - 230px);
   }
   .grid-list {
-    height: calc(100vh - 190px);
+    height: calc(100vh - 230px);
     overflow-y: auto;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 0.5fr));

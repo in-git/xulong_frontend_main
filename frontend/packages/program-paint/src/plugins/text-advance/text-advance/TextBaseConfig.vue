@@ -97,4 +97,3 @@ function onChange() {
 }
 </script>
 
-<style lang="scss" scoped></style>
