@@ -82,10 +82,10 @@ public class SysProfileController extends BaseController {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         String password = loginUser.getUser().getPassword();
         if (!SecurityUtils.matchesPassword(oldPassword, password)) {
-            return AjaxResult.error("修改密码失败，旧密码错误");
+            throw new CustomI18nException("user.pwd.update.not.match");
         }
-        if (SecurityUtils.matchesPassword(newPassword, password))
-            return AjaxResult.success();
+
+        if (SecurityUtils.matchesPassword(newPassword, password)) return AjaxResult.success();
 
         if (userService.resetUserPwd(loginUser.getUsername(), SecurityUtils.encryptPassword(newPassword)) > 0) {
             // 更新缓存用户密码
@@ -93,7 +93,7 @@ public class SysProfileController extends BaseController {
             tokenService.setLoginUser(loginUser);
             return AjaxResult.success();
         }
-        return AjaxResult.error("修改密码异常，请联系管理员");
+        throw new CustomI18nException("user.pwd.update.failed");
     }
 
     /**
