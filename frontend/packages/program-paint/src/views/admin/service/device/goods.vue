@@ -39,6 +39,7 @@
           :placeholder="t['商品名称']"
           v-model="query.goodsName"
           @search="search"
+          size="mini"
         ></a-input-search>
       </template>
     </a-card>
@@ -103,6 +104,7 @@ onMounted(() => {
 });
 watch(form,()=>{
   query.value.goodsName = "";
+  getList()
 })
 /**
  * todo:

@@ -52,13 +52,13 @@
       <a-row>
         <a-col>
           <a-space direction="vertical" fill>
-            <div>闪灯次数</div>
+            <div>{{ t["次数"] }}</div>
             <a-input-number
               v-model="lightConfig.times"
-              :placeholder="t['闪灯次数']"
+              :placeholder="t['次数']"
             ></a-input-number>
             <div>
-              <div>闪灯颜色</div>
+              <div>{{ t["颜色"] }}</div>
               <a-select
                 v-model="lightConfig.color"
                 :options="lightColor"
@@ -66,6 +66,7 @@
                 :field-names="{ label: 'title' }"
               ></a-select>
             </div>
+
             <div>
               <a-button size="mini" type="primary" @click="sendLight">
                 {{ t["确定"] }}
