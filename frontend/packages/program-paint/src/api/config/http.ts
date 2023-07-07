@@ -22,5 +22,5 @@ export class HttpServer {
 
 const http = new HttpServer();
 export const host = import.meta.env.VITE_BASEURL;
-export const frontend = "http://192.168.0.166:9999";
+export const frontend = import.meta.env.VITE_FRONTEND;
 export default http;

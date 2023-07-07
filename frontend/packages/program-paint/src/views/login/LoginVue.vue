@@ -12,8 +12,7 @@
         <a-form
           :model="formState"
           autocomplete="off"
-          @submit-success="onFinish"
-          @submit-failed="onFinishFailed"
+          @submit="onFinish"
           layout="vertical"
         >
           <a-form-item
@@ -120,6 +119,8 @@ if (!isProduction) {
 }
 
 const onFinish = async (val: any) => {
+  console.log(val);
+
   if (val.errors) {
     return;
   }

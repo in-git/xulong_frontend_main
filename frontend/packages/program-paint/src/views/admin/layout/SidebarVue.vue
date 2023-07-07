@@ -1,16 +1,14 @@
 <template>
   <div>
     <div class="text-center">
-      <a-spin :loading="loading">
-        <img
-          @load="load"
-          fit="fill"
-          :preview="false"
-          :src="logURL"
-          class="w-100"
-          height="80"
-        />
-      </a-spin>
+      <img
+        @load="load"
+        fit="fill"
+        :preview="false"
+        :src="logo"
+        class="w-100"
+        height="80"
+      />
     </div>
     <a-menu :selected-keys="useKeys">
       <div v-for="item in menuList">
@@ -60,11 +58,11 @@ import translate from "@/hook/useTranslate";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import iconMap from "./icons";
-
+import logo from "./logo"
 const t = translate("菜单");
 const router = useRouter();
 const loading = ref(false);
-const logURL = frontend + "/src/assets/image/logo.png";
+
 
 const load = () => {
   loading.value = false;
