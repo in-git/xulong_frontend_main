@@ -3,8 +3,8 @@
     <div class="background"></div>
     <div class="login-form flex flex-s">
       <div class="form">
-        <h3 class="text-bold text-36 mb-4" style="color: #030303">
-          ESL Management
+        <h3 class="text-bold text-32 mb-4" style="color: #030303">
+          {{ lang.logo }}
         </h3>
 
         <a-divider></a-divider>
@@ -18,7 +18,7 @@
         >
           <a-form-item
             field="username"
-            label="Username/用户名"
+            :label="lang.username"
             :rules="[{ required: true, message: '', maxLength: 16 }]"
           >
             <a-input v-model="formState.username" />
@@ -26,7 +26,7 @@
 
           <a-form-item
             name="password"
-            label="Password/密码"
+            :label="lang.password"
             :rules="[{ required: true, message: '' }]"
           >
             <a-input-password v-model="formState.password" />
@@ -39,7 +39,7 @@
               html-type="submit"
               :loading="loading"
             >
-              Login
+              {{ lang.login }}
             </a-button>
           </div>
         </a-form>
@@ -50,8 +50,7 @@
 
 <script setup lang="ts">
 import { getUserProfile, login } from "@/api/service/user";
-import translate from "@/hook/useTranslate";
-import { setLang } from '@/i18n';
+import { setLang } from "@/i18n";
 import {
   clearToken,
   getToken,
@@ -63,12 +62,38 @@ import { ref } from "vue";
 import { onMounted } from "vue";
 import { useRouter } from "vue-router";
 
-const t = translate("系统主页");
 interface FormState {
   username: string;
   password: string;
   remember: boolean;
 }
+console.log(import.meta.env.MODE);
+const mode = import.meta.env.MODE;
+
+const lang = ref({
+  logo: "ESL管理系统",
+  login: "登陆",
+  username: "用户名",
+  password: "密码",
+});
+const zh = {
+  logo: "ESL管理系统",
+  login: "登陆",
+  username: "用户名",
+  password: "密码",
+};
+const eng = {
+  logo: "ESL Management System",
+  login: "Login",
+  username: "Username",
+  password: "Password",
+};
+if (mode === "eng") {
+  lang.value = eng;
+} else {
+  lang.value = zh;
+}
+
 const loading = ref(false);
 const isProduction = import.meta.env.VITE_APP_MODE === "development";
 
@@ -94,7 +119,10 @@ if (!isProduction) {
   };
 }
 
-const onFinish = async () => {
+const onFinish = async (val: any) => {
+  if (val.errors) {
+    return;
+  }
   loading.value = true;
   try {
     let result = await login(

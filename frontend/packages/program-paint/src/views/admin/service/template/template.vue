@@ -86,7 +86,11 @@
       :title="t['操作']"
     >
       <a-form :model="form" @submit="saveOrUpdate" auto-label-width>
-        <a-form-item field="templateName" :label="t['模板名称']">
+        <a-form-item
+          field="templateName"
+          :label="t['模板名称']"
+          :rules="{ required: true, minLength: 2, message: tc['校验失败'] }"
+        >
           <a-input v-model="form.templateName" />
         </a-form-item>
         <a-form-item field="templateColor" :label="t['模板颜色']">
@@ -123,7 +127,7 @@ import {
   listTemplate,
   updateTemplate,
 } from "@/api/service/template/template";
-import { Message, SelectOptionData } from "@arco-design/web-vue";
+import { SelectOptionData } from "@arco-design/web-vue";
 import InDelete from "../../components/InDelete.vue";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { ITemplate } from "@/api/service/template/types";
@@ -181,7 +185,10 @@ onMounted(() => {
 });
 
 /* 保存或者更新 */
-async function saveOrUpdate() {
+async function saveOrUpdate(val: any) {
+  if (val.errors) {
+    return;
+  }
   const result = await updateTemplate(form.value);
   getResult(result, getList, form.value);
   modelBox.value = false;
@@ -237,11 +244,12 @@ const resetQuery = () => {
   };
   getList();
 };
+
 const getList = () => {
   listTemplate(query.value).then((res) => {
     query.value.total = res.total;
     tableData.value = res.rows;
-    columns.map((item) => {
+    columns.forEach((item) => {
       if (item.dataIndex === "resolutionDesc" && item.filterable) {
         item.filterable.filter = null as any;
         item.filterable.filters = ratioList.value.map((item: any) => {

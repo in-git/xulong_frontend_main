@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-tabs default-active-key="2" style="width: 350px">
+    <a-tabs default-active-key="1" style="width: 350px">
       <a-tab-pane key="1" :title="t['基本配置']">
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
           <a-space fill direction="vertical" size="small">

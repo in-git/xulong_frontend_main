@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-form size="medium" :model="form" auto-label-width ref="staticForm">
+    <a-form size="medium" :model="form" ref="staticForm" layout="vertical">
       <!--  -->
       <a-form-item field="barCode" :rules="rules" :label="t['条形码']">
         <a-input allow-clear v-model="form.barCode" :max-length="32" />
@@ -107,6 +107,9 @@ const rules = [
     validator: (value: any, cb: any) => {
       return new Promise<void>((resolve) => {
         if (form.value.goodsId) {
+          if (!value) {
+            cb(t.value["不能为空"]);
+          }
           resolve();
           return;
         }
@@ -121,7 +124,6 @@ const rules = [
             resolve();
             return;
           }
-
           resolve();
         });
       });

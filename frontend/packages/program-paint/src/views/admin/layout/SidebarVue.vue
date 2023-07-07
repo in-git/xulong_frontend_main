@@ -1,7 +1,16 @@
 <template>
   <div>
     <div class="text-center">
-      <img fit="fill" :preview="false" :src="logURL" class="w-100" />
+      <a-spin :loading="loading">
+        <img
+          @load="load"
+          fit="fill"
+          :preview="false"
+          :src="logURL"
+          class="w-100"
+          height="80"
+        />
+      </a-spin>
     </div>
     <a-menu :selected-keys="useKeys">
       <div v-for="item in menuList">
@@ -43,19 +52,23 @@
 </template>
 
 <script setup lang="ts">
+import { frontend, host } from "@/api/config/http";
 import { getRouters } from "@/api/service/system/menu";
 import { navItem } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
-import { importAssets } from "@/utils/utils";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import iconMap from "./icons";
 
 const t = translate("菜单");
 const router = useRouter();
-const logURL = importAssets("/image/logo.png");
+const loading = ref(false);
+const logURL = frontend + "/src/assets/image/logo.png";
 
+const load = () => {
+  loading.value = false;
+};
 const useKeys = ref<string[]>([]);
 const menuList = ref([] as Array<any>);
 
