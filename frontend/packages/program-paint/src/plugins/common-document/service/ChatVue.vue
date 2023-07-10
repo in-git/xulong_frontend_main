@@ -144,7 +144,6 @@ enum MessageType {
  * */
 const copy = (text: string) => {
   copyText(text);
-  Message.success("成功复制");
 };
 /**
  * todo: 添加消息

@@ -1,6 +1,6 @@
 <template>
   <div class="px-16">
-    <div class="text-12 text-666">框内对齐</div>
+    <div class="text-12 text-666">{{ t["对齐"] }}</div>
     <x-list-item
       :disabled="!dragBoxConfig.show"
       hasBorder
@@ -25,10 +25,13 @@ import { findShapeById } from "@/store/events/shape.actions";
 import { ref } from "vue";
 import { stageConfig } from "@/data/bus/stage";
 import { selectSet, dragBoxConfig } from "@/data/bus/shapes";
+import translate from "@/hook/useTranslate";
+
+const t = translate("模板模块");
 const alignList = ref([
   {
     icon: "align-top",
-    desc: "顶部对齐",
+    desc: t.value["顶部对齐"],
     event() {
       var selectItems = Array.from(selectSet.value);
       selectItems.forEach((id) => {
@@ -39,7 +42,7 @@ const alignList = ref([
   },
   {
     icon: "align-bottom",
-    desc: "底部对齐",
+    desc: t.value["底部对齐"],
     event() {
       var selectItems = Array.from(selectSet.value);
       selectItems.forEach((id) => {
@@ -53,7 +56,7 @@ const alignList = ref([
   },
   {
     icon: "align-start",
-    desc: "左对齐",
+    desc: t.value["左对齐"],
     event() {
       var selectItems = Array.from(selectSet.value);
       selectItems.forEach((id) => {
@@ -63,8 +66,9 @@ const alignList = ref([
     },
   },
   {
+
     icon: "align-end",
-    desc: "左对齐",
+    desc: t.value["右对齐"],
     event() {
       var selectItems = Array.from(selectSet.value);
       selectItems.forEach((id) => {
@@ -78,7 +82,7 @@ const alignList = ref([
   },
   {
     icon: "align-center",
-    desc: "水平居中",
+    desc: t.value["水平居中"],
     event() {
       var selectItems = Array.from(selectSet.value);
       selectItems.forEach((id) => {
@@ -91,7 +95,7 @@ const alignList = ref([
   },
   {
     icon: "align-middle",
-    desc: "垂直居中",
+    desc: t.value["垂直居中"],
     event() {
       var selectItems = Array.from(selectSet.value);
       selectItems.forEach((id) => {
@@ -105,5 +109,3 @@ const alignList = ref([
   },
 ]);
 </script>
-
-<style lang="scss" scoped></style>

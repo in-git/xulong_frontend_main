@@ -234,7 +234,7 @@
 
   <a-modal
     fullscreen
-    body-class="p-0 modal-class"
+    body-class="p-16 modal-class"
     :style="{
       width: '94%',
       height: '94%',
@@ -242,7 +242,7 @@
       top: '3%',
       'box-shadow': '0 0 125px #3a3a3a8e',
     }"
-    title="下发记录"
+    :title="t['下发队列']"
     v-model:visible="historyModal.show"
   >
     <HistoryVue :tagCode="historyModal.tagCode" />
@@ -551,7 +551,6 @@ const send = (item: Tag) => {
  * */
 const copy = (text: string) => {
   copyText(text);
-  Message.success("成功复制");
 };
 </script>
 

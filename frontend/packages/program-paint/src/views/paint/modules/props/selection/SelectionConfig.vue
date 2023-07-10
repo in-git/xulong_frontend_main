@@ -1,8 +1,8 @@
 <template>
   <div>
-    <x-collapse expand title="对齐">
+    <x-collapse expand :title="t['对齐']">
       <PositionAlign />
-      <div class="text-12 text-666">分布</div>
+      <div class="text-12 text-666">{{ t["分布"] }}</div>
       <x-list-item class="flex px-16">
         <template v-for="item in alignList">
           <a-tooltip :content="item.desc">
@@ -25,10 +25,14 @@ import { selectSet, dragBoxConfig } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import { ref } from "vue";
 import PositionAlign from "./PositionAlign.vue";
+import translate from "@/hook/useTranslate";
+
+const t = translate("模板模块");
+
 const alignList = ref([
   {
     icon: "columns-gap",
-    desc: "水平平均分布",
+    desc: t.value["水平平均分布"],
     event() {
       var selectItems = Array.from(selectSet.value);
 
@@ -49,7 +53,7 @@ const alignList = ref([
   },
   {
     icon: "columns",
-    desc: "垂直平均分布",
+    desc: t.value["垂直平均分布"],
     event() {
       var selectItems = Array.from(selectSet.value);
 
@@ -70,5 +74,3 @@ const alignList = ref([
   },
 ]);
 </script>
-
-<style lang="scss" scoped></style>
