@@ -36,11 +36,15 @@ export const form = ref({
   type: "1",
   startTime: "",
   endTime: "",
+  work: "",
+  rangeTime:[],
+  rangDate:[],
   posts: [
-    { value: "", label: "零售价" },
-    { value: "", label: "会员价" },
-    { value: "", label: "促销价" },
+    { value: "", label: "零售价", key: "retailPrice" },
+    { value: "", label: "会员价", key: "memberPrice" },
+    { value: "", label: "促销价", key: "salePrice" },
   ],
+  goods: [],
 });
 export const planOptions = [
   {

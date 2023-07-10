@@ -1,0 +1,75 @@
+<template>
+  <div>
+    <div class="text-16 px-12 pt-24 flex justify-between align-center">
+      <span>选择商品</span>
+      <a-input-search
+        style="width: 200px"
+        size="mini"
+        placeholder="请输入商品名称"
+      ></a-input-search>
+    </div>
+    <a-divider />
+    <a-card :bordered="false">
+      <a-table
+        v-model:selected-keys="form.goods"
+        :row-selection="{
+          type: 'checkbox',
+          showCheckedAll: true,
+          onlyCurrent: false,
+        }"
+        size="mini"
+        :columns="goodColumns"
+        :data="tableUnSelected"
+        row-key="goodsId"
+        @page-size-change="pageChange"
+        @page-change="pageChange"
+        :pagination="{
+          total: goodsQuery.total,
+          current: goodsQuery.pageNum,
+          pageSize: goodsQuery.pageSize,
+        }"
+      >
+        <template #actions>
+          <a-button size="mini" shape="circle">
+            <IconCheck />
+          </a-button>
+        </template>
+      </a-table>
+    </a-card>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { listGoods } from "@/api/service/goods/goods";
+import { Goods } from "@/api/service/goods/types";
+import { onMounted, ref } from "vue";
+import { goodColumns } from "../columns";
+import { form } from "../index";
+
+const tableUnSelected = ref<Goods[]>([]);
+const goodsQuery = ref({
+  total: 0,
+  pageNum: 1,
+  pageSize: 20,
+});
+/**
+ * todo:
+ *
+ * */
+const getGoods = () => {
+  listGoods(goodsQuery.value).then((res) => {
+    tableUnSelected.value = res.rows;
+    goodsQuery.value.total = res.total;
+  });
+};
+const pageChange = (index: number) => {
+  console.log(index);
+  goodsQuery.value.pageNum = index;
+  getGoods();
+};
+onMounted(() => {
+  getGoods();
+});
+</script>
+
+<style lang="scss" scoped></style>

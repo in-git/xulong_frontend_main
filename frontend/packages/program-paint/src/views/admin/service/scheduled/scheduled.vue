@@ -65,13 +65,14 @@
     <a-modal
       body-class="p-0 modal-class"
       :style="{
-        width: '94%',
+        width: '80%',
         height: '94%',
-        left: '3%',
+        left: '10%',
         top: '3%',
         'box-shadow': '0 0 125px #3a3a3a8e',
       }"
       v-model:visible="form.visible"
+      @ok="submit"
       fullscreen
       title="操作"
     >
@@ -81,7 +82,7 @@
 </template>
 
 <script setup lang="ts">
-import { jobsList } from "@/api/service/scheduled/scheduled";
+import { addJobs, jobsList } from "@/api/service/scheduled/scheduled";
 import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
 import { computed, onMounted, ref } from "vue";
@@ -177,6 +178,36 @@ const setColumns = () => {
   if (filter.value.length === 0) {
     filter.value = initFilter;
   }
+};
+
+/**
+ * todo:
+ *
+ * */
+const submit = () => {
+  const fields = form.value.posts.map((item) => {
+    return {
+      [item.key]: item.value,
+    };
+  });
+  let details = {
+    goods: form.value.goods,
+    fields,
+    work: form.value.rangDate,
+  };
+  const post = {
+    name: form.value.name,
+    type: form.value.type,
+    start: form.value.rangeTime[0],
+    stop: form.value.rangeTime[1],
+    details: JSON.stringify(details),
+    status: "0",
+    deptId: "1",
+  };
+  console.log(post);
+  addJobs(post).then((res) => {
+    console.log(res);
+  });
 };
 </script>
 

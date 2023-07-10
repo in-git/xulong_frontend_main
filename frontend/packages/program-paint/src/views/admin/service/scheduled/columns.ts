@@ -32,6 +32,8 @@ export const columns: TableColumnData[] = [
 ];
 export const goodColumns = [
   { title: "商品名称", dataIndex: "goodsName", slotName: "goodsName" },
+  { title: "条形码", dataIndex: "barCode" },
+  { title: "零售价", dataIndex: "retailPrice" },
 ];
 
 export const transferColumns = computed((): TransferItem[] => {
