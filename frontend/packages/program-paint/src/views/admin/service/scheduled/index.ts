@@ -39,12 +39,13 @@ export const form = ref({
   status: "",
   id: "",
   name: "",
-  type: "1",
+  type: "0",
   startTime: "",
   endTime: "",
   work: [] as string[],
   rangeTime: [] as string[],
   rangDate: [] as string[],
+  date: "",
   posts: [
     // { value: 100, label: "零售价" },
   ] as vk[],
@@ -55,6 +56,7 @@ export const resetForm = () => {
   form.value = {
     visible: false,
     deptId: "",
+    date: "",
     status: "",
     id: "",
     name: "",
@@ -72,19 +74,19 @@ export const resetForm = () => {
 };
 export const planOptions = [
   {
+    label: "单次",
+    value: "0",
+  },
+  {
     label: "每天",
     value: "1",
   },
   {
-    label: "开始-结束",
+    label: "自定义日期",
     value: "2",
   },
   {
-    label: "周期",
+    label: "星期",
     value: "3",
-  },
-  {
-    label: "每天循环",
-    value: "4",
   },
 ];

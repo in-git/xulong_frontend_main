@@ -25,23 +25,38 @@
             />
           </a-form-item>
 
-          <div style="height: 96px; background-color: #f8f8f8" class="py-12">
-            <div v-if="form.type === '1' || form.type === '4'">
-              <a-form-item label="开始时间">
+          <div style="height: 120px; background-color: #f8f8f8" class="py-12">
+            <a-form-item label="选择时间">
+              <div>
                 <a-time-picker
                   type="time-range"
-                  style="width: 194px"
+                  style="width: 280px"
                   v-model="form.rangeTime"
                 />
+              </div>
+            </a-form-item>
+            <div v-if="form.type === '0'">
+              <a-form-item label="开始日期">
+                <div>
+                  <a-range-picker
+                    v-model="form.rangDate"
+                    style="width: 280px"
+                  />
+                </div>
               </a-form-item>
             </div>
 
             <div v-if="form.type === '2'">
-              <a-form-item label="开始-结束">
+              <a-form-item label="自定义日期">
                 <a-range-picker v-model="form.rangDate" />
               </a-form-item>
             </div>
 
+            <!-- <div v-if="form.type === '2'">
+              <a-form-item label="周期">
+                <WeekPicker v-model="form.work" />
+              </a-form-item>
+            </div> -->
             <div v-if="form.type === '3'">
               <a-form-item label="周期">
                 <WeekPicker v-model="form.work" />

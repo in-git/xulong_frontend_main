@@ -105,7 +105,6 @@ const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("定时任务");
 const tc = translate("公共模块");
-const initFilter = ["name", "type", "start", "stop"];
 const selectedKeys = ref([]);
 const query = ref<{ [key: string]: any }>({
   tagCode: "",

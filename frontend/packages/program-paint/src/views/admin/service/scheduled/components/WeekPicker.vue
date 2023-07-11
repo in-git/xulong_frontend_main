@@ -24,7 +24,6 @@ watch(
   props,
   () => {
     selectedKeys.value.clear()
-    console.log(props.modelValue);
     props.modelValue.forEach((item: string) => {
       if (typeof item === "string") return;
       selectedKeys.value.add(item);

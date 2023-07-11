@@ -6,6 +6,8 @@
         style="width: 200px"
         size="mini"
         placeholder="请输入商品名称"
+        v-model="goodsQuery.goodsName"
+        @search="search"
       ></a-input-search>
     </div>
     <a-divider />
@@ -51,6 +53,7 @@ const goodsQuery = ref({
   total: 0,
   pageNum: 1,
   pageSize: 20,
+  goodsName: "",
 });
 /**
  * todo:
@@ -70,9 +73,14 @@ const pageChange = (index: number) => {
 onMounted(() => {
   getGoods();
 });
-watch(form,()=>{
-
-})
+/**
+ * todo:
+ *
+ * */
+const search = () => {
+  goodsQuery.value.pageNum = 1;
+  getGoods();
+};
 </script>
 
 <style lang="scss" scoped></style>
