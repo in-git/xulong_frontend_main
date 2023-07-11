@@ -173,9 +173,8 @@ const editItem = (item: Scheduled) => {
   const details: ScheduledDetails = JSON.parse(item.details);
   form.value.goods = details.goods;
   form.value.fields = details.fields;
-  if (item.type === "2") {
+  if (item.type === "0" || item.type === "2") {
     form.value.rangDate = details.work;
-
     // form.value.rangDate = [item.start, item.stop];
   } else if (item.type === "3") {
     form.value.work = details.work;
@@ -212,12 +211,11 @@ const submit = async () => {
     work: [] as string[],
   };
 
-  if (form.value.type === "2") {
+  if (form.value.type === "0" || form.value.type === "2") {
     details.work = form.value.rangDate;
   } else if (form.value.type === "3") {
     details.work = form.value.work;
   }
-
   const userinfo = getUserInfo();
   const post = {
     name: form.value.name,

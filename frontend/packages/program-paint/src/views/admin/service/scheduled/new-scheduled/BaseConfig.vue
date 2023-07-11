@@ -160,7 +160,7 @@ const handleDelete = (index: number) => {
 <style scoped lang="scss">
 .overflow {
   overflow-y: scroll;
-  max-height: 220px;
+  max-height: 210px;
   overflow-x: hidden;
 }
 </style>
