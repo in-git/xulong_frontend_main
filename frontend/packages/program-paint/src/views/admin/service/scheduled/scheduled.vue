@@ -212,16 +212,23 @@ const submit = async () => {
   };
 
   if (form.value.type === "0" || form.value.type === "2") {
-    details.work = form.value.rangDate;
+    details.work = form.value.rangDate.map((item) => {
+      return item.split(" ")[0];
+    });
   } else if (form.value.type === "3") {
     details.work = form.value.work;
   }
+
+  const rangeTime = form.value.rangDate.map((item) => {
+    return item.split(" ")[1];
+  });
+
   const userinfo = getUserInfo();
   const post = {
     name: form.value.name,
     type: form.value.type,
-    start: form.value.rangeTime[0],
-    stop: form.value.rangeTime[1],
+    start: rangeTime[0],
+    stop: rangeTime[1],
     details: JSON.stringify(details),
     status: form.value.status,
     deptId: userinfo.deptId,
