@@ -174,7 +174,12 @@ const editItem = (item: Scheduled) => {
   form.value.goods = details.goods;
   form.value.fields = details.fields;
   if (item.type === "0" || item.type === "2") {
-    form.value.rangDate = details.work;
+    console.log();
+
+    form.value.rangDate = [
+      details.work[0] + " " + item.start,
+      details.work[1] + " " + item.stop,
+    ];
     // form.value.rangDate = [item.start, item.stop];
   } else if (item.type === "3") {
     form.value.work = details.work;

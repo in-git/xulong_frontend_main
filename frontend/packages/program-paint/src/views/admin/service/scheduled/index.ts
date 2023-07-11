@@ -64,7 +64,7 @@ export const resetForm = () => {
     work: [] as string[],
     rangeTime: [] as string[],
     rangDate: [] as string[],
-    fields: [{ value: 100, label: "零售价" }] as vk[],
+    fields: [{ value: 1, label: "零售价" }] as vk[],
     goods: [],
   };
 };
