@@ -46,9 +46,7 @@ export const form = ref({
   rangeTime: [] as string[],
   rangDate: [] as string[],
   date: "",
-  fields: [
-    // { value: 100, label: "零售价" },
-  ] as vk[],
+  fields: [{ value: 1, label: "零售价" }] as vk[],
   goods: [] as string[],
 });
 

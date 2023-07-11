@@ -157,7 +157,6 @@ const columnsData = computed(() => {
 });
 
 const editItem = (item: Scheduled) => {
-
   resetForm();
   form.value.name = item.name;
   form.value.id = item.id;
@@ -172,9 +171,11 @@ const editItem = (item: Scheduled) => {
   form.value.status = item.status;
 
   const details: ScheduledDetails = JSON.parse(item.details);
+  form.value.goods = details.goods;
   form.value.fields = details.fields;
   if (item.type === "2") {
     form.value.rangDate = details.work;
+
     // form.value.rangDate = [item.start, item.stop];
   } else if (item.type === "3") {
     form.value.work = details.work;
