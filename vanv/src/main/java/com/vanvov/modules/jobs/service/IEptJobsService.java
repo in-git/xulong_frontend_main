@@ -11,8 +11,4 @@ import com.vanvov.modules.jobs.vo.EptJobsVo;
  * @date 2023-05-23
  */
 public interface IEptJobsService extends ICommonService<EptJobs, EptJobsVo> {
-    /**
-     * @param vo 参数
-     */
-    String flatFields(EptJobsVo vo);
 }

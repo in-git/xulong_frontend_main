@@ -8,6 +8,7 @@ import com.vanvov.common.constant.ScheduleConstants;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.service.IModuleService;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.jobs.domain.EptJobs;
 import com.vanvov.modules.jobs.mapper.EptJobsMapper;
 import com.vanvov.modules.jobs.vo.EptJobsVo;
@@ -240,8 +241,9 @@ public class QuartzJobs {
         }
         Long[] ids = tagList.stream().map(EptPriceTag::getTagId).toArray(Long[]::new);
         // 变更字段
-        Map<String, String> fields = object.getObject("fields", new TypeReference<Map<String, String>>() {
+        List<Map<String, Object>> mFields = object.getObject("fields", new TypeReference<List<Map<String, Object>>>() {
         });
+        Map<String, String> fields = mFields.stream().filter(Objects::nonNull).filter(t -> t.get("label") != null).filter(t -> StrUtils.isFloat(t.get("value"))).collect(Collectors.toMap(t -> String.valueOf(t.get("label")), t -> String.valueOf(t.get("value")), (v1, v2) -> v1));
         // 变价
         if ("0".equals(type)) {
             iModuleService.renderBachBind(fields, TriggerType.TIMER_UPDATE, ids);
