@@ -74,17 +74,25 @@
           <div class="overflow" v-if="form.fields.length > 0">
             <template v-for="(post, index) of form.fields" :key="index">
               <a-form-item :label="post.label">
-                <div class="flex gc-4">
+                <div class="flex gc-8 align-center">
                   <a-select
                     @dropdown-reach-bottom="handleScroll"
                     v-model="post.label"
                     :options="filedList"
-                    style="width: 160px"
+                    style="width: 120px"
                   >
                   </a-select>
-                  <a-input-number mode="button" v-model="post.value">
+                  <a-slider
+                    v-model="post.value"
+                    style="width: 100px"
+                    :format-tooltip="formatter"
+                    :step="0.1"
+                    :max="2"
+                    :min="0"
+                  ></a-slider>
+                  <!-- <a-input-number mode="button" >
                     <template #suffix> % </template>
-                  </a-input-number>
+                  </a-input-number> -->
                   <a-button @click="handleDelete(index)"> 删除 </a-button>
                 </div>
               </a-form-item>
@@ -124,6 +132,9 @@ const getFiled = () => {
   );
 };
 
+const formatter = (value: number) => {
+  return `${Math.round(value * 100)}%`;
+};
 onMounted(() => {
   getFiled();
 });
@@ -131,7 +142,7 @@ onMounted(() => {
 const addALine = () => {
   form.value.fields.push({
     label: "",
-    value: 100,
+    value: 1,
   });
 };
 const handleScroll = () => {
