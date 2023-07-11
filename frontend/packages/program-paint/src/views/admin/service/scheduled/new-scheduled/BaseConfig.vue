@@ -1,10 +1,10 @@
 <template>
-  <div>
+  <div class="h-100" style="background-color: #f8f8f8">
     <div class="text-16 px-12 pt-24">基础配置</div>
     <a-divider />
 
     <div>
-      <a-form size="small" :model="form" @submit="handleSubmit">
+      <a-form size="mini" :model="form" @submit="handleSubmit">
         <div>
           <FormCard title="任务名" class="pt-24">
             <a-form-item field="name" tooltip="任务名称" label="任务名">
@@ -12,7 +12,6 @@
                 placeholder="请输入任务名"
                 v-model="form.name"
                 style="width: 200px"
-                size="small"
               />
             </a-form-item>
           </FormCard>
@@ -45,7 +44,7 @@
 
             <div v-if="form.type === '3'">
               <a-form-item label="周期">
-                <a-range-picker v-model="form.rangDate" />
+                <WeekPicker v-model="form.work" />
               </a-form-item>
             </div>
           </div>
@@ -56,23 +55,27 @@
             <a-button @click="addALine">新增一行</a-button>
           </template>
           <!-- 动态新增组件 -->
-          <div class="overflow">
+          <div class="overflow" v-if="form.posts.length > 0">
             <template v-for="(post, index) of form.posts" :key="index">
-              <a-form-item :field="post.key">
+              <a-form-item :label="post.label">
                 <div class="flex gc-4">
                   <a-select
-                    style="width: 180px"
-                    v-model="post.key"
                     @dropdown-reach-bottom="handleScroll"
+                    v-model="post.label"
                     :options="filedList"
-                    @change="selectItem"
+                    style="width: 160px"
                   >
                   </a-select>
-                  <a-input v-model="post.value" />
+                  <a-input-number mode="button" v-model="post.value">
+                    <template #suffix> % </template>
+                  </a-input-number>
                   <a-button @click="handleDelete(index)"> 删除 </a-button>
                 </div>
               </a-form-item>
             </template>
+          </div>
+          <div v-else>
+            <a-empty></a-empty>
           </div>
         </FormCard>
       </a-form>
@@ -85,6 +88,7 @@ import { listField } from "@/api/service/field/field";
 import { onMounted, ref } from "vue";
 import FormCard from "../components/FormCard.vue";
 import { planOptions, form } from "../index";
+import WeekPicker from "../components/WeekPicker.vue";
 
 const filedPageNum = ref(1);
 
@@ -100,8 +104,6 @@ const getFiled = () => {
       filedList.value.push({
         value: item.fieldCode,
         label: item.fieldName,
-        key: item.fieldCode,
-        id: item.fieldId,
       });
     });
   });
@@ -110,18 +112,10 @@ onMounted(() => {
   getFiled();
 });
 
-/**
- * todo:
- *
- * */
-const selectItem = (value: any) => {
-  console.log(form.value.posts);
-};
 const addALine = () => {
   form.value.posts.push({
     label: "",
-    value: "",
-    key: "",
+    value: 100,
   });
 };
 const handleScroll = () => {
@@ -139,6 +133,6 @@ const handleDelete = (index: number) => {
 <style scoped lang="scss">
 .overflow {
   overflow-y: scroll;
-  max-height: 220px;
+  max-height: 240px;
 }
 </style>

@@ -18,17 +18,6 @@
         </a-button>
       </div>
       <div class="align-center flex">
-        <a-popover trigger="click">
-          <a-button size="mini"><IconSettings /></a-button>
-          <template #content>
-            <a-transfer
-              :data="transferColumns"
-              v-model:model-value="filter"
-              :title="['已隐藏', '已显示']"
-              @change="setColumns"
-            />
-          </template>
-        </a-popover>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
@@ -60,10 +49,20 @@
           {{ getQueueStatus(record.status)?.text }}
         </a-tag>
       </template>
+      <template #actions="{ record }">
+        <div class="flex gc-4 justify-center">
+          <a-button size="mini" type="outline" @click="editItem(record)">
+            编辑
+          </a-button>
+          <InDelete @ok="deleteItem(record.id)" size="mini" status="danger">
+            删除
+          </InDelete>
+        </div>
+      </template>
     </a-table>
 
     <a-modal
-      body-class="p-0 modal-class"
+      body-class="p-0 modal-class h-100"
       :style="{
         width: '80%',
         height: '94%',
@@ -76,13 +75,18 @@
       fullscreen
       title="操作"
     >
-      <new-scheduled></new-scheduled>
+      <new-scheduled class="h-100"></new-scheduled>
     </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
-import { addJobs, jobsList } from "@/api/service/scheduled/scheduled";
+import {
+  addJobs,
+  delJobs,
+  jobsList,
+  updateJobs,
+} from "@/api/service/scheduled/scheduled";
 import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
 import { computed, onMounted, ref } from "vue";
@@ -91,8 +95,11 @@ import { columns, transferColumns } from "./columns";
 import translate from "@/hook/useTranslate";
 import { getQueueStatus } from "@/data/system/status";
 import newScheduled from "./new-scheduled.vue";
-import { form } from ".";
+import { form, resetForm } from ".";
 import { getColumns } from "../../utils/form";
+import { getResult } from "@/utils/form";
+import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
+import { getUserInfo } from "@/store/modules/user/utils";
 
 const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
@@ -100,7 +107,6 @@ const t = translate("定时任务");
 const tc = translate("公共模块");
 const initFilter = ["name", "type", "start", "stop"];
 const selectedKeys = ref([]);
-const filter = ref<any[]>(initFilter);
 const query = ref<{ [key: string]: any }>({
   tagCode: "",
   pageNum: 1,
@@ -144,12 +150,39 @@ const resetQuery = () => {
 };
 const columnsData = computed(() => {
   return getColumns(columns).filter((item) => {
-    item.title = t.value[item.title as string];
-    return (
-      Object.values(filter.value).findIndex((e) => e === item.dataIndex) > -1
-    );
+    // item.title = t.value[item.title as string];
+    item.align = "center";
+    return item;
   });
 });
+/**
+ * todo:
+ *
+ * */
+const editItem = (item: Scheduled) => {
+  resetForm()
+  form.value.name = item.name;
+  form.value.id = item.id;
+  form.value.type = item.type;
+  form.value.startTime = item.start;
+
+  form.value.endTime = item.stop;
+  form.value.rangeTime = [item.start, item.stop];
+
+  form.value.visible = true;
+  form.value.deptId = item.deptId;
+  form.value.status = item.status;
+  const details: ScheduledDetails = JSON.parse(item.details);
+  form.value.goods = details.goods;
+  console.log(details);
+
+  if (item.type === "2") {
+    form.value.rangDate = details.work;
+    // form.value.rangDate = [item.start, item.stop];
+  } else if (item.type === "3") {
+    form.value.work = details.work;
+  }
+};
 /**
  * todo:
  *
@@ -174,40 +207,53 @@ const search = () => {
   getList();
 };
 
-const setColumns = () => {
-  if (filter.value.length === 0) {
-    filter.value = initFilter;
-  }
-};
-
-/**
- * todo:
- *
- * */
-const submit = () => {
-  const fields = form.value.posts.map((item) => {
-    return {
-      [item.key]: item.value,
-    };
+const submit = async () => {
+  let fields: any = {};
+  form.value.posts.map((item) => {
+    fields[item.label] = item.value;
   });
   let details = {
     goods: form.value.goods,
     fields,
-    work: form.value.rangDate,
+    work: [] as string[],
   };
+  if (form.value.type === "2") {
+    details.work = form.value.rangDate;
+  } else if (form.value.type === "3") {
+    details.work = form.value.work;
+  }
+
+  const userinfo = getUserInfo();
   const post = {
     name: form.value.name,
     type: form.value.type,
     start: form.value.rangeTime[0],
     stop: form.value.rangeTime[1],
     details: JSON.stringify(details),
-    status: "0",
-    deptId: "1",
+    status: form.value.status,
+    deptId: userinfo.deptId,
+    id: form.value.id,
   };
-  console.log(post);
-  addJobs(post).then((res) => {
-    console.log(res);
-  });
+
+  let result = undefined;
+
+  if (form.value.id.length > 0) {
+    result = await updateJobs(post);
+  } else {
+    result = await addJobs(post);
+  }
+  getResult(result, getList, null);
+  resetForm();
+};
+
+/**
+ * todo:
+ *
+ * */
+const deleteItem = async (id?: string) => {
+  const ids = id ? [id] : selectedKeys.value;
+  const result = await delJobs(ids);
+  getResult(result, getList, null);
 };
 </script>
 

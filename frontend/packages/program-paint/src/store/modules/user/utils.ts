@@ -1,6 +1,7 @@
 import { storeToRefs } from "pinia";
 import { userStore } from "./user";
 import { setLanguage } from "./../system/system.utils";
+import { IUser } from '@/api/service/user/types';
 
 /**
  * todo: 存储用户信息
@@ -15,7 +16,7 @@ export const setUserInfo = (userInfo: any) => {
  * todo: 获取用户信息
  *
  * */
-export const getUserInfo = () => {
+export const getUserInfo = ():IUser => {
   var store = storeToRefs(userStore());
   return store.userInfo.value;
 };

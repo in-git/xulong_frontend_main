@@ -19,7 +19,7 @@
         }"
         size="mini"
         :columns="goodColumns"
-        :data="tableUnSelected"
+        :data="tableData"
         row-key="goodsId"
         @page-size-change="pageChange"
         @page-change="pageChange"
@@ -42,11 +42,11 @@
 <script setup lang="ts">
 import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { goodColumns } from "../columns";
 import { form } from "../index";
 
-const tableUnSelected = ref<Goods[]>([]);
+const tableData = ref<Goods[]>([]);
 const goodsQuery = ref({
   total: 0,
   pageNum: 1,
@@ -58,7 +58,7 @@ const goodsQuery = ref({
  * */
 const getGoods = () => {
   listGoods(goodsQuery.value).then((res) => {
-    tableUnSelected.value = res.rows;
+    tableData.value = res.rows;
     goodsQuery.value.total = res.total;
   });
 };
@@ -70,6 +70,9 @@ const pageChange = (index: number) => {
 onMounted(() => {
   getGoods();
 });
+watch(form,()=>{
+
+})
 </script>
 
 <style lang="scss" scoped></style>

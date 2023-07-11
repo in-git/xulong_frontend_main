@@ -4,10 +4,6 @@ import { computed } from "vue";
 
 export const columns: TableColumnData[] = [
   {
-    title: "ID",
-    dataIndex: "id",
-  },
-  {
     title: "名字",
     dataIndex: "name",
   },
@@ -28,6 +24,15 @@ export const columns: TableColumnData[] = [
   {
     title: "状态",
     dataIndex: "status",
+  },
+  {
+    title: "ID",
+    dataIndex: "id",
+  },
+  {
+    title: "操作",
+    dataIndex: "actions",
+    slotName: "actions",
   },
 ];
 export const goodColumns = [

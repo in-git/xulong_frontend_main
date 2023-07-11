@@ -18,4 +18,5 @@ export interface IUser {
   roleIds: Array<string>;
   admin?: boolean;
   password?: string;
+  deptId:string
 }

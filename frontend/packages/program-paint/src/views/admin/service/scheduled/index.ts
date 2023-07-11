@@ -29,23 +29,47 @@ export const weeks = [
     value: "",
   },
 ];
-
+type vk = {
+  value: any;
+  label: string;
+};
 export const form = ref({
   visible: false,
+  deptId: "",
+  status: "",
+  id: "",
   name: "",
   type: "1",
   startTime: "",
   endTime: "",
-  work: "",
-  rangeTime:[],
-  rangDate:[],
+  work: [] as string[],
+  rangeTime: [] as string[],
+  rangDate: [] as string[],
   posts: [
-    { value: "", label: "零售价", key: "retailPrice" },
-    { value: "", label: "会员价", key: "memberPrice" },
-    { value: "", label: "促销价", key: "salePrice" },
-  ],
-  goods: [],
+    // { value: 100, label: "零售价" },
+  ] as vk[],
+  goods: [] as string[],
 });
+
+export const resetForm = () => {
+  form.value = {
+    visible: false,
+    deptId: "",
+    status: "",
+    id: "",
+    name: "",
+    type: "1",
+    startTime: "",
+    endTime: "",
+    work: [] as string[],
+    rangeTime: [] as string[],
+    rangDate: [] as string[],
+    posts: [
+      // { value: 100, label: "零售价" },
+    ] as vk[],
+    goods: [],
+  };
+};
 export const planOptions = [
   {
     label: "每天",
