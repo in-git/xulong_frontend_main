@@ -49,6 +49,7 @@
           {{ getQueueStatus(record.status)?.text }}
         </a-tag>
       </template>
+
       <template #actions="{ record }">
         <div class="flex gc-4 justify-center">
           <a-button size="mini" type="outline" @click="editItem(record)">
@@ -154,12 +155,10 @@ const columnsData = computed(() => {
     return item;
   });
 });
-/**
- * todo:
- *
- * */
+
 const editItem = (item: Scheduled) => {
-  resetForm()
+
+  resetForm();
   form.value.name = item.name;
   form.value.id = item.id;
   form.value.type = item.type;
@@ -171,10 +170,9 @@ const editItem = (item: Scheduled) => {
   form.value.visible = true;
   form.value.deptId = item.deptId;
   form.value.status = item.status;
-  const details: ScheduledDetails = JSON.parse(item.details);
-  form.value.goods = details.goods;
-  console.log(details);
 
+  const details: ScheduledDetails = JSON.parse(item.details);
+  form.value.fields = details.fields;
   if (item.type === "2") {
     form.value.rangDate = details.work;
     // form.value.rangDate = [item.start, item.stop];
@@ -207,15 +205,12 @@ const search = () => {
 };
 
 const submit = async () => {
-  let fields: any = {};
-  form.value.posts.map((item) => {
-    fields[item.label] = item.value;
-  });
   let details = {
     goods: form.value.goods,
-    fields,
+    fields: form.value.fields,
     work: [] as string[],
   };
+
   if (form.value.type === "2") {
     details.work = form.value.rangDate;
   } else if (form.value.type === "3") {

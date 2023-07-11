@@ -1,6 +1,6 @@
 <template>
   <div class="form-card px-24 pb-24">
-    <div class="flex justify-between w-100 align-center">
+    <div class="flex justify-between w-100 align-center text-bold">
       <div>{{ title }}</div>
       <div>
         <slot name="extra"></slot>

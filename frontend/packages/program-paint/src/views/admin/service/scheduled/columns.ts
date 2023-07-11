@@ -21,14 +21,14 @@ export const columns: TableColumnData[] = [
     title: "结束时间",
     dataIndex: "stop",
   },
-  {
-    title: "状态",
-    dataIndex: "status",
-  },
-  {
-    title: "ID",
-    dataIndex: "id",
-  },
+  // {
+  //   title: "状态",
+  //   dataIndex: "status",
+  // },
+  // {
+  //   title: "ID",
+  //   dataIndex: "id",
+  // },
   {
     title: "操作",
     dataIndex: "actions",

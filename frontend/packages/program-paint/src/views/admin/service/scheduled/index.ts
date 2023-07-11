@@ -46,7 +46,7 @@ export const form = ref({
   rangeTime: [] as string[],
   rangDate: [] as string[],
   date: "",
-  posts: [
+  fields: [
     // { value: 100, label: "零售价" },
   ] as vk[],
   goods: [] as string[],
@@ -66,9 +66,7 @@ export const resetForm = () => {
     work: [] as string[],
     rangeTime: [] as string[],
     rangDate: [] as string[],
-    posts: [
-      // { value: 100, label: "零售价" },
-    ] as vk[],
+    fields: [{ value: 100, label: "零售价" }] as vk[],
     goods: [],
   };
 };

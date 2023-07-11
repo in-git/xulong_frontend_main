@@ -66,7 +66,6 @@ const getGoods = () => {
   });
 };
 const pageChange = (index: number) => {
-  console.log(index);
   goodsQuery.value.pageNum = index;
   getGoods();
 };

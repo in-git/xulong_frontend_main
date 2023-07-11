@@ -4,16 +4,12 @@ export interface Scheduled {
   type: string;
   start: string;
   stop: string;
-  details:string;
+  details: string;
   status: string;
   deptId: string;
 }
-export interface ScheduledDetails{
+export interface ScheduledDetails {
   work: string[];
-    goods: string[];
-    fields: {
-      retailPrice: number;
-      memberPrice: number;
-      salePrice: number;
-    };
+  goods: string[];
+  fields: [];
 }

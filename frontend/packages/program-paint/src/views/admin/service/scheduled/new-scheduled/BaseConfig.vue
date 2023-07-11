@@ -1,10 +1,11 @@
 <template>
   <div class="h-100" style="background-color: #f8f8f8">
     <div class="text-16 px-12 pt-24">基础配置</div>
+
     <a-divider />
 
     <div>
-      <a-form size="mini" :model="form" @submit="handleSubmit">
+      <a-form size="small" :model="form" @submit="handleSubmit">
         <div>
           <FormCard title="任务名" class="pt-24">
             <a-form-item field="name" tooltip="任务名称" label="任务名">
@@ -70,8 +71,8 @@
             <a-button @click="addALine">新增一行</a-button>
           </template>
           <!-- 动态新增组件 -->
-          <div class="overflow" v-if="form.posts.length > 0">
-            <template v-for="(post, index) of form.posts" :key="index">
+          <div class="overflow" v-if="form.fields.length > 0">
+            <template v-for="(post, index) of form.fields" :key="index">
               <a-form-item :label="post.label">
                 <div class="flex gc-4">
                   <a-select
@@ -104,31 +105,31 @@ import { onMounted, ref } from "vue";
 import FormCard from "../components/FormCard.vue";
 import { planOptions, form } from "../index";
 import WeekPicker from "../components/WeekPicker.vue";
+import { SelectOptionData } from "@arco-design/web-vue";
 
 const filedPageNum = ref(1);
 
-const filedList = ref<any[]>([]);
+const filedList = ref<SelectOptionData[]>([]);
 
-/**
- * todo:
- *
- * */
 const getFiled = () => {
-  listField({ pageNum: filedPageNum.value }).then((res) => {
-    res.rows.map((item) => {
-      filedList.value.push({
-        value: item.fieldCode,
-        label: item.fieldName,
+  listField({ pageNum: filedPageNum.value, orderByColumn: "create_time" }).then(
+    (res) => {
+      res.rows.map((item) => {
+        filedList.value.push({
+          value: item.fieldCode,
+          label: item.fieldName,
+        });
       });
-    });
-  });
+    }
+  );
 };
+
 onMounted(() => {
   getFiled();
 });
 
 const addALine = () => {
-  form.value.posts.push({
+  form.value.fields.push({
     label: "",
     value: 100,
   });
@@ -141,13 +142,13 @@ const handleSubmit = () => {
   console.log(form.value);
 };
 const handleDelete = (index: number) => {
-  form.value.posts = form.value.posts.filter((_, i) => i !== index);
+  form.value.fields = form.value.fields.filter((_, i) => i !== index);
 };
 </script>
 
 <style scoped lang="scss">
 .overflow {
   overflow-y: scroll;
-  max-height: 240px;
+  max-height: 220px;
 }
 </style>
