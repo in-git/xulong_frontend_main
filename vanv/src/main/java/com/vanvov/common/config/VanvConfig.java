@@ -115,7 +115,12 @@ public class VanvConfig {
                     if (ipv4 == null) {
                         // 代理端口
                         String port = System.getProperty("proxyPort", "80");
-                        ipv4 = proto + AddressUtils.getHostIPv4() + ":" + port;
+                        String domain = System.getProperty("domain", null);
+                        if (domain == null) {
+                            ipv4 = proto + AddressUtils.getHostIPv4() + ":" + port;
+                        } else {
+                            ipv4 = proto + domain + ":" + port;
+                        }
                     }
                 }
             }
