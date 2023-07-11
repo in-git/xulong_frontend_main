@@ -89,7 +89,6 @@ public class EptJobsController {
     @PreAuthorize("@ss.hasPermi('jobs:jobs:add')")
     @PostMapping
     public Object add(@RequestBody EptJobsVo vo) throws SchedulerException {
-        vo.setDetails(iEptJobsService.flatFields(vo));
         if (!iEptJobsService.addVo(vo, EptJobs.class)) {
             throw new CustomI18nException();
         }
@@ -104,7 +103,6 @@ public class EptJobsController {
     @PreAuthorize("@ss.hasPermi('jobs:jobs:edit')")
     @PutMapping
     public Object edit(@RequestBody EptJobsVo vo) throws SchedulerException {
-        vo.setDetails(iEptJobsService.flatFields(vo));
         if (!iEptJobsService.editVo(vo, EptJobs.class)) {
             throw new CustomI18nException();
         }
