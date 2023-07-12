@@ -1,9 +1,13 @@
 package com.vanvov.modules.store.controller;
 
+import com.alibaba.fastjson.JSONAware;
+import com.alibaba.fastjson.JSONObject;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.framework.web.service.TokenService;
+import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.modules.store.vo.EptStoreVo;
@@ -102,6 +106,42 @@ public class EptStoreController {
             throw new CustomI18nException();
         }
         return vo;
+    }
+
+    /**
+     * 获取自定义参数
+     */
+    @SuccessHandle
+    @ApiOperation("自定义参数")
+    @PreAuthorize("@ss.hasPermi('store:store:query')")
+    @GetMapping("details")
+    public Object readDetails(HttpServletRequest request) {
+        Long id = tokenService.getLoginUser(request).getUser().getDeptId();
+        EptStore store = iEptStoreService.getById(id);
+        return Optional.ofNullable(store).filter(t -> StrUtils.isNotBlank(t.getDetails())).map(EptStore::getDetails).orElse("{}");
+    }
+
+    /**
+     * 设置自定义参数
+     */
+    @SuccessHandle
+    @ApiOperation("参数设置")
+    @PreAuthorize("@ss.hasPermi('store:store:edit')")
+    @PostMapping("details")
+    public Object updateDetails(HttpServletRequest request, @RequestBody(required = false) JSONObject jo) {
+        Long id = tokenService.getLoginUser(request).getUser().getDeptId();
+        return iEptStoreService.lambdaUpdate().set(EptStore::getDetails, Optional.ofNullable(jo).map(JSONAware::toJSONString).orElse("{}")).eq(EptStore::getId, id).update();
+    }
+
+    @SuccessHandle
+    @ApiOperation("参数拷贝")
+    @PreAuthorize("@ss.hasPermi('store:store:edit')")
+    @GetMapping("detailsCopy/{ids}")
+    public Object detailsCopy(HttpServletRequest request, @NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
+        Long id = tokenService.getLoginUser(request).getUser().getDeptId();
+        EptStore t = iEptStoreService.getById(id);
+        String details = Optional.ofNullable(t).map(EptStore::getDetails).orElse("{}");
+        return iEptStoreService.lambdaUpdate().set(EptStore::getDetails, details).eq(ids.length == 1, EptStore::getId, ids[0]).in(ids.length > 1, EptStore::getId, Arrays.asList(ids)).update();
     }
 
     /**
