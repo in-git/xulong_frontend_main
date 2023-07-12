@@ -223,10 +223,14 @@ const submit = async () => {
   } else if (form.value.type === "3") {
     details.work = form.value.work;
   }
-
-  const rangeTime = form.value.rangDate.map((item) => {
-    return item.split(" ")[1];
-  });
+  let rangeTime: string[] = [];
+  if (form.value.type === "1") {
+    rangeTime = form.value.rangeTime;
+  } else {
+    rangeTime = form.value.rangDate.map((item) => {
+      return item.split(" ")[1];
+    });
+  }
 
   const userinfo = getUserInfo();
   const post = {

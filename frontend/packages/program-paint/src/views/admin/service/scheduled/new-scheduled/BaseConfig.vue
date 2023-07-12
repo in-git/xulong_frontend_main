@@ -80,6 +80,9 @@
                     :max="2"
                     :min="0"
                   ></a-slider>
+                  <a-tag style="width: 60px" class="text-center">
+                    {{ (post.value * 100).toFixed(0) }}%
+                  </a-tag>
                   <!-- <a-input-number mode="button" >
                     <template #suffix> % </template>
                   </a-input-number> -->
