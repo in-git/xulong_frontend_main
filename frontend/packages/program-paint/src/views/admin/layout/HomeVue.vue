@@ -45,6 +45,7 @@
       </a-layout>
     </a-layout>
   </a-layout>
+  <user-setting />
 </template>
 <script lang="ts" setup>
 import { IconCaretRight, IconCaretLeft } from "@arco-design/web-vue/es/icon";
@@ -59,6 +60,8 @@ import translate from "@/hook/useTranslate";
 import { getUserProfile } from "@/api/service/user";
 import { setLang } from "@/i18n";
 import { setUserInfo } from "@/store/modules/user/utils";
+import UserSetting from "./user-setting/UserSetting.vue";
+
 const t = translate("菜单");
 const route = useRoute();
 const router = useRouter();

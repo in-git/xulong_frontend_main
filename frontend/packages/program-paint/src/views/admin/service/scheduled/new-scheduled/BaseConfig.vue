@@ -7,7 +7,7 @@
     <div>
       <a-form size="small" :model="form" @submit="handleSubmit">
         <div>
-          <FormCard title="任务名" class="pt-24">
+          <FormCard title="任务名">
             <a-form-item field="name" tooltip="任务名称" label="任务名">
               <a-input
                 placeholder="请输入任务名"
@@ -153,7 +153,7 @@ const handleDelete = (index: number) => {
 <style scoped lang="scss">
 .overflow {
   overflow-y: scroll;
-  max-height: 210px;
+  max-height: 230px;
   overflow-x: hidden;
 }
 </style>

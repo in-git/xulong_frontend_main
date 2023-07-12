@@ -54,7 +54,7 @@
         <a-doption @click="logout">{{ t["退出登录"] }}</a-doption>
       </template>
     </a-dropdown>
-    <user-setting />
+
 
     <a-modal width="800px" v-model:visible="audit.visiable" title="操作" v-if="userInfo.admin">
       <Audit />
@@ -72,8 +72,8 @@ import { useUploadFile } from "@/utils/file";
 import { updateFile } from "@/api/service/utils";
 import { Message } from "@arco-design/web-vue";
 import { onBeforeMount } from "vue";
-import { showUserModal } from "./bus";
-import UserSetting from "./UserSetting.vue";
+import { showUserModal } from "../bus";
+
 import { getTheme } from "@/store/modules/system/system.utils";
 import { onMounted } from "vue";
 import Audit from "./Audit.vue";
