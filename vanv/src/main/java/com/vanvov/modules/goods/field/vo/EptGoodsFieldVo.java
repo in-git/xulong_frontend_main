@@ -1,6 +1,7 @@
 package com.vanvov.modules.goods.field.vo;
 
 import com.alibaba.excel.annotation.ExcelIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
@@ -34,7 +35,7 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
     /**
      * 字段code
      */
-    @Pattern(regexp = "^[a-zA-Z]\\w+", message = "fieldCode need start with character and support number. (eg: username88)")
+    @Pattern(regexp = "^[a-zA-Z]\\w+", message = "goods.field.input.format")
     @ApiModelProperty("字段code")
     @FieldExecuteAttr
     private String fieldCode;
@@ -49,8 +50,8 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
     /**
      * 帐号状态（0正常 1停用）
      */
-    @ApiModelProperty("帐号状态（0正常 1停用）")
-    @FieldExecuteAttr(value = 1)
+    @ApiModelProperty("使用状态（0正常 1停用）")
+    @FieldExecuteAttr
     private String status;
 
     /**
@@ -71,4 +72,7 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
     @ExcelIgnore
     private Long deptId;
 
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String storeName;
 }

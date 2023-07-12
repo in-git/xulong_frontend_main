@@ -1,35 +1,45 @@
 /* ！！！ */
 hr {
-    background-color: #eee;
-    border: none;
-    height: 1px;
-    width: 100%;
+  background-color: #eee;
+  border: none;
+  height: 1px;
+  width: 100%;
 }
 /* ！！！ */
 .border-bottom {
-    border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #eee;
 }
 
 /* ！！！ */
 .fullscreen {
-    width: 100vw;
-    height: 100vh;
-    top: 0;
-    left: 0;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
 }
 /* ！！！ */
 .mask {
-    box-shadow: 0 0 500px 1000px #0f0f0f93;
+  box-shadow: 0 0 500px 1000px #0f0f0f93;
 }
 .shadow {
-    box-shadow: $shadow;
+  box-shadow: $shadow;
 }
 .sticky-top {
-    position: sticky;
-    top: 0;
+  position: sticky;
+  top: 0;
 }
 .bg-init {
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+@media screen and (min-width: 1280px) {
+  .table-container {
+    height: 830px !important;
+  }
+}
+@media screen and (max-width: 1280px) {
+  .table-container {
+    min-height: 760px !important;
+  }
 }

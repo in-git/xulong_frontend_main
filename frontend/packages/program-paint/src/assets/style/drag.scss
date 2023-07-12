@@ -8,11 +8,10 @@ $wh: 12px;
     padding: 6px;
     margin: 6px;
     background-color: #ccc;
-    border: 1px solid;
+    border: none solid #ccc;
 }
 
 .vdr {
-    border: 1px solid $primary;
     touch-action: none;
     position: absolute;
     box-sizing: border-box;
@@ -25,7 +24,7 @@ $wh: 12px;
 
 /* 激活后的组件 */
 .drag-active {
-    outline: 1px solid $primary;
+    outline: 1px solid #49b6ff67 !important;
 }
 .handle {
     box-sizing: border-box;
@@ -81,6 +80,7 @@ $wh: 12px;
     background-color: transparent;
     border: none;
 }
+
 /* 下左 */
 .handle-bl {
     top: 100%;

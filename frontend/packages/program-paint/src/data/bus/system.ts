@@ -13,4 +13,5 @@ export const currentNavigation = ref<navItem>({
   name: "",
   path: "",
   redirect: "",
+  params: undefined,
 });

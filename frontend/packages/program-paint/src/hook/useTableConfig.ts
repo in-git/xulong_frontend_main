@@ -1,44 +1,43 @@
-import { getTableConfig } from '@/store/modules/system/system.utils';
-import { TableColumnData } from '@arco-design/web-vue';
-import { ref, computed } from 'vue';
+import { getTableConfig } from "@/store/modules/system/system.utils";
+import { ref, computed } from "vue";
 
-export default (columns: Array<TableColumnData>) => {
-    const comTableConfig = computed(() => {
-        return getTableConfig().value;
+export default (columns: Array<any>) => {
+  const comTableConfig = computed(() => {
+    return getTableConfig().value;
+  });
+  const loading = ref(true);
+  const initColums = (): any => {
+    return columns.map((item) => {
+      return {
+        fixed: true,
+        ellipsis: true,
+        tooltip: true,
+        align: "center",
+        columnResizable:true,
+        slotName: item.dataIndex,
+        ...item,
+      };
     });
-    const loading=ref(true)
-    const initColums = ():any => {
-        return columns.map(item => {
-            return {
-                fixed: true,
-                ellipsis: true,
-                tooltip: true,
-                align: "center",
-                width: 100,
-                slotName: item.dataIndex,
-                ...item,
-            }
-        })
-    }
-    /* 已经选择的值 */
-    const selectedKeys = ref<string[]>([]);
+  };
+  /* 已经选择的值 */
+  const selectedKeys = ref<string[]>([]);
 
-    const rowSelection = ref({
-        showCheckedAll: true,
-        type: "checkbox",
-        onlyCurrent: false,
-    } as any);
-    const tableConfig = ref({
-        pageSize: 10,
-        total: 0,
-        current: 1
-    })
-    return {
-        comTableConfig,
-        tableConfig,
-        rowSelection,
-        selectedKeys,
-        loading,
-        initColums
-    }
-}
+  const rowSelection = ref({
+    showCheckedAll: true,
+    type: "checkbox",
+    onlyCurrent: false,
+  } as any);
+  const tableConfig = ref({
+    pageSize: 10,
+    total: 0,
+    current: 1,
+  });
+  return {
+    comTableConfig,
+    tableConfig,
+    rowSelection,
+    selectedKeys,
+    loading,
+    initColums,
+  };
+};

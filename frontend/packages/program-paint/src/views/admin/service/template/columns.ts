@@ -2,6 +2,12 @@ import { TableColumnData, TableRowSelection } from "@arco-design/web-vue";
 
 export const columns: Array<TableColumnData> = [
   {
+    title: "index",
+    dataIndex: "index",
+    slotName: "index",
+    width: 50,
+  },
+  {
     title: "模板名称",
     dataIndex: "templateName",
   },
@@ -10,22 +16,37 @@ export const columns: Array<TableColumnData> = [
     dataIndex: "imgSrc",
     slotName: "imgSrc",
   },
+  {
+    title: "店名",
+    dataIndex: "storeName",
+  },
   // {
   //   title: "缩放",
   //   dataIndex: "scale",
   // },
   {
-    title: "价签分辨率",
+    title: "价签尺寸",
     dataIndex: "resolutionDesc",
+    filterable: {
+      filters: [],
+      filter: (value, record) => {
+        return record.resolutionDesc === value;
+      },
+      multiple: false,
+      triggerProps: {
+        showArrow: true,
+      },
+    },
+    width: 120,
   },
-  {
-    title: "宽",
-    dataIndex: "resolutionWidth",
-  },
-  {
-    title: "高",
-    dataIndex: "resolutionHeight",
-  },
+  // {
+  //   title: "宽",
+  //   dataIndex: "resolutionWidth",
+  // },
+  // {
+  //   title: "高",
+  //   dataIndex: "resolutionHeight",
+  // },
   {
     title: "模板ID",
     dataIndex: "templateId",
@@ -34,7 +55,7 @@ export const columns: Array<TableColumnData> = [
     title: "操作",
     dataIndex: "optional",
     fixed: "right",
-    width: 140,
+    width: 200,
   },
 ];
 

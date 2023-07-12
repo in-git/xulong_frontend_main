@@ -1,9 +1,6 @@
 <template>
-  <div class="user-info pb-8" v-if="show && !!userInfo" v-draggable="true">
-    <div
-      class="p-16 flex flex-col gr-4 text-center base-info"
-      data-drag
-    >
+  <div class="user-info" v-if="show && !!userInfo" v-draggable="true">
+    <div class="p-16 flex flex-col gr-4 text-center base-info" data-drag>
       <div>
         <a-avatar :size="64">
           <IconUser />
@@ -28,7 +25,7 @@
         <div class="text-666 text-12">{{ userInfo.telephone }}</div>
       </div>
     </div>
-    <div class="mt-4 mb-4 px-16">
+    <!-- <div class="mt-4 mb-4 px-16">
       <x-list-item class="files-share px-16">
         <div
           class="flex justify-between align-center"
@@ -38,10 +35,10 @@
           <x-icon name="arrow-right"></x-icon>
         </div>
       </x-list-item>
-    </div>
-    <a-divider class="mb-16 mt-6" />
-    <div class="flex px-16">
-      <div class="flex-1 text-12 logout" @click="exit">退出登陆</div>
+    </div> -->
+    <!-- <a-divider class="mb-16 mt-6" /> -->
+    <div class="flex">
+      <!-- <div class="flex-1 text-12 logout" @click="exit">退出登陆</div> -->
       <div class="link flex-1" @click="onClose">
         <div class="text-12">关闭窗口</div>
       </div>
@@ -50,18 +47,8 @@
 </template>
 
 <script setup lang="ts">
-import { commonDocument } from "@/plugins/common-document";
-import { getUserInfo, deleteUserInfo } from "@/store/modules/user/utils";
+import { getUserInfo } from "@/store/modules/user/utils";
 import { computed, ref } from "vue";
-/**
- * todo:
- *
- * */
-const openCommonDocument = () => {
-  emits("update:show", false);
-  commonDocument.value = true;
-};
-const showAvatar = ref(true);
 const userInfo = computed(() => {
   return getUserInfo();
 });
@@ -75,14 +62,6 @@ defineProps({
  * */
 const onClose = () => {
   emits("update:show", false);
-};
-/**
- * todo: 清空所有用户数据,并退出
- *
- * */
-const exit = () => {
-  deleteUserInfo();
-  onClose();
 };
 </script>
 

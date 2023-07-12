@@ -2,18 +2,19 @@
   <div class="dynamic-tempalte">
     <x-collapse expand :title="t['静态模板']" class="px-16">
       <ul class="item-list">
-        <li
-          v-for="item in allShapeNav"
-          class="px-1 text-center cursor-pointer mt-8"
-          v-tooltip.top="item.title"
-          @click="selectNav(item)"
-          @mouseenter="item.showSubItems = true"
-          :key="item.title"
-        >
-          <!-- 底部导航 -->
-          <x-icon :name="item.icon" size="20px"></x-icon>
-          <div class="text-999 text-12 item-desc">{{ item.title }}</div>
-        </li>
+        <template v-for="item in allShapeNav" :key="item.title">
+          <a-tooltip :content="item.title">
+            <li
+              class="px-1 text-center cursor-pointer mt-8"
+              @click="selectNav(item)"
+              @mouseenter="item.showSubItems = true"
+            >
+              <!-- 底部导航 -->
+              <x-icon :name="item.icon" size="20px"></x-icon>
+              <div class="text-999 text-12 item-desc">{{ item.title }}</div>
+            </li>
+          </a-tooltip>
+        </template>
       </ul>
     </x-collapse>
     <x-collapse expand :title="t['动态模板']" class="px-16">
@@ -29,18 +30,26 @@
         </li>
       </ul>
     </x-collapse>
-    <x-collapse expand :title="t['文本属性']" class="px-16">
+    <x-collapse expand :title="t['动态文本']" class="px-16">
       <ul class="filed-list gc-2 gr-2">
         <li
           v-for="item in filedList"
           @click="createDText(item)"
           :key="item.fieldName"
+          class="flex flex-s cursor-pointer"
         >
-          <div class="text-button cursor-pointer text-12">
+          <div class="text-button text-wrap cursor-pointer text-12 text-666">
             {{ item.fieldName }}
           </div>
         </li>
       </ul>
+      <div
+        class="load-more text-999 text-center cursor-pointer"
+        @click="loadMore"
+        v-if="query.pageSize !== query.total"
+      >
+        {{ t["加载全部"] }}
+      </div>
     </x-collapse>
   </div>
 </template>
@@ -51,7 +60,6 @@ import translate from "@/hook/useTranslate";
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { IType } from "@/interface/shape/IStage";
 import { mediaPlugin } from "@/plugins/media";
-const t = translate("模板模块");
 import {
   createBarcode,
   createDynamicBarcode,
@@ -63,7 +71,16 @@ import {
   createRect,
   createText,
 } from "@/store/events/shape.create";
+
 import { onMounted, reactive, ref } from "vue";
+
+const t = translate("模板模块");
+const tm = translate("商品信息");
+const query = ref({
+  total: 0,
+  pageSize: 10,
+});
+
 const dynamicImageList = ref([
   {
     text: t.value["条形码"],
@@ -87,18 +104,19 @@ const dynamicImageList = ref([
     },
   },
 ]);
+
 const allShapeNav = reactive([
-  {
-    icon: "camera-video",
-    title: "多媒体",
-    showIcon: false,
-    type: IType.SVG,
-    hotkey: "ALT + Q",
-    showSubItems: false,
-    event() {
-      mediaPlugin.value = true;
-    },
-  },
+  // {
+  //   icon: "camera-video",
+  //   title: t.value["多媒体"],
+  //   showIcon: false,
+  //   type: IType.SVG,
+  //   hotkey: "ALT + Q",
+  //   showSubItems: false,
+  //   event() {
+  //     mediaPlugin.value = true;
+  //   },
+  // },
   {
     icon: "upc-scan",
     title: t.value["条形码"],
@@ -156,12 +174,34 @@ const allShapeNav = reactive([
   },
 ]);
 const filedList = ref([] as Array<any>);
-onMounted(async () => {
-  var fields = await listField();
+/**
+ * todo:
+ *
+ * */
+const getList = async () => {
+  var fields = await listField(query.value);
   if (fields.code === 200) {
+    query.value.total = fields.total;
     filedList.value = fields.rows;
+    // filedList.value = fields.rows.map((item) => {
+    //   if (item.isDel === "N") {
+    //     item.fieldName = tm.value[item.fieldName];
+    //   }
+    //   return item;
+    // });
   }
+};
+onMounted(async () => {
+  getList();
 });
+/**
+ * todo:加载更多
+ *
+ * */
+const loadMore = () => {
+  query.value.pageSize = query.value.total;
+  getList();
+};
 /**
  * todo: 选择触发
  *
@@ -182,35 +222,34 @@ const createDText = (item: any) => {
 <style lang="scss" scoped>
 .dynamic-tempalte {
   width: 100%;
-  background-color: white;
+  color: var(--color-text-1);
+  background: var(--color-bg-3);
   right: 20%;
   top: 40%;
-  .text-button {
-    border: 1px solid #eee;
-  }
   ul.filed-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, 80px);
+    grid-template-columns: repeat(auto-fit, minmax(100px, 0.5fr));
+    justify-content: space-between;
     li {
       text-align: center;
-      line-height: $item-height;
-      white-space: nowrap;
-    }
-  }
-  .image-item {
-    border: 1px solid transparent;
-    &:hover {
+      height: 32px;
       border: 1px solid #eee;
     }
   }
   .item-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, 60px);
+    grid-template-columns: repeat(auto-fit, minmax(58px, 0.25fr));
     flex-wrap: wrap;
     column-gap: 10px;
     .item-desc {
       line-height: 16px;
     }
   }
+}
+.load-more {
+  font-size: 12px;
+  line-height: 24px;
+  border: 1px solid #eee;
+  margin-top: 12px;
 }
 </style>

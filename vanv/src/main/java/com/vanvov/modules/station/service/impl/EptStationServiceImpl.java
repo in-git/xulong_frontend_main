@@ -1,12 +1,11 @@
 package com.vanvov.modules.station.service.impl;
 
-import cn.hutool.core.date.DateUnit;
-import cn.hutool.core.date.DateUtil;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
+import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.mqtt.domain.MQStationInfo;
 import com.vanvov.modules.station.domain.EptStation;
@@ -19,10 +18,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Pattern;
 
 /**
  * @author vanv
@@ -33,10 +31,9 @@ import java.util.regex.Pattern;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStation> implements IEptStationService {
-
     private final RedisCache redisCache;
-
     private final ISysConfigService sysConfigService;
+    private final HashSet<String> keys = new HashSet<>();
 
     /**
      * 基站 分页查询接口
@@ -70,23 +67,23 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
     @Override
     public List<MQStationInfo> listNews() {
         Map<String, MQStationInfo> map = redisCache.getCacheMap(RedisKey.STATION_NEWS);
-
         if (map == null || map.size() == 0) return new ArrayList<>();
+        return new ArrayList<>(map.values());
+    }
 
-        int minute = 5;
-        String validMinute = sysConfigService.selectConfigByKey("stationValidMinute");
-        if (Pattern.compile("[0-9]+").matcher(validMinute).matches()) {
-            minute = Integer.parseInt(validMinute);
+    /**
+     * @param num    基站编号
+     * @param status 状态
+     */
+    @Override
+    public void listen(String num, OnlineStatus status) {
+        synchronized (EptStationServiceImpl.class) {
+            if (keys.contains(num)) return;
+            keys.add(num);
         }
-        List<MQStationInfo> list = new ArrayList<>();
-        Date now = new Date();
-        for (MQStationInfo value : map.values()) {
-            if (DateUtil.between(value.getTime(), now, DateUnit.MINUTE) < minute) {
-                list.add(value);
-            } else {
-                redisCache.deleteMapField(RedisKey.STATION_NEWS, value.getStationNum());
-            }
+        if (lambdaQuery().eq(EptStation::getStationNum, num).count() > 0) {
+            lambdaUpdate().set(EptStation::getStatus, status).eq(EptStation::getStationNum, num).update();
         }
-        return list;
+        keys.remove(num);
     }
 }

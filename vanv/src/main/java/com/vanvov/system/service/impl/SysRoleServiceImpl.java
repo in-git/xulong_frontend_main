@@ -7,7 +7,7 @@ import com.vanvov.common.annotation.DataScope;
 import com.vanvov.common.constant.UserConstants;
 import com.vanvov.common.core.domain.entity.SysRole;
 import com.vanvov.common.core.page.TableDataInfo;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomTipsException;
 import com.vanvov.common.utils.PageUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.system.domain.SysRoleDept;
@@ -149,7 +149,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
     @Override
     public void checkRoleAllowed(SysRole role) {
         if (Validator.isNotNull(role.getRoleId()) && role.isAdmin()) {
-            throw new CustomException("不允许操作超级管理员角色");
+            throw new CustomTipsException("不允许操作超级管理员角色");
         }
     }
 
@@ -297,7 +297,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
             checkRoleAllowed(new SysRole(roleId));
             SysRole role = selectRoleById(roleId);
             if (countUserRoleByRoleId(roleId) > 0) {
-                throw new CustomException(String.format("%1$s已分配,不能删除", role.getRoleName()));
+                throw new CustomTipsException(String.format("%1$s已分配,不能删除", role.getRoleName()));
             }
         }
         List<Long> ids = Arrays.asList(roleIds);

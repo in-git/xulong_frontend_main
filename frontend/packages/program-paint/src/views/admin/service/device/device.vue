@@ -4,48 +4,50 @@
       <div class="text-14 text-bold flex gc-16 align-center">
         <div>
           {{ t["列表"] }}
-          <a-tag>
-            {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
-          </a-tag>
         </div>
-        <div class="flex gc-8">
-          <a-upload
-            action="/priceTag/priceTag/upload"
-            accept=".xls,application/vnd.ms-excel"
-          >
-            <template #upload-button>
-              <a-button type="secondary">{{ t["批量绑定"] }}</a-button>
-            </template>
-          </a-upload>
-        </div>
-
-      </div>
-      <div class="flex">
-        <a-button @click="getTagList">
-          <IconRefresh />
+        <a-button @click="$emit('update:mode', !mode)" size="mini">
+          {{ t["表格"] }}
         </a-button>
-        <a-input-search
-          :button-text="tc['搜索']"
+      </div>
+      <div class="flex gc-4">
+        <!-- <tagFilterVue
+          @ok="getList"
+          :ratio-list="ratioList"
+          v-model:query="query"
+        /> -->
+
+        <!-- <a-input-search
+          size="mini"
           search-button
-          @search="getTagList"
+          @search="getList"
           v-model="query.tagCode"
-          @keydown.enter="getTagList"
+          @keydown.enter="getList"
+        />
+        <a-button status="danger" @click="resetQuery" size="mini">
+          <IconRefresh />
+        </a-button> -->
+        <GlobalSearch
+          v-model:keyword="query.tagCode"
+          :placeholder="t['请输入价签编码']"
+          @search="getList"
         />
       </div>
       <div class="flex gc-4 align-center">
-        <a-button-group>
+        <a-button-group size="mini">
           <a-button @click="prePage">
-            <icon-left />
-            {{ t["上一页"] }}
+            <IconLeft />
           </a-button>
+          <a-tag>
+            {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
+          </a-tag>
           <a-button type="primary" @click="nextPage">
-            {{ t["下一页"] }}
-            <icon-right />
+            <IconRight />
           </a-button>
         </a-button-group>
       </div>
     </div>
-    <div class="grid tag-container mt-16">
+
+    <div class="grid tag-container justify-around mt-16">
       <a-card
         hoverable
         v-for="(item, key) in tagList"
@@ -58,6 +60,9 @@
             <span class="text-12">
               {{ item.tagCode }}
             </span>
+            <template #copy-tooltip>
+              {{ t["已复制"] }}
+            </template>
           </a-typography-paragraph>
         </template>
         <template #extra>
@@ -67,7 +72,7 @@
         </template>
         <template #cover>
           <div class="text-center py-8" style="background-color: #f8f8f8">
-            <a-image alt="暂无图片" :src="item.imgSrc" height="100px" />
+            <a-image :preview="false" :src="item.imgSrc" height="100px" />
           </div>
         </template>
         <a-card-meta>
@@ -109,11 +114,18 @@
       </a-card>
     </div>
     <a-modal
-      title="绑定下发"
+      :title="t['操作']"
       v-model:visible="showDispatchUI"
       fullscreen
       :footer="false"
-      body-class="h-100"
+      body-class="p-0"
+      style="
+        width: 94%;
+        height: 94%;
+        left: 3%;
+        top: 3%;
+        box-shadow: 0 0 125px #3a3a3a8e;
+      "
     >
       <Dispatch />
     </a-modal>
@@ -128,20 +140,20 @@ import { ref } from "vue";
 import Dispatch from "./dispatch.vue";
 import { form } from "./form";
 import translate from "@/hook/useTranslate";
-import { getResult } from "@/utils/form";
-
+import tagFilterVue from "../../components/tag-filter.vue";
 import { isOnline } from "@/data/system/status";
-import { lightColor } from "@/data/system/selection";
-const tc = translate("公共模块");
-
+import { listResolution } from "@/api/service/resolution/resolution";
+import { SelectOptionData } from "@arco-design/web-vue";
+import { IconCaretDown } from "@arco-design/web-vue/es/icon";
+import GlobalSearch from "../../components/GlobalSearch.vue";
+const ratioList = ref<Array<SelectOptionData>>([]);
 const t = translate("绑定下发");
 const showDispatchUI = ref(false);
 const tagList = ref<Array<Tag>>([]);
-const lightConfig = ref({
-  times: 1,
-  color: "0",
-  tagCode: "",
-});
+
+var props = defineProps<{
+  mode: boolean;
+}>();
 const query = ref({
   tagCode: "",
   pageSize: 20,
@@ -151,36 +163,45 @@ const query = ref({
 
 const nextPage = () => {
   const pages = Math.ceil(query.value.total / 20);
-
   if (query.value.pageNum < pages) {
     tagList.value = [];
     query.value.pageNum += 1;
-    getTagList();
+    getList();
   }
 };
 const prePage = () => {
   if (query.value.pageNum >= 2) {
     query.value.pageNum--;
     tagList.value = [];
-    getTagList();
+    getList();
   }
 };
 onMounted(() => {
-  getTagList();
+  getList();
 });
+
+listResolution().then((res) => {
+  ratioList.value = res.rows.map((item) => {
+    return {
+      label: item.description,
+      value: item.resolutionId,
+    };
+  });
+});
+
 /**
  * todo:绑定
  *
  * */
 const bind = (item: Tag) => {
   showDispatchUI.value = true;
-  form.value = item;
+  form.value = { ...item };
 };
 /**
  * todo:获取列表
  *
  * */
-const getTagList = () => {
+const getList = () => {
   listPriceTag(query.value).then((res) => {
     tagList.value = res.rows.filter((item) => {
       return item;
@@ -189,7 +210,15 @@ const getTagList = () => {
   });
 };
 
-
+const resetQuery = () => {
+  query.value = {
+    tagCode: "",
+    pageSize: 20,
+    pageNum: 1,
+    total: 0,
+  };
+  getList();
+};
 </script>
 
 <style lang="scss" scoped>
@@ -200,10 +229,11 @@ const getTagList = () => {
   padding: 0 10px;
 }
 .tag-header {
-  box-shadow: 0 0 25px #80808062;
+  box-shadow: 0 0 25px #8080802a;
   position: sticky;
   top: 64px;
   z-index: 10;
-  background-color: white;
+  background: var(--color-fill-6);
+  color: var(--color-text-1);
 }
 </style>

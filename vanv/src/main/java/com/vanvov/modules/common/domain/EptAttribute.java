@@ -243,28 +243,32 @@ public final class EptAttribute implements Serializable {
      * @return 条码/二维码内容
      */
     public String getText() {
-        // 二维码
-        if (StringUtils.isNotBlank(type) && type.contains("qrcode")) {
-            return Optional.ofNullable(qrCode).map(EptQrCode::getContext).orElse(text);
+        if (StringUtils.isNotBlank(type)) {
+            // 二维码
+            if (type.contains("qrcode")) {
+                return Optional.ofNullable(qrCode).map(EptQrCode::getContext).orElse(text);
+            }
+            // 条形码
+            if (type.contains("barcode")) {
+                return Optional.ofNullable(barCode).map(EptBarCode::getBarText).orElse(text);
+            }
         }
-        // 条形码
-        if (StringUtils.isNotBlank(type) && type.contains("barcode")) {
-            return Optional.ofNullable(barCode).map(EptBarCode::getBarText).orElse(text);
-        }
-        return text;
+        return text == null ? barText : text;
     }
 
     /**
      * @return 背景色
      */
     public String getBgColor() {
-        // 二维码
-        if (StringUtils.isNotBlank(type) && type.contains("qrcode")) {
-            return Optional.ofNullable(qrCode).map(EptQrCode::getBgColor).orElse(null);
-        }
-        // 条形码
-        if (StringUtils.isNotBlank(type) && type.contains("barcode")) {
-            return Optional.ofNullable(barCode).map(EptBarCode::getBgColor).orElse(null);
+        if (StringUtils.isNotBlank(type)) {
+            // 二维码
+            if (type.contains("qrcode")) {
+                return Optional.ofNullable(qrCode).map(EptQrCode::getBgColor).orElse(bgColor);
+            }
+            // 条形码
+            if (type.contains("barcode")) {
+                return Optional.ofNullable(barCode).map(EptBarCode::getBgColor).orElse(bgColor);
+            }
         }
         return bgColor;
     }
@@ -280,13 +284,15 @@ public final class EptAttribute implements Serializable {
      * @return 前景色
      */
     public String getTextColor() {
-        // 二维码
-        if (StringUtils.isNotBlank(type) && type.contains("qrcode")) {
-            return Optional.ofNullable(qrCode).map(EptQrCode::getFwColor).orElse(null);
-        }
-        // 条形码
-        if (StringUtils.isNotBlank(type) && type.contains("barcode")) {
-            return Optional.ofNullable(barCode).map(EptBarCode::getLineColor).orElse(null);
+        if (StringUtils.isNotBlank(type)) {
+            // 二维码
+            if (type.contains("qrcode")) {
+                return Optional.ofNullable(qrCode).map(EptQrCode::getFwColor).orElse(textColor);
+            }
+            // 条形码
+            if (type.contains("barcode")) {
+                return Optional.ofNullable(barCode).map(EptBarCode::getLineColor).orElse(textColor);
+            }
         }
         return lineColor == null ? textColor : lineColor;
     }
@@ -299,26 +305,30 @@ public final class EptAttribute implements Serializable {
     private int size;
 
     public int getWidth() {
-        // 二维码
-        if (StringUtils.isNotBlank(type) && type.contains("qrcode")) {
-            return Optional.ofNullable(qrCode).map(EptQrCode::getSize).orElse(0);
+        if (StringUtils.isNotBlank(type)) {
+            // 二维码
+            if (type.contains("qrcode")) {
+                return Optional.ofNullable(qrCode).map(EptQrCode::getSize).orElse(size);
+            }
+            // 条形码
+            if (type.contains("barcode")) {
+                return Optional.ofNullable(barCode).map(EptBarCode::getWidth).orElse(width);
+            }
         }
-        // 条形码
-        if (StringUtils.isNotBlank(type) && type.contains("barcode")) {
-            return Optional.ofNullable(barCode).map(EptBarCode::getWidth).orElse(0);
-        }
-        return size == 0 ? width : size;
+        return width == 0 ? size : width;
     }
 
     public int getHeight() {
-        // 二维码
-        if (StringUtils.isNotBlank(type) && type.contains("qrcode")) {
-            return Optional.ofNullable(qrCode).map(EptQrCode::getSize).orElse(0);
+        if (StringUtils.isNotBlank(type)) {
+            // 二维码
+            if (type.contains("qrcode")) {
+                return Optional.ofNullable(qrCode).map(EptQrCode::getSize).orElse(size);
+            }
+            // 条形码
+            if (type.contains("barcode")) {
+                return Optional.ofNullable(barCode).map(EptBarCode::getHeight).orElse(height);
+            }
         }
-        // 条形码
-        if (StringUtils.isNotBlank(type) && type.contains("barcode")) {
-            return Optional.ofNullable(barCode).map(EptBarCode::getHeight).orElse(0);
-        }
-        return size == 0 ? height : size;
+        return height == 0 ? size : height;
     }
 }

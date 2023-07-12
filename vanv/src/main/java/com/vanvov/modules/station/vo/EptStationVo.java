@@ -46,7 +46,7 @@ public class EptStationVo extends PramsVo implements Serializable {
      * 基站编号
      */
     @ApiModelProperty("基站编号")
-    @FieldExecuteAttr(required = "gateway num not be null")
+    @FieldExecuteAttr(required = "station.num.empty")
     @ExcelProperty("基站编号")
     private String stationNum;
 
@@ -54,14 +54,14 @@ public class EptStationVo extends PramsVo implements Serializable {
      * 基站名称
      */
     @ApiModelProperty("基站名称")
-    @FieldExecuteAttr(required = "gateway name not be null")
+    @FieldExecuteAttr(required = "station.name.empty")
     @ExcelProperty("基站名称")
     private String stationName;
 
     /**
      * 基站IP
      */
-    @Pattern(regexp = "^[1-9][0-9]{0,2}(.[0-9]{1,3}){3}$", message = "IP incorrect format! (eg: 192.168.0.254)")
+    @Pattern(regexp = "^[1-9][0-9]{0,2}(.[0-9]{1,3}){3}$", message = "station.ip.format")
     @ApiModelProperty("基站IP")
     @FieldExecuteAttr
     @ExcelProperty("基站IP")
@@ -70,11 +70,19 @@ public class EptStationVo extends PramsVo implements Serializable {
     /**
      * MAC地址
      */
-    @Pattern(regexp = "^([0-9a-fA-F]{2}:)+[0-9a-fA-F]{2}$", message = "MAC incorrect format! (eg: A0:80:E8:95:E5)")
+    @Pattern(regexp = "^([0-9a-fA-F]{2}:)+[0-9a-fA-F]{2}$", message = "station.mac.format")
     @ApiModelProperty("MAC地址")
     @FieldExecuteAttr
     @ExcelProperty("MAC地址")
     private String mac;
+
+    /**
+     * 固件版本
+     */
+    @ApiModelProperty("固件版本")
+    @FieldExecuteAttr
+    @ExcelProperty("固件版本")
+    private String fwVersion;
 
     /**
      * 状态（0在线 1离线）
@@ -115,8 +123,11 @@ public class EptStationVo extends PramsVo implements Serializable {
     @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
     private Date createTime;
 
-
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer retainSend;
+
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String storeName;
 }

@@ -16,7 +16,6 @@ for (const [key, value] of Object.entries(components)) {
     component: markRaw(defineAsyncComponent(value as any)),
   });
 }
-const component = ref();
 const currentComponent = computed(() => {
   return componentList.value.find((com: any) => {
     if (currentShape.value.type.replace("d-", "") == com.type) {

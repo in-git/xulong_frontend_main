@@ -2,16 +2,13 @@ package com.vanvov.system.controller;
 
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
-import com.vanvov.common.annotation.Log;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.UserConstants;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.domain.model.LoginUser;
-import com.vanvov.common.enums.BusinessType;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.TokenService;
@@ -56,7 +53,6 @@ public class SysProfileController extends BaseController {
     /**
      * 修改用户
      */
-    @Log(title = "个人信息", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult updateProfile(@RequestBody SysUser user) {
         if (StrUtil.isNotEmpty(user.getTelephone()) && UserConstants.NOT_UNIQUE.equals(userService.checkPhoneUnique(user))) {
@@ -81,25 +77,23 @@ public class SysProfileController extends BaseController {
     /**
      * 重置密码
      */
-    @Log(title = "个人信息", businessType = BusinessType.UPDATE)
     @PutMapping("/updatePwd")
     public AjaxResult updatePwd(String oldPassword, String newPassword) {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-        String userName = loginUser.getUsername();
-        String password = loginUser.getPassword();
+        String password = loginUser.getUser().getPassword();
         if (!SecurityUtils.matchesPassword(oldPassword, password)) {
-            return AjaxResult.error("修改密码失败，旧密码错误");
+            throw new CustomI18nException("user.pwd.update.not.match");
         }
-        if (SecurityUtils.matchesPassword(newPassword, password)) {
-            return AjaxResult.error("新密码不能与旧密码相同");
-        }
-        if (userService.resetUserPwd(userName, SecurityUtils.encryptPassword(newPassword)) > 0) {
+
+        if (SecurityUtils.matchesPassword(newPassword, password)) return AjaxResult.success();
+
+        if (userService.resetUserPwd(loginUser.getUsername(), SecurityUtils.encryptPassword(newPassword)) > 0) {
             // 更新缓存用户密码
             loginUser.getUser().setPassword(SecurityUtils.encryptPassword(newPassword));
             tokenService.setLoginUser(loginUser);
             return AjaxResult.success();
         }
-        return AjaxResult.error("修改密码异常，请联系管理员");
+        throw new CustomI18nException("user.pwd.update.failed");
     }
 
     /**
@@ -115,7 +109,7 @@ public class SysProfileController extends BaseController {
             String rename = RandomUtil.randomString(10);
             String filename = rename + "." + format;
             FileUtils.writeFile(VanvConfig.getAvatarPath(), rename, format, file.getBytes());
-            String avatar = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + FileUtils.relativePath(VanvConfig.getAvatarPath(), VanvConfig.getProfile()) + "/" + filename;
+            String avatar = VanvConfig.getHttpPre() + FileUtils.relativePath(VanvConfig.getAvatarPath(), VanvConfig.getProfile()) + "/" + filename;
             if (userService.updateUserAvatar(loginUser.getUsername(), avatar)) {
                 // 更新缓存用户头像
                 loginUser.getUser().setAvatar(avatar);
@@ -123,6 +117,6 @@ public class SysProfileController extends BaseController {
                 return avatar;
             }
         }
-        throw new CustomException("上传图片异常，请联系管理员");
+        throw new CustomI18nException("io.output.error");
     }
 }

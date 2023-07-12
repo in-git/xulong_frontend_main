@@ -1,33 +1,129 @@
 <template>
-  <div class="p-16">
+<div class="table-container">
     <div class="flex justify-between">
-      <div>
-        <a-button type="primary" @click="newAddly">{{ tc["新增"] }}</a-button>
+      <div class="flex gc-4 align-center">
+        <a-button size="mini" type="primary" @click="newAddly">
+          {{ tc["新增"] }}
+        </a-button>
+
+        <a-button
+          size="mini"
+          :disabled="selectedKeys.length !== 1"
+          @click="editItem()"
+        >
+          {{ tc["编辑"] }}
+        </a-button>
+
+        <a-popover
+          trigger="click"
+          position="bottom"
+          :arrow-style="{ display: 'none' }"
+          content-class="p-8"
+        >
+          <a-button size="mini">{{ t["表配置"] }}</a-button>
+          <template #content>
+            <GlobleTableConfig
+              :table-config="getGoodsTableConfig().tableConfig"
+            ></GlobleTableConfig>
+          </template>
+        </a-popover>
+
+        <a-popover trigger="click" position="bottom">
+          <a-button size="mini">{{ t["列配置"] }}</a-button>
+          <template #content>
+            <a-transfer
+              @change="setColumns"
+              :data="transferColumns()"
+              v-model:model-value="getGoodsTableConfig().defaultField"
+              :title="[t['已隐藏'], t['已显示']]"
+            />
+          </template>
+        </a-popover>
+        <a-input-search
+          search-button
+          :button-text="tc['搜索']"
+          :placeholder="t['请输入条形码']"
+          style="width: 220px"
+          v-model="query.barCode"
+          @keydown.enter="search"
+          @search="search"
+          size="mini"
+        ></a-input-search>
       </div>
-      <div>
+
+      <div class="flex align-center gc-4">
+        <GlobalUpload
+          :download-array="downloadArray"
+          :upload-array="uploadArray"
+          url="/goods/goods/xlsx"
+        />
+
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
-    <a-divider></a-divider>
+    <GlobalSearch
+      v-model:keyword="query.goodsName"
+      @search="search"
+      :placeholder="t['请输入商品名称']"
+      class="py-24"
+    />
+
     <a-table
+      :scroll="{ x: '100%', y: `${comTableConfig.height}px` }"
+      :columns="columnsData"
       v-bind="comTableConfig"
-      page-position="bottom"
-      :bordered="{ cell: true }"
-      :columns="watchColumn"
+      :loading="tableLoading"
+      :page-position="comTableConfig.pagePosition"
+      :bordered="{
+        bodyCell: comTableConfig.bordered.bodyCell,
+        wrapper: comTableConfig.bordered.wrapper,
+        headerCell: comTableConfig.bordered.headerCell,
+        cell: comTableConfig.bordered.cell,
+      }"
+      @row-dblclick="rowDblClick"
       :data="tableData"
-      :row-selection="rowSelection"
+      :row-selection="{
+        showCheckedAll: true,
+        type: 'checkbox',
+        onlyCurrent: false,
+      }"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
-      :scroll="{ x: '120%' }"
+      @page-size-change="pageSizeChange"
       row-key="goodsId"
       :pagination="{
-        pageSize: tableConfig.pageSize,
-        total: tableConfig.total,
-        current: tableConfig.current,
+        pageSize: query.pageSize,
+        total: query.total,
+        current: query.pageNum,
+        showJumper: comTableConfig.pagination.showJumper,
+        showPageSize: comTableConfig.pagination.showPageSize,
+        showTotal: comTableConfig.pagination.showTotal,
+        simple: comTableConfig.pagination.simple,
+        showMore: comTableConfig.pagination.showMore,
       }"
     >
+      <template #index="{ rowIndex }">{{ rowIndex + 1 }}</template>
+      <template #goodsPhoto="{ record }">
+        <div style="height: 60px">
+          <a-image
+            v-if="!!record.goodsPhoto"
+            :src="record.goodsPhoto"
+            :preview="false"
+            fit="contain"
+            height="60"
+          ></a-image>
+        </div>
+      </template>
       <template #optional="{ record }">
-        <a-button size="mini" @click="editItem(record)">编辑</a-button>
+        <div class="flex gc-4 justify-center">
+          <a-button size="mini" @click="editItem(record)">
+            {{ tc["编辑"] }}
+          </a-button>
+
+          <InDelete @ok="delByIds(record.goodsId)" size="mini">
+            {{ tc["删除"] }}
+          </InDelete>
+        </div>
       </template>
     </a-table>
     <a-modal
@@ -35,18 +131,19 @@
       :draggable="true"
       :title="tc['操作']"
       :mask-closable="false"
-      width="700px"
+      width="740px"
+      :body-style="{ height: '600px' }"
     >
-      <a-tabs default-active-key="1" style="min-height: 400px" size="small">
-        <a-tab-pane key="1" title="基础字段">
-          <static-form />
+      <a-tabs default-active-key="1" size="medium">
+        <a-tab-pane key="1" :title="t['基础字段']">
+          <static-form :getList="getList" />
         </a-tab-pane>
-        <a-tab-pane key="2" title="拓展字段">
+        <a-tab-pane key="2" :title="t['拓展字段']">
           <extends-form />
         </a-tab-pane>
       </a-tabs>
       <template #footer>
-        <a-button @click="submit">保存</a-button>
+        <a-button @click="submit">{{ t["保存"] }}</a-button>
       </template>
     </a-modal>
   </div>
@@ -54,44 +151,88 @@
 
 <script setup lang="ts">
 import useTableConfig from "@/hook/useTableConfig";
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import columns from "./columns";
+import columns, { transferColumns } from "./columns";
 import { Message } from "@arco-design/web-vue";
 import {
-  addGoods,
   delGoods,
   findGoodsExpandFields,
   getGoods,
   listGoods,
-  updateGoods,
 } from "@/api/service/goods/goods";
+
+import GlobleTableConfig from "@/views/admin/components/GlobleTableConfig.vue";
 import { Goods } from "@/api/service/goods/types";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
+import translate from "@/hook/useTranslate";
 import StaticForm from "./static-form.vue";
 import ExtendsForm from "./extends-form.vue";
-import { form } from "./form";
-import { getResult, resetForm } from "@/utils/form";
-const watchColumn = useTranslateTable("商品信息", columns);
+import { form, fileList } from "./form";
+import { resetForm } from "@/utils/form";
+import GlobalUpload from "../../components/GlobalUpload.vue";
+import { useEventBus } from "@vueuse/core";
+import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
+import { getColumns } from "../../utils/form";
+import GlobalSearch from "../../components/GlobalSearch.vue";
+
+const bus = useEventBus<string>("submit");
 const t = translate("商品信息");
 const tc = translate("公共模块");
-const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
-  useTableConfig([]);
+
+const tableLoading = ref(false);
+const { selectedKeys } = useTableConfig([]);
 const tableData = ref([] as Array<Goods>);
+const query = ref({
+  pageNum: 1,
+  pageSize: 20,
+  total: 0,
+  orderByColumn: "goods_id",
+  goodsName: "",
+  isAsc: "desc",
+  barCode: "",
+});
+
 function getList() {
+  tableLoading.value = true;
   listGoods({
-    pageNum: tableConfig.value.current,
-    pageSize: tableConfig.value.pageSize,
-  }).then((res) => {
-    tableData.value = res.rows;
-    tableConfig.value.total = res.total;
-  });
+    ...query.value,
+  })
+    .then((res) => {
+      tableData.value = res.rows;
+      query.value.total = res.total;
+      tableLoading.value = false;
+    })
+    .catch(() => {
+      tableLoading.value = false;
+    });
 }
+
+const downloadArray = [
+  {
+    text: t.value["商品新增模版"],
+    type: 0,
+  },
+  {
+    text: t.value["商品改价模板"],
+    type: 1,
+  },
+];
+
+const uploadArray = [
+  {
+    text: t.value["商品批量新增"],
+    type: 0,
+  },
+  {
+    text: t.value["商品批量改价"],
+    type: 1,
+  },
+];
 onMounted(() => {
   getList();
 });
 function pageChange(index: number) {
-  tableConfig.value.current = index;
+  query.value.pageNum = index;
   getList();
 }
 /**
@@ -105,40 +246,127 @@ const newAddly = () => {
     form.value.expands = res.data;
   });
 };
-async function delByIds() {
-  const result = await delGoods(selectedKeys.value);
+async function delByIds(id?: any) {
+  let ids = [];
+  if (id) {
+    ids = [id];
+  } else {
+    ids = selectedKeys.value;
+  }
+  const result = await delGoods(ids);
   if (result.code === 200) {
-    Message.success("操作成功");
+    Message.success(result.msg);
     getList();
   }
+  selectedKeys.value = [];
 }
 
 /**
  * todo: 编辑
  *
  * */
-const editItem = async (item: Goods) => {
+const editItem = async (item?: any) => {
+  let config = "";
+  if (!item) {
+    config = selectedKeys.value[0];
+  } else {
+    config = item.goodsId;
+  }
   form.value.modal = true;
-  const res = await getGoods(item.goodsId);
-
+  const res = await getGoods(config);
   form.value = {
     ...res.data,
     modal: true,
   };
+  fileList.value.push(form.value.goodsPhoto);
 };
 /**
  * todo: 保存
  *
  * */
-const submit = async () => {
-  if (form.value.goodsId) {
-    const res = await updateGoods(form.value);
-    getResult(res, getList, form.value);
-  } else {
-    const res = await addGoods(form.value);
-    getResult(res, getList, form.value);
+const submit = () => {
+  bus.emit("submit");
+  // if (form.value.goodsId) {
+  //   const res = await updateGoods(form.value);
+  //   getResult(res, getList, form.value);
+  // } else {
+  //   const res = await addGoods(form.value);
+  //   getResult(res, getList, form.value);
+  // }
+};
+const setColumns = () => {
+  const config = getGoodsTableConfig();
+  if (config.defaultField.length === 0) {
+    config.defaultField = [
+      "optional",
+      "index",
+      "goodsName",
+      "storeName",
+      "barCode",
+    ];
   }
 };
+/**
+ * todo: 双击行编辑
+ *
+ * */
+const rowDblClick = (record: Goods) => {
+  editItem(record);
+};
+const filed = computed(() => {
+  return getGoodsTableConfig();
+});
+const comTableConfig = computed(() => {
+  return getGoodsTableConfig().tableConfig;
+});
+const columnsData = computed(() => {
+  return getColumns(columns).filter((item) => {
+    item.title = t.value[item.title as string];
+    item.align = "center";
+    item.slotName = item.dataIndex;
+    if (!item.width) item.width = 200;
+    return (
+      Object.values(filed.value.defaultField).findIndex(
+        (e) => e === item.dataIndex
+      ) > -1
+    );
+  });
+});
+// const refresh = () => {
+//   query.value = {
+//     pageNum: 1,
+//     pageSize: 10,
+//     total: 0,
+//     orderByColumn: "goods_id",
+//     goodsName: "",
+//     isAsc: "desc",
+//     barcode: "",
+//   };
+//   getList();
+// };
+const search = () => {
+  query.value.pageNum = 1;
+  getList();
+};
+const pageSizeChange = (size: number) => {
+  query.value.pageSize = size;
+  getList();
+};
 </script>
-
-<style lang="scss" scoped></style>
+<style scoped lang="scss">
+.search-input {
+  width: 400px;
+  input {
+    width: 300px;
+    border: 2px solid #111;
+    border-radius: 20px;
+    text-align: center;
+    color: #333;
+    line-height: 36px;
+  }
+  button {
+    border: none;
+    width: 60px;
+  }
+}
+</style>

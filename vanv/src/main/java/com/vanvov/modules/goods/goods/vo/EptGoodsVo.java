@@ -9,6 +9,7 @@ import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import io.swagger.annotations.ApiModel;
@@ -57,7 +58,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 条形码
      */
-    @Pattern(regexp = "^\\d{0,32}", message = "barcode only support integer!")
+    @Pattern(regexp = "^\\d{0,32}", message = "goods.input.barcode.regex")
     @ApiModelProperty("条形码")
     @FieldExecuteAttr
     @ExcelProperty("条形码")
@@ -101,9 +102,9 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 二维码URL
      */
-    @ApiModelProperty("二维码URL")
+    @ApiModelProperty("二维码")
     @FieldExecuteAttr
-    @ExcelProperty("二维码URL")
+    @ExcelProperty("二维码")
     @ColumnWidth(25)
     private String qrcodeUrl;
 
@@ -119,6 +120,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 商品图片(多张用分号隔开)
      */
     @ApiModelProperty("商品图片(多张用分号隔开)")
+    @ResourceURL
     @FieldExecuteAttr
     @ExcelProperty("商品图片")
     @ColumnWidth(40)
@@ -130,6 +132,10 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ApiModelProperty("所属门店")
     @ExcelIgnore
     private Long deptId;
+
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String storeName;
 
     /**
      * 创建时间
@@ -149,4 +155,5 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String extendParams;
+
 }

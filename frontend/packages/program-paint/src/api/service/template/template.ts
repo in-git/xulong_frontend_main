@@ -54,7 +54,7 @@ export function saveTpl(data:{
 }
 
 // 修改模板管理
-export function updateTemplate(data:ITemplate):Promise<ITableResponse<ITemplate>> {
+export function updateTemplate(data:ITemplate):Promise<IResponse<any>> {
   return http.request({
     url: "/template/template",
     method: "put",
@@ -64,7 +64,7 @@ export function updateTemplate(data:ITemplate):Promise<ITableResponse<ITemplate>
 
 
 // 删除模板管理
-export function delTemplate(id:Array<string>):Promise<IResponse<ITemplate>> {
+export function delTemplate(id:Array<string>):Promise<IResponse<any>> {
   return http.request({
     url: "/template/template/" + id,
     method: "delete",

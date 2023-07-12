@@ -1,9 +1,11 @@
 import translate from "@/hook/useTranslate";
 
 const t = translate("公共模块");
-export const getBindMode = (flag: boolean) => {
-  return flag ? t.value["自动"] : t.value["手动"];
+
+export const getBindMode = (flag: string) => {
+  return flag==='0' ? t.value["自动"] : t.value["手动"];
 };
+
 export const isOnline = (flag: string) => {
   let statusList: any = {
     1: t.value["离线"],
@@ -11,8 +13,8 @@ export const isOnline = (flag: string) => {
   };
   return statusList[flag];
 };
-export const getBoolean = (num: number) => {
-  return num !== 0 ? t.value["是"] : t.value["否"];
+export const getBoolean = (num: string) => {
+  return num === '0' ? t.value["是"] : t.value["否"];
 };
 export const getQueueStatus = (status: number) => {
   let statusList: any = {

@@ -1,7 +1,7 @@
 package com.vanvov.modules.resolution.controller;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.resolution.domain.EptResolution;
@@ -19,9 +19,13 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -36,6 +40,8 @@ import java.util.UUID;
 @RequestMapping("/resolution/resolution")
 public class EptResolutionController {
     private final IEptResolutionService iEptResolutionService;
+    // 提取尺寸名
+    final Pattern pattern = Pattern.compile("[\\d.]+\\d");
 
     /**
      * 查询尺寸
@@ -44,7 +50,14 @@ public class EptResolutionController {
     @PreAuthorize("@ss.hasPermi('resolution:resolution:list')")
     @GetMapping("/list")
     public Object list(EptResolutionVo param) {
-        return iEptResolutionService.mListPage(param);
+        IPage<EptResolutionVo> iPage = iEptResolutionService.mListPage(param);
+        iPage.setRecords(iPage.getRecords().stream().sorted((o1, o2) -> {
+            Matcher m1 = pattern.matcher(o1.getDescription());
+            Matcher m2 = pattern.matcher(o2.getDescription());
+            if (!(m1.find() && m2.find())) return 0;
+            return new BigDecimal(m1.group()).compareTo(new BigDecimal(m2.group()));
+        }).collect(Collectors.toList()));
+        return iPage;
     }
 
     /**
@@ -63,7 +76,7 @@ public class EptResolutionController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("size data export failed");
+            throw new CustomI18nException("data.output.error");
         }
     }
 
@@ -73,10 +86,10 @@ public class EptResolutionController {
     @ApiOperation("获取尺寸详细信息")
     @PreAuthorize("@ss.hasPermi('resolution:resolution:query')")
     @GetMapping("/{resolutionId}")
-    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("resolutionId") Long resolutionId) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("resolutionId") Long resolutionId) {
         EptResolution obj = iEptResolutionService.getById(resolutionId);
         if (obj == null) {
-            throw new CustomI18nException("notfound.data.with", resolutionId);
+            throw new CustomI18nException("data.queue.empty", resolutionId);
         }
         return obj;
     }
@@ -89,7 +102,7 @@ public class EptResolutionController {
     @PostMapping
     public Object add(@RequestBody @Valid EptResolutionVo vo) {
         if (!iEptResolutionService.addVo(vo, EptResolution.class)) {
-            throw new CustomException("size add failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -102,7 +115,7 @@ public class EptResolutionController {
     @PutMapping
     public Object edit(@RequestBody @Valid EptResolutionVo vo) {
         if (!iEptResolutionService.editVo(vo, EptResolution.class)) {
-            throw new CustomException("size update failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -113,10 +126,10 @@ public class EptResolutionController {
     @ApiOperation("删除尺寸")
     @PreAuthorize("@ss.hasPermi('resolution:resolution:remove')")
     @DeleteMapping("/{resolutionIds}")
-    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] resolutionIds) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] resolutionIds) {
         if (!iEptResolutionService.removeByIds(Arrays.asList(resolutionIds))) {
-            throw new CustomException("size delete failed");
+            throw new CustomI18nException();
         }
-        return "size deleted";
+        return "SUCCESS";
     }
 }

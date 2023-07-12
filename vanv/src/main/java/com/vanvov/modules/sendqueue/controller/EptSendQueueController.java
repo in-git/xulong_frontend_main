@@ -1,7 +1,9 @@
 package com.vanvov.modules.sendqueue.controller;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
@@ -18,7 +20,9 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -44,7 +48,12 @@ public class EptSendQueueController {
     public Object list(EptSendQueueVo param) {
         param.setOrderByColumn(Optional.ofNullable(param.getOrderByColumn()).orElse("create_time"));
         param.setIsAsc("desc");
-        return iEptSendQueueService.mListPage(param);
+        IPage<EptSendQueueVo> iPage = iEptSendQueueService.mListPage(param);
+        iPage.setRecords(iPage.getRecords().stream().peek(t -> {
+            t.setErr(QueueError.findErr(t.getErr()));
+            t.setTriggerType(TriggerType.findTrigger(t.getTriggerType()));
+        }).collect(Collectors.toList()));
+        return iPage;
     }
 
     /**
@@ -53,10 +62,10 @@ public class EptSendQueueController {
     @ApiOperation("获取下发队列详细信息")
     @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:query')")
     @GetMapping("/{queueId}")
-    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("queueId") Long queueId) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("queueId") Long queueId) {
         EptSendQueue obj = iEptSendQueueService.getById(queueId);
         if (obj == null) {
-            throw new CustomI18nException("notfound.data.with", queueId);
+            throw new CustomI18nException("data.queue.empty", queueId);
         }
         return obj;
     }
@@ -70,7 +79,7 @@ public class EptSendQueueController {
     @PostMapping
     public Object add(@RequestBody EptSendQueueVo vo) {
         if (!iEptSendQueueService.addVo(vo, EptSendQueue.class)) {
-            throw new CustomException("queue add failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -83,7 +92,7 @@ public class EptSendQueueController {
     @PutMapping
     public Object edit(@RequestBody EptSendQueueVo vo) {
         if (!iEptSendQueueService.editVo(vo, EptSendQueue.class)) {
-            throw new CustomException("queue update failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -94,11 +103,11 @@ public class EptSendQueueController {
     @ApiOperation("删除下发队列")
     @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:remove')")
     @DeleteMapping("/{queueIds}")
-    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] queueIds) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] queueIds) {
         if (!iEptSendQueueService.removeByIds(Arrays.asList(queueIds))) {
-            throw new CustomException("queue delete failed");
+            throw new CustomI18nException();
         }
-        return "queue deleted" + Arrays.asList(queueIds);
+        return "SUCCESS";
     }
 
     /**
@@ -108,9 +117,11 @@ public class EptSendQueueController {
     @ApiOperation("重新下发数据")
     @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:remove')")
     @PutMapping("/reissue/{queueId}")
-    public Object reissue(@NotEmpty(message = "id not be null") @PathVariable Long queueId) {
-        EptSendQueue sendQueue = iEptSendQueueService.getById(queueId);
-        sendQueue.setStatus(QueueStatus.SENDING);
-        return iEptSendQueueService.updateById(sendQueue);
+    public Object reissue(@NotEmpty(message = "form.input.key.empty") @PathVariable Long queueId) {
+        EptSendQueue queue = iEptSendQueueService.getById(queueId);
+        queue.setStatus(QueueStatus.READY);
+        // 重置下发时间
+        queue.setSendTime(new Date());
+        return iEptSendQueueService.updateById(queue);
     }
 }

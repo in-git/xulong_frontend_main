@@ -8,7 +8,7 @@
         <result property="goodsId" column="goods_id"/>
         <result property="templateId" column="template_id"/>
         <result property="mac" column="mac"/>
-        <result property="tagResolution" column="resolution_id"/>
+        <result property="resolutionId" column="resolution_id"/>
         <result property="stationId" column="station_id"/>
         <result property="tagColor" column="tag_color"/>
         <result property="bindingTime" column="binding_time"/>
@@ -18,13 +18,13 @@
         <result property="status" column="status"/>
         <result property="rssi" column="rssi"/>
         <result property="refreshTimes" column="refresh_times"/>
-        <result property="currentFwcode" column="current_fwcode"/>
         <result property="imgSrc" column="img_src"/>
         <result property="soc" column="soc"/>
         <result property="centigrade" column="centigrade"/>
         <result property="power" column="power"/>
         <result property="rate" column="rate"/>
-        <result property="fw_version" column="fwVersion"/>
+        <result property="fwVersion" column="fw_version"/>
+        <result property="fwTarget" column="fw_target"/>
         <result property="nLast" column="n_last"/>
         <result property="deptId" column="dept_id"/>
         <!-- 基站 -->
@@ -47,14 +47,18 @@
                      javaType="java.lang.String"
                      select="com.vanvov.modules.template.mapper.EptTemplateMapper.getTemplateName"
                      column="template_id=template_id"/>
-
+        <!-- 所属门店 -->
+        <association property="storeName"
+                     javaType="java.lang.String"
+                     select="com.vanvov.modules.store.mapper.EptStoreMapper.getStore"
+                     column="id=dept_id"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="selectEptPriceTagVo">
         tag_id
         , tag_code , goods_id , template_id , mac , resolution_id , station_id , tag_color , tag_model , binding_time ,
         bind_mode , last_update_time , last_online_time , status , create_by , create_time , rssi , remark ,
-        refresh_times , img_src , soc , power, rate , fw_version, centigrade , n_last , dept_id
+        refresh_times , img_src , soc , power, rate , fw_version , fw_target , centigrade , n_last , dept_id
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
@@ -72,8 +76,8 @@
             <if test="ew.templateId != null ">
                 and template_id = #{ew.templateId}
             </if>
-            <if test="ew.tagResolution != null ">
-                and resolution_id = #{ew.tagResolution}
+            <if test="ew.resolutionId != null ">
+                and resolution_id = #{ew.resolutionId}
             </if>
             <if test="ew.stationId != null ">
                 and station_id = #{ew.stationId}
@@ -87,17 +91,17 @@
             <if test="ew.soc != null ">
                 and soc = #{ew.soc}
             </if>
-            <!--<if test="ew.deptId != 0">
+            <if test="ew.deptId != 0">
                 and dept_id in (select id from ept_store where id = #{ew.deptId} or parent_id = #{ew.deptId})
-            </if>-->
-            <choose>
-                <when test="ew.deptId == null or ew.deptId ==0">
+            </if>
+            <!--<choose>
+                <when test="ew.deptId == null">
                     and dept_id = 0
                 </when>
                 <otherwise>
                     and dept_id = #{ew.deptId}
                 </otherwise>
-            </choose>
+            </choose>-->
         </where>
         <if test="ew.orderByColumn!=null">
             order by ${ew.orderByColumn}

@@ -1,7 +1,9 @@
-import { showNotepad } from "./../../plugins/notepad/index";
 import { ref, nextTick } from "vue";
 import { IStage, IColor, IDeviceColor } from "@/interface/shape/IStage";
 import { nanoid } from "nanoid";
+
+/* 切换侧边栏模式 */
+export const propMode = ref(true);
 export const stageConfig = ref<IStage>({
   w: 240,
   h: 128,
@@ -17,13 +19,40 @@ export const stageConfig = ref<IStage>({
   ghostHandle: false,
   deviceColor: IDeviceColor.BWR,
   name: nanoid().slice(0, 8),
-  templateResolution: "",
+  resolutionId: "",
   /* 需要删除 */
   templateColor: IColor.WHITE,
   templateId: "",
   goodsId: "",
   type: 0,
+  showOutline: true,
 });
+
+export const resetStage = () => {
+  stageConfig.value = {
+    w: 240,
+    h: 128,
+    id: "",
+    backgroundColor: IColor.WHITE,
+    scale: 1.6,
+    rotate: 0,
+    draggable: false,
+    showRule: true,
+    customSize: false,
+    showSubline: false,
+    showSize: true,
+    ghostHandle: false,
+    deviceColor: IDeviceColor.BWR,
+    name: nanoid().slice(0, 8),
+    resolutionId: "",
+    /* 需要删除 */
+    templateColor: IColor.WHITE,
+    templateId: "",
+    goodsId: "",
+    type: 0,
+    showOutline: true,
+  };
+};
 /* 是否允许粘贴 */
 export const allowPaste = ref(true);
 /* 属性显示的模式，用于切换组件属性和画布属性 */
@@ -116,7 +145,7 @@ export const setStageSize = (w: number, h: number, scale: number) => {
 
 /* 设置尺寸，颜色 */
 export const setStageInfo = (resolutionId: string) => {
-  stageConfig.value.templateResolution = resolutionId;
+  stageConfig.value.resolutionId = resolutionId;
 };
 /* 计算合适的尺寸 */
 export const setPerfectScale = () => {
@@ -131,7 +160,7 @@ export const setPerfectScale = () => {
   setChildCenter();
 };
 /* 画布的菜单 */
-export const stageContextmenu = ref([
+export const stageContextmenu = ref<any[]>([
   {
     title: "尺寸自动适应",
     exec: () => {
@@ -154,6 +183,13 @@ export const stageContextmenu = ref([
     },
     icon: "geo-alt",
   },
+  // {
+  //   title: "打开记事本",
+  //   exec: () => {
+  //     showNotepad("新的记事本", "");
+  //   },
+  //   icon: "book",
+  // },
   {
     title: "辅助功能",
     exec: () => {},
@@ -181,12 +217,5 @@ export const stageContextmenu = ref([
         icon: "arrows-angle-expand",
       },
     ],
-  },
-  {
-    title: "打开记事本",
-    exec: () => {
-      showNotepad("新的记事本", "");
-    },
-    icon: "book",
   },
 ]);

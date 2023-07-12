@@ -12,31 +12,21 @@
       >
         <div>
           <x-icon :name="item.icon" class="mr-1"></x-icon>
-          {{ item.type }}-{{ item.icon }}
+          {{ item.type }}-{{ item.z }}
         </div>
         <div v-show="item.showIcon" class="flex">
           <x-icon
             name="arrow-bar-up"
-            title="上移一层"
             @click="moveUp(item.z)"
             :v-show="getMaxIndex() !== item.z"
           ></x-icon>
-          <x-icon
-            name="arrow-bar-down"
-            title="下移一层"
-            @click="moveDown(item.z)"
-          ></x-icon>
+          <x-icon name="arrow-bar-down" @click="moveDown(item.z)"></x-icon>
 
           <x-icon
             :name="item.show ? 'eye' : 'eye-slash'"
-            title="显示/隐藏图层"
             @click="toggleById(item.id)"
           ></x-icon>
-          <x-icon
-            name="trash"
-            title="删除图层"
-            @click="deleteShapeById(item.id)"
-          ></x-icon>
+          <x-icon name="trash" @click="deleteShapeById(item.id)"></x-icon>
         </div>
       </li>
     </ul>
@@ -66,15 +56,6 @@ const selectItem = (item: ShapConfigType) => {
   addIdInSet(item);
 };
 
-/**
- * todo: 1.鼠标移动进来激活操作
- *       2.高亮当前图形
- *
- * */
-const mouseenter = (item: ShapConfigType) => {
-  item.showIcon = true;
-};
-
 const comList = computed(() => {
   return shapeList.value;
 });
@@ -90,12 +71,15 @@ const comList = computed(() => {
     line-height: 32px;
     border: 1px solid transparent;
     margin-bottom: 1px;
+    color: var(--color-text-1);
+    background: var(--color-bg-3);
     &:hover {
       border: 1px solid $primary;
     }
   }
   li.active {
-    background-color: rgb(229, 244, 255);
+    color: var(--color-text-1);
+    background: var(--color-primary-light-2);
     border: 1px solid transparent;
   }
 }

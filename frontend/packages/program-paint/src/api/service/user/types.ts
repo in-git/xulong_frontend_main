@@ -1,21 +1,22 @@
-export interface User {
-  userId: string;
-  deptId: string;
+export interface IUser {
+  userId?: string;
   userName: string;
   nickName: string;
-  email: string;
+  email?: string;
   telephone: string;
-  sex: string;
-  avatar: string;
-  status: string;
-  loginIp: string;
-  loginDate: string;
-  createBy: string;
-  createTime: string;
-  updateBy: string;
-  updateTime: string;
-  params: any;
+  sex?: string;
+  avatar?: string;
+  status?: string;
+  loginIp?: string;
+  loginDate?: string;
+  createBy?: string;
+  createTime?: string;
+  updateBy?: string;
+  updateTime?: string;
+  params?: any;
   roles: any[];
-  roleIds: null;
-  admin: boolean;
+  roleIds: Array<string>;
+  admin?: boolean;
+  password?: string;
+  deptId:string
 }

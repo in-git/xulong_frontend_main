@@ -1,0 +1,96 @@
+import { ref } from "vue";
+export const weeks = [
+  {
+    label: "星期一",
+    value: "",
+  },
+  {
+    label: "星期二",
+    value: "",
+  },
+  {
+    label: "星期三",
+    value: "",
+  },
+  {
+    label: "星期四",
+    value: "",
+  },
+  {
+    label: "星期伍",
+    value: "",
+  },
+  {
+    label: "星期六",
+    value: "",
+  },
+  {
+    label: "星期天",
+    value: "",
+  },
+];
+type vk = {
+  value: any;
+  label: string;
+};
+export const form = ref({
+  visible: false,
+  deptId: "",
+  status: "",
+  id: "",
+  name: "",
+  type: "0",
+  startTime: "",
+  endTime: "",
+  work: [] as string[],
+  rangeTime: [] as string[],
+  rangDate: [] as string[],
+  date: "",
+  fields: [
+    { value: 1, label: "retailPrice" },
+    { value: 1, label: "memberPrice" },
+    { value: 1, label: "salePrice" },
+  ] as vk[],
+  goods: [] as string[],
+});
+
+export const resetForm = () => {
+  form.value = {
+    visible: false,
+    deptId: "",
+    date: "",
+    status: "",
+    id: "",
+    name: "",
+    type: "1",
+    startTime: "",
+    endTime: "",
+    work: [] as string[],
+    rangeTime: [] as string[],
+    rangDate: [] as string[],
+    fields: [
+      { value: 1, label: "retailPrice" },
+      { value: 1, label: "memberPrice" },
+      { value: 1, label: "salePrice" },
+    ] as vk[],
+    goods: [],
+  };
+};
+export const planOptions = [
+  {
+    label: "单次",
+    value: "0",
+  },
+  {
+    label: "每天",
+    value: "1",
+  },
+  {
+    label: "自定义日期",
+    value: "2",
+  },
+  {
+    label: "星期",
+    value: "3",
+  },
+];

@@ -4,7 +4,7 @@ import { App } from "vue";
 /*
 <button v-clickoutside="clickoutside">点击</button>
  clickoutside(){
-    console.log("执行函数")
+//    执行函数
  }
 */
 

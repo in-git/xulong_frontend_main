@@ -1,7 +1,7 @@
 package com.vanvov.modules.saas.controller;
 
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.saas.domain.EptSaasMap;
@@ -51,7 +51,7 @@ public class EptSaasMapController {
      * 查询平台注册信息
      */
     @ApiOperation("查询平台注册信息")
-    //@PreAuthorize("@ss.hasPermi('saas:map:list')")
+    @PreAuthorize("@ss.hasPermi('saas:map:list')")
     @GetMapping("/list")
     public Object list(EptSaasMapVo param) {
         return iEptSaasMapService.mListPage(param);
@@ -73,7 +73,7 @@ public class EptSaasMapController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("平台注册信息数据导出失败");
+            throw new CustomI18nException("data.output.error");
         }
     }
 
@@ -83,10 +83,10 @@ public class EptSaasMapController {
     @ApiOperation("获取平台注册信息详细信息")
     @PreAuthorize("@ss.hasPermi('saas:map:query')")
     @GetMapping("/{uid}")
-    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("uid") String uid) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("uid") String uid) {
         EptSaasMap obj = iEptSaasMapService.getById(uid);
         if (obj == null) {
-            throw new CustomException("没有查询到与[" + uid + "]相关的平台注册信息");
+            throw new CustomI18nException("data.queue.empty", uid);
         }
         return obj;
     }
@@ -99,7 +99,7 @@ public class EptSaasMapController {
     @PostMapping
     public Object add(@RequestBody EptSaasMapVo vo) {
         if (!iEptSaasMapService.addVo(vo, EptSaasMap.class)) {
-            throw new CustomException("平台注册信息add failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -112,7 +112,7 @@ public class EptSaasMapController {
     @PutMapping
     public Object edit(@RequestBody EptSaasMapVo vo) {
         if (!iEptSaasMapService.editVo(vo, EptSaasMap.class)) {
-            throw new CustomException("平台注册信息修改失败");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -123,10 +123,10 @@ public class EptSaasMapController {
     @ApiOperation("删除平台注册信息")
     @PreAuthorize("@ss.hasPermi('saas:map:remove')")
     @DeleteMapping("/{uids}")
-    public Object remove(@NotEmpty(message = "id not be null") @PathVariable String[] uids) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable String[] uids) {
         if (!iEptSaasMapService.removeByIds(Arrays.asList(uids))) {
-            throw new CustomException("平台注册信息删除失败");
+            throw new CustomI18nException();
         }
-        return "平台注册信息删除成功";
+        return "SUCCESS";
     }
 }

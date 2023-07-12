@@ -31,7 +31,7 @@ public abstract class ESLMqttService extends MqttClient implements MqttCallbackE
      * @param topic 主题
      * @param bytes 内容
      */
-    abstract boolean send(String topic, byte[] bytes);
+    abstract public boolean send(String topic, byte[] bytes);
 
     @Override
     public void connectComplete(boolean reconnect, String serverURI) {
@@ -52,7 +52,7 @@ public abstract class ESLMqttService extends MqttClient implements MqttCallbackE
 
     @Override
     public void connectionLost(Throwable cause) {
-        log.error("mqtt连接丢失", cause);
+        log.error("mqtt连接丢失{}", getClientId(), cause);
     }
 
     private MqttConnectOptions getOptions(@NotNull String username, String password) {
@@ -79,6 +79,7 @@ public abstract class ESLMqttService extends MqttClient implements MqttCallbackE
         MqttConnectOptions options = getOptions(username, password);
         try {
             this.connect(options);
+            this.setCallback(this);
         } catch (MqttException e) {
             log.error("mqtt连接错误 {}", uri, e);
         }

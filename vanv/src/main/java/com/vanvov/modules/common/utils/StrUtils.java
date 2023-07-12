@@ -7,6 +7,7 @@ import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -16,6 +17,18 @@ import java.util.regex.Pattern;
  * @date 2022/12/29
  */
 public class StrUtils extends StringUtils {
+    /**
+     * 资源路径前缀
+     */
+    private final static Pattern PRE_REGEX = Pattern.compile("(?<=http(s)?.{0,60}(/epts-api)?/profile).+");
+
+    public static String preUrlReplace(String preUrl, String source) {
+        Matcher matcher = PRE_REGEX.matcher(source);
+        if (matcher.find()) {
+            return preUrl + matcher.group();
+        }
+        return preUrl + source;
+    }
 
     /**
      * 生成 1-32767*2 的值
@@ -37,7 +50,7 @@ public class StrUtils extends StringUtils {
     }
 
     /**
-     * 生辰雪花ID
+     * 生成雪花ID
      */
 
     public static long snowId() {
@@ -45,12 +58,31 @@ public class StrUtils extends StringUtils {
     }
 
     /**
-     * 判断是否为整数
-     *
-     * @param str 字符串
+     * 生成雪花ID
      */
-    public static boolean isInteger(String str) {
-        return Pattern.compile("[0-9]+").matcher(str).matches();
+    public static String snowStr() {
+        return String.valueOf(snowId());
+    }
+
+    /**
+     * 判断是否为整数
+     */
+    public static boolean isInteger(Object obj) {
+        return obj != null && Pattern.compile("[0-9]+").matcher(String.valueOf(obj)).matches();
+    }
+
+    /**
+     * 判断是否为数值
+     */
+    public static boolean isFloat(Object obj) {
+        return obj != null && Pattern.compile("^\\d+(\\.\\d+)?$").matcher(String.valueOf(obj)).matches();
+    }
+
+    /**
+     * @param str 价签编号
+     */
+    public static boolean isNewCodeRule(String str) {
+        return Pattern.compile("^[1-9](0?[1-9]|1[0-2])\\d{13}$").matcher(str).matches();
     }
 
     /**

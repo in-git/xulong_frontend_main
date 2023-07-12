@@ -1,68 +1,47 @@
 <template>
-  <div class="login flex">
-    <div class="login-background h-100"></div>
-    <div class="login-form relative flex-1 flex flex-s">
+  <div class="login-container flex flex-d">
+    <div class="background"></div>
+    <div class="login-form flex flex-s">
       <div class="form">
-        <h3 class="text-bold text-36 mb-4">旭龙物联</h3>
-        <div class="text-999">
-          广东旭龙物联科技股份有限公司成立于2006年 是一家从事自动识别技术和
-          设备研发、生产、销售、服务为一
-          体的高新科技企业，是国内条码识别领域挂牌企业先
-        </div>
+        <h3 class="text-bold text-32 mb-4" style="color: #030303">
+          {{ lang.logo }}
+        </h3>
+
         <a-divider></a-divider>
 
         <a-form
           :model="formState"
           autocomplete="off"
-          @submit-success="onFinish"
-          @submit-failed="onFinishFailed"
+          @submit="onFinish"
           layout="vertical"
         >
           <a-form-item
             field="username"
-            label="username"
-            :rules="[
-              { required: true, message: 'Please input your username!' },
-            ]"
+            :label="lang.username"
+            :rules="[{ required: true, message: '', maxLength: 16 }]"
           >
             <a-input v-model="formState.username" />
           </a-form-item>
 
           <a-form-item
-            label="Password"
             name="password"
-            :rules="[
-              { required: true, message: 'Please input your password!' },
-            ]"
+            :label="lang.password"
+            :rules="[{ required: true, message: '' }]"
           >
             <a-input-password v-model="formState.password" />
           </a-form-item>
-
-          <a-form-item name="remember">
-            <a-checkbox v-model:checked="formState.remember"
-              >Remember me</a-checkbox
-            >
-          </a-form-item>
-
+          <a-divider />
           <div>
             <a-button
-              style="background-color: #111; color: white"
+              style="background-color: #030303; color: white"
               long
               html-type="submit"
               :loading="loading"
             >
-              登陆
+              {{ lang.login }}
             </a-button>
           </div>
         </a-form>
-      </div>
-      <div class="tips flex justify-between">
-        <div>我们将使用你的localstoreage进行数据缓存</div>
-        <div>
-          <a-button ghost danger size="small" block html-type="submit">
-            拒绝
-          </a-button>
-        </div>
       </div>
     </div>
   </div>
@@ -70,78 +49,154 @@
 
 <script setup lang="ts">
 import { getUserProfile, login } from "@/api/service/user";
-import { clearToken, setToken, setUserInfo } from "@/store/modules/user/utils";
-import { message } from "ant-design-vue";
+import { setLang } from "@/i18n";
+import {
+  clearToken,
+  getToken,
+  setToken,
+  setUserInfo,
+} from "@/store/modules/user/utils";
+import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
-import { onMounted, reactive } from "vue";
+import { onMounted } from "vue";
 import { useRouter } from "vue-router";
+
 interface FormState {
   username: string;
   password: string;
   remember: boolean;
 }
+console.log(import.meta.env.MODE);
+const mode = import.meta.env.MODE;
+
+const lang = ref({
+  logo: "ESL管理系统",
+  login: "登陆",
+  username: "用户名",
+  password: "密码",
+});
+const zh = {
+  logo: "ESL管理系统",
+  login: "登陆",
+  username: "用户名",
+  password: "密码",
+};
+const eng = {
+  logo: "ESL Management System",
+  login: "Login",
+  username: "Username",
+  password: "Password",
+};
+if (mode === "eng") {
+  lang.value = eng;
+} else {
+  lang.value = zh;
+}
+
 const loading = ref(false);
+const isProduction = import.meta.env.VITE_APP_MODE === "development";
+
 var router = useRouter();
-const formState = reactive<FormState>({
-  username: "gz001",
-  password: "yQUukZiRveNrIvjP",
+let formState = ref<FormState>({
+  username: "",
+  password: "",
   remember: true,
 });
-const onFinish = async (values: any) => {
-  loading.value = true;
-  let result = await login(formState.username, formState.password);
+/* 开发环境不显示密码 */
 
-  if (result.code === 200) {
-    clearToken();
-    setToken(result.data.token);
-    const userInfo = await getUserProfile();
-    setUserInfo(userInfo.data.user);
-    router.push({
-      path: "/home",
-      query: {
-        module: "home",
-      },
-    });
-  } else {
+if (!isProduction) {
+  formState.value = {
+    username: "",
+    password: "",
+    remember: true,
+  };
+} else {
+  formState.value = {
+    username: "gz001",
+    password: "430490",
+    remember: true,
+  };
+}
+
+const onFinish = async (val: any) => {
+  console.log(val);
+
+  if (val.errors) {
+    return;
+  }
+  loading.value = true;
+  try {
+    let result = await login(
+      formState.value.username,
+      formState.value.password
+    );
+
+    if (result.code === 200) {
+      clearToken();
+      setToken(result.data.token);
+      const userInfo = await getUserProfile();
+      setUserInfo(userInfo.data.user);
+      setLang(userInfo.data.user.lang);
+      gotoHome();
+    }
+    loading.value = false;
+  } catch (error) {
+    loading.value = false;
   }
 };
-
+/**
+ * todo: 去首页
+ *
+ * */
+const gotoHome = () => {
+  router.push({
+    path: "/home",
+    query: {
+      module: "home",
+    },
+  });
+};
 const onFinishFailed = (errorInfo: any) => {
-  message.warn("登陆失败");
+  Message.warning("登陆失败");
 };
 onMounted(() => {
+  const token = getToken();
+  if (token) {
+    gotoHome();
+    return;
+  }
   clearToken();
 });
 </script>
 
 <style lang="scss" scoped>
-.login {
+.background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  background: url("../../assets/image/background.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: brightness(90%);
+}
+.login-container {
   width: 100vw;
   height: 100vh;
   position: relative;
+
   .login-form {
-    min-width: 500px;
-  }
-  .login-background {
-    width: 30%;
-    min-width: clamp(400px, 40%, 600px);
-    background-image: url("../../assets/image/login-background.webp");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    background-color: #999;
+    background-color: #ffffff73;
+    backdrop-filter: blur(1px);
+    width: 500px;
+    height: 400px;
+    margin: auto;
+    box-shadow: 0 0 25px #80808085;
+    border-radius: 12px;
   }
   .form {
-    width: 300px;
-  }
-  .tips {
-    position: absolute;
-    bottom: 0;
-    background-color: #222;
-    color: white;
-    width: 100%;
-    line-height: 36px;
-    padding: 0 24px;
+    width: 400px;
   }
 }
 </style>

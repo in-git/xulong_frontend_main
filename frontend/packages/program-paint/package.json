@@ -6,10 +6,13 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build-eng": "vite build -m eng",
+    "build-test": "vite build -m eng"
   },
   "dependencies": {
     "@arco-design/web-vue": "^2.44.1",
+    "@vitejs/plugin-basic-ssl": "^1.0.1",
     "@vueuse/components": "^9.13.0",
     "@vueuse/core": "^9.13.0",
     "arco-design-pro-vue": "^2.6.1",

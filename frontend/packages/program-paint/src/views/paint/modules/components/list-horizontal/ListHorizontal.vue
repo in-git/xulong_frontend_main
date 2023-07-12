@@ -1,32 +1,58 @@
 <template>
-  <div class="list-horizontal flex" :class="[`gc-${gc}`, `gr-${gr}`]">
-    <div class="text-999 left-title text-12" :style="{ color: titleColor }">
-      {{ title }}
-    </div>
-    <div class="action-list flex-1 w-100">
-      <slot></slot>
-    </div>
+  <div class="list-horizontal flex">
+    <ul class="flex flex-col gr-4">
+      <li
+        v-for="item in list"
+        class="py-4 px-8 text-12"
+        :class="{ active: item.value === currentValue }"
+        @click="selectItem(item)"
+      >
+        {{ item.title }}
+      </li>
+    </ul>
   </div>
 </template>
 
 <script setup lang="ts">
-/**
- * todo:
- *
- * */
-const props = defineProps({
-  title: String,
-  gc: Number,
-  gr: Number,
-  titleColor: String,
-});
+import { ref, watch } from "vue";
+const emits = defineEmits(["update:modelValue", "change","before-change"]);
+const props = defineProps<{
+  list: any[];
+  modelValue: string;
+}>();
+const currentValue = ref();
+const selectItem = (item: any) => {
+  currentValue.value = item.value;
+  emits("update:modelValue", item.value);
+  emits("change", item.value);
+};
+
+watch(
+  props,
+  () => {
+    currentValue.value = props.modelValue;
+  },
+  {
+    immediate: true,
+    deep: true,
+  }
+);
 </script>
 
 <style lang="scss" scoped>
 .list-horizontal {
-  .left-title {
-    width: 80px;
-    line-height: $item-height;
+  ul {
+    li {
+      background-color: #f2f3f5;
+      width: 140px;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #666;
+    }
+    .active {
+      background-color: $primary;
+      color: white;
+    }
   }
 }
 </style>

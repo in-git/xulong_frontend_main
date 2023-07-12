@@ -2,13 +2,13 @@ package com.vanvov.modules.common.service;
 
 
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
+import com.vanvov.common.enums.TriggerType;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateBytes;
 import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 
 import java.awt.image.BufferedImage;
-import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -25,14 +25,29 @@ public interface IModuleService {
      *
      * @param id 模板ID
      */
-    EptTemplateJson readCacheTemplate(Serializable id);
+    EptTemplateJson readCacheTemplate(Long id);
 
     /**
-     * @param t     价签信息
-     * @param goods 绑定的商品
-     * @param photo 下发图片
+     * 将模板缓存到Redis
+     *
+     * @param id 模版ID
      */
-    void rQueue(EptPriceTag t, Map<String, Object> goods, String photo);
+    void writeCacheTemplate(Long id, String data);
+
+    /**
+     * 删除模版
+     *
+     * @param serializables 模版ID
+     */
+    int deleteCacheTemplate(Long[] serializables);
+
+    /**
+     * @param t           价签信息
+     * @param goods       绑定的商品
+     * @param triggerType 类型 0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发
+     * @param photo       下发图片
+     */
+    void rQueue(EptPriceTag t, Map<String, Object> goods, TriggerType triggerType, String photo);
 
     /**
      * 替换商品属性
@@ -42,11 +57,12 @@ public interface IModuleService {
     void rAttr(List<EptAttribute> attributes, Map<String, Object> obj, boolean skip);
 
     /**
-     * @param bytes 模版数据
-     * @param color 颜色
-     * @param func  消费端
+     * @param bgColor 画布背景色
+     * @param bytes   模版数据
+     * @param color   颜色
+     * @param func    消费端
      */
-    void mixRGBPixels(List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<BufferedImage[]> func);
+    void mixRGBPixels(String bgColor, List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<BufferedImage[]> func);
 
     /**
      * 混色效果
@@ -74,9 +90,10 @@ public interface IModuleService {
     /**
      * 根据价签查询商品
      *
-     * @param tags 价签列表
+     * @param tags   价签列表
+     * @param fields 变价属性
      */
-    Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags);
+    Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags, Map<String, String> fields);
 
     /**
      * 渲染
@@ -87,14 +104,18 @@ public interface IModuleService {
     <T> T render(EptTemplateJson jo, Function<BufferedImage, T> func);
 
     /**
-     * @param id   模版ID
-     * @param tags 价签
+     * @param id          模版ID
+     * @param tags        价签
+     * @param fields      变价属性
+     * @param triggerType 类型 0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发
      */
-    void renderTemplate(Long id, List<EptPriceTag> tags);
+    void renderTemplate(Long id, List<EptPriceTag> tags, Map<String, String> fields, TriggerType triggerType);
 
     /**
-     * @param id 价签ID
+     * @param fields      变价属性
+     * @param triggerType 类型 0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发
+     * @param id          价签ID
      */
-    void renderBachBind(Long... id);
+    void renderBachBind(Map<String, String> fields, TriggerType triggerType, Long... id);
 
 }

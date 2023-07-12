@@ -8,22 +8,26 @@
         <span>{{ nickname }}</span>
       </div>
       <div class="flex gc-2">
-        <x-icon
-          name="trash"
-          pointer
-          bg
-          v-tooltip.top="'清空所有消息'"
-          color="var(--pink)"
-          @click="clearMessage"
-        />
-        <x-icon
-          name="arrow-repeat"
-          pointer
-          bg
-          v-tooltip.top="'刷新新的消息'"
-          @click="getNewMessage"
-        ></x-icon>
-        <x-icon name="gear" pointer bg v-tooltip.top="'设置'"></x-icon>
+        <a-tooltip content="清空所有消息">
+          <x-icon
+            name="trash"
+            pointer
+            bg
+            color="var(--pink)"
+            @click="clearMessage"
+          />
+        </a-tooltip>
+        <a-tooltip content="刷新新的消息">
+          <x-icon
+            name="arrow-repeat"
+            pointer
+            bg
+            @click="getNewMessage"
+          ></x-icon>
+        </a-tooltip>
+        <a-tooltip content="设置">
+          <x-icon name="gear" pointer bg></x-icon>
+        </a-tooltip>
       </div>
     </div>
     <!-- 消息体 -->
@@ -92,19 +96,22 @@
           placeholder="在这里输入聊天消息"
         />
         <div class="chat-tools flex flex-s gc-2">
-          <x-icon
-            name="card-image"
-            pointer
-            size="20px"
-            v-tooltip.top="'文件上传'"
-            @click="upload"
-          ></x-icon>
-          <x-icon
-            name="textarea"
-            pointer
-            size="20px"
-            v-tooltip.top="'多文本输入'"
-          ></x-icon>
+          <a-tooltip content="文件上传">
+            <x-icon
+              name="card-image"
+              pointer
+              size="20px"
+              @click="upload"
+            ></x-icon>
+          </a-tooltip>
+
+          <a-tooltip content="多文本输入">
+            <x-icon
+              name="textarea"
+              pointer
+              size="20px"
+            ></x-icon>
+          </a-tooltip>
         </div>
       </div>
       <div class="chat-comfirm" @click="addNewMessage">确定</div>
@@ -120,11 +127,11 @@ import {
   updateFile,
 } from "@/api/service/utils";
 import { RedisEnum } from "@/data/system/redis.enum";
-import { getNickname } from '@/store/modules/user/utils';
+import { getNickname } from "@/store/modules/user/utils";
 import { isJson, useUploadFile } from "@/utils/file";
 import { isImage } from "@/utils/reg";
 import { copyText, formatDate } from "@/utils/utils";
-import { Message } from '@arco-design/web-vue';
+import { Message } from "@arco-design/web-vue";
 import { nextTick, onMounted, onUnmounted, ref } from "vue";
 enum MessageType {
   TEXT = "TEXT",
@@ -137,7 +144,6 @@ enum MessageType {
  * */
 const copy = (text: string) => {
   copyText(text);
- Message.success("成功复制")
 };
 /**
  * todo: 添加消息

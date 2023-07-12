@@ -1,6 +1,5 @@
 package com.vanvov.modules.goods.expand.controller;
 
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
@@ -46,10 +45,10 @@ public class EptGoodsExpandController {
     @ApiOperation("获取商品扩展属性详细信息")
     @PreAuthorize("@ss.hasPermi('goods:expand:query')")
     @GetMapping("/{expandId}")
-    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("expandId") Long expandId) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("expandId") Long expandId) {
         EptGoodsExpand obj = iEptGoodsExpandService.getById(expandId);
         if (obj == null) {
-            throw new CustomI18nException("notfound.data.with", expandId);
+            throw new CustomI18nException("data.queue.empty", expandId);
         }
         return obj;
     }
@@ -62,7 +61,7 @@ public class EptGoodsExpandController {
     @PostMapping
     public Object add(@RequestBody EptGoodsExpandVo vo) {
         if (!iEptGoodsExpandService.addVo(vo, EptGoodsExpand.class)) {
-            throw new CustomException("商品扩展属性添加失败");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -75,7 +74,7 @@ public class EptGoodsExpandController {
     @PutMapping
     public Object edit(@RequestBody EptGoodsExpandVo vo) {
         if (!iEptGoodsExpandService.editVo(vo, EptGoodsExpand.class)) {
-            throw new CustomException("商品扩展属性修改失败");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -86,10 +85,10 @@ public class EptGoodsExpandController {
     @ApiOperation("删除商品扩展属性")
     @PreAuthorize("@ss.hasPermi('goods:expand:remove')")
     @DeleteMapping("/{expandIds}")
-    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] expandIds) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] expandIds) {
         if (!iEptGoodsExpandService.removeByIds(Arrays.asList(expandIds))) {
-            throw new CustomException("商品扩展属性删除失败");
+            throw new CustomI18nException();
         }
-        return "商品扩展属性删除成功";
+        return "SUCCESS";
     }
 }

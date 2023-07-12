@@ -2,9 +2,7 @@ import {
   IResolution,
   listResolution,
 } from "@/api/service/resolution/resolution";
-import { listTemplate } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
-import { IQueryParams } from '@/interface/http/IAxios';
 import { ref } from "vue";
 export const resolutionList = ref();
 export const tableConfig = ref({
@@ -16,6 +14,7 @@ export const tableConfig = ref({
 export const getResolution = () => {
   listResolution().then((res) => {
     const rows = res.rows as Array<IResolution>;
+    if(!rows)return
     resolutionList.value = rows.map((item: IResolution) => {
       return {
         value: item.resolutionId,

@@ -33,5 +33,3 @@ const loadTemplate = async () => {
   emit("onSearch", result.rows);
 };
 </script>
-
-<style lang="scss" scoped></style>

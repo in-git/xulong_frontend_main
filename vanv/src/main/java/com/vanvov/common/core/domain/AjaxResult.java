@@ -56,7 +56,7 @@ public class AjaxResult<T> {
      * @return 成功消息
      */
     public static AjaxResult<Void> success() {
-        return AjaxResult.success("操作成功");
+        return AjaxResult.success("SUCCESS");
     }
 
     /**
@@ -65,7 +65,7 @@ public class AjaxResult<T> {
      * @return 成功消息
      */
     public static <T> AjaxResult<T> success(T data) {
-        return AjaxResult.success("操作成功", data);
+        return AjaxResult.success("SUCCESS", data);
     }
 
     /**

@@ -1,8 +1,10 @@
 <template>
-  <div class="p-16">
+  <div class="table-container">
     <div class="flex justify-between">
-      <div>
-        <a-button type="primary" @click="openModal">{{ tc["新增"] }}</a-button>
+      <div class="flex gc-4">
+        <a-button type="primary" @click="openModal" size="mini">
+          {{ tc["新增"] }}
+        </a-button>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -10,32 +12,40 @@
     </div>
     <a-divider></a-divider>
     <a-table
+      size="small"
       v-bind="comTableConfig"
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="watchColumn"
+      column-resizable
       :data="tableData"
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
       row-key="stationId"
+      :scroll="{ x: '100%', y: '740px' }"
       :pagination="{
         pageSize: tableConfig.pageSize,
         total: tableConfig.total,
         current: tableConfig.current,
+        showJumper: true,
+        showTotal: true,
       }"
     >
-      <template #optional="{ record }">
-        <div>
-          <a-button size="mini" shape="circle" @click="editItem(record)">
-            <IconEdit />
-          </a-button>
-        </div>
-      </template>
       <template #status="{ record }">
         <a-tag :color="record.status === '0' ? 'green' : 'red'">
           {{ isOnline(record.status) }}
         </a-tag>
+      </template>
+      <template #optional="{ record }">
+        <div class="flex justify-center gc-4">
+          <a-button size="mini" @click="editItem(record)">
+            {{ tc["编辑"] }}
+          </a-button>
+          <InDelete size="mini" @ok="delByIds(record.stationId)">
+            {{ tc["删除"] }}
+          </InDelete>
+        </div>
       </template>
     </a-table>
 
@@ -50,7 +60,7 @@
       <a-row :gutter="24">
         <a-col :span="12">
           <a-card
-            title="选择基站"
+            :title="t['基站列表']"
             :bordered="false"
             :body-style="{ padding: `10px 0` }"
           >
@@ -81,7 +91,7 @@
               field="stationName"
               :rules="{ required: true, message: tc['校验失败'] }"
               :label="t['基站名称']"
-              message="必填"
+              :message="tc['必填']"
             >
               <a-input v-model="form.stationName" />
             </a-form-item>
@@ -103,9 +113,42 @@
               <a-auto-complete :data="MacData" v-model="form.mac" />
             </a-form-item>
             <a-form-item>
-              <a-button type="outline" html-type="submit">{{
-                t["确定"]
-              }}</a-button>
+              <div class="flex justify-between w-100">
+                <a-button type="outline" size="mini" html-type="submit">
+                  {{ t["确定"] }}
+                </a-button>
+                <a-popover trigger="click" position="tr">
+                  <template #content>
+                    <div style="width: 300px">
+                      <div class="flex flex-col gr-4">
+                        <h3>{{ t["更新基站"] }}</h3>
+                        <a-select
+                          v-model="upgradeConfig.type"
+                          :options="updateOptions"
+                          size="mini"
+                        ></a-select>
+                        <a-button size="mini" @click="upload">
+                          {{ tc["上传文件"] }}
+                          <IconUpload />
+                        </a-button>
+                        <div class="flex flex-nowrap">
+                          <div class="text-nowrap">{{ t["文件"] }}</div>
+                          <a-tag>
+                            {{ upgradeConfig.uri || t["未上传"] }}
+                          </a-tag>
+                        </div>
+
+                        <a-button type="primary" size="mini" @click="upgrade">
+                          {{ t["上传"] }}
+                        </a-button>
+                      </div>
+                    </div>
+                  </template>
+                  <a-button size="mini" v-if="form.stationId">
+                    {{ tc["更新"] }}<IconCaretUp />
+                  </a-button>
+                </a-popover>
+              </div>
             </a-form-item>
           </a-form>
         </a-col>
@@ -121,6 +164,7 @@ import {
   addStation,
   updateStation,
   getStationNews,
+  upgradeStation,
 } from "@/api/service/station/station";
 import useTableConfig from "@/hook/useTableConfig";
 import { onMounted, ref } from "vue";
@@ -131,6 +175,8 @@ import { getResult } from "@/utils/form";
 import { resetForm } from "@/utils/form";
 import { NewStation, Station } from "@/api/service/station/types";
 import { isOnline } from "@/data/system/status";
+import { useUploadFile } from "@/utils/file";
+import { updateFile } from "@/api/service/utils";
 const watchColumn = useTranslateTable("基站管理", columns);
 const newColumns = useTranslateTable("基站管理", newStationColumns);
 const t = translate("基站管理");
@@ -138,6 +184,31 @@ const tc = translate("公共模块");
 const IPData = ["192.168.0.164"];
 const MacData = ["46:90:52:5D:32:1E"];
 const newStationList = ref<Array<NewStation>>();
+/**
+ * todo:
+ *
+ * */
+const updateOptions = [
+  {
+    label: t.value["网关应用"],
+    value: 0,
+  },
+  {
+    label: t.value["基站射频"],
+    value: 1,
+  },
+  {
+    label: 'webSocket',
+    value: 2,
+  },
+];
+
+const upgradeConfig = ref({
+  type: 0,
+  uri: null,
+  id: "",
+});
+
 /**
  * todo:编辑模块
  *
@@ -188,28 +259,42 @@ function pageChange(index: number) {
   getList();
 }
 
-function delByIds() {
-  delStation(selectedKeys.value).then((res) => {
-    if (res.code === 200) {
-      getResult(res, getList, form.value);
-    }
-  });
+async function delByIds(id: string) {
+  let ids = [];
+  if (id) {
+    ids = [id];
+  } else {
+    ids = selectedKeys.value;
+  }
+  const result = await delStation(ids);
+  getResult(result, getList, form.value);
+  selectedKeys.value = [];
 }
 getStationNews().then((res) => {
-  console.log(res);
   newStationList.value = res.data;
 });
 onMounted(() => {
   getList();
 });
-/**
- * todo:
- *
- * */
+
 const selectNewStation = (item: NewStation) => {
   form.value.stationIp = item.stationIp;
   form.value.stationNum = item.stationNum;
   form.value.mac = item.mac;
+};
+const upload = async () => {
+  const file = await useUploadFile();
+  const result = await updateFile(file);
+  upgradeConfig.value.uri = result.data.data as any;
+};
+/**
+ * todo: 基站升级
+ *
+ * */
+const upgrade = async () => {
+  upgradeConfig.value.id = form.value.stationId;
+  const result = await upgradeStation(upgradeConfig.value);
+  getResult(result, getList, form.value);
 };
 </script>
 

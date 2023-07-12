@@ -45,37 +45,55 @@ public class RedisKey {
      * 没注册的基站上报信息
      */
     public static final String STATION_NEWS = PREFIX + "station_news:";
+
     /**
-     * 模版数据
+     * 取消注册的基站(已删除但未断开连接)
      */
-    public static final String TEMPLATE_CACHE = PREFIX + "template_cache:";
+
+    public static final String STATION_DELETE = PREFIX + "station_delete:";
+
     /**
      * 下发队列
      */
     public static final String QUEUE_CACHE = PREFIX + "queue_cache:";
 
     /**
-     * 价签消息推送次数
+     * 已下发
      */
-    public static final String TAG_COUNT = PREFIX + "count_tag:";
+    public static final String TAG_COUNT_SVR = PREFIX + "tag_count_svr:";
 
     /**
-     * 价签推送成功次数
+     * 已刷新
      */
-    public static final String TAG_FLUSHING = PREFIX + "count_tag_flushing:";
+    public static final String TAG_COUNT_RECEIVE = PREFIX + "tag_count_rev:";
 
     /**
-     * 价签下发刷新次数
+     * 价签映射队列
      */
-    public static final String TAG_FLUSHED = PREFIX + "count_tag_flushed:";
+    public static final String TAG_QUEUE = PREFIX + "tag_queue:";
 
     /**
-     * 主题任务ID
+     * 队列映射价签
      */
-    public static final String TAG_FUNC_SN = PREFIX + "count_tag_sn:";
+    public static final String QUEUE_TAG = PREFIX + "queue_tag:";
 
     /**
-     * 前端redis
+     * 模版数据
      */
-    public static final String CLIENT_REDIS = PREFIX + "client_redis:";
+    public static final String TEMPLATE_CACHE = PREFIX + "template_cache";
+
+    /**
+     * 价签计数列表
+     */
+    public static final String TAG_SET = PREFIX + "tag_set";
+
+    /**
+     * 价签名单
+     */
+    public static final String TAG_LIST = PREFIX + "tag_white_list";
+
+    /**
+     * 最后下发时间
+     */
+    public static final String TAG_COUNT_SVR_TM = PREFIX + "tag_count_svr_tm:";
 }

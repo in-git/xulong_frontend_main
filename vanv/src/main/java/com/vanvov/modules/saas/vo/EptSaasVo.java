@@ -41,16 +41,15 @@ public class EptSaasVo extends PramsVo implements Serializable {
      * 密钥
      */
     @ApiModelProperty("密钥")
-    @FieldExecuteAttr(required = "密钥不能为空")
+    @FieldExecuteAttr(required = "Encrypt not be null")
     @ExcelProperty("密钥")
     private String encrypt;
 
     /**
      * 名称
      */
-    @NotNull(message = "platform tag not be null")
+    @NotNull(message = "saas.platform.name.empty")
     @ApiModelProperty("名称")
-    @FieldExecuteAttr(required = "名称不能为空")
     @ExcelProperty("名称")
     private String platform;
 
@@ -58,7 +57,6 @@ public class EptSaasVo extends PramsVo implements Serializable {
      * 状态 (0启用 1停用)
      */
     @ApiModelProperty("状态 (0启用 1停用)")
-    @FieldExecuteAttr(required = "状态 不能为空")
     @ExcelProperty("状态 (0启用 1停用)")
     private String status;
 

@@ -8,6 +8,7 @@ import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomLongConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import io.swagger.annotations.ApiModel;
@@ -45,7 +46,7 @@ public class EptTemplateVo extends PramsVo implements Serializable {
      * 模板名称
      */
     @ApiModelProperty("模板名称")
-    @FieldExecuteAttr(required = "template name not be null")
+    @FieldExecuteAttr(required = "template.data.input.name.empty")
     @ExcelProperty("模板名称")
     private String templateName;
 
@@ -53,15 +54,15 @@ public class EptTemplateVo extends PramsVo implements Serializable {
      * 价签分辨率
      */
     @ApiModelProperty("价签分辨率")
-    @FieldExecuteAttr(required = "tag size not be null")
+    @FieldExecuteAttr(required = "template.data.input.size.empty")
     @ExcelProperty(value = "价签分辨率", converter = CustomLongConverter.class)
-    private Long templateResolution;
+    private Long resolutionId;
 
     /**
      * 价签颜色
      */
     @ApiModelProperty("价签颜色")
-    @FieldExecuteAttr(required = "tag color not be null")
+    @FieldExecuteAttr(required = "template.data.input.color.empty")
     @ExcelProperty("价签颜色")
     private String templateColor;
 
@@ -77,6 +78,7 @@ public class EptTemplateVo extends PramsVo implements Serializable {
      * 模板图片地址
      */
     @ApiModelProperty("模板图片地址")
+    @ResourceURL
     @FieldExecuteAttr
     @ExcelProperty("模板图片地址")
     @ColumnWidth(40)
@@ -97,6 +99,9 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     @ExcelIgnore
     private Long deptId;
 
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String storeName;
 
     @ApiModelProperty("价签尺寸信息")
     @ExcelIgnore

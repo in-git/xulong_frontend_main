@@ -107,6 +107,12 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
     private String status;
 
     /**
+     * 触发类型(0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发)
+     */
+    @ApiModelProperty("触发类型(0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发)")
+    @FieldExecuteAttr
+    private String triggerType;
+    /**
      * 重试次数
      */
     @ApiModelProperty("重试次数")

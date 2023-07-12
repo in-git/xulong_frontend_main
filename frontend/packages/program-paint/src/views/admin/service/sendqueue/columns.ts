@@ -1,10 +1,13 @@
+import { getQueueStatus } from "@/data/system/status";
 import { TableColumnData } from "@arco-design/web-vue";
-
+import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
+import translate from "@/hook/useTranslate";
+const t = translate("下发队列");
 export const columns: Array<TableColumnData> = [
   {
     title: "价签编码",
     dataIndex: "tagCode",
-    width: 220,
+    width: 180,
   },
   {
     title: "商品名称",
@@ -19,30 +22,31 @@ export const columns: Array<TableColumnData> = [
     dataIndex: "doneTime",
   },
   {
-    title: "包流号",
-    dataIndex: "packetSn",
+    title: "下发类型",
+    dataIndex: "triggerType",
   },
   {
     title: "状态",
     dataIndex: "status",
     slotName: "status",
+    filterable: {
+      filters: new Array(5).fill(0).map((_, i) => {
+        return {
+          text: getQueueStatus(i)?.text,
+          value: i.toString(),
+        };
+      }),
+      filter: null as any,
+    },
+  },
+  {
+    title: "错误",
+    dataIndex: "err",
   },
   {
     title: "重试次数",
     dataIndex: "retryTimes",
   },
-  //   {
-  //     title: "错误",
-  //     dataIndex: "err",
-  //   },
-  // {
-  //   title: "条形码",
-  //   dataIndex: "barCode",
-  // },
-  // {
-  //   title: "零售价",
-  //   dataIndex: "retailPrice",
-  // },
   {
     title: "基站编码",
     dataIndex: "stationNum",
@@ -55,4 +59,34 @@ export const columns: Array<TableColumnData> = [
     title: "队列ID",
     dataIndex: "queueId",
   },
+  // {
+  //   title: "包流号",
+  //   dataIndex: "packetSn",
+  // },
+  {
+    title: "操作",
+    dataIndex: "actions",
+    slotName: "actions",
+    width: 120,
+    fixed: "right",
+    align: "center",
+  },
+  // {
+  //   title: "条形码",
+  //   dataIndex: "barCode",
+  // },
+  // {
+  //   title: "零售价",
+  //   dataIndex: "retailPrice",
+  // },
 ];
+
+export const transferColumns = (): TransferItem[] => {
+  return columns.map((e: any) => {
+    return {
+      label: t.value[e.title],
+      value: e.dataIndex,
+      disabled: false,
+    };
+  });
+};

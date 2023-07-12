@@ -3,7 +3,6 @@ package com.vanvov.common.core.domain.entity;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.baomidou.mybatisplus.annotation.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -46,30 +45,30 @@ public class SysUser implements Serializable {
     /**
      * 用户账号
      */
-    @NotBlank(message = "用户账号不能为空")
-    @Size(max = 32, message = "用户账号长度不能超过32个字符")
+    @NotBlank(message = "user account cannot be empty")
+    @Size(max = 32, message = "The length of the user account cannot exceed 32 characters")
     @ExcelProperty(value = "手机号(账号)")
     private String userName;
 
     /**
      * 用户昵称
      */
-    @Size(max = 20, message = "用户昵称长度不能超过20个字符")
+    @Size(max = 20, message = "User nickname length cannot exceed 20 characters")
     @ExcelProperty(value = "姓名")
     private String nickName;
 
     /**
      * 用户邮箱
      */
-    @Email(message = "邮箱格式不正确")
-    @Size(max = 50, message = "邮箱长度不能超过50个字符")
+    @Email(message = "Incorrect email format")
+    @Size(max = 50, message = "The email length cannot exceed 50 characters")
     @ExcelProperty(value = "用户邮箱")
     private String email;
 
     /**
      * 手机号码
      */
-    @Size(max = 11, message = "手机号码长度不能超过11个字符")
+    @Size(max = 11, message = "The length of the phone number cannot exceed 11 characters")
     @ExcelProperty(value = "手机号码")
     private String telephone;
 
@@ -85,9 +84,13 @@ public class SysUser implements Serializable {
     private String avatar;
 
     /**
+     * 语言
+     */
+    private String lang;
+
+    /**
      * 密码
      */
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     /**

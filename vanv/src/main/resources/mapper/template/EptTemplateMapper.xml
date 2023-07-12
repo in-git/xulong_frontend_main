@@ -6,7 +6,7 @@
     <resultMap id="VoResultMap" type="com.vanvov.modules.template.vo.EptTemplateVo">
         <id property="templateId" column="template_id"/>
         <result property="templateName" column="template_name"/>
-        <result property="templateResolution" column="resolution_id"/>
+        <result property="resolutionId" column="resolution_id"/>
         <result property="templateColor" column="template_color"/>
         <result property="templateData" column="template_data"/>
         <result property="imgSrc" column="img_src"/>
@@ -17,6 +17,11 @@
                      javaType="com.vanvov.modules.resolution.vo.EptResolutionVo"
                      select="com.vanvov.modules.resolution.mapper.EptResolutionMapper.getResolution"
                      column="resolution_id=resolution_id"/>
+        <!-- 所属门店 -->
+        <association property="storeName"
+                     javaType="java.lang.String"
+                     select="com.vanvov.modules.store.mapper.EptStoreMapper.getStore"
+                     column="id=dept_id"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="selectEptTemplateVo">
@@ -32,23 +37,23 @@
             <if test="ew.templateName != null  and ew.templateName != ''">
                 and template_name like concat('%', #{ew.templateName}, '%')
             </if>
-            <if test="ew.templateResolution != null ">
-                and resolution_id = #{ew.templateResolution}
+            <if test="ew.resolutionId != null ">
+                and resolution_id = #{ew.resolutionId}
             </if>
             <if test="ew.templateColor != null  and ew.templateColor != ''">
                 and template_color = #{ew.templateColor}
             </if>
-            <!--<if test="ew.deptId != 0">
+            <if test="ew.deptId != 0">
                 and dept_id in (select id from ept_store where id = #{ew.deptId} or parent_id = #{ew.deptId})
-            </if>-->
-            <choose>
-                <when test="ew.deptId == null or ew.deptId ==0">
+            </if>
+            <!--<choose>
+                <when test="ew.deptId == null">
                     and dept_id = 0
                 </when>
                 <otherwise>
                     and dept_id = #{ew.deptId}
                 </otherwise>
-            </choose>
+            </choose>-->
         </where>
         <if test="ew.orderByColumn!=null">
             order by ${ew.orderByColumn}

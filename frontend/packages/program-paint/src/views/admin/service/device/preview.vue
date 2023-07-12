@@ -10,12 +10,12 @@
             type="primary"
             @click="save"
           >
-            {{ t['下发'] }}
+            {{ t["下发"] }}
           </a-button>
         </div>
       </a-card>
     </div>
-    <a-image :src="image" alt="没有图片或者加载失败"> </a-image>
+    <a-image :src="image" alt="NULL" :preview="false"> </a-image>
   </div>
 </template>
 
@@ -38,20 +38,25 @@ const image = computed(() => {
  * */
 const save = () => {
   loading.value = true;
-  saveAndSend(form.value).then((res) => {
-    if (res.code === 200) {
+  try {
+    saveAndSend(form.value).then((res) => {
+      if (res.code === 200) {
+        Message.success(res.msg);
+      }
       loading.value = false;
-      Message.success(res.msg);
-    }
-  });
+    });
+  } catch (error) {
+    loading.value = false;
+  }
 };
 </script>
 
 <style lang="scss" scoped>
 .preview {
-  min-width: 600px;
+  min-width: 400px;
   background-color: #eee;
   position: relative;
+  overflow: hidden;
   .dispatch {
     position: absolute;
     top: 0;

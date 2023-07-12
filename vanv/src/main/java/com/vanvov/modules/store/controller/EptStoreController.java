@@ -1,9 +1,13 @@
 package com.vanvov.modules.store.controller;
 
+import com.alibaba.fastjson.JSONAware;
+import com.alibaba.fastjson.JSONObject;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.framework.web.service.TokenService;
+import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.modules.store.vo.EptStoreVo;
@@ -14,13 +18,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.util.Arrays;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -35,6 +39,7 @@ import java.util.UUID;
 @RequestMapping("/store/store")
 public class EptStoreController {
     private final IEptStoreService iEptStoreService;
+    private final TokenService tokenService;
 
     /**
      * 查询门店
@@ -62,7 +67,7 @@ public class EptStoreController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("store data export failed");
+            throw new CustomI18nException("data.output.error", e);
         }
     }
 
@@ -72,10 +77,10 @@ public class EptStoreController {
     @ApiOperation("获取门店详细信息")
     @PreAuthorize("@ss.hasPermi('store:store:query')")
     @GetMapping("/{id}")
-    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("id") Long id) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("id") Long id) {
         EptStore obj = iEptStoreService.getById(id);
         if (obj == null) {
-            throw new CustomI18nException("notfound.data.with", id);
+            throw new CustomI18nException("data.queue.empty", id);
         }
         return obj;
     }
@@ -98,9 +103,45 @@ public class EptStoreController {
     @PutMapping
     public Object edit(@RequestBody EptStoreVo vo) {
         if (!iEptStoreService.updateStoreAccount(vo)) {
-            throw new CustomException("store update failed");
+            throw new CustomI18nException();
         }
         return vo;
+    }
+
+    /**
+     * 获取自定义参数
+     */
+    @SuccessHandle
+    @ApiOperation("自定义参数")
+    @PreAuthorize("@ss.hasPermi('store:store:query')")
+    @GetMapping("details")
+    public Object readDetails(HttpServletRequest request) {
+        Long id = tokenService.getLoginUser(request).getUser().getDeptId();
+        EptStore store = iEptStoreService.getById(id);
+        return Optional.ofNullable(store).filter(t -> StrUtils.isNotBlank(t.getDetails())).map(EptStore::getDetails).orElse("{}");
+    }
+
+    /**
+     * 设置自定义参数
+     */
+    @SuccessHandle
+    @ApiOperation("参数设置")
+    @PreAuthorize("@ss.hasPermi('store:store:edit')")
+    @PostMapping("details")
+    public Object updateDetails(HttpServletRequest request, @RequestBody(required = false) JSONObject jo) {
+        Long id = tokenService.getLoginUser(request).getUser().getDeptId();
+        return iEptStoreService.lambdaUpdate().set(EptStore::getDetails, Optional.ofNullable(jo).map(JSONAware::toJSONString).orElse("{}")).eq(EptStore::getId, id).update();
+    }
+
+    @SuccessHandle
+    @ApiOperation("参数拷贝")
+    @PreAuthorize("@ss.hasPermi('store:store:edit')")
+    @GetMapping("detailsCopy/{ids}")
+    public Object detailsCopy(HttpServletRequest request, @NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
+        Long id = tokenService.getLoginUser(request).getUser().getDeptId();
+        EptStore t = iEptStoreService.getById(id);
+        String details = Optional.ofNullable(t).map(EptStore::getDetails).orElse("{}");
+        return iEptStoreService.lambdaUpdate().set(EptStore::getDetails, details).eq(ids.length == 1, EptStore::getId, ids[0]).in(ids.length > 1, EptStore::getId, Arrays.asList(ids)).update();
     }
 
     /**
@@ -109,10 +150,25 @@ public class EptStoreController {
     @ApiOperation("删除门店")
     @PreAuthorize("@ss.hasPermi('store:store:remove')")
     @DeleteMapping("/{ids}")
-    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] ids) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
         if (!iEptStoreService.destroyStoreAccount(Arrays.asList(ids))) {
-            throw new CustomException("store delete failed");
+            throw new CustomI18nException();
         }
-        return "store deleted";
+        return "SUCCESS";
+    }
+
+    @ApiOperation("子门店列表")
+    @PreAuthorize("@ss.hasPermi('store:store:list')")
+    @GetMapping("/options")
+    public Object options(HttpServletRequest request) {
+        Long id = tokenService.getLoginUser(request).getUser().getDeptId();
+        List<EptStore> list = iEptStoreService.lambdaQuery().select(EptStore::getId, EptStore::getStoreName).eq(EptStore::getParentId, id).list();
+        if (list.size() == 0) return "[]";
+        return list.stream().map(t -> {
+            Map<String, Object> m = new HashMap<>();
+            m.put("label", t.getStoreName());
+            m.put("value", t.getId());
+            return m;
+        }).collect(Collectors.toList());
     }
 }

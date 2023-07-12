@@ -77,7 +77,7 @@ public class StationManageServiceImpl implements StationManageService {
 
             CglibBeanCopierUtils.copyProperties(t, target);
 
-            target.setResolution(map.get(t.getTagResolution()));
+            target.setResolution(map.get(t.getResolutionId()));
 
             return target;
 
@@ -102,7 +102,7 @@ public class StationManageServiceImpl implements StationManageService {
     @Override
     public EptStation findStation(String stationNum) {
         if (StringUtils.isEmpty(stationNum)) {
-            throw new CustomI18nException("station.num.invalid");
+            throw new CustomI18nException("station.num.empty");
         }
         QueryWrapper<EptStation> wrapper = new QueryWrapper<>();
         wrapper.eq("station_num", stationNum);
@@ -119,11 +119,6 @@ public class StationManageServiceImpl implements StationManageService {
      */
     @Override
     public EptPriceTag findPriceTag(String tagCode) {
-
-        if (StringUtils.isEmpty(tagCode)) {
-            throw new CustomI18nException("station.tag.invalid");
-        }
-
         QueryWrapper<EptPriceTag> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("tag_code", tagCode);
         EptPriceTag tag = priceTagService.getOne(queryWrapper);

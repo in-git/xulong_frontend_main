@@ -4,10 +4,10 @@ export interface Tag {
   goodsId: string ;
   templateId: string;
   mac: null|string;
-  tagResolution: string;
+  resolutionId: string;
   stationId: string;
   tagColor: string;
-  bindMode: number;
+  bindMode: string;
   bindingTime: string;
   lastUpdateTime: string;
   lastOnlineTime: string;

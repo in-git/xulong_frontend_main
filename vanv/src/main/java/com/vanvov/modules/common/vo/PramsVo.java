@@ -51,4 +51,12 @@ public class PramsVo {
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private Map<String, Object> params = new HashMap<>();
+
+    public Integer getPageSize() {
+        return pageSize == null ? 10 : pageSize;
+    }
+
+    public Integer getPageNum() {
+        return pageNum == null ? 1 : pageNum;
+    }
 }

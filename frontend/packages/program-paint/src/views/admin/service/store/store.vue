@@ -1,8 +1,10 @@
 <template>
-  <div class="p-16">
+  <div>
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button type="primary">{{ tc["新增"] }}</a-button>
+        <a-button size="mini" type="primary" @click="newItem">{{
+          tc["新增"]
+        }}</a-button>
       </div>
       <div>
         <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -18,20 +20,92 @@
       :row-selection="rowSelection"
       v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
+      @pageSizeChange="pageSizeChange"
+      column-resizable
       row-key="id"
       :pagination="{
-        pageSize: tableConfig.pageSize,
-        total: tableConfig.total,
-        current: tableConfig.current,
+        pageSize: query.pageSize,
+        total: query.total,
+        current: query.pageNum,
+        showJumper: true,
+        showPageSize: true,
+        showTotal: true,
       }"
     >
-      <template #imgSrc="{ rowIndex, record }">
-        <a-image :src="record.imgSrc" width="100" height="45"></a-image>
+      <template #imgSrc="{ record }">
+        <a-image
+          :preview="false"
+          :src="record.imgSrc"
+          width="100"
+          height="45"
+        ></a-image>
       </template>
-      <template #bindMode="{ rowIndex, record }">
+      <template #bindMode="{ record }">
         <a-switch v-model:model-value="record.bindMode"></a-switch>
       </template>
+      <template #actions="{ record }">
+        <div class="flex justify-center gc-4">
+          <a-button size="mini" @click="edititem(record)">
+            {{ tc["编辑"] }}
+          </a-button>
+          <InDelete size="mini" @ok="delByIds(record.id)">
+            {{ tc["删除"] }}</InDelete
+          >
+        </div>
+      </template>
     </a-table>
+
+    <a-modal
+      v-model:visible="form.modal"
+      :draggable="true"
+      :title="tc['操作']"
+      :footer="false"
+      :mask-closable="false"
+      width="600px"
+    >
+      <a-form @submit-success="handleSubmit" :model="form" auto-label-width>
+        <a-form-item
+          field="storeName"
+          :rules="{ required: true, message: tc['校验失败'] }"
+          :label="t['门店名称']"
+        >
+          <a-input v-model="form.storeName" />
+        </a-form-item>
+        <a-form-item
+          field="storeManager"
+          :rules="{ required: true, message: tc['校验失败'] }"
+          :label="t['门店管理者']"
+        >
+          <a-input v-model="form.storeManager" />
+        </a-form-item>
+        <a-form-item
+          field="telephone"
+          :rules="{ required: true, message: tc['校验失败'] }"
+          :label="t['联系电话']"
+        >
+          <a-input v-model="form.telephone" />
+        </a-form-item>
+        <a-form-item
+          field="username"
+          :rules="{ message: tc['校验失败'], minLength: 2, maxLength: 16 }"
+          :label="t['用户名']"
+        >
+          <a-input v-model="form.username" />
+        </a-form-item>
+        <a-form-item
+          field="password"
+          :rules="{ message: tc['校验失败'], minLength: 6, maxLength: 16 }"
+          :label="t['密码']"
+        >
+          <a-input-password v-model="form.password" />
+        </a-form-item>
+        <a-form-item>
+          <a-button type="outline" html-type="submit">
+            {{ tc["确定"] }}
+          </a-button>
+        </a-form-item>
+      </a-form>
+    </a-modal>
   </div>
 </template>
 
@@ -41,40 +115,94 @@ import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import columns from "./data";
 import { Tag } from "@/api/service/priceTag/types";
-import { Message } from "@arco-design/web-vue";
-import { listStore, delStore } from "@/api/service/store/store";
+import {
+  listStore,
+  delStore,
+  updateStore,
+  addStore,
+} from "@/api/service/store/store";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
+import { form } from "./form";
+import { getResult, resetForm } from "@/utils/form";
+import { IQueryParams } from "@/interface/http/IAxios";
+const t = translate("门店管理");
 
-const { tableConfig, rowSelection, selectedKeys, comTableConfig, initColums } =
+const { rowSelection, selectedKeys, comTableConfig, initColums } =
   useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
 const tc = translate("公共模块");
 const watchColumn = useTranslateTable("门店管理", columns);
-console.log(watchColumn.value);
+const query = ref<IQueryParams>({
+  pageNum: 1,
+  pageSize: 10,
+  total: 0,
+  isAsc: "asc",
+  orderByColumn: "storeId",
+});
 
 function getList() {
   listStore({
-    pageNum: tableConfig.value.current,
-    pageSize: tableConfig.value.pageSize,
+    pageNum: query.value.pageNum,
+    pageSize: query.value.pageSize,
   }).then((res) => {
     tableData.value = res.rows;
-    tableConfig.value.total = res.total;
+    query.value.total = res.total;
   });
 }
 onMounted(() => {
   getList();
 });
 function pageChange(index: number) {
-  tableConfig.value.current = index;
+  query.value.pageNum = index;
   getList();
 }
-async function delByIds() {
-  const result = await delStore(selectedKeys.value);
-  if (result.code === 200) {
-    Message.success("操作成功");
-    getList();
+
+/**
+ * todo:
+ *
+ * */
+const newItem = () => {
+  resetForm(form.value);
+  form.value.modal = true;
+};
+
+const edititem = (item: any) => {
+  form.value = { ...item };
+  form.value.modal = true;
+  form.value.username = item.user.userName;
+  form.value.userId = item.user.userId;
+};
+async function delByIds(id: string) {
+  let ids = [];
+  if (id) {
+    ids = [id];
+  } else {
+    ids = selectedKeys.value;
   }
+  const result = await delStore(ids);
+  getResult(result, getList, form.value);
+  selectedKeys.value = [];
 }
+const pageSizeChange = (size: number) => {
+  query.value.pageSize = size;
+  getList();
+};
+/**
+ * todo: 提交
+ *
+ * */
+const handleSubmit = async (val: any) => {
+  if (val.errors) {
+    return;
+  }
+  let result = null;
+  if (form.value.id) {
+    result = await updateStore(form.value);
+  } else {
+    result = await addStore(form.value);
+  }
+  getResult(result, getList, form.value);
+};
 </script>
 
 <style lang="scss" scoped></style>

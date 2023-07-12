@@ -7,20 +7,20 @@ import { computed, watch } from "vue";
 export default function translate(module: string): any {
   return computed(() => {
     const lang = getLanguage();
-    if (!lang.message) {
-      const { message, local } = getLanguage();
+    if (!lang.value.message) {
+      const { message, local } = lang.value;
       if (message) {
         setLang(local);
       } else {
         setLang("zh");
       }
     }
-    return getLanguage().message[module];
+    return lang.value.message[module];
   });
 }
 export function useTranslateTable(
   module: string,
-  columns: Array<TableColumnData>
+  columns: Array<any>
 ) {
   const t = translate(module);
   const _columns_ = ref();
@@ -30,14 +30,15 @@ export function useTranslateTable(
       _columns_.value = columns.map((item): TableColumnData => {
         const title = t.value[item.title as string];
         return {
-          fixed: "left",
           ellipsis: true,
           tooltip: true,
           align: "center",
+          // width:100,
           ...item,
           dataIndex: item.dataIndex,
           slotName: item.dataIndex,
           title,
+
         };
       });
     },

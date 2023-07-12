@@ -1,0 +1,169 @@
+<template>
+  <div>
+    <div class="flex justify-between">
+      <div>
+        <a-button type="primary" @click="newMenu">{{ t["新增"] }}</a-button>
+      </div>
+      <div class="flex">
+        <a-button @click="getList">
+          <IconRefresh />
+        </a-button>
+      </div>
+    </div>
+    <a-divider></a-divider>
+    <a-table
+      :columns="watchColumn"
+      :data="treeData"
+      v-model:expandedKeys="expandedKeys"
+      row-key="menuId"
+    >
+
+      <!-- <template #visible="{ record }">
+        <a-radio-group v-model="record.visible" disabled>
+          <a-radio value="1">否</a-radio>
+          <a-radio value="0">是</a-radio>
+        </a-radio-group>
+      </template> -->
+      <template #menuName="{ record }">
+        {{ record.menuName }}
+      </template>
+      <template #actions="{ record }">
+        <div class="flex gc-4 justify-center">
+          <a-button @click="editMenu(record)" size="mini" shape="circle">
+            <IconEdit />
+          </a-button>
+          <InDelete size="mini" shape="circle" @ok="deleteById(record.menuId)">
+            <IconDelete />
+          </InDelete>
+        </div>
+      </template>
+    </a-table>
+
+    <a-modal
+      v-model:visible="formData.show"
+      :title="t['操作']"
+      :footer="false"
+      draggable
+    >
+      <a-form :model="formData" @submit="save" size="mini" auto-label-width>
+        <a-form-item :label="t['菜单名称']">
+          <a-input v-model="formData.menuName"></a-input>
+        </a-form-item>
+        <a-form-item :label="t['顺序']">
+          <a-input v-model="formData.orderNum"></a-input>
+        </a-form-item>
+        <a-form-item :label="t['路径']">
+          <a-input v-model="formData.path"></a-input>
+        </a-form-item>
+        <a-form-item :label="t['组件路径']">
+          <a-input v-model="formData.component"></a-input>
+        </a-form-item>
+        <a-form-item :label="t['图标']">
+          <a-input v-model="formData.icon"></a-input>
+        </a-form-item>
+        <a-form-item :label="t['是否显示']">
+          <a-radio-group v-model="formData.visible">
+            <a-radio value="0">{{ t["是"] }}</a-radio>
+            <a-radio value="1">{{ t["否"] }}</a-radio>
+          </a-radio-group>
+        </a-form-item>
+        <a-form-item>
+          <a-button html-type="submit">{{ t["保存"] }}</a-button>
+        </a-form-item>
+      </a-form>
+    </a-modal>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { listMenu } from "@/api/service/system/menu";
+import { ref } from "vue";
+import { onMounted } from "vue";
+import { columns } from "./columns";
+import InDelete from "../../../admin/components/InDelete.vue";
+import { addMenu, delMenu, updateMenu } from "@/api/service/menu/menu";
+import { getResult, resetForm } from "@/utils/form";
+import { formData } from "./form";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
+/**
+ * todo:构造递归结构
+ *
+ * */
+const watchColumn = useTranslateTable("菜单管理", columns);
+const t = translate("菜单管理");
+const tc = translate("菜单");
+const treeData = ref();
+const expandedKeys = ref([]);
+function buildTree(data: Array<any>, parentId = "0") {
+  const result = [];
+  for (const item of data) {
+    if (item.parentId === parentId) {
+      item.children = buildTree(data, item.menuId);
+      if (item.children.length === 0) {
+        delete item.children;
+      }
+      result.push(item);
+    }
+  }
+  return result;
+}
+/**
+ * todo: 获取列表
+ *
+ * */
+const getList = () => {
+  listMenu().then((res) => {
+    const result = buildTree(res.data);
+    treeData.value = result;
+  });
+};
+/**
+ * todo:
+ *
+ * */
+const deleteById = async (id: string) => {
+  if (id) {
+    const result = await delMenu([id]);
+    getResult(result, getList, null);
+  }
+};
+onMounted(() => {
+  getList();
+});
+
+/**
+ * todo: 新的菜单
+ *
+ * */
+const editMenu = (item: any) => {
+  formData.value = {
+    ...item,
+  };
+  formData.value.show = true;
+};
+
+/**
+ * todo: 新的菜单
+ *
+ * */
+const newMenu = () => {
+  resetForm(formData.value);
+  formData.value.visible = "0";
+  formData.value.menuType = "C";
+  formData.value.parentId = "0";
+  formData.value.show = true;
+};
+/**
+ * todo: 保存
+ *
+ * */
+const save = async () => {
+  let result = null;
+  if (formData.value.menuId) {
+    result = await updateMenu(formData.value);
+  } else {
+    result = await addMenu(formData.value);
+  }
+  getResult(result, getList, formData.value);
+};
+</script>

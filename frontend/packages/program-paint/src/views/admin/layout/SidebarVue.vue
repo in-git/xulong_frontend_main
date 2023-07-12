@@ -1,105 +1,113 @@
 <template>
   <div>
     <div class="text-center">
-      <a-image fit="fill" :preview="false" :src="logURL" width="300" />
+      <img
+        @load="load"
+        fit="fill"
+        :preview="false"
+        :src="comLogo"
+        class="w-100"
+        height="80"
+      />
     </div>
-    <a-menu>
-      <a-menu-item @click="onClickMenuItem(home)">
-        {{ t["首页"] }}
-      </a-menu-item>
-      <template v-for="item in comMenus">
-        <a-sub-menu v-if="item.children.length > 1">
-          <template #title> {{ t[item.meta.title] }} </template>
-          <template :key="n.id" v-for="n in item.children">
-            <a-menu-item @click.stop="onClickMenuItem(n)">
-              {{ t[n.meta.title] }}
-            </a-menu-item>
+    <a-menu :selected-keys="useKeys">
+      <div v-for="item in menuList">
+        <a-sub-menu
+          :title="t[item.meta.title]"
+          :key="item.meta.path"
+          v-if="item.name"
+          v-show="!item.hidden"
+        >
+          <template #icon>
+            <component :is="getIcon(item.meta.icon)"></component>
           </template>
+          <a-menu-item
+            :key="m.component"
+            @click="onClickMenuItem(m)"
+            v-for="m in item.children"
+            v-show="!m.hidden"
+          >
+            <template #icon>
+              <component :is="getIcon(m.meta.icon)"></component>
+            </template>
+            {{ t[m.meta.title] }}
+          </a-menu-item>
         </a-sub-menu>
-        <a-menu-item :key="item.id" v-else @click="onClickMenuItem(item)">
-          {{ t[item.meta.title] }}
+        <a-menu-item
+          v-if="!item.name"
+          :key="getPath(item)"
+          @click="onClickMenuItem(item.children[0])"
+          v-show="!item.hidden"
+        >
+          <template #icon>
+            <component :is="getIcon(item.children[0].meta.icon)"></component>
+          </template>
+          {{ t[item.children[0].meta.title] }}
         </a-menu-item>
-      </template>
+      </div>
     </a-menu>
   </div>
 </template>
 
 <script setup lang="ts">
+import { frontend, host } from "@/api/config/http";
 import { getRouters } from "@/api/service/system/menu";
 import { navItem } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
-import { importAssets } from "@/utils/utils";
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-const router = useRouter();
+import { pageSetting } from "./bus";
+import iconMap from "./icons";
+import logo from "./logo";
 const t = translate("菜单");
-const logURL = importAssets("/image/logo.jpg");
+const router = useRouter();
+const loading = ref(false);
+
+const comLogo = computed(() => {
+  return pageSetting.value.logo || logo;
+});
+const load = () => {
+  loading.value = false;
+};
+const useKeys = ref<string[]>([]);
 const menuList = ref([] as Array<any>);
 
-const home: navItem = {
-  path: "/",
-  hidden: false,
-  component: "home/home/index",
-  children: [
-    {
-      name: "Station",
-      path: "station",
-      hidden: false,
-      component: "station/station/index",
-      meta: {
-        title: "首页",
-        icon: "form",
-        noCache: true,
-      },
-    },
-  ],
-  meta: {
-    title: "首页",
-    icon: "form",
-    noCache: true,
-  },
-  alwaysShow: false,
-  name: "",
-  redirect: "",
-};
-
-const treeSet = (arr: Array<any>) => {
-  return arr.filter((item) => {
-    if (item.path == "/") {
-      item.meta = item.children[0].meta;
-      item.component = item.children[0].component;
-    }
-    if (item.children) {
-      treeSet(item.children);
-    }
-    if (!item.hidden) return item;
-  });
-};
 onMounted(() => {
   getRouters().then((res) => {
-    if(res.code===200)
-    menuList.value = treeSet(res.data);
-  });
-});
-const comMenus = computed(() => {
-  return menuList.value.sort((a, b) => {
-    return a.orderNum - b.orderNum;
+    if (res.code === 200) {
+      menuList.value = res.data;
+    }
   });
 });
 
 const onClickMenuItem = async (item: navItem) => {
   currentNavigation.value = item;
-  console.log(item);
-
   router.push({
     path: "/home/",
     query: {
-      module: item.component.split("/")[1],
+      module: item.component,
     },
   });
-  console.log(item.component);
 };
-</script>
 
-<style lang="scss" scoped></style>
+const getPath = (item: any) => {
+  return item.children[0].component;
+};
+const getIcon = (icon: string) => {
+  return iconMap[icon];
+};
+watch(
+  router.currentRoute,
+  () => {
+    useKeys.value = [];
+    const componentName: any = router.currentRoute.value.query.module;
+    if (!componentName) return;
+    useKeys.value.push(componentName);
+  },
+  {
+    deep: true,
+    immediate: true,
+  }
+);
+</script>

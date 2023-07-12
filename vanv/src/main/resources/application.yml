@@ -10,6 +10,8 @@ vanv:
   profile: /sunlux/epts
   # 获取ip地址开关
   addressEnabled: true
+  # 单点登录
+  sso: @conf.sso@
 
 captcha:
   # 验证码开关
@@ -286,7 +288,7 @@ mqtt:
   url: tcp://@remote.ipv4@:1883
   username: admin
   password: @mqtt.pwd@
-  topic: '$share/SUNLUX/epts/c2s/#'
+  topic: '$share/SUNLUX//epts/c2s/#,$SYS/brokers/emqx@127.0.0.1/clients/#'
   clients: @mqtt.num@
 
 # 多语言解析预定义

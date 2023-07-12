@@ -3,69 +3,82 @@
     <div class="flex justify-between align-center px-4">
       <div class="flex flex-1">
         <div class="mr-4 flex gc-4 x-button px-16 align-center">
-          <a-button shape="circle" size="mini" href="/home?module=home">
+          <a-button
+            shape="circle"
+            size="mini"
+            type="secondary"
+            @click="modal.visiable = true"
+          >
             <IconHome />
           </a-button>
         </div>
 
         <!-- 顶部图形工具栏 -->
       </div>
-      <div class="flex align-center">
+      <div class="flex align-center gc-4">
+        {{ t["模板名称"] }}
         <span>
-          <input type="text" v-model="stageConfig.name" v-noPaste />
+          <input type="text" v-model.trim="stageConfig.name" v-noPaste />
         </span>
-        <x-icon
-          pointer
-          @click="randomName"
-          name="arrow-repeat"
-          class="ml-2"
-          size="16px"
-        ></x-icon>
+        <div class="flex align-center">
+          <a-button size="mini" class="random">
+            <IconRefresh
+              class="cursor-pointer"
+              :size="20"
+              @click="randomName"
+            />
+          </a-button>
+          <a-button size="mini" type="primary" @click="saveTemplate">
+            <IconSave class="cursor-pointer" :size="20" />
+          </a-button>
+        </div>
       </div>
       <div class="flex-1 flex justify-right">
         <!-- 个人中心 -->
-        <div class="pr-4 relative">
+        <!-- <div class="pr-4 relative">
           <div class="flex flex-s cursor-pointer" @click="displayUserInfo">
             <a-avatar :size="32">
-              <IconUser/>
+              <IconUser />
             </a-avatar>
           </div>
           <UserInfo v-model:show="showUserInfo" />
-        </div>
+        </div> -->
       </div>
     </div>
   </div>
+  <a-modal
+    v-model:visible="modal.visiable"
+    @ok="clear"
+    :title="t['警告']"
+    :ok-text="t['确定']"
+    :cancel-text="t['取消']"
+  >
+    {{ t["将会清空画布"] }}
+  </a-modal>
 </template>
 
 <script setup lang="ts">
-import UserInfo from "@/views/paint/modules/header/UserInfo.vue";
-import { showLogin, showUserInfo } from "./bus";
 import { stageConfig } from "@/data/bus/stage";
 import { nanoid } from "nanoid";
-import { computed, ref } from "vue";
-import { getUserInfo, getToken } from "@/store/modules/user/utils";
-/**
- * todo: 打开用户信息,如果登陆了，就显示用户信息，否则提示登陆
- *
- * */
-const userInfo = computed(() => {
-  return getUserInfo();
+import { useRouter } from "vue-router";
+import { shapeList } from "@/data/bus/shapes";
+import translate from "@/hook/useTranslate";
+import { ref } from "vue";
+import { saveTemplate } from '../modules/preview/bus';
+
+const modal = ref({
+  visiable: false,
+  id: "",
 });
-const displayUserInfo = () => {
-  var userInfo = getUserInfo();
-  var isExist = getToken();
-  if (!isExist) {
-    showLogin.value = true;
-  } else if (userInfo) {
-    showUserInfo.value = true;
-  }
+const t = translate("模板模块");
+const router = useRouter();
+const clear = () => {
+  shapeList.value = [];
+  router.push("/home?module=template");
 };
 
-/**
- * todo: 随机名字
- *
- * */
 const randomName = () => {
+  stageConfig.value.id = "";
   stageConfig.value.name = nanoid().slice(0, 5);
 };
 </script>
@@ -93,13 +106,16 @@ const randomName = () => {
     text-align: center;
     font-size: 14px;
     font-weight: bold;
-    line-height: $item-height;
+    line-height: 24px;
     border-radius: $radius-small;
-    &:hover,
-    &:focus,
-    &:active {
-      background-color: #999;
-    }
+    background-color: #999;
+  }
+}
+.random {
+  background-color: transparent;
+  &:hover {
+    background-color: #eeeeee38;
+    color: white;
   }
 }
 </style>

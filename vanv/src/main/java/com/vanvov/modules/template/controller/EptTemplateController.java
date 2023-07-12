@@ -1,21 +1,20 @@
 package com.vanvov.modules.template.controller;
 
 import cn.hutool.core.img.ImgUtil;
-import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.RedisKey;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.service.IModuleService;
-import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
@@ -33,11 +32,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -52,17 +49,15 @@ import java.util.stream.Collectors;
 @RequestMapping("/template/template")
 public class EptTemplateController {
     private final IEptTemplateService iEptTemplateService;
-
-    private final RedisCacheService redisCacheService;
-
+    private final IEptPriceTagService iEptPriceTagService;
     private final ScheduledExecutorService executorService;
-
     private final IModuleService iModuleService;
 
     /**
      * 查询模版
      */
     @ApiOperation("查询模版")
+    @ResourceURL
     @PreAuthorize("@ss.hasPermi('template:template:list')")
     @GetMapping("/list")
     public Object list(EptTemplateVo param) {
@@ -85,7 +80,7 @@ public class EptTemplateController {
             out.close();
             return name;
         } catch (IOException e) {
-            throw new CustomException("template data export failed");
+            throw new CustomI18nException();
         }
     }
 
@@ -95,26 +90,31 @@ public class EptTemplateController {
     @ApiOperation("获取模版详细信息")
     @PreAuthorize("@ss.hasPermi('template:template:query')")
     @GetMapping("/{templateId}")
-    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("templateId") Long id) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("templateId") Long id) {
         EptTemplate obj = iEptTemplateService.getById(id);
         if (obj == null) {
-            throw new CustomI18nException("notfound.data.with", id);
+            throw new CustomI18nException("data.queue.empty", id);
         }
+        // TODO
+        String data = obj.getTemplateData();
+        obj.setTemplateData(data.replace("templateResolution", "resolutionId"));
+
         // 异步缓存
-        executorService.schedule(() -> redisCacheService.setObjectCache(RedisKey.TEMPLATE_CACHE + id, JSON.parseObject(obj.getTemplateData())), 500, TimeUnit.MILLISECONDS);
+        executorService.schedule(() -> iModuleService.writeCacheTemplate(id, obj.getTemplateData()), 500, TimeUnit.MILLISECONDS);
         return obj;
     }
 
     /**
      * 新增模版
      */
+    @ResourceURL
     @GenParamValue(scope = true)
     @ApiOperation("新增模版")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @PostMapping
     public Object add(@RequestBody EptTemplateVo vo) {
         if (!iEptTemplateService.addVo(vo, EptTemplate.class)) {
-            throw new CustomException("template add failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -122,12 +122,13 @@ public class EptTemplateController {
     /**
      * 修改模版
      */
+    @ResourceURL
     @ApiOperation("修改模版")
     @PreAuthorize("@ss.hasPermi('template:template:edit')")
     @PutMapping
     public Object edit(@RequestBody EptTemplateVo vo) {
         if (!iEptTemplateService.editVo(vo, EptTemplate.class)) {
-            throw new CustomException("template update failed");
+            throw new CustomI18nException();
         }
         return vo;
     }
@@ -138,13 +139,14 @@ public class EptTemplateController {
     @ApiOperation("删除模版")
     @PreAuthorize("@ss.hasPermi('template:template:remove')")
     @DeleteMapping("/{templateIds}")
-    public Object remove(@NotEmpty(message = "template id not be null") @PathVariable Long[] templateIds) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] templateIds) {
         if (!iEptTemplateService.removeByIds(Arrays.asList(templateIds))) {
-            throw new CustomException("template delete failed");
+            throw new CustomI18nException();
         }
-        Set<String> strings = Arrays.stream(templateIds).map(t -> RedisKey.TEMPLATE_CACHE + t).collect(Collectors.toSet());
-        System.out.println("delete redis cache size: " + redisCacheService.deleteObject(strings));
-        return "template deleted";
+        System.out.println("delete redis cache size: " + iModuleService.deleteCacheTemplate(templateIds));
+        // 解绑
+        iEptPriceTagService.refObject(EptPriceTag::getTemplateId, templateIds);
+        return "SUCCESS";
     }
 
     /**
@@ -172,9 +174,9 @@ public class EptTemplateController {
         try {
             bufferedImage = ImageUtils.drawBarCode(attribute);
         } catch (WriterException e) {
-            throw new CustomI18nException("template.draw.barcode.err", e);
+            throw new CustomI18nException("template.draw.barcode.invalid", e);
         }
-        return ImgUtil.toBase64DataUri(bufferedImage, ImgUtil.IMAGE_TYPE_PNG);
+        return bufferedImage == null ? "#" : ImgUtil.toBase64DataUri(bufferedImage, ImgUtil.IMAGE_TYPE_PNG);
     }
 
     /**
@@ -189,9 +191,9 @@ public class EptTemplateController {
         try {
             bufferedImage = ImageUtils.drawQRCode(attribute);
         } catch (WriterException e) {
-            throw new CustomI18nException("template.draw.qrcode.err", e);
+            throw new CustomI18nException("template.draw.qrcode.invalid", e);
         }
-        return ImgUtil.toBase64DataUri(bufferedImage, ImgUtil.IMAGE_TYPE_PNG);
+        return bufferedImage == null ? "#" : ImgUtil.toBase64DataUri(bufferedImage, ImgUtil.IMAGE_TYPE_PNG);
     }
 
     /**
@@ -216,12 +218,13 @@ public class EptTemplateController {
         return iEptTemplateService.saveTemplate(new EptTemplateVo(), jo);
     }
 
+    @GenParamValue
     @SuccessHandle
-    @ApiOperation("公共模版列表")
+    @ApiOperation("复制列表")
     @PreAuthorize("@ss.hasPermi('template:template:list')")
     @GetMapping("copyList")
-    public Object cTemplateList() {
-        return iEptTemplateService.copyTemplateList(new EptTemplateVo());
+    public Object cTemplateList(EptTemplateVo param) {
+        return iEptTemplateService.copyTemplateList(param);
     }
 
     @SuccessHandle

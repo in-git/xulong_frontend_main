@@ -17,7 +17,14 @@ export function listGoods(
     params: query,
   });
 }
-
+// 导出商品信息
+export function exportGoods(query?:IQueryParams) {
+  return http.request({
+    url: "/goods/goods/export",
+    method: "get",
+    params: query,
+  });
+}
 // 删除商品信息
 export function delGoods(goodsId: Array<string>) {
   return http.request({
@@ -25,6 +32,7 @@ export function delGoods(goodsId: Array<string>) {
     method: "delete",
   });
 }
+
 // 查询商品信息详细
 export function getGoods(goodsId: string): Promise<IResponse<Goods>> {
   return http.request({
@@ -33,24 +41,32 @@ export function getGoods(goodsId: string): Promise<IResponse<Goods>> {
   });
 }
 // 修改商品信息
-export function updateGoods(data:Goods) {
+export function updateGoods(data: Goods) {
   return http.request({
-    url: '/goods/goods',
-    method: 'put',
-    data: data
-  })
+    url: "/goods/goods",
+    method: "put",
+    data: data,
+  });
 }
-export function addGoods(data:Goods) {
+export function addGoods(data: Goods) {
   return http.request({
-    url: '/goods/goods',
-    method: 'post',
-    data: data
-  })
+    url: "/goods/goods",
+    method: "post",
+    data: data,
+  });
 }
 // 查询商品扩展字段
-export function findGoodsExpandFields():Promise<IResponse<Array<any>>> {
+export function findGoodsExpandFields(): Promise<IResponse<Array<any>>> {
   return http.request({
-    url: '/goods/goods/findGoodsExpandFields',
+    url: "/goods/goods/findGoodsExpandFields",
+    method: "get",
+  });
+}
+
+// 下载导入模板
+export function goodsTemplate() {
+  return http.request({
+    url: '/goods/goods/downImportTemplate',
     method: 'get'
   })
 }

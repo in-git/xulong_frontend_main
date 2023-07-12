@@ -15,11 +15,18 @@
         <result property="goodsPhoto" column="goods_photo"/>
         <result property="deptId" column="dept_id"/>
         <result property="createTime" column="create_time"/>
+        <!-- 所属门店 -->
+        <association property="storeName"
+                     javaType="java.lang.String"
+                     select="com.vanvov.modules.store.mapper.EptStoreMapper.getStore"
+                     column="id=dept_id"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="selectEptGoodsVo">
         goods_id
-        , goods_name , bar_code , sales_unit , retail_price , member_price , sale_price , qrcode_url , refresh_times , goods_photo , dept_id ,  create_by , create_time , update_by , update_time     </sql>
+        , goods_name , bar_code , sales_unit , retail_price , member_price , sale_price , qrcode_url , refresh_times ,
+        goods_photo , dept_id , create_by , create_time , update_by , update_time
+    </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
         select
@@ -32,17 +39,17 @@
             <if test="ew.barCode != null  and ew.barCode != ''">
                 and bar_code = #{ew.barCode}
             </if>
-            <!--<if test="ew.deptId != 0">
+            <if test="ew.deptId != 0">
                 and dept_id in (select id from ept_store where id = #{ew.deptId} or parent_id = #{ew.deptId})
-            </if>-->
-            <choose>
-                <when test="ew.deptId == null or ew.deptId ==0">
+            </if>
+            <!--<choose>
+                <when test="ew.deptId == null">
                     and dept_id = 0
                 </when>
                 <otherwise>
                     and dept_id = #{ew.deptId}
                 </otherwise>
-            </choose>
+            </choose>-->
         </where>
         <if test="ew.orderByColumn!=null">
             order by ${ew.orderByColumn}

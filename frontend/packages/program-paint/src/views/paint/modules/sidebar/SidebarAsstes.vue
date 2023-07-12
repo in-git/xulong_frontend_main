@@ -6,21 +6,24 @@
       <span class="flex align-center mr-2">
         <x-icon name="list"></x-icon>
         <span class="text-12 text-999">
-          模板列表 [ {{ templateTabel.rows.length }}/{{ templateTabel.total }} ]
+          {{ t["模板列表"] }}
+          [
+          {{ templateTabel.rows.length }}/{{ templateTabel.total }}
+          ]
         </span>
       </span>
       <div class="flex">
         <!-- 搜索列表 -->
-        <div v-if="!searchMode" class="flex relative gc-6">
+        <!-- <div v-if="!searchMode" class="flex relative gc-6">
           <a-button size="mini" shape="circle" @click="searchMode = true">
             <IconSearch />
           </a-button>
-          <a-button size="mini" shape="circle" @click="viewMode = !viewMode">
-            <icon-mind-mapping />
-          </a-button>
-        </div>
 
-        <SearchTemplate @onSearch="onSearch" v-else />
+        </div> -->
+        <a-button size="mini" shape="circle" @click="viewMode = !viewMode">
+          <icon-mind-mapping />
+        </a-button>
+        <!-- <SearchTemplate @onSearch="onSearch" v-else /> -->
       </div>
     </div>
     <ul class="pl-4 mt-8 template-list">
@@ -42,7 +45,7 @@
                 <div class="text-12 text-999">
                   {{ info.text }}
                 </div>
-                <div class="text-12 text-333 text-center" style="width: 60px">
+                <div class="text-12 text-center" style="width: 60px">
                   {{ item[info.key] }}
                 </div>
               </li>
@@ -52,11 +55,11 @@
       </li>
     </ul>
     <div
-      class="px-16 load-more text-999 cursor-pointer"
+      class="px-16 load-more text-999 cursor-pointer mt-8"
       v-if="templateTabel.total > templateTabel.rows.length"
       @click="loadMore"
     >
-      <span>加载更多</span>
+      <span>{{ t["加载更多"] }}</span>
       <x-icon name="cloud-arrow-down"></x-icon>
     </div>
   </div>
@@ -69,25 +72,27 @@ import { setTemplateInfo } from "@/plugins/template-info";
 import { onMounted, ref } from "vue";
 import SearchTemplate from "./SearchTemplate.vue";
 import { ITemplate } from "@/api/service/template/types";
+import translate from "@/hook/useTranslate";
+const t = translate("模板模块");
 let infoMap = ref([
-  {
-    key: "templateColor",
-    text: "价签颜色",
-    icon: "palette",
-  },
+  // {
+  //   key: "templateColor",
+  //   text: t.value["价签颜色"],
+  //   icon: "palette",
+  // },
   {
     key: "resolutionWidth",
-    text: "价签宽度",
+    text: t.value["宽度"],
     icon: "chevron-expand",
   },
   {
     key: "resolutionHeight",
-    text: "价签高度",
+    text: t.value["高度"],
     icon: "arrows-angle-expand",
   },
   {
     key: "resolutionDesc",
-    text: "价签尺寸",
+    text: t.value["分辨率"],
     icon: "textarea-resize",
   },
 ]);
@@ -153,7 +158,8 @@ const onSearch = (rows: Array<any>) => {
   height: calc(100vh - 100px);
   overflow-y: auto;
   line-height: initial;
-  background-color: #eee;
+  color: var(--color-text-1);
+  background: var(--color-bg-3);
   width: 100%;
   transition: opacity 0.1s;
 
@@ -166,7 +172,8 @@ const onSearch = (rows: Array<any>) => {
       border-radius: $radius-small;
       border: 1px solid transparent;
       width: 100%;
-      background-color: white;
+      color: var(--color-text-1);
+      background: var(--color-bg-3);
       &:hover {
         background-color: white;
         cursor: pointer;
@@ -187,14 +194,16 @@ const onSearch = (rows: Array<any>) => {
   .sidebar-header {
     position: sticky;
     top: 0;
-    background-color: white;
+    color: var(--color-text-1);
+    background: var(--color-bg-3);
     z-index: 10;
     height: 32px;
     line-height: 24px;
   }
 
   .load-more {
-    background-color: white;
+    color: var(--color-text-1);
+    background: var(--color-bg-3);
     text-align: center;
     padding: 8px;
   }
@@ -203,7 +212,8 @@ const onSearch = (rows: Array<any>) => {
     width: 100%;
     background-color: #f8f8f8;
     .text-detail {
-      background-color: white;
+      color: var(--color-text-1);
+      background: var(--color-bg-3);
       padding: 4px 4px;
       border-radius: $radius-small;
       li {

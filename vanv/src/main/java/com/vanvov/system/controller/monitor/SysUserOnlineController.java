@@ -2,14 +2,12 @@ package com.vanvov.system.controller.monitor;
 
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.StrUtil;
-import com.vanvov.common.annotation.Log;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.controller.BaseController;
 import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.core.redis.RedisCache;
-import com.vanvov.common.enums.BusinessType;
 import com.vanvov.common.utils.PageUtils;
 import com.vanvov.system.domain.SysUserOnline;
 import com.vanvov.system.service.ISysUserOnlineService;
@@ -40,7 +38,7 @@ public class SysUserOnlineController extends BaseController {
     @GetMapping("/list")
     public TableDataInfo list(String ipaddr, String userName) {
         Collection<String> keys = redisCache.keys(RedisKey.LOGIN_TOKEN_KEY + "*");
-        List<SysUserOnline> userOnlineList = new ArrayList<SysUserOnline>();
+        List<SysUserOnline> userOnlineList = new ArrayList<>();
         for (String key : keys) {
             LoginUser user = redisCache.getCacheObject(key);
             if (Validator.isNotEmpty(ipaddr) && Validator.isNotEmpty(userName)) {
@@ -68,7 +66,6 @@ public class SysUserOnlineController extends BaseController {
      * 强退用户
      */
     @PreAuthorize("@ss.hasPermi('monitor:online:forceLogout')")
-    @Log(title = "在线用户", businessType = BusinessType.FORCE)
     @DeleteMapping("/{tokenId}")
     public AjaxResult forceLogout(@PathVariable String tokenId) {
         redisCache.deleteObject(RedisKey.LOGIN_TOKEN_KEY + tokenId);

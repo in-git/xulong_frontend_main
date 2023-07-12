@@ -10,6 +10,11 @@
         <result property="isDel" column="is_del"/>
         <result property="remark" column="remark"/>
         <result property="deptId" column="dept_id"/>
+        <!-- 所属门店 -->
+        <association property="storeName"
+                     javaType="java.lang.String"
+                     select="com.vanvov.modules.store.mapper.EptStoreMapper.getStore"
+                     column="id=dept_id"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="selectEptGoodsFieldVo">
@@ -40,6 +45,14 @@
             <if test="ew.status != null  and ew.status != ''">
                 and status = #{ew.status}
             </if>
+            <choose>
+                <when test="ew.deptId == null">
+                    and (dept_id = 0 or dept_id is null)
+                </when>
+                <otherwise>
+                    and (dept_id = #{ew.deptId} or dept_id is null)
+                </otherwise>
+            </choose>
         </where>
         <if test="ew.orderByColumn!=null">
             order by ${ew.orderByColumn}

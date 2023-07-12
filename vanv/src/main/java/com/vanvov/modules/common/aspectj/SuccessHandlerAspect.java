@@ -1,14 +1,26 @@
 package com.vanvov.modules.common.aspectj;
 
+import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.common.utils.ip.IpUtils;
+import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.framework.manager.factory.AsyncFactory;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.ResourceURL;
+import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.system.domain.SysOperaLog;
+import io.swagger.annotations.Api;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
+import org.aspectj.lang.reflect.MethodSignature;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -16,10 +28,7 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 
 import javax.servlet.http.HttpServletRequest;
 import java.lang.reflect.Field;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * @authoer: HuangYongLang
@@ -30,6 +39,7 @@ import java.util.Objects;
 @Aspect
 @Component
 public class SuccessHandlerAspect {
+
     /**
      * 查询
      */
@@ -61,7 +71,7 @@ public class SuccessHandlerAspect {
         long start = System.currentTimeMillis();
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         HttpServletRequest request = Objects.requireNonNull(attributes).getRequest();
-        log.info("Remote：{} {} URL:{}   ", request.getRemoteAddr(), request.getMethod(), request.getRequestURL());
+        log.info("Remote：{} {} URL:{}", request.getRemoteAddr(), request.getMethod(), request.getRequestURL());
         log.info("响应方法：{}", jp.getSignature());
         log.debug("请求参数：{}", Arrays.toString(jp.getArgs()));
         // 解析分页查询结果
@@ -70,73 +80,142 @@ public class SuccessHandlerAspect {
         IPage<Object> object;
         //noinspection unchecked
         object = (IPage<Object>) jp.proceed();
-        map.put("msg", "查询成功");
+        map.put("msg", "SUCCESS");
         map.put("total", (int) object.getTotal());
-        map.put("rows", object.getRecords());
+
+        final String baseUrl = VanvConfig.getHttpPre();
+        // 替换URL
+        List<Object> records = object.getRecords();
+        if (records.size() > 0 && ((MethodSignature) jp.getSignature()).getMethod().isAnnotationPresent(ResourceURL.class)) {
+            Field[] fields = Arrays.stream(records.get(0).getClass().getDeclaredFields()).filter(t -> t.isAnnotationPresent(ResourceURL.class)).peek(t -> t.setAccessible(true)).toArray(Field[]::new);
+
+            for (Object record : records) {
+                for (Field field : fields) {
+                    String string = (String) field.get(record);
+                    if (string == null) continue;
+                    if (string.length() == 0 || "#".equals(string)) {
+                        field.set(record, null);
+                    } else {
+                        field.set(record, StrUtils.preUrlReplace(baseUrl, string));
+                    }
+                }
+            }
+        }
+        map.put("rows", records);
         // 执行结束
         log.info("查询总耗时: {} ms", (System.currentTimeMillis() - start));
         log.info("------------------------------------------------------");
         return map;
     }
 
+    /**
+     * 记录日志
+     *
+     * @param args 参数
+     * @param type 操作类型
+     */
+    private SysOperaLog structLog(ProceedingJoinPoint jp, String args, int type) {
+        ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+        HttpServletRequest request = Objects.requireNonNull(attributes).getRequest();
+        SysOperaLog sLog = new SysOperaLog();
+        // 读取类注解
+        Api api = jp.getTarget().getClass().getAnnotation(Api.class);
+        sLog.setTitle(Optional.ofNullable(api).map(Api::tags).filter(t -> t.length > 0).map(t -> t[0]).orElse("其他"));
+        //TODO 新增或修改
+        sLog.setBusinessType(type);
+        // IP
+        sLog.setIp(IpUtils.getIpAddr(request));
+        // 操作人
+        LoginUser loginUser = SpringUtils.getBean(TokenService.class).getLoginUser(request);
+        sLog.setUserName(Optional.ofNullable(loginUser).map(LoginUser::getUsername).orElse(""));
+        // 方法名
+        sLog.setMethod(jp.getSignature().toString());
+        // 请求方式
+        sLog.setRequestMethod(request.getMethod());
+        // 请求参数
+        sLog.setOperaParam(args);
+        //TODO WEB用户
+        sLog.setOperatorType(1);
+        // 默认状态
+        sLog.setStatus(1);
+        return sLog;
+    }
+
 
     @Around(value = "edit()")
     public Object doEdit(ProceedingJoinPoint jp) throws Throwable {
         Object[] args = jp.getArgs();
-        if (args == null || args.length == 0 || args[0] == null) {
-            throw new CustomI18nException("request.param.empty");
-        }
         String name = jp.getSignature().getName();
-        Class<?> tClass = args[0].getClass();
-        // 所有属性
-        for (Field field : tClass.getDeclaredFields()) {
-            // 判断属性是否包含注解
-            if (field.isAnnotationPresent(FieldExecuteAttr.class)) {
-                int value = field.getAnnotation(FieldExecuteAttr.class).value();
-                field.setAccessible(true);
-                if ("add".equals(name)) {
-                    // 属性可添加
-                    if (value == 2 || value == 3 || value == 7) {
-                        // 属性为必填
-                        String required = field.getAnnotation(FieldExecuteAttr.class).required();
-                        if (required != null && required.length() > 0) {
-                            Object o = field.get(args[0]);
-                            if (o == null || ((o instanceof String) && (((String) o).length() == 0))) {
-                                throw new CustomException(required);
+        SysOperaLog structLog = structLog(jp, JSON.toJSONString(args), "edit".equals(name) ? 2 : 1);
+        try {
+            Map<String, Object> ajax = new HashMap<>();
+            if (args == null || args.length == 0 || args[0] == null) {
+                ajax.put("code", HttpStatus.INTERNAL_SERVER_ERROR.value());
+                ajax.put("msg", MessageUtils.message("request.param.empty"));
+                return ajax;
+            }
+            Class<?> tClass = args[0].getClass();
+            // 所有属性
+            for (Field field : tClass.getDeclaredFields()) {
+                // 判断属性是否包含注解
+                if (field.isAnnotationPresent(FieldExecuteAttr.class)) {
+                    int value = field.getAnnotation(FieldExecuteAttr.class).value();
+                    field.setAccessible(true);
+                    if ("add".equals(name)) {
+                        // 属性可添加
+                        if (value == 2 || value == 3 || value == 7) {
+                            // 属性为必填
+                            String required = field.getAnnotation(FieldExecuteAttr.class).required();
+                            if (required != null && required.length() > 0) {
+                                Object o = field.get(args[0]);
+                                if (o == null || ((o instanceof String) && (((String) o).length() == 0))) {
+                                    throw new CustomI18nException(required);
+                                }
                             }
+                        } else {
+                            // 属性不可添加，移除属性值
+                            field.set(args[0], null);
                         }
                     } else {
-                        // 属性不可添加，移除属性值
-                        field.set(args[0], null);
+                        // 属性可更新
+                        if (value == 4 || value == 5 || value == 7) {
+                            String required = field.getAnnotation(FieldExecuteAttr.class).required();
+                            if (required != null && required.length() > 0) {
+                                Object o = field.get(args[0]);
+                                if (o == null || ((o instanceof String) && (((String) o).length() == 0))) {
+                                    throw new CustomI18nException(required);
+                                }
+                            }
+                        } else {
+                            field.set(args[0], null);
+                        }
                     }
-                } else {
-                    // 属性可更新
-                    if (value == 4 || value == 5 || value == 7) {
-                        String required = field.getAnnotation(FieldExecuteAttr.class).required();
-                        if (required != null && required.length() > 0) {
-                            Object o = field.get(args[0]);
-                            if (o == null || ((o instanceof String) && (((String) o).length() == 0))) {
-                                throw new CustomException(required);
-                            }
-                        }
-                    } else {
+                }
+                if (field.isAnnotationPresent(ResourceURL.class)) {
+                    String string = (String) field.get(args[0]);
+                    if (string == null) continue;
+                    if (string.length() == 0 || "#".equals(string)) {
                         field.set(args[0], null);
+                    } else {
+                        field.set(args[0], StrUtils.preUrlReplace("", string));
                     }
                 }
             }
+            ajax.put("code", HttpStatus.OK.value());
+            ajax.put("msg", "SUCCESS");
+            ajax.put("data", jp.proceed());
+
+            structLog.setStatus(0);
+            structLog.setDetails(JSON.toJSONString(ajax.get("data")));
+            return ajax;
+        } finally {
+            AsyncFactory.recordOperaLog(structLog);
         }
-        // 解析分页查询结果
-        Map<String, Object> success = new HashMap<>();
-        success.put("code", HttpStatus.OK.value());
-        success.put("msg", "SUCCESS");
-        success.put("data", jp.proceed());
-        return success;
     }
 
 
     @Around(value = "body()")
     public Object doBody(ProceedingJoinPoint jp) throws Throwable {
-        // 解析分页查询结果
         Map<String, Object> success = new HashMap<>();
         success.put("code", HttpStatus.OK.value());
         success.put("msg", "SUCCESS");
@@ -147,10 +226,21 @@ public class SuccessHandlerAspect {
 
     @Around(value = "msg()")
     public Object doMsg(ProceedingJoinPoint jp) throws Throwable {
-        // 解析分页查询结果
-        Map<String, Object> success = new HashMap<>();
-        success.put("code", HttpStatus.OK.value());
-        success.put("msg", jp.proceed());
-        return success;
+        SysOperaLog structLog = null;
+        try {
+            Map<String, Object> success = new HashMap<>();
+            String name = jp.getSignature().getName();
+            if ("remove".equals(name)) {
+                structLog = structLog(jp, JSON.toJSONString(jp.getArgs()), 3);
+            }
+            Object proceed = jp.proceed();
+            success.put("code", HttpStatus.OK.value());
+            success.put("msg", proceed);
+
+            if (structLog != null) structLog.setStatus(0);
+            return success;
+        } finally {
+            AsyncFactory.recordOperaLog(structLog);
+        }
     }
 }

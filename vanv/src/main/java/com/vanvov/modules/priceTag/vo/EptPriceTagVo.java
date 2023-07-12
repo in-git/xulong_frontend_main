@@ -10,6 +10,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import com.vanvov.modules.station.vo.EptStationVo;
@@ -50,9 +51,8 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 价签code
      */
-    @Pattern(regexp = "^[1-9][0-9]{17}$", message = "tagCode incorrect format, it consists of 18 numbers！ (eg: 220729002032068101)")
+    @Pattern(regexp = "^(([0-9]{16})|([0-9]{18}))$", message = "tag.code.invalid")
     @ApiModelProperty("价签code")
-    @FieldExecuteAttr(required = "tag code not be null")
     @ExcelProperty("价签编码")
     private String tagCode;
 
@@ -75,7 +75,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * MAC地址
      */
-    @Pattern(regexp = "^([0-9a-fA-F]{2}:)+[0-9a-fA-F]{2}$", message = "MAC incorrect format! (eg: A0:80:E8:95:E5)")
+    @Pattern(regexp = "^([0-9a-fA-F]{2}:)+[0-9a-fA-F]{2}$", message = "sunlux.mac.invalid")
     @ApiModelProperty("MAC地址")
     @FieldExecuteAttr(value = 1)
     @ExcelProperty("MAC地址")
@@ -85,9 +85,8 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 价签分辨率
      */
     @ApiModelProperty("价签分辨率")
-    @FieldExecuteAttr(required = "tag size not be null")
     @ExcelIgnore
-    private Long tagResolution;
+    private Long resolutionId;
 
     /**
      * 所属基站/网关
@@ -101,9 +100,15 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 价签颜色
      */
     @ApiModelProperty("价签颜色")
-    @FieldExecuteAttr(required = "tag color not be null")
     @ExcelProperty("价签颜色")
     private String tagColor;
+
+    /**
+     * 价签型号
+     */
+    @ApiModelProperty("价签型号")
+    @ExcelProperty("价签型号")
+    private String tagModel;
 
     /**
      * 绑定模式（0自动 1手动）
@@ -165,6 +170,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 价签图片url
      */
     @ApiModelProperty("价签图片url")
+    @ResourceURL
     @FieldExecuteAttr(value = 1)
     @ColumnWidth(40)
     @ExcelProperty("价签图片url")
@@ -177,7 +183,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(value = 1)
     @ExcelProperty("电量(%)")
     @ContentStyle(dataFormat = 2)
-    private BigDecimal soc;
+    private Integer soc;
 
     /**
      * 摄氏温度
@@ -215,6 +221,15 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     private String fwVersion;
 
     /**
+     * 升级版本
+     */
+    @ApiModelProperty("升级版本")
+    @FieldExecuteAttr
+    @ExcelProperty("升级版本")
+    private String fwTarget;
+
+
+    /**
      * 最后刷新版本
      */
     private Integer nLast;
@@ -226,6 +241,10 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ExcelIgnore
     private Long deptId;
 
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String storeName;
+
     @ApiModelProperty("基站信息")
     @ExcelIgnore
     @JsonIgnore
@@ -234,7 +253,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ExcelIgnore
     @JsonIgnore
     private EptResolutionVo resolution;
-
 
     @ApiModelProperty("基站名称")
     @ExcelProperty("基站名称")

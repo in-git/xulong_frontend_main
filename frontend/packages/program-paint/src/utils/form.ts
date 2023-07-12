@@ -29,17 +29,15 @@ export const resetForm = (form: any) => {
     }
   }
 };
-export const getResult = (
-  res: IResponse<string>,
-  list: any,
-  form: any
-) => {
+/*
+form:用于重置表单
+*/
+export const getResult = (res: IResponse<any>, list: any, form: any) => {
   if (res.code === 200) {
-    Message.success("操作成功");
-
-    !!list&&list();
+    Message.success(res.msg);
+    !!list && list();
     resetForm(form);
   } else {
-    Message.warning("操作失败");
+    Message.warning(res.msg);
   }
 };

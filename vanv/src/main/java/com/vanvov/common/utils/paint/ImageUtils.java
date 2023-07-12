@@ -9,8 +9,9 @@ import com.google.zxing.client.j2se.MatrixToImageWriter;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.oned.Code128Writer;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.utils.StrUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -24,13 +25,14 @@ import java.awt.*;
 import java.awt.font.TextAttribute;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 /**
  * @authoer: HuangYongLang
@@ -40,26 +42,37 @@ import java.util.stream.Collectors;
 public final class ImageUtils {
     private static final Logger log = LoggerFactory.getLogger(ImageUtils.class);
     /**
-     * 默认字体
+     * 支持的字体
      */
-    public final static String DEFAULT_TEXT_FONT_FAMILY = "微软雅黑";
-    /**
-     * 系统已知的字体
-     */
-    public static volatile Set<String> sysFonts;
+    public static volatile Map<String, Font> mFonts;
+
+    public static volatile Map<String, String> mFontsFile;
 
     /**
      * 初始化系统字体列表
      */
-    public static void initSysFonts() {
-        // 缓存系统中的字体
-        if (sysFonts == null) {
+    public static void initSysFonts() throws IOException, FontFormatException {
+        if (mFonts == null) {
             synchronized (ImageDrawUtils.class) {
-                if (sysFonts == null) {
-                    // 系统环境
-                    GraphicsEnvironment environment = GraphicsEnvironment.getLocalGraphicsEnvironment();
-                    // 系统字体
-                    sysFonts = Arrays.stream(environment.getAvailableFontFamilyNames()).collect(Collectors.toSet());
+                if (mFonts == null) {
+                    mFonts = new ConcurrentHashMap<>();
+                    mFontsFile = new ConcurrentHashMap<>();
+
+                    File dir = new File(VanvConfig.getProfile() + "/fonts");
+                    if (!dir.exists() || !dir.isDirectory()) {
+                        return;
+                    }
+                    File[] files = dir.listFiles();
+                    if (files == null) {
+                        return;
+                    }
+                    for (File file : files) {
+                        if (file.isFile()) {
+                            Font font = Font.createFonts(file)[0];
+                            mFonts.put(font.getFontName(), font);
+                            mFontsFile.put(font.getFontName(), file.getName());
+                        }
+                    }
                 }
             }
         }
@@ -79,19 +92,20 @@ public final class ImageUtils {
     }
 
     /**
-     * 绘制白底画布
+     * 绘制自定义颜色画布
      *
      * @param width   画布宽度
      * @param height  画布高度
-     * @param rgbType 画布颜色
+     * @param rgbType 颜色索引
+     * @param color   画布颜色
      */
-    public static BufferedImage createWhiteBufferImage(int width, int height, int rgbType) {
+    public static BufferedImage createBufferImage(int width, int height, int rgbType, Color color) {
         // 画布
         BufferedImage buffer = new BufferedImage(width, height, rgbType);
         // 画笔
         Graphics2D g2d = buffer.createGraphics();
         // 背景色
-        g2d.setColor(Color.WHITE);
+        g2d.setColor(color);
         // 填充画布
         g2d.fillRect(0, 0, width, height);
         // 释放画笔
@@ -99,14 +113,8 @@ public final class ImageUtils {
         return buffer;
     }
 
-    /**
-     * 绘制白底画布
-     *
-     * @param width  画布宽度
-     * @param height 画布高度
-     */
-    public static BufferedImage createWhiteBufferImage(int width, int height) {
-        return createWhiteBufferImage(width, height, BufferedImage.TYPE_INT_RGB);
+    public static BufferedImage defaultBufferImage(int width, int height, Color color) {
+        return createBufferImage(width, height, BufferedImage.TYPE_INT_RGB, color);
     }
 
     /**
@@ -200,9 +208,9 @@ public final class ImageUtils {
     /**
      * @param attribute 二维码属性
      */
-    public static BufferedImage drawQRCode(@NotNull(message = "qrcode json unable null") EptAttribute attribute) throws WriterException {
+    public static BufferedImage drawQRCode(@NotNull(message = "template.data.qr.empty") EptAttribute attribute) throws WriterException {
         String context = attribute.getText();
-        context = StringUtils.isBlank(context) ? "http://www.xl-scan.cn/" : context;
+        if (context == null || context.length() == 0) return null;
         return drawQRCode(context, attribute.getWidth(), attribute.getHeight(), attribute.getMargin(), str2color(attribute.getTextColor()), str2color(attribute.getBgColor()));
     }
 
@@ -234,9 +242,14 @@ public final class ImageUtils {
     /**
      * @param attribute 条码属性
      */
-    public static BufferedImage drawBarCode(@NotNull(message = "bar_code json unable null") EptAttribute attribute) throws WriterException {
-        String barText = Optional.ofNullable(attribute.getText()).filter(t -> Pattern.compile("\\w+").matcher(t).matches()).orElse("D0C0");
-        return drawBarCode(barText, attribute.getWidth(), attribute.getHeight(), attribute.getMargin(), str2color(attribute.getTextColor()), str2color(attribute.getBgColor()));
+    public static BufferedImage drawBarCode(@NotNull(message = "template.data.bar.empty") EptAttribute attribute) throws WriterException {
+        String text = attribute.getText();
+        if (text == null || text.length() == 0) return null;
+        if (!Pattern.compile("\\w+").matcher(text).matches()) {
+            log.error("输入的条码不符合规范 {}", text);
+            return null;
+        }
+        return drawBarCode(text, attribute.getWidth(), attribute.getHeight(), attribute.getMargin(), str2color(attribute.getTextColor()), str2color(attribute.getBgColor()));
     }
 
     /**
@@ -302,9 +315,15 @@ public final class ImageUtils {
         // 字体
         String family = attribute.getFontFamily();
         // 设置渲染字体
-        Font font = new Font(sysFonts.contains(family) ? family : DEFAULT_TEXT_FONT_FAMILY, fontStyle, fontSize);
-
+        Font font;
+        if (mFonts.containsKey(family)) {
+            font = mFonts.get(family);
+            font = font.deriveFont(fontStyle);
+        } else {
+            font = new Font(family, fontStyle, fontSize);
+        }
         Map attr = font.getAttributes();
+        attr.put(TextAttribute.SIZE, fontSize);
         String decoration = Optional.ofNullable(attribute.getDecoration()).orElse("");
         if (decoration.startsWith("underline")) {
             attr.put(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
@@ -326,9 +345,9 @@ public final class ImageUtils {
         g2d.setColor(color);
 
         FontMetrics metrics = g2d.getFontMetrics(font);
-        int tWidth = metrics.stringWidth(text);
+        int tWidth = metrics.stringWidth(text) + fontStyle;
         // 不换行
-        if ("nowrap".equals(wrap) || tWidth <= width || ("pre".equals(wrap) && (!text.contains("\n")))) {
+        if ("nowrap".equals(wrap) || (!"pre".equals(wrap) && tWidth <= width) || ("pre".equals(wrap) && (!text.contains("\n")))) {
             // 使用控件定位文本,默认中对齐
             int vAlign = JLabel.CENTER;
             switch (flex) {
@@ -381,7 +400,7 @@ public final class ImageUtils {
                 // 总行数
                 int row = strings.length;
                 // 最宽文本
-                String mString = Arrays.stream(strings).max(Comparator.comparingInt(o -> o.stripTrailing().length())).orElse(strings[0]);
+                String mString = Arrays.stream(strings).max(Comparator.comparingInt(o -> metrics.stringWidth(o.stripTrailing()))).orElse(strings[0]);
                 int maxWidth = metrics.stringWidth(mString);
                 jText.setSize(new Dimension(maxWidth, row * metrics.getHeight()));
                 jText.setText(text);
@@ -509,15 +528,18 @@ public final class ImageUtils {
      * @param src 图片
      */
     public static BufferedImage readImageSrc(String src, final int maxSize) {
-        if (StringUtils.isBlank(src)) throw new CustomException("image: data not be null!");
+        if (src == null || src.length() == 0) return null;
         try {
             BufferedImage image;
             if (src.startsWith(Constants.HTTP) || src.startsWith(Constants.HTTPS)) {
                 image = ImageIO.read(new URL(src));
+            } else if (src.startsWith("/")) {
+                String preURL = VanvConfig.getHttpPre();
+                image = ImageIO.read(new URL(preURL + src));
             } else {
                 src = src.startsWith("data:image") ? src.substring(src.indexOf(",") + 1) : src;
                 byte[] bytes = Base64.getDecoder().decode(src);
-                if (src.length() == 0) throw new CustomException("bytes size is zero!");
+                if (src.length() == 0) throw new CustomI18nException("template.image.data.empty");
                 image = ImageIO.read(new ByteArrayInputStream(bytes));
             }
             return Optional.ofNullable(image).map(t -> {
@@ -526,12 +548,12 @@ public final class ImageUtils {
                 if (width > maxSize || height > maxSize) {
                     float rate = Math.max(width / (float) maxSize, height / (float) maxSize);
                     log.info("[READ IMAGE SRC]image scale {}", rate);
-                    return imageScale(image, (int) (width * rate), (int) (height * rate));
+                    return imageScale(image, (int) (width / rate), (int) (height / rate));
                 }
                 return t;
             }).orElse(null);
         } catch (IOException e) {
-            throw new CustomException("image: read data error!", e);
+            throw new CustomI18nException("template.image.read", e);
         }
     }
 }

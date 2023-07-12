@@ -1,8 +1,8 @@
 package com.vanvov.modules.goods.field.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.GoodsUtils;
@@ -61,10 +61,10 @@ public class EptGoodsFieldController {
     @ApiOperation("获取商品字段详细信息")
     @PreAuthorize("@ss.hasPermi('goods:field:query')")
     @GetMapping("/{fieldId}")
-    public Object getInfo(@NotNull(message = "id not be null") @PathVariable("fieldId") Long fieldId) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("fieldId") Long fieldId) {
         EptGoodsField obj = iEptGoodsFieldService.getById(fieldId);
         if (obj == null) {
-            throw new CustomI18nException("notfound.data.with", fieldId);
+            throw new CustomI18nException("data.queue.empty", fieldId);
         }
         return obj;
     }
@@ -78,7 +78,7 @@ public class EptGoodsFieldController {
     @PostMapping
     public Object add(@RequestBody @Valid EptGoodsFieldVo vo) {
         if (!iEptGoodsFieldService.addVo(vo, EptGoodsField.class)) {
-            throw new CustomException("commodity attribute add failed");
+            throw new CustomI18nException();
         }
         // 重置商品扩展属性
         goodsUtils.upgradeFields(vo.getDeptId());
@@ -93,7 +93,7 @@ public class EptGoodsFieldController {
     @PutMapping
     public Object edit(@RequestBody @Valid EptGoodsFieldVo vo) {
         if (!iEptGoodsFieldService.editVo(vo, EptGoodsField.class)) {
-            throw new CustomException("commodity attribute update failed");
+            throw new CustomI18nException();
         }
         // 重置商品扩展属性
         goodsUtils.upgradeFields(vo.getDeptId());
@@ -106,16 +106,18 @@ public class EptGoodsFieldController {
     @ApiOperation("删除商品字段")
     @PreAuthorize("@ss.hasPermi('goods:field:remove')")
     @DeleteMapping("/{fieldIds}")
-    public Object remove(@NotEmpty(message = "id not be null") @PathVariable Long[] fieldIds) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] fieldIds) {
         // 查询相关联的字段
         List<EptGoodsField> fields = iEptGoodsFieldService.lambdaQuery().select(EptGoodsField::getFieldId).eq(EptGoodsField::getIsDel, "Y").eq(fieldIds.length == 1, EptGoodsField::getFieldId, fieldIds[0]).in(fieldIds.length > 1, EptGoodsField::getFieldId, Arrays.stream(fieldIds).collect(Collectors.toSet())).list();
         if (fields.size() > 0) {
             if (!iEptGoodsFieldService.removeByIds(fields.stream().map(EptGoodsField::getFieldId).collect(Collectors.toSet()))) {
-                throw new CustomException("commodity attribute delete failed");
+                throw new CustomI18nException();
             }
-            return "drop fields " + fields.size() + " rows!";
+            // 删除关联的数据
+            iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().in(EptGoodsExpand::getFieldId, Arrays.asList(fieldIds)));
+            return MessageUtils.message("delete.num.of.data", fields.size());
         }
-        return "can't drop fields!please check they allow delete!";
+        return "SUCCESS";
     }
 
     /**
@@ -126,10 +128,6 @@ public class EptGoodsFieldController {
     @PreAuthorize("@ss.hasPermi('goods:field:edit')")
     @PutMapping("/changeStatus")
     public Object changeStatus(@Validated @RequestBody EptGoodsField obj) {
-        //当停用时,删除所有使用此字段的值
-        if ("1".equals(obj.getStatus())) {
-            iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getFieldId, obj.getFieldId()));
-        }
         return iEptGoodsFieldService.lambdaUpdate().set(EptGoodsField::getStatus, obj.getStatus()).eq(EptGoodsField::getFieldId, obj.getFieldId()).update();
     }
 
@@ -143,6 +141,6 @@ public class EptGoodsFieldController {
     @PreAuthorize("@ss.hasPermi('goods:field:edit')")
     @GetMapping("/verifyFieldCode")
     public Object exist(@Validated EptGoodsFieldVo vo) {
-        return iEptGoodsFieldService.lambdaQuery().eq(EptGoodsField::getDeptId, vo.getDeptId()).eq(EptGoodsField::getFieldCode, vo.getFieldCode()).count() > 0;
+        return iEptGoodsFieldService.lambdaQuery().ne(vo.getFieldId() != null, EptGoodsField::getFieldId, vo.getFieldId()).eq(EptGoodsField::getDeptId, vo.getDeptId()).eq(EptGoodsField::getFieldCode, vo.getFieldCode()).count() > 0;
     }
 }

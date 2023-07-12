@@ -4,6 +4,8 @@ import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.vo.EptGoodsFieldVo;
 
+import java.util.List;
+
 /**
  * @author vanv
  * @version 1.0
@@ -11,4 +13,11 @@ import com.vanvov.modules.goods.field.vo.EptGoodsFieldVo;
  * @date 2022-12-23
  */
 public interface IEptGoodsFieldService extends ICommonService<EptGoodsField, EptGoodsFieldVo> {
+    /**
+     * 查询字段
+     *
+     * @param deptId 门店ID
+     * @param del    Y/N
+     */
+    List<EptGoodsField> fieldsList(Long deptId, String del);
 }

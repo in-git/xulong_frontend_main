@@ -2,7 +2,7 @@
   <div class="container-layout flex flex-col relative">
     <HeaderVue />
     <div class="flex w-100 h-100 flex-1 gc-4">
-      <a-split v-model:size="left" class="w-100" :max="400" :min="300">
+      <a-split v-model:size="left" class="w-100" :max="600" :min="300">
         <template #first>
           <!-- 边栏区 -->
           <SidebarVue />
@@ -11,8 +11,7 @@
           <a-split
             v-model:size="right"
             class="w-100 h-100 relative"
-            :max="1200"
-            :min="800"
+            :max="1100"
           >
             <template #first>
               <!-- 图层区域 -->
@@ -49,12 +48,12 @@ import PluginVue from "./PluginVue.vue";
 import { showNotepad } from "@/plugins/notepad";
 import { tips } from "@/data/system/tips";
 import { initNickname, loadResolution, resolutionlist } from "./init";
-import { toggleTips } from "@/store/modules/system/system.utils";
+import { getTheme, toggleTips } from "@/store/modules/system/system.utils";
 import { systemStore } from "@/store/modules/system/system";
 import { storeToRefs } from "pinia";
 import { getTemplate } from "@/api/service/template/template";
 import { shapeList } from "@/data/bus/shapes";
-import { stageConfig, setStageSize, setStageInfo } from "@/data/bus/stage";
+import { stageConfig, setStageSize, setStageInfo, resetStage } from "@/data/bus/stage";
 import { fullscreenLoading } from "@/plugins/fullscreen-loading";
 import { useRoute } from "vue-router";
 
@@ -67,11 +66,16 @@ const loadTemplate = async () => {
   if (id) {
     var templateInfo = await getTemplate(id);
     var { templateData } = templateInfo.data;
+    const templateName = templateInfo.data.templateName;
     shapeList.value = JSON.parse(templateData).templateList;
     stageConfig.value = JSON.parse(templateData).stage;
     stageConfig.value.id = id;
+    stageConfig.value.name = templateName;
   } else {
     /* 加载本地模板 */
+    shapeList.value = [];
+    // stageConfig.value.id = "";
+    resetStage()
     if (resolutionlist.value.length === 0) return;
     var { width, height, scale, resolutionId } = resolutionlist.value[0];
     setStageSize(width, height, Number(scale));
@@ -79,17 +83,21 @@ const loadTemplate = async () => {
   }
   fullscreenLoading.value = false;
 };
+
 onMounted(async () => {
   initNickname();
   /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
   await loadResolution();
   loadTemplate();
+  const theme = getTheme()
+  document.body.setAttribute("arco-theme", theme.value || "dark");
 });
 
 if (storeToRefs(systemStore()).showTips.value) {
   showNotepad("快捷键提示", tips);
   toggleTips(false);
 }
+
 </script>
 <style lang="scss" scoped>
 .container-layout {

@@ -1,7 +1,7 @@
 package com.vanvov.common.config;
 
+import cn.hutool.core.io.FileUtil;
 import com.vanvov.common.constant.Constants;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.utils.ip.AddressUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import lombok.Data;
@@ -38,6 +38,12 @@ public class VanvConfig {
      * 版权年份
      */
     private String copyrightYear;
+
+    /**
+     * 单点登录
+     */
+    private boolean sso;
+
     /**
      * 上传路径
      */
@@ -49,6 +55,7 @@ public class VanvConfig {
     @Getter
     private static boolean addressEnabled;
 
+
     private static volatile String ipv4;
 
     public void setProfile(String profile) {
@@ -59,8 +66,35 @@ public class VanvConfig {
         VanvConfig.addressEnabled = addressEnabled;
     }
 
+
     /**
-     * 访问前缀
+     * 初始化目录
+     */
+    public static void init() {
+
+        FileUtil.mkdir(getProfile());
+
+        FileUtil.mkdir(getAvatarPath());
+
+        FileUtil.mkdir(getUploadPath());
+
+        FileUtil.mkdir(getDownloadPath());
+
+        FileUtil.mkdir(getUpgradePath());
+
+        FileUtil.mkdir(getLanguagePath());
+
+        FileUtil.mkdir(getTemplateImagePath());
+
+        FileUtil.mkdir(getTemplateTagPath());
+
+        FileUtil.mkdir(getCommonPath());
+
+        FileUtil.mkdir(getFonts());
+    }
+
+    /**
+     * 访问IP协议前缀
      */
     public static String getHttpPreURL() {
         // 访问协议
@@ -73,28 +107,32 @@ public class VanvConfig {
             if ("true".equals(System.getProperty("proxyNginx", "false"))) {
                 ipv4 = proto + AddressUtils.getHostIp() + context;
             } else {
-                String port = environment.getProperty("local.server.port");
-                ipv4 = proto + AddressUtils.getHostIp() + ":" + port + context;
+                ipv4 = proto + AddressUtils.getHostIp() + ":" + environment.getProperty("local.server.port") + context;
             }
         } else {
             if (ipv4 == null) {
                 synchronized (VanvConfig.class) {
                     if (ipv4 == null) {
                         // 代理端口
-                        String port = System.getProperty("proxyPort", "8080");
-                        try {
+                        String port = System.getProperty("proxyPort", "80");
+                        String domain = System.getProperty("domain", null);
+                        if (domain == null) {
                             ipv4 = proto + AddressUtils.getHostIPv4() + ":" + port;
-                        } catch (CustomException e) {
-                            Environment environment = SpringUtils.getBean(Environment.class);
-                            port = environment.getProperty("local.server.port");
-                            String context = environment.getProperty("server.servlet.context-path");
-                            return proto + AddressUtils.getHostIp() + ":" + port + context;
+                        } else {
+                            ipv4 = proto + domain + ":" + port;
                         }
                     }
                 }
             }
         }
         return ipv4;
+    }
+
+    /**
+     * 访问路径前缀
+     */
+    public static String getHttpPre() {
+        return getHttpPreURL() + Constants.RESOURCE_PREFIX;
     }
 
     /**
@@ -153,4 +191,10 @@ public class VanvConfig {
         return getUploadPath() + "/common";
     }
 
+    /**
+     * 字体目录
+     */
+    public static String getFonts() {
+        return getUploadPath() + "/fonts";
+    }
 }

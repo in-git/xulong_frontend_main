@@ -6,7 +6,7 @@ import { ref } from 'vue';
 export const form = ref<ITemplate>({
     templateId: "",
     templateName: "",
-    templateResolution: "",
+    resolutionId: "",
     templateColor: "",
     templateData: null,
     imgSrc: "",
@@ -29,7 +29,7 @@ export const form = ref<ITemplate>({
     form.value = {
       templateId: "",
       templateName: "",
-      templateResolution: "",
+      resolutionId: "",
       templateColor: "",
       templateData: null,
       imgSrc: "",
@@ -49,3 +49,4 @@ export const form = ref<ITemplate>({
       resolutionHeight: 0,
     };
   }
+export const orderList =[]

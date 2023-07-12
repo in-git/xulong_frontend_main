@@ -7,8 +7,10 @@
         row-key="goodsId"
         v-model:selectedKeys="selectedKeys"
         size="large"
+        :scroll="{y:'740px'}"
         v-bind="tableConfig"
         @page-change="pageChange"
+        @cell-click="cellClick"
         :pagination="{
           pageSize: query.pageSize,
           current: query.pageNum,
@@ -16,17 +18,28 @@
         }"
       >
         <template #optional="{ record }">
-          <a-button size="mini" @click="selectGoods(record)" shape="circle">
-            <icon-check />
-          </a-button>
+          <div class="flex gc-4 justify-center">
+            <a-button size="mini" @click="editGoods()" shape="circle">
+              <icon-edit />
+            </a-button>
+            <a-button
+              size="mini"
+              :status="record.goodsId !== form.goodsId ? 'normal' : 'success'"
+              @click="selectGoods(record)"
+              shape="circle"
+            >
+              <icon-check />
+            </a-button>
+          </div>
         </template>
       </a-table>
       <template #extra>
         <a-input-search
-          @keydown.enter="getList"
+          @keydown.enter="search"
           :placeholder="t['商品名称']"
           v-model="query.goodsName"
-          @search="getList"
+          @search="search"
+          size="mini"
         ></a-input-search>
       </template>
     </a-card>
@@ -38,17 +51,21 @@ import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue";
-import { onMounted } from "vue";
+import { onMounted,watch } from "vue";
 import { ref } from "vue";
 import { form } from "./form";
 import { clickTplPreviewWithGoods } from "@/api/service/device/device";
 import useTableConfig from "@/hook/useTableConfig";
+import { useRouter } from "vue-router";
+const router = useRouter();
 const t = translate("绑定下发");
 const query = ref({
-  pageSize: 10,
   pageNum: 1,
+  pageSize: 20,
   total: 0,
+  orderByColumn: "goods_id",
   goodsName: "",
+  isAsc: "desc",
 });
 const columns: Array<TableColumnData> = [
   { title: "商品名称", dataIndex: "goodsName" },
@@ -60,27 +77,47 @@ const columns: Array<TableColumnData> = [
     align: "center",
   },
 ];
-
-const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
-  useTableConfig(columns);
-const watchColumn = useTranslateTable("商品信息", columns);
-const goodsData = ref<Array<Goods>>([]);
 /**
  * todo:
  *
  * */
+const cellClick = (object: any) => {
+  selectGoods(object)
+};
+const { tableConfig, selectedKeys } = useTableConfig(columns);
+const watchColumn = useTranslateTable("商品信息", columns);
+const goodsData = ref<Array<Goods>>([]);
+
 const selectGoods = (item: Goods) => {
   selectedKeys.value = [];
   form.value.goodsId = item.goodsId;
   selectedKeys.value.push(item.goodsId);
-  clickTplPreviewWithGoods(form.value).then((res) => {
+  clickTplPreviewWithGoods({
+    goodsId: form.value.goodsId,
+    templateId: form.value.templateId,
+  }).then((res) => {
     form.value.imgSrc = res.data;
-    console.log(form.value.imgSrc);
   });
 };
 onMounted(() => {
   getList();
 });
+watch(form,()=>{
+  query.value.goodsName = "";
+  getList()
+})
+/**
+ * todo:
+ *
+ * */
+const editGoods = () => {
+  router.push({
+    path: "/home",
+    query: {
+      module: "goods",
+    },
+  });
+};
 /**
  * todo:
  *
@@ -97,6 +134,11 @@ const getList = () => {
  * */
 const pageChange = (index: number) => {
   query.value.pageNum = index;
+  getList();
+};
+
+const search = () => {
+  query.value.pageNum = 1;
   getList();
 };
 </script>

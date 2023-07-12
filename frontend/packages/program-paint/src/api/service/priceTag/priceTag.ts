@@ -72,14 +72,25 @@ export function listFw(resolutionId: string) {
   });
 }
 // 批量绑定模板接口
-export function light(query: {
-  times: number;
-  color: string;
-  tagCode: string;
-}) {
+export function light(data: { times: number; color: string; tags: string[] }) {
   return http.request({
     url: "priceTag/priceTag/light",
+    method: "post",
+    data,
+  });
+}
+// 电量,battery
+export function powerState() {
+  return http.request({
+    url: "priceTag/priceTag/powerState",
     method: "get",
-    params: query,
+  });
+}
+
+// 批量绑定模板接口
+export function downloadTemplate(url:string) {
+  return http.request({
+    url,
+    method: "get",
   });
 }

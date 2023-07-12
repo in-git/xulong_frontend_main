@@ -9,15 +9,18 @@ export class HttpServer {
   }
   request(config: AxiosRequestConfig): Promise<any> {
     return new Promise((resolve, reject) => {
-      this.axios(config).then((res: AxiosResponse) => {
-        resolve(res);
-      }).catch((err: any) => {
-        reject(err)
-      });
+      this.axios(config)
+        .then((res: AxiosResponse) => {
+          resolve(res);
+        })
+        .catch((err: any) => {
+          reject(err);
+        });
     });
   }
 }
 
-const http = new HttpServer()
-
-export default http
+const http = new HttpServer();
+export const host = import.meta.env.VITE_BASEURL;
+export const frontend = import.meta.env.VITE_FRONTEND;
+export default http;

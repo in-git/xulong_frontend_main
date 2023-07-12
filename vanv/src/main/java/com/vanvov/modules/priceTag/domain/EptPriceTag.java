@@ -54,8 +54,7 @@ public class EptPriceTag implements Serializable {
     /**
      * 价签分辨率
      */
-    @TableField("resolution_id")
-    private Long tagResolution;
+    private Long resolutionId;
 
     /**
      * 所属基站/网关
@@ -120,7 +119,7 @@ public class EptPriceTag implements Serializable {
     /**
      * 剩余电量
      */
-    private BigDecimal soc;
+    private Integer soc;
 
     /**
      * 摄氏温度
@@ -140,6 +139,11 @@ public class EptPriceTag implements Serializable {
      * 固件版本
      */
     private String fwVersion;
+
+    /**
+     * 升级版本
+     */
+    private String fwTarget;
 
     /**
      * 最后刷新版本

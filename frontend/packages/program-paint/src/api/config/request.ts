@@ -1,5 +1,9 @@
 // 首先引入axios和上一步封装的cookie方法
-import { deleteUserInfo, getToken } from "@/store/modules/user/utils";
+import {
+  clearToken,
+  deleteUserInfo,
+  getToken,
+} from "@/store/modules/user/utils";
 import axios, { AxiosInstance } from "axios";
 import { setHttpWarning } from "@/plugins/http-warning";
 import { showLogin } from "@/views/paint/layout/bus";
@@ -47,9 +51,8 @@ export class Interceptors {
             请求URL: response.config.url,
             消息: res.msg,
           };
-          console.log("===", report);
           Message.warning(res.msg);
-          setHttpWarning("请求错误", report);
+          // setHttpWarning("请求错误", report);
         }
         /* 成功返回 */
         if (res.code !== 200) {
@@ -69,9 +72,9 @@ export class Interceptors {
         }
       },
       (error) => {
-        console.log(error);
-
-        if (error.message === "Request failed with status code 500") {
+        if (error.message === "Network Error") {
+          // clearToken()
+          // window.location.href = "/";
           return;
         }
         let code = -110;
@@ -79,14 +82,18 @@ export class Interceptors {
           code = error.response.status;
           // 登陆过期
           if (code === 401 || code === -3) {
+            deleteUserInfo();
+            window.location.href = "/";
           }
         } else {
-          let report = {
-            消息: error.message,
-          };
-          setHttpWarning("请求超时", report);
+          // let report = {
+          //   消息: error.message,
+          // };
+          // setHttpWarning("请求超时", report);
         }
         Message.warning("错误:" + error);
+        // clearToken()
+        // window.location.reload()
         const err = { errCode: -110, errMsg: error.message || "Error" };
         return Promise.resolve(err);
       }

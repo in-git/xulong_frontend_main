@@ -26,7 +26,7 @@ export const colorList = computed(() => {
 export const lightColor = computed(() => {
   return [
     {
-      title: t.value["白色"],
+      title: t.value["红色"],
       value: "0",
     },
     {
@@ -52,25 +52,12 @@ export const deviceColorList = computed(() => {
     },
   ];
 });
-/* 需要翻译 */
-export const deviceType = computed(() => {
-  return [
-    {
-      title: "墨水屏",
-      value: 0,
-    },
-    {
-      title: "LED",
-      value: 1,
-    },
-  ];
-});
 
 /* 字体列表 */
 export const fontFamilyList = ref([
   {
-    title: "微软雅黑",
-    value: "微软雅黑",
+    title: "Microsoft Yahei",
+    value: "Microsoft Yahei",
   },
   {
     title: "zfull",
@@ -88,11 +75,11 @@ export const decorationList = ref([
   //     value: "underline dotted",
   // },
   {
-    title: "删除线",
+    title: t.value["中划线"],
     value: "line-through",
   },
   {
-    title: "下划线",
+    title: t.value["下划线"],
     value: "underline",
   },
   // {
@@ -100,7 +87,7 @@ export const decorationList = ref([
   //     value: "underline wavy",
   // },
   {
-    title: "没有线",
+    title: t.value["无"],
     value: "none",
   },
 ]);
@@ -110,11 +97,11 @@ export const decorationList = ref([
  * */
 export const fontStyleList = ref([
   {
-    title: "倾斜",
+    title: t.value["倾斜"],
     value: "italic",
   },
   {
-    title: "正常",
+    title: t.value["普通"],
     value: "normal",
   },
 ]);
@@ -216,15 +203,15 @@ export const verticalAlignList = ref([
 
 export const whiteSpaceList = ref([
   {
-    title: "自动",
+    title: t.value["普通"],
     value: "normal",
   },
   {
-    title: "不换行",
+    title: t.value["不换行"],
     value: "nowrap",
   },
   {
-    title: "原始格式",
+    title: t.value["原始格式"],
     value: "pre",
   },
 ]);

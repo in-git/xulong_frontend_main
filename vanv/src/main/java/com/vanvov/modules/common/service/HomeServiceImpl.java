@@ -24,8 +24,6 @@ import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
-import com.vanvov.modules.store.domain.EptStore;
-import com.vanvov.modules.store.service.IEptStoreService;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.apache.commons.lang3.StringUtils;
@@ -37,6 +35,8 @@ import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -52,8 +52,6 @@ import java.util.stream.Collectors;
 @Component
 public class HomeServiceImpl implements HomeService {
     private final TokenService tokenService;
-
-    private final IEptStoreService storeService;
 
     private final IEptSendQueueService sendQueueService;
 
@@ -81,25 +79,37 @@ public class HomeServiceImpl implements HomeService {
      * 首页统计
      */
     @Override
-    public Map<String, Object> homeState() {
+    public Map<String, Object> homeState(String type) {
         // 当前用户
         SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
 
         List<Long> deptList = new ArrayList<>();
         if (!sysUser.isAdmin()) {
-            if (sysUser.getRoles().stream().anyMatch(t -> "major".equals(t.getRoleKey()))) {
+            /*if (sysUser.getRoles().stream().anyMatch(t -> "major".equals(t.getRoleKey()))) {
                 deptList = storeService.lambdaQuery().select(EptStore::getId).eq(EptStore::getParentId, sysUser.getDeptId()).list().stream().map(EptStore::getId).collect(Collectors.toList());
-            }
+            }*/
             deptList.add(sysUser.getDeptId());
-            deptList = deptList.stream().distinct().collect(Collectors.toList());
+            //deptList = deptList.stream().distinct().collect(Collectors.toList());
         }
 
         Map<String, Object> map = new HashMap<>();
+        LocalDateTime tTime = null;
+        if ("1".equals(type)) {
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTimeInMillis(System.currentTimeMillis());
+            calendar.set(Calendar.HOUR_OF_DAY, 0);
+            calendar.set(Calendar.MINUTE, 0);
+            calendar.set(Calendar.SECOND, 0);
+            tTime = LocalDateTime.ofInstant(calendar.toInstant(), ZoneId.systemDefault());
+        } else if ("2".equals(type)) {
+            tTime = LocalDateTime.now().minusHours(24);
+        }
         // 下发队列
-        LambdaQueryWrapper<EptSendQueue> sendWrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getStatus).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.UPDATING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATED).or().eq(EptSendQueue::getStatus, QueueStatus.OVERDUE));
+        LambdaQueryWrapper<EptSendQueue> sendWrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getStatus, EptSendQueue::getSendTime).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.UPDATING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATED).or().eq(EptSendQueue::getStatus, QueueStatus.OVERDUE)).ge(tTime != null, EptSendQueue::getSendTime, tTime);
         settingDept(deptList, sendWrapper, EptSendQueue::getDeptId);
         // 所有状态
-        Map<QueueStatus, List<EptSendQueue>> mQueue = sendQueueService.list(sendWrapper).stream().collect(Collectors.groupingBy(EptSendQueue::getStatus));
+        List<EptSendQueue> queues = sendQueueService.list(sendWrapper);
+        Map<QueueStatus, List<EptSendQueue>> mQueue = queues.stream().collect(Collectors.groupingBy(EptSendQueue::getStatus));
         Map<String, Integer> mQueueValue = new HashMap<>();
         // 待更新
         mQueueValue.put("updating", Optional.ofNullable(mQueue.get(QueueStatus.UPDATING)).map(List::size).orElse(0));
@@ -180,7 +190,7 @@ public class HomeServiceImpl implements HomeService {
         // 字节数据
         byte[] bytes = in.readAllBytes();
 
-        String preURL = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
+        String preURL = VanvConfig.getHttpPre();
         EasyExcel.read(new ByteArrayInputStream(bytes)).sheet(0).registerReadListener(new AnalysisEventListener<Map<Integer, String>>() {
             @Override
             public void invoke(Map<Integer, String> t, AnalysisContext context) {
@@ -225,7 +235,12 @@ public class HomeServiceImpl implements HomeService {
                     out.close();
                 }
                 out = new BufferedOutputStream(Files.newOutputStream(FileUtils.touchFile(dir, Constants.LANGUAGE_MAP_NAME, "json").toPath()));
-                out.write(JSON.toJSONBytes(mLang, SerializerFeature.WriteMapNullValue, SerializerFeature.WriteNullStringAsEmpty));
+                // 语言文件版本
+                Map<String, Object> obj = new HashMap<>();
+                obj.put("version", System.currentTimeMillis());
+                obj.put("data", mLang);
+
+                out.write(JSON.toJSONBytes(obj, SerializerFeature.WriteMapNullValue, SerializerFeature.WriteNullStringAsEmpty));
                 out.close();
             }
 

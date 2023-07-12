@@ -1,26 +1,35 @@
 <template>
   <div class="template-list">
-    <a-card>
+    <a-card :bordered="false">
       <template #title>
-        <div class="card-header">
-          <span>{{ t['模板列表'] }}</span> <a-tag>{{ form.resolutionDesc }}</a-tag>
-          <a-tag>
-            {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
-          </a-tag>
+        <div class="card-header flex gc-4">
+          <span>{{ t["模板列表"] }}</span>
+          <a-tag>{{ form.resolutionDesc }}</a-tag>
         </div>
       </template>
       <template #extra>
-        <a-button-group size="mini">
-          <a-button @click="prePage">
-            <icon-left />
-            {{ t["上一页"] }}
-          </a-button>
-          <a-button type="primary" @click="nextPage">
-            {{ t["下一页"] }}
-            <icon-right />
-          </a-button>
-        </a-button-group>
+        <div class="flex gc-4">
+          <a-button-group size="mini">
+            <a-button @click="prePage">
+              <icon-left />
+            </a-button>
+            <a-tag>
+              {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
+            </a-tag>
+            <a-button type="primary" @click="nextPage">
+              <icon-right />
+            </a-button>
+          </a-button-group>
+        </div>
       </template>
+      <a-input-search
+        size="small"
+        :placeholder="t['请输入模板名称']"
+        v-model="query.templateName"
+        @keydown.enter="getList"
+        @search="getList"
+        class="mb-8"
+      ></a-input-search>
       <a-spin :loading="loading" class="w-100 h-100">
         <ul class="grid-list" v-if="templateList.length">
           <li
@@ -51,10 +60,9 @@
 <script setup lang="ts">
 import { listTemplate } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
-import { ref } from "vue";
+import { onMounted, onUpdated, ref } from "vue";
 import { form } from "./form";
 import { clickTplPreviewWithGoods } from "@/api/service/device/device";
-import { Message } from "@arco-design/web-vue";
 import { watch } from "vue";
 import translate from "@/hook/useTranslate";
 const t = translate("绑定下发");
@@ -65,16 +73,16 @@ const query = ref({
   templateId: "",
   pageNum: 1,
   total: 0,
-  templateResolution: "",
+  resolutionId: "",
+  templateName: "",
 });
 watch(form, () => {
-  query.value.templateResolution = form.value.tagResolution ?? "";
+  query.value.resolutionId = form.value.resolutionId ?? "";
+  query.value.templateName = "";
   getList();
 });
 const getList = () => {
   loading.value = true;
-  console.log(query.value);
-
   listTemplate(query.value).then((res) => {
     templateList.value = res.rows;
     query.value.total = res.total;
@@ -88,10 +96,9 @@ const prePage = () => {
     getList();
   }
 };
+
 const nextPage = () => {
   const pages = Math.ceil(query.value.total / query.value.pageSize);
-  console.log(pages > query.value.pageNum);
-
   if (query.value.pageNum < pages) {
     templateList.value = [];
     query.value.pageNum++;
@@ -102,17 +109,18 @@ const nextPage = () => {
  * todo:
  *
  * */
-const selectItem = (item: ITemplate) => {
+const selectItem = async (item: ITemplate) => {
   form.value.templateId = item.templateId;
-  console.log(form.value.goodsId);
 
-  if (!form.value.goodsId) {
-    Message.info("请选择商品");
-    return;
-  }
-  clickTplPreviewWithGoods(form.value).then((res) => {
+  // if (!form.value.goodsId) {
+  //   Message.info(t.value["请选择商品"]);
+  //   return;
+  // }
+  clickTplPreviewWithGoods({
+    templateId: form.value.templateId,
+    goodsId: form.value.goodsId,
+  }).then((res) => {
     form.value.imgSrc = res.data;
-    console.log(form.value.imgSrc);
   });
 };
 </script>
@@ -124,31 +132,36 @@ const selectItem = (item: ITemplate) => {
     top: 0;
   }
   .empty {
-    height: calc(100vh - 190px);
+    height: calc(100vh - 230px);
   }
   .grid-list {
-    height: calc(100vh - 190px);
+    height: calc(100vh - 230px);
     overflow-y: auto;
-    width: fit-content;
     display: grid;
-    grid-template-columns: repeat(2, 200px);
-    grid-template-rows: repeat(2, 100px);
-    column-gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 0.5fr));
+    grid-template-rows: repeat(auto-fit, 100px);
+    column-gap: 10px;
     row-gap: 20px;
+  }
+  @media screen and (max-width: 1610px) {
+    /* 样式代码 */
+    .grid-list {
+      grid-template-columns: 1fr;
+    }
   }
   li.active,
   li:hover {
-    border: 1px dashed rgb(var(--primary-6));
+    border: 2px dashed rgb(var(--primary-6));
     ::v-deep(.arco-image) {
       filter: opacity(1) !important;
     }
   }
   li {
     height: fit-content;
-    border: 1px solid transparent;
-    ::v-deep(.arco-image) {
-      filter: grayscale(100%) !important;
-    }
+    border: 2px solid transparent;
+    // ::v-deep(.arco-image) {
+    //   filter: grayscale(100%) !important;
+    // }
   }
 }
 </style>

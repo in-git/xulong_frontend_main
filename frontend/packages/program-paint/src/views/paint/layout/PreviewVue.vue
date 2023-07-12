@@ -1,17 +1,17 @@
 <template>
   <div class="preview-container flex flex-s">
     <div class="preview flex flex-col" v-draggable="true">
-      <div data-drag class="px-16 flex justify-between align-center header">
+      <div data-drag class="flex justify-between align-center header px-16">
         <div class="text-bold">{{ t["预览"] }}</div>
         <a-button size="mini" @click="showPreview = false" shape="circle">
           <icon-close />
         </a-button>
       </div>
-      <div class="flex-1 h-100 flex gc-4">
+      <div class=" h-100 flex">
         <div class="h-100 border-right">
           <goods-list></goods-list>
         </div>
-        <preview-content class="flex-1" />
+        <preview-content />
       </div>
     </div>
   </div>
@@ -50,7 +50,7 @@ const t = translate("模板模块");
   overflow: hidden;
   position: absolute;
   width: 800px;
-  height: 500px;
+  height: 600px;
   border: 1px solid #eee;
   background-color: #f8f8f8;
   z-index: 60;

@@ -2,14 +2,14 @@
   <div class="text-advance" v-draggable="true" v-if="textPlugin">
     <div class="flex flex-col h-100">
       <x-drag-header
-        title="字体高级配置"
+        :title="t['高级配置']"
         icon="fonts"
         @onClose="textPlugin = false"
       ></x-drag-header>
       <!-- 当前是字体组件 -->
       <div
         class="type-content flex-1 h-100 p-2"
-        v-if="currentShape.type=='text'||currentShape.type=='d-text'"
+        v-if="currentShape.type == 'text' || currentShape.type == 'd-text'"
       >
         <div class="tab-content">
           <!-- 基础配置 -->
@@ -17,7 +17,7 @@
         </div>
       </div>
       <!-- 当前不是字体组件 -->
-      <div class="no-content flex-1 flex-s" v-else>仅对字体组件有效</div>
+      <div class="no-content flex-1 flex-s" v-else></div>
     </div>
   </div>
 </template>
@@ -26,6 +26,8 @@
 import { currentShape } from "@/data/bus/shapes";
 import { textPlugin } from ".";
 import TextBaseConfig from "./text-advance/TextBaseConfig.vue";
+import translate from "@/hook/useTranslate";
+const t = translate("模板模块");
 </script>
 
 <style lang="scss" scoped>
@@ -47,7 +49,8 @@ import TextBaseConfig from "./text-advance/TextBaseConfig.vue";
   }
 
   .type-content {
-    background-color: #f8f8f8;
+    color: var(--color-text-1);
+    background: var(--color-bg-3);
     min-height: 200px;
     .tab-content {
       height: calc(100% - 30px);

@@ -45,7 +45,6 @@ export default {
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import "./index.scss";
 import { filterBoolean } from "@/utils/utils";
-import { ContextmenuItemType } from "@/interface/component/IVContextmenu";
 import inList from "./list/index.vue";
 /**
  * 描述:属性变量
@@ -53,12 +52,12 @@ import inList from "./list/index.vue";
 /* 菜单栏的宽度 */
 const THIS_WIDTH = 200;
 const selfExpand = ref();
-const rightIcon = (item: ContextmenuItemType) => {
-  if(!!item.rightIcon){
-    return item.rightIcon
+const rightIcon = (item: any) => {
+  if (!!item.rightIcon) {
+    return item.rightIcon;
   }
   if (!item.children || item.children.length == 0) {
-    return
+    return;
   }
   if (props.expand || selfExpand.value) {
     return item.expand ? "chevron-down" : "chevron-right";
@@ -69,7 +68,7 @@ const rightIcon = (item: ContextmenuItemType) => {
 const emit = defineEmits(["onSelect", "update:show"]);
 const props = defineProps({
   data: {
-    type: Array<ContextmenuItemType>,
+    type: Array<any>,
   },
   show: {
     type: [Boolean, Object],
@@ -103,7 +102,7 @@ const props = defineProps({
 /**
  * 描述:触发某一项
  */
-const selectItem = (item: ContextmenuItemType) => {
+const selectItem = (item: any) => {
   if (!item.children || item.children.length == 0) item.exec();
   emit("update:show", false);
 };
@@ -129,7 +128,6 @@ function contextmenu() {
     return;
   }
 
-
   evt.preventDefault();
   window.addEventListener("click", mousedown);
   window.addEventListener("mouseup", mouseup);
@@ -144,12 +142,12 @@ function mouseup() {
 /*
   鼠标移出菜单
  */
-const mouseleave = (item: ContextmenuItemType) => {
+const mouseleave = (item: any) => {
   item.expand = false;
   selfExpand.value = false;
 };
 
-const mouseenter = (item: ContextmenuItemType) => {
+const mouseenter = (item: any) => {
   item.expand = true;
   if (!item.children) return;
   var length = item.children?.length;

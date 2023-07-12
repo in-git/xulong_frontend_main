@@ -13,7 +13,7 @@ export function listField(
   });
 }
 // 删除商品字段
-export function delField(fieldId: Array<string>) {
+export function delField(fieldId: Array<string>):Promise<IResponse<any>> {
   return http.request({
     url: "/goods/field/" + fieldId,
     method: "delete",

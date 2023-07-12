@@ -13,8 +13,10 @@ import java.util.Map;
 public interface HomeService {
     /**
      * 首页统计数据
+     *
+     * @param type 0 所有 1 当天 2 24小时以内
      */
-    Map<String, Object> homeState();
+    Map<String, Object> homeState(String type);
 
     /**
      * 映射语言文本

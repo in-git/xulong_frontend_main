@@ -39,16 +39,16 @@ public class SysDictType implements Serializable {
      * 字典名称
      */
     @Excel(name = "字典名称")
-    @NotBlank(message = "字典名称不能为空")
-    @Size(min = 0, max = 100, message = "字典类型名称长度不能超过100个字符")
+    @NotBlank(message = "Dictionary name cannot be empty")
+    @Size(max = 100, message = "Dictionary type name cannot exceed 100 characters in length")
     private String dictName;
 
     /**
      * 字典类型
      */
     @Excel(name = "字典类型")
-    @NotBlank(message = "字典类型不能为空")
-    @Size(min = 0, max = 100, message = "字典类型类型长度不能超过100个字符")
+    @NotBlank(message = "Dictionary type cannot be empty")
+    @Size(max = 100, message = "Dictionary type type cannot exceed 100 characters in length")
     private String dictType;
 
     /**

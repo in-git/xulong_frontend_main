@@ -6,7 +6,6 @@
     data-contextmenu
     @contextmenu.capture="contextmenu"
     @drop="onDrop"
-
   >
     <div :style="style" class="canvas relative">
       <!--  -->
@@ -79,10 +78,12 @@ const offset = ref({
   ox: 0,
   oy: 0,
 });
+
 /**
  * todo:  框选区域
  *
  * */
+
 /* 框选的dom */
 const selection = ref();
 
@@ -94,6 +95,7 @@ const selectionConfig = ref({
   height: 0,
   show: false,
 });
+
 /**
  * todo: 当键盘按下的时候才能拖拽
  *
@@ -104,11 +106,13 @@ const keydown = (e: KeyboardEvent) => {
     stageConfig.value.draggable = true;
   }
 };
+
 const keyup = (e: KeyboardEvent) => {
   if (e.key == " ") {
     stageConfig.value.draggable = false;
   }
 };
+
 /**
  * todo: 1. 滚动放大
  *       2. 控制手柄大小
@@ -443,8 +447,8 @@ watch(
 
 <style lang="scss" scoped>
 .layout-content {
-  background-color: #f8f8f8;
-  min-width: 750px;
+  color: var(--color-text-1);
+  background: var(--color-bg-3);
   overflow: hidden;
   width: 100%;
 }

@@ -4,8 +4,8 @@
       :collapsible="false"
       :width="280"
       :resize-directions="['right']"
-      style="max-width: 400px; min-width: 300px"
-      v-if="showSidebar"
+      style="max-width: 600px; min-width: 150px"
+      v-show="collapsed"
     >
       <SidebarVue />
       <!-- trigger -->
@@ -14,13 +14,22 @@
         <IconCaretLeft v-else></IconCaretLeft>
       </template>
     </a-layout-sider>
-    <a-layout class="mx-4">
-      <a-layout-header class="px-16 border-bottom layout-header">
-        <div class="flex justify-between">
-          <div>
-            <a-button size="small" shape="circle" @click="showSidebar=!showSidebar">
-              <IconList />
-            </a-button>
+    <a-layout>
+      <a-layout-header class="px-16 layout-header">
+        <div class="flex justify-between align-center">
+          <div class="flex flex-s gc-4">
+            <icon-menu-fold
+              v-if="collapsed"
+              class="cursor-pointer"
+              @click="collapsed = !collapsed"
+              :size="18"
+            />
+            <icon-menu-unfold
+              v-else
+              class="cursor-pointer"
+              @click="collapsed = !collapsed"
+              :size="18"
+            />
             {{ t[currentNavigation.meta.title] }}
           </div>
           <!-- 右侧 -->
@@ -29,11 +38,14 @@
       </a-layout-header>
       <a-layout>
         <a-layout-content>
-          <component :is="realComponent"></component>
+          <a-card :bordered="false">
+            <component :is="realComponent"></component>
+          </a-card>
         </a-layout-content>
       </a-layout>
     </a-layout>
   </a-layout>
+  <user-setting />
 </template>
 <script lang="ts" setup>
 import { IconCaretRight, IconCaretLeft } from "@arco-design/web-vue/es/icon";
@@ -43,18 +55,48 @@ import { defineAsyncComponent, markRaw, ref } from "vue";
 import { watch } from "vue";
 import HeaderRight from "./components/HeaderRight.vue";
 import { onMounted } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import translate from "@/hook/useTranslate";
+import { getUserProfile } from "@/api/service/user";
+import { setLang } from "@/i18n";
+import { setUserInfo } from "@/store/modules/user/utils";
+import UserSetting from "./user-setting/UserSetting.vue";
+import { getDetails } from "@/api/service/store/store";
+import { pageSetting } from "./bus";
 
 const t = translate("菜单");
 const route = useRoute();
+const router = useRouter();
 const realComponent = ref();
-const showSidebar =ref(true)
+const collapsed = ref(true);
+
 /* 批量导入组件 */
 const localComponents: Record<string, any> = import.meta.glob(
   "../service/**/*.vue"
 );
 
+/**
+ * todo: 初始化语言
+ *
+ * */
+const initLang = async () => {
+  const userInfo = await getUserProfile();
+  const { lang } = userInfo.data.user;
+  setUserInfo(userInfo.data.user);
+  setLang(lang);
+};
+/**
+ * todo:初始化页面设置
+ *
+ * */
+const getPageSetting = async () => {
+  const result = await getDetails();
+  if (!result.data) return;
+  const { logo, title } = JSON.parse(result.data);
+  pageSetting.value.logo = logo;
+  pageSetting.value.title = title;
+  document.title = title;
+};
 let components: any = {};
 Object.keys(localComponents).forEach((key) => {
   //匹配.vue结尾的文件名
@@ -68,18 +110,29 @@ Object.keys(localComponents).forEach((key) => {
   //全局注册
   components[name] = component;
 });
+
 onMounted(() => {
+  initLang();
+  getPageSetting();
   const componentName: string = route.query.module as string;
+  if (!componentName) {
+    router.push("/home?module=home");
+    return;
+  }
   realComponent.value = markRaw(components[componentName]);
 });
-watch(currentNavigation, () => {
-  const currentComponent = currentNavigation.value.component;
-  const paths = currentComponent.split("/");
-  if (paths.length > 0) {
-    const componentName: any = paths[1];
+
+watch(
+  router.currentRoute,
+  () => {
+    const componentName: any = router.currentRoute.value.query.module;
+    if (!componentName) return;
     realComponent.value = markRaw(components[componentName]);
+  },
+  {
+    deep: true,
   }
-});
+);
 </script>
 <style scoped lang="scss">
 .main-layout {
@@ -87,8 +140,9 @@ watch(currentNavigation, () => {
   background: var(--color-fill-2);
   border: 1px solid var(--color-border);
   .layout-header {
-    background-color: #343434 !important;
-    color: white;
+    // background-color: #232324 !important;
+    // color: white;
+    color: var(--color-text-1);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -111,6 +165,7 @@ watch(currentNavigation, () => {
 .main-layout :deep(.arco-layout-content) {
   font-weight: 400;
   font-size: 14px;
-  background: var(--color-bg-3);
+  background: var(--color-neutral-2);
+  padding: 16px;
 }
 </style>

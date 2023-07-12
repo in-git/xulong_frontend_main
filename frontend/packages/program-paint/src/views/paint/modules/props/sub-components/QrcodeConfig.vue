@@ -1,55 +1,42 @@
 <template>
   <div>
-    <x-collapse expand title="私有配置">
-      <x-list-item class="px-16">
-        <div class="qrcode-text flex justify-between">
-          <div class="text-999 text-12">文字</div>
-          <div>
-            <input
-              @change="changeText"
-              v-model.number.lazy="currentShape.text"
-              type="text"
-              v-noPaste
-            />
-          </div>
-        </div>
-      </x-list-item>
-      <x-list-item class="px-16">
-        <div class="qrcode-text flex justify-between">
-          <div class="text-999 text-12">尺寸</div>
-          <div>
-            <input
-              @change="changeSize"
-              v-model.number="currentShape.size"
-              type="number"
-            />
-          </div>
-        </div>
-      </x-list-item>
-      <x-list-item class="px-16">
-        <div class="qrcode-text flex justify-between">
-          <div class="text-999 text-12">背景颜色</div>
-          <div>
-            <x-dropdown
-              @onChange="bgColor"
-              :list="colorList"
-              v-model:value="currentShape.bgcolor"
-            ></x-dropdown>
-          </div>
-        </div>
-      </x-list-item>
-      <x-list-item class="px-16">
-        <div class="qrcode-text flex justify-between">
-          <div class="text-999 text-12">文本颜色</div>
-          <div>
-            <x-dropdown
-              @onChange="textColor"
-              :list="colorList"
-              v-model:value="currentShape.textColor"
-            ></x-dropdown>
-          </div>
-        </div>
-      </x-list-item>
+    <x-collapse expand :title="t['私有配置']">
+      <a-space fill direction="vertical">
+        <a-space class="flex justify-between px-16" fill>
+          <div class="text-12 text-999 text-nowrap">{{ t["文字"] }}</div>
+          <a-input
+            v-model="currentShape.text"
+            style="width: 120px"
+            size="mini"
+            @change="changeText"
+          ></a-input>
+        </a-space>
+        <a-space class="flex justify-between px-16" fill>
+          <div class="text-12 text-999 text-nowrap">{{ t["大小"] }}</div>
+          <a-input-number
+            :options="colorList"
+            v-model="currentShape.size"
+            style="width: 120px"
+            size="mini"
+          ></a-input-number>
+        </a-space>
+        <a-space class="flex justify-between px-16" fill>
+          <div class="text-12 text-999 text-nowrap">{{ t["背景颜色"] }}</div>
+          <color-picker
+            style="width: 120px"
+            @change="setbackgroundColor"
+            v-model="currentShape.bgcolor"
+          ></color-picker>
+        </a-space>
+        <a-space class="flex justify-between px-16" fill>
+          <div class="text-12 text-999 text-nowrap">{{ t["线条颜色"] }}</div>
+          <color-picker
+            style="width: 120px"
+            @change="setLineColor"
+            v-model="currentShape.textColor"
+          ></color-picker>
+        </a-space>
+      </a-space>
     </x-collapse>
   </div>
 </template>
@@ -58,22 +45,22 @@
 import { previewQrCode } from "@/api/service/utils";
 import { colorList } from "@/data/system/selection";
 import { currentShape } from "@/data/bus/shapes";
+import translate from "@/hook/useTranslate";
+import { watch } from "vue";
+import ColorPicker from "../../components/color-picker/ColorPicker.vue";
 
-const bgColor = async (color: string) => {
+const t = translate("模板模块");
+const setbackgroundColor = async (color: any) => {
   currentShape.value.bgcolor = color;
   var qrimage = await preview();
   currentShape.value.src = qrimage.data;
 };
-const textColor = async (color: string) => {
+
+const setLineColor = async (color: any) => {
   currentShape.value.textColor = color;
   var qrimage = await preview();
   currentShape.value.src = qrimage.data;
 };
-async function changeSize() {
-  var size = currentShape.value.size;
-  currentShape.value.w = size;
-  currentShape.value.h = size;
-}
 async function changeText() {
   var qrimage = await preview();
   currentShape.value.src = qrimage.data;
@@ -81,7 +68,7 @@ async function changeText() {
 
 const preview = async () => {
   return await previewQrCode({
-    text: "",
+    text: currentShape.value.text,
     /* 二维码的大小 */
     size: currentShape.value.size,
     bgcolor: currentShape.value.bgcolor,
@@ -89,6 +76,20 @@ const preview = async () => {
     margin: 0,
   });
 };
+
+watch(
+  currentShape,
+  () => {
+    const { type, w, h } = currentShape.value;
+    if (type === "d-qrcode" || type === "qrcode") {
+      currentShape.value.size = (w + h) / 2;
+    }
+  },
+  {
+    immediate: true,
+    deep: true,
+  }
+);
 </script>
 
 <style lang="scss" scoped>

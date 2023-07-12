@@ -12,7 +12,7 @@ public final class ShakeRGB {
         /**
          * 抖动的颜色: 黑白、黑白红、黑白黄
          */
-        BLACK_WITHE, BLACK_WITHE_RED, BLACK_WITHE_YELLOW
+        BLACK_WITHE, BLACK_WITHE_RED, BLACK_WITHE_YELLOW, BLACK_WITHE_RED_YELLOW;
     }
 
     /**
@@ -23,6 +23,8 @@ public final class ShakeRGB {
         if ("黑白红".equals(color)) return ShakeColor.BLACK_WITHE_RED;
 
         if ("黑白黄".equals(color)) return ShakeColor.BLACK_WITHE_YELLOW;
+
+        if ("黑白红黄".equals(color)) return ShakeColor.BLACK_WITHE_RED_YELLOW;
 
         return ShakeColor.BLACK_WITHE;
     }
@@ -51,6 +53,9 @@ public final class ShakeRGB {
         }
         if (color == ShakeColor.BLACK_WITHE_YELLOW) {
             return new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255), new RGBTriple(255, 255, 0)};
+        }
+        if (color == ShakeColor.BLACK_WITHE_RED_YELLOW) {
+            return new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255), new RGBTriple(255, 0, 0), new RGBTriple(255, 255, 0)};
         }
         return new RGBTriple[]{new RGBTriple(0, 0, 0), new RGBTriple(255, 255, 255)};
     }
@@ -105,13 +110,13 @@ public final class ShakeRGB {
 
         for (int y = 0; y < image.length; y++) {
             for (int x = 0; x < image[y].length; x++) {
-                RGBTriple currentPixel = image[y][x];
-                byte index = findNearestColor(currentPixel, palette);
+                RGBTriple current = image[y][x];
+                byte index = findNearestColor(current, palette);
                 bytes[y][x] = index;
                 // RGB 三通道
                 for (int i = 0; i < 3; i++) {
                     // 当前像素颜色通道与目标颜色通道的差值
-                    int error = (currentPixel.channels[i] & 0xff) - (palette[index].channels[i] & 0xff);
+                    int error = (current.channels[i] & 0xff) - (palette[index].channels[i] & 0xff);
                     if (x + 1 < image[y].length) {
                         image[y][x + 1].channels[i] = plus_truncate_uchar(image[y][x + 1].channels[i], (error * 7) >> 4);
                         if (y + 1 < image.length) {
@@ -163,6 +168,12 @@ public final class ShakeRGB {
                     // 处理红色
                     output.setRGB(i, j, (255 << 24) + (255 << 16));
                 } else if (to[i][j] == 2 && color == ShakeColor.BLACK_WITHE_YELLOW) {
+                    // 处理黄色
+                    output.setRGB(i, j, (255 << 24) + (255 << 16) + (255 << 8));
+                } else if (to[i][j] == 2 && color == ShakeColor.BLACK_WITHE_RED_YELLOW) {
+                    // 处理红色
+                    output.setRGB(i, j, (255 << 24) + (255 << 16));
+                } else if (to[i][j] == 3 && color == ShakeColor.BLACK_WITHE_RED_YELLOW) {
                     // 处理黄色
                     output.setRGB(i, j, (255 << 24) + (255 << 16) + (255 << 8));
                 }

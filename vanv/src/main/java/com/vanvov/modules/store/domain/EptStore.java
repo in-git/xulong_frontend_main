@@ -52,6 +52,26 @@ public class EptStore implements Serializable {
     private String telephone;
 
     /**
+     * 状态（0正常 1过期）
+     */
+    private String status;
+
+    /**
+     * 续费日期
+     */
+    private Date renew;
+
+    /**
+     * 到期日期
+     */
+    private Date expire;
+
+    /**
+     * 自定义参数
+     */
+    private String details;
+
+    /**
      * 创建时间
      */
     @TableField(fill = FieldFill.INSERT)

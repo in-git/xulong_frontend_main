@@ -50,6 +50,11 @@ public class EptStation implements Serializable {
     private String mac;
 
     /**
+     * 固件版本
+     */
+    private String fwVersion;
+
+    /**
      * 状态（0在线 1离线）
      */
     private String status;

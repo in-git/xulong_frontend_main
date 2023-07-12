@@ -35,7 +35,7 @@ public class AddressUtils {
         Pattern compile = Pattern.compile(pattern);
         Matcher matcher = compile.matcher(str);
         if (!matcher.find()) {
-            throw new CustomI18nException("utils.ipv4.pub.err");
+            throw new CustomI18nException("utils.ipv4.pub.error");
         }
         return matcher.group();
     }

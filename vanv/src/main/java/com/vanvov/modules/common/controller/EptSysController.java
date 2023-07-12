@@ -3,13 +3,12 @@ package com.vanvov.modules.common.controller;
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.lang.UUID;
 import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
-import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.domain.model.LoginUser;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
@@ -17,7 +16,6 @@ import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.service.HomeService;
-import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.saas.domain.EptSaas;
@@ -37,14 +35,17 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.annotation.Resource;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
-import java.util.Optional;
+import java.util.List;
+import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * @author HuangYongLang
@@ -59,17 +60,15 @@ import java.util.Optional;
 public class EptSysController {
     private final TokenService tokenService;
     private final HomeService homeService;
-    private final RedisCacheService redisCacheService;
     private final ISysUserService iSysUserService;
     private final IEptSaasService iEptSaasService;
     private final IEptSaasMapService iEptSaasMapService;
-    @Resource
-    private AuthenticationManager manager;
+    private final AuthenticationManager manager;
 
     @PreAuthorize("@ss.hasPermi('admin')")
     @SuccessHandle
     @PostMapping("language")
-    public Object language(@NotNull(message = "file unable null") @RequestParam("file") MultipartFile file) throws IOException {
+    public Object language(@NotNull(message = "upload.unselect.file") @RequestParam("file") MultipartFile file) throws IOException {
         return homeService.parseLanguage(file.getInputStream());
     }
 
@@ -88,10 +87,24 @@ public class EptSysController {
         try {
             FileUtils.writeFile(temp.getParent(), name, format, file.getBytes());
             String relativePath = FileUtils.relativePath(temp.getPath(), VanvConfig.getProfile());
-            return VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX + relativePath;
+            return VanvConfig.getHttpPre() + relativePath;
         } catch (IOException e) {
-            throw new CustomI18nException("upload.file.error", e);
+            throw new CustomI18nException("io.output.error", e);
         }
+    }
+
+    @SuccessHandle
+    @PostMapping("image/compress")
+    public Object compress(@RequestBody JSONObject data) {
+        String src = data.getString("str");
+        Pattern pattern = Pattern.compile("(?<=data:image/)\\w+");
+        Matcher matcher = pattern.matcher(src);
+        String format = "png";
+        if (matcher.find()) {
+            format = matcher.group();
+        }
+        BufferedImage image = ImageUtils.readImageSrc(src, data.getInteger("max"));
+        return image == null ? "#" : ImgUtil.toBase64DataUri(image, format);
     }
 
     /**
@@ -122,20 +135,20 @@ public class EptSysController {
 
     private EptSaas saasCheck(String sid, String uid, String tSign, long timestamp) {
         if (System.currentTimeMillis() - 15 * 60 * 1000 > timestamp) {
-            throw new CustomException("AUTH ERROR: SING_EX");
+            throw new CustomI18nException("sys.sign.expire");
         }
         EptSaas saas = iEptSaasService.lambdaQuery().eq(EptSaas::getSid, sid).one();
         if (saas == null) {
-            throw new CustomException("AUTH ERROR: NOT FOUND");
+            throw new CustomI18nException("sys.sign.sid.not.found");
         }
         String sign;
         try {
             sign = StrUtils.sign(sid, saas.getEncrypt(), uid, timestamp);
         } catch (NoSuchAlgorithmException e) {
-            throw new CustomException("AUTH ERROR: SIGN_CR");
+            throw new CustomI18nException("sys.sign.operate.error");
         }
         if (!sign.equals(tSign)) {
-            throw new CustomException("AUTH ERROR: SIGN_EQ");
+            throw new CustomI18nException("sys.sign.diff");
         }
         return saas;
     }
@@ -147,22 +160,23 @@ public class EptSysController {
     @PostMapping("register")
     public Object register(@RequestBody @Valid EptSaasMapVo param) {
         if (param == null || StringUtils.isAnyBlank(param.getSid(), param.getUid(), param.getSign())) {
-            throw new CustomException("登记失败[sid/uid/sign NULL]");
+            throw new CustomI18nException("saas.register.param");
         }
+
         String sid = param.getSid();
         String uid = param.getUid();
         EptSaas saas = saasCheck(sid, uid, param.getSign(), param.getTimestamp());
 
         if (iEptSaasMapService.lambdaQuery().eq(EptSaasMap::getStatus, "1").eq(EptSaasMap::getUid, uid).count() > 0) {
-            return "来自[" + saas.getPlatform() + "] 的 [" + uid + "]审核中...";
+            return MessageUtils.message("saas.register.examine", saas.getPlatform(), param.getUid());
         }
 
         EptSaasMap platform = CglibBeanCopierUtils.copyProperties(param, EptSaasMap.class);
         platform.setPlatform(saas.getPlatform());
         if (iEptSaasMapService.save(platform)) {
-            return "来自[" + saas.getPlatform() + "] 的 [" + param.getUid() + "]登记成功";
+            return MessageUtils.message("saas.register", saas.getPlatform(), param.getUid());
         }
-        throw new CustomException("来自[" + saas.getPlatform() + "] 的 [" + param.getUid() + "]登记失败");
+        throw new CustomI18nException("saas.register.no", saas.getPlatform(), param.getUid());
     }
 
     /**
@@ -172,7 +186,7 @@ public class EptSysController {
     @PostMapping("token")
     public Object token(@RequestBody @Valid EptSaasMapVo param) {
         if (param == null || StringUtils.isAnyBlank(param.getSid(), param.getUid(), param.getSign())) {
-            throw new CustomException("认证失败[sid/uid/sign NULL]");
+            throw new CustomI18nException("saas.auth.param");
         }
         String sid = param.getSid();
         String uid = param.getUid();
@@ -180,11 +194,11 @@ public class EptSysController {
 
         Long userId = iEptSaasMapService.lambdaQuery().select(EptSaasMap::getUserId).eq(EptSaasMap::getUid, uid).oneOpt().map(EptSaasMap::getUserId).orElse(null);
         if (userId == null) {
-            throw new CustomException("没有找到与[" + uid + "]关联的账户");
+            throw new CustomI18nException("saas.auth.relation.no", uid);
         }
         SysUser sysUser = iSysUserService.getById(userId);
         if (sysUser == null) {
-            throw new CustomException("没有找到与[" + uid + "]关联的用户的信息");
+            throw new CustomI18nException("saas.auth.relation.data", uid);
         }
         Authentication authentication = manager.authenticate(new UsernamePasswordAuthenticationToken(sysUser.getUserName(), sysUser.getUserName()));
         return tokenService.createToken((LoginUser) authentication.getPrincipal(), 24 * 60);
@@ -197,7 +211,7 @@ public class EptSysController {
     @PostMapping("rToken")
     public Object rToken(@RequestBody @Valid EptSaasMapVo param) {
         if (param == null || StringUtils.isAnyBlank(param.getSid(), param.getUid(), param.getSign())) {
-            throw new CustomException("认证失败[sid/uid/sign NULL]");
+            throw new CustomI18nException("saas.auth.param");
         }
         String sid = param.getSid();
         String uid = param.getUid();
@@ -205,11 +219,11 @@ public class EptSysController {
 
         Long userId = iEptSaasMapService.lambdaQuery().select(EptSaasMap::getUserId).eq(EptSaasMap::getUid, uid).oneOpt().map(EptSaasMap::getUserId).orElse(null);
         if (userId == null) {
-            throw new CustomException("没有找到与[" + uid + "]关联的账户");
+            throw new CustomI18nException("saas.auth.relation.no", uid);
         }
         SysUser sysUser = iSysUserService.getById(userId);
         if (sysUser == null) {
-            throw new CustomException("没有找到与[" + uid + "]关联的用户的信息");
+            throw new CustomI18nException("saas.auth.relation.data", uid);
         }
         // 续期一天
         tokenService.refreshToken(tokenService.getLoginUser(ServletUtils.getRequest()), 24 * 60);
@@ -221,42 +235,70 @@ public class EptSysController {
      * 首页统计
      */
     @SuccessHandle
-    @GetMapping("state")
-    public Object homeState() {
-        return homeService.homeState();
+    @GetMapping({"state", "state/{type}"})
+    public Object homeState(@PathVariable(required = false, value = "type") String type) {
+        final Set<String> strings = new HashSet<>();
+        strings.add("0");
+        strings.add("1");
+        strings.add("2");
+        return homeService.homeState(strings.contains(type) ? type : "0");
     }
 
     /**
-     * @param keyword 键
+     * 字体列表
      */
     @SuccessHandle
-    @GetMapping("redis")
-    public Object getRedis(String keyword) {
-        if (StringUtils.isBlank(keyword)) return "";
-        String value = redisCacheService.getObjectCache(RedisKey.CLIENT_REDIS + keyword);
-        return value == null ? "" : value;
+    @GetMapping("fonts")
+    public Object getFonts() {
+        File dir = new File(VanvConfig.getFonts());
+        if (!dir.exists()) {
+            return "[]";
+        }
+        File[] files = dir.listFiles();
+        if (files == null) {
+            return "[]";
+        }
+        List<Map<String, String>> list = new ArrayList<>();
+        String str = VanvConfig.getHttpPre() + "/fonts/";
+        Map<String, String> mFontsFile = ImageUtils.mFontsFile;
+        for (Map.Entry<String, Font> entry : ImageUtils.mFonts.entrySet()) {
+            Map<String, String> obj = new HashMap<>();
+            Font value = entry.getValue();
+            obj.put("label", value.getFamily());
+            obj.put("value", value.getFontName());
+            obj.put("url", str + mFontsFile.get(entry.getKey()));
+
+            list.add(obj);
+        }
+        return list;
+    }
+
+    @SuccessHandle
+    @GetMapping("redirect")
+    public Object redirect() {
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        return "http://sunlux.cn/#/login?token=" + tokenService.createToken(loginUser);
     }
 
     /**
-     * @param keyword 键
+     * 设置用户语言
+     *
+     * @param param 语言
      */
     @SuccessHandle
-    @GetMapping("redis/{keyword}")
-    public Object delRedis(@PathVariable("keyword") String keyword) {
-        if (StringUtils.isBlank(keyword)) return false;
-        redisCacheService.deleteObject(RedisKey.CLIENT_REDIS + keyword);
-        return true;
-    }
+    @GetMapping("lang/{param}")
+    public Object setUserLang(@PathVariable("param") String param) {
+        String lang = Optional.ofNullable(param).orElse("en");
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        SysUser user = loginUser.getUser();
+        LambdaUpdateChainWrapper<SysUser> wrapper = iSysUserService.lambdaUpdate().set(SysUser::getLang, lang).eq(SysUser::getUserId, user.getUserId());
+        boolean update = wrapper.update();
+        if (update) {
+            user.setLang(lang);
+            loginUser.setUser(user);
 
-    /**
-     * @param object 内容
-     */
-    @SuccessHandle
-    @PostMapping("redis")
-    public Object setRedis(@RequestBody JSONObject object) {
-        String keyword = object.getString("keyword");
-        if (StringUtils.isBlank(keyword)) return false;
-        redisCacheService.setObjectCache(RedisKey.CLIENT_REDIS + keyword, object.getString("content"));
-        return true;
+            tokenService.refreshToken(loginUser);
+        }
+        return update;
     }
 }

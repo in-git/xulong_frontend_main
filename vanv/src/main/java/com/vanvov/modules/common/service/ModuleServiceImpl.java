@@ -2,23 +2,25 @@ package com.vanvov.modules.common.service;
 
 import cn.hutool.core.util.ReflectUtil;
 import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
-import com.vanvov.common.exception.CustomException;
+import com.vanvov.common.enums.TriggerType;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
-import com.vanvov.modules.common.domain.*;
+import com.vanvov.modules.common.domain.EptAttribute;
+import com.vanvov.modules.common.domain.EptCanvas;
+import com.vanvov.modules.common.domain.EptTemplateBytes;
+import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.GoodsUtils;
@@ -43,7 +45,6 @@ import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
 import javax.validation.constraints.NotNull;
@@ -51,7 +52,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.math.RoundingMode;
 import java.util.List;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -92,8 +93,6 @@ public class ModuleServiceImpl implements IModuleService {
 
     private final GoodsUtils goodsUtils;
 
-    public final RedisTemplate redisTemplate;
-
     /**
      * @param resolutionId 尺寸ID
      * @return 价签下发旋转的角度
@@ -110,19 +109,27 @@ public class ModuleServiceImpl implements IModuleService {
      * @param id 模板ID
      */
     @Override
-    public EptTemplateJson readCacheTemplate(Serializable id) {
-        String key = RedisKey.TEMPLATE_CACHE + id;
-        JSONObject object = redisCacheService.getObjectCache(key);
-        if (object == null) {
+    public EptTemplateJson readCacheTemplate(Long id) {
+        String str = redisCacheService.getHashMap(RedisKey.TEMPLATE_CACHE, String.valueOf(id));
+        if (str == null || str.length() == 0) {
             EptTemplate value = templateMapper.selectById(id);
-            String str = Optional.ofNullable(value).map(EptTemplate::getTemplateData).filter(JSON::isValidObject).orElse("{}");
-            object = JSON.parseObject(str);
-            if (object.size() == 0) {
-                throw new CustomException("not found template [" + id + "] data");
-            }
-            redisCacheService.setObjectCache(key, object);
+            str = Optional.ofNullable(value).map(EptTemplate::getTemplateData).filter(JSON::isValidObject).orElse(null);
+            if (str == null) throw new CustomI18nException("template.data.not.found", id);
+            writeCacheTemplate(id, str);
         }
-        return object.toJavaObject(EptTemplateJson.class);
+        // TODO
+        str = str.replace("templateResolution", "resolutionId");
+        return JSON.parseObject(str, EptTemplateJson.class);
+    }
+
+    @Override
+    public void writeCacheTemplate(Long id, String data) {
+        redisCacheService.setHashMap(RedisKey.TEMPLATE_CACHE, String.valueOf(id), data);
+    }
+
+    @Override
+    public int deleteCacheTemplate(Long[] serializables) {
+        return redisCacheService.removeHashMap(RedisKey.TEMPLATE_CACHE, Arrays.stream(serializables).map(String::valueOf).toArray(Object[]::new));
     }
 
     /**
@@ -131,7 +138,7 @@ public class ModuleServiceImpl implements IModuleService {
      * @param photo 下发图片
      */
     @Override
-    public void rQueue(EptPriceTag t, Map<String, Object> goods, String photo) {
+    public void rQueue(EptPriceTag t, Map<String, Object> goods, TriggerType triggerType, String photo) {
         // 更新价签
         if (/*true || */priceTagMapper.updateById(t) == 0) {
             log.error("TEMPLATE RENDER: [{}] 更新失败", t.getTagCode());
@@ -163,7 +170,12 @@ public class ModuleServiceImpl implements IModuleService {
         // 下发基站
         queue.setStationNum(num);
         // 下发尺寸
-        queue.setResolutionId(t.getTagResolution());
+        queue.setResolutionId(t.getResolutionId());
+        // 下发时间
+        queue.setSendTime(new Date());
+        // 下发类型
+        queue.setTriggerType(triggerType);
+
         if (!queueService.save(queue)) {
             log.error("价签刷新下发任务存储失败 {} : {}", t.getTagCode(), goods.get("goodsName"));
             return;
@@ -186,31 +198,32 @@ public class ModuleServiceImpl implements IModuleService {
         // 发送标识
         topic.setStatus((byte) 0);
 
-        redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + queueId, topic, 1, TimeUnit.HOURS);
+        redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + queueId, topic, 30, TimeUnit.MINUTES);
 
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
         wrapper.select(EptPriceTag::getTagId).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).eq(EptPriceTag::getTagId, t.getTagId());
         // 判断价签是否在线
         if (priceTagMapper.selectCount(wrapper) > 0) {
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
-                // FIXME
-                redisTemplate.opsForSet().add("SRV_SEND", topic.getQueueId());
                 // 设置状态为更新中
-                queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getStatus, QueueStatus.SENDING).eq(EptSendQueue::getQueueId, queueId).update();
+                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).eq(EptSendQueue::getQueueId, queueId).update();
                 log.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
-                String tagCode = topic.getTagCode();
 
-                if (redisCacheService.increment(RedisKey.TAG_COUNT + tagCode)) {
-                    log.info("[TASK] 价签:{} 下发次数加入redis统计", tagCode);
-                }
+                String sn = topic.getTagCode() + "_" + topic.getPacketSn();
+                // 价签映射队列
+                redisCacheService.setExpireObjectCache(RedisKey.TAG_QUEUE + sn, topic.getQueueId(), 30, TimeUnit.MINUTES);
+                // 队列映射价签
+                redisCacheService.setExpireObjectCache(RedisKey.QUEUE_TAG + topic.getQueueId(), queue.getTagCode(), 30, TimeUnit.MINUTES);
+                // 下发次数
+                redisCacheService.increment(RedisKey.TAG_COUNT_SVR + topic.getTagCode(), 1, 1);
             } else {
                 // 消息发送失败
-                queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, queueId).update();
+                queueService.lambdaUpdate().set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, queueId).update();
                 log.error("[TASK] 价签刷新下发失败: {}", topic);
             }
         } else {
             // 价签不在线
-            queueService.lambdaUpdate().set(EptSendQueue::getSendTime, LocalDateTime.now()).set(EptSendQueue::getErr, QueueError.OFFLINE).eq(EptSendQueue::getQueueId, queueId).update();
+            queueService.lambdaUpdate().set(EptSendQueue::getErr, QueueError.OFFLINE).eq(EptSendQueue::getQueueId, queueId).update();
             log.error("[TASK] 价签不在线: {}", t.getTagCode());
         }
     }
@@ -231,23 +244,17 @@ public class ModuleServiceImpl implements IModuleService {
                 case "d-barcode":
                     Object barCode = obj.get("barCode");
                     if (barCode == null || "".equals(barCode)) {
+                        attribute.setText(null);
                         continue;
                     }
-                    //noinspection deprecation
-                    EptBarCode eptBarCode = attribute.getBarCode();
-                    eptBarCode.setBarText(null);
-                    attribute.setBarCode(eptBarCode);
                     attribute.setText((String) barCode);
                     break;
                 case "d-qrcode":
                     Object qrcodeUrl = obj.get("qrcodeUrl");
                     if (qrcodeUrl == null || "".equals(qrcodeUrl)) {
+                        attribute.setText(null);
                         continue;
                     }
-                    //noinspection deprecation
-                    EptQrCode qrCode = attribute.getQrCode();
-                    qrCode.setContext(null);
-                    attribute.setQrCode(qrCode);
                     attribute.setText((String) qrcodeUrl);
                     break;
                 case "d-image":
@@ -267,12 +274,13 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     /**
-     * @param bytes 模版数据
-     * @param color 颜色
-     * @param func  消费端
+     * @param bgColor 画布背景色
+     * @param bytes   模版数据
+     * @param color   颜色
+     * @param func    消费端
      */
     @Override
-    public void mixRGBPixels(List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<BufferedImage[]> func) {
+    public void mixRGBPixels(String bgColor, List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<BufferedImage[]> func) {
         if (bytes == null || bytes.size() == 0) {
             return;
         }
@@ -283,17 +291,22 @@ public class ModuleServiceImpl implements IModuleService {
         // 查找色
         final ShakeRGB.RGBTriple[] triples = new ShakeRGB.RGBTriple[]{new ShakeRGB.RGBTriple(0, 0, 0), new ShakeRGB.RGBTriple(255, (shakeColor.ordinal() == 1) ? 0 : 255, 0), new ShakeRGB.RGBTriple(255, 255, 255)};
         // 白色
-        final int white = (255 << 24) + (244 << 16) + (255 << 8) + 255;
+        final int white = (255 << 24) + (255 << 16) + (255 << 8) + 255;
         // 黑色
         final int black = 255 << 24;
-        // 红色
-        final int red = (255 << 24) + (255 << 16);
+
         // 效果图
         BufferedImage[] cache = new BufferedImage[3];
-        cache[0] = ImageUtils.createWhiteBufferImage(width, height);
+        cache[0] = ImageUtils.defaultBufferImage(width, height, ImageUtils.str2color(bgColor));
         // 画布
         for (int i = 1; i < cache.length; i++) {
-            cache[i] = ImageUtils.createWhiteBufferImage(rotate ? height : width, rotate ? width : height, BufferedImage.TYPE_BYTE_BINARY);
+            Color bgColour = null;
+            if (i == 1 && "black".equalsIgnoreCase(bgColor)) {
+                bgColour = Color.BLACK;
+            } else if (i == 2 && "red".equalsIgnoreCase(bgColor)) {
+                bgColour = Color.RED;
+            }
+            cache[i] = ImageUtils.createBufferImage(rotate ? height : width, rotate ? width : height, BufferedImage.TYPE_BYTE_BINARY, bgColour == null ? Color.WHITE : bgColour);
         }
         bytes.stream().sorted(Comparator.comparingInt(EptTemplateBytes::getZ)).forEach(t -> {
             BufferedImage buffer = t.getBuffer();
@@ -319,24 +332,25 @@ public class ModuleServiceImpl implements IModuleService {
                     // 坐标偏移量
                     int offsetX_0 = (x + i);
                     int offsetY_0 = (y + j);
-
-                    int offsetX = rotate ? (y + j) : (x + i);
-                    int offsetY = rotate ? (width - i - 1 - x) : (y + j);
-                    // 效果图
-                    if (offsetX_0 < width && offsetY_0 < height) {
+                    // 预览效果
+                    if (offsetX_0 < width && offsetY_0 < height && offsetX_0 > 0 && offsetY_0 > 0) {
                         if (near == 0) {
                             cache[0].setRGB(offsetX_0, offsetY_0, black);// 提取黑色
                         } else if (near == 1) {
-                            cache[0].setRGB(offsetX_0, offsetY_0, red);// 提取红色/黄色
+                            cache[0].setRGB(offsetX_0, offsetY_0, rgb);// 保持颜色
                         } else {
                             cache[0].setRGB(offsetX_0, offsetY_0, white);
                         }
                     }
-                    // 下发图
+                    int offsetX = rotate ? (y + j) : (x + i);
+                    int offsetY = rotate ? (width - x - i) : (y + j);
+                    // 二值化效果
                     for (int index = 1; index < cache.length; index++) {
-                        if (offsetX >= cache[index].getWidth() || offsetY >= cache[index].getHeight()) continue;
+                        if (offsetX >= cache[index].getWidth() || offsetY >= cache[index].getHeight() || offsetX < 0 || offsetY < 0) {
+                            continue;
+                        }
                         if (index == 1 && near == 0) {
-                            cache[index].setRGB(offsetX, offsetY, rgb);// 黑色
+                            cache[index].setRGB(offsetX, offsetY, black);// 黑色
                         } else if (index == 1) {
                             cache[index].setRGB(offsetX, offsetY, white);// 白色
                         } else {
@@ -363,11 +377,10 @@ public class ModuleServiceImpl implements IModuleService {
         // 查找色
         final ShakeRGB.RGBTriple[] triples = new ShakeRGB.RGBTriple[]{new ShakeRGB.RGBTriple(0, 0, 0), new ShakeRGB.RGBTriple(255, (shakeColor.ordinal() == 1) ? 0 : 255, 0), new ShakeRGB.RGBTriple(255, 255, 255)};
         // 白色
-        final int white = (255 << 24) + (244 << 16) + (255 << 8) + 255;
+        final int white = (255 << 24) + (255 << 16) + (255 << 8) + 255;
         // 黑色
         final int black = 255 << 24;
-        // 红色
-        final int red = (255 << 24) + (255 << 16);
+
         for (EptTemplateBytes t : bytes.stream().sorted(Comparator.comparingInt(EptTemplateBytes::getZ)).toArray(EptTemplateBytes[]::new)) {
             BufferedImage buffer = t.getBuffer();
             int tWidth = buffer.getWidth();
@@ -395,7 +408,7 @@ public class ModuleServiceImpl implements IModuleService {
                     if (near == 0) {
                         cache.setRGB(offsetX, offsetY, black);// 提取黑色
                     } else if (near == 1) {
-                        cache.setRGB(offsetX, offsetY, red);// 提取红色/黄色
+                        cache.setRGB(offsetX, offsetY, rgb);// 提取红色/黄色
                     } else {
                         cache.setRGB(offsetX, offsetY, white);
                     }
@@ -429,7 +442,7 @@ public class ModuleServiceImpl implements IModuleService {
     @Override
     public List<EptPriceTag> relationTagList(SFunction<EptPriceTag, ?> column, Object val) {
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getTagResolution, EptPriceTag::getNLast).eq(column, val);
+        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast).eq(column, val);
         List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
         return tags == null ? new ArrayList<>() : tags;
     }
@@ -438,7 +451,7 @@ public class ModuleServiceImpl implements IModuleService {
      * @param tags 价签列表
      */
     @Override
-    public Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags) {
+    public Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags, Map<String, String> fields) {
         if (tags == null || tags.size() == 0) return new HashMap<>();
         // 查询商品
         Long[] gList = tags.stream().map(EptPriceTag::getGoodsId).filter(Objects::nonNull).toArray(Long[]::new);
@@ -471,8 +484,18 @@ public class ModuleServiceImpl implements IModuleService {
             for (String t : strings) {
                 // 方法名
                 String method = String.format("get%s%s", t.toUpperCase().charAt(0), t.substring(1));
+                // 值
+                Object value = ReflectUtil.invoke(eptGoods, method);
                 // 赋值
-                obj.put(t, ReflectUtil.invoke(eptGoods, method));
+                if (fields.containsKey(t) && StrUtils.isFloat(value)) {
+                    if ("1.00".equals(value)) {
+                        obj.put(t, value);
+                    } else {
+                        obj.put(t, new BigDecimal(value.toString()).multiply(new BigDecimal(fields.get(t))).setScale(2, RoundingMode.UP));
+                    }
+                } else {
+                    obj.put(t, value);
+                }
             }
             Map<Long, String> eptGoodsExpands = mExpands.get(eptGoods.getGoodsId());
             // 此商品扩展属性有值
@@ -492,13 +515,14 @@ public class ModuleServiceImpl implements IModuleService {
      * @param jo 模版
      */
     @Override
-    public <T> T render(@NotNull(message = "Template not be null") EptTemplateJson jo, Function<BufferedImage, T> func) {
+    public <T> T render(@NotNull(message = "template.data.empty") EptTemplateJson jo, Function<BufferedImage, T> func) {
         // 画板属性
         if (jo.getStage() == null) {
-            throw new CustomException("Template config not be null");
+            throw new CustomI18nException("template.config.empty");
         }
         EptCanvas stage = jo.getStage();
-        BufferedImage cache = ImageUtils.createAlphaBufferImage(stage.getWidth(), stage.getHeight());
+        String bg = Optional.ofNullable(stage.getBackgroundColor()).filter(t -> !"transparent".equals(t)).orElse("white");
+        BufferedImage cache = ImageUtils.defaultBufferImage(stage.getWidth(), stage.getHeight(), ImageUtils.str2color(bg));
         // 渲染颜色模式
         boolean mode = resolutionService.lambdaQuery().select(EptResolution::getMode).eq(EptResolution::getResolutionId, stage.getResolutionId()).oneOpt().map(t -> "0".equals(t.getMode())).orElse(false);
         // 有效组件
@@ -520,7 +544,7 @@ public class ModuleServiceImpl implements IModuleService {
             }
         } catch (WriterException e) {
             log.error("RENDER", e);
-            throw new CustomException("Template render error! Please contact Administrators!");
+            throw new CustomI18nException("template.render.error");
         }
         return func.apply(cache);
     }
@@ -531,7 +555,7 @@ public class ModuleServiceImpl implements IModuleService {
      */
     @SneakyThrows
     @Override
-    public void renderTemplate(Long id, List<EptPriceTag> tags) {
+    public void renderTemplate(Long id, List<EptPriceTag> tags, final Map<String, String> fields, TriggerType triggerType) {
         if (tags.size() == 0) {
             log.info("未绑定任何价签：{}", id);
             return;
@@ -541,6 +565,8 @@ public class ModuleServiceImpl implements IModuleService {
 
         EptTemplateJson jo = readCacheTemplate(id);
         EptCanvas stage = jo.getStage();
+        String bg = Optional.ofNullable(stage.getBackgroundColor()).filter(t -> !"transparent".equals(t)).orElse("white");
+        final Color bgColor = ImageUtils.str2color(bg);
         // 渲染颜色模式
         boolean mode = resolutionService.lambdaQuery().select(EptResolution::getMode).eq(EptResolution::getResolutionId, stage.getResolutionId()).oneOpt().map(t -> "0".equals(t.getMode())).orElse(false);
         // 有效组件
@@ -549,23 +575,13 @@ public class ModuleServiceImpl implements IModuleService {
             log.warn("模版中没有有效的组件: {}", jo);
             return;
         }
-        Map<Long, Map<String, Object>> mGoods = relationGoodsList(tags);
+        Map<Long, Map<String, Object>> mGoods = relationGoodsList(tags, fields == null ? new HashMap<>() : fields);
         // 公共组件
         List<EptAttribute> attributes = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
         List<EptTemplateBytes> bytes = ImageDrawUtils.drawElements(attributes, 1920, stage.getDeviceColor());
         // 前置URL
-        final String pre = VanvConfig.getHttpPreURL() + Constants.RESOURCE_PREFIX;
+        final String httpPre = VanvConfig.getHttpPre();
         if (mode) {
-            // TODO
-            // 已推送数量
-            long srv = redisTemplate.opsForSet().size("SRV_SEND");
-            // 成功更新数量
-            int recv = Optional.ofNullable(redisTemplate.opsForValue().get("RECV")).map(t -> (int) t).orElse(0);
-            log.error("ESL TIME:{} SEND:{} RECV: {}", sec, srv, recv);
-            // 初始化
-            redisTemplate.delete("SRV_SEND");
-            redisTemplate.delete("RECV");
-
             // 缓存相同的渲染结果
             ConcurrentHashMap<Long, BufferedImage[]> buffer = new ConcurrentHashMap<>();
             // 旋转
@@ -582,7 +598,7 @@ public class ModuleServiceImpl implements IModuleService {
                         List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributeList, 1920, stage.getDeviceColor());
                         templateBytes.addAll(bytes);
 
-                        mixRGBPixels(templateBytes, stage.getDeviceColor(), degree, stage.getWidth(), stage.getHeight(), t1 -> buffer.put(key, t1));
+                        mixRGBPixels(bg, templateBytes, stage.getDeviceColor(), degree, stage.getWidth(), stage.getHeight(), t1 -> buffer.put(key, t1));
                     } catch (WriterException e) {
                         log.error("TEMPLATE RENDER MIX_RGB ERROR:", e);
                         return;
@@ -593,18 +609,18 @@ public class ModuleServiceImpl implements IModuleService {
                     log.warn("TEMPLATE RENDER MIX_RGB EMPTY {}", stage.getName());
                     return;
                 }
-
-                t.setImgSrc(pre + FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t.getTagId(), ImageDrawUtils.IMAGE_FORMAT, images[0], VanvConfig.getProfile()));
+                // FIXME 移除价签图片前缀
+                t.setImgSrc(FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t.getTagId(), ImageDrawUtils.IMAGE_FORMAT, images[0], VanvConfig.getProfile()));
                 StringBuilder builder = new StringBuilder();
                 for (int i = 1; i < images.length; i++) {
                     String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), String.format("%s_%d", t.getTagId(), i), ImageDrawUtils.IMAGE_FORMAT, images[i], VanvConfig.getProfile());
-                    builder.append(pre).append(str);
+                    builder.append(httpPre).append(str);
                     if (i < images.length - 1) {
                         builder.append("#");
                     }
                 }
                 log.info("{} => {} MIX_渲染耗时:{}ms", jo.getStage().getName(), t.getTagCode(), (System.currentTimeMillis() - sec1));
-                rQueue(t, obj, builder.toString());
+                rQueue(t, obj, triggerType, builder.toString());
             });
         } else {
             // 缓存相同的渲染结果
@@ -621,7 +637,7 @@ public class ModuleServiceImpl implements IModuleService {
                     try {
                         List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributeList, 1920, stage.getDeviceColor());
                         templateBytes.addAll(bytes);
-                        BufferedImage cache = ImageUtils.createWhiteBufferImage(stage.getWidth(), stage.getHeight());
+                        BufferedImage cache = ImageUtils.defaultBufferImage(stage.getWidth(), stage.getHeight(), bgColor);
                         RGB(templateBytes, cache);
                         buffer.put(key, cache);
                     } catch (WriterException e) {
@@ -630,9 +646,9 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                 }
                 String imgSrc = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t.getTagId(), ImageDrawUtils.IMAGE_JPEG_FORMAT, buffer.get(key), VanvConfig.getProfile());
-                t.setImgSrc(pre + imgSrc);
+                t.setImgSrc(httpPre + imgSrc);
                 log.info("{} => {} RGB_渲染耗时:{}ms", jo.getStage().getName(), t.getTagCode(), (System.currentTimeMillis() - sec1));
-                rQueue(t, obj, null);
+                rQueue(t, obj, triggerType, null);
             });
         }
         log.info("{} => {} T渲染耗时:{}ms", jo.getStage().getName(), tags.size(), (System.currentTimeMillis() - sec));
@@ -642,22 +658,22 @@ public class ModuleServiceImpl implements IModuleService {
      * @param id 价签ID
      */
     @Override
-    public void renderBachBind(Long... id) {
-        if (id == null) {
+    public void renderBachBind(final Map<String, String> fields, TriggerType triggerType, Long... id) {
+        if (id == null || id.length == 0) {
             log.warn("BIND RENDER ERROR，NOT ANY ID NEED RENDER.");
             return;
         }
         // 延迟500ms执行
         executorService.schedule(() -> {
             LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getTagResolution, EptPriceTag::getNLast).eq(id.length == 1, EptPriceTag::getTagId, id[0]).in(id.length > 1, EptPriceTag::getTagId, Arrays.asList(id));
+            wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast).isNotNull(EptPriceTag::getTemplateId).eq(id.length == 1, EptPriceTag::getTagId, id[0]).in(id.length > 1, EptPriceTag::getTagId, Arrays.asList(id));
             List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
             if (tags == null || tags.size() == 0) {
                 log.warn("BIND RENDER ERROR，NOT FOUND TEMPLATE");
                 return;
             }
             // 并行渲染
-            tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId)).entrySet().parallelStream().forEach(t -> renderTemplate(t.getKey(), t.getValue()));
+            tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId)).entrySet().parallelStream().forEach(t -> renderTemplate(t.getKey(), t.getValue(), fields, triggerType));
         }, 500, TimeUnit.MILLISECONDS);
     }
 }

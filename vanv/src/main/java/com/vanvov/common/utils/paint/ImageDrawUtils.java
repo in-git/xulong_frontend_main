@@ -2,7 +2,6 @@ package com.vanvov.common.utils.paint;
 
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.exception.CustomException;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateBytes;
 import com.vanvov.modules.common.utils.FileUtils;
@@ -184,33 +183,30 @@ public final class ImageDrawUtils {
             }
             // 图片
             if ("image".equalsIgnoreCase(type) || "d-image".equalsIgnoreCase(type)) {
-                try {
-                    BufferedImage image = ImageUtils.readImageSrc(attribute.getImg(), maxSize);
-                    if (image != null) {
-                        long t1 = System.currentTimeMillis();
-                        // 缩放
-                        image = ImageUtils.imageScale(image, attribute.getWidth(), attribute.getHeight());
-                        // 静态图保持原图
-                        if (!attribute.isKeep() && "image".equalsIgnoreCase(type)) {
-                            eptTemplateBytes.add(new EptTemplateBytes(attribute, image));
-                            log.info("耗时:{}ms w:{} h:{}", System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
+
+                BufferedImage image = ImageUtils.readImageSrc(attribute.getImg(), maxSize);
+                if (image != null) {
+                    long t1 = System.currentTimeMillis();
+                    // 缩放
+                    image = ImageUtils.imageScale(image, attribute.getWidth(), attribute.getHeight());
+                    // 静态图保持原图
+                    if (!attribute.isKeep() && "image".equalsIgnoreCase(type)) {
+                        eptTemplateBytes.add(new EptTemplateBytes(attribute, image));
+                        log.info("耗时:{}ms w:{} h:{}", System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
+                    } else {
+                        // 计算“纯色”比例,再抖动
+                        float ratio = colorRatio(image);
+                        if (ratio < 0.65f) {
+                            BufferedImage cache = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
+                            ShakeRGB.ShakeColor color = ShakeRGB.findShakeColor(deviceColor);
+                            ShakeRGB.floydSteinberg(image, cache, color);
+                            eptTemplateBytes.add(new EptTemplateBytes(attribute, cache));
+                            log.info("ratio {} 抖动耗时:{}ms w:{} h:{}", ratio, System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
                         } else {
-                            // 计算“纯色”比例,再抖动
-                            float ratio = colorRatio(image);
-                            if (ratio < 0.65f) {
-                                BufferedImage cache = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
-                                ShakeRGB.ShakeColor color = ShakeRGB.findShakeColor(deviceColor);
-                                ShakeRGB.floydSteinberg(image, cache, color);
-                                eptTemplateBytes.add(new EptTemplateBytes(attribute, cache));
-                                log.info("ratio {} 抖动耗时:{}ms w:{} h:{}", ratio, System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
-                            } else {
-                                eptTemplateBytes.add(new EptTemplateBytes(attribute, image));
-                                log.info("ratio {} 耗时:{}ms w:{} h:{}", ratio, System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
-                            }
+                            eptTemplateBytes.add(new EptTemplateBytes(attribute, image));
+                            log.info("ratio {} 耗时:{}ms w:{} h:{}", ratio, System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
                         }
                     }
-                } catch (CustomException e) {
-                    log.error("READ IMAGE:", e);
                 }
             }
         }

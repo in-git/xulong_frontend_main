@@ -37,7 +37,7 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
      */
     @ExcelIgnore
     @ApiModelProperty("商户UID")
-    @Pattern(regexp = "^\\w{32}$", message = "uid incorrect format! (eg: 6619b5d676ab4b63aed48856d6a10878)!")
+    @Pattern(regexp = "^\\w{32}$", message = "saas.sid.invalid")
     private String uid;
 
     /**
@@ -46,14 +46,14 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
     @ApiModelProperty("总商户UID")
     @FieldExecuteAttr
     @ExcelProperty("总商户UID")
-    @Pattern(regexp = "^\\w{32}$", message = "parent uid incorrect format! (eg: 6619b5d676ab4b63aed48856d6a10878)!")
+    @Pattern(regexp = "^\\w{32}$", message = "saas.parent.invalid")
     private String parentUid;
 
     /**
      * 平台标识
      */
     @ApiModelProperty("平台标识")
-    @FieldExecuteAttr(required = "平台标识不能为空")
+    @FieldExecuteAttr(required = "Platform not be null")
     @ExcelProperty("平台标识")
     private String platform;
 
@@ -101,7 +101,6 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
      * 状态 (0已注册 1审核中 2已注销)
      */
     @ApiModelProperty("状态 (0已注册 1审核中 2已注销)")
-    @FieldExecuteAttr(required = "状态 不能为空")
     @ExcelProperty("状态 (0已注册 1审核中 2已注销)")
     private String status;
 

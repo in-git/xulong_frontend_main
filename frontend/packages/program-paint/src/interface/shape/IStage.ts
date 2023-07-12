@@ -69,7 +69,7 @@ export interface IStage {
   /* 模板名 */
   name: string;
   /* 价签尺寸ID */
-  templateResolution: string;
+  resolutionId: string;
   /* 如果存服务器上加载,则会填写这个字段 */
   templateId: string;
   /* 模板颜色，需要删除 */
@@ -78,4 +78,6 @@ export interface IStage {
   goodsId: string;
   /* 屏幕类型 */
   type: 0 | 1;
+  /* 是否显示虚线 */
+  showOutline: boolean;
 }

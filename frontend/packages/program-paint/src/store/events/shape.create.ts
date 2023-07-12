@@ -5,7 +5,7 @@ import { stageConfig } from "../../data/bus/stage";
 import { nanoid } from "nanoid";
 import { addShape, getMaxIndex } from "./shape.actions";
 import { IType } from "@/interface/shape/IStage";
-import { getTextDomRect, getTextStyle } from "@/utils/dom.utils";
+import { getTextDomRect } from "@/utils/dom.utils";
 import { previewBarCode, previewQrCode } from "@/api/service/utils";
 import { DQrcode, Qrcode } from "@/types/Qrcode";
 import { Barcode } from "@/types/Barcode";

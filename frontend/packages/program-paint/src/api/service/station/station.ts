@@ -41,6 +41,15 @@ export function updateStation(data:Station) {
     data,
   });
 }
+
+/* 更新硬件 */
+export function upgradeStation(data:any) {
+  return http.request({
+    url: "/station/station/upgrade",
+    method: "post",
+    data,
+  });
+}
 /* 查询基站下的所有列表 */
 export function manageList(query:IQueryParams) {
   return http.request({

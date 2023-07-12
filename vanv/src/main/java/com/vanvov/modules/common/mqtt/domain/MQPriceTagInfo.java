@@ -1,5 +1,6 @@
 package com.vanvov.modules.common.mqtt.domain;
 
+import com.vanvov.modules.common.utils.StrUtils;
 import lombok.*;
 
 import java.util.List;
@@ -37,7 +38,7 @@ public class MQPriceTagInfo extends MQBody {
         /**
          * 信号强度
          */
-        private Integer rssi;
+        private byte rssi;
         /**
          * 下发队列任务执行流水号(+1)
          */
@@ -49,23 +50,28 @@ public class MQPriceTagInfo extends MQBody {
          * 3 屏参数（尺寸+IC+颜色+温度）
          * 4 硬件参数（IC+NFC+灯颜色）
          */
-        private String flag;
+        private byte flag;
         /**
          * 电量
          */
-        private Integer value0;
+        private short value0;
         /**
          * 温度
          */
-        private Integer value1;
+        private short value1;
         /**
          * 功率
          */
-        private Integer value2;
+        private short value2;
         /**
          * 速率
          */
-        private Integer value3;
-    }
+        private short value3;
 
+        public String getTagCode() {
+            if (!StrUtils.isInteger(tagCode)) return tagCode;
+            // 不足10位补0
+            return String.format("%010d", Long.parseLong(tagCode));
+        }
+    }
 }
