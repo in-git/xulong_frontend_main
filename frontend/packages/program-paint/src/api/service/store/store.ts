@@ -22,14 +22,29 @@ export function addStore(data: IStore) {
   return http.request({
     url: "/store/store",
     method: "post",
-    data: data,
+    data,
   });
 }
 // 修改门店
-export function updateStore(data:IStore) {
+export function updateStore(data: IStore) {
   return http.request({
     url: "/store/store",
     method: "put",
-    data: data,
+    data,
+  });
+}
+
+// 修改附加信息
+export function updateDetails(data: any) {
+  return http.request({
+    url: "/store/store/details",
+    method: "post",
+    data,
+  });
+}
+export function getDetails() {
+  return http.request({
+    url: "/store/store/details",
+    method: "get",
   });
 }

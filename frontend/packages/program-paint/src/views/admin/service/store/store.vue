@@ -1,5 +1,5 @@
 <template>
-  <div >
+  <div>
     <div class="flex justify-between">
       <div class="flex gc-4">
         <a-button size="mini" type="primary" @click="newItem">{{
@@ -87,7 +87,7 @@
         </a-form-item>
         <a-form-item
           field="username"
-          :rules="{ message: tc['校验失败'], minLength: 6, maxLength: 16 }"
+          :rules="{ message: tc['校验失败'], minLength: 2, maxLength: 16 }"
           :label="t['用户名']"
         >
           <a-input v-model="form.username" />

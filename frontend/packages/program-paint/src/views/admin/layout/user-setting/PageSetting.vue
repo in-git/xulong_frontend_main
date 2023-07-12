@@ -30,12 +30,26 @@
           <a-input v-model="form.title" placeholder="请输入页面标题" />
         </a-form-item>
 
-        <a-form-item
-          field="logo"
-          label="LOGO"
-          :rules="[{ message: '2-16', minLength: 2, maxLength: 16 }]"
-        >
-          <a-image :src="form.logo"> </a-image>
+        <a-form-item field="logo" label="LOGO">
+          <a-image
+            :src="form.logo"
+            @click="upload"
+            :preview="false"
+            v-if="!!form.logo"
+            width="60"
+            height="60"
+          >
+            <template #error>
+              <a-button size="mini" @click="upload">
+                重新上传
+                <IconUpload />
+              </a-button>
+            </template>
+          </a-image>
+          <a-button v-else size="mini" @click="upload">
+            上传
+            <IconUpload />
+          </a-button>
         </a-form-item>
       </a-card>
     </a-form>
@@ -43,9 +57,14 @@
 </template>
 
 <script setup lang="ts">
+import { updateDetails, getDetails } from "@/api/service/store/store";
+import { updateFile } from "@/api/service/utils";
 import translate from "@/hook/useTranslate";
-import { getUserInfo } from "@/store/modules/user/utils";
+import { useUploadFile } from "@/utils/file";
+import { getResult } from "@/utils/form";
 import { onMounted, ref } from "vue";
+import { pageSetting } from "../bus";
+
 const t = translate("用户管理");
 const tc = translate("公共模块");
 
@@ -53,13 +72,25 @@ const form = ref({
   title: "",
   logo: "",
 });
-onMounted(() => {
-  const userInfo = getUserInfo();
-});
 const submit = async (val: any) => {
   if (val.errors) {
     return;
   }
+  const result = await updateDetails(form.value);
+  getResult(result, null, null);
+  document.title = form.value.title;
+};
+
+onMounted(async () => {
+  const { logo, title } = pageSetting.value;
+  form.value.logo = logo;
+  form.value.title = title;
+});
+
+const upload = async () => {
+  const file = await useUploadFile("image/*");
+  const result = await updateFile(file);
+  form.value.logo = result.data.data;
 };
 </script>
 

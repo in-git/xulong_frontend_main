@@ -61,6 +61,8 @@ import { getUserProfile } from "@/api/service/user";
 import { setLang } from "@/i18n";
 import { setUserInfo } from "@/store/modules/user/utils";
 import UserSetting from "./user-setting/UserSetting.vue";
+import { getDetails } from "@/api/service/store/store";
+import { pageSetting } from "./bus";
 
 const t = translate("菜单");
 const route = useRoute();
@@ -83,7 +85,18 @@ const initLang = async () => {
   setUserInfo(userInfo.data.user);
   setLang(lang);
 };
-
+/**
+ * todo:初始化页面设置
+ *
+ * */
+const getPageSetting = async () => {
+  const result = await getDetails();
+  if (!result.data) return;
+  const { logo, title } = JSON.parse(result.data);
+  pageSetting.value.logo = logo;
+  pageSetting.value.title = title;
+  document.title = title;
+};
 let components: any = {};
 Object.keys(localComponents).forEach((key) => {
   //匹配.vue结尾的文件名
@@ -100,6 +113,7 @@ Object.keys(localComponents).forEach((key) => {
 
 onMounted(() => {
   initLang();
+  getPageSetting();
   const componentName: string = route.query.module as string;
   if (!componentName) {
     router.push("/home?module=home");

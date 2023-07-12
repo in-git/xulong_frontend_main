@@ -5,7 +5,7 @@
         @load="load"
         fit="fill"
         :preview="false"
-        :src="logo"
+        :src="comLogo"
         class="w-100"
         height="80"
       />
@@ -55,15 +55,18 @@ import { getRouters } from "@/api/service/system/menu";
 import { navItem } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
-import { onMounted, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
+import { pageSetting } from "./bus";
 import iconMap from "./icons";
-import logo from "./logo"
+import logo from "./logo";
 const t = translate("菜单");
 const router = useRouter();
 const loading = ref(false);
 
-
+const comLogo = computed(() => {
+  return pageSetting.value.logo || logo;
+});
 const load = () => {
   loading.value = false;
 };

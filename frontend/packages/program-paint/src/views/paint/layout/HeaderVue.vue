@@ -18,7 +18,7 @@
       <div class="flex align-center gc-4">
         {{ t["模板名称"] }}
         <span>
-          <input type="text" v-model="stageConfig.name" v-noPaste />
+          <input type="text" v-model.trim="stageConfig.name" v-noPaste />
         </span>
         <div class="flex align-center">
           <a-button size="mini" class="random">

@@ -71,6 +71,7 @@
         top: '3%',
         'box-shadow': '0 0 125px #3a3a3a8e',
       }"
+      @cancel="resetForm"
       v-model:visible="form.visible"
       @ok="submit"
       fullscreen

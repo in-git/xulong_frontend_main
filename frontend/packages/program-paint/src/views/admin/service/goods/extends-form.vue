@@ -8,9 +8,9 @@
           :label="item.fieldName"
           v-for="item in form.expands"
         >
-          <a-input
+          <a-textarea
             allow-clear
-            :max-length="18"
+            :max-length="50"
             v-model="item.value"
             show-word-limit
           />
