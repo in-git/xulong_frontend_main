@@ -102,17 +102,20 @@ import { getColumns } from "../../utils/form";
 import { getResult } from "@/utils/form";
 import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
 import { getUserInfo } from "@/store/modules/user/utils";
+import { delSendqueue } from "@/api/service/sendqueue/sendqueue";
+import { IQueryParams } from "@/interface/http/IAxios";
 
 const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("定时任务");
 const tc = translate("公共模块");
 const selectedKeys = ref([]);
-const query = ref<{ [key: string]: any }>({
+const query = ref<IQueryParams>({
   tagCode: "",
   pageNum: 1,
   pageSize: 10,
   total: 10,
+  orderByColumn: "create_time",
 });
 function getList() {
   jobsList(query.value).then((res) => {
@@ -131,10 +134,10 @@ function pageChange(index: number) {
 }
 
 async function delByIds() {
-  // const result = await delSendqueue(selectedKeys.value);
-  // selectedKeys.value = [];
-  // getResult(result, getList, tableData.value);
-  // selectedKeys.value = [];
+  const result = await delSendqueue(selectedKeys.value);
+  selectedKeys.value = [];
+  getResult(result, getList, tableData.value);
+  selectedKeys.value = [];
 }
 /**
  * todo:
@@ -175,8 +178,6 @@ const editItem = (item: Scheduled) => {
   form.value.goods = details.goods;
   form.value.fields = details.fields;
   if (item.type === "0" || item.type === "2") {
-    console.log();
-
     form.value.rangDate = [
       details.work[0] + " " + item.start,
       details.work[1] + " " + item.stop,
@@ -216,7 +217,7 @@ const submit = async () => {
     fields: form.value.fields,
     work: [] as string[],
   };
-
+  let rangeTime: string[] = [];
   if (form.value.type === "0" || form.value.type === "2") {
     details.work = form.value.rangDate.map((item) => {
       return item.split(" ")[0];
@@ -224,8 +225,8 @@ const submit = async () => {
   } else if (form.value.type === "3") {
     details.work = form.value.work;
   }
-  let rangeTime: string[] = [];
-  if (form.value.type === "1") {
+
+  if (form.value.type === "1" || form.value.type === "3") {
     rangeTime = form.value.rangeTime;
   } else {
     rangeTime = form.value.rangDate.map((item) => {
