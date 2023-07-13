@@ -43,7 +43,6 @@
 import {
   getUserProfile,
   updateUserProfile,
-  updateUserPwd,
   uploadAvatar,
 } from "@/api/service/user";
 import translate from "@/hook/useTranslate";

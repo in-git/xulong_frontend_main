@@ -23,7 +23,7 @@ const emit = defineEmits(["update:modelValue"]);
 watch(
   props,
   () => {
-    selectedKeys.value.clear()
+    selectedKeys.value.clear();
     props.modelValue.forEach((item: string) => {
       if (typeof item === "string") return;
       selectedKeys.value.add(item);
@@ -45,31 +45,31 @@ const selectItem = (week: number) => {
 const weeks = ref([
   {
     lable: "一",
-    value: 1,
-  },
-  {
-    lable: "二",
     value: 2,
   },
   {
-    lable: "三",
+    lable: "二",
     value: 3,
   },
   {
-    lable: "四",
+    lable: "三",
     value: 4,
   },
   {
-    lable: "五",
+    lable: "四",
     value: 5,
   },
   {
-    lable: "六",
+    lable: "五",
     value: 6,
   },
   {
-    lable: "日",
+    lable: "六",
     value: 7,
+  },
+  {
+    lable: "日",
+    value: 1,
   },
 ]);
 </script>

@@ -1,6 +1,8 @@
 <template>
   <div class="flex gc-8 align-center">
-    <a-button size="mini" @click="audit.visiable=true" v-auth="userInfo"> 审核 </a-button>
+    <a-button size="mini" @click="audit.visiable = true" v-auth="userInfo">
+      审核
+    </a-button>
     <a-dropdown>
       <a-button size="mini">{{ t["主题"] }} <icon-caret-down /> </a-button>
       <template #content>
@@ -55,8 +57,12 @@
       </template>
     </a-dropdown>
 
-
-    <a-modal width="800px" v-model:visible="audit.visiable" title="操作" v-if="userInfo.admin">
+    <a-modal
+      width="800px"
+      v-model:visible="audit.visiable"
+      title="操作"
+      v-if="userInfo.admin"
+    >
       <Audit />
     </a-modal>
   </div>
@@ -64,7 +70,7 @@
 
 <script setup lang="ts">
 import { deleteUserInfo, getUserInfo } from "@/store/modules/user/utils";
-import { computed, ref } from "vue";
+import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { getLangList, setLang } from "@/i18n";
 import translate from "@/hook/useTranslate";
@@ -91,7 +97,7 @@ const langList = ref([] as Array<any>);
 const logout = () => {
   deleteUserInfo();
   router.push("/");
-  localStorage.setItem("lang","")
+  localStorage.setItem("lang", "");
 };
 
 /**

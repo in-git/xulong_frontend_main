@@ -57,7 +57,7 @@
 </template>
 
 <script setup lang="ts">
-import { updateDetails, getDetails } from "@/api/service/store/store";
+import { updateDetails } from "@/api/service/store/store";
 import { updateFile } from "@/api/service/utils";
 import translate from "@/hook/useTranslate";
 import { useUploadFile } from "@/utils/file";
