@@ -271,6 +271,7 @@ const filterChange = (dataIndex: string, filteredValues: string[]) => {
   if (dataIndex === "resolutionDesc") {
     dataIndex = "resolutionId";
   }
+  query.value.pageNum = 1;
   query.value[dataIndex] = filteredValues[0];
   getList();
 };

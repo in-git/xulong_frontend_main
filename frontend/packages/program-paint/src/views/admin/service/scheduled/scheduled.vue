@@ -18,7 +18,7 @@
         </a-button>
       </div>
       <div class="align-center flex">
-        <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
+        <InDelete @ok="deleteItem" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
     <a-divider></a-divider>
