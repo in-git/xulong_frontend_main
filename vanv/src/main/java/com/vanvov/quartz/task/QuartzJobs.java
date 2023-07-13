@@ -44,109 +44,124 @@ public class QuartzJobs {
     private final IModuleService iModuleService;
 
     /**
-     * 表达式转换
-     *
-     * @param type 计划类型 1每天 2自定义日期 3星期
+     * @param strings 日期字符串
      */
-    private String corn(String type, String[] strings) {
-        // 日期区间
-        if ("2".equals(type)) {
-            // 日期
-            final Pattern tPattern = Pattern.compile("^\\d{4}-\\d{1,2}-\\d{1,2}");
-            Set<String[]> set = Arrays.stream(strings).filter(t1 -> tPattern.matcher(t1).matches()).map(t1 -> t1.split("-")).collect(Collectors.toSet());
-            if (set.size() == 0) {
-                LocalDateTime now = LocalDateTime.now();
-                return now.getDayOfMonth() + " " + now.getMonth() + " ? " + now.getYear();
-            }
-            // 年
-            String year = set.stream().map(t1 -> t1[0]).distinct().collect(Collectors.joining(","));
-            // 月
-            String month = set.stream().map(t1 -> t1[1]).distinct().collect(Collectors.joining(","));
-            // 日
-            String day = set.stream().map(t1 -> t1[2]).distinct().collect(Collectors.joining(","));
+    private LocalDate[] string2date(String[] strings) {
+        // 日期
+        final Pattern tPattern = Pattern.compile("^\\d{4}-\\d{1,2}-\\d{1,2}");
+        // 有效日期
+        return Arrays.stream(strings).filter(t1 -> tPattern.matcher(t1).matches()).map(LocalDate::parse).sorted(LocalDate::compareTo).toArray(LocalDate[]::new);
+    }
 
-            return day + " " + month + " ? " + year;
-        }
-        // 周
-        if ("3".equals(type)) {
-            Pattern tPattern = Pattern.compile("^[1-7]$");
-            String week = Arrays.stream(strings).filter(t1 -> tPattern.matcher(t1).matches()).collect(Collectors.joining(","));
-            if (week.length() > 0) {
-                return " ? * " + week;
-            }
-        }
-        return "* * ?";
+    /**
+     * @param dateTime 时间
+     * @param offset   时区偏移量
+     */
+    private Date dateTimeZoneToDate(LocalDateTime dateTime, int offset) {
+        return new Date(dateTime.toInstant(ZoneOffset.ofHours(offset)).toEpochMilli());
     }
 
     /**
      * 创建计划任务
      */
     private void trigger(EptJobs jobs, String i) throws SchedulerException {
-        String name = jobs.getName() + "_" + i;
-        String group = "TIMER_" + jobs.getDeptId();
-        // 清除旧任务
-        scheduler.deleteJob(JobKey.jobKey(name, group));
-        // 校验JSON数据
+        // 校验JSON格式
         if (!JSON.isValidObject(jobs.getDetails())) {
             log.error("无效的JSON格式 {}", jobs.getDetails());
             return;
         }
-        // 变价&还原
-        LocalTime time = "0".equals(i) ? jobs.getStart() : jobs.getStop();
-        // 执行类型
-        String type = jobs.getType();
+        // 反序列化
+        JSONObject jo = JSON.parseObject(jobs.getDetails());
 
+        String name = jobs.getName() + "_" + i;
+        String group = "TIMER_" + jobs.getDeptId();
+        // 清除旧任务
+        scheduler.deleteJob(JobKey.jobKey(name, group));
+        // 变价&还原
+        LocalTime time;
+        if ("0".equals(i)) {
+            time = Optional.of(jobs.getStart()).orElse(LocalTime.parse("08:00:00"));
+        } else {
+            time = Optional.of(jobs.getStop()).orElse(LocalTime.parse("22:00:00"));
+        }
+        // 计划类型(0单次 1每天 2自定义日期 3星期)
+        String type = jobs.getType();
+        // 任务触发器
         TriggerBuilder<Trigger> builder = TriggerBuilder.newTrigger().withIdentity(name, group);
 
         JobDataMap jobDataMap = new JobDataMap();
         jobDataMap.put(ScheduleConstants.TASK_PROPERTIES, jobs);
-        JobDetail detail = JobBuilder.newJob(InvokeQuartzJob.class).withIdentity(name, group).storeDurably().setJobData(jobDataMap).build();
-        // corn表达式秒分时
-        String corn = time.getSecond() + " " + time.getMinute() + " " + time.getHour() + " ";
+        JobDetail details = JobBuilder.newJob(InvokeQuartzJob.class).withIdentity(name, group).storeDurably().setJobData(jobDataMap).build();
         // 日期、周
-        String work = JSON.parseObject(jobs.getDetails()).getString("work");
-        String[] strings = Optional.ofNullable(work).filter(JSON::isValid).map(t1 -> JSON.parseObject(t1, new TypeReference<String[]>() {
+        String[] strings = Optional.of(jo).map(t -> t.getString("work")).filter(JSON::isValid).map(t1 -> JSON.parseObject(t1, new TypeReference<String[]>() {
         })).orElse(new String[0]);
-        // 日期
-        final Pattern tPattern = Pattern.compile("^\\d{4}-\\d{1,2}-\\d{1,2}");
         // 简单触发器
         if ("0".equals(type)) {
-            // 校验日期
-            LocalDate[] dates = Arrays.stream(strings).filter(t1 -> tPattern.matcher(t1).matches()).map(LocalDate::parse).toArray(LocalDate[]::new);
-            // 执行日期
-            LocalDate date = dates.length == 0 ? LocalDate.now() : ("0".equals(i) ? dates[0] : dates[dates.length - 1]);
-            // 没有设置日期时,变价时间在当前时间之前则日期往后延迟一天
-            if (dates.length == 0 && jobs.getStart().isBefore(LocalTime.now())) {
-                date = date.plusDays(1);
-            }
+            LocalDate[] dates = string2date(strings);
             // 触发时间
-            LocalDateTime dateTime = LocalDateTime.of(date, time);
-            Date t = new Date(dateTime.toInstant(ZoneOffset.ofHours(8)).toEpochMilli());
+            LocalDateTime dateTime;
+            if (dates.length == 0) {
+                dateTime = LocalDateTime.of(LocalDate.now(), time);
+            } else {
+                dateTime = LocalDateTime.of("0".equals(i) ? dates[0] : dates[dates.length - 1], time);
+            }
+            // 设置的时间比当前时间早
+            if (dateTime.isBefore(LocalDateTime.now())) {
+                log.warn("{} {} 触发时间已过期 {}", name, i, dateTime);
+                return;
+            }
             // 触发器
-            SimpleTrigger trigger = builder.startAt(t).withSchedule(SimpleScheduleBuilder.simpleSchedule()).build();
-            scheduler.scheduleJob(detail, trigger);
+            SimpleTrigger trigger = builder.startAt(dateTimeZoneToDate(dateTime, 8)).withSchedule(SimpleScheduleBuilder.simpleSchedule()).build();
+            scheduler.scheduleJob(details, trigger);
             // 暂停任务
             if (jobs.getStatus().equals("1")) {
                 scheduler.pauseJob(JobKey.jobKey(name, group));
             }
             return;
         }
-        // 定时器表达式
-        corn = corn + corn(type, strings);
+        // 区间触发器
+        if ("2".equals(type)) {
+            LocalDate[] dates = string2date(strings);
+            LocalDateTime t1, t2;
+            if (dates.length == 0) {
+                t1 = t2 = LocalDateTime.of(LocalDate.now(), time);
+            } else {
+                t1 = LocalDateTime.of(dates[0], time);
+                t2 = LocalDateTime.of(dates[dates.length - 1], time);
+            }
+            // 触发器
+            SimpleTrigger trigger = builder.startAt(dateTimeZoneToDate(t1, 8)).endAt(dateTimeZoneToDate(t2, 8)).withSchedule(SimpleScheduleBuilder.repeatHourlyForever(24)).build();
+            scheduler.scheduleJob(details, trigger);
+            // 暂停任务
+            if (jobs.getStatus().equals("1")) {
+                scheduler.pauseJob(JobKey.jobKey(name, group));
+            }
+            return;
+        }
+        // corn表达式秒分时
+        String corn = time.getSecond() + " " + time.getMinute() + " " + time.getHour() + " ";
+        // 指定星期循环
+        if ("3".equals(type)) {
+            Pattern tPattern = Pattern.compile("^[1-7]$");
+            String week = Arrays.stream(strings).filter(t1 -> tPattern.matcher(t1).matches()).collect(Collectors.joining(","));
+            corn = corn + ((week.length() > 0) ? " ? * " + week : "* * ?");
+        } else {
+            corn = corn + "* * ?";
+        }
         if (CronUtils.isValid(corn)) {
             Date date = CronUtils.getNextExecution(corn);
             if (date == null) {
-                log.info("已过期的表达式 {}", corn);
+                log.warn("已过期的表达式 {}", corn);
                 return;
             }
             CronTrigger trigger = builder.withSchedule(CronScheduleBuilder.cronSchedule(corn)).build();
-            scheduler.scheduleJob(detail, trigger);
+            scheduler.scheduleJob(details, trigger);
             // 暂停任务
             if (jobs.getStatus().equals("1")) {
                 scheduler.pauseJob(JobKey.jobKey(name, group));
             }
         } else {
-            log.info("无效的表达式 {}", corn);
+            log.warn("无效的表达式 {}", corn);
         }
     }
 
