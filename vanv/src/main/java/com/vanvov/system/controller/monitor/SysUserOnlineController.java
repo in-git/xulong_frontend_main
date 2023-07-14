@@ -3,72 +3,68 @@ package com.vanvov.system.controller.monitor;
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.StrUtil;
 import com.vanvov.common.constant.RedisKey;
-import com.vanvov.common.core.controller.BaseController;
-import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.model.LoginUser;
-import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.core.redis.RedisCache;
-import com.vanvov.common.utils.PageUtils;
+import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.system.domain.SysUserOnline;
 import com.vanvov.system.service.ISysUserOnlineService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 在线用户监控
  *
  * @author vanv
  */
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 @RequestMapping("/monitor/online")
-public class SysUserOnlineController extends BaseController {
-    @Autowired
-    private ISysUserOnlineService userOnlineService;
+public class SysUserOnlineController {
+    private final ISysUserOnlineService userOnlineService;
+    private final RedisCache redisCache;
 
-    @Autowired
-    private RedisCache redisCache;
-
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('monitor:online:list')")
     @GetMapping("/list")
-    public TableDataInfo list(String ipaddr, String userName) {
+    public Object list(String ipaddr, String userName) {
         Collection<String> keys = redisCache.keys(RedisKey.LOGIN_TOKEN_KEY + "*");
-        List<SysUserOnline> userOnlineList = new ArrayList<>();
+        List<SysUserOnline> onlineList = new ArrayList<>();
         for (String key : keys) {
             LoginUser user = redisCache.getCacheObject(key);
             if (Validator.isNotEmpty(ipaddr) && Validator.isNotEmpty(userName)) {
                 if (StrUtil.equals(ipaddr, user.getIpaddr()) && StrUtil.equals(userName, user.getUsername())) {
-                    userOnlineList.add(userOnlineService.selectOnlineByInfo(ipaddr, userName, user));
+                    onlineList.add(userOnlineService.selectOnlineByInfo(ipaddr, userName, user));
                 }
             } else if (Validator.isNotEmpty(ipaddr)) {
                 if (StrUtil.equals(ipaddr, user.getIpaddr())) {
-                    userOnlineList.add(userOnlineService.selectOnlineByIpaddr(ipaddr, user));
+                    onlineList.add(userOnlineService.selectOnlineByIpaddr(ipaddr, user));
                 }
             } else if (Validator.isNotEmpty(userName) && Validator.isNotNull(user.getUser())) {
                 if (StrUtil.equals(userName, user.getUsername())) {
-                    userOnlineList.add(userOnlineService.selectOnlineByUserName(userName, user));
+                    onlineList.add(userOnlineService.selectOnlineByUserName(userName, user));
                 }
             } else {
-                userOnlineList.add(userOnlineService.loginUserToUserOnline(user));
+                onlineList.add(userOnlineService.loginUserToUserOnline(user));
             }
         }
-        Collections.reverse(userOnlineList);
-        userOnlineList.removeAll(Collections.singleton(null));
-        return PageUtils.buildDataInfo(userOnlineList);
+        return onlineList.stream().sorted((v1, v2) -> (int) (v2.getLoginTime() - v1.getLoginTime())).collect(Collectors.toList());
     }
 
     /**
      * 强退用户
      */
+    @SuccessHandle(1)
     @PreAuthorize("@ss.hasPermi('monitor:online:forceLogout')")
     @DeleteMapping("/{tokenId}")
-    public AjaxResult forceLogout(@PathVariable String tokenId) {
+    public Object forceLogout(@PathVariable String tokenId) {
         redisCache.deleteObject(RedisKey.LOGIN_TOKEN_KEY + tokenId);
-        return AjaxResult.success();
+        return "SUCCESS";
     }
 }

@@ -71,7 +71,7 @@ public class InvokeQuartzJob extends AbstractQuartzJob {
                     sysJobLog.setExceptionInfo(StrUtil.sub(ExceptionUtil.stacktraceToString(exceptions[0]), 0, 2000));
                 }
                 // 写入数据库中
-                SpringUtils.getBean(ISysJobLogService.class).addJobLog(sysJobLog);
+                SpringUtils.getBean(ISysJobLogService.class).save(sysJobLog);
             }
             return;
         }
@@ -92,7 +92,7 @@ public class InvokeQuartzJob extends AbstractQuartzJob {
                 sysJobLog.setExceptionInfo(StrUtil.sub(ExceptionUtil.stacktraceToString(exceptions[0]), 0, 2000));
             }
             // 写入数据库中
-            SpringUtils.getBean(ISysJobLogService.class).addJobLog(sysJobLog);
+            SpringUtils.getBean(ISysJobLogService.class).save(sysJobLog);
         }
     }
 }

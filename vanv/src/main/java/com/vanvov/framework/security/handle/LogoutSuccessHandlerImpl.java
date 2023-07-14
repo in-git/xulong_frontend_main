@@ -1,9 +1,8 @@
 package com.vanvov.framework.security.handle;
 
 import cn.hutool.core.lang.Validator;
-import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.vanvov.common.constant.Constants;
-import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
@@ -12,7 +11,6 @@ import com.vanvov.framework.web.service.TokenService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.web.authentication.logout.LogoutSuccessHandler;
 
@@ -44,6 +42,9 @@ public class LogoutSuccessHandlerImpl implements LogoutSuccessHandler {
             // 记录用户退出日志
             AsyncFactory.recordLoginLog(userName, Constants.LOGOUT, message);
         }
-        ServletUtils.renderString(response, JSON.toJSONString(AjaxResult.error(HttpStatus.OK.value(), message)));
+        JSONObject jo = new JSONObject();
+        jo.put("code", 200);
+        jo.put("msg", message);
+        ServletUtils.renderString(response, jo.toJSONString());
     }
 }

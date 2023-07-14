@@ -3,20 +3,15 @@ package com.vanvov.common.utils;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.metadata.OrderItem;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.vanvov.common.constant.Constants;
-import com.vanvov.common.core.page.PagePlus;
-import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.utils.sql.SqlUtil;
-
-import java.util.List;
 
 /**
  * 分页工具
  *
  * @author Lion Li
  */
+@Deprecated
 public class PageUtils {
-
     /**
      * 当前记录起始索引
      */
@@ -48,30 +43,6 @@ public class PageUtils {
     public static final int DEFAULT_PAGE_SIZE = 10;
 
     /**
-     * 构建 plus 分页对象
-     *
-     * @param <T> domain 实体
-     * @param <K> vo 实体
-     * @return 分页对象
-     */
-    public static <T, K> PagePlus<T, K> buildPagePlus() {
-        Integer pageNum = ServletUtils.getParameterToInt(PAGE_NUM, DEFAULT_PAGE_NUM);
-        Integer pageSize = ServletUtils.getParameterToInt(PAGE_SIZE, DEFAULT_PAGE_SIZE);
-        String orderByColumn = ServletUtils.getParameter(ORDER_BY_COLUMN);
-        String isAsc = ServletUtils.getParameter(IS_ASC);
-        PagePlus<T, K> page = new PagePlus<>(pageNum, pageSize);
-        if (StrUtil.isNotBlank(orderByColumn)) {
-            String orderBy = SqlUtil.escapeOrderBySql(orderByColumn);
-            if ("asc".equals(isAsc)) {
-                page.addOrder(OrderItem.asc(orderBy));
-            } else if ("desc".equals(isAsc)) {
-                page.addOrder(OrderItem.desc(orderBy));
-            }
-        }
-        return page;
-    }
-
-    /**
      * 构建 MP 普通分页对象
      *
      * @param <T> domain 实体
@@ -93,37 +64,4 @@ public class PageUtils {
         }
         return page;
     }
-
-    public static <T> Page<T> buildExcelPage() {
-        Page<T> page = buildPage();
-        return page.setSize(Constants.EXCEL_MAX_ROW);
-    }
-
-    public static <T, K> TableDataInfo<K> buildDataInfo(PagePlus<T, K> page) {
-        TableDataInfo<K> rspData = new TableDataInfo<>();
-        rspData.setCode(200);
-        rspData.setMsg("查询成功");
-        rspData.setRows(page.getRecordsVo());
-        rspData.setTotal(page.getTotal());
-        return rspData;
-    }
-
-    public static <T> TableDataInfo<T> buildDataInfo(Page<T> page) {
-        TableDataInfo<T> rspData = new TableDataInfo<>();
-        rspData.setCode(200);
-        rspData.setMsg("查询成功");
-        rspData.setRows(page.getRecords());
-        rspData.setTotal(page.getTotal());
-        return rspData;
-    }
-
-    public static <T> TableDataInfo<T> buildDataInfo(List<T> list) {
-        TableDataInfo<T> rspData = new TableDataInfo<>();
-        rspData.setCode(200);
-        rspData.setMsg("查询成功");
-        rspData.setRows(list);
-        rspData.setTotal(list.size());
-        return rspData;
-    }
-
 }

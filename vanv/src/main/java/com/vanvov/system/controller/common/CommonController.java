@@ -4,8 +4,8 @@ import cn.hutool.core.util.StrUtil;
 import com.vanvov.common.annotation.AuthIgnore;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
-import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.utils.file.FileUtils;
+import com.vanvov.modules.common.annotation.SuccessHandle;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -77,9 +77,10 @@ public class CommonController {
         }
     }
 
+    @SuccessHandle
     @AuthIgnore
     @GetMapping("/common/version")
-    public AjaxResult<String> version() {
-        return AjaxResult.success("success", vanvConfig.getVersion());
+    public Object version() {
+        return vanvConfig.getVersion();
     }
 }

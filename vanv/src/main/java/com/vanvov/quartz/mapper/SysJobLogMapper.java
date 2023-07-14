@@ -1,6 +1,6 @@
 package com.vanvov.quartz.mapper;
 
-import com.vanvov.common.core.page.BaseMapperPlus;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.vanvov.quartz.domain.SysJobLog;
 
 /**
@@ -8,6 +8,6 @@ import com.vanvov.quartz.domain.SysJobLog;
  *
  * @author vanv
  */
-public interface SysJobLogMapper extends BaseMapperPlus<SysJobLog> {
+public interface SysJobLogMapper extends BaseMapper<SysJobLog> {
 
 }

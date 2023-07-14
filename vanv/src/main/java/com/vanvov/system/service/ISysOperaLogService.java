@@ -1,6 +1,6 @@
 package com.vanvov.system.service;
 
-import com.vanvov.common.core.page.IServicePlus;
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.vanvov.system.domain.SysOperaLog;
 
 /**
@@ -9,6 +9,6 @@ import com.vanvov.system.domain.SysOperaLog;
  * @description 操作日志记录业务层接口
  * @date 2023-06-02
  */
-public interface ISysOperaLogService extends IServicePlus<SysOperaLog> {
+public interface ISysOperaLogService extends IService<SysOperaLog> {
 
 }

@@ -1,8 +1,8 @@
 package com.vanvov.system.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.vanvov.common.core.domain.entity.SysRole;
-import com.vanvov.common.core.page.IServicePlus;
-import com.vanvov.common.core.page.TableDataInfo;
 
 import java.util.List;
 import java.util.Set;
@@ -12,10 +12,8 @@ import java.util.Set;
  *
  * @author vanv
  */
-public interface ISysRoleService extends IServicePlus<SysRole> {
-
-
-    TableDataInfo<SysRole> selectPageRoleList(SysRole role);
+public interface ISysRoleService extends IService<SysRole> {
+    IPage<SysRole> selectPageRoleList(SysRole role);
 
     /**
      * 根据条件分页查询角色数据
@@ -118,14 +116,6 @@ public interface ISysRoleService extends IServicePlus<SysRole> {
      * @return 结果
      */
     int authDataScope(SysRole role);
-
-    /**
-     * 通过角色ID删除角色
-     *
-     * @param roleId 角色ID
-     * @return 结果
-     */
-    int deleteRoleById(Long roleId);
 
     /**
      * 批量删除角色信息

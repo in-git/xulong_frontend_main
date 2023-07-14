@@ -8,7 +8,6 @@ import com.vanvov.common.utils.YmlUtil;
  * @create: 2021-06-08 15:19
  */
 public class RedisKey {
-
     private static final String PREFIX = YmlUtil.getPrefix();
 
     /**
@@ -25,16 +24,6 @@ public class RedisKey {
      * 防重提交 redis key
      */
     public static final String REPEAT_SUBMIT_KEY = PREFIX + "repeat_submit:";
-
-    /**
-     * 参数管理 cache key
-     */
-    public static final String SYS_CONFIG_KEY = PREFIX + "sys_config:";
-
-    /**
-     * 字典管理 cache key
-     */
-    public static final String SYS_DICT_KEY = PREFIX + "sys_dict:";
 
     /**
      * 价签变化 cache key

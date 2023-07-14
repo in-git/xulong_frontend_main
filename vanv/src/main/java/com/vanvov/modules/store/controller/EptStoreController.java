@@ -113,7 +113,6 @@ public class EptStoreController {
      */
     @SuccessHandle
     @ApiOperation("自定义参数")
-    @PreAuthorize("@ss.hasPermi('store:store:query')")
     @GetMapping("details")
     public Object readDetails(HttpServletRequest request) {
         Long id = tokenService.getLoginUser(request).getUser().getDeptId();
@@ -126,7 +125,6 @@ public class EptStoreController {
      */
     @SuccessHandle
     @ApiOperation("参数设置")
-    @PreAuthorize("@ss.hasPermi('store:store:edit')")
     @PostMapping("details")
     public Object updateDetails(HttpServletRequest request, @RequestBody(required = false) JSONObject jo) {
         Long id = tokenService.getLoginUser(request).getUser().getDeptId();

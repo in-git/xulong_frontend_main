@@ -32,7 +32,6 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> implements ISysMenuService {
-
     private final SysRoleMapper roleMapper;
 
     private final SysRoleMenuMapper roleMenuMapper;

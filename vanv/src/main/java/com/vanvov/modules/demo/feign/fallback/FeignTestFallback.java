@@ -1,9 +1,7 @@
 package com.vanvov.modules.demo.feign.fallback;
 
 
-import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.modules.demo.domain.LoginReq;
-import com.vanvov.modules.demo.domain.LoginRsp;
 import com.vanvov.modules.demo.feign.FeignTestService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -16,9 +14,8 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @Component
 public class FeignTestFallback implements FeignTestService {
-
     @Override
-    public AjaxResult<LoginRsp> login(LoginReq req) {
-        return AjaxResult.error("发生错误", null);
+    public String login(LoginReq req) {
+        return "Feign fallback!";
     }
 }

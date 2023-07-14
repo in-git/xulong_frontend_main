@@ -3,12 +3,12 @@ package com.vanvov.system.service.impl;
 import cn.hutool.core.lang.Validator;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.annotation.DataScope;
 import com.vanvov.common.constant.UserConstants;
 import com.vanvov.common.core.domain.entity.SysRole;
 import com.vanvov.common.core.domain.entity.SysUser;
-import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.PageUtils;
 import com.vanvov.system.domain.SysUserRole;
@@ -36,25 +36,12 @@ import java.util.List;
 @Service
 public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> implements ISysUserService {
     private final SysRoleMapper roleMapper;
-
     private final SysUserRoleMapper userRoleMapper;
 
     @Override
     @DataScope(deptAlias = "d", userAlias = "u")
-    public TableDataInfo<SysUser> selectPageUserList(SysUser user) {
-        return PageUtils.buildDataInfo(baseMapper.selectUserList(PageUtils.buildPage(), user));
-    }
-
-    /**
-     * 根据条件分页查询用户列表
-     *
-     * @param user 用户信息
-     * @return 用户信息集合信息
-     */
-    @Override
-    @DataScope(deptAlias = "d", userAlias = "u")
-    public List<SysUser> selectUserList(SysUser user) {
-        return baseMapper.selectUserList(user);
+    public IPage<SysUser> selectPageUserList(SysUser user) {
+        return baseMapper.selectUserList(PageUtils.buildPage(), user);
     }
 
     /**

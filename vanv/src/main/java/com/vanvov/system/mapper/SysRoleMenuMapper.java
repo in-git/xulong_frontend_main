@@ -1,6 +1,6 @@
 package com.vanvov.system.mapper;
 
-import com.vanvov.common.core.page.BaseMapperPlus;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.vanvov.system.domain.SysRoleMenu;
 
 /**
@@ -8,6 +8,6 @@ import com.vanvov.system.domain.SysRoleMenu;
  *
  * @author vanv
  */
-public interface SysRoleMenuMapper extends BaseMapperPlus<SysRoleMenu> {
+public interface SysRoleMenuMapper extends BaseMapper<SysRoleMenu> {
 
 }

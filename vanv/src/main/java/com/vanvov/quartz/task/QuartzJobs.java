@@ -55,10 +55,9 @@ public class QuartzJobs {
 
     /**
      * @param dateTime 时间
-     * @param offset   时区偏移量
      */
-    private Date dateTimeZoneToDate(LocalDateTime dateTime, int offset) {
-        return new Date(dateTime.toInstant(ZoneOffset.ofHours(offset)).toEpochMilli());
+    private Date dateTimeZoneToDate(LocalDateTime dateTime) {
+        return new Date(dateTime.toInstant(ZoneOffset.ofHours(8)).toEpochMilli());
     }
 
     /**
@@ -111,7 +110,7 @@ public class QuartzJobs {
                 return;
             }
             // 触发器
-            SimpleTrigger trigger = builder.startAt(dateTimeZoneToDate(dateTime, 8)).withSchedule(SimpleScheduleBuilder.simpleSchedule()).build();
+            SimpleTrigger trigger = builder.startAt(dateTimeZoneToDate(dateTime)).withSchedule(SimpleScheduleBuilder.simpleSchedule()).build();
             scheduler.scheduleJob(details, trigger);
             // 暂停任务
             if (jobs.getStatus().equals("1")) {
@@ -130,7 +129,7 @@ public class QuartzJobs {
                 t2 = LocalDateTime.of(dates[dates.length - 1], time);
             }
             // 触发器
-            SimpleTrigger trigger = builder.startAt(dateTimeZoneToDate(t1, 8)).endAt(dateTimeZoneToDate(t2, 8)).withSchedule(SimpleScheduleBuilder.repeatHourlyForever(24)).build();
+            SimpleTrigger trigger = builder.startAt(dateTimeZoneToDate(t1)).endAt(dateTimeZoneToDate(t2)).withSchedule(SimpleScheduleBuilder.repeatHourlyForever(24)).build();
             scheduler.scheduleJob(details, trigger);
             // 暂停任务
             if (jobs.getStatus().equals("1")) {

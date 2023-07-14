@@ -2,16 +2,15 @@ package com.vanvov.quartz.service.impl;
 
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.constant.ScheduleConstants;
-import com.vanvov.common.core.page.TableDataInfo;
 import com.vanvov.common.exception.job.TaskException;
 import com.vanvov.common.utils.PageUtils;
 import com.vanvov.quartz.domain.SysJob;
 import com.vanvov.quartz.mapper.SysJobMapper;
 import com.vanvov.quartz.service.ISysJobService;
 import com.vanvov.quartz.task.QuartzJobs;
-import com.vanvov.quartz.util.CronUtils;
 import com.vanvov.quartz.util.ScheduleUtils;
 import lombok.RequiredArgsConstructor;
 import org.quartz.JobDataMap;
@@ -33,7 +32,6 @@ import java.util.List;
 @Service
 public class SysJobServiceImpl extends ServiceImpl<SysJobMapper, SysJob> implements ISysJobService {
     private final Scheduler scheduler;
-
     private final QuartzJobs quartzJobs;
 
     /**
@@ -49,19 +47,9 @@ public class SysJobServiceImpl extends ServiceImpl<SysJobMapper, SysJob> impleme
     }
 
     @Override
-    public TableDataInfo<SysJob> selectPageJobList(SysJob job) {
+    public IPage<SysJob> selectPageJobList(SysJob job) {
         LambdaQueryWrapper<SysJob> lqw = new LambdaQueryWrapper<SysJob>().like(StrUtil.isNotBlank(job.getJobName()), SysJob::getJobName, job.getJobName()).eq(StrUtil.isNotBlank(job.getJobGroup()), SysJob::getJobGroup, job.getJobGroup()).eq(StrUtil.isNotBlank(job.getStatus()), SysJob::getStatus, job.getStatus()).like(StrUtil.isNotBlank(job.getInvokeTarget()), SysJob::getInvokeTarget, job.getInvokeTarget());
-        return PageUtils.buildDataInfo(page(PageUtils.buildPage(), lqw));
-    }
-
-    /**
-     * 获取quartz调度器的计划任务列表
-     *
-     * @param job 调度信息
-     */
-    @Override
-    public List<SysJob> selectJobList(SysJob job) {
-        return list(new LambdaQueryWrapper<SysJob>().like(StrUtil.isNotBlank(job.getJobName()), SysJob::getJobName, job.getJobName()).eq(StrUtil.isNotBlank(job.getJobGroup()), SysJob::getJobGroup, job.getJobGroup()).eq(StrUtil.isNotBlank(job.getStatus()), SysJob::getStatus, job.getStatus()).like(StrUtil.isNotBlank(job.getInvokeTarget()), SysJob::getInvokeTarget, job.getInvokeTarget()));
+        return page(PageUtils.buildPage(), lqw);
     }
 
     /**
@@ -224,16 +212,5 @@ public class SysJobServiceImpl extends ServiceImpl<SysJobMapper, SysJob> impleme
             scheduler.deleteJob(jobKey);
         }
         ScheduleUtils.createScheduleJob(scheduler, job);
-    }
-
-    /**
-     * 校验cron表达式是否有效
-     *
-     * @param cronExpression 表达式
-     * @return 结果
-     */
-    @Override
-    public boolean checkCronExpressionIsValid(String cronExpression) {
-        return CronUtils.isValid(cronExpression);
     }
 }
