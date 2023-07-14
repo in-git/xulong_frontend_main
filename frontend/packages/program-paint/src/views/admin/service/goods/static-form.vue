@@ -13,11 +13,12 @@
       >
         <a-input allow-clear v-model="form.goodsName" show-word-limit />
       </a-form-item>
+
       <!--  -->
       <a-form-item field="retailPrice" :label="t['零售价']">
         <a-input-number
           allow-clear
-          :max-length="18"
+          :max-length="50"
           v-model="form.retailPrice"
           show-word-limit
         />
@@ -26,7 +27,7 @@
       <a-form-item field="memberPrice" :label="t['会员价']">
         <a-input-number
           allow-clear
-          :max-length="18"
+          :max-length="50"
           v-model="form.memberPrice"
           show-word-limit
         />
@@ -35,7 +36,7 @@
       <a-form-item field="salePrice" :label="t['促销价']">
         <a-input-number
           allow-clear
-          :max-length="18"
+          :max-length="50"
           v-model="form.salePrice"
           show-word-limit
         />
@@ -49,7 +50,7 @@
       <a-form-item field="salesUnit" :label="t['计价单位']">
         <a-input
           allow-clear
-          :max-length="18"
+          :max-length="50"
           v-model="form.salesUnit"
           show-word-limit
         />

@@ -163,7 +163,6 @@
             message: tc['校验失败'],
           }"
           :label="t['价签编码']"
-          :help="t['16位编码自动匹配尺寸颜色']"
         >
           <a-input allow-clear show-word-limit v-model="form.tagCode" />
         </a-form-item>
