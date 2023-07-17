@@ -123,11 +123,13 @@ public class QuartzJobs {
             LocalDate[] dates = string2date(strings);
             LocalDateTime t1, t2;
             if (dates.length == 0) {
-                t1 = t2 = LocalDateTime.of(LocalDate.now(), time);
+                t2 = t1 = LocalDateTime.of(LocalDate.now(), time);
             } else {
                 t1 = LocalDateTime.of(dates[0], time);
                 t2 = LocalDateTime.of(dates[dates.length - 1], time);
             }
+            // 结束节点延迟10分钟
+            t2 = t2.plusMinutes(10);
             // 触发器
             SimpleTrigger trigger = builder.startAt(dateTimeZoneToDate(t1)).endAt(dateTimeZoneToDate(t2)).withSchedule(SimpleScheduleBuilder.repeatHourlyForever(24)).build();
             scheduler.scheduleJob(details, trigger);
