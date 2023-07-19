@@ -76,8 +76,8 @@
                     v-model="post.value"
                     style="width: 100px"
                     :format-tooltip="formatter"
-                    :step="0.1"
-                    :max="2"
+                    :step="0.01"
+                    :max="1"
                     :min="0"
                   ></a-slider>
                   <a-tag style="width: 60px" class="text-center">
