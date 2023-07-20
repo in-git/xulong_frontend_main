@@ -119,8 +119,6 @@ if (!isProduction) {
 }
 
 const onFinish = async (val: any) => {
-  console.log(val);
-
   if (val.errors) {
     return;
   }

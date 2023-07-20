@@ -93,9 +93,11 @@ const getPageSetting = async () => {
   const result = await getDetails();
   if (!result.data) return;
   const { logo, title } = JSON.parse(result.data);
+
+
   pageSetting.value.logo = logo;
-  pageSetting.value.title = title || "ESL";
-  document.title = title;
+  pageSetting.value.title = title ?? "ESL";
+  document.title = title || "ESL";
 };
 let components: any = {};
 Object.keys(localComponents).forEach((key) => {

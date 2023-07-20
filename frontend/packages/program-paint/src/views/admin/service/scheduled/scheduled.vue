@@ -2,13 +2,13 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button size="mini" @click="edit">{{ tc['新增'] }}</a-button>
+        <a-button size="mini" @click="edit">{{ tc["新增"] }}</a-button>
       </div>
       <div class="flex gc-4">
         <a-input-search
           search-button
           size="mini"
-          v-model="query.tagCode"
+          v-model="query.name"
           @click="search"
           @keydown.enter="search"
           :button-text="tc['搜索']"
@@ -44,15 +44,15 @@
         showTotal: true,
       }"
     >
-      <template #status="{ record }">
-        <a-tag :color="getQueueStatus(record.status)?.color" size="small">
-          {{ getQueueStatus(record.status)?.text }}
+      <template #type="{ record }">
+        <a-tag size="small">
+          {{ getType(record.type)?.label }}
         </a-tag>
       </template>
 
       <template #actions="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-button size="mini" type="outline" @click="editItem(record)">
+          <a-button size="mini"  @click="editItem(record)">
             {{ tc["编辑"] }}
           </a-button>
           <InDelete @ok="deleteItem(record.id)" size="mini" status="danger">
@@ -97,9 +97,8 @@ import { computed, onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns, transferColumns } from "./columns";
 import translate from "@/hook/useTranslate";
-import { getQueueStatus } from "@/data/system/status";
 import newScheduled from "./new-scheduled.vue";
-import { form, resetForm } from ".";
+import { form, getType, resetForm } from ".";
 import { getColumns } from "../../utils/form";
 import { getResult } from "@/utils/form";
 import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
@@ -114,9 +113,9 @@ const t = translate("定时任务");
 const tc = translate("公共模块");
 const selectedKeys = ref([]);
 const query = ref<IQueryParams>({
-  tagCode: "",
+  name: "",
   pageNum: 1,
-  pageSize: 10,
+  pageSize: 15,
   total: 10,
   orderByColumn: "create_time",
 });
@@ -157,8 +156,8 @@ const resetQuery = () => {
 };
 const columnsData = computed(() => {
   return getColumns(columns).filter((item) => {
-    // item.title = t.value[item.title as string];
     item.align = "center";
+    item.slotName=item.dataIndex
     return item;
   });
 });

@@ -136,5 +136,3 @@ onBeforeMount(async () => {
   langList.value = await getLangList();
 });
 </script>
-
-<style lang="scss" scoped></style>

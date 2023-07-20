@@ -97,3 +97,10 @@ export const planOptions = [
     value: "3",
   },
 ];
+export const getType = (type: string) => {
+  return planOptions.find((e) => {
+    if (e.value === type) {
+      return e;
+    }
+  });
+};
