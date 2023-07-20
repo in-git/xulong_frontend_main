@@ -6,7 +6,7 @@ export const columns: Array<TableColumnData> = [
   { title: "店名", dataIndex: "storeName" },
   { title: "使用状态", dataIndex: "status", slotName: "status" },
   // { title: "备注", dataIndex: "remark" },
-  { title: "ID", dataIndex: "fieldId" },
+  // { title: "ID", dataIndex: "fieldId" },
   {
     title: "操作",
     dataIndex: "optional",

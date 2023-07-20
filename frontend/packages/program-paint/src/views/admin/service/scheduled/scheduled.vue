@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button size="mini" @click="edit">添加</a-button>
+        <a-button size="mini" @click="edit">{{ tc['新增'] }}</a-button>
       </div>
       <div class="flex gc-4">
         <a-input-search
@@ -53,10 +53,10 @@
       <template #actions="{ record }">
         <div class="flex gc-4 justify-center">
           <a-button size="mini" type="outline" @click="editItem(record)">
-            编辑
+            {{ tc["编辑"] }}
           </a-button>
           <InDelete @ok="deleteItem(record.id)" size="mini" status="danger">
-            删除
+            {{ tc["删除"] }}
           </InDelete>
         </div>
       </template>
@@ -71,13 +71,15 @@
         top: '3%',
         'box-shadow': '0 0 125px #3a3a3a8e',
       }"
-      @cancel="resetForm"
       v-model:visible="form.visible"
-      @ok="submit"
       fullscreen
-      title="操作"
+      :title="tc['操作']"
     >
       <new-scheduled class="h-100"></new-scheduled>
+      <template #footer>
+        <a-button @click="resetForm">{{ tc["取消"] }}</a-button>
+        <a-button @click="submit" type="primary">{{ tc["确定"] }}</a-button>
+      </template>
     </a-modal>
   </div>
 </template>
@@ -104,6 +106,7 @@ import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { delSendqueue } from "@/api/service/sendqueue/sendqueue";
 import { IQueryParams } from "@/interface/http/IAxios";
+import { Message } from "@arco-design/web-vue";
 
 const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
@@ -212,6 +215,12 @@ const search = () => {
 };
 
 const submit = async () => {
+  const userinfo = getUserInfo();
+  if (form.value.name.length === 0) {
+    Message.warning("任务名不能为空");
+    return;
+  }
+
   let details = {
     goods: form.value.goods,
     fields: form.value.fields,
@@ -233,8 +242,11 @@ const submit = async () => {
       return item.split(" ")[1];
     });
   }
+  if (!rangeTime[0] || !rangeTime[1]) {
+    Message.warning("开始时间或者结束时间不能为空");
+    return;
+  }
 
-  const userinfo = getUserInfo();
   const post = {
     name: form.value.name,
     type: form.value.type,
@@ -255,6 +267,7 @@ const submit = async () => {
   }
   getResult(result, getList, null);
   resetForm();
+  form.value.visible = false;
 };
 
 /**

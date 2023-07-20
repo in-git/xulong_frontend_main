@@ -6,7 +6,7 @@ export const columns = [
   { title: "信号范围内价签", dataIndex: "rangeTag" },
   { title: "店名", dataIndex: "storeName" },
   { title: "发送次数", dataIndex: "sendTimes" },
-  { title: "基站ID", dataIndex: "stationId" },
+  // { title: "基站ID", dataIndex: "stationId" },
   { title: "创建时间", dataIndex: "createTime" },
   { title: "基站编码", dataIndex: "stationNum" },
   // { title: "基站IP", dataIndex: "stationIp" },

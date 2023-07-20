@@ -17,7 +17,7 @@ const columns: Array<TableColumnData> = [
   { title: "计价单位", dataIndex: "salesUnit" },
   // { title: "创建时间", dataIndex: "createTime" },
   // { title: "扩展字段", dataIndex: "expands" },
-  { title: "ID", dataIndex: "goodsId" },
+  // { title: "ID", dataIndex: "goodsId" },
   {
     title: "操作",
     dataIndex: "optional",
