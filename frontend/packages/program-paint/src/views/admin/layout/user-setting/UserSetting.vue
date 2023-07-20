@@ -96,7 +96,9 @@ $hh: 32px;
 .x-tabs {
   line-height: $hh;
   height: $hh;
+  white-space: nowrap;
   .tab-item {
+    white-space: nowrap;
     cursor: pointer;
     padding-right: 24px;
     border-radius: 4px;

@@ -45,11 +45,10 @@ import { dithered } from "@/api/service/utils";
 import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import translate from "@/hook/useTranslate";
-import { ref } from "vue";
+import { ref,watch } from "vue";
 const isDithered = ref(false);
 const src = ref();
 const t = translate("模板模块");
-const isRotate = ref(false);
 /**
  * todo: 确定
  *
@@ -84,13 +83,14 @@ const deleteImage = () => {
   currentShape.value.cacheSrc = "";
   currentShape.value.rotate = 0;
 };
-/**
- * todo: 设置旋转
- *
- * */
-const setRotate = () => {
-  currentShape.value.rotate = !isRotate.value ? 0 : 90;
-};
+watch(currentShape,()=>{
+  console.log(currentShape.value);
+
+  isDithered.value=currentShape.value.keep
+},{
+  deep:true,
+  immediate:true
+})
 </script>
 
 <style lang="scss" scoped>

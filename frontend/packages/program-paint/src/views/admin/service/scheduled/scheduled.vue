@@ -72,6 +72,7 @@
         'box-shadow': '0 0 125px #3a3a3a8e',
       }"
       v-model:visible="form.visible"
+      @cancel="resetForm"
       fullscreen
       :title="tc['操作']"
     >
