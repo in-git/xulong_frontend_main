@@ -16,6 +16,7 @@ import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.quartz.jobs.InvokeQuartzJob;
 import com.vanvov.quartz.util.CronUtils;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.quartz.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -175,6 +176,10 @@ public class QuartzJobs {
      */
     public void join(EptJobsVo vo) throws SchedulerException {
         EptJobs jobs = CglibBeanCopierUtils.copyProperties(vo, EptJobs.class);
+        // 默认为启用状态
+        if (StringUtils.isBlank(jobs.getStatus())) {
+            jobs.setStatus("0");
+        }
         // 改价
         trigger(jobs, "0");
         // 还原
