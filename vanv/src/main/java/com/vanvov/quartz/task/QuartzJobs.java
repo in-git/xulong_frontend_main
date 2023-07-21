@@ -16,8 +16,9 @@ import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.quartz.jobs.InvokeQuartzJob;
 import com.vanvov.quartz.util.CronUtils;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.quartz.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -35,10 +36,10 @@ import java.util.stream.Collectors;
  * @description
  * @date 2023/6/6
  */
-@Slf4j
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Component("quartzJobs")
 public class QuartzJobs {
+    private static final Logger logger = LoggerFactory.getLogger("quartz-jobs");
     private final EptJobsMapper jobsMapper;
     private final Scheduler scheduler;
     private final IModuleService iModuleService;
@@ -66,7 +67,7 @@ public class QuartzJobs {
     private void trigger(EptJobs jobs, String i) throws SchedulerException {
         // 校验JSON格式
         if (!JSON.isValidObject(jobs.getDetails())) {
-            log.error("无效的JSON格式 {}", jobs.getDetails());
+            logger.error("无效的JSON格式 {}", jobs.getDetails());
             return;
         }
         // 反序列化
@@ -106,9 +107,10 @@ public class QuartzJobs {
             }
             // 设置的时间比当前时间早
             if (dateTime.isBefore(LocalDateTime.now())) {
-                log.warn("{} {} 触发时间已过期 {}", name, i, dateTime);
+                logger.warn("{} {} 触发时间已过期 {}", name, i, dateTime);
                 return;
             }
+            logger.debug("单次:{} {} 状态:{}", name, dateTime, "0".equals(jobs.getStatus()) ? "正常" : "暂停");
             // 触发器
             SimpleTrigger trigger = builder.startAt(dateTimeZoneToDate(dateTime)).withSchedule(SimpleScheduleBuilder.simpleSchedule()).build();
             scheduler.scheduleJob(details, trigger);
@@ -130,6 +132,7 @@ public class QuartzJobs {
             }
             // 结束节点延迟10分钟
             t2 = t2.plusMinutes(10);
+            logger.debug("自定义:{} {}<->{} 状态:{}", name, t1, t2, "0".equals(jobs.getStatus()) ? "正常" : "暂停");
             // 触发器
             SimpleTrigger trigger = builder.startAt(dateTimeZoneToDate(t1)).endAt(dateTimeZoneToDate(t2)).withSchedule(SimpleScheduleBuilder.repeatHourlyForever(24)).build();
             scheduler.scheduleJob(details, trigger);
@@ -149,10 +152,11 @@ public class QuartzJobs {
         } else {
             corn = corn + "* * ?";
         }
+        logger.debug("星期/每天:{} {} 表达式:{} 状态:{}", name, strings, corn, "0".equals(jobs.getStatus()) ? "正常" : "暂停");
         if (CronUtils.isValid(corn)) {
             Date date = CronUtils.getNextExecution(corn);
             if (date == null) {
-                log.warn("已过期的表达式 {}", corn);
+                logger.warn("已过期的表达式 {}", corn);
                 return;
             }
             CronTrigger trigger = builder.withSchedule(CronScheduleBuilder.cronSchedule(corn)).build();
@@ -162,7 +166,7 @@ public class QuartzJobs {
                 scheduler.pauseJob(JobKey.jobKey(name, group));
             }
         } else {
-            log.warn("无效的表达式 {}", corn);
+            logger.warn("无效的表达式 {}", corn);
         }
     }
 
@@ -236,11 +240,11 @@ public class QuartzJobs {
     public void execute(Long id, String type) {
         EptJobs jobs = jobsMapper.selectById(id);
         if (jobs == null) {
-            log.info("计划任务不存在 {}", id);
+            logger.info("计划任务不存在 {}", id);
             return;
         }
         if (!JSON.isValid(jobs.getDetails())) {
-            log.warn("无效的任务明细");
+            logger.warn("无效的任务明细");
             return;
         }
         JSONObject object = JSON.parseObject(jobs.getDetails());
@@ -252,7 +256,7 @@ public class QuartzJobs {
             tagList.addAll(iModuleService.relationTagList(EptPriceTag::getGoodsId, string));
         }
         if (tagList.size() == 0) {
-            log.info("没有相关的价签");
+            logger.info("没有相关的价签");
             return;
         }
         Long[] ids = tagList.stream().map(EptPriceTag::getTagId).toArray(Long[]::new);

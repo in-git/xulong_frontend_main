@@ -91,6 +91,20 @@
         </encoder>
     </appender>
 
+    <!-- 定时器日志输出  -->
+    <appender name="quartz-jobs" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${log.path}/quartz-jobs.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!-- 按天回滚 daily -->
+            <fileNamePattern>${log.path}/quartz-jobs.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <!-- 日志最大的历史 60天 -->
+            <maxHistory>60</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${log.pattern}</pattern>
+        </encoder>
+    </appender>
+
     <!-- 系统模块日志级别控制  -->
     <logger name="com.vanvov" level="info"/>
     <!-- Spring日志级别控制  -->
@@ -99,16 +113,22 @@
     <root level="info">
         <appender-ref ref="console"/>
     </root>
-
+    <root level="debug">
+        <appender-ref ref="file_console"/>
+    </root>
     <!--系统操作日志-->
     <root level="info">
         <appender-ref ref="file_info"/>
         <appender-ref ref="file_error"/>
-        <appender-ref ref="file_console"/>
     </root>
 
     <!--系统用户操作日志-->
     <logger name="sys-user" level="info">
         <appender-ref ref="sys-user"/>
     </logger>
+    <!--定时器日志-->
+    <logger name="quartz-jobs" level="debug">
+        <appender-ref ref="quartz-jobs"/>
+    </logger>
+
 </configuration>
