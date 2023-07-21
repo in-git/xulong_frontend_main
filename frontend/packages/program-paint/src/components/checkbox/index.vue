@@ -31,10 +31,7 @@ watch(props, () => {
 },{
   immediate:true
 });
-/**
- * todo:
- *
- * */
+
 const onChange = () => {
   emits("update:value", !value.value);
   emits("onChange", !value.value);

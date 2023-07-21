@@ -116,10 +116,7 @@ const t = translate("模板模块");
 const openTextConfig = () => {
   textPlugin.value = true;
 };
-/**
- * todo:
- *
- * */
+
 const fontFamilyList = ref<Array<any>>([]);
 function textCheckout() {
   var rect = getTextDomRect(currentShape.value as any);

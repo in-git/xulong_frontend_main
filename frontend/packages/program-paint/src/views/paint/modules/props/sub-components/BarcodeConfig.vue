@@ -79,10 +79,7 @@ async function showText(flag: any) {
   currentShape.value.src = barcode.data;
   currentShape.value.lockAspectRatio = true;
 }
-/**
- * todo:
- *
- * */
+
 const setBackgroundColor = async (color: any) => {
   currentShape.value.bgcolor = color;
   var barcode = await preview();

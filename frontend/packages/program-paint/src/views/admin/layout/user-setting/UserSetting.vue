@@ -71,10 +71,7 @@ const tabs = [
   },
 ];
 
-/**
- * todo:
- *
- * */
+
 const selectTab = (item: Tab) => {
   current.value = item;
 };

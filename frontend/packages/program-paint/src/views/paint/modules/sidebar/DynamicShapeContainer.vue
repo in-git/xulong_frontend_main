@@ -174,10 +174,7 @@ const allShapeNav = reactive([
   },
 ]);
 const filedList = ref([] as Array<any>);
-/**
- * todo:
- *
- * */
+
 const getList = async () => {
   var fields = await listField(query.value);
   if (fields.code === 200) {

@@ -191,10 +191,7 @@ const save = async () => {
   getResult(result, getList, formModal.value);
 };
 
-/**
- * todo:
- *
- * */
+
 const newItem = async () => {
   resetForm();
   formModal.value.show = true;

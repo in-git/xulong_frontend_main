@@ -101,10 +101,7 @@ const gotoPreview = () => {
   closePage();
   showPreview.value = true;
 };
-/**
- * todo:
- *
- * */
+
 const closePage = () => {
   showLogin.value = false;
 };

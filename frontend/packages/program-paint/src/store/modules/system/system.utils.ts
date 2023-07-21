@@ -16,10 +16,7 @@ export const interchange = (arr: Array<INavType>, id1: string, id2: string) => {
   item.sort = temp;
 };
 
-/**
- * todo:
- *
- * */
+
 const findById = (arr: Array<INavType>, id: string): any => {
   return arr.find((item) => {
     if (item.id === id) {

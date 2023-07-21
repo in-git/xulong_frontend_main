@@ -105,10 +105,7 @@ const nextPage = () => {
     getList();
   }
 };
-/**
- * todo:
- *
- * */
+
 const selectItem = async (item: ITemplate) => {
   form.value.templateId = item.templateId;
 

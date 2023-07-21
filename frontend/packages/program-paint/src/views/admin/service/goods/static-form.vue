@@ -133,10 +133,7 @@ const rules = [
     maxLength: 32,
   },
 ];
-/**
- * todo:
- *
- * */
+
 const validate = async () => {
   try {
     const result = await staticForm.value.validate();
@@ -169,10 +166,7 @@ const uploadConfig = ref({
 
 const t = translate("商品信息");
 const tc = translate("公共模块");
-/**
- * todo:
- *
- * */
+
 const uploadImage = async () => {
   const file = await useUploadFile("image/*");
   const result = await updateFile(file, uploadConfig.value.host);

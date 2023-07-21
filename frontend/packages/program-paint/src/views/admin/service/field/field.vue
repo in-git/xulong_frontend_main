@@ -199,10 +199,7 @@ const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();
 };
-/**
- * todo:
- *
- * */
+
 const addNew = () => {
   resetForm(form.value);
   form.value.status = "0";

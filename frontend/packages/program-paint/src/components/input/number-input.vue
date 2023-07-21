@@ -52,10 +52,7 @@ const onInput = () => {
 };
 </script>
 <script lang="ts">
-/**
- * todo:
- *
- * */
+
 export default {
   name: "x-number-input",
 };

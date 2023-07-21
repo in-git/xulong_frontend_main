@@ -105,10 +105,7 @@ const tabbar = ref([
   },
 ]);
 
-/**
- * todo:
- *
- * */
+
 const newVideo = () => {
   createVideo();
 };

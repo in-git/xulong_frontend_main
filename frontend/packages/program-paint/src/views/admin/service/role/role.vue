@@ -184,10 +184,7 @@ onMounted(() => {
   getList();
   getMenuList();
 });
-/**
- * todo:
- *
- * */
+
 const save = async () => {
   let result = undefined;
   if (formModal.value.roleId) {

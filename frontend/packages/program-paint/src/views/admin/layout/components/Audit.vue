@@ -45,10 +45,7 @@ onMounted(() => {
   getList();
 });
 
-/**
- * todo:
- *
- * */
+
 const active = (config: IAudit) => {
   auditActive({
     extendParams: config.extendParams,

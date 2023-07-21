@@ -152,10 +152,7 @@ watch(stageConfig.value, () => {
   setGhostHandle(stageConfig.value.ghostHandle);
 });
 
-/**
- * todo:
- *
- * */
+
 const selectResolution = (id: any) => {
   shapeList.value = [];
   propMode.value = true;
@@ -169,9 +166,6 @@ const selectResolution = (id: any) => {
     setStageSize(width, height, Number(scale));
   }
 };
-/**
- * todo:
- *
- * */
+
 const selectItem = () => {};
 </script>

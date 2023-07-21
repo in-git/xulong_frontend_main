@@ -100,10 +100,7 @@ const logout = () => {
   localStorage.setItem("lang", "");
 };
 
-/**
- * todo:
- *
- * */
+
 const host = import.meta.env.VITE_BASEURL;
 const langFile = `${host}/profile/download/NEW_LANGUAGE_FILE.xlsx`;
 const updateTranslationFile = async () => {

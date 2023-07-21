@@ -390,10 +390,7 @@ const createContextmenu = (shape: IShapeProps) => {
   setMenuData(shapeContextmenu.value);
 };
 
-/**
- * todo:
- *
- * */
+
 const parentMousdown = (e: MouseEvent) => {
   const target = e.target as HTMLElement;
   propMode.value = target.id === "drag-parent";

@@ -75,17 +75,12 @@ const setImageisDithered = async () => {
   }
   currentShape.value.keep = isDithered.value;
 };
-/**
- * todo:
- *
- * */
+
 const deleteImage = () => {
   currentShape.value.cacheSrc = "";
   currentShape.value.rotate = 0;
 };
 watch(currentShape,()=>{
-  console.log(currentShape.value);
-
   isDithered.value=currentShape.value.keep
 },{
   deep:true,

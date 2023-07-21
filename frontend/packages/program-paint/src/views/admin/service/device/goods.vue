@@ -77,10 +77,7 @@ const columns: Array<TableColumnData> = [
     align: "center",
   },
 ];
-/**
- * todo:
- *
- * */
+
 const cellClick = (object: any) => {
   selectGoods(object)
 };
@@ -106,10 +103,7 @@ watch(form,()=>{
   query.value.goodsName = "";
   getList()
 })
-/**
- * todo:
- *
- * */
+
 const editGoods = () => {
   router.push({
     path: "/home",
@@ -118,10 +112,7 @@ const editGoods = () => {
     },
   });
 };
-/**
- * todo:
- *
- * */
+
 const getList = () => {
   listGoods(query.value).then((res) => {
     goodsData.value = res.rows;

@@ -19,10 +19,7 @@ import { propMode } from "@/data/bus/stage";
 const t = translate("模板模块");
 const mode = ref("1");
 
-/**
- * todo:
- *
- * */
+
 const change = (index: any) => {
   mode.value = index;
 };

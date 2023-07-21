@@ -225,10 +225,7 @@ const draw = (item?: ITemplate) => {
     });
   }
 };
-/**
- * todo:
- *
- * */
+
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();

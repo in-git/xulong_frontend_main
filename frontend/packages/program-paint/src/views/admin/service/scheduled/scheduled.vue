@@ -52,7 +52,7 @@
 
       <template #actions="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-button size="mini"  @click="editItem(record)">
+          <a-button size="mini" @click="editItem(record)">
             {{ tc["编辑"] }}
           </a-button>
           <InDelete @ok="deleteItem(record.id)" size="mini" status="danger">
@@ -116,7 +116,7 @@ const selectedKeys = ref([]);
 const query = ref<IQueryParams>({
   name: "",
   pageNum: 1,
-  pageSize: 15,
+  pageSize: 30,
   total: 10,
   orderByColumn: "create_time",
 });
@@ -142,10 +142,7 @@ async function delByIds() {
   getResult(result, getList, tableData.value);
   selectedKeys.value = [];
 }
-/**
- * todo:
- *
- * */
+
 const resetQuery = () => {
   query.value = {
     tagCode: "",
@@ -158,7 +155,7 @@ const resetQuery = () => {
 const columnsData = computed(() => {
   return getColumns(columns).filter((item) => {
     item.align = "center";
-    item.slotName=item.dataIndex
+    item.slotName = item.dataIndex;
     return item;
   });
 });
@@ -190,10 +187,7 @@ const editItem = (item: Scheduled) => {
     form.value.work = details.work;
   }
 };
-/**
- * todo:
- *
- * */
+
 const edit = () => {
   form.value.visible = true;
 };
@@ -270,10 +264,6 @@ const submit = async () => {
   form.value.visible = false;
 };
 
-/**
- * todo:
- *
- * */
 const deleteItem = async (id?: string) => {
   const ids = id ? [id] : selectedKeys.value;
   const result = await delJobs(ids);

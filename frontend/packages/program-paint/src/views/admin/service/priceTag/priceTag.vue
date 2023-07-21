@@ -326,19 +326,13 @@ const unbindTemplate = async (item: Tag) => {
   const result = await updatePriceTag(item);
   getResult(result, getList, null);
 };
-/**
- * todo:
- *
- * */
+
 const getHistory = (record: { tagCode: string }) => {
   copyText(record.tagCode);
   historyModal.value.show = true;
   historyModal.value.tagCode = record.tagCode;
 };
-/**
- * todo:
- *
- * */
+
 const onError = (item: Tag) => {
   item.imgSrc = importAssets("image/error.png");
 };
@@ -545,10 +539,7 @@ const send = (item: Tag) => {
   deviceForm.value = item;
 };
 
-/**
- * todo:
- *
- * */
+
 const copy = (text: string) => {
   copyText(text);
 };

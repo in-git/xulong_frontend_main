@@ -86,10 +86,7 @@ const echartsList = [
     options: deviceOptions,
   },
 ];
-/**
- * todo:
- *
- * */
+
 const init = () => {
   getHomePageState().then((res) => {
     const { tag, hz, queue, station } = res.data;

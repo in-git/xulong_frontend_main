@@ -157,10 +157,7 @@ function pageChange(index: number) {
   getList();
 }
 
-/**
- * todo:
- *
- * */
+
 const newItem = () => {
   resetForm(form.value);
   form.value.modal = true;

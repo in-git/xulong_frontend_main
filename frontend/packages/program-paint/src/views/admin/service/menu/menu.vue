@@ -117,10 +117,7 @@ const getList = () => {
     treeData.value = result;
   });
 };
-/**
- * todo:
- *
- * */
+
 const deleteById = async (id: string) => {
   if (id) {
     const result = await delMenu([id]);

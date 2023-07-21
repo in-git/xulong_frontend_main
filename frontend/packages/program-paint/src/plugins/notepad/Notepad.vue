@@ -62,10 +62,7 @@ const closeMenu = () => {
 };
 </script>
 <script lang="ts">
-/**
- * todo:
- *
- * */
+
 export default {
   name: "Notepad",
 };
