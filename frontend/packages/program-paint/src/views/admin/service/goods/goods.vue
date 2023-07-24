@@ -1,5 +1,5 @@
 <template>
-<div class="table-container">
+  <div class="table-container">
     <div class="flex justify-between">
       <div class="flex gc-4 align-center">
         <a-button size="mini" type="primary" @click="newAddly">
@@ -66,6 +66,7 @@
       @search="search"
       :placeholder="t['请输入商品名称']"
       class="py-24"
+      @reset="resetQuery"
     />
 
     <a-table
@@ -182,14 +183,23 @@ const tc = translate("公共模块");
 const tableLoading = ref(false);
 const { selectedKeys } = useTableConfig([]);
 const tableData = ref([] as Array<Goods>);
+
+// This corresponds to the search conditions.
 const query = ref({
   pageNum: 1,
   pageSize: 20,
   total: 0,
   orderByColumn: "goods_id",
-  goodsName: "",
   isAsc: "desc",
+  /* Query bar code conditions */
   barCode: "",
+  /* Search the condition of the product name */
+  goodsName: "",
+
+  // If you need to go through another query, just create a new field here
+  // These fields must come from the "./columns" file
+  /* Exmaple: */
+  retailPrice: "",
 });
 
 function getList() {
@@ -351,6 +361,28 @@ const search = () => {
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();
+};
+
+const resetQuery = () => {
+  console.log("run");
+
+  query.value = {
+    pageNum: 1,
+    pageSize: 20,
+    total: 0,
+    orderByColumn: "goods_id",
+    isAsc: "desc",
+    /* Query bar code conditions */
+    barCode: "",
+    /* Search the condition of the product name */
+    goodsName: "",
+
+    // If you need to go through another query, just create a new field here
+    // These fields must come from the "./columns" file
+    /* Exmaple: */
+    retailPrice: "",
+  };
+  getList()
 };
 </script>
 <style scoped lang="scss">

@@ -96,7 +96,7 @@ import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
 import { computed, onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import { columns, transferColumns } from "./columns";
+import { columns } from "./columns";
 import translate from "@/hook/useTranslate";
 import newScheduled from "./new-scheduled.vue";
 import { form, getType, resetForm } from ".";
@@ -104,7 +104,6 @@ import { getColumns } from "../../utils/form";
 import { getResult } from "@/utils/form";
 import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
 import { getUserInfo } from "@/store/modules/user/utils";
-import { delSendqueue } from "@/api/service/sendqueue/sendqueue";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { Message } from "@arco-design/web-vue";
 
@@ -113,13 +112,16 @@ const tableData = ref([] as Array<QueueItem>);
 const t = translate("定时任务");
 const tc = translate("公共模块");
 const selectedKeys = ref([]);
+
 const query = ref<IQueryParams>({
   name: "",
   pageNum: 1,
   pageSize: 30,
   total: 10,
   orderByColumn: "create_time",
+  isAsc:'desc'
 });
+
 function getList() {
   jobsList(query.value).then((res) => {
     tableData.value = res.rows;
@@ -136,12 +138,6 @@ function pageChange(index: number) {
   getList();
 }
 
-async function delByIds() {
-  const result = await delSendqueue(selectedKeys.value);
-  selectedKeys.value = [];
-  getResult(result, getList, tableData.value);
-  selectedKeys.value = [];
-}
 
 const resetQuery = () => {
   query.value = {

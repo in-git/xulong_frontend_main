@@ -19,6 +19,12 @@ export const columns: Array<TableColumnData> = [
     width: 240,
     slotName: "tagCode",
   },
+  {
+    title: "摄氏温度",
+    dataIndex: "centigrade",
+    slotName: "centigrade",
+    width: 120,
+  },
   { title: "店名", dataIndex: "storeName" },
   {
     title: "价签状态",
@@ -82,12 +88,7 @@ export const columns: Array<TableColumnData> = [
     // },
   },
 
-  {
-    title: "摄氏温度",
-    dataIndex: "centigrade",
-    slotName: "centigrade",
-    width: 120,
-  },
+
   { title: "绑定时间", dataIndex: "bindingTime" },
   { title: "价签颜色", dataIndex: "tagColor" },
   { title: "绑定模式", dataIndex: "bindMode", slotName: "bindMode" },
@@ -100,7 +101,7 @@ export const columns: Array<TableColumnData> = [
   // { title: "模板ID", dataIndex: "templateId" },
   // { title: "价签ID", dataIndex: "stationId" },
   // { title: "价签尺寸", dataIndex: "resolutionId" },
-  // { title: "商品", dataIndex: "goodsName" },
+  { title: "商品", dataIndex: "goodsName" },
   // { title: "分辨率宽度", dataIndex: "resolutionWidth" },
   // { title: "分辨率高度", dataIndex: "resolutionHeight" },
   // { title: "基站编码", dataIndex: "stationNum" },

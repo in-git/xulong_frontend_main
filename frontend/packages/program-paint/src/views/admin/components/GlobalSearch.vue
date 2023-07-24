@@ -10,8 +10,13 @@
       <!-- <a-button size="large" status="danger" @click="refresh">
           {{ tc["重置"] }}
         </a-button> -->
-      <div class="search-button text-white flex flex-s" @click="search">
-        <IconSearch :size="16" />
+      <div class="search-button text-white flex flex-s">
+        <div class="px-12" @click="search">
+          <IconSearch :size="16" />
+        </div>
+        <div class="px-12" @click="reset">
+          <IconDelete :size="16" />
+        </div>
       </div>
     </div>
   </div>
@@ -20,14 +25,17 @@
 <script setup lang="ts">
 import { ref } from "vue";
 
-const emit = defineEmits(["search", "update:keyword"]);
+const emit = defineEmits(["search", "update:keyword", "reset"]);
 
 const keyword = ref();
 const props = defineProps<{
   keyword: any;
   placeholder: string;
 }>();
-
+const reset = () => {
+  emit("reset");
+  keyword.value=""
+};
 const search = () => {
   emit("update:keyword", keyword.value);
   emit("search", keyword.value);
@@ -45,17 +53,17 @@ const search = () => {
     }
   }
   input {
-    width: 300px;
+    width: 350px;
     border: 2px solid #111;
     border-radius: 20px;
-    text-align: center;
     color: #333;
     line-height: 36px;
+    padding-left: 20px;
   }
 
   .search-button {
     position: absolute;
-    width: 42px;
+    width: fit-content;
     height: 100%;
     background-color: #111;
     right: 0;
@@ -66,6 +74,14 @@ const search = () => {
     }
     &:active {
       background-color: #666;
+    }
+    div{
+      height: 100%;
+      line-height: 40px;
+      text-align: center;
+      &:hover{
+        background-color: rgb(73, 73, 73);
+      }
     }
   }
 }

@@ -53,6 +53,7 @@
         v-model:keyword="query.tagCode"
         @search="search"
         :placeholder="t['请输入价签编码']"
+        @reset="resetQuery"
       />
     </div>
     <a-table
@@ -348,8 +349,16 @@ const query = ref<IQueryParams>({
   pageSize: 20,
   total: 0,
   isAsc: "asc",
+
+  // This field cannot be named using camel case.
   orderByColumn: "tag_code",
+
+ // Here, you can dynamically add query fields.
+//  No format conversion is needed.
+  centigrade:'',
+
   resolutionId: "",
+  // ....
 });
 
 /**
@@ -495,7 +504,7 @@ const resetQuery = () => {
   query.value = {
     tagCode: "",
     pageNum: 1,
-    pageSize: 10,
+    pageSize: 20,
     total: 0,
     isAsc: "asc",
     orderByColumn: "tag_code",

@@ -3,6 +3,8 @@ import { TableColumnData } from "@arco-design/web-vue/es/table/interface";
 import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
 
 const t = translate("商品信息");
+
+
 const columns: Array<TableColumnData> = [
   { title: "index", dataIndex: "index", slotName: "index", width: 50 },
   { title: "商品图片", dataIndex: "goodsPhoto", width: 180 },
@@ -10,7 +12,9 @@ const columns: Array<TableColumnData> = [
   { title: "刷新次数", dataIndex: "refreshTimes" },
   { title: "商品名称", dataIndex: "goodsName", slotName: "goodsName" },
   { title: "条形码", dataIndex: "barCode" },
+
   { title: "零售价", dataIndex: "retailPrice" },
+
   { title: "会员价", dataIndex: "memberPrice" },
   { title: "促销价", dataIndex: "salePrice" },
   { title: "二维码", dataIndex: "qrcodeUrl" },
@@ -26,6 +30,8 @@ const columns: Array<TableColumnData> = [
     width: 150,
   },
 ];
+
+
 export const transferColumns = (): TransferItem[] => {
   return columns.map((e: any) => {
     return {
