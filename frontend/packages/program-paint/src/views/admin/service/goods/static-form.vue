@@ -12,7 +12,7 @@
         :rules="{ required: true, message: t['必填'] }"
       >
         <a-input
-          :max-length="50"
+          :max-length="250"
           allow-clear
           v-model="form.goodsName"
           show-word-limit
@@ -67,7 +67,7 @@
       <a-form-item field="salesUnit" :label="t['计价单位']">
         <a-input
           allow-clear
-          :max-length="50"
+          :max-length="250"
           v-model="form.salesUnit"
           show-word-limit
         />

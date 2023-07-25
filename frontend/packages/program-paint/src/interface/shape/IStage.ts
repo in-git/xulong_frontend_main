@@ -80,4 +80,5 @@ export interface IStage {
   type: 0 | 1;
   /* 是否显示虚线 */
   showOutline: boolean;
+  immediately:boolean
 }

@@ -10,7 +10,7 @@
         >
           <a-textarea
             allow-clear
-            :max-length="50"
+            :max-length="250"
             v-model="item.value"
             show-word-limit
           />

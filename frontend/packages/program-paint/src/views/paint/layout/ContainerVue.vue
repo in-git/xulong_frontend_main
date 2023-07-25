@@ -53,7 +53,13 @@ import { systemStore } from "@/store/modules/system/system";
 import { storeToRefs } from "pinia";
 import { getTemplate } from "@/api/service/template/template";
 import { shapeList } from "@/data/bus/shapes";
-import { stageConfig, setStageSize, setStageInfo, resetStage } from "@/data/bus/stage";
+import {
+  stageConfig,
+  setStageSize,
+  setStageInfo,
+  resetStage,
+  patchConfig,
+} from "@/data/bus/stage";
 import { fullscreenLoading } from "@/plugins/fullscreen-loading";
 import { useRoute } from "vue-router";
 
@@ -66,16 +72,35 @@ const loadTemplate = async () => {
   if (id) {
     var templateInfo = await getTemplate(id);
     var { templateData } = templateInfo.data;
+
     const templateName = templateInfo.data.templateName;
-    shapeList.value = JSON.parse(templateData).templateList;
-    stageConfig.value = JSON.parse(templateData).stage;
+    const { templateList, stage } = JSON.parse(templateData);
+    shapeList.value = templateList;
+    let tempConfig: any = stageConfig.value;
+    /* patchConfig:
+        当系统新增一个变量时，
+        旧的版本可能没有该属性，
+        需要从patchConfig中读取默认属性
+    */
+    for (const key in tempConfig) {
+      if (stage.hasOwnProperty(key)) {
+        tempConfig[key] = stage[key];
+      } else {
+        if (tempConfig.hasOwnProperty(key)) {
+          console.log(key);
+          tempConfig[key] = patchConfig[key];
+        }
+      }
+    }
+    // stageConfig.value = stage
+
     stageConfig.value.id = id;
     stageConfig.value.name = templateName;
   } else {
     /* 加载本地模板 */
     shapeList.value = [];
     // stageConfig.value.id = "";
-    resetStage()
+    resetStage();
     if (resolutionlist.value.length === 0) return;
     var { width, height, scale, resolutionId } = resolutionlist.value[0];
     setStageSize(width, height, Number(scale));
@@ -89,7 +114,7 @@ onMounted(async () => {
   /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
   await loadResolution();
   loadTemplate();
-  const theme = getTheme()
+  const theme = getTheme();
   document.body.setAttribute("arco-theme", theme.value || "dark");
 });
 
@@ -97,7 +122,6 @@ if (storeToRefs(systemStore()).showTips.value) {
   showNotepad("快捷键提示", tips);
   toggleTips(false);
 }
-
 </script>
 <style lang="scss" scoped>
 .container-layout {

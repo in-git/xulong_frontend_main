@@ -26,6 +26,7 @@ export const stageConfig = ref<IStage>({
   goodsId: "",
   type: 0,
   showOutline: true,
+  immediately: false,
 });
 
 export const resetStage = () => {
@@ -51,24 +52,31 @@ export const resetStage = () => {
     goodsId: "",
     type: 0,
     showOutline: true,
+    immediately: true,
   };
 };
+
 /* 是否允许粘贴 */
 export const allowPaste = ref(true);
+
 /* 属性显示的模式，用于切换组件属性和画布属性 */
 const COMPONENTS_MODE = false;
 const STAGE_MODE = true;
+
 /* 更新父容器，不然拖拽出bug */
 export const updateStage = ref(0);
 export const viewMode = ref(STAGE_MODE);
+
 /* 设成画布模式 */
 export const setStageMode = () => {
   viewMode.value = STAGE_MODE;
 };
+
 /* 设成组件模式 */
 export const setComponentMode = () => {
   viewMode.value = COMPONENTS_MODE;
 };
+
 /**
  * todo: 设置手柄大小
  *
@@ -159,6 +167,11 @@ export const setPerfectScale = () => {
   stageConfig.value.scale = ratio;
   setChildCenter();
 };
+/* 参数补丁添加,当添加一个参数后，需要对其进行初始化 */
+export const patchConfig:any = {
+  immediately: true,
+};
+
 /* 画布的菜单 */
 export const stageContextmenu = ref<any[]>([
   {
