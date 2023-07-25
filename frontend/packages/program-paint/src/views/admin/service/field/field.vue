@@ -95,7 +95,7 @@
         >
           <a-input
             allow-clear
-            :max-length="18"
+            :max-length="50"
             v-model="form.fieldCode"
             show-word-limit
           />
@@ -107,7 +107,7 @@
         >
           <a-input
             allow-clear
-            :max-length="18"
+            :max-length="50"
             v-model="form.fieldName"
             show-word-limit
           />

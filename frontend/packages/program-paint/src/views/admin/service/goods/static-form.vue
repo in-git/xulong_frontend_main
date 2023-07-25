@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-form size="medium" :model="form" ref="staticForm" layout="vertical">
+    <a-form size="medium" :model="form" ref="staticForm" layout="horizontal">
       <!--  -->
       <a-form-item field="barCode" :rules="rules" :label="t['条形码']">
         <a-input allow-clear v-model="form.barCode" :max-length="32" />
@@ -11,16 +11,25 @@
         :label="t['商品名称']"
         :rules="{ required: true, message: t['必填'] }"
       >
-        <a-input  :max-length="50" allow-clear v-model="form.goodsName" show-word-limit />
+        <a-input
+          :max-length="50"
+          allow-clear
+          v-model="form.goodsName"
+          show-word-limit
+        />
       </a-form-item>
 
       <!--  -->
       <a-form-item field="retailPrice" :label="t['零售价']">
         <a-input-number
           allow-clear
+          mode="button"
           :max-length="8"
           v-model="form.retailPrice"
           show-word-limit
+          :precision="2"
+          :step="0.1"
+          :min="0"
         />
       </a-form-item>
       <!--  -->
@@ -30,6 +39,10 @@
           :max-length="8"
           v-model="form.memberPrice"
           show-word-limit
+          :precision="2"
+          mode="button"
+          :min="0"
+          :step="0.1"
         />
       </a-form-item>
       <!--  -->
@@ -39,6 +52,10 @@
           :max-length="8"
           v-model="form.salePrice"
           show-word-limit
+          :precision="2"
+          mode="button"
+          :step="0.1"
+          :min="0"
         />
       </a-form-item>
       <!--  -->
@@ -173,12 +190,15 @@ const uploadImage = async () => {
   form.value.goodsPhoto = result.data.data;
 };
 
-/**
- * todo: 更新文件
- *
- * */
-const removeFile = () => {
-  form.value.goodsPhoto = "";
+const formatter = (value: any) => {
+  const values = value.split(".");
+  values[0] = values[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+  return values.join(".");
+};
+
+const parser = (value: any) => {
+  return value.replace(/,/g, "");
 };
 </script>
 

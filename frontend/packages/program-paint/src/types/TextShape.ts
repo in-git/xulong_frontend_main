@@ -87,11 +87,13 @@ export class DynamicText extends TextShape {
   fieldId: string;
   /* 字段编码 */
   fieldCode: string;
+  format:string
   constructor() {
     super();
     this.type = IType.DTEXT;
     this.fieldId = "";
     this.fieldCode = "";
+    this.format = "";
     /* 动态字段默认不换行 */
     this.wrap = "nowrap";
   }
