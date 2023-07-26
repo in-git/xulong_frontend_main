@@ -14,7 +14,7 @@ export const mutipleSelectMode = ref(false)
 export const selectSet = ref(new Set<string>);
 
 /**
- * todo: 往SET里面添加ID
+ * 注释: 往SET里面添加ID
  *
  * */
 export const addIdInSet = (item: IShapeProps) => {

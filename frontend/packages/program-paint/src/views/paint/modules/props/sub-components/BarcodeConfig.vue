@@ -87,7 +87,7 @@ const setBackgroundColor = async (color: any) => {
   currentShape.value.lockAspectRatio = true;
 };
 /**
- * todo: 统一访问
+ * 注释: 统一访问
  *
  * */
 const preview = async () => {

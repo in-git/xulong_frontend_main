@@ -78,7 +78,7 @@ export const setComponentMode = () => {
 };
 
 /**
- * todo: 设置手柄大小
+ * 注释: 设置手柄大小
  *
  * */
 export const setHandleScale = () => {
@@ -125,7 +125,7 @@ export let offsetDom = ref({
 });
 
 /**
- * todo: 设置子元素居中
+ * 注释: 设置子元素居中
  *
  * */
 export const setChildCenter = () => {

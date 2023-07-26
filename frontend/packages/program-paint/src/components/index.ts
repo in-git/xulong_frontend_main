@@ -29,7 +29,7 @@ export let components = [
 ]
 
 /**
- * todo: 导出所有组件
+ * 注释: 导出所有组件
  *
  * */
 export default {

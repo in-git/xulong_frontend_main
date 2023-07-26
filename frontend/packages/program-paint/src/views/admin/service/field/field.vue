@@ -192,7 +192,7 @@ async function delByIds(id: string) {
 }
 
 /**
- * todo: 更改页数
+ * 注释: 更改页数
  *
  * */
 const pageSizeChange = (size: number) => {
@@ -207,7 +207,7 @@ const addNew = () => {
 };
 
 /**
- * todo:保存
+ * 注释:保存
  *
  * */
 const submit = async (validate: any) => {
@@ -222,7 +222,7 @@ const submit = async (validate: any) => {
   }
 };
 /**
- * todo:重置筛选
+ * 注释:重置筛选
  *
  * */
 const resetQuery = () => {
@@ -243,7 +243,7 @@ const search = () => {
   getList();
 };
 /**
- * todo: 编辑
+ * 注释: 编辑
  *
  * */
 const editItem = (item: Field) => {

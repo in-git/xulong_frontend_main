@@ -36,7 +36,6 @@
 
 <script setup lang="ts">
 import ContentVue from "@/views/paint/modules/container/ContentVue.vue";
-
 import HeaderVue from "./HeaderVue.vue";
 import PreviewVue from "./PreviewVue.vue";
 import SidebarVue from "./SidebarVue.vue";

@@ -50,7 +50,7 @@ const isDithered = ref(false);
 const src = ref();
 const t = translate("模板模块");
 /**
- * todo: 确定
+ * 注释: 确定
  *
  * */
 const setSrc = () => {
@@ -58,7 +58,7 @@ const setSrc = () => {
   currentShape.value.cacheSrc = src.value;
 };
 /**
- * todo: 设置黑白抖动
+ * 注释: 设置黑白抖动
  *
  * */
 const setImageisDithered = async () => {

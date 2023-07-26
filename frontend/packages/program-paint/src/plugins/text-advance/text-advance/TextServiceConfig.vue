@@ -27,7 +27,7 @@ let date = ref();
 let money = ref();
 
 /**
- * todo: 设置金钱
+ * 注释: 设置金钱
  *
  * */
 
@@ -37,7 +37,7 @@ const setMoney = (flag: string) => {
 };
 
 /**
- * todo: 设置时间
+ * 注释: 设置时间
  *
  * */
 const setTime = () => {
@@ -46,7 +46,7 @@ const setTime = () => {
 };
 
 /**
- * todo: 设置日期
+ * 注释: 设置日期
  *
  * */
 const setDate = () => {

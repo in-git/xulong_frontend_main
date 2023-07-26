@@ -3,9 +3,10 @@
     <div class="flex search-input">
       <input
         v-model="keyword"
-        v-focus
         :placeholder="placeholder"
         @keydown.enter="search"
+        @blur="onBlur"
+        @focus="onFocus"
       />
       <!-- <a-button size="large" status="danger" @click="refresh">
           {{ tc["重置"] }}
@@ -25,7 +26,13 @@
 <script setup lang="ts">
 import { ref } from "vue";
 
-const emit = defineEmits(["search", "update:keyword", "reset"]);
+const emit = defineEmits([
+  "search",
+  "update:keyword",
+  "reset",
+  "onBlur",
+  "onFocus",
+]);
 
 const keyword = ref();
 const props = defineProps<{
@@ -34,11 +41,18 @@ const props = defineProps<{
 }>();
 const reset = () => {
   emit("reset");
-  keyword.value=""
+  keyword.value = "";
 };
 const search = () => {
   emit("update:keyword", keyword.value);
   emit("search", keyword.value);
+};
+
+const onBlur = () => {
+  emit("onBlur");
+};
+const onFocus = () => {
+  emit("onFocus");
 };
 </script>
 
@@ -75,11 +89,11 @@ const search = () => {
     &:active {
       background-color: #666;
     }
-    div{
+    div {
       height: 100%;
       line-height: 40px;
       text-align: center;
-      &:hover{
+      &:hover {
         background-color: rgb(73, 73, 73);
       }
     }

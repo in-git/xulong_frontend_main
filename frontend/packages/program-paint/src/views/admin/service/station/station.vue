@@ -207,7 +207,7 @@ const upgradeConfig = ref({
 });
 
 /**
- * todo:编辑模块
+ * 注释:编辑模块
  *
  * */
 const editItem = (item: Station) => {
@@ -217,7 +217,7 @@ const editItem = (item: Station) => {
   };
 };
 /**
- * todo:提交校验
+ * 注释:提交校验
  *
  * */
 const handleSubmit = async (val: any) => {
@@ -282,7 +282,7 @@ const upload = async () => {
   upgradeConfig.value.uri = result.data.data as any;
 };
 /**
- * todo: 基站升级
+ * 注释: 基站升级
  *
  * */
 const upgrade = async () => {

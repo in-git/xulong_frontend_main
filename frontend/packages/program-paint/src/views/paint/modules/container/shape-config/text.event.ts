@@ -6,7 +6,7 @@ import { CSSProperties, nextTick } from "vue";
 import { allowPaste } from "@/data/bus/stage";
 
 /**
- * todo: 字体组件失焦触发
+ * 注释: 字体组件失焦触发
  *
  * */
 export const onTextBlur = (item: IShapeProps) => {
@@ -19,7 +19,7 @@ export const onTextBlur = (item: IShapeProps) => {
 };
 
 /**
- * todo: 文字输入时，自动检测宽高
+ * 注释: 文字输入时，自动检测宽高
  *
  * */
 export const onTextKeyDown = (id: string) => {
@@ -29,7 +29,7 @@ export const onTextKeyDown = (id: string) => {
 };
 
 /**
- * todo: 每次输入重新计算字体宽高
+ * 注释: 每次输入重新计算字体宽高
  *
  * */
 const calcFont = (textConfig: IShapeProps) => {
@@ -41,7 +41,7 @@ const calcFont = (textConfig: IShapeProps) => {
 };
 
 /**
- * todo: 字体样式
+ * 注释: 字体样式
  *
  * */
 export const getTextStyle = (item: IShapeProps): CSSProperties => {
@@ -65,7 +65,7 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
 };
 
 /**
- * todo: 当文本聚焦，禁止框选
+ * 注释: 当文本聚焦，禁止框选
  *
  * */
 export const onDblClick = (item: IShapeProps) => {
@@ -75,7 +75,7 @@ export const onDblClick = (item: IShapeProps) => {
 };
 
 /**
- * todo: 文本聚焦的时候触发
+ * 注释: 文本聚焦的时候触发
  *
  * */
 export const onTextFocus = (item: IShapeProps) => {

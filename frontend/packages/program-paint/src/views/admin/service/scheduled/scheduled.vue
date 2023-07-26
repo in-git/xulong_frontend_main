@@ -119,7 +119,7 @@ const query = ref<IQueryParams>({
   pageSize: 30,
   total: 10,
   orderByColumn: "create_time",
-  isAsc:'desc'
+  isAsc: "desc",
 });
 
 function getList() {
@@ -137,7 +137,6 @@ function pageChange(index: number) {
   query.value.pageNum = index;
   getList();
 }
-
 
 const resetQuery = () => {
   query.value = {

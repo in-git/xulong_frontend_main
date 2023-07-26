@@ -107,7 +107,7 @@ const props = defineProps<{
 }>();
 
 /**
- * todo: 升级固件
+ * 注释: 升级固件
  *
  * */
 const upgradeHardware = async () => {
@@ -117,7 +117,7 @@ const upgradeHardware = async () => {
 };
 
 /**
- * todo: 获取版本列表
+ * 注释: 获取版本列表
  *
  * */
 const getVersionList = () => {
@@ -141,7 +141,7 @@ const oneKeyUpgrade = () => {
   });
 };
 /**
- * todo: 闪灯
+ * 注释: 闪灯
  *
  * */
 const sendLight = () => {

@@ -48,7 +48,7 @@ import { computed } from "vue";
 /* 从外部引入  */
 
 /**
- * todo: 选择图层时触发，点击需要激活对应的组件
+ * 注释: 选择图层时触发，点击需要激活对应的组件
  *
  * */
 type ShapConfigType = IShapeProps & { [key: string]: any };

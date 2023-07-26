@@ -246,7 +246,7 @@ function pageChange(index: number) {
   getList();
 }
 /**
- * todo: 新增
+ * 注释: 新增
  *
  * */
 const newAddly = () => {
@@ -272,7 +272,7 @@ async function delByIds(id?: any) {
 }
 
 /**
- * todo: 编辑
+ * 注释: 编辑
  *
  * */
 const editItem = async (item?: any) => {
@@ -291,7 +291,7 @@ const editItem = async (item?: any) => {
   fileList.value.push(form.value.goodsPhoto);
 };
 /**
- * todo: 保存
+ * 注释: 保存
  *
  * */
 const submit = () => {
@@ -317,7 +317,7 @@ const setColumns = () => {
   }
 };
 /**
- * todo: 双击行编辑
+ * 注释: 双击行编辑
  *
  * */
 const rowDblClick = (record: Goods) => {

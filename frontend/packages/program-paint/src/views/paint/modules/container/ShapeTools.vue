@@ -40,7 +40,7 @@ import { getUserInfo } from "@/store/modules/user/utils";
 import translate from "@/hook/useTranslate";
 const t = translate("模板模块");
 /**
- * todo: 选择触发
+ * 注释: 选择触发
  *
  * */
 const selectNav = (item: IShapeNavConfigProps) => {
@@ -48,7 +48,7 @@ const selectNav = (item: IShapeNavConfigProps) => {
   item.showSubItems = !item.showSubItems;
 };
 /**
- * todo: 预览
+ * 注释: 预览
  *
  * */
 const preview = () => {

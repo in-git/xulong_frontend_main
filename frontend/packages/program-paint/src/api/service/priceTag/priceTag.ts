@@ -10,6 +10,12 @@ import { Tag } from "./types";
 export function listPriceTag(
   query?: IQueryParams
 ): Promise<ITableResponse<Tag>> {
+  query = JSON.parse(JSON.stringify(query));
+
+  if (query) {
+    console.log(query.mType);
+    query.mType = query.mType.join(",");
+  }
   return http.request({
     url: "/priceTag/priceTag/list",
     method: "get",
@@ -88,7 +94,7 @@ export function powerState() {
 }
 
 // 批量绑定模板接口
-export function downloadTemplate(url:string) {
+export function downloadTemplate(url: string) {
   return http.request({
     url,
     method: "get",

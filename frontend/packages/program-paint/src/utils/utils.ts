@@ -176,7 +176,7 @@ export const formatDate = (time?: Date) => {
 
 
 /**
- * todo: 碰撞检测
+ * 注释: 碰撞检测
  *
  * */
 type position = { x: number; width: number; y: number; height: number; }

@@ -301,7 +301,7 @@ import translate from "@/hook/useTranslate";
 
 const t = translate("模板模块");
 /**
- * todo: 激活触发
+ * 注释: 激活触发
  *
  * */
 const activated = (item: IShapeProps) => {
@@ -312,7 +312,7 @@ const activated = (item: IShapeProps) => {
   stageConfig.value.showSize = true;
 };
 /**
- * todo: 拖拽触发
+ * 注释: 拖拽触发
  *
  * */
 const dragging = (x: number, y: number) => {
@@ -321,7 +321,7 @@ const dragging = (x: number, y: number) => {
 };
 
 /**
- * todo: 调整大小结束
+ * 注释: 调整大小结束
  *
  * */
 const resizeStop = (x: number, y: number, w: number, h: number) => {
@@ -331,7 +331,7 @@ const resizeStop = (x: number, y: number, w: number, h: number) => {
   // }
 };
 /**
- * todo: 鼠标抬起触发
+ * 注释: 鼠标抬起触发
  *
  * */
 const mouseup = (item: any) => {
@@ -342,7 +342,7 @@ const mouseup = (item: any) => {
   updateShape(currentShape.value);
 };
 /**
- * todo: 调整大小触发
+ * 注释: 调整大小触发
  *
  * */
 const onResize = (left: number, top: number, width: number, height: number) => {
@@ -361,14 +361,14 @@ const onResize = (left: number, top: number, width: number, height: number) => {
   }
 };
 /**
- * todo: 失焦触发
+ * 注释: 失焦触发
  *
  * */
 const deactivated = () => {
   stageConfig.value.showSize = false;
 };
 /**
- * todo:主要用于显示边框
+ * 注释:主要用于显示边框
  *
  * */
 const componentStyle = (item: IShapeProps): CSSProperties => {
@@ -382,7 +382,7 @@ const componentStyle = (item: IShapeProps): CSSProperties => {
 };
 
 /**
- * todo: 创建组件的右键菜单
+ * 注释: 创建组件的右键菜单
  *
  * */
 const createContextmenu = (shape: IShapeProps) => {

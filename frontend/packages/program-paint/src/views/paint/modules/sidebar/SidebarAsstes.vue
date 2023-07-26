@@ -113,7 +113,7 @@ const queryParam = ref<IQueryParams>({
 const active = ref(-1);
 const searchMode = ref(false);
 /**
- * todo: 加载模板
+ * 注释: 加载模板
  *
  * */
 const loadTemplate = async () => {
@@ -129,7 +129,7 @@ onMounted(() => {
 });
 
 /**
- * todo: 加载更多
+ * 注释: 加载更多
  *
  * */
 const loadMore = () => {
@@ -144,7 +144,7 @@ async function selectItem(item: any, key: number) {
   setTemplateInfo(item);
 }
 /**
- * todo: 搜索
+ * 注释: 搜索
  *
  * */
 const onSearch = (rows: Array<any>) => {

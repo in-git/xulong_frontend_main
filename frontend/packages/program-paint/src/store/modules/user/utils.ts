@@ -4,7 +4,7 @@ import { setLanguage } from "./../system/system.utils";
 import { IUser } from '@/api/service/user/types';
 
 /**
- * todo: 存储用户信息
+ * 注释: 存储用户信息
  *
  * */
 export const setUserInfo = (userInfo: any) => {
@@ -13,7 +13,7 @@ export const setUserInfo = (userInfo: any) => {
 };
 
 /**
- * todo: 获取用户信息
+ * 注释: 获取用户信息
  *
  * */
 export const getUserInfo = ():IUser => {
@@ -22,7 +22,7 @@ export const getUserInfo = ():IUser => {
 };
 
 /**
- * todo: 清空所有用户数据
+ * 注释: 清空所有用户数据
  *
  * */
 export const deleteUserInfo = () => {
@@ -33,7 +33,7 @@ export const deleteUserInfo = () => {
 };
 
 /**
- * todo: 设置token
+ * 注释: 设置token
  *
  * */
 export const setToken = (token: string) => {
@@ -42,7 +42,7 @@ export const setToken = (token: string) => {
 };
 
 /**
- * todo: 导出token
+ * 注释: 导出token
  *
  * */
 export const getToken = () => {
@@ -50,7 +50,7 @@ export const getToken = () => {
 };
 
 /**
- * todo: 清空token
+ * 注释: 清空token
  *
  * */
 export const clearToken = () => {
@@ -59,7 +59,7 @@ export const clearToken = () => {
 };
 
 /**
- * todo: 获取用户昵称，用于聊天
+ * 注释: 获取用户昵称，用于聊天
  *
  * */
 export const getNickname = () => {
@@ -67,7 +67,7 @@ export const getNickname = () => {
 };
 
 /**
- * todo: 设置用户昵称
+ * 注释: 设置用户昵称
  *
  * */
 export const setNickname = (name: string) => {

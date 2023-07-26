@@ -67,7 +67,7 @@ import { setMenuData } from "@/plugins/contextmenu/contextmenu";
 import { onDrop } from './content';
 
 /**
- * todo: 鼠标右键菜单
+ * 注释: 鼠标右键菜单
  *
  * */
 const contextmenu = (e: MouseEvent) => {
@@ -80,7 +80,7 @@ const offset = ref({
 });
 
 /**
- * todo:  框选区域
+ * 注释:  框选区域
  *
  * */
 
@@ -97,7 +97,7 @@ const selectionConfig = ref({
 });
 
 /**
- * todo: 当键盘按下的时候才能拖拽
+ * 注释: 当键盘按下的时候才能拖拽
  *
  * */
 
@@ -114,7 +114,7 @@ const keyup = (e: KeyboardEvent) => {
 };
 
 /**
- * todo: 1. 滚动放大
+ * 注释: 1. 滚动放大
  *       2. 控制手柄大小
  *
  * */
@@ -155,7 +155,7 @@ onUnmounted(() => {
 });
 
 /**
- * todo: 框选逻辑
+ * 注释: 框选逻辑
  *
  * */
 const mousedown = (event: MouseEvent) => {
@@ -320,7 +320,7 @@ const mousedown = (event: MouseEvent) => {
 };
 
 /**
- * todo: 框选容器被按下,准备拖拽
+ * 注释: 框选容器被按下,准备拖拽
  * 提示：逻辑复杂,尽量别优化改动
  *      变量不可解构,否则不能检测到动态改变的宽高
  *
@@ -387,7 +387,7 @@ const containerMousedown = (event: MouseEvent) => {
 };
 
 /**
- * todo: watch监听属性
+ * 注释: watch监听属性
  *
  * */
 
@@ -398,7 +398,7 @@ watch(selectSet.value, (value) => {
   }
 });
 /**
- * todo: 核心样式
+ * 注释: 核心样式
  *
  * */
 const style = computed(() => {
@@ -430,7 +430,7 @@ const containerStyle = computed(() => {
 });
 
 /**
- * todo: watch区域
+ * 注释: watch区域
  *
  * */
 watch(

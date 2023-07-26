@@ -143,7 +143,7 @@ const onFinish = async (val: any) => {
   }
 };
 /**
- * todo: 去首页
+ * 注释: 去首页
  *
  * */
 const gotoHome = () => {

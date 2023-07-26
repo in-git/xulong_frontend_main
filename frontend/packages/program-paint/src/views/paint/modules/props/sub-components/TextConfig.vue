@@ -128,7 +128,7 @@ import { getFonts } from "@/api/service/home";
 import { ref } from "vue";
 import ColorPicker from "../../components/color-picker/ColorPicker.vue";
 /**
- * todo: 打开文本高级配置
+ * 注释: 打开文本高级配置
  *
  * */
 const t = translate("模板模块");
@@ -156,7 +156,7 @@ const setSeparator = () => {
     : (currentShape.value.format = "");
 };
 /**
- * todo: 设置字体
+ * 注释: 设置字体
  *
  * */
 const setFontFamily = (fontFamily: any) => {

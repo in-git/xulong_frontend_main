@@ -1,7 +1,7 @@
 import { CSSProperties } from 'vue';
 import { IShapeProps } from '@/interface/shape/IShape';
 /**
- * todo: svg的样式
+ * 注释: svg的样式
  *
  * */
 export const svgStyle = (item: IShapeProps ):CSSProperties => {

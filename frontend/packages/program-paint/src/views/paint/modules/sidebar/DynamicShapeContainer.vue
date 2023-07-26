@@ -192,7 +192,7 @@ onMounted(async () => {
   getList();
 });
 /**
- * todo:加载更多
+ * 注释:加载更多
  *
  * */
 const loadMore = () => {
@@ -200,7 +200,7 @@ const loadMore = () => {
   getList();
 };
 /**
- * todo: 选择触发
+ * 注释: 选择触发
  *
  * */
 const selectNav = (item: IShapeNavConfigProps) => {
@@ -208,7 +208,7 @@ const selectNav = (item: IShapeNavConfigProps) => {
   item.showSubItems = !item.showSubItems;
 };
 /**
- * todo: 创建动态字段
+ * 注释: 创建动态字段
  *
  * */
 const createDText = (item: any) => {

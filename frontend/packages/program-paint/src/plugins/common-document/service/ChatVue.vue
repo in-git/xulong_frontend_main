@@ -139,14 +139,14 @@ enum MessageType {
   JSON = "JSON",
 }
 /**
- * todo: 复制文字
+ * 注释: 复制文字
  *
  * */
 const copy = (text: string) => {
   copyText(text);
 };
 /**
- * todo: 添加消息
+ * 注释: 添加消息
  *
  * */
 const pushMessage = async (message: string, type: MessageType) => {
@@ -184,7 +184,7 @@ const chatContent = ref();
 const autoGetMessage = ref(true);
 let clearFlag: any = 0;
 /**
- * todo: 滑动到底部
+ * 注释: 滑动到底部
  *
  * */
 const scrollToBottom = () => {
@@ -198,7 +198,7 @@ const messageList = ref([] as Array<any>);
 const content = ref("");
 
 /**
- * todo:轮询用户信息
+ * 注释:轮询用户信息
  *
  * */
 const interval = async () => {
@@ -219,7 +219,7 @@ onMounted(async () => {
   getNewMessage();
 });
 /**
- * todo: 获取新消息
+ * 注释: 获取新消息
  *
  * */
 const getNewMessage = async () => {
@@ -236,7 +236,7 @@ const getNewMessage = async () => {
   });
 };
 /**
- * todo: 添加新的消息
+ * 注释: 添加新的消息
  *
  * */
 const addNewMessage = async () => {
@@ -245,7 +245,7 @@ const addNewMessage = async () => {
 };
 
 /**
- * todo: 清空所有消息
+ * 注释: 清空所有消息
  *
  * */
 const clearMessage = async () => {
@@ -256,7 +256,7 @@ const clearMessage = async () => {
 };
 
 /**
- * todo: 拖拽
+ * 注释: 拖拽
  *
  * */
 const dragstart = (item: any) => {

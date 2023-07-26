@@ -76,7 +76,7 @@ const localComponents: Record<string, any> = import.meta.glob(
 );
 
 /**
- * todo: 初始化语言
+ * 注释: 初始化语言
  *
  * */
 const initLang = async () => {
@@ -86,7 +86,7 @@ const initLang = async () => {
   setLang(lang);
 };
 /**
- * todo:初始化页面设置
+ * 注释:初始化页面设置
  *
  * */
 const getPageSetting = async () => {

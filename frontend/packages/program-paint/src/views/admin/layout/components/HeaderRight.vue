@@ -90,7 +90,7 @@ const audit = ref({
   visiable: false,
 });
 /**
- * todo:退出登陆
+ * 注释:退出登陆
  *
  * */
 const langList = ref([] as Array<any>);
@@ -117,7 +117,7 @@ const updateTranslationFile = async () => {
 };
 
 /**
- * todo:切换主题
+ * 注释:切换主题
  *
  * */
 const setTheme = (theme: string) => {

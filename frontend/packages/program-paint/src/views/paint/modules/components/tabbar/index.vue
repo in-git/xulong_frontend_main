@@ -27,7 +27,7 @@
 
 <script setup lang="ts">
 /**
- * todo: 有逻辑待处理,当拖拽完成后，需要将当前组件面板更新到剩下的那个组件
+ * 注释: 有逻辑待处理,当拖拽完成后，需要将当前组件面板更新到剩下的那个组件
  *
  * */
 import { INavType } from "@/interface/component/ITabbar";
@@ -61,7 +61,7 @@ function cancelEvent(e: DragEvent) {
   e.preventDefault();
 }
 /**
- * todo: 拖拽开始
+ * 注释: 拖拽开始
  *
  * */
 function dragstart(item: INavType, index: number) {
@@ -71,7 +71,7 @@ function dragstart(item: INavType, index: number) {
 }
 
 /**
- * todo: 放下，执行添加操作
+ * 注释: 放下，执行添加操作
  * 并且删除一个节点
  * 如果是同一个数组的话就交换位置
  *

@@ -81,7 +81,7 @@ export function updateFile(
 }
 
 /**
- * todo:向服务器添加/更新消息
+ * 注释:向服务器添加/更新消息
  *
  * */
 
@@ -98,7 +98,7 @@ export const addFromRedis = (data: KV) => {
 };
 
 /**
- * todo: 从服务器获取消息
+ * 注释: 从服务器获取消息
  *
  * */
 export const getFromRedis = (keyword: RedisEnum) => {
@@ -109,7 +109,7 @@ export const getFromRedis = (keyword: RedisEnum) => {
 };
 
 /**
- * todo: 删除一个消息
+ * 注释: 删除一个消息
  *
  * */
 export const delFromRedis = (keyword: RedisEnum) => {

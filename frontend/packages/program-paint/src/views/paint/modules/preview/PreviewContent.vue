@@ -44,12 +44,12 @@ onMounted(() => {
   previewImage();
 });
 /**
- * todo: 保存
+ * 注释: 保存
  *
  * */
 
 /**
- * todo: 生成预览
+ * 注释: 生成预览
  *
  * */
 const previewImage = async () => {

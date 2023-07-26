@@ -188,7 +188,7 @@ listResolution().then((res) => {
 });
 
 /**
- * todo:绑定
+ * 注释:绑定
  *
  * */
 const bind = (item: Tag) => {
@@ -196,7 +196,7 @@ const bind = (item: Tag) => {
   form.value = { ...item };
 };
 /**
- * todo:获取列表
+ * 注释:获取列表
  *
  * */
 const getList = () => {
