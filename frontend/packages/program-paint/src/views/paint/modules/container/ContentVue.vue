@@ -33,7 +33,7 @@
         @mousedown="containerMousedown"
       ></div>
     </div>
-    <ShapeTools />
+    <!-- <ShapeTools /> -->
   </div>
 </template>
 

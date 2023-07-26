@@ -20,6 +20,12 @@ export const columns: Array<TableColumnData> = [
     slotName: "tagCode",
   },
   {
+    title: "是否更新",
+    dataIndex: "upgrade",
+    width: 120,
+    slotName: "upgrade",
+  },
+  {
     title: "摄氏温度",
     dataIndex: "centigrade",
     slotName: "centigrade",
@@ -77,7 +83,6 @@ export const columns: Array<TableColumnData> = [
     },
     width: 120,
   },
-
   {
     title: "剩余电量",
     dataIndex: "soc",

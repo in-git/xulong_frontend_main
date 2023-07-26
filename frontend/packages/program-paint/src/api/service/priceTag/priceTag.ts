@@ -13,7 +13,6 @@ export function listPriceTag(
   query = JSON.parse(JSON.stringify(query));
 
   if (query) {
-    console.log(query.mType);
     query.mType = query.mType.join(",");
   }
   return http.request({

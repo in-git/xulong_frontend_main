@@ -20,7 +20,7 @@
         <span>
           <input type="text" v-model.trim="stageConfig.name" v-noPaste />
         </span>
-        <div class="flex align-center">
+        <div class="flex align-center gc-4">
           <a-button size="mini" class="random">
             <IconRefresh
               class="cursor-pointer"
@@ -28,8 +28,11 @@
               @click="randomName"
             />
           </a-button>
-          <a-button size="mini" type="primary" @click="saveTemplate">
-            <IconSave class="cursor-pointer" :size="20" />
+          <a-button size="mini" type="outline" @click="save">
+            {{ t["保存"] }}
+          </a-button>
+          <a-button size="mini" type="primary" @click="preview">
+            {{ t["预览"] }}
           </a-button>
         </div>
       </div>
@@ -52,8 +55,9 @@
     :title="t['警告']"
     :ok-text="t['确定']"
     :cancel-text="t['取消']"
+    width="300px"
   >
-    {{ t["将会清空画布"] }}
+    {{ t["请保存内容后再退出"] }}
   </a-modal>
 </template>
 
@@ -64,7 +68,8 @@ import { useRouter } from "vue-router";
 import { shapeList } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
-import { saveTemplate } from '../modules/preview/bus';
+import { saveTemplate } from "../modules/preview/bus";
+import { showPreview } from "./bus";
 
 const modal = ref({
   visiable: false,
@@ -80,6 +85,12 @@ const clear = () => {
 const randomName = () => {
   stageConfig.value.id = "";
   stageConfig.value.name = nanoid().slice(0, 5);
+};
+const save = ()=>{
+  saveTemplate()
+}
+const preview = () => {
+  showPreview.value = true;
 };
 </script>
 

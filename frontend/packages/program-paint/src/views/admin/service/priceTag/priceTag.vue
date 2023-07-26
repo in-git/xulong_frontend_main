@@ -67,7 +67,7 @@
           <a-divider margin="8px" />
           <div>
             <a-checkbox-group
-              :default-value="[0, 1, 2]"
+              :default-value="[]"
               :options="condition.options"
               v-model="query.mType"
             >
@@ -302,7 +302,7 @@ import { getBindMode, isOnline } from "@/data/system/status";
 import Upgrade from "./upgrade.vue";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { camelToUnderline } from "@/utils/reg";
-import { copyText, importAssets, importImage } from "@/utils/utils";
+import { copyText, importAssets } from "@/utils/utils";
 import Dispatch from "../device/dispatch.vue";
 import { form as deviceForm } from "../device/form";
 import Device from "../device/device.vue";
@@ -315,9 +315,11 @@ const t = translate("价签管理");
 const tc = translate("公共模块");
 
 const columnsData = ref<TableColumnData[]>([]);
+
 const tagTableConfig = computed(() => {
   return getTagTableConfig();
 });
+
 const selectedKeys = ref([]);
 
 const condition = ref({
@@ -334,6 +336,10 @@ const condition = ref({
     {
       label: "基站名称",
       value: 2,
+    },
+    {
+      label: "价签编码",
+      value: 3,
     },
   ],
   startTime: 0,
@@ -394,7 +400,7 @@ const query = ref<IQueryParams>({
   pageSize: 20,
   total: 0,
   isAsc: "asc",
-  mType: [0, 1, 2],
+  mType: [0, 1, 2, 3],
   // This field cannot be named using camel case.
   orderByColumn: "tag_code",
 
@@ -450,6 +456,7 @@ const search = () => {
 /* 获取价签列表 */
 async function getList() {
   loading.value = true;
+  /* calculate time */
   condition.value.startTime = new Date().getTime();
   let flag: any = 0;
   flag = setInterval(() => {
@@ -457,6 +464,8 @@ async function getList() {
   });
   const result = await listPriceTag(query.value);
   clearInterval(flag);
+  /* calculate time */
+
   tableData.value = result.rows;
   query.value.total = result.total;
   loading.value = false;
@@ -564,7 +573,7 @@ const resetQuery = () => {
     isAsc: "asc",
     orderByColumn: "tag_code",
     resolutionId: "",
-    mType: [0, 1, 2],
+    mType: [0, 1, 2, 3],
   };
   keyword.value = "";
   getList();

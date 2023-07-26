@@ -169,7 +169,7 @@ export const setPerfectScale = () => {
 };
 /* 参数补丁添加,当添加一个参数后，需要对其进行初始化 */
 export const patchConfig:any = {
-  immediately: true,
+  immediately: false,
 };
 
 /* 画布的菜单 */

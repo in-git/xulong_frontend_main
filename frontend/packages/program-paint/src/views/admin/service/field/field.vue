@@ -88,7 +88,7 @@
         :wrapper-col-props="{ span: 16 }"
         :label-col-props="{ span: 8 }"
       >
-        <a-form-item
+        <!-- <a-form-item
           field="fieldCode"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['字段代码']"
@@ -99,7 +99,7 @@
             v-model="form.fieldCode"
             show-word-limit
           />
-        </a-form-item>
+        </a-form-item> -->
         <a-form-item
           field="fieldName"
           :rules="{ required: true, message: tc['校验失败'] }"

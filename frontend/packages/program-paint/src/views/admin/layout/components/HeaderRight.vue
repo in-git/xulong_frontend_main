@@ -1,5 +1,6 @@
 <template>
   <div class="flex gc-8 align-center">
+    <div class="nav-button">系统导航</div>
     <a-button size="mini" @click="audit.visiable = true" v-auth="userInfo">
       审核
     </a-button>
@@ -100,7 +101,6 @@ const logout = () => {
   localStorage.setItem("lang", "");
 };
 
-
 const host = import.meta.env.VITE_BASEURL;
 const langFile = `${host}/profile/download/NEW_LANGUAGE_FILE.xlsx`;
 const updateTranslationFile = async () => {
@@ -133,3 +133,20 @@ onBeforeMount(async () => {
   langList.value = await getLangList();
 });
 </script>
+
+<style lang="scss" scoped>
+.nav-button {
+  background-color: #333;
+  color: white;
+  line-height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  user-select: none;
+  &:hover{
+    background-color: #444;
+    border: 1px solid #000;
+  }
+}
+</style>

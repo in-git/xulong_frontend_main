@@ -86,7 +86,6 @@ const loadTemplate = async () => {
         tempConfig[key] = stage[key];
       } else {
         if (tempConfig.hasOwnProperty(key)) {
-          console.log(key);
           tempConfig[key] = patchConfig[key];
         }
       }

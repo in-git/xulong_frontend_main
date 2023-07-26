@@ -10,14 +10,16 @@
           </div>
         </div>
         <div class="flex gc-4 align-center">
-          <div class="text-12">
+          <!-- <div class="text-12">
             立即下发
             <a-switch size="small" v-model="stageConfig.immediately"></a-switch>
-          </div>
-          <a-button size="mini" @click="previewImage"> 重生 </a-button>
-          <div class="dispatch cursor-pointer px-16" @click="saveTemplate">
+          </div> -->
+          <a-button size="mini" @click="previewImage">
+            <IconRefresh />
+          </a-button>
+          <!-- <div class="dispatch cursor-pointer px-16" @click="saveTemplate">
             <span>{{ t["保存"] }}</span>
-          </div>
+          </div> -->
         </div>
       </div>
       <div class="flex-1" v-loading="loading">
@@ -33,20 +35,17 @@
 import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import { onMounted, ref } from "vue";
-import { previewTpl, } from "@/api/service/template/template";
-import { previewImageSrc, saveTemplate } from "./bus";
+import { previewTpl } from "@/api/service/template/template";
+import { previewImageSrc } from "./bus";
 
 import translate from "@/hook/useTranslate";
 const t = translate("模板模块");
 const tc = translate("公共模块");
 const loading = ref(true);
+
 onMounted(() => {
   previewImage();
 });
-/**
- * 注释: 保存
- *
- * */
 
 /**
  * 注释: 生成预览

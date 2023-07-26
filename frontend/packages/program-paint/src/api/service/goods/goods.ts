@@ -18,7 +18,7 @@ export function listGoods(
   });
 }
 // 导出商品信息
-export function exportGoods(query?:IQueryParams) {
+export function exportGoods(query?: IQueryParams) {
   return http.request({
     url: "/goods/goods/export",
     method: "get",
@@ -56,17 +56,20 @@ export function addGoods(data: Goods) {
   });
 }
 // 查询商品扩展字段
-export function findGoodsExpandFields(): Promise<IResponse<Array<any>>> {
+export function findGoodsExpandFields(
+  query?: IQueryParams
+): Promise<IResponse<Array<any>>> {
   return http.request({
     url: "/goods/goods/findGoodsExpandFields",
     method: "get",
+    params: query,
   });
 }
 
 // 下载导入模板
 export function goodsTemplate() {
   return http.request({
-    url: '/goods/goods/downImportTemplate',
-    method: 'get'
-  })
+    url: "/goods/goods/downImportTemplate",
+    method: "get",
+  });
 }

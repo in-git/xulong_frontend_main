@@ -245,14 +245,11 @@ function pageChange(index: number) {
   query.value.pageNum = index;
   getList();
 }
-/**
- * 注释: 新增
- *
- * */
+
 const newAddly = () => {
   resetForm(form.value);
   form.value.modal = true;
-  findGoodsExpandFields().then((res) => {
+  findGoodsExpandFields({ pageSize: 100 }).then((res) => {
     form.value.expands = res.data;
   });
 };
@@ -382,7 +379,7 @@ const resetQuery = () => {
     /* Exmaple: */
     retailPrice: "",
   };
-  getList()
+  getList();
 };
 </script>
 <style scoped lang="scss">
