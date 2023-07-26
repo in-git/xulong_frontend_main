@@ -73,6 +73,9 @@
             >
             </a-checkbox-group>
           </div>
+          <div class="mt-12">
+            查询时间: <a-tag>{{ condition.endTime / 1000 }}s</a-tag>
+          </div>
         </div>
       </div>
     </div>
@@ -326,13 +329,15 @@ const condition = ref({
     },
     {
       label: "模板名称",
-      value:1,
+      value: 1,
     },
     {
       label: "基站名称",
       value: 2,
     },
   ],
+  startTime: 0,
+  endTime: 0,
 });
 // const filter = ref<any[]>(initFilter.value);
 const keyword = ref("");
@@ -378,8 +383,11 @@ const { loading } = useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
 
 const mode = ref(true);
+
 const ratioList = ref<Array<SelectOption>>([]);
+
 const stationList = ref<Array<SelectOption>>([]);
+
 const query = ref<IQueryParams>({
   tagCode: "",
   pageNum: 1,
@@ -442,7 +450,13 @@ const search = () => {
 /* 获取价签列表 */
 async function getList() {
   loading.value = true;
+  condition.value.startTime = new Date().getTime();
+  let flag: any = 0;
+  flag = setInterval(() => {
+    condition.value.endTime = new Date().getTime() - condition.value.startTime;
+  });
   const result = await listPriceTag(query.value);
+  clearInterval(flag);
   tableData.value = result.rows;
   query.value.total = result.total;
   loading.value = false;
@@ -459,6 +473,7 @@ async function getList() {
     }
   });
 }
+
 const setColumnsData = () => {
   columnsData.value = getColumns(columns).filter((item) => {
     item.title = t.value[item.title as string];
@@ -472,6 +487,7 @@ const setColumnsData = () => {
     );
   });
 };
+
 watch(
   tagTableConfig,
   () => {
@@ -623,9 +639,9 @@ const copy = (text: string) => {
   left: 0;
   top: calc(100% + 8px);
   padding: 16px;
-  height: 100px;
+  height: fit-content;
   box-shadow: 0 0 5px #80808069;
-  z-index: 10;
+  z-index: 1000;
   border-radius: 12px;
   background-color: white;
 }
