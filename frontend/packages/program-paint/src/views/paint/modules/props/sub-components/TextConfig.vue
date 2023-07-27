@@ -18,7 +18,7 @@
 
           <div class="flex justify-between format align-center mt-8">
             <div class="text-12 flex align-center">
-              格式化
+              自定义分隔符
               <a-checkbox
                 v-model="showFormat"
                 @change="setSeparator"
