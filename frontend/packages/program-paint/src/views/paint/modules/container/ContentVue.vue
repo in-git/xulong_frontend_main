@@ -40,7 +40,6 @@
 <script setup lang="ts">
 import { IShapeProps } from "@/interface/shape/IShape";
 import { findShapeById } from "@/store/events/shape.actions";
-import ShapeTools from "@/views/paint/modules/container/ShapeTools.vue";
 
 import {
   dragBoxConfig,

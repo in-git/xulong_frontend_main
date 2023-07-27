@@ -112,6 +112,7 @@
             show-word-limit
           />
         </a-form-item>
+
         <a-form-item
           field="status"
           :rules="{ required: true, message: tc['校验失败'] }"
@@ -120,6 +121,18 @@
           <a-radio-group v-model="form.status">
             <a-radio value="0">{{ t["是"] }}</a-radio>
             <a-radio value="1">{{ t["否"] }}</a-radio>
+          </a-radio-group>
+        </a-form-item>
+
+        <a-form-item
+          field="status"
+          :rules="{ required: true, message: tc['校验失败'] }"
+          label="类型选择"
+        >
+          <a-radio-group v-model="form.filedType">
+            <a-radio value="0">文本</a-radio>
+            <a-radio value="1">数字</a-radio>
+            <a-radio value="2">图片</a-radio>
           </a-radio-group>
         </a-form-item>
 
@@ -190,7 +203,20 @@ async function delByIds(id: string) {
   getResult(result, getList, form.value);
   selectedKeys.value = [];
 }
-
+const filedOptions = [
+  {
+    label: "文本",
+    value: 0,
+  },
+  {
+    label: "字符串",
+    value: 0,
+  },
+  {
+    label: "图片",
+    value: 0,
+  },
+];
 /**
  * 注释: 更改页数
  *

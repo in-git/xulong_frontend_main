@@ -33,7 +33,7 @@
     <x-collapse expand :title="t['动态文本']" class="px-16">
       <ul class="filed-list gc-2 gr-2">
         <li
-          v-for="item,key in filedList"
+          v-for="(item, key) in filedList"
           @click="createDText(item)"
           :key="key"
           class="flex flex-s cursor-pointer"
@@ -55,12 +55,10 @@
 </template>
 
 <script setup lang="ts">
-import { listField } from "@/api/service/field/field";
-import { findGoodsExpandFields } from '@/api/service/goods/goods';
+import { findGoodsExpandFields } from "@/api/service/goods/goods";
 import translate from "@/hook/useTranslate";
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { IType } from "@/interface/shape/IStage";
-import { mediaPlugin } from "@/plugins/media";
 import {
   createBarcode,
   createDynamicBarcode,
@@ -76,10 +74,10 @@ import {
 import { onMounted, reactive, ref } from "vue";
 
 const t = translate("模板模块");
-const tm = translate("商品信息");
 const query = ref({
   total: 0,
   pageSize: 10,
+  loadAll: true,
 });
 
 const dynamicImageList = ref([

@@ -70,7 +70,6 @@ import { listTemplate } from "@/api/service/template/template";
 import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
 import { setTemplateInfo } from "@/plugins/template-info";
 import { onMounted, ref } from "vue";
-import SearchTemplate from "./SearchTemplate.vue";
 import { ITemplate } from "@/api/service/template/types";
 import translate from "@/hook/useTranslate";
 const t = translate("模板模块");

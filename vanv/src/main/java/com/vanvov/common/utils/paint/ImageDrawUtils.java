@@ -184,7 +184,12 @@ public final class ImageDrawUtils {
             // 图片
             if ("image".equalsIgnoreCase(type) || "d-image".equalsIgnoreCase(type)) {
 
-                BufferedImage image = ImageUtils.readImageSrc(attribute.getImg(), maxSize);
+                BufferedImage image = null;
+                try {
+                    image = ImageUtils.readImageSrc(attribute.getImg(), maxSize);
+                } catch (Exception e) {
+                    log.error("Image loading error!", e);
+                }
                 if (image != null) {
                     long t1 = System.currentTimeMillis();
                     // 缩放
