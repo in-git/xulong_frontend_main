@@ -1,8 +1,7 @@
 import { filterBoolean } from "@/utils/utils";
 import { IShapeProps } from "@/interface/shape/IShape";
-import { findShapeById } from "@/store/events/shape.actions";
 import { getTextDomRect } from "@/utils/dom.utils";
-import { CSSProperties, nextTick } from "vue";
+import { CSSProperties } from "vue";
 import { allowPaste } from "@/data/bus/stage";
 
 /**
@@ -60,7 +59,6 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
     wordSpacing: item.wordSpacing + "px",
     wordBreak: !item.wordWrap ? "break-all" : "normal",
     fontFamily: item.fontFamily,
-
   };
 };
 

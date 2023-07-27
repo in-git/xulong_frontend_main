@@ -34,7 +34,6 @@ import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { createRect } from "@/store/events/shape.create";
 import { reactive } from "vue";
 import { IType } from "@/interface/shape/IStage";
-import { mediaPlugin } from "@/plugins/media";
 import { showLogin, showPreview } from "@/views/paint/layout/bus";
 import { getUserInfo } from "@/store/modules/user/utils";
 import translate from "@/hook/useTranslate";
@@ -47,6 +46,7 @@ const selectNav = (item: IShapeNavConfigProps) => {
   item.event && item.event();
   item.showSubItems = !item.showSubItems;
 };
+
 /**
  * 注释: 预览
  *

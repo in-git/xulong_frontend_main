@@ -470,6 +470,8 @@ async function getList() {
   query.value.total = result.total;
   loading.value = false;
 
+  console.log(result);
+
   columns.map((item) => {
     if (item.dataIndex === "resolutionDesc" && item.filterable) {
       item.filterable.filter = null as any;

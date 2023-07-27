@@ -92,15 +92,13 @@ export const columns: Array<TableColumnData> = [
     //   sorter: true,
     // },
   },
-
-
   { title: "绑定时间", dataIndex: "bindingTime" },
   { title: "价签颜色", dataIndex: "tagColor" },
   { title: "绑定模式", dataIndex: "bindMode", slotName: "bindMode" },
   { title: "价签ID", dataIndex: "tagId" },
   { title: "固件版本", dataIndex: "fwVersion" },
   // { title: "剩余电量", dataIndex: "power" },
-  // { title: "基站名称", dataIndex: "stationName" },
+  { title: "基站名称", dataIndex: "stationName" },
   // { title: "最后在线时间", dataIndex: "lastOnlineTime" },
   // { title: "商品ID", dataIndex: "goodsId" },
   // { title: "模板ID", dataIndex: "templateId" },
@@ -110,7 +108,7 @@ export const columns: Array<TableColumnData> = [
   // { title: "分辨率宽度", dataIndex: "resolutionWidth" },
   // { title: "分辨率高度", dataIndex: "resolutionHeight" },
   // { title: "基站编码", dataIndex: "stationNum" },
-  // { title: "模板", dataIndex: "templateName", width: 160 },
+  { title: "模板名称", dataIndex: "templateName", width: 160 },
   // { title: "速率", dataIndex: "rate" },
   // { title: "最近更新时间", dataIndex: "lastUpdateTime" },
   {
