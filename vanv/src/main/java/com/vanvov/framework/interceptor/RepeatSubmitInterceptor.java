@@ -2,7 +2,6 @@ package com.vanvov.framework.interceptor;
 
 import com.alibaba.fastjson.JSONObject;
 import com.vanvov.common.annotation.RepeatSubmit;
-import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.utils.ServletUtils;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Component;
@@ -28,8 +27,10 @@ public abstract class RepeatSubmitInterceptor implements AsyncHandlerInterceptor
             RepeatSubmit annotation = method.getAnnotation(RepeatSubmit.class);
             if (annotation != null) {
                 if (isRepeatSubmit(request)) {
-                    AjaxResult<Void> ajaxResult = AjaxResult.error("不允许重复提交，请稍后再试");
-                    ServletUtils.renderString(response, JSONObject.toJSONString(ajaxResult));
+                    JSONObject jo = new JSONObject();
+                    jo.put("code", 500);
+                    jo.put("msg", "不允许重复提交，请稍后再试");
+                    ServletUtils.renderString(response, jo.toJSONString());
                     return false;
                 }
             }

@@ -82,6 +82,13 @@ public class EptCanvas {
     @JsonProperty("goodsId")
     private Long goodsId;
 
+    /**
+     * 是否下发
+     */
+    @JSONField(name = "immediately")
+    @JsonProperty("immediately")
+    private Boolean immediately;
+
     @Deprecated
     public String getResolutionId() {
         return resolutionId == null ? templateResolution : resolutionId;

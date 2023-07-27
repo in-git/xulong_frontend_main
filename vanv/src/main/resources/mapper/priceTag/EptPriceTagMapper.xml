@@ -58,8 +58,10 @@
         tag_id
         , tag_code , goods_id , template_id , mac , resolution_id , station_id , tag_color , tag_model , binding_time ,
         bind_mode , last_update_time , last_online_time , status , create_by , create_time , rssi , remark ,
-        refresh_times , img_src , soc , power, rate , fw_version , fw_target , centigrade , n_last , dept_id
+        refresh_times , img_src , soc , power, rate , fw_version , fw_target , centigrade , n_last ,
+        dept_id
     </sql>
+
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
         select
@@ -71,10 +73,38 @@
                 and tag_id = #{ew.tagId}
             </if>
             <if test="ew.tagCode != null  and ew.tagCode != ''">
-                and tag_code like concat('%', #{ew.tagCode}, '%')
-            </if>
-            <if test="ew.templateId != null ">
-                and template_id = #{ew.templateId}
+                <choose>
+                    <when test="ew.mType != null">
+                        and (
+                        <trim prefixOverrides="or">
+                            <!-- 商品名称 -->
+                            <if test="ew.mType.contains('0'.toString())">
+                                or goods_id in(select goods_id
+                                from ept_goods
+                                where goods_name like concat('%', #{ew.tagCode}, '%'))
+                            </if>
+                            <!-- 模版名称 -->
+                            <if test="ew.mType.contains('1'.toString())">
+                                or template_id in(select template_id
+                                from ept_template
+                                where template_name like concat('%', #{ew.tagCode}, '%'))
+                            </if>
+                            <!-- 基站名称 -->
+                            <if test="ew.mType.contains('2'.toString())">
+                                or station_id in(select station_id
+                                from ept_station
+                                where station_name like concat('%', #{ew.tagCode}, '%'))
+                            </if>
+                            <if test="ew.mType.contains('3'.toString())">
+                                or tag_code like concat('%', #{ew.tagCode}, '%')
+                            </if>
+                        </trim>
+                        )
+                    </when>
+                    <otherwise>
+                        and tag_code like concat('%', #{ew.tagCode}, '%')
+                    </otherwise>
+                </choose>
             </if>
             <if test="ew.resolutionId != null ">
                 and resolution_id = #{ew.resolutionId}

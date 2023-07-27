@@ -203,6 +203,13 @@ public final class EptAttribute implements Serializable {
     private int margin;
 
     /**
+     * 数值分割符
+     */
+    @JSONField(name = "format")
+    @JsonProperty("format")
+    private String format;
+
+    /**
      * 图片
      */
     @JSONField(name = "src")

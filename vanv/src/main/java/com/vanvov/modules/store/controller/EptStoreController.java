@@ -113,12 +113,11 @@ public class EptStoreController {
      */
     @SuccessHandle
     @ApiOperation("自定义参数")
-    @PreAuthorize("@ss.hasPermi('store:store:query')")
     @GetMapping("details")
     public Object readDetails(HttpServletRequest request) {
         Long id = tokenService.getLoginUser(request).getUser().getDeptId();
         EptStore store = iEptStoreService.getById(id);
-        return Optional.ofNullable(store).filter(t -> StrUtils.isNotBlank(t.getDetails())).map(EptStore::getDetails).orElse("{}");
+        return Optional.ofNullable(store).filter(t -> StrUtils.isNotBlank(t.getDetails())).map(EptStore::getDetails).orElse(null);
     }
 
     /**
@@ -126,11 +125,10 @@ public class EptStoreController {
      */
     @SuccessHandle
     @ApiOperation("参数设置")
-    @PreAuthorize("@ss.hasPermi('store:store:edit')")
     @PostMapping("details")
     public Object updateDetails(HttpServletRequest request, @RequestBody(required = false) JSONObject jo) {
         Long id = tokenService.getLoginUser(request).getUser().getDeptId();
-        return iEptStoreService.lambdaUpdate().set(EptStore::getDetails, Optional.ofNullable(jo).map(JSONAware::toJSONString).orElse("{}")).eq(EptStore::getId, id).update();
+        return iEptStoreService.lambdaUpdate().set(EptStore::getDetails, Optional.ofNullable(jo).map(JSONAware::toJSONString).orElse(null)).eq(EptStore::getId, id).update();
     }
 
     @SuccessHandle
@@ -140,7 +138,7 @@ public class EptStoreController {
     public Object detailsCopy(HttpServletRequest request, @NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
         Long id = tokenService.getLoginUser(request).getUser().getDeptId();
         EptStore t = iEptStoreService.getById(id);
-        String details = Optional.ofNullable(t).map(EptStore::getDetails).orElse("{}");
+        String details = Optional.ofNullable(t).map(EptStore::getDetails).orElse(null);
         return iEptStoreService.lambdaUpdate().set(EptStore::getDetails, details).eq(ids.length == 1, EptStore::getId, ids[0]).in(ids.length > 1, EptStore::getId, Arrays.asList(ids)).update();
     }
 

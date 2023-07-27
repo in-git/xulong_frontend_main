@@ -12,7 +12,6 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.mapper.EptStationMapper;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.station.vo.EptStationVo;
-import com.vanvov.system.service.ISysConfigService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -32,7 +31,6 @@ import java.util.Map;
 @Service
 public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStation> implements IEptStationService {
     private final RedisCache redisCache;
-    private final ISysConfigService sysConfigService;
     private final HashSet<String> keys = new HashSet<>();
 
     /**

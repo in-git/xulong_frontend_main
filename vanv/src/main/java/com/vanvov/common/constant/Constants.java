@@ -7,16 +7,6 @@ package com.vanvov.common.constant;
  */
 public class Constants {
     /**
-     * UTF-8 字符集
-     */
-    public static final String UTF8 = "UTF-8";
-
-    /**
-     * GBK 字符集
-     */
-    public static final String GBK = "GBK";
-
-    /**
      * http请求
      */
     public static final String HTTP = "http://";
@@ -72,31 +62,6 @@ public class Constants {
     public static final String LOGIN_USER_KEY = "login_user_key";
 
     /**
-     * 用户ID
-     */
-    public static final String JWT_USERID = "userid";
-
-    /**
-     * 用户名称
-     */
-    public static final String JWT_USERNAME = "sub";
-
-    /**
-     * 用户头像
-     */
-    public static final String JWT_AVATAR = "avatar";
-
-    /**
-     * 创建时间
-     */
-    public static final String JWT_CREATED = "created";
-
-    /**
-     * 用户权限
-     */
-    public static final String JWT_AUTHORITIES = "authorities";
-
-    /**
      * 资源映射路径 前缀
      */
     public static final String RESOURCE_PREFIX = "/profile";
@@ -104,8 +69,4 @@ public class Constants {
      * 映射文件名
      */
     public static final String LANGUAGE_MAP_NAME = "language";
-
-
-    public static final int EXCEL_MAX_ROW = 10000;
-
 }

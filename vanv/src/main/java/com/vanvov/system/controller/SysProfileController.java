@@ -4,8 +4,6 @@ import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.UserConstants;
-import com.vanvov.common.core.controller.BaseController;
-import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.domain.model.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
@@ -32,34 +30,35 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 @RequestMapping("/system/user/profile")
-public class SysProfileController extends BaseController {
+public class SysProfileController {
     private final ISysUserService userService;
-
     private final TokenService tokenService;
 
     /**
      * 个人信息
      */
+    @SuccessHandle
     @GetMapping
-    public AjaxResult profile() {
+    public Object profile() {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         SysUser user = loginUser.getUser();
         Map<String, Object> ajax = new HashMap<>();
         ajax.put("user", user);
         ajax.put("roleGroup", userService.selectUserRoleGroup(loginUser.getUsername()));
-        return AjaxResult.success(ajax);
+        return ajax;
     }
 
     /**
      * 修改用户
      */
+    @SuccessHandle(1)
     @PutMapping
-    public AjaxResult updateProfile(@RequestBody SysUser user) {
+    public Object updateProfile(@RequestBody SysUser user) {
         if (StrUtil.isNotEmpty(user.getTelephone()) && UserConstants.NOT_UNIQUE.equals(userService.checkPhoneUnique(user))) {
-            return AjaxResult.error("修改用户'" + user.getUserName() + "'失败，手机号码已存在");
+            throw new CustomI18nException("user.phone.repeat", user.getTelephone());
         }
         if (StrUtil.isNotEmpty(user.getEmail()) && UserConstants.NOT_UNIQUE.equals(userService.checkEmailUnique(user))) {
-            return AjaxResult.error("修改用户'" + user.getUserName() + "'失败，邮箱账号已存在");
+            throw new CustomI18nException("user.email.repeat", user.getEmail());
         }
         if (userService.updateUserProfile(user) > 0) {
             LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
@@ -69,29 +68,30 @@ public class SysProfileController extends BaseController {
             loginUser.getUser().setEmail(user.getEmail());
             loginUser.getUser().setSex(user.getSex());
             tokenService.setLoginUser(loginUser);
-            return AjaxResult.success();
+            return "SUCCESS";
         }
-        return AjaxResult.error("修改个人信息异常，请联系管理员");
+        throw new CustomI18nException();
     }
 
     /**
      * 重置密码
      */
+    @SuccessHandle(1)
     @PutMapping("/updatePwd")
-    public AjaxResult updatePwd(String oldPassword, String newPassword) {
+    public Object updatePwd(String oldPassword, String newPassword) {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         String password = loginUser.getUser().getPassword();
         if (!SecurityUtils.matchesPassword(oldPassword, password)) {
             throw new CustomI18nException("user.pwd.update.not.match");
         }
-
-        if (SecurityUtils.matchesPassword(newPassword, password)) return AjaxResult.success();
-
+        if (SecurityUtils.matchesPassword(newPassword, password)) {
+            return "SUCCESS";
+        }
         if (userService.resetUserPwd(loginUser.getUsername(), SecurityUtils.encryptPassword(newPassword)) > 0) {
             // 更新缓存用户密码
             loginUser.getUser().setPassword(SecurityUtils.encryptPassword(newPassword));
             tokenService.setLoginUser(loginUser);
-            return AjaxResult.success();
+            return "SUCCESS";
         }
         throw new CustomI18nException("user.pwd.update.failed");
     }

@@ -118,6 +118,11 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         }
         // 缓存模板数据
         iModuleService.writeCacheTemplate(id, template.getTemplateData());
+        // 是否触发渲染
+        if (canvas.getImmediately() == null || !canvas.getImmediately()) {
+            log.info("{} 无需即可渲染", canvas.getName());
+            return template;
+        }
         // 延迟500ms
         executorService.schedule(() -> {
             // 模版绑定的价签

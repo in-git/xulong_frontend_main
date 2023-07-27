@@ -3,7 +3,6 @@ package com.vanvov.framework.aspectj;
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.StrUtil;
 import com.vanvov.common.annotation.DataScope;
-import com.vanvov.common.core.domain.BaseEntity;
 import com.vanvov.common.core.domain.entity.SysRole;
 import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.core.domain.model.LoginUser;
@@ -11,6 +10,7 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.ReflectUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
+import com.vanvov.modules.common.vo.PramsVo;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.Aspect;
@@ -156,9 +156,9 @@ public class DataScopeAspect {
     private static void putDataScope(JoinPoint joinPoint, String sql) {
         Object params = joinPoint.getArgs()[0];
         if (Validator.isNotNull(params)) {
-            if (params instanceof BaseEntity) {
-                BaseEntity baseEntity = (BaseEntity) params;
-                baseEntity.getParams().put(DATA_SCOPE, sql);
+            if (params instanceof PramsVo) {
+                PramsVo pramsVo = (PramsVo) params;
+                pramsVo.getParams().put(DATA_SCOPE, sql);
             } else {
                 Map<String, Object> invoke = ReflectUtils.invokeGetter(params, "params");
                 invoke.put(DATA_SCOPE, sql);

@@ -66,7 +66,6 @@ public class VanvConfig {
         VanvConfig.addressEnabled = addressEnabled;
     }
 
-
     /**
      * 初始化目录
      */

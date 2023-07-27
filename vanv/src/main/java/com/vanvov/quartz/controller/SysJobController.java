@@ -1,11 +1,9 @@
 package com.vanvov.quartz.controller;
 
-import com.vanvov.common.core.controller.BaseController;
-import com.vanvov.common.core.domain.AjaxResult;
-import com.vanvov.common.core.page.TableDataInfo;
+import com.vanvov.common.exception.CustomTipsException;
 import com.vanvov.common.exception.job.TaskException;
 import com.vanvov.common.utils.SecurityUtils;
-import com.vanvov.common.utils.poi.ExcelUtil;
+import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.quartz.domain.SysJob;
 import com.vanvov.quartz.service.ISysJobService;
 import com.vanvov.quartz.util.CronUtils;
@@ -15,8 +13,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 /**
  * 调度任务信息操作处理
  *
@@ -25,92 +21,88 @@ import java.util.List;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 @RequestMapping("/monitor/job")
-public class SysJobController extends BaseController {
+public class SysJobController {
     private final ISysJobService jobService;
 
     /**
      * 查询定时任务列表
      */
+    @SuccessHandle(2)
     @PreAuthorize("@ss.hasPermi('monitor:job:list')")
     @GetMapping("/list")
-    public TableDataInfo list(SysJob sysJob) {
+    public Object list(SysJob sysJob) {
         return jobService.selectPageJobList(sysJob);
-    }
-
-    /**
-     * 导出定时任务列表
-     */
-    @PreAuthorize("@ss.hasPermi('monitor:job:export')")
-    @GetMapping("/export")
-    public AjaxResult export(SysJob sysJob) {
-        List<SysJob> list = jobService.selectJobList(sysJob);
-        ExcelUtil<SysJob> util = new ExcelUtil<SysJob>(SysJob.class);
-        return util.exportExcel(list, "定时任务");
     }
 
     /**
      * 获取定时任务详细信息
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('monitor:job:query')")
     @GetMapping(value = "/{jobId}")
-    public AjaxResult getInfo(@PathVariable("jobId") Long jobId) {
-        return AjaxResult.success(jobService.selectJobById(jobId));
+    public Object getInfo(@PathVariable("jobId") Long jobId) {
+        return jobService.selectJobById(jobId);
     }
 
     /**
      * 新增定时任务
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('monitor:job:add')")
     @PostMapping
-    public AjaxResult add(@RequestBody SysJob sysJob) throws SchedulerException, TaskException {
+    public Object add(@RequestBody SysJob sysJob) throws SchedulerException, TaskException {
         if (!CronUtils.isValid(sysJob.getCronExpression())) {
-            return AjaxResult.error("cron表达式不正确");
+            throw new CustomTipsException("cron表达式不正确");
         }
         sysJob.setCreateBy(SecurityUtils.getUsername());
-        return toAjax(jobService.insertJob(sysJob));
+        return jobService.insertJob(sysJob);
     }
 
     /**
      * 修改定时任务
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('monitor:job:edit')")
     @PutMapping
-    public AjaxResult edit(@RequestBody SysJob sysJob) throws SchedulerException, TaskException {
+    public Object edit(@RequestBody SysJob sysJob) throws SchedulerException, TaskException {
         if (!CronUtils.isValid(sysJob.getCronExpression())) {
-            return AjaxResult.error("cron表达式不正确");
+            throw new CustomTipsException("cron表达式不正确");
         }
         sysJob.setUpdateBy(SecurityUtils.getUsername());
-        return toAjax(jobService.updateJob(sysJob));
+        return jobService.updateJob(sysJob);
     }
 
     /**
      * 定时任务状态修改
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('monitor:job:changeStatus')")
     @PutMapping("/changeStatus")
-    public AjaxResult changeStatus(@RequestBody SysJob job) throws SchedulerException {
+    public Object changeStatus(@RequestBody SysJob job) throws SchedulerException {
         SysJob newJob = jobService.selectJobById(job.getJobId());
         newJob.setStatus(job.getStatus());
-        return toAjax(jobService.changeStatus(newJob));
+        return jobService.changeStatus(newJob);
     }
 
     /**
      * 定时任务立即执行一次
      */
+    @SuccessHandle(1)
     @PreAuthorize("@ss.hasPermi('monitor:job:changeStatus')")
     @PutMapping("/run")
-    public AjaxResult run(@RequestBody SysJob job) throws SchedulerException {
+    public Object run(@RequestBody SysJob job) throws SchedulerException {
         jobService.run(job);
-        return AjaxResult.success();
+        return "SUCCESS";
     }
 
     /**
      * 删除定时任务
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('monitor:job:remove')")
     @DeleteMapping("/{jobIds}")
-    public AjaxResult remove(@PathVariable Long[] jobIds) throws SchedulerException, TaskException {
+    public Object remove(@PathVariable Long[] jobIds) throws SchedulerException, TaskException {
         jobService.deleteJobByIds(jobIds);
-        return AjaxResult.success();
+        return "SUCCESS";
     }
 }

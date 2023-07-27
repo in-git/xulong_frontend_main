@@ -2,8 +2,6 @@ package com.vanvov.common.core.domain.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.vanvov.common.annotation.Excel;
-import com.vanvov.common.annotation.Excel.ColumnType;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
@@ -27,18 +25,15 @@ import java.util.Map;
 @TableName("sys_role")
 public class SysRole implements Serializable {
     private static final long serialVersionUID = 1L;
-
     /**
      * 角色ID
      */
-    @Excel(name = "角色序号", cellType = ColumnType.NUMERIC)
     @TableId(value = "role_id", type = IdType.AUTO)
     private Long roleId;
 
     /**
      * 角色名称
      */
-    @Excel(name = "角色名称")
     @NotBlank(message = "The role name cannot be empty")
     @Size(max = 30, message = "The length of the role name cannot exceed 30 characters")
     private String roleName;
@@ -46,7 +41,6 @@ public class SysRole implements Serializable {
     /**
      * 角色权限
      */
-    @Excel(name = "角色权限")
     @NotBlank(message = "Permission characters cannot be empty")
     @Size(max = 100, message = "The length of permission characters cannot exceed 100 characters")
     private String roleKey;
@@ -54,14 +48,12 @@ public class SysRole implements Serializable {
     /**
      * 角色排序
      */
-    @Excel(name = "角色排序")
     @NotBlank(message = "Display order cannot be empty")
     private String roleSort;
 
     /**
      * 数据范围（1：所有数据权限；2：自定义数据权限；3：本部门数据权限；4：本部门及以下数据权限）
      */
-    @Excel(name = "数据范围", readConverterExp = "1=所有数据权限,2=自定义数据权限,3=本部门数据权限,4=本部门及以下数据权限,5=仅本人数据权限")
     private String dataScope;
 
     /**
@@ -77,7 +69,6 @@ public class SysRole implements Serializable {
     /**
      * 角色状态（0正常 1停用）
      */
-    @Excel(name = "角色状态", readConverterExp = "0=正常,1=停用")
     private String status;
 
     /**
@@ -146,5 +137,4 @@ public class SysRole implements Serializable {
     public static boolean isAdmin(Long roleId) {
         return roleId != null && 1L == roleId;
     }
-
 }

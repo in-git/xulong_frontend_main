@@ -2,13 +2,10 @@ package com.vanvov.system.controller;
 
 import cn.hutool.core.lang.Validator;
 import com.vanvov.common.constant.UserConstants;
-import com.vanvov.common.core.controller.BaseController;
-import com.vanvov.common.core.domain.AjaxResult;
 import com.vanvov.common.core.domain.entity.SysRole;
 import com.vanvov.common.core.domain.entity.SysUser;
-import com.vanvov.common.core.page.TableDataInfo;
+import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.SecurityUtils;
-import com.vanvov.common.utils.poi.ExcelUtil;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.system.service.ISysRoleService;
 import com.vanvov.system.service.ISysUserService;
@@ -31,25 +28,18 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @RestController
 @RequestMapping("/system/user")
-public class SysUserController extends BaseController {
+public class SysUserController {
     private final ISysUserService userService;
     private final ISysRoleService roleService;
 
     /**
      * 获取用户列表
      */
+    @SuccessHandle(2)
     @PreAuthorize("@ss.hasPermi('system:user:list')")
     @GetMapping("/list")
-    public TableDataInfo list(SysUser user) {
+    public Object list(SysUser user) {
         return userService.selectPageUserList(user);
-    }
-
-    @PreAuthorize("@ss.hasPermi('system:user:export')")
-    @GetMapping("/export")
-    public AjaxResult export(SysUser user) {
-        List<SysUser> list = userService.selectUserList(user);
-        ExcelUtil<SysUser> util = new ExcelUtil<>(SysUser.class);
-        return util.exportExcel(list, "用户数据");
     }
 
     /**
@@ -72,67 +62,75 @@ public class SysUserController extends BaseController {
     /**
      * 新增用户
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('system:user:add')")
     @PostMapping
-    public AjaxResult add(@Validated @RequestBody SysUser user) {
+    public Object add(@Validated @RequestBody SysUser user) {
         if (UserConstants.NOT_UNIQUE.equals(userService.checkUserNameUnique(user.getUserName()))) {
-            return AjaxResult.error("新增用户'" + user.getUserName() + "'失败，账号已存在");
-        } else if (Validator.isNotEmpty(user.getTelephone()) && UserConstants.NOT_UNIQUE.equals(userService.checkPhoneUnique(user))) {
-            return AjaxResult.error("新增用户'" + user.getUserName() + "'失败，手机号码已存在");
-        } else if (Validator.isNotEmpty(user.getEmail()) && UserConstants.NOT_UNIQUE.equals(userService.checkEmailUnique(user))) {
-            return AjaxResult.error("新增用户'" + user.getUserName() + "'失败，邮箱账号已存在");
+            throw new CustomI18nException("user.account.repeat", user.getUserName());
+        }
+        if (Validator.isNotEmpty(user.getTelephone()) && UserConstants.NOT_UNIQUE.equals(userService.checkPhoneUnique(user))) {
+            throw new CustomI18nException("user.phone.repeat", user.getTelephone());
+        }
+        if (Validator.isNotEmpty(user.getEmail()) && UserConstants.NOT_UNIQUE.equals(userService.checkEmailUnique(user))) {
+            throw new CustomI18nException("user.email.repeat", user.getEmail());
         }
         user.setCreateBy(SecurityUtils.getUsername());
         user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
         user.setRoleIds(new Long[]{2L});
-        return toAjax(userService.insertUser(user));
+        return userService.insertUser(user);
     }
 
     /**
      * 修改用户
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('system:user:edit')")
     @PutMapping
-    public AjaxResult edit(@Validated @RequestBody SysUser user) {
+    public Object edit(@Validated @RequestBody SysUser user) {
         userService.checkUserAllowed(user);
         if (Validator.isNotEmpty(user.getTelephone()) && UserConstants.NOT_UNIQUE.equals(userService.checkPhoneUnique(user))) {
-            return AjaxResult.error("修改用户'" + user.getUserName() + "'失败，手机号码已存在");
-        } else if (Validator.isNotEmpty(user.getEmail()) && UserConstants.NOT_UNIQUE.equals(userService.checkEmailUnique(user))) {
-            return AjaxResult.error("修改用户'" + user.getUserName() + "'失败，邮箱账号已存在");
+            throw new CustomI18nException("user.phone.repeat", user.getTelephone());
+        }
+        if (Validator.isNotEmpty(user.getEmail()) && UserConstants.NOT_UNIQUE.equals(userService.checkEmailUnique(user))) {
+            throw new CustomI18nException("user.email.repeat", user.getEmail());
         }
         user.setUpdateBy(SecurityUtils.getUsername());
-        return toAjax(userService.updateUser(user));
+        return userService.updateUser(user);
     }
 
     /**
      * 删除用户
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('system:user:remove')")
     @DeleteMapping("/{userIds}")
-    public AjaxResult remove(@PathVariable Long[] userIds) {
-        return toAjax(userService.deleteUserByIds(userIds));
+    public Object remove(@PathVariable Long[] userIds) {
+        return userService.deleteUserByIds(userIds);
     }
 
     /**
      * 重置密码
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('system:user:resetPwd')")
     @PutMapping("/resetPwd")
-    public AjaxResult resetPwd(@RequestBody SysUser user) {
+    public Object resetPwd(@RequestBody SysUser user) {
         userService.checkUserAllowed(user);
         user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
         user.setUpdateBy(SecurityUtils.getUsername());
-        return toAjax(userService.resetPwd(user));
+        return userService.resetPwd(user);
     }
 
     /**
      * 状态修改
      */
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('system:user:edit')")
     @PutMapping("/changeStatus")
-    public AjaxResult changeStatus(@RequestBody SysUser user) {
+    public Object changeStatus(@RequestBody SysUser user) {
         userService.checkUserAllowed(user);
         user.setUpdateBy(SecurityUtils.getUsername());
-        return toAjax(userService.updateUserStatus(user));
+        return userService.updateUserStatus(user);
     }
 }

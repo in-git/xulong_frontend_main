@@ -1,6 +1,6 @@
 package com.vanvov.system.mapper;
 
-import com.vanvov.common.core.page.BaseMapperPlus;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.vanvov.system.domain.SysRoleDept;
 
 /**
@@ -8,6 +8,6 @@ import com.vanvov.system.domain.SysRoleDept;
  *
  * @author vanv
  */
-public interface SysRoleDeptMapper extends BaseMapperPlus<SysRoleDept> {
+public interface SysRoleDeptMapper extends BaseMapper<SysRoleDept> {
 
 }

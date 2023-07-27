@@ -228,7 +228,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ExcelProperty("升级版本")
     private String fwTarget;
 
-
     /**
      * 最后刷新版本
      */
@@ -244,6 +243,17 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String storeName;
+
+    /**
+     * 是否已更新
+     */
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    @ExcelIgnore
+    private String upgraded;
+
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private String mType;
 
     @ApiModelProperty("基站信息")
     @ExcelIgnore

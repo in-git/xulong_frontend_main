@@ -41,7 +41,12 @@ public class EptGoodsField implements Serializable {
     private String fieldName;
 
     /**
-     * 帐号状态（0正常 1停用）
+     * 类型
+     */
+    private String type;
+
+    /**
+     * 状态（0正常 1停用）
      */
     private String status;
 

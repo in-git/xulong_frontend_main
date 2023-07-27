@@ -32,6 +32,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.RandomStringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -88,6 +89,9 @@ public class EptPriceTagController {
                 int soc = t.getSoc() > 2500 ? (int) ((t.getSoc() - 2500) / (float) (3200 - 2500) * 100) : (t.getSoc() > 100 ? 100 : t.getSoc());
                 t.setSoc(Math.min(soc, 100));
             }
+            boolean isUpgraded = StringUtils.isBlank(t.getFwTarget()) || (t.getFwTarget().equals(t.getFwVersion()));
+            t.setUpgraded(isUpgraded ? "UPGRADED" : "UPGRADING");
+
         }).collect(Collectors.toList()));
         return iPage;
     }

@@ -14,6 +14,8 @@ import com.vanvov.modules.goods.field.vo.EptGoodsFieldVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.RandomStringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -77,6 +79,16 @@ public class EptGoodsFieldController {
     @PreAuthorize("@ss.hasPermi('goods:field:add')")
     @PostMapping
     public Object add(@RequestBody @Valid EptGoodsFieldVo vo) {
+        if (StringUtils.isBlank(vo.getFieldCode())) {
+            // 生成新的code
+            String code;
+            boolean make;
+            do {
+                code = RandomStringUtils.randomAlphabetic(5);
+                make = iEptGoodsFieldService.lambdaQuery().eq(EptGoodsField::getDeptId, vo.getDeptId()).eq(EptGoodsField::getFieldCode, code).count() > 0;
+            } while (make);
+            vo.setFieldCode(code);
+        }
         if (!iEptGoodsFieldService.addVo(vo, EptGoodsField.class)) {
             throw new CustomI18nException();
         }
@@ -136,6 +148,7 @@ public class EptGoodsFieldController {
      *
      * @param vo 字段信息
      */
+    @Deprecated
     @GenParamValue(scope = true)
     @ApiOperation("验证字段代码唯一")
     @PreAuthorize("@ss.hasPermi('goods:field:edit')")

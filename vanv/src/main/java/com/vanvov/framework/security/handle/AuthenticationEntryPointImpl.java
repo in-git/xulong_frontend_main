@@ -1,8 +1,7 @@
 package com.vanvov.framework.security.handle;
 
 import cn.hutool.core.util.StrUtil;
-import com.alibaba.fastjson.JSON;
-import com.vanvov.common.core.domain.AjaxResult;
+import com.alibaba.fastjson.JSONObject;
 import com.vanvov.common.utils.ServletUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.AuthenticationException;
@@ -25,6 +24,9 @@ public class AuthenticationEntryPointImpl implements AuthenticationEntryPoint, S
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException e) {
         String msg = StrUtil.format("请求访问：{}，认证失败，无法访问系统资源", request.getRequestURI());
-        ServletUtils.renderString(response, JSON.toJSONString(AjaxResult.error(HttpStatus.UNAUTHORIZED.value(), msg)));
+        JSONObject jo = new JSONObject();
+        jo.put("code", HttpStatus.UNAUTHORIZED.value());
+        jo.put("msg", msg);
+        ServletUtils.renderString(response, jo.toJSONString());
     }
 }
