@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-s">
+  <div class="flex flex-s global-search">
     <div class="flex search-input">
       <input
         v-model="keyword"
