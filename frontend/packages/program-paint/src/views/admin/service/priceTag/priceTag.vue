@@ -74,7 +74,10 @@
             </a-checkbox-group>
           </div>
           <div class="mt-12">
-            查询时间: <a-tag>{{ condition.endTime / 1000 }}s</a-tag>
+            查询时间:
+            <a-tag :color="condition.endTime / 1000 > 1 ? 'orange' : 'green'">
+              {{ condition.endTime / 1000 }}s
+            </a-tag>
           </div>
         </div>
       </div>
@@ -274,7 +277,7 @@
 
 <script setup lang="ts">
 import useTableConfig from "@/hook/useTableConfig";
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onMounted, ref, onUnmounted, watch } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import {
   columns,
@@ -450,9 +453,21 @@ const search = () => {
   keyword.value = query.value.tagCode;
 
   getList();
+  condition.value.show = true;
+};
+const closeCondition = () => {
   condition.value.show = false;
 };
+document.onmousedown = (e) => {
+  const target = e.target as HTMLElement;
+  if (!(target.closest(".global-search") || target.closest(".condition"))) {
+    closeCondition();
+  }
+};
 
+onUnmounted(() => {
+  document.onmousedown = null;
+});
 /* 获取价签列表 */
 async function getList() {
   loading.value = true;
