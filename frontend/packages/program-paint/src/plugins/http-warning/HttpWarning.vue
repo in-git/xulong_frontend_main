@@ -70,7 +70,7 @@ const klass = computed(() => {
 });
 
 /**
- * todo: 刷新页面
+ * 注释: 刷新页面
  *
  * */
 const reload = () => {

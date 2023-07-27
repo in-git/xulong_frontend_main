@@ -140,11 +140,9 @@ import { ref } from "vue";
 import Dispatch from "./dispatch.vue";
 import { form } from "./form";
 import translate from "@/hook/useTranslate";
-import tagFilterVue from "../../components/tag-filter.vue";
 import { isOnline } from "@/data/system/status";
 import { listResolution } from "@/api/service/resolution/resolution";
 import { SelectOptionData } from "@arco-design/web-vue";
-import { IconCaretDown } from "@arco-design/web-vue/es/icon";
 import GlobalSearch from "../../components/GlobalSearch.vue";
 const ratioList = ref<Array<SelectOptionData>>([]);
 const t = translate("绑定下发");
@@ -190,7 +188,7 @@ listResolution().then((res) => {
 });
 
 /**
- * todo:绑定
+ * 注释:绑定
  *
  * */
 const bind = (item: Tag) => {
@@ -198,7 +196,7 @@ const bind = (item: Tag) => {
   form.value = { ...item };
 };
 /**
- * todo:获取列表
+ * 注释:获取列表
  *
  * */
 const getList = () => {

@@ -49,11 +49,35 @@
       </div>
     </div>
     <div class="flex flex-s my-24">
-      <GlobalSearch
-        v-model:keyword="query.tagCode"
-        @search="search"
-        :placeholder="t['请输入价签编码']"
-      />
+      <div class="relative">
+        <GlobalSearch
+          v-model:keyword="query.tagCode"
+          @search="search"
+          :placeholder="t['请输入价签编码']"
+          @reset="resetQuery"
+          @on-focus="condition.show = true"
+        />
+        <div class="condition absolute" v-show="condition.show">
+          <div class="flex justify-between">
+            <div>查询区域</div>
+            <div class="cursor-pointer" @click="condition.show = false">
+              <IconClose :size="16" />
+            </div>
+          </div>
+          <a-divider margin="8px" />
+          <div>
+            <a-checkbox-group
+              :default-value="[]"
+              :options="condition.options"
+              v-model="query.mType"
+            >
+            </a-checkbox-group>
+          </div>
+          <div class="mt-12">
+            查询时间: <a-tag>{{ condition.endTime / 1000 }}s</a-tag>
+          </div>
+        </div>
+      </div>
     </div>
     <a-table
       @filter-change="filterChange"
@@ -163,7 +187,6 @@
             message: tc['校验失败'],
           }"
           :label="t['价签编码']"
-          :help="t['16位编码自动匹配尺寸颜色']"
         >
           <a-input allow-clear show-word-limit v-model="form.tagCode" />
         </a-form-item>
@@ -279,7 +302,7 @@ import { getBindMode, isOnline } from "@/data/system/status";
 import Upgrade from "./upgrade.vue";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { camelToUnderline } from "@/utils/reg";
-import { copyText, importAssets, importImage } from "@/utils/utils";
+import { copyText, importAssets } from "@/utils/utils";
 import Dispatch from "../device/dispatch.vue";
 import { form as deviceForm } from "../device/form";
 import Device from "../device/device.vue";
@@ -292,11 +315,36 @@ const t = translate("价签管理");
 const tc = translate("公共模块");
 
 const columnsData = ref<TableColumnData[]>([]);
+
 const tagTableConfig = computed(() => {
   return getTagTableConfig();
 });
+
 const selectedKeys = ref([]);
 
+const condition = ref({
+  show: false,
+  options: [
+    {
+      label: "商品名称",
+      value: 0,
+    },
+    {
+      label: "模板名称",
+      value: 1,
+    },
+    {
+      label: "基站名称",
+      value: 2,
+    },
+    {
+      label: "价签编码",
+      value: 3,
+    },
+  ],
+  startTime: 0,
+  endTime: 0,
+});
 // const filter = ref<any[]>(initFilter.value);
 const keyword = ref("");
 const historyModal = ref({
@@ -310,7 +358,7 @@ const comTableConfig = computed(() => {
   return getTagTableConfig().tableConfig;
 });
 /**
- * todo: 解绑商品
+ * 注释: 解绑商品
  *
  * */
 const unbindGoods = async (item: Tag) => {
@@ -319,7 +367,7 @@ const unbindGoods = async (item: Tag) => {
   getResult(result, getList, null);
 };
 /**
- * todo: 解绑模板
+ * 注释: 解绑模板
  *
  * */
 const unbindTemplate = async (item: Tag) => {
@@ -327,19 +375,13 @@ const unbindTemplate = async (item: Tag) => {
   const result = await updatePriceTag(item);
   getResult(result, getList, null);
 };
-/**
- * todo:
- *
- * */
+
 const getHistory = (record: { tagCode: string }) => {
   copyText(record.tagCode);
   historyModal.value.show = true;
   historyModal.value.tagCode = record.tagCode;
 };
-/**
- * todo:
- *
- * */
+
 const onError = (item: Tag) => {
   item.imgSrc = importAssets("image/error.png");
 };
@@ -347,20 +389,31 @@ const { loading } = useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
 
 const mode = ref(true);
+
 const ratioList = ref<Array<SelectOption>>([]);
+
 const stationList = ref<Array<SelectOption>>([]);
+
 const query = ref<IQueryParams>({
   tagCode: "",
   pageNum: 1,
   pageSize: 20,
   total: 0,
   isAsc: "asc",
+  mType: [0, 1, 2, 3],
+  // This field cannot be named using camel case.
   orderByColumn: "tag_code",
+
+  // Here, you can dynamically add query fields.
+  //  No format conversion is needed.
+  centigrade: "",
+
   resolutionId: "",
+  // ....
 });
 
 /**
- * todo:价签尺寸列表
+ * 注释:价签尺寸列表
  *
  * */
 const getResolutions = async () => {
@@ -395,16 +448,29 @@ function highLight(text: string) {
 const search = () => {
   query.value.pageNum = 1;
   keyword.value = query.value.tagCode;
+
   getList();
+  condition.value.show = false;
 };
 
 /* 获取价签列表 */
 async function getList() {
   loading.value = true;
+  /* calculate time */
+  condition.value.startTime = new Date().getTime();
+  let flag: any = 0;
+  flag = setInterval(() => {
+    condition.value.endTime = new Date().getTime() - condition.value.startTime;
+  });
   const result = await listPriceTag(query.value);
+  clearInterval(flag);
+  /* calculate time */
+
   tableData.value = result.rows;
   query.value.total = result.total;
   loading.value = false;
+
+  console.log(result);
 
   columns.map((item) => {
     if (item.dataIndex === "resolutionDesc" && item.filterable) {
@@ -418,6 +484,7 @@ async function getList() {
     }
   });
 }
+
 const setColumnsData = () => {
   columnsData.value = getColumns(columns).filter((item) => {
     item.title = t.value[item.title as string];
@@ -431,6 +498,7 @@ const setColumnsData = () => {
     );
   });
 };
+
 watch(
   tagTableConfig,
   () => {
@@ -494,7 +562,7 @@ const updateTag = async (val: any) => {
   }
 };
 /**
- * todo: 重置搜索
+ * 注释: 重置搜索
  *
  * */
 const resetQuery = () => {
@@ -502,11 +570,12 @@ const resetQuery = () => {
   query.value = {
     tagCode: "",
     pageNum: 1,
-    pageSize: 10,
+    pageSize: 20,
     total: 0,
     isAsc: "asc",
     orderByColumn: "tag_code",
     resolutionId: "",
+    mType: [0, 1, 2, 3],
   };
   keyword.value = "";
   getList();
@@ -532,12 +601,13 @@ const filterChange = (dataIndex: string, filteredValues: string[]) => {
   if (dataIndex === "resolutionDesc") {
     dataIndex = "resolutionId";
   }
+  query.value.pageNum = 1;
   query.value[dataIndex] = filteredValues[0];
   getList();
 };
 
 /**
- * todo: 下发
+ * 注释: 下发
  *
  * */
 const send = (item: Tag) => {
@@ -545,10 +615,6 @@ const send = (item: Tag) => {
   deviceForm.value = item;
 };
 
-/**
- * todo:
- *
- * */
 const copy = (text: string) => {
   copyText(text);
 };
@@ -578,5 +644,16 @@ const copy = (text: string) => {
 .x-table {
   padding: 20px;
   background-color: #f2f3f5;
+}
+.condition {
+  width: 100%;
+  left: 0;
+  top: calc(100% + 8px);
+  padding: 16px;
+  height: fit-content;
+  box-shadow: 0 0 5px #80808069;
+  z-index: 1000;
+  border-radius: 12px;
+  background-color: white;
 }
 </style>

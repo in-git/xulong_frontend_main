@@ -157,7 +157,7 @@ const getMenuList = () => {
   });
 };
 /**
- * todo: 新增一项
+ * 注释: 新增一项
  *
  * */
 const newItem = () => {
@@ -184,10 +184,7 @@ onMounted(() => {
   getList();
   getMenuList();
 });
-/**
- * todo:
- *
- * */
+
 const save = async () => {
   let result = undefined;
   if (formModal.value.roleId) {
@@ -200,7 +197,7 @@ const save = async () => {
 };
 
 /**
- * todo: 编辑角色
+ * 注释: 编辑角色
  *
  * */
 const editRole = (role: any) => {

@@ -6,7 +6,7 @@ import { unredo } from "../undo.redo";
 import { allowPaste } from "@/data/bus/stage";
 
 /**
- * todo: 根据ID删除一个图形
+ * 注释: 根据ID删除一个图形
  *
  * */
 export const deleteShapeById = (id: string) => {
@@ -41,7 +41,7 @@ export const toggleById = (id: string) => {
 };
 
 /**
- * todo:根据ID寻找图形的属性
+ * 注释:根据ID寻找图形的属性
  *
  * */
 export const findShapeById = (id: string): IShapeProps => {
@@ -76,7 +76,7 @@ export const getMaxIndex = () => {
 };
 
 /**
- * todo: 根据层级查找对象
+ * 注释: 根据层级查找对象
  *
  * */
 const findByZ = (z: number) => {
@@ -113,7 +113,7 @@ export const moveToBottom = (z: number) => {
   exchangeZ(z, 1);
 };
 /**
- * todo: 重置列表
+ * 注释: 重置列表
  *
  * */
 export const resetShapeList = () => {

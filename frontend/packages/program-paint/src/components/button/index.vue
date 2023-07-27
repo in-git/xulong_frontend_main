@@ -10,10 +10,7 @@
 import { filterBoolean } from "@/utils/utils";
 import { computed } from "vue";
 
-/**
- * todo:
- *
- * */
+
 const props = defineProps({
   bg: String,
   primary: Boolean,
@@ -56,10 +53,7 @@ const klass = computed(() => {
 });
 </script>
 <script lang="ts">
-/**
- * todo:
- *
- * */
+
 export default {
   name: "x-button",
 };

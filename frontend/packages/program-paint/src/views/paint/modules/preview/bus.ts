@@ -1,12 +1,14 @@
 import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
-import { Message } from "@arco-design/web-vue";
+import { Message, Modal } from "@arco-design/web-vue";
 import { ref } from "vue";
-import { previewTpl, saveTpl } from "@/api/service/template/template";
+import { saveTpl } from "@/api/service/template/template";
+import { tipsModal } from "../../layout/bus";
 
 export const previewImageSrc = ref();
+export const send = async () => {
 
-export const saveTemplate = async () => {
+  stageConfig.value.immediately = true;
   const params = {
     stage: stageConfig.value,
     templateList: shapeList.value,
@@ -16,5 +18,25 @@ export const saveTemplate = async () => {
     stageConfig.value.id = result.data.templateId;
     Message.success(result.msg);
   }
+};
+
+export const saveTemplate = async () => {
+  const params = {
+    stage: stageConfig.value,
+    templateList: shapeList.value,
+  };
+
+  const result = await saveTpl(params);
+  if (result.code === 200) {
+    if (stageConfig.value.id) {
+      send();
+    } else {
+      Message.success("success");
+    }
+    stageConfig.value.id = result.data.templateId;
+    tipsModal.value = true;
+    // Message.success(result.msg);
+  }
+
   /* 添加 */
 };

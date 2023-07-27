@@ -3,7 +3,7 @@ import { App, defineAsyncComponent } from 'vue';
 
 const components = import.meta.glob("../plugins/*/**.vue");
 /**
- * todo: 导出所有组件
+ * 注释: 导出所有组件
  *
  * */
 export default {

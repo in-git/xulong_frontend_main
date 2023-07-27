@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-form size="medium" :model="form" ref="staticForm" layout="vertical">
+    <a-form size="medium" :model="form" ref="staticForm" layout="horizontal">
       <!--  -->
       <a-form-item field="barCode" :rules="rules" :label="t['条形码']">
         <a-input allow-clear v-model="form.barCode" :max-length="32" />
@@ -11,33 +11,51 @@
         :label="t['商品名称']"
         :rules="{ required: true, message: t['必填'] }"
       >
-        <a-input allow-clear v-model="form.goodsName" show-word-limit />
+        <a-input
+          :max-length="250"
+          allow-clear
+          v-model="form.goodsName"
+          show-word-limit
+        />
       </a-form-item>
+
       <!--  -->
       <a-form-item field="retailPrice" :label="t['零售价']">
         <a-input-number
           allow-clear
-          :max-length="18"
+          mode="button"
+          :max-length="8"
           v-model="form.retailPrice"
           show-word-limit
+          :precision="2"
+          :step="0.1"
+          :min="0"
         />
       </a-form-item>
       <!--  -->
       <a-form-item field="memberPrice" :label="t['会员价']">
         <a-input-number
           allow-clear
-          :max-length="18"
+          :max-length="8"
           v-model="form.memberPrice"
           show-word-limit
+          :precision="2"
+          mode="button"
+          :min="0"
+          :step="0.1"
         />
       </a-form-item>
       <!--  -->
       <a-form-item field="salePrice" :label="t['促销价']">
         <a-input-number
           allow-clear
-          :max-length="18"
+          :max-length="8"
           v-model="form.salePrice"
           show-word-limit
+          :precision="2"
+          mode="button"
+          :step="0.1"
+          :min="0"
         />
       </a-form-item>
       <!--  -->
@@ -49,7 +67,7 @@
       <a-form-item field="salesUnit" :label="t['计价单位']">
         <a-input
           allow-clear
-          :max-length="18"
+          :max-length="250"
           v-model="form.salesUnit"
           show-word-limit
         />
@@ -132,10 +150,7 @@ const rules = [
     maxLength: 32,
   },
 ];
-/**
- * todo:
- *
- * */
+
 const validate = async () => {
   try {
     const result = await staticForm.value.validate();
@@ -168,22 +183,22 @@ const uploadConfig = ref({
 
 const t = translate("商品信息");
 const tc = translate("公共模块");
-/**
- * todo:
- *
- * */
+
 const uploadImage = async () => {
   const file = await useUploadFile("image/*");
   const result = await updateFile(file, uploadConfig.value.host);
   form.value.goodsPhoto = result.data.data;
 };
 
-/**
- * todo: 更新文件
- *
- * */
-const removeFile = () => {
-  form.value.goodsPhoto = "";
+const formatter = (value: any) => {
+  const values = value.split(".");
+  values[0] = values[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+  return values.join(".");
+};
+
+const parser = (value: any) => {
+  return value.replace(/,/g, "");
 };
 </script>
 

@@ -8,3 +8,4 @@ export const showLogin = ref(false);
 export const showUserInfo = ref(false);
 
 export const forbiddenPaster = ref(false);
+export const tipsModal=ref(false)

@@ -5,10 +5,7 @@ export const notepadConfig = reactive({
     title: "便捷记事本",
     to:""
 })
-/**
- * todo:
- *
- * */
+
 export const showNotepad = (title: string, content: string) => {
     notepadConfig.show = true
     notepadConfig.title = title

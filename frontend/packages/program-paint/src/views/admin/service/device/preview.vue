@@ -1,5 +1,5 @@
 <template>
-  <div class="preview flex flex-s">
+  <div class="preview flex flex-s" @wheel.prevent="onWheel">
     <div class="dispatch">
       <a-card hoverable>
         <div class="flex justify-between">
@@ -15,7 +15,7 @@
         </div>
       </a-card>
     </div>
-    <a-image :src="image" alt="NULL" :preview="false"> </a-image>
+    <img :src="image" :style="{ transform: `scale(${scale})` }" />
   </div>
 </template>
 
@@ -28,12 +28,23 @@ import { Message } from "@arco-design/web-vue";
 import translate from "@/hook/useTranslate";
 const loading = ref(false);
 const t = translate("绑定下发");
+
+const scale = ref(1);
 const image = computed(() => {
   return form.value.imgSrc;
 });
+const onWheel = (e: WheelEvent) => {
+  if (e.deltaY > 0) {
+    scale.value += 0.2;
+  } else {
+    if (scale.value > 0.4) {
+      scale.value -= 0.2;
+    }
+  }
+};
 
 /**
- * todo: 保存下发
+ * 注释: 保存下发
  *
  * */
 const save = () => {

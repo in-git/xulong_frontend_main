@@ -184,10 +184,7 @@ const tc = translate("公共模块");
 const IPData = ["192.168.0.164"];
 const MacData = ["46:90:52:5D:32:1E"];
 const newStationList = ref<Array<NewStation>>();
-/**
- * todo:
- *
- * */
+
 const updateOptions = [
   {
     label: t.value["网关应用"],
@@ -210,7 +207,7 @@ const upgradeConfig = ref({
 });
 
 /**
- * todo:编辑模块
+ * 注释:编辑模块
  *
  * */
 const editItem = (item: Station) => {
@@ -220,7 +217,7 @@ const editItem = (item: Station) => {
   };
 };
 /**
- * todo:提交校验
+ * 注释:提交校验
  *
  * */
 const handleSubmit = async (val: any) => {
@@ -232,10 +229,7 @@ const handleSubmit = async (val: any) => {
     getResult(res, getList, form.value);
   }
 };
-/**
- * todo:
- *
- * */
+
 const openModal = () => {
   resetForm(form.value);
   form.value.model = true;
@@ -288,7 +282,7 @@ const upload = async () => {
   upgradeConfig.value.uri = result.data.data as any;
 };
 /**
- * todo: 基站升级
+ * 注释: 基站升级
  *
  * */
 const upgrade = async () => {

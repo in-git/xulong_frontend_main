@@ -29,10 +29,7 @@ const klass = computed(() => {
 });
 </script>
 <script lang="ts">
-/**
- * todo:
- *
- * */
+
 export default {
   name: "x-list-item",
 };

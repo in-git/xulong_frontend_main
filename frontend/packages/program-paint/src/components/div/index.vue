@@ -7,10 +7,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
-/**
- * todo:
- *
- * */
+
 const props = defineProps({
   w: {
     type: String,

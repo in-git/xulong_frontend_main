@@ -40,7 +40,7 @@ export const createSvgCircle = () => {
 
 
 /*
-todo:
+注释:
     child:内部SVG的属性
     后面的参数均为配置父容器的属性
 */

@@ -45,13 +45,12 @@ import { dithered } from "@/api/service/utils";
 import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import translate from "@/hook/useTranslate";
-import { ref } from "vue";
+import { ref,watch } from "vue";
 const isDithered = ref(false);
 const src = ref();
 const t = translate("模板模块");
-const isRotate = ref(false);
 /**
- * todo: 确定
+ * 注释: 确定
  *
  * */
 const setSrc = () => {
@@ -59,7 +58,7 @@ const setSrc = () => {
   currentShape.value.cacheSrc = src.value;
 };
 /**
- * todo: 设置黑白抖动
+ * 注释: 设置黑白抖动
  *
  * */
 const setImageisDithered = async () => {
@@ -76,21 +75,17 @@ const setImageisDithered = async () => {
   }
   currentShape.value.keep = isDithered.value;
 };
-/**
- * todo:
- *
- * */
+
 const deleteImage = () => {
   currentShape.value.cacheSrc = "";
   currentShape.value.rotate = 0;
 };
-/**
- * todo: 设置旋转
- *
- * */
-const setRotate = () => {
-  currentShape.value.rotate = !isRotate.value ? 0 : 90;
-};
+watch(currentShape,()=>{
+  isDithered.value=currentShape.value.keep
+},{
+  deep:true,
+  immediate:true
+})
 </script>
 
 <style lang="scss" scoped>

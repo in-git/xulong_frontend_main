@@ -141,10 +141,7 @@ async function delByIds() {
   getResult(result, getList, tableData.value);
   selectedKeys.value = [];
 }
-/**
- * todo:
- *
- * */
+
 const retry = async (item: QueueItem) => {
   const result = await reissue(item.queueId);
   getResult(result, getList, tableData.value);
@@ -163,10 +160,7 @@ const setColumns = () => {
     ];
   }
 };
-/**
- * todo:
- *
- * */
+
 const resetQuery = () => {
   query.value = {
     tagCode: "",

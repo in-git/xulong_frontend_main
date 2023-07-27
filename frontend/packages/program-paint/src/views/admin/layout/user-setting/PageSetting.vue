@@ -5,29 +5,33 @@
       size="mini"
       @submit="submit"
       :wrapper-col-props="{
-        span: 8,
-        offset: 12,
+        span: 12,
       }"
       :label-col-props="{
-        span: 4,
+        span: 6,
       }"
     >
       <a-card :bordered="false">
         <template #title>
-          <div class="text-bold">基本设置</div>
+          <div class="text-bold">{{ t["基础设置"] }}</div>
         </template>
         <template #extra>
           <a-button size="mini" type="outline" html-type="submit">
-            保存
+            {{ tc["保存"] }}
           </a-button>
         </template>
 
         <a-form-item
           field="title"
-          label="网页标题"
+          :label="t['网页标题']"
           :rules="[{ message: '2-16', minLength: 2, maxLength: 16 }]"
         >
-          <a-input v-model="form.title" placeholder="请输入页面标题" />
+          <a-input
+            :max-length="16"
+            show-word-limit
+            v-model="form.title"
+            :placeholder="t['请输入页面标题']"
+          />
         </a-form-item>
 
         <a-form-item field="logo" label="LOGO">
@@ -36,18 +40,18 @@
             @click="upload"
             :preview="false"
             v-if="!!form.logo"
-            width="60"
-            height="60"
+            :fit="'cover'"
+            width="300"
           >
             <template #error>
               <a-button size="mini" @click="upload">
-                重新上传
+                {{ t["重新上传"] }}
                 <IconUpload />
               </a-button>
             </template>
           </a-image>
           <a-button v-else size="mini" @click="upload">
-            上传
+            {{ tc["上传"] }}
             <IconUpload />
           </a-button>
         </a-form-item>
@@ -57,13 +61,13 @@
 </template>
 
 <script setup lang="ts">
-import { updateDetails, getDetails } from "@/api/service/store/store";
+import { updateDetails } from "@/api/service/store/store";
 import { updateFile } from "@/api/service/utils";
 import translate from "@/hook/useTranslate";
 import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
-import { onMounted, ref } from "vue";
-import { pageSetting } from "../bus";
+import { onMounted, onUnmounted, ref } from "vue";
+import { pageSetting, showUserModal } from "../bus";
 
 const t = translate("用户管理");
 const tc = translate("公共模块");
@@ -79,14 +83,27 @@ const submit = async (val: any) => {
   const result = await updateDetails(form.value);
   getResult(result, null, null);
   document.title = form.value.title;
+  showUserModal.value = false;
+  pageSetting.value.title = form.value.title;
+  pageSetting.value.logo = form.value.logo;
 };
 
 onMounted(async () => {
   const { logo, title } = pageSetting.value;
   form.value.logo = logo;
   form.value.title = title;
-});
+  window.onmousedown = (e) => {
+    const target = e.target as HTMLElement;
+    console.log("持续性");
 
+    if (!target.closest(".user-setting")) {
+      showUserModal.value = false;
+    }
+  };
+});
+onUnmounted(() => {
+  window.onmousedown = null;
+});
 const upload = async () => {
   const file = await useUploadFile("image/*");
   const result = await updateFile(file);

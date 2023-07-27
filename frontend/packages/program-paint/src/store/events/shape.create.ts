@@ -13,7 +13,7 @@ import { DynamicText, TextShape } from "@/types/TextShape";
 import { DImageShape, ImageShape } from "@/types/ImageShape";
 import { RectShape } from "@/types/RectShape";
 /**
- * todo: 创建一个矩形
+ * 注释: 创建一个矩形
  *
  * */
 export const createRect = () => {

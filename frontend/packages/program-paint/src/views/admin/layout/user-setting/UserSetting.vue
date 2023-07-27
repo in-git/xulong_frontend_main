@@ -4,8 +4,14 @@
     v-if="showUserModal"
     v-draggable="true"
   >
-    <div class="flex justify-between" data-drag>
-      <div class="x-tabs flex">
+    <div class="flex justify-between align-center" data-drag>
+      <div>{{ t["个人中心"] }}</div>
+      <div class="close-button px-12" @click="showUserModal = false">
+        {{ t["关闭"] }}
+      </div>
+    </div>
+    <div class="flex-1 flex">
+      <div class="x-tabs flex-col flex gr-4">
         <div
           class="tab-item"
           :class="{ active: current.index === item.index }"
@@ -13,24 +19,25 @@
           :key="item.index"
           @click="selectTab(item)"
         >
+          <component :is="item.icon" class="mr-12"></component>
           {{ item.text }}
         </div>
       </div>
-
-      <div class="close-button px-12" @click="showUserModal = false">关闭</div>
-    </div>
-    <div class="flex-1">
-      <component :is="current.component"></component>
+      <component :is="current.component" class="flex-1"></component>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
+import { IconGoogle, IconLock, IconUser } from "@arco-design/web-vue/es/icon";
 import { markRaw, ref } from "vue";
 import { showUserModal } from "../bus";
 import BaseSetting from "./BaseSetting.vue";
 import PageSetting from "./PageSetting.vue";
 import Password from "./Password.vue";
+
+const t = translate("用户管理");
 
 type Tab = {
   text: string;
@@ -40,31 +47,31 @@ type Tab = {
 const current = ref<Tab>({
   index: 0,
   component: markRaw(BaseSetting),
-  text: "基础信息",
+  text: t.value["基础配置"],
 });
 
 const tabs = [
   {
-    text: "基础信息",
+    text: t.value["基础配置"],
     index: 0,
     component: markRaw(BaseSetting),
+    icon: markRaw(IconUser),
   },
   {
-    text: "密码配置",
+    text: t.value["密码配置"],
     index: 1,
     component: markRaw(Password),
+    icon: markRaw(IconLock),
   },
   {
-    text: "网页设置",
+    text: t.value["网页配置"],
     index: 3,
     component: markRaw(PageSetting),
+    icon: markRaw(IconGoogle),
   },
 ];
 
-/**
- * todo:
- *
- * */
+
 const selectTab = (item: Tab) => {
   current.value = item;
 };
@@ -86,10 +93,13 @@ $hh: 32px;
 .x-tabs {
   line-height: $hh;
   height: $hh;
+  white-space: nowrap;
   .tab-item {
-    padding: 0 12px;
+    white-space: nowrap;
     cursor: pointer;
+    padding-right: 24px;
     border-radius: 4px;
+    color: #999;
   }
   .active {
     color: $primary;

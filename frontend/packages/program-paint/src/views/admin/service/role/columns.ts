@@ -25,11 +25,11 @@ export const columns = [
     title: "备注",
     dataIndex: "remark",
   },
-  {
-    key: "roleId",
-    title: "ID",
-    dataIndex: "roleId",
-  },
+  // {
+  //   key: "roleId",
+  //   title: "ID",
+  //   dataIndex: "roleId",
+  // },
   {
     key: "actions",
     title: "操作",

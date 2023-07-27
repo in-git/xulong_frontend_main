@@ -76,7 +76,7 @@ const localComponents: Record<string, any> = import.meta.glob(
 );
 
 /**
- * todo: 初始化语言
+ * 注释: 初始化语言
  *
  * */
 const initLang = async () => {
@@ -86,16 +86,18 @@ const initLang = async () => {
   setLang(lang);
 };
 /**
- * todo:初始化页面设置
+ * 注释:初始化页面设置
  *
  * */
 const getPageSetting = async () => {
   const result = await getDetails();
   if (!result.data) return;
   const { logo, title } = JSON.parse(result.data);
+
+
   pageSetting.value.logo = logo;
-  pageSetting.value.title = title;
-  document.title = title;
+  pageSetting.value.title = title ?? "ESL";
+  document.title = title || "ESL";
 };
 let components: any = {};
 Object.keys(localComponents).forEach((key) => {

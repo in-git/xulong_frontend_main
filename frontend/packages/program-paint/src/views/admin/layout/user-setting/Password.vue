@@ -6,19 +6,18 @@
       @submit="submit"
       :wrapper-col-props="{
         span: 8,
-        offset: 12,
       }"
       :label-col-props="{
-        span: 4,
+        span: 6
       }"
     >
       <a-card :bordered="false">
         <template #title>
-          <div class="text-bold">密码配置</div>
+          <div class="text-bold">{{ t['密码配置'] }}</div>
         </template>
         <template #extra>
           <a-button size="mini" type="outline" html-type="submit">
-            保存
+            {{ tc['保存'] }}
           </a-button>
         </template>
 
@@ -60,8 +59,6 @@ const form = ref({
 });
 
 const submit = async (val: any) => {
-  console.log(val);
-
   if (val.errors) {
     return;
   }

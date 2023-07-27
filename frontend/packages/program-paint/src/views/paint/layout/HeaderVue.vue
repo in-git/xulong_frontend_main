@@ -3,14 +3,23 @@
     <div class="flex justify-between align-center px-4">
       <div class="flex flex-1">
         <div class="mr-4 flex gc-4 x-button px-16 align-center">
-          <a-button
-            shape="circle"
-            size="mini"
-            type="secondary"
-            @click="modal.visiable = true"
-          >
-            <IconHome />
-          </a-button>
+          <a-popover trigger="click" position="bottom"   :title="t['警告']" v-model:popup-visible="modal">
+            <a-button
+              shape="circle"
+              size="mini"
+              type="secondary"
+            >
+              <IconHome />
+            </a-button>
+            <template #content>
+              {{ t["请保存内容后再退出"] }}
+              <a-divider margin="8px"/>
+              <div class="flex gc-4">
+                <a-button size="mini" @click="clear" status="danger">确定</a-button>
+                <a-button size="mini" @click="modal=false" status="success">取消</a-button>
+              </div>
+            </template>
+          </a-popover>
         </div>
 
         <!-- 顶部图形工具栏 -->
@@ -20,7 +29,7 @@
         <span>
           <input type="text" v-model.trim="stageConfig.name" v-noPaste />
         </span>
-        <div class="flex align-center">
+        <div class="flex align-center gc-4">
           <a-button size="mini" class="random">
             <IconRefresh
               class="cursor-pointer"
@@ -28,8 +37,11 @@
               @click="randomName"
             />
           </a-button>
-          <a-button size="mini" type="primary" @click="saveTemplate">
-            <IconSave class="cursor-pointer" :size="20" />
+          <a-button size="mini" type="outline" @click="save">
+            {{ t["保存"] }}
+          </a-button>
+          <a-button size="mini" type="primary" @click="preview">
+            {{ t["预览"] }}
           </a-button>
         </div>
       </div>
@@ -46,14 +58,16 @@
       </div>
     </div>
   </div>
+
   <a-modal
-    v-model:visible="modal.visiable"
-    @ok="clear"
-    :title="t['警告']"
+    v-model:visible="tipsModal"
+    title="已经保存"
     :ok-text="t['确定']"
     :cancel-text="t['取消']"
+    width="300px"
+    @ok="send"
   >
-    {{ t["将会清空画布"] }}
+    是否立即下发
   </a-modal>
 </template>
 
@@ -64,12 +78,10 @@ import { useRouter } from "vue-router";
 import { shapeList } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
-import { saveTemplate } from '../modules/preview/bus';
+import { saveTemplate, send } from "../modules/preview/bus";
+import { showPreview, tipsModal } from "./bus";
 
-const modal = ref({
-  visiable: false,
-  id: "",
-});
+const modal = ref(false);
 const t = translate("模板模块");
 const router = useRouter();
 const clear = () => {
@@ -81,6 +93,12 @@ const randomName = () => {
   stageConfig.value.id = "";
   stageConfig.value.name = nanoid().slice(0, 5);
 };
+const save = () => {
+  saveTemplate();
+};
+const preview = () => {
+  showPreview.value = true;
+};
 </script>
 
 <style lang="scss" scoped>
@@ -89,6 +107,7 @@ const randomName = () => {
   height: 48px;
   background-color: #333;
   color: white;
+
   .user {
     width: 28px;
     height: 28px;
@@ -101,6 +120,7 @@ const randomName = () => {
       height: 100%;
     }
   }
+
   input {
     color: white;
     text-align: center;

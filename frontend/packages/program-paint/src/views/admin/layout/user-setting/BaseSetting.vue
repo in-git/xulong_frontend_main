@@ -6,18 +6,19 @@
       @submit="submit"
       :wrapper-col-props="{
         span: 8,
-        offset: 12,
       }"
       :label-col-props="{
-        span: 4,
+        span: 6,
       }"
     >
       <a-card :bordered="false" class="mb-12">
         <template #title>
-          <div class="text-bold">个人配置</div>
+          <div class="text-bold">{{ t["个人配置"] }}</div>
         </template>
         <template #extra>
-          <a-button size="mini" type="outline" html-type="submit">保存</a-button>
+          <a-button size="mini" type="outline" html-type="submit">
+            {{ tc["保存"] }}
+          </a-button>
         </template>
         <a-form-item
           field="nickName"
@@ -29,7 +30,7 @@
 
         <a-form-item
           field="nickName"
-          label="头像"
+          :label="t['头像']"
           :rules="[{ required: true, message: '' }]"
         >
           <a-avatar :image-url="userinfo.avatar" @click="upload"></a-avatar>
@@ -43,7 +44,6 @@
 import {
   getUserProfile,
   updateUserProfile,
-  updateUserPwd,
   uploadAvatar,
 } from "@/api/service/user";
 import translate from "@/hook/useTranslate";
@@ -75,9 +75,8 @@ getUserProfile().then((res) => {
 });
 
 const upload = async () => {
-  const file = await useUploadFile();
+  const file = await useUploadFile("image/*");
   const result = await uploadAvatar(file);
-  console.log(result);
   const info = getUserInfo();
   info.avatar = result.data;
 };

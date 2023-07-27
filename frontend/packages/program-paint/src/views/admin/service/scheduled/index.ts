@@ -1,4 +1,7 @@
+import translate from "@/hook/useTranslate";
 import { ref } from "vue";
+
+const t = translate("定时任务");
 export const weeks = [
   {
     label: "星期一",
@@ -78,19 +81,26 @@ export const resetForm = () => {
 };
 export const planOptions = [
   {
-    label: "单次",
+    label: t.value["单次"],
     value: "0",
   },
   {
-    label: "每天",
+    label: t.value["每天"],
     value: "1",
   },
   {
-    label: "自定义日期",
+    label: t.value["自定义日期"],
     value: "2",
   },
   {
-    label: "星期",
+    label: t.value["星期"],
     value: "3",
   },
 ];
+export const getType = (type: string) => {
+  return planOptions.find((e) => {
+    if (e.value === type) {
+      return e;
+    }
+  });
+};

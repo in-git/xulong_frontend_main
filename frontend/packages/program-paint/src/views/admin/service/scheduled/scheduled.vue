@@ -2,13 +2,13 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button size="mini" @click="edit">添加</a-button>
+        <a-button size="mini" @click="edit">{{ tc["新增"] }}</a-button>
       </div>
       <div class="flex gc-4">
         <a-input-search
           search-button
           size="mini"
-          v-model="query.tagCode"
+          v-model="query.name"
           @click="search"
           @keydown.enter="search"
           :button-text="tc['搜索']"
@@ -18,7 +18,7 @@
         </a-button>
       </div>
       <div class="align-center flex">
-        <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
+        <InDelete @ok="deleteItem" :disabled="selectedKeys.length <= 0" />
       </div>
     </div>
     <a-divider></a-divider>
@@ -44,19 +44,19 @@
         showTotal: true,
       }"
     >
-      <template #status="{ record }">
-        <a-tag :color="getQueueStatus(record.status)?.color" size="small">
-          {{ getQueueStatus(record.status)?.text }}
+      <template #type="{ record }">
+        <a-tag size="small">
+          {{ getType(record.type)?.label }}
         </a-tag>
       </template>
 
       <template #actions="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-button size="mini" type="outline" @click="editItem(record)">
-            编辑
+          <a-button size="mini" @click="editItem(record)">
+            {{ tc["编辑"] }}
           </a-button>
           <InDelete @ok="deleteItem(record.id)" size="mini" status="danger">
-            删除
+            {{ tc["删除"] }}
           </InDelete>
         </div>
       </template>
@@ -71,13 +71,16 @@
         top: '3%',
         'box-shadow': '0 0 125px #3a3a3a8e',
       }"
-      @cancel="resetForm"
       v-model:visible="form.visible"
-      @ok="submit"
+      @cancel="resetForm"
       fullscreen
-      title="操作"
+      :title="tc['操作']"
     >
       <new-scheduled class="h-100"></new-scheduled>
+      <template #footer>
+        <a-button @click="resetForm">{{ tc["取消"] }}</a-button>
+        <a-button @click="submit" type="primary">{{ tc["确定"] }}</a-button>
+      </template>
     </a-modal>
   </div>
 </template>
@@ -93,27 +96,32 @@ import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
 import { computed, onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import { columns, transferColumns } from "./columns";
+import { columns } from "./columns";
 import translate from "@/hook/useTranslate";
-import { getQueueStatus } from "@/data/system/status";
 import newScheduled from "./new-scheduled.vue";
-import { form, resetForm } from ".";
+import { form, getType, resetForm } from ".";
 import { getColumns } from "../../utils/form";
 import { getResult } from "@/utils/form";
 import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
 import { getUserInfo } from "@/store/modules/user/utils";
+import { IQueryParams } from "@/interface/http/IAxios";
+import { Message } from "@arco-design/web-vue";
 
 const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("定时任务");
 const tc = translate("公共模块");
 const selectedKeys = ref([]);
-const query = ref<{ [key: string]: any }>({
-  tagCode: "",
+
+const query = ref<IQueryParams>({
+  name: "",
   pageNum: 1,
-  pageSize: 10,
+  pageSize: 30,
   total: 10,
+  orderByColumn: "create_time",
+  isAsc: "desc",
 });
+
 function getList() {
   jobsList(query.value).then((res) => {
     tableData.value = res.rows;
@@ -130,16 +138,6 @@ function pageChange(index: number) {
   getList();
 }
 
-async function delByIds() {
-  // const result = await delSendqueue(selectedKeys.value);
-  // selectedKeys.value = [];
-  // getResult(result, getList, tableData.value);
-  // selectedKeys.value = [];
-}
-/**
- * todo:
- *
- * */
 const resetQuery = () => {
   query.value = {
     tagCode: "",
@@ -151,8 +149,8 @@ const resetQuery = () => {
 };
 const columnsData = computed(() => {
   return getColumns(columns).filter((item) => {
-    // item.title = t.value[item.title as string];
     item.align = "center";
+    item.slotName = item.dataIndex;
     return item;
   });
 });
@@ -175,8 +173,6 @@ const editItem = (item: Scheduled) => {
   form.value.goods = details.goods;
   form.value.fields = details.fields;
   if (item.type === "0" || item.type === "2") {
-    console.log();
-
     form.value.rangDate = [
       details.work[0] + " " + item.start,
       details.work[1] + " " + item.stop,
@@ -186,10 +182,7 @@ const editItem = (item: Scheduled) => {
     form.value.work = details.work;
   }
 };
-/**
- * todo:
- *
- * */
+
 const edit = () => {
   form.value.visible = true;
 };
@@ -211,12 +204,18 @@ const search = () => {
 };
 
 const submit = async () => {
+  const userinfo = getUserInfo();
+  if (form.value.name.length === 0) {
+    Message.warning("任务名不能为空");
+    return;
+  }
+
   let details = {
     goods: form.value.goods,
     fields: form.value.fields,
     work: [] as string[],
   };
-
+  let rangeTime: string[] = [];
   if (form.value.type === "0" || form.value.type === "2") {
     details.work = form.value.rangDate.map((item) => {
       return item.split(" ")[0];
@@ -224,16 +223,19 @@ const submit = async () => {
   } else if (form.value.type === "3") {
     details.work = form.value.work;
   }
-  let rangeTime: string[] = [];
-  if (form.value.type === "1") {
+
+  if (form.value.type === "1" || form.value.type === "3") {
     rangeTime = form.value.rangeTime;
   } else {
     rangeTime = form.value.rangDate.map((item) => {
       return item.split(" ")[1];
     });
   }
+  if (!rangeTime[0] || !rangeTime[1]) {
+    Message.warning("开始时间或者结束时间不能为空");
+    return;
+  }
 
-  const userinfo = getUserInfo();
   const post = {
     name: form.value.name,
     type: form.value.type,
@@ -254,12 +256,9 @@ const submit = async () => {
   }
   getResult(result, getList, null);
   resetForm();
+  form.value.visible = false;
 };
 
-/**
- * todo:
- *
- * */
 const deleteItem = async (id?: string) => {
   const ids = id ? [id] : selectedKeys.value;
   const result = await delJobs(ids);

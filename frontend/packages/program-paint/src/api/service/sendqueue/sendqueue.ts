@@ -21,11 +21,10 @@ export function listSendqueue(
 //   })
 // }
 
-
 // 删除下发队列
 export function delSendqueue(queueId: Array<string>) {
   return http.request({
-    url: "/sendqueue/sendqueue/" + queueId,
+    url: "/sendqueue/sendqueue/" + queueId.join(","),
     method: "delete",
   });
 }

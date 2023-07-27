@@ -15,6 +15,25 @@
           <a-typography-text type="warning">
             <IconInfoCircle /> {{ t["谨慎修改"] }}
           </a-typography-text>
+
+          <div class="flex justify-between format align-center mt-8">
+            <div class="text-12 flex align-center">
+              格式化
+              <a-checkbox
+                v-model="showFormat"
+                @change="setSeparator"
+              ></a-checkbox>
+            </div>
+            <div class="flex gc-4 text-666 align-center" v-if="showFormat">
+              <span class="text-12">分隔符</span>
+              <a-input
+                size="mini"
+                style="width: 64px;"
+                max-length="2"
+                v-model="currentShape.format"
+              ></a-input>
+            </div>
+          </div>
         </div>
       </div>
     </a-space>
@@ -109,17 +128,15 @@ import { getFonts } from "@/api/service/home";
 import { ref } from "vue";
 import ColorPicker from "../../components/color-picker/ColorPicker.vue";
 /**
- * todo: 打开文本高级配置
+ * 注释: 打开文本高级配置
  *
  * */
 const t = translate("模板模块");
 const openTextConfig = () => {
   textPlugin.value = true;
 };
-/**
- * todo:
- *
- * */
+
+const showFormat = ref(false);
 const fontFamilyList = ref<Array<any>>([]);
 function textCheckout() {
   var rect = getTextDomRect(currentShape.value as any);
@@ -132,8 +149,14 @@ onMounted(() => {
     fontFamilyList.value = res.data;
   });
 });
+
+const setSeparator = () => {
+  showFormat.value
+    ? (currentShape.value.format = ",")
+    : (currentShape.value.format = "");
+};
 /**
- * todo: 设置字体
+ * 注释: 设置字体
  *
  * */
 const setFontFamily = (fontFamily: any) => {
@@ -173,5 +196,9 @@ textarea {
   padding: 8px;
   resize: vertical;
   outline: none;
+}
+.format {
+  height: 32px;
+  line-height: 32px;
 }
 </style>

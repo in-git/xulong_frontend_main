@@ -14,10 +14,7 @@ export const getTextWidth = (text: string, font: string = "12px Microsoft Yahei"
     canvas.remove()
     return info
 }
-/**
- * todo:
- *
- * */
+
 const createDom = (config: any, text: string) => {
     var div = document.createElement("div");
     div.hidden = true

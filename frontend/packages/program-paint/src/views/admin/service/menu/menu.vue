@@ -86,7 +86,7 @@ import { getResult, resetForm } from "@/utils/form";
 import { formData } from "./form";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 /**
- * todo:构造递归结构
+ * 注释:构造递归结构
  *
  * */
 const watchColumn = useTranslateTable("菜单管理", columns);
@@ -108,7 +108,7 @@ function buildTree(data: Array<any>, parentId = "0") {
   return result;
 }
 /**
- * todo: 获取列表
+ * 注释: 获取列表
  *
  * */
 const getList = () => {
@@ -117,10 +117,7 @@ const getList = () => {
     treeData.value = result;
   });
 };
-/**
- * todo:
- *
- * */
+
 const deleteById = async (id: string) => {
   if (id) {
     const result = await delMenu([id]);
@@ -132,7 +129,7 @@ onMounted(() => {
 });
 
 /**
- * todo: 新的菜单
+ * 注释: 新的菜单
  *
  * */
 const editMenu = (item: any) => {
@@ -143,7 +140,7 @@ const editMenu = (item: any) => {
 };
 
 /**
- * todo: 新的菜单
+ * 注释: 新的菜单
  *
  * */
 const newMenu = () => {
@@ -154,7 +151,7 @@ const newMenu = () => {
   formData.value.show = true;
 };
 /**
- * todo: 保存
+ * 注释: 保存
  *
  * */
 const save = async () => {

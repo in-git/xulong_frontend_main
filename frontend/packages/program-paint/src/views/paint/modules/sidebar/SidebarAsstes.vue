@@ -70,7 +70,6 @@ import { listTemplate } from "@/api/service/template/template";
 import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
 import { setTemplateInfo } from "@/plugins/template-info";
 import { onMounted, ref } from "vue";
-import SearchTemplate from "./SearchTemplate.vue";
 import { ITemplate } from "@/api/service/template/types";
 import translate from "@/hook/useTranslate";
 const t = translate("模板模块");
@@ -113,7 +112,7 @@ const queryParam = ref<IQueryParams>({
 const active = ref(-1);
 const searchMode = ref(false);
 /**
- * todo: 加载模板
+ * 注释: 加载模板
  *
  * */
 const loadTemplate = async () => {
@@ -129,7 +128,7 @@ onMounted(() => {
 });
 
 /**
- * todo: 加载更多
+ * 注释: 加载更多
  *
  * */
 const loadMore = () => {
@@ -144,7 +143,7 @@ async function selectItem(item: any, key: number) {
   setTemplateInfo(item);
 }
 /**
- * todo: 搜索
+ * 注释: 搜索
  *
  * */
 const onSearch = (rows: Array<any>) => {

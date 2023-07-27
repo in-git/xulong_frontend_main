@@ -67,7 +67,7 @@ export class TextShape extends BaseShape {
     this.lineHeight = 14;
     this.overflow = true;
     this.hasBorder = false;
-    this.wrap = "pre";
+    this.wrap = "normal";
     this.fontStyle = "normal";
     this.decoration = "none";
     this.textPosition = "flex-q";
@@ -87,11 +87,15 @@ export class DynamicText extends TextShape {
   fieldId: string;
   /* 字段编码 */
   fieldCode: string;
+  format: string;
+  fieldType: 0 | 1 | 2;
   constructor() {
     super();
     this.type = IType.DTEXT;
     this.fieldId = "";
     this.fieldCode = "";
+    this.format = "";
+    this.fieldType = 0;
     /* 动态字段默认不换行 */
     this.wrap = "nowrap";
   }

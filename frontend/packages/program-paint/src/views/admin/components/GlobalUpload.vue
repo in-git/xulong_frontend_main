@@ -36,10 +36,7 @@ var props = defineProps<{
   url: string;
 }>();
 
-/**
- * todo:
- *
- * */
+
 const download = (item: Config) => {
   fileTemplate(props.url, item.type.toString());
 };

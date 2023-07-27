@@ -89,9 +89,14 @@
         <a-form-item
           field="templateName"
           :label="t['模板名称']"
-          :rules="{ required: true, minLength: 2, message: tc['校验失败'] }"
+          :rules="{
+            required: true,
+            minLength: 2,
+            maxLength: 50,
+            message: tc['校验失败'],
+          }"
         >
-          <a-input v-model="form.templateName" />
+          <a-input v-model.trim="form.templateName" />
         </a-form-item>
         <a-form-item field="templateColor" :label="t['模板颜色']">
           <a-input :model-value="t[form.templateColor]" :disabled="true" />
@@ -220,16 +225,13 @@ const draw = (item?: ITemplate) => {
     });
   }
 };
-/**
- * todo:
- *
- * */
+
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();
 };
 /**
- * todo:重置筛选
+ * 注释:重置筛选
  *
  * */
 const resetQuery = () => {
@@ -271,6 +273,7 @@ const filterChange = (dataIndex: string, filteredValues: string[]) => {
   if (dataIndex === "resolutionDesc") {
     dataIndex = "resolutionId";
   }
+  query.value.pageNum = 1;
   query.value[dataIndex] = filteredValues[0];
   getList();
 };

@@ -50,7 +50,6 @@
 </template>
 
 <script setup lang="ts">
-import { frontend, host } from "@/api/config/http";
 import { getRouters } from "@/api/service/system/menu";
 import { navItem } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";

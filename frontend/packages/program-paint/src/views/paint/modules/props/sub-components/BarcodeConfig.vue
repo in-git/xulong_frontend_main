@@ -79,10 +79,7 @@ async function showText(flag: any) {
   currentShape.value.src = barcode.data;
   currentShape.value.lockAspectRatio = true;
 }
-/**
- * todo:
- *
- * */
+
 const setBackgroundColor = async (color: any) => {
   currentShape.value.bgcolor = color;
   var barcode = await preview();
@@ -90,7 +87,7 @@ const setBackgroundColor = async (color: any) => {
   currentShape.value.lockAspectRatio = true;
 };
 /**
- * todo: 统一访问
+ * 注释: 统一访问
  *
  * */
 const preview = async () => {

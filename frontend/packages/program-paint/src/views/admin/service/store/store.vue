@@ -157,10 +157,7 @@ function pageChange(index: number) {
   getList();
 }
 
-/**
- * todo:
- *
- * */
+
 const newItem = () => {
   resetForm(form.value);
   form.value.modal = true;
@@ -188,7 +185,7 @@ const pageSizeChange = (size: number) => {
   getList();
 };
 /**
- * todo: 提交
+ * 注释: 提交
  *
  * */
 const handleSubmit = async (val: any) => {

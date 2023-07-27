@@ -6,7 +6,7 @@ import { nanoid } from 'nanoid';
 import { IResolution } from '@/api/service/resolution/resolution';
 export const resolutionlist = ref([] as Array<IResolution>)
 /**
- * todo: 加载价签尺寸列表
+ * 注释: 加载价签尺寸列表
  *
  * */
 export const loadResolution = async () => {

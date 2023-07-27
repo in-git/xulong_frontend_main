@@ -1,13 +1,14 @@
 <template>
   <div>
     <div class="text-16 px-12 pt-24 flex justify-between align-center">
-      <span>选择商品</span>
+      <span>{{ t["选择商品"] }}</span>
       <a-input-search
         style="width: 200px"
         size="mini"
-        placeholder="请输入商品名称"
+        :placeholder="t['请输入商品名称']"
         v-model="goodsQuery.goodsName"
         @search="search"
+        @keydown.enter="search"
       ></a-input-search>
     </div>
     <a-divider />
@@ -19,7 +20,7 @@
           showCheckedAll: true,
           onlyCurrent: false,
         }"
-        size="mini"
+        size="small"
         :columns="goodColumns"
         :data="tableData"
         row-key="goodsId"
@@ -44,21 +45,21 @@
 <script setup lang="ts">
 import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
+import translate from "@/hook/useTranslate";
 import { onMounted, ref, watch } from "vue";
 import { goodColumns } from "../columns";
 import { form } from "../index";
+
+const t = translate("定时任务");
 
 const tableData = ref<Goods[]>([]);
 const goodsQuery = ref({
   total: 0,
   pageNum: 1,
-  pageSize: 20,
+  pageSize: 17,
   goodsName: "",
 });
-/**
- * todo:
- *
- * */
+
 const getGoods = () => {
   listGoods(goodsQuery.value).then((res) => {
     tableData.value = res.rows;
@@ -72,10 +73,16 @@ const pageChange = (index: number) => {
 onMounted(() => {
   getGoods();
 });
-/**
- * todo:
- *
- * */
+watch(form, () => {
+  goodsQuery.value = {
+    total: 0,
+    pageNum: 1,
+    pageSize: 17,
+    goodsName: "",
+  };
+  getGoods();
+});
+
 const search = () => {
   goodsQuery.value.pageNum = 1;
   getGoods();

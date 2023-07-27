@@ -66,7 +66,7 @@ export const fontFamilyList = ref([
 ]);
 
 /**
- * todo: 背景颜色列表
+ * 注释: 背景颜色列表
  *
  * */
 export const decorationList = ref([
@@ -92,7 +92,7 @@ export const decorationList = ref([
   },
 ]);
 /**
- * todo:字体样式
+ * 注释:字体样式
  *
  * */
 export const fontStyleList = ref([
@@ -107,7 +107,7 @@ export const fontStyleList = ref([
 ]);
 
 /**
- * todo: 九宫格位置
+ * 注释: 九宫格位置
  *
  * */
 

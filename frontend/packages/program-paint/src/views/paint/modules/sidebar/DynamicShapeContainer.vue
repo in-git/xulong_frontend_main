@@ -33,9 +33,9 @@
     <x-collapse expand :title="t['动态文本']" class="px-16">
       <ul class="filed-list gc-2 gr-2">
         <li
-          v-for="item in filedList"
+          v-for="(item, key) in filedList"
           @click="createDText(item)"
-          :key="item.fieldName"
+          :key="key"
           class="flex flex-s cursor-pointer"
         >
           <div class="text-button text-wrap cursor-pointer text-12 text-666">
@@ -55,11 +55,10 @@
 </template>
 
 <script setup lang="ts">
-import { listField } from "@/api/service/field/field";
+import { findGoodsExpandFields } from "@/api/service/goods/goods";
 import translate from "@/hook/useTranslate";
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { IType } from "@/interface/shape/IStage";
-import { mediaPlugin } from "@/plugins/media";
 import {
   createBarcode,
   createDynamicBarcode,
@@ -75,10 +74,10 @@ import {
 import { onMounted, reactive, ref } from "vue";
 
 const t = translate("模板模块");
-const tm = translate("商品信息");
 const query = ref({
   total: 0,
   pageSize: 10,
+  loadAll: true,
 });
 
 const dynamicImageList = ref([
@@ -174,15 +173,12 @@ const allShapeNav = reactive([
   },
 ]);
 const filedList = ref([] as Array<any>);
-/**
- * todo:
- *
- * */
+
 const getList = async () => {
-  var fields = await listField(query.value);
+  var fields = await findGoodsExpandFields(query.value);
   if (fields.code === 200) {
-    query.value.total = fields.total;
-    filedList.value = fields.rows;
+    query.value.total = fields.data.length;
+    filedList.value = fields.data;
     // filedList.value = fields.rows.map((item) => {
     //   if (item.isDel === "N") {
     //     item.fieldName = tm.value[item.fieldName];
@@ -195,7 +191,7 @@ onMounted(async () => {
   getList();
 });
 /**
- * todo:加载更多
+ * 注释:加载更多
  *
  * */
 const loadMore = () => {
@@ -203,7 +199,7 @@ const loadMore = () => {
   getList();
 };
 /**
- * todo: 选择触发
+ * 注释: 选择触发
  *
  * */
 const selectNav = (item: IShapeNavConfigProps) => {
@@ -211,7 +207,7 @@ const selectNav = (item: IShapeNavConfigProps) => {
   item.showSubItems = !item.showSubItems;
 };
 /**
- * todo: 创建动态字段
+ * 注释: 创建动态字段
  *
  * */
 const createDText = (item: any) => {

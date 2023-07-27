@@ -109,7 +109,6 @@
         </a-checkbox>
       </x-list-item>
     </x-collapse>
-
     <!-- <a-modal
       v-model:visible="modal.visiable"
       @ok="clear"
@@ -131,31 +130,19 @@ import {
   setStageSize,
   stageConfig,
 } from "@/data/bus/stage";
-import { colorList, deviceColorList } from "@/data/system/selection";
+import { deviceColorList } from "@/data/system/selection";
 import { resolutionlist } from "@/views/paint/layout/init";
-import { ref, watch } from "vue";
+import { watch } from "vue";
 import translate from "@/hook/useTranslate";
 import { shapeList } from "@/data/bus/shapes";
 import ListHorizontal from "../components/list-horizontal/ListHorizontal.vue";
 import ColorPicker from "../components/color-picker/ColorPicker.vue";
 const t = translate("模板模块");
 
-const modal = ref({
-  visiable: false,
-  id: "",
-});
-/**
- * todo: watch属性
- *
- * */
 watch(stageConfig.value, () => {
   setGhostHandle(stageConfig.value.ghostHandle);
 });
 
-/**
- * todo:
- *
- * */
 const selectResolution = (id: any) => {
   shapeList.value = [];
   propMode.value = true;
@@ -169,9 +156,4 @@ const selectResolution = (id: any) => {
     setStageSize(width, height, Number(scale));
   }
 };
-/**
- * todo:
- *
- * */
-const selectItem = () => {};
 </script>

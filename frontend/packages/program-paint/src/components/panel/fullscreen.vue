@@ -28,10 +28,7 @@ const style = computed(() => {
 });
 </script>
 <script lang="ts">
-/**
- * todo:
- *
- * */
+
 export default {
   name: "x-panel-fullscreen",
 };

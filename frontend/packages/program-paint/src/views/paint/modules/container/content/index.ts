@@ -5,7 +5,7 @@ import { toBase64, toText } from "@/utils/file";
 import { isImage } from "@/utils/reg";
 
 /**
- * todo: 导入文件或者图片
+ * 注释: 导入文件或者图片
  *
  * */
 export const onDrop = async (e: DragEvent) => {

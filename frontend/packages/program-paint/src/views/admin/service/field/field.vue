@@ -88,18 +88,18 @@
         :wrapper-col-props="{ span: 16 }"
         :label-col-props="{ span: 8 }"
       >
-        <a-form-item
+        <!-- <a-form-item
           field="fieldCode"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['字段代码']"
         >
           <a-input
             allow-clear
-            :max-length="18"
+            :max-length="250"
             v-model="form.fieldCode"
             show-word-limit
           />
-        </a-form-item>
+        </a-form-item> -->
         <a-form-item
           field="fieldName"
           :rules="{ required: true, message: tc['校验失败'] }"
@@ -107,11 +107,12 @@
         >
           <a-input
             allow-clear
-            :max-length="18"
+            :max-length="250"
             v-model="form.fieldName"
             show-word-limit
           />
         </a-form-item>
+
         <a-form-item
           field="status"
           :rules="{ required: true, message: tc['校验失败'] }"
@@ -120,6 +121,18 @@
           <a-radio-group v-model="form.status">
             <a-radio value="0">{{ t["是"] }}</a-radio>
             <a-radio value="1">{{ t["否"] }}</a-radio>
+          </a-radio-group>
+        </a-form-item>
+
+        <a-form-item
+          field="status"
+          :rules="{ required: true, message: tc['校验失败'] }"
+          label="类型选择"
+        >
+          <a-radio-group v-model="form.filedType">
+            <a-radio value="0">文本</a-radio>
+            <a-radio value="1">数字</a-radio>
+            <a-radio value="2">图片</a-radio>
           </a-radio-group>
         </a-form-item>
 
@@ -190,19 +203,29 @@ async function delByIds(id: string) {
   getResult(result, getList, form.value);
   selectedKeys.value = [];
 }
-
+const filedOptions = [
+  {
+    label: "文本",
+    value: 0,
+  },
+  {
+    label: "字符串",
+    value: 0,
+  },
+  {
+    label: "图片",
+    value: 0,
+  },
+];
 /**
- * todo: 更改页数
+ * 注释: 更改页数
  *
  * */
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();
 };
-/**
- * todo:
- *
- * */
+
 const addNew = () => {
   resetForm(form.value);
   form.value.status = "0";
@@ -210,7 +233,7 @@ const addNew = () => {
 };
 
 /**
- * todo:保存
+ * 注释:保存
  *
  * */
 const submit = async (validate: any) => {
@@ -225,7 +248,7 @@ const submit = async (validate: any) => {
   }
 };
 /**
- * todo:重置筛选
+ * 注释:重置筛选
  *
  * */
 const resetQuery = () => {
@@ -246,7 +269,7 @@ const search = () => {
   getList();
 };
 /**
- * todo: 编辑
+ * 注释: 编辑
  *
  * */
 const editItem = (item: Field) => {

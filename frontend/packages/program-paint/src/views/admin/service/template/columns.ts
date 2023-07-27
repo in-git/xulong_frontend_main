@@ -47,10 +47,10 @@ export const columns: Array<TableColumnData> = [
   //   title: "高",
   //   dataIndex: "resolutionHeight",
   // },
-  {
-    title: "模板ID",
-    dataIndex: "templateId",
-  },
+  // {
+  //   title: "模板ID",
+  //   dataIndex: "templateId",
+  // },
   {
     title: "操作",
     dataIndex: "optional",

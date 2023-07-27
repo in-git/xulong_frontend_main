@@ -50,7 +50,7 @@ function inputFocus() {
 }
 
 /**
- * todo: 滑动到底部
+ * 注释: 滑动到底部
  *
  * */
 function scrollToBottom() {

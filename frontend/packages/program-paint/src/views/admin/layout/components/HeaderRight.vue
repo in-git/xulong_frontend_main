@@ -1,6 +1,9 @@
 <template>
   <div class="flex gc-8 align-center">
-    <a-button size="mini" @click="audit.visiable=true" v-auth="userInfo"> 审核 </a-button>
+    <div class="nav-button">系统导航</div>
+    <a-button size="mini" @click="audit.visiable = true" v-auth="userInfo">
+      审核
+    </a-button>
     <a-dropdown>
       <a-button size="mini">{{ t["主题"] }} <icon-caret-down /> </a-button>
       <template #content>
@@ -55,8 +58,12 @@
       </template>
     </a-dropdown>
 
-
-    <a-modal width="800px" v-model:visible="audit.visiable" title="操作" v-if="userInfo.admin">
+    <a-modal
+      width="800px"
+      v-model:visible="audit.visiable"
+      title="操作"
+      v-if="userInfo.admin"
+    >
       <Audit />
     </a-modal>
   </div>
@@ -64,7 +71,7 @@
 
 <script setup lang="ts">
 import { deleteUserInfo, getUserInfo } from "@/store/modules/user/utils";
-import { computed, ref } from "vue";
+import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { getLangList, setLang } from "@/i18n";
 import translate from "@/hook/useTranslate";
@@ -84,20 +91,16 @@ const audit = ref({
   visiable: false,
 });
 /**
- * todo:退出登陆
+ * 注释:退出登陆
  *
  * */
 const langList = ref([] as Array<any>);
 const logout = () => {
   deleteUserInfo();
   router.push("/");
-  localStorage.setItem("lang","")
+  localStorage.setItem("lang", "");
 };
 
-/**
- * todo:
- *
- * */
 const host = import.meta.env.VITE_BASEURL;
 const langFile = `${host}/profile/download/NEW_LANGUAGE_FILE.xlsx`;
 const updateTranslationFile = async () => {
@@ -114,7 +117,7 @@ const updateTranslationFile = async () => {
 };
 
 /**
- * todo:切换主题
+ * 注释:切换主题
  *
  * */
 const setTheme = (theme: string) => {
@@ -131,4 +134,19 @@ onBeforeMount(async () => {
 });
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.nav-button {
+  background-color: #333;
+  color: white;
+  line-height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  user-select: none;
+  &:hover{
+    background-color: #444;
+    border: 1px solid #000;
+  }
+}
+</style>

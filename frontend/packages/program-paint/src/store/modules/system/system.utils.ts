@@ -3,7 +3,7 @@ import { storeToRefs } from "pinia";
 import { systemStore } from "./system";
 
 /**
- * todo: 交换位置
+ * 注释: 交换位置
  * 任意两个ID
  *
  * */
@@ -16,10 +16,7 @@ export const interchange = (arr: Array<INavType>, id1: string, id2: string) => {
   item.sort = temp;
 };
 
-/**
- * todo:
- *
- * */
+
 const findById = (arr: Array<INavType>, id: string): any => {
   return arr.find((item) => {
     if (item.id === id) {

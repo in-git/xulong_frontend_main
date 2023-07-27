@@ -1,5 +1,5 @@
 /**
- * todo: 价签属性
+ * 注释: 价签属性
  *
  * */
 /* 设备属性颜色 */
@@ -80,4 +80,5 @@ export interface IStage {
   type: 0 | 1;
   /* 是否显示虚线 */
   showOutline: boolean;
+  immediately:boolean
 }

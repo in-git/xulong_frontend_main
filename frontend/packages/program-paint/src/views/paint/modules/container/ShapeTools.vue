@@ -34,21 +34,21 @@ import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { createRect } from "@/store/events/shape.create";
 import { reactive } from "vue";
 import { IType } from "@/interface/shape/IStage";
-import { mediaPlugin } from "@/plugins/media";
 import { showLogin, showPreview } from "@/views/paint/layout/bus";
 import { getUserInfo } from "@/store/modules/user/utils";
 import translate from "@/hook/useTranslate";
 const t = translate("模板模块");
 /**
- * todo: 选择触发
+ * 注释: 选择触发
  *
  * */
 const selectNav = (item: IShapeNavConfigProps) => {
   item.event && item.event();
   item.showSubItems = !item.showSubItems;
 };
+
 /**
- * todo: 预览
+ * 注释: 预览
  *
  * */
 const preview = () => {

@@ -99,7 +99,7 @@ let keyMap: any = {
   },
 };
 /**
- * todo:全局快捷键
+ * 注释:全局快捷键
  *
  * */
 
@@ -130,7 +130,7 @@ var keydown = (e: KeyboardEvent) => {
   }
 };
 /**
- * todo: 键盘弹起释放事件
+ * 注释: 键盘弹起释放事件
  *
  * */
 const keyup = (e: KeyboardEvent) => {

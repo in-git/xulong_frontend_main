@@ -119,8 +119,6 @@ if (!isProduction) {
 }
 
 const onFinish = async (val: any) => {
-  console.log(val);
-
   if (val.errors) {
     return;
   }
@@ -145,7 +143,7 @@ const onFinish = async (val: any) => {
   }
 };
 /**
- * todo: 去首页
+ * 注释: 去首页
  *
  * */
 const gotoHome = () => {

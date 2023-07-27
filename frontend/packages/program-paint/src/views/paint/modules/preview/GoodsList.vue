@@ -49,7 +49,7 @@ onMounted(() => {
 });
 const active = ref(-1);
 /**
- * todo: 选择商品触发
+ * 注释: 选择商品触发
  *
  * */
 const selectItem = async (item: any) => {

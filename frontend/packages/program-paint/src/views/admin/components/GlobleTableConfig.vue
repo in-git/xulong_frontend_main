@@ -148,10 +148,7 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { TableConfig } from "@/store/modules/form/types";
-/**
- * todo:
- *
- * */
+
 const props = defineProps<{
   tableConfig: TableConfig;
 }>();
