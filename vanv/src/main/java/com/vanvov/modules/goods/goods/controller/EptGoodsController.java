@@ -197,10 +197,13 @@ public class EptGoodsController {
     @SuccessHandle
     @ApiOperation("获取商品扩展字段信息")
     @GetMapping("/findGoodsExpandFields")
-    public Object findGoodsExpandFields() {
+    public Object findGoodsExpandFields(@RequestParam(required = false) Boolean loadAll) {
+        // 加载包括公共字段
+        boolean load = Boolean.TRUE.equals(loadAll);
+
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         Long deptId = loginUser.getUser().getDeptId();
-        LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0").and(wr -> wr.eq(EptGoodsField::getDeptId, deptId).or().isNull(EptGoodsField::getDeptId));
+        LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().eq(load, EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0").and(wr -> wr.eq(EptGoodsField::getDeptId, deptId).or().isNull(EptGoodsField::getDeptId));
         List<EptGoodsField> list = iEptGoodsFieldService.list(wrapper);
         return list == null ? new ArrayList<>() : list;
     }
