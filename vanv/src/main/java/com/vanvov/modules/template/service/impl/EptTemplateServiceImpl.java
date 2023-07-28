@@ -104,7 +104,9 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         }
         EptTemplate template = new EptTemplate();
         template.setTemplateId(id == null ? StrUtils.snowId() : id);
-        template.setDeptId(vo.getDeptId());
+        if (id == null) {
+            template.setDeptId(vo.getDeptId());
+        }
         template.setScale(canvas.getScale());
         template.setTemplateName(canvas.getName());
         template.setTemplateColor(Optional.ofNullable(canvas.getDeviceColor()).orElse("黑白红"));
