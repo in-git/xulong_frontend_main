@@ -29,14 +29,6 @@
         <include refid="selectEptGoodsFieldVo"/>
         from ept_goods_field
         <where>
-            <choose>
-                <when test="ew.deptId!=null">
-                    and (dept_id = #{ew.deptId} or dept_id is null)
-                </when>
-                <otherwise>
-                    and dept_id is null
-                </otherwise>
-            </choose>
             <if test="ew.fieldCode != null  and ew.fieldCode != ''">
                 and field_code = #{ew.fieldCode}
             </if>
