@@ -183,20 +183,6 @@ public class EptPriceTagController {
     }
 
     /**
-     * 统计模板下绑定价签个数
-     *
-     * @param id 模板ID
-     */
-    @SuccessHandle
-    @ApiOperation("价签-统计已绑定价签数量")
-    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
-    @GetMapping("/countEPTsUnderTpl")
-    public Object countTemplateBind(@NotNull(message = "form.input.key.empty") @RequestParam("templateId") Long id) {
-        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getTemplateId, id);
-        return iEptPriceTagService.count(wrapper);
-    }
-
-    /**
      * 根据价签编码获取价签管理详细信息
      *
      * @param tagCode 价签编码

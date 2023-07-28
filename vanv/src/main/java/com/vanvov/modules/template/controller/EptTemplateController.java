@@ -2,6 +2,7 @@ package com.vanvov.modules.template.controller;
 
 import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
@@ -160,6 +161,20 @@ public class EptTemplateController {
     @PostMapping("/previewTpl")
     public Object previewTemplate(@RequestBody EptTemplateJson json) {
         return iModuleService.render(json, t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
+    }
+
+    /**
+     * 统计模板下绑定价签个数
+     *
+     * @param id 模板ID
+     */
+    @SuccessHandle
+    @ApiOperation("模版-统计已绑定价签数量")
+    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
+    @GetMapping("/getBoundCount")
+    public Object getBoundCount(@NotNull(message = "form.input.key.empty") @RequestParam("templateId") Long id) {
+        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getTemplateId, id);
+        return iEptPriceTagService.count(wrapper);
     }
 
     /**
