@@ -3,20 +3,25 @@
     <div class="flex justify-between align-center px-4">
       <div class="flex flex-1">
         <div class="mr-4 flex gc-4 x-button px-16 align-center">
-          <a-popover trigger="click" position="bottom"   :title="t['警告']" v-model:popup-visible="modal">
-            <a-button
-              shape="circle"
-              size="mini"
-              type="secondary"
-            >
+          <a-popover
+            trigger="click"
+            position="right"
+            :title="t['警告']"
+            v-model:popup-visible="modal"
+          >
+            <a-button shape="circle" size="mini" type="secondary">
               <IconHome />
             </a-button>
             <template #content>
               {{ t["请保存内容后再退出"] }}
-              <a-divider margin="8px"/>
+              <a-divider margin="8px" />
               <div class="flex gc-4">
-                <a-button size="mini" @click="clear" status="danger">确定</a-button>
-                <a-button size="mini" @click="modal=false" status="success">取消</a-button>
+                <a-button size="mini" @click="clear" status="danger"
+                  >确定</a-button
+                >
+                <a-button size="mini" @click="modal = false" status="success"
+                  >取消</a-button
+                >
               </div>
             </template>
           </a-popover>
@@ -80,6 +85,7 @@ import translate from "@/hook/useTranslate";
 import { ref } from "vue";
 import { saveTemplate, send } from "../modules/preview/bus";
 import { showPreview, tipsModal } from "./bus";
+import { getBoundCount } from "@/api/service/template/template";
 
 const modal = ref(false);
 const t = translate("模板模块");
@@ -93,8 +99,17 @@ const randomName = () => {
   stageConfig.value.id = "";
   stageConfig.value.name = nanoid().slice(0, 5);
 };
-const save = () => {
-  saveTemplate();
+
+const save = async () => {
+  /* 如果ID为空则保存新的模板 */
+  if (stageConfig.value.id) {
+    saveTemplate();
+
+  } else {
+    const result = await getBoundCount(stageConfig.value.id);
+    console.log(result.data);
+
+  }
 };
 const preview = () => {
   showPreview.value = true;

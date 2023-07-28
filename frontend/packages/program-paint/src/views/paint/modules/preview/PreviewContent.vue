@@ -3,11 +3,32 @@
     <div class="flex flex-col h-100 gr-2">
       <div class="w-100 flex justify-between container-header py-12 px-16">
         <div class="flex gc-4">
-          <div class="text-14 text-bold">{{ stageConfig.name }}</div>
-          <div class="flex gc-4 text-999">
-            <div class="text-12">{{ stageConfig.w }}x{{ stageConfig.h }}</div>
-            <div class="text-12 tags">{{ tc[stageConfig.deviceColor] }}</div>
+          <div class="text-14 text-bold">
+            {{ t["模板名称"] }} <a-tag>{{ stageConfig.name }}</a-tag>
           </div>
+
+          <a-popover position="bottom">
+            <a-button size="mini">
+              <div>更多</div>
+              <IconDown/>
+            </a-button>
+            <template #content>
+              <div class="flex gr-4 flex-col">
+                <div class="flex gc-4 text-999">
+                  <div class="text-12">
+                    模板尺寸
+                    <a-tag>{{ stageConfig.w }}x{{ stageConfig.h }}</a-tag>
+                  </div>
+                </div>
+                <div class="flex align-center text-12 gc-4">
+                  模板颜色
+                  <a-tag>
+                    {{ tc[stageConfig.deviceColor] }}
+                  </a-tag>
+                </div>
+              </div>
+            </template>
+          </a-popover>
         </div>
         <div class="flex gc-4 align-center">
           <!-- <div class="text-12">

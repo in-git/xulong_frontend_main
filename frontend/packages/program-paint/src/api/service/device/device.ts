@@ -24,6 +24,7 @@ export function saveAndSend(data: Partial<Tag>) {
     data,
   });
 }
+
 // 预览图片
 export function clickTplPreviewWithGoods(query?:Partial<Tag>) {
   return http.request({
