@@ -86,7 +86,7 @@ import { ref } from "vue";
 import { saveTemplate, send } from "../modules/preview/bus";
 import { showPreview, tipsModal } from "./bus";
 import { getBoundCount } from "@/api/service/template/template";
-import { Message } from '@arco-design/web-vue';
+import { Message } from "@arco-design/web-vue";
 
 const modal = ref(false);
 const t = translate("模板模块");
@@ -108,7 +108,11 @@ const save = async () => {
     console.log(stageConfig.value.id);
 
     const result = await getBoundCount(stageConfig.value.id);
-    Message.success("成功")
+    console.log(result.data);
+    if (parseInt(result.data) > 0) {
+      tipsModal.value = true;
+    }
+    Message.success("成功");
   } else {
     saveTemplate();
   }

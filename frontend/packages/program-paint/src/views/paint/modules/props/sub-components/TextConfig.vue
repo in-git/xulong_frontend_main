@@ -29,7 +29,7 @@
               <a-input
                 size="mini"
                 style="width: 64px"
-                max-length="2"
+                :maxLength="2"
                 v-model="currentShape.format"
               ></a-input>
             </div>
@@ -158,7 +158,11 @@ const setSeparator = () => {
 watch(
   currentShape,
   () => {
-    showFormat.value = false;
+    if (currentShape.value.format) {
+      showFormat.value = true;
+    }else{
+      showFormat.value = false
+    }
   },
   { deep: true, immediate: true }
 );
