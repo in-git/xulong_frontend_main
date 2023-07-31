@@ -17,21 +17,15 @@
           </a-typography-text>
 
           <div class="flex justify-between format align-center mt-8">
-            <div class="text-12 flex align-center">
-              自定义分隔符
-              <a-checkbox
-                v-model="showFormat"
-                @change="setSeparator"
-              ></a-checkbox>
-            </div>
-            <div class="flex gc-4 text-666 align-center" v-if="showFormat">
+
+            <div class="flex gc-4 text-666 align-center">
               <span class="text-12">分隔符</span>
-              <a-input
+              <a-checkbox
                 size="mini"
                 style="width: 64px"
                 :maxLength="2"
                 v-model="currentShape.format"
-              ></a-input>
+              ></a-checkbox>
             </div>
           </div>
         </div>
@@ -150,22 +144,8 @@ onMounted(() => {
   });
 });
 
-const setSeparator = () => {
-  showFormat.value
-    ? (currentShape.value.format = ",")
-    : (currentShape.value.format = "");
-};
-watch(
-  currentShape,
-  () => {
-    if (currentShape.value.format) {
-      showFormat.value = true;
-    }else{
-      showFormat.value = false
-    }
-  },
-  { deep: true, immediate: true }
-);
+
+
 /**
  * 注释: 设置字体
  *
