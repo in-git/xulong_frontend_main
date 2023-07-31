@@ -76,6 +76,7 @@ export function listFw(resolutionId: string) {
     method: "get",
   });
 }
+
 // 批量绑定模板接口
 export function light(data: { times: number; color: string; tags: string[] }) {
   return http.request({
@@ -91,6 +92,8 @@ export function powerState() {
     method: "get",
   });
 }
+
+
 
 // 批量绑定模板接口
 export function downloadTemplate(url: string) {

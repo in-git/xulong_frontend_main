@@ -7,7 +7,6 @@ import { tipsModal } from "../../layout/bus";
 
 export const previewImageSrc = ref();
 export const send = async () => {
-
   stageConfig.value.immediately = true;
   const params = {
     stage: stageConfig.value,
@@ -25,16 +24,15 @@ export const saveTemplate = async () => {
     stage: stageConfig.value,
     templateList: shapeList.value,
   };
+  console.log(stageConfig.value.id);
 
   const result = await saveTpl(params);
   if (result.code === 200) {
+    Message.success("success");
     if (stageConfig.value.id) {
-      send();
-    } else {
-      Message.success("success");
+      tipsModal.value = true;
     }
     stageConfig.value.id = result.data.templateId;
-    tipsModal.value = true;
     // Message.success(result.msg);
   }
 

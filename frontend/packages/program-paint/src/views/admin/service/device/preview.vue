@@ -26,6 +26,7 @@ import { saveAndSend } from "@/api/service/device/device";
 import { ref } from "vue";
 import { Message } from "@arco-design/web-vue";
 import translate from "@/hook/useTranslate";
+import { getBoundCount } from '@/api/service/template/template';
 const loading = ref(false);
 const t = translate("绑定下发");
 
@@ -34,6 +35,7 @@ const image = computed(() => {
   return form.value.imgSrc;
 });
 const onWheel = (e: WheelEvent) => {
+
   if (e.deltaY > 0) {
     scale.value += 0.2;
   } else {

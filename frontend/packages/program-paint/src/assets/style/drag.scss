@@ -1,4 +1,9 @@
 $wh: 12px;
+
+[data-drag]{
+    cursor: move;
+}
+
 .drag-cancel:hover {
     cursor: not-allowed;
 }

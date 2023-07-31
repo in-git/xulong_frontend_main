@@ -59,7 +59,7 @@
         />
         <div class="condition absolute" v-show="condition.show">
           <div class="flex justify-between">
-            <div>查询区域</div>
+            <div>{{ t['区域'] }}</div>
             <div class="cursor-pointer" @click="condition.show = false">
               <IconClose :size="16" />
             </div>
@@ -74,7 +74,7 @@
             </a-checkbox-group>
           </div>
           <div class="mt-12">
-            查询时间:
+            {{ t['耗时'] }}:
             <a-tag :color="condition.endTime / 1000 > 1 ? 'orange' : 'green'">
               {{ condition.endTime / 1000 }}s
             </a-tag>
@@ -329,19 +329,19 @@ const condition = ref({
   show: false,
   options: [
     {
-      label: "商品名称",
+      label: t.value["商品名称"],
       value: 0,
     },
     {
-      label: "模板名称",
+      label: t.value["模板名称"],
       value: 1,
     },
     {
-      label: "基站名称",
+      label: t.value["基站名称"],
       value: 2,
     },
     {
-      label: "价签编码",
+      label: t.value["价签编码"],
       value: 3,
     },
   ],
@@ -404,15 +404,7 @@ const query = ref<IQueryParams>({
   total: 0,
   isAsc: "asc",
   mType: [0, 1, 2, 3],
-  // This field cannot be named using camel case.
   orderByColumn: "tag_code",
-
-  // Here, you can dynamically add query fields.
-  //  No format conversion is needed.
-  centigrade: "",
-
-  resolutionId: "",
-  // ....
 });
 
 /**

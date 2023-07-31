@@ -172,6 +172,7 @@ const allShapeNav = reactive([
     },
   },
 ]);
+
 const filedList = ref([] as Array<any>);
 
 const getList = async () => {
@@ -179,12 +180,6 @@ const getList = async () => {
   if (fields.code === 200) {
     query.value.total = fields.data.length;
     filedList.value = fields.data;
-    // filedList.value = fields.rows.map((item) => {
-    //   if (item.isDel === "N") {
-    //     item.fieldName = tm.value[item.fieldName];
-    //   }
-    //   return item;
-    // });
   }
 };
 onMounted(async () => {
