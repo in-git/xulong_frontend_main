@@ -22,5 +22,4 @@ export class HttpServer {
 
 const http = new HttpServer();
 export const host = import.meta.env.VITE_BASEURL;
-export const frontend = import.meta.env.VITE_FRONTEND;
 export default http;

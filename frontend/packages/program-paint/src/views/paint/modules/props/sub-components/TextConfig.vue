@@ -28,7 +28,7 @@
               <span class="text-12">分隔符</span>
               <a-input
                 size="mini"
-                style="width: 64px;"
+                style="width: 64px"
                 max-length="2"
                 v-model="currentShape.format"
               ></a-input>
@@ -123,7 +123,7 @@ import { currentShape } from "@/data/bus/shapes";
 import { getTextDomRect } from "@/utils/dom.utils";
 import TextPosition from "./TextPosition.vue";
 import translate from "@/hook/useTranslate";
-import { onMounted } from "vue";
+import { onMounted, watch } from "vue";
 import { getFonts } from "@/api/service/home";
 import { ref } from "vue";
 import ColorPicker from "../../components/color-picker/ColorPicker.vue";
@@ -155,6 +155,13 @@ const setSeparator = () => {
     ? (currentShape.value.format = ",")
     : (currentShape.value.format = "");
 };
+watch(
+  currentShape,
+  () => {
+    showFormat.value = false;
+  },
+  { deep: true, immediate: true }
+);
 /**
  * 注释: 设置字体
  *

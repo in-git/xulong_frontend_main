@@ -1,6 +1,6 @@
 <template>
   <div class="flex gc-8 align-center">
-    <div class="nav-button">系统导航</div>
+    <div class="nav-button" @click="showAddition=true">系统导航 <span>[F1]</span> </div>
     <a-button size="mini" @click="audit.visiable = true" v-auth="userInfo">
       审核
     </a-button>
@@ -79,11 +79,14 @@ import { useUploadFile } from "@/utils/file";
 import { updateFile } from "@/api/service/utils";
 import { Message } from "@arco-design/web-vue";
 import { onBeforeMount } from "vue";
-import { showUserModal } from "../bus";
+import { showAddition, showUserModal } from "../bus";
 
 import { getTheme } from "@/store/modules/system/system.utils";
 import { onMounted } from "vue";
 import Audit from "./Audit.vue";
+
+
+
 const userInfo = getUserInfo();
 const router = useRouter();
 const t = translate("系统主页");
