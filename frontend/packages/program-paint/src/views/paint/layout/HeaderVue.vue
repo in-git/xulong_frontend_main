@@ -16,12 +16,12 @@
               {{ t["请保存内容后再退出"] }}
               <a-divider margin="8px" />
               <div class="flex gc-4">
-                <a-button size="mini" @click="clear" status="danger"
-                  >确定</a-button
-                >
-                <a-button size="mini" @click="modal = false" status="success"
-                  >取消</a-button
-                >
+                <a-button size="mini" @click="clear" status="danger">
+                  确定
+                </a-button>
+                <a-button size="mini" @click="modal = false" status="success">
+                  取消
+                </a-button>
               </div>
             </template>
           </a-popover>
@@ -103,12 +103,10 @@ const randomName = () => {
 const save = async () => {
   /* 如果ID为空则保存新的模板 */
   if (stageConfig.value.id) {
-    saveTemplate();
-
-  } else {
     const result = await getBoundCount(stageConfig.value.id);
     console.log(result.data);
-
+  } else {
+    saveTemplate();
   }
 };
 const preview = () => {
