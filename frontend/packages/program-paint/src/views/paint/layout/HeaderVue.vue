@@ -17,10 +17,10 @@
               <a-divider margin="8px" />
               <div class="flex gc-4">
                 <a-button size="mini" @click="clear" status="danger">
-                  确定
+                  {{ tc["确定"] }}
                 </a-button>
                 <a-button size="mini" @click="modal = false" status="success">
-                  取消
+                  {{ tc["取消"] }}
                 </a-button>
               </div>
             </template>
@@ -86,9 +86,11 @@ import { ref } from "vue";
 import { saveTemplate, send } from "../modules/preview/bus";
 import { showPreview, tipsModal } from "./bus";
 import { getBoundCount } from "@/api/service/template/template";
+import { Message } from '@arco-design/web-vue';
 
 const modal = ref(false);
 const t = translate("模板模块");
+const tc = translate("公共模块");
 const router = useRouter();
 const clear = () => {
   shapeList.value = [];
@@ -103,8 +105,10 @@ const randomName = () => {
 const save = async () => {
   /* 如果ID为空则保存新的模板 */
   if (stageConfig.value.id) {
+    console.log(stageConfig.value.id);
+
     const result = await getBoundCount(stageConfig.value.id);
-    console.log(result.data);
+    Message.success("成功")
   } else {
     saveTemplate();
   }

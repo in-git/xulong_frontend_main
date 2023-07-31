@@ -24,7 +24,6 @@ export const saveTemplate = async () => {
     stage: stageConfig.value,
     templateList: shapeList.value,
   };
-  console.log(stageConfig.value.id);
 
   const result = await saveTpl(params);
   if (result.code === 200) {

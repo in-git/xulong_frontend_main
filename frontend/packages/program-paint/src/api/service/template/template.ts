@@ -80,9 +80,9 @@ export function delTemplate(id: Array<string>): Promise<IResponse<any>> {
 export function getBoundCount(id: string): Promise<IResponse<any>> {
   return http.request({
     url: "/template/template/getBoundCount",
-    method: "delete",
+    method: "get",
     params: {
-      id,
+      templateId: id,
     },
   });
 }
