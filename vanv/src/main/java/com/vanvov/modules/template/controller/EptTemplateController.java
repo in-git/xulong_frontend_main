@@ -218,19 +218,8 @@ public class EptTemplateController {
     @ApiOperation("保存模板")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @PostMapping("/saveTpl")
-    public Object saveTemplate(@NotEmpty(message = "template not be empty!") @RequestBody JSONObject jo) {
-        return iEptTemplateService.saveTemplate(new EptTemplateVo(), jo);
-    }
-
-    /**
-     * 更新模板
-     */
-    @SuccessHandle
-    @ApiOperation("修改模板-批量更新")
-    @PreAuthorize("@ss.hasPermi('template:template:edit')")
-    @PutMapping("/batchUpdateByTpl")
-    public Object updateTemplate(@NotEmpty(message = "template not be empty!") @RequestBody JSONObject jo) {
-        return iEptTemplateService.saveTemplate(new EptTemplateVo(), jo);
+    public Object saveTemplate(@RequestParam(required = false, defaultValue = "false") Boolean immediately, @NotEmpty(message = "template not be empty!") @RequestBody JSONObject jo) {
+        return iEptTemplateService.saveTemplate(new EptTemplateVo(), jo, immediately);
     }
 
     @GenParamValue

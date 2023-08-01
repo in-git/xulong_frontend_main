@@ -13,10 +13,10 @@ import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import javax.validation.constraints.Digits;
 import javax.validation.constraints.Pattern;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -44,13 +44,11 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 商品Id
      */
     @ExcelIgnore
-    @ApiModelProperty("商品Id")
     private Long goodsId;
 
     /**
      * 商品名称
      */
-    @ApiModelProperty("商品名称")
     @FieldExecuteAttr
     @ExcelProperty("商品名称")
     private String goodsName;
@@ -59,7 +57,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 条形码
      */
     @Pattern(regexp = "^\\d{0,32}", message = "goods.input.barcode.regex")
-    @ApiModelProperty("条形码")
     @FieldExecuteAttr
     @ExcelProperty("条形码")
     private String barCode;
@@ -67,7 +64,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 计价单位
      */
-    @ApiModelProperty("计价单位")
     @FieldExecuteAttr
     @ExcelProperty("计价单位")
     private String salesUnit;
@@ -75,7 +71,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 零售价
      */
-    @ApiModelProperty("零售价")
+    @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @FieldExecuteAttr
     @ExcelProperty("零售价")
     @ContentStyle(dataFormat = 2)
@@ -84,7 +80,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 会员价
      */
-    @ApiModelProperty("会员价")
+    @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @FieldExecuteAttr
     @ExcelProperty("会员价")
     @ContentStyle(dataFormat = 2)
@@ -93,7 +89,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 促销价
      */
-    @ApiModelProperty("促销价")
+    @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @FieldExecuteAttr
     @ExcelProperty("促销价")
     @ContentStyle(dataFormat = 2)
@@ -102,7 +98,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 二维码URL
      */
-    @ApiModelProperty("二维码")
     @FieldExecuteAttr
     @ExcelProperty("二维码")
     @ColumnWidth(25)
@@ -111,7 +106,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 刷新次数
      */
-    @ApiModelProperty("刷新次数")
     @FieldExecuteAttr
     @ExcelProperty("刷新次数")
     private Long refreshTimes;
@@ -119,7 +113,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 商品图片(多张用分号隔开)
      */
-    @ApiModelProperty("商品图片(多张用分号隔开)")
     @ResourceURL
     @FieldExecuteAttr
     @ExcelProperty("商品图片")
@@ -129,7 +122,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 门店
      */
-    @ApiModelProperty("所属门店")
     @ExcelIgnore
     private Long deptId;
 
@@ -140,18 +132,15 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 创建时间
      */
-    @ApiModelProperty("创建时间")
     @FieldExecuteAttr(value = 1)
     @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
     private Date createTime;
 
 
-    @ApiModelProperty("商品属性")
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.READ_WRITE)
     private List<EptGoodsExpandVo> expands;
 
-    @ApiModelProperty("第三方商品扩展属性")
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String extendParams;

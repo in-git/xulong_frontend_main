@@ -82,7 +82,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
      */
     @GenParamValue(scope = true)
     @Override
-    public EptTemplate saveTemplate(EptTemplateVo vo, JSONObject jo) {
+    public EptTemplate saveTemplate(EptTemplateVo vo, JSONObject jo, Boolean immediately) {
         EptTemplateJson value = jo.toJavaObject(EptTemplateJson.class);
         // 判断画板属性
         if (value.getStage() == null) {
@@ -121,7 +121,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         // 缓存模板数据
         iModuleService.writeCacheTemplate(id, template.getTemplateData());
         // 是否触发渲染
-        if (canvas.getImmediately() == null || !canvas.getImmediately()) {
+        if (!Boolean.TRUE.equals(immediately)) {
             log.info("{} 无需即可渲染", canvas.getName());
             return template;
         }

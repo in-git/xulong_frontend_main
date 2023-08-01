@@ -18,10 +18,11 @@ public interface IEptTemplateService extends ICommonService<EptTemplate, EptTemp
     /**
      * 更新/保存模板
      *
-     * @param vo 注解获取门店参数
-     * @param jo 模板数据
+     * @param immediately 是否立即下发
+     * @param vo          注解获取门店参数
+     * @param jo          模板数据
      */
-    EptTemplate saveTemplate(EptTemplateVo vo, JSONObject jo);
+    EptTemplate saveTemplate(EptTemplateVo vo, JSONObject jo, Boolean immediately);
 
     /**
      * @param vo 查询条件
