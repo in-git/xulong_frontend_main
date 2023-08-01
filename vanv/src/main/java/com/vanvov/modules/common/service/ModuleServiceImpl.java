@@ -268,11 +268,11 @@ public class ModuleServiceImpl implements IModuleService {
                 default:
                     String text = attribute.getText();
                     String format = attribute.getFormat();
-                    if (StringUtils.isNotBlank(format) && StrUtils.isFloat(value)) {
+                    if ("true".equals(format)/*StringUtils.isNotBlank(format)*/ && StrUtils.isFloat(value)) {
                         StringBuilder builder = new StringBuilder(value);
                         int index = builder.indexOf(".") - 3;
                         for (int i = index; i > 0; i -= 3) {
-                            builder.insert(i, format);
+                            builder.insert(i, ","/*format*/);
                         }
                         value = builder.toString();
                     }
