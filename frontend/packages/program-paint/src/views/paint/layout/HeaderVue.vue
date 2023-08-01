@@ -104,17 +104,12 @@ const randomName = () => {
 
 const save = async () => {
   /* 如果ID为空则保存新的模板 */
+  saveTemplate();
   if (stageConfig.value.id) {
-    console.log(stageConfig.value.id);
-
     const result = await getBoundCount(stageConfig.value.id);
-    console.log(result.data);
     if (parseInt(result.data) > 0) {
       tipsModal.value = true;
     }
-    Message.success("成功");
-  } else {
-    saveTemplate();
   }
 };
 const preview = () => {

@@ -28,9 +28,6 @@ export const saveTemplate = async () => {
   const result = await saveTpl(params);
   if (result.code === 200) {
     Message.success("success");
-    if (stageConfig.value.id) {
-      tipsModal.value = true;
-    }
     stageConfig.value.id = result.data.templateId;
     // Message.success(result.msg);
   }
