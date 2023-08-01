@@ -271,11 +271,13 @@ public class QuartzJobs {
         Map<String, String> fields = mFields.stream().filter(Objects::nonNull).filter(t -> t.get("label") != null).filter(t -> StrUtils.isFloat(t.get("value"))).collect(Collectors.toMap(t -> String.valueOf(t.get("label")), t -> String.valueOf(t.get("value")), (v1, v2) -> v1));
         // 变价
         if ("0".equals(type)) {
+            logger.info("变价 {} => {}", jobs.getName(), fields);
             iModuleService.renderBachBind(fields, TriggerType.TIMER_UPDATE, ids);
             return;
         }
         // 还原
         Map<String, String> map = fields.entrySet().stream().peek(t -> fields.put(t.getKey(), "1.00")).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (v1, v2) -> v1));
+        logger.info("还原 {} => {}", jobs.getName(), map);
         iModuleService.renderBachBind(map, TriggerType.TIMER_UPDATE, ids);
     }
 }
