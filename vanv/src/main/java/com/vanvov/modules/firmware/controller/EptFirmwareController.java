@@ -180,20 +180,32 @@ public class EptFirmwareController {
         FileUploadUtils.assertAllowed(file, MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION);
         //文件名
         String filename = Optional.ofNullable(file.getOriginalFilename()).orElse("");
-
-        // 校验文件名称格式
-        String regex = "(?<=(ESL|QS|WP|ES))(\\d+(-[RWBY]+)?-[\\d.]+\\d)";
+        // 校验文件名同于提取信息
+        // eg:QS154-RW-1.0.1-20230531.bin => 154-RW-1.0.1
+        // eg:QS154-250x122-RW-1.0.1-20230531.bin => 154-250x122-RW-1.0.1
+        String regex = "(?<=(ESL|QS|WP|ES))(\\d+(-\\d+[x|X]\\d+)?(-[RWBY]+)?-[\\d.]+\\d)";
         Matcher matcher = Pattern.compile(regex).matcher(filename);
         if (!matcher.find()) {
             throw new CustomI18nException("firmware.parse.filename.failed", filename);
         }
-        // eg:QS154-RW-1.0.1-20230531.bin => 154-RW-1.0.1
         String[] strings = matcher.group().split("-");
-        // 固件尺寸
-        String string = strings[0];
-        String size = string.charAt(0) + Optional.of(string.substring(1)).filter(t -> t.length() > 0).map(t -> "." + t).orElse("");
-        regex = "^" + size + "\\D*";
-        Long id = resolutionService.lambdaQuery().apply("description REGEXP '" + regex + "'").list().stream().findFirst().map(EptResolution::getResolutionId).orElse(-1L);
+        matcher = Pattern.compile("\\d+[x|X]\\d+").matcher(strings[1]);
+        Long id;
+        // 根据分辨率查找
+        if (matcher.find()) {
+            String size = strings[1];
+            String[] split = size.split(size.contains("x") ? "x" : "X");
+            id = resolutionService.lambdaQuery().select(EptResolution::getResolutionId).apply("width=" + split[0] + " and height=" + split[1]).oneOpt().map(EptResolution::getResolutionId).orElse(-1L);
+        } else {// 根据尺寸描述查找
+            // 固件尺寸
+            char[] chars = strings[0].toCharArray();
+            List<String> charList = new ArrayList<>(List.of("^"));
+            for (char c : chars) {
+                charList.add("" + c);
+            }
+            String join = String.join("(\\.)?", charList);
+            id = resolutionService.lambdaQuery().apply("description REGEXP '" + join + "'").list().stream().findFirst().map(EptResolution::getResolutionId).orElse(-1L);
+        }
         if (id == -1) {
             throw new CustomI18nException("firmware.size.not.match");
         }
@@ -246,7 +258,8 @@ public class EptFirmwareController {
                 // 最新固件版本
                 firmware = iEptFirmwareService.lambdaQuery().select(EptFirmware::getFwFile, EptFirmware::getFwVersion).eq(EptFirmware::getResolutionId, strings[1]).last("ORDER BY INET_ATON(CONCAT('1.0',fw_version)) DESC LIMIT 1").one();
             }
-            String desc = resolutionService.lambdaQuery().select(EptResolution::getDescription).eq(EptResolution::getResolutionId, strings[1]).oneOpt().map(EptResolution::getDescription).orElse("[Not Description]");
+            EptResolution one = resolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getDescription).eq(EptResolution::getResolutionId, strings[1]).one();
+            String desc = Optional.ofNullable(one).map(EptResolution::getDescription).orElse("[Not Description]");
             // 没有对应的尺寸固件
             if (firmware == null) {
                 message.append(MessageUtils.message("firmware.file.not.found", desc)).append(";");
@@ -268,7 +281,8 @@ public class EptFirmwareController {
             if (!matcher.find()) {
                 upgrade.setEptScreenSize("0.0");
             } else {
-                upgrade.setEptScreenSize(matcher.group());
+                String str = Optional.ofNullable(one).map(t -> "-" + t.getWidth() + "x" + t.getHeight()).orElse("");
+                upgrade.setEptScreenSize(matcher.group() + str);
             }
             List<EptPriceTag> upgradeList = new ArrayList<>();
             Integer[] v1 = Arrays.stream(firmware.getFwVersion().split("\\.")).map(Integer::parseInt).toArray(Integer[]::new);
