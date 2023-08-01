@@ -57,7 +57,6 @@ import {
   setStageSize,
   setStageInfo,
   resetStage,
-  patchConfig,
 } from "@/data/bus/stage";
 import { fullscreenLoading } from "@/plugins/fullscreen-loading";
 import { useRoute } from "vue-router";
@@ -76,18 +75,12 @@ const loadTemplate = async () => {
     const { templateList, stage } = JSON.parse(templateData);
     shapeList.value = templateList;
     let tempConfig: any = stageConfig.value;
-    /* patchConfig:
-        当系统新增一个变量时，
-        旧的版本可能没有该属性，
-        需要从patchConfig中读取默认属性
-    */
+    /*
+      patchConfig:
+     */
     for (const key in tempConfig) {
       if (stage.hasOwnProperty(key)) {
         tempConfig[key] = stage[key];
-      } else {
-        if (tempConfig.hasOwnProperty(key)) {
-          tempConfig[key] = patchConfig[key];
-        }
       }
     }
     // stageConfig.value = stage

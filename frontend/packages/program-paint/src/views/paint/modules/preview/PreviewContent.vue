@@ -28,7 +28,6 @@
                 </div>
                 <div class="text-12">
                   绑定数量
-
                   <a-tag>{{ number }}</a-tag>
                 </div>
               </div>
@@ -36,10 +35,6 @@
           </a-popover>
         </div>
         <div class="flex gc-4 align-center">
-          <!-- <div class="text-12">
-            立即下发
-            <a-switch size="small" v-model="stageConfig.immediately"></a-switch>
-          </div> -->
           <a-button size="mini" @click="previewImage">
             <IconRefresh />
           </a-button>
