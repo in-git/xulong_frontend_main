@@ -48,12 +48,15 @@ export function getTemplate(id: string) {
   });
 }
 // 新增模板管理
-export function saveTpl(data: {
-  stage: IStage;
-  templateList: Array<IShapeProps>;
-}) {
+export function saveTpl(
+  data: {
+    stage: IStage;
+    templateList: Array<IShapeProps>;
+  },
+  immediately = false
+) {
   return http.request({
-    url: "/template/template/saveTpl",
+    url: `/template/template/saveTpl?immediately=${immediately}`,
     method: "post",
     data: data,
   });

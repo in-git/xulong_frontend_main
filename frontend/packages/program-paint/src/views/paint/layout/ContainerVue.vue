@@ -75,16 +75,11 @@ const loadTemplate = async () => {
     const { templateList, stage } = JSON.parse(templateData);
     shapeList.value = templateList;
     let tempConfig: any = stageConfig.value;
-    /*
-      patchConfig:
-     */
     for (const key in tempConfig) {
       if (stage.hasOwnProperty(key)) {
         tempConfig[key] = stage[key];
       }
     }
-    // stageConfig.value = stage
-
     stageConfig.value.id = id;
     stageConfig.value.name = templateName;
   } else {

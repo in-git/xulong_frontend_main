@@ -3,11 +3,10 @@ import { stageConfig } from "@/data/bus/stage";
 import { Message, Modal } from "@arco-design/web-vue";
 import { ref } from "vue";
 import { saveTpl } from "@/api/service/template/template";
-import { tipsModal } from "../../layout/bus";
 
 export const previewImageSrc = ref();
+
 export const send = async () => {
-  stageConfig.value.immediately = true;
   const params = {
     stage: stageConfig.value,
     templateList: shapeList.value,
@@ -24,8 +23,11 @@ export const saveTemplate = async () => {
     stage: stageConfig.value,
     templateList: shapeList.value,
   };
-
-  const result = await saveTpl(params);
+  let flag = false;
+  if (stageConfig.value.templateId) {
+    flag = true;
+  }
+  const result = await saveTpl(params, flag);
   if (result.code === 200) {
     Message.success("success");
     stageConfig.value.id = result.data.templateId;

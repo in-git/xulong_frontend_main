@@ -26,7 +26,6 @@ export const stageConfig = ref<IStage>({
   goodsId: "",
   type: 0,
   showOutline: true,
-  immediately: false,
 });
 
 export const resetStage = () => {
@@ -52,7 +51,6 @@ export const resetStage = () => {
     goodsId: "",
     type: 0,
     showOutline: true,
-    immediately: false,
   };
 };
 
