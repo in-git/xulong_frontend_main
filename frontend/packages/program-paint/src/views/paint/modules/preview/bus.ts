@@ -11,7 +11,7 @@ export const send = async () => {
     stage: stageConfig.value,
     templateList: shapeList.value,
   };
-  const result = await saveTpl(params);
+  const result = await saveTpl(params, true);
   if (result.code === 200) {
     stageConfig.value.id = result.data.templateId;
     Message.success(result.msg);

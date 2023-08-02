@@ -136,8 +136,8 @@ const query = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 10,
   total: 0,
-  isAsc: "asc",
-  orderByColumn: "storeId",
+  isAsc: "desc",
+  orderByColumn: "create_time",
 });
 
 function getList() {
@@ -156,7 +156,6 @@ function pageChange(index: number) {
   query.value.pageNum = index;
   getList();
 }
-
 
 const newItem = () => {
   resetForm(form.value);

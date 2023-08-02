@@ -86,7 +86,7 @@ import { ref } from "vue";
 import { saveTemplate, send } from "../modules/preview/bus";
 import { showPreview, tipsModal } from "./bus";
 import { getBoundCount } from "@/api/service/template/template";
-import { Message } from "@arco-design/web-vue";
+
 
 const modal = ref(false);
 const t = translate("模板模块");
