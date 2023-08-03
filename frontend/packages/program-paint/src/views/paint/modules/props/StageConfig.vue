@@ -1,6 +1,6 @@
 <template>
   <div>
-    <x-collapse :title="t['硬件配置']" expand class="px-16">
+    <!-- <x-collapse :title="t['硬件配置']" expand class="px-16">
       <a-space fill direction="vertical">
         <a-space class="flex justify-between align-top" fill>
           <div class="text-12 text-999">{{ t["设备颜色"] }}</div>
@@ -9,7 +9,6 @@
             :list="deviceColorList"
           ></list-horizontal>
         </a-space>
-        <!-- 选择尺寸 -->
         <a-space class="flex justify-between align-top" fill>
           <div class="text-12 text-999">{{ t["选择尺寸"] }}</div>
           <list-horizontal
@@ -18,21 +17,12 @@
             :list="resolutionlist"
             model
           ></list-horizontal>
-          <!-- <a-select
-            v-model="stageConfig.resolutionId"
-            size="mini"
-            :options="resolutionlist"
-            style="width: 140px"
-            :field-names="{ label: 'title' }"
-            @change="selectResolution"
-          >
-          </a-select> -->
         </a-space>
       </a-space>
-    </x-collapse>
+    </x-collapse> -->
     <!-- 对画布的配置 -->
     <x-collapse expand :title="t['画布配置']" class="px-16">
-      <a-space fill direction="vertical" class="mt-8" size="medium">
+      <!-- <a-space fill direction="vertical" class="mt-8" size="medium">
         <div>
           <a-space size="medium" :fill="true">
             <a-input-number
@@ -62,8 +52,8 @@
             <span class="text-12 text-999">{{ t["自定义"] }}</span>
           </a-checkbox>
         </div>
-      </a-space>
-      <a-divider class="my-12" />
+      </a-space> -->
+      <!-- <a-divider class="my-12" /> -->
       <a-space class="flex justify-between" fill>
         <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
         <ColorPicker v-model="stageConfig.backgroundColor"></ColorPicker>

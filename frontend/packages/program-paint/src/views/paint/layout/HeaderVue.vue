@@ -87,7 +87,6 @@ import { saveTemplate, send } from "../modules/preview/bus";
 import { showPreview, tipsModal } from "./bus";
 import { getBoundCount } from "@/api/service/template/template";
 
-
 const modal = ref(false);
 const t = translate("模板模块");
 const tc = translate("公共模块");
@@ -104,7 +103,6 @@ const randomName = () => {
 
 const save = async () => {
   /* 如果ID为空则保存新的模板 */
-
   if (stageConfig.value.id) {
     const result = await getBoundCount(stageConfig.value.id);
     if (parseInt(result.data) > 0) {

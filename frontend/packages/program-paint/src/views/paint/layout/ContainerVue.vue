@@ -30,6 +30,16 @@
       <LoginVue v-show="showLogin" />
       <!-- 插件区 -->
       <PluginVue />
+      <!--  -->
+      <a-modal
+        title="新的模板"
+        v-model:visible="showTemplateConfig"
+        :mask-closable="false"
+        :hide-cancel="true"
+        :closable="false"
+      >
+        <NewTemplate></NewTemplate>
+      </a-modal>
     </div>
   </div>
 </template>
@@ -52,6 +62,7 @@ import { systemStore } from "@/store/modules/system/system";
 import { storeToRefs } from "pinia";
 import { getTemplate } from "@/api/service/template/template";
 import { shapeList } from "@/data/bus/shapes";
+import NewTemplate from "./NewTemplate.vue";
 import {
   stageConfig,
   setStageSize,
@@ -64,6 +75,8 @@ import { useRoute } from "vue-router";
 const left = ref(0.2);
 const right = ref(0.8);
 const router = useRoute();
+
+const showTemplateConfig = ref(false);
 const loadTemplate = async () => {
   const id = router.query.id as string;
   /* 如果存在模板就加载模板，否则加载本地模板 */
@@ -83,14 +96,15 @@ const loadTemplate = async () => {
     stageConfig.value.id = id;
     stageConfig.value.name = templateName;
   } else {
-    /* 加载本地模板 */
-    shapeList.value = [];
-    // stageConfig.value.id = "";
-    resetStage();
-    if (resolutionlist.value.length === 0) return;
-    var { width, height, scale, resolutionId } = resolutionlist.value[0];
-    setStageSize(width, height, Number(scale));
-    setStageInfo(resolutionId);
+    // /* 加载本地模板 */
+    // shapeList.value = [];
+    // // stageConfig.value.id = "";
+    // resetStage();
+    // if (resolutionlist.value.length === 0) return;
+    // var { width, height, scale, resolutionId } = resolutionlist.value[0];
+    // setStageSize(width, height, Number(scale));
+    // setStageInfo(resolutionId);
+    showTemplateConfig.value = true;
   }
   fullscreenLoading.value = false;
 };
