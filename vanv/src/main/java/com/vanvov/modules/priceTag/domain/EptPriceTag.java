@@ -146,6 +146,11 @@ public class EptPriceTag implements Serializable {
     private String fwTarget;
 
     /**
+     * 位置
+     */
+    private String location;
+
+    /**
      * 最后刷新版本
      */
     private Integer nLast;

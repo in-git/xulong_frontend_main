@@ -13,8 +13,10 @@ import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import io.swagger.annotations.ApiModel;
-import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 
 import javax.validation.constraints.Digits;
 import javax.validation.constraints.Pattern;
@@ -34,7 +36,9 @@ import java.util.List;
 @HeadRowHeight(20)
 @ContentRowHeight(18)
 @ColumnWidth(10)
-@Data
+@Getter
+@Setter
+@ToString(callSuper = true)
 @ApiModel("商品视图对象")
 public class EptGoodsVo extends PramsVo implements Serializable {
 
@@ -119,6 +123,9 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ColumnWidth(40)
     private String goodsPhoto;
 
+    @ExcelProperty("部门")
+    @ColumnWidth(40)
+    private String department;
     /**
      * 门店
      */

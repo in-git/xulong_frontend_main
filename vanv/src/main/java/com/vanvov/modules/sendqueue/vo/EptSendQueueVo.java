@@ -9,8 +9,10 @@ import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
-import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -24,7 +26,9 @@ import java.util.Date;
  * @date 2022-12-23
  */
 @EqualsAndHashCode(callSuper = false)
-@Data
+@Getter
+@Setter
+@ToString(callSuper = true)
 @ApiModel("下发队列视图对象")
 public class EptSendQueueVo extends PramsVo implements Serializable {
     private static final long serialVersionUID = 1L;

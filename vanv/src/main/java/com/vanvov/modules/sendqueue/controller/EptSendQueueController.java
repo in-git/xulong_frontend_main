@@ -119,8 +119,11 @@ public class EptSendQueueController {
     @PutMapping("/reissue/{queueId}")
     public Object reissue(@NotEmpty(message = "form.input.key.empty") @PathVariable Long queueId) {
         EptSendQueue queue = iEptSendQueueService.getById(queueId);
-        queue.setStatus(QueueStatus.READY);
+        if (queue == null) {
+            throw new CustomI18nException("data.queue.empty", queueId);
+        }
         // 重置下发时间
+        queue.setStatus(QueueStatus.READY);
         queue.setSendTime(new Date());
         return iEptSendQueueService.updateById(queue);
     }

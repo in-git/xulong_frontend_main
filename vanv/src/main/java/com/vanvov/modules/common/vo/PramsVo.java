@@ -45,6 +45,10 @@ public class PramsVo {
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String isAsc;
 
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private String keyword;
+
     /**
      * 请求参数
      */

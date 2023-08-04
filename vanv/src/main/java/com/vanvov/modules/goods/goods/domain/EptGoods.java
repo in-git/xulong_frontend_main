@@ -77,6 +77,11 @@ public class EptGoods implements Serializable {
     private String goodsPhoto;
 
     /**
+     * 部门
+     */
+    private String department;
+
+    /**
      * 门店
      */
     private Long deptId;

@@ -25,6 +25,7 @@
         <result property="rate" column="rate"/>
         <result property="fwVersion" column="fw_version"/>
         <result property="fwTarget" column="fw_target"/>
+        <result property="location" column="location"/>
         <result property="nLast" column="n_last"/>
         <result property="deptId" column="dept_id"/>
         <!-- 基站 -->
@@ -58,7 +59,7 @@
         tag_id
         , tag_code , goods_id , template_id , mac , resolution_id , station_id , tag_color , tag_model , binding_time ,
         bind_mode , last_update_time , last_online_time , status , create_by , create_time , rssi , remark ,
-        refresh_times , img_src , soc , power, rate , fw_version , fw_target , centigrade , n_last ,
+        refresh_times , img_src , soc , power, rate , fw_version , fw_target , location, centigrade , n_last ,
         dept_id
     </sql>
 
@@ -68,7 +69,6 @@
         <include refid="selectEptPriceTagVo"/>
         from ept_price_tag
         <where>
-
             <if test="ew.tagId != null ">
                 and tag_id = #{ew.tagId}
             </if>
@@ -105,6 +105,9 @@
                         and tag_code like concat('%', #{ew.tagCode}, '%')
                     </otherwise>
                 </choose>
+            </if>
+            <if test="ew.location !=null and ew.location != ''">
+                and location like concat('%', #{ew.location}, '%')
             </if>
             <if test="ew.resolutionId != null ">
                 and resolution_id = #{ew.resolutionId}
