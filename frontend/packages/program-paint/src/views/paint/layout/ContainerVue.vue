@@ -32,7 +32,6 @@
       <PluginVue />
       <!--  -->
       <a-modal
-        title="新的模板"
         v-model:visible="showTemplateConfig"
         :mask-closable="false"
         :hide-cancel="true"
@@ -97,13 +96,13 @@ const loadTemplate = async () => {
     stageConfig.value.name = templateName;
   } else {
     // /* 加载本地模板 */
-    // shapeList.value = [];
-    // // stageConfig.value.id = "";
-    // resetStage();
-    // if (resolutionlist.value.length === 0) return;
-    // var { width, height, scale, resolutionId } = resolutionlist.value[0];
-    // setStageSize(width, height, Number(scale));
-    // setStageInfo(resolutionId);
+    shapeList.value = [];
+    // stageConfig.value.id = "";
+    resetStage();
+    if (resolutionlist.value.length === 0) return;
+    var { width, height, scale, resolutionId } = resolutionlist.value[0];
+    setStageSize(width, height, Number(scale));
+    setStageInfo(resolutionId);
     showTemplateConfig.value = true;
   }
   fullscreenLoading.value = false;

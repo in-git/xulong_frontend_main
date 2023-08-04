@@ -66,13 +66,14 @@
 
   <a-modal
     v-model:visible="tipsModal"
-    title="已经保存"
     :ok-text="t['确定']"
     :cancel-text="t['取消']"
+    :title="t['立即下发']"
     width="300px"
+    :closable="false"
     @ok="send"
   >
-    是否立即下发
+    {{ t['立即下发'] }}
   </a-modal>
 </template>
 

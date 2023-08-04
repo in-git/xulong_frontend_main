@@ -107,7 +107,7 @@
         >
           <a-input
             allow-clear
-            :max-length="250"
+            :max-length="100"
             v-model="form.fieldName"
             show-word-limit
           />
@@ -127,12 +127,9 @@
         <a-form-item
           field="status"
           :rules="{ required: true, message: tc['校验失败'] }"
-          label="类型选择"
+          :label="t['类型']"
         >
-          <a-radio-group v-model="form.filedType">
-            <a-radio value="0">文本</a-radio>
-            <a-radio value="1">数字</a-radio>
-            <a-radio value="2">图片</a-radio>
+          <a-radio-group v-model="form.filedType" :options="filedOptions">
           </a-radio-group>
         </a-form-item>
 
@@ -205,16 +202,16 @@ async function delByIds(id: string) {
 }
 const filedOptions = [
   {
-    label: "文本",
+    label: t.value["文本"],
     value: 0,
   },
   {
-    label: "字符串",
-    value: 0,
+    label: t.value["数字"],
+    value: 1,
   },
   {
-    label: "图片",
-    value: 0,
+    label: t.value["图片"],
+    value: 2,
   },
 ];
 /**
@@ -276,6 +273,7 @@ const editItem = (item: Field) => {
   form.value = {
     ...item,
     modal: true,
+    filedType: 1,
   };
 };
 </script>

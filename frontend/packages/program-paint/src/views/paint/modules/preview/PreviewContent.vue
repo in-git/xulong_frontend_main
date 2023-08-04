@@ -16,18 +16,18 @@
               <div class="flex gr-4 flex-col">
                 <div class="flex gc-4 text-999">
                   <div class="text-12">
-                    模板尺寸
+                    {{ t['模板尺寸'] }}
                     <a-tag>{{ stageConfig.w }}x{{ stageConfig.h }}</a-tag>
                   </div>
                 </div>
                 <div class="flex align-center text-12 gc-4">
-                  模板颜色
+                  {{ t['模板颜色'] }}
                   <a-tag>
                     {{ tc[stageConfig.deviceColor] }}
                   </a-tag>
                 </div>
                 <div class="text-12">
-                  绑定数量
+                  {{ t['绑定数量'] }}
                   <a-tag>{{ number }}</a-tag>
                 </div>
               </div>

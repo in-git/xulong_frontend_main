@@ -206,7 +206,7 @@ const search = () => {
 const submit = async () => {
   const userinfo = getUserInfo();
   if (form.value.name.length === 0) {
-    Message.warning("任务名不能为空");
+    Message.warning(t.value["任务名不能为空"]);
     return;
   }
 
@@ -232,7 +232,7 @@ const submit = async () => {
     });
   }
   if (!rangeTime[0] || !rangeTime[1]) {
-    Message.warning("开始时间或者结束时间不能为空");
+    Message.warning(t.value["开始时间或者结束时间不能为空"]);
     return;
   }
 

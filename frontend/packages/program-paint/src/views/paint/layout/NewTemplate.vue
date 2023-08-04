@@ -9,6 +9,7 @@
           :placeholder="t['请输入模板名称']"
           :max-length="50"
           show-word-limit
+          style="width: 140px;"
         ></a-input>
       </a-space>
       <a-space class="flex justify-between" fill>

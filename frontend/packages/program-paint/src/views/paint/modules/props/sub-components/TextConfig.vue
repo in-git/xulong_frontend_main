@@ -16,10 +16,11 @@
             <IconInfoCircle /> {{ t["谨慎修改"] }}
           </a-typography-text>
 
-          <div class="flex justify-between format align-center mt-8">
-
+          <div
+            class="flex justify-between format align-center mt-8"
+          >
             <div class="flex gc-4 text-666 align-center">
-              <span class="text-12">分隔符</span>
+              <span class="text-12">{{ t['分隔符'] }}</span>
               <a-checkbox
                 size="mini"
                 style="width: 64px"
@@ -143,8 +144,6 @@ onMounted(() => {
     fontFamilyList.value = res.data;
   });
 });
-
-
 
 /**
  * 注释: 设置字体

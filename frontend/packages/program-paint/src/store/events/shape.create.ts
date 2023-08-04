@@ -113,16 +113,19 @@ export const createDynamicImage = async (src?: string) => {
 export const createDynamicText = async (
   text: string,
   fieldCode: string,
-  fieldId: string
+  fieldId: string,
+  filedType: 0 | 1 | 2
 ) => {
   var config = new DynamicText();
   config.type = IType.DTEXT;
   config.text = text;
   config.fieldId = fieldId;
   config.fieldCode = fieldCode;
+
+  config.fieldType = filedType;
   var rect = getTextDomRect(config);
-  config.w = rect.width;
-  config.h = rect.height;
+  config.w = parseInt(`${rect.width}`);
+  config.h = parseInt(`${rect.height}`);
   config.lineHeight = rect.height;
   createShape(config);
 };
