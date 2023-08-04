@@ -191,15 +191,12 @@
           }"
           :label="t['价签编码']"
         >
-          <a-input allow-clear show-word-limit v-model="form.tagCode" />
+          <a-input :minLength="16" :max-length="18" allow-clear show-word-limit v-model="form.tagCode" />
         </a-form-item>
 
         <a-form-item
           field="location"
           :rules="{
-            required: true,
-            maxLength: 18,
-            minLength: 16,
             message: tc['校验失败'],
           }"
           :label="t['区域']"
