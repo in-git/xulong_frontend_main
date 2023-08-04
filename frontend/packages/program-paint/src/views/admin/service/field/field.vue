@@ -125,7 +125,7 @@
         </a-form-item>
 
         <a-form-item
-          field="status"
+          field="filedType"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['类型']"
         >
@@ -209,10 +209,10 @@ const filedOptions = [
     label: t.value["数字"],
     value: 1,
   },
-  {
-    label: t.value["图片"],
-    value: 2,
-  },
+  // {
+  //   label: t.value["图片"],
+  //   value: 2,
+  // },
 ];
 /**
  * 注释: 更改页数

@@ -31,4 +31,5 @@ export interface Tag {
   resolutionHeight: number;
   vlast: number;
   light?:boolean
+  location:string
 }

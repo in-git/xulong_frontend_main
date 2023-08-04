@@ -17,10 +17,11 @@
           </a-typography-text>
 
           <div
+            v-if="currentShape.filedType === 1"
             class="flex justify-between format align-center mt-8"
           >
             <div class="flex gc-4 text-666 align-center">
-              <span class="text-12">{{ t['分隔符'] }}</span>
+              <span class="text-12">{{ t["分隔符"] }}</span>
               <a-checkbox
                 size="mini"
                 style="width: 64px"

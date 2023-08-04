@@ -6,7 +6,7 @@
         <a-input-search
           search-button
           size="mini"
-          v-model="query.tagCode"
+          v-model="query.keyword"
           @click="search"
           @keydown.enter="search"
           :button-text="tc['搜索']"
@@ -93,7 +93,7 @@ const props = defineProps<{
 }>();
 /* 翻译后的表格列 */
 const query = ref<{ [key: string]: any }>({
-  tagCode: "",
+  keyword: "",
   pageNum: 1,
   pageSize: 20,
   total: 0,

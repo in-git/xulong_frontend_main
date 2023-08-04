@@ -9,7 +9,7 @@
 
           <a-popover position="bottom" trigger="click">
             <a-button size="mini">
-              <div>更多</div>
+              <div>{{ t['更多'] }}</div>
               <IconDown />
             </a-button>
             <template #content>

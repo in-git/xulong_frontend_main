@@ -7,9 +7,9 @@
         </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
 
-        <a-button @click="mode = !mode" size="mini">
+        <!-- <a-button @click="mode = !mode" size="mini">
           {{ t["卡片"] }}
-        </a-button>
+        </a-button> -->
 
         <a-popover
           trigger="click"
@@ -59,7 +59,7 @@
         />
         <div class="condition absolute" v-show="condition.show">
           <div class="flex justify-between">
-            <div>{{ t['区域'] }}</div>
+            <div>{{ t["区域"] }}</div>
             <div class="cursor-pointer" @click="condition.show = false">
               <IconClose :size="16" />
             </div>
@@ -74,7 +74,7 @@
             </a-checkbox-group>
           </div>
           <div class="mt-12">
-            {{ t['耗时'] }}:
+            {{ t["耗时"] }}:
             <a-tag :color="condition.endTime / 1000 > 1 ? 'orange' : 'green'">
               {{ condition.endTime / 1000 }}s
             </a-tag>
@@ -193,6 +193,20 @@
         >
           <a-input allow-clear show-word-limit v-model="form.tagCode" />
         </a-form-item>
+
+        <a-form-item
+          field="location"
+          :rules="{
+            required: true,
+            maxLength: 18,
+            minLength: 16,
+            message: tc['校验失败'],
+          }"
+          :label="t['区域']"
+        >
+          <a-input allow-clear show-word-limit v-model="form.location" />
+        </a-form-item>
+
         <!--  -->
         <a-form-item
           field="resolutionId"
@@ -213,6 +227,7 @@
             :field-names="{ label: 'title' }"
           ></a-select>
         </a-form-item>
+
         <a-form-item
           field="stationId"
           :rules="{ required: true, message: tc['校验失败'] }"
@@ -280,7 +295,6 @@ import useTableConfig from "@/hook/useTableConfig";
 import { computed, onMounted, ref, onUnmounted, watch } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import {
-  columns,
   form,
   resetForm,
   uploadArray,
@@ -314,6 +328,7 @@ import { getTagTableConfig } from "@/store/modules/form/form.utils";
 import { getColumns } from "../../utils/form";
 import GlobleTableConfig from "../../components/GlobleTableConfig.vue";
 import GlobalSearch from "../../components/GlobalSearch.vue";
+import { columns } from "./columns";
 const t = translate("价签管理");
 const tc = translate("公共模块");
 

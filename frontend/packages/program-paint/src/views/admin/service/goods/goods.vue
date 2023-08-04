@@ -62,7 +62,7 @@
       </div>
     </div>
     <GlobalSearch
-      v-model:keyword="query.goodsName"
+      v-model:keyword="query.keyword"
       @search="search"
       :placeholder="t['请输入商品名称']"
       class="py-24"
@@ -194,7 +194,7 @@ const query = ref({
   /* Query bar code conditions */
   barCode: "",
   /* Search the condition of the product name */
-  goodsName: "",
+  keyword: "",
 
   // If you need to go through another query, just create a new field here
   // These fields must come from the "./columns" file
@@ -372,7 +372,7 @@ const resetQuery = () => {
     /* Query bar code conditions */
     barCode: "",
     /* Search the condition of the product name */
-    goodsName: "",
+    keyword: "",
 
     // If you need to go through another query, just create a new field here
     // These fields must come from the "./columns" file
