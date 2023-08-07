@@ -1,23 +1,24 @@
 import translate from "@/hook/useTranslate";
 import { computed, ref } from "vue";
-const t = translate("公共模块");
+const tc = translate("公共模块");
+const t = translate("模板模块");
 /* 颜色列表 */
 export const colorList = computed(() => {
   return [
     {
-      title: t.value["白色"],
+      title: tc.value["白色"],
       value: "white",
     },
     {
-      title: t.value["黑色"],
+      title: tc.value["黑色"],
       value: "black",
     },
     {
-      title: t.value["红色"],
+      title: tc.value["红色"],
       value: "red",
     },
     {
-      title: t.value["透明"],
+      title: tc.value["透明"],
       value: "transparent",
     },
   ];
@@ -26,11 +27,11 @@ export const colorList = computed(() => {
 export const lightColor = computed(() => {
   return [
     {
-      title: t.value["红色"],
+      title: tc.value["红色"],
       value: "0",
     },
     {
-      title: t.value["蓝色"],
+      title: tc.value["蓝色"],
       value: "1",
     },
   ];
@@ -39,15 +40,15 @@ export const lightColor = computed(() => {
 export const deviceColorList = computed(() => {
   return [
     {
-      title: t.value["黑白"],
+      title: tc.value["黑白"],
       value: "黑白",
     },
     {
-      title: t.value["黑白红"],
+      title: tc.value["黑白红"],
       value: "黑白红",
     },
     {
-      title: t.value["黑白黄"],
+      title: tc.value["黑白黄"],
       value: "黑白黄",
     },
   ];
@@ -75,7 +76,7 @@ export const decorationList = ref([
   //     value: "underline dotted",
   // },
   {
-    title: t.value["中划线"],
+    title: t.value["删除线"],
     value: "line-through",
   },
   {
@@ -87,7 +88,7 @@ export const decorationList = ref([
   //     value: "underline wavy",
   // },
   {
-    title: t.value["无"],
+    title: t.value["默认"],
     value: "none",
   },
 ]);

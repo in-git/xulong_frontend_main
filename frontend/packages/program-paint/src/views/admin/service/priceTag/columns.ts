@@ -90,7 +90,6 @@ export const columns: Array<TableColumnData> = [
       // },
     },
     { title: "绑定时间", dataIndex: "bindingTime" },
-    { title: "区域", dataIndex: "location" },
     { title: "价签颜色", dataIndex: "tagColor" },
     { title: "绑定模式", dataIndex: "bindMode", slotName: "bindMode" },
     { title: "区域", dataIndex: "location", slotName: "location" },
