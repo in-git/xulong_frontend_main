@@ -210,6 +210,12 @@ public final class EptAttribute implements Serializable {
     private String format;
 
     /**
+     * Arabic
+     */
+    @JSONField(name = "arabic")
+    @JsonProperty("arabic")
+    private String arabic;
+    /**
      * 图片
      */
     @JSONField(name = "src")

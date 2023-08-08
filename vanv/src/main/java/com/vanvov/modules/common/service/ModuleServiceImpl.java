@@ -267,14 +267,26 @@ public class ModuleServiceImpl implements IModuleService {
                     break;
                 default:
                     String text = attribute.getText();
-                    String format = attribute.getFormat();
-                    if ("true".equals(format)/*StringUtils.isNotBlank(format)*/ && StrUtils.isFloat(value)) {
-                        StringBuilder builder = new StringBuilder(value);
-                        int index = builder.indexOf(".") - 3;
-                        for (int i = index; i > 0; i -= 3) {
-                            builder.insert(i, ","/*format*/);
+                    if (StrUtils.isFloat(value)) {
+                        if ("true".equals(attribute.getArabic())) {
+                            String[] arabic = {"٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"};
+                            StringBuilder builder = new StringBuilder();
+                            for (int i = 0; i < value.length(); i++) {
+                                if (value.charAt(i) == 0x2e) {
+                                    builder.append(".");
+                                    continue;
+                                }
+                                builder.append(arabic[(value.charAt(i) - 0x30)]);
+                            }
+                            value = builder.toString();
+                        } else if ("true".equals(attribute.getFormat())) {
+                            StringBuilder builder = new StringBuilder(value);
+                            int index = builder.indexOf(".") - 3;
+                            for (int i = index; i > 0; i -= 3) {
+                                builder.insert(i, ",");
+                            }
+                            value = builder.toString();
                         }
-                        value = builder.toString();
                     }
                     // 替换商品内容
                     attribute.setText(text.replaceAll("\\{\\{.+}}", value));
