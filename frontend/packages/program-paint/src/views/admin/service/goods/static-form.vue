@@ -72,6 +72,9 @@
           show-word-limit
         />
       </a-form-item>
+      <a-form-item :field="t['部门']" label="department">
+        <a-input allow-clear v-model="form.department" show-word-limit />
+      </a-form-item>
       <a-form-item field="goodsPhoto" :label="t['商品图片']">
         <div>
           <div v-if="form.goodsPhoto" class="cursor-pointer">

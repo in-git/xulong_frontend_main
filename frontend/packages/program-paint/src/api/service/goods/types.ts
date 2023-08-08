@@ -12,4 +12,5 @@ export interface Goods {
   deptId: string;
   createTime: string;
   expands:  any; // 或具体定义 expends 的结构
+  department:string
 }

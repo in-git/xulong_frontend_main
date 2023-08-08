@@ -361,8 +361,6 @@ const pageSizeChange = (size: number) => {
 };
 
 const resetQuery = () => {
-  console.log("run");
-
   query.value = {
     pageNum: 1,
     pageSize: 20,
@@ -371,12 +369,8 @@ const resetQuery = () => {
     isAsc: "desc",
     /* Query bar code conditions */
     barCode: "",
-    /* Search the condition of the product name */
+    /* barcode ,department,product name */
     keyword: "",
-
-    // If you need to go through another query, just create a new field here
-    // These fields must come from the "./columns" file
-    /* Exmaple: */
     retailPrice: "",
   };
   getList();

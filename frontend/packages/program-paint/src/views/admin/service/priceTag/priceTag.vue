@@ -36,6 +36,13 @@
             />
           </template>
         </a-popover>
+
+        <a-input-search
+          size="mini"
+          @search="getList"
+          v-model="query.location"
+          placeholder="search location"
+        ></a-input-search>
       </div>
 
       <div class="flex gc-4 align-center">
@@ -138,6 +145,7 @@
       <template #soc="{ record }">
         <a-progress :percent="record.soc / 100" size="small"></a-progress>
       </template>
+
       <template #tagCode="{ record }">
         <div class="cursor-pointer text-nowrap" @click="getHistory(record)">
           <span v-html="highLight(record.tagCode)"></span>
@@ -191,7 +199,13 @@
           }"
           :label="t['价签编码']"
         >
-          <a-input :minLength="16" :max-length="18" allow-clear show-word-limit v-model="form.tagCode" />
+          <a-input
+            :minLength="16"
+            :max-length="18"
+            allow-clear
+            show-word-limit
+            v-model="form.tagCode"
+          />
         </a-form-item>
 
         <a-form-item
@@ -417,6 +431,8 @@ const query = ref<IQueryParams>({
   isAsc: "asc",
   mType: [0, 1, 2, 3],
   orderByColumn: "tag_code",
+  /* If you want to query a location. */
+  location: "",
 });
 
 /**

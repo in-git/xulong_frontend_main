@@ -91,7 +91,7 @@ const tableConfig = getQueueTableConfig();
 const props = defineProps<{
   tagCode?: string;
 }>();
-/* 翻译后的表格列 */
+
 const query = ref<{ [key: string]: any }>({
   keyword: "",
   pageNum: 1,

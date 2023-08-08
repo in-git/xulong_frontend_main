@@ -6,6 +6,10 @@ export class TextShape extends BaseShape {
   /* 字体大小 */
   fontSize: number;
   fontFamily: string;
+
+  /* 转换成阿拉伯文 */
+  arabic: boolean;
+
   /* 字体颜色 */
   textColor: IColor;
   /* 是否可编辑，初始化为true方便用户输入 */
@@ -78,6 +82,7 @@ export class TextShape extends BaseShape {
     this.wordBreak = false;
     this.letterSpacing = 0;
     this.wordSpacing = 0;
+    this.arabic = false;
   }
 }
 
@@ -94,6 +99,7 @@ export class DynamicText extends TextShape {
     this.type = IType.DTEXT;
     this.fieldId = "";
     this.fieldCode = "";
+
     this.format = false;
     this.fieldType = 0;
     /* 动态字段默认不换行 */

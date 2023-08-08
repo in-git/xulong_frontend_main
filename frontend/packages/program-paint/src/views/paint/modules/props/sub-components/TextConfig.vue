@@ -15,17 +15,28 @@
           <a-typography-text type="warning">
             <IconInfoCircle /> {{ t["谨慎修改"] }}
           </a-typography-text>
+        </div>
 
-          <div class="flex justify-between format align-center mt-8">
-            <div class="flex gc-4 text-666 align-center">
-              <span class="text-12">{{ t["分隔符"] }}</span>
-              <a-checkbox
-                size="mini"
-                style="width: 64px"
-                :maxLength="2"
-                v-model="currentShape.format"
-              ></a-checkbox>
-            </div>
+        <div class="flex justify-between format align-center mt-8">
+          <div
+            class="flex gc-4 text-666 align-center text-12"
+            v-if="currentShape.type === 'd-text'"
+          >
+            <span>{{ t["分隔符"] }}</span>
+            <a-checkbox
+              size="mini"
+              style="width: 64px"
+              v-model="currentShape.format"
+            ></a-checkbox>
+          </div>
+          <div class="flex align-center">
+            <span class="text-12 text-666">转成阿拉伯</span>
+            <a-checkbox
+              @change="toArabic"
+              size="mini"
+              style="width: 64px"
+              v-model="currentShape.arabic"
+            ></a-checkbox>
           </div>
         </div>
       </div>
@@ -116,7 +127,7 @@ import { currentShape } from "@/data/bus/shapes";
 import { getTextDomRect } from "@/utils/dom.utils";
 import TextPosition from "./TextPosition.vue";
 import translate from "@/hook/useTranslate";
-import { onMounted, watch } from "vue";
+import { onMounted ,watch} from "vue";
 import { getFonts } from "@/api/service/home";
 import { ref } from "vue";
 import ColorPicker from "../../components/color-picker/ColorPicker.vue";
@@ -125,11 +136,49 @@ import ColorPicker from "../../components/color-picker/ColorPicker.vue";
  *
  * */
 const t = translate("模板模块");
+
 const openTextConfig = () => {
   textPlugin.value = true;
 };
+function getArabic(number: number):any {
+  if(isNaN(number)){
+    return number
+  }
+  const easternArabicNumbers = [
+    "٠",
+    "١",
+    "٢",
+    "٣",
+    "٤",
+    "٥",
+    "٦",
+    "٧",
+    "٨",
+    "٩",
+  ];
+  const numberString = String(number);
+  let result = "";
 
-const showFormat = ref(false);
+  for (let i = 0; i < numberString.length; i++) {
+    const char = numberString[i];
+    if (char === ".") {
+      result += ".";
+    } else {
+      const digit = parseInt(char);
+      result += easternArabicNumbers[digit];
+    }
+  }
+
+  return result;
+}
+const toArabic = () => {
+  if (currentShape.value.arabic) {
+    const number = getArabic(currentShape.value.text);
+    if (isNaN(number)) {
+      currentShape.value.text = number;
+    }
+  }
+};
 const fontFamilyList = ref<Array<any>>([]);
 function textCheckout() {
   var rect = getTextDomRect(currentShape.value as any);
@@ -165,6 +214,7 @@ const setFontFamily = (fontFamily: any) => {
   head.append(style);
   currentShape.value.fontFamily = target.value;
 };
+
 </script>
 
 <style lang="scss" scoped>
