@@ -4,7 +4,6 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.vanvov.mqtt.service.MqttMessageHandler;
 import com.vanvov.mqtt.service.MqttMessageHandlerFactory;
-import lombok.extern.slf4j.Slf4j;
 import org.eclipse.paho.client.mqttv3.IMqttDeliveryToken;
 import org.eclipse.paho.client.mqttv3.MqttException;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
@@ -20,7 +19,6 @@ import java.util.regex.Pattern;
  * @description
  * @date 2023/4/26
  */
-@Slf4j
 public class ESLMqttClient extends ESLMqttService {
     private final Pattern pattern = Pattern.compile("svr_\\d{19}$");
 
@@ -36,23 +34,23 @@ public class ESLMqttClient extends ESLMqttService {
                 mqttTopic.publish(bytes, 1, false);
                 return true;
             } catch (MqttException e) {
-                log.error("mqtt发送消息失败", e);
+                logger.error("mqtt发送消息失败 {}", getClientId(), e);
             }
         }
         return false;
     }
 
     @Override
-    public void messageArrived(String topic, MqttMessage message) throws Exception {
+    public void messageArrived(String topic, MqttMessage message) {
         byte[] payload = message.getPayload();
         if (payload.length == 0) {
-            log.warn("没有发送任何消息 {}", topic);
+            logger.warn("没有发送任何消息 {}", topic);
             return;
         }
         String msg = new String(payload);
 
         if (!JSON.isValidObject(msg)) {
-            log.error("无效的JSON格式 {} => {}", topic, msg);
+            logger.error("无效的JSON格式 {} => {}", topic, msg);
             return;
         }
 
@@ -62,7 +60,7 @@ public class ESLMqttClient extends ESLMqttService {
         if (topic.endsWith("connected")) {
             String clientid = object.getString("clientid");
             if (pattern.matcher(clientid).matches()) {
-                log.info("SVR: {} --> {}", clientid, msg);
+                logger.info("SVR: {} --> {}", clientid, msg);
                 return;
             }
         } else {
@@ -71,14 +69,14 @@ public class ESLMqttClient extends ESLMqttService {
 
         MqttMessageHandler handler = MqttMessageHandlerFactory.getHandler(action);
         if (handler == null) {
-            log.warn("未订阅的主题消息 {} : {}", topic, message);
+            logger.warn("未订阅的主题消息 {} {} : {}", getClientId(), topic, message);
             return;
         }
 
         try {
             handler.process(object);
         } catch (Exception e) {
-            log.error("{} mqtt处理主题错误!", getClientId(), e);
+            logger.error("{} mqtt处理主题错误!", getClientId(), e);
         }
     }
 

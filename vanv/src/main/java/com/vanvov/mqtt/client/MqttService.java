@@ -30,33 +30,35 @@ public class MqttService {
      *
      * @param num 数量
      */
-    private void initMQTT(int num, AnnularContainer<ESLMqttClient> current) {
+    private synchronized void initMQTT(int num, AnnularContainer<ESLMqttClient> current) {
         String uri = properties.getUrl();
         String username = properties.getUsername();
         String password = properties.getPassword();
         String[] strArrayTopics = properties.getTopic().split(",");
+
         int size = 0;
-        try {
-            AnnularContainer<ESLMqttClient> object;
-            for (int i = 0; i < num; i++) {
-                ESLMqttClient mqtt = new ESLMqttClient(uri, "svr_" + StrUtils.snowId(), new MemoryPersistence(), strArrayTopics);
+        ESLMqttClient mqtt;
+        AnnularContainer<ESLMqttClient> object;
+        for (int i = 0; i < num; i++) {
+            try {
+                mqtt = new ESLMqttClient(uri, "svr_" + StrUtils.snowId(), new MemoryPersistence(), strArrayTopics);
                 mqtt.init(username, password);
                 size++;
                 object = new AnnularContainer<>(mqtt);
                 if (current == null) {
                     container = object;
                 } else {
-                    current.next(object);
                     if (i == num - 1) {
                         object.next(container);
                     }
+                    current.next(object);
                 }
                 current = object;
+            } catch (MqttException | RuntimeException e) {
+                log.error("MQTT实例化失败 {}", i, e);
             }
-            log.info("成功实例化[{}]个客户端", size);
-        } catch (MqttException e) {
-            log.error("MQTT实例化失败", e);
         }
+        log.info("成功实例化[{}]个客户端", size);
     }
 
     /**
@@ -103,12 +105,16 @@ public class MqttService {
             log.error("{} 未初始化MQTT客户端", topic);
             return false;
         }
+        AnnularContainer<ESLMqttClient> mContainer = container;
         ESLMqttClient mqtt;
         int hashCode = container.hashCode();
         do {
             mqtt = container.getObject();
             container = container.getNext();
         } while (container != null && !mqtt.isConnected() && hashCode != container.hashCode());
+        if (container == null) {
+            container = mContainer;
+        }
         return mqtt.isConnected() && mqtt.send(topic, bytes);
     }
 }

@@ -1,12 +1,13 @@
 package com.vanvov.mqtt.client;
 
-import lombok.extern.slf4j.Slf4j;
 import org.eclipse.paho.client.mqttv3.MqttCallbackExtended;
 import org.eclipse.paho.client.mqttv3.MqttClient;
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
 import org.eclipse.paho.client.mqttv3.MqttException;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Arrays;
 
@@ -16,10 +17,11 @@ import java.util.Arrays;
  * @description MQTT客户端抽象类
  * @date 2023/4/26
  */
-@Slf4j
 public abstract class ESLMqttService extends MqttClient implements MqttCallbackExtended {
     private final String uri;
     private final String[] topicFilters;
+
+    protected final static Logger logger = LoggerFactory.getLogger("mqtt-logs");
 
     public ESLMqttService(@NotNull String uri, @NotNull String clientId, @NotNull MemoryPersistence memory, String[] topicFilters) throws MqttException {
         super(uri, clientId, memory);
@@ -36,23 +38,23 @@ public abstract class ESLMqttService extends MqttClient implements MqttCallbackE
     @Override
     public void connectComplete(boolean reconnect, String serverURI) {
         if (reconnect) {
-            log.info("mqtt重连成功，准备重新订阅...");
+            logger.info("mqtt重连成功，准备重新订阅... {}", getClientId());
             if (this.isConnected()) {
                 try {
                     this.subscribe(topicFilters);
-                    log.info("mqtt订阅成功：{}", Arrays.toString(topicFilters));
+                    logger.info("mqtt订阅成功：{} {}", getClientId(), Arrays.toString(topicFilters));
                 } catch (MqttException e) {
-                    log.error("mqtt订阅失败", e);
+                    logger.error("mqtt订阅失败 {}", getClientId(), e);
                 }
             } else {
-                log.error("mqtt订阅失败，客户端未连接");
+                logger.error("mqtt订阅失败，客户端未连接 {}", getClientId());
             }
         }
     }
 
     @Override
     public void connectionLost(Throwable cause) {
-        log.error("mqtt连接丢失{}", getClientId(), cause);
+        logger.error("mqtt连接丢失{}", getClientId(), cause);
     }
 
     private MqttConnectOptions getOptions(@NotNull String username, String password) {
@@ -80,14 +82,10 @@ public abstract class ESLMqttService extends MqttClient implements MqttCallbackE
         try {
             this.connect(options);
             this.setCallback(this);
-        } catch (MqttException e) {
-            log.error("mqtt连接错误 {}", uri, e);
-        }
-        try {
             this.subscribe(topicFilters);
         } catch (MqttException e) {
-            log.error("mqtt订阅错误 {} => {}", uri, Arrays.toString(topicFilters), e);
+            logger.error("mqtt连接/订阅错误错误 {} {} => {}", getClientId(), uri, Arrays.toString(topicFilters), e);
         }
-        log.info("mqtt连接:{} username:{} pwd:{} => {}", uri, username, password, Arrays.toString(topicFilters));
+        logger.info("mqtt连接:{} username:{} pwd:{} => {}", uri, username, password, Arrays.toString(topicFilters));
     }
 }

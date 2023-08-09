@@ -44,6 +44,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -92,6 +94,8 @@ public class ModuleServiceImpl implements IModuleService {
     private final ScheduledExecutorService executorService;
 
     private final GoodsUtils goodsUtils;
+
+    private final static Logger logger = LoggerFactory.getLogger("mqtt-logs");
 
     /**
      * @param resolutionId 尺寸ID
@@ -207,7 +211,7 @@ public class ModuleServiceImpl implements IModuleService {
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
                 // 设置状态为更新中
                 queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).eq(EptSendQueue::getQueueId, queueId).update();
-                log.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
+                logger.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
 
                 String sn = topic.getTagCode() + "_" + topic.getPacketSn();
                 // 价签映射队列
@@ -219,12 +223,12 @@ public class ModuleServiceImpl implements IModuleService {
             } else {
                 // 消息发送失败
                 queueService.lambdaUpdate().set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, queueId).update();
-                log.error("[TASK] 价签刷新下发失败: {}", topic);
+                logger.error("[TASK] 价签刷新下发失败: {}", topic);
             }
         } else {
             // 价签不在线
             queueService.lambdaUpdate().set(EptSendQueue::getErr, QueueError.OFFLINE).eq(EptSendQueue::getQueueId, queueId).update();
-            log.error("[TASK] 价签不在线: {}", t.getTagCode());
+            logger.error("[TASK] 价签不在线: {}", t.getTagCode());
         }
     }
 

@@ -30,7 +30,8 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -52,7 +53,6 @@ import java.util.stream.Collectors;
  * @description 定时任务
  * @date 2022/12/15
  */
-@Slf4j
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Component("sysTask")
 public class SysTaskJob {
@@ -65,7 +65,7 @@ public class SysTaskJob {
     private final MqttService mqttService;
     private final DemoService demoService;
     private final ConcurrentHashMap<String, String> mTagsCode = new ConcurrentHashMap<>();
-
+    private final static Logger logger = LoggerFactory.getLogger("mqtt-logs");
     private volatile boolean save = true;
 
     /**
@@ -117,7 +117,7 @@ public class SysTaskJob {
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
                 // 设置状态为更新中
                 queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
-                log.info("Job Retry:{} -> 主题：{}  内容:{}", retryTimes, topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
+                logger.info("Job Retry:{} -> 主题：{}  内容:{}", retryTimes, topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
 
                 String sn = topic.getTagCode() + "_" + topic.getPacketSn();
                 // 价签映射队列
@@ -129,7 +129,7 @@ public class SysTaskJob {
             } else {
                 // 消息发送失败
                 queueService.lambdaUpdate().set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
-                log.error("Job Retry: {} 价签刷新下发失败: {}", retryTimes, topic);
+                logger.error("Job Retry: {} 价签刷新下发失败: {}", retryTimes, topic);
             }
         });
 
@@ -147,7 +147,7 @@ public class SysTaskJob {
                 EptSendQueue queue = new EptSendQueue();
                 queue.setQueueId(t.getQueueId());
                 queue.setStatus(QueueStatus.DELETED);
-                log.error("Job TIMEOUT ERROR: {} NO_CACHE", t.getTagCode());
+                logger.error("Job TIMEOUT ERROR: {} NO_CACHE", t.getTagCode());
                 return queue;
             }
             // 标识超时
@@ -157,11 +157,11 @@ public class SysTaskJob {
                 EptSendQueue queue = new EptSendQueue();
                 queue.setQueueId(t.getQueueId());
                 queue.setStatus(QueueStatus.OVERDUE);
-                log.info("Job TIMEOUT: {} 价签超时下发: {}", topic.getTagCode(), topic);
+                logger.info("Job TIMEOUT: {} 价签超时下发: {}", topic.getTagCode(), topic);
                 return queue;
             }
             // 发送失败
-            log.error("Job TIMEOUT ERROR: {} NOT_SEND", topic.getTagCode());
+            logger.error("Job TIMEOUT ERROR: {} NOT_SEND", topic.getTagCode());
             return null;
         }).filter(Objects::nonNull).collect(Collectors.toList());
         // 批量更新超时
@@ -181,7 +181,7 @@ public class SysTaskJob {
             int times = value.get("times");
             // 超过次数,移除出列表
             if (times > 30) {
-                log.info("已超过30次，移除出通知列表 {}", string);
+                logger.info("已超过30次，移除出通知列表 {}", string);
                 redisCache.deleteMapField(RedisKey.STATION_DELETE, string);
                 continue;
             }
@@ -197,7 +197,7 @@ public class SysTaskJob {
                 GwApi object = new GwApi();
                 object.setStationNum(string);
                 object.setReqTarget((byte) 0);
-                log.info("主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, SerializerFeature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, SerializerFeature.NotWriteDefaultValue)));
+                logger.info("主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, SerializerFeature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, SerializerFeature.NotWriteDefaultValue)));
             }
         }
     }
@@ -260,13 +260,13 @@ public class SysTaskJob {
             topic.setStationNum(num);
 
             if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
-                log.info("[FUNC] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
+                logger.info("[FUNC] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic, SerializerFeature.NotWriteDefaultValue));
                 // 记录价签CODE
                 String tagCode = topic.getTagCode();
                 if (!mTagsCode.containsKey(tagCode)) {
                     redisCacheService.setHashSet(RedisKey.TAG_SET, tagCode);
                     mTagsCode.put(tagCode, DateUtils.dateTime());
-                    log.debug("[FUNC] 价签:{} 下发次数加入redis统计", tagCode);
+                    logger.debug("[FUNC] 价签:{} 下发次数加入redis统计", tagCode);
                 }
                 String sn = tagCode + "_" + topic.getPacketSn();
                 // 价签映射队列
@@ -278,7 +278,7 @@ public class SysTaskJob {
                 // 最后下发时间
                 redisCacheService.setHashMap(RedisKey.TAG_COUNT_SVR_TM, tagCode, LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
             } else {
-                log.error("[FUNC] 价签刷新下发失败 {}", topic);
+                logger.error("[FUNC] 价签刷新下发失败 {}", topic);
             }
         }
     }
