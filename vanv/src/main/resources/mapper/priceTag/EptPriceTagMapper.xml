@@ -72,7 +72,7 @@
             <if test="ew.tagId != null ">
                 and tag_id = #{ew.tagId}
             </if>
-            <if test="ew.tagCode != null  and ew.tagCode != ''">
+            <if test="ew.keyword != null  and ew.keyword != ''">
                 <choose>
                     <when test="ew.mType != null">
                         and (
@@ -81,30 +81,33 @@
                             <if test="ew.mType.contains('0'.toString())">
                                 or goods_id in(select goods_id
                                 from ept_goods
-                                where goods_name like concat('%', #{ew.tagCode}, '%'))
+                                where goods_name like concat('%', #{ew.keyword}, '%'))
                             </if>
                             <!-- 模版名称 -->
                             <if test="ew.mType.contains('1'.toString())">
                                 or template_id in(select template_id
                                 from ept_template
-                                where template_name like concat('%', #{ew.tagCode}, '%'))
+                                where template_name like concat('%', #{ew.keyword}, '%'))
                             </if>
                             <!-- 基站名称 -->
                             <if test="ew.mType.contains('2'.toString())">
                                 or station_id in(select station_id
                                 from ept_station
-                                where station_name like concat('%', #{ew.tagCode}, '%'))
+                                where station_name like concat('%', #{ew.keyword}, '%'))
                             </if>
                             <if test="ew.mType.contains('3'.toString())">
-                                or tag_code like concat('%', #{ew.tagCode}, '%')
+                                or tag_code like concat('%', #{ew.keyword}, '%')
                             </if>
                         </trim>
                         )
                     </when>
                     <otherwise>
-                        and tag_code like concat('%', #{ew.tagCode}, '%')
+                        and tag_code like concat('%', #{ew.keyword}, '%')
                     </otherwise>
                 </choose>
+            </if>
+            <if test="ew.tagCode != null  and ew.tagCode != ''">
+                and tag_code like concat('%', #{ew.tagCode}, '%')
             </if>
             <if test="ew.location !=null and ew.location != ''">
                 and location like concat('%', #{ew.location}, '%')
