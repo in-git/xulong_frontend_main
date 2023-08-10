@@ -1,5 +1,5 @@
 <template>
-  <div >
+  <div>
     <div class="flex justify-between">
       <a-button type="primary" @click="newItem">{{ t["新增"] }}</a-button>
       <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -21,7 +21,7 @@
         current: tableConfig.current,
         showJumper: true,
         showPageSize: true,
-        showTotal:true,
+        showTotal: true,
       }"
     >
       <template #actions="{ record }">
@@ -49,12 +49,14 @@
             <a-card :title="t['路径选择']" size="small" :bordered="false">
               <a-scrollbar style="height: 400px; overflow: auto">
                 <a-tree
-                  :checkable="true"
-                  block-node
                   v-model:checked-keys="formModal.menuIds"
                   :data="treeData"
+                  multiple
+                  check-strictly
+                  checkable
                   showLine
                   ref="tree"
+                  checked-strategy="all"
                 />
               </a-scrollbar>
             </a-card>
@@ -147,8 +149,6 @@ interface Node {
   children?: Node[];
 }
 
-
-
 const getMenuList = () => {
   listMenu().then((res) => {
     const result = buildTree(res.data);
@@ -177,7 +177,7 @@ function pageChange(index: number) {
 async function delByIds(id: string) {
   const result = await delRole([id]);
   getResult(result, getList, formModal.value);
-  selectedKeys.value=[]
+  selectedKeys.value = [];
 }
 onMounted(() => {
   getList();
