@@ -283,6 +283,7 @@ const editItem = async (item?: any) => {
   const res = await getGoods(config);
   form.value = {
     ...res.data,
+    barCode:parseInt(res.data.barCode),
     modal: true,
   };
   fileList.value.push(form.value.goodsPhoto);

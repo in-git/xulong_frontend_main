@@ -36,7 +36,6 @@
             />
           </template>
         </a-popover>
-
       </div>
 
       <div class="flex gc-4 align-center">
@@ -52,7 +51,7 @@
     <div class="flex flex-s my-24">
       <div class="relative">
         <GlobalSearch
-          v-model:keyword="query.tagCode"
+          v-model:keyword="query.keyword"
           @search="search"
           :placeholder="t['请输入价签编码']"
           @reset="resetQuery"
@@ -418,15 +417,14 @@ const ratioList = ref<Array<SelectOption>>([]);
 const stationList = ref<Array<SelectOption>>([]);
 
 const query = ref<IQueryParams>({
-  tagCode: "",
   pageNum: 1,
   pageSize: 20,
   total: 0,
   isAsc: "asc",
   mType: [0, 1, 2, 3],
   orderByColumn: "tag_code",
-  /* If you want to query a location. */
   location: "",
+  keyword: "",
 });
 
 /**
@@ -464,7 +462,7 @@ function highLight(text: string) {
 
 const search = () => {
   query.value.pageNum = 1;
-  keyword.value = query.value.tagCode;
+  keyword.value = query.value.keyword;
 
   getList();
   condition.value.show = true;
@@ -597,14 +595,14 @@ const updateTag = async (val: any) => {
 const resetQuery = () => {
   selectedKeys.value = [];
   query.value = {
-    tagCode: "",
     pageNum: 1,
     pageSize: 20,
     total: 0,
     isAsc: "asc",
     orderByColumn: "tag_code",
-    resolutionId: "",
     mType: [0, 1, 2, 3],
+    keyword: "",
+    location: "",
   };
   keyword.value = "";
   getList();

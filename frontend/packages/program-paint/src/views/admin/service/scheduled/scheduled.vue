@@ -214,6 +214,7 @@ const submit = async () => {
     goods: form.value.goods,
     fields: form.value.fields,
     work: [] as string[],
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   };
   let rangeTime: string[] = [];
   if (form.value.type === "0" || form.value.type === "2") {
@@ -245,7 +246,6 @@ const submit = async () => {
     status: form.value.status,
     deptId: userinfo.deptId,
     id: form.value.id,
-    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   };
 
   let result = undefined;
