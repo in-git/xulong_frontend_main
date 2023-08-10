@@ -53,7 +53,6 @@
                   block-node
                   v-model:checked-keys="formModal.menuIds"
                   :data="treeData"
-                  v-model:selected-keys="formModal.menuIds"
                   showLine
                   ref="tree"
                 />

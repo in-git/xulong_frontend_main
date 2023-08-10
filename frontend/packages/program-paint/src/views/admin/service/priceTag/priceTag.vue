@@ -37,12 +37,6 @@
           </template>
         </a-popover>
 
-        <a-input-search
-          size="mini"
-          @search="getList"
-          v-model="query.location"
-          placeholder="search location"
-        ></a-input-search>
       </div>
 
       <div class="flex gc-4 align-center">

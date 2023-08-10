@@ -13,6 +13,9 @@
     <a-divider></a-divider>
     <a-table
       :columns="watchColumn"
+      :pagination="{
+        pageSize:20
+      }"
       :data="treeData"
       v-model:expandedKeys="expandedKeys"
       row-key="menuId"
