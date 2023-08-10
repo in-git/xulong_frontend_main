@@ -162,7 +162,7 @@ async function editUser(user: IUser) {
   formModal.value.roleIds = [];
   formModal.value.show = true;
   data.roleIds.forEach((role: any) => {
-    formModal.value.roleIds.push(role);
+    formModal.value.roleIds?.push(role);
   });
 }
 async function delByIds(id?: string) {

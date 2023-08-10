@@ -52,11 +52,15 @@
                   v-model:checked-keys="formModal.menuIds"
                   :data="treeData"
                   multiple
-                  check-strictly
                   checkable
                   showLine
                   ref="tree"
+                  check-strictly
+                  :auto-expand-parent="true"
                   checked-strategy="all"
+                  only-check-leaf
+                  default-expand-checked
+                  default-expand-all
                 />
               </a-scrollbar>
             </a-card>
@@ -90,9 +94,9 @@
                   </a-radio-group>
                 </a-form-item>
                 <a-form-item>
-                  <a-button html-type="submit" type="primary">{{
-                    t["保存"]
-                  }}</a-button>
+                  <a-button html-type="submit" type="primary">
+                    {{ t["保存"] }}
+                  </a-button>
                 </a-form-item>
               </a-form>
             </a-col>
@@ -143,11 +147,6 @@ function buildTree(data: Array<any>, parentId = "0") {
   }
   return result;
 }
-interface Node {
-  key: string;
-  title: string;
-  children?: Node[];
-}
 
 const getMenuList = () => {
   listMenu().then((res) => {
@@ -179,6 +178,7 @@ async function delByIds(id: string) {
   getResult(result, getList, formModal.value);
   selectedKeys.value = [];
 }
+
 onMounted(() => {
   getList();
   getMenuList();
@@ -204,7 +204,9 @@ const editRole = (role: any) => {
   formModal.value.menuIds = [];
   roleMenuTreeselect(role.roleId).then((res) => {
     const checkedKeys = res.data.checkedKeys;
-    formModal.value.menuIds = checkedKeys.map((id: any) => id + "");
+    console.log(res.data);
+
+    formModal.value.menuIds = checkedKeys.map((id: any) =>  `${id}`);
   });
   formModal.value.show = true;
 };

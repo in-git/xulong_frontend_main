@@ -14,13 +14,12 @@
     <a-table
       :columns="watchColumn"
       :pagination="{
-        pageSize:20
+        pageSize: 20,
       }"
       :data="treeData"
       v-model:expandedKeys="expandedKeys"
       row-key="menuId"
     >
-
       <!-- <template #visible="{ record }">
         <a-radio-group v-model="record.visible" disabled>
           <a-radio value="1">否</a-radio>
@@ -52,7 +51,10 @@
         <a-form-item :label="t['菜单名称']">
           <a-input v-model="formData.menuName"></a-input>
         </a-form-item>
-        <a-form-item :label="t['顺序']">
+        <a-form-item>
+          <a-button @click="setParent" status="danger"> 设为根目录 </a-button>
+        </a-form-item>
+        <a-form-item :label="t['排序']">
           <a-input v-model="formData.orderNum"></a-input>
         </a-form-item>
         <a-form-item :label="t['路径']">
@@ -88,6 +90,7 @@ import { addMenu, delMenu, updateMenu } from "@/api/service/menu/menu";
 import { getResult, resetForm } from "@/utils/form";
 import { formData } from "./form";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
+import { Message } from "@arco-design/web-vue";
 /**
  * 注释:构造递归结构
  *
@@ -110,6 +113,14 @@ function buildTree(data: Array<any>, parentId = "0") {
   }
   return result;
 }
+
+const setParent = () => {
+  console.log('====');
+  formData.value.parentId = "0";
+  Message.success("success");
+
+
+};
 /**
  * 注释: 获取列表
  *

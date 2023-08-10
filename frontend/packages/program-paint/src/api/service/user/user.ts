@@ -12,7 +12,7 @@ export function listUser(query: IQueryParams): Promise<ITableResponse<IUser>> {
   });
 }
 // 新增用户
-export function addUser(data: IUser) {
+export function addUser(data: Partial<IUser>) {
   return http.request({
     url: "/system/user",
     method: "post",
@@ -29,7 +29,7 @@ export function delUser(userId: string[]) {
 }
 
 // 修改用户
-export function updateUser(data: IUser) {
+export function updateUser(data: Partial<IUser>) {
   return http.request({
     url: "/system/user",
     method: "put",

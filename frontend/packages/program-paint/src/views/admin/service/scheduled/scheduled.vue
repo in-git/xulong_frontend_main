@@ -245,6 +245,7 @@ const submit = async () => {
     status: form.value.status,
     deptId: userinfo.deptId,
     id: form.value.id,
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   };
 
   let result = undefined;
