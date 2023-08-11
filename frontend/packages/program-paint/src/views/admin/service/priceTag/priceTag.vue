@@ -423,7 +423,6 @@ const query = ref<IQueryParams>({
   isAsc: "asc",
   mType: [0, 1, 2, 3],
   orderByColumn: "tag_code",
-  location: "",
   keyword: "",
 });
 

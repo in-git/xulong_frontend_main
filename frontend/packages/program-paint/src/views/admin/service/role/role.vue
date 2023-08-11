@@ -82,7 +82,7 @@
                   <a-input v-model="formModal.roleKey"></a-input>
                 </a-form-item>
                 <a-form-item :label="t['排序']">
-                  <a-input v-model="formModal.roleSort"></a-input>
+                  <a-input-number v-model="formModal.roleSort"></a-input-number>
                 </a-form-item>
                 <a-form-item :label="t['备注']">
                   <a-input v-model="formModal.remark"></a-input>
@@ -164,8 +164,8 @@ const newItem = () => {
 };
 
 const getList = () => {
-  listRole().then((res) => {
-    tableData.value = res.rows;
+  listRole().then((res: any) => {
+    tableData.value = res.data;
   });
 };
 function pageChange(index: number) {
@@ -206,7 +206,7 @@ const editRole = (role: any) => {
     const checkedKeys = res.data.checkedKeys;
     console.log(res.data);
 
-    formModal.value.menuIds = checkedKeys.map((id: any) =>  `${id}`);
+    formModal.value.menuIds = checkedKeys.map((id: any) => `${id}`);
   });
   formModal.value.show = true;
 };
