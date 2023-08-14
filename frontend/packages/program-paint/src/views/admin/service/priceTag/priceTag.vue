@@ -363,6 +363,10 @@ const condition = ref({
       label: t.value["价签编码"],
       value: 3,
     },
+    {
+      label: t.value["区域"],
+      value: 4,
+    },
   ],
   startTime: 0,
   endTime: 0,
