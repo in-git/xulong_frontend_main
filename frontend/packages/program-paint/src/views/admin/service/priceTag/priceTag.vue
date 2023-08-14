@@ -7,9 +7,9 @@
         </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
 
-        <a-button @click="mode = !mode" size="mini">
+        <!-- <a-button @click="mode = !mode" size="mini">
           {{ t["卡片"] }}
-        </a-button>
+        </a-button> -->
 
         <a-popover
           trigger="click"
@@ -51,7 +51,7 @@
     <div class="flex flex-s my-24">
       <div class="relative">
         <GlobalSearch
-          v-model:keyword="query.tagCode"
+          v-model:keyword="query.keyword"
           @search="search"
           :placeholder="t['请输入价签编码']"
           @reset="resetQuery"
@@ -59,7 +59,7 @@
         />
         <div class="condition absolute" v-show="condition.show">
           <div class="flex justify-between">
-            <div>{{ t['区域'] }}</div>
+            <div>{{ t["区域"] }}</div>
             <div class="cursor-pointer" @click="condition.show = false">
               <IconClose :size="16" />
             </div>
@@ -74,7 +74,7 @@
             </a-checkbox-group>
           </div>
           <div class="mt-12">
-            {{ t['耗时'] }}:
+            {{ t["耗时"] }}:
             <a-tag :color="condition.endTime / 1000 > 1 ? 'orange' : 'green'">
               {{ condition.endTime / 1000 }}s
             </a-tag>
@@ -138,6 +138,7 @@
       <template #soc="{ record }">
         <a-progress :percent="record.soc / 100" size="small"></a-progress>
       </template>
+
       <template #tagCode="{ record }">
         <div class="cursor-pointer text-nowrap" @click="getHistory(record)">
           <span v-html="highLight(record.tagCode)"></span>
@@ -191,8 +192,25 @@
           }"
           :label="t['价签编码']"
         >
-          <a-input allow-clear show-word-limit v-model="form.tagCode" />
+          <a-input
+            :minLength="16"
+            :max-length="18"
+            allow-clear
+            show-word-limit
+            v-model="form.tagCode"
+          />
         </a-form-item>
+
+        <a-form-item
+          field="location"
+          :rules="{
+            message: tc['校验失败'],
+          }"
+          :label="t['区域']"
+        >
+          <a-input allow-clear show-word-limit v-model="form.location" />
+        </a-form-item>
+
         <!--  -->
         <a-form-item
           field="resolutionId"
@@ -213,6 +231,7 @@
             :field-names="{ label: 'title' }"
           ></a-select>
         </a-form-item>
+
         <a-form-item
           field="stationId"
           :rules="{ required: true, message: tc['校验失败'] }"
@@ -280,7 +299,6 @@ import useTableConfig from "@/hook/useTableConfig";
 import { computed, onMounted, ref, onUnmounted, watch } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import {
-  columns,
   form,
   resetForm,
   uploadArray,
@@ -314,6 +332,7 @@ import { getTagTableConfig } from "@/store/modules/form/form.utils";
 import { getColumns } from "../../utils/form";
 import GlobleTableConfig from "../../components/GlobleTableConfig.vue";
 import GlobalSearch from "../../components/GlobalSearch.vue";
+import { columns } from "./columns";
 const t = translate("价签管理");
 const tc = translate("公共模块");
 
@@ -343,6 +362,10 @@ const condition = ref({
     {
       label: t.value["价签编码"],
       value: 3,
+    },
+    {
+      label: t.value["区域"],
+      value: 4,
     },
   ],
   startTime: 0,
@@ -398,13 +421,13 @@ const ratioList = ref<Array<SelectOption>>([]);
 const stationList = ref<Array<SelectOption>>([]);
 
 const query = ref<IQueryParams>({
-  tagCode: "",
   pageNum: 1,
   pageSize: 20,
   total: 0,
   isAsc: "asc",
   mType: [0, 1, 2, 3],
   orderByColumn: "tag_code",
+  keyword: "",
 });
 
 /**
@@ -442,7 +465,7 @@ function highLight(text: string) {
 
 const search = () => {
   query.value.pageNum = 1;
-  keyword.value = query.value.tagCode;
+  keyword.value = query.value.keyword;
 
   getList();
   condition.value.show = true;
@@ -575,14 +598,14 @@ const updateTag = async (val: any) => {
 const resetQuery = () => {
   selectedKeys.value = [];
   query.value = {
-    tagCode: "",
     pageNum: 1,
     pageSize: 20,
     total: 0,
     isAsc: "asc",
     orderByColumn: "tag_code",
-    resolutionId: "",
     mType: [0, 1, 2, 3],
+    keyword: "",
+    location: "",
   };
   keyword.value = "";
   getList();

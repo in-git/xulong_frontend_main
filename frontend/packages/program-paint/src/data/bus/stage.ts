@@ -26,7 +26,6 @@ export const stageConfig = ref<IStage>({
   goodsId: "",
   type: 0,
   showOutline: true,
-  immediately: false,
 });
 
 export const resetStage = () => {
@@ -52,7 +51,6 @@ export const resetStage = () => {
     goodsId: "",
     type: 0,
     showOutline: true,
-    immediately: true,
   };
 };
 
@@ -167,10 +165,7 @@ export const setPerfectScale = () => {
   stageConfig.value.scale = ratio;
   setChildCenter();
 };
-/* 参数补丁添加,当添加一个参数后，需要对其进行初始化 */
-export const patchConfig:any = {
-  immediately: false,
-};
+
 
 /* 画布的菜单 */
 export const stageContextmenu = ref<any[]>([

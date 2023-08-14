@@ -17,10 +17,10 @@
               <a-divider margin="8px" />
               <div class="flex gc-4">
                 <a-button size="mini" @click="clear" status="danger">
-                  确定
+                  {{ tc["确定"] }}
                 </a-button>
                 <a-button size="mini" @click="modal = false" status="success">
-                  取消
+                  {{ tc["取消"] }}
                 </a-button>
               </div>
             </template>
@@ -66,13 +66,14 @@
 
   <a-modal
     v-model:visible="tipsModal"
-    title="已经保存"
     :ok-text="t['确定']"
     :cancel-text="t['取消']"
+    :title="t['立即下发']"
     width="300px"
+    :closable="false"
     @ok="send"
   >
-    是否立即下发
+    {{ t['立即下发'] }}
   </a-modal>
 </template>
 
@@ -89,6 +90,7 @@ import { getBoundCount } from "@/api/service/template/template";
 
 const modal = ref(false);
 const t = translate("模板模块");
+const tc = translate("公共模块");
 const router = useRouter();
 const clear = () => {
   shapeList.value = [];
@@ -104,10 +106,11 @@ const save = async () => {
   /* 如果ID为空则保存新的模板 */
   if (stageConfig.value.id) {
     const result = await getBoundCount(stageConfig.value.id);
-    console.log(result.data);
-  } else {
-    saveTemplate();
+    if (parseInt(result.data) > 0) {
+      tipsModal.value = true;
+    }
   }
+  saveTemplate();
 };
 const preview = () => {
   showPreview.value = true;

@@ -129,7 +129,9 @@ const roleOptions = ref([] as Array<any>);
 
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
+
 const tableData = ref([] as Array<IUser>);
+
 function getList() {
   listUser({
     pageNum: tableConfig.value.current,
@@ -143,12 +145,17 @@ function getList() {
 onMounted(() => {
   getList();
 });
+
+
 function pageChange(index: number) {
   tableConfig.value.current = index;
   getList();
 }
+
 async function editUser(user: IUser) {
   const result = await getUser(user.userId as string);
+  console.log(result);
+
   const data = result.data;
   formModal.value = {
     ...data.user,
@@ -162,9 +169,10 @@ async function editUser(user: IUser) {
   formModal.value.roleIds = [];
   formModal.value.show = true;
   data.roleIds.forEach((role: any) => {
-    formModal.value.roleIds.push(role);
+    formModal.value.roleIds?.push(role);
   });
 }
+
 async function delByIds(id?: string) {
   let ids = [];
   if (id) {
@@ -203,5 +211,3 @@ const newItem = async () => {
   });
 };
 </script>
-
-<style lang="scss" scoped></style>

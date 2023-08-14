@@ -127,8 +127,7 @@ import { getResult, resetForm } from "@/utils/form";
 import { IQueryParams } from "@/interface/http/IAxios";
 const t = translate("门店管理");
 
-const { rowSelection, selectedKeys, comTableConfig, initColums } =
-  useTableConfig(columns);
+const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<Tag>);
 const tc = translate("公共模块");
 const watchColumn = useTranslateTable("门店管理", columns);
@@ -136,8 +135,8 @@ const query = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 10,
   total: 0,
-  isAsc: "asc",
-  orderByColumn: "storeId",
+  isAsc: "desc",
+  orderByColumn: "create_time",
 });
 
 function getList() {
@@ -156,7 +155,6 @@ function pageChange(index: number) {
   query.value.pageNum = index;
   getList();
 }
-
 
 const newItem = () => {
   resetForm(form.value);

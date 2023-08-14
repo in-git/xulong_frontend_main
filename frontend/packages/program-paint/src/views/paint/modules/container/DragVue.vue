@@ -339,6 +339,12 @@ const mouseup = (item: any) => {
   nextTick(() => {
     setHandleScale();
   });
+  if (currentShape.value.x < 0) {
+    currentShape.value.x = 0;
+  }
+  if (currentShape.value.y < 0) {
+    currentShape.value.y = 0;
+  }
   updateShape(currentShape.value);
 };
 /**
@@ -389,7 +395,6 @@ const createContextmenu = (shape: IShapeProps) => {
   currentShape.value = shape;
   setMenuData(shapeContextmenu.value);
 };
-
 
 const parentMousdown = (e: MouseEvent) => {
   const target = e.target as HTMLElement;

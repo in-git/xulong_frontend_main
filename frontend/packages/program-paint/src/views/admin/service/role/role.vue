@@ -1,5 +1,5 @@
 <template>
-  <div >
+  <div>
     <div class="flex justify-between">
       <a-button type="primary" @click="newItem">{{ t["新增"] }}</a-button>
       <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
@@ -21,7 +21,7 @@
         current: tableConfig.current,
         showJumper: true,
         showPageSize: true,
-        showTotal:true,
+        showTotal: true,
       }"
     >
       <template #actions="{ record }">
@@ -49,13 +49,18 @@
             <a-card :title="t['路径选择']" size="small" :bordered="false">
               <a-scrollbar style="height: 400px; overflow: auto">
                 <a-tree
-                  :checkable="true"
-                  block-node
                   v-model:checked-keys="formModal.menuIds"
                   :data="treeData"
-                  v-model:selected-keys="formModal.menuIds"
+                  multiple
+                  checkable
                   showLine
                   ref="tree"
+                  check-strictly
+                  :auto-expand-parent="true"
+                  checked-strategy="all"
+                  only-check-leaf
+                  default-expand-checked
+                  default-expand-all
                 />
               </a-scrollbar>
             </a-card>
@@ -77,7 +82,7 @@
                   <a-input v-model="formModal.roleKey"></a-input>
                 </a-form-item>
                 <a-form-item :label="t['排序']">
-                  <a-input v-model="formModal.roleSort"></a-input>
+                  <a-input-number v-model="formModal.roleSort"></a-input-number>
                 </a-form-item>
                 <a-form-item :label="t['备注']">
                   <a-input v-model="formModal.remark"></a-input>
@@ -89,9 +94,9 @@
                   </a-radio-group>
                 </a-form-item>
                 <a-form-item>
-                  <a-button html-type="submit" type="primary">{{
-                    t["保存"]
-                  }}</a-button>
+                  <a-button html-type="submit" type="primary">
+                    {{ t["保存"] }}
+                  </a-button>
                 </a-form-item>
               </a-form>
             </a-col>
@@ -142,13 +147,6 @@ function buildTree(data: Array<any>, parentId = "0") {
   }
   return result;
 }
-interface Node {
-  key: string;
-  title: string;
-  children?: Node[];
-}
-
-
 
 const getMenuList = () => {
   listMenu().then((res) => {
@@ -166,8 +164,8 @@ const newItem = () => {
 };
 
 const getList = () => {
-  listRole().then((res) => {
-    tableData.value = res.rows;
+  listRole().then((res: any) => {
+    tableData.value = res.data;
   });
 };
 function pageChange(index: number) {
@@ -178,8 +176,9 @@ function pageChange(index: number) {
 async function delByIds(id: string) {
   const result = await delRole([id]);
   getResult(result, getList, formModal.value);
-  selectedKeys.value=[]
+  selectedKeys.value = [];
 }
+
 onMounted(() => {
   getList();
   getMenuList();
@@ -205,7 +204,9 @@ const editRole = (role: any) => {
   formModal.value.menuIds = [];
   roleMenuTreeselect(role.roleId).then((res) => {
     const checkedKeys = res.data.checkedKeys;
-    formModal.value.menuIds = checkedKeys.map((id: any) => id + "");
+    console.log(res.data);
+
+    formModal.value.menuIds = checkedKeys.map((id: any) => `${id}`);
   });
   formModal.value.show = true;
 };

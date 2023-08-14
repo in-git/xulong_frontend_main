@@ -30,6 +30,15 @@
       <LoginVue v-show="showLogin" />
       <!-- 插件区 -->
       <PluginVue />
+      <!--  -->
+      <a-modal
+        v-model:visible="showTemplateConfig"
+        :mask-closable="false"
+        :hide-cancel="true"
+        :closable="false"
+      >
+        <NewTemplate></NewTemplate>
+      </a-modal>
     </div>
   </div>
 </template>
@@ -52,12 +61,12 @@ import { systemStore } from "@/store/modules/system/system";
 import { storeToRefs } from "pinia";
 import { getTemplate } from "@/api/service/template/template";
 import { shapeList } from "@/data/bus/shapes";
+import NewTemplate from "./NewTemplate.vue";
 import {
   stageConfig,
   setStageSize,
   setStageInfo,
   resetStage,
-  patchConfig,
 } from "@/data/bus/stage";
 import { fullscreenLoading } from "@/plugins/fullscreen-loading";
 import { useRoute } from "vue-router";
@@ -65,6 +74,8 @@ import { useRoute } from "vue-router";
 const left = ref(0.2);
 const right = ref(0.8);
 const router = useRoute();
+
+const showTemplateConfig = ref(false);
 const loadTemplate = async () => {
   const id = router.query.id as string;
   /* 如果存在模板就加载模板，否则加载本地模板 */
@@ -76,26 +87,15 @@ const loadTemplate = async () => {
     const { templateList, stage } = JSON.parse(templateData);
     shapeList.value = templateList;
     let tempConfig: any = stageConfig.value;
-    /* patchConfig:
-        当系统新增一个变量时，
-        旧的版本可能没有该属性，
-        需要从patchConfig中读取默认属性
-    */
     for (const key in tempConfig) {
       if (stage.hasOwnProperty(key)) {
         tempConfig[key] = stage[key];
-      } else {
-        if (tempConfig.hasOwnProperty(key)) {
-          tempConfig[key] = patchConfig[key];
-        }
       }
     }
-    // stageConfig.value = stage
-
     stageConfig.value.id = id;
     stageConfig.value.name = templateName;
   } else {
-    /* 加载本地模板 */
+    // /* 加载本地模板 */
     shapeList.value = [];
     // stageConfig.value.id = "";
     resetStage();
@@ -103,6 +103,7 @@ const loadTemplate = async () => {
     var { width, height, scale, resolutionId } = resolutionlist.value[0];
     setStageSize(width, height, Number(scale));
     setStageInfo(resolutionId);
+    showTemplateConfig.value = true;
   }
   fullscreenLoading.value = false;
 };

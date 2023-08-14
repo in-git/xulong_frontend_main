@@ -6,7 +6,7 @@
         <a-input-search
           search-button
           size="mini"
-          v-model="query.tagCode"
+          v-model="query.keyword"
           @click="search"
           @keydown.enter="search"
           :button-text="tc['搜索']"
@@ -18,7 +18,7 @@
       </div>
       <div class="flex align-center gc-4">
         <a-popover trigger="click">
-          <a-button size="mini">{{ tc['列配置'] }}</a-button>
+          <a-button size="mini">{{ tc["列配置"] }}</a-button>
           <template #content>
             <a-transfer
               :data="transferColumns()"
@@ -58,13 +58,13 @@
           {{ getQueueStatus(record.status)?.text }}
         </a-tag>
       </template>
-      <template #actions="{ record }">
+      <template #optional="{ record }">
         <a-button
           size="mini"
           @click="retry(record)"
           :disabled="record.status !== '4'"
-          >{{ t["重新下发"] }}</a-button
-        >
+          >{{ t["重新下发"] }}
+        </a-button>
       </template>
     </a-table>
   </div>
@@ -91,9 +91,9 @@ const tableConfig = getQueueTableConfig();
 const props = defineProps<{
   tagCode?: string;
 }>();
-/* 翻译后的表格列 */
+
 const query = ref<{ [key: string]: any }>({
-  tagCode: "",
+  keyword: "",
   pageNum: 1,
   pageSize: 20,
   total: 0,

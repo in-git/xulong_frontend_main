@@ -7,34 +7,34 @@
             {{ t["模板名称"] }} <a-tag>{{ stageConfig.name }}</a-tag>
           </div>
 
-          <a-popover position="bottom">
+          <a-popover position="bottom" trigger="click">
             <a-button size="mini">
-              <div>更多</div>
-              <IconDown/>
+              <div>{{ t['更多'] }}</div>
+              <IconDown />
             </a-button>
             <template #content>
               <div class="flex gr-4 flex-col">
                 <div class="flex gc-4 text-999">
                   <div class="text-12">
-                    模板尺寸
+                    {{ t['模板尺寸'] }}
                     <a-tag>{{ stageConfig.w }}x{{ stageConfig.h }}</a-tag>
                   </div>
                 </div>
                 <div class="flex align-center text-12 gc-4">
-                  模板颜色
+                  {{ t['模板颜色'] }}
                   <a-tag>
                     {{ tc[stageConfig.deviceColor] }}
                   </a-tag>
+                </div>
+                <div class="text-12">
+                  {{ t['绑定数量'] }}
+                  <a-tag>{{ number }}</a-tag>
                 </div>
               </div>
             </template>
           </a-popover>
         </div>
         <div class="flex gc-4 align-center">
-          <!-- <div class="text-12">
-            立即下发
-            <a-switch size="small" v-model="stageConfig.immediately"></a-switch>
-          </div> -->
           <a-button size="mini" @click="previewImage">
             <IconRefresh />
           </a-button>
@@ -56,15 +56,22 @@
 import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import { onMounted, ref } from "vue";
-import { previewTpl } from "@/api/service/template/template";
+import { getBoundCount, previewTpl } from "@/api/service/template/template";
 import { previewImageSrc } from "./bus";
 
 import translate from "@/hook/useTranslate";
 const t = translate("模板模块");
 const tc = translate("公共模块");
 const loading = ref(true);
+const number = ref(0);
+onMounted(async () => {
+  const tempalteId = stageConfig.value.id;
+  if (tempalteId) {
+    const result = await getBoundCount(tempalteId);
+    console.log(result);
+    number.value=parseInt(result.data)
+  }
 
-onMounted(() => {
   previewImage();
 });
 

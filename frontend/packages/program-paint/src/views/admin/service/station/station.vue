@@ -195,7 +195,7 @@ const updateOptions = [
     value: 1,
   },
   {
-    label: 'webSocket',
+    label: "webSocket",
     value: 2,
   },
 ];
@@ -242,6 +242,8 @@ function getList() {
   listStation({
     pageNum: tableConfig.value.current,
     pageSize: tableConfig.value.pageSize,
+    orderByColumn: "create_time",
+    isAsc:'desc'
   }).then((res) => {
     tableData.value = res.rows;
     tableConfig.value.total = res.total;

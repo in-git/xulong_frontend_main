@@ -7,7 +7,7 @@ export const form = ref<Goods & { modal: boolean }>({
   modal: false,
   goodsId: "",
   goodsName: "",
-  barCode: "",
+  barCode: null,
   salesUnit: "",
   retailPrice: 0,
   memberPrice: 0,
@@ -18,6 +18,7 @@ export const form = ref<Goods & { modal: boolean }>({
   deptId: "",
   createTime: "",
   expands: {} as any,
+  department: "",
 });
 export const keywordOptions = [
   {
@@ -43,6 +44,5 @@ export const orderOptions = [
     value: "goods_id",
   },
 ];
-
 
 export const fileList = ref<any[]>([]);

@@ -206,7 +206,12 @@ const selectNav = (item: IShapeNavConfigProps) => {
  *
  * */
 const createDText = (item: any) => {
-  createDynamicText(`{{${item.fieldName}}}`, item.fieldCode, item.fieldId);
+  createDynamicText(
+    `{{${item.fieldName}}}`,
+    item.fieldCode,
+    item.fieldId,
+    item.filedType
+  );
 };
 </script>
 

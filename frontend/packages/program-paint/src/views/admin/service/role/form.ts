@@ -3,7 +3,7 @@ import { ref } from "vue";
 export const formModal = ref({
   roleName: "",
   roleKey: "",
-  roleSort: "",
+  roleSort: null as any,
   dataScope: "",
   menuCheckStrictly: true,
   deptCheckStrictly: true,

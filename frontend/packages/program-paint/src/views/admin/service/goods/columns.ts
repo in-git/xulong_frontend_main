@@ -15,6 +15,8 @@ const columns: Array<TableColumnData> = [
 
   { title: "零售价", dataIndex: "retailPrice" },
 
+  { title: "部门", dataIndex: "department" },
+
   { title: "会员价", dataIndex: "memberPrice" },
   { title: "促销价", dataIndex: "salePrice" },
   { title: "二维码", dataIndex: "qrcodeUrl" },

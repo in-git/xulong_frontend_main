@@ -25,6 +25,10 @@ export class Interceptors {
       (config) => {
         if (getToken()) {
           config.headers.set("Authorization", "Bearer " + getToken());
+          config.headers.set(
+            "timeZone",
+            Intl.DateTimeFormat().resolvedOptions().timeZone
+          );
         }
         return config;
       },

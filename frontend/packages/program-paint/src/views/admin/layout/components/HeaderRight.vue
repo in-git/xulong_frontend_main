@@ -1,6 +1,6 @@
 <template>
   <div class="flex gc-8 align-center">
-    <div class="nav-button" @click="showAddition=true">系统导航 <span>[F1]</span> </div>
+    <!-- <div class="nav-button" @click="showAddition=true">系统导航 <span>[F1]</span> </div> -->
     <a-button size="mini" @click="audit.visiable = true" v-auth="userInfo">
       审核
     </a-button>

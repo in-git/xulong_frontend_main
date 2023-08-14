@@ -62,7 +62,7 @@
       </div>
     </div>
     <GlobalSearch
-      v-model:keyword="query.goodsName"
+      v-model:keyword="query.keyword"
       @search="search"
       :placeholder="t['请输入商品名称']"
       class="py-24"
@@ -194,7 +194,7 @@ const query = ref({
   /* Query bar code conditions */
   barCode: "",
   /* Search the condition of the product name */
-  goodsName: "",
+  keyword: "",
 
   // If you need to go through another query, just create a new field here
   // These fields must come from the "./columns" file
@@ -283,6 +283,7 @@ const editItem = async (item?: any) => {
   const res = await getGoods(config);
   form.value = {
     ...res.data,
+    barCode:parseInt(res.data.barCode),
     modal: true,
   };
   fileList.value.push(form.value.goodsPhoto);
@@ -361,8 +362,6 @@ const pageSizeChange = (size: number) => {
 };
 
 const resetQuery = () => {
-  console.log("run");
-
   query.value = {
     pageNum: 1,
     pageSize: 20,
@@ -371,12 +370,8 @@ const resetQuery = () => {
     isAsc: "desc",
     /* Query bar code conditions */
     barCode: "",
-    /* Search the condition of the product name */
-    goodsName: "",
-
-    // If you need to go through another query, just create a new field here
-    // These fields must come from the "./columns" file
-    /* Exmaple: */
+    /* barcode ,department,product name */
+    keyword: "",
     retailPrice: "",
   };
   getList();

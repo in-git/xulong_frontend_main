@@ -7,6 +7,7 @@ export interface IQueryParams {
 }
 /*  */
 export interface ITableResponse<T> {
+[x: string]: any;
   code: number;
   msg: string;
   rows: Array<T>;

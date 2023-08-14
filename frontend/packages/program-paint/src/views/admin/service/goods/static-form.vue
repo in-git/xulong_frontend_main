@@ -2,8 +2,9 @@
   <div>
     <a-form size="medium" :model="form" ref="staticForm" layout="horizontal">
       <!--  -->
-      <a-form-item field="barCode" :rules="rules" :label="t['条形码']">
-        <a-input allow-clear v-model="form.barCode" :max-length="32" />
+      <a-form-item field="barCode" required :rules="rules" :label="t['条形码']">
+        <a-input-number allow-clear v-model="form.barCode" :max-length="32" />
+        <!-- <input type="number" v-model="form.barCode" class="w-100" /> -->
       </a-form-item>
 
       <a-form-item
@@ -12,7 +13,7 @@
         :rules="{ required: true, message: t['必填'] }"
       >
         <a-input
-          :max-length="250"
+          :max-length="100"
           allow-clear
           v-model="form.goodsName"
           show-word-limit
@@ -67,10 +68,13 @@
       <a-form-item field="salesUnit" :label="t['计价单位']">
         <a-input
           allow-clear
-          :max-length="250"
+          :max-length="10"
           v-model="form.salesUnit"
           show-word-limit
         />
+      </a-form-item>
+      <a-form-item field="department" :label="t['部门']">
+        <a-input allow-clear v-model="form.department" show-word-limit />
       </a-form-item>
       <a-form-item field="goodsPhoto" :label="t['商品图片']">
         <div>
@@ -202,4 +206,9 @@ const parser = (value: any) => {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+input {
+  border: 1px solid #eee;
+  line-height: 30px;
+}
+</style>
