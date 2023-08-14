@@ -81,13 +81,12 @@ public class QuartzJobs {
             logger.error("无效的JSON格式 {}", jobs.getDetails());
             return;
         }
-        // 反序列化
-        JSONObject jo = JSON.parseObject(jobs.getDetails());
         // 时区
-        ZoneId zoneId = Optional.ofNullable(jo.getString("timeZone")).filter(t -> ZoneId.getAvailableZoneIds().contains(t)).map(ZoneId::of).orElse(ZoneId.systemDefault());
+        ZoneId zoneId = Optional.ofNullable(jobs.getTimeZone()).filter(t -> ZoneId.getAvailableZoneIds().contains(t)).map(ZoneId::of).orElse(ZoneId.systemDefault());
 
         String name = jobs.getName() + "_" + i;
         String group = "TIMER_" + jobs.getDeptId();
+
         // 清除旧任务
         scheduler.deleteJob(JobKey.jobKey(name, group));
         if ("1".equals(i) && !scheduler.checkExists(JobKey.jobKey(jobs.getName() + "_0", group))) {
@@ -112,8 +111,11 @@ public class QuartzJobs {
         JobDataMap jobDataMap = new JobDataMap();
         jobDataMap.put(ScheduleConstants.TASK_PROPERTIES, jobs);
         JobDetail details = JobBuilder.newJob(InvokeQuartzJob.class).withIdentity(name, group).storeDurably().setJobData(jobDataMap).build();
+        // 反序列化
+        JSONObject jo = JSON.parseObject(jobs.getDetails());
         // 日期、周
-        String[] strings = Optional.of(jo).map(t -> t.getString("work")).filter(JSON::isValid).map(t1 -> JSON.parseObject(t1, new TypeReference<String[]>() {})).orElse(new String[0]);
+        String[] strings = Optional.of(jo).map(t -> t.getString("work")).filter(JSON::isValid).map(t1 -> JSON.parseObject(t1, new TypeReference<String[]>() {
+        })).orElse(new String[0]);
         // 简单触发器
         if ("0".equals(type)) {
             LocalDate[] dates = string2date(strings);
@@ -297,7 +299,8 @@ public class QuartzJobs {
             } else if ("1".equals(jobs.getType()) || "3".equals(jobs.getType())) {// 待执行
                 wrapper.set(EptJobs::getExecState, "0");
             } else {
-                String[] strings = Optional.of(object.getString("work")).filter(JSON::isValid).map(t1 -> JSON.parseObject(t1, new TypeReference<String[]>() {})).orElse(new String[0]);
+                String[] strings = Optional.of(object.getString("work")).filter(JSON::isValid).map(t1 -> JSON.parseObject(t1, new TypeReference<String[]>() {
+                })).orElse(new String[0]);
                 if (strings.length == 0) {//已终止
                     wrapper.set(EptJobs::getExecState, "2");
                 } else {
@@ -313,7 +316,8 @@ public class QuartzJobs {
         }
         jobsMapper.update(new EptJobs(), wrapper);
         // 商品
-        String[] strings = object.getObject("goods", new TypeReference<String[]>() {});
+        String[] strings = object.getObject("goods", new TypeReference<String[]>() {
+        });
         List<EptPriceTag> tagList = new ArrayList<>();
         for (String string : strings) {
             tagList.addAll(iModuleService.relationTagList(EptPriceTag::getGoodsId, string));
@@ -324,7 +328,8 @@ public class QuartzJobs {
         }
         Long[] ids = tagList.stream().map(EptPriceTag::getTagId).toArray(Long[]::new);
         // 变更字段
-        List<Map<String, Object>> mFields = object.getObject("fields", new TypeReference<List<Map<String, Object>>>() {});
+        List<Map<String, Object>> mFields = object.getObject("fields", new TypeReference<List<Map<String, Object>>>() {
+        });
         Map<String, String> fields = mFields.stream().filter(Objects::nonNull).filter(t -> t.get("label") != null).filter(t -> StrUtils.isFloat(t.get("value"))).collect(Collectors.toMap(t -> String.valueOf(t.get("label")), t -> String.valueOf(t.get("value")), (v1, v2) -> v1));
         // 变价
         if ("0".equals(type)) {

@@ -17,5 +17,5 @@ ALTER TABLE `sys_role` ADD CONSTRAINT sys_role_key_un UNIQUE KEY (`role_key`);
 ALTER TABLE `sys_role` ADD KEY `sys_role_id_index` (`role_id`,`dept_id`);
 -- 计划任务
 ALTER TABLE `ept_jobs` CHANGE `status` `status` char(1) NULL DEFAULT '1' COMMENT '状态(0启用 1停用)';
-ALTER TABLE `ept_jobs` ADD `zone_time` varchar(20) DEFAULT '' COMMENT '时区' AFTER `details`;
-ALTER TABLE `ept_jobs` ADD `exec_state` char(1) DEFAULT '0' COMMENT '执行状态（0:待执行 1:已执行 2:已终止 3:已过期 4:已丢弃）' AFTER `zone_time`;
+ALTER TABLE `ept_jobs` ADD `time_zone` varchar(20) DEFAULT '' COMMENT '时区' AFTER `details`;
+ALTER TABLE `ept_jobs` ADD `exec_state` char(1) DEFAULT '0' COMMENT '执行状态（0:待执行 1:已执行 2:已终止 3:已过期 4:已丢弃）' AFTER `time_zone`;

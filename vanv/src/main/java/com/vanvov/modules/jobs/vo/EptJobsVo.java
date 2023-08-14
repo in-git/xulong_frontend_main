@@ -79,7 +79,7 @@ public class EptJobsVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("时区")
     @ExcelProperty("时区")
-    private String zoneTime;
+    private String timeZone;
 
     /**
      * 执行状态（0:待执行 1:已执行 2:已终止 3:已过期 4:已丢弃）
