@@ -192,6 +192,7 @@ public class SuccessHandlerAspect {
                     }
                 }
                 if (field.isAnnotationPresent(ResourceURL.class)) {
+                    field.setAccessible(true);
                     String string = (String) field.get(args[0]);
                     if (string == null) continue;
                     if (string.length() == 0 || "#".equals(string)) {
