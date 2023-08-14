@@ -26,7 +26,7 @@ public class EptFontsServiceImpl extends ServiceImpl<EptFontsMapper, EptFonts> i
      *
      * @param vo 查询条件
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public IPage<EptFontsVo> mListPage(EptFontsVo vo) {
         IPage<EptFontsVo> page = new Page<>();
@@ -42,7 +42,7 @@ public class EptFontsServiceImpl extends ServiceImpl<EptFontsMapper, EptFonts> i
     /**
      * @param vo 查询条件
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public List<EptFontsVo> mList(EptFontsVo vo) {
         if (vo == null) new EptFontsVo();

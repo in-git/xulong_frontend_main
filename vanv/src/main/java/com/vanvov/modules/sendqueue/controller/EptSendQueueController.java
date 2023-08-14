@@ -73,7 +73,7 @@ public class EptSendQueueController {
     /**
      * 新增下发队列
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @ApiOperation("新增下发队列")
     @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:add')")
     @PostMapping

@@ -1,6 +1,6 @@
 package com.vanvov.common.utils;
 
-import com.vanvov.common.core.domain.model.LoginUser;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
 import org.springframework.context.MessageSource;

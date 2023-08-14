@@ -51,7 +51,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
      *
      * @param vo 查询条件
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public IPage<EptTemplateVo> mListPage(EptTemplateVo vo) {
         IPage<EptTemplateVo> page = new Page<>();
@@ -67,7 +67,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     /**
      * @param vo 查询条件
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public List<EptTemplateVo> mList(EptTemplateVo vo) {
         if (vo == null) new EptTemplateVo();
@@ -80,7 +80,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
      * @param vo 多门店参数
      * @param jo 模板数据
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public EptTemplate saveTemplate(EptTemplateVo vo, JSONObject jo, Boolean immediately) {
         EptTemplateJson value = jo.toJavaObject(EptTemplateJson.class);
@@ -145,13 +145,9 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         return iPage == null ? page : iPage;
     }
 
-    @GenParamValue(scope = true)
     @Override
-    public long copyTemplate(EptTemplateVo vo, Serializable... id) {
+    public int invokeCopyTemplate(List<EptTemplate> templates, Long deptId) {
         int count = 0;
-        if (id == null || id.length == 0) return count;
-
-        List<EptTemplate> templates = lambdaQuery().select(EptTemplate::getTemplateData).eq(id.length == 1, EptTemplate::getTemplateId, id[0]).in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id)).list();
         if (templates.size() > 0) {
             for (EptTemplate eptTemplate : templates) {
                 String t = eptTemplate.getTemplateData();
@@ -165,11 +161,11 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
                 EptTemplate template = new EptTemplate();
                 template.setTemplateId(tid);
-                template.setDeptId(vo.getDeptId());
+                template.setDeptId(deptId);
                 template.setScale(canvas.getScale());
                 template.setTemplateName(canvas.getName());
                 template.setTemplateColor(Optional.ofNullable(canvas.getDeviceColor()).orElse("黑白红"));
-                template.setTemplateId(Long.valueOf(canvas.getResolutionId()));
+                template.setResolutionId(Long.valueOf(canvas.getResolutionId()));
                 template.setTemplateData(object.toJSONString());
                 //TODO 生成预览,移除前缀
                 String picture = iModuleService.render(object.toJavaObject(EptTemplateJson.class), t1 -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t1, VanvConfig.getProfile()));
@@ -183,5 +179,14 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             return count;
         }
         return count;
+    }
+
+    @GenParamValue
+    @Override
+    public long copyTemplate(EptTemplateVo vo, Serializable... id) {
+        int count = 0;
+        if (id == null || id.length == 0) return count;
+        List<EptTemplate> templates = lambdaQuery().select(EptTemplate::getTemplateData).eq(id.length == 1, EptTemplate::getTemplateId, id[0]).in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id)).list();
+        return invokeCopyTemplate(templates, vo.getDeptId());
     }
 }

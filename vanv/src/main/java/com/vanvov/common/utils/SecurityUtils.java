@@ -1,6 +1,6 @@
 package com.vanvov.common.utils;
 
-import com.vanvov.common.core.domain.model.LoginUser;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -78,15 +78,5 @@ public class SecurityUtils {
     public static boolean matchesPassword(String rawPassword, String encodedPassword) {
         BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
         return passwordEncoder.matches(rawPassword, encodedPassword);
-    }
-
-    /**
-     * 是否为管理员
-     *
-     * @param userId 用户ID
-     * @return 结果
-     */
-    public static boolean isAdmin(Long userId) {
-        return userId != null && 1L == userId;
     }
 }

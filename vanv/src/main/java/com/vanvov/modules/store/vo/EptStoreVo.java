@@ -48,7 +48,6 @@ public class EptStoreVo extends PramsVo implements Serializable {
      * 总店ID
      */
     @ApiModelProperty("总店ID")
-    @FieldExecuteAttr
     @ExcelProperty(value = "总店ID", converter = CustomLongConverter.class)
     private Long parentId;
 
@@ -64,7 +63,6 @@ public class EptStoreVo extends PramsVo implements Serializable {
      * 门店管理者
      */
     @ApiModelProperty("门店管理者")
-    @FieldExecuteAttr
     @ExcelProperty("门店管理者")
     private String storeManager;
 
@@ -72,7 +70,6 @@ public class EptStoreVo extends PramsVo implements Serializable {
      * 联系电话
      */
     @ApiModelProperty("联系电话")
-    @FieldExecuteAttr
     @ExcelProperty("联系电话")
     private String telephone;
 
@@ -104,7 +101,6 @@ public class EptStoreVo extends PramsVo implements Serializable {
      * 自定义参数
      */
     @ApiModelProperty("自定义参数")
-    @FieldExecuteAttr
     @ExcelProperty("自定义参数")
     private String details;
 
@@ -112,7 +108,6 @@ public class EptStoreVo extends PramsVo implements Serializable {
      * 门店设备数
      */
     @ApiModelProperty("门店设备数")
-    @FieldExecuteAttr
     @ExcelProperty("门店设备数")
     private Integer equipmentCount;
 
@@ -146,7 +141,6 @@ public class EptStoreVo extends PramsVo implements Serializable {
      */
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ApiModelProperty("密码")
-    @FieldExecuteAttr
     @ExcelIgnore
     private String password;
 

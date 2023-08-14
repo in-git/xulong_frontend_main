@@ -1,14 +1,12 @@
-package com.vanvov.common.core.domain;
+package com.vanvov.system.vo;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.vanvov.common.core.domain.entity.SysMenu;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * TreeSelect树结构实体类
@@ -35,9 +33,8 @@ public class TreeSelect implements Serializable {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private List<TreeSelect> children;
 
-    public TreeSelect(SysMenu menu) {
-        this.id = menu.getMenuId();
-        this.label = menu.getMenuName();
-        this.children = menu.getChildren().stream().map(TreeSelect::new).collect(Collectors.toList());
+    public TreeSelect(SysMenuVo vo) {
+        this.id = vo.getMenuId();
+        this.label = vo.getMenuName();
     }
 }

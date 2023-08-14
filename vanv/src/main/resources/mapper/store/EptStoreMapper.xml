@@ -15,9 +15,8 @@
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
 
-        <association property="user"
-                     javaType="java.util.HashMap"
-                     select="com.vanvov.system.mapper.SysUserMapper.selectUserTopDept"
+        <association property="user" javaType="java.util.HashMap"
+                     select="com.vanvov.system.mapper.SysUserMapper.selectUserByDept"
                      column="deptId=id"/>
     </resultMap>
     <!-- 列表字段 -->
@@ -32,7 +31,6 @@
         <include refid="EptStore_Column_List"/>
         from ept_store
         <where>
-
             <if test="ew.id != 0">
                 and id in (select id from ept_store where parent_id = #{ew.id})
             </if>
@@ -44,7 +42,6 @@
             <if test="ew.storeManager != null  and ew.storeManager != ''">
                 and store_manager like concat('%', #{ew.storeManager}, '%')
             </if>
-
         </where>
         <if test="ew.orderByColumn!=null">
             order by ${ew.orderByColumn}

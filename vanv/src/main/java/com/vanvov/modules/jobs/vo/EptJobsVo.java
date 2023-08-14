@@ -29,7 +29,6 @@ import java.time.LocalTime;
 @Data
 @ApiModel("计划任务视图对象")
 public class EptJobsVo extends PramsVo implements Serializable {
-
     private static final long serialVersionUID = 1L;
 
     /**
@@ -51,7 +50,6 @@ public class EptJobsVo extends PramsVo implements Serializable {
      * 计划类型(0单次 1每天 2自定义日期 3星期)
      */
     @ApiModelProperty("计划类型(0单次 1每天 2自定义日期 3星期)")
-    @FieldExecuteAttr
     @ExcelProperty("计划类型(0单次 1每天 2自定义日期 3星期)")
     private String type;
 
@@ -59,7 +57,6 @@ public class EptJobsVo extends PramsVo implements Serializable {
      * 开始时间
      */
     @ApiModelProperty("开始时间")
-    @FieldExecuteAttr
     @ExcelProperty(value = "开始时间", converter = CustomLocalTimeConverter.class)
     private LocalTime start;
 
@@ -67,7 +64,6 @@ public class EptJobsVo extends PramsVo implements Serializable {
      * 结束时间
      */
     @ApiModelProperty("结束时间")
-    @FieldExecuteAttr
     @ExcelProperty(value = "结束时间", converter = CustomLocalTimeConverter.class)
     private LocalTime stop;
 
@@ -75,16 +71,28 @@ public class EptJobsVo extends PramsVo implements Serializable {
      * 自定义参数
      */
     @ApiModelProperty("自定义参数")
-    @FieldExecuteAttr
     @ExcelProperty("自定义参数")
     private String details;
 
     /**
-     * 状态(0生效 1停用)
+     * 时区
      */
-    @ApiModelProperty("状态(0生效 1停用)")
-    @FieldExecuteAttr
-    @ExcelProperty("状态(0生效 1停用)")
+    @ApiModelProperty("时区")
+    @ExcelProperty("时区")
+    private String zoneTime;
+
+    /**
+     * 执行状态（0:待执行 1:已执行 2:已终止 3:已过期 4:已丢弃）
+     */
+    @ApiModelProperty("执行状态")
+    @FieldExecuteAttr(1)
+    @ExcelProperty("执行状态")
+    private String execState;
+    /**
+     * 时区
+     */
+    @ApiModelProperty("状态(0启用 1停用)")
+    @ExcelProperty("状态(0启用 1停用)")
     private String status;
 
     /**
@@ -94,5 +102,4 @@ public class EptJobsVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(required = "sunlux.dept.id.empty")
     @ExcelProperty(value = "门店ID", converter = CustomLongConverter.class)
     private Long deptId;
-
 }

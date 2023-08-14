@@ -1,9 +1,9 @@
 package com.vanvov.modules.goods.goods.service;
 
-import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
+import com.vanvov.system.domain.SysUser;
 
 import java.io.IOException;
 import java.util.List;

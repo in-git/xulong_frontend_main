@@ -4,7 +4,6 @@ import cn.hutool.core.img.ImgUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
@@ -27,6 +26,7 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
+import com.vanvov.system.domain.SysUser;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -135,7 +135,7 @@ public class EptPriceTagController {
      * 新增价签
      */
     @ResourceURL
-    @GenParamValue(scope = true)
+    @GenParamValue
     @ApiOperation("新增价签")
     @PreAuthorize("@ss.hasPermi('priceTag:priceTag:add')")
     @PostMapping

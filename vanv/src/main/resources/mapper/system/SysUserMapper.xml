@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
-        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vanvov.system.mapper.SysUserMapper">
 
-    <resultMap type="SysUser" id="SysUserResult">
+    <resultMap id="VoResultMap" type="com.vanvov.system.vo.SysUserVo">
         <id property="userId" column="user_id"/>
         <result property="userName" column="user_name"/>
         <result property="password" column="password"/>
@@ -22,32 +20,19 @@
         <result property="createTime" column="create_time"/>
         <result property="updateBy" column="update_by"/>
         <result property="updateTime" column="update_time"/>
-
-        <collection property="roles" javaType="java.util.List" resultMap="RoleResult"/>
-
     </resultMap>
 
-    <resultMap id="RoleResult" type="SysRole">
-        <id property="roleId" column="role_id"/>
-        <result property="roleName" column="role_name"/>
-        <result property="roleKey" column="role_key"/>
-        <result property="roleSort" column="role_sort"/>
-        <result property="dataScope" column="data_scope"/>
-        <result property="status" column="role_status"/>
-    </resultMap>
-
-    <sql id="selectSysUserVo">
+    <sql id="SysUser_Column_List">
         user_id
         ,user_name,password,nick_name,email,telephone,sex,avatar,lang,status,dept_id,login_ip,login_date,create_by,create_time,update_by,update_time
     </sql>
 
-    <select id="selectUserList" parameterType="SysUser" resultMap="SysUserResult">
+    <select id="mListPage" resultMap="VoResultMap">
         SELECT
-        <include refid="selectSysUserVo"/>
-        FROM
-        sys_user
+        <include refid="SysUser_Column_List"/>
+        FROM sys_user
         <where>
-            user_id != 1 AND dept_id = 0
+            user_id != 1
             <if test="ew.userName != null and ew.userName != ''">
                 AND (user_name LIKE concat('%', #{ew.userName}, '%') OR
                 telephone LIKE concat('%', #{ew.userName}, '%') )
@@ -58,50 +43,27 @@
             <if test="ew.telephone != null and ew.telephone != ''">
                 AND telephone LIKE concat('%', #{ew.telephone}, '%')
             </if>
-            <if test="ew.params.beginTime != null and ew.params.beginTime != ''">
-                AND date_format(create_time,'%y%m%d') &gt;= date_format(#{ew.params.beginTime},'%y%m%d')
+            <if test="ew.deptId != 0">
+                and dept_id in (select id from ept_store where id = #{ew.deptId} or parent_id = #{ew.deptId})
             </if>
-            <if test="ew.params.endTime != null and ew.params.endTime != ''">
-                AND date_format(create_time,'%y%m%d') &lt;= date_format(#{ew.params.endTime},'%y%m%d')
-            </if>
+            <!--<choose>
+                <when test="ew.deptId == null">
+                    and dept_id = 0
+                </when>
+                <otherwise>
+                    and dept_id = #{ew.deptId}
+                </otherwise>
+            </choose>-->
         </where>
-    </select>
-
-    <sql id="selectUserVo">
-        SELECT u.user_id,
-        u.dept_id,
-        u.user_name,
-        u.password,
-        u.nick_name,
-        u.email,
-        u.avatar,
-        u.lang,
-        u.telephone,
-        u.sex,
-        u.status,
-        u.login_ip,
-        u.login_date,
-        u.create_by,
-        u.create_time,
-        r.role_id,
-        r.role_name,
-        r.role_key,
-        r.role_sort,
-        r.data_scope,
-        r.status AS role_status
-        FROM sys_user u
-        LEFT JOIN sys_user_role oN u.user_id = sys_user_role.user_id
-        LEFT JOIN sys_role r ON r.role_id = sys_user_role.role_id
-    </sql>
-
-    <select id="selectUserByUserName" parameterType="String" resultMap="SysUserResult">
-        <include refid="selectUserVo"/>
-        where user_name = #{userName}
-    </select>
-
-    <select id="selectUserById" parameterType="Long" resultMap="SysUserResult">
-        <include refid="selectUserVo"/>
-        where u.user_id = #{userId}
+        <choose>
+            <when test="ew.orderByColumn!=null">
+                order by ${ew.orderByColumn}
+                <if test="ew.isAsc =='desc'">desc</if>
+            </when>
+            <otherwise>
+                order by user_id asc
+            </otherwise>
+        </choose>
     </select>
 
     <resultMap id="SysUserHashMap" type="java.util.HashMap">
@@ -109,10 +71,9 @@
         <result property="userName" column="user_name"/>
     </resultMap>
 
-    <select id="selectUserTopDept" resultMap="SysUserHashMap">
+    <select id="selectUserByDept" resultMap="SysUserHashMap">
         select user_id, user_name
         from sys_user
-        where dept_id = #{deptId} limit 1
+        where dept_id = #{deptId} order by user_id asc limit 1
     </select>
-
 </mapper>

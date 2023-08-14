@@ -74,7 +74,7 @@ public class EptGoodsFieldController {
     /**
      * 新增商品字段
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @ApiOperation("新增商品字段")
     @PreAuthorize("@ss.hasPermi('goods:field:add')")
     @PostMapping
@@ -149,7 +149,7 @@ public class EptGoodsFieldController {
      * @param vo 字段信息
      */
     @Deprecated
-    @GenParamValue(scope = true)
+    @GenParamValue
     @ApiOperation("验证字段代码唯一")
     @PreAuthorize("@ss.hasPermi('goods:field:edit')")
     @GetMapping("/verifyFieldCode")

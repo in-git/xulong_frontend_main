@@ -51,7 +51,6 @@ public class EptFontsVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("路径")
     @ResourceURL
-    @FieldExecuteAttr
     @ExcelProperty("路径")
     private String path;
 
@@ -59,7 +58,6 @@ public class EptFontsVo extends PramsVo implements Serializable {
      * 状态(0有效 1无效)
      */
     @ApiModelProperty("状态(0有效 1无效)")
-    @FieldExecuteAttr
     @ExcelProperty("状态(0有效 1无效)")
     private String status;
 

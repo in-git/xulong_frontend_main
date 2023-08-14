@@ -1,4 +1,4 @@
-package com.vanvov.system.domain.vo;
+package com.vanvov.system.vo;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -30,8 +30,7 @@ public class MetaVo {
     private boolean noCache;
 
     public MetaVo(String title, String icon) {
-        this.title = title;
-        this.icon = icon;
+        this(title, icon, false);
     }
 
     public MetaVo(String title, String icon, boolean noCache) {

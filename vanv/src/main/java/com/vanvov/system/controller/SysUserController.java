@@ -1,14 +1,13 @@
 package com.vanvov.system.controller;
 
-import cn.hutool.core.lang.Validator;
-import com.vanvov.common.constant.UserConstants;
-import com.vanvov.common.core.domain.entity.SysRole;
-import com.vanvov.common.core.domain.entity.SysUser;
-import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.SecurityUtils;
+import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.system.domain.SysRole;
+import com.vanvov.system.domain.SysUser;
 import com.vanvov.system.service.ISysRoleService;
 import com.vanvov.system.service.ISysUserService;
+import com.vanvov.system.vo.SysUserVo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -16,8 +15,8 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -35,11 +34,12 @@ public class SysUserController {
     /**
      * 获取用户列表
      */
+    @GenParamValue
     @SuccessHandle(2)
     @PreAuthorize("@ss.hasPermi('system:user:list')")
     @GetMapping("/list")
-    public Object list(SysUser user) {
-        return userService.selectPageUserList(user);
+    public Object list(SysUserVo user) {
+        return userService.mListPage(user);
     }
 
     /**
@@ -50,11 +50,12 @@ public class SysUserController {
     @GetMapping(value = {"/", "/{userId}"})
     public Object getInfo(@PathVariable(value = "userId", required = false) Long userId) {
         Map<String, Object> ajax = new HashMap<>();
-        List<SysRole> roles = roleService.selectRoleAll();
-        ajax.put("roles", SysUser.isAdmin(userId) ? roles : roles.stream().filter(r -> !r.isAdmin()).collect(Collectors.toList()));
-        if (Validator.isNotNull(userId)) {
-            ajax.put("user", userService.selectUserById(userId));
-            ajax.put("roleIds", roleService.selectRoleListByUserId(userId));
+        SysUser sysUser = userService.getById(userId);
+        ajax.put("user", sysUser);
+        if (sysUser.getUserId() != null) {
+            Set<SysRole> roles = roleService.selectRolesByUserId(userId, stream -> stream.collect(Collectors.toSet()));
+            ajax.put("roles", roles);
+            ajax.put("roleIds", roles.stream().map(SysRole::getRoleId).collect(Collectors.toSet()));
         }
         return ajax;
     }
@@ -62,19 +63,14 @@ public class SysUserController {
     /**
      * 新增用户
      */
+    @GenParamValue
     @SuccessHandle
     @PreAuthorize("@ss.hasPermi('system:user:add')")
     @PostMapping
-    public Object add(@Validated @RequestBody SysUser user) {
-        if (UserConstants.NOT_UNIQUE.equals(userService.checkUserNameUnique(user.getUserName()))) {
-            throw new CustomI18nException("user.account.repeat", user.getUserName());
-        }
-        if (Validator.isNotEmpty(user.getTelephone()) && UserConstants.NOT_UNIQUE.equals(userService.checkPhoneUnique(user))) {
-            throw new CustomI18nException("user.phone.repeat", user.getTelephone());
-        }
-        if (Validator.isNotEmpty(user.getEmail()) && UserConstants.NOT_UNIQUE.equals(userService.checkEmailUnique(user))) {
-            throw new CustomI18nException("user.email.repeat", user.getEmail());
-        }
+    public Object add(@Validated @RequestBody SysUserVo user) {
+        userService.checkUserNameUnique(user);
+        userService.checkPhoneEmailUnique(user);
+
         user.setCreateBy(SecurityUtils.getUsername());
         user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
         user.setRoleIds(new Long[]{2L});
@@ -87,14 +83,9 @@ public class SysUserController {
     @SuccessHandle
     @PreAuthorize("@ss.hasPermi('system:user:edit')")
     @PutMapping
-    public Object edit(@Validated @RequestBody SysUser user) {
+    public Object edit(@Validated @RequestBody SysUserVo user) {
         userService.checkUserAllowed(user);
-        if (Validator.isNotEmpty(user.getTelephone()) && UserConstants.NOT_UNIQUE.equals(userService.checkPhoneUnique(user))) {
-            throw new CustomI18nException("user.phone.repeat", user.getTelephone());
-        }
-        if (Validator.isNotEmpty(user.getEmail()) && UserConstants.NOT_UNIQUE.equals(userService.checkEmailUnique(user))) {
-            throw new CustomI18nException("user.email.repeat", user.getEmail());
-        }
+        userService.checkPhoneEmailUnique(user);
         user.setUpdateBy(SecurityUtils.getUsername());
         return userService.updateUser(user);
     }
@@ -115,11 +106,13 @@ public class SysUserController {
     @SuccessHandle
     @PreAuthorize("@ss.hasPermi('system:user:resetPwd')")
     @PutMapping("/resetPwd")
-    public Object resetPwd(@RequestBody SysUser user) {
-        userService.checkUserAllowed(user);
-        user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
-        user.setUpdateBy(SecurityUtils.getUsername());
-        return userService.resetPwd(user);
+    public Object resetPassword(@RequestBody SysUser user) {
+        Long userId = user.getUserId();
+        userService.checkUserAllowed(new SysUserVo(userId));
+
+        String password = SecurityUtils.encryptPassword(user.getPassword());
+        String username = SecurityUtils.getUsername();
+        return userService.lambdaUpdate().set(SysUser::getPassword, password).set(SysUser::getUpdateBy, username).eq(SysUser::getUserId, userId).update();
     }
 
     /**
@@ -129,8 +122,11 @@ public class SysUserController {
     @PreAuthorize("@ss.hasPermi('system:user:edit')")
     @PutMapping("/changeStatus")
     public Object changeStatus(@RequestBody SysUser user) {
-        userService.checkUserAllowed(user);
-        user.setUpdateBy(SecurityUtils.getUsername());
-        return userService.updateUserStatus(user);
+        Long userId = user.getUserId();
+        userService.checkUserAllowed(new SysUserVo(userId));
+
+        String status = user.getStatus();
+        String username = SecurityUtils.getUsername();
+        return userService.lambdaUpdate().set(SysUser::getStatus, status).set(SysUser::getUpdateBy, username).eq(SysUser::getUserId, userId).update();
     }
 }

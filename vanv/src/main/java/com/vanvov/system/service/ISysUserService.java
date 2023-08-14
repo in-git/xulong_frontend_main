@@ -1,138 +1,54 @@
 package com.vanvov.system.service;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.service.IService;
-import com.vanvov.common.core.domain.entity.SysUser;
+import com.vanvov.modules.common.service.ICommonService;
+import com.vanvov.system.domain.SysUser;
+import com.vanvov.system.vo.SysUserVo;
 
 /**
  * 用户 业务层
  *
  * @author vanv
  */
-public interface ISysUserService extends IService<SysUser> {
-
-    IPage<SysUser> selectPageUserList(SysUser user);
-
-    /**
-     * 通过用户名查询用户
-     *
-     * @param userName 用户名
-     * @return 用户对象信息
-     */
-    SysUser selectUserByUserName(String userName);
-
-    /**
-     * 通过用户ID查询用户
-     *
-     * @param userId 用户ID
-     * @return 用户对象信息
-     */
-    SysUser selectUserById(Long userId);
-
-    /**
-     * 根据用户ID查询用户所属角色组
-     *
-     * @param userName 用户名
-     * @return 结果
-     */
-    String selectUserRoleGroup(String userName);
-
-
+public interface ISysUserService extends ICommonService<SysUser, SysUserVo> {
     /**
      * 校验用户名称是否唯一
      *
-     * @param userName 用户名称
-     * @return 结果
+     * @param vo 用户
      */
-    String checkUserNameUnique(String userName);
+    void checkUserNameUnique(SysUserVo vo);
 
     /**
-     * 校验手机号码是否唯一
+     * 校验号码/邮箱是否唯一
      *
-     * @param user 用户信息
-     * @return 结果
+     * @param vo 用户
      */
-    String checkPhoneUnique(SysUser user);
-
-    /**
-     * 校验email是否唯一
-     *
-     * @param user 用户信息
-     * @return 结果
-     */
-    String checkEmailUnique(SysUser user);
+    void checkPhoneEmailUnique(SysUserVo vo);
 
     /**
      * 校验用户是否允许操作
      *
-     * @param user 用户信息
+     * @param vo 用户
      */
-    void checkUserAllowed(SysUser user);
+    void checkUserAllowed(SysUserVo vo);
 
     /**
-     * 新增用户信息
+     * 新增用户
      *
-     * @param user 用户信息
-     * @return 结果
+     * @param vo 用户
      */
-    int insertUser(SysUser user);
+    SysUserVo insertUser(SysUserVo vo);
 
     /**
-     * 修改用户信息
+     * 修改用户
      *
-     * @param user 用户信息
-     * @return 结果
+     * @param vo 用户
      */
-    int updateUser(SysUser user);
+    SysUserVo updateUser(SysUserVo vo);
 
     /**
-     * 修改用户状态
-     *
-     * @param user 用户信息
-     * @return 结果
-     */
-    int updateUserStatus(SysUser user);
-
-    /**
-     * 修改用户基本信息
-     *
-     * @param user 用户信息
-     * @return 结果
-     */
-    int updateUserProfile(SysUser user);
-
-    /**
-     * 修改用户头像
-     *
-     * @param userName 用户名
-     * @param avatar   头像地址
-     * @return 结果
-     */
-    boolean updateUserAvatar(String userName, String avatar);
-
-    /**
-     * 重置用户密码
-     *
-     * @param user 用户信息
-     * @return 结果
-     */
-    int resetPwd(SysUser user);
-
-    /**
-     * 重置用户密码
-     *
-     * @param userName 用户名
-     * @param password 密码
-     * @return 结果
-     */
-    int resetUserPwd(String userName, String password);
-
-    /**
-     * 批量删除用户信息
+     * 批量删除用户
      *
      * @param userIds 需要删除的用户ID
-     * @return 结果
      */
     int deleteUserByIds(Long[] userIds);
-
 }

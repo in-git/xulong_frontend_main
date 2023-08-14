@@ -2,8 +2,7 @@ package com.vanvov.framework.web.service;
 
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
-import com.vanvov.common.core.domain.entity.SysUser;
-import com.vanvov.common.core.domain.model.LoginUser;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.exception.user.CaptchaException;
@@ -15,6 +14,7 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.ip.IpUtils;
 import com.vanvov.framework.config.properties.CaptchaProperties;
 import com.vanvov.framework.manager.factory.AsyncFactory;
+import com.vanvov.system.domain.SysUser;
 import com.vanvov.system.service.ISysUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -89,6 +89,6 @@ public class SysLoginService {
         user.setLoginIp(IpUtils.getIpAddr(ServletUtils.getRequest()));
         user.setLoginDate(DateUtils.getNowDate());
         user.setUpdateBy(user.getUserName());
-        userService.updateUserProfile(user);
+        userService.updateById(user);
     }
 }

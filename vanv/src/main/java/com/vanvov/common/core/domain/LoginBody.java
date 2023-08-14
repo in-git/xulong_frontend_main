@@ -1,4 +1,4 @@
-package com.vanvov.common.core.domain.model;
+package com.vanvov.common.core.domain;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;

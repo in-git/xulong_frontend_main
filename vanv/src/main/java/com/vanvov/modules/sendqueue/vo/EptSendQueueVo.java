@@ -43,7 +43,6 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      * 价签code
      */
     @ApiModelProperty("价签code")
-    @FieldExecuteAttr
     private String tagCode;
 
     /**
@@ -57,21 +56,18 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      * 商品名称
      */
     @ApiModelProperty("商品名称")
-    @FieldExecuteAttr
     private String goodsName;
 
     /**
      * 条形码
      */
     @ApiModelProperty("条形码")
-    @FieldExecuteAttr
     private String barCode;
 
     /**
      * 零售价
      */
     @ApiModelProperty("零售价")
-    @FieldExecuteAttr
     @NumberFormat("##.##")
     private BigDecimal retailPrice;
 
@@ -79,21 +75,18 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      * 基站编号
      */
     @ApiModelProperty("基站编号")
-    @FieldExecuteAttr
     private String stationNum;
 
     /**
      * 下发时间
      */
     @ApiModelProperty("下发时间")
-    @FieldExecuteAttr
     private Date sendTime;
 
     /**
      * 完成时间
      */
     @ApiModelProperty("完成时间")
-    @FieldExecuteAttr
     private Date doneTime;
 
     /**
@@ -107,14 +100,12 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      * 刷新状态(1待更新 2更新中 3已更新 4已过期)
      */
     @ApiModelProperty("刷新状态(1待更新 2更新中 3已更新 4已过期)")
-    @FieldExecuteAttr
     private String status;
 
     /**
      * 触发类型(0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发)
      */
     @ApiModelProperty("触发类型(0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发)")
-    @FieldExecuteAttr
     private String triggerType;
     /**
      * 重试次数

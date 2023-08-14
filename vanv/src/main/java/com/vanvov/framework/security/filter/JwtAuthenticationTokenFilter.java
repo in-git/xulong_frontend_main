@@ -1,7 +1,7 @@
 package com.vanvov.framework.security.filter;
 
 import cn.hutool.core.lang.Validator;
-import com.vanvov.common.core.domain.model.LoginUser;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.framework.web.service.TokenService;
 import lombok.RequiredArgsConstructor;

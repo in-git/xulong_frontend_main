@@ -26,7 +26,7 @@ public class EptJobsServiceImpl extends ServiceImpl<EptJobsMapper, EptJobs> impl
      *
      * @param vo 查询条件
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public IPage<EptJobsVo> mListPage(EptJobsVo vo) {
         IPage<EptJobsVo> page = new Page<>();
@@ -42,7 +42,7 @@ public class EptJobsServiceImpl extends ServiceImpl<EptJobsMapper, EptJobs> impl
     /**
      * @param vo 查询条件
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public List<EptJobsVo> mList(EptJobsVo vo) {
         if (vo == null) new EptJobsVo();

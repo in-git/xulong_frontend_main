@@ -98,6 +98,9 @@
                             <if test="ew.mType.contains('3'.toString())">
                                 or tag_code like concat('%', #{ew.keyword}, '%')
                             </if>
+                            <if test="ew.mType.contains('4'.toString())">
+                                or location like concat('%', #{ew.keyword}, '%')
+                            </if>
                         </trim>
                         )
                     </when>

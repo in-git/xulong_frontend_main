@@ -7,7 +7,6 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.vanvov.common.core.domain.entity.SysUser;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
@@ -26,6 +25,7 @@ import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,7 +56,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
      *
      * @param vo 查询条件
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public IPage<EptGoodsVo> mListPage(EptGoodsVo vo) {
         IPage<EptGoodsVo> page = new Page<>();
@@ -72,7 +72,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     /**
      * @param vo 查询条件
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public List<EptGoodsVo> mList(EptGoodsVo vo) {
         if (vo == null) new EptGoodsVo();
@@ -285,7 +285,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         });
     }
 
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public Map<String, Object> saasGoodsList(EptGoodsVo vo, List<EptGoodsVo> list) {
         Map<String, Object> res = new HashMap<>();
@@ -346,7 +346,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         return res;
     }
 
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public Map<String, Object> saasGoodsPriceList(EptGoodsVo vo, List<EptGoodsVo> list) {
         Map<String, Object> res = new HashMap<>();

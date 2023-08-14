@@ -1,6 +1,6 @@
 package com.vanvov.system.service;
 
-import com.vanvov.common.core.domain.model.LoginUser;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.system.domain.SysUserOnline;
 
 /**

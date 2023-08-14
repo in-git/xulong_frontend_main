@@ -28,7 +28,7 @@ public class EptGoodsFieldServiceImpl extends ServiceImpl<EptGoodsFieldMapper, E
      *
      * @param vo 查询条件
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public IPage<EptGoodsFieldVo> mListPage(EptGoodsFieldVo vo) {
         IPage<EptGoodsFieldVo> page = new Page<>();
@@ -44,7 +44,7 @@ public class EptGoodsFieldServiceImpl extends ServiceImpl<EptGoodsFieldMapper, E
     /**
      * @param vo 查询条件
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public List<EptGoodsFieldVo> mList(EptGoodsFieldVo vo) {
         if (vo == null) new EptGoodsFieldVo();

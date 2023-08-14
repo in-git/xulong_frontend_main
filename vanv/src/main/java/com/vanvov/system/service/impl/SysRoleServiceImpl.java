@@ -1,29 +1,29 @@
 package com.vanvov.system.service.impl;
 
-import cn.hutool.core.lang.Validator;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.vanvov.common.annotation.DataScope;
-import com.vanvov.common.constant.UserConstants;
-import com.vanvov.common.core.domain.entity.SysRole;
-import com.vanvov.common.exception.CustomTipsException;
-import com.vanvov.common.utils.PageUtils;
-import com.vanvov.common.utils.spring.SpringUtils;
-import com.vanvov.system.domain.SysRoleDept;
+import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.SecurityUtils;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.system.domain.SysRole;
 import com.vanvov.system.domain.SysRoleMenu;
 import com.vanvov.system.domain.SysUserRole;
-import com.vanvov.system.mapper.SysRoleDeptMapper;
 import com.vanvov.system.mapper.SysRoleMapper;
 import com.vanvov.system.mapper.SysRoleMenuMapper;
 import com.vanvov.system.mapper.SysUserRoleMapper;
 import com.vanvov.system.service.ISysRoleService;
+import com.vanvov.system.vo.SysRoleVo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.validation.constraints.NotNull;
 import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Stream;
 
 /**
  * 角色 业务层处理
@@ -35,234 +35,119 @@ import java.util.*;
 public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> implements ISysRoleService {
     private final SysRoleMenuMapper roleMenuMapper;
     private final SysUserRoleMapper userRoleMapper;
-    private final SysRoleDeptMapper roleDeptMapper;
+
+    @GenParamValue
+    @Override
+    public IPage<SysRoleVo> mListPage(@NotNull SysRoleVo vo) {
+        IPage<SysRoleVo> page = new Page<>();
+        page.setCurrent(vo.getPageNum());
+        page.setSize(vo.getPageSize());
+        IPage<SysRoleVo> iPage = baseMapper.mListPage(page, vo);
+        return iPage == null ? page : iPage;
+    }
+
+    @GenParamValue
+    @Override
+    public List<SysRoleVo> mList(@NotNull SysRoleVo vo) {
+        List<SysRoleVo> list = baseMapper.mListPage(vo);
+        return list == null ? new ArrayList<>() : list;
+    }
 
     @Override
-    @DataScope(deptAlias = "d")
-    public IPage<SysRole> selectPageRoleList(SysRole role) {
-        return baseMapper.selectPageRoleList(PageUtils.buildPage(), role);
+    public <T> T selectRolesByUserId(Long userId, Function<Stream<SysRole>, T> func) {
+        if (userId == null) return func.apply(Stream.empty());
+
+        List<SysUserRole> roles = userRoleMapper.selectList(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getUserId, userId));
+        if (roles.size() == 0) return func.apply(Stream.empty());
+
+        Long[] roleIds = roles.stream().map(SysUserRole::getRoleId).distinct().toArray(Long[]::new);
+        LambdaQueryWrapper<SysRole> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(roleIds.length == 1, SysRole::getRoleId, roleIds[0]).in(roleIds.length > 1, SysRole::getRoleId, Arrays.asList(roleIds));
+        return func.apply(baseMapper.selectList(wrapper).stream().filter(Objects::nonNull));
     }
 
     /**
-     * 根据条件分页查询角色数据
+     * 校验角色名称与权限字符
      *
-     * @param role 角色信息
-     * @return 角色数据集合信息
+     * @param role 角色
+     * @param edit 编辑操作
      */
-    @Override
-    @DataScope(deptAlias = "d")
-    public List<SysRole> selectRoleList(SysRole role) {
-        return baseMapper.selectRoleList(role);
-    }
-
-    /**
-     * 根据用户ID查询权限
-     *
-     * @param userId 用户ID
-     * @return 权限列表
-     */
-    @Override
-    public Set<String> selectRolePermissionByUserId(Long userId) {
-        List<SysRole> perms = baseMapper.selectRolePermissionByUserId(userId);
-        Set<String> permsSet = new HashSet<>();
-        for (SysRole perm : perms) {
-            if (Validator.isNotNull(perm)) {
-                permsSet.addAll(Arrays.asList(perm.getRoleKey().trim().split(",")));
-            }
+    private void checkUnique(SysRoleVo role, boolean edit) {
+        if (edit && role.isAdmin()) {
+            throw new CustomI18nException("sys.admin.allow");
         }
-        return permsSet;
-    }
-
-    /**
-     * 查询所有角色
-     *
-     * @return 角色列表
-     */
-    @Override
-    public List<SysRole> selectRoleAll() {
-        return SpringUtils.getAopProxy(this).selectRoleList(new SysRole());
-    }
-
-    /**
-     * 根据用户ID获取角色选择框列表
-     *
-     * @param userId 用户ID
-     * @return 选中角色ID列表
-     */
-    @Override
-    public List<Long> selectRoleListByUserId(Long userId) {
-        return baseMapper.selectRoleListByUserId(userId);
-    }
-
-    /**
-     * 通过角色ID查询角色
-     *
-     * @param roleId 角色ID
-     * @return 角色对象信息
-     */
-    @Override
-    public SysRole selectRoleById(Long roleId) {
-        return getById(roleId);
-    }
-
-    /**
-     * 校验角色名称是否唯一
-     *
-     * @param role 角色信息
-     * @return 结果
-     */
-    @Override
-    public String checkRoleNameUnique(SysRole role) {
-        long roleId = Validator.isNull(role.getRoleId()) ? -1L : role.getRoleId();
-        SysRole info = getOne(new LambdaQueryWrapper<SysRole>().eq(SysRole::getRoleName, role.getRoleName()).last("limit 1"));
-        if (Validator.isNotNull(info) && info.getRoleId() != roleId) {
-            return UserConstants.NOT_UNIQUE;
+        long deptId = role.getDeptId() == null ? 0 : role.getDeptId();
+        LambdaQueryWrapper<SysRole> wrapper = new LambdaQueryWrapper<SysRole>().select(SysRole::getRoleName).ne(edit, SysRole::getRoleId, role.getRoleId()).eq(SysRole::getDeptId, deptId).eq(SysRole::getRoleName, role.getRoleName());
+        if (baseMapper.selectCount(wrapper) > 0) {
+            throw new CustomI18nException("role.name.repeat", role.getRoleName());
         }
-        return UserConstants.UNIQUE;
-    }
-
-    /**
-     * 校验角色权限是否唯一
-     *
-     * @param role 角色信息
-     * @return 结果
-     */
-    @Override
-    public String checkRoleKeyUnique(SysRole role) {
-        long roleId = Validator.isNull(role.getRoleId()) ? -1L : role.getRoleId();
-        SysRole info = getOne(new LambdaQueryWrapper<SysRole>().eq(SysRole::getRoleKey, role.getRoleKey()).last("limit 1"));
-        if (Validator.isNotNull(info) && info.getRoleId() != roleId) {
-            return UserConstants.NOT_UNIQUE;
-        }
-        return UserConstants.UNIQUE;
-    }
-
-    /**
-     * 校验角色是否允许操作
-     *
-     * @param role 角色信息
-     */
-    @Override
-    public void checkRoleAllowed(SysRole role) {
-        if (Validator.isNotNull(role.getRoleId()) && role.isAdmin()) {
-            throw new CustomTipsException("不允许操作超级管理员角色");
+        wrapper = new LambdaQueryWrapper<SysRole>().select(SysRole::getRoleKey).ne(edit, SysRole::getRoleId, role.getRoleId()).eq(SysRole::getDeptId, deptId).eq(SysRole::getRoleKey, role.getRoleKey());
+        if (baseMapper.selectCount(wrapper) > 0) {
+            throw new CustomI18nException("role.perms.repeat", role.getRoleKey());
         }
     }
 
     /**
-     * 通过角色ID查询角色使用数量
+     * 重置菜单
      *
-     * @param roleId 角色ID
-     * @return 结果
+     * @param role  角色
+     * @param clear 是否先清空
      */
-    @Override
-    public long countUserRoleByRoleId(Long roleId) {
-        return userRoleMapper.selectCount(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getRoleId, roleId));
+    private int resetRoleMenu(SysRoleVo role, boolean clear) {
+        final long roleId = role.getRoleId();
+        if (clear) {
+            LambdaQueryWrapper<SysRoleMenu> wrapper = new LambdaQueryWrapper<>();
+            wrapper.eq(SysRoleMenu::getRoleId, roleId);
+            roleMenuMapper.delete(wrapper);
+        }
+        Stream<Long> stream = Arrays.stream(Optional.ofNullable(role.getMenuIds()).orElse(new Long[0]));
+        SysRoleMenu[] menus = stream.filter(Objects::nonNull).map(t -> {
+            SysRoleMenu menu = new SysRoleMenu();
+            menu.setMenuId(t);
+            menu.setRoleId(roleId);
+            return menu;
+        }).toArray(SysRoleMenu[]::new);
+        int rows = 0;
+        for (SysRoleMenu menu : menus) {
+            rows += roleMenuMapper.insert(menu);
+        }
+        return rows;
     }
 
     /**
      * 新增保存角色信息
      *
      * @param role 角色信息
-     * @return 结果
      */
-    @Override
     @Transactional
-    public int insertRole(SysRole role) {
-        // 新增角色信息
-        baseMapper.insert(role);
-        return insertRoleMenu(role);
+    @GenParamValue
+    @Override
+    public void insertRole(@NotNull SysRoleVo role) {
+        checkUnique(role, false);
+        role.setCreateBy(SecurityUtils.getUsername());
+        if (!addVo(role, SysRole.class)) throw new CustomI18nException();
+
+        System.out.println(resetRoleMenu(role, false));
     }
 
     /**
      * 修改保存角色信息
      *
      * @param role 角色信息
-     * @return 结果
      */
-    @Override
     @Transactional
-    public int updateRole(SysRole role) {
-        // 修改角色信息
-        baseMapper.updateById(role);
-        // 删除角色与菜单关联
-        roleMenuMapper.delete(new LambdaQueryWrapper<SysRoleMenu>().eq(SysRoleMenu::getRoleId, role.getRoleId()));
-        return insertRoleMenu(role);
-    }
-
-    /**
-     * 修改角色状态
-     *
-     * @param role 角色信息
-     * @return 结果
-     */
+    @GenParamValue
     @Override
-    public int updateRoleStatus(SysRole role) {
-        return baseMapper.updateById(role);
+    public void updateRole(@NotNull SysRoleVo role) {
+        checkUnique(role, true);
+        role.setUpdateBy(SecurityUtils.getUsername());
+        role.setUpdateTime(new Date());
+        if (!editVo(role, SysRole.class)) {
+            throw new CustomI18nException();
+        }
+        System.out.println(resetRoleMenu(role, true));
     }
 
-    /**
-     * 修改数据权限信息
-     *
-     * @param role 角色信息
-     * @return 结果
-     */
-    @Override
-    @Transactional
-    public int authDataScope(SysRole role) {
-        // 修改角色信息
-        baseMapper.updateById(role);
-        // 删除角色与部门关联
-        roleDeptMapper.delete(new LambdaQueryWrapper<SysRoleDept>().eq(SysRoleDept::getRoleId, role.getRoleId()));
-        // 新增角色和部门信息（数据权限）
-        return insertRoleDept(role);
-    }
-
-    /**
-     * 新增角色菜单信息
-     *
-     * @param role 角色对象
-     */
-    public int insertRoleMenu(SysRole role) {
-        int rows = 1;
-        // 新增用户与角色管理
-        List<SysRoleMenu> list = new ArrayList<>();
-        for (Long menuId : role.getMenuIds()) {
-            SysRoleMenu rm = new SysRoleMenu();
-            rm.setRoleId(role.getRoleId());
-            rm.setMenuId(menuId);
-            list.add(rm);
-        }
-        if (list.size() > 0) {
-            for (SysRoleMenu sysRoleMenu : list) {
-                rows += roleMenuMapper.insert(sysRoleMenu);
-            }
-        }
-        return rows;
-    }
-
-    /**
-     * 新增角色部门信息(数据权限)
-     *
-     * @param role 角色对象
-     */
-    public int insertRoleDept(SysRole role) {
-        int rows = 1;
-        // 新增角色与部门（数据权限）管理
-        List<SysRoleDept> list = new ArrayList<>();
-        for (Long deptId : role.getDeptIds()) {
-            SysRoleDept rd = new SysRoleDept();
-            rd.setRoleId(role.getRoleId());
-            rd.setDeptId(deptId);
-            list.add(rd);
-        }
-        if (list.size() > 0) {
-            for (SysRoleDept sysRoleDept : list) {
-                rows += roleDeptMapper.insert(sysRoleDept);
-            }
-        }
-        return rows;
-    }
 
     /**
      * 批量删除角色信息
@@ -270,21 +155,23 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
      * @param roleIds 需要删除的角色ID
      * @return 结果
      */
-    @Override
     @Transactional
+    @Override
     public int deleteRoleByIds(Long[] roleIds) {
+        if (roleIds.length == 0) return 0;
+
+        if (Arrays.stream(roleIds).anyMatch(SysRoleVo::isAdmin)) {
+            throw new CustomI18nException("sys.admin.allow");
+        }
         for (Long roleId : roleIds) {
-            checkRoleAllowed(new SysRole(roleId));
-            SysRole role = selectRoleById(roleId);
-            if (countUserRoleByRoleId(roleId) > 0) {
-                throw new CustomTipsException(String.format("%1$s已分配,不能删除", role.getRoleName()));
+            LambdaQueryWrapper<SysUserRole> wrapper = new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getRoleId, roleId);
+            if (userRoleMapper.selectCount(wrapper) > 0) {
+                throw new CustomI18nException("role.in.use", Optional.ofNullable(getById(roleId)).map(SysRole::getRoleName).orElse("" + roleId));
             }
         }
-        List<Long> ids = Arrays.asList(roleIds);
-        // 删除角色与菜单关联
-        roleMenuMapper.delete(new LambdaQueryWrapper<SysRoleMenu>().in(SysRoleMenu::getRoleId, ids));
-        // 删除角色与部门关联
-        roleDeptMapper.delete(new LambdaQueryWrapper<SysRoleDept>().in(SysRoleDept::getRoleId, ids));
-        return baseMapper.deleteBatchIds(ids);
+        // 删除菜单关联
+        roleMenuMapper.delete(new LambdaQueryWrapper<SysRoleMenu>().in(SysRoleMenu::getRoleId, Arrays.asList(roleIds)));
+        // 删除角色
+        return baseMapper.deleteBatchIds(Arrays.asList(roleIds));
     }
 }

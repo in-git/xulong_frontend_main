@@ -53,7 +53,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 商品名称
      */
-    @FieldExecuteAttr
     @ExcelProperty("商品名称")
     private String goodsName;
 
@@ -61,14 +60,12 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 条形码
      */
     @Pattern(regexp = "^\\d{0,32}", message = "goods.input.barcode.regex")
-    @FieldExecuteAttr
     @ExcelProperty("条形码")
     private String barCode;
 
     /**
      * 计价单位
      */
-    @FieldExecuteAttr
     @ExcelProperty("计价单位")
     private String salesUnit;
 
@@ -76,7 +73,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 零售价
      */
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
-    @FieldExecuteAttr
     @ExcelProperty("零售价")
     @ContentStyle(dataFormat = 2)
     private BigDecimal retailPrice;
@@ -85,7 +81,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 会员价
      */
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
-    @FieldExecuteAttr
     @ExcelProperty("会员价")
     @ContentStyle(dataFormat = 2)
     private BigDecimal memberPrice;
@@ -94,7 +89,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 促销价
      */
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
-    @FieldExecuteAttr
     @ExcelProperty("促销价")
     @ContentStyle(dataFormat = 2)
     private BigDecimal salePrice;
@@ -102,7 +96,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 二维码URL
      */
-    @FieldExecuteAttr
     @ExcelProperty("二维码")
     @ColumnWidth(25)
     private String qrcodeUrl;
@@ -110,15 +103,13 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 刷新次数
      */
-    @FieldExecuteAttr
+
     @ExcelProperty("刷新次数")
     private Long refreshTimes;
-
     /**
      * 商品图片(多张用分号隔开)
      */
     @ResourceURL
-    @FieldExecuteAttr
     @ExcelProperty("商品图片")
     @ColumnWidth(40)
     private String goodsPhoto;

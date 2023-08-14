@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
-        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vanvov.system.mapper.SysRoleMapper">
 
-    <resultMap type="SysRole" id="SysRoleResult">
+    <resultMap id="VoResultMap" type="com.vanvov.system.vo.SysRoleVo">
         <id property="roleId" column="role_id"/>
         <result property="roleName" column="role_name"/>
         <result property="roleKey" column="role_key"/>
         <result property="roleSort" column="role_sort"/>
         <result property="dataScope" column="data_scope"/>
-        <result property="menuCheckStrictly" column="menu_check_strictly"/>
-        <result property="deptCheckStrictly" column="dept_check_strictly"/>
         <result property="status" column="status"/>
+        <result property="deptId" column="dept_id"/>
         <result property="createBy" column="create_by"/>
         <result property="createTime" column="create_time"/>
         <result property="updateBy" column="update_by"/>
@@ -20,86 +17,44 @@
         <result property="remark" column="remark"/>
     </resultMap>
 
-    <sql id="selectRoleVo">
-        select distinct r.role_id,
-        r.role_name,
-        r.role_key,
-        r.role_sort,
-        r.data_scope,
-        r.menu_check_strictly,
-        r.dept_check_strictly,
-        r.status,
-        r.create_time,
-        r.remark
-        from sys_role r
-        left join sys_user_role ur on ur.role_id = r.role_id
-        left join sys_user u on u.user_id = ur.user_id
-        left join sys_dept d on u.dept_id = d.dept_id
+    <sql id="SysRole_Column_List">
+        role_id,
+        role_name, role_key, role_sort, data_scope, status, dept_id,
+        create_by, create_time, update_by, update_time, remark
     </sql>
 
-    <select id="selectPageRoleList" parameterType="SysRole" resultMap="SysRoleResult">
-        <include refid="selectRoleVo"/>
+    <select id="mListPage" resultMap="VoResultMap">
+        select
+        <include refid="SysRole_Column_List"/>
+        from sys_role
         <where>
-            <if test="role.roleName != null and role.roleName != ''">
-                AND r.role_name like concat('%', #{role.roleName}, '%')
+            <if test="ew.roleName != null and ew.roleName != ''">
+                and role_name like concat('%', #{ew.roleName}, '%')
             </if>
-            <if test="role.status != null and role.status != ''">
-                AND r.status = #{role.status}
+            <if test="ew.roleKey != null and ew.roleKey != ''">
+                and role_key like concat('%', #{ew.roleKey}, '%')
             </if>
-            <if test="role.roleKey != null and role.roleKey != ''">
-                AND r.role_key like concat('%', #{role.roleKey}, '%')
+            <if test="ew.status != null and ew.status != ''">
+                and status = #{ew.status}
             </if>
-            <if test="role.params.beginTime != null and role.params.beginTime != ''"><!-- 开始时间检索 -->
-                and date_format(r.create_time,'%y%m%d') &gt;= date_format(#{role.params.beginTime},'%y%m%d')
-            </if>
-            <if test="role.params.endTime != null and role.params.endTime != ''"><!-- 结束时间检索 -->
-                and date_format(r.create_time,'%y%m%d') &lt;= date_format(#{role.params.endTime},'%y%m%d')
-            </if>
+            <choose>
+                <when test="ew.deptId == null">
+                    and 0
+                </when>
+                <otherwise>
+                    and dept_id = #{ew.deptId}
+                </otherwise>
+            </choose>
         </where>
-        <!-- 数据范围过滤 -->
-        ${role.params.dataScope}
-    </select>
-
-    <select id="selectRoleList" parameterType="SysRole" resultMap="SysRoleResult">
-        <include refid="selectRoleVo"/>
-        <where>
-            <if test="roleName != null and roleName != ''">
-                AND r.role_name like concat('%', #{roleName}, '%')
-            </if>
-            <if test="status != null and status != ''">
-                AND r.status = #{status}
-            </if>
-            <if test="roleKey != null and roleKey != ''">
-                AND r.role_key like concat('%', #{roleKey}, '%')
-            </if>
-            <if test="params.beginTime != null and params.beginTime != ''"><!-- 开始时间检索 -->
-                and date_format(r.create_time,'%y%m%d') &gt;= date_format(#{params.beginTime},'%y%m%d')
-            </if>
-            <if test="params.endTime != null and params.endTime != ''"><!-- 结束时间检索 -->
-                and date_format(r.create_time,'%y%m%d') &lt;= date_format(#{params.endTime},'%y%m%d')
-            </if>
-        </where>
-        <!-- 数据范围过滤 -->
-        ${params.dataScope}
-        order by r.role_sort
-    </select>
-
-    <select id="selectRolePermissionByUserId" parameterType="Long" resultMap="SysRoleResult">
-        <include refid="selectRoleVo"/>
-        WHERE ur.user_id = #{userId}
-    </select>
-
-    <select id="selectRoleListByUserId" parameterType="Long" resultType="Long">
-        select r.role_id
-        from sys_role r
-        left join sys_user_role ur on ur.role_id = r.role_id
-        left join sys_user u on u.user_id = ur.user_id
-        where u.user_id = #{userId}
-    </select>
-
-    <select id="selectRolesByUserName" parameterType="String" resultMap="SysRoleResult">
-        <include refid="selectRoleVo"/>
-        WHERE u.user_name = #{userName}
+        <choose>
+            <when test="ew.orderByColumn!=null">
+                order by ${ew.orderByColumn}
+                <if test="ew.isAsc =='desc'">desc</if>
+            </when>
+            <otherwise>
+                order by role_sort asc
+            </otherwise>
+        </choose>
     </select>
 
 </mapper>

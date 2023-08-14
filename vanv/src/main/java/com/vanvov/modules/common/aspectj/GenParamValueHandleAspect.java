@@ -1,6 +1,6 @@
 package com.vanvov.modules.common.aspectj;
 
-import com.vanvov.common.core.domain.entity.SysUser;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
@@ -14,7 +14,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Field;
-import java.util.Arrays;
 
 /**
  * @author HuangYongLang
@@ -43,18 +42,17 @@ public class GenParamValueHandleAspect {
         Object[] args = joinPoint.getArgs();
         // 判断是否有门店属性或是门店
         Field[] fields = args[0].getClass().getDeclaredFields();
+        // 字段名
+        final String name = annotation.scope() ? "id" : "deptId";
 
-        Field tField = null;
-        if (annotation.pk()) {
-            tField = Arrays.stream(fields).filter(t -> "id".equals(t.getName())).toArray(Field[]::new)[0];
-        }
-        if (tField == null && annotation.scope()) {
-            tField = Arrays.stream(fields).filter(t -> "deptId".equals(t.getName())).toArray(Field[]::new)[0];
-        }
-        if (tField != null) {
-            SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
-            tField.setAccessible(true);
-            tField.set(args[0], sysUser.getDeptId() == null ? -1L : sysUser.getDeptId());
+        for (Field tField : fields) {
+            if (name.equals(tField.getName())) {
+                LoginUser user = tokenService.getLoginUser(ServletUtils.getRequest());
+                tField.setAccessible(true);
+                Long deptId = user.getRoles().stream().filter(t -> "admin".equals(t) || "common".equals(t) || "manager".equals(t)).findFirst().map(t -> 0L).orElse(user.getUser().getDeptId());
+                tField.set(args[0], deptId == null ? -1L : deptId);
+                return;
+            }
         }
     }
 }

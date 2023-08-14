@@ -109,7 +109,7 @@ public class EptTemplateController {
      * 新增模版
      */
     @ResourceURL
-    @GenParamValue(scope = true)
+    @GenParamValue
     @ApiOperation("新增模版")
     @PreAuthorize("@ss.hasPermi('template:template:add')")
     @PostMapping

@@ -1,16 +1,15 @@
 package com.vanvov.system.controller;
 
 import com.vanvov.common.constant.Constants;
-import com.vanvov.common.core.domain.entity.SysMenu;
-import com.vanvov.common.core.domain.entity.SysUser;
-import com.vanvov.common.core.domain.model.LoginBody;
-import com.vanvov.common.core.domain.model.LoginUser;
+import com.vanvov.common.core.domain.LoginBody;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.SysLoginService;
 import com.vanvov.framework.web.service.SysPermissionService;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.system.domain.SysUser;
 import com.vanvov.system.service.ISysMenuService;
+import com.vanvov.system.vo.SysMenuVo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,7 +32,7 @@ import java.util.Set;
 public class SysLoginController {
     private final SysLoginService loginService;
 
-    private final ISysMenuService menuService;
+    private final ISysMenuService sysMenuService;
 
     private final SysPermissionService permissionService;
 
@@ -63,14 +62,13 @@ public class SysLoginController {
     @SuccessHandle
     @GetMapping("getInfo")
     public Object getInfo() {
-        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-        SysUser user = loginUser.getUser();
+        SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
         // 角色集合
-        Set<String> roles = permissionService.getRolePermission(user);
+        Set<String> roles = permissionService.getRolePermission(sysUser);
         // 权限集合
-        Set<String> permissions = permissionService.getMenuPermission(user);
+        Set<String> permissions = permissionService.getMenuPermission(sysUser);
         Map<String, Object> ajax = new HashMap<>();
-        ajax.put("user", user);
+        ajax.put("user", sysUser);
         ajax.put("roles", roles);
         ajax.put("permissions", permissions);
         return ajax;
@@ -84,10 +82,10 @@ public class SysLoginController {
     @SuccessHandle
     @GetMapping("getRouters")
     public Object getRouters() {
-        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-        // 用户信息
-        SysUser user = loginUser.getUser();
-        List<SysMenu> menus = menuService.selectMenuTreeByUserId(user.getUserId());
-        return menuService.buildMenus(menus);
+        SysMenuVo vo = new SysMenuVo();
+        vo.setStatus("0");
+        vo.setMenuTypes(new String[]{"M", "C"});
+        List<SysMenuVo> menuList = sysMenuService.mList(vo);
+        return sysMenuService.buildMenuRouter(menuList);
     }
 }

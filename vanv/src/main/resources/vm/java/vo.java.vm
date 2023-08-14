@@ -35,7 +35,6 @@ import lombok.Data;
 @Data
 @ApiModel("${functionName}视图对象")
 public class ${ClassName}Vo extends PramsVo implements Serializable {
-
     private static final long serialVersionUID = 1L;
 
     /** $pkColumn.columnComment */
@@ -58,7 +57,7 @@ public class ${ClassName}Vo extends PramsVo implements Serializable {
                 #if($column.isEdit || $column.isPk==1)
                     #set($opera = $opera + 4)
                 #end
-                ## excle导出列名,默认为注解
+                ## excel导出列名,默认为注解
                 #set($comment=$column.columnComment)
                 ## 去除注解上的括号说明
                 #if($column.columnComment.indexOf("（")!=-1)
@@ -70,8 +69,6 @@ public class ${ClassName}Vo extends PramsVo implements Serializable {
                 #if($opera == 7)
                     #if($column.isRequired == 1)
                     @FieldExecuteAttr(required = "${comment}不能为空")
-                    #else
-                    @FieldExecuteAttr
                     #end
                 #else
                     #if($column.isRequired == 1)

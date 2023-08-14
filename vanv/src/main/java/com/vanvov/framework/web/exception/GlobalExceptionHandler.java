@@ -145,7 +145,7 @@ public class GlobalExceptionHandler {
             return rep;
         }
         if (e instanceof BadSqlGrammarException) {
-            rep.put("msg", ((BadSqlGrammarException) e).getSQLException().getMessage());
+            rep.put("msg", MessageUtils.message("sql.execute.err"));
             return rep;
         }
 

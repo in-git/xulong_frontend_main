@@ -1,18 +1,21 @@
 package com.vanvov.system.controller;
 
 import cn.hutool.core.util.RandomUtil;
-import cn.hutool.core.util.StrUtil;
+import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.UserConstants;
-import com.vanvov.common.core.domain.entity.SysUser;
-import com.vanvov.common.core.domain.model.LoginUser;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.FileUtils;
+import com.vanvov.system.domain.SysRole;
+import com.vanvov.system.domain.SysUser;
+import com.vanvov.system.service.ISysRoleService;
 import com.vanvov.system.service.ISysUserService;
+import com.vanvov.system.vo.SysUserVo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -21,6 +24,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * 个人信息 业务处理
@@ -31,6 +35,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/system/user/profile")
 public class SysProfileController {
+    private final ISysRoleService roleService;
     private final ISysUserService userService;
     private final TokenService tokenService;
 
@@ -41,34 +46,29 @@ public class SysProfileController {
     @GetMapping
     public Object profile() {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-        SysUser user = loginUser.getUser();
+        SysUser sysUser = loginUser.getUser();
         Map<String, Object> ajax = new HashMap<>();
-        ajax.put("user", user);
-        ajax.put("roleGroup", userService.selectUserRoleGroup(loginUser.getUsername()));
+        ajax.put("user", sysUser);
+        ajax.put("roleGroup", roleService.selectRolesByUserId(sysUser.getUserId(), stream -> stream.map(SysRole::getRoleName).distinct().collect(Collectors.joining(","))));
         return ajax;
     }
 
     /**
      * 修改用户
      */
-    @SuccessHandle(1)
+    @SuccessHandle
     @PutMapping
-    public Object updateProfile(@RequestBody SysUser user) {
-        if (StrUtil.isNotEmpty(user.getTelephone()) && UserConstants.NOT_UNIQUE.equals(userService.checkPhoneUnique(user))) {
-            throw new CustomI18nException("user.phone.repeat", user.getTelephone());
-        }
-        if (StrUtil.isNotEmpty(user.getEmail()) && UserConstants.NOT_UNIQUE.equals(userService.checkEmailUnique(user))) {
-            throw new CustomI18nException("user.email.repeat", user.getEmail());
-        }
-        if (userService.updateUserProfile(user) > 0) {
-            LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+    public Object updateProfile(@RequestBody SysUserVo vo) {
+        userService.checkPhoneEmailUnique(vo);
+        if (userService.updateById(CglibBeanCopierUtils.copyProperties(vo, SysUser.class))) {
             // 更新缓存用户信息
-            loginUser.getUser().setNickName(user.getNickName());
-            loginUser.getUser().setTelephone(user.getTelephone());
-            loginUser.getUser().setEmail(user.getEmail());
-            loginUser.getUser().setSex(user.getSex());
+            LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+            loginUser.getUser().setNickName(vo.getNickName());
+            loginUser.getUser().setTelephone(vo.getTelephone());
+            loginUser.getUser().setEmail(vo.getEmail());
+            loginUser.getUser().setSex(vo.getSex());
             tokenService.setLoginUser(loginUser);
-            return "SUCCESS";
+            return vo;
         }
         throw new CustomI18nException();
     }
@@ -76,22 +76,26 @@ public class SysProfileController {
     /**
      * 重置密码
      */
-    @SuccessHandle(1)
+    @SuccessHandle
     @PutMapping("/updatePwd")
-    public Object updatePwd(String oldPassword, String newPassword) {
+    public Object updatePassword(String oldPassword, String newPassword) {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         String password = loginUser.getUser().getPassword();
         if (!SecurityUtils.matchesPassword(oldPassword, password)) {
             throw new CustomI18nException("user.pwd.update.not.match");
         }
         if (SecurityUtils.matchesPassword(newPassword, password)) {
-            return "SUCCESS";
+            return newPassword;
         }
-        if (userService.resetUserPwd(loginUser.getUsername(), SecurityUtils.encryptPassword(newPassword)) > 0) {
-            // 更新缓存用户密码
-            loginUser.getUser().setPassword(SecurityUtils.encryptPassword(newPassword));
+
+        String encryptPassword = SecurityUtils.encryptPassword(newPassword);
+        // 用户密码
+        loginUser.getUser().setPassword(encryptPassword);
+        LambdaUpdateChainWrapper<SysUser> wrapper = userService.lambdaUpdate();
+        wrapper.set(SysUser::getPassword, encryptPassword).eq(SysUser::getUserName, loginUser.getUsername());
+        if (wrapper.update()) {
             tokenService.setLoginUser(loginUser);
-            return "SUCCESS";
+            return newPassword;
         }
         throw new CustomI18nException("user.pwd.update.failed");
     }
@@ -102,21 +106,24 @@ public class SysProfileController {
     @SuccessHandle
     @PostMapping("/avatar")
     public Object avatar(@RequestParam("file") MultipartFile file) throws IOException {
-        if (!file.isEmpty()) {
-            LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        if (file.isEmpty()) throw new CustomI18nException("io.output.error");
 
-            String format = "png";
-            String rename = RandomUtil.randomString(10);
-            String filename = rename + "." + format;
-            FileUtils.writeFile(VanvConfig.getAvatarPath(), rename, format, file.getBytes());
-            String avatar = VanvConfig.getHttpPre() + FileUtils.relativePath(VanvConfig.getAvatarPath(), VanvConfig.getProfile()) + "/" + filename;
-            if (userService.updateUserAvatar(loginUser.getUsername(), avatar)) {
-                // 更新缓存用户头像
-                loginUser.getUser().setAvatar(avatar);
-                tokenService.setLoginUser(loginUser);
-                return avatar;
-            }
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+
+        String format = "png";
+        String rename = RandomUtil.randomString(10);
+        String filename = rename + "." + format;
+        FileUtils.writeFile(VanvConfig.getAvatarPath(), rename, format, file.getBytes());
+        String avatar = VanvConfig.getHttpPre() + FileUtils.relativePath(VanvConfig.getAvatarPath(), VanvConfig.getProfile()) + "/" + filename;
+        // 用户头像
+        loginUser.getUser().setAvatar(avatar);
+
+        LambdaUpdateChainWrapper<SysUser> wrapper = userService.lambdaUpdate();
+        wrapper.set(SysUser::getAvatar, avatar).eq(SysUser::getUserName, loginUser.getUsername());
+        if (wrapper.update()) {
+            tokenService.setLoginUser(loginUser);
+            return avatar;
         }
-        throw new CustomI18nException("io.output.error");
+        throw new CustomI18nException();
     }
 }

@@ -71,7 +71,6 @@ public class EptTemplateVo extends PramsVo implements Serializable {
      */
     @ExcelIgnore
     @ApiModelProperty("模版JSON数据")
-    @FieldExecuteAttr
     private String templateData;
 
     /**
@@ -79,7 +78,6 @@ public class EptTemplateVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("模板图片地址")
     @ResourceURL
-    @FieldExecuteAttr
     @ExcelProperty("模板图片地址")
     @ColumnWidth(40)
     private String imgSrc;
@@ -88,7 +86,6 @@ public class EptTemplateVo extends PramsVo implements Serializable {
      * 缩放比例
      */
     @ApiModelProperty("缩放比例")
-    @FieldExecuteAttr
     @ExcelProperty("缩放比例")
     private Float scale;
 

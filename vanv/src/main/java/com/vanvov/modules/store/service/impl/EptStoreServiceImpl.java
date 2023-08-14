@@ -5,8 +5,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.vanvov.common.core.domain.entity.SysRole;
-import com.vanvov.common.core.domain.entity.SysUser;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.ServletUtils;
@@ -16,6 +15,9 @@ import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.mapper.EptStoreMapper;
 import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.modules.store.vo.EptStoreVo;
+import com.vanvov.modules.template.domain.EptTemplate;
+import com.vanvov.modules.template.service.IEptTemplateService;
+import com.vanvov.system.domain.SysUser;
 import com.vanvov.system.domain.SysUserRole;
 import com.vanvov.system.mapper.SysUserRoleMapper;
 import com.vanvov.system.service.ISysUserService;
@@ -28,7 +30,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -40,19 +41,17 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> implements IEptStoreService {
-
     private final ISysUserService userService;
-
     private final SysUserRoleMapper userRoleMapper;
-
     private final TokenService tokenService;
+    private final IEptTemplateService templateService;
 
     /**
      * 门店 分页查询接口
      *
      * @param vo 查询条件
      */
-    @GenParamValue(pk = true)
+    @GenParamValue(scope = true)
     @Override
     public IPage<EptStoreVo> mListPage(EptStoreVo vo) {
         IPage<EptStoreVo> page = new Page<>();
@@ -68,7 +67,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
     /**
      * @param vo 查询条件
      */
-    @GenParamValue(pk = true)
+    @GenParamValue(scope = true)
     @Override
     public List<EptStoreVo> mList(EptStoreVo vo) {
         if (vo == null) new EptStoreVo();
@@ -76,6 +75,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         return list == null ? new ArrayList<>() : list;
     }
 
+    @GenParamValue(scope = true)
     @Transactional(rollbackFor = Exception.class)
     @Override
     public EptStoreVo createStoreAccount(EptStoreVo vo, boolean auto) {
@@ -86,83 +86,81 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         if (userService.count(new LambdaQueryWrapper<SysUser>().eq(SysUser::getUserName, vo.getUsername())) > 0) {
             throw new CustomI18nException("user.account.exists", vo.getUsername());
         }
-        // 设置账号的角色
-        SysUserRole userRole = new SysUserRole();
-        // 获取总店
-        SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
-        Set<String> set = sysUser.getRoles().stream().map(SysRole::getRoleKey).collect(Collectors.toSet());
-        // 主控账号角色,设置新增的账号为总店账号
-        if (auto || set.stream().anyMatch(t -> "admin".equals(t) || "common".equals(t) || "manager".equals(t))) {
-            vo.setParentId(0L);
-            userRole.setRoleId(100L);
-        } else if (set.stream().anyMatch("major"::equals)) {
-            EptStore store = getBaseMapper().selectOne(new LambdaQueryWrapper<EptStore>().eq(EptStore::getId, sysUser.getDeptId()));
-            if (store == null) {
-                throw new CustomI18nException("data.queue.empty", vo.getUsername());
-            }
-            // 设置关联总店
-            vo.setParentId(store.getId());
-            userRole.setRoleId(101L);
-        } else {
-            throw new CustomI18nException("user.access.denied");
-        }
-        // 创建新门店
+        // 设置上级门店ID
+        vo.setParentId(vo.getId());
+        vo.setId(null);
+
         if (!addVo(vo, EptStore.class)) {
             throw new CustomI18nException("store.data.save.failed");
         }
-        // 创建新账号
+        // 拷贝模板
+        List<EptTemplate> list = templateService.lambdaQuery().eq(EptTemplate::getDeptId, vo.getParentId()).list();
+        templateService.invokeCopyTemplate(list, vo.getId());
+
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+
         SysUser user = new SysUser();
         user.setSex("0");
         // 设置账号为启用状态
         user.setStatus("0");
-        // 设置门店关联
+        // 门店关联
         user.setDeptId(vo.getId());
         user.setUserName(vo.getUsername());
         user.setNickName(StringUtils.isBlank(vo.getStoreManager()) ? vo.getStoreName() : vo.getStoreManager());
         user.setPassword(SecurityUtils.encryptPassword(vo.getPassword()));
+        user.setLang(loginUser.getUser().getLang());
         if (!userService.save(user)) {
             throw new CustomI18nException("store.user.create.failed");
         }
-        // 设置为分店账号
+        vo.setUserId(user.getUserId());
+        vo.setId(user.getDeptId());
+
+        // 激活类型与主控创建都为顶层门店
+        Long roleId = (auto || loginUser.getRoles().stream().anyMatch(t -> "admin".equals(t) || "common".equals(t) || "manager".equals(t))) ? 100L : 101L;
+        // 账号角色
+        SysUserRole userRole = new SysUserRole();
+        userRole.setRoleId(roleId);
         userRole.setUserId(user.getUserId());
+
         if (userRoleMapper.insert(userRole) == 0) {
             throw new CustomI18nException("store.user.role.setting.failed");
         }
-        vo.setUserId(user.getUserId());
-        vo.setId(user.getDeptId());
         return vo;
     }
 
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean updateStoreAccount(EptStoreVo vo) {
-        // 更新账号或密码
-        if (StringUtils.isNotBlank(vo.getUsername()) || StringUtils.isNotBlank(vo.getPassword())) {
-            String encrypt = "";
-            if (StringUtils.isNotBlank(vo.getPassword())) {
-                encrypt = SecurityUtils.encryptPassword(vo.getPassword());
-            }
-            LambdaUpdateChainWrapper<SysUser> update = userService.lambdaUpdate().set(StringUtils.isNotBlank(vo.getUsername()), SysUser::getUserName, vo.getUsername()).set(StringUtils.isNotBlank(encrypt), SysUser::getPassword, encrypt).eq(SysUser::getUserId, vo.getUserId());
+    public EptStoreVo updateStoreAccount(EptStoreVo vo) {
+        String username = StringUtils.isBlank(vo.getUsername()) ? null : vo.getUsername();
+        String encrypt = StringUtils.isBlank(vo.getPassword()) ? null : SecurityUtils.encryptPassword(vo.getPassword());
+
+        if (username != null || encrypt != null) {
+            LambdaUpdateChainWrapper<SysUser> update = userService.lambdaUpdate()
+                    .set(username != null, SysUser::getUserName, username)
+                    .set(encrypt != null, SysUser::getPassword, encrypt)
+                    .eq(SysUser::getUserId, vo.getUserId());
 
             if (!update.update()) {
                 throw new CustomI18nException("user.password.update.failed");
             }
         }
+
         if (!editVo(vo, EptStore.class)) {
             throw new CustomI18nException("store.data.update.failed");
         }
-        return true;
+
+        return vo;
     }
 
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean destroyStoreAccount(List<Long> ids) {
-        if (ids == null || ids.isEmpty()) return true;
+    public void destroyStoreAccount(List<Long> ids) {
+        if (ids == null || ids.isEmpty()) return;
 
         SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
         // 不包括自己
         ids = ids.stream().filter(t -> !Objects.equals(sysUser.getDeptId(), t)).collect(Collectors.toList());
-        if (ids.isEmpty()) return true;
+        if (ids.isEmpty()) return;
 
         LambdaQueryWrapper<SysUser> wrapper = new LambdaQueryWrapper<SysUser>().in(SysUser::getDeptId, ids).select(SysUser::getUserId);
         List<SysUser> users = userService.list(wrapper);
@@ -179,6 +177,5 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         if (!removeByIds(ids)) {
             throw new CustomI18nException("store.data.delete.failed");
         }
-        return true;
     }
 }

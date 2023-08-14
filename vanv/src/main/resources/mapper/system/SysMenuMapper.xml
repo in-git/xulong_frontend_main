@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
-        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vanvov.system.mapper.SysMenuMapper">
 
-    <resultMap type="SysMenu" id="SysMenuResult">
+    <resultMap id="VoResultMap" type="com.vanvov.system.vo.SysMenuVo">
         <id property="menuId" column="menu_id"/>
         <result property="menuName" column="menu_name"/>
-        <result property="parentName" column="parent_name"/>
         <result property="parentId" column="parent_id"/>
         <result property="orderNum" column="order_num"/>
         <result property="path" column="path"/>
@@ -26,121 +23,48 @@
         <result property="remark" column="remark"/>
     </resultMap>
 
-    <sql id="selectMenuVo">
-        select menu_id,
-        menu_name,
-        parent_id,
-        order_num,
-        path,
-        component,
-        is_frame,
-        is_cache,
-        menu_type,
-        visible,
-        status,
-        ifnull(perms, '') as perms,
-        icon,
-        create_time
-        from sys_menu
+    <sql id="SysMenu_Column_List">
+        menu_id,
+        menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon,
+        create_by, create_time, update_by, update_time
     </sql>
 
-
-    <select id="selectMenuTreeAll" resultMap="SysMenuResult">
-        select distinct m.menu_id,
-        m.parent_id,
-        m.menu_name,
-        m.path,
-        m.component,
-        m.visible,
-        m.status,
-        ifnull(m.perms, '') as perms,
-        m.is_frame,
-        m.is_cache,
-        m.menu_type,
-        m.icon,
-        m.order_num,
-        m.create_time
-        from sys_menu m
-        where m.menu_type in ('M', 'C')
-        and m.status = 0
-        order by m.parent_id, m.order_num
-    </select>
-
-    <select id="selectMenuListByUserId" parameterType="SysMenu" resultMap="SysMenuResult">
-        select distinct m.menu_id, m.parent_id, m.menu_name, m.path, m.component, m.visible, m.status,
-        ifnull(m.perms,'') as perms, m.is_frame, m.is_cache, m.menu_type, m.icon, m.order_num, m.create_time
-        from sys_menu m
-        left join sys_role_menu rm on m.menu_id = rm.menu_id
-        left join sys_user_role ur on rm.role_id = ur.role_id
-        left join sys_role ro on ur.role_id = ro.role_id
-        where ur.user_id = #{params.userId}
-        <if test="menuName != null and menuName != ''">
-            AND menu_name like concat('%', #{menuName}, '%')
-        </if>
-        <if test="visible != null and visible != ''">
-            AND visible = #{visible}
-        </if>
-        <if test="status != null and status != ''">
-            AND status = #{status}
-        </if>
-        order by m.parent_id, m.order_num
-    </select>
-
-    <select id="selectMenuTreeByUserId" parameterType="Long" resultMap="SysMenuResult">
-        select distinct m.menu_id,
-        m.parent_id,
-        m.menu_name,
-        m.path,
-        m.component,
-        m.visible,
-        m.status,
-        ifnull(m.perms, '') as perms,
-        m.is_frame,
-        m.is_cache,
-        m.menu_type,
-        m.icon,
-        m.order_num,
-        m.create_time
-        from sys_menu m
-        left join sys_role_menu rm on m.menu_id = rm.menu_id
-        left join sys_user_role ur on rm.role_id = ur.role_id
-        left join sys_role ro on ur.role_id = ro.role_id
-        left join sys_user u on ur.user_id = u.user_id
-        where u.user_id = #{userId}
-        and m.menu_type in ('M', 'C')
-        and m.status = 0
-        AND ro.status = 0
-        order by m.parent_id, m.order_num
-    </select>
-
-    <select id="selectMenuListByRoleId" resultType="Integer">
-        select m.menu_id
-        from sys_menu m
-        left join sys_role_menu rm on m.menu_id = rm.menu_id
-        where rm.role_id = #{roleId}
-        <if test="menuCheckStrictly">
-            and m.menu_id not in (select m.parent_id from sys_menu m inner join sys_role_menu rm on m.menu_id =
-            rm.menu_id and rm.role_id = #{roleId})
-        </if>
-        order by m.parent_id, m.order_num
-    </select>
-
-    <select id="selectMenuPerms" resultType="String">
-        select distinct m.perms
-        from sys_menu m
-        left join sys_role_menu rm on m.menu_id = rm.menu_id
-        left join sys_user_role ur on rm.role_id = ur.role_id
-    </select>
-
-    <select id="selectMenuPermsByUserId" parameterType="Long" resultType="String">
-        select distinct m.perms
-        from sys_menu m
-        left join sys_role_menu rm on m.menu_id = rm.menu_id
-        left join sys_user_role ur on rm.role_id = ur.role_id
-        left join sys_role r on r.role_id = ur.role_id
-        where m.status = '0'
-        and r.status = '0'
-        and ur.user_id = #{userId}
+    <select id="mListPage" resultMap="VoResultMap">
+        select
+        <include refid="SysMenu_Column_List"/>
+        from sys_menu
+        <where>
+            <if test="ew.menuName != null and ew.menuName != ''">
+                and menu_name like concat('%', #{ew.menuName}, '%')
+            </if>
+            <if test="ew.visible != null and ew.visible != ''">
+                and visible = #{ew.visible}
+            </if>
+            <if test="ew.status != null and ew.status != ''">
+                and status = #{ew.status}
+            </if>
+            <if test="ew.menuIds != null and ew.menuIds.length &gt; 0">
+                and menu_id in
+                <foreach item="item" index="index" collection="ew.menuIds" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="ew.menuTypes != null and ew.menuTypes.length &gt; 0 ">
+                and menu_type in
+                <foreach item="item" index="index" collection="ew.menuTypes" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        <choose>
+            <when test="ew.orderByColumn!=null">
+                order by ${ew.orderByColumn}
+                <if test="ew.isAsc =='desc'">desc</if>
+            </when>
+            <otherwise>
+                order by parent_id,order_num asc
+            </otherwise>
+        </choose>
     </select>
 
 </mapper>

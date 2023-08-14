@@ -4,6 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.vanvov.common.constant.ScheduleConstants;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
@@ -90,6 +91,9 @@ public class QuartzJobs {
         // 清除旧任务
         scheduler.deleteJob(JobKey.jobKey(name, group));
         if ("1".equals(i) && !scheduler.checkExists(JobKey.jobKey(jobs.getName() + "_0", group))) {
+            // 已丢弃
+            jobsMapper.update(new EptJobs(), new LambdaUpdateWrapper<EptJobs>().set(EptJobs::getExecState, "4").eq(EptJobs::getId, jobs.getId()));
+
             logger.debug("变价任务不存在，中止还原任务. {} {}", name, group);
             return;
         }
@@ -109,8 +113,7 @@ public class QuartzJobs {
         jobDataMap.put(ScheduleConstants.TASK_PROPERTIES, jobs);
         JobDetail details = JobBuilder.newJob(InvokeQuartzJob.class).withIdentity(name, group).storeDurably().setJobData(jobDataMap).build();
         // 日期、周
-        String[] strings = Optional.of(jo).map(t -> t.getString("work")).filter(JSON::isValid).map(t1 -> JSON.parseObject(t1, new TypeReference<String[]>() {
-        })).orElse(new String[0]);
+        String[] strings = Optional.of(jo).map(t -> t.getString("work")).filter(JSON::isValid).map(t1 -> JSON.parseObject(t1, new TypeReference<String[]>() {})).orElse(new String[0]);
         // 简单触发器
         if ("0".equals(type)) {
             LocalDate[] dates = string2date(strings);
@@ -125,6 +128,9 @@ public class QuartzJobs {
             dateTime = dateTimeZone(dateTime, zoneId);
             // 设置的时间比当前时间早
             if (dateTime.isBefore(LocalDateTime.now())) {
+                // 已过期
+                jobsMapper.update(new EptJobs(), new LambdaUpdateWrapper<EptJobs>().set(EptJobs::getExecState, "3").eq(EptJobs::getId, jobs.getId()));
+
                 logger.warn("{} {} 触发时间已过期 {}", name, zoneId, dateTime);
                 return;
             }
@@ -176,6 +182,9 @@ public class QuartzJobs {
         if (CronUtils.isValid(corn)) {
             Date date = CronUtils.getNextExecution(corn);
             if (date == null) {
+                // 已过期
+                jobsMapper.update(new EptJobs(), new LambdaUpdateWrapper<EptJobs>().set(EptJobs::getExecState, "3").eq(EptJobs::getId, jobs.getId()));
+
                 logger.warn("已过期的表达式 {} {}", zoneId, corn);
                 return;
             }
@@ -186,6 +195,9 @@ public class QuartzJobs {
                 scheduler.pauseJob(JobKey.jobKey(name, group));
             }
         } else {
+            // 已丢弃
+            jobsMapper.update(new EptJobs(), new LambdaUpdateWrapper<EptJobs>().set(EptJobs::getExecState, "4").eq(EptJobs::getId, jobs.getId()));
+
             logger.warn("无效的表达式 {}", corn);
         }
     }
@@ -268,13 +280,40 @@ public class QuartzJobs {
             return;
         }
         if (!JSON.isValid(jobs.getDetails())) {
+            // 已丢弃
+            jobsMapper.update(new EptJobs(), new LambdaUpdateWrapper<EptJobs>().set(EptJobs::getExecState, "4").eq(EptJobs::getId, jobs.getId()));
+
             logger.warn("无效的任务明细 {}", jobs);
             return;
         }
         JSONObject object = JSON.parseObject(jobs.getDetails());
+
+        LambdaUpdateWrapper<EptJobs> wrapper = new LambdaUpdateWrapper<EptJobs>().eq(EptJobs::getId, jobs.getId());
+        if ("0".equals(type)) {// 已执行
+            wrapper.set(EptJobs::getExecState, "1");
+        } else {
+            if ("0".equals(jobs.getType())) {// 已终止
+                wrapper.set(EptJobs::getExecState, "2");
+            } else if ("1".equals(jobs.getType()) || "3".equals(jobs.getType())) {// 待执行
+                wrapper.set(EptJobs::getExecState, "0");
+            } else {
+                String[] strings = Optional.of(object.getString("work")).filter(JSON::isValid).map(t1 -> JSON.parseObject(t1, new TypeReference<String[]>() {})).orElse(new String[0]);
+                if (strings.length == 0) {//已终止
+                    wrapper.set(EptJobs::getExecState, "2");
+                } else {
+                    // 时区
+                    ZoneId zoneId = Optional.ofNullable(object.getString("timeZone")).filter(t -> ZoneId.getAvailableZoneIds().contains(t)).map(ZoneId::of).orElse(ZoneId.systemDefault());
+                    LocalDate localDate = LocalDate.parse(strings[strings.length - 1]);
+                    LocalTime time = Optional.of(jobs.getStop()).orElse(LocalTime.now()).plusMinutes(10);
+                    LocalDateTime dateTime = dateTimeZone(LocalDateTime.of(localDate, time), zoneId);
+                    // 已终止/待执行
+                    wrapper.set(EptJobs::getExecState, dateTime.isAfter(LocalDateTime.now()) ? "2" : "0");
+                }
+            }
+        }
+        jobsMapper.update(new EptJobs(), wrapper);
         // 商品
-        String[] strings = object.getObject("goods", new TypeReference<String[]>() {
-        });
+        String[] strings = object.getObject("goods", new TypeReference<String[]>() {});
         List<EptPriceTag> tagList = new ArrayList<>();
         for (String string : strings) {
             tagList.addAll(iModuleService.relationTagList(EptPriceTag::getGoodsId, string));
@@ -285,8 +324,7 @@ public class QuartzJobs {
         }
         Long[] ids = tagList.stream().map(EptPriceTag::getTagId).toArray(Long[]::new);
         // 变更字段
-        List<Map<String, Object>> mFields = object.getObject("fields", new TypeReference<List<Map<String, Object>>>() {
-        });
+        List<Map<String, Object>> mFields = object.getObject("fields", new TypeReference<List<Map<String, Object>>>() {});
         Map<String, String> fields = mFields.stream().filter(Objects::nonNull).filter(t -> t.get("label") != null).filter(t -> StrUtils.isFloat(t.get("value"))).collect(Collectors.toMap(t -> String.valueOf(t.get("label")), t -> String.valueOf(t.get("value")), (v1, v2) -> v1));
         // 变价
         if ("0".equals(type)) {

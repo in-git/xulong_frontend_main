@@ -1,27 +1,32 @@
-package com.vanvov.common.core.domain.entity;
+package com.vanvov.system.vo;
 
-import com.baomidou.mybatisplus.annotation.*;
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.vanvov.modules.common.vo.PramsVo;
+import io.swagger.annotations.ApiModel;
 import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.experimental.Accessors;
+import lombok.EqualsAndHashCode;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
 import java.io.Serializable;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 /**
- * 菜单权限表 sys_menu
- *
- * @author vanv
+ * @authoer: HuangYongLang
+ * @createDate: 2023/8/10
+ * @description:
  */
-
+@EqualsAndHashCode(callSuper = false)
 @Data
-@NoArgsConstructor
-@Accessors(chain = true)
-@TableName("sys_menu")
-public class SysMenu implements Serializable {
+@ApiModel("菜单视图对象")
+public class SysMenuVo extends PramsVo implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
@@ -38,12 +43,6 @@ public class SysMenu implements Serializable {
     private String menuName;
 
     /**
-     * 父菜单名称
-     */
-    @TableField(exist = false)
-    private String parentName;
-
-    /**
      * 父菜单ID
      */
     private Long parentId;
@@ -51,8 +50,7 @@ public class SysMenu implements Serializable {
     /**
      * 显示顺序
      */
-    @NotBlank(message = "Display order cannot be empty")
-    private String orderNum;
+    private int orderNum;
 
     /**
      * 路由地址
@@ -135,15 +133,19 @@ public class SysMenu implements Serializable {
     private String remark;
 
     /**
-     * 请求参数
+     * 指定菜单列表内
      */
-    @TableField(exist = false)
-    private Map<String, Object> params = new HashMap<>();
+    @JsonIgnore
+    private Long[] menuIds;
+
+    /**
+     * 指定菜单类型
+     */
+    @JsonIgnore
+    private String[] menuTypes;
 
     /**
      * 子菜单
      */
-    @TableField(exist = false)
-    private List<SysMenu> children = new ArrayList<SysMenu>();
-
+    private List<SysMenuVo> children = new ArrayList<>();
 }

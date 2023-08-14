@@ -84,7 +84,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 所属基站/网关
      */
-    @FieldExecuteAttr
     @ExcelIgnore
     private Long stationId;
 
@@ -200,7 +199,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 升级版本
      */
-    @FieldExecuteAttr
     @ExcelProperty("升级版本")
     private String fwTarget;
 

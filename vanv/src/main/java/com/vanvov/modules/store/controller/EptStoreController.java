@@ -102,10 +102,7 @@ public class EptStoreController {
     @PreAuthorize("@ss.hasPermi('store:store:edit')")
     @PutMapping
     public Object edit(@RequestBody EptStoreVo vo) {
-        if (!iEptStoreService.updateStoreAccount(vo)) {
-            throw new CustomI18nException();
-        }
-        return vo;
+        return iEptStoreService.updateStoreAccount(vo);
     }
 
     /**
@@ -149,9 +146,7 @@ public class EptStoreController {
     @PreAuthorize("@ss.hasPermi('store:store:remove')")
     @DeleteMapping("/{ids}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
-        if (!iEptStoreService.destroyStoreAccount(Arrays.asList(ids))) {
-            throw new CustomI18nException();
-        }
+        iEptStoreService.destroyStoreAccount(Arrays.asList(ids));
         return "SUCCESS";
     }
 

@@ -68,7 +68,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      *
      * @param vo 查询条件
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public IPage<EptPriceTagVo> mListPage(EptPriceTagVo vo) {
         IPage<EptPriceTagVo> page = new Page<>();
@@ -84,7 +84,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     /**
      * @param vo 查询条件
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public List<EptPriceTagVo> mList(EptPriceTagVo vo) {
         if (vo == null) new EptPriceTagVo();
@@ -282,7 +282,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      *
      * @param tag 价签
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public List<Map<String, Object>> powerState(EptPriceTag tag) {
         List<EptPriceTag> list = lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStatus, EptPriceTag::getPower, EptPriceTag::getLastOnlineTime).eq(EptPriceTag::getDeptId, tag.getDeptId()).list();

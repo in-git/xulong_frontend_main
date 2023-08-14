@@ -2,8 +2,7 @@ package com.vanvov.modules.goods.goods.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.core.domain.entity.SysUser;
-import com.vanvov.common.core.domain.model.LoginUser;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
@@ -25,6 +24,7 @@ import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.system.domain.SysUser;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -123,7 +123,7 @@ public class EptGoodsController {
      * 新增商品
      */
     @ResourceURL
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Transactional(rollbackFor = Exception.class)
     @ApiOperation("新增商品")
     @PreAuthorize("@ss.hasPermi('goods:goods:add')")
@@ -209,7 +209,7 @@ public class EptGoodsController {
     /**
      * 验证条形码唯一
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @ApiOperation("验证条形码唯一")
     @PreAuthorize("@ss.hasPermi('goods:goods:edit')")
     @GetMapping("/verifyBarCode")

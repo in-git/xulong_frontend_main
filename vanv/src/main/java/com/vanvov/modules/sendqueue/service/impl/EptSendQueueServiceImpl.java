@@ -26,7 +26,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
      *
      * @param vo 查询条件
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public IPage<EptSendQueueVo> mListPage(EptSendQueueVo vo) {
         IPage<EptSendQueueVo> page = new Page<>();
@@ -42,7 +42,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     /**
      * @param vo 查询条件
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @Override
     public List<EptSendQueueVo> mList(EptSendQueueVo vo) {
         if (vo == null) new EptSendQueueVo();

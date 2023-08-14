@@ -7,6 +7,7 @@ import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * @author vanv
@@ -28,6 +29,14 @@ public interface IEptTemplateService extends ICommonService<EptTemplate, EptTemp
      * @param vo 查询条件
      */
     IPage<EptTemplateVo> copyTemplateList(EptTemplateVo vo);
+
+    /**
+     * 执行拷贝
+     *
+     * @param list   模板列表
+     * @param deptId 目标门店
+     */
+    int invokeCopyTemplate(List<EptTemplate> list, Long deptId);
 
     /**
      * @param id 待复制模版的ID

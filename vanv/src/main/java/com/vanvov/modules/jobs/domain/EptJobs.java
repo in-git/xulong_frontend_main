@@ -23,9 +23,7 @@ import java.util.Date;
 @NoArgsConstructor
 @TableName("ept_jobs")
 public class EptJobs implements Serializable {
-
     private static final long serialVersionUID = 1L;
-
 
     /**
      * ID
@@ -59,7 +57,17 @@ public class EptJobs implements Serializable {
     private String details;
 
     /**
-     * 状态(0生效 1停用)
+     * 时区
+     */
+    private String zoneTime;
+
+    /**
+     * 执行状态（0:待执行 1:已执行 2:已终止 3:已过期 4:已丢弃）
+     */
+    private String execState;
+
+    /**
+     * 状态(0启用 1停用)
      */
     private String status;
 
@@ -91,5 +99,4 @@ public class EptJobs implements Serializable {
      */
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date updateTime;
-
 }

@@ -5,7 +5,7 @@ import java.lang.annotation.*;
 /**
  * @author HuangYongLang
  * @version 1.0
- * @description 设置默认的参数
+ * @description 根据角色类型填充门店ID
  * @date 2022/12/22
  */
 @Target(ElementType.METHOD)
@@ -14,11 +14,7 @@ import java.lang.annotation.*;
 public @interface GenParamValue {
     /**
      * 所查询的数据是否有范围限制(门店限制)
+     * true 则标识为门店表，填充至 id 字段
      */
     boolean scope() default false;
-
-    /**
-     * 门店主键
-     */
-    boolean pk() default false;
 }

@@ -3,32 +3,32 @@ package com.vanvov.framework.web.service;
 import cn.hutool.core.lang.Validator;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
-import com.vanvov.common.core.domain.entity.SysUser;
-import com.vanvov.common.core.domain.model.LoginUser;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.UserStatus;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.system.domain.SysUser;
 import com.vanvov.system.service.ISysUserService;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
+import java.util.Set;
 
 /**
  * 用户验证处理
  *
  * @author vanv
  */
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {
-    private static final Logger log = LoggerFactory.getLogger(UserDetailsServiceImpl.class);
     private final VanvConfig vanvConfig;
     private final RedisCache redisCache;
     private final ISysUserService userService;
@@ -36,7 +36,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        SysUser user = userService.selectUserByUserName(username);
+        SysUser user = userService.lambdaQuery().eq(SysUser::getUserName, username).one();
         if (Validator.isNull(user)) {
             log.info("登录用户：{} 不存在.", username);
             throw new UsernameNotFoundException(MessageUtils.message("user.login.not.exists", username));
@@ -63,6 +63,11 @@ public class UserDetailsServiceImpl implements UserDetailsService {
                 }
             }
         }
-        return new LoginUser(user, permissionService.getMenuPermission(user));
+        // 角色
+        Set<String> roles = permissionService.getRolePermission(user);
+        // 权限
+        Set<String> permissions = permissionService.getMenuPermission(user);
+
+        return new LoginUser(user, roles, permissions);
     }
 }

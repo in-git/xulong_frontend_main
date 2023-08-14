@@ -1,39 +1,36 @@
-package com.vanvov.common.core.domain.entity;
+package com.vanvov.system.vo;
 
+import com.alibaba.excel.annotation.ExcelIgnore;
 import com.alibaba.excel.annotation.ExcelProperty;
-import com.baomidou.mybatisplus.annotation.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
+import com.vanvov.modules.common.vo.PramsVo;
+import io.swagger.annotations.ApiModel;
 import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.experimental.Accessors;
+import lombok.EqualsAndHashCode;
 
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
 import java.io.Serializable;
 import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 /**
- * 用户对象 sys_user
- *
- * @author vanv
+ * @authoer: HuangYongLang
+ * @createDate: 2023/8/12
+ * @description:
  */
-@NoArgsConstructor
+@EqualsAndHashCode(callSuper = false)
 @Data
-@Accessors(chain = true)
-@TableName("sys_user")
-public class SysUser implements Serializable {
+@ApiModel("用户视图对象")
+public class SysUserVo extends PramsVo implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
      * 用户ID
      */
     @ExcelProperty(value = "ID")
-    @TableId(value = "user_id", type = IdType.AUTO)
     private Long userId;
 
     /**
@@ -114,58 +111,45 @@ public class SysUser implements Serializable {
     /**
      * 创建者
      */
-    @TableField(fill = FieldFill.INSERT)
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String createBy;
 
     /**
      * 创建时间
      */
-    @TableField(fill = FieldFill.INSERT)
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
     /**
      * 更新者
      */
-    @TableField(fill = FieldFill.INSERT_UPDATE)
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String updateBy;
 
     /**
      * 更新时间
      */
-    @TableField(fill = FieldFill.INSERT_UPDATE)
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date updateTime;
 
     /**
-     * 角色对象
-     */
-    @TableField(exist = false)
-    private Map<String, Object> params = new HashMap<>();
-
-    /**
-     * 角色对象
-     */
-    @TableField(exist = false)
-    private List<SysRole> roles;
-
-    /**
      * 角色组
      */
-    @TableField(exist = false)
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long[] roleIds;
 
-
-    public SysUser(Long userId) {
+    public SysUserVo(Long userId) {
         this.userId = userId;
     }
 
     public boolean isAdmin() {
-        return isAdmin(this.userId);
-    }
-
-    public static boolean isAdmin(Long userId) {
         return userId != null && 1L == userId;
     }
-
 }

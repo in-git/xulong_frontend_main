@@ -63,7 +63,6 @@ public class EptStationVo extends PramsVo implements Serializable {
      */
     @Pattern(regexp = "^[1-9][0-9]{0,2}(.[0-9]{1,3}){3}$", message = "station.ip.format")
     @ApiModelProperty("基站IP")
-    @FieldExecuteAttr
     @ExcelProperty("基站IP")
     private String stationIp;
 
@@ -72,7 +71,6 @@ public class EptStationVo extends PramsVo implements Serializable {
      */
     @Pattern(regexp = "^([0-9a-fA-F]{2}:)+[0-9a-fA-F]{2}$", message = "station.mac.format")
     @ApiModelProperty("MAC地址")
-    @FieldExecuteAttr
     @ExcelProperty("MAC地址")
     private String mac;
 
@@ -80,7 +78,6 @@ public class EptStationVo extends PramsVo implements Serializable {
      * 固件版本
      */
     @ApiModelProperty("固件版本")
-    @FieldExecuteAttr
     @ExcelProperty("固件版本")
     private String fwVersion;
 

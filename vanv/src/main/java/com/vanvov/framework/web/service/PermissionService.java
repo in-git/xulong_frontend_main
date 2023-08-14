@@ -2,8 +2,7 @@ package com.vanvov.framework.web.service;
 
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.StrUtil;
-import com.vanvov.common.core.domain.entity.SysRole;
-import com.vanvov.common.core.domain.model.LoginUser;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.utils.ServletUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -95,11 +94,10 @@ public class PermissionService {
             return false;
         }
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-        if (Validator.isNull(loginUser) || Validator.isEmpty(loginUser.getUser().getRoles())) {
+        if (Validator.isNull(loginUser) || Validator.isEmpty(loginUser.getRoles())) {
             return false;
         }
-        for (SysRole sysRole : loginUser.getUser().getRoles()) {
-            String roleKey = sysRole.getRoleKey();
+        for (String roleKey : loginUser.getRoles()) {
             if (SUPER_ADMIN.equals(roleKey) || roleKey.equals(StrUtil.trim(role))) {
                 return true;
             }
@@ -128,7 +126,7 @@ public class PermissionService {
             return false;
         }
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-        if (Validator.isNull(loginUser) || Validator.isEmpty(loginUser.getUser().getRoles())) {
+        if (Validator.isNull(loginUser) || Validator.isEmpty(loginUser.getRoles())) {
             return false;
         }
         for (String role : roles.split(ROLE_DELIMETER)) {

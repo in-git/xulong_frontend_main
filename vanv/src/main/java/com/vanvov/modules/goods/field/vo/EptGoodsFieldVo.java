@@ -38,14 +38,12 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
      */
     @Pattern(regexp = "^[a-zA-Z]\\w+", message = "goods.field.input.format")
     @ApiModelProperty("字段code")
-    @FieldExecuteAttr
     private String fieldCode;
 
     /**
      * 字段名
      */
     @ApiModelProperty("字段名")
-    @FieldExecuteAttr
     private String fieldName;
 
     /**
@@ -54,14 +52,12 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
     @JSONField(name = "fieldType")
     @JsonProperty("fieldType")
     @ApiModelProperty("类型（0文本 1数值 2图片）")
-    @FieldExecuteAttr
     private String type;
 
     /**
      * 状态（0正常 1停用）
      */
     @ApiModelProperty("使用状态（0正常 1停用）")
-    @FieldExecuteAttr
     private String status;
 
     /**
@@ -75,7 +71,6 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
      * 备注
      */
     @ApiModelProperty("备注")
-    @FieldExecuteAttr
     private String remark;
 
     @ApiModelProperty("所属门店")

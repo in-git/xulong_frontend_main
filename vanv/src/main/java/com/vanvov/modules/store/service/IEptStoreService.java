@@ -26,13 +26,13 @@ public interface IEptStoreService extends ICommonService<EptStore, EptStoreVo> {
      *
      * @param vo 门店与账号
      */
-    boolean updateStoreAccount(EptStoreVo vo);
+    EptStoreVo updateStoreAccount(EptStoreVo vo);
 
     /**
      * 销毁门店与相关门店账号
      *
      * @param ids 门店与账号
      */
-    boolean destroyStoreAccount(List<Long> ids);
+    void destroyStoreAccount(List<Long> ids);
 
 }

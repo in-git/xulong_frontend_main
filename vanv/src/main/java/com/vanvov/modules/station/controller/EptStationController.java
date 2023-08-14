@@ -111,7 +111,7 @@ public class EptStationController {
     /**
      * 新增基站
      */
-    @GenParamValue(scope = true)
+    @GenParamValue
     @ApiOperation("新增基站")
     @PreAuthorize("@ss.hasPermi('station:station:add')")
     @PostMapping

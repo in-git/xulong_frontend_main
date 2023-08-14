@@ -44,7 +44,6 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
      * 总商户UID
      */
     @ApiModelProperty("总商户UID")
-    @FieldExecuteAttr
     @ExcelProperty("总商户UID")
     @Pattern(regexp = "^\\w{32}$", message = "saas.parent.invalid")
     private String parentUid;
@@ -61,7 +60,6 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
      * 自定义参数
      */
     @ApiModelProperty("自定义参数")
-    @FieldExecuteAttr
     @ExcelProperty("自定义参数")
     private String extendParams;
 
@@ -69,7 +67,6 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
      * 账号ID
      */
     @ApiModelProperty("账号ID")
-    @FieldExecuteAttr
     @ExcelProperty(value = "账号ID", converter = CustomLongConverter.class)
     private Long userId;
 
@@ -77,7 +74,6 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
      * 账号ID
      */
     @ApiModelProperty("下次通知时间")
-    @FieldExecuteAttr
     @ExcelProperty(value = "下次通知时间")
     private Integer retryTm;
 
@@ -85,7 +81,6 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
      * 激活回调
      */
     @ApiModelProperty("激活回调")
-    @FieldExecuteAttr
     @ExcelProperty("激活回调")
     private String notice;
 
@@ -93,7 +88,6 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
      * SID
      */
     @ApiModelProperty("SID")
-    @FieldExecuteAttr
     @ExcelProperty("SID")
     private String sid;
 

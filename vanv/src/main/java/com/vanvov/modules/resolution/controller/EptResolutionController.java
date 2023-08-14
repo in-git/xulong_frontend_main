@@ -47,7 +47,7 @@ public class EptResolutionController {
      * 查询尺寸
      */
     @ApiOperation("查询尺寸")
-    //@PreAuthorize("@ss.hasPermi('resolution:resolution:list')")
+    @PreAuthorize("@ss.hasPermi('resolution:resolution:list')")
     @GetMapping("/list")
     public Object list(EptResolutionVo param) {
         IPage<EptResolutionVo> iPage = iEptResolutionService.mListPage(param);
@@ -64,7 +64,7 @@ public class EptResolutionController {
      * 导出尺寸
      */
     @ApiOperation("导出尺寸")
-    //@PreAuthorize("@ss.hasPermi('resolution:resolution:export')")
+    @PreAuthorize("@ss.hasPermi('resolution:resolution:export')")
     @GetMapping("/export")
     public Object export(EptResolutionVo param) {
         List<EptResolutionVo> list = iEptResolutionService.mList(param);
@@ -84,7 +84,7 @@ public class EptResolutionController {
      * 获取尺寸详细信息
      */
     @ApiOperation("获取尺寸详细信息")
-    //@PreAuthorize("@ss.hasPermi('resolution:resolution:query')")
+    @PreAuthorize("@ss.hasPermi('resolution:resolution:query')")
     @GetMapping("/{resolutionId}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("resolutionId") Long resolutionId) {
         EptResolution obj = iEptResolutionService.getById(resolutionId);

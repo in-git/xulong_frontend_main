@@ -2,7 +2,7 @@ package com.vanvov.system.service.impl;
 
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.StrUtil;
-import com.vanvov.common.core.domain.model.LoginUser;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.system.domain.SysUserOnline;
 import com.vanvov.system.service.ISysUserOnlineService;
 import org.springframework.stereotype.Service;

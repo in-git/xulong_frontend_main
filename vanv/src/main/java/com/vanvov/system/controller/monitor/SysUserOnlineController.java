@@ -3,7 +3,7 @@ package com.vanvov.system.controller.monitor;
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.StrUtil;
 import com.vanvov.common.constant.RedisKey;
-import com.vanvov.common.core.domain.model.LoginUser;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.system.domain.SysUserOnline;
@@ -60,11 +60,11 @@ public class SysUserOnlineController {
     /**
      * 强退用户
      */
-    @SuccessHandle(1)
+    @SuccessHandle
     @PreAuthorize("@ss.hasPermi('monitor:online:forceLogout')")
     @DeleteMapping("/{tokenId}")
     public Object forceLogout(@PathVariable String tokenId) {
         redisCache.deleteObject(RedisKey.LOGIN_TOKEN_KEY + tokenId);
-        return "SUCCESS";
+        return tokenId;
     }
 }

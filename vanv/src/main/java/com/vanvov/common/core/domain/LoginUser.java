@@ -1,15 +1,18 @@
-package com.vanvov.common.core.domain.model;
+package com.vanvov.common.core.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.vanvov.common.core.domain.entity.SysUser;
+import com.vanvov.system.domain.SysUser;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * 登录用户身份权限
@@ -21,66 +24,59 @@ import java.util.Set;
 @NoArgsConstructor
 @Accessors(chain = true)
 public class LoginUser implements UserDetails {
-
     private static final long serialVersionUID = 1L;
-
     /**
      * 用户唯一标识
      */
     private String token;
-
     /**
      * 登录时间
      */
     private Long loginTime;
-
     /**
      * 过期时间
      */
     private Long expireTime;
-
     /**
      * 登录IP地址
      */
     private String ipaddr;
-
     /**
      * 登录地点
      */
     private String loginLocation;
-
     /**
      * 浏览器类型
      */
     private String browser;
-
     /**
      * 操作系统
      */
     private String os;
-
+    /**
+     * 角色
+     */
+    private Set<String> roles;
     /**
      * 权限列表
      */
     private Set<String> permissions;
-
     /**
      * 用户信息
      */
     private SysUser user;
 
-    public LoginUser(SysUser user, Set<String> permissions) {
+    public LoginUser(SysUser user, Set<String> roles, Set<String> permissions) {
         this.user = user;
+        this.roles = roles;
         this.permissions = permissions;
     }
 
-    @JsonIgnore
     @Override
     public String getPassword() {
         return user.getPassword();
     }
 
-    @JsonIgnore
     @Override
     public String getUsername() {
         return user.getUserName();
@@ -89,7 +85,6 @@ public class LoginUser implements UserDetails {
     /**
      * 账户是否未过期,过期无法验证
      */
-    @JsonIgnore
     @Override
     public boolean isAccountNonExpired() {
         return true;
@@ -98,7 +93,6 @@ public class LoginUser implements UserDetails {
     /**
      * 指定用户是否解锁,锁定的用户无法进行身份验证
      */
-    @JsonIgnore
     @Override
     public boolean isAccountNonLocked() {
         return true;
@@ -107,7 +101,6 @@ public class LoginUser implements UserDetails {
     /**
      * 指示是否已过期的用户的凭据(密码),过期的凭据防止认证
      */
-    @JsonIgnore
     @Override
     public boolean isCredentialsNonExpired() {
         return true;
@@ -116,7 +109,6 @@ public class LoginUser implements UserDetails {
     /**
      * 是否可用 ,禁用的用户不能身份验证
      */
-    @JsonIgnore
     @Override
     public boolean isEnabled() {
         return true;
@@ -125,6 +117,6 @@ public class LoginUser implements UserDetails {
     @JsonIgnore
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return null;
+        return Stream.concat(roles.stream().map(t -> "ROLE_" + t), permissions.stream()).map(SimpleGrantedAuthority::new).collect(Collectors.toSet());
     }
 }

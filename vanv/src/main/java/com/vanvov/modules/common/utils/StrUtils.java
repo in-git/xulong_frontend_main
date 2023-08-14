@@ -31,6 +31,35 @@ public class StrUtils extends StringUtils {
     }
 
     /**
+     * 首字母小写
+     *
+     * @param str 字符串
+     */
+    public static String lowerFirst(String str) {
+        if (str == null || str.length() == 0) return str;
+        char c = str.charAt(0);
+        if (c > 0x40 && c <= 0x5a) {
+            return (c + 20) + str.substring(1);
+        }
+        return str;
+    }
+
+    /**
+     * 首字母大写
+     *
+     * @param str 字符串
+     */
+    public static String upperFirst(String str) {
+        if (str == null || str.length() == 0) return str;
+        char c = str.charAt(0);
+        if (c > 0x60 && c <= 0x7a) {
+            return (c - 20) + str.substring(1);
+        }
+        return str;
+    }
+
+
+    /**
      * 生成 1-32767*2 的值
      *
      * @return 生成两个字节范围长的的整型
