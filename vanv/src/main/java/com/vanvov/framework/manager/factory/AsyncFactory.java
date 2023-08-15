@@ -63,7 +63,6 @@ public class AsyncFactory {
                 } else if (Constants.LOGIN_FAIL.equals(status)) {
                     log.setStatus(Constants.FAIL);
                 }
-                log.setMsg(message);
                 SpringUtils.getBean(ISysLoginLogService.class).save(log);
             }
         });

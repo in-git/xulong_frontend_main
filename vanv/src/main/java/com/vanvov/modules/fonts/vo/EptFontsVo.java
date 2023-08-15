@@ -18,7 +18,7 @@ import java.io.Serializable;
 
 /**
  * @authoer: vanv
- * @createDate: ${DATE}
+ * @createDate:
  * @description: 字体视图对象
  */
 @EqualsAndHashCode(callSuper = false)

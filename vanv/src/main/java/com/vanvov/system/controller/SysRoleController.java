@@ -31,7 +31,7 @@ public class SysRoleController {
     private final SysPermissionService permissionService;
 
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('system:role:list')")
+    @PreAuthorize("@ss.hasAnyPermi('system:role:list,system:role:query')")
     @GetMapping("/list")
     public Object list(@NotNull SysRoleVo role) {
         return roleService.mList(role);

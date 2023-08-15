@@ -1,12 +1,14 @@
 package com.vanvov.system.controller;
 
 import com.vanvov.common.utils.SecurityUtils;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.system.domain.SysRole;
 import com.vanvov.system.domain.SysUser;
 import com.vanvov.system.service.ISysRoleService;
 import com.vanvov.system.service.ISysUserService;
+import com.vanvov.system.vo.SysRoleVo;
 import com.vanvov.system.vo.SysUserVo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -53,9 +55,13 @@ public class SysUserController {
         SysUser sysUser = userService.getById(userId);
         ajax.put("user", sysUser);
         if (sysUser.getUserId() != null) {
-            Set<SysRole> roles = roleService.selectRolesByUserId(userId, stream -> stream.collect(Collectors.toSet()));
-            ajax.put("roles", roles);
-            ajax.put("roleIds", roles.stream().map(SysRole::getRoleId).collect(Collectors.toSet()));
+            Set<SysRole> list = roleService.list().stream().filter(t -> 0 == t.getDeptId() || t.getDeptId().equals(sysUser.getDeptId())).collect(Collectors.toSet());
+            if (sysUser.isAdmin()) {
+                ajax.put("roles", list);
+            } else {
+                ajax.put("roles", list.stream().map(t -> CglibBeanCopierUtils.copyProperties(t, SysRoleVo.class)).peek(t -> t.setDisable(t.getRoleId() <= 101)).collect(Collectors.toSet()));
+            }
+            ajax.put("roleIds", roleService.selectRolesByUserId(userId, stream -> stream).map(SysRole::getRoleId).collect(Collectors.toSet()));
         }
         return ajax;
     }

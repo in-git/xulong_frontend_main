@@ -21,9 +21,7 @@ import java.util.Date;
 @NoArgsConstructor
 @TableName("sys_login_log")
 public class SysLoginLog implements Serializable {
-
     private static final long serialVersionUID = 1L;
-
 
     /**
      * ID
@@ -60,11 +58,6 @@ public class SysLoginLog implements Serializable {
      * 登录状态（0成功 1失败）
      */
     private String status;
-
-    /**
-     * 消息
-     */
-    private String msg;
 
     /**
      * 访问时间

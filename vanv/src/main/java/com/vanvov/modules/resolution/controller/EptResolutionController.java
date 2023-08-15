@@ -47,7 +47,7 @@ public class EptResolutionController {
      * 查询尺寸
      */
     @ApiOperation("查询尺寸")
-    @PreAuthorize("@ss.hasPermi('resolution:resolution:list')")
+    @PreAuthorize("@ss.hasAnyPermi('resolution:resolution:list,resolution:resolution:query')")
     @GetMapping("/list")
     public Object list(EptResolutionVo param) {
         IPage<EptResolutionVo> iPage = iEptResolutionService.mListPage(param);

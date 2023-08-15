@@ -17,8 +17,10 @@ import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.modules.store.vo.EptStoreVo;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
+import com.vanvov.system.domain.SysRole;
 import com.vanvov.system.domain.SysUser;
 import com.vanvov.system.domain.SysUserRole;
+import com.vanvov.system.mapper.SysRoleMapper;
 import com.vanvov.system.mapper.SysUserRoleMapper;
 import com.vanvov.system.service.ISysUserService;
 import lombok.RequiredArgsConstructor;
@@ -28,8 +30,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 /**
@@ -42,9 +47,11 @@ import java.util.stream.Collectors;
 @Service
 public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> implements IEptStoreService {
     private final ISysUserService userService;
+    private final SysRoleMapper roleMapper;
     private final SysUserRoleMapper userRoleMapper;
     private final TokenService tokenService;
     private final IEptTemplateService templateService;
+    private final ScheduledExecutorService executorService;
 
     /**
      * 门店 分页查询接口
@@ -93,10 +100,6 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         if (!addVo(vo, EptStore.class)) {
             throw new CustomI18nException("store.data.save.failed");
         }
-        // 拷贝模板
-        List<EptTemplate> list = templateService.lambdaQuery().eq(EptTemplate::getDeptId, vo.getParentId()).list();
-        templateService.invokeCopyTemplate(list, vo.getId());
-
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
 
         SysUser user = new SysUser();
@@ -125,6 +128,11 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         if (userRoleMapper.insert(userRole) == 0) {
             throw new CustomI18nException("store.user.role.setting.failed");
         }
+        // 异步拷贝模板
+        executorService.schedule(() -> {
+            List<EptTemplate> list = templateService.lambdaQuery().eq(EptTemplate::getDeptId, vo.getParentId()).list();
+            templateService.invokeCopyTemplate(list, vo.getId());
+        }, 500, TimeUnit.MILLISECONDS);
         return vo;
     }
 
@@ -135,10 +143,7 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         String encrypt = StringUtils.isBlank(vo.getPassword()) ? null : SecurityUtils.encryptPassword(vo.getPassword());
 
         if (username != null || encrypt != null) {
-            LambdaUpdateChainWrapper<SysUser> update = userService.lambdaUpdate()
-                    .set(username != null, SysUser::getUserName, username)
-                    .set(encrypt != null, SysUser::getPassword, encrypt)
-                    .eq(SysUser::getUserId, vo.getUserId());
+            LambdaUpdateChainWrapper<SysUser> update = userService.lambdaUpdate().set(username != null, SysUser::getUserName, username).set(encrypt != null, SysUser::getPassword, encrypt).eq(SysUser::getUserId, vo.getUserId());
 
             if (!update.update()) {
                 throw new CustomI18nException("user.password.update.failed");
@@ -156,23 +161,28 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
     @Override
     public void destroyStoreAccount(List<Long> ids) {
         if (ids == null || ids.isEmpty()) return;
-
         SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
         // 不包括自己
         ids = ids.stream().filter(t -> !Objects.equals(sysUser.getDeptId(), t)).collect(Collectors.toList());
         if (ids.isEmpty()) return;
 
-        LambdaQueryWrapper<SysUser> wrapper = new LambdaQueryWrapper<SysUser>().in(SysUser::getDeptId, ids).select(SysUser::getUserId);
-        List<SysUser> users = userService.list(wrapper);
-
-        // 删除关联的账号
-        if (users.size() > 0) {
-            List<Long> longs = users.stream().map(SysUser::getUserId).distinct().collect(Collectors.toList());
+        // 删除门店关联的账号
+        Long[] users = userService.lambdaQuery().in(SysUser::getDeptId, ids).select(SysUser::getUserId).list().stream().map(SysUser::getUserId).distinct().toArray(Long[]::new);
+        if (users.length > 0) {
             // 删除相关角色关联
-            userRoleMapper.delete(new LambdaQueryWrapper<SysUserRole>().in(SysUserRole::getUserId, longs));
+            userRoleMapper.delete(new LambdaQueryWrapper<SysUserRole>().in(SysUserRole::getUserId, Arrays.asList(users)));
             // 删除账号
-            userService.removeByIds(longs);
+            userService.removeByIds(Arrays.asList(users));
         }
+
+        // 删除门店创建的角色
+        LambdaQueryWrapper<SysRole> wrapper = new LambdaQueryWrapper<>();
+        wrapper.in(SysRole::getDeptId, ids).select(SysRole::getRoleId);
+        Long[] roles = roleMapper.selectList(wrapper).stream().map(SysRole::getRoleId).distinct().toArray(Long[]::new);
+        if (roles.length > 0) {
+            roleMapper.deleteBatchIds(Arrays.asList(roles));
+        }
+
         // 删除门店数据
         if (!removeByIds(ids)) {
             throw new CustomI18nException("store.data.delete.failed");

@@ -134,7 +134,7 @@ public class EptSaasController {
         if (iEptSaasService.lambdaQuery().eq(EptSaas::getPlatform, saas.getPlatform()).count() > 0) {
             throw new CustomI18nException("saas.platform.exists", saas.getPlatform());
         }
-        String sid = RandomStringUtils.random(32, true, true);
+        String sid = RandomStringUtils.random(32, true, true).toLowerCase();
         saas.setSid(sid);
         try {
             saas.setEncrypt(StrUtils.sidEncrypt(sid, saas.getPlatform()));

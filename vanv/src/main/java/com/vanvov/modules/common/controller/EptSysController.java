@@ -192,11 +192,11 @@ public class EptSysController {
         String uid = param.getUid();
         saasCheck(sid, uid, param.getSign(), param.getTimestamp());
 
-        Long userId = iEptSaasMapService.lambdaQuery().select(EptSaasMap::getUserId).eq(EptSaasMap::getUid, uid).oneOpt().map(EptSaasMap::getUserId).orElse(null);
-        if (userId == null) {
+        Long deptId = iEptSaasMapService.lambdaQuery().select(EptSaasMap::getDeptId).eq(EptSaasMap::getUid, uid).oneOpt().map(EptSaasMap::getDeptId).orElse(null);
+        if (deptId == null) {
             throw new CustomI18nException("saas.auth.relation.no", uid);
         }
-        SysUser sysUser = iSysUserService.getById(userId);
+        SysUser sysUser = iSysUserService.lambdaQuery().eq(SysUser::getDeptId, deptId).last("order by user_id limit 1").one();
         if (sysUser == null) {
             throw new CustomI18nException("saas.auth.relation.data", uid);
         }
@@ -217,11 +217,11 @@ public class EptSysController {
         String uid = param.getUid();
         saasCheck(sid, uid, param.getSign(), param.getTimestamp());
 
-        Long userId = iEptSaasMapService.lambdaQuery().select(EptSaasMap::getUserId).eq(EptSaasMap::getUid, uid).oneOpt().map(EptSaasMap::getUserId).orElse(null);
-        if (userId == null) {
+        Long deptId = iEptSaasMapService.lambdaQuery().select(EptSaasMap::getDeptId).eq(EptSaasMap::getUid, uid).oneOpt().map(EptSaasMap::getDeptId).orElse(null);
+        if (deptId == null) {
             throw new CustomI18nException("saas.auth.relation.no", uid);
         }
-        SysUser sysUser = iSysUserService.getById(userId);
+        SysUser sysUser = iSysUserService.lambdaQuery().eq(SysUser::getDeptId, deptId).last("order by user_id limit 1").one();
         if (sysUser == null) {
             throw new CustomI18nException("saas.auth.relation.data", uid);
         }

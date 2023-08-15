@@ -102,7 +102,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
             throw new CustomI18nException("menu.super.oneself");
         }
         // 外链
-        if ("0".equals(vo.getIsFrame()) && StrUtils.isURL(vo.getPath())) {
+        if (0 == vo.getIsFrame() && StrUtils.isURL(vo.getPath())) {
             throw new CustomI18nException("menu.path.error");
         }
         LambdaQueryWrapper<SysMenu> wrapper = new LambdaQueryWrapper<SysMenu>().select(SysMenu::getMenuId).ne(vo.getMenuId() != null, SysMenu::getMenuId, vo.getMenuId()).eq(SysMenu::getMenuName, vo.getMenuName()).eq(SysMenu::getParentId, vo.getParentId());
@@ -163,12 +163,11 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
 
     @Override
     public List<RouterVo> buildMenuRouter(List<SysMenuVo> menus) {
-        return menus.stream().filter(t -> t.getParentId() == null || t.getParentId() == 0)
-                .map(t -> menuFunc(menus, t, RouterVo::new, (v1, v2) -> {
-                    RouterVo router = new RouterVo();
-                    router.setChildren(v2);
-                    return router;
-                })).collect(Collectors.toList());
+        return menus.stream().filter(t -> t.getParentId() == null || t.getParentId() == 0).map(t -> menuFunc(menus, t, RouterVo::new, (v1, v2) -> {
+            RouterVo router = new RouterVo();
+            router.setChildren(v2);
+            return router;
+        })).collect(Collectors.toList());
     }
 
     /**
@@ -180,8 +179,6 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     @Override
     public List<TreeSelect> buildMenuTreeSelect(List<SysMenuVo> menus) {
         // 从根节点开始递归
-        return menus.stream().filter(t -> t.getParentId() == null || t.getParentId() == 0)
-                .map(t -> menuFunc(menus, t, TreeSelect::new, TreeSelect::setChildren))
-                .collect(Collectors.toList());
+        return menus.stream().filter(t -> t.getParentId() == null || t.getParentId() == 0).map(t -> menuFunc(menus, t, TreeSelect::new, TreeSelect::setChildren)).collect(Collectors.toList());
     }
 }

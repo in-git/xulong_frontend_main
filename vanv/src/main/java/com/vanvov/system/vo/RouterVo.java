@@ -65,7 +65,7 @@ public class RouterVo {
         this.name = getRouteName(node);
         this.path = getRouterPath(node);
         this.component = getRouterComponent(node);
-        MetaVo tMeta = new MetaVo(node.getMenuName(), node.getIcon(), "1".equals(node.getIsCache()));
+        MetaVo tMeta = new MetaVo(node.getMenuName(), node.getIcon(), 1 == node.getIsCache());
         if (isMenuFrame(node)) {
             List<RouterVo> childrenList = new ArrayList<>();
             RouterVo children = new RouterVo();
@@ -86,7 +86,7 @@ public class RouterVo {
      * @param node 菜单
      */
     public final boolean isMenuFrame(SysMenuVo node) {
-        return 0 == node.getParentId().intValue() && "C".equals(node.getMenuType()) && "1".equals(node.getIsFrame());
+        return 0 == node.getParentId().intValue() && "C".equals(node.getMenuType()) && 1 == node.getIsFrame();
     }
 
     /**
@@ -116,7 +116,7 @@ public class RouterVo {
     public final String getRouterPath(SysMenuVo node) {
         String nodePath = node.getPath();
         // 非外链并且是一级目录（类型为目录）
-        if (0 == node.getParentId().intValue() && "M".equals(node.getMenuType()) && "1".equals(node.getIsFrame())) {
+        if (0 == node.getParentId().intValue() && "M".equals(node.getMenuType()) && 1 == node.getIsFrame()) {
             nodePath = "/" + node.getPath();
         }
         // 非外链并且是一级目录（类型为菜单）

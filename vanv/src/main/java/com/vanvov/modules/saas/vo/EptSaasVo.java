@@ -17,7 +17,7 @@ import java.io.Serializable;
 
 /**
  * @authoer: vanv
- * @createDate: ${DATE}
+ * @createDate:
  * @description: saas平台信息视图对象
  */
 @EqualsAndHashCode(callSuper = false)

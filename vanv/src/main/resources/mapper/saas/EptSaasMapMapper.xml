@@ -7,7 +7,7 @@
         <result property="parentUid" column="parent_uid"/>
         <result property="platform" column="platform"/>
         <result property="extendParams" column="extend_params"/>
-        <result property="userId" column="user_id"/>
+        <result property="deptId" column="dept_id"/>
         <result property="retryTm" column="retry_tm"/>
         <result property="notice" column="notice"/>
         <result property="sid" column="sid"/>
@@ -15,7 +15,7 @@
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptSaasMap_Column_List">
-        uid , parent_uid , platform , extend_params , user_id , retry_tm , notice , sid ,status , create_by ,
+        uid , parent_uid , platform , extend_params , dept_id , retry_tm , notice , sid ,status , create_by ,
         create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
@@ -33,8 +33,8 @@
             <if test="ew.extendParams != null  and ew.extendParams != ''">
                 and extend_params = #{ew.extendParams}
             </if>
-            <if test="ew.userId != null ">
-                and user_id = #{ew.userId}
+            <if test="ew.deptId != null ">
+                and dept_id = #{ew.deptId}
             </if>
             <if test="ew.retryTm != null ">
                 and retry_tm = #{ew.retryTm}

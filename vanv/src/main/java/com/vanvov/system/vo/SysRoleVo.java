@@ -104,6 +104,8 @@ public class SysRoleVo extends PramsVo implements Serializable {
     @ExcelIgnore
     private Long[] menuIds;
 
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private boolean disable;
 
     public boolean isAdmin() {
         return roleId != null && 1L == roleId;

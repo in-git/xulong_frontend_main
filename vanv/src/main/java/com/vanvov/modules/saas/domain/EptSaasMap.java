@@ -50,7 +50,7 @@ public class EptSaasMap implements Serializable {
     /**
      * 账号ID
      */
-    private Long userId;
+    private Long deptId;
 
     /**
      * 下次通知时间

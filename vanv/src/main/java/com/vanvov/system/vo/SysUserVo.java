@@ -9,6 +9,7 @@ import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
@@ -21,6 +22,7 @@ import java.util.Date;
  * @createDate: 2023/8/12
  * @description:
  */
+@NoArgsConstructor
 @EqualsAndHashCode(callSuper = false)
 @Data
 @ApiModel("用户视图对象")
@@ -142,7 +144,6 @@ public class SysUserVo extends PramsVo implements Serializable {
      * 角色组
      */
     @ExcelIgnore
-    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long[] roleIds;
 
     public SysUserVo(Long userId) {

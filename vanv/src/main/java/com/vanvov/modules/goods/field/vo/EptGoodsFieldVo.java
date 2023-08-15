@@ -1,7 +1,6 @@
 package com.vanvov.modules.goods.field.vo;
 
 import com.alibaba.excel.annotation.ExcelIgnore;
-import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
@@ -49,10 +48,8 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
     /**
      * 类型（0文本 1数值 2图片）
      */
-    @JSONField(name = "fieldType")
-    @JsonProperty("fieldType")
     @ApiModelProperty("类型（0文本 1数值 2图片）")
-    private String type;
+    private String fieldType;
 
     /**
      * 状态（0正常 1停用）

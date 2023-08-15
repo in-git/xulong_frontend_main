@@ -19,7 +19,7 @@ import java.time.LocalTime;
 
 /**
  * @authoer: vanv
- * @createDate: ${DATE}
+ * @createDate:
  * @description: 计划任务视图对象
  */
 @EqualsAndHashCode(callSuper = false)

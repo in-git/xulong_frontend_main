@@ -89,8 +89,8 @@ public class EptSaasMapServiceImpl extends ServiceImpl<EptSaasMapMapper, EptSaas
         vo.setUsername(param.getUid());
         vo.setPassword(param.getUid());
         EptStoreVo storeVo = storeService.createStoreAccount(vo, true);
-        Long id = storeVo.getUserId();
-        if (!lambdaUpdate().set(EptSaasMap::getUserId, id).set(EptSaasMap::getStatus, "0").eq(EptSaasMap::getUid, param.getUid()).update()) {
+        Long id = storeVo.getId();
+        if (!lambdaUpdate().set(EptSaasMap::getDeptId, id).set(EptSaasMap::getStatus, "0").eq(EptSaasMap::getUid, param.getUid()).update()) {
             storeService.destroyStoreAccount(List.of(id));
             throw new CustomI18nException("saas.uid.active.failed", param.getUid());
         }

@@ -19,7 +19,7 @@ import java.io.Serializable;
 
 /**
  * @authoer: vanv
- * @createDate: ${DATE}
+ * @createDate:
  * @description: 平台注册信息视图对象
  */
 @EqualsAndHashCode(callSuper = false)
@@ -66,9 +66,9 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
     /**
      * 账号ID
      */
-    @ApiModelProperty("账号ID")
-    @ExcelProperty(value = "账号ID", converter = CustomLongConverter.class)
-    private Long userId;
+    @ApiModelProperty("门店ID")
+    @ExcelProperty(value = "门店ID", converter = CustomLongConverter.class)
+    private Long deptId;
 
     /**
      * 账号ID

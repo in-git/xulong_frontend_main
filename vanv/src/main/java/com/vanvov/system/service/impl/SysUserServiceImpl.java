@@ -2,6 +2,7 @@ package com.vanvov.system.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.exception.CustomI18nException;
@@ -49,27 +50,30 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         return list == null ? new ArrayList<>() : list;
     }
 
-    @Override
-    public void checkUserNameUnique(SysUserVo vo) {
-        LambdaQueryWrapper<SysUser> wrapper = new LambdaQueryWrapper<>();
-        wrapper.ne(vo.getUserId() != null, SysUser::getUserId, vo.getUserId()).eq(SysUser::getUserName, vo.getUserName());
-        if (baseMapper.selectCount(wrapper) > 0) {
-            throw new CustomI18nException("user.account.repeat", vo.getUserName());
+    /**
+     * 查询唯一
+     *
+     * @param userid 用户ID
+     * @param column 查询列
+     * @param value  参数
+     * @param i18n   提示文本
+     */
+    private void checkUnique(Long userid, SFunction<SysUser, ?> column, String value, String i18n) {
+        if (value == null || value.length() == 0) return;
+        if (lambdaQuery().eq(column, value).ne(userid != null, SysUser::getUserId, userid).count() > 0) {
+            throw new CustomI18nException(i18n, value);
         }
     }
 
     @Override
-    public void checkPhoneEmailUnique(SysUserVo user) {
-        LambdaQueryWrapper<SysUser> wrapper = new LambdaQueryWrapper<>();
-        wrapper.ne(user.getUserId() != null, SysUser::getUserId, user.getUserId()).eq(SysUser::getTelephone, user.getTelephone());
-        if (baseMapper.selectCount(wrapper) > 0) {
-            throw new CustomI18nException("user.phone.repeat", user.getTelephone());
-        }
-        wrapper.clear();
-        wrapper.ne(user.getUserId() != null, SysUser::getUserId, user.getUserId()).eq(SysUser::getEmail, user.getEmail());
-        if (baseMapper.selectCount(wrapper) > 0) {
-            throw new CustomI18nException("user.email.repeat", user.getEmail());
-        }
+    public void checkUserNameUnique(SysUserVo vo) {
+        checkUnique(vo.getUserId(), SysUser::getUserName, vo.getUserName(), "user.account.repeat");
+    }
+
+    @Override
+    public void checkPhoneEmailUnique(SysUserVo vo) {
+        checkUnique(vo.getUserId(), SysUser::getTelephone, vo.getTelephone(), "user.phone.repeat");
+        checkUnique(vo.getUserId(), SysUser::getEmail, vo.getEmail(), "user.email.repeat");
     }
 
     @Override

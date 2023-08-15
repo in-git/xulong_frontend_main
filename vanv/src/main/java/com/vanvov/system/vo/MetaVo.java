@@ -29,10 +29,6 @@ public class MetaVo {
      */
     private boolean noCache;
 
-    public MetaVo(String title, String icon) {
-        this(title, icon, false);
-    }
-
     public MetaVo(String title, String icon, boolean noCache) {
         this.title = title;
         this.icon = icon;

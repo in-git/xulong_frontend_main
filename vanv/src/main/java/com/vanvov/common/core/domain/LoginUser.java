@@ -72,11 +72,13 @@ public class LoginUser implements UserDetails {
         this.permissions = permissions;
     }
 
+    @JsonIgnore
     @Override
     public String getPassword() {
         return user.getPassword();
     }
 
+    @JsonIgnore
     @Override
     public String getUsername() {
         return user.getUserName();
@@ -85,6 +87,7 @@ public class LoginUser implements UserDetails {
     /**
      * 账户是否未过期,过期无法验证
      */
+    @JsonIgnore
     @Override
     public boolean isAccountNonExpired() {
         return true;
@@ -93,6 +96,7 @@ public class LoginUser implements UserDetails {
     /**
      * 指定用户是否解锁,锁定的用户无法进行身份验证
      */
+    @JsonIgnore
     @Override
     public boolean isAccountNonLocked() {
         return true;
@@ -101,6 +105,7 @@ public class LoginUser implements UserDetails {
     /**
      * 指示是否已过期的用户的凭据(密码),过期的凭据防止认证
      */
+    @JsonIgnore
     @Override
     public boolean isCredentialsNonExpired() {
         return true;
@@ -109,6 +114,7 @@ public class LoginUser implements UserDetails {
     /**
      * 是否可用 ,禁用的用户不能身份验证
      */
+    @JsonIgnore
     @Override
     public boolean isEnabled() {
         return true;

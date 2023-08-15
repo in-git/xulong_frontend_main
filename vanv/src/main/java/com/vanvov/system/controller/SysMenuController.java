@@ -39,7 +39,7 @@ public class SysMenuController {
      */
     @GenParamValue
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('system:menu:list')")
+    @PreAuthorize("@ss.hasAnyPermi('system:menu:list,system:menu:query')")
     @GetMapping("/list")
     public Object list(@NotNull SysMenuVo vo) {
         return sysMenuService.mList(vo);
