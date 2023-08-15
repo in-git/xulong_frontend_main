@@ -425,7 +425,8 @@ const query = ref<IQueryParams>({
   pageSize: 20,
   total: 0,
   isAsc: "asc",
-  mType: [0, 1, 2, 3],
+  // 4 represents location.
+  mType: [0, 1, 2, 3, 4],
   orderByColumn: "tag_code",
   keyword: "",
 });
