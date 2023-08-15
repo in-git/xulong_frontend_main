@@ -55,7 +55,7 @@
           <a-button @click="setParent" status="danger"> 设为根目录 </a-button>
         </a-form-item>
         <a-form-item :label="t['排序']">
-          <a-input v-model="formData.orderNum"></a-input>
+          <a-input-number v-model="formData.orderNum"></a-input-number>
         </a-form-item>
         <a-form-item :label="t['路径']">
           <a-input v-model="formData.path"></a-input>

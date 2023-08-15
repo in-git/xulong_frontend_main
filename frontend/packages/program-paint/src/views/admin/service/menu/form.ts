@@ -6,7 +6,7 @@ export const formData = ref({
   menuName: "",
   parentName: null,
   parentId: "0",
-  orderNum: "",
+  orderNum: undefined as any,
   path: "",
   component: "",
   isFrame: 1,

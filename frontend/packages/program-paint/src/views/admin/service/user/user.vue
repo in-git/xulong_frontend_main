@@ -60,7 +60,7 @@
         <a-form-item
           :rules="{ required: true, message: tc['校验失败'] }"
           field="userName"
-          :label="t['姓名']"
+          :label="t['用户名']"
         >
           <a-input v-model="formModal.userName" />
         </a-form-item>
@@ -80,7 +80,6 @@
         </a-form-item>
 
         <a-form-item
-          :rules="{ required: true, message: tc['校验失败'] }"
           field="roleIds"
           :label="t['角色']"
         >
@@ -146,7 +145,6 @@ onMounted(() => {
   getList();
 });
 
-
 function pageChange(index: number) {
   tableConfig.value.current = index;
   getList();
@@ -164,6 +162,7 @@ async function editUser(user: IUser) {
     return {
       label: pres.roleName,
       value: pres.roleId,
+      disabled: pres.disable,
     };
   });
   formModal.value.roleIds = [];
@@ -199,11 +198,10 @@ const save = async () => {
   getResult(result, getList, formModal.value);
 };
 
-
 const newItem = async () => {
   resetForm();
   formModal.value.show = true;
-  roleOptions.value = (await listRole()).rows.map((e) => {
+  roleOptions.value = (await listRole()).data.map((e:any) => {
     return {
       label: e.roleName,
       value: e.roleId,
