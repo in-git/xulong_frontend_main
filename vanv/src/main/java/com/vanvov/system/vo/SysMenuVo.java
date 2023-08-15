@@ -50,7 +50,7 @@ public class SysMenuVo extends PramsVo implements Serializable {
     /**
      * 显示顺序
      */
-    private int orderNum;
+    private Integer orderNum;
 
     /**
      * 路由地址
