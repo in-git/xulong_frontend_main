@@ -142,6 +142,7 @@ function buildTree(data: Array<any>, parentId = "0") {
         key: item.menuId,
         title: item.menuName,
         children: item.children,
+
       });
     }
   }
