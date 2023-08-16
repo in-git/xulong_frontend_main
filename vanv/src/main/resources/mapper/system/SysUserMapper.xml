@@ -32,7 +32,15 @@
         <include refid="SysUser_Column_List"/>
         FROM sys_user
         <where>
-            user_id != 1
+            <choose>
+                <when test="ew.userId == null or ew.userId == 1">
+                    user_id != 1
+                </when>
+                <otherwise>
+                    user_id != #{ew.userId}
+                </otherwise>
+            </choose>
+
             <if test="ew.userName != null and ew.userName != ''">
                 AND (user_name LIKE concat('%', #{ew.userName}, '%') OR
                 telephone LIKE concat('%', #{ew.userName}, '%') )

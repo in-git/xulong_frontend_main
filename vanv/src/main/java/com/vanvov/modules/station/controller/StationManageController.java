@@ -26,7 +26,7 @@ public class StationManageController {
      * @return 返回成功结果
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('station:station:query')")
+    @PreAuthorize("hasAuthority('station:station:query')")
     @GetMapping("/list")
     public Object manageList(int pageNum, int pageSize, String isAsc, String orderByColumn, String stationNum) {
         return stationService.list(pageNum, pageSize, isAsc, orderByColumn, stationNum);
@@ -40,7 +40,7 @@ public class StationManageController {
      * @return 成功消息
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('station:station:edit')")
+    @PreAuthorize("hasAuthority('station:station:edit')")
     @GetMapping("/unbind")
     public Object unbind(@RequestParam("stationNum") String stationNum, @RequestParam("tagCode") String tagCode) {
         return stationService.unbind(stationNum, tagCode);
@@ -53,7 +53,7 @@ public class StationManageController {
      * @return 修改的对象
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('station:station:edit')")
+    @PreAuthorize("hasAuthority('station:station:edit')")
     @PostMapping("/bind")
     public Object bind(@RequestBody JSONObject obj) {
         return stationService.bind(obj.getString("stationNum"), obj.getString("tagCode"));

@@ -33,7 +33,7 @@ public class EptGoodsExpandController {
      * 查询商品扩展属性
      */
     @ApiOperation("查询商品扩展属性")
-    @PreAuthorize("@ss.hasPermi('goods:expand:list')")
+    @PreAuthorize("hasAuthority('goods:expand:list')")
     @GetMapping("/list")
     public Object list(EptGoodsExpandVo param) {
         return iEptGoodsExpandService.mListPage(param);
@@ -43,7 +43,7 @@ public class EptGoodsExpandController {
      * 获取商品扩展属性详细信息
      */
     @ApiOperation("获取商品扩展属性详细信息")
-    @PreAuthorize("@ss.hasPermi('goods:expand:query')")
+    @PreAuthorize("hasAuthority('goods:expand:query')")
     @GetMapping("/{expandId}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("expandId") Long expandId) {
         EptGoodsExpand obj = iEptGoodsExpandService.getById(expandId);
@@ -57,7 +57,7 @@ public class EptGoodsExpandController {
      * 新增商品扩展属性
      */
     @ApiOperation("新增商品扩展属性")
-    @PreAuthorize("@ss.hasPermi('goods:expand:add')")
+    @PreAuthorize("hasAuthority('goods:expand:add')")
     @PostMapping
     public Object add(@RequestBody EptGoodsExpandVo vo) {
         if (!iEptGoodsExpandService.addVo(vo, EptGoodsExpand.class)) {
@@ -70,7 +70,7 @@ public class EptGoodsExpandController {
      * 修改商品扩展属性
      */
     @ApiOperation("修改商品扩展属性")
-    @PreAuthorize("@ss.hasPermi('goods:expand:edit')")
+    @PreAuthorize("hasAuthority('goods:expand:edit')")
     @PutMapping
     public Object edit(@RequestBody EptGoodsExpandVo vo) {
         if (!iEptGoodsExpandService.editVo(vo, EptGoodsExpand.class)) {
@@ -83,7 +83,7 @@ public class EptGoodsExpandController {
      * 删除商品扩展属性
      */
     @ApiOperation("删除商品扩展属性")
-    @PreAuthorize("@ss.hasPermi('goods:expand:remove')")
+    @PreAuthorize("hasAuthority('goods:expand:remove')")
     @DeleteMapping("/{expandIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] expandIds) {
         if (!iEptGoodsExpandService.removeByIds(Arrays.asList(expandIds))) {

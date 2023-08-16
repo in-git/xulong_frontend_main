@@ -80,7 +80,7 @@ public class EptPriceTagController {
      */
     @ApiOperation("查询价签")
     @ResourceURL
-    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:list')")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:list')")
     @GetMapping("/list")
     public Object list(EptPriceTagVo param) {
         IPage<EptPriceTagVo> iPage = iEptPriceTagService.mListPage(param);
@@ -100,7 +100,7 @@ public class EptPriceTagController {
      * 导出价签
      */
     @ApiOperation("导出价签")
-    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:export')")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:export')")
     @GetMapping("/export")
     public Object export(EptPriceTagVo param) {
         List<EptPriceTagVo> list = iEptPriceTagService.mList(param);
@@ -121,7 +121,7 @@ public class EptPriceTagController {
      */
     @ResourceURL
     @ApiOperation("获取价签详细信息")
-    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:query')")
     @GetMapping("/{tagId}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("tagId") Long tagId) {
         EptPriceTag obj = iEptPriceTagService.getById(tagId);
@@ -137,7 +137,7 @@ public class EptPriceTagController {
     @ResourceURL
     @GenParamValue
     @ApiOperation("新增价签")
-    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:add')")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:add')")
     @PostMapping
     public Object add(@RequestBody @Valid EptPriceTagVo vo) {
         if (!iEptPriceTagService.addVo(vo, EptPriceTag.class)) {
@@ -150,7 +150,7 @@ public class EptPriceTagController {
      * 修改价签
      */
     @ApiOperation("修改价签")
-    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:edit')")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:edit')")
     @PutMapping
     public Object edit(@RequestBody @Valid EptPriceTagVo vo) {
         if (!iEptPriceTagService.editVo(vo, EptPriceTag.class)) {
@@ -163,7 +163,7 @@ public class EptPriceTagController {
      * 删除价签
      */
     @ApiOperation("删除价签")
-    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:remove')")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:remove')")
     @DeleteMapping("/{tagIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] tagIds) {
         if (!iEptPriceTagService.removeByIds(Arrays.asList(tagIds))) {
@@ -189,7 +189,7 @@ public class EptPriceTagController {
      */
     @SuccessHandle
     @ApiOperation("获取价签管理详细信息（根据价签编码）")
-    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:query')")
     @GetMapping("/getTagInfoByCode")
     public Object getTagInfoByCode(@NotNull(message = "tag.code.empty") String tagCode) {
 
@@ -211,7 +211,7 @@ public class EptPriceTagController {
      * @return 预览URL
      */
     @ApiOperation("绑定预览")
-    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:bind')")
     @SuccessHandle
     @GetMapping("/clickTplPreviewWithGoods")
     public Object tplGoodsEPTTie(@NotNull(message = "form.input.key.empty") @RequestParam("templateId") Long tplId, @NotNull(message = "form.input.key.empty") @RequestParam("goodsId") Long goodsId) {
@@ -285,7 +285,7 @@ public class EptPriceTagController {
 
     @SuccessHandle(1)
     @ApiOperation("价签保存与下发")
-    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:bind')")
     @PutMapping("/saveAndSend")
     public Object bind(@RequestBody EptPriceTagVo vo) {
         iEptPriceTagService.bind(vo);
@@ -294,7 +294,7 @@ public class EptPriceTagController {
 
     @ApiOperation("价签电量提醒")
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:query')")
     @GetMapping("/powerState")
     public Object powerState() {
         return iEptPriceTagService.powerState(new EptPriceTag());
@@ -303,7 +303,7 @@ public class EptPriceTagController {
     @Deprecated
     @SuccessHandle
     @ApiOperation("价签闪灯")
-    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:query')")
     @GetMapping("/light")
     public Object tagLight(int color, int times, String tagCode) {
         if (tagCode == null || tagCode.length() == 0) {
@@ -318,7 +318,7 @@ public class EptPriceTagController {
 
     @SuccessHandle
     @ApiOperation("价签闪灯")
-    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:query')")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:query')")
     @PostMapping("/light")
     public Object light(@RequestBody EptTagLight light) {
         String[] ids = light.getTags();

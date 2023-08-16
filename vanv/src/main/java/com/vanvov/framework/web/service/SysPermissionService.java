@@ -1,5 +1,6 @@
 package com.vanvov.framework.web.service;
 
+import com.vanvov.system.domain.SysMenu;
 import com.vanvov.system.domain.SysUser;
 import com.vanvov.system.service.ISysMenuService;
 import com.vanvov.system.service.ISysRoleService;
@@ -10,6 +11,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -54,9 +56,7 @@ public class SysPermissionService {
     public Set<String> getMenuPermission(SysUser user) {
         // 超级管理员
         if (user.isAdmin()) {
-            Set<String> perms = new HashSet<>();
-            perms.add("*:*:*");
-            return perms;
+            return sysMenuService.list().stream().map(SysMenu::getPerms).filter(Objects::nonNull).filter(StringUtils::isNotBlank).map(String::strip).collect(Collectors.toSet());
         }
         // 其他权限
         return sysMenuService.selectMenuPermsByUserId(user.getUserId(), stream -> stream.filter(t -> StringUtils.isNotBlank(t.getPerms()))

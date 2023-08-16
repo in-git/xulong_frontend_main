@@ -42,7 +42,7 @@ public class EptJobsController {
      * 查询计划任务
      */
     @ApiOperation("查询计划任务")
-    @PreAuthorize("@ss.hasPermi('jobs:jobs:list')")
+    @PreAuthorize("hasAuthority('jobs:jobs:list')")
     @GetMapping("/list")
     public Object list(EptJobsVo param) {
         return iEptJobsService.mListPage(param);
@@ -52,7 +52,7 @@ public class EptJobsController {
      * 导出计划任务
      */
     @ApiOperation("导出计划任务")
-    @PreAuthorize("@ss.hasPermi('jobs:jobs:export')")
+    @PreAuthorize("hasAuthority('jobs:jobs:export')")
     @GetMapping("/export")
     public Object export(EptJobsVo param) {
         List<EptJobsVo> list = iEptJobsService.mList(param);
@@ -72,7 +72,7 @@ public class EptJobsController {
      * 获取计划任务详细信息
      */
     @ApiOperation("获取计划任务详细信息")
-    @PreAuthorize("@ss.hasPermi('jobs:jobs:query')")
+    @PreAuthorize("hasAuthority('jobs:jobs:query')")
     @GetMapping("/{id}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("id") Long id) {
         EptJobs obj = iEptJobsService.getById(id);
@@ -86,7 +86,7 @@ public class EptJobsController {
      * 新增计划任务
      */
     @ApiOperation("新增计划任务")
-    @PreAuthorize("@ss.hasPermi('jobs:jobs:add')")
+    @PreAuthorize("hasAuthority('jobs:jobs:add')")
     @PostMapping
     public Object add(@RequestBody EptJobsVo vo) throws SchedulerException {
         if (!iEptJobsService.addVo(vo, EptJobs.class)) {
@@ -100,7 +100,7 @@ public class EptJobsController {
      * 修改计划任务
      */
     @ApiOperation("修改计划任务")
-    @PreAuthorize("@ss.hasPermi('jobs:jobs:edit')")
+    @PreAuthorize("hasAuthority('jobs:jobs:edit')")
     @PutMapping
     public Object edit(@RequestBody EptJobsVo vo) throws SchedulerException {
         if (!iEptJobsService.editVo(vo, EptJobs.class)) {
@@ -114,7 +114,7 @@ public class EptJobsController {
      * 删除计划任务
      */
     @ApiOperation("删除计划任务")
-    @PreAuthorize("@ss.hasPermi('jobs:jobs:remove')")
+    @PreAuthorize("hasAuthority('jobs:jobs:remove')")
     @DeleteMapping("/{ids}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) throws SchedulerException {
         List<EptJobs> eptJobs = iEptJobsService.listByIds(Arrays.asList(ids));

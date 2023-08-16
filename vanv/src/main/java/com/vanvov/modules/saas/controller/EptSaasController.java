@@ -43,7 +43,7 @@ public class EptSaasController {
      * 查询saas平台信息
      */
     @ApiOperation("查询saas平台信息")
-    @PreAuthorize("@ss.hasPermi('saas:saas:list')")
+    @PreAuthorize("hasAuthority('saas:saas:list')")
     @GetMapping("/list")
     public Object list(EptSaasVo param) {
         return iEptSaasService.mListPage(param);
@@ -53,7 +53,7 @@ public class EptSaasController {
      * 导出saas平台信息
      */
     @ApiOperation("导出saas平台信息")
-    @PreAuthorize("@ss.hasPermi('saas:saas:export')")
+    @PreAuthorize("hasAuthority('saas:saas:export')")
     @GetMapping("/export")
     public Object export(EptSaasVo param) {
         List<EptSaasVo> list = iEptSaasService.mList(param);
@@ -73,7 +73,7 @@ public class EptSaasController {
      * 获取saas平台信息详细信息
      */
     @ApiOperation("获取saas平台信息详细信息")
-    @PreAuthorize("@ss.hasPermi('saas:saas:query')")
+    @PreAuthorize("hasAuthority('saas:saas:query')")
     @GetMapping("/{sid}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("sid") String sid) {
         EptSaas obj = iEptSaasService.getById(sid);
@@ -87,7 +87,7 @@ public class EptSaasController {
      * 新增saas平台信息
      */
     @ApiOperation("新增saas平台信息")
-    @PreAuthorize("@ss.hasPermi('saas:saas:add')")
+    @PreAuthorize("hasAuthority('saas:saas:add')")
     @PostMapping
     public Object add(@RequestBody EptSaasVo vo) {
         if (!iEptSaasService.addVo(vo, EptSaas.class)) {
@@ -100,7 +100,7 @@ public class EptSaasController {
      * 修改saas平台信息
      */
     @ApiOperation("修改saas平台信息")
-    @PreAuthorize("@ss.hasPermi('saas:saas:edit')")
+    @PreAuthorize("hasAuthority('saas:saas:edit')")
     @PutMapping
     public Object edit(@RequestBody EptSaasVo vo) {
         if (!iEptSaasService.editVo(vo, EptSaas.class)) {
@@ -113,7 +113,7 @@ public class EptSaasController {
      * 删除saas平台信息
      */
     @ApiOperation("删除saas平台信息")
-    @PreAuthorize("@ss.hasPermi('saas:saas:remove')")
+    @PreAuthorize("hasAuthority('saas:saas:remove')")
     @DeleteMapping("/{sids}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable String[] sids) {
         if (!iEptSaasService.removeByIds(Arrays.asList(sids))) {
@@ -128,7 +128,7 @@ public class EptSaasController {
      * @param saas 平台标识
      */
     @ApiOperation("验证平台唯一标识符")
-    @PreAuthorize("@ss.hasPermi('admin')")
+    @PreAuthorize("hasAuthority('admin')")
     @PostMapping("/create")
     public Object create(@RequestBody @Validated EptSaasVo saas) {
         if (iEptSaasService.lambdaQuery().eq(EptSaas::getPlatform, saas.getPlatform()).count() > 0) {

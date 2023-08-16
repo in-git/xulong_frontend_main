@@ -40,7 +40,7 @@ public class EptSaasMapController {
     /**
      * 激活注册
      */
-    @PreAuthorize("@ss.hasPermi('admin')")
+    @PreAuthorize("hasAuthority('admin')")
     @SuccessHandle(1)
     @PostMapping("active")
     public Object active(@RequestBody @Valid EptSaasMapVo param) {
@@ -51,7 +51,7 @@ public class EptSaasMapController {
      * 查询平台注册信息
      */
     @ApiOperation("查询平台注册信息")
-    @PreAuthorize("@ss.hasPermi('saas:map:list')")
+    @PreAuthorize("hasAuthority('saas:map:list')")
     @GetMapping("/list")
     public Object list(EptSaasMapVo param) {
         return iEptSaasMapService.mListPage(param);
@@ -61,7 +61,7 @@ public class EptSaasMapController {
      * 导出平台注册信息
      */
     @ApiOperation("导出平台注册信息")
-    @PreAuthorize("@ss.hasPermi('saas:map:export')")
+    @PreAuthorize("hasAuthority('saas:map:export')")
     @GetMapping("/export")
     public Object export(EptSaasMapVo param) {
         List<EptSaasMapVo> list = iEptSaasMapService.mList(param);
@@ -81,7 +81,7 @@ public class EptSaasMapController {
      * 获取平台注册信息详细信息
      */
     @ApiOperation("获取平台注册信息详细信息")
-    @PreAuthorize("@ss.hasPermi('saas:map:query')")
+    @PreAuthorize("hasAuthority('saas:map:query')")
     @GetMapping("/{uid}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("uid") String uid) {
         EptSaasMap obj = iEptSaasMapService.getById(uid);
@@ -95,7 +95,7 @@ public class EptSaasMapController {
      * 新增平台注册信息
      */
     @ApiOperation("新增平台注册信息")
-    @PreAuthorize("@ss.hasPermi('saas:map:add')")
+    @PreAuthorize("hasAuthority('saas:map:add')")
     @PostMapping
     public Object add(@RequestBody EptSaasMapVo vo) {
         if (!iEptSaasMapService.addVo(vo, EptSaasMap.class)) {
@@ -108,7 +108,7 @@ public class EptSaasMapController {
      * 修改平台注册信息
      */
     @ApiOperation("修改平台注册信息")
-    @PreAuthorize("@ss.hasPermi('saas:map:edit')")
+    @PreAuthorize("hasAuthority('saas:map:edit')")
     @PutMapping
     public Object edit(@RequestBody EptSaasMapVo vo) {
         if (!iEptSaasMapService.editVo(vo, EptSaasMap.class)) {
@@ -121,7 +121,7 @@ public class EptSaasMapController {
      * 删除平台注册信息
      */
     @ApiOperation("删除平台注册信息")
-    @PreAuthorize("@ss.hasPermi('saas:map:remove')")
+    @PreAuthorize("hasAuthority('saas:map:remove')")
     @DeleteMapping("/{uids}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable String[] uids) {
         if (!iEptSaasMapService.removeByIds(Arrays.asList(uids))) {

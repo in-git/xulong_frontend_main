@@ -26,7 +26,7 @@ public class CacheController {
     private final RedisTemplate<String, String> redisTemplate;
 
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('monitor:cache:list')")
+    @PreAuthorize("hasAuthority('monitor:cache:list')")
     @GetMapping
     public Object getInfo() throws Exception {
         Properties info = (Properties) redisTemplate.execute((RedisCallback<Object>) RedisServerCommands::info);

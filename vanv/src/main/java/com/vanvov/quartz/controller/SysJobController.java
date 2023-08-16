@@ -28,7 +28,7 @@ public class SysJobController {
      * 查询定时任务列表
      */
     @SuccessHandle(2)
-    @PreAuthorize("@ss.hasPermi('monitor:job:list')")
+    @PreAuthorize("hasAuthority('monitor:job:list')")
     @GetMapping("/list")
     public Object list(SysJob sysJob) {
         return jobService.selectPageJobList(sysJob);
@@ -38,7 +38,7 @@ public class SysJobController {
      * 获取定时任务详细信息
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('monitor:job:query')")
+    @PreAuthorize("hasAuthority('monitor:job:query')")
     @GetMapping(value = "/{jobId}")
     public Object getInfo(@PathVariable("jobId") Long jobId) {
         return jobService.selectJobById(jobId);
@@ -48,7 +48,7 @@ public class SysJobController {
      * 新增定时任务
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('monitor:job:add')")
+    @PreAuthorize("hasAuthority('monitor:job:add')")
     @PostMapping
     public Object add(@RequestBody SysJob sysJob) throws SchedulerException, TaskException {
         if (!CronUtils.isValid(sysJob.getCronExpression())) {
@@ -62,7 +62,7 @@ public class SysJobController {
      * 修改定时任务
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('monitor:job:edit')")
+    @PreAuthorize("hasAuthority('monitor:job:edit')")
     @PutMapping
     public Object edit(@RequestBody SysJob sysJob) throws SchedulerException, TaskException {
         if (!CronUtils.isValid(sysJob.getCronExpression())) {
@@ -76,7 +76,7 @@ public class SysJobController {
      * 定时任务状态修改
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('monitor:job:changeStatus')")
+    @PreAuthorize("hasAuthority('monitor:job:changeStatus')")
     @PutMapping("/changeStatus")
     public Object changeStatus(@RequestBody SysJob job) throws SchedulerException {
         SysJob newJob = jobService.selectJobById(job.getJobId());
@@ -88,7 +88,7 @@ public class SysJobController {
      * 定时任务立即执行一次
      */
     @SuccessHandle(1)
-    @PreAuthorize("@ss.hasPermi('monitor:job:changeStatus')")
+    @PreAuthorize("hasAuthority('monitor:job:changeStatus')")
     @PutMapping("/run")
     public Object run(@RequestBody SysJob job) throws SchedulerException {
         jobService.run(job);
@@ -99,7 +99,7 @@ public class SysJobController {
      * 删除定时任务
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('monitor:job:remove')")
+    @PreAuthorize("hasAuthority('monitor:job:remove')")
     @DeleteMapping("/{jobIds}")
     public Object remove(@PathVariable Long[] jobIds) throws SchedulerException, TaskException {
         jobService.deleteJobByIds(jobIds);

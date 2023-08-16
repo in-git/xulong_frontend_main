@@ -50,7 +50,7 @@ public class EptGoodsFieldController {
      * 查询商品字段
      */
     @ApiOperation("查询商品字段")
-    @PreAuthorize("@ss.hasPermi('goods:field:list')")
+    @PreAuthorize("hasAuthority('goods:field:list')")
     @GetMapping("/list")
     public Object list(EptGoodsFieldVo param) {
         return iEptGoodsFieldService.mListPage(param);
@@ -61,7 +61,7 @@ public class EptGoodsFieldController {
      * 获取商品字段详细信息
      */
     @ApiOperation("获取商品字段详细信息")
-    @PreAuthorize("@ss.hasPermi('goods:field:query')")
+    @PreAuthorize("hasAuthority('goods:field:query')")
     @GetMapping("/{fieldId}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("fieldId") Long fieldId) {
         EptGoodsField obj = iEptGoodsFieldService.getById(fieldId);
@@ -76,7 +76,7 @@ public class EptGoodsFieldController {
      */
     @GenParamValue
     @ApiOperation("新增商品字段")
-    @PreAuthorize("@ss.hasPermi('goods:field:add')")
+    @PreAuthorize("hasAuthority('goods:field:add')")
     @PostMapping
     public Object add(@RequestBody @Valid EptGoodsFieldVo vo) {
         if (StringUtils.isBlank(vo.getFieldCode())) {
@@ -101,7 +101,7 @@ public class EptGoodsFieldController {
      * 修改商品字段
      */
     @ApiOperation("修改商品字段")
-    @PreAuthorize("@ss.hasPermi('goods:field:edit')")
+    @PreAuthorize("hasAuthority('goods:field:edit')")
     @PutMapping
     public Object edit(@RequestBody @Valid EptGoodsFieldVo vo) {
         if (!iEptGoodsFieldService.editVo(vo, EptGoodsField.class)) {
@@ -116,7 +116,7 @@ public class EptGoodsFieldController {
      * 删除商品字段
      */
     @ApiOperation("删除商品字段")
-    @PreAuthorize("@ss.hasPermi('goods:field:remove')")
+    @PreAuthorize("hasAuthority('goods:field:remove')")
     @DeleteMapping("/{fieldIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] fieldIds) {
         // 查询相关联的字段
@@ -137,7 +137,7 @@ public class EptGoodsFieldController {
      */
     @SuccessHandle
     @ApiOperation("修改商品字段状态")
-    @PreAuthorize("@ss.hasPermi('goods:field:edit')")
+    @PreAuthorize("hasAuthority('goods:field:edit')")
     @PutMapping("/changeStatus")
     public Object changeStatus(@Validated @RequestBody EptGoodsField obj) {
         return iEptGoodsFieldService.lambdaUpdate().set(EptGoodsField::getStatus, obj.getStatus()).eq(EptGoodsField::getFieldId, obj.getFieldId()).update();
@@ -151,7 +151,7 @@ public class EptGoodsFieldController {
     @Deprecated
     @GenParamValue
     @ApiOperation("验证字段代码唯一")
-    @PreAuthorize("@ss.hasPermi('goods:field:edit')")
+    @PreAuthorize("hasAuthority('goods:field:edit')")
     @GetMapping("/verifyFieldCode")
     public Object exist(@Validated EptGoodsFieldVo vo) {
         return iEptGoodsFieldService.lambdaQuery().ne(vo.getFieldId() != null, EptGoodsField::getFieldId, vo.getFieldId()).eq(EptGoodsField::getDeptId, vo.getDeptId()).eq(EptGoodsField::getFieldCode, vo.getFieldCode()).count() > 0;

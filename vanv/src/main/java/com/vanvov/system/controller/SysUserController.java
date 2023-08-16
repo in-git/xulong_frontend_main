@@ -36,9 +36,9 @@ public class SysUserController {
     /**
      * 获取用户列表
      */
-    @GenParamValue
+    @GenParamValue(oneself = true)
     @SuccessHandle(2)
-    @PreAuthorize("@ss.hasPermi('system:user:list')")
+    @PreAuthorize("hasAuthority('system:user:list')")
     @GetMapping("/list")
     public Object list(SysUserVo user) {
         return userService.mListPage(user);
@@ -48,7 +48,7 @@ public class SysUserController {
      * 根据用户编号获取详细信息
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('system:user:query')")
+    @PreAuthorize("hasAuthority('system:user:query')")
     @GetMapping(value = {"/", "/{userId}"})
     public Object getInfo(@PathVariable(value = "userId", required = false) Long userId) {
         Map<String, Object> ajax = new HashMap<>();
@@ -71,15 +71,11 @@ public class SysUserController {
      */
     @GenParamValue
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('system:user:add')")
+    @PreAuthorize("hasAuthority('system:user:add')")
     @PostMapping
     public Object add(@Validated @RequestBody SysUserVo user) {
         userService.checkUserNameUnique(user);
         userService.checkPhoneEmailUnique(user);
-
-        user.setCreateBy(SecurityUtils.getUsername());
-        user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
-        user.setRoleIds(new Long[]{2L});
         return userService.insertUser(user);
     }
 
@@ -87,12 +83,11 @@ public class SysUserController {
      * 修改用户
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('system:user:edit')")
+    @PreAuthorize("hasAuthority('system:user:edit')")
     @PutMapping
     public Object edit(@Validated @RequestBody SysUserVo user) {
         userService.checkUserAllowed(user);
         userService.checkPhoneEmailUnique(user);
-        user.setUpdateBy(SecurityUtils.getUsername());
         return userService.updateUser(user);
     }
 
@@ -100,7 +95,7 @@ public class SysUserController {
      * 删除用户
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('system:user:remove')")
+    @PreAuthorize("hasAuthority('system:user:remove')")
     @DeleteMapping("/{userIds}")
     public Object remove(@PathVariable Long[] userIds) {
         return userService.deleteUserByIds(userIds);
@@ -110,7 +105,7 @@ public class SysUserController {
      * 重置密码
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('system:user:resetPwd')")
+    @PreAuthorize("hasAuthority('system:user:resetPwd')")
     @PutMapping("/resetPwd")
     public Object resetPassword(@RequestBody SysUser user) {
         Long userId = user.getUserId();
@@ -125,7 +120,7 @@ public class SysUserController {
      * 状态修改
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('system:user:edit')")
+    @PreAuthorize("hasAuthority('system:user:edit')")
     @PutMapping("/changeStatus")
     public Object changeStatus(@RequestBody SysUser user) {
         Long userId = user.getUserId();

@@ -31,7 +31,7 @@ public class SysUserOnlineController {
     private final RedisCache redisCache;
 
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('monitor:online:list')")
+    @PreAuthorize("hasAuthority('monitor:online:list')")
     @GetMapping("/list")
     public Object list(String ipaddr, String userName) {
         Collection<String> keys = redisCache.keys(RedisKey.LOGIN_TOKEN_KEY + "*");
@@ -61,7 +61,7 @@ public class SysUserOnlineController {
      * 强退用户
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('monitor:online:forceLogout')")
+    @PreAuthorize("hasAuthority('monitor:online:forceLogout')")
     @DeleteMapping("/{tokenId}")
     public Object forceLogout(@PathVariable String tokenId) {
         redisCache.deleteObject(RedisKey.LOGIN_TOKEN_KEY + tokenId);

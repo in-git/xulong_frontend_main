@@ -39,7 +39,7 @@ public class SysMenuController {
      */
     @GenParamValue
     @SuccessHandle
-    @PreAuthorize("@ss.hasAnyPermi('system:menu:list,system:menu:query')")
+    @PreAuthorize("hasPermission(#baseReq,'system:menu:list,system:menu:list,system:menu:list,system:menu:query')")
     @GetMapping("/list")
     public Object list(@NotNull SysMenuVo vo) {
         return sysMenuService.mList(vo);
@@ -49,7 +49,7 @@ public class SysMenuController {
      * 根据菜单编号获取详细信息
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('system:menu:query')")
+    @PreAuthorize("hasAuthority('system:menu:query')")
     @GetMapping(value = "/{menuId}")
     public Object getInfo(@PathVariable Long menuId) {
         return sysMenuService.getById(menuId);
@@ -73,7 +73,7 @@ public class SysMenuController {
      * 新增菜单
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('system:menu:add')")
+    @PreAuthorize("hasAuthority('system:menu:add')")
     @PostMapping
     public Object add(@Validated @RequestBody SysMenuVo vo) {
         sysMenuService.checkUnique(vo);
@@ -85,7 +85,7 @@ public class SysMenuController {
      * 修改菜单
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('system:menu:edit')")
+    @PreAuthorize("hasAuthority('system:menu:edit')")
     @PutMapping
     public Object edit(@Validated @RequestBody SysMenuVo vo) {
         sysMenuService.checkUnique(vo);
@@ -97,7 +97,7 @@ public class SysMenuController {
      * 删除菜单
      */
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('system:menu:remove')")
+    @PreAuthorize("hasAuthority('system:menu:remove')")
     @DeleteMapping("/{menuId}")
     public Object remove(@PathVariable("menuId") Long menuId) {
         if (sysMenuService.count(new LambdaQueryWrapper<SysMenu>().eq(SysMenu::getParentId, menuId)) > 0) {

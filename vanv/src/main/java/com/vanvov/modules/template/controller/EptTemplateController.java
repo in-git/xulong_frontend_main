@@ -59,7 +59,7 @@ public class EptTemplateController {
      */
     @ApiOperation("查询模版")
     @ResourceURL
-    @PreAuthorize("@ss.hasPermi('template:template:list')")
+    @PreAuthorize("hasAuthority('template:template:list')")
     @GetMapping("/list")
     public Object list(EptTemplateVo param) {
         return iEptTemplateService.mListPage(param);
@@ -69,7 +69,7 @@ public class EptTemplateController {
      * 导出模版
      */
     @ApiOperation("导出模版")
-    @PreAuthorize("@ss.hasPermi('template:template:export')")
+    @PreAuthorize("hasAuthority('template:template:export')")
     @GetMapping("/export")
     public Object export(EptTemplateVo param) {
         List<EptTemplateVo> list = iEptTemplateService.mList(param);
@@ -89,7 +89,7 @@ public class EptTemplateController {
      * 获取模版详细信息
      */
     @ApiOperation("获取模版详细信息")
-    @PreAuthorize("@ss.hasPermi('template:template:query')")
+    @PreAuthorize("hasAuthority('template:template:query')")
     @GetMapping("/{templateId}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("templateId") Long id) {
         EptTemplate obj = iEptTemplateService.getById(id);
@@ -111,7 +111,7 @@ public class EptTemplateController {
     @ResourceURL
     @GenParamValue
     @ApiOperation("新增模版")
-    @PreAuthorize("@ss.hasPermi('template:template:add')")
+    @PreAuthorize("hasAuthority('template:template:add')")
     @PostMapping
     public Object add(@RequestBody EptTemplateVo vo) {
         if (!iEptTemplateService.addVo(vo, EptTemplate.class)) {
@@ -125,7 +125,7 @@ public class EptTemplateController {
      */
     @ResourceURL
     @ApiOperation("修改模版")
-    @PreAuthorize("@ss.hasPermi('template:template:edit')")
+    @PreAuthorize("hasAuthority('template:template:edit')")
     @PutMapping
     public Object edit(@RequestBody EptTemplateVo vo) {
         if (!iEptTemplateService.editVo(vo, EptTemplate.class)) {
@@ -138,7 +138,7 @@ public class EptTemplateController {
      * 删除模版
      */
     @ApiOperation("删除模版")
-    @PreAuthorize("@ss.hasPermi('template:template:remove')")
+    @PreAuthorize("hasAuthority('template:template:remove')")
     @DeleteMapping("/{templateIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] templateIds) {
         if (!iEptTemplateService.removeByIds(Arrays.asList(templateIds))) {
@@ -157,7 +157,7 @@ public class EptTemplateController {
      */
     @SuccessHandle
     @ApiOperation("模板预览")
-    @PreAuthorize("@ss.hasPermi('template:template:add')")
+    @PreAuthorize("hasAuthority('template:template:add')")
     @PostMapping("/previewTpl")
     public Object previewTemplate(@RequestBody EptTemplateJson json) {
         return iModuleService.render(json, t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
@@ -170,7 +170,7 @@ public class EptTemplateController {
      */
     @SuccessHandle
     @ApiOperation("模版-统计已绑定价签数量")
-    @PreAuthorize("@ss.hasPermi('priceTag:priceTag:bind')")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:bind')")
     @GetMapping("/getBoundCount")
     public Object getBoundCount(@NotNull(message = "form.input.key.empty") @RequestParam("templateId") Long id) {
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getTemplateId, id);
@@ -182,7 +182,7 @@ public class EptTemplateController {
      */
     @SuccessHandle
     @ApiOperation("拖拽，生成、条形码")
-    @PreAuthorize("@ss.hasPermi('template:template:add')")
+    @PreAuthorize("hasAuthority('template:template:add')")
     @PostMapping("/previewBarCode")
     public Object previewBarCode(@NotEmpty(message = "barcode data not be null") @RequestBody EptAttribute attribute) {
         BufferedImage bufferedImage;
@@ -199,7 +199,7 @@ public class EptTemplateController {
      */
     @SuccessHandle
     @ApiOperation("拖拽，生成、预览二维码")
-    @PreAuthorize("@ss.hasPermi('template:template:add')")
+    @PreAuthorize("hasAuthority('template:template:add')")
     @PostMapping("/previewQrCode")
     public Object previewQrCode(@NotEmpty(message = "qrcode data not be null") @RequestBody EptAttribute attribute) {
         BufferedImage bufferedImage;
@@ -216,7 +216,7 @@ public class EptTemplateController {
      */
     @SuccessHandle
     @ApiOperation("保存模板")
-    @PreAuthorize("@ss.hasPermi('template:template:add')")
+    @PreAuthorize("hasAuthority('template:template:add')")
     @PostMapping("/saveTpl")
     public Object saveTemplate(@RequestParam(required = false, defaultValue = "false") Boolean immediately, @NotEmpty(message = "template not be empty!") @RequestBody JSONObject jo) {
         return iEptTemplateService.saveTemplate(new EptTemplateVo(), jo, immediately);
@@ -225,7 +225,7 @@ public class EptTemplateController {
     @GenParamValue
     @SuccessHandle
     @ApiOperation("复制列表")
-    @PreAuthorize("@ss.hasPermi('template:template:list')")
+    @PreAuthorize("hasAuthority('template:template:list')")
     @GetMapping("copyList")
     public Object cTemplateList(EptTemplateVo param) {
         return iEptTemplateService.copyTemplateList(param);
@@ -233,7 +233,7 @@ public class EptTemplateController {
 
     @SuccessHandle
     @ApiOperation("复制模版")
-    @PreAuthorize("@ss.hasPermi('template:template:edit')")
+    @PreAuthorize("hasAuthority('template:template:edit')")
     @PostMapping("copy")
     public Object copyTemplate(@RequestBody List<String> templateIds) {
         return iEptTemplateService.copyTemplate(new EptTemplateVo(), templateIds.toArray(String[]::new));

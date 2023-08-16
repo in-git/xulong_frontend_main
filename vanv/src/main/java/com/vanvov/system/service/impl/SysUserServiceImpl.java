@@ -6,11 +6,14 @@ import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.system.domain.SysRole;
 import com.vanvov.system.domain.SysUser;
 import com.vanvov.system.domain.SysUserRole;
 import com.vanvov.system.mapper.SysUserMapper;
 import com.vanvov.system.mapper.SysUserRoleMapper;
+import com.vanvov.system.service.ISysRoleService;
 import com.vanvov.system.service.ISysUserService;
 import com.vanvov.system.vo.SysUserVo;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -33,6 +37,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> implements ISysUserService {
+    private final ISysRoleService roleService;
     private final SysUserRoleMapper userRoleMapper;
 
     @Override
@@ -84,27 +89,28 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     }
 
     /**
-     * 新增用户角色信息
+     * 设置用户角色
      *
-     * @param vo    用户对象
-     * @param clear 清空原角色
+     * @param userId 用户ID
+     * @param roles  用户角色
      */
-    private void resetUserRole(SysUserVo vo, boolean clear) {
-        if (null == vo.getRoleIds()) return;
-        // 新增用户与角色管理
-        final Long userId = vo.getUserId();
-        if (clear) {
-            userRoleMapper.delete(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getUserId, userId));
+    private void resetUserRole(Long userId, Long[] roles) {
+        // 角色已被清空
+        if (null == roles) return;
+        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
+        // 非超级管理员(1L:超级管理员),读取当前用户权限最高的角色
+        if (!sysUser.isAdmin()) {
+            // 2L:管理员 100L:总部 101:L分店
+            final Long mRole = roleService.selectRolesByUserId(sysUser.getUserId(), t -> t.map(SysRole::getRoleId).filter(t1 -> t1 <= 101).min((v1, v2) -> (int) (v1 - v2)).orElse(101L));
+            // 只能操作比自身级别低的角色
+            roles = Arrays.stream(roles).filter(t -> t > mRole).toArray(Long[]::new);
         }
-        List<SysUserRole> list = Arrays.stream(vo.getRoleIds()).map(t -> {
-            SysUserRole role = new SysUserRole();
-            role.setUserId(userId);
-            role.setRoleId(t);
-            return role;
-        }).collect(Collectors.toList());
-
-        for (SysUserRole sysUserRole : list) {
-            userRoleMapper.insert(sysUserRole);
+        // 写入角色
+        for (Long role : roles) {
+            SysUserRole userRole = new SysUserRole();
+            userRole.setUserId(userId);
+            userRole.setRoleId(role);
+            userRoleMapper.insert(userRole);
         }
     }
 
@@ -112,9 +118,11 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Transactional
     @Override
     public SysUserVo insertUser(SysUserVo vo) {
+        vo.setCreateBy(SecurityUtils.getUsername());
+        vo.setPassword(SecurityUtils.encryptPassword(vo.getPassword()));
         if (!addVo(vo, SysUser.class)) throw new CustomI18nException();
-        // 新增用户与角色管理
-        resetUserRole(vo, false);
+        // 设置角色
+        resetUserRole(vo.getUserId(), vo.getRoleIds());
         return vo;
     }
 
@@ -123,21 +131,25 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     public SysUserVo updateUser(SysUserVo vo) {
         // 不修改密码
         vo.setPassword(null);
+        vo.setUpdateBy(SecurityUtils.getUsername());
         if (!editVo(vo, SysUser.class)) throw new CustomI18nException();
-        // 新增用户与角色管理
-        resetUserRole(vo, true);
+        // 清空原有角色
+        userRoleMapper.delete(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getUserId, vo.getUserId()));
+        // 设置角色
+        resetUserRole(vo.getUserId(), vo.getRoleIds());
         return vo;
     }
 
     @Override
     @Transactional
     public int deleteUserByIds(Long[] userIds) {
-        for (Long userId : userIds) {
-            checkUserAllowed(new SysUserVo(userId));
-        }
-        List<Long> ids = Arrays.asList(userIds);
+        if (null == userIds) return 0;
+        // 不允许删除超级管理员与自身
+        final Long id = SecurityUtils.getLoginUser().getUser().getUserId();
+        Set<Long> sets = Arrays.stream(userIds).filter(t -> !t.equals(id)).filter(t -> !new SysUserVo(t).isAdmin()).collect(Collectors.toSet());
+        if (sets.size() == 0) return 0;
         // 删除用户与角色关联
-        userRoleMapper.delete(new LambdaQueryWrapper<SysUserRole>().in(SysUserRole::getUserId, ids));
-        return baseMapper.deleteBatchIds(ids);
+        userRoleMapper.delete(new LambdaQueryWrapper<SysUserRole>().in(SysUserRole::getUserId, sets));
+        return baseMapper.deleteBatchIds(sets);
     }
 }

@@ -43,7 +43,7 @@ public class EptSendQueueController {
      * 查询下发队列
      */
     @ApiOperation("查询下发队列")
-    @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:list')")
+    @PreAuthorize("hasAuthority('sendqueue:sendqueue:list')")
     @GetMapping("/list")
     public Object list(EptSendQueueVo param) {
         param.setOrderByColumn(Optional.ofNullable(param.getOrderByColumn()).orElse("create_time"));
@@ -60,7 +60,7 @@ public class EptSendQueueController {
      * 获取下发队列详细信息
      */
     @ApiOperation("获取下发队列详细信息")
-    @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:query')")
+    @PreAuthorize("hasAuthority('sendqueue:sendqueue:query')")
     @GetMapping("/{queueId}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("queueId") Long queueId) {
         EptSendQueue obj = iEptSendQueueService.getById(queueId);
@@ -75,7 +75,7 @@ public class EptSendQueueController {
      */
     @GenParamValue
     @ApiOperation("新增下发队列")
-    @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:add')")
+    @PreAuthorize("hasAuthority('sendqueue:sendqueue:add')")
     @PostMapping
     public Object add(@RequestBody EptSendQueueVo vo) {
         if (!iEptSendQueueService.addVo(vo, EptSendQueue.class)) {
@@ -88,7 +88,7 @@ public class EptSendQueueController {
      * 修改下发队列
      */
     @ApiOperation("修改下发队列")
-    @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:edit')")
+    @PreAuthorize("hasAuthority('sendqueue:sendqueue:edit')")
     @PutMapping
     public Object edit(@RequestBody EptSendQueueVo vo) {
         if (!iEptSendQueueService.editVo(vo, EptSendQueue.class)) {
@@ -101,7 +101,7 @@ public class EptSendQueueController {
      * 删除下发队列
      */
     @ApiOperation("删除下发队列")
-    @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:remove')")
+    @PreAuthorize("hasAuthority('sendqueue:sendqueue:remove')")
     @DeleteMapping("/{queueIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] queueIds) {
         if (!iEptSendQueueService.removeByIds(Arrays.asList(queueIds))) {
@@ -115,7 +115,7 @@ public class EptSendQueueController {
      */
     @SuccessHandle
     @ApiOperation("重新下发数据")
-    @PreAuthorize("@ss.hasPermi('sendqueue:sendqueue:remove')")
+    @PreAuthorize("hasAuthority('sendqueue:sendqueue:remove')")
     @PutMapping("/reissue/{queueId}")
     public Object reissue(@NotEmpty(message = "form.input.key.empty") @PathVariable Long queueId) {
         EptSendQueue queue = iEptSendQueueService.getById(queueId);

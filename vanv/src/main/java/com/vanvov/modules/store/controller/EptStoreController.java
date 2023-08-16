@@ -45,7 +45,7 @@ public class EptStoreController {
      * 查询门店
      */
     @ApiOperation("查询门店")
-    @PreAuthorize("@ss.hasPermi('store:store:list')")
+    @PreAuthorize("hasAuthority('store:store:list')")
     @GetMapping("/list")
     public Object list(EptStoreVo param) {
         return iEptStoreService.mListPage(param);
@@ -55,7 +55,7 @@ public class EptStoreController {
      * 导出门店
      */
     @ApiOperation("导出门店")
-    @PreAuthorize("@ss.hasPermi('store:store:export')")
+    @PreAuthorize("hasAuthority('store:store:export')")
     @GetMapping("/export")
     public Object export(EptStoreVo param) {
         List<EptStoreVo> list = iEptStoreService.mList(param);
@@ -75,7 +75,7 @@ public class EptStoreController {
      * 获取门店详细信息
      */
     @ApiOperation("获取门店详细信息")
-    @PreAuthorize("@ss.hasPermi('store:store:query')")
+    @PreAuthorize("hasAuthority('store:store:query')")
     @GetMapping("/{id}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("id") Long id) {
         EptStore obj = iEptStoreService.getById(id);
@@ -89,7 +89,7 @@ public class EptStoreController {
      * 新增门店
      */
     @ApiOperation("新增门店")
-    @PreAuthorize("@ss.hasPermi('store:store:add')")
+    @PreAuthorize("hasAuthority('store:store:add')")
     @PostMapping
     public Object add(@RequestBody EptStoreVo vo) {
         return iEptStoreService.createStoreAccount(vo, false);
@@ -99,7 +99,7 @@ public class EptStoreController {
      * 修改门店
      */
     @ApiOperation("修改门店")
-    @PreAuthorize("@ss.hasPermi('store:store:edit')")
+    @PreAuthorize("hasAuthority('store:store:edit')")
     @PutMapping
     public Object edit(@RequestBody EptStoreVo vo) {
         return iEptStoreService.updateStoreAccount(vo);
@@ -130,7 +130,7 @@ public class EptStoreController {
 
     @SuccessHandle
     @ApiOperation("参数拷贝")
-    @PreAuthorize("@ss.hasPermi('store:store:edit')")
+    @PreAuthorize("hasAuthority('store:store:edit')")
     @GetMapping("detailsCopy/{ids}")
     public Object detailsCopy(HttpServletRequest request, @NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
         Long id = tokenService.getLoginUser(request).getUser().getDeptId();
@@ -143,7 +143,7 @@ public class EptStoreController {
      * 删除门店
      */
     @ApiOperation("删除门店")
-    @PreAuthorize("@ss.hasPermi('store:store:remove')")
+    @PreAuthorize("hasAuthority('store:store:remove')")
     @DeleteMapping("/{ids}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
         iEptStoreService.destroyStoreAccount(Arrays.asList(ids));
@@ -151,7 +151,7 @@ public class EptStoreController {
     }
 
     @ApiOperation("子门店列表")
-    @PreAuthorize("@ss.hasPermi('store:store:list')")
+    @PreAuthorize("hasAuthority('store:store:list')")
     @GetMapping("/options")
     public Object options(HttpServletRequest request) {
         Long id = tokenService.getLoginUser(request).getUser().getDeptId();

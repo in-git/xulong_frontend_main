@@ -34,7 +34,7 @@ public class EptFontsController {
      * 查询字体
      */
     @ApiOperation("查询字体")
-    @PreAuthorize("@ss.hasPermi('fonts:fonts:list')")
+    @PreAuthorize("hasAuthority('fonts:fonts:list')")
     @GetMapping("/list")
     public Object list(EptFontsVo param) {
         return iEptFontsService.mListPage(param);
@@ -44,7 +44,7 @@ public class EptFontsController {
      * 获取字体详细信息
      */
     @ApiOperation("获取字体详细信息")
-    @PreAuthorize("@ss.hasPermi('fonts:fonts:query')")
+    @PreAuthorize("hasAuthority('fonts:fonts:query')")
     @GetMapping("/{id}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("id") Long id) {
         EptFonts obj = iEptFontsService.getById(id);
@@ -59,7 +59,7 @@ public class EptFontsController {
      */
     @ResourceURL
     @ApiOperation("新增字体")
-    @PreAuthorize("@ss.hasPermi('fonts:fonts:add')")
+    @PreAuthorize("hasAuthority('fonts:fonts:add')")
     @PostMapping
     public Object add(@RequestBody EptFontsVo vo) {
         if (!iEptFontsService.addVo(vo, EptFonts.class)) {
@@ -73,7 +73,7 @@ public class EptFontsController {
      */
     @ResourceURL
     @ApiOperation("修改字体")
-    @PreAuthorize("@ss.hasPermi('fonts:fonts:edit')")
+    @PreAuthorize("hasAuthority('fonts:fonts:edit')")
     @PutMapping
     public Object edit(@RequestBody EptFontsVo vo) {
         if (!iEptFontsService.editVo(vo, EptFonts.class)) {
@@ -86,7 +86,7 @@ public class EptFontsController {
      * 删除字体
      */
     @ApiOperation("删除字体")
-    @PreAuthorize("@ss.hasPermi('fonts:fonts:remove')")
+    @PreAuthorize("hasAuthority('fonts:fonts:remove')")
     @DeleteMapping("/{ids}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
         if (!iEptFontsService.removeByIds(Arrays.asList(ids))) {

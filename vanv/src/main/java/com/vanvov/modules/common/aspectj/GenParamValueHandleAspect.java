@@ -46,11 +46,16 @@ public class GenParamValueHandleAspect {
         final String name = annotation.scope() ? "id" : "deptId";
 
         for (Field tField : fields) {
-            if (name.equals(tField.getName())) {
+            if (annotation.oneself() && tField.getName().equals("userId")) {
                 LoginUser user = tokenService.getLoginUser(ServletUtils.getRequest());
                 tField.setAccessible(true);
-                Long deptId = user.getRoles().stream().filter(t -> "admin".equals(t) || "common".equals(t) || "manager".equals(t)).findFirst().map(t -> 0L).orElse(user.getUser().getDeptId());
-                tField.set(args[0], deptId == null ? -1L : deptId);
+                tField.set(args[0], user.getUser().getUserId());
+            } else if (name.equals(tField.getName())) {
+                LoginUser user = tokenService.getLoginUser(ServletUtils.getRequest());
+                tField.setAccessible(true);
+                Long deptId = user.getUser().getDeptId();
+                deptId = user.hasAnyRole("admin", "common", "manager") ? 0L : (deptId == null ? -1L : deptId);
+                tField.set(args[0], deptId);
                 return;
             }
         }

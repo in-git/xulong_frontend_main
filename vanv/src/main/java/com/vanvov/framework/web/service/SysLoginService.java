@@ -1,5 +1,6 @@
 package com.vanvov.framework.web.service;
 
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.LoginUser;
@@ -24,6 +25,8 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
+import java.util.Collection;
+
 /**
  * 登录校验方法
  *
@@ -32,8 +35,9 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Component
 public class SysLoginService {
+    private final VanvConfig vanvConfig;
     private final TokenService tokenService;
-    private final AuthenticationManager authenticationManager;
+    private final AuthenticationManager provider;
     private final RedisCache redisCache;
     private final CaptchaProperties captchaProperties;
     private final ISysUserService userService;
@@ -65,7 +69,20 @@ public class SysLoginService {
         Authentication authentication;
         try {
             // 该方法会去调用UserDetailsServiceImpl.loadUserByUsername
-            authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
+            authentication = provider.authenticate(new UsernamePasswordAuthenticationToken(username, password));
+            // 处理单点登录
+            if (vanvConfig.isSso()) {
+                // 已登录用户列表
+                Collection<String> keys = redisCache.keys(RedisKey.LOGIN_TOKEN_KEY + "*");
+                for (String key : keys) {
+                    LoginUser t = redisCache.getCacheObject(key);
+                    if (t == null) continue;
+                    // 踢出其他登录
+                    if (username.equals(t.getUsername())) {
+                        redisCache.deleteObject(key);
+                    }
+                }
+            }
         } catch (Exception e) {
             if (e instanceof BadCredentialsException) {
                 AsyncFactory.recordLoginLog(username, Constants.LOGIN_FAIL, MessageUtils.message("user.password.not.match"));

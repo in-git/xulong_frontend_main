@@ -17,4 +17,9 @@ public @interface GenParamValue {
      * true 则标识为门店表，填充至 id 字段
      */
     boolean scope() default false;
+
+    /**
+     * 用户列表中排除自己
+     */
+    boolean oneself() default false;
 }

@@ -47,7 +47,7 @@ public class EptResolutionController {
      * 查询尺寸
      */
     @ApiOperation("查询尺寸")
-    @PreAuthorize("@ss.hasAnyPermi('resolution:resolution:list,resolution:resolution:query')")
+    @PreAuthorize("hasPermission(#baseReq,'resolution:resolution:list,resolution:resolution:query')")
     @GetMapping("/list")
     public Object list(EptResolutionVo param) {
         IPage<EptResolutionVo> iPage = iEptResolutionService.mListPage(param);
@@ -64,7 +64,7 @@ public class EptResolutionController {
      * 导出尺寸
      */
     @ApiOperation("导出尺寸")
-    @PreAuthorize("@ss.hasPermi('resolution:resolution:export')")
+    @PreAuthorize("hasAuthority('resolution:resolution:export')")
     @GetMapping("/export")
     public Object export(EptResolutionVo param) {
         List<EptResolutionVo> list = iEptResolutionService.mList(param);
@@ -84,7 +84,7 @@ public class EptResolutionController {
      * 获取尺寸详细信息
      */
     @ApiOperation("获取尺寸详细信息")
-    @PreAuthorize("@ss.hasPermi('resolution:resolution:query')")
+    @PreAuthorize("hasAuthority('resolution:resolution:query')")
     @GetMapping("/{resolutionId}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("resolutionId") Long resolutionId) {
         EptResolution obj = iEptResolutionService.getById(resolutionId);
@@ -98,7 +98,7 @@ public class EptResolutionController {
      * 新增尺寸
      */
     @ApiOperation("新增尺寸")
-    @PreAuthorize("@ss.hasPermi('resolution:resolution:add')")
+    @PreAuthorize("hasAuthority('resolution:resolution:add')")
     @PostMapping
     public Object add(@RequestBody @Valid EptResolutionVo vo) {
         if (!iEptResolutionService.addVo(vo, EptResolution.class)) {
@@ -111,7 +111,7 @@ public class EptResolutionController {
      * 修改尺寸
      */
     @ApiOperation("修改尺寸")
-    @PreAuthorize("@ss.hasPermi('resolution:resolution:edit')")
+    @PreAuthorize("hasAuthority('resolution:resolution:edit')")
     @PutMapping
     public Object edit(@RequestBody @Valid EptResolutionVo vo) {
         if (!iEptResolutionService.editVo(vo, EptResolution.class)) {
@@ -124,7 +124,7 @@ public class EptResolutionController {
      * 删除尺寸
      */
     @ApiOperation("删除尺寸")
-    @PreAuthorize("@ss.hasPermi('resolution:resolution:remove')")
+    @PreAuthorize("hasAuthority('resolution:resolution:remove')")
     @DeleteMapping("/{resolutionIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] resolutionIds) {
         if (!iEptResolutionService.removeByIds(Arrays.asList(resolutionIds))) {

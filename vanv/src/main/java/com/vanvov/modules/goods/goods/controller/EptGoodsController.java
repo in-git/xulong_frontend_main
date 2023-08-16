@@ -73,7 +73,7 @@ public class EptGoodsController {
      */
     @ApiOperation("查询商品")
     @ResourceURL
-    @PreAuthorize("@ss.hasPermi('goods:goods:list')")
+    @PreAuthorize("hasAuthority('goods:goods:list')")
     @GetMapping("/list")
     public Object list(EptGoodsVo param) {
         return iEptGoodsService.mListPage(param);
@@ -83,7 +83,7 @@ public class EptGoodsController {
      * 导出商品
      */
     @ApiOperation("导出商品")
-    @PreAuthorize("@ss.hasPermi('goods:goods:export')")
+    @PreAuthorize("hasAuthority('goods:goods:export')")
     @GetMapping("/export")
     public Object export(EptGoodsVo param) {
         List<EptGoodsVo> list = iEptGoodsService.mList(param);
@@ -103,7 +103,7 @@ public class EptGoodsController {
      * 获取商品详细信息
      */
     @ApiOperation("获取商品详细信息")
-    @PreAuthorize("@ss.hasPermi('goods:goods:query')")
+    @PreAuthorize("hasAuthority('goods:goods:query')")
     @GetMapping("/{goodsId}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("goodsId") Long goodsId) {
         EptGoods obj = iEptGoodsService.getById(goodsId);
@@ -126,7 +126,7 @@ public class EptGoodsController {
     @GenParamValue
     @Transactional(rollbackFor = Exception.class)
     @ApiOperation("新增商品")
-    @PreAuthorize("@ss.hasPermi('goods:goods:add')")
+    @PreAuthorize("hasAuthority('goods:goods:add')")
     @PostMapping
     public Object add(@RequestBody @Valid EptGoodsVo vo) {
         if (!iEptGoodsService.addVo(vo, EptGoods.class)) {
@@ -151,7 +151,7 @@ public class EptGoodsController {
     @ResourceURL
     @Transactional(rollbackFor = Exception.class)
     @ApiOperation("修改商品")
-    @PreAuthorize("@ss.hasPermi('goods:goods:edit')")
+    @PreAuthorize("hasAuthority('goods:goods:edit')")
     @PutMapping
     public Object edit(@RequestBody @Valid EptGoodsVo vo) {
         if (!iEptGoodsService.editVo(vo, EptGoods.class)) {
@@ -178,7 +178,7 @@ public class EptGoodsController {
      */
     @Transactional(rollbackFor = Exception.class)
     @ApiOperation("删除商品")
-    @PreAuthorize("@ss.hasPermi('goods:goods:remove')")
+    @PreAuthorize("hasAuthority('goods:goods:remove')")
     @DeleteMapping("/{goodsIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] goodsIds) {
         if (!iEptGoodsService.removeByIds(Arrays.asList(goodsIds))) {
@@ -211,7 +211,7 @@ public class EptGoodsController {
      */
     @GenParamValue
     @ApiOperation("验证条形码唯一")
-    @PreAuthorize("@ss.hasPermi('goods:goods:edit')")
+    @PreAuthorize("hasAuthority('goods:goods:edit')")
     @GetMapping("/verifyBarCode")
     public Object exist(EptGoods obj) {
         LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<EptGoods>().ne(obj.getGoodsId() != null, EptGoods::getGoodsId, obj.getGoodsId()).eq(EptGoods::getDeptId, obj.getDeptId()).eq(EptGoods::getBarCode, obj.getBarCode());
@@ -220,7 +220,7 @@ public class EptGoodsController {
 
     @SuccessHandle
     @ApiOperation("根据商品条码查询商品信息")
-    @PreAuthorize("@ss.hasPermi('goods:goods:query')")
+    @PreAuthorize("hasAuthority('goods:goods:query')")
     @GetMapping("/findGoodsByBarcode")
     public Object findGoodsByBarcode(@NotNull(message = "goods.input.barcode.empty") String barCode) {
         EptGoods goods = iEptGoodsService.getOne(new LambdaQueryWrapper<EptGoods>().eq(EptGoods::getBarCode, barCode));
@@ -280,7 +280,7 @@ public class EptGoodsController {
 
     @ApiOperation("商品数据批量新增")
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('goods:goods:add')")
+    @PreAuthorize("hasAuthority('goods:goods:add')")
     @PostMapping("batch")
     public Object saasBatch(@RequestBody List<EptGoodsVo> list) {
         return iEptGoodsService.saasGoodsList(new EptGoodsVo(), list);
@@ -288,7 +288,7 @@ public class EptGoodsController {
 
     @ApiOperation("商品数据批量改价")
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('goods:goods:edit')")
+    @PreAuthorize("hasAuthority('goods:goods:edit')")
     @PostMapping("batchPrice")
     public Object saasBatchPrice(@RequestBody List<EptGoodsVo> list) {
         return iEptGoodsService.saasGoodsPriceList(new EptGoodsVo(), list);
@@ -296,7 +296,7 @@ public class EptGoodsController {
 
     @ApiOperation("商品数据批量删除")
     @SuccessHandle
-    @PreAuthorize("@ss.hasPermi('goods:goods:remove')")
+    @PreAuthorize("hasAuthority('goods:goods:remove')")
     @PostMapping("removeList")
     public Object saasBatchRemove(@RequestBody List<String> goodsIds) {
         if (goodsIds == null) return new ArrayList<>();

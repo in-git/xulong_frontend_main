@@ -68,7 +68,7 @@ public class EptStationController {
      * 查询基站
      */
     @ApiOperation("查询基站")
-    @PreAuthorize("@ss.hasPermi('station:station:list')")
+    @PreAuthorize("hasAuthority('station:station:list')")
     @GetMapping("/list")
     public Object list(EptStationVo param) {
         return iEptStationService.mListPage(param);
@@ -78,7 +78,7 @@ public class EptStationController {
      * 导出基站
      */
     @ApiOperation("导出基站")
-    @PreAuthorize("@ss.hasPermi('station:station:export')")
+    @PreAuthorize("hasAuthority('station:station:export')")
     @GetMapping("/export")
     public Object export(EptStationVo param) {
         List<EptStationVo> list = iEptStationService.mList(param);
@@ -98,7 +98,7 @@ public class EptStationController {
      * 获取基站详细信息
      */
     @ApiOperation("获取基站详细信息")
-    @PreAuthorize("@ss.hasPermi('station:station:query')")
+    @PreAuthorize("hasAuthority('station:station:query')")
     @GetMapping("/{stationId}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("stationId") Long stationId) {
         EptStation obj = iEptStationService.getById(stationId);
@@ -113,7 +113,7 @@ public class EptStationController {
      */
     @GenParamValue
     @ApiOperation("新增基站")
-    @PreAuthorize("@ss.hasPermi('station:station:add')")
+    @PreAuthorize("hasAuthority('station:station:add')")
     @PostMapping
     public Object add(@RequestBody @Valid EptStationVo vo) {
         EptStation target = new EptStation();
@@ -133,7 +133,7 @@ public class EptStationController {
      * 修改基站
      */
     @ApiOperation("修改基站")
-    @PreAuthorize("@ss.hasPermi('station:station:edit')")
+    @PreAuthorize("hasAuthority('station:station:edit')")
     @PutMapping
     public Object edit(@RequestBody @Valid EptStationVo vo) {
         if (!iEptStationService.editVo(vo, EptStation.class)) {
@@ -146,7 +146,7 @@ public class EptStationController {
      * 删除基站
      */
     @ApiOperation("删除基站")
-    @PreAuthorize("@ss.hasPermi('station:station:remove')")
+    @PreAuthorize("hasAuthority('station:station:remove')")
     @DeleteMapping("/{stationIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] stationIds) {
         if (stationIds == null || stationIds.length == 0) return "SUCCESS";

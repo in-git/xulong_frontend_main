@@ -72,7 +72,7 @@ public class EptFirmwareController {
      * 查询固件版本
      */
     @ApiOperation("查询固件版本")
-    @PreAuthorize("@ss.hasPermi('firmware:firmware:list')")
+    @PreAuthorize("hasAuthority('firmware:firmware:list')")
     @GetMapping("/list")
     public Object list(EptFirmwareVo param) {
         return iEptFirmwareService.mListPage(param);
@@ -82,7 +82,7 @@ public class EptFirmwareController {
      * 导出固件版本
      */
     @ApiOperation("导出固件版本")
-    @PreAuthorize("@ss.hasPermi('firmware:firmware:export')")
+    @PreAuthorize("hasAuthority('firmware:firmware:export')")
     @GetMapping("/export")
     public Object export(EptFirmwareVo param) {
         List<EptFirmwareVo> list = iEptFirmwareService.mList(param);
@@ -102,7 +102,7 @@ public class EptFirmwareController {
      * 获取固件版本详细信息
      */
     @ApiOperation("获取固件版本详细信息")
-    @PreAuthorize("@ss.hasPermi('firmware:firmware:query')")
+    @PreAuthorize("hasAuthority('firmware:firmware:query')")
     @GetMapping("/{firmwareId}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("firmwareId") Long firmwareId) {
         EptFirmware obj = iEptFirmwareService.getById(firmwareId);
@@ -116,7 +116,7 @@ public class EptFirmwareController {
      * 新增固件版本
      */
     @ApiOperation("新增固件版本")
-    @PreAuthorize("@ss.hasPermi('firmware:firmware:add')")
+    @PreAuthorize("hasAuthority('firmware:firmware:add')")
     @PostMapping
     public Object add(@RequestBody EptFirmwareVo vo) {
         if (!iEptFirmwareService.addVo(vo, EptFirmware.class)) {
@@ -129,7 +129,7 @@ public class EptFirmwareController {
      * 修改固件版本
      */
     @ApiOperation("修改固件版本")
-    @PreAuthorize("@ss.hasPermi('firmware:firmware:edit')")
+    @PreAuthorize("hasAuthority('firmware:firmware:edit')")
     @PutMapping
     public Object edit(@RequestBody EptFirmwareVo vo) {
         if (!iEptFirmwareService.editVo(vo, EptFirmware.class)) {
@@ -142,7 +142,7 @@ public class EptFirmwareController {
      * 删除固件版本
      */
     @ApiOperation("删除固件版本")
-    @PreAuthorize("@ss.hasPermi('firmware:firmware:remove')")
+    @PreAuthorize("hasAuthority('firmware:firmware:remove')")
     @DeleteMapping("/{firmwareIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] firmwareIds) {
         if (!iEptFirmwareService.removeByIds(Arrays.asList(firmwareIds))) {
@@ -172,7 +172,7 @@ public class EptFirmwareController {
     /**
      * @param file 固件
      */
-    @PreAuthorize("@ss.hasPermi('admin')")
+    @PreAuthorize("hasAuthority('admin')")
     @ApiOperation("固件上传")
     @SuccessHandle
     @PostMapping("/upload")

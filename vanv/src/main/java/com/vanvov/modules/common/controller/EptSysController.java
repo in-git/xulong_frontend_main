@@ -63,9 +63,9 @@ public class EptSysController {
     private final ISysUserService iSysUserService;
     private final IEptSaasService iEptSaasService;
     private final IEptSaasMapService iEptSaasMapService;
-    private final AuthenticationManager manager;
+    private final AuthenticationManager provider;
 
-    @PreAuthorize("@ss.hasPermi('admin')")
+    @PreAuthorize("hasAuthority('admin')")
     @SuccessHandle
     @PostMapping("language")
     public Object language(@NotNull(message = "upload.unselect.file") @RequestParam("file") MultipartFile file) throws IOException {
@@ -200,7 +200,7 @@ public class EptSysController {
         if (sysUser == null) {
             throw new CustomI18nException("saas.auth.relation.data", uid);
         }
-        Authentication authentication = manager.authenticate(new UsernamePasswordAuthenticationToken(sysUser.getUserName(), sysUser.getUserName()));
+        Authentication authentication = provider.authenticate(new UsernamePasswordAuthenticationToken(sysUser.getUserName(), sysUser.getUserName()));
         return tokenService.createToken((LoginUser) authentication.getPrincipal(), 24 * 60);
     }
 
