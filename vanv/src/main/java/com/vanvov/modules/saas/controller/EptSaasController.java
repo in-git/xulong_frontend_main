@@ -128,7 +128,7 @@ public class EptSaasController {
      * @param saas 平台标识
      */
     @ApiOperation("验证平台唯一标识符")
-    @PreAuthorize("hasAuthority('admin')")
+    @PreAuthorize("hasRole('admin')")
     @PostMapping("/create")
     public Object create(@RequestBody @Validated EptSaasVo saas) {
         if (iEptSaasService.lambdaQuery().eq(EptSaas::getPlatform, saas.getPlatform()).count() > 0) {

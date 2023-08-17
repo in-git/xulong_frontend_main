@@ -65,7 +65,7 @@ public class EptSysController {
     private final IEptSaasMapService iEptSaasMapService;
     private final AuthenticationManager provider;
 
-    @PreAuthorize("hasAuthority('admin')")
+    @PreAuthorize("hasRole('admin')")
     @SuccessHandle
     @PostMapping("language")
     public Object language(@NotNull(message = "upload.unselect.file") @RequestParam("file") MultipartFile file) throws IOException {

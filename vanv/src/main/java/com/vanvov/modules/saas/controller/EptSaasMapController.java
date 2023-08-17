@@ -40,7 +40,7 @@ public class EptSaasMapController {
     /**
      * 激活注册
      */
-    @PreAuthorize("hasAuthority('admin')")
+    @PreAuthorize("hasRole('admin')")
     @SuccessHandle(1)
     @PostMapping("active")
     public Object active(@RequestBody @Valid EptSaasMapVo param) {

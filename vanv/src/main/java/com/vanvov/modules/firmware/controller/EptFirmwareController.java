@@ -172,7 +172,7 @@ public class EptFirmwareController {
     /**
      * @param file 固件
      */
-    @PreAuthorize("hasAuthority('admin')")
+    @PreAuthorize("hasRole('admin')")
     @ApiOperation("固件上传")
     @SuccessHandle
     @PostMapping("/upload")
