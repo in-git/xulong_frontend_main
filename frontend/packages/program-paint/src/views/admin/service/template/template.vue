@@ -60,7 +60,7 @@
           :preview="false"
           :width="100"
           :height="60"
-          :src="record.imgSrc"
+          :src="record.imgSrc+`?=${Math.random()}`"
           fit="contain"
         />
       </template>

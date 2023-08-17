@@ -48,25 +48,25 @@
       draggable
     >
       <a-form :model="formData" @submit="save" size="mini" auto-label-width>
-        <a-form-item :label="t['菜单名称']">
+        <a-form-item :label="t['菜单名称']" field="menuName">
           <a-input v-model="formData.menuName"></a-input>
         </a-form-item>
         <a-form-item>
           <a-button @click="setParent" status="danger"> 设为根目录 </a-button>
         </a-form-item>
-        <a-form-item :label="t['排序']">
+        <a-form-item field="orderNum" :label="t['排序']">
           <a-input-number v-model="formData.orderNum"></a-input-number>
         </a-form-item>
-        <a-form-item :label="t['路径']">
+        <a-form-item :label="t['路径']" field="path">
           <a-input v-model="formData.path"></a-input>
         </a-form-item>
-        <a-form-item :label="t['组件路径']">
+        <a-form-item field="component" :label="t['组件路径']">
           <a-input v-model="formData.component"></a-input>
         </a-form-item>
-        <a-form-item :label="t['图标']">
+        <a-form-item field="icon" :label="t['图标']">
           <a-input v-model="formData.icon"></a-input>
         </a-form-item>
-        <a-form-item :label="t['是否显示']">
+        <a-form-item field="visible" :label="t['是否显示']">
           <a-radio-group v-model="formData.visible">
             <a-radio value="0">{{ t["是"] }}</a-radio>
             <a-radio value="1">{{ t["否"] }}</a-radio>
@@ -115,11 +115,8 @@ function buildTree(data: Array<any>, parentId = "0") {
 }
 
 const setParent = () => {
-  console.log('====');
   formData.value.parentId = "0";
   Message.success("success");
-
-
 };
 /**
  * 注释: 获取列表
@@ -147,6 +144,8 @@ onMounted(() => {
  *
  * */
 const editMenu = (item: any) => {
+  console.log(item);
+
   formData.value = {
     ...item,
   };

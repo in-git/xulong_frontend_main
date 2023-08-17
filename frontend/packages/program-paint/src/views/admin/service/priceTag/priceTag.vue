@@ -123,7 +123,7 @@
         <div style="height: 60px" class="flex flex-s">
           <a-image
             v-if="record.imgSrc"
-            :src="record.imgSrc"
+            :src="record.imgSrc + `?=${Math.random()}`"
             :preview="false"
             :fit="'contain'"
             width="100"

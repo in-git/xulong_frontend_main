@@ -1,10 +1,15 @@
 <template>
   <div>
     <div class="flex justify-between">
-      <a-button type="primary" @click="newItem">{{ t["新增"] }}</a-button>
+      <a-button type="primary" size="mini" @click="newItem">
+        {{ t["新增"] }}
+      </a-button>
+
       <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
     </div>
+
     <a-divider></a-divider>
+
     <a-table
       v-bind="comTableConfig"
       page-position="bottom"
@@ -12,13 +17,12 @@
       :columns="watchColumn"
       :data="tableData"
       :row-selection="rowSelection"
-      v-model:selectedKeys="selectedKeys"
       @page-change="pageChange"
       row-key="roleId"
       :pagination="{
-        pageSize: tableConfig.pageSize,
-        total: tableConfig.total,
-        current: tableConfig.current,
+        pageSize: query.pageSize,
+        total: query.total,
+        current: query.pageNum,
         showJumper: true,
         showPageSize: true,
         showTotal: true,
@@ -48,14 +52,21 @@
           <a-col>
             <a-card :title="t['路径选择']" size="small" :bordered="false">
               <a-scrollbar style="height: 400px; overflow: auto">
+                <!--
+   :field-names="{
+                    key: 'id',
+                    title: 'label',
+                  }"
+ check-strictly
+                 -->
                 <a-tree
                   v-model:checked-keys="formModal.menuIds"
                   :data="treeData"
                   multiple
                   checkable
+                  v-model:half-checked-keys="treeSelectedKeys"
                   showLine
                   ref="tree"
-                  check-strictly
                   :auto-expand-parent="true"
                   checked-strategy="all"
                   only-check-leaf
@@ -123,9 +134,19 @@ import InDelete from "../../components/InDelete.vue";
 import { onMounted } from "vue";
 import { listMenu, roleMenuTreeselect } from "@/api/service/system/menu";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
+import { IQueryParams } from "@/interface/http/IAxios";
+import { getUserProfile } from "@/api/service/user";
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
 const watchColumn = useTranslateTable("角色管理", columns);
+
+const query = ref<IQueryParams>({
+  pageSize: 20,
+  total: 0,
+  pageNum: 1,
+});
+
+const treeSelectedKeys = ref<string[]>([]);
 const t = translate("角色管理");
 const treeData = ref();
 const tableData = ref();
@@ -142,18 +163,19 @@ function buildTree(data: Array<any>, parentId = "0") {
         key: item.menuId,
         title: item.menuName,
         children: item.children,
-
       });
     }
   }
   return result;
 }
 
-const getMenuList = () => {
+const getMenuList = async () => {
   listMenu().then((res) => {
     const result = buildTree(res.data);
     treeData.value = result;
   });
+  // const result = await getUserProfile();
+  // treeData.value = result.data.menus;
 };
 /**
  * 注释: 新增一项
@@ -167,6 +189,7 @@ const newItem = () => {
 const getList = () => {
   listRole().then((res: any) => {
     tableData.value = res.data;
+    query.value.total = res.data.length;
   });
 };
 function pageChange(index: number) {
@@ -186,6 +209,10 @@ onMounted(() => {
 });
 
 const save = async () => {
+  console.log(treeSelectedKeys.value);
+  formModal.value.menuIds = treeSelectedKeys.value.concat(
+    formModal.value.menuIds
+  );
   let result = undefined;
   if (formModal.value.roleId) {
     result = await updateRole(formModal.value);
@@ -200,13 +227,13 @@ const save = async () => {
  * 注释: 编辑角色
  *
  * */
-const editRole = (role: any) => {
+const editRole = async (role: any) => {
   formModal.value = { ...role };
   formModal.value.menuIds = [];
+
   roleMenuTreeselect(role.roleId).then((res) => {
     const checkedKeys = res.data.checkedKeys;
-    console.log(res.data);
-
+    selectedKeys.value = res.data.checkedKeys;
     formModal.value.menuIds = checkedKeys.map((id: any) => `${id}`);
   });
   formModal.value.show = true;

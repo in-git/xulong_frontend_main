@@ -57,7 +57,7 @@
               v-model="lightConfig.times"
               :placeholder="t['次数']"
             ></a-input-number>
-            <div>
+            <div v-if="false">
               <div>{{ t["颜色"] }}</div>
               <a-select
                 v-model="lightConfig.color"
@@ -129,6 +129,7 @@ const getVersionList = () => {
       // err
     });
 };
+
 const oneKeyUpgrade = () => {
   upgradeVersion({
     firmware: {
@@ -140,6 +141,7 @@ const oneKeyUpgrade = () => {
     getResult(res, null, null);
   });
 };
+
 /**
  * 注释: 闪灯
  *
@@ -153,4 +155,5 @@ const sendLight = () => {
     flashModal.value = false;
   });
 };
+
 </script>
