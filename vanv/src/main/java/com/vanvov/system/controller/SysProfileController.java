@@ -13,8 +13,10 @@ import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.system.domain.SysRole;
 import com.vanvov.system.domain.SysUser;
+import com.vanvov.system.service.ISysMenuService;
 import com.vanvov.system.service.ISysRoleService;
 import com.vanvov.system.service.ISysUserService;
+import com.vanvov.system.vo.SysMenuVo;
 import com.vanvov.system.vo.SysUserVo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,6 +40,7 @@ public class SysProfileController {
     private final ISysRoleService roleService;
     private final ISysUserService userService;
     private final TokenService tokenService;
+    private final ISysMenuService menuService;
 
     /**
      * 个人信息
@@ -50,6 +53,7 @@ public class SysProfileController {
         Map<String, Object> ajax = new HashMap<>();
         ajax.put("user", sysUser);
         ajax.put("roleGroup", roleService.selectRolesByUserId(sysUser.getUserId(), stream -> stream.map(SysRole::getRoleName).distinct().collect(Collectors.joining(","))));
+        ajax.put("menus", menuService.buildMenuTreeSelect(menuService.mList(new SysMenuVo())));
         return ajax;
     }
 

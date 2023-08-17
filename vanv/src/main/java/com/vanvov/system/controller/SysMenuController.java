@@ -63,9 +63,7 @@ public class SysMenuController {
     public Object roleMenuTreeSelect(@PathVariable("roleId") Long roleId) {
         List<SysMenuVo> menus = sysMenuService.mList(roleId);
         Map<String, Object> ajax = new HashMap<>();
-
         ajax.put("checkedKeys", menus.stream().map(SysMenuVo::getMenuId).collect(Collectors.toSet()));
-        ajax.put("menus", sysMenuService.buildMenuTreeSelect(menus));
         return ajax;
     }
 
