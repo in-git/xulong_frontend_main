@@ -15,11 +15,11 @@ export const columns = [
   //   dataIndex: "roleSort",
   // },
 
-  {
-    key: "status",
-    title: "状态",
-    dataIndex: "status",
-  },
+  // {
+  //   key: "status",
+  //   title: "状态",
+  //   dataIndex: "status",
+  // },
   {
     key: "remark",
     title: "备注",

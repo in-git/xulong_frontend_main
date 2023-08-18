@@ -25,9 +25,9 @@
       row-key="stationId"
       :scroll="{ x: '100%', y: '740px' }"
       :pagination="{
-        pageSize: tableConfig.pageSize,
-        total: tableConfig.total,
-        current: tableConfig.current,
+        pageSize: query.pageSize,
+        total: query.total,
+        current: query.pageNum,
         showJumper: true,
         showTotal: true,
       }"
@@ -177,6 +177,7 @@ import { NewStation, Station } from "@/api/service/station/types";
 import { isOnline } from "@/data/system/status";
 import { useUploadFile } from "@/utils/file";
 import { updateFile } from "@/api/service/utils";
+import { IQueryParams } from "@/interface/http/IAxios";
 const watchColumn = useTranslateTable("基站管理", columns);
 const newColumns = useTranslateTable("基站管理", newStationColumns);
 const t = translate("基站管理");
@@ -184,7 +185,11 @@ const tc = translate("公共模块");
 const IPData = ["192.168.0.164"];
 const MacData = ["46:90:52:5D:32:1E"];
 const newStationList = ref<Array<NewStation>>();
-
+const query = ref<IQueryParams>({
+  pageNum: 1,
+  total: 0,
+  pageSize: 10,
+});
 const updateOptions = [
   {
     label: t.value["网关应用"],
@@ -240,18 +245,18 @@ const tableData = ref([] as Array<Station>);
 
 function getList() {
   listStation({
-    pageNum: tableConfig.value.current,
-    pageSize: tableConfig.value.pageSize,
+    pageNum: query.value.pageNum,
+    pageSize: query.value.pageSize,
     orderByColumn: "create_time",
-    isAsc:'desc'
+    isAsc: "desc",
   }).then((res) => {
     tableData.value = res.rows;
-    tableConfig.value.total = res.total;
+    query.value.total = res.total;
   });
 }
 
 function pageChange(index: number) {
-  tableConfig.value.current = index;
+  query.value.pageNum = index;
   getList();
 }
 
@@ -293,5 +298,3 @@ const upgrade = async () => {
   getResult(result, getList, form.value);
 };
 </script>
-
-<style lang="scss" scoped></style>
