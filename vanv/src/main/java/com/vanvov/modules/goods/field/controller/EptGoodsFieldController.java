@@ -47,6 +47,16 @@ public class EptGoodsFieldController {
     private final GoodsUtils goodsUtils;
 
     /**
+     * 查询所有尺寸
+     */
+    @ApiOperation("查询商品字段")
+    @PreAuthorize("hasAuthority('goods:field:query')")
+    @GetMapping("/query")
+    public Object query(EptGoodsFieldVo param) {
+        return iEptGoodsFieldService.mList(param);
+    }
+
+    /**
      * 查询商品字段
      */
     @ApiOperation("查询商品字段")

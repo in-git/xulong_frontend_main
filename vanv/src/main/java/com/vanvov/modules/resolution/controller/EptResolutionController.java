@@ -44,6 +44,21 @@ public class EptResolutionController {
     final Pattern pattern = Pattern.compile("[\\d.]+\\d");
 
     /**
+     * 查询所有尺寸
+     */
+    @ApiOperation("查询所有尺寸")
+    @PreAuthorize("hasAuthority('resolution:resolution:query')")
+    @GetMapping("/query")
+    public Object query(EptResolutionVo param) {
+        return iEptResolutionService.mList(param).stream().sorted((o1, o2) -> {
+            Matcher m1 = pattern.matcher(o1.getDescription());
+            Matcher m2 = pattern.matcher(o2.getDescription());
+            if (!(m1.find() && m2.find())) return 0;
+            return new BigDecimal(m1.group()).compareTo(new BigDecimal(m2.group()));
+        }).collect(Collectors.toList());
+    }
+
+    /**
      * 查询尺寸
      */
     @ApiOperation("查询尺寸")

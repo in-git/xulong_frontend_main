@@ -65,6 +65,16 @@ public class EptStationController {
     private final IEptPriceTagService priceTagService;
 
     /**
+     * 查询所有尺寸
+     */
+    @ApiOperation("查询所有基站")
+    @PreAuthorize("hasAuthority('station:station:query')")
+    @GetMapping("/query")
+    public Object query(EptStationVo param) {
+        return iEptStationService.mList(param);
+    }
+
+    /**
      * 查询基站
      */
     @ApiOperation("查询基站")

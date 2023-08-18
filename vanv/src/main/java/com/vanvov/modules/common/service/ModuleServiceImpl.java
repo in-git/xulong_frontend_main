@@ -528,7 +528,17 @@ public class ModuleServiceImpl implements IModuleService {
                 for (Map.Entry<String, Long> entry : expandFields.entrySet()) {
                     // 匹配字段ID
                     if (eptGoodsExpands.containsKey(entry.getValue())) {
-                        obj.put(entry.getKey(), eptGoodsExpands.get(entry.getValue()));
+                        String value = eptGoodsExpands.get(entry.getValue());
+                        // 赋值
+                        if (StrUtils.isFloat(value)) {
+                            if ("1.00".equals(value)) {
+                                obj.put(entry.getKey(), value);
+                            } else {
+                                obj.put(entry.getKey(), new BigDecimal(value).multiply(new BigDecimal(fields.get(entry.getKey()))).setScale(2, RoundingMode.UP));
+                            }
+                        } else {
+                            obj.put(entry.getKey(), value);
+                        }
                     }
                 }
             }

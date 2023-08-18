@@ -50,7 +50,7 @@ public class SuccessHandlerAspect {
     /**
      * 新增/修嘎
      */
-    @Pointcut("execution(public Object com.vanvov.modules..controller.*.add(..))||execution(public Object com.vanvov.modules..controller.*.edit(..))")
+    @Pointcut("execution(public Object com.vanvov.modules..controller.*.add(..))||execution(public Object com.vanvov.modules..controller.*.edit(..))||execution(public Object com.vanvov.modules..controller.*.query(..))")
     public void edit() {
     }
 
@@ -176,7 +176,7 @@ public class SuccessHandlerAspect {
                             // 属性不可添加，移除属性值
                             field.set(args[0], null);
                         }
-                    } else {
+                    } else if ("edit".equals(name)) {
                         // 属性可更新
                         if (value == 4 || value == 5 || value == 7) {
                             String required = field.getAnnotation(FieldExecuteAttr.class).required();
