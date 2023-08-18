@@ -67,7 +67,6 @@
               <a-form-item :label="post.label">
                 <div class="flex gc-8 align-center">
                   <a-select
-                    @dropdown-reach-bottom="handleScroll"
                     v-model="post.label"
                     :options="filedList"
                     style="width: 120px"
@@ -104,7 +103,7 @@
 </template>
 
 <script setup lang="ts">
-import { listField } from "@/api/service/field/field";
+import { listField, queryField } from "@/api/service/field/field";
 import { onMounted, ref } from "vue";
 import FormCard from "../components/FormCard.vue";
 import { planOptions, form } from "../index";
@@ -120,16 +119,14 @@ const filedPageNum = ref(1);
 const filedList = ref<SelectOptionData[]>([]);
 
 const getFiled = () => {
-  listField({ pageNum: filedPageNum.value, orderByColumn: "create_time" }).then(
-    (res) => {
-      res.rows.map((item) => {
-        filedList.value.push({
-          value: item.fieldCode,
-          label: item.fieldName,
-        });
+  queryField({ orderByColumn: "create_time" }).then((res) => {
+    res.data.map((item:any) => {
+      filedList.value.push({
+        value: item.fieldCode,
+        label: item.fieldName,
       });
-    }
-  );
+    });
+  });
 };
 
 const formatter = (value: number) => {

@@ -315,8 +315,8 @@ import {
 } from "@/api/service/priceTag/priceTag";
 import { Message, SelectOption, TableColumnData } from "@arco-design/web-vue";
 import translate from "@/hook/useTranslate";
-import { listResolution } from "@/api/service/device/device";
-import { listStation } from "@/api/service/station/station";
+import { listResolution, queryResolution } from "@/api/service/device/device";
+import { listStation, queryStation } from "@/api/service/station/station";
 import { getResult } from "@/utils/form";
 import { deviceColorList } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
@@ -436,8 +436,8 @@ const query = ref<IQueryParams>({
  *
  * */
 const getResolutions = async () => {
-  const result = await listResolution();
-  ratioList.value = result.rows.map((item) => {
+  const result = await queryResolution();
+  ratioList.value = result.data.map((item:any) => {
     return {
       label: item.description,
       value: item.resolutionId,
@@ -445,8 +445,8 @@ const getResolutions = async () => {
   });
 };
 
-listStation().then((res) => {
-  stationList.value = res.rows.map((item) => {
+queryStation().then((res) => {
+  stationList.value = res.data.map((item:any) => {
     return {
       label: item.stationNum,
       value: item.stationId,

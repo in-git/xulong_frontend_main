@@ -10,6 +10,14 @@ export function listStation(query?: IQueryParams):Promise<ITableResponse<Station
   });
 }
 
+// 查询基站管理列表
+export function queryStation():Promise<ITableResponse<Station>> {
+  return http.request({
+    url: "/station/station/query",
+    method: "get",
+  });
+}
+
 // 删除基站管理
 export function delStation(stationId: Array<string>) {
   return http.request({
