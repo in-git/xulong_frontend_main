@@ -23,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.validation.constraints.NotNull;
 import java.util.*;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
@@ -88,30 +89,20 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
     }
 
     /**
-     * 重置菜单
+     * 更新菜单
      *
-     * @param role  角色
-     * @param clear 是否先清空
+     * @param roleId 角色
+     * @param menus  角色菜单
      */
-    private int resetRoleMenu(SysRoleVo role, boolean clear) {
-        final long roleId = role.getRoleId();
-        if (clear) {
-            LambdaQueryWrapper<SysRoleMenu> wrapper = new LambdaQueryWrapper<>();
-            wrapper.eq(SysRoleMenu::getRoleId, roleId);
-            roleMenuMapper.delete(wrapper);
-        }
-        Stream<Long> stream = Arrays.stream(Optional.ofNullable(role.getMenuIds()).orElse(new Long[0]));
-        SysRoleMenu[] menus = stream.filter(Objects::nonNull).map(t -> {
+    private int resetRoleMenu(Long roleId, Long[] menus) {
+        if (null == menus) return 0;
+        // 新增
+        return (int) (Arrays.stream(menus).map(t -> {
             SysRoleMenu menu = new SysRoleMenu();
             menu.setMenuId(t);
             menu.setRoleId(roleId);
-            return menu;
-        }).toArray(SysRoleMenu[]::new);
-        int rows = 0;
-        for (SysRoleMenu menu : menus) {
-            rows += roleMenuMapper.insert(menu);
-        }
-        return rows;
+            return roleMenuMapper.insert(menu);
+        }).filter(t -> t > 0).count());
     }
 
     /**
@@ -127,7 +118,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         role.setCreateBy(SecurityUtils.getUsername());
         if (!addVo(role, SysRole.class)) throw new CustomI18nException();
 
-        System.out.println(resetRoleMenu(role, false));
+        System.out.println(resetRoleMenu(role.getRoleId(), null));
     }
 
     /**
@@ -145,7 +136,21 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         if (!editVo(role, SysRole.class)) {
             throw new CustomI18nException();
         }
-        System.out.println(resetRoleMenu(role, true));
+        // 已有菜单
+        Long roleId = role.getRoleId();
+        List<SysRoleMenu> menuList = roleMenuMapper.selectList(new LambdaQueryWrapper<SysRoleMenu>().select(SysRoleMenu::getMenuId).eq(SysRoleMenu::getRoleId, roleId));
+        Set<Long> menus = menuList.stream().map(SysRoleMenu::getMenuId).collect(Collectors.toSet());
+
+        Set<Long> list = Arrays.stream(Optional.ofNullable(role.getMenuIds()).orElse(new Long[0])).filter(Objects::nonNull).collect(Collectors.toSet());
+        // 删除
+        Set<Long> delete = menus.stream().filter(t -> !list.contains(t)).collect(Collectors.toSet());
+        if (delete.size() > 0) {
+            roleMenuMapper.delete(new LambdaQueryWrapper<SysRoleMenu>().eq(SysRoleMenu::getRoleId, roleId).in(SysRoleMenu::getMenuId, delete));
+        }
+        // 新增
+        Long[] insert = list.stream().filter(t -> !menus.contains(t)).distinct().toArray(Long[]::new);
+
+        System.out.println(resetRoleMenu(roleId, insert));
     }
 
 

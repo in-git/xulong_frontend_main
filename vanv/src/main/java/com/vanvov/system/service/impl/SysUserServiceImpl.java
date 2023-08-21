@@ -22,10 +22,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -89,7 +86,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     }
 
     /**
-     * 设置用户角色
+     * 更新角色
      *
      * @param userId 用户ID
      * @param roles  用户角色
@@ -133,10 +130,21 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         vo.setPassword(null);
         vo.setUpdateBy(SecurityUtils.getUsername());
         if (!editVo(vo, SysUser.class)) throw new CustomI18nException();
-        // 清空原有角色
-        userRoleMapper.delete(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getUserId, vo.getUserId()));
-        // 设置角色
-        resetUserRole(vo.getUserId(), vo.getRoleIds());
+        Long userId = vo.getUserId();
+        // 已有角色
+        List<SysUserRole> roleList = userRoleMapper.selectList(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getUserId, userId).select(SysUserRole::getRoleId));
+        Set<Long> roles = roleList.stream().map(SysUserRole::getRoleId).collect(Collectors.toSet());
+
+        Set<Long> list = Arrays.stream(Optional.ofNullable(vo.getRoleIds()).orElse(new Long[0])).filter(Objects::nonNull).collect(Collectors.toSet());
+        // 删除
+        Set<Long> delete = roles.stream().filter(t -> !list.contains(t)).collect(Collectors.toSet());
+        if (delete.size() > 0) {
+            userRoleMapper.delete(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getUserId, userId).in(SysUserRole::getRoleId, delete));
+        }
+        // 新增
+        Long[] insert = list.stream().filter(t -> !roles.contains(t)).distinct().toArray(Long[]::new);
+
+        resetUserRole(userId, insert.length == 0 ? null : insert);
         return vo;
     }
 
