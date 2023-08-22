@@ -51,7 +51,9 @@ public class SysProfileController {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         SysUser sysUser = loginUser.getUser();
         Map<String, Object> ajax = new HashMap<>();
-        ajax.put("user", sysUser);
+        SysUserVo target = new SysUserVo();
+        CglibBeanCopierUtils.copyProperties(sysUser, target);
+        ajax.put("user", target);
         ajax.put("roleGroup", roleService.selectRolesByUserId(sysUser.getUserId(), stream -> stream.map(SysRole::getRoleName).distinct().collect(Collectors.joining(","))));
         ajax.put("menus", menuService.buildMenuTreeSelect(menuService.mList(new SysMenuVo())));
         return ajax;

@@ -90,6 +90,7 @@ public class SysUserVo extends PramsVo implements Serializable {
     /**
      * 密码
      */
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     /**
