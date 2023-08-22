@@ -155,10 +155,11 @@ import {
   updateField,
 } from "@/api/service/field/field";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { form } from "./form";
+import { form,resetForm } from "./form";
 import { Field } from "@/api/service/field/type";
-import { getResult, resetForm } from "@/utils/form";
+import { getResult } from "@/utils/form";
 import { getBoolean } from "@/data/system/status";
+import { RadioOption } from "@arco-design/web-vue/es/radio/interface";
 const watchColumn = useTranslateTable("商品字段", columns);
 const t = translate("商品字段");
 const tm = translate("商品信息");
@@ -200,14 +201,14 @@ async function delByIds(id: string) {
   getResult(result, getList, form.value);
   selectedKeys.value = [];
 }
-const filedOptions = [
+const filedOptions: RadioOption[] = [
   {
     label: t.value["文本"],
-    value: 0,
+    value: 1,
   },
   {
     label: t.value["数字"],
-    value: 1,
+    value: 0,
   },
   // {
   //   label: t.value["图片"],
@@ -224,7 +225,7 @@ const pageSizeChange = (size: number) => {
 };
 
 const addNew = () => {
-  resetForm(form.value);
+  resetForm()
   form.value.status = "0";
   form.value.modal = true;
 };
