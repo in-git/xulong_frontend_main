@@ -91,7 +91,7 @@
         <!-- <a-form-item
           field="fieldCode"
           :rules="{ required: true, message: tc['校验失败'] }"
-          :label="t['字段代码']"
+          :label="t['字段名']"
         >
           <a-input
             allow-clear
