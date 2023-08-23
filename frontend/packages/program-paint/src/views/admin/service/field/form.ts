@@ -7,7 +7,7 @@ export const form = ref<Field>({
   fieldName: "",
   status: "0",
   isDel: "N",
-  filedType: 0,
+  fieldType: 0,
 });
 export const resetForm = ()=>{
   form.value={
@@ -16,6 +16,6 @@ export const resetForm = ()=>{
     fieldName: "",
     status: "0",
     isDel: "N",
-    filedType: 0,
+    fieldType: 0,
   }
 }

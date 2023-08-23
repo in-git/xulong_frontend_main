@@ -114,7 +114,7 @@ export const createDynamicText = async (
   text: string,
   fieldCode: string,
   fieldId: string,
-  filedType: 0 | 1 | 2
+  fieldType: 0 | 1 | 2
 ) => {
   var config = new DynamicText();
   config.type = IType.DTEXT;
@@ -122,7 +122,7 @@ export const createDynamicText = async (
   config.fieldId = fieldId;
   config.fieldCode = fieldCode;
 
-  config.fieldType = filedType;
+  config.fieldType = fieldType;
   var rect = getTextDomRect(config);
   config.w = parseInt(`${rect.width}`);
   config.h = parseInt(`${rect.height}`);

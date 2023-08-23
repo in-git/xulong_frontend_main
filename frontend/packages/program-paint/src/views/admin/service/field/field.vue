@@ -125,14 +125,13 @@
         </a-form-item>
 
         <a-form-item
-          field="filedType"
+          field="fieldType"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['类型']"
         >
-          <a-radio-group v-model="form.filedType" :options="filedOptions">
+          <a-radio-group v-model="form.fieldType" :options="filedOptions">
           </a-radio-group>
         </a-form-item>
-
         <a-form-item>
           <a-button size="mini" type="primary" html-type="submit">
             {{ t["保存"] }}
@@ -201,14 +200,14 @@ async function delByIds(id: string) {
   getResult(result, getList, form.value);
   selectedKeys.value = [];
 }
-const filedOptions: RadioOption[] = [
+const filedOptions = [
   {
     label: t.value["文本"],
-    value: 1,
+    value: 0,
   },
   {
     label: t.value["数字"],
-    value: 0,
+    value: 1,
   },
   // {
   //   label: t.value["图片"],
@@ -271,10 +270,12 @@ const search = () => {
  *
  * */
 const editItem = (item: Field) => {
+  console.log(item.fieldType);
+
   form.value = {
     ...item,
     modal: true,
-    filedType: 1,
+    fieldType:Number(item.fieldType)
   };
 };
 </script>

@@ -210,7 +210,7 @@ const createDText = (item: any) => {
     `{{${item.fieldName}}}`,
     item.fieldCode,
     item.fieldId,
-    item.filedType
+    item.fieldType
   );
 };
 </script>
