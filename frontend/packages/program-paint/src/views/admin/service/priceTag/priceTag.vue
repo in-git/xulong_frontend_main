@@ -437,7 +437,7 @@ const query = ref<IQueryParams>({
  * */
 const getResolutions = async () => {
   const result = await queryResolution();
-  ratioList.value = result.data.map((item:any) => {
+  ratioList.value = result.data.map((item: any) => {
     return {
       label: item.description,
       value: item.resolutionId,
@@ -446,7 +446,7 @@ const getResolutions = async () => {
 };
 
 queryStation().then((res) => {
-  stationList.value = res.data.map((item:any) => {
+  stationList.value = res.data.map((item: any) => {
     return {
       label: item.stationNum,
       value: item.stationId,
@@ -497,11 +497,12 @@ async function getList() {
   clearInterval(flag);
   /* calculate time */
 
-  tableData.value = result.rows;
+  tableData.value = result.rows.map((e) => {
+    e.imgSrc = e.imgSrc + `?cache=${Math.random()}`;
+    return e;
+  });
   query.value.total = result.total;
   loading.value = false;
-
-  console.log(result);
 
   columns.map((item) => {
     if (item.dataIndex === "resolutionDesc" && item.filterable) {
