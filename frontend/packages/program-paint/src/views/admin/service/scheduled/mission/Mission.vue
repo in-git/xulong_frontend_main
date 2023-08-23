@@ -1,14 +1,11 @@
 <template>
   <div class="h-100" style="background-color: #f8f8f8">
     <div class="text-16 px-12 pt-24">{{ t["基础配置"] }}</div>
-
     <a-divider />
-
     <div>
       <a-form
         size="small"
         :model="form"
-        @submit="handleSubmit"
         :label-col-props="{ span: 4 }"
       >
         <div>
@@ -103,7 +100,7 @@
 </template>
 
 <script setup lang="ts">
-import { listField, queryField } from "@/api/service/field/field";
+import { queryField } from "@/api/service/field/field";
 import { onMounted, ref } from "vue";
 import FormCard from "../components/FormCard.vue";
 import { planOptions, form } from "../index";
@@ -113,9 +110,6 @@ import translate from "@/hook/useTranslate";
 
 const t = translate("定时任务");
 const tc = translate("公共模块");
-
-const filedPageNum = ref(1);
-
 const filedList = ref<SelectOptionData[]>([]);
 
 const getFiled = () => {
@@ -142,13 +136,7 @@ const addALine = () => {
     value: 1,
   });
 };
-const handleScroll = () => {
-  filedPageNum.value++;
-  getFiled();
-};
-const handleSubmit = () => {
-  console.log(form.value);
-};
+
 const handleDelete = (index: number) => {
   form.value.fields = form.value.fields.filter((_, i) => i !== index);
 };

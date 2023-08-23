@@ -76,7 +76,7 @@
       fullscreen
       :title="tc['操作']"
     >
-      <new-scheduled class="h-100"></new-scheduled>
+      <NewVue class="h-100"></NewVue>
       <template #footer>
         <a-button @click="resetForm">{{ tc["取消"] }}</a-button>
         <a-button @click="submit" type="primary">{{ tc["确定"] }}</a-button>
@@ -98,7 +98,7 @@ import { computed, onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import translate from "@/hook/useTranslate";
-import newScheduled from "./new-scheduled.vue";
+import NewVue from "./new.vue";
 import { form, getType, resetForm } from ".";
 import { getColumns } from "../../utils/form";
 import { getResult } from "@/utils/form";

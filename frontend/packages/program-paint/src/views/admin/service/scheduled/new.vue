@@ -1,13 +1,18 @@
 <template>
   <div class="px-16 flex gr-8 w-100 gc-4">
+    <div class="flex-1">
+      <SelectGoods />
+      <!-- <TemplateVue></TemplateVue> -->
+    </div>
     <BaseConfig class="flex-1 h-100"></BaseConfig>
-    <SelectGoods class="flex-1"/>
+
   </div>
 </template>
 
 <script setup lang="ts">
-import BaseConfig from "./new-scheduled/BaseConfig.vue";
-import SelectGoods from "./new-scheduled/SelectGoods.vue";
+import BaseConfig from "./mission/Mission.vue";
+import TemplateVue from "./template/Template.vue"
+import SelectGoods from "./mission/SelectGoods.vue";
 </script>
 
 <style lang="scss" scoped>

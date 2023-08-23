@@ -56,7 +56,7 @@ const tableData = ref<Goods[]>([]);
 const goodsQuery = ref({
   total: 0,
   pageNum: 1,
-  pageSize: 17,
+  pageSize: 10,
   goodsName: "",
 });
 
