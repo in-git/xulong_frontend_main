@@ -530,7 +530,7 @@ public class ModuleServiceImpl implements IModuleService {
                     if (eptGoodsExpands.containsKey(entry.getValue())) {
                         String value = eptGoodsExpands.get(entry.getValue());
                         // 赋值
-                        if (StrUtils.isFloat(value)) {
+                        if (fields.containsKey(entry.getKey()) && StrUtils.isFloat(value)) {
                             if ("1.00".equals(value)) {
                                 obj.put(entry.getKey(), value);
                             } else {
