@@ -9,6 +9,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.common.converter.CustomLongConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -34,7 +35,6 @@ import java.util.Map;
 @Data
 @ApiModel("门店视图对象")
 public class EptStoreVo extends PramsVo implements Serializable {
-
     private static final long serialVersionUID = 1L;
 
     /**
@@ -85,6 +85,7 @@ public class EptStoreVo extends PramsVo implements Serializable {
      * 续费日期
      */
     @ApiModelProperty("续费日期")
+    @TimeZone
     @FieldExecuteAttr(1)
     @ExcelProperty("续费日期")
     private Date renew;
@@ -93,6 +94,7 @@ public class EptStoreVo extends PramsVo implements Serializable {
      * 到期日期
      */
     @ApiModelProperty("到期日期")
+    @TimeZone
     @FieldExecuteAttr(1)
     @ExcelProperty("到期日期")
     private Date expire;
@@ -115,6 +117,7 @@ public class EptStoreVo extends PramsVo implements Serializable {
      * 创建时间
      */
     @ApiModelProperty("创建时间")
+    @TimeZone
     @FieldExecuteAttr(value = 1)
     @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
     private Date createTime;
@@ -123,6 +126,7 @@ public class EptStoreVo extends PramsVo implements Serializable {
      * 更新时间
      */
     @ApiModelProperty("更新时间")
+    @TimeZone
     @FieldExecuteAttr(value = 1)
     @ExcelProperty(value = "更新时间", converter = CustomDateConverter.class)
     private Date updateTime;

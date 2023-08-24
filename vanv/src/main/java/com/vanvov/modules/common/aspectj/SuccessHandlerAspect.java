@@ -12,6 +12,8 @@ import com.vanvov.framework.manager.factory.AsyncFactory;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.annotation.ResourceURL;
+import com.vanvov.modules.common.annotation.TimeZone;
+import com.vanvov.modules.common.utils.DateTimeUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.system.domain.SysOperaLog;
 import io.swagger.annotations.Api;
@@ -28,6 +30,8 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 
 import javax.servlet.http.HttpServletRequest;
 import java.lang.reflect.Field;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.*;
 
 /**
@@ -72,8 +76,8 @@ public class SuccessHandlerAspect {
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         HttpServletRequest request = Objects.requireNonNull(attributes).getRequest();
         log.info("Remote：{} {} URL:{}", request.getRemoteAddr(), request.getMethod(), request.getRequestURL());
-        log.info("响应方法：{}", jp.getSignature());
-        log.debug("请求参数：{}", Arrays.toString(jp.getArgs()));
+        log.info("Method：{} TimeZone: {}", jp.getSignature(), request.getHeader("Timezone"));
+        log.debug("Params：{}", Arrays.toString(jp.getArgs()));
         // 解析分页查询结果
         Map<String, Object> map = new HashMap<>();
         map.put("code", HttpStatus.OK.value());
@@ -86,8 +90,18 @@ public class SuccessHandlerAspect {
         final String baseUrl = VanvConfig.getHttpPre();
         // 替换URL
         List<Object> records = object.getRecords();
-        if (records.size() > 0 && ((MethodSignature) jp.getSignature()).getMethod().isAnnotationPresent(ResourceURL.class)) {
-            Field[] fields = Arrays.stream(records.get(0).getClass().getDeclaredFields()).filter(t -> t.isAnnotationPresent(ResourceURL.class)).peek(t -> t.setAccessible(true)).toArray(Field[]::new);
+        // 路径替换
+        boolean URI = ((MethodSignature) jp.getSignature()).getMethod().isAnnotationPresent(ResourceURL.class);
+        // 时区转换
+        boolean timezone = ((MethodSignature) jp.getSignature()).getMethod().isAnnotationPresent(TimeZone.class);
+        if (records.size() > 0 && (URI || timezone)) {
+
+            Field[] fields = URI ? Arrays.stream(records.get(0).getClass().getDeclaredFields()).filter(t -> t.isAnnotationPresent(ResourceURL.class)).peek(t -> t.setAccessible(true)).toArray(Field[]::new) : new Field[0];
+            Field[] timezones = timezone ? Arrays.stream(records.get(0).getClass().getDeclaredFields()).filter(t -> t.isAnnotationPresent(TimeZone.class)).peek(t -> t.setAccessible(true)).toArray(Field[]::new) : new Field[0];
+
+            // 时区
+            String timeZone = request.getHeader("Timezone");
+            ZoneId zoneId = Optional.ofNullable(timeZone).filter(t -> ZoneId.getAvailableZoneIds().contains(t)).map(ZoneId::of).orElse(ZoneId.systemDefault());
 
             for (Object record : records) {
                 for (Field field : fields) {
@@ -98,6 +112,12 @@ public class SuccessHandlerAspect {
                     } else {
                         field.set(record, StrUtils.preUrlReplace(baseUrl, string));
                     }
+                }
+                for (Field field : timezones) {
+                    if (null == field.get(record)) continue;
+                    LocalDateTime dateTime = DateTimeUtils.dateToDateTime((Date) field.get(record));
+                    LocalDateTime time = DateTimeUtils.browseTime(dateTime, zoneId);
+                    field.set(record, DateTimeUtils.dateTimeToDate(time));
                 }
             }
         }

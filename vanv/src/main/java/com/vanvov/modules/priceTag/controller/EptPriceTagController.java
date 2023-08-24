@@ -11,6 +11,7 @@ import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
@@ -78,7 +79,9 @@ public class EptPriceTagController {
     /**
      * 查询价签
      */
+
     @ApiOperation("查询价签")
+    @TimeZone
     @ResourceURL
     @PreAuthorize("hasAuthority('priceTag:priceTag:list')")
     @GetMapping("/list")
@@ -214,7 +217,7 @@ public class EptPriceTagController {
     @PreAuthorize("hasAuthority('priceTag:priceTag:bind')")
     @SuccessHandle
     @GetMapping("/clickTplPreviewWithGoods")
-    public Object tplGoodsEPTTie(@NotNull(message = "form.input.key.empty") @RequestParam("templateId") Long tplId, @NotNull(message = "form.input.key.empty") @RequestParam("goodsId") Long goodsId) {
+    public Object tplGoodsEPTTie(@NotNull(message = "form.input.key.empty") @RequestParam("templateId") Long tplId, @NotNull(message = "form.input.key.empty") @RequestParam(name = "goodsId", required = false) Long goodsId) {
         EptTemplateJson json = iModuleService.readCacheTemplate(tplId);
         if (json == null) {
             throw new CustomI18nException("request.param.invalid");

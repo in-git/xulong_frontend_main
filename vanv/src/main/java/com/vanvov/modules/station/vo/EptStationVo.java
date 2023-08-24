@@ -8,6 +8,7 @@ import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -116,6 +117,7 @@ public class EptStationVo extends PramsVo implements Serializable {
      * 创建时间
      */
     @ApiModelProperty("创建时间")
+    @TimeZone
     @FieldExecuteAttr(value = 3)
     @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
     private Date createTime;

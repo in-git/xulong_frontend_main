@@ -1,7 +1,10 @@
 package com.vanvov.modules.jobs.controller;
 
+import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.jobs.domain.EptJobs;
 import com.vanvov.modules.jobs.service.IEptJobsService;
@@ -109,6 +112,23 @@ public class EptJobsController {
         quartzJobs.join(vo);
         return vo;
     }
+
+    @SuccessHandle
+    @PreAuthorize("hasAuthority('jobs:jobs:edit')")
+    @PutMapping("enable")
+    public Object enable(@RequestBody JSONObject object) throws SchedulerException {
+        Long id = object.getLong("id");
+        Long deptId = object.getLong("deptId");
+        String value = "0".equals(object.getString("status")) ? "0" : "1";
+        LambdaUpdateChainWrapper<EptJobs> wrapper = iEptJobsService.lambdaUpdate().set(EptJobs::getStatus, value).eq(EptJobs::getId, id).eq(EptJobs::getDeptId, deptId);
+        if (!wrapper.update()) {
+            throw new CustomI18nException();
+        }
+        EptJobs jobs = iEptJobsService.getById(id);
+        quartzJobs.change(jobs);
+        return jobs;
+    }
+
 
     /**
      * 删除计划任务

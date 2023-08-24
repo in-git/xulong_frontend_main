@@ -6,6 +6,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.store.domain.EptStore;
@@ -45,6 +46,7 @@ public class EptStoreController {
      * 查询门店
      */
     @ApiOperation("查询门店")
+    @TimeZone
     @PreAuthorize("hasAuthority('store:store:list')")
     @GetMapping("/list")
     public Object list(EptStoreVo param) {

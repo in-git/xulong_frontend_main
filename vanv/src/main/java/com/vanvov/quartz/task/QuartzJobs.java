@@ -9,6 +9,7 @@ import com.vanvov.common.constant.ScheduleConstants;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.service.IModuleService;
+import com.vanvov.modules.common.utils.DateTimeUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.jobs.domain.EptJobs;
 import com.vanvov.modules.jobs.mapper.EptJobsMapper;
@@ -24,7 +25,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.time.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.*;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -51,25 +55,6 @@ public class QuartzJobs {
         final Pattern tPattern = Pattern.compile("^\\d{4}-\\d{1,2}-\\d{1,2}");
         // 有效日期
         return Arrays.stream(strings).filter(t1 -> tPattern.matcher(t1).matches()).map(LocalDate::parse).sorted(LocalDate::compareTo).toArray(LocalDate[]::new);
-    }
-
-    /**
-     * 时区转换
-     *
-     * @param dateTime 日期时间
-     * @param tZone    时区
-     */
-    private LocalDateTime dateTimeZone(LocalDateTime dateTime, ZoneId tZone) {
-        return dateTime.atZone(tZone).withZoneSameInstant(ZoneId.systemDefault()).toLocalDateTime();
-    }
-
-    /**
-     * @param dateTime 时间
-     */
-    private Date dateTimeZoneToDate(LocalDateTime dateTime) {
-        ZoneOffset offset = OffsetDateTime.now().getOffset();
-        long time = dateTime.toInstant(offset).toEpochMilli();
-        return new Date(time);
     }
 
     /**
@@ -127,7 +112,7 @@ public class QuartzJobs {
                 dateTime = LocalDateTime.of("0".equals(i) ? dates[0] : dates[dates.length - 1], time);
             }
             // 时区转换
-            dateTime = dateTimeZone(dateTime, zoneId);
+            dateTime = DateTimeUtils.serverTime(dateTime, zoneId);
             // 设置的时间比当前时间早
             if (dateTime.isBefore(LocalDateTime.now())) {
                 // 已过期
@@ -138,7 +123,7 @@ public class QuartzJobs {
             }
             logger.debug("单次:{} {} {} 状态:{}", name, zoneId, dateTime, "0".equals(jobs.getStatus()) ? "正常" : "暂停");
             // 触发器
-            SimpleTrigger trigger = builder.startAt(dateTimeZoneToDate(dateTime)).withSchedule(SimpleScheduleBuilder.simpleSchedule()).build();
+            SimpleTrigger trigger = builder.startAt(DateTimeUtils.dateTimeToDate(dateTime)).withSchedule(SimpleScheduleBuilder.simpleSchedule()).build();
             scheduler.scheduleJob(details, trigger);
             // 暂停任务
             if (jobs.getStatus().equals("1")) {
@@ -151,16 +136,16 @@ public class QuartzJobs {
             LocalDate[] dates = string2date(strings);
             LocalDateTime t1, t2;
             if (dates.length == 0) {
-                t2 = t1 = dateTimeZone(LocalDateTime.of(LocalDate.now(), time), zoneId);
+                t2 = t1 = DateTimeUtils.serverTime(LocalDateTime.of(LocalDate.now(), time), zoneId);
             } else {
-                t1 = dateTimeZone(LocalDateTime.of(dates[0], time), zoneId);
-                t2 = dateTimeZone(LocalDateTime.of(dates[dates.length - 1], time), zoneId);
+                t1 = DateTimeUtils.serverTime(LocalDateTime.of(dates[0], time), zoneId);
+                t2 = DateTimeUtils.serverTime(LocalDateTime.of(dates[dates.length - 1], time), zoneId);
             }
             // 结束节点延迟10分钟
             t2 = t2.plusMinutes(10);
             logger.debug("自定义:{} {} {}<->{} 状态:{}", name, zoneId, t1, t2, "0".equals(jobs.getStatus()) ? "正常" : "暂停");
             // 触发器
-            SimpleTrigger trigger = builder.startAt(dateTimeZoneToDate(t1)).endAt(dateTimeZoneToDate(t2)).withSchedule(SimpleScheduleBuilder.repeatHourlyForever(24)).build();
+            SimpleTrigger trigger = builder.startAt(DateTimeUtils.dateTimeToDate(t1)).endAt(DateTimeUtils.dateTimeToDate(t2)).withSchedule(SimpleScheduleBuilder.repeatHourlyForever(24)).build();
             scheduler.scheduleJob(details, trigger);
             // 暂停任务
             if (jobs.getStatus().equals("1")) {
@@ -169,7 +154,7 @@ public class QuartzJobs {
             return;
         }
         // 时区转换
-        time = dateTimeZone(LocalDateTime.of(LocalDate.now(), time), zoneId).toLocalTime();
+        time = DateTimeUtils.serverTime(LocalDateTime.of(LocalDate.now(), time), zoneId).toLocalTime();
         // corn表达式秒分时
         String corn = time.getSecond() + " " + time.getMinute() + " " + time.getHour() + " ";
         // 指定星期循环
@@ -222,8 +207,7 @@ public class QuartzJobs {
     /**
      * 计划任务启用
      */
-    public void change(EptJobsVo vo) throws SchedulerException {
-        EptJobs job = CglibBeanCopierUtils.copyProperties(vo, EptJobs.class);
+    public void change(EptJobs job) throws SchedulerException {
         String status = job.getStatus();
         String group = "TIMER_" + job.getDeptId();
         // 清除旧任务
@@ -308,7 +292,7 @@ public class QuartzJobs {
                     ZoneId zoneId = Optional.ofNullable(object.getString("timeZone")).filter(t -> ZoneId.getAvailableZoneIds().contains(t)).map(ZoneId::of).orElse(ZoneId.systemDefault());
                     LocalDate localDate = LocalDate.parse(strings[strings.length - 1]);
                     LocalTime time = Optional.of(jobs.getStop()).orElse(LocalTime.now()).plusMinutes(10);
-                    LocalDateTime dateTime = dateTimeZone(LocalDateTime.of(localDate, time), zoneId);
+                    LocalDateTime dateTime = DateTimeUtils.serverTime(LocalDateTime.of(localDate, time), zoneId);
                     // 已终止/待执行
                     wrapper.set(EptJobs::getExecState, dateTime.isAfter(LocalDateTime.now()) ? "2" : "0");
                 }

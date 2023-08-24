@@ -7,6 +7,7 @@ import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
@@ -43,6 +44,7 @@ public class EptSendQueueController {
      * 查询下发队列
      */
     @ApiOperation("查询下发队列")
+    @TimeZone
     @PreAuthorize("hasAuthority('sendqueue:sendqueue:list')")
     @GetMapping("/list")
     public Object list(EptSendQueueVo param) {

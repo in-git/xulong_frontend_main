@@ -11,6 +11,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.annotation.ResourceURL;
+import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import com.vanvov.modules.station.vo.EptStationVo;
@@ -108,6 +109,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 绑定时间
      */
+    @TimeZone
     @FieldExecuteAttr(value = 1)
     @ExcelProperty(value = "绑定时间", converter = CustomDateConverter.class)
     private Date bindingTime;
@@ -115,6 +117,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 最近更新时间
      */
+    @TimeZone
     @FieldExecuteAttr(value = 1)
     @ExcelProperty(value = "最近更新时间", converter = CustomDateConverter.class)
     private Date lastUpdateTime;
@@ -122,6 +125,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 最后在线时间
      */
+    @TimeZone
     @FieldExecuteAttr(value = 1)
     @ExcelProperty(value = "最后在线时间", converter = CustomDateConverter.class)
     private Date lastOnlineTime;

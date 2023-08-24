@@ -5,6 +5,7 @@ import com.alibaba.excel.annotation.format.NumberFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import io.swagger.annotations.ApiModel;
@@ -81,12 +82,14 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      * 下发时间
      */
     @ApiModelProperty("下发时间")
+    @TimeZone
     private Date sendTime;
 
     /**
      * 完成时间
      */
     @ApiModelProperty("完成时间")
+    @TimeZone
     private Date doneTime;
 
     /**

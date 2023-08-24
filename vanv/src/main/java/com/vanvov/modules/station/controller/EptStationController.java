@@ -10,6 +10,7 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.mqtt.domain.MQStationInfo;
 import com.vanvov.modules.common.mqtt.topic.GwApi;
 import com.vanvov.modules.common.mqtt.topic.GwReset;
@@ -78,6 +79,7 @@ public class EptStationController {
      * 查询基站
      */
     @ApiOperation("查询基站")
+    @TimeZone
     @PreAuthorize("hasAuthority('station:station:list')")
     @GetMapping("/list")
     public Object list(EptStationVo param) {
