@@ -605,7 +605,7 @@ const resetQuery = () => {
     total: 0,
     isAsc: "asc",
     orderByColumn: "tag_code",
-    mType: [0, 1, 2, 3],
+    mType: [0, 1, 2, 3, 4],
     keyword: "",
     location: "",
   };

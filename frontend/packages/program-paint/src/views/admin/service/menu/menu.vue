@@ -49,11 +49,11 @@
     >
       <a-form :model="formData" @submit="save" size="mini" auto-label-width>
         <a-form-item :label="t['菜单名称']" field="menuName">
-          <a-input v-model="formData.menuName"></a-input>
+          <a-input v-model="formData.menuName" disabled></a-input>
         </a-form-item>
-        <a-form-item>
+        <!-- <a-form-item>
           <a-button @click="setParent" status="danger"> 设为根目录 </a-button>
-        </a-form-item>
+        </a-form-item> -->
         <a-form-item field="orderNum" :label="t['排序']">
           <a-input-number v-model="formData.orderNum"></a-input-number>
         </a-form-item>
@@ -97,13 +97,15 @@ import { Message } from "@arco-design/web-vue";
  * */
 const watchColumn = useTranslateTable("菜单管理", columns);
 const t = translate("菜单管理");
-const tc = translate("菜单");
+const td = translate("菜单");
 const treeData = ref();
 const expandedKeys = ref([]);
 function buildTree(data: Array<any>, parentId = "0") {
   const result = [];
   for (const item of data) {
     if (item.parentId === parentId) {
+      // item.menuName
+      item.menuName = td.value[item.menuName];
       item.children = buildTree(data, item.menuId);
       if (item.children.length === 0) {
         delete item.children;

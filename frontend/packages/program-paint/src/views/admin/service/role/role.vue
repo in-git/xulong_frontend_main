@@ -42,7 +42,7 @@
 
     <a-modal
       v-model:visible="formModal.show"
-      title="操作"
+      :title="tc['操作']"
       :footer="false"
       draggable
       width="800px"
@@ -51,11 +51,6 @@
         <a-row class="flex-1">
           <a-col>
             <a-card :title="t['路径选择']" size="small" :bordered="false">
-              <template #extra>
-                <a-switch v-model="checkStrictly" size="small">
-                  父子联动
-                </a-switch>
-              </template>
               <a-scrollbar style="height: 400px; overflow: auto">
                 <!--
    :field-names="{
@@ -75,7 +70,6 @@
                   :auto-expand-parent="true"
                   checked-strategy="all"
                   only-check-leaf
-                  :check-strictly="checkStrictly"
                   default-expand-checked
                   default-expand-all
                 />
@@ -84,7 +78,7 @@
           </a-col>
         </a-row>
         <a-row class="flex-1">
-          <a-card title="基本信息" size="small" class="w-100" :bordered="false">
+          <a-card size="small" class="w-100" :bordered="false">
             <a-col>
               <a-form
                 :model="formModal"
@@ -144,15 +138,16 @@ import { IQueryParams } from "@/interface/http/IAxios";
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
 const watchColumn = useTranslateTable("角色管理", columns);
-
+const td = translate("菜单");
 const query = ref<IQueryParams>({
   pageSize: 20,
   total: 0,
   pageNum: 1,
 });
-const checkStrictly = ref(false);
 const treeSelectedKeys = ref<string[]>([]);
 const t = translate("角色管理");
+
+const tc = translate("公共模块");
 const treeData = ref();
 const tableData = ref();
 const tree = ref();
@@ -166,7 +161,7 @@ function buildTree(data: Array<any>, parentId = "0") {
       }
       result.push({
         key: item.menuId,
-        title: item.menuName,
+        title: td.value[item.menuName],
         children: item.children,
       });
     }
@@ -193,7 +188,14 @@ const newItem = () => {
 
 const getList = () => {
   listRole().then((res: any) => {
-    tableData.value = res.data;
+    tableData.value = res.data.map((e: any) => {
+      if (["admin", "manager", "major", "branch"].includes(e.roleKey)) {
+        e.roleName = t.value[e.roleName];
+      }
+      return e;
+    });
+    console.log(res.data);
+
     query.value.total = res.data.length;
   });
 };
@@ -214,11 +216,9 @@ onMounted(() => {
 });
 
 const save = async () => {
-  if (checkStrictly.value) {
-    formModal.value.menuIds = treeSelectedKeys.value.concat(
-      formModal.value.menuIds
-    );
-  }
+  formModal.value.menuIds = treeSelectedKeys.value.concat(
+    formModal.value.menuIds
+  );
 
   let result = undefined;
   if (formModal.value.roleId) {
