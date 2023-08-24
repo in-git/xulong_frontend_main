@@ -116,7 +116,7 @@ function buildTree(data: Array<any>, parentId = "0") {
   for (const item of data) {
     if (item.parentId === parentId) {
       // item.menuName
-      item.menuName = td.value[item.menuName] || "";
+      item.menuName = td.value[item.menuName] || "1";
       item.children = buildTree(data, item.menuId);
       if (item.children.length === 0) {
         delete item.children;

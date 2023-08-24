@@ -30,7 +30,7 @@
             ></a-checkbox>
           </div>
           <div class="flex align-center">
-            <span class="text-12 text-666">转成阿拉伯</span>
+            <span class="text-12 text-666">{{ t['阿拉伯'] }}</span>
             <a-checkbox
               @change="toArabic"
               size="mini"

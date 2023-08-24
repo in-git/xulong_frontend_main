@@ -315,8 +315,8 @@ import {
 } from "@/api/service/priceTag/priceTag";
 import { Message, SelectOption, TableColumnData } from "@arco-design/web-vue";
 import translate from "@/hook/useTranslate";
-import { listResolution, queryResolution } from "@/api/service/device/device";
-import { listStation, queryStation } from "@/api/service/station/station";
+import { queryResolution } from "@/api/service/device/device";
+import { queryStation } from "@/api/service/station/station";
 import { getResult } from "@/utils/form";
 import { deviceColorList } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
@@ -501,6 +501,8 @@ async function getList() {
     e.imgSrc = e.imgSrc + `?cache=${Math.random()}`;
     return e;
   });
+  console.log(tableData.value);
+
   query.value.total = result.total;
   loading.value = false;
 
