@@ -13,7 +13,8 @@ import {
   IconSettings,
   IconTag,
   IconUser,
-  IconSchedule
+  IconSchedule,
+  IconFontColors
 } from "@arco-design/web-vue/es/icon";
 import { markRaw } from "vue";
 
@@ -33,4 +34,5 @@ export default {
   "icon-nav": markRaw(IconNav),
   "icon-common": markRaw(IconCommon),
   "icon-schedule": markRaw(IconSchedule),
+  "icon-font-colors": markRaw(IconFontColors),
 } as any;

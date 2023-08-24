@@ -51,6 +51,16 @@
         <a-form-item :label="t['菜单名称']" field="menuName">
           <a-input v-model="formData.menuName" disabled></a-input>
         </a-form-item>
+        <!-- <a-form-item label="父级">
+          <a-tree
+            :expanded-keys="[]"
+            v-model="formData.parentId"
+            class="w-100"
+            style="height: 200px; overflow-y: auto"
+            tree-checked-strategy="parent"
+            :data="selectedTree"
+          ></a-tree>
+        </a-form-item> -->
         <!-- <a-form-item>
           <a-button @click="setParent" status="danger"> 设为根目录 </a-button>
         </a-form-item> -->
@@ -99,13 +109,14 @@ const watchColumn = useTranslateTable("菜单管理", columns);
 const t = translate("菜单管理");
 const td = translate("菜单");
 const treeData = ref();
+const selectedTree = ref();
 const expandedKeys = ref([]);
 function buildTree(data: Array<any>, parentId = "0") {
   const result = [];
   for (const item of data) {
     if (item.parentId === parentId) {
       // item.menuName
-      item.menuName = td.value[item.menuName];
+      item.menuName = td.value[item.menuName] || "";
       item.children = buildTree(data, item.menuId);
       if (item.children.length === 0) {
         delete item.children;
@@ -126,8 +137,29 @@ const setParent = () => {
  * */
 const getList = () => {
   listMenu().then((res) => {
-    const result = buildTree(res.data);
-    treeData.value = result;
+    // selectedTree.value = res.data;
+    treeData.value = buildTree(res.data);
+
+    function build(data: Array<any>, parentId = "0") {
+      const result = [];
+      for (const item of data) {
+        if (item.parentId === parentId) {
+          item.children = build(data, item.menuId);
+          if (item.children.length === 0) {
+            delete item.children;
+          }
+          result.push({
+            key: item.menuId,
+            title: item.menuName,
+            children: item.children,
+          });
+        }
+      }
+      return result;
+    }
+
+    selectedTree.value = build(res.data);
+    // selectedTree.value = buildTree(res.data);
   });
 };
 
@@ -146,8 +178,6 @@ onMounted(() => {
  *
  * */
 const editMenu = (item: any) => {
-  console.log(item);
-
   formData.value = {
     ...item,
   };

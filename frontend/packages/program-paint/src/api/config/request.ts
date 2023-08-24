@@ -95,7 +95,7 @@ export class Interceptors {
           // };
           // setHttpWarning("请求超时", report);
         }
-        // Message.warning("错误:" + error);
+        Message.warning("错误:" + error);
         // clearToken()
         // window.location.reload()
         const err = { errCode: -110, errMsg: error.message || "Error" };

@@ -171,8 +171,8 @@ function buildTree(data: Array<any>, parentId = "0") {
 
 const getMenuList = async () => {
   listMenu().then((res) => {
-    const result = buildTree(res.data);
-    treeData.value = result;
+    treeData.value  = buildTree(res.data);
+
   });
   // const result = await getUserProfile();
   // treeData.value = result.data.menus;

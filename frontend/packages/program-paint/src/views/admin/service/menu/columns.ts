@@ -15,12 +15,12 @@ export const columns = [
     key: "path",
     dataIndex: "path",
   },
-  {
-    title: "显示状态",
-    key: "visible",
-    dataIndex: "visible",
-    slotName: "visible",
-  },
+  // {
+  //   title: "显示状态",
+  //   key: "visible",
+  //   dataIndex: "visible",
+  //   slotName: "visible",
+  // },
   {
     title: "图标",
     key: "icon",
