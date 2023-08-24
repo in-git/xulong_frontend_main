@@ -50,7 +50,13 @@
         </a-tag>
       </template>
       <template #status="{ record }">
-        <a-switch :model-value="record.status === '0'" disabled></a-switch>
+        <a-switch
+          :model-value="record.status === '0'"
+          size="small"
+          checked-color="#47976Caa"
+          unchecked-color="#FF5400aa"
+          disabled
+        ></a-switch>
       </template>
       <template #actions="{ record }">
         <div class="flex gc-4 justify-center">

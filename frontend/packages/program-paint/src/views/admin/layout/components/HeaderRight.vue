@@ -1,6 +1,6 @@
 <template>
   <div class="flex gc-8 align-center">
-    <!-- <div class="nav-button" @click="showAddition=true">系统导航 <span>[F1]</span> </div> -->
+    <a-button size="mini" @click="showFontModal=true">字体</a-button>
     <a-button size="mini" @click="audit.visiable = true" v-auth="userInfo">
       审核
     </a-button>
@@ -41,7 +41,12 @@
             </a>
           </a-button>
 
-          <a-button @click="updateTranslationFile" size="mini" long>
+          <a-button
+            @click="updateTranslationFile"
+            size="mini"
+            long
+            v-auth="userInfo"
+          >
             {{ t["更新翻译"] }}
           </a-button>
         </a-space>
@@ -66,6 +71,8 @@
     >
       <Audit />
     </a-modal>
+
+    <FontVue></FontVue>
   </div>
 </template>
 
@@ -79,13 +86,13 @@ import { useUploadFile } from "@/utils/file";
 import { updateFile } from "@/api/service/utils";
 import { Message } from "@arco-design/web-vue";
 import { onBeforeMount } from "vue";
-import { showAddition, showUserModal } from "../bus";
+import { showUserModal } from "../bus";
 
 import { getTheme } from "@/store/modules/system/system.utils";
 import { onMounted } from "vue";
 import Audit from "./Audit.vue";
-
-
+import FontVue from "../../function/font/Font.vue"
+import {showFontModal} from "../../function/font/bus"
 
 const userInfo = getUserInfo();
 const router = useRouter();
@@ -93,6 +100,8 @@ const t = translate("系统主页");
 const audit = ref({
   visiable: false,
 });
+
+
 /**
  * 注释:退出登陆
  *
@@ -147,7 +156,7 @@ onBeforeMount(async () => {
   cursor: pointer;
   border: 1px solid transparent;
   user-select: none;
-  &:hover{
+  &:hover {
     background-color: #444;
     border: 1px solid #000;
   }

@@ -171,9 +171,12 @@ function editTemplate(record: ITemplate) {
 }
 /* 已经选择的值 */
 const selectedKeys = ref([]);
-/* 价签尺寸列表 */
-listResolution().then((res) => {
-  ratioList.value = res.rows.map((item) => {
+
+onMounted(async () => {
+  /* 价签尺寸列表 */
+  const result = await listResolution();
+
+  ratioList.value = result.rows.map((item) => {
     return {
       label: item.description,
       value: item.resolutionId,
@@ -183,9 +186,6 @@ listResolution().then((res) => {
     label: t.value["所有"],
     value: "",
   });
-});
-
-onMounted(() => {
   getList();
 });
 

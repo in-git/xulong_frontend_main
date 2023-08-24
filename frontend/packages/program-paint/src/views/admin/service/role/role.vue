@@ -51,6 +51,11 @@
         <a-row class="flex-1">
           <a-col>
             <a-card :title="t['路径选择']" size="small" :bordered="false">
+              <template #extra>
+                <a-switch v-model="checkStrictly" size="small">
+                  父子联动
+                </a-switch>
+              </template>
               <a-scrollbar style="height: 400px; overflow: auto">
                 <!--
    :field-names="{
@@ -70,6 +75,7 @@
                   :auto-expand-parent="true"
                   checked-strategy="all"
                   only-check-leaf
+                  :check-strictly="checkStrictly"
                   default-expand-checked
                   default-expand-all
                 />
@@ -135,7 +141,6 @@ import { onMounted } from "vue";
 import { listMenu, roleMenuTreeselect } from "@/api/service/system/menu";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
-import { getUserProfile } from "@/api/service/user";
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
 const watchColumn = useTranslateTable("角色管理", columns);
@@ -145,7 +150,7 @@ const query = ref<IQueryParams>({
   total: 0,
   pageNum: 1,
 });
-
+const checkStrictly = ref(false);
 const treeSelectedKeys = ref<string[]>([]);
 const t = translate("角色管理");
 const treeData = ref();
@@ -209,10 +214,12 @@ onMounted(() => {
 });
 
 const save = async () => {
-  console.log(treeSelectedKeys.value);
-  formModal.value.menuIds = treeSelectedKeys.value.concat(
-    formModal.value.menuIds
-  );
+  if (checkStrictly.value) {
+    formModal.value.menuIds = treeSelectedKeys.value.concat(
+      formModal.value.menuIds
+    );
+  }
+
   let result = undefined;
   if (formModal.value.roleId) {
     result = await updateRole(formModal.value);
@@ -236,6 +243,7 @@ const editRole = async (role: any) => {
     selectedKeys.value = res.data.checkedKeys;
     formModal.value.menuIds = checkedKeys.map((id: any) => `${id}`);
   });
+
   formModal.value.show = true;
 };
 </script>
