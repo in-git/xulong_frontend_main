@@ -49,7 +49,9 @@
           {{ getType(record.type)?.label }}
         </a-tag>
       </template>
-
+      <template #status="{ record }">
+        <a-switch :model-value="record.status === '0'" disabled></a-switch>
+      </template>
       <template #actions="{ record }">
         <div class="flex gc-4 justify-center">
           <a-button size="mini" @click="editItem(record)">
@@ -259,7 +261,7 @@ const submit = async () => {
   resetForm();
   form.value.visible = false;
 };
-
+const updateState = (record: Scheduled) => {};
 const deleteItem = async (id?: string) => {
   const ids = id ? [id] : selectedKeys.value;
   const result = await delJobs(ids);

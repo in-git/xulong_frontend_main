@@ -39,7 +39,7 @@ type vk = {
 export const form = ref({
   visible: false,
   deptId: "",
-  status: "",
+  status: "0",
   id: "",
   name: "",
   type: "0",
@@ -62,7 +62,7 @@ export const resetForm = () => {
     visible: false,
     deptId: "",
     date: "",
-    status: "",
+    status: "0",
     id: "",
     name: "",
     type: "1",

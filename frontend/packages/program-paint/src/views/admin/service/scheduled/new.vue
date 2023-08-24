@@ -5,7 +5,6 @@
       <!-- <TemplateVue></TemplateVue> -->
     </div>
     <BaseConfig class="flex-1 h-100"></BaseConfig>
-
   </div>
 </template>
 

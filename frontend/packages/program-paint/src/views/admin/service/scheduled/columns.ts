@@ -25,10 +25,11 @@ export const columns: TableColumnData[] = [
     title: t.value["结束时间"],
     dataIndex: "stop",
   },
-  // {
-  //   title: "状态",
-  //   dataIndex: "status",
-  // },
+  {
+    title: "状态",
+    dataIndex: "status",
+    slotName:"status"
+  },
   // {
   //   title: "ID",
   //   dataIndex: "id",
