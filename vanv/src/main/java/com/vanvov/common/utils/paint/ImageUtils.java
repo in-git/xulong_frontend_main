@@ -58,7 +58,7 @@ public final class ImageUtils {
                     mFonts = new ConcurrentHashMap<>();
                     mFontsFile = new ConcurrentHashMap<>();
 
-                    File dir = new File(VanvConfig.getProfile() + "/fonts");
+                    File dir = new File(VanvConfig.getFonts());
                     if (!dir.exists() || !dir.isDirectory()) {
                         return;
                     }

@@ -250,16 +250,8 @@ public class EptSysController {
     @SuccessHandle
     @GetMapping("fonts")
     public Object getFonts() {
-        File dir = new File(VanvConfig.getFonts());
-        if (!dir.exists()) {
-            return "[]";
-        }
-        File[] files = dir.listFiles();
-        if (files == null) {
-            return "[]";
-        }
         List<Map<String, String>> list = new ArrayList<>();
-        String str = VanvConfig.getHttpPre() + "/fonts/";
+        String str = VanvConfig.getHttpPre() + "/upload/fonts/";
         Map<String, String> mFontsFile = ImageUtils.mFontsFile;
         for (Map.Entry<String, Font> entry : ImageUtils.mFonts.entrySet()) {
             Map<String, String> obj = new HashMap<>();
