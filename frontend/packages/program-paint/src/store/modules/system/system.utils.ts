@@ -40,6 +40,8 @@ export const getLanguage = () => {
 export const setLanguage = (local: string, message: any) => {
   const store = storeToRefs(systemStore()).language.value;
   store.local = local;
+
+
   store.message = message;
 };
 

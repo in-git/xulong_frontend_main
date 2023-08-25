@@ -30,12 +30,12 @@
           >
             {{ item.value }}
           </a-button>
-          <a-divider :type="'double'">
+          <!-- <a-divider :type="'double'">
             <span class="text-12 text-nowrap">
               {{ t["语言选择"] }}
-            </span></a-divider
-          >
-          <a-button size="mini" long>
+            </span>
+          </a-divider>
+          <a-button size="mini" long v-auth="userInfo">
             <a :href="langFile" download="file.xlsx" target="_blank">
               {{ t["翻译文件"] }}<icon-download />
             </a>
@@ -48,7 +48,7 @@
             v-auth="userInfo"
           >
             {{ t["更新翻译"] }}
-          </a-button>
+          </a-button> -->
         </a-space>
       </template>
     </a-popover>
@@ -91,8 +91,8 @@ import { showUserModal } from "../bus";
 import { getTheme } from "@/store/modules/system/system.utils";
 import { onMounted } from "vue";
 import Audit from "./Audit.vue";
-import FontVue from "../../function/font/Font.vue"
-import {showFontModal} from "../../function/font/bus"
+import FontVue from "../../function/font/Font.vue";
+import { showFontModal } from "../../function/font/bus";
 
 const userInfo = getUserInfo();
 const router = useRouter();
@@ -100,7 +100,6 @@ const t = translate("系统主页");
 const audit = ref({
   visiable: false,
 });
-
 
 /**
  * 注释:退出登陆
