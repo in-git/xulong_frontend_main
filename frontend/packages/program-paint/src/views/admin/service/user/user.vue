@@ -123,7 +123,7 @@ import { listRole } from "@/api/service/user/roles";
 const tc = translate("公共模块");
 const watchColumn = useTranslateTable("用户管理", columns);
 const t = translate("用户管理");
-
+const tr = translate("角色管理");
 const roleOptions = ref([] as Array<any>);
 
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
@@ -159,7 +159,7 @@ async function editUser(user: IUser) {
   };
   roleOptions.value = data.roles.map((pres: any) => {
     return {
-      label: pres.roleName,
+      label:tr.value[pres.roleName],
       value: pres.roleId,
       disabled: pres.disable,
     };

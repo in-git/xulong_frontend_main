@@ -49,7 +49,7 @@
     >
       <a-form :model="formData" @submit="save" size="mini" auto-label-width>
         <a-form-item :label="t['菜单名称']" field="menuName">
-          <a-input v-model="formData.menuName" disabled></a-input>
+          <a-input v-model="formData.menuName" ></a-input>
         </a-form-item>
         <!-- <a-form-item label="父级">
           <a-tree
@@ -109,14 +109,13 @@ const watchColumn = useTranslateTable("菜单管理", columns);
 const t = translate("菜单管理");
 const td = translate("菜单");
 const treeData = ref();
-const selectedTree = ref();
 const expandedKeys = ref([]);
 function buildTree(data: Array<any>, parentId = "0") {
   const result = [];
   for (const item of data) {
     if (item.parentId === parentId) {
       // item.menuName
-      item.menuName = td.value[item.menuName] || "1";
+      item.menuName = td.value[item.menuName] || item.menuName;
       item.children = buildTree(data, item.menuId);
       if (item.children.length === 0) {
         delete item.children;
@@ -137,28 +136,28 @@ const setParent = () => {
  * */
 const getList = () => {
   listMenu().then((res) => {
-    // selectedTree.value = res.data;
     treeData.value = buildTree(res.data);
 
-    function build(data: Array<any>, parentId = "0") {
-      const result = [];
-      for (const item of data) {
-        if (item.parentId === parentId) {
-          item.children = build(data, item.menuId);
-          if (item.children.length === 0) {
-            delete item.children;
-          }
-          result.push({
-            key: item.menuId,
-            title: item.menuName,
-            children: item.children,
-          });
-        }
-      }
-      return result;
-    }
+    // function build(data: Array<any>, parentId = "0") {
+    //   const result = [];
+    //   for (const item of data) {
+    //     if (item.parentId === parentId) {
+    //       item.children = build(data, item.menuId);
+    //       if (item.children.length === 0) {
+    //         delete item.children;
+    //       }
 
-    selectedTree.value = build(res.data);
+    //       result.push({
+    //         key: item.menuId,
+    //         title: item.menuName,
+    //         children: item.children,
+    //       });
+    //     }
+    //   }
+    //   return result;
+    // }
+
+    // selectedTree.value = build(res.data);
     // selectedTree.value = buildTree(res.data);
   });
 };

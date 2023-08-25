@@ -20,11 +20,11 @@ export const columns = [
   //   title: "状态",
   //   dataIndex: "status",
   // },
-  {
-    key: "remark",
-    title: "备注",
-    dataIndex: "remark",
-  },
+  // {
+  //   key: "remark",
+  //   title: "备注",
+  //   dataIndex: "remark",
+  // },
   // {
   //   key: "roleId",
   //   title: "ID",

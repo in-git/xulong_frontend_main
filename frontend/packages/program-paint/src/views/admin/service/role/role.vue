@@ -171,8 +171,7 @@ function buildTree(data: Array<any>, parentId = "0") {
 
 const getMenuList = async () => {
   listMenu().then((res) => {
-    treeData.value  = buildTree(res.data);
-
+    treeData.value = buildTree(res.data);
   });
   // const result = await getUserProfile();
   // treeData.value = result.data.menus;
@@ -189,7 +188,7 @@ const newItem = () => {
 const getList = () => {
   listRole().then((res: any) => {
     tableData.value = res.data.map((e: any) => {
-      if (["admin", "manager", "major", "branch"].includes(e.roleKey)) {
+      if (e.i18n) {
         e.roleName = t.value[e.roleName];
       }
       return e;
