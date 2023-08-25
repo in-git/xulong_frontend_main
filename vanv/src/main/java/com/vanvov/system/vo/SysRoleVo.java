@@ -107,6 +107,16 @@ public class SysRoleVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private boolean disable;
 
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private boolean i18n;
+
+    /**
+     * 翻译
+     */
+    public boolean isI18n() {
+        return roleId != null && roleId < 100;
+    }
+
     public boolean isAdmin() {
         return roleId != null && 1L == roleId;
     }
