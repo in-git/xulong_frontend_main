@@ -646,8 +646,6 @@ const filterChange = (dataIndex: string, filteredValues: string[]) => {
  *
  * */
 const send = (item: Tag) => {
-  console.log(item);
-
   showDispatch.value = true;
   deviceForm.value = item;
 };

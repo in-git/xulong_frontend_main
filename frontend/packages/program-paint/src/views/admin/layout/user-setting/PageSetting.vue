@@ -94,8 +94,6 @@ onMounted(async () => {
   form.value.title = title;
   window.onmousedown = (e) => {
     const target = e.target as HTMLElement;
-    console.log("持续性");
-
     if (!target.closest(".user-setting")) {
       showUserModal.value = false;
     }

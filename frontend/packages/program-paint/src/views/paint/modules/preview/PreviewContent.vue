@@ -68,7 +68,6 @@ onMounted(async () => {
   const tempalteId = stageConfig.value.id;
   if (tempalteId) {
     const result = await getBoundCount(tempalteId);
-    console.log(result);
     number.value=parseInt(result.data)
   }
 

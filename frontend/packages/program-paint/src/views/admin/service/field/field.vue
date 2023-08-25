@@ -270,8 +270,6 @@ const search = () => {
  *
  * */
 const editItem = (item: Field) => {
-  console.log(item.fieldType);
-
   form.value = {
     ...item,
     modal: true,

@@ -66,7 +66,6 @@ interface FormState {
   password: string;
   remember: boolean;
 }
-console.log(import.meta.env.MODE);
 const mode = import.meta.env.MODE;
 
 const lang = ref({

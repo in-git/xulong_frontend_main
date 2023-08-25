@@ -18,7 +18,6 @@ export class PathSvgShape {
             return
         }
         if (!config.d) {
-            console.warn("必须有path的值");
             config.d = ""
         }
         this.d = config.d;

@@ -152,7 +152,6 @@ function pageChange(index: number) {
 
 async function editUser(user: IUser) {
   const result = await getUser(user.userId as string);
-  console.log(result);
 
   const data = result.data;
   formModal.value = {

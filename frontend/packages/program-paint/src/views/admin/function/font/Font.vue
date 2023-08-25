@@ -24,12 +24,10 @@ const form = ref({
 const upload = async () => {
   const file = await useUploadFile(`.ttf`);
   const result = await updateFile(file);
-  console.log(result);
   font;
 };
 onMounted(() => {
   queryFont().then((res) => {
-    console.log(res);
     tableData.value = res.rows;
   });
 });
