@@ -163,7 +163,7 @@ CREATE TABLE `sys_user` (
   `telephone` varchar(15) DEFAULT '' COMMENT '手机号码',
   `sex` char(1) DEFAULT '0' COMMENT '用户性别（0男 1女 2未知）',
   `avatar` varchar(100) DEFAULT '' COMMENT '头像地址',
-  `lang` char(2) DEFAULT 'en' COMMENT '语言',
+  `lang` varchar(6) DEFAULT 'en' COMMENT '语言',
   `status` char(1) DEFAULT '0' COMMENT '帐号状态（0正常 1停用）',
   `dept_id` bigint(20) DEFAULT 0 COMMENT '门店ID',
   `login_ip` varchar(128) DEFAULT '' COMMENT '最后登录IP',
