@@ -498,10 +498,11 @@ async function getList() {
   /* calculate time */
 
   tableData.value = result.rows.map((e) => {
-    e.imgSrc = e.imgSrc + `?cache=${Math.random()}`;
+    if (!!e.imgSrc) {
+      e.imgSrc += `?cache=${Math.random()}`;
+    }
     return e;
   });
-  console.log(tableData.value);
 
   query.value.total = result.total;
   loading.value = false;
@@ -645,6 +646,8 @@ const filterChange = (dataIndex: string, filteredValues: string[]) => {
  *
  * */
 const send = (item: Tag) => {
+  console.log(item);
+
   showDispatch.value = true;
   deviceForm.value = item;
 };

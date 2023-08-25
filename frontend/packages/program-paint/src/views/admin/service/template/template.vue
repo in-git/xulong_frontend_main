@@ -250,7 +250,10 @@ const resetQuery = () => {
 const getList = () => {
   listTemplate(query.value).then((res) => {
     query.value.total = res.total;
-    tableData.value = res.rows;
+    tableData.value = res.rows.map(e=>{
+      e.imgSrc=`${e.imgSrc}?r=${Math.random().toFixed(6)}`
+      return e
+    })
     columns.forEach((item) => {
       if (item.dataIndex === "resolutionDesc" && item.filterable) {
         item.filterable.filter = null as any;

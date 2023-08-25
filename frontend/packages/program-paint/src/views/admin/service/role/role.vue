@@ -194,8 +194,6 @@ const getList = () => {
       }
       return e;
     });
-    console.log(res.data);
-
     query.value.total = res.data.length;
   });
 };
