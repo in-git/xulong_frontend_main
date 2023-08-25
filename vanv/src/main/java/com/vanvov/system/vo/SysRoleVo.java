@@ -114,7 +114,7 @@ public class SysRoleVo extends PramsVo implements Serializable {
      * 翻译
      */
     public boolean isI18n() {
-        return roleId != null && roleId < 100;
+        return roleId != null && roleId < 102;
     }
 
     public boolean isAdmin() {
