@@ -32,11 +32,10 @@ const tableData = ref<Font[]>([]);
 const getList = () => {
   queryFont().then((res) => {
     tableData.value = res.rows;
-    getList();
   });
 };
-const upload = async () => {
 
+const upload = async () => {
   const file = await useUploadFile(`.ttf`);
   Message.success("正在上传")
   const result = await updateFile(file);
@@ -53,6 +52,7 @@ const del = async (record: any) => {
   const result = await deleteFont(record.id);
   getResult(result, getList, null);
 };
+
 onMounted(() => {
   getList();
 });
