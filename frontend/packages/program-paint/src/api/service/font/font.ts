@@ -11,8 +11,14 @@ export function queryFont(query?: IQueryParams): Promise<ITableResponse<Font>> {
 }
 export function font(data?: IQueryParams): Promise<IResponse<Font>> {
   return http.request({
-    url: "/fonts/fonts/list",
+    url: "/fonts/fonts",
     method: "post",
     data,
+  });
+}
+export function deleteFont(id:string): Promise<IResponse<Font>> {
+  return http.request({
+    url: `/fonts/fonts/${id}`,
+    method: "delete",
   });
 }

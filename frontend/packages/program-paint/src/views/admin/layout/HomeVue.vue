@@ -47,7 +47,6 @@
   </a-layout>
   <user-setting />
 
-  <Auddition v-if="showAddition"/>
 </template>
 <script lang="ts" setup>
 import { IconCaretRight, IconCaretLeft } from "@arco-design/web-vue/es/icon";
@@ -64,8 +63,7 @@ import { setLang } from "@/i18n";
 import { setUserInfo } from "@/store/modules/user/utils";
 import UserSetting from "./user-setting/UserSetting.vue";
 import { getDetails } from "@/api/service/store/store";
-import { pageSetting, showAddition } from "./bus";
-import Auddition from "./addition/Addition.vue"
+import { pageSetting } from "./bus";
 
 
 const t = translate("菜单");

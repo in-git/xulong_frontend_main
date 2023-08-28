@@ -15,4 +15,9 @@ export const columns: TableColumnData[] = [
     title: "状态",
     dataIndex: "status",
   },
+  {
+    title: "操作",
+    dataIndex: "optional",
+    slotName:"optional"
+  },
 ];

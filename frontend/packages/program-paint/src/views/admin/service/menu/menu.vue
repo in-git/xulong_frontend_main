@@ -70,12 +70,12 @@
         <a-form-item :label="t['路径']" field="path">
           <a-input v-model="formData.path"></a-input>
         </a-form-item>
-        <a-form-item field="component" :label="t['组件路径']">
+        <!-- <a-form-item field="component" :label="t['组件路径']">
           <a-input v-model="formData.component"></a-input>
         </a-form-item>
         <a-form-item field="icon" :label="t['图标']">
           <a-input v-model="formData.icon"></a-input>
-        </a-form-item>
+        </a-form-item> -->
         <a-form-item field="visible" :label="t['是否显示']">
           <a-radio-group v-model="formData.visible">
             <a-radio value="0">{{ t["是"] }}</a-radio>

@@ -9,4 +9,3 @@ export const pageSetting = ref({
   logo: "",
   title: "",
 });
-export const showAddition = ref(false);
