@@ -1,6 +1,7 @@
 package com.vanvov.modules.fonts.controller;
 
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.fonts.domain.EptFonts;
@@ -14,6 +15,8 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotEmpty;
+import java.awt.*;
+import java.io.IOException;
 import java.util.Arrays;
 
 /**
@@ -33,6 +36,7 @@ public class EptFontsController {
     /**
      * 查询字体
      */
+    @ResourceURL
     @ApiOperation("查询字体")
     //@PreAuthorize("hasAuthority('fonts:fonts:list')")
     @GetMapping("/list")
@@ -48,10 +52,11 @@ public class EptFontsController {
     @ApiOperation("新增字体")
     @PreAuthorize("hasAuthority('fonts:fonts:add')")
     @PostMapping
-    public Object add(@RequestBody EptFontsVo vo) {
+    public Object add(@RequestBody EptFontsVo vo) throws IOException, FontFormatException {
         if (!iEptFontsService.addVo(vo, EptFonts.class)) {
             throw new CustomI18nException();
         }
+        ImageUtils.resetFonts(new String[]{vo.getPath()}, false);
         return vo;
     }
 
@@ -75,10 +80,13 @@ public class EptFontsController {
     @ApiOperation("删除字体")
     @PreAuthorize("hasAuthority('fonts:fonts:remove')")
     @DeleteMapping("/{ids}")
-    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) throws IOException, FontFormatException {
+        String[] strings = iEptFontsService.lambdaQuery().select(EptFonts::getPath).in(EptFonts::getId, Arrays.asList(ids)).list()
+                .stream().map(EptFonts::getPath).toArray(String[]::new);
         if (!iEptFontsService.removeByIds(Arrays.asList(ids))) {
             throw new CustomI18nException();
         }
+        ImageUtils.resetFonts(strings, true);
         return "SUCCESS";
     }
 }

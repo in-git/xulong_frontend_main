@@ -13,6 +13,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.domain.EptAttribute;
+import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -44,9 +45,7 @@ public final class ImageUtils {
     /**
      * 支持的字体
      */
-    public static volatile Map<String, Font> mFonts;
-
-    public static volatile Map<String, String> mFontsFile;
+    public static volatile Map<String, FontFile> mFonts;
 
     /**
      * 初始化系统字体列表
@@ -54,24 +53,45 @@ public final class ImageUtils {
     public static void initSysFonts() throws IOException, FontFormatException {
         if (mFonts == null) {
             synchronized (ImageDrawUtils.class) {
-                if (mFonts == null) {
-                    mFonts = new ConcurrentHashMap<>();
-                    mFontsFile = new ConcurrentHashMap<>();
+                mFonts = new ConcurrentHashMap<>();
+                // 读取字体
+                File dir = new File(VanvConfig.getFonts());
+                if (!dir.exists() || !dir.isDirectory()) {
+                    return;
+                }
+                File[] files = dir.listFiles();
+                if (files == null) {
+                    return;
+                }
+                for (File file : files) {
+                    if (file.isFile()) {
+                        Font font = Font.createFont(0, file);
+                        String relativePath = FileUtils.relativePath(file.getPath(), VanvConfig.getProfile());
+                        FontFile fontFile = new FontFile(relativePath, font);
+                        mFonts.put(font.getFontName(), fontFile);
+                    }
+                }
+            }
+        }
+    }
 
-                    File dir = new File(VanvConfig.getFonts());
-                    if (!dir.exists() || !dir.isDirectory()) {
-                        return;
-                    }
-                    File[] files = dir.listFiles();
-                    if (files == null) {
-                        return;
-                    }
-                    for (File file : files) {
-                        if (file.isFile()) {
-                            Font font = Font.createFonts(file)[0];
-                            mFonts.put(font.getFontName(), font);
-                            mFontsFile.put(font.getFontName(), file.getName());
-                        }
+    /**
+     * 更新字体列表
+     */
+    public static void resetFonts(String[] paths, boolean remove) throws IOException, FontFormatException {
+        for (String path : paths) {
+            File file = new File(VanvConfig.getProfile() + path);
+            if (file.exists() && file.isFile()) {
+                String format = FileUtils.suffixName(file);
+                if ("ttf".equalsIgnoreCase(format) || "ttc".equalsIgnoreCase(format)) {
+                    Font font = Font.createFont(0, file);
+                    String relativePath = FileUtils.relativePath(file.getPath(), VanvConfig.getProfile());
+                    FontFile fontFile = new FontFile(relativePath, font);
+                    if (remove) {
+                        mFonts.remove(font.getFontName());
+                        log.info("DELETE font file: {} {}", file.getName(), file.delete());
+                    } else {
+                        mFonts.put(font.getFontName(), fontFile);
                     }
                 }
             }
@@ -317,7 +337,7 @@ public final class ImageUtils {
         // 设置渲染字体
         Font font;
         if (mFonts.containsKey(family)) {
-            font = mFonts.get(family);
+            font = mFonts.get(family).getFont();
             font = font.deriveFont(fontStyle);
         } else {
             font = new Font(family, fontStyle, fontSize);

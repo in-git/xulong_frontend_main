@@ -9,6 +9,7 @@ import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.common.utils.paint.FontFile;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
@@ -17,6 +18,8 @@ import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.service.HomeService;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.fonts.domain.EptFonts;
+import com.vanvov.modules.fonts.service.IEptFontsService;
 import com.vanvov.modules.saas.domain.EptSaas;
 import com.vanvov.modules.saas.domain.EptSaasMap;
 import com.vanvov.modules.saas.service.IEptSaasMapService;
@@ -46,6 +49,7 @@ import java.util.List;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * @author HuangYongLang
@@ -63,6 +67,7 @@ public class EptSysController {
     private final ISysUserService iSysUserService;
     private final IEptSaasService iEptSaasService;
     private final IEptSaasMapService iEptSaasMapService;
+    private final IEptFontsService iEptFontsService;
     private final AuthenticationManager provider;
 
     @PreAuthorize("hasRole('admin')")
@@ -82,8 +87,10 @@ public class EptSysController {
     public Object uploadFile(@NotNull MultipartFile file) {
         // 文件名称
         String format = FileUtils.suffixName(file);
+        String path = Optional.ofNullable(format).filter(StringUtils::isNotBlank).filter(t -> "ttf".equalsIgnoreCase(t) || "ttc".equalsIgnoreCase(t)).map(t -> VanvConfig.getFonts()).orElse(VanvConfig.getCommonPath());
+
         UUID name = UUID.randomUUID();
-        File temp = FileUtils.touchFile(VanvConfig.getCommonPath(), name, format);
+        File temp = FileUtils.touchFile(path, name, format);
         try {
             FileUtils.writeFile(temp.getParent(), name, format, file.getBytes());
             String relativePath = FileUtils.relativePath(temp.getPath(), VanvConfig.getProfile());
@@ -250,15 +257,25 @@ public class EptSysController {
     @SuccessHandle
     @GetMapping("fonts")
     public Object getFonts() {
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        SysUser sysUser = loginUser.getUser();
+        Set<String> strings = new HashSet<>();
+        if (!sysUser.isAdmin()) {
+            List<EptFonts> fonts = iEptFontsService.lambdaQuery().select(EptFonts::getPath).ne(EptFonts::getDeptId, sysUser.getDeptId()).list();
+            strings = fonts.stream().map(EptFonts::getPath).collect(Collectors.toSet());
+        }
+        String http = VanvConfig.getHttpPre();
         List<Map<String, String>> list = new ArrayList<>();
-        String str = VanvConfig.getHttpPre() + "/upload/fonts/";
-        Map<String, String> mFontsFile = ImageUtils.mFontsFile;
-        for (Map.Entry<String, Font> entry : ImageUtils.mFonts.entrySet()) {
+        for (Map.Entry<String, FontFile> entry : ImageUtils.mFonts.entrySet()) {
+            String relativePath = entry.getValue().getFile();
+            if (strings.contains(relativePath)) {
+                continue;
+            }
             Map<String, String> obj = new HashMap<>();
-            Font value = entry.getValue();
+            Font value = entry.getValue().getFont();
             obj.put("label", value.getFamily());
             obj.put("value", value.getFontName());
-            obj.put("url", str + mFontsFile.get(entry.getKey()));
+            obj.put("url", http + relativePath);
 
             list.add(obj);
         }
