@@ -40,15 +40,15 @@
               {{ t["翻译文件"] }}<icon-download />
             </a>
           </a-button>
-
-          <a-button
+        -->
+        <a-button
             @click="updateTranslationFile"
             size="mini"
             long
             v-auth="userInfo"
           >
             {{ t["更新翻译"] }}
-          </a-button> -->
+          </a-button>
         </a-space>
       </template>
     </a-popover>
