@@ -159,7 +159,7 @@ async function editUser(user: IUser) {
   };
   roleOptions.value = data.roles.map((pres: any) => {
     return {
-      label:tr.value[pres.roleName],
+      label:tr.value[pres.roleName]||pres.roleName,
       value: pres.roleId,
       disabled: pres.disable,
     };
