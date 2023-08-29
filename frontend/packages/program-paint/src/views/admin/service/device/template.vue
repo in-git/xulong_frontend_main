@@ -84,7 +84,10 @@ watch(form, () => {
 const getList = () => {
   loading.value = true;
   listTemplate(query.value).then((res) => {
-    templateList.value = res.rows;
+    templateList.value = res.rows.map((item) => {
+      item.imgSrc += `?cache=${Math.random().toFixed(4)}`;
+      return item;
+    });
     query.value.total = res.total;
     loading.value = false;
   });
