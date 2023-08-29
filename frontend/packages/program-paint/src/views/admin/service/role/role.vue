@@ -51,18 +51,15 @@
         <a-row class="flex-1">
           <a-col>
             <a-card :title="t['路径选择']" size="small" :bordered="false">
+              <template #extra>
+                <a-switch size="small" v-model="checkStrictly"></a-switch>
+              </template>
               <a-scrollbar style="height: 400px; overflow: auto">
-                <!--
-   :field-names="{
-                    key: 'id',
-                    title: 'label',
-                  }"
- check-strictly
-                 -->
                 <a-tree
                   v-model:checked-keys="formModal.menuIds"
                   :data="treeData"
                   multiple
+                  :check-strictly="checkStrictly"
                   checkable
                   v-model:half-checked-keys="treeSelectedKeys"
                   showLine
@@ -139,6 +136,7 @@ const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
 const watchColumn = useTranslateTable("角色管理", columns);
 const td = translate("菜单");
+const checkStrictly = ref(false);
 const query = ref<IQueryParams>({
   pageSize: 20,
   total: 0,
@@ -213,9 +211,11 @@ onMounted(() => {
 });
 
 const save = async () => {
-  formModal.value.menuIds = treeSelectedKeys.value.concat(
-    formModal.value.menuIds
-  );
+  if (!checkStrictly.value) {
+    formModal.value.menuIds = treeSelectedKeys.value.concat(
+      formModal.value.menuIds
+    );
+  }
 
   let result = undefined;
   if (formModal.value.roleId) {

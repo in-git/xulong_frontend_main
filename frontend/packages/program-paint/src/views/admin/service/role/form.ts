@@ -1,5 +1,7 @@
-import { useCloned } from '@vueuse/core';
+import { useCloned } from "@vueuse/core";
 import { ref } from "vue";
+
+/* 表格对象 */
 let obj = {
   roleName: "",
   roleKey: "",
@@ -15,13 +17,15 @@ let obj = {
   remark: "",
   params: {},
   flag: false,
-  menuIds: []as Array<string>,
+  menuIds: [] as Array<string>,
   deptIds: null,
   admin: true,
   show: false,
   roleId: "",
 };
 export const formModal = ref(obj);
+
+/* 重置表格 */
 export const resetForm = () => {
   formModal.value = useCloned(obj).cloned.value;
 };
