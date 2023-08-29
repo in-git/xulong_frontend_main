@@ -51,9 +51,13 @@
         <a-row class="flex-1">
           <a-col>
             <a-card :title="t['路径选择']" size="small" :bordered="false">
-              <template #extra>
-                <a-switch size="small" v-model="checkStrictly"></a-switch>
-              </template>
+              <!-- <template #extra>
+                <div>
+                  <span class="text-12" v-if="!checkStrictly">全选</span>
+                  <span class="text-12" v-else>半选</span>
+                  <a-switch size="small" v-model="checkStrictly"></a-switch>
+                </div>
+              </template> -->
               <a-scrollbar style="height: 400px; overflow: auto">
                 <a-tree
                   v-model:checked-keys="formModal.menuIds"
@@ -132,11 +136,12 @@ import { onMounted } from "vue";
 import { listMenu, roleMenuTreeselect } from "@/api/service/system/menu";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
+import { useArrayUnique } from "@vueuse/core";
 const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
   useTableConfig(columns);
 const watchColumn = useTranslateTable("角色管理", columns);
 const td = translate("菜单");
-const checkStrictly = ref(false);
+const checkStrictly = ref(true);
 const query = ref<IQueryParams>({
   pageSize: 20,
   total: 0,
@@ -166,7 +171,20 @@ function buildTree(data: Array<any>, parentId = "0") {
   }
   return result;
 }
+// const onChange = ()=>{
+//   if(checkStrictly.value){
+//     formModal.value.menuIds = useArrayUnique(treeSelectedKeys.value.concat(
+//       formModal.value.menuIds
+//     )).value
+//   }else{
+//     formModal.value.menuIds=formModal.value.menuIds.filter(item=>{
+//       return !treeSelectedKeys.value.includes(item)
+//     })
+//   }
 
+//     console.log(  formModal.value.menuIds );
+
+// }
 const getMenuList = async () => {
   listMenu().then((res) => {
     treeData.value = buildTree(res.data);
@@ -211,10 +229,10 @@ onMounted(() => {
 });
 
 const save = async () => {
-  if (!checkStrictly.value) {
-    formModal.value.menuIds = treeSelectedKeys.value.concat(
-      formModal.value.menuIds
-    );
+  if (checkStrictly.value) {
+    formModal.value.menuIds = useArrayUnique(
+      treeSelectedKeys.value.concat(formModal.value.menuIds)
+    ).value;
   }
 
   let result = undefined;

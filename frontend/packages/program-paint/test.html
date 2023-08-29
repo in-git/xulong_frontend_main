@@ -1,50 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
-
 <body>
 
-    <input type="number" id="input">
-    <button id="send">Send</button>
-    <div>
-        Result:
-        <div id="result">
-
-        </div>
-    </div>
-    <script>
-        function convertToEasternArabicNumber(number) {
-            const easternArabicNumbers = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-            const numberString = String(number);
-            let result = '';
-
-            for (let i = 0; i < numberString.length; i++) {
-                const char = numberString[i];
-                if (char === '.') {
-                    result += '.';
-                } else {
-                    const digit = parseInt(char);
-                    result += easternArabicNumbers[digit];
-                }
-            }
-
-            return result;
-        }
-
-        const send = document.getElementById('send')
-
-        send.onclick = () => {
-            const input = document.getElementById('input')
-            const result = document.getElementById('result')
-            result.textContent = convertToEasternArabicNumber(input.value)
-        }
-    </script>
 </body>
-
 </html>

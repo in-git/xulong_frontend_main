@@ -16,7 +16,6 @@ import th from "@arco-design/web-vue/es/locale/lang/th-th";
 import { computed } from "vue";
 import { getLanguage } from "./store/modules/system/system.utils";
 const lang = getLanguage().value;
-console.log(lang);
 
 const locales: any = {
   zh: zhCN,
