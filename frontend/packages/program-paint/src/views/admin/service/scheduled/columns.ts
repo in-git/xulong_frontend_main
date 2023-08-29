@@ -26,7 +26,7 @@ export const columns: TableColumnData[] = [
     dataIndex: "stop",
   },
   {
-    title: "状态",
+    title: t.value["状态"],
     dataIndex: "status",
     slotName:"status"
   },

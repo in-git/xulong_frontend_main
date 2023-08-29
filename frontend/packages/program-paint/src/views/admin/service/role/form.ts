@@ -1,6 +1,6 @@
+import { useCloned } from '@vueuse/core';
 import { ref } from "vue";
-
-export const formModal = ref({
+let obj = {
   roleName: "",
   roleKey: "",
   roleSort: null as any,
@@ -15,9 +15,13 @@ export const formModal = ref({
   remark: "",
   params: {},
   flag: false,
-  menuIds: [] as Array<string>,
+  menuIds: []as Array<string>,
   deptIds: null,
   admin: true,
-  show:false,
+  show: false,
   roleId: "",
-});
+};
+export const formModal = ref(obj);
+export const resetForm = () => {
+  formModal.value = useCloned(obj).cloned.value;
+};
