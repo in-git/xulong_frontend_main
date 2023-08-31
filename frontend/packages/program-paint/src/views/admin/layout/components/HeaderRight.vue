@@ -30,18 +30,18 @@
           >
             {{ item.value }}
           </a-button>
-          <a-divider :type="'double'">
+          <!-- <a-divider :type="'double'">
             <span class="text-12 text-nowrap">
               {{ t["语言选择"] }}
             </span>
-          </a-divider>
+          </a-divider> -->
 
-        <a-button size="mini" long v-auth="userInfo">
+          <a-button size="mini" long v-auth="userInfo">
             <a :href="langFile" download="file.xlsx" target="_blank">
               {{ t["翻译文件"] }}<icon-download />
             </a>
           </a-button>
-        <a-button
+          <a-button
             @click="updateTranslationFile"
             size="mini"
             long
