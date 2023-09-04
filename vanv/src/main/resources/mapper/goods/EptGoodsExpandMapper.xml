@@ -1,13 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vanvov.modules.goods.expand.mapper.EptGoodsExpandMapper">
-    <!-- 查询所有字段 -->
-    <resultMap id="BaseResultMap" type="com.vanvov.modules.goods.expand.domain.EptGoodsExpand">
-        <id property="expandId" column="expand_id"/>
-        <result property="goodsId" column="goods_id"/>
-        <result property="fieldId" column="field_id"/>
-        <result property="value" column="value"/>
-    </resultMap>
     <!-- 查询列表字段 -->
     <resultMap id="VoResultMap" type="com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo">
         <id property="expandId" column="expand_id"/>
@@ -41,5 +34,13 @@
             order by ${ew.orderByColumn}
             <if test="ew.isAsc =='desc'">desc</if>
         </if>
+    </select>
+
+    <!-- 根据商品查询 -->
+    <select id="getByGoodsId" resultMap="VoResultMap">
+        select
+        <include refid="selectEptGoodsExpandVo"/>
+        from ept_goods_expand
+        where goods_id = #{goods_id} and `value` IS NOT NULL
     </select>
 </mapper>

@@ -21,6 +21,11 @@
                      javaType="java.lang.String"
                      select="com.vanvov.modules.store.mapper.EptStoreMapper.getStore"
                      column="id=dept_id"/>
+        <!-- 扩展字段值 -->
+        <collection property="expands"
+                    ofType="com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo"
+                    select="com.vanvov.modules.goods.expand.mapper.EptGoodsExpandMapper.getByGoodsId"
+                    column="goods_id=goods_id"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="selectEptGoodsVo">
