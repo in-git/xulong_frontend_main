@@ -45,7 +45,7 @@ public class EptSendQueueController {
      */
     @ApiOperation("查询下发队列")
     @TimeZone
-    @PreAuthorize("hasAuthority('sendqueue:sendqueue:list')")
+    @PreAuthorize("hasPermission(#baseReq,'sendqueue:sendqueue:list,sendqueue:sendqueue:query')")
     @GetMapping("/list")
     public Object list(EptSendQueueVo param) {
         param.setOrderByColumn(Optional.ofNullable(param.getOrderByColumn()).orElse("create_time"));

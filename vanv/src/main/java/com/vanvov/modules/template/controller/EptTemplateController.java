@@ -59,7 +59,7 @@ public class EptTemplateController {
      */
     @ApiOperation("查询模版")
     @ResourceURL
-    @PreAuthorize("hasAuthority('template:template:list')")
+    @PreAuthorize("hasPermission(#baseReq,'template:template:list,template:template:query')")
     @GetMapping("/list")
     public Object list(EptTemplateVo param) {
         return iEptTemplateService.mListPage(param);

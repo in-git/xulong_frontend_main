@@ -73,7 +73,7 @@ public class EptGoodsController {
      */
     @ApiOperation("查询商品")
     @ResourceURL
-    @PreAuthorize("hasAuthority('goods:goods:list')")
+    @PreAuthorize("hasPermission(#baseReq,'goods:goods:list,goods:goods:query')")
     @GetMapping("/list")
     public Object list(EptGoodsVo param) {
         return iEptGoodsService.mListPage(param);
