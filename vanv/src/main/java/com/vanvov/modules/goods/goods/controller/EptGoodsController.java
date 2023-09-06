@@ -69,6 +69,19 @@ public class EptGoodsController {
     private final IModuleService iModuleService;
 
     /**
+     * 查询所有商品
+     */
+    @ApiOperation("查询商品字段")
+    @PreAuthorize("hasAuthority('goods:goods:query')")
+    @GetMapping("/query")
+    public Object query(EptGoodsVo param, @RequestParam(name = "modify_time", required = false) String timestamp) {
+        if (timestamp != null) {
+            param.getParams().put("modify_time", new Date(Long.parseLong(timestamp)));
+        }
+        return iEptGoodsService.mList(param);
+    }
+
+    /**
      * 查询商品
      */
     @ApiOperation("查询商品")

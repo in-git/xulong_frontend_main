@@ -1,12 +1,12 @@
 package com.vanvov.framework.interceptor.impl;
 
-import cn.hutool.core.lang.Validator;
 import com.alibaba.fastjson.JSONObject;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.filter.RepeatedlyRequestWrapper;
 import com.vanvov.common.utils.http.HttpHelper;
 import com.vanvov.framework.interceptor.RepeatSubmitInterceptor;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -56,7 +56,7 @@ public class SameUrlDataInterceptor extends RepeatSubmitInterceptor {
         }
 
         // body参数为空，获取Parameter的数据
-        if (Validator.isEmpty(nowParams)) {
+        if (StringUtils.isEmpty(nowParams)) {
             nowParams = JSONObject.toJSONString(request.getParameterMap());
         }
         Map<String, Object> nowDataMap = new HashMap<String, Object>();
@@ -68,7 +68,7 @@ public class SameUrlDataInterceptor extends RepeatSubmitInterceptor {
 
         // 唯一值（没有消息头则使用请求地址）
         String submitKey = request.getHeader(header);
-        if (Validator.isEmpty(submitKey)) {
+        if (StringUtils.isEmpty(submitKey)) {
             submitKey = url;
         }
 
@@ -85,7 +85,7 @@ public class SameUrlDataInterceptor extends RepeatSubmitInterceptor {
                 }
             }
         }
-        Map<String, Object> cacheMap = new HashMap<String, Object>();
+        Map<String, Object> cacheMap = new HashMap<>();
         cacheMap.put(url, nowDataMap);
         redisCache.setCacheObject(cacheRepeatKey, cacheMap, intervalTime, TimeUnit.SECONDS);
         return false;

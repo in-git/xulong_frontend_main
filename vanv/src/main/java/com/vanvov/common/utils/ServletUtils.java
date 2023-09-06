@@ -1,7 +1,7 @@
 package com.vanvov.common.utils;
 
 import cn.hutool.core.convert.Convert;
-import cn.hutool.core.util.StrUtil;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -106,12 +106,12 @@ public class ServletUtils {
         }
 
         String uri = request.getRequestURI();
-        if (StrUtil.equalsAnyIgnoreCase(uri, ".json", ".xml")) {
+        if (StringUtils.equalsAnyIgnoreCase(uri, ".json", ".xml")) {
             return true;
         }
 
         String ajax = request.getParameter("__ajax");
 
-        return StrUtil.equalsAnyIgnoreCase(ajax, "json", "xml");
+        return StringUtils.equalsAnyIgnoreCase(ajax, "json", "xml");
     }
 }

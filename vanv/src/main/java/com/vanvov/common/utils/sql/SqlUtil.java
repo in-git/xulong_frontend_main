@@ -1,7 +1,7 @@
 package com.vanvov.common.utils.sql;
 
-import cn.hutool.core.lang.Validator;
 import com.vanvov.common.exception.CustomI18nException;
+import org.apache.commons.lang3.StringUtils;
 
 /**
  * sql操作工具类
@@ -18,7 +18,7 @@ public class SqlUtil {
      * 检查字符，防止注入绕过
      */
     public static String escapeOrderBySql(String value) {
-        if (Validator.isNotEmpty(value) && !isValidOrderBySql(value)) {
+        if (StringUtils.isNotEmpty(value) && !isValidOrderBySql(value)) {
             throw new CustomI18nException("sql.param.invalid");
         }
         return value;

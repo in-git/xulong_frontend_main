@@ -47,7 +47,7 @@ public class EptGoodsFieldController {
     private final GoodsUtils goodsUtils;
 
     /**
-     * 查询所有尺寸
+     * 查询所有字段
      */
     @ApiOperation("查询商品字段")
     @PreAuthorize("hasAuthority('goods:field:query')")

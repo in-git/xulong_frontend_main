@@ -314,8 +314,17 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                     continue;
                 }
                 voList.add(CglibBeanCopierUtils.copyProperties(eptGoods, EptGoodsVo.class));
-
-                if (StringUtils.isNotBlank(t.getExtendParams())) {
+                if (t.getExpands() != null) {
+                    Long goodsId = eptGoods.getGoodsId();
+                    List<EptGoodsExpand> mExpands = t.getExpands().stream().map(t1 -> {
+                        EptGoodsExpand expand = new EptGoodsExpand();
+                        expand.setGoodsId(goodsId);
+                        expand.setFieldId(t1.getFieldId());
+                        expand.setValue(t1.getValue());
+                        return expand;
+                    }).collect(Collectors.toList());
+                    iEptGoodsExpandService.saveBatch(mExpands);
+                } else if (StringUtils.isNotBlank(t.getExtendParams())) {
                     // 查询扩展字段
                     Map<String, Long> mFields = iEptGoodsFieldService.lambdaQuery().eq(EptGoodsField::getDeptId, eptGoods.getDeptId()).list().stream().collect(Collectors.toMap(EptGoodsField::getFieldCode, EptGoodsField::getFieldId, (v1, v2) -> v1));
                     if (mFields.size() == 0) continue;
@@ -324,7 +333,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                     // 删除原有的扩展字段
                     iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goodsId));
                     try {
-                        Map<String, String> mHash = JSON.parseObject(t.getExtendParams(), new TypeReference<Map<String, String>>() {
+                        Map<String, String> mHash = JSON.parseObject(t.getExtendParams(), new TypeReference<>() {
                         });
                         List<EptGoodsExpand> mExpands = mHash.entrySet().stream().map(tt -> {
                             EptGoodsExpand expand = new EptGoodsExpand();

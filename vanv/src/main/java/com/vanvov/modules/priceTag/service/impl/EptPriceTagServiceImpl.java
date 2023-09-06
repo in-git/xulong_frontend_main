@@ -102,7 +102,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             if (r == null) throw new CustomI18nException("tag.parse.mode.failed", key);
         } else {
             r = iEptResolutionService.getById(vo.getResolutionId());
-            if (r == null) throw new CustomI18nException("tag.size.unset", ktUpdate());
+            if (r == null) throw new CustomI18nException("tag.size.unset", vo.getTagCode());
         }
         // 尺寸
         vo.setResolutionId(r.getResolutionId());

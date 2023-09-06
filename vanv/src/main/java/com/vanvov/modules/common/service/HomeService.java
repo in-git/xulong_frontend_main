@@ -19,6 +19,13 @@ public interface HomeService {
     Map<String, Object> homeState(String type);
 
     /**
+     * 国际化文本翻译
+     *
+     * @param in 文件
+     */
+    boolean parseI18n(InputStream in);
+
+    /**
      * 映射语言文本
      *
      * @param in 文件

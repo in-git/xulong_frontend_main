@@ -9,13 +9,11 @@ import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.system.domain.SysUser;
 import com.vanvov.system.service.ISysMenuService;
+import com.vanvov.system.service.ISysUserService;
 import com.vanvov.system.vo.SysMenuVo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.List;
@@ -32,6 +30,8 @@ import java.util.Set;
 public class SysLoginController {
     private final SysLoginService loginService;
 
+    private final ISysUserService sysUserService;
+
     private final ISysMenuService sysMenuService;
 
     private final SysPermissionService permissionService;
@@ -42,15 +42,21 @@ public class SysLoginController {
      * 登录方法
      *
      * @param loginBody 登录信息
+     * @param info      查询用户信息
      * @return 结果
      */
     @SuccessHandle
     @PostMapping("/login")
-    public Object login(@RequestBody LoginBody loginBody) {
+    public Object login(@RequestBody LoginBody loginBody, @RequestParam(name = "info", required = false) String info) {
         Map<String, Object> ajax = new HashMap<>();
         // 生成令牌
         String token = loginService.login(loginBody.getUsername(), loginBody.getPassword(), loginBody.getCode(), loginBody.getUuid());
-        ajax.put(Constants.TOKEN, token);
+        ajax.put("token", token);
+        ajax.put("type", Constants.TOKEN_PREFIX.strip());
+        if ("0".equals(info)) {
+            Long deptId = sysUserService.lambdaQuery().select(SysUser::getDeptId).eq(SysUser::getUserName, loginBody.getUsername()).oneOpt().map(SysUser::getDeptId).orElse(-1L);
+            ajax.put("deptId", deptId);
+        }
         return ajax;
     }
 

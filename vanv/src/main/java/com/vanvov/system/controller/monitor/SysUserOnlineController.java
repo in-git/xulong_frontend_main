@@ -1,7 +1,5 @@
 package com.vanvov.system.controller.monitor;
 
-import cn.hutool.core.lang.Validator;
-import cn.hutool.core.util.StrUtil;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.core.redis.RedisCache;
@@ -9,6 +7,7 @@ import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.system.domain.SysUserOnline;
 import com.vanvov.system.service.ISysUserOnlineService;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
@@ -38,16 +38,16 @@ public class SysUserOnlineController {
         List<SysUserOnline> onlineList = new ArrayList<>();
         for (String key : keys) {
             LoginUser user = redisCache.getCacheObject(key);
-            if (Validator.isNotEmpty(ipaddr) && Validator.isNotEmpty(userName)) {
-                if (StrUtil.equals(ipaddr, user.getIpaddr()) && StrUtil.equals(userName, user.getUsername())) {
+            if (StringUtils.isNotEmpty(ipaddr) && StringUtils.isNotEmpty(userName)) {
+                if (StringUtils.equals(ipaddr, user.getIpaddr()) && StringUtils.equals(userName, user.getUsername())) {
                     onlineList.add(userOnlineService.selectOnlineByInfo(ipaddr, userName, user));
                 }
-            } else if (Validator.isNotEmpty(ipaddr)) {
-                if (StrUtil.equals(ipaddr, user.getIpaddr())) {
+            } else if (StringUtils.isNotEmpty(ipaddr)) {
+                if (StringUtils.equals(ipaddr, user.getIpaddr())) {
                     onlineList.add(userOnlineService.selectOnlineByIpaddr(ipaddr, user));
                 }
-            } else if (Validator.isNotEmpty(userName) && Validator.isNotNull(user.getUser())) {
-                if (StrUtil.equals(userName, user.getUsername())) {
+            } else if (StringUtils.isNotEmpty(userName) && Objects.nonNull(user.getUser())) {
+                if (StringUtils.equals(userName, user.getUsername())) {
                     onlineList.add(userOnlineService.selectOnlineByUserName(userName, user));
                 }
             } else {

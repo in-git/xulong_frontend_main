@@ -52,6 +52,9 @@
             <if test="ew.deptId != 0">
                 and dept_id in (select id from ept_store where id = #{ew.deptId} or parent_id = #{ew.deptId})
             </if>
+            <if test="ew.params.modify_time != null">
+                and update_time &gt;= #{ew.params.modify_time}
+            </if>
             <!--<choose>
                 <when test="ew.deptId == null">
                     and dept_id = 0

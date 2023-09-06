@@ -1,14 +1,17 @@
 package com.vanvov.quartz.util;
 
-import cn.hutool.core.lang.Validator;
-import cn.hutool.core.util.StrUtil;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.quartz.domain.SysJob;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.BeansException;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * 任务执行工具
@@ -16,6 +19,8 @@ import java.util.List;
  * @author vanv
  */
 public class JobInvokeUtil {
+    private static final Logger logger = LoggerFactory.getLogger("quartz-jobs");
+
     /**
      * 执行方法
      *
@@ -23,71 +28,42 @@ public class JobInvokeUtil {
      */
     public static void invokeMethod(SysJob sysJob) throws Exception {
         String invokeTarget = sysJob.getInvokeTarget();
-        String beanName = getBeanName(invokeTarget);
-        String methodName = getMethodName(invokeTarget);
+        String[] strings;
+        if (!invokeTarget.contains("(")) {
+            strings = invokeTarget.split("\\.");
+        } else {
+            strings = invokeTarget.substring(0, invokeTarget.indexOf("(")).split("\\.");
+        }
+        if (strings.length < 2) {
+            logger.error("Job invoke 无效.{}", invokeTarget);
+            return;
+        }
+        Object bean;
+        try {
+            if (strings.length == 2) {
+                bean = SpringUtils.getBean(strings[0]);
+            } else {
+                StringBuilder builder = new StringBuilder();
+                for (int i = 0; i < strings.length - 1; i++) {
+                    builder.append(strings[i]).append(".");
+                }
+                bean = Class.forName(builder.substring(0, builder.length() - 1)).getDeclaredConstructor().newInstance();
+            }
+        } catch (BeansException | InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException | ClassNotFoundException e) {
+            logger.error("Job invoke: {}", invokeTarget, e);
+            return;
+        }
+        String methodName = strings[strings.length - 1];
         List<Object[]> methodParams = getMethodParams(invokeTarget);
 
-        if (!isValidClassName(beanName)) {
-            Object bean = SpringUtils.getBean(beanName);
-            invokeMethod(bean, methodName, methodParams);
-        } else {
-            Object bean = Class.forName(beanName).getDeclaredConstructor().newInstance();
-            invokeMethod(bean, methodName, methodParams);
-        }
-    }
-
-    /**
-     * 调用任务方法
-     *
-     * @param bean         目标对象
-     * @param methodName   方法名称
-     * @param methodParams 方法参数
-     */
-    private static void invokeMethod(Object bean, String methodName, List<Object[]> methodParams)
-            throws NoSuchMethodException, SecurityException, IllegalAccessException, IllegalArgumentException,
-            InvocationTargetException {
-
-        if (bean == null) return;
-
-        if (Validator.isNotNull(methodParams) && methodParams.size() > 0) {
+        if (Objects.nonNull(methodParams) && methodParams.size() > 0) {
             Method method = bean.getClass().getDeclaredMethod(methodName, getMethodParamsType(methodParams));
             method.invoke(bean, getMethodParamsValue(methodParams));
         } else {
             Method method = bean.getClass().getDeclaredMethod(methodName);
             method.invoke(bean);
         }
-    }
-
-    /**
-     * 校验是否为为class包名
-     *
-     * @param invokeTarget 名称
-     * @return true是 false否
-     */
-    public static boolean isValidClassName(String invokeTarget) {
-        return StrUtil.count(invokeTarget, ".") > 1;
-    }
-
-    /**
-     * 获取bean名称
-     *
-     * @param invokeTarget 目标字符串
-     * @return bean名称
-     */
-    public static String getBeanName(String invokeTarget) {
-        String beanName = StrUtil.subBefore(invokeTarget, "(", false);
-        return StrUtil.subBefore(beanName, ".", true);
-    }
-
-    /**
-     * 获取bean方法
-     *
-     * @param invokeTarget 目标字符串
-     * @return method方法
-     */
-    public static String getMethodName(String invokeTarget) {
-        String methodName = StrUtil.subBefore(invokeTarget, "(", false);
-        return StrUtil.subAfter(methodName, ".", true);
+        logger.debug("Job invoke: {} {} {}", invokeTarget, bean.getClass().getSimpleName(), methodName);
     }
 
     /**
@@ -97,29 +73,29 @@ public class JobInvokeUtil {
      * @return method方法相关参数列表
      */
     public static List<Object[]> getMethodParams(String invokeTarget) {
-        String methodStr = StrUtil.subBetween(invokeTarget, "(", ")");
-        if (StrUtil.isEmpty(methodStr)) {
+        String methodStr = StringUtils.substringBetween(invokeTarget, "(", ")");
+        if (StringUtils.isEmpty(methodStr)) {
             return null;
         }
         String[] methodParams = methodStr.split(",");
         List<Object[]> classs = new LinkedList<>();
         for (String methodParam : methodParams) {
-            String str = StrUtil.trimToEmpty(methodParam);
+            String str = StringUtils.trimToEmpty(methodParam);
             // String字符串类型，包含'
-            if (StrUtil.contains(str, "'")) {
-                classs.add(new Object[]{StrUtil.replace(str, "'", ""), String.class});
+            if (StringUtils.contains(str, "'")) {
+                classs.add(new Object[]{StringUtils.replace(str, "'", ""), String.class});
             }
             // boolean布尔类型，等于true或者false
-            else if (StrUtil.equals(str, "true") || StrUtil.equalsIgnoreCase(str, "false")) {
+            else if (StringUtils.equals(str, "true") || StringUtils.equalsIgnoreCase(str, "false")) {
                 classs.add(new Object[]{Boolean.valueOf(str), Boolean.class});
             }
             // long长整形，包含L
-            else if (StrUtil.containsIgnoreCase(str, "L")) {
-                classs.add(new Object[]{Long.valueOf(StrUtil.replaceIgnoreCase(str, "L", "")), Long.class});
+            else if (StringUtils.containsIgnoreCase(str, "L")) {
+                classs.add(new Object[]{Long.valueOf(StringUtils.replaceIgnoreCase(str, "L", "")), Long.class});
             }
             // double浮点类型，包含D
-            else if (StrUtil.containsIgnoreCase(str, "D")) {
-                classs.add(new Object[]{Double.valueOf(StrUtil.replaceIgnoreCase(str, "D", "")), Double.class});
+            else if (StringUtils.containsIgnoreCase(str, "D")) {
+                classs.add(new Object[]{Double.valueOf(StringUtils.replaceIgnoreCase(str, "D", "")), Double.class});
             }
             // 其他类型归类为整形
             else {

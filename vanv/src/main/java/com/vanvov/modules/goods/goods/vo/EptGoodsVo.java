@@ -136,11 +136,9 @@ public class EptGoodsVo extends PramsVo implements Serializable {
 
 
     @ExcelIgnore
-    @JsonProperty(access = JsonProperty.Access.READ_WRITE)
     private List<EptGoodsExpandVo> expands;
 
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String extendParams;
-
 }

@@ -1,7 +1,6 @@
 package com.vanvov.common.utils.file;
 
 import cn.hutool.core.io.FileUtil;
-import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.IdUtil;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
@@ -10,6 +9,7 @@ import com.vanvov.common.exception.file.FileSizeLimitExceededException;
 import com.vanvov.common.exception.file.InvalidExtensionException;
 import com.vanvov.common.utils.DateUtils;
 import org.apache.commons.io.FilenameUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
@@ -165,7 +165,7 @@ public class FileUploadUtils {
      */
     public static String getExtension(MultipartFile file) {
         String extension = FilenameUtils.getExtension(file.getOriginalFilename());
-        if (Validator.isEmpty(extension)) {
+        if (StringUtils.isEmpty(extension)) {
             extension = MimeTypeUtils.getExtension(Objects.requireNonNull(file.getContentType()));
         }
         return extension;

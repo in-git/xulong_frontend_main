@@ -26,6 +26,7 @@ import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -48,6 +49,7 @@ import java.util.stream.Collectors;
  * @description
  * @date 2023/3/14
  */
+@Slf4j
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Component
 public class HomeServiceImpl implements HomeService {
@@ -170,6 +172,50 @@ public class HomeServiceImpl implements HomeService {
         }
         map.put("hz", mHz);
         return map;
+    }
+
+    /**
+     * @param in 文件
+     */
+    @SneakyThrows
+    @Override
+    public boolean parseI18n(InputStream in) {
+        if (in == null) return false;
+        // 标准映射名
+        Map<String, String> iso = languageISO.getISOList();
+        // 标记存储标准名的index
+        Map<Integer, String> isoIndex = new HashMap<>();
+        // 存储结果
+        Map<String, Map<String, Map<String, String>>> res = new HashMap<>();
+        // 语言映射
+        List<Map<String, String>> mLang = new ArrayList<>();
+        // 字节数据
+        byte[] bytes = in.readAllBytes();
+
+        String preURL = VanvConfig.getHttpPre();
+        log.info("mLang: {}", mLang);
+
+        EasyExcel.read(new ByteArrayInputStream(bytes)).registerReadListener(new AnalysisEventListener<Map<Integer, String>>() {
+            @Override
+            public void invoke(Map<Integer, String> t, AnalysisContext context) {
+
+            }
+
+            @Override
+            public void doAfterAllAnalysed(AnalysisContext analysisContext) {
+
+            }
+
+            @Override
+            public void invokeHeadMap(Map<Integer, String> t, AnalysisContext context) {
+                for (Map.Entry<Integer, String> entry : t.entrySet()) {
+                    if (null == entry.getValue()) return;
+
+                }
+            }
+        }).doReadAll();
+
+        return true;
     }
 
     /**

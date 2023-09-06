@@ -46,6 +46,8 @@ server:
       io: 8
       # 阻塞任务线程池, 当执行类似servlet请求阻塞操作, undertow会从这个线程池中取得线程,它的值设置取决于系统的负载
       worker: 256
+    max-request-time: 30s
+    connection-timeout: 10s
 #  # tomcat 配置
 #  tomcat:
 #    # tomcat的URI编码
@@ -73,7 +75,7 @@ spring:
     basename: i18n/messages
   profiles:
     active: @profiles.active@
-    include: quartz,vanv
+    include: quartz
   # 文件上传
   servlet:
     multipart:
@@ -131,7 +133,7 @@ token:
   header: Authorization
   # 令牌密钥
   secret: vhlgs5sLNey3nqxG7u48OlKcSW1K4CwO
-  # 令牌有效期（默认30分钟）
+  # 令牌有效期（默认120分钟）
   expireTime: 120
 
 # MyBatisPlus配置
@@ -223,24 +225,6 @@ mybatis-plus:
       # 字段验证策略之 select,在 select 的时候的字段验证策略既 wrapper 根据内部 entity 生成的 where 条件
       selectStrategy: NOT_EMPTY
 
-# Swagger配置
-swagger:
-  # 是否开启swagger
-  enabled: true
-  # 请求前缀
-  pathMapping: /dev-api
-  # 标题
-  title: '标题：后台管理系统_接口文档'
-  # 描述
-  description: '描述：用于管理集团旗下公司的人员信息,具体包括XXX,XXX模块...'
-  # 版本
-  version: '版本号: ${system.version}'
-  # 作者信息
-  contact:
-    name: vanv
-    email: vanv@vanvov.com
-    url: https://vanvov.com
-
 # 防止XSS攻击
 xss:
   # 过滤开关
@@ -269,20 +253,6 @@ thread-pool:
   # AbortPolicy 中止
   rejectedExecutionHandler: CallerRunsPolicy
 
-# feign 相关配置
-feign:
-  package: com.vanvov.**.feign
-  # 开启压缩
-  compression:
-    request:
-      enabled: true
-    response:
-      enabled: true
-  okhttp:
-    enabled: true
-  hystrix:
-    enabled: true
-
 mqtt:
   # 这里配置MQTT服务端的IP（硬件须与其保持一致）
   url: tcp://@remote.ipv4@:1883
@@ -304,3 +274,7 @@ languages:
       iso: es
     - name: Portugal
       iso: pl
+    - name: Thai
+      iso: th
+    - name: Mongol
+      iso: mn

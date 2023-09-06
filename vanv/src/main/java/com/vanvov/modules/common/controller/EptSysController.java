@@ -5,6 +5,7 @@ import cn.hutool.core.lang.UUID;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.Constants;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
@@ -186,12 +187,7 @@ public class EptSysController {
         throw new CustomI18nException("saas.register.no", saas.getPlatform(), param.getUid());
     }
 
-    /**
-     * 认证
-     */
-    @SuccessHandle
-    @PostMapping("token")
-    public Object token(@RequestBody @Valid EptSaasMapVo param) {
+    private String saasToken(@Valid EptSaasMapVo param) {
         if (param == null || StringUtils.isAnyBlank(param.getSid(), param.getUid(), param.getSign())) {
             throw new CustomI18nException("saas.auth.param");
         }
@@ -209,6 +205,28 @@ public class EptSysController {
         }
         Authentication authentication = provider.authenticate(new UsernamePasswordAuthenticationToken(sysUser.getUserName(), sysUser.getUserName()));
         return tokenService.createToken((LoginUser) authentication.getPrincipal(), 24 * 60);
+    }
+
+    /**
+     * 认证
+     */
+    @SuccessHandle
+    @PostMapping("token")
+    public Object token(@RequestBody EptSaasMapVo param) {
+        return saasToken(param);
+    }
+
+    /**
+     * 认证
+     */
+    @SuccessHandle
+    @PostMapping("tToken")
+    public Object tToken(@RequestBody EptSaasMapVo param) {
+        String token = saasToken(param);
+        Map<String, String> ajax = new HashMap<>();
+        ajax.put("token", token);
+        ajax.put("type", Constants.TOKEN_PREFIX.strip());
+        return ajax;
     }
 
     /**

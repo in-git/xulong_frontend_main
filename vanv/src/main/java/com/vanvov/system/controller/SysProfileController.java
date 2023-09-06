@@ -1,6 +1,5 @@
 package com.vanvov.system.controller;
 
-import cn.hutool.core.util.RandomUtil;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.LoginUser;
@@ -19,6 +18,7 @@ import com.vanvov.system.service.ISysUserService;
 import com.vanvov.system.vo.SysMenuVo;
 import com.vanvov.system.vo.SysUserVo;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -117,7 +117,7 @@ public class SysProfileController {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
 
         String format = "png";
-        String rename = RandomUtil.randomString(10);
+        String rename = RandomStringUtils.randomAscii(10);
         String filename = rename + "." + format;
         FileUtils.writeFile(VanvConfig.getAvatarPath(), rename, format, file.getBytes());
         String avatar = VanvConfig.getHttpPre() + FileUtils.relativePath(VanvConfig.getAvatarPath(), VanvConfig.getProfile()) + "/" + filename;

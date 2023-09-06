@@ -47,11 +47,6 @@ public class Constants {
     public static final Integer CAPTCHA_EXPIRATION = 2;
 
     /**
-     * 令牌
-     */
-    public static final String TOKEN = "token";
-
-    /**
      * 令牌前缀
      */
     public static final String TOKEN_PREFIX = "Bearer ";

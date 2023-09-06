@@ -1,7 +1,6 @@
 package com.vanvov.quartz.jobs;
 
 import cn.hutool.core.exceptions.ExceptionUtil;
-import cn.hutool.core.util.StrUtil;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.ScheduleConstants;
 import com.vanvov.common.utils.spring.SpringUtils;
@@ -12,6 +11,7 @@ import com.vanvov.quartz.service.ISysJobLogService;
 import com.vanvov.quartz.task.QuartzJobs;
 import com.vanvov.quartz.util.JobInvokeUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobKey;
 
@@ -68,7 +68,7 @@ public class InvokeQuartzJob extends AbstractQuartzJob {
                 sysJobLog.setStatus(exceptions == null ? Constants.SUCCESS : Constants.FAIL);
                 if (exceptions != null && exceptions.length > 0) {
                     log.error("InvokeQuartz =>", exceptions[0]);
-                    sysJobLog.setExceptionInfo(StrUtil.sub(ExceptionUtil.stacktraceToString(exceptions[0]), 0, 2000));
+                    sysJobLog.setExceptionInfo(StringUtils.substring(ExceptionUtil.stacktraceToString(exceptions[0]), 0, 2000));
                 }
                 // 写入数据库中
                 SpringUtils.getBean(ISysJobLogService.class).save(sysJobLog);
@@ -89,7 +89,7 @@ public class InvokeQuartzJob extends AbstractQuartzJob {
 
             sysJobLog.setStatus(exceptions == null ? Constants.SUCCESS : Constants.FAIL);
             if (exceptions != null && exceptions.length > 0) {
-                sysJobLog.setExceptionInfo(StrUtil.sub(ExceptionUtil.stacktraceToString(exceptions[0]), 0, 2000));
+                sysJobLog.setExceptionInfo(StringUtils.substring(ExceptionUtil.stacktraceToString(exceptions[0]), 0, 2000));
             }
             // 写入数据库中
             SpringUtils.getBean(ISysJobLogService.class).save(sysJobLog);
