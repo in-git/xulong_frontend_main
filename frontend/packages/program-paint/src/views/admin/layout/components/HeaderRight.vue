@@ -1,6 +1,6 @@
 <template>
   <div class="flex gc-8 align-center">
-    <!-- <a-button size="mini" @click="showFontModal=true">字体</a-button> -->
+    <a-button size="mini" @click="showFontModal=true">{{ tc['字体'] }}</a-button>
     <a-button size="mini" @click="audit.visiable = true" v-auth="userInfo">
       审核
     </a-button>
@@ -97,6 +97,7 @@ import { showFontModal } from "../../function/font/bus";
 const userInfo = getUserInfo();
 const router = useRouter();
 const t = translate("系统主页");
+const tc = translate("公共模块");
 const audit = ref({
   visiable: false,
 });

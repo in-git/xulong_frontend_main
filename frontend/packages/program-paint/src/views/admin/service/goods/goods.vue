@@ -39,16 +39,6 @@
             />
           </template>
         </a-popover>
-        <a-input-search
-          search-button
-          :button-text="tc['搜索']"
-          :placeholder="t['请输入条形码']"
-          style="width: 220px"
-          v-model="query.barCode"
-          @keydown.enter="search"
-          @search="search"
-          size="mini"
-        ></a-input-search>
       </div>
 
       <div class="flex align-center gc-4">
@@ -126,6 +116,10 @@
           </InDelete>
         </div>
       </template>
+
+      <!-- Add this piece of code. -->
+      <!-- <template #expands="{ record }"> {{ record }} </template> -->
+
     </a-table>
     <a-modal
       v-model:visible="form.modal"
@@ -195,7 +189,6 @@ const query = ref({
   barCode: "",
   /* Search the condition of the product name */
   keyword: "",
-
   // If you need to go through another query, just create a new field here
   // These fields must come from the "./columns" file
   /* Exmaple: */
@@ -283,7 +276,7 @@ const editItem = async (item?: any) => {
   const res = await getGoods(config);
   form.value = {
     ...res.data,
-    barCode:parseInt(res.data.barCode),
+    barCode: parseInt(res.data.barCode),
     modal: true,
   };
   fileList.value.push(form.value.goodsPhoto);

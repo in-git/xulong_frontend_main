@@ -1,5 +1,5 @@
 <template>
-  <div class="setting-logo" @click="pageSetting = true">
+  <div class="setting-logo" @click="pageSetting = true"  v-auth="userInfo">
     <x-icon name="gear-fill" pointer size="24px"></x-icon>
   </div>
 
@@ -17,8 +17,11 @@
 </template>
 
 <script setup lang="ts">
+import { getUserInfo } from '@/store/modules/user/utils';
 import { pageSetting } from ".";
 import Development from "./pagesetting/Development.vue";
+
+const userInfo = getUserInfo()
 </script>
 
 <style lang="scss" scoped>

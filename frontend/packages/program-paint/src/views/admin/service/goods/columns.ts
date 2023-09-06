@@ -1,9 +1,8 @@
-import translate from '@/hook/useTranslate';
+import translate from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue/es/table/interface";
 import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
 
 const t = translate("商品信息");
-
 
 const columns: Array<TableColumnData> = [
   { title: "index", dataIndex: "index", slotName: "index", width: 50 },
@@ -22,7 +21,10 @@ const columns: Array<TableColumnData> = [
   { title: "二维码", dataIndex: "qrcodeUrl" },
   { title: "计价单位", dataIndex: "salesUnit" },
   // { title: "创建时间", dataIndex: "createTime" },
+
+  //  Add this piece of code
   // { title: "扩展字段", dataIndex: "expands" },
+
   // { title: "ID", dataIndex: "goodsId" },
   {
     title: "操作",
@@ -33,11 +35,10 @@ const columns: Array<TableColumnData> = [
   },
 ];
 
-
 export const transferColumns = (): TransferItem[] => {
   return columns.map((e: any) => {
     return {
-      label:t.value[e.title] ,
+      label: t.value[e.title],
       value: e.dataIndex,
       disabled: false,
     };

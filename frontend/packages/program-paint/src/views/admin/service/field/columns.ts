@@ -1,7 +1,7 @@
 import { TableColumnData } from "@arco-design/web-vue";
 
 export const columns: Array<TableColumnData> = [
-  { title: "字段代码", dataIndex: "fieldCode" },
+  // { title: "字段代码", dataIndex: "fieldCode" },
   { title: "字段名", dataIndex: "fieldName" },
   { title: "店名", dataIndex: "storeName" },
   // { title: "类型", dataIndex: "type" },

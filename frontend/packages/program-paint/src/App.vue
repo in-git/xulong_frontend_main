@@ -25,4 +25,6 @@ const locales: any = {
 const locale = computed(() => {
   return locales[lang.local] || zhCN;
 });
+
+
 </script>

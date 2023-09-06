@@ -1,11 +1,11 @@
 <template>
   <div>
-    <a-modal v-model:visible="showFontModal" title="字体上传" width="600px">
+    <a-modal v-model:visible="showFontModal" :title="t['字体']" width="600px">
       <div>
-        <a-button size="mini" @click="upload">上传字体</a-button>
+        <a-button size="mini" @click="upload">{{tc['新增'] }}</a-button>
       </div>
       <a-divider />
-      <a-table :columns="columns" :data="tableData">
+      <a-table :columns="watchColumn" :data="tableData" table-layout-fixed>
         <template #optional="{ record }">
           <in-delete size="mini" @ok="del(record)"> 删除 </in-delete>
         </template>
@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import {  onMounted, ref } from "vue";
 import { showFontModal } from "./bus";
 import { columns } from "./columns";
 import { queryFont, font, deleteFont } from "@/api/service/font/font";
@@ -25,9 +25,12 @@ import { updateFile } from "@/api/service/utils";
 import { getResult } from "@/utils/form";
 import InDelete from "../../components/InDelete.vue";
 import { Message } from '@arco-design/web-vue';
+import translate, { useTranslateTable } from '@/hook/useTranslate';
 
+const watchColumn = useTranslateTable("字体", columns);
 const tableData = ref<Font[]>([]);
-
+const t = translate("字体")
+const tc = translate("公共模块")
 
 const getList = () => {
   queryFont().then((res) => {
@@ -45,7 +48,7 @@ const upload = async () => {
     name: file.name.split(".")[0],
     path,
   });
-  getResult(res, null, null);
+  getResult(res, getList, null);
 };
 
 const del = async (record: any) => {
