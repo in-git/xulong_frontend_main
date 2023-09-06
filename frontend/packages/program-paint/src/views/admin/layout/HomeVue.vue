@@ -45,8 +45,9 @@
       </a-layout>
     </a-layout>
   </a-layout>
+  <!-- 用户设置 -->
   <user-setting />
-
+  <UpdateExcel></UpdateExcel>
 </template>
 <script lang="ts" setup>
 import { IconCaretRight, IconCaretLeft } from "@arco-design/web-vue/es/icon";
@@ -64,7 +65,7 @@ import { setUserInfo } from "@/store/modules/user/utils";
 import UserSetting from "./user-setting/UserSetting.vue";
 import { getDetails } from "@/api/service/store/store";
 import { pageSetting } from "./bus";
-
+import UpdateExcel from "../function/excel/UpdateExcel.vue";
 
 const t = translate("菜单");
 const route = useRoute();
@@ -95,7 +96,6 @@ const getPageSetting = async () => {
   const result = await getDetails();
   if (!result.data) return;
   const { logo, title } = JSON.parse(result.data);
-
 
   pageSetting.value.logo = logo;
   pageSetting.value.title = title ?? "ESL";

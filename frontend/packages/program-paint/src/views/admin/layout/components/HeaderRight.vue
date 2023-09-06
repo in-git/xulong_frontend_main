@@ -1,10 +1,12 @@
 <template>
   <div class="flex gc-8 align-center">
+    <a-button size="mini" @click="showExcel=true">批量更新 </a-button>
     <a-button size="mini" @click="showFontModal=true">{{ tc['字体'] }}</a-button>
     <a-button size="mini" @click="audit.visiable = true" v-auth="userInfo">
       审核
     </a-button>
     <a-dropdown>
+
       <a-button size="mini">{{ t["主题"] }} <icon-caret-down /> </a-button>
       <template #content>
         <div style="width: 80px">
@@ -93,6 +95,7 @@ import { onMounted } from "vue";
 import Audit from "./Audit.vue";
 import FontVue from "../../function/font/Font.vue";
 import { showFontModal } from "../../function/font/bus";
+import { showExcel } from '../../function/excel/bus';
 
 const userInfo = getUserInfo();
 const router = useRouter();

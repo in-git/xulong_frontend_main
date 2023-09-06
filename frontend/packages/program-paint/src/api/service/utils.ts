@@ -120,7 +120,7 @@ export const delFromRedis = (keyword: RedisEnum) => {
 };
 
 // 批量绑定模板接口
-export async function fileTemplate(url: string, type?: string) {
+export async function fileTemplate(url: string, type?: number) {
   const res = await Axios.get(BASE_URL + url, {
     headers: {
       Authorization: "Bearer " + getToken(),

@@ -1,0 +1,148 @@
+<template>
+  <div class="update-excel flex-s flex" v-show="showExcel">
+    <div class="inner flex flex-col">
+      <div class="flex justify-between align-center">
+        <div>批量更新</div>
+        <a-button size="mini" shape="circle" @click="showExcel = false">
+          <IconClose />
+        </a-button>
+      </div>
+      <div class="flex-1">
+        <div class="flex gc-8 flex-s h-100 flex-wrap">
+          <div
+            class="gc-4 card flex flex-col"
+            v-for="item in list"
+            :key="item.title"
+            :class="{ active: item.type === current }"
+          >
+            <div class="flex gc-2">
+              <div>
+                <div class="text-16">{{ item.title }}</div>
+              </div>
+            </div>
+            <ADivider class="my-4" />
+            <div class="flex justify-between align-center h-100">
+              <a-link @click.stop="item.download">
+                <div class="text-666">下载模板 <IconDownload /></div>
+              </a-link>
+              <ADivider :direction="'vertical'" />
+              <a-link @click.stop="item.upload">
+                <div>更新 <IconUpload /></div>
+              </a-link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { fileTemplate, updateFile } from "@/api/service/utils";
+import { Message } from "@arco-design/web-vue";
+import { ref } from "vue";
+import { showExcel } from "./bus";
+
+import { IconFile } from "@arco-design/web-vue/es/icon";
+import { useUploadFile } from "@/utils/file";
+import { getResult } from "@/utils/form";
+
+type Types = {
+  title: string;
+  type: number;
+  download: any;
+  upload: any;
+  url: string;
+};
+const current = ref();
+const list: Types[] = [
+  {
+    title: "价签批量新增",
+    type: 0,
+    download() {
+      fileTemplate("/priceTag/priceTag/xlsx", 0);
+      Message.success("操作成功");
+    },
+    url: "/priceTag/priceTag/xlsx",
+    async upload() {
+      const file = await useUploadFile(".xls,.xlsx");
+      const result = await updateFile(file, "/priceTag/priceTag/xlsx", 0);
+      getResult(result.data, null, null);
+    },
+  },
+  {
+    title: "模板批量绑定",
+    type: 0,
+    download() {
+      fileTemplate("/priceTag/priceTag/xlsx", 1);
+      Message.success("操作成功");
+    },
+    url: "/priceTag/priceTag/xlsx",
+    async upload() {
+      const file = await useUploadFile(".xls,.xlsx");
+      const result = await updateFile(file, "/priceTag/priceTag/xlsx", 1);
+      getResult(result.data, null, null);
+    },
+  },
+  {
+    title: "商品批量添加",
+    type: 0,
+    download() {
+      fileTemplate("/goods/goods/xlsx", 0);
+      Message.success("操作成功");
+    },
+    url: "/goods/goods/xlsx",
+    async upload() {
+      const file = await useUploadFile(".xls,.xlsx");
+      const result = await updateFile(file, "/goods/goods/xlsx", 0);
+      getResult(result.data, null, null);
+    },
+  },
+  {
+    title: "商品批量改价",
+    type: 0,
+    download() {
+      fileTemplate("/goods/goods/xlsx", 1);
+      Message.success("操作成功");
+    },
+    url: "/goods/goods/xlsx",
+    async upload() {
+      const file = await useUploadFile(".xls,.xlsx");
+      const result = await updateFile(file, "/goods/goods/xlsx", 1);
+      getResult(result.data, null, null);
+    },
+  },
+];
+</script>
+
+<style lang="scss" scoped>
+.update-excel {
+  position: fixed;
+  background-color: #3333336b;
+  width: 100vw;
+  z-index: 100;
+  height: 100vh;
+
+  top: 0;
+  left: 0;
+  .inner {
+    width: 500px;
+    height: 360px;
+    background-color: white;
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  .card {
+    border: 1px solid #eee;
+    padding: 16px 12px;
+    border-radius: 8px;
+
+    width: 200px;
+    height: 120px;
+  }
+  .active {
+    border-color: #505251;
+    color: #505251;
+  }
+}
+</style>
