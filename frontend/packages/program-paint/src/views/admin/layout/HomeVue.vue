@@ -47,7 +47,7 @@
   </a-layout>
   <!-- 用户设置 -->
   <user-setting />
-  <UpdateExcel></UpdateExcel>
+  <!-- <UpdateExcel></UpdateExcel> -->
 </template>
 <script lang="ts" setup>
 import { IconCaretRight, IconCaretLeft } from "@arco-design/web-vue/es/icon";

@@ -15,9 +15,12 @@
             :key="item.title"
             :class="{ active: item.type === current }"
           >
-            <div class="flex gc-2">
+            <div class="flex gc-2 flex-col">
               <div>
                 <div class="text-16">{{ item.title }}</div>
+              </div>
+              <div class="text-12 text-999 my-2">
+                {{ item.desc }}
               </div>
             </div>
             <ADivider class="my-4" />
@@ -43,7 +46,6 @@ import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
 import { showExcel } from "./bus";
 
-import { IconFile } from "@arco-design/web-vue/es/icon";
 import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
 
@@ -52,12 +54,14 @@ type Types = {
   type: number;
   download: any;
   upload: any;
+  desc:string;
   url: string;
 };
 const current = ref();
 const list: Types[] = [
   {
     title: "价签批量新增",
+    desc:"当有许多标签需要录入系统",
     type: 0,
     download() {
       fileTemplate("/priceTag/priceTag/xlsx", 0);
@@ -71,8 +75,9 @@ const list: Types[] = [
     },
   },
   {
-    title: "模板批量绑定",
+    title: "价签批量绑定",
     type: 0,
+    desc:"同时绑定",
     download() {
       fileTemplate("/priceTag/priceTag/xlsx", 1);
       Message.success("操作成功");
@@ -87,6 +92,7 @@ const list: Types[] = [
   {
     title: "商品批量添加",
     type: 0,
+    desc:"",
     download() {
       fileTemplate("/goods/goods/xlsx", 0);
       Message.success("操作成功");
@@ -101,6 +107,7 @@ const list: Types[] = [
   {
     title: "商品批量改价",
     type: 0,
+    desc:"",
     download() {
       fileTemplate("/goods/goods/xlsx", 1);
       Message.success("操作成功");
