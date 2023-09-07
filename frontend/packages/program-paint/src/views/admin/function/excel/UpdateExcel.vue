@@ -1,8 +1,8 @@
 <template>
   <div class="update-excel flex-s flex" v-show="showExcel">
     <div class="inner flex flex-col">
-      <div class="flex justify-between align-center">
-        <div>批量更新</div>
+      <div class="flex justify-between align-center py-8">
+        <div class="text-666">批量更新</div>
         <a-button size="mini" shape="circle" @click="showExcel = false">
           <IconClose />
         </a-button>
@@ -79,7 +79,7 @@ const list: Types[] = [
   {
     title: "标签批量绑定",
     type: 0,
-    desc: "同时绑定商品,模板,标签",
+    desc: "同时绑定一批(商品,模板,标签)",
     download() {
       fileTemplate("/priceTag/priceTag/xlsx", 1);
       Message.success("操作成功");
@@ -94,7 +94,7 @@ const list: Types[] = [
   {
     title: "商品批量添加",
     type: 0,
-    desc: "当有许多商品需要录入系统",
+    desc: "把一批商品录入系统",
     download() {
       fileTemplate("/goods/goods/xlsx", 0);
       Message.success("操作成功");
@@ -109,7 +109,7 @@ const list: Types[] = [
   {
     title: "商品批量改价",
     type: 0,
-    desc: "大量修改商品价格",
+    desc: "修改一批商品价格",
     download() {
       fileTemplate("/goods/goods/xlsx", 1);
       Message.success("操作成功");

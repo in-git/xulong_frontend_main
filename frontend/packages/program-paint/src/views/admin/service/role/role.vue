@@ -4,8 +4,6 @@
       <a-button type="primary" size="mini" @click="newItem">
         {{ t["新增"] }}
       </a-button>
-
-      <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
     </div>
 
     <a-divider></a-divider>
@@ -146,6 +144,8 @@ const query = ref<IQueryParams>({
   pageSize: 20,
   total: 0,
   pageNum: 1,
+  orderByColumn: "create_time",
+  isAsc:"asc"
 });
 const treeSelectedKeys = ref<string[]>([]);
 const t = translate("角色管理");
@@ -202,7 +202,7 @@ const newItem = () => {
 };
 
 const getList = () => {
-  listRole().then((res: any) => {
+  listRole(query.value).then((res: any) => {
     tableData.value = res.data.map((e: any) => {
       if (e.i18n) {
         e.roleName = t.value[e.roleName];
