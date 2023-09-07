@@ -78,16 +78,18 @@ import { computed, onMounted, ref, watch } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns, transferColumns } from "./columns";
 import { getColumns } from "@/views/admin/utils/form";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
+import translate from "@/hook/useTranslate";
 import { getQueueStatus } from "@/data/system/status";
 import { getResult } from "@/utils/form";
 import { reissue } from "@/api/service/sendqueue/sendqueue";
 import { getQueueTableConfig } from "@/store/modules/form/form.utils";
+
 const { rowSelection, selectedKeys } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("下发队列");
 const tc = translate("公共模块");
 const tableConfig = getQueueTableConfig();
+
 const props = defineProps<{
   tagCode?: string;
 }>();

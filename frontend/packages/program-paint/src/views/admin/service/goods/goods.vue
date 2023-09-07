@@ -54,9 +54,9 @@
     <GlobalSearch
       v-model:keyword="query.keyword"
       @search="search"
-      :placeholder="t['请输入商品名称']"
       class="py-24"
       @reset="resetQuery"
+      :placeholder="`${t['商品名称']},${t['条形码']},${t['部门']}`"
     />
 
     <a-table
@@ -119,7 +119,6 @@
 
       <!-- Add this piece of code. -->
       <!-- <template #expands="{ record }"> {{ record }} </template> -->
-
     </a-table>
     <a-modal
       v-model:visible="form.modal"

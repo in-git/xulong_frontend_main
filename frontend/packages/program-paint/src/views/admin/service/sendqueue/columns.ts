@@ -43,10 +43,10 @@ export const columns: Array<TableColumnData> = [
     title: "错误",
     dataIndex: "err",
   },
-  {
-    title: "重试次数",
-    dataIndex: "retryTimes",
-  },
+  // {
+  //   title: "重试次数",
+  //   dataIndex: "retryTimes",
+  // },
   {
     title: "基站编码",
     dataIndex: "stationNum",

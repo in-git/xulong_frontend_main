@@ -12,10 +12,10 @@
           style="width: 140px;"
         ></a-input>
       </a-space>
-      <a-space class="flex justify-between" fill>
+      <!-- <a-space class="flex justify-between" fill>
         <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
         <ColorPicker v-model="stageConfig.backgroundColor"></ColorPicker>
-      </a-space>
+      </a-space> -->
       <a-space class="flex justify-between align-top" fill>
         <div class="text-12 text-999">{{ t["设备颜色"] }}</div>
         <list-horizontal
@@ -98,19 +98,16 @@
 <script setup lang="ts">
 import {
   propMode,
-  setChildCenter,
   setGhostHandle,
-  setPerfectScale,
   setStageSize,
   stageConfig,
 } from "@/data/bus/stage";
-import { colorList, deviceColorList } from "@/data/system/selection";
+import {  deviceColorList } from "@/data/system/selection";
 import { resolutionlist } from "@/views/paint/layout/init";
 import { watch } from "vue";
 import translate from "@/hook/useTranslate";
 import { shapeList } from "@/data/bus/shapes";
 import ListHorizontal from "@/views/paint/modules/components/list-horizontal/ListHorizontal.vue";
-import ColorPicker from "@/views/paint/modules/components/color-picker/ColorPicker.vue";
 const t = translate("模板模块");
 watch(stageConfig.value, () => {
   setGhostHandle(stageConfig.value.ghostHandle);

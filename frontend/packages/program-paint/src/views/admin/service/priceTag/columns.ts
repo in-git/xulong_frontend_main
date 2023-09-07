@@ -16,18 +16,8 @@ export const columns: Array<TableColumnData> = [
     width: 240,
     slotName: "tagCode",
   },
-  {
-    title: "是否更新",
-    dataIndex: "upgraded",
-    width: 120,
-    slotName: "upgraded",
-  },
-  {
-    title: "摄氏温度",
-    dataIndex: "centigrade",
-    slotName: "centigrade",
-    width: 120,
-  },
+
+
   { title: "店名", dataIndex: "storeName" },
   {
     title: "价签状态",
@@ -96,7 +86,7 @@ export const columns: Array<TableColumnData> = [
   { title: "区域", dataIndex: "location", slotName: "location" },
 
   // { title: "价签ID", dataIndex: "tagId" },
-  { title: "固件版本", dataIndex: "fwVersion" },
+
   // { title: "剩余电量", dataIndex: "power" },
   { title: "基站名称", dataIndex: "stationName" },
   // { title: "最后在线时间", dataIndex: "lastOnlineTime" },
@@ -111,6 +101,19 @@ export const columns: Array<TableColumnData> = [
   { title: "模板名称", dataIndex: "templateName", width: 160 },
   // { title: "速率", dataIndex: "rate" },
   // { title: "最近更新时间", dataIndex: "lastUpdateTime" },
+  {
+    title: "摄氏温度",
+    dataIndex: "centigrade",
+    slotName: "centigrade",
+    width: 120,
+  },
+  {
+    title: "升级状态",
+    dataIndex: "upgraded",
+    width: 120,
+    slotName: "upgraded",
+  },
+  { title: "固件版本", dataIndex: "fwVersion" },
   {
     title: "操作",
     dataIndex: "optional",

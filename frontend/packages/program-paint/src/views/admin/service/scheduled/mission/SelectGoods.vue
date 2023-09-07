@@ -5,7 +5,6 @@
       <a-input-search
         style="width: 200px"
         size="mini"
-        :placeholder="t['请输入商品名称']"
         v-model="goodsQuery.goodsName"
         @search="search"
         @keydown.enter="search"

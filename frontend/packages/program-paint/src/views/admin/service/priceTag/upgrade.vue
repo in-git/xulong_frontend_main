@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-nowrap">
     <a-dropdown :popup-max-height="false">
-      <a-button size="mini">{{ t["硬件"] }} <icon-down /></a-button>
+      <a-button size="mini" v-auth="userInfo">{{ t["硬件"] }} <icon-down /></a-button>
       <template #content>
         <a-doption
           :disabled="selectedKeys.length == 0"
@@ -84,12 +84,13 @@ import { light, listFw, upgradeVersion } from "@/api/service/priceTag/priceTag";
 import { updateFile } from "@/api/service/utils";
 import { lightColor } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
+import { getUserInfo } from '@/store/modules/user/utils';
 import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
 import { SelectOption } from "@arco-design/web-vue";
 import { ref } from "vue";
 const t = translate("价签管理");
-
+const userInfo = getUserInfo()
 const lightConfig = ref({
   times: 1,
   color: "0",

@@ -36,6 +36,7 @@
         :mask-closable="false"
         :hide-cancel="true"
         :closable="false"
+        width="400px"
       >
         <NewTemplate></NewTemplate>
       </a-modal>

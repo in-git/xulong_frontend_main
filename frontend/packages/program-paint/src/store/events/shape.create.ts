@@ -31,9 +31,12 @@ export const createShape = (config: IShapeProps) => {
 /* 创建文本类型 */
 export const createText = () => {
   var textConfig = new TextShape();
-  var rect = getTextDomRect(textConfig);
-  textConfig.w = Math.round(rect.width);
-  textConfig.h = Math.round(rect.height);
+
+  textConfig.w=80;
+  textConfig.h=30
+  // var rect = getTextDomRect(textConfig);
+  // textConfig.w = Math.round(rect.width);
+  // textConfig.h = Math.round(rect.height);
   textConfig.text = "text";
   createShape(textConfig);
 };

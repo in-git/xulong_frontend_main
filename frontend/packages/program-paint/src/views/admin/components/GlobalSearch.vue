@@ -37,7 +37,7 @@ const emit = defineEmits([
 const keyword = ref();
 const props = defineProps<{
   keyword: any;
-  placeholder: string;
+  placeholder?: string;
 }>();
 const reset = () => {
   emit("reset");
