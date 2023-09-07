@@ -203,6 +203,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 升级版本
      */
+    @FieldExecuteAttr(value = 1)
     @ExcelProperty("升级版本")
     private String fwTarget;
 

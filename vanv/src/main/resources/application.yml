@@ -278,3 +278,5 @@ languages:
       iso: th
     - name: Mongol
       iso: mn
+    - name: Vietnamese
+      iso: vn
