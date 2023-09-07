@@ -27,7 +27,6 @@ import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -182,9 +181,9 @@ public class HomeServiceImpl implements HomeService {
     public boolean parseI18n(InputStream in) {
         if (in == null) return false;
         // 标准映射名
-        Map<String, String> iso = languageISO.getISOList();
+        final Map<String, String> iso = languageISO.getISOList();
         // 标记存储标准名的index
-        Map<Integer, String> isoIndex = new HashMap<>();
+        Map<Integer, String> i18n = new HashMap<>();
         // 存储结果
         Map<String, Map<String, Map<String, String>>> res = new HashMap<>();
         // 语言映射
@@ -193,131 +192,77 @@ public class HomeServiceImpl implements HomeService {
         byte[] bytes = in.readAllBytes();
 
         String preURL = VanvConfig.getHttpPre();
-        log.info("mLang: {}", mLang);
-
         EasyExcel.read(new ByteArrayInputStream(bytes)).registerReadListener(new AnalysisEventListener<Map<Integer, String>>() {
             @Override
             public void invoke(Map<Integer, String> t, AnalysisContext context) {
+                String sheetName = context.readSheetHolder().getSheetName();
 
+                for (Map.Entry<Integer, String> entry : i18n.entrySet()) {
+                    Map<String, Map<String, String>> module;
+                    if (!res.containsKey(entry.getValue())) {
+                        module = new HashMap<>();
+                    } else {
+                        module = res.get(entry.getValue());
+                    }
+
+                    Map<String, String> kv = module.containsKey(sheetName) ? module.get(sheetName) : new HashMap<>();
+                    int i = entry.getKey();
+                    for (Map.Entry<Integer, String> tEntry : t.entrySet()) {
+                        if (null == tEntry.getValue() || tEntry.getValue().length() == 0) break;
+                        kv.put(t.get(0), t.get(i));
+                    }
+                    module.put(sheetName, kv);
+                }
             }
 
             @Override
-            public void doAfterAllAnalysed(AnalysisContext analysisContext) {
+            public void doAfterAllAnalysed(AnalysisContext context) {
 
             }
 
             @Override
             public void invokeHeadMap(Map<Integer, String> t, AnalysisContext context) {
-                for (Map.Entry<Integer, String> entry : t.entrySet()) {
-                    if (null == entry.getValue()) return;
+                if (!i18n.isEmpty()) return;
 
+                int index = 0;
+                for (Map.Entry<Integer, String> entry : t.entrySet()) {
+                    if (null == entry.getValue() || entry.getValue().length() == 0) return;
+                    String lang = "lg_" + index;
+                    String value = entry.getValue();
+                    if (iso.containsKey(entry.getValue())) {
+                        lang = iso.get(entry.getValue());
+                    }
+                    i18n.put(index, lang);
+                    // 每种语言一个模块集合
+                    res.put(lang, new HashMap<>());
+
+                    Map<String, String> tMap = new HashMap<>();
+                    tMap.put("key", lang);
+                    tMap.put("value", value);
+                    tMap.put("resource", String.format("%s/%s/%s.json", preURL, Constants.LANGUAGE_MAP_NAME, lang));
+
+                    mLang.add(tMap);
+
+                    index++;
                 }
             }
         }).doReadAll();
 
+        String dir = VanvConfig.getLanguagePath();
+        BufferedOutputStream out;
+        for (Map.Entry<String, Map<String, Map<String, String>>> entry : res.entrySet()) {
+            out = new BufferedOutputStream(Files.newOutputStream(FileUtils.touchFile(dir, entry.getKey(), "json").toPath()));
+            out.write(JSON.toJSONBytes(entry.getValue(), SerializerFeature.PrettyFormat));
+            out.close();
+        }
+        out = new BufferedOutputStream(Files.newOutputStream(FileUtils.touchFile(dir, Constants.LANGUAGE_MAP_NAME, "json").toPath()));
+        // 语言文件版本
+        Map<String, Object> obj = new HashMap<>();
+        obj.put("version", System.currentTimeMillis());
+        obj.put("data", mLang);
+
+        out.write(JSON.toJSONBytes(obj, SerializerFeature.WriteMapNullValue, SerializerFeature.WriteNullStringAsEmpty));
+        out.close();
         return true;
-    }
-
-    /**
-     * @param in 文件
-     */
-    @SneakyThrows
-    @Override
-    public List<Map<String, String>> parseLanguage(InputStream in) {
-        if (in == null) return null;
-        // 标准映射名
-        Map<String, String> iso = languageISO.getISOList();
-        // 标记存储标准名的index
-        Map<Integer, String> isoIndex = new HashMap<>();
-        // 存储结果
-        Map<String, Map<String, Map<String, String>>> res = new HashMap<>();
-        // 语言映射
-        List<Map<String, String>> mLang = new ArrayList<>();
-        // 字节数据
-        byte[] bytes = in.readAllBytes();
-
-        String preURL = VanvConfig.getHttpPre();
-        EasyExcel.read(new ByteArrayInputStream(bytes)).sheet(0).registerReadListener(new AnalysisEventListener<Map<Integer, String>>() {
-            @Override
-            public void invoke(Map<Integer, String> t, AnalysisContext context) {
-                // 共列
-                int size = t.size();
-                // 从中文开始读取
-                for (int i = 1; i < size; i++) {
-                    // 以列作为键名
-                    String column;
-                    if (isoIndex.containsKey(i)) {
-                        column = isoIndex.get(i);
-                    } else {
-                        column = String.format("lg_%d", i + 1);
-                    }
-                    // 空列
-                    if (!res.containsKey(column)) continue;
-                    // 语言所在的key
-                    Map<String, Map<String, String>> lang = res.get(column);
-                    // 读取所在模块(第一列)
-                    String module = t.get(0);
-                    // 语言中的模块
-                    Map<String, String> mModule;
-                    if (lang.containsKey(module)) {
-                        mModule = lang.get(module);
-                    } else {
-                        mModule = new HashMap<>();
-                        lang.put(module, mModule);
-                    }
-                    // 中文做key
-                    mModule.put(t.get(1), t.get(i));
-                }
-            }
-
-            @SneakyThrows
-            @Override
-            public void doAfterAllAnalysed(AnalysisContext analysisContext) {
-                String dir = VanvConfig.getLanguagePath();
-                BufferedOutputStream out;
-                for (Map.Entry<String, Map<String, Map<String, String>>> entry : res.entrySet()) {
-                    out = new BufferedOutputStream(Files.newOutputStream(FileUtils.touchFile(dir, entry.getKey(), "json").toPath()));
-                    out.write(JSON.toJSONBytes(entry.getValue(), SerializerFeature.PrettyFormat));
-                    out.close();
-                }
-                out = new BufferedOutputStream(Files.newOutputStream(FileUtils.touchFile(dir, Constants.LANGUAGE_MAP_NAME, "json").toPath()));
-                // 语言文件版本
-                Map<String, Object> obj = new HashMap<>();
-                obj.put("version", System.currentTimeMillis());
-                obj.put("data", mLang);
-
-                out.write(JSON.toJSONBytes(obj, SerializerFeature.WriteMapNullValue, SerializerFeature.WriteNullStringAsEmpty));
-                out.close();
-            }
-
-            @Override
-            public void invokeHeadMap(Map<Integer, String> t, AnalysisContext context) {
-                // 处理表头
-                for (int i = 1; i < t.size(); i++) {
-
-                    if (StringUtils.isNotBlank(t.get(i))) {
-                        String column;
-                        String key = t.get(i);
-                        // 使用标准名或生成的名
-                        if (iso.containsKey(key) || iso.containsKey(key.toLowerCase())) {
-                            column = iso.get(key);
-                        } else {
-                            column = String.format("lg_%d", i + 1);
-                        }
-                        isoIndex.put(i, column);
-                        Map<String, String> tMap = new HashMap<>();
-                        tMap.put("key", column);
-                        tMap.put("value", t.get(i));
-                        tMap.put("resource", String.format("%s/%s/%s.json", preURL, Constants.LANGUAGE_MAP_NAME, column));
-
-                        mLang.add(tMap);
-                        res.put(column, new HashMap<>());
-                    }
-                }
-            }
-        }).doReadSync();
-        // 存储翻译文件
-        FileUtils.writeFile(VanvConfig.getDownloadPath(), "NEW_LANGUAGE_FILE", "xlsx", bytes);
-        return mLang;
     }
 }

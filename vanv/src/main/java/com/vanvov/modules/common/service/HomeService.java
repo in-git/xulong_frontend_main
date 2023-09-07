@@ -1,7 +1,6 @@
 package com.vanvov.modules.common.service;
 
 import java.io.InputStream;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -24,11 +23,4 @@ public interface HomeService {
      * @param in 文件
      */
     boolean parseI18n(InputStream in);
-
-    /**
-     * 映射语言文本
-     *
-     * @param in 文件
-     */
-    List<Map<String, String>> parseLanguage(InputStream in);
 }

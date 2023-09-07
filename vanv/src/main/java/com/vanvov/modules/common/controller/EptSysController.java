@@ -75,7 +75,7 @@ public class EptSysController {
     @SuccessHandle
     @PostMapping("language")
     public Object language(@NotNull(message = "upload.unselect.file") @RequestParam("file") MultipartFile file) throws IOException {
-        return homeService.parseLanguage(file.getInputStream());
+        return homeService.parseI18n(file.getInputStream());
     }
 
     /**

@@ -48,6 +48,7 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * @author vanv
@@ -146,15 +147,15 @@ public class EptGoodsController {
             throw new CustomI18nException();
         }
         if (vo.getExpands() != null) {
-            List<EptGoodsExpand> expands = vo.getExpands().stream().map(t -> {
+            Stream<EptGoodsExpand> stream = vo.getExpands().stream().map(t -> {
                 t.setGoodsId(vo.getGoodsId());
                 EptGoodsExpand expand = new EptGoodsExpand();
                 CglibBeanCopierUtils.copyProperties(t, expand);
                 return expand;
-            }).collect(Collectors.toList());
+            });
+            List<EptGoodsExpand> expands = iEptGoodsService.mExpands(stream);
             iEptGoodsExpandService.saveBatch(expands);
         }
-
         return vo;
     }
 
@@ -172,12 +173,13 @@ public class EptGoodsController {
         }
         iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, vo.getGoodsId()));
         if (vo.getExpands() != null) {
-            List<EptGoodsExpand> expands = vo.getExpands().stream().map(t -> {
+            Stream<EptGoodsExpand> stream = vo.getExpands().stream().map(t -> {
                 t.setGoodsId(vo.getGoodsId());
                 EptGoodsExpand expand = new EptGoodsExpand();
                 CglibBeanCopierUtils.copyProperties(t, expand);
                 return expand;
-            }).collect(Collectors.toList());
+            });
+            List<EptGoodsExpand> expands = iEptGoodsService.mExpands(stream);
             iEptGoodsExpandService.saveBatch(expands);
         }
         // 下发关联的价签

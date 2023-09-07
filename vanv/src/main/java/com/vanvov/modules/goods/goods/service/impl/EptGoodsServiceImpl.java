@@ -35,6 +35,7 @@ import java.io.IOException;
 import java.util.*;
 import java.util.function.BiFunction;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * @author vanv
@@ -89,14 +90,15 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
         LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().eq(EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0").eq(EptGoodsField::getDeptId, obj.getDeptId());
         List<EptGoodsField> list = iEptGoodsFieldService.list(wrapper);
-        goods.setExpands(list.stream().map(t -> {
+        Stream<EptGoodsExpandVo> stream = list.stream().map(t -> {
             EptGoodsExpandVo vo = new EptGoodsExpandVo();
             CglibBeanCopierUtils.copyProperties(t, vo);
             if (mExpand.containsKey(t.getFieldId())) {
                 CglibBeanCopierUtils.copyProperties(mExpand.get(t.getFieldId()), vo);
             }
             return vo;
-        }).collect(Collectors.toList()));
+        });
+        goods.setExpands(stream.collect(Collectors.toList()));
 
         return goods;
     }
@@ -252,6 +254,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                     continue;
                 }
                 List<EptGoodsExpand> expands = map2GoodsExpand(goods.getGoodsId(), t, mFields);
+                expands = mExpands(expands.stream());
                 count++;
                 tags.addAll(iModuleService.relationTagList(EptPriceTag::getGoodsId, goods.getGoodsId()).stream().map(EptPriceTag::getTagId).filter(Objects::nonNull).collect(Collectors.toList()));
                 // 删除原有的扩展字段
@@ -285,6 +288,14 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         });
     }
 
+    @Override
+    public List<EptGoodsExpand> mExpands(Stream<EptGoodsExpand> stream) {
+        return stream.filter(t -> Objects.nonNull(t.getGoodsId()))
+                .filter(t -> Objects.nonNull(t.getFieldId()))
+                .filter(t -> StringUtils.isNotBlank(t.getValue()))
+                .distinct().collect(Collectors.toList());
+    }
+
     @GenParamValue
     @Override
     public Map<String, Object> saasGoodsList(EptGoodsVo vo, List<EptGoodsVo> list) {
@@ -308,6 +319,10 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
             EptGoods eptGoods = CglibBeanCopierUtils.copyProperties(t, EptGoods.class);
             eptGoods.setDeptId(vo.getDeptId());
+
+            Long goodsId = eptGoods.getGoodsId();
+            // 删除原有的扩展字段
+            iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goodsId));
             try {
                 if (!save(eptGoods)) {
                     strings.add(t.getGoodsName() + ": insert error");
@@ -315,34 +330,33 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 }
                 voList.add(CglibBeanCopierUtils.copyProperties(eptGoods, EptGoodsVo.class));
                 if (t.getExpands() != null) {
-                    Long goodsId = eptGoods.getGoodsId();
-                    List<EptGoodsExpand> mExpands = t.getExpands().stream().map(t1 -> {
-                        EptGoodsExpand expand = new EptGoodsExpand();
-                        expand.setGoodsId(goodsId);
-                        expand.setFieldId(t1.getFieldId());
-                        expand.setValue(t1.getValue());
-                        return expand;
-                    }).collect(Collectors.toList());
-                    iEptGoodsExpandService.saveBatch(mExpands);
+                    try {
+                        Stream<EptGoodsExpand> stream = t.getExpands().stream().map(t1 -> {
+                            EptGoodsExpand expand = new EptGoodsExpand();
+                            expand.setGoodsId(goodsId);
+                            expand.setFieldId(t1.getFieldId());
+                            expand.setValue(t1.getValue());
+                            return expand;
+                        });
+                        iEptGoodsExpandService.saveBatch(mExpands(stream));
+                    } catch (Exception ignored) {
+                    }
                 } else if (StringUtils.isNotBlank(t.getExtendParams())) {
                     // 查询扩展字段
                     Map<String, Long> mFields = iEptGoodsFieldService.lambdaQuery().eq(EptGoodsField::getDeptId, eptGoods.getDeptId()).list().stream().collect(Collectors.toMap(EptGoodsField::getFieldCode, EptGoodsField::getFieldId, (v1, v2) -> v1));
                     if (mFields.size() == 0) continue;
 
-                    Long goodsId = eptGoods.getGoodsId();
-                    // 删除原有的扩展字段
-                    iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goodsId));
                     try {
                         Map<String, String> mHash = JSON.parseObject(t.getExtendParams(), new TypeReference<>() {
                         });
-                        List<EptGoodsExpand> mExpands = mHash.entrySet().stream().map(tt -> {
+                        Stream<EptGoodsExpand> stream = mHash.entrySet().stream().map(tt -> {
                             EptGoodsExpand expand = new EptGoodsExpand();
                             expand.setGoodsId(goodsId);
                             expand.setFieldId(mFields.get(tt.getKey()));
                             expand.setValue(tt.getValue());
                             return expand;
-                        }).collect(Collectors.toList());
-                        iEptGoodsExpandService.saveBatch(mExpands);
+                        });
+                        iEptGoodsExpandService.saveBatch(mExpands(stream));
                     } catch (Exception ignored) {
                     }
                 }

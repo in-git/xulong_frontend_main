@@ -240,7 +240,7 @@ public class EptStationController {
         GwUpdate upgrade = new GwUpdate();
         upgrade.setStationNum(num);
         upgrade.setBinUrl(object.getUri());
-        object.setType(object.getType());
+        upgrade.setUpgradeTarget(Byte.parseByte(object.getType()));
         log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, SerializerFeature.NotWriteDefaultValue));
         if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, SerializerFeature.NotWriteDefaultValue))) {
             return upgrade;

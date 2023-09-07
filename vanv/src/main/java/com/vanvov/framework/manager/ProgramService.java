@@ -45,7 +45,7 @@ public class ProgramService implements CommandLineRunner {
         // 翻译文件不存在则初始化
         File file = new File(VanvConfig.getLanguagePath() + "/language.json");
         if (!file.isFile() || !file.exists()) {
-            homeService.parseLanguage(new ClassPathResource("NEW_LANGUAGE_FILE.xlsx").getInputStream());
+            homeService.parseI18n(new ClassPathResource("NEW_LANGUAGE_FILE.xlsx").getInputStream());
         }
     }
 

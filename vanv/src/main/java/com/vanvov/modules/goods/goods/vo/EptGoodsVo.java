@@ -6,6 +6,7 @@ import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.ContentStyle;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
@@ -134,6 +135,21 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
     private Date createTime;
 
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty(value = "更新时间", converter = CustomDateConverter.class)
+    @JsonIgnore
+    private Date updateTime;
+
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private Long lastUpdate;
+
+    /**
+     * 最近操作时间
+     */
+    public Long getLastUpdate() {
+        return null == updateTime ? (null == createTime ? 0L : createTime.getTime()) : updateTime.getTime();
+    }
 
     @ExcelIgnore
     private List<EptGoodsExpandVo> expands;

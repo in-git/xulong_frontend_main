@@ -1,6 +1,7 @@
 package com.vanvov.modules.goods.goods.service;
 
 import com.vanvov.modules.common.service.ICommonService;
+import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.system.domain.SysUser;
@@ -8,6 +9,7 @@ import com.vanvov.system.domain.SysUser;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 /**
  * @author vanv
@@ -34,6 +36,11 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
      * @param bytes   表格数据
      */
     String goodsUpdate(SysUser sysUser, byte[] bytes) throws IOException;
+
+    /**
+     * 扩展校验去重
+     */
+    List<EptGoodsExpand> mExpands(Stream<EptGoodsExpand> stream);
 
     /**
      * saas批量新增
