@@ -54,6 +54,8 @@ export const downloadArray = [
     type: 1,
   },
 ];
+/* 0：批量新增标签&上传 */
+/* 1：批量绑定标签&上传 */
 export const uploadArray = [
   {
     text: t.value["批量新增"],

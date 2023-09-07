@@ -64,13 +64,16 @@ const uploadURL = `/v2/sys/api/upload`;
 export function updateFile(
   file: File,
   url: string = uploadURL,
-  type?: number | string
+  type?:  string
 ): Promise<AxiosResponse<IResponse<any>>> {
   var formData = new FormData();
   formData.append("file", file);
+
   if (type) {
     formData.append("type", type.toString());
   }
+  console.log(formData.get('type'));
+
 
   return Axios.post(BASE_URL + url, formData, {
     headers: {

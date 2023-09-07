@@ -19,7 +19,7 @@
               <div>
                 <div class="text-16">{{ item.title }}</div>
               </div>
-              <div class="text-12 text-999 my-2">
+              <div class="text-12 text-999 my-4">
                 {{ item.desc }}
               </div>
             </div>
@@ -54,14 +54,14 @@ type Types = {
   type: number;
   download: any;
   upload: any;
-  desc:string;
+  desc: string;
   url: string;
 };
 const current = ref();
 const list: Types[] = [
   {
-    title: "价签批量新增",
-    desc:"当有许多标签需要录入系统",
+    title: "标签批量新增",
+    desc: "当有许多标签需要录入系统",
     type: 0,
     download() {
       fileTemplate("/priceTag/priceTag/xlsx", 0);
@@ -70,14 +70,16 @@ const list: Types[] = [
     url: "/priceTag/priceTag/xlsx",
     async upload() {
       const file = await useUploadFile(".xls,.xlsx");
-      const result = await updateFile(file, "/priceTag/priceTag/xlsx", 0);
+      const result = await updateFile(file, "/priceTag/priceTag/xlsx", '0');
+      console.log(result.data);
+
       getResult(result.data, null, null);
     },
   },
   {
-    title: "价签批量绑定",
+    title: "标签批量绑定",
     type: 0,
-    desc:"同时绑定",
+    desc: "同时绑定商品,模板,标签",
     download() {
       fileTemplate("/priceTag/priceTag/xlsx", 1);
       Message.success("操作成功");
@@ -85,14 +87,14 @@ const list: Types[] = [
     url: "/priceTag/priceTag/xlsx",
     async upload() {
       const file = await useUploadFile(".xls,.xlsx");
-      const result = await updateFile(file, "/priceTag/priceTag/xlsx", 1);
+      const result = await updateFile(file, "/priceTag/priceTag/xlsx", "1");
       getResult(result.data, null, null);
     },
   },
   {
     title: "商品批量添加",
     type: 0,
-    desc:"",
+    desc: "当有许多商品需要录入系统",
     download() {
       fileTemplate("/goods/goods/xlsx", 0);
       Message.success("操作成功");
@@ -100,14 +102,14 @@ const list: Types[] = [
     url: "/goods/goods/xlsx",
     async upload() {
       const file = await useUploadFile(".xls,.xlsx");
-      const result = await updateFile(file, "/goods/goods/xlsx", 0);
+      const result = await updateFile(file, "/goods/goods/xlsx", '0');
       getResult(result.data, null, null);
     },
   },
   {
     title: "商品批量改价",
     type: 0,
-    desc:"",
+    desc: "大量修改商品价格",
     download() {
       fileTemplate("/goods/goods/xlsx", 1);
       Message.success("操作成功");
@@ -115,7 +117,7 @@ const list: Types[] = [
     url: "/goods/goods/xlsx",
     async upload() {
       const file = await useUploadFile(".xls,.xlsx");
-      const result = await updateFile(file, "/goods/goods/xlsx", 1);
+      const result = await updateFile(file, "/goods/goods/xlsx", '1');
       getResult(result.data, null, null);
     },
   },
