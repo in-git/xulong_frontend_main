@@ -50,7 +50,12 @@
 <script setup lang="ts">
 import { getUserProfile, login } from "@/api/service/user";
 import { setLang } from "@/i18n";
-import { clearToken, setToken, setUserInfo } from "@/store/modules/user/utils";
+import {
+  clearToken,
+  getToken,
+  setToken,
+  setUserInfo,
+} from "@/store/modules/user/utils";
 import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
 import { onMounted } from "vue";
@@ -110,21 +115,19 @@ const gotoHome = () => {
 
 onMounted(async () => {
   const token = route.query.token as string;
-
+  if (getToken()) {
+    gotoHome();
+    return;
+  }
   if (!token) return;
   if (token.length > 0) {
-
     setToken(token);
     const userInfo = await getUserProfile();
     setUserInfo(userInfo.data.user);
     setLang(userInfo.data.user.lang);
     gotoHome();
+    return;
   }
-
-  // if (getToken()) {
-  //   gotoHome();
-  //   return;
-  // }
 });
 let formState = ref<FormState>({
   username: "",
