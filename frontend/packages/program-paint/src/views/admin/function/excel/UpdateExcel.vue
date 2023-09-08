@@ -61,7 +61,7 @@ const current = ref();
 const list: Types[] = [
   {
     title: "标签批量新增",
-    desc: "当有许多标签需要录入系统",
+    desc: "录入一批标签到系统",
     type: 0,
     download() {
       fileTemplate("/priceTag/priceTag/xlsx", 0);
@@ -79,7 +79,7 @@ const list: Types[] = [
   {
     title: "标签批量绑定",
     type: 0,
-    desc: "同时绑定一批(商品,模板,标签)",
+    desc: "同时绑定一批(商品,模板,标签),且更新标签",
     download() {
       fileTemplate("/priceTag/priceTag/xlsx", 1);
       Message.success("操作成功");
@@ -94,7 +94,7 @@ const list: Types[] = [
   {
     title: "商品批量添加",
     type: 0,
-    desc: "把一批商品录入系统",
+    desc: "录入一批商品到系统",
     download() {
       fileTemplate("/goods/goods/xlsx", 0);
       Message.success("操作成功");
@@ -109,7 +109,7 @@ const list: Types[] = [
   {
     title: "商品批量改价",
     type: 0,
-    desc: "修改一批商品价格",
+    desc: "修改一批商品价格,且更新标签",
     download() {
       fileTemplate("/goods/goods/xlsx", 1);
       Message.success("操作成功");

@@ -50,22 +50,18 @@
 <script setup lang="ts">
 import { getUserProfile, login } from "@/api/service/user";
 import { setLang } from "@/i18n";
-import {
-  clearToken,
-  getToken,
-  setToken,
-  setUserInfo,
-} from "@/store/modules/user/utils";
+import { clearToken, setToken, setUserInfo } from "@/store/modules/user/utils";
 import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
 import { onMounted } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 
 interface FormState {
   username: string;
   password: string;
   remember: boolean;
 }
+
 const mode = import.meta.env.MODE;
 
 const lang = ref({
@@ -74,28 +70,62 @@ const lang = ref({
   username: "用户名",
   password: "密码",
 });
+
 const zh = {
   logo: "ESL管理系统",
   login: "登陆",
   username: "用户名",
   password: "密码",
 };
+
 const eng = {
   logo: "ESL Management System",
   login: "Login",
   username: "Username",
   password: "Password",
 };
+
 if (mode === "eng") {
   lang.value = eng;
 } else {
   lang.value = zh;
 }
 
+var router = useRouter();
+const route = useRoute();
 const loading = ref(false);
 const isProduction = import.meta.env.VITE_APP_MODE === "development";
+/**
+ * 注释: 去首页
+ *
+ * */
+const gotoHome = () => {
+  router.push({
+    path: "/home",
+    query: {
+      module: "home",
+    },
+  });
+};
 
-var router = useRouter();
+onMounted(async () => {
+  const token = route.query.token as string;
+
+  if (!token) return;
+  if (token.length > 0) {
+
+    setToken(token);
+    const userInfo = await getUserProfile();
+    setUserInfo(userInfo.data.user);
+    setLang(userInfo.data.user.lang);
+    gotoHome();
+  }
+
+  // if (getToken()) {
+  //   gotoHome();
+  //   return;
+  // }
+});
 let formState = ref<FormState>({
   username: "",
   password: "",
@@ -141,29 +171,10 @@ const onFinish = async (val: any) => {
     loading.value = false;
   }
 };
-/**
- * 注释: 去首页
- *
- * */
-const gotoHome = () => {
-  router.push({
-    path: "/home",
-    query: {
-      module: "home",
-    },
-  });
-};
+
 const onFinishFailed = (errorInfo: any) => {
   Message.warning("登陆失败");
 };
-onMounted(() => {
-  const token = getToken();
-  if (token) {
-    gotoHome();
-    return;
-  }
-  clearToken();
-});
 </script>
 
 <style lang="scss" scoped>

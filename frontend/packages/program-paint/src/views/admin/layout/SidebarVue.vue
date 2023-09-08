@@ -54,6 +54,7 @@ import { getRouters } from "@/api/service/system/menu";
 import { navItem } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
+import { deleteUserInfo } from '@/store/modules/user/utils';
 import { computed, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { pageSetting } from "./bus";
@@ -74,6 +75,13 @@ const menuList = ref([] as Array<any>);
 
 onMounted(() => {
   getRouters().then((res) => {
+    if (!res) {
+      console.log(res);
+      deleteUserInfo();
+      router.push("/");
+      localStorage.setItem("lang", "");
+      return;
+    }
     if (res.code === 200) {
       menuList.value = res.data;
     }

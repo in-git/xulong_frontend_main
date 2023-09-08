@@ -5,7 +5,6 @@ import {
   getToken,
 } from "@/store/modules/user/utils";
 import axios, { AxiosInstance } from "axios";
-import { setHttpWarning } from "@/plugins/http-warning";
 import { showLogin } from "@/views/paint/layout/bus";
 import { Message } from "@arco-design/web-vue";
 
@@ -23,8 +22,9 @@ export class Interceptors {
     // 请求接口拦截器
     this.instance.interceptors.request.use(
       (config) => {
-        if (getToken()) {
-          config.headers.set("Authorization", "Bearer " + getToken());
+        const token = getToken();
+        if (token) {
+          config.headers.set("Authorization", "Bearer " + token);
           config.headers.set(
             "timeZone",
             Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -46,15 +46,11 @@ export class Interceptors {
           showLogin.value = true;
           deleteUserInfo();
           Message.warning(res.msg);
-          window.location.href = "/";
+          // window.location.href = "/";
           return Promise.resolve(res);
         }
         /* 处理参数错误 */
         if (res.code === 500) {
-          let report = {
-            请求URL: response.config.url,
-            消息: res.msg,
-          };
           Message.warning(res.msg);
           // setHttpWarning("请求错误", report);
         }
@@ -76,6 +72,8 @@ export class Interceptors {
         }
       },
       (error) => {
+        console.log(error);
+
         if (error.message === "Network Error") {
           // clearToken()
           // window.location.href = "/";
@@ -85,9 +83,9 @@ export class Interceptors {
         if (error && error.response && error.response.status) {
           code = error.response.status;
           // 登陆过期
-          if (code === 401 || code === -3) {
-            deleteUserInfo();
-            window.location.href = "/";
+          if (code === 401 || code === 403) {
+            // deleteUserInfo();
+            // window.location.href = "/";
           }
         } else {
           // let report = {

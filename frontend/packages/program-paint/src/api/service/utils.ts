@@ -77,8 +77,7 @@ export function updateFile(
 
   return Axios.post(BASE_URL + url, formData, {
     headers: {
-      Authorization: "Bearer " + getToken(),
-      ContentType: "multipart/form-data",
+      Authorization: getToken(),
     },
   });
 }
