@@ -10,6 +10,7 @@ import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.common.utils.ip.AddressUtils;
 import com.vanvov.common.utils.paint.FontFile;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
@@ -304,7 +305,11 @@ public class EptSysController {
     @GetMapping("redirect")
     public Object redirect() {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-        return "http://sunlux.cn/#/login?token=" + tokenService.createToken(loginUser);
+        // 是否局域网运行
+        boolean ipv4 = "false".equals(System.getProperty("ipv4", "false"));
+        // 获取IP
+        String domain = System.getProperty("domain", ipv4 ? AddressUtils.getHostIp() : AddressUtils.getHostIPv4());
+        return "http://" + domain + "/#/?token=" + tokenService.createToken(loginUser);
     }
 
     /**
