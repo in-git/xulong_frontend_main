@@ -100,6 +100,7 @@ CREATE TABLE `ept_goods` (
   `qrcode_url` varchar(255)  DEFAULT NULL COMMENT '二维码URL',
   `refresh_times` int(11) DEFAULT NULL COMMENT '刷新次数',
   `goods_photo` varchar(255)  DEFAULT NULL COMMENT '商品图片(多张用分号隔开)',
+  `category` varchar(120) DEFAULT NULL COMMENT '商品类别',
   `department` varchar(100) DEFAULT '' COMMENT '部门',
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
   `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',

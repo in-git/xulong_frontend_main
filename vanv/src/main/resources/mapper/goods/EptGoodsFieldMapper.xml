@@ -20,7 +20,8 @@
     <!-- 列表字段 -->
     <sql id="selectEptGoodsFieldVo">
         field_id
-        , field_code , field_name , field_type ,status , is_del , dept_id, create_by , create_time , update_by , update_time , remark
+        , field_code , field_name , field_type ,status , is_del , dept_id, create_by , create_time , update_by ,
+        update_time , remark
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
@@ -33,6 +34,9 @@
             </if>
             <if test="ew.fieldName != null  and ew.fieldName != ''">
                 and field_name like concat('%', #{ew.fieldName}, '%')
+            </if>
+            <if test="ew.fieldType != null  and ew.fieldType != ''">
+                and field_type = #{ew.fieldType}
             </if>
             <if test="ew.status != null  and ew.status != ''">
                 and status = #{ew.status}

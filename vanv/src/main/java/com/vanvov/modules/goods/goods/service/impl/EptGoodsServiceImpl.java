@@ -4,6 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -11,7 +12,9 @@ import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
+import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -25,6 +28,7 @@ import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
@@ -52,6 +56,48 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
     private final IModuleService iModuleService;
 
+    private IPage<EptGoodsVo> convertPage(EptGoodsVo vo, IPage<EptGoodsVo> iPage) {
+        if (iPage == null || iPage.getRecords() == null || iPage.getRecords().size() == 0) return new Page<>();
+
+        List<Long> longs = iPage.getRecords().stream().map(EptGoodsVo::getGoodsId).collect(Collectors.toList());
+        Stream<EptGoodsVo> stream = iPage.getRecords().stream();
+
+        if ("0".equals(vo.getParams().get("queryType"))) {
+            LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<EptPriceTag>().select(EptPriceTag::getGoodsId, EptPriceTag::getTagCode, EptPriceTag::getResolutionId).eq(longs.size() == 1, EptPriceTag::getGoodsId, longs.get(0)).in(longs.size() > 1, EptPriceTag::getGoodsId, longs);
+            List<EptPriceTag> priceTags = SpringUtils.getBean(EptPriceTagMapper.class).selectList(wrapper);
+            if (priceTags != null && priceTags.size() > 0) {
+                Map<Long, List<EptPriceTag>> mTags = priceTags.stream().collect(Collectors.groupingBy(EptPriceTag::getGoodsId));
+                iPage.setRecords(stream.peek(t -> {
+                    if (mTags.containsKey(t.getGoodsId())) {
+
+                        t.setTagCount(mTags.get(t.getGoodsId()).stream().collect(Collectors.groupingBy(EptPriceTag::getResolutionId)).entrySet().stream().map(entry -> {
+                            Map<String, Object> obj = new HashMap<>();
+                            obj.put("resolutionId", entry.getKey());
+                            obj.put("count", entry.getValue().size());
+                            return obj;
+                        }).collect(Collectors.toList()));
+                    }
+                }).collect(Collectors.toList()));
+            }
+        } else {
+            LambdaQueryChainWrapper<EptGoodsExpand> wrapper = iEptGoodsExpandService.lambdaQuery();
+            if (longs.size() == 1) {
+                wrapper.eq(EptGoodsExpand::getGoodsId, longs.get(0));
+            } else {
+                wrapper.in(EptGoodsExpand::getGoodsId, longs);
+            }
+            Map<Long, List<EptGoodsExpandVo>> mExpands = wrapper.list().stream().map(t -> CglibBeanCopierUtils.copyProperties(t, EptGoodsExpandVo.class)).collect(Collectors.groupingBy(EptGoodsExpandVo::getGoodsId));
+            if (mExpands.size() > 0) {
+                iPage.setRecords(stream.peek(t -> {
+                    if (mExpands.containsKey(t.getGoodsId())) {
+                        t.setExpands(mExpands.get(t.getGoodsId()));
+                    }
+                }).collect(Collectors.toList()));
+            }
+        }
+        return iPage;
+    }
+
     /**
      * 商品 分页查询接口
      *
@@ -66,8 +112,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }
         page.setCurrent(vo.getPageNum());
         page.setSize(vo.getPageSize());
-        IPage<EptGoodsVo> iPage = baseMapper.mListPage(page, vo);
-        return iPage == null ? page : iPage;
+
+        return convertPage(vo, baseMapper.mListPage(page, vo));
     }
 
     /**
@@ -155,7 +201,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }).filter(Objects::nonNull).filter(t -> StringUtils.isNotBlank(t.getBarCode())).toArray(EptGoods[]::new);
 
             int count = 0;
-            List<Long> tags = new ArrayList<>();
+            List<Long> products = new ArrayList<>();
             // 无效条码
             List<String> barcodeList = new ArrayList<>();
             // 更新失败
@@ -170,8 +216,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                     failList.add(t.getBarCode());
                     continue;
                 }
+                products.add(t.getGoodsId());
                 count++;
-                tags.addAll(iModuleService.relationTagList(EptPriceTag::getGoodsId, t.getGoodsId()).stream().map(EptPriceTag::getTagId).filter(Objects::nonNull).collect(Collectors.toList()));
             }
 
             StringBuilder failure = new StringBuilder();
@@ -182,8 +228,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 failure.append(MessageUtils.message("goods.batch.price.fail", String.join("、", failList)));
             }
             // 下发
-            iModuleService.renderBachBind(null, TriggerType.GOODS_UPDATE, tags.toArray(Long[]::new));
-
+            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, products.toArray(Object[]::new));
             String message = (failure.length() > 0) ? (failure.toString()) : "[NONE]";
             if (count == 0) {
                 throw new CustomI18nException("goods.batch.error", message);
@@ -226,7 +271,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             List<String> failExpands = new ArrayList<>();
 
             int count = 0;
-            List<Long> tags = new ArrayList<>();
+            List<Long> products = new ArrayList<>();
+
             for (Map<String, String> t : maps) {
                 if (!StrUtils.isFloat(t.get("retailPrice"))) {
                     t.remove("retailPrice");
@@ -256,7 +302,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 List<EptGoodsExpand> expands = map2GoodsExpand(goods.getGoodsId(), t, mFields);
                 expands = mExpands(expands.stream());
                 count++;
-                tags.addAll(iModuleService.relationTagList(EptPriceTag::getGoodsId, goods.getGoodsId()).stream().map(EptPriceTag::getTagId).filter(Objects::nonNull).collect(Collectors.toList()));
+                products.add(goods.getGoodsId());
                 // 删除原有的扩展字段
                 iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goods.getGoodsId()));
                 if (expands.size() > 0) {
@@ -276,9 +322,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             if (failExpands.size() > 0) {
                 failure.append(MessageUtils.message("goods.batch.expand.fail", String.join("、", failExpands)));
             }
-
             // 下发
-            iModuleService.renderBachBind(null, TriggerType.GOODS_UPDATE, tags.toArray(Long[]::new));
+            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, products.toArray(Object[]::new));
 
             String message = (failure.length() > 0) ? (failure.toString()) : "";
             if (count == 0) {
@@ -290,10 +335,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
     @Override
     public List<EptGoodsExpand> mExpands(Stream<EptGoodsExpand> stream) {
-        return stream.filter(t -> Objects.nonNull(t.getGoodsId()))
-                .filter(t -> Objects.nonNull(t.getFieldId()))
-                .filter(t -> StringUtils.isNotBlank(t.getValue()))
-                .distinct().collect(Collectors.toList());
+        return stream.filter(t -> Objects.nonNull(t.getGoodsId())).filter(t -> Objects.nonNull(t.getFieldId())).filter(t -> StringUtils.isNotBlank(t.getValue())).distinct().collect(Collectors.toList());
     }
 
     @GenParamValue
@@ -378,7 +420,6 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         if (list == null || list.size() == 0) return res;
         List<String> strings = new ArrayList<>();
         List<EptGoodsVo> voList = new ArrayList<>();
-        List<Long> tags = new ArrayList<>();
         // 查询已经存在的数据
         Set<Long> hash = new HashSet<>(lambdaQuery().select(EptGoods::getGoodsId).eq(EptGoods::getDeptId, vo.getDeptId()).list()).stream().map(EptGoods::getGoodsId).collect(Collectors.toSet());
         for (EptGoodsVo t : list) {
@@ -398,10 +439,10 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 strings.add(t.getGoodsId() + ": UPDATE_FAILED");
             } else {
                 voList.add(t);
-                tags.addAll(iModuleService.relationTagList(EptPriceTag::getGoodsId, t.getGoodsId()).stream().map(EptPriceTag::getTagId).filter(Objects::nonNull).collect(Collectors.toList()));
             }
         }
-        iModuleService.renderBachBind(null, TriggerType.GOODS_UPDATE, tags.toArray(Long[]::new));
+        Object[] objects = voList.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new);
+        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, objects);
         res.put("msg", strings);
         res.put("suc", voList);
         return res;

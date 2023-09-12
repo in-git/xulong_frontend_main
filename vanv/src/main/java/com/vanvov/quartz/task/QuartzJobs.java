@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.vanvov.common.constant.ScheduleConstants;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
+import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.DateTimeUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -299,31 +300,24 @@ public class QuartzJobs {
             }
         }
         jobsMapper.update(new EptJobs(), wrapper);
+        // 模版
+        Map<Long,Long> template = object.getObject("fields", new TypeReference<List<Map<Long, Long>>>() {});
         // 商品
-        String[] strings = object.getObject("goods", new TypeReference<String[]>() {
-        });
-        List<EptPriceTag> tagList = new ArrayList<>();
-        for (String string : strings) {
-            tagList.addAll(iModuleService.relationTagList(EptPriceTag::getGoodsId, string));
-        }
-        if (tagList.size() == 0) {
-            logger.info("没有相关的价签");
-            return;
-        }
-        Long[] ids = tagList.stream().map(EptPriceTag::getTagId).toArray(Long[]::new);
+        String[] strings = object.getObject("goods", new TypeReference<String[]>() {});
         // 变更字段
-        List<Map<String, Object>> mFields = object.getObject("fields", new TypeReference<List<Map<String, Object>>>() {
-        });
+        List<Map<String, Object>> mFields = object.getObject("fields", new TypeReference<List<Map<String, Object>>>() {});
         Map<String, String> fields = mFields.stream().filter(Objects::nonNull).filter(t -> t.get("label") != null).filter(t -> StrUtils.isFloat(t.get("value"))).collect(Collectors.toMap(t -> String.valueOf(t.get("label")), t -> String.valueOf(t.get("value")), (v1, v2) -> v1));
-        // 变价
+
+        ModuleConfigure configure = new ModuleConfigure(TriggerType.TIMER_UPDATE);
+        configure.setFields(fields);
         if ("0".equals(type)) {
+            configure.setType("1");
+            configure.setTemplate(template);
             logger.info("变价 {} => {}", jobs.getName(), fields);
-            iModuleService.renderBachBind(fields, TriggerType.TIMER_UPDATE, ids);
-            return;
+        } else {
+            configure.setType("0");
+            logger.info("还原 {} => {}", jobs.getName(), fields);
         }
-        // 还原
-        Map<String, String> map = fields.entrySet().stream().peek(t -> fields.put(t.getKey(), "1.00")).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (v1, v2) -> v1));
-        logger.info("还原 {} => {}", jobs.getName(), map);
-        iModuleService.renderBachBind(map, TriggerType.TIMER_UPDATE, ids);
+        iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, Arrays.stream(strings).toArray(Object[]::new));
     }
 }

@@ -14,6 +14,7 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.I18n;
+import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.mqtt.topic.FlashLight;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
@@ -129,7 +130,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         if (!lambdaUpdate().set(EptPriceTag::getGoodsId, vo.getGoodsId()).set(EptPriceTag::getTemplateId, vo.getTemplateId()).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, vo.getTagId()).update()) {
             throw new CustomI18nException("tag.goods.bind.failed");
         }
-        iModuleService.renderBachBind(null, TriggerType.BIND, vo.getTagId());
+        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND), EptPriceTag::getTagId, vo.getTagId());
     }
 
     /**
@@ -266,13 +267,12 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 门店所有价签
         Map<String, Long> mTags = lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode).eq(EptPriceTag::getDeptId, deptId).list().stream().collect(Collectors.toMap(EptPriceTag::getTagCode, EptPriceTag::getTagId, (v1, v2) -> v1));
 
-        Long[] tags = list.parallelStream().filter(t -> mTags.containsKey(t.getTagCode())).map(t -> {
+        Object[] tags = list.parallelStream().filter(t -> mTags.containsKey(t.getTagCode())).map(t -> {
             Long id = mTags.get(t.getTagCode());
             LambdaUpdateChainWrapper<EptPriceTag> wrapper = lambdaUpdate().set(EptPriceTag::getGoodsId, mGoods.get(t.getGoodLineCode())).set(EptPriceTag::getTemplateId, mTemplate.get(t.getTemplateName())).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
             return wrapper.update() ? id : null;
-        }).filter(Objects::nonNull).distinct().toArray(Long[]::new);
-
-        iModuleService.renderBachBind(null, TriggerType.BIND, tags);
+        }).filter(Objects::nonNull).distinct().toArray(Object[]::new);
+        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND), EptPriceTag::getTagId, tags);
 
         return tags.length;
     }

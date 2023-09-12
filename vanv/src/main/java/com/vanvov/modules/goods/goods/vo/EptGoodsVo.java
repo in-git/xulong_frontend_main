@@ -25,6 +25,7 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 
 /**
@@ -115,6 +116,16 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ColumnWidth(40)
     private String goodsPhoto;
 
+    /**
+     * 商品类别
+     */
+    @ExcelProperty("商品类别")
+    @ColumnWidth(40)
+    private String category;
+
+    /**
+     * 部门
+     */
     @ExcelProperty("部门")
     @ColumnWidth(40)
     private String department;
@@ -143,6 +154,10 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long lastUpdate;
+
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private List<Map<String, Object>> tagCount;
 
     /**
      * 最近操作时间

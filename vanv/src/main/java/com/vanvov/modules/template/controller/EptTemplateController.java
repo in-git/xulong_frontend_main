@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.ResourceURL;
@@ -16,6 +17,8 @@ import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.modules.resolution.domain.EptResolution;
+import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
@@ -31,11 +34,10 @@ import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.util.Arrays;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -49,10 +51,46 @@ import java.util.concurrent.TimeUnit;
 @RestController
 @RequestMapping("/template/template")
 public class EptTemplateController {
+    private final IEptResolutionService iEptResolutionService;
     private final IEptTemplateService iEptTemplateService;
     private final IEptPriceTagService iEptPriceTagService;
     private final ScheduledExecutorService executorService;
     private final IModuleService iModuleService;
+
+    /**
+     * 查询模版
+     */
+    @PreAuthorize("hasPermission(#baseReq,'template:template:list,template:template:query')")
+    @GetMapping("/query")
+    public Object query(EptTemplateVo param, @RequestParam(name = "queryType", required = false) String rType) {
+        if ("0".equals(rType)) {
+            Map<Long, List<EptTemplate>> mTemplate = iEptTemplateService.lambdaQuery()
+                    .select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getResolutionId)
+                    .eq(EptTemplate::getDeptId, SecurityUtils.getDeptId()).list().stream()
+                    .collect(Collectors.groupingBy(EptTemplate::getResolutionId));
+
+            return iEptResolutionService.lambdaQuery()
+                    .select(EptResolution::getResolutionId, EptResolution::getWidth, EptResolution::getHeight, EptResolution::getDescription)
+                    .list().stream().map(t -> {
+                        Map<String, Object> map = new HashMap<>();
+                        map.put("resolutionId", t.getResolutionId());
+                        map.put("desc", String.format("%s（%d*%d）", t.getDescription().strip(), t.getWidth(), t.getHeight()));
+                        List<EptTemplate> template = mTemplate.get(t.getResolutionId());
+                        if (template == null || template.size() == 0) {
+                            map.put("options", null);
+                        } else {
+                            map.put("options", template.stream().map(t1 -> {
+                                Map<String, Object> tMap = new HashMap<>();
+                                tMap.put("label", t1.getTemplateName());
+                                tMap.put("value", t1.getTemplateId());
+                                return tMap;
+                            }).collect(Collectors.toList()));
+                        }
+                        return map;
+                    }).collect(Collectors.toList());
+        }
+        return iEptTemplateService.mList(param);
+    }
 
     /**
      * 查询模版

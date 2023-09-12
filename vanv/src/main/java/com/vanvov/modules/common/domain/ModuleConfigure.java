@@ -1,0 +1,49 @@
+package com.vanvov.modules.common.domain;
+
+import com.vanvov.common.enums.TriggerType;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * @author HuangYongLang
+ * @version 1.0
+ * @description 渲染参数
+ * @date 2023/9/12
+ */
+@NoArgsConstructor
+@Getter
+@Setter
+public class ModuleConfigure {
+    /**
+     * 触发类型
+     */
+    private TriggerType trigger;
+    /**
+     * 变价 (0原价 1百分比 2数值)
+     */
+    private String type;
+    /**
+     * 选择模版
+     */
+    private Map<Long, Long> template;
+    /**
+     * 变价属性
+     */
+    private Map<String, String> fields;
+
+    public String getType() {
+        return type == null ? "0" : type;
+    }
+
+    public Map<String, String> getFields() {
+        return fields == null ? new HashMap<>() : fields;
+    }
+
+    public ModuleConfigure(TriggerType trigger) {
+        this.trigger = trigger;
+    }
+}

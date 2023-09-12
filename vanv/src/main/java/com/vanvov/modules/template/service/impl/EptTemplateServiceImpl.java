@@ -11,6 +11,7 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.domain.EptCanvas;
 import com.vanvov.modules.common.domain.EptTemplateJson;
+import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -31,7 +32,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 
 /**
  * @author vanv
@@ -125,13 +125,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             log.info("{} 无需即可渲染", canvas.getName());
             return template;
         }
-        // 延迟500ms
-        executorService.schedule(() -> {
-            // 模版绑定的价签
-            List<EptPriceTag> tags = iModuleService.relationTagList(EptPriceTag::getTemplateId, id);
-            // 执行下发操作
-            iModuleService.renderTemplate(id, tags, null, TriggerType.TEMPLATE_UPDATE);
-        }, 500, TimeUnit.MILLISECONDS);
+        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.TEMPLATE_UPDATE), EptPriceTag::getTemplateId, id);
         return template;
     }
 

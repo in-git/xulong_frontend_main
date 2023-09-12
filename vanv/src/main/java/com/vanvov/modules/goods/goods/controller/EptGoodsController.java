@@ -12,6 +12,7 @@ import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -89,7 +90,8 @@ public class EptGoodsController {
     @ResourceURL
     @PreAuthorize("hasPermission(#baseReq,'goods:goods:list,goods:goods:query')")
     @GetMapping("/list")
-    public Object list(EptGoodsVo param) {
+    public Object list(EptGoodsVo param, @RequestParam(name = "queryType", required = false) String rType) {
+        param.getParams().put("queryType", rType);
         return iEptGoodsService.mListPage(param);
     }
 
@@ -183,8 +185,7 @@ public class EptGoodsController {
             iEptGoodsExpandService.saveBatch(expands);
         }
         // 下发关联的价签
-        Long[] tags = iModuleService.relationTagList(EptPriceTag::getGoodsId, vo.getGoodsId()).stream().map(EptPriceTag::getTagId).filter(Objects::nonNull).toArray(Long[]::new);
-        iModuleService.renderBachBind(null, TriggerType.GOODS_UPDATE, tags);
+        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, vo.getGoodsId());
         return vo;
     }
 

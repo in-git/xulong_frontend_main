@@ -36,11 +36,4 @@
         </if>
     </select>
 
-    <!-- 根据商品查询 -->
-    <select id="getByGoodsId" resultMap="VoResultMap">
-        select
-        <include refid="selectEptGoodsExpandVo"/>
-        from ept_goods_expand
-        where goods_id = #{goods_id} and `value` IS NOT NULL
-    </select>
 </mapper>

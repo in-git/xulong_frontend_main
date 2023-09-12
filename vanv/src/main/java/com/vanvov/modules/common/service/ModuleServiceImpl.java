@@ -17,10 +17,7 @@ import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
-import com.vanvov.modules.common.domain.EptAttribute;
-import com.vanvov.modules.common.domain.EptCanvas;
-import com.vanvov.modules.common.domain.EptTemplateBytes;
-import com.vanvov.modules.common.domain.EptTemplateJson;
+import com.vanvov.modules.common.domain.*;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.GoodsUtils;
@@ -461,22 +458,13 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     /**
-     * @param column 条件列名
-     * @param val    参数值
+     * 根据价签查询商品
+     *
+     * @param tags   价签列表
+     * @param type   0原价 1百分比 2数值
+     * @param fields 变价属性
      */
-    @Override
-    public List<EptPriceTag> relationTagList(SFunction<EptPriceTag, ?> column, Object val) {
-        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast).eq(column, val);
-        List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
-        return tags == null ? new ArrayList<>() : tags;
-    }
-
-    /**
-     * @param tags 价签列表
-     */
-    @Override
-    public Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags, Map<String, String> fields) {
+    private Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags, String type, Map<String, String> fields) {
         if (tags == null || tags.size() == 0) return new HashMap<>();
         // 查询商品
         Long[] gList = tags.stream().map(EptPriceTag::getGoodsId).filter(Objects::nonNull).toArray(Long[]::new);
@@ -513,10 +501,12 @@ public class ModuleServiceImpl implements IModuleService {
                 Object value = ReflectUtil.invoke(eptGoods, method);
                 // 赋值
                 if (fields.containsKey(t) && StrUtils.isFloat(value)) {
-                    if ("1.00".equals(value)) {
+                    if ("0".equals(type)) {
                         obj.put(t, value);
-                    } else {
+                    } else if ("1".equals(type)) {
                         obj.put(t, new BigDecimal(value.toString()).multiply(new BigDecimal(fields.get(t))).setScale(2, RoundingMode.UP));
+                    } else {
+                        obj.put(t, new BigDecimal(value.toString()).subtract(new BigDecimal(fields.get(t))).setScale(2, RoundingMode.UP));
                     }
                 } else {
                     obj.put(t, value);
@@ -531,8 +521,10 @@ public class ModuleServiceImpl implements IModuleService {
                         String value = eptGoodsExpands.get(entry.getValue());
                         // 赋值
                         if (fields.containsKey(entry.getKey()) && StrUtils.isFloat(value)) {
-                            if ("1.00".equals(value)) {
+                            if ("0".equals(type)) {
                                 obj.put(entry.getKey(), value);
+                            } else if ("1".equals(type)) {
+                                obj.put(entry.getKey(), new BigDecimal(value).subtract(new BigDecimal(fields.get(entry.getKey()))).setScale(2, RoundingMode.UP));
                             } else {
                                 obj.put(entry.getKey(), new BigDecimal(value).multiply(new BigDecimal(fields.get(entry.getKey()))).setScale(2, RoundingMode.UP));
                             }
@@ -585,20 +577,23 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     /**
-     * @param id   模版ID
-     * @param tags 价签
+     * @param id        模版ID
+     * @param tags      价签
+     * @param configure 渲染配置
      */
     @SneakyThrows
-    @Override
-    public void renderTemplate(Long id, List<EptPriceTag> tags, final Map<String, String> fields, TriggerType triggerType) {
-        if (tags.size() == 0) {
-            log.info("未绑定任何价签：{}", id);
+    private void renderTemplate(Long id, List<EptPriceTag> tags, ModuleConfigure configure) {
+        if (tags == null || tags.size() == 0) {
+            log.warn("No tag is bound. {}", id);
             return;
         }
         // 渲染开始
         long sec = System.currentTimeMillis();
-
         EptTemplateJson jo = readCacheTemplate(id);
+        if (jo == null || jo.getStage() == null) {
+            log.warn("No templates related to {} were found.", id);
+            return;
+        }
         EptCanvas stage = jo.getStage();
         String bg = Optional.ofNullable(stage.getBackgroundColor()).filter(t -> !"transparent".equals(t)).orElse("white");
         final Color bgColor = ImageUtils.str2color(bg);
@@ -610,7 +605,7 @@ public class ModuleServiceImpl implements IModuleService {
             log.warn("模版中没有有效的组件: {}", jo);
             return;
         }
-        Map<Long, Map<String, Object>> mGoods = relationGoodsList(tags, fields == null ? new HashMap<>() : fields);
+        Map<Long, Map<String, Object>> mGoods = relationGoodsList(tags, configure.getType(), configure.getFields());
         // 公共组件
         List<EptAttribute> attributes = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
         List<EptTemplateBytes> bytes = ImageDrawUtils.drawElements(attributes, 1920, stage.getDeviceColor());
@@ -655,7 +650,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                 }
                 log.info("{} => {} MIX_渲染耗时:{}ms", jo.getStage().getName(), t.getTagCode(), (System.currentTimeMillis() - sec1));
-                rQueue(t, obj, triggerType, builder.toString());
+                rQueue(t, obj, configure.getTrigger(), builder.toString());
             });
         } else {
             // 缓存相同的渲染结果
@@ -683,32 +678,45 @@ public class ModuleServiceImpl implements IModuleService {
                 String imgSrc = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t.getTagId(), ImageDrawUtils.IMAGE_JPEG_FORMAT, buffer.get(key), VanvConfig.getProfile());
                 t.setImgSrc(httpPre + imgSrc);
                 log.info("{} => {} RGB_渲染耗时:{}ms", jo.getStage().getName(), t.getTagCode(), (System.currentTimeMillis() - sec1));
-                rQueue(t, obj, triggerType, null);
+                rQueue(t, obj, configure.getTrigger(), null);
             });
         }
         log.info("{} => {} T渲染耗时:{}ms", jo.getStage().getName(), tags.size(), (System.currentTimeMillis() - sec));
     }
 
     /**
-     * @param id 价签ID
+     * @param configure 渲染配置
+     * @param column    查询列
+     * @param val       ID
      */
     @Override
-    public void renderBachBind(final Map<String, String> fields, TriggerType triggerType, Long... id) {
-        if (id == null || id.length == 0) {
-            log.warn("BIND RENDER ERROR，NOT ANY ID NEED RENDER.");
+    public void renderBachBySearch(ModuleConfigure configure, SFunction<EptPriceTag, ?> column, Object... val) {
+        if (val == null) {
+            log.warn("Missing bound product ID or template ID.");
+            return;
+        }
+        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+        wrapper = wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast);
+        wrapper.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val);
+        // 所有相关的价签
+        final List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
+        if (tags == null || tags.size() == 0) {
+            log.warn("No associated tags found.");
             return;
         }
         // 延迟500ms执行
         executorService.schedule(() -> {
-            LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast).isNotNull(EptPriceTag::getTemplateId).eq(id.length == 1, EptPriceTag::getTagId, id[0]).in(id.length > 1, EptPriceTag::getTagId, Arrays.asList(id));
-            List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
-            if (tags == null || tags.size() == 0) {
-                log.warn("BIND RENDER ERROR，NOT FOUND TEMPLATE");
-                return;
+            Map<Long, List<EptPriceTag>> map;
+            if (configure.getTemplate() == null || configure.getTemplate().isEmpty()) {
+                // 常规模版
+                map = tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
+            } else {
+                final Map<Long, Long> mTemplate = configure.getTemplate();
+                // 更换模版
+                map = tags.stream().collect(Collectors.groupingBy(t -> mTemplate.get(t.getResolutionId())));
             }
             // 并行渲染
-            tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId)).entrySet().parallelStream().forEach(t -> renderTemplate(t.getKey(), t.getValue(), fields, triggerType));
+            map.entrySet().parallelStream().forEach(t -> renderTemplate(t.getKey(), t.getValue(), configure));
         }, 500, TimeUnit.MILLISECONDS);
     }
 }

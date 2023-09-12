@@ -6,6 +6,7 @@ import com.vanvov.common.enums.TriggerType;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateBytes;
 import com.vanvov.modules.common.domain.EptTemplateJson;
+import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 
 import java.awt.image.BufferedImage;
@@ -82,20 +83,6 @@ public interface IModuleService {
     void RGB(List<EptTemplateBytes> bytes, BufferedImage cache);
 
     /**
-     * @param column 条件列名
-     * @param val    参数值
-     */
-    List<EptPriceTag> relationTagList(SFunction<EptPriceTag, ?> column, Object val);
-
-    /**
-     * 根据价签查询商品
-     *
-     * @param tags   价签列表
-     * @param fields 变价属性
-     */
-    Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags, Map<String, String> fields);
-
-    /**
      * 渲染
      *
      * @param jo   模版
@@ -104,18 +91,9 @@ public interface IModuleService {
     <T> T render(EptTemplateJson jo, Function<BufferedImage, T> func);
 
     /**
-     * @param id          模版ID
-     * @param tags        价签
-     * @param fields      变价属性
-     * @param triggerType 类型 0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发
+     * @param configure 渲染配置
+     * @param column    查询列
+     * @param val       ID
      */
-    void renderTemplate(Long id, List<EptPriceTag> tags, Map<String, String> fields, TriggerType triggerType);
-
-    /**
-     * @param fields      变价属性
-     * @param triggerType 类型 0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发
-     * @param id          价签ID
-     */
-    void renderBachBind(Map<String, String> fields, TriggerType triggerType, Long... id);
-
+    void renderBachBySearch(ModuleConfigure configure, SFunction<EptPriceTag, ?> column, Object... val);
 }
