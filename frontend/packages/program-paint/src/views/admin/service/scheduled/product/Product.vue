@@ -10,7 +10,7 @@
         @keydown.enter="search"
       ></a-input-search>
     </div>
-    <a-divider class="my-8"/>
+    <a-divider class="my-8" />
     <a-card :bordered="false">
       <a-table
         v-model:selected-keys="selectedKeys"
@@ -38,6 +38,11 @@
         </template>
       </a-table>
     </a-card>
+
+    <div class="flex justify-between mt-12">
+      <a-button status="danger" @click="setStep(1)">上一步</a-button>
+      <a-button type="primary" @click=" setStep(3)">下一步</a-button>
+    </div>
   </div>
 </template>
 
@@ -48,6 +53,7 @@ import translate from "@/hook/useTranslate";
 import { onMounted, ref, watch } from "vue";
 import { goodColumns } from "../columns";
 import { form, goodsList, selectedKeys } from "../index";
+import { setStep } from '../step';
 
 const t = translate("定时任务");
 
@@ -58,7 +64,10 @@ const goodsQuery = ref({
   goodsName: "",
   queryType: 0,
 });
+const setTemplate = ()=>{
+  console.log("run");
 
+}
 const getGoods = () => {
   listGoods(goodsQuery.value).then((res) => {
     goodsList.value = res.rows;

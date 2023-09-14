@@ -3,18 +3,19 @@
     <div>
       <a-form
         size="small"
+        @submit="submit"
         :model="form"
         :label-col-props="{ span: 4 }"
       >
-        <div >
-          <div >
-            <a-card class="mb-8" >
-              <a-form-item field="name" :label="t['任务名称']" >
-                <a-input v-model="form.name"  style="width: 200px;"/>
+        <div>
+          <div>
+            <a-card class="mb-8">
+              <a-form-item field="name" required :label="t['任务名称']">
+                <a-input v-model="form.name" style="width: 200px" />
               </a-form-item>
             </a-card>
-            <a-card class="mb-8" >
-              <a-form-item field="type" :label="t['类型']">
+            <a-card class="mb-8">
+              <a-form-item field="type" required :label="t['类型']">
                 <a-radio-group
                   type="button"
                   v-model="form.type"
@@ -27,29 +28,41 @@
                 class="py-12"
               >
                 <div v-if="form.type === '0'">
-                  <a-form-item :label="t['选择时间']">
-                    <a-range-picker show-time v-model="form.rangDate" />
+                  <a-form-item required :label="t['选择时间']" field="rangDate">
+                    <a-range-picker  show-time v-model="form.rangDate" />
                   </a-form-item>
                 </div>
                 <div v-if="form.type === '1'">
                   <a-form-item :label="t['每天']">
-                    <a-time-picker type="time-range" v-model="form.rangeTime" />
+                    <a-time-picker
+                      field="rangeTime"
+                      type="time-range"
+                      v-model="form.rangeTime"
+                    />
                   </a-form-item>
                 </div>
                 <div v-if="form.type === '2'">
                   <a-form-item :label="t['自定义日期']">
                     <div>
-                      <a-range-picker show-time v-model="form.rangDate" />
+                      <a-range-picker
+                        field="rangDate"
+                        show-time
+                        v-model="form.rangDate"
+                      />
                     </div>
                   </a-form-item>
                 </div>
 
                 <div v-if="form.type === '3'">
                   <a-form-item :label="t['每天']">
-                    <a-time-picker type="time-range" v-model="form.rangeTime" />
+                    <a-time-picker
+                      type="time-range"
+                      v-model="form.rangeTime"
+                      field="rangeTime"
+                    />
                   </a-form-item>
                   <a-form-item :label="t['周期']">
-                    <WeekPicker v-model="form.work" />
+                    <WeekPicker v-model="form.work" field="work" />
                   </a-form-item>
                 </div>
               </div>
@@ -95,6 +108,9 @@
             </div>
           </a-card>
         </div>
+        <div class="flex justify-right mt-8">
+          <a-button type="primary" html-type="submit">下一步</a-button>
+        </div>
       </a-form>
     </div>
   </div>
@@ -103,11 +119,11 @@
 <script setup lang="ts">
 import { queryField } from "@/api/service/field/field";
 import { onMounted, ref } from "vue";
-import FormCard from "../components/FormCard.vue";
 import { planOptions, form } from "../index";
 import WeekPicker from "../components/WeekPicker.vue";
 import { SelectOptionData } from "@arco-design/web-vue";
 import translate from "@/hook/useTranslate";
+import { setStep } from '../step';
 
 const t = translate("定时任务");
 const tc = translate("公共模块");
@@ -141,12 +157,20 @@ const addALine = () => {
 const handleDelete = (index: number) => {
   form.value.fields = form.value.fields.filter((_, i) => i !== index);
 };
+
+const submit = (data: any) => {
+  console.log(data);
+  if (data.errors) {
+    return;
+  }
+ setStep(2)
+};
 </script>
 
 <style scoped lang="scss">
 .overflow {
   overflow-y: scroll;
-  max-height: 600px;
+  max-height: 360px;
   overflow-x: hidden;
 }
 </style>
