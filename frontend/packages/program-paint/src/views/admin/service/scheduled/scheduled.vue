@@ -70,26 +70,7 @@
       </template>
     </a-table>
 
-    <a-modal
-      body-class="p-0 modal-class h-100"
-      :style="{
-        width: '80%',
-        height: '94%',
-        left: '10%',
-        top: '3%',
-        'box-shadow': '0 0 125px #3a3a3a8e',
-      }"
-      v-model:visible="form.visible"
-      @cancel="resetForm"
-      fullscreen
-      :title="tc['操作']"
-    >
-      <NewVue class="h-100"></NewVue>
-      <template #footer>
-        <a-button @click="resetForm">{{ tc["取消"] }}</a-button>
-        <a-button @click="submit" type="primary">{{ tc["确定"] }}</a-button>
-      </template>
-    </a-modal>
+    <NewVue v-if="form.visible"></NewVue>
   </div>
 </template>
 
@@ -106,7 +87,7 @@ import { computed, onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import translate from "@/hook/useTranslate";
-import NewVue from "./new.vue";
+import NewVue from "./create-scheduled.vue";
 import { form, getType, resetForm } from ".";
 import { getColumns } from "../../utils/form";
 import { getResult } from "@/utils/form";

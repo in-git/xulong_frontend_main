@@ -59,6 +59,7 @@ import { findGoodsExpandFields } from "@/api/service/goods/goods";
 import translate from "@/hook/useTranslate";
 import { IShapeNavConfigProps } from "@/interface/shape/IShape";
 import { IType } from "@/interface/shape/IStage";
+import { mediaPlugin } from '@/plugins/media';
 import {
   createBarcode,
   createDynamicBarcode,
@@ -105,17 +106,17 @@ const dynamicImageList = ref([
 ]);
 
 const allShapeNav = reactive([
-  // {
-  //   icon: "camera-video",
-  //   title: t.value["多媒体"],
-  //   showIcon: false,
-  //   type: IType.SVG,
-  //   hotkey: "ALT + Q",
-  //   showSubItems: false,
-  //   event() {
-  //     mediaPlugin.value = true;
-  //   },
-  // },
+  {
+    icon: "camera-video",
+    title: t.value["多媒体"],
+    showIcon: false,
+    type: IType.SVG,
+    hotkey: "ALT + Q",
+    showSubItems: false,
+    event() {
+      mediaPlugin.value = true;
+    },
+  },
   {
     icon: "upc-scan",
     title: t.value["条形码"],

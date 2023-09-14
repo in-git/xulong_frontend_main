@@ -6,8 +6,13 @@
     @onClose="mediaPlugin = false"
   >
     <div class="media-list">
-      <x-tab v-model:index="tab" :data="tabbar">
-        <div data-tab="1">
+      <a-tabs default-active-key="1">
+        <a-tab-pane key="1" :title="t['视频']">
+          <div class="new-video flex-s flex" @click="newVideo">
+            <x-icon name="plus" size="32px"></x-icon>
+          </div>
+        </a-tab-pane>
+        <a-tab-pane key="2" title="SVG">
           <ul class="flex gc-8 mt-16 mx-4">
             <li
               v-for="item in svgList"
@@ -18,14 +23,9 @@
               <img :src="item.src" />
               <div class="text-12 text-555 mt-8">{{ item.title }}</div>
             </li>
-          </ul>
-        </div>
-        <div data-tab="2">
-          <div class="new-video flex-s flex" @click="newVideo">
-            <x-icon name="plus" size="32px"></x-icon>
-          </div>
-        </div>
-      </x-tab>
+          </ul></a-tab-pane
+        >
+      </a-tabs>
     </div>
   </x-drag>
 </template>
@@ -94,16 +94,6 @@ let svgList = ref([
     },
   },
 ] as any);
-
-const tab = ref(0);
-const tabbar = ref([
-  {
-    title: "SVG",
-  },
-  {
-    title: t.value["视频"],
-  },
-]);
 
 
 const newVideo = () => {

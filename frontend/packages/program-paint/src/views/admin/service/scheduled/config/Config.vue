@@ -6,7 +6,7 @@
       <a-form
         size="small"
         :model="form"
-        :label-col-props="{ span: 4 }"
+        :label-col-props="{ span:3 }"
       >
         <div>
           <FormCard :title="t['任务名称']">
