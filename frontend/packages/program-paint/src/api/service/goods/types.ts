@@ -1,16 +1,21 @@
+export interface TagStatistics {
+  count: number;
+  resolutionId: string;
+}
 export interface Goods {
   goodsId: string;
   goodsName: string;
-  barCode:any;
+  barCode: any;
   salesUnit: string;
   retailPrice: number;
   memberPrice: number;
   salePrice: number;
-  qrcodeUrl:  string;
+  qrcodeUrl: string;
   refreshTimes: string;
-  goodsPhoto:  string;
+  goodsPhoto: string;
   deptId: string;
   createTime: string;
-  expands:  any; // 或具体定义 expends 的结构
-  department:string
+  expands: any; // 或具体定义 expends 的结构
+  department: string;
+  tagCount: TagStatistics[];
 }

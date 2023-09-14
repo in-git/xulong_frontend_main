@@ -1,3 +1,4 @@
+import { Goods } from '@/api/service/goods/types';
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
 
@@ -36,6 +37,8 @@ type vk = {
   value: any;
   label: string;
 };
+
+export const selectedKeys = ref<string[]>([]);
 export const form = ref({
   visible: false,
   deptId: "",
@@ -54,7 +57,6 @@ export const form = ref({
     { value: 1, label: "memberPrice" },
     { value: 1, label: "salePrice" },
   ] as vk[],
-  goods: [] as string[],
 });
 
 export const resetForm = () => {
@@ -76,7 +78,6 @@ export const resetForm = () => {
       { value: 1, label: "memberPrice" },
       { value: 1, label: "salePrice" },
     ] as vk[],
-    goods: [],
   };
 };
 export const planOptions = [
@@ -104,3 +105,4 @@ export const getType = (type: string) => {
     }
   });
 };
+export const goodsList = ref<Goods[]>([]);

@@ -89,3 +89,12 @@ export function getBoundCount(id: string): Promise<IResponse<any>> {
     },
   });
 }
+export const templateQuery = (queryType?: 0): Promise<IResponse<any>> => {
+  return http.request({
+    url: "template/template/query",
+    method: "get",
+    params: {
+      queryType,
+    },
+  });
+};

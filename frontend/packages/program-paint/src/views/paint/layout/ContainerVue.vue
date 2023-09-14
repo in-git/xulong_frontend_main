@@ -54,12 +54,8 @@ import { onMounted, ref } from "vue";
 import { showPreview, showLogin } from "./bus";
 import LoginVue from "./LoginVue.vue";
 import PluginVue from "./PluginVue.vue";
-import { showNotepad } from "@/plugins/notepad";
-import { tips } from "@/data/system/tips";
 import { initNickname, loadResolution, resolutionlist } from "./init";
-import { getTheme, toggleTips } from "@/store/modules/system/system.utils";
-import { systemStore } from "@/store/modules/system/system";
-import { storeToRefs } from "pinia";
+import { getTheme } from "@/store/modules/system/system.utils";
 import { getTemplate } from "@/api/service/template/template";
 import { shapeList } from "@/data/bus/shapes";
 import NewTemplate from "./NewTemplate.vue";
@@ -118,10 +114,10 @@ onMounted(async () => {
   document.body.setAttribute("arco-theme", theme.value || "dark");
 });
 
-if (storeToRefs(systemStore()).showTips.value) {
-  showNotepad("快捷键提示", tips);
-  toggleTips(false);
-}
+// if (storeToRefs(systemStore()).showTips.value) {
+//   showNotepad("快捷键提示", tips);
+//   toggleTips(false);
+// }
 </script>
 <style lang="scss" scoped>
 .container-layout {
@@ -130,14 +126,5 @@ if (storeToRefs(systemStore()).showTips.value) {
   overflow: hidden;
   user-select: none;
   background-color: #ededed;
-  .left-divider,
-  .right-divider {
-    height: 100%;
-    background-color: black;
-    width: 4px;
-    cursor: ew-resize;
-    position: absolute;
-    top: 0;
-  }
 }
 </style>

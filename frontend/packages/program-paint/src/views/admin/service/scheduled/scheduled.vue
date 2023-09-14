@@ -119,7 +119,7 @@ const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("定时任务");
 const tc = translate("公共模块");
-const selectedKeys = ref([]);
+const selectedKeys = ref<string[]>([]);
 
 const query = ref<IQueryParams>({
   name: "",
@@ -178,7 +178,7 @@ const editItem = (item: Scheduled) => {
   form.value.status = item.status;
 
   const details: ScheduledDetails = JSON.parse(item.details);
-  form.value.goods = details.goods;
+  selectedKeys.value = details.goods;
   form.value.fields = details.fields;
   if (item.type === "0" || item.type === "2") {
     form.value.rangDate = [
@@ -219,7 +219,7 @@ const submit = async () => {
   }
 
   let details = {
-    goods: form.value.goods,
+    goods: selectedKeys.value,
     fields: form.value.fields,
     work: [] as string[],
   };

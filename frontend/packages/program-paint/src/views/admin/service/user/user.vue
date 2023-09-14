@@ -79,10 +79,7 @@
           <a-input-password v-model="formModal.password" />
         </a-form-item>
 
-        <a-form-item
-          field="roleIds"
-          :label="t['角色']"
-        >
+        <a-form-item field="roleIds" :label="t['角色']">
           <a-select
             multiple
             v-model="formModal.roleIds"
@@ -135,6 +132,8 @@ function getList() {
   listUser({
     pageNum: tableConfig.value.current,
     pageSize: tableConfig.value.pageSize,
+    orderByColumn: "create_time",
+    isAsc: "desc",
   }).then((res) => {
     tableData.value = res.rows;
     tableConfig.value.total = res.total;
@@ -159,7 +158,7 @@ async function editUser(user: IUser) {
   };
   roleOptions.value = data.roles.map((pres: any) => {
     return {
-      label:tr.value[pres.roleName]||pres.roleName,
+      label: tr.value[pres.roleName] || pres.roleName,
       value: pres.roleId,
       disabled: pres.disable,
     };
@@ -200,7 +199,7 @@ const save = async () => {
 const newItem = async () => {
   resetForm();
   formModal.value.show = true;
-  roleOptions.value = (await listRole()).data.map((e:any) => {
+  roleOptions.value = (await listRole()).data.map((e: any) => {
     return {
       label: e.roleName,
       value: e.roleId,

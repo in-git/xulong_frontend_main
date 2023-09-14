@@ -1,6 +1,5 @@
 <template>
   <div class="layout-sidebar relative h-100">
-    <div class="left-divider"></div>
     <a-tabs default-active-key="1">
       <a-tab-pane key="1" :title="t['动态模板']">
         <DynamicShapeContainer />

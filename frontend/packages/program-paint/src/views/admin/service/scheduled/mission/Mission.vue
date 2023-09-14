@@ -69,17 +69,13 @@
                     style="width: 120px"
                   >
                   </a-select>
-                  <a-slider
+                  <a-input-number
                     v-model="post.value"
                     style="width: 100px"
-                    :format-tooltip="formatter"
-                    :step="0.01"
                     :max="1"
                     :min="0"
-                  ></a-slider>
-                  <a-tag style="width: 60px" class="text-center">
-                    {{ (post.value * 100).toFixed(0) }}%
-                  </a-tag>
+                  ></a-input-number>
+                  <a-select   style="width: 100px"></a-select>
                   <!-- <a-input-number mode="button" >
                     <template #suffix> % </template>
                   </a-input-number> -->

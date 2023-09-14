@@ -10,10 +10,10 @@
         @keydown.enter="search"
       ></a-input-search>
     </div>
-    <a-divider />
+    <a-divider class="my-8"/>
     <a-card :bordered="false">
       <a-table
-        v-model:selected-keys="form.goods"
+        v-model:selected-keys="selectedKeys"
         :row-selection="{
           type: 'checkbox',
           showCheckedAll: true,
@@ -21,7 +21,7 @@
         }"
         size="small"
         :columns="goodColumns"
-        :data="tableData"
+        :data="goodsList"
         row-key="goodsId"
         @page-size-change="pageChange"
         @page-change="pageChange"
@@ -47,21 +47,21 @@ import { Goods } from "@/api/service/goods/types";
 import translate from "@/hook/useTranslate";
 import { onMounted, ref, watch } from "vue";
 import { goodColumns } from "../columns";
-import { form } from "../index";
+import { form, goodsList, selectedKeys } from "../index";
 
 const t = translate("定时任务");
 
-const tableData = ref<Goods[]>([]);
 const goodsQuery = ref({
   total: 0,
   pageNum: 1,
   pageSize: 15,
   goodsName: "",
+  queryType: 0,
 });
 
 const getGoods = () => {
   listGoods(goodsQuery.value).then((res) => {
-    tableData.value = res.rows;
+    goodsList.value = res.rows;
     goodsQuery.value.total = res.total;
   });
 };
@@ -78,6 +78,7 @@ watch(form, () => {
     pageNum: 1,
     pageSize: 17,
     goodsName: "",
+    queryType: 0,
   };
   getGoods();
 });
