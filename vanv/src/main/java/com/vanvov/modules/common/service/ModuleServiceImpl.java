@@ -464,7 +464,7 @@ public class ModuleServiceImpl implements IModuleService {
      * @param type   0原价 1百分比 2数值
      * @param fields 变价属性
      */
-    private Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags, String type, Map<String, String> fields) {
+    private Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags, String type, Map<String, Map<String, String>> fields) {
         if (tags == null || tags.size() == 0) return new HashMap<>();
         // 查询商品
         Long[] gList = tags.stream().map(EptPriceTag::getGoodsId).filter(Objects::nonNull).toArray(Long[]::new);
@@ -494,6 +494,7 @@ public class ModuleServiceImpl implements IModuleService {
             Map<String, Object> obj = new HashMap<>();
             obj.put("goodsId", eptGoods.getGoodsId());
             obj.put("deptId", eptGoods.getDeptId());
+            BigDecimal zero = new BigDecimal(0).setScale(2, RoundingMode.UP);
             for (String t : strings) {
                 // 方法名
                 String method = String.format("get%s%s", t.toUpperCase().charAt(0), t.substring(1));
@@ -503,10 +504,11 @@ public class ModuleServiceImpl implements IModuleService {
                 if (fields.containsKey(t) && StrUtils.isFloat(value)) {
                     if ("0".equals(type)) {
                         obj.put(t, value);
-                    } else if ("1".equals(type)) {
-                        obj.put(t, new BigDecimal(value.toString()).multiply(new BigDecimal(fields.get(t))).setScale(2, RoundingMode.UP));
                     } else {
-                        obj.put(t, new BigDecimal(value.toString()).subtract(new BigDecimal(fields.get(t))).setScale(2, RoundingMode.UP));
+                        Map<String, String> tMap = fields.get(t);
+                        BigDecimal mValue = new BigDecimal(value.toString());
+                        BigDecimal tValue = "0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value")));
+                        obj.put(t, tValue.compareTo(new BigDecimal(0)) > 0 ? tValue : zero);
                     }
                 } else {
                     obj.put(t, value);
@@ -523,10 +525,11 @@ public class ModuleServiceImpl implements IModuleService {
                         if (fields.containsKey(entry.getKey()) && StrUtils.isFloat(value)) {
                             if ("0".equals(type)) {
                                 obj.put(entry.getKey(), value);
-                            } else if ("1".equals(type)) {
-                                obj.put(entry.getKey(), new BigDecimal(value).subtract(new BigDecimal(fields.get(entry.getKey()))).setScale(2, RoundingMode.UP));
                             } else {
-                                obj.put(entry.getKey(), new BigDecimal(value).multiply(new BigDecimal(fields.get(entry.getKey()))).setScale(2, RoundingMode.UP));
+                                Map<String, String> tMap = fields.get(entry.getKey());
+                                BigDecimal mValue = new BigDecimal(value);
+                                BigDecimal tValue = "0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value")));
+                                obj.put(entry.getKey(), tValue.compareTo(new BigDecimal(0)) > 0 ? tValue : zero);
                             }
                         } else {
                             obj.put(entry.getKey(), value);
@@ -697,7 +700,7 @@ public class ModuleServiceImpl implements IModuleService {
         }
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
         wrapper = wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast);
-        wrapper.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val);
+        wrapper.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).isNotNull(EptPriceTag::getTemplateId);
         // 所有相关的价签
         final List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
         if (tags == null || tags.size() == 0) {

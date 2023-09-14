@@ -251,7 +251,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             log.warn("缺少绑定模版. {}", originalFilename);
             return 0;
         }
-        Map<String, Long> mTemplate = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName).eq(EptTemplate::getDeptId, deptId).eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates)).list().stream().collect(Collectors.toMap(EptTemplate::getTemplateName, EptTemplate::getTemplateId, (v1, v2) -> v1));
+        Map<String, Long> mTemplate = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName).eq(EptTemplate::getDeptId, deptId).eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates)).list().stream().collect(Collectors.toMap(t -> t.getTemplateName().strip(), EptTemplate::getTemplateId, (v1, v2) -> v1));
         if (mTemplate.size() == 0) {
             log.warn("模版名称均无效. {}", originalFilename);
             return 0;
@@ -269,7 +269,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
         Object[] tags = list.parallelStream().filter(t -> mTags.containsKey(t.getTagCode())).map(t -> {
             Long id = mTags.get(t.getTagCode());
-            LambdaUpdateChainWrapper<EptPriceTag> wrapper = lambdaUpdate().set(EptPriceTag::getGoodsId, mGoods.get(t.getGoodLineCode())).set(EptPriceTag::getTemplateId, mTemplate.get(t.getTemplateName())).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
+            LambdaUpdateChainWrapper<EptPriceTag> wrapper = lambdaUpdate().set(EptPriceTag::getGoodsId, mGoods.get(t.getGoodLineCode())).set(EptPriceTag::getTemplateId, mTemplate.get(t.getTemplateName().strip())).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
             return wrapper.update() ? id : null;
         }).filter(Objects::nonNull).distinct().toArray(Object[]::new);
         iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND), EptPriceTag::getTagId, tags);

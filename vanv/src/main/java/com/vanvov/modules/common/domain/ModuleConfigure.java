@@ -23,7 +23,7 @@ public class ModuleConfigure {
      */
     private TriggerType trigger;
     /**
-     * 变价 (0原价 1百分比 2数值)
+     * 变价 (0还原 1变价)
      */
     private String type;
     /**
@@ -33,13 +33,13 @@ public class ModuleConfigure {
     /**
      * 变价属性
      */
-    private Map<String, String> fields;
+    private Map<String, Map<String, String>> fields;
 
     public String getType() {
         return type == null ? "0" : type;
     }
 
-    public Map<String, String> getFields() {
+    public Map<String, Map<String, String>> getFields() {
         return fields == null ? new HashMap<>() : fields;
     }
 

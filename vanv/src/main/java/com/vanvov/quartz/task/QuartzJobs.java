@@ -301,12 +301,22 @@ public class QuartzJobs {
         }
         jobsMapper.update(new EptJobs(), wrapper);
         // 模版
-        Map<Long,Long> template = object.getObject("fields", new TypeReference<List<Map<Long, Long>>>() {});
+        Map<Long, Long> template = object.getObject("fields", new TypeReference<List<Map<Long, Long>>>() {
+        });
         // 商品
-        String[] strings = object.getObject("goods", new TypeReference<String[]>() {});
+        String[] strings = object.getObject("goods", new TypeReference<String[]>() {
+        });
         // 变更字段
-        List<Map<String, Object>> mFields = object.getObject("fields", new TypeReference<List<Map<String, Object>>>() {});
-        Map<String, String> fields = mFields.stream().filter(Objects::nonNull).filter(t -> t.get("label") != null).filter(t -> StrUtils.isFloat(t.get("value"))).collect(Collectors.toMap(t -> String.valueOf(t.get("label")), t -> String.valueOf(t.get("value")), (v1, v2) -> v1));
+        List<Map<String, Object>> mFields = object.getObject("fields", new TypeReference<List<Map<String, Object>>>() {
+        });
+
+        Map<String, Map<String, String>> fields = mFields.stream().filter(Objects::nonNull).filter(t -> t.get("label") != null).filter(t -> StrUtils.isFloat(t.get("value")))
+                .collect(Collectors.toMap(t -> (String) t.get("label"), t -> {
+                    Map<String, String> tmp = new HashMap<>();
+                    tmp.put("value", (String) t.get("value"));
+                    tmp.put("type", Optional.of(t.get("type")).map(t1 -> (String) t1).orElse("0"));
+                    return tmp;
+                }, (v1, v2) -> v1));
 
         ModuleConfigure configure = new ModuleConfigure(TriggerType.TIMER_UPDATE);
         configure.setFields(fields);
@@ -315,7 +325,6 @@ public class QuartzJobs {
             configure.setTemplate(template);
             logger.info("变价 {} => {}", jobs.getName(), fields);
         } else {
-            configure.setType("0");
             logger.info("还原 {} => {}", jobs.getName(), fields);
         }
         iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, Arrays.stream(strings).toArray(Object[]::new));

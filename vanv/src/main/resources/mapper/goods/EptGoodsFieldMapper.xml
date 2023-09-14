@@ -41,6 +41,9 @@
             <if test="ew.status != null  and ew.status != ''">
                 and status = #{ew.status}
             </if>
+            <if test="ew.isDel !=null and ew.isDel != ''">
+                and is_del = #{ew.isDel}
+            </if>
             <choose>
                 <when test="ew.deptId == null">
                     and (dept_id = 0 or dept_id is null)
