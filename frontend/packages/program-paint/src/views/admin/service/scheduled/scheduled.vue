@@ -70,7 +70,7 @@
       </template>
     </a-table>
 
-    <NewVue v-if="form.visible"></NewVue>
+    <CreateScheduled v-if="form.visible" @on-close="form.visible = false"></CreateScheduled>
   </div>
 </template>
 
@@ -87,7 +87,6 @@ import { computed, onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import translate from "@/hook/useTranslate";
-import NewVue from "./create-scheduled.vue";
 import { form, getType, resetForm } from ".";
 import { getColumns } from "../../utils/form";
 import { getResult } from "@/utils/form";
@@ -95,6 +94,7 @@ import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { Message } from "@arco-design/web-vue";
+import CreateScheduled from './create-scheduled.vue';
 
 const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);

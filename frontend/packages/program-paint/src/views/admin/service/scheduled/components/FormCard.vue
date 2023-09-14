@@ -13,14 +13,13 @@
 </template>
 
 <script setup lang="ts">
-var props = defineProps<{
+defineProps<{
   title: string;
 }>();
 </script>
 
 <style lang="scss" scoped>
 .form-card {
-  background-color: #f8f8f8;
   .card-content {
     background-color: white;
     border-radius: 8px;

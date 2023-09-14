@@ -117,8 +117,6 @@
         </div>
       </template>
 
-      <!-- Add this piece of code. -->
-      <!-- <template #expands="{ record }"> {{ record }} </template> -->
     </a-table>
     <a-modal
       v-model:visible="form.modal"
@@ -310,7 +308,7 @@ const setColumns = () => {
  * 注释: 双击行编辑
  *
  * */
-const rowDblClick = (record: Goods) => {
+const rowDblClick = (record: Goods | any) => {
   editItem(record);
 };
 const filed = computed(() => {

@@ -19,6 +19,7 @@ export const form = ref<Goods & { modal: boolean }>({
   createTime: "",
   expands: {} as any,
   department: "",
+  tagCount:[]
 });
 export const keywordOptions = [
   {

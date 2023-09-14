@@ -1,95 +1,100 @@
 <template>
-  <div class="h-100" style="background-color: #f8f8f8">
-    <div class="text-16 px-12 pt-24">{{ t["基础配置"] }}</div>
-    <a-divider />
+  <div class="h-100 px-16" style="background-color: #f8f8f8">
     <div>
       <a-form
         size="small"
         :model="form"
-        :label-col-props="{ span:3 }"
+        :label-col-props="{ span: 4 }"
       >
-        <div>
-          <FormCard :title="t['任务名称']">
-            <a-form-item field="name" :label="t['任务名称']">
-              <a-input v-model="form.name" style="width: 200px" />
-            </a-form-item>
-          </FormCard>
-        </div>
-        <FormCard :title="t['任务类型']">
-          <a-form-item field="type" :label="t['类型']">
-            <a-radio-group
-              type="button"
-              v-model="form.type"
-              :options="planOptions"
-            />
-          </a-form-item>
+        <div >
+          <div >
+            <a-card class="mb-8" >
+              <a-form-item field="name" :label="t['任务名称']" >
+                <a-input v-model="form.name"  style="width: 200px;"/>
+              </a-form-item>
+            </a-card>
+            <a-card class="mb-8" >
+              <a-form-item field="type" :label="t['类型']">
+                <a-radio-group
+                  type="button"
+                  v-model="form.type"
+                  :options="planOptions"
+                />
+              </a-form-item>
 
-          <div style="height: 120px; background-color: #f8f8f8" class="py-12">
-            <div v-if="form.type === '0'">
-              <a-form-item :label="t['选择时间']">
-                <a-range-picker show-time v-model="form.rangDate" />
-              </a-form-item>
-            </div>
-            <div v-if="form.type === '1'">
-              <a-form-item :label="t['每天']">
-                <a-time-picker type="time-range" v-model="form.rangeTime" />
-              </a-form-item>
-            </div>
-            <div v-if="form.type === '2'">
-              <a-form-item :label="t['自定义日期']">
-                <div>
-                  <a-range-picker show-time v-model="form.rangDate" />
+              <div
+                style="height: 120px; background-color: #f8f8f8"
+                class="py-12"
+              >
+                <div v-if="form.type === '0'">
+                  <a-form-item :label="t['选择时间']">
+                    <a-range-picker show-time v-model="form.rangDate" />
+                  </a-form-item>
                 </div>
-              </a-form-item>
-            </div>
+                <div v-if="form.type === '1'">
+                  <a-form-item :label="t['每天']">
+                    <a-time-picker type="time-range" v-model="form.rangeTime" />
+                  </a-form-item>
+                </div>
+                <div v-if="form.type === '2'">
+                  <a-form-item :label="t['自定义日期']">
+                    <div>
+                      <a-range-picker show-time v-model="form.rangDate" />
+                    </div>
+                  </a-form-item>
+                </div>
 
-            <div v-if="form.type === '3'">
-              <a-form-item :label="t['每天']">
-                <a-time-picker type="time-range" v-model="form.rangeTime" />
-              </a-form-item>
-              <a-form-item :label="t['周期']">
-                <WeekPicker v-model="form.work" />
-              </a-form-item>
-            </div>
+                <div v-if="form.type === '3'">
+                  <a-form-item :label="t['每天']">
+                    <a-time-picker type="time-range" v-model="form.rangeTime" />
+                  </a-form-item>
+                  <a-form-item :label="t['周期']">
+                    <WeekPicker v-model="form.work" />
+                  </a-form-item>
+                </div>
+              </div>
+            </a-card>
           </div>
-        </FormCard>
 
-        <FormCard :title="t['变动字段']">
-          <template #extra>
-            <a-button @click="addALine">{{ t["新增一行"] }}</a-button>
-          </template>
-          <!-- 动态新增组件 -->
-          <div class="overflow" v-if="form.fields.length > 0">
-            <template v-for="(post, index) of form.fields" :key="index">
-              <a-form-item :label="post.label">
-                <div class="flex gc-8 align-center">
-                  <a-select
-                    v-model="post.label"
-                    :options="filedList"
-                    style="width: 120px"
-                  >
-                  </a-select>
-                  <a-input-number
-                    v-model="post.value"
-                    style="width: 100px"
-                    :max="1"
-                    :min="0"
-                  ></a-input-number>
-                  <a-select   style="width: 100px"></a-select>
-                  <!-- <a-input-number mode="button" >
+          <a-card class="flex-1" title="动态字段">
+            <template #extra>
+              <div>
+                <a-button @click="addALine">{{ t["新增一行"] }}</a-button>
+              </div>
+            </template>
+            <!-- 动态新增组件 -->
+            <div class="overflow" v-if="form.fields.length > 0">
+              <template v-for="(post, index) of form.fields" :key="index">
+                <a-form-item :label="post.label">
+                  <div class="flex gc-8 align-center">
+                    <a-select
+                      v-model="post.label"
+                      :options="filedList"
+                      style="width: 120px"
+                    >
+                    </a-select>
+                    <a-input-number
+                      v-model="post.value"
+                      style="width: 100px"
+                      :max="1"
+                      :min="0"
+                    ></a-input-number>
+                    <a-select style="width: 100px"></a-select>
+                    <!-- <a-input-number mode="button" >
                     <template #suffix> % </template>
                   </a-input-number> -->
-                  <a-button @click="handleDelete(index)">
-                    {{ tc["删除"] }}
-                  </a-button>
-                </div>
-              </a-form-item>
-            </template>
-          </div>
-          <div v-else>
-            <a-empty></a-empty>
-          </div>
-        </FormCard>
+                    <a-button @click="handleDelete(index)">
+                      {{ tc["删除"] }}
+                    </a-button>
+                  </div>
+                </a-form-item>
+              </template>
+            </div>
+            <div v-else>
+              <a-empty></a-empty>
+            </div>
+          </a-card>
+        </div>
       </a-form>
     </div>
   </div>
@@ -110,7 +115,7 @@ const filedList = ref<SelectOptionData[]>([]);
 
 const getFiled = () => {
   queryField({ orderByColumn: "create_time" }).then((res) => {
-    res.data.map((item:any) => {
+    res.data.map((item: any) => {
       filedList.value.push({
         value: item.fieldCode,
         label: item.fieldName,
@@ -141,7 +146,7 @@ const handleDelete = (index: number) => {
 <style scoped lang="scss">
 .overflow {
   overflow-y: scroll;
-  max-height: 230px;
+  max-height: 600px;
   overflow-x: hidden;
 }
 </style>

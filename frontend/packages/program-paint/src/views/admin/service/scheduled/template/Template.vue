@@ -1,28 +1,30 @@
 <template>
   <div>
     <a-card title="选择模板">
-      <div class="flex gc-4">
+      <div class="flex gc-8">
         <div class="flex-1">
-          <a-table :data="tableData" size="mini" :columns="tagColumns">
+          <a-table :data="tableData" :columns="tagColumns">
             <template #count="{ record }">
               {{ record.count }}
             </template>
           </a-table>
         </div>
         <div class="flex-1">
-          <ul class="list flex flex-col gr-4">
-            <li
-              v-for="(item, key) in templateList"
-              :key="key"
-              class="flex"
-              v-show="item.options"
-            >
-              <div class="text-nowrap">
-                {{ item.desc }}
-              </div>
-              <a-select size="mini" :options="item.options"></a-select>
-            </li>
-          </ul>
+          <a-card>
+            <ul class="list flex flex-col gr-4">
+              <li
+                v-for="(item, key) in templateList"
+                :key="key"
+                class="flex"
+                v-show="item.options"
+              >
+                <div class="text-nowrap">
+                  {{ item.desc }}
+                </div>
+                <a-select :options="item.options"></a-select>
+              </li>
+            </ul>
+          </a-card>
         </div>
       </div>
     </a-card>
@@ -80,7 +82,6 @@ const getTemplateList = async () => {
 onMounted(() => {
   getTemplateList();
 });
-
 </script>
 
 <style lang="scss" scoped></style>

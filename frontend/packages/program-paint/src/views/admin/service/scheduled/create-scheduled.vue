@@ -1,6 +1,6 @@
 <template>
   <div class="px-16 flex gr-8 w-100 gc-4 create-scheduled flex flex-s">
-    <div class="inner">
+    <div class="inner relative">
       <div class="frame-bg">
         <div class="frame-body h-100">
           <div class="frame-aside">
@@ -16,6 +16,11 @@
           </div>
           <div class="frame-main">
             <div class="main-content">
+              <div class="close">
+                <a-button size="small" status="danger" @click="onClose">
+                  <icon-close></icon-close>
+                </a-button>
+              </div>
               <component :is="current.component"></component>
             </div>
           </div>
@@ -37,6 +42,7 @@ type Step = {
   component: any;
   step: number;
 };
+const emit = defineEmits(['onClose'])
 const steps = ref<Step[]>([
   {
     name: "基本配置",
@@ -64,6 +70,9 @@ const current = ref<Step>({
   name: "基本配置",
 });
 
+const onClose = ()=>{
+  emit("onClose")
+}
 </script>
 
 <style lang="scss" scoped>
@@ -76,7 +85,7 @@ const current = ref<Step>({
   z-index: 100;
   left: 0;
   .inner {
-    width: 90%;
+    width: 96%;
     height: 96%;
     background-color: white;
   }
@@ -107,13 +116,9 @@ const current = ref<Step>({
   text-align: center;
   height: 100%;
 }
-
-.main-bottom {
-  display: flex;
-  justify-content: right;
-
-  button {
-    margin: 0 20px;
-  }
+.close{
+  position: absolute;
+  top: 0;
+  right: 0;
 }
 </style>
