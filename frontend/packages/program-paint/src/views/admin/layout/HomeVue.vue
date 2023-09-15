@@ -39,7 +39,8 @@
       <a-layout>
         <a-layout-content>
           <a-card :bordered="false">
-            <component :is="realComponent"></component>
+            <!-- <component :is="realComponent"></component> -->
+            <router-view></router-view>
           </a-card>
         </a-layout-content>
       </a-layout>
@@ -70,13 +71,8 @@ import UpdateExcel from "../function/excel/UpdateExcel.vue";
 const t = translate("菜单");
 const route = useRoute();
 const router = useRouter();
-const realComponent = ref();
 const collapsed = ref(true);
 
-/* 批量导入组件 */
-const localComponents: Record<string, any> = import.meta.glob(
-  "../service/**/*.vue"
-);
 
 /**
  * 注释: 初始化语言
@@ -101,42 +97,12 @@ const getPageSetting = async () => {
   pageSetting.value.title = title ?? "ESL";
   document.title = title || "ESL";
 };
-let components: any = {};
-Object.keys(localComponents).forEach((key) => {
-  //匹配.vue结尾的文件名
-  const match: RegExpMatchArray | null = key.match(/[\w]+(?=.vue)/);
-  if (!match) return;
-  //组件名
-  const name: string = match[0];
-  //组件实例
-  const path: any = localComponents[key];
-  const component: any = defineAsyncComponent(path);
-  //全局注册
-  components[name] = component;
-});
 
 onMounted(() => {
   initLang();
   getPageSetting();
-  const componentName: string = route.query.module as string;
-  if (!componentName) {
-    router.push("/home?module=home");
-    return;
-  }
-  realComponent.value = markRaw(components[componentName]);
 });
 
-watch(
-  router.currentRoute,
-  () => {
-    const componentName: any = router.currentRoute.value.query.module;
-    if (!componentName) return;
-    realComponent.value = markRaw(components[componentName]);
-  },
-  {
-    deep: true,
-  }
-);
 </script>
 <style scoped lang="scss">
 .main-layout {

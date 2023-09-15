@@ -10,6 +10,73 @@ const routes: Array<RouteRecordRaw> = [
     path: "/home",
     name: "home",
     component: () => import("../views/admin/layout/HomeVue.vue"),
+    children: [
+      {
+        path: "/home",
+        name: "home",
+        component: () => import("@/views/admin/service/home/home.vue"),
+      },
+      {
+        path: "/station",
+        name: "station",
+        component: () => import("@/views/admin/service/station/station.vue"),
+      },
+      {
+        path: "/priceTag",
+        name: "priceTag",
+        component: () => import("@/views/admin/service/priceTag/priceTag.vue"),
+      },
+      {
+        path: "/goods",
+        name: "goods",
+        component: () => import("@/views/admin/service/goods/goods.vue"),
+      },
+      {
+        path: "/field",
+        name: "field",
+        component: () => import("@/views/admin/service/field/field.vue"),
+      },
+      {
+        path: "/template",
+        name: "template",
+        component: () => import("@/views/admin/service/template/template.vue"),
+      },
+      {
+        path: "/user",
+        name: "user",
+        component: () => import("@/views/admin/service/user/user.vue"),
+      },
+      {
+        path: "/scheduled",
+        name: "scheduled",
+        component: () => import("@/views/admin/service/scheduled/scheduled.vue"),
+      },
+      {
+        path: "/store",
+        name: "store",
+        component: () => import("@/views/admin/service/store/store.vue"),
+      },
+      {
+        path: "/role",
+        name: "role",
+        component: () => import("@/views/admin/service/role/role.vue"),
+      },
+      {
+        path: "/menu",
+        name: "menu",
+        component: () => import("@/views/admin/service/menu/menu.vue"),
+      },
+      {
+        path: "/resolution",
+        name: "resolution",
+        component: () => import("@/views/admin/service/resolution/resolution.vue"),
+      },
+      {
+        path: "/sendqueue",
+        name: "sendqueue",
+        component: () => import("@/views/admin/service/sendqueue/sendqueue.vue"),
+      },
+    ],
   },
   {
     path: "/",

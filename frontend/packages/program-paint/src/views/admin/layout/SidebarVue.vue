@@ -54,7 +54,7 @@ import { getRouters } from "@/api/service/system/menu";
 import { navItem } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
-import { deleteUserInfo } from '@/store/modules/user/utils';
+import { deleteUserInfo } from "@/store/modules/user/utils";
 import { computed, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { pageSetting } from "./bus";
@@ -76,7 +76,6 @@ const menuList = ref([] as Array<any>);
 onMounted(() => {
   getRouters().then((res) => {
     if (!res) {
-      console.log(res);
       deleteUserInfo();
       router.push("/");
       localStorage.setItem("lang", "");
@@ -90,11 +89,10 @@ onMounted(() => {
 
 const onClickMenuItem = async (item: navItem) => {
   currentNavigation.value = item;
+  console.log();
+
   router.push({
-    path: "/home/",
-    query: {
-      module: item.component,
-    },
+    path: `/${item.component}/`,
   });
 };
 
@@ -107,10 +105,8 @@ const getIcon = (icon: string) => {
 watch(
   router.currentRoute,
   () => {
-    useKeys.value = [];
-    const componentName: any = router.currentRoute.value.query.module;
-    if (!componentName) return;
-    useKeys.value.push(componentName);
+    useKeys.value=[]
+    useKeys.value.push(router.currentRoute.value.name?.toString() || "");
   },
   {
     deep: true,

@@ -106,10 +106,7 @@ watch(form,()=>{
 
 const editGoods = () => {
   router.push({
-    path: "/home",
-    query: {
-      module: "goods",
-    },
+    path: "/goods",
   });
 };
 
