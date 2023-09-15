@@ -507,7 +507,7 @@ public class ModuleServiceImpl implements IModuleService {
                     } else {
                         Map<String, String> tMap = fields.get(t);
                         BigDecimal mValue = new BigDecimal(value.toString());
-                        BigDecimal tValue = "0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value"))).setScale(2, RoundingMode.UP);
+                        BigDecimal tValue = ("0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value")))).setScale(2, RoundingMode.UP);
                         obj.put(t, (tValue.compareTo(new BigDecimal(0)) > 0 ? tValue : zero));
                     }
                 } else {
@@ -528,7 +528,7 @@ public class ModuleServiceImpl implements IModuleService {
                             } else {
                                 Map<String, String> tMap = fields.get(entry.getKey());
                                 BigDecimal mValue = new BigDecimal(value);
-                                BigDecimal tValue = "0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value"))).setScale(2, RoundingMode.UP);
+                                BigDecimal tValue = ("0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value")))).setScale(2, RoundingMode.UP);
                                 obj.put(entry.getKey(), (tValue.compareTo(new BigDecimal(0)) > 0 ? tValue : zero));
                             }
                         } else {
