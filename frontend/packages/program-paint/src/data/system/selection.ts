@@ -28,11 +28,15 @@ export const lightColor = computed(() => {
   return [
     {
       title: tc.value["红色"],
-      value: "0",
+      value: "1",
+    },
+    {
+      title: tc.value["绿色"],
+      value: "2",
     },
     {
       title: tc.value["蓝色"],
-      value: "1",
+      value: "3",
     },
   ];
 });

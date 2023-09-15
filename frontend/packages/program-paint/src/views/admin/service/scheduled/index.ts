@@ -61,9 +61,9 @@ let formData = {
   rangDate: [] as string[],
   date: "",
   fields: [
-    { value: 0, label: "retailPrice", type: 0 },
-    { value: 0, label: "memberPrice", type: 0 },
-    { value: 0, label: "salePrice", type: 0 },
+    { value: 100, label: "retailPrice", type: 0 },
+    { value: 100, label: "memberPrice", type: 0 },
+    { value: 100, label: "salePrice", type: 0 },
   ] as vk[],
 };
 export const form = ref(formData);

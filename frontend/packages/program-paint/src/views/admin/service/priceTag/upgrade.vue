@@ -59,7 +59,7 @@
               v-model="lightConfig.times"
               :placeholder="t['次数']"
             ></a-input-number>
-            <div v-if="false">
+            <div>
               <div>{{ t["颜色"] }}</div>
               <a-select
                 v-model="lightConfig.color"
@@ -95,7 +95,7 @@ const t = translate("价签管理");
 const userInfo = getUserInfo();
 const lightConfig = ref({
   times: 1,
-  color: "0",
+  color: "1",
 });
 const hardwareModel = ref(false);
 const flashModal = ref(false);
