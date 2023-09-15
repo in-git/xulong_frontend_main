@@ -70,17 +70,15 @@
       </template>
     </a-table>
 
-    <CreateScheduled v-if="form.visible" @on-close="form.visible = false"></CreateScheduled>
+    <CreateScheduled
+      v-if="form.visible"
+      @on-close="form.visible = false"
+    ></CreateScheduled>
   </div>
 </template>
 
 <script setup lang="ts">
-import {
-  addJobs,
-  delJobs,
-  jobsList,
-  updateJobs,
-} from "@/api/service/scheduled/scheduled";
+import { delJobs, jobsList } from "@/api/service/scheduled/scheduled";
 import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
 import { computed, onMounted, ref } from "vue";
@@ -91,10 +89,8 @@ import { form, getType, resetForm } from ".";
 import { getColumns } from "../../utils/form";
 import { getResult } from "@/utils/form";
 import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
-import { getUserInfo } from "@/store/modules/user/utils";
 import { IQueryParams } from "@/interface/http/IAxios";
-import { Message } from "@arco-design/web-vue";
-import CreateScheduled from './create-scheduled.vue';
+import CreateScheduled from "./create-scheduled.vue";
 
 const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
@@ -173,8 +169,6 @@ const editItem = (item: Scheduled) => {
 };
 
 const add = () => {
-  console.log('===');
-
   form.value.visible = true;
 };
 const filterChange = (dataIndex: string, filteredValues: string[]) => {
@@ -194,63 +188,6 @@ const search = () => {
   getList();
 };
 
-const submit = async () => {
-  const userinfo = getUserInfo();
-  if (form.value.name.length === 0) {
-    Message.warning(t.value["任务名不能为空"]);
-    return;
-  }
-
-  let details = {
-    goods: selectedKeys.value,
-    fields: form.value.fields,
-    work: [] as string[],
-  };
-  let rangeTime: string[] = [];
-  if (form.value.type === "0" || form.value.type === "2") {
-    details.work = form.value.rangDate.map((item) => {
-      return item.split(" ")[0];
-    });
-  } else if (form.value.type === "3") {
-    details.work = form.value.work;
-  }
-
-  if (form.value.type === "1" || form.value.type === "3") {
-    rangeTime = form.value.rangeTime;
-  } else {
-    rangeTime = form.value.rangDate.map((item) => {
-      return item.split(" ")[1];
-    });
-  }
-  if (!rangeTime[0] || !rangeTime[1]) {
-    Message.warning(t.value["开始时间或者结束时间不能为空"]);
-    return;
-  }
-
-  const post = {
-    name: form.value.name,
-    type: form.value.type,
-    start: rangeTime[0],
-    stop: rangeTime[1],
-    details: JSON.stringify(details),
-    status: form.value.status,
-    deptId: userinfo.deptId,
-    id: form.value.id,
-    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-  };
-
-  let result = undefined;
-
-  if (form.value.id.length > 0) {
-    result = await updateJobs(post);
-  } else {
-    result = await addJobs(post);
-  }
-  getResult(result, getList, null);
-  resetForm();
-  form.value.visible = false;
-};
-const updateState = (record: Scheduled) => {};
 const deleteItem = async (id?: string) => {
   const ids = id ? [id] : selectedKeys.value;
   const result = await delJobs(ids);

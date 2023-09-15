@@ -1,7 +1,8 @@
-import { Goods } from '@/api/service/goods/types';
+import { Goods } from "@/api/service/goods/types";
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
-import { Statistics } from './types';
+import { Statistics } from "./types";
+import { useCloned } from "@vueuse/core";
 
 const t = translate("定时任务");
 export const weeks = [
@@ -37,10 +38,16 @@ export const weeks = [
 type vk = {
   value: any;
   label: string;
+  /*
+      0：百分比
+      1：具体数值
+  */
+  type: 0 | 1;
 };
 
 export const selectedKeys = ref<string[]>([]);
-export const form = ref({
+
+let formData = {
   visible: false,
   deptId: "",
   status: "0",
@@ -54,32 +61,15 @@ export const form = ref({
   rangDate: [] as string[],
   date: "",
   fields: [
-    { value: 1, label: "retailPrice" },
-    { value: 1, label: "memberPrice" },
-    { value: 1, label: "salePrice" },
+    { value: 0, label: "retailPrice", type: 0 },
+    { value: 0, label: "memberPrice", type: 0 },
+    { value: 0, label: "salePrice", type: 0 },
   ] as vk[],
-});
+};
+export const form = ref(formData);
 
 export const resetForm = () => {
-  form.value = {
-    visible: false,
-    deptId: "",
-    date: "",
-    status: "0",
-    id: "",
-    name: "",
-    type: "1",
-    startTime: "",
-    endTime: "",
-    work: [] as string[],
-    rangeTime: [] as string[],
-    rangDate: [] as string[],
-    fields: [
-      { value: 1, label: "retailPrice" },
-      { value: 1, label: "memberPrice" },
-      { value: 1, label: "salePrice" },
-    ] as vk[],
-  };
+  form.value = useCloned(formData).cloned.value;
 };
 export const planOptions = [
   {
@@ -99,6 +89,17 @@ export const planOptions = [
     value: "3",
   },
 ];
+
+export const typeOptions = [
+  {
+    label: "%",
+    value: 0,
+  },
+  {
+    label: "值",
+    value: 1,
+  },
+];
 export const getType = (type: string) => {
   return planOptions.find((e) => {
     if (e.value === type) {
@@ -108,8 +109,8 @@ export const getType = (type: string) => {
 };
 export const goodsList = ref<Goods[]>([]);
 
-export const statistics =ref<Statistics>({
+export const statistics = ref<Statistics>({
   count: 0,
-  desc: '',
-  resolutionId: ''
-})
+  desc: "",
+  resolutionId: "",
+});

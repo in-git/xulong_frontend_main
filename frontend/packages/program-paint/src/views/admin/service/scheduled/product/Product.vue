@@ -48,11 +48,10 @@
 
 <script setup lang="ts">
 import { listGoods } from "@/api/service/goods/goods";
-import { Goods } from "@/api/service/goods/types";
 import translate from "@/hook/useTranslate";
 import { onMounted, ref, watch } from "vue";
 import { goodColumns } from "../columns";
-import { form, goodsList, selectedKeys, statistics } from "../index";
+import { form, goodsList, selectedKeys } from "../index";
 import { setStep } from "../step";
 import { templateQuery } from "@/api/service/template/template";
 import { statisticsList, templateList } from "../template/data";

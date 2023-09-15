@@ -29,7 +29,7 @@
               >
                 <div v-if="form.type === '0'">
                   <a-form-item required :label="t['选择时间']" field="rangDate">
-                    <a-range-picker  show-time v-model="form.rangDate" />
+                    <a-range-picker show-time v-model="form.rangDate" />
                   </a-form-item>
                 </div>
                 <div v-if="form.type === '1'">
@@ -87,12 +87,15 @@
                     >
                     </a-select>
                     <a-input-number
-                      v-model="post.value"
-                      style="width: 100px"
-                      :max="1"
                       :min="0"
+                      v-model="post.value"
                     ></a-input-number>
-                    <a-select style="width: 100px"></a-select>
+                    <a-select
+                      style="width: 100px"
+                      :options="typeOptions"
+                      v-model="post.type"
+                    >
+                    </a-select>
                     <!-- <a-input-number mode="button" >
                     <template #suffix> % </template>
                   </a-input-number> -->
@@ -119,11 +122,11 @@
 <script setup lang="ts">
 import { queryField } from "@/api/service/field/field";
 import { onMounted, ref } from "vue";
-import { planOptions, form } from "../index";
-import WeekPicker from "../components/WeekPicker.vue";
+import { planOptions, form, typeOptions } from "../index";
+import WeekPicker from "./WeekPicker.vue";
 import { SelectOptionData } from "@arco-design/web-vue";
 import translate from "@/hook/useTranslate";
-import { setStep } from '../step';
+import { setStep } from "../step";
 
 const t = translate("定时任务");
 const tc = translate("公共模块");
@@ -140,9 +143,6 @@ const getFiled = () => {
   });
 };
 
-const formatter = (value: number) => {
-  return `${Math.round(value * 100)}%`;
-};
 onMounted(() => {
   getFiled();
 });
@@ -151,6 +151,7 @@ const addALine = () => {
   form.value.fields.push({
     label: "",
     value: 1,
+    type: 0,
   });
 };
 
@@ -162,7 +163,7 @@ const submit = (data: any) => {
   if (data.errors) {
     return;
   }
- setStep(2)
+  setStep(2);
 };
 </script>
 

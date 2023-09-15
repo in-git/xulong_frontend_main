@@ -2,7 +2,7 @@
   <div class="px-16 flex gr-8 w-100 gc-4 create-scheduled flex flex-s">
     <div class="inner relative">
       <div class="frame-bg">
-        <div class="frame-body  flex flex-col h-100">
+        <div class="frame-body flex flex-col h-100">
           <div class="main-content flex-1">
             <div class="close">
               <a-button size="small" status="danger" @click="onClose">
@@ -18,10 +18,9 @@
 </template>
 
 <script setup lang="ts">
-import { currentStep, steps} from './step';
 
+import { currentStep } from "./step";
 const emit = defineEmits(["onClose"]);
-
 
 const onClose = () => {
   emit("onClose");
@@ -50,7 +49,6 @@ const onClose = () => {
   height: 100%;
   background: var(--color-fill-2);
 }
-
 
 .main-content {
   text-align: center;

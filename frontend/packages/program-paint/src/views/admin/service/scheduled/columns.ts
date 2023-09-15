@@ -56,6 +56,8 @@ export const goodColumns = [
   },
 ];
 
+
+
 export const transferColumns = computed((): TransferItem[] => {
   return columns.map((e: any) => {
     return {

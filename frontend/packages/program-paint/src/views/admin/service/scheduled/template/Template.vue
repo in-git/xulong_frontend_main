@@ -46,11 +46,8 @@ import { updateJobs, addJobs } from "@/api/service/scheduled/scheduled";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { form, selectedKeys, resetForm } from "..";
 import translate from "@/hook/useTranslate";
-import { ref } from "vue";
-import { getResult } from "@/utils/form";
 
 const t = translate("定时任务");
-const tc = translate("公共模块");
 
 const tagColumns: TableColumnData[] = [
   {
@@ -78,7 +75,12 @@ const finished = async () => {
     Message.warning(t.value["任务名不能为空"]);
     return;
   }
-
+  form.value.fields = form.value.fields.map((e) => {
+    if (e.type === 0) {
+      e.value = e.value / 100;
+    }
+    return e;
+  });
   let details = {
     goods: selectedKeys.value,
     fields: form.value.fields,
@@ -128,7 +130,8 @@ const finished = async () => {
   if (result.code === 200) {
     Message.success(result.msg);
   }
-  resetForm()
+  resetForm();
+  form.value.visible = false;
   setStep(1);
 };
 </script>
