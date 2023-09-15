@@ -199,6 +199,7 @@ function getList() {
   })
     .then((res) => {
       tableData.value = res.rows;
+
       query.value.total = res.total;
       tableLoading.value = false;
     })

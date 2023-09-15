@@ -76,6 +76,14 @@
       <a-form-item field="department" :label="t['部门']">
         <a-input allow-clear v-model="form.department" show-word-limit />
       </a-form-item>
+      <a-form-item field="category" label="分类">
+        <a-auto-complete
+          :data="categoryData"
+          @search="form.category"
+          :style="{ width: '360px' }"
+          placeholder="please enter something"
+        />
+      </a-form-item>
       <a-form-item field="goodsPhoto" :label="t['商品图片']">
         <div>
           <div v-if="form.goodsPhoto" class="cursor-pointer">
@@ -109,7 +117,7 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { form } from "./form";
+import { form ,categoryData} from "./form";
 import { ref } from "vue";
 import { getToken } from "@/store/modules/user/utils";
 import { updateFile } from "@/api/service/utils";

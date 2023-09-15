@@ -91,12 +91,14 @@ import { getResult } from "@/utils/form";
 import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
 import { IQueryParams } from "@/interface/http/IAxios";
 import CreateScheduled from "./create-scheduled.vue";
-
+import { useEventBus } from '@vueuse/core';
+const bus=useEventBus('refresh')
 const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("定时任务");
 const tc = translate("公共模块");
 const selectedKeys = ref<string[]>([]);
+
 
 const query = ref<IQueryParams>({
   name: "",
@@ -113,7 +115,9 @@ function getList() {
     query.value.total = res.total;
   });
 }
-
+bus.on(()=>{
+  getList()
+})
 onMounted(() => {
   getList();
 });

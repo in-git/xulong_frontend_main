@@ -133,7 +133,7 @@ const tc = translate("公共模块");
 const filedList = ref<SelectOptionData[]>([]);
 
 const getFiled = () => {
-  queryField({ orderByColumn: "create_time" }).then((res) => {
+  queryField({ orderByColumn: "create_time",fieldType:1 }).then((res) => {
     res.data.map((item: any) => {
       filedList.value.push({
         value: item.fieldCode,

@@ -19,6 +19,7 @@ export const form = ref<Goods & { modal: boolean }>({
   createTime: "",
   expands: {} as any,
   department: "",
+  category: "",
   tagCount:[]
 });
 export const keywordOptions = [
@@ -47,3 +48,4 @@ export const orderOptions = [
 ];
 
 export const fileList = ref<any[]>([]);
+export const categoryData= ref([])

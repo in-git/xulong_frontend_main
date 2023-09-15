@@ -46,9 +46,10 @@ import { updateJobs, addJobs } from "@/api/service/scheduled/scheduled";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { form, selectedKeys, resetForm } from "..";
 import translate from "@/hook/useTranslate";
+import { useEventBus } from "@vueuse/core";
 
 const t = translate("定时任务");
-
+const bus = useEventBus("refresh");
 const tagColumns: TableColumnData[] = [
   {
     title: "价签尺寸",
@@ -133,6 +134,7 @@ const finished = async () => {
   resetForm();
   form.value.visible = false;
   setStep(1);
+  bus.emit('refresh')
 };
 </script>
 
