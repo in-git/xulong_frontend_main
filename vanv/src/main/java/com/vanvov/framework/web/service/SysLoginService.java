@@ -5,7 +5,6 @@ import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.core.redis.RedisCache;
-import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.exception.user.CaptchaException;
 import com.vanvov.common.exception.user.CaptchaExpireException;
 import com.vanvov.common.exception.user.UserPasswordNotMatchException;
@@ -87,10 +86,9 @@ public class SysLoginService {
             if (e instanceof BadCredentialsException) {
                 AsyncFactory.recordLoginLog(username, Constants.LOGIN_FAIL, MessageUtils.message("user.password.not.match"));
                 throw new UserPasswordNotMatchException();
-            } else {
-                AsyncFactory.recordLoginLog(username, Constants.LOGIN_FAIL, e.getMessage());
-                throw new CustomI18nException("sys.unknown.error", e);
             }
+            AsyncFactory.recordLoginLog(username, Constants.LOGIN_FAIL, e.getMessage());
+            throw e;
         }
         AsyncFactory.recordLoginLog(username, Constants.LOGIN_SUCCESS, MessageUtils.message("user.login.success"));
         LoginUser loginUser = (LoginUser) authentication.getPrincipal();

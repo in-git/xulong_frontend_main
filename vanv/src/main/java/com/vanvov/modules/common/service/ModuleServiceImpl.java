@@ -716,7 +716,7 @@ public class ModuleServiceImpl implements IModuleService {
             } else {
                 final Map<Long, Long> mTemplate = configure.getTemplate();
                 // 更换模版
-                map = tags.stream().filter(t -> mTemplate.containsKey(t.getResolutionId())).collect(Collectors.groupingBy(t -> mTemplate.get(t.getResolutionId())));
+                map = tags.stream().collect(Collectors.groupingBy(t -> mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId()));
             }
             // 并行渲染
             map.entrySet().parallelStream().forEach(t -> renderTemplate(t.getKey(), t.getValue(), configure));

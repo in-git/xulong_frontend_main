@@ -315,7 +315,7 @@ public class QuartzJobs {
         Map<String, Map<String, String>> fields = mFields.stream().filter(Objects::nonNull).filter(t -> t.get("label") != null).filter(t -> StrUtils.isFloat(t.get("value"))).collect(Collectors.toMap(t -> (String) t.get("label"), t -> {
             Map<String, String> tmp = new HashMap<>();
             tmp.put("value", String.valueOf(t.get("value")));
-            tmp.put("type", Optional.ofNullable(t.get("type")).map(t1 -> (String) t1).orElse("0"));
+            tmp.put("type", Optional.ofNullable(t.get("type")).map(String::valueOf).orElse("0"));
             return tmp;
         }, (v1, v2) -> v1));
 
