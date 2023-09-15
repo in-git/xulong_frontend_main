@@ -507,8 +507,8 @@ public class ModuleServiceImpl implements IModuleService {
                     } else {
                         Map<String, String> tMap = fields.get(t);
                         BigDecimal mValue = new BigDecimal(value.toString());
-                        BigDecimal tValue = "0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value")));
-                        obj.put(t, tValue.compareTo(new BigDecimal(0)) > 0 ? tValue : zero);
+                        BigDecimal tValue = "0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value"))).setScale(2, RoundingMode.UP);
+                        obj.put(t, (tValue.compareTo(new BigDecimal(0)) > 0 ? tValue : zero));
                     }
                 } else {
                     obj.put(t, value);
@@ -528,8 +528,8 @@ public class ModuleServiceImpl implements IModuleService {
                             } else {
                                 Map<String, String> tMap = fields.get(entry.getKey());
                                 BigDecimal mValue = new BigDecimal(value);
-                                BigDecimal tValue = "0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value")));
-                                obj.put(entry.getKey(), tValue.compareTo(new BigDecimal(0)) > 0 ? tValue : zero);
+                                BigDecimal tValue = "0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value"))).setScale(2, RoundingMode.UP);
+                                obj.put(entry.getKey(), (tValue.compareTo(new BigDecimal(0)) > 0 ? tValue : zero));
                             }
                         } else {
                             obj.put(entry.getKey(), value);
@@ -694,7 +694,7 @@ public class ModuleServiceImpl implements IModuleService {
      */
     @Override
     public void renderBachBySearch(ModuleConfigure configure, SFunction<EptPriceTag, ?> column, Object... val) {
-        if (val == null) {
+        if (val == null || val.length == 0) {
             log.warn("Missing bound product ID or template ID.");
             return;
         }
@@ -716,7 +716,7 @@ public class ModuleServiceImpl implements IModuleService {
             } else {
                 final Map<Long, Long> mTemplate = configure.getTemplate();
                 // 更换模版
-                map = tags.stream().collect(Collectors.groupingBy(t -> mTemplate.get(t.getResolutionId())));
+                map = tags.stream().filter(t -> mTemplate.containsKey(t.getResolutionId())).collect(Collectors.groupingBy(t -> mTemplate.get(t.getResolutionId())));
             }
             // 并行渲染
             map.entrySet().parallelStream().forEach(t -> renderTemplate(t.getKey(), t.getValue(), configure));

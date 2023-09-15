@@ -142,8 +142,8 @@ public class QuartzJobs {
                 t1 = DateTimeUtils.serverTime(LocalDateTime.of(dates[0], time), zoneId);
                 t2 = DateTimeUtils.serverTime(LocalDateTime.of(dates[dates.length - 1], time), zoneId);
             }
-            // 结束节点延迟10分钟
-            t2 = t2.plusMinutes(10);
+            // 结束节点延迟1分钟
+            t2 = t2.plusMinutes(1);
             logger.debug("自定义:{} {} {}<->{} 状态:{}", name, zoneId, t1, t2, "0".equals(jobs.getStatus()) ? "正常" : "暂停");
             // 触发器
             SimpleTrigger trigger = builder.startAt(DateTimeUtils.dateTimeToDate(t1)).endAt(DateTimeUtils.dateTimeToDate(t2)).withSchedule(SimpleScheduleBuilder.repeatHourlyForever(24)).build();
@@ -301,28 +301,29 @@ public class QuartzJobs {
         }
         jobsMapper.update(new EptJobs(), wrapper);
         // 模版
-        Map<Long, Long> template = object.getObject("fields", new TypeReference<List<Map<Long, Long>>>() {
-        });
-        // 商品
-        String[] strings = object.getObject("goods", new TypeReference<String[]>() {
-        });
-        // 变更字段
-        List<Map<String, Object>> mFields = object.getObject("fields", new TypeReference<List<Map<String, Object>>>() {
-        });
+        List<Map<String, Long>> mTemplates = object.containsKey("template") ? object.getObject("template", new TypeReference<List<Map<String, Long>>>() {
+        }) : new ArrayList<>();
 
-        Map<String, Map<String, String>> fields = mFields.stream().filter(Objects::nonNull).filter(t -> t.get("label") != null).filter(t -> StrUtils.isFloat(t.get("value")))
-                .collect(Collectors.toMap(t -> (String) t.get("label"), t -> {
-                    Map<String, String> tmp = new HashMap<>();
-                    tmp.put("value", (String) t.get("value"));
-                    tmp.put("type", Optional.of(t.get("type")).map(t1 -> (String) t1).orElse("0"));
-                    return tmp;
-                }, (v1, v2) -> v1));
+        Map<Long, Long> templates = mTemplates.stream().filter(Objects::nonNull).filter(t -> StrUtils.isInteger(t.get("resolutionId"))).filter(t -> StrUtils.isInteger(t.get("templateId"))).collect(Collectors.toMap(t -> t.get("resolutionId"), t -> t.get("templateId"), (v1, v2) -> v1));
+        // 商品
+        String[] strings = object.containsKey("goods") ? object.getObject("goods", new TypeReference<String[]>() {
+        }) : new String[0];
+        // 变更字段
+        List<Map<String, Object>> mFields = object.containsKey("fields") ? object.getObject("fields", new TypeReference<List<Map<String, Object>>>() {
+        }) : new ArrayList<>();
+
+        Map<String, Map<String, String>> fields = mFields.stream().filter(Objects::nonNull).filter(t -> t.get("label") != null).filter(t -> StrUtils.isFloat(t.get("value"))).collect(Collectors.toMap(t -> (String) t.get("label"), t -> {
+            Map<String, String> tmp = new HashMap<>();
+            tmp.put("value", String.valueOf(t.get("value")));
+            tmp.put("type", Optional.ofNullable(t.get("type")).map(t1 -> (String) t1).orElse("0"));
+            return tmp;
+        }, (v1, v2) -> v1));
 
         ModuleConfigure configure = new ModuleConfigure(TriggerType.TIMER_UPDATE);
         configure.setFields(fields);
         if ("0".equals(type)) {
             configure.setType("1");
-            configure.setTemplate(template);
+            configure.setTemplate(templates);
             logger.info("变价 {} => {}", jobs.getName(), fields);
         } else {
             logger.info("还原 {} => {}", jobs.getName(), fields);
