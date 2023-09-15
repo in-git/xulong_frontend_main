@@ -39,6 +39,7 @@ export default defineConfig({
     hmr: true,
     open: true,
     port: 9999,
+
   },
   build: {
     minify: "terser",

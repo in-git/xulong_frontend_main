@@ -32,16 +32,13 @@
 </template>
 
 <script setup lang="ts">
-import { templateQuery } from "@/api/service/template/template";
 import { TableColumnData } from "@arco-design/web-vue";
-import { useCloned } from "@vueuse/core";
-import { onMounted, ref, watch } from "vue";
-import { goodsList, selectedKeys } from "..";
+import {  ref, } from "vue";
+import { Statistics } from '../types';
+import { templateList } from './data';
 
-const getCount = (record: Statistics) => {
-  let result = 0;
-  return result;
-};
+
+
 const tagColumns: TableColumnData[] = [
   {
     title: "价签尺寸",
@@ -55,33 +52,11 @@ const tagColumns: TableColumnData[] = [
 ];
 
 /* 模板列表 */
-const templateList = ref();
 
-type Statistics = {
-  desc: string;
-  resolutionId: string;
-  count: number;
-};
+
 /* 统计数据 */
 const tableData = ref<Statistics[]>([]);
-const getTemplateList = async () => {
-  const result = await templateQuery(0);
-  templateList.value = result.data;
-  result.data.forEach(
-    (e: { desc: string; options: any; resolutionId: string }) => {
-      if (e.options) {
-        tableData.value.push({
-          desc: e.desc,
-          resolutionId: e.resolutionId,
-          count: 0,
-        });
-      }
-    }
-  );
-};
-onMounted(() => {
-  getTemplateList();
-});
+
 </script>
 
 <style lang="scss" scoped></style>

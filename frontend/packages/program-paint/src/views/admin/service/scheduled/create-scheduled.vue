@@ -11,7 +11,6 @@
             </div>
             <component :is="currentStep.component"></component>
           </div>
-
         </div>
       </div>
     </div>
@@ -19,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-import { currentStep} from './step';
+import { currentStep, steps} from './step';
 
 const emit = defineEmits(["onClose"]);
 
@@ -51,16 +50,6 @@ const onClose = () => {
   background: var(--color-fill-2);
 }
 
-.frame-body {
-  display: flex;
-}
-
-.footer {
-  text-align: right;
-}
-.frame-main {
-  width: 100%;
-}
 
 .main-content {
   text-align: center;

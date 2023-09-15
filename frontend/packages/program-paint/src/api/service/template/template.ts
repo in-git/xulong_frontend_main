@@ -4,7 +4,7 @@ import {
   ITableResponse,
 } from "@/interface/http/IAxios";
 import http from "../../config/http";
-import { ITemplate } from "./types";
+import { ITemplate, TemplateStatistics } from "./types";
 import { IStage } from "@/interface/shape/IStage";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { Tag } from "../priceTag/types";
@@ -89,7 +89,7 @@ export function getBoundCount(id: string): Promise<IResponse<any>> {
     },
   });
 }
-export const templateQuery = (queryType?: 0): Promise<IResponse<any>> => {
+export const templateQuery = (queryType?: 0): Promise<IResponse<TemplateStatistics[]>> => {
   return http.request({
     url: "template/template/query",
     method: "get",

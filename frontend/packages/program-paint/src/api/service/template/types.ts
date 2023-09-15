@@ -1,3 +1,5 @@
+import { SelectOptionData } from '@arco-design/web-vue';
+
 export interface ITemplate {
   templateId?: string;
   templateName: string;
@@ -20,3 +22,8 @@ export interface ITemplate {
   resolutionWidth: number;
   resolutionHeight: number;
 }
+export type TemplateStatistics = {
+  desc: string;
+  options: SelectOptionData[];
+  resolutionId: string;
+};

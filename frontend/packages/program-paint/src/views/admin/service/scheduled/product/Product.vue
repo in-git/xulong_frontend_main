@@ -41,7 +41,7 @@
 
     <div class="flex justify-between mt-12">
       <a-button status="danger" @click="setStep(1)">上一步</a-button>
-      <a-button type="primary" @click=" setStep(3)">下一步</a-button>
+      <a-button type="primary" @click="nexStep">下一步</a-button>
     </div>
   </div>
 </template>
@@ -52,8 +52,10 @@ import { Goods } from "@/api/service/goods/types";
 import translate from "@/hook/useTranslate";
 import { onMounted, ref, watch } from "vue";
 import { goodColumns } from "../columns";
-import { form, goodsList, selectedKeys } from "../index";
-import { setStep } from '../step';
+import { form, goodsList, selectedKeys, statistics } from "../index";
+import { setStep } from "../step";
+import { templateQuery } from "@/api/service/template/template";
+import { statisticsList, templateList } from "../template/data";
 
 const t = translate("定时任务");
 
@@ -64,10 +66,44 @@ const goodsQuery = ref({
   goodsName: "",
   queryType: 0,
 });
-const setTemplate = ()=>{
+
+const getTemplateList = async () => {
+  templateList.value = [];
+  const result = await templateQuery(0);
+  templateList.value = result.data;
+
+  result.data.forEach((e) => {
+    if (e.options) {
+      statisticsList.value.push({
+        desc: e.desc,
+        resolutionId: e.resolutionId,
+        count: 0,
+      });
+    }
+  });
+};
+onMounted(() => {
+  getTemplateList();
+});
+/* to next step */
+const nexStep = () => {
   console.log("run");
 
-}
+  goodsList.value.forEach((e) => {
+    if (!e.tagCount) return;
+    if (selectedKeys.value.includes(e.goodsId)) {
+      e.tagCount.forEach((m) => {
+        statisticsList.value.forEach((v) => {
+          if (v.resolutionId === m.resolutionId) {
+            v.count += m.count;
+          }
+        });
+      });
+    }
+  });
+  setStep(3);
+  // statistics
+};
 const getGoods = () => {
   listGoods(goodsQuery.value).then((res) => {
     goodsList.value = res.rows;

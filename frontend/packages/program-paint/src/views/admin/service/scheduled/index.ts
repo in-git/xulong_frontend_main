@@ -1,6 +1,7 @@
 import { Goods } from '@/api/service/goods/types';
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
+import { Statistics } from './types';
 
 const t = translate("定时任务");
 export const weeks = [
@@ -106,3 +107,9 @@ export const getType = (type: string) => {
   });
 };
 export const goodsList = ref<Goods[]>([]);
+
+export const statistics =ref<Statistics>({
+  count: 0,
+  desc: '',
+  resolutionId: ''
+})
