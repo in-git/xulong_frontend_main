@@ -87,7 +87,6 @@ onMounted(() => {
 });
 /* to next step */
 const nexStep = () => {
-  console.log("run");
 
   goodsList.value.forEach((e) => {
     if (!e.tagCount) return;

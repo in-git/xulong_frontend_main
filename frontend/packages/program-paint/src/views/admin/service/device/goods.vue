@@ -99,6 +99,7 @@ const selectGoods = (item: Goods) => {
 onMounted(() => {
   getList();
 });
+
 watch(form,()=>{
   query.value.goodsName = "";
   getList()

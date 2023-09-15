@@ -3,7 +3,7 @@
     <a-card title="选择模板">
       <div class="flex gc-8">
         <div class="flex-1">
-          <a-table :data="tableData" :columns="tagColumns">
+          <a-table :data="statisticsList" :columns="tagColumns">
             <template #count="{ record }">
               {{ record.count }}
             </template>
@@ -21,23 +21,36 @@
                 <div class="text-nowrap">
                   {{ item.desc }}
                 </div>
-                <a-select :options="item.options"></a-select>
+                <a-select
+                  v-model="item.templateId"
+                  :options="item.options"
+                ></a-select>
               </li>
             </ul>
           </a-card>
         </div>
       </div>
     </a-card>
+    <div class="flex justify-between mt-12">
+      <a-button status="danger" @click="setStep(2)">上 一步</a-button>
+      <a-button type="primary" @click="finished">完成</a-button>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { TableColumnData } from "@arco-design/web-vue";
-import {  ref, } from "vue";
-import { Statistics } from '../types';
-import { templateList } from './data';
+import { Message, TableColumnData } from "@arco-design/web-vue";
+import { templateList, statisticsList } from "./data";
+import { setStep } from "../step";
+import { updateJobs, addJobs } from "@/api/service/scheduled/scheduled";
+import { getUserInfo } from "@/store/modules/user/utils";
+import { form, selectedKeys, resetForm } from "..";
+import translate from "@/hook/useTranslate";
+import { ref } from "vue";
+import { getResult } from '@/utils/form';
 
-
+const t = translate("定时任务");
+const tc = translate("公共模块");
 
 const tagColumns: TableColumnData[] = [
   {
@@ -51,12 +64,72 @@ const tagColumns: TableColumnData[] = [
   },
 ];
 
-/* 模板列表 */
+/* 提交 */
+const finished = async () => {
+  const templateIdList = templateList.value.map((e) => {
+    return {
+      resolutionId: e.resolutionId,
+      templateId: e.templateId,
+    };
+  });
 
+  const userinfo = getUserInfo();
+  if (form.value.name.length === 0) {
+    Message.warning(t.value["任务名不能为空"]);
+    return;
+  }
 
-/* 统计数据 */
-const tableData = ref<Statistics[]>([]);
+  let details = {
+    goods: selectedKeys.value,
+    fields: form.value.fields,
+    work: [] as string[],
+    template: templateIdList,
+  };
+  let rangeTime: string[] = [];
+  if (form.value.type === "0" || form.value.type === "2") {
+    details.work = form.value.rangDate.map((item) => {
+      return item.split(" ")[0];
+    });
+  } else if (form.value.type === "3") {
+    details.work = form.value.work;
+  }
 
+  if (form.value.type === "1" || form.value.type === "3") {
+    rangeTime = form.value.rangeTime;
+  } else {
+    rangeTime = form.value.rangDate.map((item) => {
+      return item.split(" ")[1];
+    });
+  }
+  if (!rangeTime[0] || !rangeTime[1]) {
+    Message.warning(t.value["开始时间或者结束时间不能为空"]);
+    return;
+  }
+
+  const post = {
+    name: form.value.name,
+    type: form.value.type,
+    start: rangeTime[0],
+    stop: rangeTime[1],
+    details: JSON.stringify(details),
+    status: form.value.status,
+    deptId: userinfo.deptId,
+    id: form.value.id,
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+  };
+
+  let result = undefined;
+
+  if (form.value.id.length > 0) {
+    result = await updateJobs(post);
+  } else {
+    result = await addJobs(post);
+  }
+  resetForm();
+  getResult(result,null,form.value)
+  form.value.visible = false;
+  setStep(1)
+};
 </script>
 
 <style lang="scss" scoped></style>
