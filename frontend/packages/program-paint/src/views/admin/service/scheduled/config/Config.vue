@@ -159,7 +159,6 @@ const handleDelete = (index: number) => {
 };
 
 const submit = (data: any) => {
-  console.log(data);
   if (data.errors) {
     return;
   }

@@ -47,7 +47,7 @@ import { getUserInfo } from "@/store/modules/user/utils";
 import { form, selectedKeys, resetForm } from "..";
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
-import { getResult } from '@/utils/form';
+import { getResult } from "@/utils/form";
 
 const t = translate("定时任务");
 const tc = translate("公共模块");
@@ -125,10 +125,11 @@ const finished = async () => {
   } else {
     result = await addJobs(post);
   }
-  resetForm();
-  getResult(result,null,form.value)
-  form.value.visible = false;
-  setStep(1)
+  if (result.code === 200) {
+    Message.success(result.msg);
+  }
+  resetForm()
+  setStep(1);
 };
 </script>
 

@@ -2,7 +2,7 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button size="mini" @click="edit">{{ tc["新增"] }}</a-button>
+        <a-button size="mini" @click="add">{{ tc["新增"] }}</a-button>
       </div>
       <div class="flex gc-4">
         <a-input-search
@@ -172,7 +172,9 @@ const editItem = (item: Scheduled) => {
   }
 };
 
-const edit = () => {
+const add = () => {
+  console.log('===');
+
   form.value.visible = true;
 };
 const filterChange = (dataIndex: string, filteredValues: string[]) => {

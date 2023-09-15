@@ -39,6 +39,7 @@ const onClose = () => {
   left: 0;
   .inner {
     width: 60%;
+    min-width: 1000px;
     height: 96%;
     background-color: white;
   }
