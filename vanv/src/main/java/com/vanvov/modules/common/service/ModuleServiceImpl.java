@@ -612,9 +612,9 @@ public class ModuleServiceImpl implements IModuleService {
         // 公共组件
         List<EptAttribute> attributes = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
         List<EptTemplateBytes> bytes = ImageDrawUtils.drawElements(attributes, 1920, stage.getDeviceColor());
-        // 前置URL
-        final String httpPre = VanvConfig.getHttpPre();
         if (mode) {
+            // 前置URL
+            final String httpPre = VanvConfig.getHttpPre();
             // 缓存相同的渲染结果
             ConcurrentHashMap<Long, BufferedImage[]> buffer = new ConcurrentHashMap<>();
             // 旋转
@@ -679,7 +679,9 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                 }
                 String imgSrc = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t.getTagId(), ImageDrawUtils.IMAGE_JPEG_FORMAT, buffer.get(key), VanvConfig.getProfile());
-                t.setImgSrc(httpPre + imgSrc);
+                int nLast = t.getNLast() + 1;
+                t.setNLast(nLast < 10 ? nLast : 1);
+                t.setImgSrc(imgSrc);
                 log.info("{} => {} RGB_渲染耗时:{}ms", jo.getStage().getName(), t.getTagCode(), (System.currentTimeMillis() - sec1));
                 rQueue(t, obj, configure.getTrigger(), null);
             });

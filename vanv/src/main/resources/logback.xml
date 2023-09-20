@@ -141,7 +141,7 @@
         <appender-ref ref="sys-user"/>
     </logger>
     <!--定时器日志-->
-    <logger name="quartz-jobs" level="debug">
+    <logger name="quartz-jobs" level="info">
         <appender-ref ref="quartz-jobs"/>
     </logger>
     <!--MQTT-->

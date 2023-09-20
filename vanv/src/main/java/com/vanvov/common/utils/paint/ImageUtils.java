@@ -333,7 +333,7 @@ public final class ImageUtils {
         // 字体颜色
         Color color = str2color(attribute.getTextColor());
         // 字体
-        String family = attribute.getFontFamily();
+        String family = Optional.ofNullable(attribute.getFontFamily()).orElse("微软雅黑");
         // 设置渲染字体
         Font font;
         if (mFonts.containsKey(family)) {
@@ -344,7 +344,7 @@ public final class ImageUtils {
         }
         Map attr = font.getAttributes();
         attr.put(TextAttribute.SIZE, fontSize);
-        String decoration = Optional.ofNullable(attribute.getDecoration()).orElse("");
+        String decoration = attribute.getDecoration() == null ? "" : attribute.getDecoration();
         if (decoration.startsWith("underline")) {
             attr.put(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
         }

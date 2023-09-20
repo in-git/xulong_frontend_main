@@ -11,10 +11,12 @@ import com.vanvov.modules.common.domain.EptCanvas;
 import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.FileUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.codec.digest.DigestUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,6 +27,7 @@ import javax.imageio.ImageIO;
 import javax.servlet.http.HttpServletResponse;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.time.LocalDateTime;
 
@@ -60,7 +63,7 @@ public class LabelController {
         iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagCode, id).update();
         EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, id).one();
         if (tag != null && !tag.getNLast().equals(nlast)) {
-
+            String baseUrl = VanvConfig.getHttpPre();
             EptTemplateJson template = moduleService.readCacheTemplate(tag.getTemplateId());
             EptCanvas canvas = template.getStage();
             // 读取视频控件
@@ -69,6 +72,7 @@ public class LabelController {
             String iUrl = tag.getImgSrc();
             String[] strings = iUrl.split("/");
             String pictureName = strings[strings.length - 1];
+
             int bgHeight = canvas.getHeight();
             // 有视频
             JSONObject video = new JSONObject();
@@ -102,9 +106,9 @@ public class LabelController {
                 // 原地址
                 String vUrl = attr.getImg();
                 String[] vStrings = vUrl.split("/");
+                String rUrl = StrUtils.preUrlReplace("", vUrl);
                 String filename = FileUtils.prefixName(vStrings[vStrings.length - 1]) + ".mp4";
                 //重新定向视频地址
-                vUrl = VanvConfig.getHttpPre() + FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile()) + "/" + filename;
                 // 新地址
                 video.put("X", attr.getX());
                 video.put("Y", attr.getY());
@@ -115,8 +119,8 @@ public class LabelController {
                 JSONObject t = new JSONObject();
                 t.put("VideoNo", 1);
                 t.put("VideoUrl", vUrl);
-                t.put("VideoName", vStrings[vStrings.length - 1]);
-                t.put("VideoMD5", "");
+                t.put("VideoName", filename);
+                t.put("VideoMD5", DigestUtils.md5Hex(new FileInputStream(VanvConfig.getProfile() + rUrl)));
                 videoList.add(t);
 
                 video.put("VideoList", videoList);
@@ -129,9 +133,9 @@ public class LabelController {
             picture.put("Height", bgHeight);
 
 
-            picture.put("PictureUrl", iUrl);
+            picture.put("PictureUrl", StrUtils.preUrlReplace(baseUrl, iUrl));
             picture.put("PictureName", pictureName);
-            picture.put("PictureMD5", "");
+            picture.put("PictureMD5", DigestUtils.md5Hex(new FileInputStream(VanvConfig.getProfile() + iUrl)));
             data.put("LabelPicture", picture);
             data.put("Nlast", tag.getNLast());
 
