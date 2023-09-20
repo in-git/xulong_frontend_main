@@ -30,7 +30,7 @@
             ></a-checkbox>
           </div>
           <div class="flex align-center">
-            <span class="text-12 text-666">{{ t['阿拉伯'] }}</span>
+            <span class="text-12 text-666">{{ t["阿拉伯"] }}</span>
             <a-checkbox
               @change="toArabic"
               size="mini"
@@ -70,19 +70,14 @@
 
       <a-space class="flex justify-between" fill>
         <div class="text-12 text-999">{{ t["字体颜色"] }}</div>
-        <!-- <a-select
-          v-model="currentShape.textColor"
-          size="mini"
-          :options="colorList"
-          style="width: 140px"
-          :field-names="{ label: 'title' }"
-        >
-        </a-select> -->
         <ColorPicker v-model="currentShape.textColor"></ColorPicker>
       </a-space>
     </a-space>
     <a-divider></a-divider>
     <x-list-item class="flex flex-wrap justify-between">
+      <a-button size="mini" @click="textCheckout">
+        {{ t["自动宽高"] }}
+      </a-button>
       <a-checkbox v-model="currentShape.overflow">
         <span class="text-12 text-999">{{ t["超出隐藏"] }}</span>
       </a-checkbox>
@@ -95,29 +90,28 @@
     </x-list-item>
     <a-divider></a-divider>
 
-    <div class="flex justify-between mt-1 align-top px-16 text-position">
-      <div class="text-12 text-999 flex flex-col">
-        <span class="mb-12">{{ t["字体大小"] }}</span>
-        <a-input-number
-          v-model="currentShape.fontSize"
-          style="width: 100px"
-          size="mini"
-          :max="100"
-          :min="12"
-        >
-        </a-input-number>
+    <div
+      class="flex justify-between mt-1 align-top px-8 text-position text-12 gc-4"
+    >
+      <div>
+        <div class="text-999 flex mb-12 align-center gc-4">
+          <span class="text-nowrap text-12">{{ t["字体大小"] }}</span>
+          <a-input-number
+            v-model="currentShape.fontSize"
+            size="mini"
+            :max="100"
+            :min="12"
+          >
+          </a-input-number>
+        </div>
+        <DynamicConfig
+          v-if="
+            currentShape.type === 'd-text' && Number(currentShape.fieldType) === 1
+          "
+        ></DynamicConfig>
       </div>
       <TextPosition v-model:value="currentShape.textPosition" />
     </div>
-    <a-divider></a-divider>
-    <x-list-item class="px-16 flex justify-between align-center">
-      <a-button size="mini" primary @click="openTextConfig">
-        {{ t["高级配置"] }}
-      </a-button>
-      <a-button size="mini" @click="textCheckout">
-        {{ t["自动宽高"] }}
-      </a-button>
-    </x-list-item>
   </x-collapse>
 </template>
 
@@ -127,10 +121,11 @@ import { currentShape } from "@/data/bus/shapes";
 import { getTextDomRect } from "@/utils/dom.utils";
 import TextPosition from "./TextPosition.vue";
 import translate from "@/hook/useTranslate";
-import { onMounted ,watch} from "vue";
+import { onMounted, watch } from "vue";
 import { getFonts } from "@/api/service/home";
 import { ref } from "vue";
 import ColorPicker from "../../components/color-picker/ColorPicker.vue";
+import DynamicConfig from "./components/DynamicConfig.vue";
 /**
  * 注释: 打开文本高级配置
  *
@@ -140,9 +135,9 @@ const t = translate("模板模块");
 const openTextConfig = () => {
   textPlugin.value = true;
 };
-function getArabic(number: number):any {
-  if(isNaN(number)){
-    return number
+function getArabic(number: number): any {
+  if (isNaN(number)) {
+    return number;
   }
   const easternArabicNumbers = [
     "٠",
@@ -214,7 +209,6 @@ const setFontFamily = (fontFamily: any) => {
   head.append(style);
   currentShape.value.fontFamily = target.value;
 };
-
 </script>
 
 <style lang="scss" scoped>
@@ -238,5 +232,8 @@ textarea {
 .format {
   height: 32px;
   line-height: 32px;
+}
+.arco-divider {
+  margin: 12px 0;
 }
 </style>

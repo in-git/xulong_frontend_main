@@ -1,5 +1,15 @@
 import { IColor, IType } from "@/interface/shape/IStage";
 import { BaseShape } from "./BaseShape";
+
+/* 动态文本配置，设置整数和小数的样式 */
+export interface DynamicTextConfig {
+  fontSize: number;
+  color: string;
+  /* 保留的小数位 */
+  toFixed: number;
+  /* 对齐，上标，下标 */
+  align: "superscript" | "subscript" | "normal";
+}
 export class TextShape extends BaseShape {
   text: string;
   bgcolor: IColor;
@@ -94,7 +104,15 @@ export class DynamicText extends TextShape {
   fieldCode: string;
   format: boolean;
   fieldType: 0 | 1 | 2;
+  prefix?: DynamicTextConfig;
+  suffix?: DynamicTextConfig;
   constructor() {
+    let textFormat: DynamicTextConfig = {
+      fontSize: 12,
+      color: "",
+      toFixed: 0,
+      align: "normal",
+    };
     super();
     this.type = IType.DTEXT;
     this.fieldId = "";
@@ -104,5 +122,7 @@ export class DynamicText extends TextShape {
     this.fieldType = 0;
     /* 动态字段默认不换行 */
     this.wrap = "nowrap";
+    this.prefix = textFormat;
+    this.suffix = textFormat;
   }
 }

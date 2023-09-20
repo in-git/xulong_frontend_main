@@ -22,7 +22,7 @@ function selectItem(item: { value: any }, key: number) {
   emits("update:value", item.value);
   emits("onSelect", item, key);
 }
-var props = defineProps({
+ defineProps({
   value: String,
 });
 </script>
@@ -31,6 +31,7 @@ var props = defineProps({
 .text-position {
   width: 100px;
   height: 100px;
+  min-width: 100px;
   border: 1px solid #eee;
   border-radius: $radius-small;
   .text-grid {

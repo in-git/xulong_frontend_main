@@ -4,20 +4,20 @@
       <a-col :span="16">
         <a-row :gutter="16">
           <a-col :span="12">
-            <a-card :title="t['标签状态']">
-              <div id="tag"></div>
+            <a-card :title="t['标签状态']" >
+              <div id="tag" @click="go('/priceTag/')"></div>
             </a-card>
           </a-col>
           <a-col :span="12">
-            <a-card :title="t['基站状态']">
-              <div id="station"></div>
+            <a-card :title="t['基站状态']"  >
+              <div id="station" @click="go('/station/')"></div>
             </a-card>
           </a-col>
         </a-row>
       </a-col>
       <a-col :span="8">
         <a-card :title="t['下发队列']">
-          <div id="queue"></div>
+          <div id="queue" @click="go('/sendqueue/')"></div>
         </a-card>
       </a-col>
     </a-row>
@@ -54,9 +54,13 @@ import { watch } from "vue";
 import translate from "@/hook/useTranslate";
 import { getHomePageState } from "@/api/service/home";
 import { deviceData, queueData, stationData, tagData } from "./data";
+import { useRouter } from "vue-router";
 
 const t = translate("系统主页");
-
+const router = useRouter();
+const go = (path: string) => {
+  router.push(path);
+};
 echarts.use([
   TitleComponent,
   TooltipComponent,

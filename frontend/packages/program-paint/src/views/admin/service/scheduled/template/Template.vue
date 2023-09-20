@@ -32,7 +32,7 @@
       </div>
     </a-card>
     <div class="flex justify-between mt-12">
-      <a-button status="danger" @click="setStep(2)">上 一步</a-button>
+      <a-button status="danger" @click="back">上 一步</a-button>
       <a-button type="primary" @click="finished">完成</a-button>
     </div>
   </div>
@@ -61,7 +61,9 @@ const tagColumns: TableColumnData[] = [
     slotName: "count",
   },
 ];
-
+const back = ()=>{
+  setStep(2)
+}
 /* 提交 */
 const finished = async () => {
   const templateIdList = templateList.value.map((e) => {

@@ -213,14 +213,14 @@ async function delSelectItems(id: string) {
 
 const draw = (item?: ITemplate) => {
   if (item) {
-    router.replace({
+    router.push({
       path: "/paint",
       query: {
         id: item.templateId,
       },
     });
   } else {
-    router.replace({
+    router.push({
       path: "/paint",
     });
   }

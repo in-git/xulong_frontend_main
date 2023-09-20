@@ -24,7 +24,6 @@
           </a-split>
         </template>
       </a-split>
-      <!-- <ShapeTools /> -->
       <PreviewVue v-if="showPreview" />
       <!-- 登陆区 -->
       <LoginVue v-show="showLogin" />
@@ -67,12 +66,31 @@ import {
 } from "@/data/bus/stage";
 import { fullscreenLoading } from "@/plugins/fullscreen-loading";
 import { useRoute } from "vue-router";
+import { DynamicText } from "@/types/TextShape";
+import { IShapeProps } from "@/interface/shape/IShape";
+import { isUndefined } from "lodash";
 
 const left = ref(0.2);
-const right = ref(0.8);
+const right = ref(0.7);
 const router = useRoute();
 
 const showTemplateConfig = ref(false);
+
+/* 给字段打补丁，如果缺少某个字段，则加上 */
+const patchField = (templateList: IShapeProps) => {
+  shapeList.value = templateList.map((e: any) => {
+    /* 给动态字段添加补丁，如果之前的模板没有值，则添加默认值 */
+    if (e.type === "d-text") {
+      const object: any = new DynamicText();
+      for (const key in object) {
+        if (isUndefined(e[key])) {
+          e[key] = object[key];
+        }
+      }
+    }
+    return e;
+  });
+};
 const loadTemplate = async () => {
   const id = router.query.id as string;
   /* 如果存在模板就加载模板，否则加载本地模板 */
@@ -82,8 +100,10 @@ const loadTemplate = async () => {
 
     const templateName = templateInfo.data.templateName;
     const { templateList, stage } = JSON.parse(templateData);
-    shapeList.value = templateList;
+
+    patchField(templateList);
     let tempConfig: any = stageConfig.value;
+
     for (const key in tempConfig) {
       if (stage.hasOwnProperty(key)) {
         tempConfig[key] = stage[key];

@@ -86,7 +86,9 @@ onMounted(() => {
 });
 /* to next step */
 const nexStep = () => {
-
+  statisticsList.value.forEach(e=>{
+    e.count=0
+  })
   goodsList.value.forEach((e) => {
     if (!e.tagCount) return;
     if (selectedKeys.value.includes(e.goodsId)) {

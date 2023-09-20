@@ -1,12 +1,12 @@
 <template>
-  <div class="mt-8">
+  <div class="mt-8 flex gc-8">
     <a-space size="small" direction="vertical" fill>
       <a-space size="large" fill>
         <a-input-number
           size="mini"
           :min="0"
           v-model="currentShape.x"
-          style="width: 120px"
+          style="width: 80px"
         >
           <template #prefix>
             <span class="text-12 text-999">x</span>
@@ -16,7 +16,7 @@
           size="mini"
           :min="0"
           v-model="currentShape.y"
-          style="width: 120px"
+          style="width: 80px"
         >
           <template #prefix>
             <span class="text-12 text-999">y</span>
@@ -28,7 +28,7 @@
           size="mini"
           :min="0"
           v-model="currentShape.w"
-          style="width: 120px"
+          style="width: 80px"
         >
           <template #prefix>
             <span class="text-12 text-999">{{ t["宽"] }}</span>
@@ -38,7 +38,7 @@
           size="mini"
           :min="0"
           v-model="currentShape.h"
-          style="width: 120px"
+          style="width: 80px"
         >
           <template #prefix>
             <span class="text-12 text-999">{{ t["高"] }}</span>
@@ -46,10 +46,8 @@
         </a-input-number>
       </a-space>
     </a-space>
-  </div>
-  <a-divider class="mb-12"></a-divider>
-  <div>
-    <a-space size="medium" wrap class="w-100">
+
+    <div class="w-100 flex gc-2 text-nowrap flex-wrap check-box">
       <a-checkbox v-model="currentShape.lockAspectRatio">
         <span class="text-12 text-999 text-nowrap">{{ t["宽高比"] }}</span>
       </a-checkbox>
@@ -68,15 +66,15 @@
       <a-checkbox v-model="currentShape.parent">
         <span class="text-12 text-999">{{ t["出界"] }}</span>
       </a-checkbox>
-    </a-space>
-  </div>
-  <div>
-    <a-button size="mini" :disabled="!enableUpdate">
-      <IconRefresh />
-      <span>{{ t["更新"] }}</span>
-    </a-button>
+    </div>
   </div>
 
+  <div>
+    <!-- <a-button size="mini" :disabled="!enableUpdate">
+      <IconRefresh />
+      <span>{{ t["更新"] }}</span>
+    </a-button> -->
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -85,8 +83,6 @@ import translate from "@/hook/useTranslate";
 import { IconRefresh } from "@arco-design/web-vue/es/icon";
 import { ref, watch } from "vue";
 const enableUpdate = ref(false);
-
-
 
 const t = translate("模板模块");
 watch(
@@ -98,4 +94,9 @@ watch(
 );
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.check-box{
+  width: 50%;
+  flex-basis: 50%;
+}
+</style>

@@ -69,7 +69,9 @@ let formData = {
 export const form = ref(formData);
 
 export const resetForm = () => {
-  form.value = useCloned(formData).cloned.value;
+  form.value = JSON.parse(JSON.stringify(formData));
+  console.log( form.value);
+
 };
 export const planOptions = [
   {

@@ -94,7 +94,7 @@ const tc = translate("公共模块");
 const router = useRouter();
 const clear = () => {
   shapeList.value = [];
-  router.push("/home");
+  router.back();
 };
 
 const randomName = () => {
