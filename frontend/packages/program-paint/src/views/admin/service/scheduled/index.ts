@@ -2,7 +2,7 @@ import { Goods } from "@/api/service/goods/types";
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
 import { Statistics } from "./types";
-import { useCloned } from "@vueuse/core";
+import { setStep } from './step';
 
 const t = translate("定时任务");
 export const weeks = [
@@ -45,7 +45,7 @@ type vk = {
   type: 0 | 1;
 };
 
-export const selectedKeys = ref<string[]>([]);
+export const productKeys = ref<string[]>([]);
 
 let formData = {
   visible: false,
@@ -59,6 +59,7 @@ let formData = {
   work: [] as string[],
   rangeTime: [] as string[],
   rangDate: [] as string[],
+  template:undefined,
   date: "",
   fields: [
     { value: 100, label: "retailPrice", type: 0 },
@@ -70,8 +71,8 @@ export const form = ref(formData);
 
 export const resetForm = () => {
   form.value = JSON.parse(JSON.stringify(formData));
-  console.log( form.value);
 
+  setStep(1)
 };
 export const planOptions = [
   {

@@ -44,9 +44,10 @@ import { templateList, statisticsList } from "./data";
 import { setStep } from "../step";
 import { updateJobs, addJobs } from "@/api/service/scheduled/scheduled";
 import { getUserInfo } from "@/store/modules/user/utils";
-import { form, selectedKeys, resetForm } from "..";
+import { form, productKeys, resetForm } from "..";
 import translate from "@/hook/useTranslate";
 import { useEventBus } from "@vueuse/core";
+import { onMounted } from "vue";
 
 const t = translate("定时任务");
 const bus = useEventBus("refresh");
@@ -61,9 +62,23 @@ const tagColumns: TableColumnData[] = [
     slotName: "count",
   },
 ];
-const back = ()=>{
-  setStep(2)
-}
+
+const back = () => {
+  setStep(2);
+};
+
+onMounted(() => {
+  if (form.value.template) {
+    const formTemplate: [] = form.value.template;
+    templateList.value.forEach((e) => {
+      formTemplate.forEach((m: any) => {
+        if(e.resolutionId===m.resolutionId){
+          e.templateId=m.templateId
+        }
+      });
+    });
+  }
+});
 /* 提交 */
 const finished = async () => {
   const templateIdList = templateList.value.map((e) => {
@@ -85,7 +100,7 @@ const finished = async () => {
     return e;
   });
   let details = {
-    goods: selectedKeys.value,
+    goods: productKeys.value,
     fields: form.value.fields,
     work: [] as string[],
     template: templateIdList,
@@ -136,7 +151,7 @@ const finished = async () => {
   resetForm();
   form.value.visible = false;
   setStep(1);
-  bus.emit('refresh')
+  bus.emit("refresh");
 };
 </script>
 

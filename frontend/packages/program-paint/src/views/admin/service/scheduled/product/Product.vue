@@ -13,7 +13,7 @@
     <a-divider class="my-8" />
     <a-card :bordered="false">
       <a-table
-        v-model:selected-keys="selectedKeys"
+        v-model:selected-keys="productKeys"
         :row-selection="{
           type: 'checkbox',
           showCheckedAll: true,
@@ -51,7 +51,7 @@ import { listGoods } from "@/api/service/goods/goods";
 import translate from "@/hook/useTranslate";
 import { onMounted, ref, watch } from "vue";
 import { goodColumns } from "../columns";
-import { form, goodsList, selectedKeys } from "../index";
+import { form, goodsList, productKeys } from "../index";
 import { setStep } from "../step";
 import { templateQuery } from "@/api/service/template/template";
 import { statisticsList, templateList } from "../template/data";
@@ -82,6 +82,8 @@ const getTemplateList = async () => {
   });
 };
 onMounted(() => {
+  console.log(productKeys);
+
   getTemplateList();
 });
 /* to next step */
@@ -91,7 +93,7 @@ const nexStep = () => {
   })
   goodsList.value.forEach((e) => {
     if (!e.tagCount) return;
-    if (selectedKeys.value.includes(e.goodsId)) {
+    if (productKeys.value.includes(e.goodsId)) {
       e.tagCount.forEach((m) => {
         statisticsList.value.forEach((v) => {
           if (v.resolutionId === m.resolutionId) {

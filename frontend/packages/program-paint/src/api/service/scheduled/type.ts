@@ -8,8 +8,14 @@ export interface Scheduled {
   status: string;
   deptId: string;
 }
+
+interface TemplateResolution{
+  resolutionId:string
+  templateId:string
+}
 export interface ScheduledDetails {
   work: string[];
   goods: string[];
   fields: [];
+  template: TemplateResolution[];
 }

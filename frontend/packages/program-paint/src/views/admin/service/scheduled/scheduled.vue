@@ -85,7 +85,7 @@ import { computed, onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import translate from "@/hook/useTranslate";
-import { form, getType, resetForm } from ".";
+import { form, getType, productKeys, resetForm } from ".";
 import { getColumns } from "../../utils/form";
 import { getResult } from "@/utils/form";
 import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
@@ -158,14 +158,14 @@ const editItem = (item: Scheduled) => {
   form.value.status = item.status;
 
   const details: ScheduledDetails = JSON.parse(item.details);
-  selectedKeys.value = details.goods;
+  form.value.template = details.template as any;
+  productKeys.value = details.goods;
   form.value.fields = details.fields.map((e: any) => {
     if (e.type === 0) {
       e.value *= 100;
     }
     return e;
   });
-  console.log(details.fields);
 
   if (item.type === "0" || item.type === "2") {
     form.value.rangDate = [
@@ -179,9 +179,8 @@ const editItem = (item: Scheduled) => {
 };
 
 const add = () => {
-  resetForm()
+  resetForm();
   form.value.visible = true;
-
 };
 const filterChange = (dataIndex: string, filteredValues: string[]) => {
   if (dataIndex === "resolutionDesc") {
