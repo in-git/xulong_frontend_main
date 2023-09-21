@@ -40,8 +40,8 @@
     </a-card>
 
     <div class="flex justify-between mt-12">
-      <a-button status="danger" @click="setStep(1)">上一步</a-button>
-      <a-button type="primary" @click="nexStep">下一步</a-button>
+      <a-button status="danger" @click="setStep(1)">{{ t['上一步'] }}</a-button>
+      <a-button type="primary" @click="nexStep">{{ t['下一步'] }}</a-button>
     </div>
   </div>
 </template>
@@ -68,6 +68,7 @@ const goodsQuery = ref({
 
 const getTemplateList = async () => {
   templateList.value = [];
+  statisticsList.value = [];
   const result = await templateQuery(0);
   templateList.value = result.data;
 

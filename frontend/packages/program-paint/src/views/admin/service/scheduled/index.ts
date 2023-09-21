@@ -2,7 +2,7 @@ import { Goods } from "@/api/service/goods/types";
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
 import { Statistics } from "./types";
-import { setStep } from './step';
+import { setStep } from "./step";
 
 const t = translate("定时任务");
 export const weeks = [
@@ -59,7 +59,7 @@ let formData = {
   work: [] as string[],
   rangeTime: [] as string[],
   rangDate: [] as string[],
-  template:undefined,
+  template: undefined,
   date: "",
   fields: [
     { value: 100, label: "retailPrice", type: 0 },
@@ -71,8 +71,8 @@ export const form = ref(formData);
 
 export const resetForm = () => {
   form.value = JSON.parse(JSON.stringify(formData));
-
-  setStep(1)
+  productKeys.value = [];
+  setStep(1);
 };
 export const planOptions = [
   {

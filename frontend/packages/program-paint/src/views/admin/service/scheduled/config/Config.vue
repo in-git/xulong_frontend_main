@@ -69,7 +69,7 @@
             </a-card>
           </div>
 
-          <a-card class="flex-1" title="动态字段">
+          <a-card class="flex-1" :title="t['动态字段']">
             <template #extra>
               <div>
                 <a-button @click="addALine">{{ t["新增一行"] }}</a-button>

@@ -2,7 +2,7 @@
   <div class="update-excel flex-s flex" v-show="showExcel">
     <div class="inner flex flex-col">
       <div class="flex justify-between align-center py-8">
-        <div class="text-666">批量更新</div>
+        <div class="text-666">{{ t["批量更新"] }}</div>
         <a-button size="mini" shape="circle" @click="showExcel = false">
           <IconClose />
         </a-button>
@@ -17,20 +17,20 @@
           >
             <div class="flex gc-2 flex-col">
               <div>
-                <div class="text-16">{{ item.title }}</div>
+                <div class="text-16">{{t[item.title] }} </div>
               </div>
               <div class="text-12 text-999 my-4">
-                {{ item.desc }}
+                {{t[item.desc] }}
               </div>
             </div>
             <ADivider class="my-4" />
             <div class="flex justify-between align-center h-100">
               <a-link @click.stop="item.download">
-                <div class="text-666">下载模板 <IconDownload /></div>
+                <div class="text-666">{{ t["下载模板"] }} <IconDownload /></div>
               </a-link>
               <ADivider :direction="'vertical'" />
               <a-link @click.stop="item.upload">
-                <div>更新 <IconUpload /></div>
+                <div>{{ t["更新"] }} <IconUpload /></div>
               </a-link>
             </div>
           </div>
@@ -48,6 +48,7 @@ import { showExcel } from "./bus";
 
 import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
+import translate from "@/hook/useTranslate";
 
 type Types = {
   title: string;
@@ -57,6 +58,8 @@ type Types = {
   desc: string;
   url: string;
 };
+
+const t = translate("系统主页");
 const current = ref();
 const list: Types[] = [
   {
@@ -70,7 +73,7 @@ const list: Types[] = [
     url: "/priceTag/priceTag/xlsx",
     async upload() {
       const file = await useUploadFile(".xls,.xlsx");
-      const result = await updateFile(file, "/priceTag/priceTag/xlsx", '0');
+      const result = await updateFile(file, "/priceTag/priceTag/xlsx", "0");
       console.log(result.data);
 
       getResult(result.data, null, null);
@@ -102,7 +105,7 @@ const list: Types[] = [
     url: "/goods/goods/xlsx",
     async upload() {
       const file = await useUploadFile(".xls,.xlsx");
-      const result = await updateFile(file, "/goods/goods/xlsx", '0');
+      const result = await updateFile(file, "/goods/goods/xlsx", "0");
       getResult(result.data, null, null);
     },
   },
@@ -117,7 +120,7 @@ const list: Types[] = [
     url: "/goods/goods/xlsx",
     async upload() {
       const file = await useUploadFile(".xls,.xlsx");
-      const result = await updateFile(file, "/goods/goods/xlsx", '1');
+      const result = await updateFile(file, "/goods/goods/xlsx", "1");
       getResult(result.data, null, null);
     },
   },

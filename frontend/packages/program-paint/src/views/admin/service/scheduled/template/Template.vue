@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card title="选择模板">
+    <a-card :title="t['选择模板']">
       <div class="flex gc-8">
         <div class="flex-1">
           <a-table :data="statisticsList" :columns="tagColumns">
@@ -32,8 +32,8 @@
       </div>
     </a-card>
     <div class="flex justify-between mt-12">
-      <a-button status="danger" @click="back">上 一步</a-button>
-      <a-button type="primary" @click="finished">完成</a-button>
+      <a-button status="danger" @click="back">{{ t['上一步'] }}</a-button>
+      <a-button type="primary" @click="finished">{{ t['完成'] }}</a-button>
     </div>
   </div>
 </template>
