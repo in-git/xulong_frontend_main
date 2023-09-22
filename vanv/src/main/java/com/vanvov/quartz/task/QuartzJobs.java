@@ -75,13 +75,6 @@ public class QuartzJobs {
 
         // 清除旧任务
         scheduler.deleteJob(JobKey.jobKey(name, group));
-        if ("1".equals(i) && !scheduler.checkExists(JobKey.jobKey(jobs.getName() + "_0", group))) {
-            // 已丢弃
-            jobsMapper.update(new EptJobs(), new LambdaUpdateWrapper<EptJobs>().set(EptJobs::getExecState, "4").eq(EptJobs::getId, jobs.getId()));
-
-            logger.debug("变价任务不存在，中止还原任务. {} {}", name, group);
-            return;
-        }
         // 变价&还原
         LocalTime time;
         if ("0".equals(i)) {
@@ -91,38 +84,55 @@ public class QuartzJobs {
         }
         // 计划类型(0单次 1每天 2自定义日期 3星期)
         String type = jobs.getType();
+        // 反序列化
+        JSONObject jo = JSON.parseObject(jobs.getDetails());
+        // 日期、周
+        String[] strings = Optional.of(jo).map(t -> t.getString("work")).filter(JSON::isValid).map(t1 -> JSON.parseObject(t1, new TypeReference<String[]>() {
+        })).orElse(new String[0]);
+
+        // 不存在变价任务或变价任务已经过期
+        if ("1".equals(i) && !scheduler.checkExists(JobKey.jobKey(jobs.getName() + "_0", group))) {
+            LambdaUpdateWrapper<EptJobs> wrapper = new LambdaUpdateWrapper<EptJobs>().set(EptJobs::getExecState, "4").eq(EptJobs::getId, jobs.getId());
+            // 非单次任务，丢弃任务
+            if (!"0".equals(type)) {
+                jobsMapper.update(new EptJobs(), wrapper); // 已丢弃
+                logger.info("变价任务不存在，中止还原任务. {} {}", name, group);
+                return;
+            }
+            LocalDate[] dates = string2date(strings);
+            // 单次变价任务执行时间
+            LocalDateTime dateTime = DateTimeUtils.serverTime(LocalDateTime.of(dates.length == 0 ? LocalDate.now() : dates[0], time), zoneId);
+            if (!dateTime.isBefore(LocalDateTime.now())) {
+                jobsMapper.update(new EptJobs(), wrapper); // 已丢弃
+                logger.info("变价任务不存在，中止还原任务. {} {}", name, group);
+                return;
+            }
+        }
         // 任务触发器
         TriggerBuilder<Trigger> builder = TriggerBuilder.newTrigger().withIdentity(name, group);
 
         JobDataMap jobDataMap = new JobDataMap();
         jobDataMap.put(ScheduleConstants.TASK_PROPERTIES, jobs);
         JobDetail details = JobBuilder.newJob(InvokeQuartzJob.class).withIdentity(name, group).storeDurably().setJobData(jobDataMap).build();
-        // 反序列化
-        JSONObject jo = JSON.parseObject(jobs.getDetails());
-        // 日期、周
-        String[] strings = Optional.of(jo).map(t -> t.getString("work")).filter(JSON::isValid).map(t1 -> JSON.parseObject(t1, new TypeReference<String[]>() {
-        })).orElse(new String[0]);
+
         // 简单触发器
         if ("0".equals(type)) {
             LocalDate[] dates = string2date(strings);
-            // 触发时间
-            LocalDateTime dateTime;
+            LocalDate date;
             if (dates.length == 0) {
-                dateTime = LocalDateTime.of(LocalDate.now(), time);
+                date = LocalDate.now();
             } else {
-                dateTime = LocalDateTime.of("0".equals(i) ? dates[0] : dates[dates.length - 1], time);
+                date = "0".equals(i) ? dates[0] : dates[dates.length - 1];
             }
             // 时区转换
-            dateTime = DateTimeUtils.serverTime(dateTime, zoneId);
+            LocalDateTime dateTime = DateTimeUtils.serverTime(LocalDateTime.of(date, time), zoneId);
             // 设置的时间比当前时间早
             if (dateTime.isBefore(LocalDateTime.now())) {
-                // 已过期
-                jobsMapper.update(new EptJobs(), new LambdaUpdateWrapper<EptJobs>().set(EptJobs::getExecState, "3").eq(EptJobs::getId, jobs.getId()));
-
+                jobsMapper.update(new EptJobs(), new LambdaUpdateWrapper<EptJobs>().set(EptJobs::getExecState, "3").eq(EptJobs::getId, jobs.getId())); // 已过期
                 logger.warn("{} {} 触发时间已过期 {}", name, zoneId, dateTime);
                 return;
             }
-            logger.debug("单次:{} {} {} 状态:{}", name, zoneId, dateTime, "0".equals(jobs.getStatus()) ? "正常" : "暂停");
+            logger.info("单次:{} {} {} 状态:{}", name, zoneId, dateTime, "0".equals(jobs.getStatus()) ? "正常" : "暂停");
             // 触发器
             SimpleTrigger trigger = builder.startAt(DateTimeUtils.dateTimeToDate(dateTime)).withSchedule(SimpleScheduleBuilder.simpleSchedule()).build();
             scheduler.scheduleJob(details, trigger);
@@ -132,7 +142,7 @@ public class QuartzJobs {
             }
             return;
         }
-        // 区间触发器
+        // 区间循环触发器
         if ("2".equals(type)) {
             LocalDate[] dates = string2date(strings);
             LocalDateTime t1, t2;
@@ -142,9 +152,9 @@ public class QuartzJobs {
                 t1 = DateTimeUtils.serverTime(LocalDateTime.of(dates[0], time), zoneId);
                 t2 = DateTimeUtils.serverTime(LocalDateTime.of(dates[dates.length - 1], time), zoneId);
             }
-            // 结束节点延迟1分钟
-            t2 = t2.plusMinutes(1);
-            logger.debug("自定义:{} {} {}<->{} 状态:{}", name, zoneId, t1, t2, "0".equals(jobs.getStatus()) ? "正常" : "暂停");
+            // 结束节点延迟10秒
+            t2 = t2.plusSeconds(10);
+            logger.info("自定义:{} {} {} -> {} 状态:{}", name, zoneId, t1, t2, "0".equals(jobs.getStatus()) ? "正常" : "暂停");
             // 触发器
             SimpleTrigger trigger = builder.startAt(DateTimeUtils.dateTimeToDate(t1)).endAt(DateTimeUtils.dateTimeToDate(t2)).withSchedule(SimpleScheduleBuilder.repeatHourlyForever(24)).build();
             scheduler.scheduleJob(details, trigger);
@@ -162,17 +172,15 @@ public class QuartzJobs {
         if ("3".equals(type)) {
             Pattern tPattern = Pattern.compile("^[1-7]$");
             String week = Arrays.stream(strings).filter(t1 -> tPattern.matcher(t1).matches()).collect(Collectors.joining(","));
-            corn = corn + ((week.length() > 0) ? " ? * " + week : "* * ?");
+            corn = corn + ((!week.isEmpty()) ? " ? * " + week : "* * ?");
         } else {
             corn = corn + "* * ?";
         }
-        logger.debug("星期/每天:{} {} {} 表达式:{} 状态:{}", name, zoneId, strings, corn, "0".equals(jobs.getStatus()) ? "正常" : "暂停");
+        logger.info("星期/每天:{} {} {} 表达式:{} 状态:{}", name, zoneId, strings, corn, "0".equals(jobs.getStatus()) ? "正常" : "暂停");
         if (CronUtils.isValid(corn)) {
             Date date = CronUtils.getNextExecution(corn);
             if (date == null) {
-                // 已过期
-                jobsMapper.update(new EptJobs(), new LambdaUpdateWrapper<EptJobs>().set(EptJobs::getExecState, "3").eq(EptJobs::getId, jobs.getId()));
-
+                jobsMapper.update(new EptJobs(), new LambdaUpdateWrapper<EptJobs>().set(EptJobs::getExecState, "3").eq(EptJobs::getId, jobs.getId())); // 已过期
                 logger.warn("已过期的表达式 {} {}", zoneId, corn);
                 return;
             }
@@ -183,9 +191,7 @@ public class QuartzJobs {
                 scheduler.pauseJob(JobKey.jobKey(name, group));
             }
         } else {
-            // 已丢弃
-            jobsMapper.update(new EptJobs(), new LambdaUpdateWrapper<EptJobs>().set(EptJobs::getExecState, "4").eq(EptJobs::getId, jobs.getId()));
-
+            jobsMapper.update(new EptJobs(), new LambdaUpdateWrapper<EptJobs>().set(EptJobs::getExecState, "4").eq(EptJobs::getId, jobs.getId())); // 已丢弃
             logger.warn("无效的表达式 {}", corn);
         }
     }
@@ -267,9 +273,7 @@ public class QuartzJobs {
             return;
         }
         if (!JSON.isValid(jobs.getDetails())) {
-            // 已丢弃
-            jobsMapper.update(new EptJobs(), new LambdaUpdateWrapper<EptJobs>().set(EptJobs::getExecState, "4").eq(EptJobs::getId, jobs.getId()));
-
+            jobsMapper.update(new EptJobs(), new LambdaUpdateWrapper<EptJobs>().set(EptJobs::getExecState, "4").eq(EptJobs::getId, jobs.getId())); // 已丢弃
             logger.warn("无效的任务明细 {}", jobs);
             return;
         }

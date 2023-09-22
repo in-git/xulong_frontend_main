@@ -7,6 +7,7 @@ import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.modules.common.mqtt.domain.MQPriceTagInfo;
 import com.vanvov.modules.common.service.RedisCacheService;
+import com.vanvov.modules.common.utils.DateTimeUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -83,48 +84,64 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         Long deptId = station.getDeptId();
         // 基站ID
         Long stationId = station.getStationId();
-        // 更新中数量
-        long tCount = queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getStationNum, stationNum).eq(EptSendQueue::getDeptId, deptId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.SENDING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATING).or(qwr -> qwr.in(EptSendQueue::getStatus, QueueStatus.OVERDUE, QueueStatus.DELETED).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusMinutes(30)))).count();
-        // 遍历价签
+        // 1小时以内未成功更新的记录
+        long tCount = queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getStationNum, stationNum).eq(EptSendQueue::getDeptId, deptId).and(wr -> wr.in(EptSendQueue::getStatus, QueueStatus.SENDING, QueueStatus.UPDATING, QueueStatus.TIMEOUT, QueueStatus.CANCEL).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusHours(1))).count();
+
         tags.forEach(t -> {
             String str = RedisKey.TAG_QUEUE + t.getTagCode() + "_" + (t.getPacketSn() - 1);
-            // 队列状态更新
+            // 有1小时以内未成功更新的记录
             if (tCount > 0) {
-                // 查询价签code
+                // 查找关联的QUEUE：tagCode_SN => queueId
                 String queueId = redisCacheService.getObjectCache(str);
+
                 if (queueId != null) {
+                    EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getQueueId, queueId).eq(EptSendQueue::getDeptId, deptId).and(wr -> wr.in(EptSendQueue::getStatus, QueueStatus.SENDING, QueueStatus.UPDATING, QueueStatus.TIMEOUT, QueueStatus.CANCEL).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusHours(1))).one();
 
-                    EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getQueueId, queueId).eq(EptSendQueue::getDeptId, deptId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.SENDING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATING).or(qwr -> qwr.in(EptSendQueue::getStatus, QueueStatus.OVERDUE, QueueStatus.DELETED).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusMinutes(30)))).one();
                     if (queue != null) {
-
-                        String tagCode = redisCacheService.getObjectCache(RedisKey.QUEUE_TAG + queueId);
                         // 设置为已更新
-                        if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getDoneTime, LocalDateTime.now()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
+                        if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
                             // 主动移除redis缓存
                             redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
                             // 商品刷新次数
                             goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
                             // 价签刷新次数
-                            priceTagService.lambdaUpdate().set(EptPriceTag::getLastUpdateTime, new Date()).setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptPriceTag::getTagCode, tagCode).eq(EptPriceTag::getDeptId, deptId).update();
+                            priceTagService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").set(EptPriceTag::getLastUpdateTime, new Date()).eq(EptPriceTag::getTagCode, queue.getTagCode()).eq(EptPriceTag::getDeptId, deptId).update();
                         }
                     }
                 }
             }
-            // 价签状态变更
-            List<EptPriceTag> tagList = priceTagService.lambdaQuery().select(EptPriceTag::getStationId, EptPriceTag::getTagId, EptPriceTag::getRssi, EptPriceTag::getBindMode).eq(EptPriceTag::getDeptId, deptId).apply("tag_code REGEXP '^(([0-9]{6})|([0-9]{8})){0,1}" + t.getTagCode() + "$'").list();
+            // 与tagCode匹配的价签
+            List<EptPriceTag> priceTags = priceTagService.lambdaQuery().select(EptPriceTag::getStationId, EptPriceTag::getTagId, EptPriceTag::getRssi, EptPriceTag::getBindMode).eq(EptPriceTag::getDeptId, deptId).apply("tag_code REGEXP '^(([0-9]{6})|([0-9]{8})){0,1}" + t.getTagCode() + "$'").list();
 
-            if (tagList != null && tagList.size() > 0) {
-                for (EptPriceTag tag : tagList) {
+            if (priceTags != null && !priceTags.isEmpty()) {
+                for (EptPriceTag tag : priceTags) {
                     Long id = tag.getTagId();
-                    // 更换信号强度更高的基站
-                    boolean auto = "0".equals(tag.getBindMode()) && (tag.getRssi() < t.getRssi()) && (!stationId.equals(tag.getStationId()));
-                    if (auto) {
-                        String sNum = stationService.lambdaQuery().select(EptStation::getStationNum).eq(EptStation::getStationId, tag.getStationId()).oneOpt().map(EptStation::getStationNum).orElse("未知");
-                        log.info("{} 基站变更 {}:{} --> {}:{}", t.getTagCode(), sNum, tag.getRssi(), stationNum, t.getRssi());
+
+                    boolean auto = false;
+                    // 不是同一个基站且信号值更强时自动切换基站
+                    if ("0".equals(tag.getBindMode()) && (!stationId.equals(tag.getStationId())) && t.getRssi() > tag.getRssi()) {
+                        // 距离上次更新超过30分钟强制切换
+                        LocalDateTime lastOnline = DateTimeUtils.dateToDateTime(tag.getLastOnlineTime()).plusMinutes(30);
+                        if (lastOnline.isAfter(LocalDateTime.now())) {
+                            auto = true;
+                        }
+                        // 原基站下未完成的任务数量为0则可以切换
+                        else if (queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getTagCode, tag.getTagCode()).eq(EptSendQueue::getStationNum, stationNum).and(wr -> wr.in(EptSendQueue::getStatus, QueueStatus.SENDING, QueueStatus.UPDATING).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusHours(1))).count() == 0) {
+                            auto = true;
+                        }
                     }
-                    // 修改状态
-                    boolean modify = auto || Objects.equals(stationId, tag.getStationId());
-                    LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate().set(auto, EptPriceTag::getStationId, stationId).set(modify, EptPriceTag::getRssi, t.getRssi()).set(modify, EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(modify, EptPriceTag::getLastOnlineTime, LocalDateTime.now()).set(EptPriceTag::getNLast, 0).eq(EptPriceTag::getTagId, id);
+
+                    LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate();
+                    wrapper.eq(EptPriceTag::getTagId, id);
+                    if (auto) {
+                        wrapper.set(EptPriceTag::getStationId, stationId);
+                        log.info("{} 自动切换基站 {} rssi:{} -> {}", tag.getTagCode(), stationNum, tag.getRssi(), t.getRssi());
+                    }
+
+                    // 同一个基站或切换基站
+                    if (Objects.equals(stationId, tag.getStationId()) || auto) {
+                        wrapper.set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getRssi, t.getRssi()).set(EptPriceTag::getLastOnlineTime, new Date());
+                    }
                     // 电量+温度+功率+速率
                     if (((byte) 1) == t.getFlag()) {
                         // 温度
@@ -139,12 +156,9 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                             wrapper.set(EptPriceTag::getPower, t.getValue2()).set(EptPriceTag::getRate, t.getValue3());
                         }
                         wrapper.set(EptPriceTag::getSoc, soc);
-                    } else if (((byte) 2) == t.getFlag()) {// 固件版本
-                        if (t.getValue0() > 0) {
-                            return;
-                        }
-                        String fwVersion = String.format("%d.%d.%d", t.getValue1(), t.getValue2(), t.getValue3());
-                        wrapper.set(EptPriceTag::getFwVersion, fwVersion);
+                    } else if (((byte) 2) == t.getFlag() && t.getValue0() <= 0) {
+                        // 固件版本
+                        wrapper.set(EptPriceTag::getFwVersion, t.getValue1() + "." + t.getValue2() + "." + t.getValue3());
                     } else if (((byte) 3) == t.getFlag()) {// 屏参数（尺寸+IC+颜色+温度）
                         log.debug("屏参数: {}", tags);
                     } else if (((byte) 4) == t.getFlag()) {// 硬件参数（IC+NFC+灯颜色）

@@ -52,6 +52,7 @@ public class EptSendQueueController {
         param.setIsAsc("desc");
         IPage<EptSendQueueVo> iPage = iEptSendQueueService.mListPage(param);
         iPage.setRecords(iPage.getRecords().stream().peek(t -> {
+            t.setStatusDesc(QueueStatus.findDesc(t.getStatus()));
             t.setErr(QueueError.findErr(t.getErr()));
             t.setTriggerType(TriggerType.findTrigger(t.getTriggerType()));
         }).collect(Collectors.toList()));

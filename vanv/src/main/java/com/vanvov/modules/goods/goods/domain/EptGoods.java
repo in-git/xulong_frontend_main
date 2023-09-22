@@ -24,13 +24,16 @@ public class EptGoods implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-
     /**
      * 商品Id
      */
     @TableId(value = "goods_id")
     private Long goodsId;
 
+    /**
+     * 商品sku
+     */
+    private String sku;
     /**
      * 商品名称
      */

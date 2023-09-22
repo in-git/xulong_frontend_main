@@ -1,6 +1,7 @@
 package com.vanvov.common.enums;
 
 import com.baomidou.mybatisplus.annotation.IEnum;
+import com.vanvov.common.utils.MessageUtils;
 import lombok.Getter;
 import lombok.ToString;
 
@@ -12,17 +13,36 @@ import lombok.ToString;
 @Getter
 @ToString
 public enum QueueStatus implements IEnum<String> {
-    READY("0", "准备就绪"), SENDING("1", "主题发送"), UPDATING("2", "正在更新"), UPDATED("3", "更新完成"), OVERDUE("4", "任务超时"), DELETED("5", "已被删除");
-    private final String value;
-    private final String desc;
+    // 待下发、已下发、更新中、已更新、任务超时、已取消
+    READY("0", "queue.state.ready"),
+    SENDING("1", "queue.state.send"),
+    UPDATING("2", "queue.state.updating"),
+    UPDATED("3", "queue.state.updated"),
+    TIMEOUT("4", "queue.state.timeout"),
+    CANCEL("5", "queue.state.cancel");
 
-    QueueStatus(String value, String desc) {
+    private final String value;
+    @Getter
+    private final String i18n;
+
+    QueueStatus(String value, String i18n) {
         this.value = value;
-        this.desc = desc;
+        this.i18n = i18n;
     }
 
     @Override
     public String getValue() {
         return value;
+    }
+
+    /**
+     * @param value 类型
+     */
+    public static String findDesc(String value) {
+        if (value == null) return MessageUtils.message("queue.state.unknown");
+        for (QueueError error : QueueError.values()) {
+            if (error.getValue().equals(value)) return MessageUtils.message(error.getI18n());
+        }
+        return MessageUtils.message("queue.state.unknown");
     }
 }

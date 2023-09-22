@@ -362,9 +362,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             EptGoods eptGoods = CglibBeanCopierUtils.copyProperties(t, EptGoods.class);
             eptGoods.setDeptId(vo.getDeptId());
 
-            Long goodsId = eptGoods.getGoodsId();
             // 删除原有的扩展字段
-            iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goodsId));
+            iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, eptGoods.getGoodsId()));
             try {
                 if (!save(eptGoods)) {
                     strings.add(t.getGoodsName() + ": insert error");
@@ -375,7 +374,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                     try {
                         Stream<EptGoodsExpand> stream = t.getExpands().stream().map(t1 -> {
                             EptGoodsExpand expand = new EptGoodsExpand();
-                            expand.setGoodsId(goodsId);
+                            expand.setGoodsId(eptGoods.getGoodsId());
                             expand.setFieldId(t1.getFieldId());
                             expand.setValue(t1.getValue());
                             return expand;
@@ -393,7 +392,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                         });
                         Stream<EptGoodsExpand> stream = mHash.entrySet().stream().map(tt -> {
                             EptGoodsExpand expand = new EptGoodsExpand();
-                            expand.setGoodsId(goodsId);
+                            expand.setGoodsId(eptGoods.getGoodsId());
                             expand.setFieldId(mFields.get(tt.getKey()));
                             expand.setValue(tt.getValue());
                             return expand;

@@ -5,6 +5,7 @@
     <resultMap id="VoResultMap" type="com.vanvov.modules.goods.goods.vo.EptGoodsVo">
         <id property="goodsId" column="goods_id"/>
         <result property="goodsName" column="goods_name"/>
+        <result property="sku" column="sku"/>
         <result property="barCode" column="bar_code"/>
         <result property="salesUnit" column="sales_unit"/>
         <result property="retailPrice" column="retail_price"/>
@@ -27,8 +28,9 @@
     <!-- 列表字段 -->
     <sql id="selectEptGoodsVo">
         goods_id
-        , goods_name , bar_code , sales_unit , retail_price , member_price , sale_price , qrcode_url , refresh_times ,
-        goods_photo , category, department, dept_id , create_by , create_time , update_by , update_time
+        , goods_name , sku , bar_code , sales_unit , retail_price , member_price , sale_price , qrcode_url ,
+        refresh_times , goods_photo , category, department , dept_id , create_by , create_time , update_by ,
+        update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">

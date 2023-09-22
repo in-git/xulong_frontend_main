@@ -1,8 +1,8 @@
 package com.vanvov.system.controller;
 
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.core.domain.LoginBody;
 import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.framework.config.properties.TokenProperties;
 import com.vanvov.framework.web.service.SysLoginService;
 import com.vanvov.framework.web.service.SysPermissionService;
 import com.vanvov.framework.web.service.TokenService;
@@ -29,13 +29,10 @@ import java.util.Set;
 @RestController
 public class SysLoginController {
     private final SysLoginService loginService;
-
     private final ISysUserService sysUserService;
-
     private final ISysMenuService sysMenuService;
-
     private final SysPermissionService permissionService;
-
+    private final TokenProperties tokenProperties;
     private final TokenService tokenService;
 
     /**
@@ -49,14 +46,19 @@ public class SysLoginController {
     @PostMapping("/login")
     public Object login(@RequestBody LoginBody loginBody, @RequestParam(name = "info", required = false) String info) {
         Map<String, Object> ajax = new HashMap<>();
-        // 生成令牌
-        String token = loginService.login(loginBody.getUsername(), loginBody.getPassword(), loginBody.getCode(), loginBody.getUuid());
-        ajax.put("token", token);
-        ajax.put("type", Constants.TOKEN_PREFIX.strip());
+        ajax.put("type", tokenProperties.getPrefix());
+        ajax.put("expire", tokenProperties.getExpireTime());
+        String token;
         if ("0".equals(info)) {
+            // 动态权限
+            Set<String> strings = Set.of("goods:goods:query", "goods:goods:add", "goods:goods:edit", "goods:field:query", "goods:field:add", "goods:field:edit");
+            token = loginService.login(loginBody.getUsername(), loginBody.getPassword(), loginBody.getCode(), loginBody.getUuid(), strings);
             Long deptId = sysUserService.lambdaQuery().select(SysUser::getDeptId).eq(SysUser::getUserName, loginBody.getUsername()).oneOpt().map(SysUser::getDeptId).orElse(-1L);
             ajax.put("deptId", deptId);
+        } else {
+            token = loginService.login(loginBody.getUsername(), loginBody.getPassword(), loginBody.getCode(), loginBody.getUuid());
         }
+        ajax.put("token", token);
         return ajax;
     }
 

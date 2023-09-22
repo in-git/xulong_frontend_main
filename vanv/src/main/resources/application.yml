@@ -129,12 +129,14 @@ spring:
 
 # token配置
 token:
-  # 令牌自定义标识
+  # 令牌标识
   header: Authorization
   # 令牌密钥
   secret: vhlgs5sLNey3nqxG7u48OlKcSW1K4CwO
-  # 令牌有效期（默认120分钟）
+  # 令牌有效期
   expireTime: 120
+  # 前缀
+  prefix: Bearer
 
 # MyBatisPlus配置
 # https://baomidou.com/config/

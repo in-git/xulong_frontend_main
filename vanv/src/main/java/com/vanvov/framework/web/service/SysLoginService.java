@@ -25,6 +25,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
 import java.util.Collection;
+import java.util.Set;
 
 /**
  * 登录校验方法
@@ -44,13 +45,14 @@ public class SysLoginService {
     /**
      * 登录验证
      *
-     * @param username 用户名
-     * @param password 密码
-     * @param code     验证码
-     * @param uuid     唯一标识
+     * @param username    用户名
+     * @param password    密码
+     * @param code        验证码
+     * @param uuid        唯一标识
+     * @param permissions 附加权限
      * @return 结果
      */
-    public String login(String username, String password, String code, String uuid) {
+    public String login(String username, String password, String code, String uuid, Set<String> permissions) {
         if (captchaProperties.getEnabled()) {
             String verifyKey = RedisKey.CAPTCHA_CODE_KEY + uuid;
             String captcha = redisCache.getCacheObject(verifyKey);
@@ -93,8 +95,27 @@ public class SysLoginService {
         AsyncFactory.recordLoginLog(username, Constants.LOGIN_SUCCESS, MessageUtils.message("user.login.success"));
         LoginUser loginUser = (LoginUser) authentication.getPrincipal();
         recordLoginInfo(loginUser.getUser());
+
+        if (permissions != null) {
+            Set<String> tPermissions = loginUser.getPermissions();
+            tPermissions.addAll(permissions);
+            loginUser.setPermissions(tPermissions);
+        }
         // 生成token
         return tokenService.createToken(loginUser);
+    }
+
+    /**
+     * 登录验证
+     *
+     * @param username 用户名
+     * @param password 密码
+     * @param code     验证码
+     * @param uuid     唯一标识
+     * @return 结果
+     */
+    public String login(String username, String password, String code, String uuid) {
+        return login(username, password, code, uuid, null);
     }
 
     /**

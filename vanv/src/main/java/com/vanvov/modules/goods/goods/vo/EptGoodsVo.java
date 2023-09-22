@@ -52,6 +52,9 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ExcelIgnore
     private Long goodsId;
 
+    @ExcelProperty("商品SKU")
+    private String sku;
+
     /**
      * 商品名称
      */
@@ -129,6 +132,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ExcelProperty("部门")
     @ColumnWidth(40)
     private String department;
+
     /**
      * 门店
      */

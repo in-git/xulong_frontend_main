@@ -8,7 +8,6 @@ import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
-import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.enums.TriggerType;
@@ -182,8 +181,8 @@ public class ModuleServiceImpl implements IModuleService {
             return;
         }
         // 未绑定基站
-        if ("".equals(num)) {
-            queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.DELETED).set(EptSendQueue::getErr, QueueError.NOT_BIND_STATION).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
+        if (num.isEmpty()) {
+            queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.CANCEL).set(EptSendQueue::getErr, QueueError.NOT_BIND_STATION).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
             return;
         }
         // 构建下发数据
@@ -199,33 +198,24 @@ public class ModuleServiceImpl implements IModuleService {
         // 发送标识
         topic.setStatus((byte) 0);
 
-        redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + queueId, topic, 30, TimeUnit.MINUTES);
+        redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + queueId, topic, 1, TimeUnit.HOURS);
 
-        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).eq(EptPriceTag::getTagId, t.getTagId());
-        // 判断价签是否在线
-        if (priceTagMapper.selectCount(wrapper) > 0) {
-            if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
-                // 设置状态为更新中
-                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).eq(EptSendQueue::getQueueId, queueId).update();
-                logger.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
+        if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
+            // 设置状态为更新中
+            queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).eq(EptSendQueue::getQueueId, queueId).update();
+            logger.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
 
-                String sn = topic.getTagCode() + "_" + topic.getPacketSn();
-                // 价签映射队列
-                redisCacheService.setExpireObjectCache(RedisKey.TAG_QUEUE + sn, topic.getQueueId(), 30, TimeUnit.MINUTES);
-                // 队列映射价签
-                redisCacheService.setExpireObjectCache(RedisKey.QUEUE_TAG + topic.getQueueId(), queue.getTagCode(), 30, TimeUnit.MINUTES);
-                // 下发次数
-                redisCacheService.increment(RedisKey.TAG_COUNT_SVR + topic.getTagCode(), 1, 1);
-            } else {
-                // 消息发送失败
-                queueService.lambdaUpdate().set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, queueId).update();
-                logger.error("[TASK] 价签刷新下发失败: {}", topic);
-            }
+            String sn = topic.getTagCode() + "_" + topic.getPacketSn();
+            // 价签映射队列
+            redisCacheService.setExpireObjectCache(RedisKey.TAG_QUEUE + sn, topic.getQueueId(), 1, TimeUnit.HOURS);
+            // 队列映射价签
+            redisCacheService.setExpireObjectCache(RedisKey.QUEUE_TAG + topic.getQueueId(), queue.getTagCode(), 1, TimeUnit.HOURS);
+            // 下发次数
+            redisCacheService.increment(RedisKey.TAG_COUNT_SVR + topic.getTagCode(), 1, 1);
         } else {
-            // 价签不在线
-            queueService.lambdaUpdate().set(EptSendQueue::getErr, QueueError.OFFLINE).eq(EptSendQueue::getQueueId, queueId).update();
-            logger.error("[TASK] 价签不在线: {}", t.getTagCode());
+            // 消息发送失败
+            queueService.lambdaUpdate().set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, queueId).update();
+            logger.error("[TASK] 价签刷新下发失败: {}", topic);
         }
     }
 
@@ -234,7 +224,7 @@ public class ModuleServiceImpl implements IModuleService {
      */
     @Override
     public void rAttr(List<EptAttribute> attributes, Map<String, Object> obj, boolean skip) {
-        if (skip && obj.size() == 0) return;
+        if (skip && obj.isEmpty()) return;
         for (EptAttribute attribute : attributes) {
             String value = " ";
             String name = attribute.getFieldName();
@@ -303,7 +293,7 @@ public class ModuleServiceImpl implements IModuleService {
      */
     @Override
     public void mixRGBPixels(String bgColor, List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<BufferedImage[]> func) {
-        if (bytes == null || bytes.size() == 0) {
+        if (bytes == null || bytes.isEmpty()) {
             return;
         }
         // 翻转
@@ -465,7 +455,7 @@ public class ModuleServiceImpl implements IModuleService {
      * @param fields 变价属性
      */
     private Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags, String type, Map<String, Map<String, String>> fields) {
-        if (tags == null || tags.size() == 0) return new HashMap<>();
+        if (tags == null || tags.isEmpty()) return new HashMap<>();
         // 查询商品
         Long[] gList = tags.stream().map(EptPriceTag::getGoodsId).filter(Objects::nonNull).toArray(Long[]::new);
         if (gList.length == 0) return new HashMap<>();
@@ -473,14 +463,14 @@ public class ModuleServiceImpl implements IModuleService {
         LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(gList.length == 1, EptGoods::getGoodsId, gList[0]).in(gList.length > 1, EptGoods::getGoodsId, Arrays.asList(gList));
         List<EptGoods> goods = goodsMapper.selectList(wrapper);
-        if (goods == null || goods.size() == 0) {
+        if (goods == null || goods.isEmpty()) {
             log.info("[QUEUE] 没有相关的商品 {}", tags);
             return new HashMap<>();
         }
         // 查询商品扩展属性
         List<EptGoodsExpand> expands = goodsExpandService.lambdaQuery().eq(gList.length == 1, EptGoodsExpand::getGoodsId, gList[0]).in(gList.length > 1, EptGoodsExpand::getGoodsId, Arrays.asList(gList)).list();
         Map<Long, Map<Long, String>> mExpands;
-        if (expands == null || expands.size() == 0) {
+        if (expands == null || expands.isEmpty()) {
             mExpands = new HashMap<>();
         } else {
             mExpands = expands.stream().collect(Collectors.groupingBy(EptGoodsExpand::getGoodsId)).entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, t -> t.getValue().stream().filter(t1 -> t1.getFieldId() != null).collect(Collectors.toMap(EptGoodsExpand::getFieldId, t1 -> StringUtils.isBlank(t1.getValue()) ? " " : t1.getValue(), (v1, v2) -> v1))));
@@ -557,7 +547,7 @@ public class ModuleServiceImpl implements IModuleService {
         boolean mode = resolutionService.lambdaQuery().select(EptResolution::getMode).eq(EptResolution::getResolutionId, stage.getResolutionId()).oneOpt().map(t -> "0".equals(t.getMode())).orElse(false);
         // 有效组件
         Map<String, List<EptAttribute>> mAttr = jo.getAttributes().stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(EptAttribute::isShow).peek(t -> t.setKeep(t.isKeep() && mode)).collect(Collectors.groupingBy(t -> t.getType().contains("d-") ? "DYNAMIC" : "SHARE"));
-        if (mAttr.size() == 0) return func.apply(cache);
+        if (mAttr.isEmpty()) return func.apply(cache);
 
         List<EptAttribute> attributes = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
         Map<String, Object> obj = Optional.ofNullable(stage.getGoodsId()).map(t -> goodsMapper.selectOne(new LambdaQueryWrapper<EptGoods>().eq(EptGoods::getGoodsId, stage.getGoodsId()))).map(goodsUtils::goodsExpands).orElse(new HashMap<>());
@@ -586,7 +576,7 @@ public class ModuleServiceImpl implements IModuleService {
      */
     @SneakyThrows
     private void renderTemplate(Long id, List<EptPriceTag> tags, ModuleConfigure configure) {
-        if (tags == null || tags.size() == 0) {
+        if (tags == null || tags.isEmpty()) {
             log.warn("No tag is bound. {}", id);
             return;
         }
@@ -604,7 +594,7 @@ public class ModuleServiceImpl implements IModuleService {
         boolean mode = resolutionService.lambdaQuery().select(EptResolution::getMode).eq(EptResolution::getResolutionId, stage.getResolutionId()).oneOpt().map(t -> "0".equals(t.getMode())).orElse(false);
         // 有效组件
         Map<String, List<EptAttribute>> mAttr = jo.getAttributes().stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(EptAttribute::isShow).peek(t -> t.setKeep(t.isKeep() && mode)).collect(Collectors.groupingBy(t -> t.getType().contains("d-") ? "DYNAMIC" : "SHARE"));
-        if (mAttr.size() == 0) {
+        if (mAttr.isEmpty()) {
             log.warn("模版中没有有效的组件: {}", jo);
             return;
         }
@@ -705,7 +695,7 @@ public class ModuleServiceImpl implements IModuleService {
         wrapper.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).isNotNull(EptPriceTag::getTemplateId);
         // 所有相关的价签
         final List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
-        if (tags == null || tags.size() == 0) {
+        if (tags == null || tags.isEmpty()) {
             log.warn("No associated tags found.");
             return;
         }

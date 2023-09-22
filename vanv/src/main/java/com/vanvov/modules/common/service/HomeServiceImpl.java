@@ -106,7 +106,7 @@ public class HomeServiceImpl implements HomeService {
             tTime = LocalDateTime.now().minusHours(24);
         }
         // 下发队列
-        LambdaQueryWrapper<EptSendQueue> sendWrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getStatus, EptSendQueue::getSendTime).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.UPDATING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATED).or().eq(EptSendQueue::getStatus, QueueStatus.OVERDUE)).ge(tTime != null, EptSendQueue::getSendTime, tTime);
+        LambdaQueryWrapper<EptSendQueue> sendWrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getStatus, EptSendQueue::getSendTime).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.UPDATING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATED).or().eq(EptSendQueue::getStatus, QueueStatus.TIMEOUT)).ge(tTime != null, EptSendQueue::getSendTime, tTime);
         settingDept(deptList, sendWrapper, EptSendQueue::getDeptId);
         // 所有状态
         List<EptSendQueue> queues = sendQueueService.list(sendWrapper);
@@ -117,7 +117,7 @@ public class HomeServiceImpl implements HomeService {
         // 已完成
         mQueueValue.put("updated", Optional.ofNullable(mQueue.get(QueueStatus.UPDATED)).map(List::size).orElse(0));
         // 已超时
-        mQueueValue.put("timeout", Optional.ofNullable(mQueue.get(QueueStatus.OVERDUE)).map(List::size).orElse(0));
+        mQueueValue.put("timeout", Optional.ofNullable(mQueue.get(QueueStatus.TIMEOUT)).map(List::size).orElse(0));
         map.put("queue", mQueueValue);
 
         // 价签状态

@@ -196,8 +196,8 @@ public class TokenService {
      */
     private String getToken(HttpServletRequest request) {
         String token = request.getHeader(tokenProperties.getHeader());
-        if (StringUtils.isNotBlank(token) && token.startsWith(Constants.TOKEN_PREFIX)) {
-            token = token.replace(Constants.TOKEN_PREFIX, "");
+        if (StringUtils.isNotBlank(token)) {
+            return token.replaceFirst("^" + tokenProperties.getPrefix() + "\\s+", "");
         }
         return token;
     }

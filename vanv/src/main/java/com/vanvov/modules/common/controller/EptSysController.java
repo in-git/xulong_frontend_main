@@ -5,7 +5,6 @@ import cn.hutool.core.lang.UUID;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
@@ -15,6 +14,7 @@ import com.vanvov.common.utils.paint.FontFile;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
+import com.vanvov.framework.config.properties.TokenProperties;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.service.HomeService;
@@ -64,6 +64,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/v2/sys/api")
 public class EptSysController {
+    private final TokenProperties tokenProperties;
     private final TokenService tokenService;
     private final HomeService homeService;
     private final ISysUserService iSysUserService;
@@ -224,9 +225,10 @@ public class EptSysController {
     @PostMapping("tToken")
     public Object tToken(@RequestBody EptSaasMapVo param) {
         String token = saasToken(param);
-        Map<String, String> ajax = new HashMap<>();
+        Map<String, Object> ajax = new HashMap<>();
         ajax.put("token", token);
-        ajax.put("type", Constants.TOKEN_PREFIX.strip());
+        ajax.put("type", tokenProperties.getPrefix());
+        ajax.put("expire", tokenProperties.getExpireTime());
         return ajax;
     }
 
