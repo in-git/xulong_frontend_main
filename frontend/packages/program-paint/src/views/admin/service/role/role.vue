@@ -145,7 +145,7 @@ const query = ref<IQueryParams>({
   total: 0,
   pageNum: 1,
   orderByColumn: "create_time",
-  isAsc:"asc"
+  isAsc:"desc"
 });
 const treeSelectedKeys = ref<string[]>([]);
 const t = translate("角色管理");

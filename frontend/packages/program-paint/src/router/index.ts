@@ -1,5 +1,7 @@
 import { getToken } from "@/store/modules/user/utils";
 import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
+import { markRaw } from 'vue';
+
 const routes: Array<RouteRecordRaw> = [
   {
     path: "/paint",
@@ -83,6 +85,7 @@ const routes: Array<RouteRecordRaw> = [
     name: "login",
     component: () => import("../views/login/LoginVue.vue"),
   },
+   { path: '/:catchAll(.*)',  component: () => import("@/views/admin/function/status/NotFoundComponent.vue") },
 ];
 const router = createRouter({
   history: createWebHashHistory(),

@@ -8,7 +8,7 @@
         </a-button>
       </div>
       <div class="flex-1">
-        <div class="flex gc-8 flex-s h-100 flex-wrap">
+        <div class="flex gc-8 flex-s h-100 flex-wrap gr-8">
           <div
             class="gc-4 card flex flex-col"
             v-for="item in list"
@@ -17,11 +17,13 @@
           >
             <div class="flex gc-2 flex-col">
               <div>
-                <div class="text-16">{{t[item.title] }} </div>
+                <div class="text-16">{{ t[item.title] }}</div>
               </div>
-              <div class="text-12 text-999 my-4">
-                {{t[item.desc] }}
-              </div>
+              <a-tooltip :content="item.desc">
+                <div class="text-12 text-999 my-4 desc">
+                  {{ item.desc }}
+                </div>
+              </a-tooltip>
             </div>
             <ADivider class="my-4" />
             <div class="flex justify-between align-center h-100">
@@ -82,7 +84,9 @@ const list: Types[] = [
   {
     title: "标签批量绑定",
     type: 0,
-    desc: "同时绑定一批(商品,模板,标签),且更新标签",
+    desc: `
+    同时绑定一批(商品,模板,标签),且更新标签同时绑定一批(商品,模板,标签),且更新标签同时绑定一批(商品,模板,标签),且更新标签同时绑定一批(商品,模板,标签),且更新标签同时绑定一批(商品,模板,标签),且更新标签
+    `,
     download() {
       fileTemplate("/priceTag/priceTag/xlsx", 1);
       Message.success("操作成功");
@@ -139,18 +143,23 @@ const list: Types[] = [
   left: 0;
   .inner {
     width: 500px;
-    height: 360px;
     background-color: white;
     border-radius: 8px;
-    padding: 8px 12px;
+    padding:  12px;
   }
   .card {
     border: 1px solid #eee;
     padding: 16px 12px;
     border-radius: 8px;
-
     width: 200px;
-    height: 120px;
+    .desc {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 5; /* 指定显示的行数 */
+      min-height: 80px;
+      -webkit-box-orient: vertical;
+    }
   }
   .active {
     border-color: #505251;

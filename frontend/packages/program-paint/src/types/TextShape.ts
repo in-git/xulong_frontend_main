@@ -3,12 +3,13 @@ import { BaseShape } from "./BaseShape";
 
 /* 动态文本配置，设置整数和小数的样式 */
 export interface DynamicTextConfig {
+  /* 字体大小 */
   fontSize: number;
   color: string;
   /* 保留的小数位 */
   toFixed: number;
   /* 对齐，上标，下标 */
-  align: "superscript" | "subscript" | "normal";
+  align: "superscript" | "subscript";
 }
 export class TextShape extends BaseShape {
   text: string;
@@ -104,14 +105,14 @@ export class DynamicText extends TextShape {
   fieldCode: string;
   format: boolean;
   fieldType: 0 | 1 | 2;
-  prefix?: DynamicTextConfig;
-  suffix?: DynamicTextConfig;
+  integer?: DynamicTextConfig;
+  decimal ?: DynamicTextConfig;
   constructor() {
     let textFormat: DynamicTextConfig = {
       fontSize: 12,
       color: "",
       toFixed: 0,
-      align: "normal",
+      align: "subscript",
     };
     super();
     this.type = IType.DTEXT;
@@ -122,7 +123,7 @@ export class DynamicText extends TextShape {
     this.fieldType = 0;
     /* 动态字段默认不换行 */
     this.wrap = "nowrap";
-    this.prefix = textFormat;
-    this.suffix = textFormat;
+    this.integer = textFormat;
+    this.decimal = textFormat;
   }
 }

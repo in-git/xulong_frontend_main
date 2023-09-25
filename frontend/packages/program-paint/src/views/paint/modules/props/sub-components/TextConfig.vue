@@ -94,7 +94,9 @@
       class="flex justify-between mt-1 align-top px-8 text-position text-12 gc-4"
     >
       <div>
-        <div class="text-999 flex mb-12 align-center gc-4">
+        <div class="text-999 flex mb-12 align-center gc-4"    v-if="
+            currentShape.type === 'd-text' && Number(currentShape.fieldType) !== 1
+          ">
           <span class="text-nowrap text-12">{{ t["字体大小"] }}</span>
           <a-input-number
             v-model="currentShape.fontSize"

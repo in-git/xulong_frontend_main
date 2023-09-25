@@ -1,8 +1,8 @@
 <template>
   <div class="flex dynamic-config gr-4 flex-col">
     <a-radio-group type="button" v-model="type">
-      <a-radio value="prefix">整数</a-radio>
-      <a-radio value="suffix">小数</a-radio>
+      <a-radio value="decimal">整数</a-radio>
+      <a-radio value="integer">小数</a-radio>
     </a-radio-group>
 
     <div class="content">
@@ -26,6 +26,7 @@
         <div class="text-12 title text-nowrap text-999">字体大小</div>
         <a-input-number
           size="mini"
+          :min="12"
           v-model="currentShape[type].fontSize"
         ></a-input-number>
       </div>
@@ -34,16 +35,13 @@
 </template>
 
 <script setup lang="ts">
-const type = ref("prefix");
+
+const type = ref("integer");
 
 const textFormats = [
   {
     label: "上标",
     value: "superscript",
-  },
-  {
-    label: "正常",
-    value: "normal",
   },
   {
     label: "下标",
