@@ -130,7 +130,8 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         }
         // 异步拷贝模板
         executorService.schedule(() -> {
-            List<EptTemplate> list = templateService.lambdaQuery().eq(EptTemplate::getDeptId, vo.getParentId()).list();
+            // 拷贝默认模版
+            List<EptTemplate> list = templateService.lambdaQuery().eq(EptTemplate::getDeptId, 0L/*vo.getParentId()*/).list();
             templateService.invokeCopyTemplate(list, vo.getId());
         }, 500, TimeUnit.MILLISECONDS);
         return vo;

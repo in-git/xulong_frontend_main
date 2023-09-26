@@ -148,6 +148,21 @@ CREATE TABLE `ept_goods_expand` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='商品扩展信息';
 
 --
+-- Table structure for table `ept_goods_category`
+--
+CREATE TABLE `ept_goods_category` (
+  `category_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'Id',
+  `category_name` varchar(100)  DEFAULT NULL COMMENT '名称',
+  `status` char(1)  DEFAULT '0' COMMENT '使用状态（0正常 1停用）',
+  `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
+  `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',
+  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `update_by` varchar(64)  DEFAULT NULL COMMENT '更新者',
+  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  PRIMARY KEY (`category_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
 -- Table structure for table `ept_template`
 --
 

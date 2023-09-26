@@ -31,7 +31,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.ScheduledExecutorService;
 
 /**
  * @author vanv
@@ -44,7 +43,6 @@ import java.util.concurrent.ScheduledExecutorService;
 @Service
 public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTemplate> implements IEptTemplateService {
     private final IModuleService iModuleService;
-    private final ScheduledExecutorService executorService;
 
     /**
      * 模版 分页查询接口
@@ -142,7 +140,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     @Override
     public int invokeCopyTemplate(List<EptTemplate> templates, Long deptId) {
         int count = 0;
-        if (templates.size() > 0) {
+        if (!templates.isEmpty()) {
             for (EptTemplate eptTemplate : templates) {
                 String t = eptTemplate.getTemplateData();
                 JSONObject object = JSON.parseObject(t);
