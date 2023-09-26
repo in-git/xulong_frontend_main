@@ -131,15 +131,17 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                         }
                     }
 
+                    int params = 0;
                     LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate();
                     wrapper.eq(EptPriceTag::getTagId, id);
                     if (auto) {
+                        params += 1;
                         wrapper.set(EptPriceTag::getStationId, stationId);
                         log.info("{} 自动切换基站 {} rssi:{} -> {}", tag.getTagCode(), stationNum, tag.getRssi(), t.getRssi());
                     }
-
                     // 同一个基站或切换基站
                     if (Objects.equals(stationId, tag.getStationId()) || auto) {
+                        params += 1;
                         wrapper.set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getRssi, t.getRssi()).set(EptPriceTag::getLastOnlineTime, new Date());
                     }
                     // 电量+温度+功率+速率
@@ -155,8 +157,10 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                             // 速率功率
                             wrapper.set(EptPriceTag::getPower, t.getValue2()).set(EptPriceTag::getRate, t.getValue3());
                         }
+                        params += 1;
                         wrapper.set(EptPriceTag::getSoc, soc);
                     } else if (((byte) 2) == t.getFlag() && t.getValue0() <= 0) {
+                        params += 1;
                         // 固件版本
                         wrapper.set(EptPriceTag::getFwVersion, t.getValue1() + "." + t.getValue2() + "." + t.getValue3());
                     } else if (((byte) 3) == t.getFlag()) {// 屏参数（尺寸+IC+颜色+温度）
@@ -164,7 +168,9 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     } else if (((byte) 4) == t.getFlag()) {// 硬件参数（IC+NFC+灯颜色）
                         log.debug("硬件参数: {}", tags);
                     }
-                    wrapper.update();
+                    if (params > 0) {
+                        wrapper.update();
+                    }
                 }
             }
             // 属于统计数据
