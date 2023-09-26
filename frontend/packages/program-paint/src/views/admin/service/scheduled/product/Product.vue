@@ -1,15 +1,18 @@
 <template>
   <div>
-    <div class="text-16 px-12 pt-24 flex justify-between align-center">
-      <span>{{ t["选择商品"] }}</span>
-      <a-input-search
-        style="width: 200px"
-        size="mini"
-        v-model="goodsQuery.goodsName"
-        @search="search"
-        @keydown.enter="search"
-      ></a-input-search>
-    </div>
+    <a-card class="w-100">
+      <div class="text-16 px-12 flex justify-between align-center">
+        <span>{{ t["选择商品"] }}</span>
+        <a-input-search
+          style="width: 200px"
+          size="mini"
+          v-model="goodsQuery.goodsName"
+          @search="search"
+          @keydown.enter="search"
+        ></a-input-search>
+      </div>
+    </a-card>
+
     <a-divider class="my-8" />
     <a-card :bordered="false">
       <a-table
@@ -40,8 +43,8 @@
     </a-card>
 
     <div class="flex justify-between mt-12">
-      <a-button status="danger" @click="setStep(1)">{{ t['上一步'] }}</a-button>
-      <a-button type="primary" @click="nexStep">{{ t['下一步'] }}</a-button>
+      <a-button status="danger" @click="setStep(1)">{{ t["上一步"] }}</a-button>
+      <a-button type="primary" @click="nexStep">{{ t["下一步"] }}</a-button>
     </div>
   </div>
 </template>
@@ -89,9 +92,9 @@ onMounted(() => {
 });
 /* to next step */
 const nexStep = () => {
-  statisticsList.value.forEach(e=>{
-    e.count=0
-  })
+  statisticsList.value.forEach((e) => {
+    e.count = 0;
+  });
   goodsList.value.forEach((e) => {
     if (!e.tagCount) return;
     if (productKeys.value.includes(e.goodsId)) {

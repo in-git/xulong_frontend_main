@@ -68,7 +68,7 @@ const list: Types[] = [
     type: 0,
     download() {
       fileTemplate("/priceTag/priceTag/xlsx", 0);
-      Message.success("操作成功");
+      Message.success("success");
     },
     url: "/priceTag/priceTag/xlsx",
     async upload() {
@@ -85,7 +85,7 @@ const list: Types[] = [
     desc: `同时绑定一批(商品,模板,标签),且更新标签`,
     download() {
       fileTemplate("/priceTag/priceTag/xlsx", 1);
-      Message.success("操作成功");
+      Message.success("success");
     },
     url: "/priceTag/priceTag/xlsx",
     async upload() {
@@ -100,7 +100,7 @@ const list: Types[] = [
     desc: "录入一批商品到系统",
     download() {
       fileTemplate("/goods/goods/xlsx", 0);
-      Message.success("操作成功");
+      Message.success("success");
     },
     url: "/goods/goods/xlsx",
     async upload() {
@@ -115,7 +115,7 @@ const list: Types[] = [
     desc: "修改一批商品价格,且更新标签",
     download() {
       fileTemplate("/goods/goods/xlsx", 1);
-      Message.success("操作成功");
+      Message.success("success");
     },
     url: "/goods/goods/xlsx",
     async upload() {
