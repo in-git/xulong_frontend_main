@@ -88,6 +88,8 @@
                     </a-select>
                     <a-input-number
                       :min="0"
+                      :formatter="formatNumber"
+                      :parser="parseNumber"
                       v-model="post.value"
                     ></a-input-number>
                     <a-select
@@ -112,7 +114,7 @@
           </a-card>
         </div>
         <div class="flex justify-right mt-8">
-          <a-button type="primary" html-type="submit">下一步</a-button>
+          <a-button type="primary" html-type="submit">{{ t['下一步'] }}</a-button>
         </div>
       </a-form>
     </div>
@@ -133,7 +135,7 @@ const tc = translate("公共模块");
 const filedList = ref<SelectOptionData[]>([]);
 
 const getFiled = () => {
-  queryField({ orderByColumn: "create_time",fieldType:1 }).then((res) => {
+  queryField({ orderByColumn: "create_time", fieldType: 1 }).then((res) => {
     res.data.map((item: any) => {
       filedList.value.push({
         value: item.fieldCode,
@@ -146,7 +148,17 @@ const getFiled = () => {
 onMounted(() => {
   getFiled();
 });
+const formatNumber = (value: string) => {
+  // 将数字转换为保留两位小数的字符串
+  return parseFloat(value).toFixed(2);
+};
+const parseNumber = (value: string) => {
+  // 将字符串解析为数字
+  const parsedValue = parseFloat(value);
 
+  // 如果解析失败，则返回 NaN
+  return isNaN(parsedValue) ? undefined : parsedValue;
+};
 const addALine = () => {
   form.value.fields.push({
     label: "",
@@ -165,6 +177,8 @@ const submit = (data: any) => {
   }
   setStep(2);
 };
+
+const numberFormatter = () => {};
 </script>
 
 <style scoped lang="scss">

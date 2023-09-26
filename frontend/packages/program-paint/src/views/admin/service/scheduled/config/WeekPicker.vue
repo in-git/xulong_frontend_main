@@ -13,13 +13,14 @@
 </template>
 
 <script setup lang="ts">
+import translate from '@/hook/useTranslate';
 import { onMounted, ref, watch } from "vue";
 var props = defineProps<{
   modelValue: any[];
 }>();
 const selectedKeys = ref(new Set());
 const emit = defineEmits(["update:modelValue"]);
-
+const t = translate("定时任务");
 watch(
   props,
   () => {
@@ -44,31 +45,31 @@ const selectItem = (week: number) => {
 };
 const weeks = ref([
   {
-    lable: "一",
+    lable: t.value["一"],
     value: 2,
   },
   {
-    lable: "二",
+    lable: t.value["二"],
     value: 3,
   },
   {
-    lable: "三",
+    lable: t.value["三"],
     value: 4,
   },
   {
-    lable: "四",
+    lable: t.value["四"],
     value: 5,
   },
   {
-    lable: "五",
+    lable: t.value["五"],
     value: 6,
   },
   {
-    lable: "六",
+    lable: t.value["六"],
     value: 7,
   },
   {
-    lable: "日",
+    lable: t.value["日"],
     value: 1,
   },
 ]);
