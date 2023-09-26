@@ -21,7 +21,7 @@
               </div>
               <a-tooltip :content="item.desc">
                 <div class="text-12 text-999 my-4 desc">
-                  {{ item.desc }}
+                  {{ t[item.desc] }}
                 </div>
               </a-tooltip>
             </div>
@@ -142,7 +142,7 @@ const list: Types[] = [
   top: 0;
   left: 0;
   .inner {
-    width: 500px;
+    width: 660px;
     background-color: white;
     border-radius: 8px;
     padding:  12px;
@@ -151,13 +151,13 @@ const list: Types[] = [
     border: 1px solid #eee;
     padding: 16px 12px;
     border-radius: 8px;
-    width: 200px;
+    width: 280px;
     .desc {
       overflow: hidden;
       text-overflow: ellipsis;
       display: -webkit-box;
       -webkit-line-clamp: 5; /* 指定显示的行数 */
-      min-height: 80px;
+      min-height: 60px;
       -webkit-box-orient: vertical;
     }
   }
