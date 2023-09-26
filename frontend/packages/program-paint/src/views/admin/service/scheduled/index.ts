@@ -99,7 +99,7 @@ export const typeOptions = [
     value: 0,
   },
   {
-    label: "值",
+    label: t.value["值"],
     value: 1,
   },
 ];

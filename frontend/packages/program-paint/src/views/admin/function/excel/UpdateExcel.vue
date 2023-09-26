@@ -19,11 +19,9 @@
               <div>
                 <div class="text-16">{{ t[item.title] }}</div>
               </div>
-              <a-tooltip :content="item.desc">
-                <div class="text-12 text-999 my-4 desc">
-                  {{ t[item.desc] }}
-                </div>
-              </a-tooltip>
+              <div class="text-12 text-999 my-4 desc">
+                {{ t[item.desc] }}
+              </div>
             </div>
             <ADivider class="my-4" />
             <div class="flex justify-between align-center h-100">
@@ -84,9 +82,7 @@ const list: Types[] = [
   {
     title: "标签批量绑定",
     type: 0,
-    desc: `
-    同时绑定一批(商品,模板,标签),且更新标签同时绑定一批(商品,模板,标签),且更新标签同时绑定一批(商品,模板,标签),且更新标签同时绑定一批(商品,模板,标签),且更新标签同时绑定一批(商品,模板,标签),且更新标签
-    `,
+    desc: `同时绑定一批(商品,模板,标签),且更新标签`,
     download() {
       fileTemplate("/priceTag/priceTag/xlsx", 1);
       Message.success("操作成功");
@@ -145,7 +141,7 @@ const list: Types[] = [
     width: 660px;
     background-color: white;
     border-radius: 8px;
-    padding:  12px;
+    padding: 12px;
   }
   .card {
     border: 1px solid #eee;

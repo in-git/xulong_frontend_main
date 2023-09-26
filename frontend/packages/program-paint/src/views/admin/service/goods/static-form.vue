@@ -76,12 +76,12 @@
       <a-form-item field="department" :label="t['部门']">
         <a-input allow-clear v-model="form.department" show-word-limit />
       </a-form-item>
-      <a-form-item field="category" label="分类">
+      <!-- <a-form-item field="category" label="分类">
         <a-select v-model="form.category" :options="categoryData"> </a-select>
         <a-button>
           <icon-plus />
         </a-button>
-      </a-form-item>
+      </a-form-item> -->
       <a-form-item field="goodsPhoto" :label="t['商品图片']">
         <div>
           <div v-if="form.goodsPhoto" class="cursor-pointer">

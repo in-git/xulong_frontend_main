@@ -32,8 +32,8 @@
       </div>
     </a-card>
     <div class="flex justify-between mt-12">
-      <a-button status="danger" @click="back">{{ t['上一步'] }}</a-button>
-      <a-button type="primary" @click="finished">{{ t['完成'] }}</a-button>
+      <a-button status="danger" @click="back">{{ t["上一步"] }}</a-button>
+      <a-button type="primary" @click="finished">{{ t["完成"] }}</a-button>
     </div>
   </div>
 </template>
@@ -53,11 +53,11 @@ const t = translate("定时任务");
 const bus = useEventBus("refresh");
 const tagColumns: TableColumnData[] = [
   {
-    title: "价签尺寸",
+    title: t.value["价签尺寸"],
     dataIndex: "desc",
   },
   {
-    title: "数量",
+    title: t.value["数量"],
     dataIndex: "count",
     slotName: "count",
   },
@@ -72,8 +72,8 @@ onMounted(() => {
     const formTemplate: [] = form.value.template;
     templateList.value.forEach((e) => {
       formTemplate.forEach((m: any) => {
-        if(e.resolutionId===m.resolutionId){
-          e.templateId=m.templateId
+        if (e.resolutionId === m.resolutionId) {
+          e.templateId = m.templateId;
         }
       });
     });
