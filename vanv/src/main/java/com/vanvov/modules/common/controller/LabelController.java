@@ -29,6 +29,7 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.net.URL;
 import java.time.LocalDateTime;
 
 /**
@@ -92,7 +93,7 @@ public class LabelController {
                     bgHeight = attr.getY();
                 }
                 // 读取图片
-                BufferedImage image = ImageIO.read(new File(VanvConfig.getTemplateTagPath() + "/" + pictureName));
+                BufferedImage image = ImageIO.read(new URL(baseUrl + iUrl));
                 BufferedImage cache = new BufferedImage(image.getWidth(), height, BufferedImage.TYPE_INT_RGB);
                 for (int i = 0; i < cache.getWidth(); i++) {
                     for (int j = 0; j < cache.getHeight(); j++) {
@@ -100,16 +101,21 @@ public class LabelController {
                         cache.setRGB(i, j, rgb);
                     }
                 }
-                iUrl = iUrl.replace(pictureName, "CUT_" + pictureName);
-                pictureName = "CUT_" + pictureName;
-                ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getTemplateTagPath() + "/" + pictureName));
-                // 原地址
+                iUrl = iUrl.replace(pictureName, "NEW_" + pictureName);
+                pictureName = "NEW_" + pictureName;
+                ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getProfile() + iUrl));
+                // 视频地址
                 String vUrl = attr.getImg();
                 String[] vStrings = vUrl.split("/");
-                String rUrl = StrUtils.preUrlReplace("", vUrl);
-                String filename = FileUtils.prefixName(vStrings[vStrings.length - 1]) + ".mp4";
-                //重新定向视频地址
-                // 新地址
+                // 视频名称
+                String filename = vStrings[vStrings.length - 1];
+                // 视频经过转码
+                if (!filename.endsWith(".mp4") && !filename.endsWith(".MP4")) {
+                    String tFilename = filename;
+                    // 新的视频名称
+                    filename = FileUtils.prefixName(tFilename) + ".mp4";
+                    vUrl = vUrl.replace(tFilename, filename);
+                }
                 video.put("X", attr.getX());
                 video.put("Y", attr.getY());
                 video.put("Width", attr.getWidth());
@@ -120,7 +126,7 @@ public class LabelController {
                 t.put("VideoNo", 1);
                 t.put("VideoUrl", vUrl);
                 t.put("VideoName", filename);
-                t.put("VideoMD5", DigestUtils.md5Hex(new FileInputStream(VanvConfig.getProfile() + rUrl)));
+                t.put("VideoMD5", DigestUtils.md5Hex(new FileInputStream(VanvConfig.getCommonPath() + "/" + filename)));
                 videoList.add(t);
 
                 video.put("VideoList", videoList);

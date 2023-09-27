@@ -632,7 +632,6 @@ public class ModuleServiceImpl implements IModuleService {
                     log.warn("TEMPLATE RENDER MIX_RGB EMPTY {}", stage.getName());
                     return;
                 }
-                // FIXME 移除价签图片前缀
                 t.setImgSrc(FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t.getTagId(), ImageDrawUtils.IMAGE_FORMAT, images[0], VanvConfig.getProfile()));
                 StringBuilder builder = new StringBuilder();
                 for (int i = 1; i < images.length; i++) {

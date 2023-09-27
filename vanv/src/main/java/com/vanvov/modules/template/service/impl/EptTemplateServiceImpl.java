@@ -110,7 +110,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         template.setTemplateColor(Optional.ofNullable(canvas.getDeviceColor()).orElse("黑白红"));
         template.setResolutionId(Long.valueOf(canvas.getResolutionId()));
         template.setTemplateData(jo.toJSONString());
-        //TODO 生成预览,移除前缀
+
         String picture = iModuleService.render(value, t -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
         template.setImgSrc(picture);
         if (!saveOrUpdate(template)) {
@@ -159,7 +159,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 template.setTemplateColor(Optional.ofNullable(canvas.getDeviceColor()).orElse("黑白红"));
                 template.setResolutionId(Long.valueOf(canvas.getResolutionId()));
                 template.setTemplateData(object.toJSONString());
-                //TODO 生成预览,移除前缀
+
                 String picture = iModuleService.render(object.toJavaObject(EptTemplateJson.class), t1 -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t1, VanvConfig.getProfile()));
                 template.setImgSrc(picture);
                 if (!save(template)) continue;

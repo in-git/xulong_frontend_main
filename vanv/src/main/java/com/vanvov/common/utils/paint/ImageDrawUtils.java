@@ -144,13 +144,22 @@ public final class ImageDrawUtils {
                 // 读取视频
                 String vURL = attribute.getImg();
                 if (StrUtils.isURL(vURL)) {
+                    if (vURL.endsWith(".mp4") || vURL.endsWith(".MP4")) {
+                        log.info("不用转换视频格式 {}", vURL);
+                        continue;
+                    }
                     final String format = "mp4";
-                    // 原视频路径
+                    // 视频路径
                     String[] strings = vURL.split("/");
                     // 视频文件名
-                    String filename = strings[strings.length - 1];
-                    // 存储到价签路径
-                    String output = VanvConfig.getTemplateTagPath() + "/" + FileUtils.prefixName(filename) + "." + format;
+                    String filename = FileUtils.prefixName(strings[strings.length - 1]) + "." + format;
+                    // 转成MP4格式,存储到公共目录
+                    String output = VanvConfig.getCommonPath() + "/" + filename;
+                    if (FileUtils.isFile(output) && FileUtils.exist(output)) {
+                        log.info("转码视频已存在  {}", output);
+                        continue;
+                    }
+                    log.info("转码视频路径  {}", output);
                     // 读取文件名
                     try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(new URL(vURL)); FFmpegFrameRecorder recorder = new FFmpegFrameRecorder(output, attribute.getWidth(), attribute.getHeight(), ff.getAudioChannels())) {
                         // 异步转码
@@ -164,6 +173,7 @@ public final class ImageDrawUtils {
                         recorder.setAudioOptions(ff.getAudioOptions());
                         recorder.setSampleRate(ff.getSampleRate());
                         recorder.setAudioCodec(avcodec.AV_CODEC_ID_AAC);
+                        recorder.setAudioChannels(ff.getAudioChannels());
                         recorder.start();
                         // 转码
                         org.bytedeco.javacv.Frame frame;
@@ -176,7 +186,7 @@ public final class ImageDrawUtils {
                         ff.stop();
                         ff.release();
                     } catch (IOException e) {
-                        log.error("CUT VIDEO:", e);
+                        log.error("TRANSCODE VIDEO:", e);
                     }
                 }
                 continue;
