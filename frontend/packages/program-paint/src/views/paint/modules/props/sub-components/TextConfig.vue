@@ -104,12 +104,7 @@
           >
           </a-input-number>
         </div>
-        <!-- <DynamicConfig
-          v-if="
-            currentShape.type === 'd-text' &&
-            Number(currentShape.fieldType) === 1
-          "
-        ></DynamicConfig> -->
+        <DynamicConfig></DynamicConfig>
       </div>
       <TextPosition v-model:value="currentShape.textPosition" />
     </div>
@@ -122,7 +117,7 @@ import { currentShape } from "@/data/bus/shapes";
 import { getTextDomRect } from "@/utils/dom.utils";
 import TextPosition from "./TextPosition.vue";
 import translate from "@/hook/useTranslate";
-import { onMounted, watch } from "vue";
+import { onMounted } from "vue";
 import { getFonts } from "@/api/service/home";
 import { ref } from "vue";
 import ColorPicker from "../../components/color-picker/ColorPicker.vue";

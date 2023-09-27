@@ -105,7 +105,6 @@ export class DynamicText extends TextShape {
   fieldCode: string;
   format: boolean;
   fieldType: 0 | 1 | 2;
-  integer?: DynamicTextConfig;
   decimal ?: DynamicTextConfig;
   constructor() {
     let textFormat: DynamicTextConfig = {
@@ -123,7 +122,6 @@ export class DynamicText extends TextShape {
     this.fieldType = 0;
     /* 动态字段默认不换行 */
     this.wrap = "nowrap";
-    this.integer = textFormat;
     this.decimal = textFormat;
   }
 }
