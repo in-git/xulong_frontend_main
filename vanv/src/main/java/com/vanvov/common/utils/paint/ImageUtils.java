@@ -390,7 +390,7 @@ public final class ImageUtils {
             Graphics2D graphics = t.createGraphics();
             // 需要处理上下标
             EptProperties properties = attribute.getSuffix();
-            if (properties != null) {
+            if (properties != null && !"normal".equals(properties.getAlign())) {
                 //int pFontSize = properties.getFontSize();
                 // 小于整数部分且包含数值
                 if (/*pFontSize < fontSize &&*/ StrUtils.containsFloat(text)) {
@@ -427,12 +427,12 @@ public final class ImageUtils {
                             jCents.setFont(tFont);
                             jCents.paint(jGraphics);
                             jGraphics.dispose();
-                            boolean up = "superscript".equals(properties.getAlign());
-                            int offsetY = up ? 0 : tFont.getSize() - metrics.getDescent();
+                            boolean script = "subscript".equals(properties.getAlign());
+                            int offsetY = script ? tFont.getSize() - jMetrics.getDescent() : 0;
                             if (JLabel.TOP == vAlign) {
                                 offsetY += metrics.getDescent();
                             } else if (JLabel.CENTER == vAlign) {
-                                offsetY += (height - metrics.getAscent()) / 2 + jMetrics.getDescent();
+                                offsetY += (height - jMetrics.getHeight()) / 2;
                             } else {
                                 offsetY += height - metrics.getAscent();
                             }
