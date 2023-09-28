@@ -72,7 +72,6 @@ export function updateFile(
   if (type) {
     formData.append("type", type.toString());
   }
-  console.log(formData.get('type'));
 
 
   return Axios.post(BASE_URL + url, formData, {

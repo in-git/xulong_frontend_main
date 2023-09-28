@@ -89,7 +89,6 @@
       </a-checkbox>
     </x-list-item>
     <a-divider></a-divider>
-
     <div
       class="flex justify-between mt-1 align-top px-8 text-position text-12 gc-4"
     >
@@ -104,7 +103,12 @@
           >
           </a-input-number>
         </div>
-        <DynamicConfig></DynamicConfig>
+        <DynamicConfig
+          v-if="
+            currentShape.type === 'd-text' &&
+            Number(currentShape.fieldType) === 1
+          "
+        ></DynamicConfig>
       </div>
       <TextPosition v-model:value="currentShape.textPosition" />
     </div>

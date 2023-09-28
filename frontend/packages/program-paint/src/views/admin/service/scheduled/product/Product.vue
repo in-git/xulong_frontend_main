@@ -86,8 +86,6 @@ const getTemplateList = async () => {
   });
 };
 onMounted(() => {
-  console.log(productKeys);
-
   getTemplateList();
 });
 /* to next step */

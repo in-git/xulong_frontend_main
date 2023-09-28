@@ -16,7 +16,7 @@
       </div>
     </div>
 
-    <div class="w-100 flex  justify-between">
+    <!-- <div class="w-100 flex  justify-between">
       <div class="text-12 title text-nowrap text-999">字体大小</div>
       <a-input-number
         size="mini"
@@ -24,7 +24,7 @@
         v-model="currentShape.decimal.fontSize"
         style="width: 100px;"
       ></a-input-number>
-    </div>
+    </div> -->
   </a-card>
 </template>
 

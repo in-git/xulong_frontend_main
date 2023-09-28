@@ -5,7 +5,6 @@ import {
   getToken,
 } from "@/store/modules/user/utils";
 import axios, { AxiosInstance } from "axios";
-import { setHttpWarning } from "@/plugins/http-warning";
 import { showLogin } from "@/views/paint/layout/bus";
 import { Message } from "@arco-design/web-vue";
 
