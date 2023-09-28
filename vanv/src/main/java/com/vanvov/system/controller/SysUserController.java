@@ -53,6 +53,7 @@ public class SysUserController {
     public Object getInfo(@PathVariable(value = "userId", required = false) Long userId) {
         Map<String, Object> ajax = new HashMap<>();
         SysUser sysUser = userService.getById(userId);
+        sysUser.setPassword(null);
         ajax.put("user", sysUser);
         if (sysUser.getUserId() != null) {
             Set<SysRole> list = roleService.list().stream().filter(t -> 0 == t.getDeptId() || t.getDeptId().equals(sysUser.getDeptId())).collect(Collectors.toSet());

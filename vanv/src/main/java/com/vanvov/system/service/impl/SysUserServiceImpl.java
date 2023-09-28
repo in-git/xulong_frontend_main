@@ -2,6 +2,7 @@ package com.vanvov.system.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -61,7 +62,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
      * @param i18n   提示文本
      */
     private void checkUnique(Long userid, SFunction<SysUser, ?> column, String value, String i18n) {
-        if (value == null || value.length() == 0) return;
+        if (value == null || value.isEmpty()) return;
         if (lambdaQuery().eq(column, value).ne(userid != null, SysUser::getUserId, userid).count() > 0) {
             throw new CustomI18nException(i18n, value);
         }
@@ -126,8 +127,15 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Transactional
     @Override
     public SysUserVo updateUser(SysUserVo vo) {
-        // 不修改密码
-        vo.setPassword(null);
+        if (StringUtils.isBlank(vo.getPassword())) {
+            vo.setPassword(null);
+        } else {
+            // 对比密码
+            String password = lambdaQuery().select(SysUser::getPassword).eq(SysUser::getUserId, vo.getUserId()).one().getPassword();
+            String nPassword = SecurityUtils.encryptPassword(vo.getPassword());
+            vo.setPassword(null);
+            vo.setPassword(password.equals(nPassword) ? null : nPassword);
+        }
         vo.setUpdateBy(SecurityUtils.getUsername());
         if (!editVo(vo, SysUser.class)) throw new CustomI18nException();
         Long userId = vo.getUserId();
@@ -138,7 +146,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         Set<Long> list = Arrays.stream(Optional.ofNullable(vo.getRoleIds()).orElse(new Long[0])).filter(Objects::nonNull).collect(Collectors.toSet());
         // 删除
         Set<Long> delete = roles.stream().filter(t -> !list.contains(t)).collect(Collectors.toSet());
-        if (delete.size() > 0) {
+        if (!delete.isEmpty()) {
             userRoleMapper.delete(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getUserId, userId).in(SysUserRole::getRoleId, delete));
         }
         // 新增
@@ -155,7 +163,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         // 不允许删除超级管理员与自身
         final Long id = SecurityUtils.getLoginUser().getUser().getUserId();
         Set<Long> sets = Arrays.stream(userIds).filter(t -> !t.equals(id)).filter(t -> !new SysUserVo(t).isAdmin()).collect(Collectors.toSet());
-        if (sets.size() == 0) return 0;
+        if (sets.isEmpty()) return 0;
         // 删除用户与角色关联
         userRoleMapper.delete(new LambdaQueryWrapper<SysUserRole>().in(SysUserRole::getUserId, sets));
         return baseMapper.deleteBatchIds(sets);

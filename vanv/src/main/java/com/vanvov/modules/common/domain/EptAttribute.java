@@ -252,6 +252,10 @@ public final class EptAttribute implements Serializable {
     @JsonProperty("bartext")
     private String barText;
 
+    @JSONField(name = "decimal")
+    @JsonProperty("decimal")
+    private EptProperties suffix;
+
     /**
      * @return 条码/二维码内容
      */

@@ -71,6 +71,7 @@ public class SysLoginController {
     @GetMapping("getInfo")
     public Object getInfo() {
         SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
+        sysUser.setPassword(null);
         // 角色集合
         Set<String> roles = permissionService.getRolePermission(sysUser);
         // 权限集合

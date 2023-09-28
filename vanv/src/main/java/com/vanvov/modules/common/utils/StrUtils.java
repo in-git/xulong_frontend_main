@@ -87,13 +87,6 @@ public class StrUtils extends StringUtils {
     }
 
     /**
-     * 生成雪花ID
-     */
-    public static String snowStr() {
-        return String.valueOf(snowId());
-    }
-
-    /**
      * 判断是否为整数
      */
     public static boolean isInteger(Object obj) {
@@ -105,6 +98,13 @@ public class StrUtils extends StringUtils {
      */
     public static boolean isFloat(Object obj) {
         return obj != null && Pattern.compile("^\\d+(\\.\\d+)?$").matcher(String.valueOf(obj)).matches();
+    }
+
+    /**
+     * 判断是否包含浮点数
+     */
+    public static boolean containsFloat(Object obj) {
+        return obj != null && Pattern.compile("\\d+\\.\\d+").matcher(String.valueOf(obj)).find();
     }
 
     /**

@@ -13,6 +13,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.domain.EptAttribute;
+import com.vanvov.modules.common.domain.EptProperties;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -33,6 +34,7 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -230,7 +232,7 @@ public final class ImageUtils {
      */
     public static BufferedImage drawQRCode(@NotNull(message = "template.data.qr.empty") EptAttribute attribute) throws WriterException {
         String context = attribute.getText();
-        if (context == null || context.length() == 0) return null;
+        if (context == null || context.isEmpty()) return null;
         return drawQRCode(context, attribute.getWidth(), attribute.getHeight(), attribute.getMargin(), str2color(attribute.getTextColor()), str2color(attribute.getBgColor()));
     }
 
@@ -264,7 +266,7 @@ public final class ImageUtils {
      */
     public static BufferedImage drawBarCode(@NotNull(message = "template.data.bar.empty") EptAttribute attribute) throws WriterException {
         String text = attribute.getText();
-        if (text == null || text.length() == 0) return null;
+        if (text == null || text.isEmpty()) return null;
         if (!Pattern.compile("\\w+").matcher(text).matches()) {
             log.error("输入的条码不符合规范 {}", text);
             return null;
@@ -383,23 +385,79 @@ public final class ImageUtils {
                 case "flex-c":
                     vAlign = JLabel.BOTTOM;
             }
-            JLabel jText = new JLabel();
 
+            BufferedImage t = new BufferedImage(tWidth, height, BufferedImage.TYPE_INT_ARGB);
+            Graphics2D graphics = t.createGraphics();
+            // 需要处理上下标
+            EptProperties properties = attribute.getSuffix();
+            if (properties != null) {
+                //int pFontSize = properties.getFontSize();
+                // 小于整数部分且包含数值
+                if (/*pFontSize < fontSize &&*/ StrUtils.containsFloat(text)) {
+                    // 提取小数部分
+                    Matcher matcher = Pattern.compile("(?<=\\d{1,10}\\.)\\d{2}").matcher(text);
+                    if (matcher.find()) {
+                        String cents = matcher.group();
+                        matcher = Pattern.compile(".*\\d+\\.").matcher(text);
+                        if (matcher.find()) {
+                            Font tFont = new Font(family, fontStyle, fontSize / 2);
+                            FontMetrics jMetrics = g2d.getFontMetrics(tFont);
+                            // 宽度
+                            int jWidth = metrics.stringWidth(matcher.group()) + jMetrics.stringWidth(cents);
+                            // 小数颜色
+                            Color jColor = StrUtils.isBlank(properties.getColor()) ? color : str2color(properties.getColor());
+                            // 组件大小
+                            BufferedImage j = new BufferedImage(tWidth, tFont.getSize(), BufferedImage.TYPE_INT_ARGB);
+                            Graphics2D jGraphics = j.createGraphics();
+                            jGraphics.setColor(str2color(null));
+                            jGraphics.fillRect(0, 0, tWidth, tFont.getSize());
+                            // 设置字体颜色
+                            jGraphics.setColor(jColor);
+                            // 小数组件
+                            JLabel jCents = new JLabel();
+                            jCents.setOpaque(true);
+                            jCents.setForeground(jColor);
+                            // 透明背景
+                            jCents.setBackground(str2color(null));
+                            // 默认居左
+                            jCents.setHorizontalAlignment(JLabel.RIGHT);
+                            jCents.setVerticalAlignment(JLabel.CENTER);
+                            jCents.setText(cents);
+                            jCents.setSize(new Dimension(jWidth, tFont.getSize()));
+                            jCents.setFont(tFont);
+                            jCents.paint(jGraphics);
+                            jGraphics.dispose();
+                            boolean up = "superscript".equals(properties.getAlign());
+                            int offsetY = up ? 0 : tFont.getSize() - metrics.getDescent();
+                            if (JLabel.TOP == vAlign) {
+                                offsetY += metrics.getDescent();
+                            } else if (JLabel.CENTER == vAlign) {
+                                offsetY += (height - metrics.getAscent()) / 2 + jMetrics.getDescent();
+                            } else {
+                                offsetY += height - metrics.getAscent();
+                            }
+                            graphics.drawImage(j, 0, offsetY, null);
+                            // 替换小数部分替换成2个空格
+                            String empty = "  ";
+                            text = text.replace(cents, empty);
+                        }
+                    }
+                }
+            }
+            // 横轴偏移量
+            int offsetX = offsetX(flex, width, tWidth);
+            JLabel jText = new JLabel();
             jText.setOpaque(true);
             jText.setForeground(color);
-            jText.setBackground(bgColor);
+            jText.setBackground(str2color(null));
             jText.setText(text);
             jText.setSize(new Dimension(tWidth, height));
             jText.setFont(font);
             // 默认居左
             jText.setHorizontalAlignment(JLabel.LEFT);
             jText.setVerticalAlignment(vAlign);
-            // 组件大小
-            BufferedImage t = new BufferedImage(tWidth, height, BufferedImage.TYPE_INT_ARGB);
-            Graphics2D graphics = t.createGraphics();
             jText.paint(graphics);
             graphics.dispose();
-            int offsetX = offsetX(flex, width, tWidth);
             // 根据计算偏移文本横坐标
             g2d.drawImage(t, offsetX, 0, null);
         } else {
@@ -548,7 +606,7 @@ public final class ImageUtils {
      * @param src 图片
      */
     public static BufferedImage readImageSrc(String src, final int maxSize) {
-        if (src == null || src.length() == 0) return null;
+        if (src == null || src.isEmpty()) return null;
         try {
             BufferedImage image;
             if (src.startsWith(Constants.HTTP) || src.startsWith(Constants.HTTPS)) {
@@ -559,7 +617,7 @@ public final class ImageUtils {
             } else {
                 src = src.startsWith("data:image") ? src.substring(src.indexOf(",") + 1) : src;
                 byte[] bytes = Base64.getDecoder().decode(src);
-                if (src.length() == 0) throw new CustomI18nException("template.image.data.empty");
+                if (src.isEmpty()) throw new CustomI18nException("template.image.data.empty");
                 image = ImageIO.read(new ByteArrayInputStream(bytes));
             }
             return Optional.ofNullable(image).map(t -> {

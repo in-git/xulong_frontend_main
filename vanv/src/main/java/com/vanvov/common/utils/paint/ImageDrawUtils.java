@@ -104,7 +104,7 @@ public final class ImageDrawUtils {
             String type = attribute.getType();
             // 文本
             if ("text".equalsIgnoreCase(type) || "d-text".equalsIgnoreCase(type)) {
-                if (attribute.getText() == null || attribute.getText().length() == 0) continue;
+                if (attribute.getText() == null || attribute.getText().isEmpty()) continue;
                 BufferedImage text = ImageUtils.drawText(attribute);
                 if (text == null) continue;
                 eptTemplateBytes.add(new EptTemplateBytes(attribute, text));
