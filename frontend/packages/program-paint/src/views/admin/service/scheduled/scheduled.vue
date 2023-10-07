@@ -162,7 +162,7 @@ const editItem = (item: Scheduled) => {
   productKeys.value = details.goods;
   form.value.fields = details.fields.map((e: any) => {
     if (e.type === 0) {
-      e.value *= 100;
+      e.value = Math.ceil(e.value * 100);
     }
     return e;
   });

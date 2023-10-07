@@ -49,7 +49,7 @@ import HeaderVue from "./HeaderVue.vue";
 import PreviewVue from "./PreviewVue.vue";
 import SidebarVue from "./SidebarVue.vue";
 import PropsVue from "./PropsVue.vue";
-import { onMounted, ref } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import { showPreview, showLogin } from "./bus";
 import LoginVue from "./LoginVue.vue";
 import PluginVue from "./PluginVue.vue";
@@ -126,6 +126,9 @@ const loadTemplate = async () => {
 };
 
 onMounted(async () => {
+  window.oncontextmenu = (e) => {
+    e.preventDefault();
+  };
   initNickname();
   /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
   await loadResolution();
@@ -133,7 +136,9 @@ onMounted(async () => {
   const theme = getTheme();
   document.body.setAttribute("arco-theme", theme.value || "dark");
 });
-
+onUnmounted(() => {
+  window.oncontextmenu = null
+});
 // if (storeToRefs(systemStore()).showTips.value) {
 //   showNotepad("快捷键提示", tips);
 //   toggleTips(false);

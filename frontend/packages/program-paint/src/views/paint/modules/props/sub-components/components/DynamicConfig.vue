@@ -1,8 +1,8 @@
 <template>
   <a-card size="small" class="dynamic-config" :body-style="{ padding: '10px' }">
-    <div>小数</div>
+    <div>{{ t["小数"] }}</div>
     <div class="w-100 flex my-8 justify-between">
-      <div class="text-12 title text-nowrap text-999">对齐</div>
+      <div class="text-12 title text-nowrap text-999">{{ t["对齐"] }}</div>
 
       <div>
         <a-radio-group
@@ -10,8 +10,8 @@
           size="mini"
           v-model="currentShape.decimal.align"
         >
-          <a-radio value="superscript">上标</a-radio>
-          <a-radio value="subscript">下标</a-radio>
+          <a-radio value="superscript">{{ t["上标"] }}</a-radio>
+          <a-radio value="subscript">{{ t["下标"] }}</a-radio>
         </a-radio-group>
       </div>
     </div>
@@ -30,8 +30,8 @@
 
 <script setup lang="ts">
 import { currentShape } from "@/data/bus/shapes";
-
-import { ref } from "vue";
+import translate from "@/hook/useTranslate";
+const t = translate("模板模块");
 </script>
 
 <style lang="scss" scoped>

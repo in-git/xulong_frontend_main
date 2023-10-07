@@ -128,7 +128,7 @@ function contextmenu() {
     return;
   }
 
-  evt.preventDefault();
+  // evt.preventDefault();
   window.addEventListener("click", mousedown);
   window.addEventListener("mouseup", mouseup);
   offset.value.x = evt.x;
