@@ -86,11 +86,7 @@
                       style="width: 120px"
                     >
                     </a-select>
-                    <a-input-number
-                      :min="0"
-
-                      v-model="post.value"
-                    ></a-input-number>
+                    <a-input :step="0.01" :min="0"  v-model="post.value" />
                     <a-select
                       style="width: 100px"
                       :options="typeOptions"
@@ -113,7 +109,9 @@
           </a-card>
         </div>
         <div class="flex justify-right mt-8">
-          <a-button type="primary" html-type="submit">{{ t['下一步'] }}</a-button>
+          <a-button type="primary" html-type="submit">{{
+            t["下一步"]
+          }}</a-button>
         </div>
       </a-form>
     </div>
@@ -176,7 +174,6 @@ const submit = (data: any) => {
   }
   setStep(2);
 };
-
 </script>
 
 <style scoped lang="scss">
@@ -184,5 +181,10 @@ const submit = (data: any) => {
   overflow-y: scroll;
   max-height: 360px;
   overflow-x: hidden;
+}
+input[type="number"] {
+  border: 1px solid gray;
+  height: 28px;
+  border-radius: 2px;
 }
 </style>
