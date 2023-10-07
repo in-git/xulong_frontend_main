@@ -88,8 +88,7 @@
                     </a-select>
                     <a-input-number
                       :min="0"
-                      :formatter="formatNumber"
-                      :parser="parseNumber"
+
                       v-model="post.value"
                     ></a-input-number>
                     <a-select
@@ -178,7 +177,6 @@ const submit = (data: any) => {
   setStep(2);
 };
 
-const numberFormatter = () => {};
 </script>
 
 <style scoped lang="scss">
