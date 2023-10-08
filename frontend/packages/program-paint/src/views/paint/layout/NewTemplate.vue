@@ -1,97 +1,46 @@
 <template>
-  <div>
-    <a-space fill direction="vertical" size="large">
-      <a-space class="flex justify-between align-top">
-        <div class="text-12 text-999">{{ t["模板名称"] }}</div>
-        <a-input
-          size="mini"
+  <div v-show="show" class="wrap flex flex-s">
+    <div class="inner flex flex-col justify-between">
+      <div class="input">
+        <input
+          type="text"
+          placeholder="请输入模板名称"
           v-model="stageConfig.name"
-          :placeholder="t['请输入模板名称']"
-          :max-length="50"
-          show-word-limit
-          style="width: 140px;"
-        ></a-input>
-      </a-space>
-      <!-- <a-space class="flex justify-between" fill>
-        <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
-        <ColorPicker v-model="stageConfig.backgroundColor"></ColorPicker>
-      </a-space> -->
-      <a-space class="flex justify-between align-top" fill>
-        <div class="text-12 text-999">{{ t["设备颜色"] }}</div>
-        <list-horizontal
-          v-model="stageConfig.deviceColor"
-          :list="deviceColorList"
-        ></list-horizontal>
-      </a-space>
-      <!-- 选择尺寸 -->
-      <a-space class="flex justify-between align-top" fill>
-        <div class="text-12 text-999">{{ t["选择尺寸"] }}</div>
-        <list-horizontal
-          v-model="stageConfig.resolutionId"
-          @change="selectResolution"
-          :list="resolutionlist"
-          model
-          class="list-horizontal"
-        ></list-horizontal>
-        <!-- <a-select
-            v-model="stageConfig.resolutionId"
-            size="mini"
-            :options="resolutionlist"
-            style="width: 140px"
-            :field-names="{ label: 'title' }"
-            @change="selectResolution"
-          >
-          </a-select> -->
-      </a-space>
-    </a-space>
-    <!-- 对画布的配置 -->
-    <!-- <x-collapse expand :title="t['画布配置']" class="px-16">
-      <a-space fill direction="vertical" class="mt-8" size="medium">
-        <div>
-          <a-space size="medium" :fill="true">
-            <a-input-number
-              style="width: 140px"
-              :disabled="!stageConfig.customSize"
-              size="mini"
-              v-model="stageConfig.w"
+        />
+      </div>
+      <div class="flex-1 flex gc-8">
+        <div class="device-color">
+          <div class="mb-12">{{ t['价签颜色'] }}</div>
+          <ul class="flex gr-8 flex-col">
+            <li
+              @click="selectColor(item.value)"
+              v-for="item in deviceColorList"
+              :class="{ active: item.value === stageConfig.deviceColor }"
             >
-              <template #prefix>
-                <span class="text-999 text-12">{{ t["宽"] }}</span>
-              </template>
-            </a-input-number>
-            <a-input-number
-              style="width: 140px"
-              :disabled="!stageConfig.customSize"
-              size="mini"
-              v-model="stageConfig.h"
+              {{ item.title }}
+            </li>
+          </ul>
+        </div>
+        <div class="device-size flex-1">
+          <div class="mb-12">{{ t['价签尺寸'] }} 【{{resolutionlist.length}}】</div>
+          <ul>
+            <li
+              v-for="item in resolutionlist"
+              :class="{
+                active: stageConfig.resolutionId === item.resolutionId,
+              }"
+              @click="selectResolution(item.resolutionId)"
             >
-              <template #prefix>
-                <span class="text-999 text-12">{{ t["高"] }}</span>
-              </template>
-            </a-input-number>
-          </a-space>
+              {{ item.description }}
+            </li>
+          </ul>
         </div>
-        <div>
-          <a-checkbox v-model="stageConfig.customSize">
-            <span class="text-12 text-999">{{ t["自定义"] }}</span>
-          </a-checkbox>
-        </div>
-      </a-space>
-      <a-divider class="my-12" />
+      </div>
 
-
-      <a-space class="mt-8" size="medium">
-        <a-button shape="circle" size="mini" @click="setPerfectScale">
-          <icon-paste />
-        </a-button>
-        <a-button shape="circle" size="mini" @click="stageConfig.scale = 1">
-          <icon-original-size />
-        </a-button>
-        <a-button shape="circle" size="mini" @click="setChildCenter">
-          <icon-refresh />
-        </a-button>
-      </a-space>
-    </x-collapse> -->
+      <div class="text-center">
+        <div class="comfirm" @click="confirm">{{ t['确定'] }}</div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -102,18 +51,21 @@ import {
   setStageSize,
   stageConfig,
 } from "@/data/bus/stage";
-import {  deviceColorList } from "@/data/system/selection";
+import { deviceColorList } from "@/data/system/selection";
 import { resolutionlist } from "@/views/paint/layout/init";
 import { watch } from "vue";
 import translate from "@/hook/useTranslate";
 import { shapeList } from "@/data/bus/shapes";
-import ListHorizontal from "@/views/paint/modules/components/list-horizontal/ListHorizontal.vue";
 const t = translate("模板模块");
+
+const emit = defineEmits(["update:show"]);
 watch(stageConfig.value, () => {
   setGhostHandle(stageConfig.value.ghostHandle);
 });
-
-const selectResolution = (id: any) => {
+const props = defineProps<{
+  show: boolean;
+}>();
+const selectResolution = (id: string) => {
   shapeList.value = [];
   propMode.value = true;
   const res = resolutionlist.value.find((e) => {
@@ -121,17 +73,107 @@ const selectResolution = (id: any) => {
       return e;
     }
   });
+
+  stageConfig.value.resolutionId = id;
   if (res) {
     var { width, height, scale } = res;
     setStageSize(width, height, Number(scale));
   }
 };
+
+const selectColor = (color: any) => {
+  stageConfig.value.deviceColor = color;
+};
+
+const confirm = () => {
+  emit("update:show", !props.show);
+};
 </script>
 
 <style lang="scss" scoped>
-.list-horizontal {
-  max-height: 200px;
-  overflow-y: auto;
-  overflow-x: hidden;
+.wrap {
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  position: absolute;
+  background-color: #3333336b;
+  .inner {
+    width: 800px;
+    height: 600px;
+    gap: 20px;
+    padding: 20px;
+    background-color: #f5f2f3;
+  }
+  .input {
+    text-align: center;
+    input {
+      background-color: white;
+      border-radius: 24px;
+      width: 400px;
+      height: 42px;
+      text-align: center;
+    }
+  }
+
+  %device {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .device-color {
+    width: 200px;
+    @extend %device;
+    li {
+      background-color: #f5f2f3;
+      line-height: 32px;
+    }
+  }
+  .device-size {
+    @extend %device;
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(96px, 0.2fr));
+      gap: 4px;
+    }
+    li {
+      width: 96px;
+      height: 96px;
+      line-height: 96px;
+
+      border: 1px solid #eee;
+    }
+  }
+  div.comfirm {
+    background-color: var(--primary);
+    display: inline-block;
+    width: 200px;
+    text-align: center;
+    color: white;
+    border-radius: 8px;
+    line-height: 32px;
+    cursor: pointer;
+  }
+  li.active {
+    color: white !important;
+    background: linear-gradient(
+      45deg,
+      #74b0ff,
+      #73defe,
+      #74b0ff
+    );
+  }
+  li {
+    text-align: center;
+    color: #666;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    &:hover{
+      $color:#73defe;
+      border: 1px solid $color;
+      color: $color;
+    }
+  }
 }
 </style>

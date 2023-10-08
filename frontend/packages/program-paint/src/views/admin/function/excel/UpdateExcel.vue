@@ -1,40 +1,36 @@
 <template>
   <div class="update-excel flex-s flex" v-show="showExcel">
     <div class="inner flex flex-col">
-      <div class="flex justify-between align-center py-8">
-        <div class="text-666">{{ t["批量更新"] }}</div>
-        <a-button size="mini" shape="circle" @click="showExcel = false">
-          <IconClose />
-        </a-button>
+      <div class="text-32 text-white text-center mb-12 text-bold">
+        {{ t["批量更新"] }}
       </div>
       <div class="flex-1">
         <div class="flex gc-8 flex-s h-100 flex-wrap gr-8">
           <div
-            class="gc-4 card flex flex-col"
+            class="gc-4 card flex flex-col gr-12"
             v-for="item in list"
             :key="item.title"
             :class="{ active: item.type === current }"
           >
-            <div class="flex gc-2 flex-col">
-              <div>
-                <div class="text-16">{{ t[item.title] }}</div>
-              </div>
-              <div class="text-12 text-999 my-4 desc">
-                {{ t[item.desc] }}
-              </div>
+            <div>
+              <div class="text-16 text-bold">{{ t[item.title] }}</div>
             </div>
-            <ADivider class="my-4" />
+            <div class="text-12 text-444 desc">
+              {{ t[item.desc] }}
+            </div>
             <div class="flex justify-between align-center h-100">
-              <a-link @click.stop="item.download">
-                <div class="text-666">{{ t["下载模板"] }} <IconDownload /></div>
-              </a-link>
-              <ADivider :direction="'vertical'" />
-              <a-link @click.stop="item.upload">
-                <div>{{ t["更新"] }} <IconUpload /></div>
-              </a-link>
+              <div class="button upload" @click.stop="item.upload">
+                {{ t["更新"] }}
+              </div>
+              <div class="button download" @click.stop="item.download">
+                {{ t["下载模板"] }}
+              </div>
             </div>
           </div>
         </div>
+      </div>
+      <div class="flex flex-s">
+        <div class="close" @click="showExcel=false"> <IconClose/> </div>
       </div>
     </div>
   </div>
@@ -128,38 +124,5 @@ const list: Types[] = [
 </script>
 
 <style lang="scss" scoped>
-.update-excel {
-  position: fixed;
-  background-color: #3333336b;
-  width: 100vw;
-  z-index: 100;
-  height: 100vh;
-
-  top: 0;
-  left: 0;
-  .inner {
-    width: 660px;
-    background-color: white;
-    border-radius: 8px;
-    padding: 12px;
-  }
-  .card {
-    border: 1px solid #eee;
-    padding: 16px 12px;
-    border-radius: 8px;
-    width: 280px;
-    .desc {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: -webkit-box;
-      -webkit-line-clamp: 5; /* 指定显示的行数 */
-      min-height: 60px;
-      -webkit-box-orient: vertical;
-    }
-  }
-  .active {
-    border-color: #505251;
-    color: #505251;
-  }
-}
+@import "./style";
 </style>

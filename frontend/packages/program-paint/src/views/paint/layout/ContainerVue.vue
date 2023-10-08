@@ -29,16 +29,8 @@
       <LoginVue v-show="showLogin" />
       <!-- 插件区 -->
       <PluginVue />
-      <!--  -->
-      <a-modal
-        v-model:visible="showTemplateConfig"
-        :mask-closable="false"
-        :hide-cancel="true"
-        :closable="false"
-        width="400px"
-      >
-        <NewTemplate></NewTemplate>
-      </a-modal>
+
+      <NewTemplate v-model:show="showTemplateConfig"></NewTemplate>
     </div>
   </div>
 </template>

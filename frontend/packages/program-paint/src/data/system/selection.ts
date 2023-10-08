@@ -41,8 +41,7 @@ export const lightColor = computed(() => {
   ];
 });
 /* 设备颜色列表 */
-export const deviceColorList = computed(() => {
-  return [
+export const deviceColorList = [
     {
       title: tc.value["黑白"],
       value: "黑白",
@@ -55,8 +54,7 @@ export const deviceColorList = computed(() => {
       title: tc.value["黑白黄"],
       value: "黑白黄",
     },
-  ];
-});
+  ]
 
 /* 字体列表 */
 export const fontFamilyList = ref([
