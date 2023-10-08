@@ -57,14 +57,6 @@
       </a-space>
       <a-space class="flex justify-between" fill>
         <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
-        <!-- <a-select
-          v-model="currentShape.bgcolor"
-          size="mini"
-          :options="colorList"
-          style="width: 140px"
-          :field-names="{ label: 'title' }"
-        >
-        </a-select> -->
         <ColorPicker v-model="currentShape.bgcolor"></ColorPicker>
       </a-space>
 

@@ -187,7 +187,7 @@ const onFinishFailed = (errorInfo: any) => {
   height: 100%;
   left: 0;
   top: 0;
-  background: url("../../assets/image/background.jpg");
+  background: url("../../assets/image/background.webp");
   background-repeat: no-repeat;
   background-size: cover;
   filter: brightness(90%);

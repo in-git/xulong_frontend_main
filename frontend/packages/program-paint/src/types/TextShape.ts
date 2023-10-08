@@ -10,6 +10,8 @@ export interface DynamicTextConfig {
   toFixed: number;
   /* 对齐，上标，下标 */
   align: "superscript" | "subscript";
+    /* 是否具有小数点 */
+    includeDecimal: boolean;
 }
 export class TextShape extends BaseShape {
   text: string;
@@ -105,13 +107,15 @@ export class DynamicText extends TextShape {
   fieldCode: string;
   format: boolean;
   fieldType: 0 | 1 | 2;
-  decimal ?: DynamicTextConfig;
+
+  decimal?: DynamicTextConfig;
   constructor() {
     let textFormat: DynamicTextConfig = {
-      fontSize: 12,
+      fontSize: 0.5,
       color: "",
       toFixed: 0,
       align: "subscript",
+      includeDecimal:false
     };
     super();
     this.type = IType.DTEXT;

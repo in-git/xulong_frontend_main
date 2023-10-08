@@ -86,7 +86,7 @@
                       style="width: 120px"
                     >
                     </a-select>
-                    <a-input :step="0.01" :min="0"  v-model="post.value" />
+                    <a-input-number :step="0.01" :min="0"  v-model="post.value" />
                     <a-select
                       style="width: 100px"
                       :options="typeOptions"
