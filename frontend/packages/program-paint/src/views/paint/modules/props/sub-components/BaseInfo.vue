@@ -9,7 +9,7 @@
           style="width: 80px"
         >
           <template #prefix>
-            <span class="text-12 text-999">x</span>
+            <span class="text-12 text-999">X</span>
           </template>
         </a-input-number>
         <a-input-number
@@ -19,7 +19,7 @@
           style="width: 80px"
         >
           <template #prefix>
-            <span class="text-12 text-999">y</span>
+            <span class="text-12 text-999">Y</span>
           </template>
         </a-input-number>
       </a-space>
@@ -31,7 +31,7 @@
           style="width: 80px"
         >
           <template #prefix>
-            <span class="text-12 text-999">{{ t["宽"] }}</span>
+            <span class="text-12 text-999">W</span>
           </template>
         </a-input-number>
         <a-input-number
@@ -41,7 +41,7 @@
           style="width: 80px"
         >
           <template #prefix>
-            <span class="text-12 text-999">{{ t["高"] }}</span>
+            <span class="text-12 text-999">H</span>
           </template>
         </a-input-number>
       </a-space>
@@ -80,7 +80,6 @@
 <script setup lang="ts">
 import { currentShape } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
-import { IconRefresh } from "@arco-design/web-vue/es/icon";
 import { ref, watch } from "vue";
 const enableUpdate = ref(false);
 

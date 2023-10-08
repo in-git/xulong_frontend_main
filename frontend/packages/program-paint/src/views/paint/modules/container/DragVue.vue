@@ -82,14 +82,7 @@
         @dblclick="onDblClick(item)"
         @keydown="onTextKeyDown(item.id)"
         data-contextmenu
-        :style="
-          (getTextStyle(item),
-          {
-            border: item.hasBorder
-              ? `1px solid ${item.borderColor} !important`
-              : 'none',
-          })
-        "
+        :style="getTextStyle(item)"
       >
         <div
           data-contextmenu
@@ -120,14 +113,7 @@
         @dblclick="onDblClick(item)"
         @keydown="onTextKeyDown(item.id)"
         data-contextmenu
-        :style="
-          (getTextStyle(item),
-          {
-            border: item.hasBorder
-              ? `1px solid ${item.borderColor} !important`
-              : 'none',
-          })
-        "
+        :style="getTextStyle(item)"
       >
         <div
           v-text="item.text"

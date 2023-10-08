@@ -1,9 +1,5 @@
 <template>
-  <a-card
-    size="small"
-    class="dynamic-config "
-    :body-style="{ padding: '10px' }"
-  >
+  <a-card size="small" class="dynamic-config" :body-style="{ padding: '10px' }">
     <div class="flex flex-col gr-2">
       <div>{{ t["小数"] }}</div>
       <div class="w-100 flex justify-between">
@@ -16,24 +12,29 @@
             v-model="currentShape.decimal.align"
           >
             <a-radio value="superscript">{{ t["上标"] }}</a-radio>
+            <a-radio value="normal">{{ t["正常"] }}</a-radio>
             <a-radio value="subscript">{{ t["下标"] }}</a-radio>
           </a-radio-group>
         </div>
       </div>
 
       <div class="w-100 flex justify-between">
-        <div class="text-12 title text-nowrap text-999">字体大小</div>
+        <div class="text-12 title text-nowrap text-999">
+          {{ t["字体大小"] }}
+        </div>
         <a-select
           size="mini"
           v-model="currentShape.decimal.fontSize"
           style="width: 100px"
           :options="sizeOptions"
+          :disabled="true"
         ></a-select>
       </div>
 
       <div class="w-100 flex justify-between">
-        <div class="text-12 title text-nowrap text-999">是否有小数点</div>
+        <div class="text-12 title text-nowrap text-999">{{ t["小数点"] }}</div>
         <a-switch
+          :disabled="true"
           size="small"
           v-model="currentShape.decimal.includeDecimal"
         ></a-switch>
@@ -69,13 +70,5 @@ const sizeOptions = [
   .title {
     width: 80px;
   }
-}
-.config {
-  padding: 4px;
-  background-color: #f6f4f8;
-  width: 100%;
-}
-.text-format-active {
-  color: var(--primary);
 }
 </style>

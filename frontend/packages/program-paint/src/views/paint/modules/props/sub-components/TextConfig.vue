@@ -79,6 +79,11 @@
       <a-checkbox v-model="currentShape.bold">
         <span class="text-12 text-999">{{ t["加粗"] }}</span>
       </a-checkbox>
+      <div>
+        <a-checkbox v-model="underline" @change="setUnderline">
+          <span class="text-12 text-999">{{ t["下划线"] }}</span>
+        </a-checkbox>
+      </div>
     </x-list-item>
     <a-divider></a-divider>
     <div
@@ -91,6 +96,7 @@
             v-model="currentShape.fontSize"
             size="mini"
             :max="100"
+            style="width: 100px"
             :min="12"
           >
           </a-input-number>
@@ -108,7 +114,6 @@
 </template>
 
 <script setup lang="ts">
-import { textPlugin } from "@/plugins/text-advance";
 import { currentShape } from "@/data/bus/shapes";
 import { getTextDomRect } from "@/utils/dom.utils";
 import TextPosition from "./TextPosition.vue";
@@ -118,15 +123,14 @@ import { getFonts } from "@/api/service/home";
 import { ref } from "vue";
 import ColorPicker from "../../components/color-picker/ColorPicker.vue";
 import DynamicConfig from "./components/DynamicConfig.vue";
+import { watch } from "vue";
 /**
  * 注释: 打开文本高级配置
  *
  * */
 const t = translate("模板模块");
 
-const openTextConfig = () => {
-  textPlugin.value = true;
-};
+const underline = ref(false);
 function getArabic(number: number): any {
   if (isNaN(number)) {
     return number;
@@ -177,6 +181,7 @@ onMounted(() => {
   getFonts().then((res) => {
     fontFamilyList.value = res.data;
   });
+  underline.value = currentShape.value.underline === "underline";
 });
 
 /**
@@ -200,6 +205,15 @@ const setFontFamily = (fontFamily: any) => {
   );
   head.append(style);
   currentShape.value.fontFamily = target.value;
+};
+
+
+const setUnderline = () => {
+  if (currentShape.value.decoration !== "underline") {
+    currentShape.value.decoration = "underline";
+  } else {
+    currentShape.value.decoration = "";
+  }
 };
 </script>
 

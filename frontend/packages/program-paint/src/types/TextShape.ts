@@ -9,9 +9,9 @@ export interface DynamicTextConfig {
   /* 保留的小数位 */
   toFixed: number;
   /* 对齐，上标，下标 */
-  align: "superscript" | "subscript";
-    /* 是否具有小数点 */
-    includeDecimal: boolean;
+  align: "superscript" | "subscript" | 'normal';
+  /* 是否具有小数点 */
+  includeDecimal: boolean;
 }
 export class TextShape extends BaseShape {
   text: string;
@@ -56,6 +56,7 @@ export class TextShape extends BaseShape {
     | "overline"
     | "underline"
     | "wavy"
+    | ""
     | "none";
   /* 倾斜 */
   fontStyle: "italic" | "normal" | "oblique";
@@ -86,7 +87,7 @@ export class TextShape extends BaseShape {
     this.hasBorder = false;
     this.wrap = "normal";
     this.fontStyle = "normal";
-    this.decoration = "none";
+    this.decoration = "";
     this.textPosition = "flex-q";
     this.bold = false;
     this.fontFamily = "Microsoft Yahei";
@@ -114,8 +115,8 @@ export class DynamicText extends TextShape {
       fontSize: 0.5,
       color: "",
       toFixed: 0,
-      align: "subscript",
-      includeDecimal:false
+      align: "normal",
+      includeDecimal: false,
     };
     super();
     this.type = IType.DTEXT;
