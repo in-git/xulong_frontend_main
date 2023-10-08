@@ -439,7 +439,8 @@ public final class ImageUtils {
                             graphics.drawImage(j, 0, offsetY, null);
                             // 替换小数部分替换成2个空格
                             String empty = "  ";
-                            text = text.replace(cents, empty);
+                            String regex = "(?<=\\d{1,10}\\.)\\d{2}";
+                            text = text.replaceAll(regex, empty);
                         }
                     }
                 }
