@@ -391,56 +391,49 @@ public final class ImageUtils {
             // 需要处理上下标
             EptProperties properties = attribute.getSuffix();
             if (properties != null && !"normal".equals(properties.getAlign())) {
-                //int pFontSize = properties.getFontSize();
                 // 小于整数部分且包含数值
-                if (/*pFontSize < fontSize &&*/ StrUtils.containsFloat(text)) {
+                if (StrUtils.containsFloat(text)) {
                     // 提取小数部分
                     Matcher matcher = Pattern.compile("(?<=\\d{1,10}\\.)\\d{2}").matcher(text);
                     if (matcher.find()) {
                         String cents = matcher.group();
                         matcher = Pattern.compile(".*\\d+\\.").matcher(text);
                         if (matcher.find()) {
-                            Font tFont = new Font(family, fontStyle, fontSize / 2);
-                            FontMetrics jMetrics = g2d.getFontMetrics(tFont);
-                            // 宽度
-                            int jWidth = metrics.stringWidth(matcher.group()) + jMetrics.stringWidth(cents);
-                            // 小数颜色
-                            Color jColor = StrUtils.isBlank(properties.getColor()) ? color : str2color(properties.getColor());
-                            // 组件大小
-                            BufferedImage j = new BufferedImage(tWidth, tFont.getSize(), BufferedImage.TYPE_INT_ARGB);
-                            Graphics2D jGraphics = j.createGraphics();
-                            jGraphics.setColor(str2color(null));
-                            jGraphics.fillRect(0, 0, tWidth, tFont.getSize());
-                            // 设置字体颜色
-                            jGraphics.setColor(jColor);
-                            // 小数组件
-                            JLabel jCents = new JLabel();
-                            jCents.setOpaque(true);
-                            jCents.setForeground(jColor);
-                            // 透明背景
-                            jCents.setBackground(str2color(null));
-                            // 默认居左
-                            jCents.setHorizontalAlignment(JLabel.RIGHT);
-                            jCents.setVerticalAlignment(JLabel.CENTER);
-                            jCents.setText(cents);
-                            jCents.setSize(new Dimension(jWidth, tFont.getSize()));
-                            jCents.setFont(tFont);
-                            jCents.paint(jGraphics);
-                            jGraphics.dispose();
-                            boolean script = "subscript".equals(properties.getAlign());
-                            int offsetY = script ? tFont.getSize() - jMetrics.getDescent() : 0;
-                            if (JLabel.TOP == vAlign) {
-                                offsetY += metrics.getDescent();
-                            } else if (JLabel.CENTER == vAlign) {
-                                offsetY += (height - jMetrics.getHeight()) / 2;
-                            } else {
-                                offsetY += height - metrics.getAscent();
+                            Font tFont = Font.getFont(font.getFontName(), font);
+                            tFont = tFont.deriveFont(fontStyle, fontSize * properties.getFontSize());
+                            // 横轴偏移量(小数左侧文本宽度)
+                            int offsetX = metrics.stringWidth(matcher.group());
+                            // 纵轴偏移量，默认上
+                            int offsetY = metrics.getHeight() - metrics.getDescent();
+
+                            if (JLabel.CENTER == vAlign) {
+                                offsetY = (height + metrics.getAscent() - metrics.getDescent()) / 2;
+                            } else if (JLabel.BOTTOM == vAlign) {
+                                offsetY = height - metrics.getDescent();
                             }
-                            graphics.drawImage(j, 0, offsetY, null);
+                            // 字体度量
+                            FontMetrics jMetrics = g2d.getFontMetrics(tFont);
+                            graphics.setColor(color);
+                            //graphics.drawRect(0, 0, tWidth - 1, height - 1);
+                            // 基准线
+                            //graphics.drawLine(0, offsetY, tWidth, offsetY);
+                            // 上标
+                            if ("superscript".equals(properties.getAlign())) {
+                                //graphics.drawLine(0, offsetY - fontSize + metrics.getDescent(), tWidth, offsetY - fontSize + metrics.getDescent());
+                                int tY = offsetY - fontSize + metrics.getDescent();
+                                offsetY = tY + tFont.getSize() - jMetrics.getDescent();
+                                //graphics.drawLine(0, offsetY, tWidth, offsetY);
+                            }
                             // 替换小数部分替换成2个空格
-                            String empty = "  ";
                             String regex = "(?<=\\d{1,10}\\.)\\d{2}";
-                            text = text.replaceAll(regex, empty);
+                            text = text.replaceAll(regex, "  ");
+                            if (properties.isIncludeDecimal()) {
+                                offsetX = offsetX - jMetrics.stringWidth(".");
+                                // 移除小数点
+                                text = text.replaceAll("(?<=\\d{1,10})\\.", " ");
+                            }
+                            graphics.setFont(tFont);
+                            graphics.drawString(cents, offsetX, offsetY);
                         }
                     }
                 }
