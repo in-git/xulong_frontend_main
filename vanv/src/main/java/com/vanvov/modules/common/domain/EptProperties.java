@@ -32,9 +32,4 @@ public class EptProperties {
      * 移除小数点
      */
     private boolean includeDecimal;
-
-    @Deprecated
-    public float getFontSize() {
-        return fontSize > 1 ? 0.5f : fontSize;
-    }
 }

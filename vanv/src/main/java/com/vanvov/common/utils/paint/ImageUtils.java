@@ -400,7 +400,8 @@ public final class ImageUtils {
                         matcher = Pattern.compile(".*\\d+\\.").matcher(text);
                         if (matcher.find()) {
                             Font tFont = Font.getFont(font.getFontName(), font);
-                            tFont = tFont.deriveFont(fontStyle, fontSize * properties.getFontSize());
+                            float pFontSize = properties.getFontSize();
+                            tFont = tFont.deriveFont(fontStyle, pFontSize < 1.0f ? fontSize * pFontSize : pFontSize);
                             // 横轴偏移量(小数左侧文本宽度)
                             int offsetX = metrics.stringWidth(matcher.group());
                             // 纵轴偏移量，默认上
