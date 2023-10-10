@@ -104,7 +104,7 @@ CREATE TABLE `sys_opera_log` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `title` varchar(50) DEFAULT '' COMMENT '模块标题',
   `business_type` int(11) DEFAULT 0 COMMENT '业务类型（0其它 1新增 2修改 3删除）',
-  `method` varchar(100) DEFAULT '' COMMENT '方法名称',
+  `method` varchar(255) DEFAULT '' COMMENT '方法名称',
   `request_method` varchar(10) DEFAULT '' COMMENT '请求方式',
   `operator_type` int(11) DEFAULT 0 COMMENT '操作类别（0其它 1后台用户 2手机端用户）',
   `user_name` varchar(50)  DEFAULT '' COMMENT '账号',

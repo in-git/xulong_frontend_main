@@ -1,0 +1,109 @@
+package com.vanvov.modules.goods.category.controller;
+
+import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.goods.category.domain.EptGoodsCategory;
+import com.vanvov.modules.goods.category.service.IEptGoodsCategoryService;
+import com.vanvov.modules.goods.category.vo.EptGoodsCategoryVo;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
+/**
+ * @author vanv
+ * @version 1.0
+ * @description 商品类别业务层处理
+ * @date 2023-10-09
+ */
+
+@Api(value = "商品类别控制器", tags = {"商品类别管理"})
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RestController
+@RequestMapping("/goods/category")
+public class EptGoodsCategoryController {
+    private final IEptGoodsCategoryService iEptGoodsCategoryService;
+
+    /**
+     * 查询所有字段
+     */
+    @ApiOperation("查询商品类别")
+    @GetMapping("/query")
+    public Object query(EptGoodsCategoryVo param) {
+        return iEptGoodsCategoryService.mList(param);
+    }
+
+    /**
+     * 查询商品类别
+     */
+    @ApiOperation("查询商品类别")
+    @GetMapping("/list")
+    public Object list(EptGoodsCategoryVo param) {
+        return iEptGoodsCategoryService.mListPage(param);
+    }
+
+
+    /**
+     * 获取商品类别详细信息
+     */
+    @ApiOperation("获取商品类别详细信息")
+    @GetMapping("/{categoryId}")
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("categoryId") Long categoryId) {
+        EptGoodsCategory obj = iEptGoodsCategoryService.getById(categoryId);
+        if (obj == null) {
+            throw new CustomI18nException("data.queue.empty", categoryId);
+        }
+        return obj;
+    }
+
+    /**
+     * 新增商品类别
+     */
+    @GenParamValue
+    @ApiOperation("新增商品类别")
+    @PostMapping
+    public Object add(@RequestBody @Valid EptGoodsCategoryVo vo) {
+        if (!iEptGoodsCategoryService.addVo(vo, EptGoodsCategory.class)) {
+            throw new CustomI18nException();
+        }
+        return vo;
+    }
+
+    /**
+     * 修改商品类别
+     */
+    @ApiOperation("修改商品类别")
+    @PutMapping
+    public Object edit(@RequestBody @Valid EptGoodsCategoryVo vo) {
+        if (!iEptGoodsCategoryService.editVo(vo, EptGoodsCategory.class)) {
+            throw new CustomI18nException();
+        }
+        return vo;
+    }
+
+    /**
+     * 删除商品类别
+     */
+    @ApiOperation("删除商品类别")
+    @DeleteMapping("/{categoryIds}")
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] categoryIds) {
+        // 查询相关联的字段
+        List<EptGoodsCategory> categoryList = iEptGoodsCategoryService.lambdaQuery().select(EptGoodsCategory::getCategoryId).eq(categoryIds.length == 1, EptGoodsCategory::getCategoryId, categoryIds[0]).in(categoryIds.length > 1, EptGoodsCategory::getCategoryId, Arrays.stream(categoryIds).collect(Collectors.toSet())).list();
+        if (!categoryList.isEmpty()) {
+            if (!iEptGoodsCategoryService.removeByIds(categoryList.stream().map(EptGoodsCategory::getCategoryId).collect(Collectors.toSet()))) {
+                throw new CustomI18nException();
+            }
+            return MessageUtils.message("delete.num.of.data", categoryList.size());
+        }
+        return "SUCCESS";
+    }
+}

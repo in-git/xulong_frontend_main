@@ -111,7 +111,7 @@ public class ModuleServiceImpl implements IModuleService {
     @Override
     public EptTemplateJson readCacheTemplate(Long id) {
         String str = redisCacheService.getHashMap(RedisKey.TEMPLATE_CACHE, String.valueOf(id));
-        if (str == null || str.length() == 0) {
+        if (str == null || str.isEmpty()) {
             EptTemplate value = templateMapper.selectById(id);
             str = Optional.ofNullable(value).map(EptTemplate::getTemplateData).filter(JSON::isValidObject).orElse(null);
             if (str == null) throw new CustomI18nException("template.data.not.found", id);

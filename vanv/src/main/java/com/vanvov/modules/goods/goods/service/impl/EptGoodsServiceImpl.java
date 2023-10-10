@@ -57,15 +57,15 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     private final IModuleService iModuleService;
 
     private IPage<EptGoodsVo> convertPage(EptGoodsVo vo, IPage<EptGoodsVo> iPage) {
-        if (iPage == null || iPage.getRecords() == null || iPage.getRecords().size() == 0) return new Page<>();
+        if (iPage == null || iPage.getRecords() == null || iPage.getRecords().isEmpty()) return new Page<>();
 
         List<Long> longs = iPage.getRecords().stream().map(EptGoodsVo::getGoodsId).collect(Collectors.toList());
         Stream<EptGoodsVo> stream = iPage.getRecords().stream();
-
+        // 已绑定各个尺寸的数量
         if ("0".equals(vo.getParams().get("queryType"))) {
             LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<EptPriceTag>().select(EptPriceTag::getGoodsId, EptPriceTag::getTagCode, EptPriceTag::getResolutionId).eq(longs.size() == 1, EptPriceTag::getGoodsId, longs.get(0)).in(longs.size() > 1, EptPriceTag::getGoodsId, longs);
             List<EptPriceTag> priceTags = SpringUtils.getBean(EptPriceTagMapper.class).selectList(wrapper);
-            if (priceTags != null && priceTags.size() > 0) {
+            if (priceTags != null && !priceTags.isEmpty()) {
                 Map<Long, List<EptPriceTag>> mTags = priceTags.stream().collect(Collectors.groupingBy(EptPriceTag::getGoodsId));
                 iPage.setRecords(stream.peek(t -> {
                     if (mTags.containsKey(t.getGoodsId())) {
@@ -79,7 +79,9 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                     }
                 }).collect(Collectors.toList()));
             }
-        } else {
+        }
+        // 商品扩展字段值
+        else {
             LambdaQueryChainWrapper<EptGoodsExpand> wrapper = iEptGoodsExpandService.lambdaQuery();
             if (longs.size() == 1) {
                 wrapper.eq(EptGoodsExpand::getGoodsId, longs.get(0));
@@ -87,7 +89,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 wrapper.in(EptGoodsExpand::getGoodsId, longs);
             }
             Map<Long, List<EptGoodsExpandVo>> mExpands = wrapper.list().stream().map(t -> CglibBeanCopierUtils.copyProperties(t, EptGoodsExpandVo.class)).collect(Collectors.groupingBy(EptGoodsExpandVo::getGoodsId));
-            if (mExpands.size() > 0) {
+            if (!mExpands.isEmpty()) {
                 iPage.setRecords(stream.peek(t -> {
                     if (mExpands.containsKey(t.getGoodsId())) {
                         t.setExpands(mExpands.get(t.getGoodsId()));
@@ -155,7 +157,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
      */
     private String parseFile(Long deptId, byte[] bytes, BiFunction<Integer, List<Map<String, String>>, String> func) throws IOException {
         List<Map<String, String>> maps = EasyExcelUtils.parseExcel(bytes);
-        if (maps.size() == 0) {
+        if (maps.isEmpty()) {
             throw new CustomI18nException("poi.read.invalid");
         }
         // 查询本店的所有商品
@@ -221,10 +223,10 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
 
             StringBuilder failure = new StringBuilder();
-            if (barcodeList.size() > 0) {
+            if (!barcodeList.isEmpty()) {
                 failure.append(MessageUtils.message("goods.batch.not.match.barcode", String.join("、", barcodeList)));
             }
-            if (failList.size() > 0) {
+            if (!failList.isEmpty()) {
                 failure.append(MessageUtils.message("goods.batch.price.fail", String.join("、", failList)));
             }
             // 下发
@@ -305,7 +307,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 products.add(goods.getGoodsId());
                 // 删除原有的扩展字段
                 iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goods.getGoodsId()));
-                if (expands.size() > 0) {
+                if (!expands.isEmpty()) {
                     if (!iEptGoodsExpandService.saveBatch(expands)) {
                         failExpands.add(goods.getGoodsName());
                     }
@@ -313,13 +315,13 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
 
             StringBuilder failure = new StringBuilder();
-            if (codeList.size() > 0) {
+            if (!codeList.isEmpty()) {
                 failure.append(MessageUtils.message("goods.batch.not.found.barcode", String.join("、", codeList)));
             }
-            if (failList.size() > 0) {
+            if (!failList.isEmpty()) {
                 failure.append(MessageUtils.message("goods.batch.fail", String.join("、", codeList)));
             }
-            if (failExpands.size() > 0) {
+            if (!failExpands.isEmpty()) {
                 failure.append(MessageUtils.message("goods.batch.expand.fail", String.join("、", failExpands)));
             }
             // 下发
@@ -344,7 +346,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         Map<String, Object> res = new HashMap<>();
         res.put("msg", "[]");
         res.put("suc", "[]");
-        if (list == null || list.size() == 0) return res;
+        if (list == null || list.isEmpty()) return res;
         // 查询已经存在的数据
         Set<String> hash = new HashSet<>(lambdaQuery().select(EptGoods::getBarCode).eq(EptGoods::getDeptId, vo.getDeptId()).list()).stream().map(EptGoods::getBarCode).collect(Collectors.toSet());
         List<String> strings = new ArrayList<>();
@@ -385,7 +387,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 } else if (StringUtils.isNotBlank(t.getExtendParams())) {
                     // 查询扩展字段
                     Map<String, Long> mFields = iEptGoodsFieldService.lambdaQuery().eq(EptGoodsField::getDeptId, eptGoods.getDeptId()).list().stream().collect(Collectors.toMap(EptGoodsField::getFieldCode, EptGoodsField::getFieldId, (v1, v2) -> v1));
-                    if (mFields.size() == 0) continue;
+                    if (mFields.isEmpty()) continue;
 
                     try {
                         Map<String, String> mHash = JSON.parseObject(t.getExtendParams(), new TypeReference<>() {
@@ -416,7 +418,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         Map<String, Object> res = new HashMap<>();
         res.put("msg", "[]");
         res.put("suc", "[]");
-        if (list == null || list.size() == 0) return res;
+        if (list == null || list.isEmpty()) return res;
         List<String> strings = new ArrayList<>();
         List<EptGoodsVo> voList = new ArrayList<>();
         // 查询已经存在的数据

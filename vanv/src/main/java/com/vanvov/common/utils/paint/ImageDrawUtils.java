@@ -4,7 +4,6 @@ import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateBytes;
-import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import org.bytedeco.ffmpeg.global.avcodec;
 import org.bytedeco.javacv.FFmpegFrameGrabber;
@@ -14,6 +13,7 @@ import org.slf4j.LoggerFactory;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -144,45 +144,56 @@ public final class ImageDrawUtils {
                 // 读取视频
                 String vURL = attribute.getImg();
                 if (StrUtils.isURL(vURL)) {
-                    if (vURL.endsWith(".mp4") || vURL.endsWith(".MP4")) {
-                        log.info("不用转换视频格式 {}", vURL);
-                        continue;
-                    }
-                    final String format = "mp4";
-                    // 视频路径
-                    String[] strings = vURL.split("/");
-                    // 视频文件名
-                    String filename = FileUtils.prefixName(strings[strings.length - 1]) + "." + format;
-                    // 转成MP4格式,存储到公共目录
-                    String output = VanvConfig.getCommonPath() + "/" + filename;
-                    if (FileUtils.isFile(output) && FileUtils.exist(output)) {
-                        log.info("转码视频已存在  {}", output);
-                        continue;
-                    }
-                    log.info("转码视频路径  {}", output);
                     // 读取文件名
-                    try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(new URL(vURL)); FFmpegFrameRecorder recorder = new FFmpegFrameRecorder(output, attribute.getWidth(), attribute.getHeight(), ff.getAudioChannels())) {
-                        // 异步转码
+                    try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(new URL(vURL))) {
                         ff.start();
-                        recorder.setVideoCodec(avcodec.AV_CODEC_ID_H264);
-                        recorder.setFormat(format);
-                        recorder.setFrameRate(ff.getFrameRate());
-                        recorder.setVideoBitrate(ff.getVideoBitrate());
-                        recorder.setAspectRatio(ff.getAspectRatio());
-                        recorder.setAudioBitrate(ff.getAudioBitrate());
-                        recorder.setAudioOptions(ff.getAudioOptions());
-                        recorder.setSampleRate(ff.getSampleRate());
-                        recorder.setAudioCodec(avcodec.AV_CODEC_ID_AAC);
-                        recorder.setAudioChannels(ff.getAudioChannels());
-                        recorder.start();
+                        // MP4、分辨率、码率
+                        if ((vURL.endsWith(".mp4") || vURL.endsWith(".MP4")) && ff.getImageWidth() <= attribute.getWidth() && ff.getImageHeight() <= attribute.getHeight() && ff.getVideoBitrate() <= (3000 * 1000)) {
+                            ff.stop();
+                            ff.release();
+                            log.info("无需转码 {} rate:{}", vURL, ff.getVideoBitrate());
+                            continue;
+                        }
+                        // 转码路径
+                        final String format = "mp4";
+                        String output = vURL.replaceAll("(?<=(http|https)://\\S{1,}\\.)([0-9]?[a-zA-Z]+[0-9]*)", format);
+                        output = output.replaceAll("(http|https)://\\S{1,}profile", VanvConfig.getProfile());
+                        File nFile = new File(output);
+                        if (!(vURL.endsWith(".mp4") || vURL.endsWith(".MP4")) && (nFile.exists() && !nFile.isDirectory())) {
+                            ff.stop();
+                            ff.release();
+                            log.info("已转码 {} rate:{}", vURL, ff.getVideoBitrate());
+                            continue;
+                        }
+                        int width = attribute.getWidth();
+                        int height = attribute.getHeight();
+                        if (ff.getImageWidth() > width) {
+                            height = (int) (height * (attribute.getWidth() / (float) ff.getImageWidth()));
+                        } else if (ff.getImageHeight() > height) {
+                            width = (int) (width * (attribute.getHeight() / (float) ff.getImageHeight()));
+                        }
                         // 转码
-                        org.bytedeco.javacv.Frame frame;
-                        do {
-                            frame = ff.grabFrame();
-                            recorder.record(frame);
-                        } while (frame != null);
-                        recorder.stop();
-                        recorder.release();
+                        log.info("转码 {} width:{} height:{}", output, width, height);
+                        try (FFmpegFrameRecorder recorder = new FFmpegFrameRecorder(output, width, height, ff.getAudioChannels())) {
+                            recorder.setVideoCodec(avcodec.AV_CODEC_ID_H264);
+                            recorder.setFormat(format);
+                            recorder.setFrameRate(ff.getFrameRate());
+                            recorder.setVideoBitrate(Math.min(ff.getVideoBitrate(), (3000 * 1000)));
+                            recorder.setAspectRatio(ff.getAspectRatio());
+                            recorder.setAudioBitrate(ff.getAudioBitrate());
+                            recorder.setAudioOptions(ff.getAudioOptions());
+                            recorder.setSampleRate(ff.getSampleRate());
+                            recorder.setAudioCodec(avcodec.AV_CODEC_ID_AAC);
+                            recorder.setAudioChannels(ff.getAudioChannels());
+                            recorder.start();
+                            org.bytedeco.javacv.Frame frame;
+                            do {
+                                frame = ff.grabFrame();
+                                recorder.record(frame);
+                            } while (frame != null);
+                            recorder.stop();
+                            recorder.release();
+                        }
                         ff.stop();
                         ff.release();
                     } catch (IOException e) {
@@ -193,7 +204,6 @@ public final class ImageDrawUtils {
             }
             // 图片
             if ("image".equalsIgnoreCase(type) || "d-image".equalsIgnoreCase(type)) {
-
                 BufferedImage image = null;
                 try {
                     image = ImageUtils.readImageSrc(attribute.getImg(), maxSize);

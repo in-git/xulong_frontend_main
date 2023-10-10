@@ -17,6 +17,7 @@ import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.codec.digest.DigestUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -106,31 +107,33 @@ public class LabelController {
                 ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getProfile() + iUrl));
                 // 视频地址
                 String vUrl = attr.getImg();
-                String[] vStrings = vUrl.split("/");
-                // 视频名称
-                String filename = vStrings[vStrings.length - 1];
-                // 视频经过转码
-                if (!filename.endsWith(".mp4") && !filename.endsWith(".MP4")) {
-                    String tFilename = filename;
-                    // 新的视频名称
-                    filename = FileUtils.prefixName(tFilename) + ".mp4";
-                    vUrl = vUrl.replace(tFilename, filename);
+                if (StringUtils.isNotBlank(vUrl)) {
+                    String[] vStrings = vUrl.split("/");
+                    // 视频名称
+                    String filename = vStrings[vStrings.length - 1];
+                    // 视频经过转码
+                    if (!filename.endsWith(".mp4") && !filename.endsWith(".MP4")) {
+                        String tFilename = filename;
+                        // 新的视频名称
+                        filename = FileUtils.prefixName(tFilename) + ".mp4";
+                        vUrl = vUrl.replace(tFilename, filename);
+                    }
+                    video.put("X", attr.getX());
+                    video.put("Y", attr.getY());
+                    video.put("Width", attr.getWidth());
+                    video.put("Height", attr.getHeight());
+
+                    JSONArray videoList = new JSONArray();
+                    JSONObject t = new JSONObject();
+                    t.put("VideoNo", 1);
+                    t.put("VideoUrl", vUrl);
+                    t.put("VideoName", filename);
+                    t.put("VideoMD5", DigestUtils.md5Hex(new FileInputStream(VanvConfig.getCommonPath() + "/" + filename)));
+                    videoList.add(t);
+
+                    video.put("VideoList", videoList);
+                    data.put("LabelVideo", video);
                 }
-                video.put("X", attr.getX());
-                video.put("Y", attr.getY());
-                video.put("Width", attr.getWidth());
-                video.put("Height", attr.getHeight());
-
-                JSONArray videoList = new JSONArray();
-                JSONObject t = new JSONObject();
-                t.put("VideoNo", 1);
-                t.put("VideoUrl", vUrl);
-                t.put("VideoName", filename);
-                t.put("VideoMD5", DigestUtils.md5Hex(new FileInputStream(VanvConfig.getCommonPath() + "/" + filename)));
-                videoList.add(t);
-
-                video.put("VideoList", videoList);
-                data.put("LabelVideo", video);
             }
             JSONObject picture = new JSONObject();
             picture.put("X", 0);
