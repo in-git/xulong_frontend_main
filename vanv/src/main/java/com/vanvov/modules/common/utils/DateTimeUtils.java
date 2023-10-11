@@ -43,6 +43,8 @@ public final class DateTimeUtils extends org.apache.commons.lang3.time.DateUtils
      * @param date 日期时间
      */
     public static LocalDateTime dateToDateTime(Date date) {
+        if (date == null) date = new Date(908496001000L);
+
         Instant instant = Instant.ofEpochMilli(date.getTime());
         ZonedDateTime atZone = instant.atZone(ZoneId.systemDefault());
         return atZone.toLocalDateTime();
