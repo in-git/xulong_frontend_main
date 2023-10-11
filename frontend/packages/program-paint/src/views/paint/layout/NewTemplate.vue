@@ -55,6 +55,7 @@
 import {
   propMode,
   setGhostHandle,
+  setPerfectScale,
   setStageSize,
   stageConfig,
 } from "@/data/bus/stage";
@@ -110,6 +111,7 @@ const selectColor = (color: any) => {
 
 const confirm = () => {
   emit("update:show", !props.show);
+  setPerfectScale()
 };
 </script>
 

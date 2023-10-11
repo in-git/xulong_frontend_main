@@ -22,8 +22,7 @@
         :style="selectionStyle"
         v-show="selectionConfig.show"
         ref="selection"
-      >
-    </div>
+      ></div>
 
       <!-- 拖拽容器，当框选中多个元素后显示 -->
       <div
@@ -56,14 +55,14 @@ import {
   stageContextmenu,
   toggleHandle,
   updateStage,
-} from "@/data/bus/stage"
+} from "@/data/bus/stage";
 import { collide, range } from "@/utils/utils";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
 import { setMenuData } from "@/plugins/contextmenu/contextmenu";
-import { onDrop } from './content';
+import { onDrop } from "./content";
 
 /**
  * 注释: 鼠标右键菜单
@@ -402,8 +401,8 @@ watch(selectSet.value, (value) => {
  * */
 const style = computed(() => {
   return {
-    width: stageConfig.value.w + "px",
-    height: stageConfig.value.h + "px",
+    width: Math.ceil(stageConfig.value.w) + "px",
+    height: Math.ceil(stageConfig.value.h)+ "px",
     left: offsetDom.value.left / stageConfig.value.scale + "px",
     top: offsetDom.value.top / stageConfig.value.scale + "px",
     zoom: stageConfig.value.scale,
@@ -419,6 +418,7 @@ const selectionStyle = computed(() => {
     height: selectionConfig.value.height / stageConfig.value.scale + "px",
   };
 });
+
 const containerStyle = computed(() => {
   return {
     left: dragBoxConfig.value.left / stageConfig.value.scale + "px",

@@ -1,12 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+  <head>
+    <style>
+      div.target {
+        background-color: #eee;
+        height: 100vh;
+      }
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="target" id="target">test</div>
 
-</body>
+    <script>
+      const target = document.getElementById("target");
+      let scale = 1;
+
+      function calcOrigin(e) {
+        // 计算缩放中心点位置
+        const rect = target.getBoundingClientRect();
+        const x = (e.x - rect.left) / target.offsetWidth;
+        const y = (e.y - rect.top) / target.offsetHeight;
+        return `${(x*scale * 100).toFixed(2)}% ${(y*scale * 100).toFixed(2)}%`;
+      }
+
+      addEventListener(
+        "wheel",
+        (e) => {
+          if (e.ctrlKey) {
+            e.preventDefault();
+
+            // 计算缩放比例
+            const delta = Math.sign(e.deltaY);
+            const nextScale = scale + delta * 0.05;
+            if (nextScale > 0) {
+              // 避免缩小过度
+              scale = nextScale;
+              target.style.transform = `scale(${scale})`;
+            }
+            if (e.target.closest    ("#target")) {
+              target.style.transformOrigin = calcOrigin(e);
+            }
+          }
+        },
+        {
+          passive: false,
+        }
+      );
+    </script>
+  </body>
 </html>

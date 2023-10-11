@@ -231,13 +231,14 @@ const createDText = (item: any) => {
       text-align: center;
       height: 32px;
       border: 1px solid #eee;
+
     }
   }
   .item-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(58px, 0.25fr));
+    grid-template-columns: repeat(auto-fit, minmax(58px, 0.3fr));
     flex-wrap: wrap;
-    column-gap: 10px;
+    column-gap: 8px;
     .item-desc {
       line-height: 16px;
     }

@@ -22,19 +22,17 @@
         <div class="text-12 title text-nowrap text-999">
           {{ t["字体大小"] }}
         </div>
-        <a-select
+        <a-input-number
           size="mini"
           v-model="currentShape.decimal.fontSize"
           style="width: 100px"
-          :options="sizeOptions"
-          :disabled="true"
-        ></a-select>
+          :min="12"
+        ></a-input-number>
       </div>
 
       <div class="w-100 flex justify-between">
         <div class="text-12 title text-nowrap text-999">{{ t["小数点"] }}</div>
         <a-switch
-          :disabled="true"
           size="small"
           v-model="currentShape.decimal.includeDecimal"
         ></a-switch>
@@ -48,20 +46,7 @@ import { currentShape } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
 const t = translate("模板模块");
 
-const sizeOptions = [
-  {
-    label: "1/2",
-    value: 0.5,
-  },
-  {
-    label: "1/4",
-    value: 0.25,
-  },
-  {
-    label: "1/8",
-    value: 0.125,
-  },
-];
+
 </script>
 
 <style lang="scss" scoped>

@@ -112,7 +112,7 @@ export class DynamicText extends TextShape {
   decimal?: DynamicTextConfig;
   constructor() {
     let textFormat: DynamicTextConfig = {
-      fontSize: 0.5,
+      fontSize: 12,
       color: "",
       toFixed: 0,
       align: "normal",
