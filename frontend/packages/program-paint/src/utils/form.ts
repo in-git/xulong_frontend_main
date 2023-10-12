@@ -1,4 +1,4 @@
-import { IResponse } from "@/interface/http/IAxios";
+import { IResponse, ITableResponse } from "@/interface/http/IAxios";
 import { Message } from "@arco-design/web-vue";
 
 export const generateColumns = (columns: Array<any>) => {
@@ -32,7 +32,7 @@ export const resetForm = (form: any) => {
 /*
 form:用于重置表单
 */
-export const getResult = (res: IResponse<any>, list: any, form: any) => {
+export const getResult = (res: IResponse<any>|ITableResponse<any>, list: any, form: any) => {
   if (res.code === 200) {
     Message.success(res.msg);
     !!list && list();

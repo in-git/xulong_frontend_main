@@ -39,7 +39,10 @@
             />
           </template>
         </a-popover>
-
+        <div class="relative">
+          <a-button size="mini" @click="showCategory = true">分类</a-button>
+          <Category></Category>
+        </div>
       </div>
 
       <div class="flex align-center gc-4">
@@ -117,7 +120,6 @@
           </InDelete>
         </div>
       </template>
-
     </a-table>
     <a-modal
       v-model:visible="form.modal"
@@ -167,6 +169,8 @@ import { useEventBus } from "@vueuse/core";
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 import { getColumns } from "../../utils/form";
 import GlobalSearch from "../../components/GlobalSearch.vue";
+import Category from "./category.vue";
+import { showCategory } from "./category";
 
 const bus = useEventBus<string>("submit");
 const t = translate("商品信息");
@@ -191,6 +195,7 @@ const query = ref({
   // These fields must come from the "./columns" file
   /* Exmaple: */
   retailPrice: "",
+  categoryName: "",
 });
 
 function getList() {
@@ -294,6 +299,11 @@ const submit = () => {
   //   getResult(res, getList, form.value);
   // }
 };
+
+bus.on((_, categoryName: string) => {
+  query.value.categoryName = categoryName;
+  getList();
+});
 const setColumns = () => {
   const config = getGoodsTableConfig();
   if (config.defaultField.length === 0) {
@@ -365,6 +375,7 @@ const resetQuery = () => {
     /* barcode ,department,product name */
     keyword: "",
     retailPrice: "",
+    categoryName: "",
   };
   getList();
 };
@@ -386,3 +397,4 @@ const resetQuery = () => {
   }
 }
 </style>
+./category

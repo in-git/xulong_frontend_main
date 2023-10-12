@@ -76,12 +76,9 @@
       <a-form-item field="department" :label="t['部门']">
         <a-input allow-clear v-model="form.department" show-word-limit />
       </a-form-item>
-      <!-- <a-form-item field="category" label="分类">
-        <a-select v-model="form.category" :options="categoryData"> </a-select>
-        <a-button>
-          <icon-plus />
-        </a-button>
-      </a-form-item> -->
+      <a-form-item field="category" label="分类">
+        <a-select v-model="form.category" :options="categoryOption()"> </a-select>
+      </a-form-item>
       <a-form-item field="goodsPhoto" :label="t['商品图片']">
         <div>
           <div v-if="form.goodsPhoto" class="cursor-pointer">
@@ -120,12 +117,13 @@ import { ref } from "vue";
 import { getToken } from "@/store/modules/user/utils";
 import { updateFile } from "@/api/service/utils";
 import { useUploadFile } from "@/utils/file";
-const staticForm = ref();
 
 import { useEventBus } from "@vueuse/core";
 import { addGoods, listGoods, updateGoods } from "@/api/service/goods/goods";
 import { getResult } from "@/utils/form";
+import { categoryOption } from './category';
 
+const staticForm = ref();
 const props = defineProps<{
   getList: any;
 }>();
@@ -211,3 +209,4 @@ input {
   line-height: 30px;
 }
 </style>
+./category

@@ -5,7 +5,7 @@ import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
 const t = translate("商品信息");
 
 const columns: Array<TableColumnData> = [
-  { title: "index", dataIndex: "index", slotName: "index", width: 50 },
+  // { title: "index", dataIndex: "index", slotName: "index", width: 50 },
   { title: "商品图片", dataIndex: "goodsPhoto", width: 180 },
   { title: "店名", dataIndex: "storeName" },
 
