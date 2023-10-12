@@ -1,5 +1,9 @@
 <template>
-  <div class="container-layout flex flex-col relative">
+  <div
+    class="container-layout flex flex-col relative"
+    @dragover="cancelEvent"
+    @drop="onDrop"
+  >
     <HeaderVue />
     <div class="flex w-100 h-100 flex-1 gc-4">
       <a-split v-model:size="left" class="w-100" :max="600" :min="300">
@@ -42,7 +46,7 @@ import PreviewVue from "./PreviewVue.vue";
 import SidebarVue from "./SidebarVue.vue";
 import PropsVue from "./PropsVue.vue";
 import { onMounted, onUnmounted, ref } from "vue";
-import { showPreview, showLogin } from "./bus";
+import { showPreview, showLogin, onDrop ,cancelEvent} from "./bus";
 import LoginVue from "./LoginVue.vue";
 import PluginVue from "./PluginVue.vue";
 import { initNickname, loadResolution, resolutionlist } from "./init";
@@ -127,9 +131,12 @@ onMounted(async () => {
   loadTemplate();
   const theme = getTheme();
   document.body.setAttribute("arco-theme", theme.value || "dark");
+
+  /*  */
+
 });
 onUnmounted(() => {
-  window.oncontextmenu = null
+  window.oncontextmenu = null;
 });
 // if (storeToRefs(systemStore()).showTips.value) {
 //   showNotepad("快捷键提示", tips);

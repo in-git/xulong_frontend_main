@@ -5,7 +5,7 @@
     @wheel="wheel"
     data-contextmenu
     @contextmenu.capture="contextmenu"
-    @drop="onDrop"
+
   >
     <div :style="style" class="canvas relative">
       <!--  -->
@@ -62,7 +62,6 @@ import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
 import { setMenuData } from "@/plugins/contextmenu/contextmenu";
-import { onDrop } from "./content";
 
 /**
  * 注释: 鼠标右键菜单
