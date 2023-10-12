@@ -277,7 +277,12 @@ public class ModuleServiceImpl implements IModuleService {
                                 builder.insert(i, ",");
                             }
                             value = builder.toString();
-                        }
+                        }/* else if ("hidden".equals(attribute.getFormat())) {
+                            Matcher matcher = Pattern.compile("^\\d+(\\.\\d+)$").matcher(value);
+                            if (matcher.matches()) {
+                                value = value.split("\\.")[0];
+                            }
+                        }*/
                     }
                     // 替换商品内容
                     attribute.setText(text.replaceAll("\\{\\{.+}}", value));

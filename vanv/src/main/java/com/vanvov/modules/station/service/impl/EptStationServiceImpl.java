@@ -65,7 +65,7 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
     @Override
     public List<MQStationInfo> listNews() {
         Map<String, MQStationInfo> map = redisCache.getCacheMap(RedisKey.STATION_NEWS);
-        if (map == null || map.size() == 0) return new ArrayList<>();
+        if (map == null || map.isEmpty()) return new ArrayList<>();
         return new ArrayList<>(map.values());
     }
 

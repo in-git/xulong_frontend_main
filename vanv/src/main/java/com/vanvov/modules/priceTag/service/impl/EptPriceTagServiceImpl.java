@@ -160,7 +160,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     @Override
     public int bachWrite(byte[] bytes, Long deptId) throws IOException {
         List<Map<String, String>> mList = EasyExcelUtils.parseExcel(bytes);
-        if (mList.size() == 0) {
+        if (mList.isEmpty()) {
             throw new CustomI18nException("poi.read.invalid");
         }
         // 字段映射
@@ -174,17 +174,21 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             Map<String, String> tMap = entries.stream().filter(t1 -> mMap.containsKey(t1.getKey())).collect(Collectors.toMap(t1 -> mMap.get(t1.getKey()), t1 -> t1.getValue() == null ? "" : t1.getValue(), (v1, v2) -> v1));
             return JSON.<TagBatchVo>parseObject(JSON.toJSONBytes(tMap), TagBatchVo.class);
         }).collect(Collectors.toList());
-        // 门店所有价签
-        Map<String, Long> mTags = lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode).eq(EptPriceTag::getDeptId, deptId).list().stream().collect(Collectors.toMap(EptPriceTag::getTagCode, EptPriceTag::getTagId, (v1, v2) -> v1));
+        // 所有价签
+        List<EptPriceTag> priceTags = lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode).list();
+        // 其他账号价签
+        Set<String> hashSet = priceTags.stream().filter(t -> !Objects.equals(t.getDeptId(), deptId)).map(EptPriceTag::getTagCode).filter(StringUtils::isNotBlank).collect(Collectors.toSet());
+        // 当前门店价签
+        Map<String, Long> mTags = priceTags.stream().filter(t -> Objects.equals(t.getDeptId(), deptId)).collect(Collectors.toMap(EptPriceTag::getTagCode, EptPriceTag::getTagId, (v1, v2) -> v1));
         // 基站
         Map<String, Long> mStation = iEptStationService.lambdaQuery().eq(EptStation::getDeptId, deptId).list().stream().collect(Collectors.toMap(EptStation::getStationNum, EptStation::getStationId, (v1, v2) -> v1));
         // 尺寸
         Map<String, EptResolution> mResolution = mSizeList();
         // 型号匹配
-        mResolution.putAll(mResolution.values().stream().collect(Collectors.toMap(EptResolution::getCode, t -> t, (v1, v2) -> v1)));
+        mResolution.putAll(mResolution.values().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(EptResolution::getCode, t -> t, (v1, v2) -> v1)));
 
         // 过滤掉无效的数据,留下待新增的价签
-        List<EptPriceTag> tagList = list.stream().filter(t -> StringUtils.isNotBlank(t.getTagCode())).map(t -> {
+        List<EptPriceTag> tagList = list.stream().filter(t -> StringUtils.isNotBlank(t.getTagCode())).filter(t -> !hashSet.contains(t.getTagCode())).map(t -> {
             EptPriceTag target = new EptPriceTag();
             target.setTagId(mTags.get(t.getTagCode()));
             target.setTagCode(t.getTagCode());
@@ -216,7 +220,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             return target;
         }).filter(Objects::nonNull).collect(Collectors.toList());
 
-        if (tagList.size() == 0) return 0;
+        if (tagList.isEmpty()) return 0;
 
         if (!saveOrUpdateBatch(tagList)) {
             throw new CustomI18nException("data.parse.error");
@@ -230,7 +234,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     @Override
     public int bachBind(byte[] bytes, Long deptId, String originalFilename) throws IOException {
         List<Map<String, String>> mList = EasyExcelUtils.parseExcel(bytes);
-        if (mList.size() == 0) {
+        if (mList.isEmpty()) {
             throw new CustomI18nException("poi.read.invalid");
         }
         // 字段映射
@@ -252,7 +256,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             return 0;
         }
         Map<String, Long> mTemplate = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName).eq(EptTemplate::getDeptId, deptId).eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates)).list().stream().collect(Collectors.toMap(t -> t.getTemplateName().strip(), EptTemplate::getTemplateId, (v1, v2) -> v1));
-        if (mTemplate.size() == 0) {
+        if (mTemplate.isEmpty()) {
             log.warn("模版名称均无效. {}", originalFilename);
             return 0;
         }
@@ -326,7 +330,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     public int light(int color, int times, EptPriceTag[] tags) {
         // 基站
         Map<Long, String> mStation = iEptStationService.lambdaQuery().eq(tags.length == 1, EptStation::getStationId, tags[0].getStationId()).in(tags.length > 1, EptStation::getStationId, Arrays.stream(tags).map(EptPriceTag::getStationId).collect(Collectors.toSet())).list().stream().collect(Collectors.toMap(EptStation::getStationId, EptStation::getStationNum, (v1, v2) -> v1));
-        if (mStation.size() == 0) {
+        if (mStation.isEmpty()) {
             throw new CustomI18nException("tag.gateway.not.found", Arrays.stream(tags).map(EptPriceTag::getTagCode).collect(Collectors.toList()));
         }
         int count = 0;

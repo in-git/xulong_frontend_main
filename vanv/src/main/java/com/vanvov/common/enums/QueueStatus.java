@@ -40,8 +40,8 @@ public enum QueueStatus implements IEnum<String> {
      */
     public static String findDesc(String value) {
         if (value == null) return MessageUtils.message("queue.state.unknown");
-        for (QueueError error : QueueError.values()) {
-            if (error.getValue().equals(value)) return MessageUtils.message(error.getI18n());
+        for (QueueStatus status : QueueStatus.values()) {
+            if (status.getValue().equals(value)) return MessageUtils.message(status.getI18n());
         }
         return MessageUtils.message("queue.state.unknown");
     }

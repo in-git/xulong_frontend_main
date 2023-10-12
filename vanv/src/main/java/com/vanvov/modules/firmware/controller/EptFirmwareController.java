@@ -183,7 +183,7 @@ public class EptFirmwareController {
         // 校验文件名同于提取信息
         // eg:QS154-RW-1.0.1-20230531.bin => 154-RW-1.0.1
         // eg:QS154-250x122-RW-1.0.1-20230531.bin => 154-250x122-RW-1.0.1
-        String regex = "(?<=(ESL|QS|WP|ES))(\\d+(-\\d+[x|X]\\d+)?(-[RWBY]+)?-[\\d.]+\\d)";
+        String regex = "(?<=(ESL|QS|WP|ES))(\\d+(-\\d+[x|X]\\d+)?(-[RWBYKF]+)?-[\\d.]+\\d)";
         Matcher matcher = Pattern.compile(regex).matcher(filename);
         if (!matcher.find()) {
             throw new CustomI18nException("firmware.parse.filename.failed", filename);

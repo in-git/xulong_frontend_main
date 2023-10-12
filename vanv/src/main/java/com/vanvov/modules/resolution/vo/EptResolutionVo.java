@@ -109,4 +109,8 @@ public class EptResolutionVo extends PramsVo implements Serializable {
     @ExcelProperty("是否需要翻转（0：无须；1：需要）")
     @ColumnWidth(20)
     private Integer toRotate;
+
+    public String getMode() {
+        return code == null ? "1" : "0";
+    }
 }
