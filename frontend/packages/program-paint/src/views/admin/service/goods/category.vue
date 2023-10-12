@@ -49,12 +49,6 @@
       >
         <template #actions="{ record }">
           <div class="text-center flex gc-4 justify-center">
-            <a-button
-              size="mini"
-              class="mr-4"
-              @click="select(record.categoryName)"
-              >查询</a-button
-            >
             <InDelete @ok="deleteItem(record)">
               <IconDelete />
             </InDelete>
@@ -119,9 +113,7 @@ const newItem = async () => {
   });
   getList();
 };
-const select = (name: string) => {
-  bus.emit("refresh", name);
-};
+
 </script>
 
 <style lang="scss" scoped>

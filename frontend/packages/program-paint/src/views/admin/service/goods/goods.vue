@@ -40,7 +40,33 @@
           </template>
         </a-popover>
         <div class="relative">
-          <a-button size="mini" @click="showCategory = true">分类</a-button>
+          <a-dropdown-button size="mini">
+            <div @click="showCategory = true" class="text-12">分类</div>
+
+            <template #icon>
+              <icon-down />
+            </template>
+            <template #content>
+              <div style="width: 120px;">
+                <a-doption
+                  v-for="item in categoryList"
+                  :key="item.categoryId"
+                  @click="selectByCategory(item.categoryName)"
+                >
+                  {{ item.categoryName }}
+                </a-doption>
+                <a-button
+                  size="mini"
+                  class="w-100"
+                  status="danger"
+                  @click="resetQuery"
+                >
+                  清空条件
+                </a-button>
+              </div>
+            </template>
+          </a-dropdown-button>
+
           <Category></Category>
         </div>
       </div>
@@ -170,7 +196,7 @@ import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 import { getColumns } from "../../utils/form";
 import GlobalSearch from "../../components/GlobalSearch.vue";
 import Category from "./category.vue";
-import { showCategory } from "./category";
+import { categoryList, showCategory } from "./category";
 
 const bus = useEventBus<string>("submit");
 const t = translate("商品信息");
@@ -195,7 +221,7 @@ const query = ref({
   // These fields must come from the "./columns" file
   /* Exmaple: */
   retailPrice: "",
-  categoryName: "",
+  category: "",
 });
 
 function getList() {
@@ -300,8 +326,8 @@ const submit = () => {
   // }
 };
 
-bus.on((_, categoryName: string) => {
-  query.value.categoryName = categoryName;
+bus.on((_, category: string) => {
+  query.value.category = category;
   getList();
 });
 const setColumns = () => {
@@ -362,7 +388,10 @@ const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();
 };
-
+const selectByCategory = (category: string) => {
+  query.value.category = category;
+  getList();
+};
 const resetQuery = () => {
   query.value = {
     pageNum: 1,
@@ -375,7 +404,7 @@ const resetQuery = () => {
     /* barcode ,department,product name */
     keyword: "",
     retailPrice: "",
-    categoryName: "",
+    category: "",
   };
   getList();
 };
