@@ -12,6 +12,8 @@ export interface DynamicTextConfig {
   align: "superscript" | "subscript" | 'normal';
   /* 是否具有小数点 */
   includeDecimal: boolean;
+  /* 是否显示小数位 */
+  hasDecimal:boolean
 }
 export class TextShape extends BaseShape {
   text: string;
@@ -116,7 +118,8 @@ export class DynamicText extends TextShape {
       color: "",
       toFixed: 0,
       align: "normal",
-      includeDecimal: false,
+      includeDecimal: true,
+      hasDecimal:true
     };
     super();
     this.type = IType.DTEXT;

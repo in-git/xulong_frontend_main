@@ -84,32 +84,49 @@
           <span class="text-12 text-999">{{ t["下划线"] }}</span>
         </a-checkbox>
       </div>
+      <div>
+        <a-checkbox v-model="lineThrough" @change="setlineThrough">
+          <span class="text-12 text-999">{{ t["删除线"] }}</span>
+        </a-checkbox>
+      </div>
     </x-list-item>
     <a-divider></a-divider>
-    <div
-      class="flex justify-between mt-1 align-top px-8 text-position text-12 gc-4"
-    >
+    <div>
       <div>
-        <div class="text-999 flex mb-12 align-center gc-4">
-          <span class="text-nowrap text-12">{{ t["字体大小"] }}</span>
-          <a-input-number
-            v-model="currentShape.fontSize"
-            size="mini"
-            :max="100"
-            style="width: 100px"
-            :min="12"
-          >
-          </a-input-number>
+        <div class="text-999 flex justify-between w-100 mb-12 align-center">
+          <div>
+            <span class="text-nowrap text-12">{{ t["字体大小"] }}</span>
+            <a-input-number
+              v-model="currentShape.fontSize"
+              size="mini"
+              :max="100"
+              style="width: 100px"
+              :min="12"
+            >
+            </a-input-number>
+          </div>
+
+          <div class="flex justify-between">
+            <div class="text-12 title text-nowrap text-999 mr-8">显示小数</div>
+            <a-switch
+              size="small"
+              v-model="currentShape.decimal.hasDecimal"
+            ></a-switch>
+          </div>
         </div>
         <DynamicConfig
           v-if="
             currentShape.type === 'd-text' &&
             Number(currentShape.fieldType) === 1
+            &&currentShape.decimal.hasDecimal
           "
         ></DynamicConfig>
       </div>
-      <TextPosition v-model:value="currentShape.textPosition" />
     </div>
+  </x-collapse>
+
+  <x-collapse expand title="字体位置">
+    <TextPosition v-model:value="currentShape.textPosition" />
   </x-collapse>
 </template>
 
@@ -131,6 +148,7 @@ import { watch } from "vue";
 const t = translate("模板模块");
 
 const underline = ref(false);
+const lineThrough = ref(false);
 function getArabic(number: number): any {
   if (isNaN(number)) {
     return number;
@@ -181,7 +199,7 @@ onMounted(() => {
   getFonts().then((res) => {
     fontFamilyList.value = res.data;
   });
-  underline.value = currentShape.value.underline === "underline";
+  console.log(currentShape.value.decoration);
 });
 
 /**
@@ -207,7 +225,6 @@ const setFontFamily = (fontFamily: any) => {
   currentShape.value.fontFamily = target.value;
 };
 
-
 const setUnderline = () => {
   if (currentShape.value.decoration !== "underline") {
     currentShape.value.decoration = "underline";
@@ -215,6 +232,23 @@ const setUnderline = () => {
     currentShape.value.decoration = "";
   }
 };
+const setlineThrough = () => {
+  if (currentShape.value.decoration !== "line-through") {
+    currentShape.value.decoration = "line-through";
+  } else {
+    currentShape.value.decoration = "";
+  }
+};
+watch(
+  currentShape,
+  () => {
+    underline.value = currentShape.value.decoration === "underline";
+    lineThrough.value = currentShape.value.decoration === "line-through";
+  },
+  {
+    deep: true,
+  }
+);
 </script>
 
 <style lang="scss" scoped>

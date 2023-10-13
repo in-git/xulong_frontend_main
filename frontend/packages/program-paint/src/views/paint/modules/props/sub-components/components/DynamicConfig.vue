@@ -31,12 +31,13 @@
       </div>
 
       <div class="w-100 flex justify-between">
-        <div class="text-12 title text-nowrap text-999">{{ t["小数点"] }}</div>
+        <div class="text-12 title text-nowrap text-999">显示小数点</div>
         <a-switch
           size="small"
           v-model="currentShape.decimal.includeDecimal"
         ></a-switch>
       </div>
+
     </div>
   </a-card>
 </template>
@@ -45,8 +46,6 @@
 import { currentShape } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
 const t = translate("模板模块");
-
-
 </script>
 
 <style lang="scss" scoped>

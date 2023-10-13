@@ -1,10 +1,10 @@
 <template>
-  <div class="px-16" v-if="currentShape.id">
+  <div class="px-16 overflow" v-if="currentShape.id">
     <!-- 多选对齐 -->
     <!-- 动态组件 -->
     <DynamicComponent />
     <Selection v-if="mode" />
-    <div v-else class="overflow">
+    <div v-else >
       <x-collapse :title="t['基本配置']" :expand="true">
         <BaseInfo />
       </x-collapse>

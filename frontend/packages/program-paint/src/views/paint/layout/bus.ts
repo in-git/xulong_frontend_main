@@ -8,7 +8,7 @@ export const showLogin = ref(false);
 export const showUserInfo = ref(false);
 
 export const forbiddenPaster = ref(false);
-export const tipsModal=ref(false)
+export const tipsModal = ref(false)
 
 import { stageConfig } from "@/data/bus/stage";
 import { shapeList } from "@/data/bus/shapes";
@@ -28,7 +28,7 @@ export const onDrop = async (e: DragEvent) => {
     var templateFile = JSON.parse(e.dataTransfer.getData("template-data"));
     shapeList.value = templateFile.shapeList;
     stageConfig.value = templateFile.stage;
-  } catch (error) {}
+  } catch (error) { }
 
   var files = e.dataTransfer.files;
   /* 处理JSON */
@@ -56,8 +56,7 @@ export const onDrop = async (e: DragEvent) => {
   });
 };
 
-export const cancelEvent = ()=>{
-
-    const e = window.event as Event
-e.preventDefault()
+export const cancelEvent = () => {
+  const e = window.event as Event
+  e.preventDefault()
 }
