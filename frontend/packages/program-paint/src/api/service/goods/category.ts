@@ -15,6 +15,15 @@ export function listCategory(
     params: query,
   });
 }
+export function queryCategory(
+  query?: IQueryParams
+): Promise<ITableResponse<GoodsCategory>> {
+  return http.request({
+    url: "/goods/category/query",
+    method: "get",
+    params: query,
+  });
+}
 
 
 export function addCategory(

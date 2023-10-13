@@ -1,7 +1,6 @@
 import { ref } from 'vue';
 import { TableColumnData } from '@arco-design/web-vue/es/table/interface';
 import { GoodsCategory } from '@/api/service/goods/types';
-import { ref } from 'vue';
 export const showCategory = ref(false)
 export const categoryList = ref<GoodsCategory[]>([]);
 

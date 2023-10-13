@@ -77,7 +77,8 @@
         <a-input allow-clear v-model="form.department" show-word-limit />
       </a-form-item>
       <a-form-item field="category" label="分类">
-        <a-select v-model="form.category" :options="categoryOption()"> </a-select>
+        <a-select v-model="form.category" :options="categorys">
+        </a-select>
       </a-form-item>
       <a-form-item field="goodsPhoto" :label="t['商品图片']">
         <div>
@@ -121,12 +122,21 @@ import { useUploadFile } from "@/utils/file";
 import { useEventBus } from "@vueuse/core";
 import { addGoods, listGoods, updateGoods } from "@/api/service/goods/goods";
 import { getResult } from "@/utils/form";
-import { categoryOption } from './category';
+import { categoryOption } from "./category";
+import { queryCategory } from "@/api/service/goods/category";
+import { onMounted } from "vue";
+import { GoodsCategory } from '@/api/service/goods/types';
 
 const staticForm = ref();
+
+const categorys = ref();
 const props = defineProps<{
   getList: any;
 }>();
+
+onMounted(() => {
+  getCategorys();
+});
 const bus = useEventBus("submit");
 const rules = [
   {
@@ -158,7 +168,15 @@ const rules = [
     maxLength: 32,
   },
 ];
-
+const getCategorys = async () => {
+  const data = await queryCategory();
+  categorys.value = data.data.map((item:GoodsCategory)=>{
+    return{
+      label:item.categoryName,
+      value:item.categoryName
+    }
+  })
+};
 const validate = async () => {
   try {
     const result = await staticForm.value.validate();
@@ -196,10 +214,6 @@ const uploadImage = async () => {
   const file = await useUploadFile("image/*");
   const result = await updateFile(file, uploadConfig.value.host);
   form.value.goodsPhoto = result.data.data;
-};
-
-const parser = (value: any) => {
-  return value.replace(/,/g, "");
 };
 </script>
 

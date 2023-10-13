@@ -22,8 +22,9 @@
               @click="newItem"
               class="mt-8 w-100"
               type="primary"
-              >确定</a-button
-            >
+              >
+              确定
+            </a-button>
           </div>
         </template>
       </a-popover>
@@ -41,7 +42,7 @@
         :columns="columns"
         v-model:selected-keys="selectKeys"
         :pagination="{
-          pageSize: 10,
+          pageSize: query.pageSize,
           current: query.current,
           total: query.total,
         }"
@@ -71,19 +72,17 @@ import { onMounted } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { GoodsCategory } from "@/api/service/goods/types";
 import { getResult } from "@/utils/form";
-import { useEventBus } from "@vueuse/core";
 const categoryName = ref<string>("");
 const popover = ref();
 const query = ref({
-  pageSize: 10,
+  pageSize: 30,
   total: 0,
   current: 1,
 });
 
-const bus = useEventBus<string>("submit");
 const getList = async () => {
   const data = await listCategory({
-    pageSize: 10,
+    pageSize: query.value.pageSize,
     pageNum: query.value.current,
     orderByColumn: "create_time",
     isAsc: "desc",
@@ -113,7 +112,6 @@ const newItem = async () => {
   });
   getList();
 };
-
 </script>
 
 <style lang="scss" scoped>
