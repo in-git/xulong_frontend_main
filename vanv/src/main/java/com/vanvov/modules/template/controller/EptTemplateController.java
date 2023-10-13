@@ -15,6 +15,7 @@ import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.resolution.domain.EptResolution;
@@ -64,30 +65,25 @@ public class EptTemplateController {
     @GetMapping("/query")
     public Object query(EptTemplateVo param, @RequestParam(name = "queryType", required = false) String rType) {
         if ("0".equals(rType)) {
-            Map<Long, List<EptTemplate>> mTemplate = iEptTemplateService.lambdaQuery()
-                    .select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getResolutionId)
-                    .eq(EptTemplate::getDeptId, SecurityUtils.getDeptId()).list().stream()
-                    .collect(Collectors.groupingBy(EptTemplate::getResolutionId));
+            Map<Long, List<EptTemplate>> mTemplate = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getResolutionId).eq(EptTemplate::getDeptId, SecurityUtils.getDeptId()).list().stream().collect(Collectors.groupingBy(EptTemplate::getResolutionId));
 
-            return iEptResolutionService.lambdaQuery()
-                    .select(EptResolution::getResolutionId, EptResolution::getWidth, EptResolution::getHeight, EptResolution::getDescription)
-                    .list().stream().map(t -> {
-                        Map<String, Object> map = new HashMap<>();
-                        map.put("resolutionId", t.getResolutionId());
-                        map.put("desc", String.format("%s（%d*%d）", t.getDescription().strip(), t.getWidth(), t.getHeight()));
-                        List<EptTemplate> template = mTemplate.get(t.getResolutionId());
-                        if (template == null || template.size() == 0) {
-                            map.put("options", null);
-                        } else {
-                            map.put("options", template.stream().map(t1 -> {
-                                Map<String, Object> tMap = new HashMap<>();
-                                tMap.put("label", t1.getTemplateName());
-                                tMap.put("value", t1.getTemplateId());
-                                return tMap;
-                            }).collect(Collectors.toList()));
-                        }
-                        return map;
-                    }).collect(Collectors.toList());
+            return iEptResolutionService.lambdaQuery().select(EptResolution::getResolutionId, EptResolution::getWidth, EptResolution::getHeight, EptResolution::getDescription).list().stream().map(t -> {
+                Map<String, Object> map = new HashMap<>();
+                map.put("resolutionId", t.getResolutionId());
+                map.put("desc", String.format("%s（%d*%d）", t.getDescription().strip(), t.getWidth(), t.getHeight()));
+                List<EptTemplate> template = mTemplate.get(t.getResolutionId());
+                if (template == null || template.size() == 0) {
+                    map.put("options", null);
+                } else {
+                    map.put("options", template.stream().map(t1 -> {
+                        Map<String, Object> tMap = new HashMap<>();
+                        tMap.put("label", t1.getTemplateName());
+                        tMap.put("value", t1.getTemplateId());
+                        return tMap;
+                    }).collect(Collectors.toList()));
+                }
+                return map;
+            }).collect(Collectors.toList());
         }
         return iEptTemplateService.mList(param);
     }
@@ -183,8 +179,8 @@ public class EptTemplateController {
             throw new CustomI18nException();
         }
         System.out.println("delete redis cache size: " + iModuleService.deleteCacheTemplate(templateIds));
-        // 解绑
-        iEptPriceTagService.refObject(EptPriceTag::getTemplateId, templateIds);
+        // 解绑模版
+        RefUtils.refObject(iEptPriceTagService, EptPriceTag::getTemplateId, templateIds);
         return "SUCCESS";
     }
 

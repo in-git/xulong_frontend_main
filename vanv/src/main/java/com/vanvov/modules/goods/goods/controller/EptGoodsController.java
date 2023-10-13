@@ -15,6 +15,7 @@ import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
@@ -202,8 +203,8 @@ public class EptGoodsController {
         }
         // 删除其他属性值
         iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().in(EptGoodsExpand::getGoodsId, Arrays.asList(goodsIds)));
-        // 解绑
-        iEptPriceTagService.refObject(EptPriceTag::getGoodsId, goodsIds);
+        // 解绑商品
+        RefUtils.refObject(iEptPriceTagService, EptPriceTag::getGoodsId, goodsIds);
         return "SUCCESS";
     }
 
@@ -321,8 +322,8 @@ public class EptGoodsController {
         }
         // 删除其他属性值
         iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().in(EptGoodsExpand::getGoodsId, goodsIds));
-        // 解绑
-        iEptPriceTagService.refObject(EptPriceTag::getGoodsId, goodsIds.toArray(Serializable[]::new));
+        // 解绑商品
+        RefUtils.refObject(iEptPriceTagService, EptPriceTag::getGoodsId, goodsIds.toArray(Serializable[]::new));
         return goodsIds;
     }
 }

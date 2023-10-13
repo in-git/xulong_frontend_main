@@ -2,7 +2,7 @@ package com.vanvov.modules.priceTag.service.impl;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
-import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
@@ -18,6 +18,7 @@ import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.mqtt.topic.FlashLight;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
@@ -41,7 +42,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
-import java.io.Serializable;
 import java.lang.reflect.Field;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -131,6 +131,36 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             throw new CustomI18nException("tag.goods.bind.failed");
         }
         iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND), EptPriceTag::getTagId, vo.getTagId());
+    }
+
+    /**
+     * @param to           目标
+     * @param serializable 数据
+     */
+    @Override
+    public int refModify(Long to, Long[] serializable) {
+        if (serializable == null) return 0;
+        if (RefUtils.refObject(this, EptPriceTag::getDeptId, to, EptPriceTag::getTagId, serializable)) {
+            // 解除商品绑定
+            RefUtils.refObject(this, EptPriceTag::getGoodsId, null, EptPriceTag::getTagId, serializable);
+            // 解除模版绑定
+            RefUtils.refObject(this, EptPriceTag::getTemplateId, null, EptPriceTag::getTagId, serializable);
+            // 解除基站绑定
+            RefUtils.refObject(this, EptPriceTag::getStationId, null, EptPriceTag::getTagId, serializable);
+            return serializable.length;
+        }
+        return 0;
+    }
+
+    /**
+     * @param from 数据来源
+     * @param to   目标
+     */
+    @Override
+    public int refModify(Long from, Long to) {
+        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptPriceTag::getDeptId, from);
+        return refModify(to, list(wrapper).stream().map(EptPriceTag::getTagId).toArray(Long[]::new));
     }
 
     /**
@@ -306,19 +336,6 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             m.put("lastOnlineTime", t.getLastOnlineTime());
             return m;
         }).collect(Collectors.toList());
-    }
-
-    /**
-     * @param column       模版或商品ID
-     * @param serializable 关联的ID
-     */
-    @Override
-    public void refObject(SFunction<EptPriceTag, ?> column, Serializable[] serializable) {
-        if (serializable == null || serializable.length == 0) return;
-        LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
-        // 置空解绑
-        wrapper.set(column, null).eq(serializable.length == 1, column, serializable[0]).in(serializable.length > 1, column, Arrays.asList(serializable));
-        update(wrapper);
     }
 
     /**

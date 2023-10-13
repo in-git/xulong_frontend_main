@@ -58,6 +58,8 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -219,6 +221,20 @@ public class ModuleServiceImpl implements IModuleService {
         }
     }
 
+    @NotNull
+    private static StringBuilder getStringBuilder(String value) {
+        String[] arabic = {"٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"};
+        StringBuilder builder = new StringBuilder();
+        for (int i = 0; i < value.length(); i++) {
+            if (value.charAt(i) == 0x2e) {
+                builder.append(".");
+                continue;
+            }
+            builder.append(arabic[(value.charAt(i) - 0x30)]);
+        }
+        return builder;
+    }
+
     /**
      * @param attributes 组件
      */
@@ -259,30 +275,25 @@ public class ModuleServiceImpl implements IModuleService {
                 default:
                     String text = attribute.getText();
                     if (StrUtils.isFloat(value)) {
-                        if ("true".equals(attribute.getArabic())) {
-                            String[] arabic = {"٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"};
-                            StringBuilder builder = new StringBuilder();
-                            for (int i = 0; i < value.length(); i++) {
-                                if (value.charAt(i) == 0x2e) {
-                                    builder.append(".");
-                                    continue;
-                                }
-                                builder.append(arabic[(value.charAt(i) - 0x30)]);
-                            }
-                            value = builder.toString();
-                        } else if ("true".equals(attribute.getFormat())) {
-                            StringBuilder builder = new StringBuilder(value);
-                            int index = builder.indexOf(".") - 3;
-                            for (int i = index; i > 0; i -= 3) {
-                                builder.insert(i, ",");
-                            }
-                            value = builder.toString();
-                        }/* else if ("hidden".equals(attribute.getFormat())) {
+                        EptProperties properties = attribute.getSuffix();
+                        // 不显示小数部分
+                        if (properties != null && !properties.isHasDecimal()) {
                             Matcher matcher = Pattern.compile("^\\d+(\\.\\d+)$").matcher(value);
                             if (matcher.matches()) {
                                 value = value.split("\\.")[0];
                             }
-                        }*/
+                        }
+                        if ("true".equals(attribute.getArabic())) {
+                            StringBuilder builder = getStringBuilder(value);
+                            value = builder.toString();
+                        } else if ("true".equals(attribute.getFormat())) {
+                            StringBuilder builder = new StringBuilder(value);
+                            int index = Math.max(builder.indexOf(".") - 3, 0);
+                            for (int i = index; i > 0; i -= 3) {
+                                builder.insert(i, ",");
+                            }
+                            value = builder.toString();
+                        }
                     }
                     // 替换商品内容
                     attribute.setText(text.replaceAll("\\{\\{.+}}", value));

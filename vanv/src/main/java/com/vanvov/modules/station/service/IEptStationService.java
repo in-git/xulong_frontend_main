@@ -25,4 +25,16 @@ public interface IEptStationService extends ICommonService<EptStation, EptStatio
      * @param status 状态
      */
     void listen(String num, OnlineStatus status);
+
+    /**
+     * @param to           目标
+     * @param serializable 数据
+     */
+    int refModify(Long to, Long[] serializable);
+
+    /**
+     * @param from 数据来源
+     * @param to   目标
+     */
+    int refModify(Long from, Long to);
 }

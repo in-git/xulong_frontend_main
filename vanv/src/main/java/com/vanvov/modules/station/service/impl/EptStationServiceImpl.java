@@ -1,13 +1,18 @@
 package com.vanvov.modules.station.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.OnlineStatus;
+import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.mqtt.domain.MQStationInfo;
+import com.vanvov.modules.common.utils.RefUtils;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.mapper.EptStationMapper;
 import com.vanvov.modules.station.service.IEptStationService;
@@ -83,5 +88,31 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
             lambdaUpdate().set(EptStation::getStatus, status).eq(EptStation::getStationNum, num).update();
         }
         keys.remove(num);
+    }
+
+    /**
+     * @param to           目标
+     * @param serializable 数据
+     */
+    @Override
+    public int refModify(Long to, Long[] serializable) {
+        if (serializable == null) return 0;
+        if (RefUtils.refObject(this, EptStation::getDeptId, to, EptStation::getStationId, serializable)) {
+            // 解除价签绑定
+            RefUtils.refObject(SpringUtils.getBean(IEptPriceTagService.class), EptPriceTag::getStationId, serializable);
+            return serializable.length;
+        }
+        return 0;
+    }
+
+    /**
+     * @param from 数据来源
+     * @param to   目标
+     */
+    @Override
+    public int refModify(Long from, Long to) {
+        LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptStation::getDeptId, from);
+        return refModify(to, list(wrapper).stream().map(EptStation::getStationId).toArray(Long[]::new));
     }
 }

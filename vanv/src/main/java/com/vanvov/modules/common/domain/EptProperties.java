@@ -32,4 +32,8 @@ public class EptProperties {
      * 移除小数点
      */
     private boolean includeDecimal;
+    /**
+     * 显示小数位
+     */
+    private boolean hasDecimal;
 }

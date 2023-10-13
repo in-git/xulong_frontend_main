@@ -16,6 +16,7 @@ import com.vanvov.modules.common.mqtt.topic.GwApi;
 import com.vanvov.modules.common.mqtt.topic.GwReset;
 import com.vanvov.modules.common.mqtt.topic.GwUpdate;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
@@ -63,7 +64,7 @@ public class EptStationController {
     private final RedisCache redisCache;
     private final IEptSendQueueService sendQueueService;
     private final MqttService mqttService;
-    private final IEptPriceTagService priceTagService;
+    private final IEptPriceTagService iEptPriceTagService;
 
     /**
      * 查询所有尺寸
@@ -167,8 +168,8 @@ public class EptStationController {
         if (!iEptStationService.removeByIds(Arrays.asList(stationIds))) {
             throw new CustomI18nException();
         }
-        // 价签解绑
-        priceTagService.refObject(EptPriceTag::getStationId, stationIds);
+        // 解绑基站
+        RefUtils.refObject(iEptPriceTagService, EptPriceTag::getStationId, stationIds);
         // 添加到待添加基站列表
         stations.stream().filter(t -> "0".equals(t.getStatus())).map(t -> {
             MQStationInfo info = new MQStationInfo();

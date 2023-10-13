@@ -7,7 +7,6 @@ import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.resolution.domain.EptResolution;
 
 import java.io.IOException;
-import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
@@ -24,6 +23,18 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      * @param vo 操作的价签
      */
     void bind(EptPriceTagVo vo);
+
+    /**
+     * @param to           目标
+     * @param serializable 数据
+     */
+    int refModify(Long to, Long[] serializable);
+
+    /**
+     * @param from 数据来源
+     * @param to   目标
+     */
+    int refModify(Long from, Long to);
 
     /**
      * 模版表头
@@ -55,14 +66,6 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      * @param t 参数集
      */
     List<Map<String, Object>> powerState(EptPriceTag t);
-
-    /**
-     * 解绑
-     *
-     * @param column       模版或商品ID
-     * @param serializable 关联的ID
-     */
-    void refObject(SFunction<EptPriceTag, ?> column, Serializable[] serializable);
 
     /**
      * 闪灯

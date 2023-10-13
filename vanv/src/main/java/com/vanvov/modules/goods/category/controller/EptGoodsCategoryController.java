@@ -15,8 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -39,7 +38,8 @@ public class EptGoodsCategoryController {
     @ApiOperation("查询商品类别")
     @GetMapping("/query")
     public Object query(EptGoodsCategoryVo param) {
-        return iEptGoodsCategoryService.mList(param);
+        List<EptGoodsCategoryVo> list = iEptGoodsCategoryService.mList(param);
+        return list.stream().collect(Collectors.collectingAndThen(Collectors.toCollection(() -> new TreeSet<>(Comparator.comparing(EptGoodsCategoryVo::getCategoryName))), ArrayList::new));
     }
 
     /**
@@ -72,6 +72,9 @@ public class EptGoodsCategoryController {
     @ApiOperation("新增商品类别")
     @PostMapping
     public Object add(@RequestBody @Valid EptGoodsCategoryVo vo) {
+        if (iEptGoodsCategoryService.lambdaQuery().eq(EptGoodsCategory::getDeptId, vo.getDeptId()).eq(EptGoodsCategory::getCategoryName, vo.getCategoryName()).count() > 0) {
+            throw new CustomI18nException("form.input.exists", vo.getCategoryName());
+        }
         if (!iEptGoodsCategoryService.addVo(vo, EptGoodsCategory.class)) {
             throw new CustomI18nException();
         }
@@ -84,6 +87,9 @@ public class EptGoodsCategoryController {
     @ApiOperation("修改商品类别")
     @PutMapping
     public Object edit(@RequestBody @Valid EptGoodsCategoryVo vo) {
+        if (iEptGoodsCategoryService.lambdaQuery().eq(EptGoodsCategory::getDeptId, vo.getDeptId()).eq(EptGoodsCategory::getCategoryName, vo.getCategoryName()).count() > 0) {
+            throw new CustomI18nException("form.input.exists", vo.getCategoryName());
+        }
         if (!iEptGoodsCategoryService.editVo(vo, EptGoodsCategory.class)) {
             throw new CustomI18nException();
         }
