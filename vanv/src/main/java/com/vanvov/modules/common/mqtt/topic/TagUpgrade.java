@@ -34,6 +34,11 @@ public class TagUpgrade extends Topic {
      */
     private String fwCode;
 
+    /**
+     * 任务执行流水号标识
+     */
+    private int packetSn;
+
     public TagUpgrade() {
         super("eptUpgrade");
     }

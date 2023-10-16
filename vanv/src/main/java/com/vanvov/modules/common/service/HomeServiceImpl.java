@@ -68,7 +68,7 @@ public class HomeServiceImpl implements HomeService {
      * 设置关联的门店
      */
     private <T, R> void settingDept(List<Long> deptList, LambdaQueryWrapper<T> wrapper, SFunction<T, R> column) {
-        if (deptList.size() == 0) return;
+        if (deptList.isEmpty()) return;
         if (deptList.size() == 1) {
             wrapper.eq(column, deptList.get(0));
         } else {
@@ -158,7 +158,7 @@ public class HomeServiceImpl implements HomeService {
                 LambdaQueryWrapper<EptSendQueue> wrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getQueueId).eq(EptSendQueue::getStatus, QueueStatus.UPDATED).between(EptSendQueue::getDoneTime, format + " 00:00:00", format + " 23:59:59");
                 settingDept(deptList, wrapper, EptSendQueue::getDeptId);
                 List<EptSendQueue> list = sendQueueService.list(wrapper);
-                if (list == null || list.size() == 0) {
+                if (list == null || list.isEmpty()) {
                     val = "0";
                 } else {
                     val = String.valueOf(list.size());
@@ -190,13 +190,16 @@ public class HomeServiceImpl implements HomeService {
         List<Map<String, String>> mLang = new ArrayList<>();
         // 字节数据
         byte[] bytes = in.readAllBytes();
-
+        // 存储翻译文件
+        FileUtils.writeFile(VanvConfig.getDownloadPath(), "NEW_LANGUAGE_FILE", "xlsx", bytes);
         String preURL = VanvConfig.getHttpPre();
         EasyExcel.read(new ByteArrayInputStream(bytes)).registerReadListener(new AnalysisEventListener<Map<Integer, String>>() {
             @Override
             public void invoke(Map<Integer, String> t, AnalysisContext context) {
                 String sheetName = context.readSheetHolder().getSheetName();
-
+                if (sheetName.contains("|")) {
+                    sheetName = sheetName.split("\\|")[1];
+                }
                 for (Map.Entry<Integer, String> entry : i18n.entrySet()) {
                     Map<String, Map<String, String>> module;
                     if (!res.containsKey(entry.getValue())) {
@@ -208,7 +211,7 @@ public class HomeServiceImpl implements HomeService {
                     Map<String, String> kv = module.containsKey(sheetName) ? module.get(sheetName) : new HashMap<>();
                     int i = entry.getKey();
                     for (Map.Entry<Integer, String> tEntry : t.entrySet()) {
-                        if (null == tEntry.getValue() || tEntry.getValue().length() == 0) break;
+                        if (null == tEntry.getValue() || tEntry.getValue().isEmpty()) break;
                         kv.put(t.get(0), t.get(i));
                     }
                     module.put(sheetName, kv);
@@ -226,7 +229,7 @@ public class HomeServiceImpl implements HomeService {
 
                 int index = 0;
                 for (Map.Entry<Integer, String> entry : t.entrySet()) {
-                    if (null == entry.getValue() || entry.getValue().length() == 0) return;
+                    if (null == entry.getValue() || entry.getValue().isEmpty()) return;
                     String lang = "lg_" + index;
                     String value = entry.getValue();
                     if (iso.containsKey(entry.getValue())) {

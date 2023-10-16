@@ -13,6 +13,7 @@ import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.mqtt.topic.TagUpgrade;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.FileUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.firmware.domain.EptFirmware;
 import com.vanvov.modules.firmware.service.IEptFirmwareService;
 import com.vanvov.modules.firmware.vo.EptFirmwareVo;
@@ -276,6 +277,7 @@ public class EptFirmwareController {
             TagUpgrade upgrade = new TagUpgrade();
             upgrade.setStationNum(num);
             upgrade.setFwCode(fwVersion);
+            upgrade.setPacketSn(StrUtils.shortId());
             upgrade.setBinUrl(firmware.getFwFile());
             Matcher matcher = pattern.matcher(desc);
             if (!matcher.find()) {
