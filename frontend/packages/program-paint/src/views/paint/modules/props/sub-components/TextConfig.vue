@@ -106,7 +106,7 @@
             </a-input-number>
           </div>
 
-          <div class="flex justify-between">
+          <div class="flex justify-between" v-if="currentShape.type==='d-text'">
             <div class="text-12 title text-nowrap text-999 mr-8">显示小数</div>
             <a-switch
               size="small"
