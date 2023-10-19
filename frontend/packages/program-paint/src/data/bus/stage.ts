@@ -1,6 +1,8 @@
 import { ref, nextTick } from "vue";
 import { IStage, IColor, IDeviceColor } from "@/interface/shape/IStage";
 import { nanoid } from "nanoid";
+import { resolutionlist } from '@/views/paint/layout/init';
+import { Message } from '@arco-design/web-vue';
 
 /* 切换侧边栏模式 */
 export const propMode = ref(true);
@@ -144,7 +146,8 @@ export const setChildCenter = () => {
 export const setStageSize = (w: number, h: number, scale: number) => {
   stageConfig.value.w = w;
   stageConfig.value.h = h;
-  stageConfig.value.scale = Number(scale);
+
+  stageConfig.value.scale = scale;
   setChildCenter();
   updateStage.value++;
 };
@@ -155,14 +158,28 @@ export const setStageInfo = (resolutionId: string) => {
 };
 /* 计算合适的尺寸 */
 export const setPerfectScale = () => {
-  var parent = document.querySelector(".layout-content");
-  if (!parent) return;
-  var parentRect = parent.getBoundingClientRect();
-  var wRatio = parentRect.width * 0.6;
-  var hRatio = parentRect.height * 0.6;
-  var perfectSize = stageConfig.value.w > stageConfig.value.h ? wRatio : hRatio;
-  let ratio = perfectSize / stageConfig.value.w;
-  stageConfig.value.scale = ratio;
+  // var parent = document.querySelector(".layout-content");
+  // if (!parent) return;
+  // var parentRect = parent.getBoundingClientRect();
+  // var wRatio = parentRect.width * 0.6;
+  // var hRatio = parentRect.height * 0.6;
+  // var perfectSize = stageConfig.value.w > stageConfig.value.h ? wRatio : hRatio;
+
+  // let ratio =Number( (perfectSize / stageConfig.value.w).toFixed(0));
+  // console.log(ratio);
+
+
+const target =   resolutionlist.value.find(e=>{
+    if(e.resolutionId===stageConfig.value.resolutionId){
+      return e
+    }
+  })
+  if(!target){
+    Message.warning("error");
+    return
+  }
+
+  stageConfig.value.scale = target.scale;
   setChildCenter();
 };
 
@@ -200,7 +217,7 @@ export const stageContextmenu = ref<any[]>([
   // },
   {
     title: "辅助功能",
-    exec: () => {},
+    exec: () => { },
     icon: "columns-gap",
     children: [
       {

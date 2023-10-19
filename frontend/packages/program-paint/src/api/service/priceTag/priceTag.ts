@@ -44,6 +44,7 @@ export function addPriceTag(data: Tag) {
     data,
   });
 }
+
 type Firmware = {
   resolutionId: string;
   version: string;

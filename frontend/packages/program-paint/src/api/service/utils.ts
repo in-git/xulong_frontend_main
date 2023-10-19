@@ -136,6 +136,8 @@ export async function fileTemplate(url: string, type?: number) {
     type: "application/vnd.ms-excel",
   }); // 2.获取请求返回的response对象中的blob 设置文件类型，这里以excel为例
   let url_3 = window.URL.createObjectURL(blob); // 3.创建一个临时的url指向blob对象
+  console.log(res);
+
   const fileName = decodeURI(
     res.headers["content-disposition"].split("=")[1]
   );

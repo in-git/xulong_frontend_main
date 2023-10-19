@@ -52,17 +52,13 @@
 
 <script lang="ts" setup>
 import {
-  propMode,
   setChildCenter,
   setGhostHandle,
   setPerfectScale,
-  setStageSize,
   stageConfig,
 } from "@/data/bus/stage";
-import { resolutionlist } from "@/views/paint/layout/init";
 import { watch } from "vue";
 import translate from "@/hook/useTranslate";
-import { shapeList } from "@/data/bus/shapes";
 import ColorPicker from "../components/color-picker/ColorPicker.vue";
 const t = translate("模板模块");
 
@@ -70,17 +66,4 @@ watch(stageConfig.value, () => {
   setGhostHandle(stageConfig.value.ghostHandle);
 });
 
-const selectResolution = (id: any) => {
-  shapeList.value = [];
-  propMode.value = true;
-  const res = resolutionlist.value.find((e) => {
-    if (e.resolutionId === id) {
-      return e;
-    }
-  });
-  if (res) {
-    var { width, height, scale } = res;
-    setStageSize(width, height, Number(scale));
-  }
-};
 </script>

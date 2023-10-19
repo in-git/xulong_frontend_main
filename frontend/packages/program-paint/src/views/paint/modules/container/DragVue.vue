@@ -341,6 +341,7 @@ const onResize = (left: number, top: number, width: number, height: number) => {
   currentShape.value.x = Math.ceil(left);
   currentShape.value.y = Math.ceil(top);
   currentShape.value.w = Math.ceil(width);
+
   currentShape.value.h = Math.ceil(height);
   if (currentShape.value.lockAspectRatio) {
     currentShape.value.w = width;

@@ -76,7 +76,6 @@
           </a-col>
           <a-col :span="12">
             <a-form-item
-              :rules="{ required: true, maxLength: 2, message: tc['校验失败'] }"
               field="code"
               :label="t['Code']"
             >

@@ -30,7 +30,7 @@
         </div>
       </div>
       <div class="flex flex-s">
-        <div class="close" @click="showExcel=false"> <IconClose/> </div>
+        <div class="close" @click="showExcel = false"><IconClose /></div>
       </div>
     </div>
   </div>
@@ -62,8 +62,8 @@ const list: Types[] = [
     title: "标签批量新增",
     desc: "录入一批标签到系统",
     type: 0,
-    download() {
-      fileTemplate("/priceTag/priceTag/xlsx", 0);
+    async download() {
+      await fileTemplate("/priceTag/priceTag/xlsx", 0);
       Message.success("success");
     },
     url: "/priceTag/priceTag/xlsx",
@@ -79,8 +79,8 @@ const list: Types[] = [
     title: "标签批量绑定",
     type: 0,
     desc: `同时绑定一批(商品,模板,标签),且更新标签`,
-    download() {
-      fileTemplate("/priceTag/priceTag/xlsx", 1);
+    async download() {
+      await fileTemplate("/priceTag/priceTag/xlsx", 1);
       Message.success("success");
     },
     url: "/priceTag/priceTag/xlsx",
@@ -109,8 +109,8 @@ const list: Types[] = [
     title: "商品批量改价",
     type: 0,
     desc: "修改一批商品价格,且更新标签",
-    download() {
-      fileTemplate("/goods/goods/xlsx", 1);
+    async download() {
+      await fileTemplate("/goods/goods/xlsx", 1);
       Message.success("success");
     },
     url: "/goods/goods/xlsx",
