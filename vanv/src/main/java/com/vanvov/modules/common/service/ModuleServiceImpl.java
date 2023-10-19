@@ -288,7 +288,7 @@ public class ModuleServiceImpl implements IModuleService {
                             value = builder.toString();
                         } else if ("true".equals(attribute.getFormat())) {
                             StringBuilder builder = new StringBuilder(value);
-                            int index = Math.max(builder.indexOf(".") - 3, 0);
+                            int index = Math.max(builder.indexOf(".") - 3, (value.length() > 3 ? builder.length() - 1 : 0));
                             for (int i = index; i > 0; i -= 3) {
                                 builder.insert(i, ",");
                             }

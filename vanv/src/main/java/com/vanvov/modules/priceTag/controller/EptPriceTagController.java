@@ -3,7 +3,6 @@ package com.vanvov.modules.priceTag.controller;
 import cn.hutool.core.img.ImgUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
@@ -15,6 +14,7 @@ import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.ReflectExcelUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -44,12 +44,14 @@ import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -105,15 +107,17 @@ public class EptPriceTagController {
     @ApiOperation("导出价签")
     @PreAuthorize("hasAuthority('priceTag:priceTag:export')")
     @GetMapping("/export")
-    public Object export(EptPriceTagVo param) {
+    public void export(HttpServletResponse resp, EptPriceTagVo param) {
         List<EptPriceTagVo> list = iEptPriceTagService.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, EptPriceTagVo.class, "价签", null);
-            String name = UUID.randomUUID() + "_价签.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
+        try (OutputStream out = resp.getOutputStream()) {
+            Class<EptPriceTagVo> tClass = ReflectExcelUtils.reflectField(EptPriceTagVo.class);
+            ReflectExcelUtils.makeFieldValue(tClass, list);
+            byte[] bytes = EasyExcelUtils.exportExcel(list, tClass, "Sheet", null);
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
             out.write(bytes);
-            out.close();
-            return name;
+            out.flush();
         } catch (IOException e) {
             throw new CustomI18nException("data.output.error");
         }
@@ -309,7 +313,7 @@ public class EptPriceTagController {
     @PreAuthorize("hasAuthority('priceTag:priceTag:query')")
     @GetMapping("/light")
     public Object tagLight(int color, int times, String tagCode) {
-        if (tagCode == null || tagCode.length() == 0) {
+        if (tagCode == null || tagCode.isEmpty()) {
             throw new CustomI18nException("tag.code.empty");
         }
         EptPriceTag[] tags = iEptPriceTagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStationId).eq(EptPriceTag::getTagCode, tagCode).oneOpt().map(t -> new EptPriceTag[]{t}).orElse(new EptPriceTag[0]);
@@ -329,7 +333,7 @@ public class EptPriceTagController {
             throw new CustomI18nException("tag.code.empty");
         }
         List<EptPriceTag> tags = iEptPriceTagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStationId).eq(ids.length == 1, EptPriceTag::getTagId, ids[0]).in(ids.length > 1, EptPriceTag::getTagId, Arrays.asList(ids)).list();
-        if (tags.size() == 0) {
+        if (tags.isEmpty()) {
             throw new CustomI18nException("data.queue.empty", Arrays.asList(ids));
         }
         return iEptPriceTagService.light(light.getColor(), light.getTimes(), tags.toArray(EptPriceTag[]::new));

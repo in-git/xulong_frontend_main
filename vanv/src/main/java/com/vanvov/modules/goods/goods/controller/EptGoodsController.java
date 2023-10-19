@@ -16,6 +16,7 @@ import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
+import com.vanvov.modules.common.utils.ReflectExcelUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
@@ -42,7 +43,6 @@ import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.Serializable;
@@ -102,15 +102,17 @@ public class EptGoodsController {
     @ApiOperation("导出商品")
     @PreAuthorize("hasAuthority('goods:goods:export')")
     @GetMapping("/export")
-    public Object export(EptGoodsVo param) {
+    public void export(HttpServletResponse resp, EptGoodsVo param) {
         List<EptGoodsVo> list = iEptGoodsService.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, EptGoodsVo.class, "商品", null);
-            String name = UUID.randomUUID() + "_商品.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
+        try (OutputStream out = resp.getOutputStream()) {
+            Class<EptGoodsVo> tClass = ReflectExcelUtils.reflectField(EptGoodsVo.class);
+            ReflectExcelUtils.makeFieldValue(tClass, list);
+            byte[] bytes = EasyExcelUtils.exportExcel(list, tClass, "Sheet", null);
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
             out.write(bytes);
-            out.close();
-            return name;
+            out.flush();
         } catch (IOException e) {
             throw new CustomI18nException("data.output.error");
         }

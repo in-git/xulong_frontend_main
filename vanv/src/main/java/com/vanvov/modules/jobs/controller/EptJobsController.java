@@ -2,10 +2,8 @@ package com.vanvov.modules.jobs.controller;
 
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
-import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.annotation.SuccessHandle;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.jobs.domain.EptJobs;
 import com.vanvov.modules.jobs.service.IEptJobsService;
 import com.vanvov.modules.jobs.vo.EptJobsVo;
@@ -20,11 +18,8 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
-import java.util.UUID;
 
 /**
  * @author vanv
@@ -49,26 +44,6 @@ public class EptJobsController {
     @GetMapping("/list")
     public Object list(EptJobsVo param) {
         return iEptJobsService.mListPage(param);
-    }
-
-    /**
-     * 导出计划任务
-     */
-    @ApiOperation("导出计划任务")
-    @PreAuthorize("hasAuthority('jobs:jobs:export')")
-    @GetMapping("/export")
-    public Object export(EptJobsVo param) {
-        List<EptJobsVo> list = iEptJobsService.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, EptJobsVo.class, "计划任务", null);
-            String name = "/" + UUID.randomUUID() + "_计划任务.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
-            out.write(bytes);
-            out.close();
-            return name;
-        } catch (IOException e) {
-            throw new CustomI18nException("data.output.error");
-        }
     }
 
     /**

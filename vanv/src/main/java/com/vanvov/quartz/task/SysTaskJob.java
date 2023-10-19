@@ -57,7 +57,8 @@ public class SysTaskJob {
         LocalDateTime online = LocalDateTime.now().minusMinutes(offline > 0 ? offline : 20);
 
         // 早于online且状态为在线设置为离线
-        stationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.OFF_LINE).eq(EptStation::getStatus, OnlineStatus.ON_LINE).lt(EptStation::getUpdateTime, online).update();
+        stationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.OFF_LINE).eq(EptStation::getStatus, OnlineStatus.ON_LINE)
+                .and(wr -> wr.lt(EptStation::getUpdateTime, online).or(rt -> rt.isNull(EptStation::getUpdateTime).lt(EptStation::getCreateTime, online))).update();
         tagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.OFF_LINE).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).lt(EptPriceTag::getLastOnlineTime, online).update();
 
 

@@ -10,6 +10,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.I18n;
 import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
@@ -43,7 +44,6 @@ import java.util.Map;
 @ToString(callSuper = true)
 @ApiModel("商品视图对象")
 public class EptGoodsVo extends PramsVo implements Serializable {
-
     private static final long serialVersionUID = 1L;
 
     /**
@@ -52,33 +52,41 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ExcelIgnore
     private Long goodsId;
 
-    @ExcelProperty("商品SKU")
-    private String sku;
-
     /**
      * 商品名称
      */
-    @ExcelProperty("商品名称")
+    @ExcelProperty
+    @I18n("poi.head.goods.name")
+    @ColumnWidth(20)
     private String goodsName;
 
+    @ExcelProperty
+    @I18n("poi.head.goods.sku")
+    @ColumnWidth(20)
+    private String sku;
     /**
      * 条形码
      */
     @Pattern(regexp = "^\\d{0,32}", message = "goods.input.barcode.regex")
-    @ExcelProperty("条形码")
+    @ExcelProperty
+    @I18n("poi.head.goods.barcode")
+    @ColumnWidth(15)
     private String barCode;
 
     /**
      * 计价单位
      */
-    @ExcelProperty("计价单位")
+    @ExcelProperty
+    @I18n("poi.head.goods.unit")
+    @ColumnWidth(15)
     private String salesUnit;
 
     /**
      * 零售价
      */
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
-    @ExcelProperty("零售价")
+    @ExcelProperty
+    @I18n("poi.head.goods.retailPrice")
     @ContentStyle(dataFormat = 2)
     private BigDecimal retailPrice;
 
@@ -86,7 +94,8 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 会员价
      */
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
-    @ExcelProperty("会员价")
+    @ExcelProperty
+    @I18n("poi.head.goods.memberPrice")
     @ContentStyle(dataFormat = 2)
     private BigDecimal memberPrice;
 
@@ -94,43 +103,49 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 促销价
      */
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
-    @ExcelProperty("促销价")
+    @ExcelProperty
+    @I18n("poi.head.goods.salePrice")
     @ContentStyle(dataFormat = 2)
     private BigDecimal salePrice;
 
     /**
      * 二维码URL
      */
-    @ExcelProperty("二维码")
-    @ColumnWidth(25)
+    @ExcelProperty
+    @I18n("poi.head.goods.qrcode")
+    @ColumnWidth(40)
     private String qrcodeUrl;
 
     /**
      * 刷新次数
      */
 
-    @ExcelProperty("刷新次数")
+    @ExcelProperty
+    @I18n("poi.head.refreshTimes")
     private Long refreshTimes;
     /**
      * 商品图片(多张用分号隔开)
      */
     @ResourceURL
-    @ExcelProperty("商品图片")
-    @ColumnWidth(40)
+    @ExcelProperty
+    @I18n("poi.head.goods.photo")
+    @ColumnWidth(80)
     private String goodsPhoto;
 
     /**
      * 商品类别
      */
-    @ExcelProperty("商品类别")
-    @ColumnWidth(40)
+    @ExcelProperty
+    @I18n("poi.head.goods.category")
+    @ColumnWidth(15)
     private String category;
 
     /**
      * 部门
      */
-    @ExcelProperty("部门")
-    @ColumnWidth(40)
+    @ExcelProperty
+    @I18n("poi.head.goods.department")
+    @ColumnWidth(15)
     private String department;
 
     /**
@@ -139,7 +154,9 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ExcelIgnore
     private Long deptId;
 
-    @ExcelIgnore
+    @ExcelProperty
+    @I18n("poi.head.store")
+    @ColumnWidth(20)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String storeName;
 
@@ -147,12 +164,16 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 创建时间
      */
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
+    @ExcelProperty(converter = CustomDateConverter.class)
+    @I18n("poi.head.create.time")
+    @ColumnWidth(25)
     private Date createTime;
 
-    @FieldExecuteAttr(value = 1)
-    @ExcelProperty(value = "更新时间", converter = CustomDateConverter.class)
     @JsonIgnore
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty(converter = CustomDateConverter.class)
+    @I18n("poi.head.update.time")
+    @ColumnWidth(25)
     private Date updateTime;
 
     @ExcelIgnore

@@ -94,7 +94,7 @@ public class SuccessHandlerAspect {
         boolean URI = ((MethodSignature) jp.getSignature()).getMethod().isAnnotationPresent(ResourceURL.class);
         // 时区转换
         boolean timezone = ((MethodSignature) jp.getSignature()).getMethod().isAnnotationPresent(TimeZone.class);
-        if (records.size() > 0 && (URI || timezone)) {
+        if (!records.isEmpty() && (URI || timezone)) {
 
             Field[] fields = URI ? Arrays.stream(records.get(0).getClass().getDeclaredFields()).filter(t -> t.isAnnotationPresent(ResourceURL.class)).peek(t -> t.setAccessible(true)).toArray(Field[]::new) : new Field[0];
             Field[] timezones = timezone ? Arrays.stream(records.get(0).getClass().getDeclaredFields()).filter(t -> t.isAnnotationPresent(TimeZone.class)).peek(t -> t.setAccessible(true)).toArray(Field[]::new) : new Field[0];
@@ -107,7 +107,7 @@ public class SuccessHandlerAspect {
                 for (Field field : fields) {
                     String string = (String) field.get(record);
                     if (string == null) continue;
-                    if (string.length() == 0 || "#".equals(string)) {
+                    if (string.isEmpty() || "#".equals(string)) {
                         field.set(record, null);
                     } else {
                         field.set(record, StrUtils.preUrlReplace(baseUrl, string));
@@ -186,9 +186,9 @@ public class SuccessHandlerAspect {
                         if (value == 2 || value == 3 || value == 7) {
                             // 属性为必填
                             String required = field.getAnnotation(FieldExecuteAttr.class).required();
-                            if (required != null && required.length() > 0) {
+                            if (required != null && !required.isEmpty()) {
                                 Object o = field.get(args[0]);
-                                if (o == null || ((o instanceof String) && (((String) o).length() == 0))) {
+                                if (o == null || ((o instanceof String) && (((String) o).isEmpty()))) {
                                     throw new CustomI18nException(required);
                                 }
                             }
@@ -200,9 +200,9 @@ public class SuccessHandlerAspect {
                         // 属性可更新
                         if (value == 4 || value == 5 || value == 7) {
                             String required = field.getAnnotation(FieldExecuteAttr.class).required();
-                            if (required != null && required.length() > 0) {
+                            if (required != null && !required.isEmpty()) {
                                 Object o = field.get(args[0]);
-                                if (o == null || ((o instanceof String) && (((String) o).length() == 0))) {
+                                if (o == null || ((o instanceof String) && (((String) o).isEmpty()))) {
                                     throw new CustomI18nException(required);
                                 }
                             }
@@ -215,7 +215,7 @@ public class SuccessHandlerAspect {
                     field.setAccessible(true);
                     String string = (String) field.get(args[0]);
                     if (string == null) continue;
-                    if (string.length() == 0 || "#".equals(string)) {
+                    if (string.isEmpty() || "#".equals(string)) {
                         field.set(args[0], null);
                     } else {
                         field.set(args[0], StrUtils.preUrlReplace("", string));

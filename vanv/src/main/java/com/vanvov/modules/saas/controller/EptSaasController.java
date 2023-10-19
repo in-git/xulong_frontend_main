@@ -1,8 +1,6 @@
 package com.vanvov.modules.saas.controller;
 
-import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.saas.domain.EptSaas;
 import com.vanvov.modules.saas.service.IEptSaasService;
@@ -18,12 +16,8 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
-import java.util.List;
-import java.util.UUID;
 
 /**
  * @author vanv
@@ -47,26 +41,6 @@ public class EptSaasController {
     @GetMapping("/list")
     public Object list(EptSaasVo param) {
         return iEptSaasService.mListPage(param);
-    }
-
-    /**
-     * 导出saas平台信息
-     */
-    @ApiOperation("导出saas平台信息")
-    @PreAuthorize("hasAuthority('saas:saas:export')")
-    @GetMapping("/export")
-    public Object export(EptSaasVo param) {
-        List<EptSaasVo> list = iEptSaasService.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, EptSaasVo.class, "saas平台信息", null);
-            String name = "/" + UUID.randomUUID() + "_saas平台信息.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
-            out.write(bytes);
-            out.close();
-            return name;
-        } catch (IOException e) {
-            throw new CustomI18nException("data.output.error");
-        }
     }
 
     /**

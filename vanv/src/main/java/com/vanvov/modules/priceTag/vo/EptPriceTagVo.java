@@ -10,6 +10,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.I18n;
 import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.vo.PramsVo;
@@ -51,7 +52,9 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 价签code
      */
     @Pattern(regexp = "^(([0-9]{16})|([0-9]{18}))$", message = "tag.code.invalid")
-    @ExcelProperty("价签编码")
+    @ExcelProperty
+    @I18n("poi.head.tag.code")
+    @ColumnWidth(20)
     private String tagCode;
 
     /**
@@ -73,7 +76,9 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @Pattern(regexp = "^([0-9a-fA-F]{2}:)+[0-9a-fA-F]{2}$", message = "sunlux.mac.invalid")
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("MAC地址")
+    @ExcelProperty
+    @I18n("poi.head.mac")
+    @ColumnWidth(15)
     private String mac;
 
     /**
@@ -91,19 +96,23 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 价签颜色
      */
-    @ExcelProperty("价签颜色")
+    @ExcelProperty
+    @I18n("poi.head.color")
     private String tagColor;
 
     /**
      * 价签型号
      */
-    @ExcelProperty("价签型号")
+    @ExcelProperty
+    @I18n("poi.head.tag.model")
     private String tagModel;
 
     /**
      * 绑定模式（0自动 1手动）
      */
-    @ExcelProperty("绑定模式")
+    @ExcelProperty
+    @I18n("poi.head.tag.bind.mode")
+    @ColumnWidth(25)
     private String bindMode;
 
     /**
@@ -111,7 +120,9 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @TimeZone
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty(value = "绑定时间", converter = CustomDateConverter.class)
+    @ExcelProperty(converter = CustomDateConverter.class)
+    @I18n("poi.head.tag.bind.time")
+    @ColumnWidth(25)
     private Date bindingTime;
 
     /**
@@ -119,7 +130,9 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @TimeZone
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty(value = "最近更新时间", converter = CustomDateConverter.class)
+    @ExcelProperty(converter = CustomDateConverter.class)
+    @I18n("poi.head.tag.last.update.time")
+    @ColumnWidth(25)
     private Date lastUpdateTime;
 
     /**
@@ -127,29 +140,31 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @TimeZone
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty(value = "最后在线时间", converter = CustomDateConverter.class)
+    @ExcelProperty(converter = CustomDateConverter.class)
+    @I18n("poi.head.tag.last.online.time")
+    @ColumnWidth(25)
     private Date lastOnlineTime;
 
     /**
      * 价签状态（0在线 1离线）
      */
     @FieldExecuteAttr(value = 3)
-    @ExcelProperty("价签状态（0在线 1离线）")
-    @ColumnWidth(15)
+    @ExcelIgnore
     private String status;
 
     /**
      * 此基站连接该价签的信号强度值（0-100）
      */
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("信号强度")
+    @ExcelIgnore
     private Integer rssi;
 
     /**
      * 此价签刷新次数
      */
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("此价签刷新次数")
+    @ExcelProperty
+    @I18n("poi.head.refreshTimes")
     private Integer refreshTimes;
 
     /**
@@ -157,15 +172,18 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ResourceURL
     @FieldExecuteAttr(value = 1)
-    @ColumnWidth(40)
-    @ExcelProperty("价签图片url")
+    @ExcelProperty
+    @I18n("poi.head.preview.uri")
+    @ColumnWidth(80)
     private String imgSrc;
 
     /**
      * 剩余电量
      */
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("电量(%)")
+    @ExcelProperty
+    @I18n("poi.head.tag.soc")
+    @ColumnWidth(20)
     @ContentStyle(dataFormat = 2)
     private Integer soc;
 
@@ -173,7 +191,8 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 摄氏温度
      */
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("温度(℃)")
+    @ExcelProperty
+    @I18n("poi.head.tag.centigrade")
     @ContentStyle(dataFormat = 2)
     private BigDecimal centigrade;
 
@@ -181,7 +200,8 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 功率
      */
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("功率")
+    @ExcelProperty
+    @I18n("poi.head.tag.power")
     @ContentStyle(dataFormat = 2)
     private BigDecimal power;
 
@@ -189,7 +209,8 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 速率
      */
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("速率")
+    @ExcelProperty
+    @I18n("poi.head.tag.rate")
     @ContentStyle(dataFormat = 2)
     private BigDecimal rate;
 
@@ -197,26 +218,30 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 固件版本
      */
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("固件版本")
+    @ExcelProperty
+    @I18n("poi.head.firmware")
+    @ColumnWidth(15)
     private String fwVersion;
 
     /**
      * 升级版本
      */
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("升级版本")
+    @ExcelIgnore
     private String fwTarget;
 
     /**
      * 位置
      */
-    @ExcelProperty("位置")
-    @ColumnWidth(40)
+    @ExcelProperty
+    @I18n("poi.head.tag.location")
+    @ColumnWidth(20)
     private String location;
 
     /**
      * 最后刷新版本
      */
+    @ExcelIgnore
     private Integer nLast;
 
     /**
@@ -225,7 +250,9 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ExcelIgnore
     private Long deptId;
 
-    @ExcelIgnore
+    @ExcelProperty
+    @I18n("poi.head.store")
+    @ColumnWidth(20)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String storeName;
 
@@ -247,31 +274,42 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @JsonIgnore
     private EptResolutionVo resolution;
 
-    @ExcelProperty("基站名称")
+    @ExcelProperty
+    @I18n("poi.head.station.name")
+    @ColumnWidth(20)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String stationName;
 
-    @ExcelProperty("基站编号")
+    @ExcelProperty
+    @I18n("poi.head.station.num")
+    @ColumnWidth(15)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String stationNum;
 
-    @ExcelProperty("商品名称")
+    @ExcelProperty
+    @I18n("poi.head.goods.name")
+    @ColumnWidth(20)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String goodsName;
 
-    @ExcelProperty("模版名称")
+    @ExcelProperty
+    @I18n("poi.head.template.name")
+    @ColumnWidth(20)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String templateName;
 
-    @ExcelProperty("描述")
+    @ExcelProperty
+    @I18n("poi.head.size")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String resolutionDesc;
 
-    @ExcelProperty("宽度")
+    @ExcelProperty
+    @I18n("poi.head.template.width")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private int resolutionWidth;
 
-    @ExcelProperty("高度")
+    @ExcelProperty
+    @I18n("poi.head.template.height")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private int resolutionHeight;
 

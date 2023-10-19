@@ -2,12 +2,10 @@ package com.vanvov.modules.store.controller;
 
 import com.alibaba.fastjson.JSONAware;
 import com.alibaba.fastjson.JSONObject;
-import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.annotation.TimeZone;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
@@ -22,8 +20,6 @@ import org.springframework.web.bind.annotation.*;
 import javax.servlet.http.HttpServletRequest;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -51,26 +47,6 @@ public class EptStoreController {
     @GetMapping("/list")
     public Object list(EptStoreVo param) {
         return iEptStoreService.mListPage(param);
-    }
-
-    /**
-     * 导出门店
-     */
-    @ApiOperation("导出门店")
-    @PreAuthorize("hasAuthority('store:store:export')")
-    @GetMapping("/export")
-    public Object export(EptStoreVo param) {
-        List<EptStoreVo> list = iEptStoreService.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, EptStoreVo.class, "门店", null);
-            String name = UUID.randomUUID() + "_门店.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
-            out.write(bytes);
-            out.close();
-            return name;
-        } catch (IOException e) {
-            throw new CustomI18nException("data.output.error", e);
-        }
     }
 
     /**

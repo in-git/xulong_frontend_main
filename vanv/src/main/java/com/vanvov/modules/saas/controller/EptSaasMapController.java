@@ -1,9 +1,7 @@
 package com.vanvov.modules.saas.controller;
 
-import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.annotation.SuccessHandle;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.saas.domain.EptSaasMap;
 import com.vanvov.modules.saas.service.IEptSaasMapService;
 import com.vanvov.modules.saas.vo.EptSaasMapVo;
@@ -17,11 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.Arrays;
-import java.util.List;
-import java.util.UUID;
 
 /**
  * @author vanv
@@ -55,26 +49,6 @@ public class EptSaasMapController {
     @GetMapping("/list")
     public Object list(EptSaasMapVo param) {
         return iEptSaasMapService.mListPage(param);
-    }
-
-    /**
-     * 导出平台注册信息
-     */
-    @ApiOperation("导出平台注册信息")
-    @PreAuthorize("hasAuthority('saas:map:export')")
-    @GetMapping("/export")
-    public Object export(EptSaasMapVo param) {
-        List<EptSaasMapVo> list = iEptSaasMapService.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, EptSaasMapVo.class, "平台注册信息", null);
-            String name = "/" + UUID.randomUUID() + "_平台注册信息.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
-            out.write(bytes);
-            out.close();
-            return name;
-        } catch (IOException e) {
-            throw new CustomI18nException("data.output.error");
-        }
     }
 
     /**

@@ -14,6 +14,7 @@
         <result property="rangeTag" column="range_tag"/>
         <result property="sendTimes" column="send_times"/>
         <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
         <!-- 未下发个数 -->
         <association property="retainSend"
                      javaType="java.lang.Integer"
@@ -29,8 +30,7 @@
     <sql id="EptStation_Column_List">
         station_id
         , station_num , station_name , station_ip , mac , fw_version ,status , dept_id , range_tag ,
-        send_times , create_by ,
-        create_time , update_by , update_time
+        send_times , create_by , create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="EptStationResult">

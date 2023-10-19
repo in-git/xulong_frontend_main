@@ -11,7 +11,6 @@ import com.vanvov.common.utils.file.MimeTypeUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.mqtt.topic.TagUpgrade;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.firmware.domain.EptFirmware;
@@ -39,7 +38,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.*;
@@ -77,26 +75,6 @@ public class EptFirmwareController {
     @GetMapping("/list")
     public Object list(EptFirmwareVo param) {
         return iEptFirmwareService.mListPage(param);
-    }
-
-    /**
-     * 导出固件版本
-     */
-    @ApiOperation("导出固件版本")
-    @PreAuthorize("hasAuthority('firmware:firmware:export')")
-    @GetMapping("/export")
-    public Object export(EptFirmwareVo param) {
-        List<EptFirmwareVo> list = iEptFirmwareService.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, EptFirmwareVo.class, "固件版本", null);
-            String name = "/" + UUID.randomUUID() + "_固件版本.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
-            out.write(bytes);
-            out.close();
-            return name;
-        } catch (IOException e) {
-            throw new CustomI18nException("data.output.error", e);
-        }
     }
 
     /**

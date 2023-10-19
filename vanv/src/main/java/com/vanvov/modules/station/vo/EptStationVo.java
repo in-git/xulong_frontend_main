@@ -8,6 +8,7 @@ import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.I18n;
 import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
@@ -33,7 +34,6 @@ import java.util.Date;
 @Data
 @ApiModel("基站视图对象")
 public class EptStationVo extends PramsVo implements Serializable {
-
     private static final long serialVersionUID = 1L;
 
     /**
@@ -48,7 +48,9 @@ public class EptStationVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("基站编号")
     @FieldExecuteAttr(required = "station.num.empty")
-    @ExcelProperty("基站编号")
+    @ExcelProperty
+    @I18n("poi.head.station.num")
+    @ColumnWidth(15)
     private String stationNum;
 
     /**
@@ -56,7 +58,9 @@ public class EptStationVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("基站名称")
     @FieldExecuteAttr(required = "station.name.empty")
-    @ExcelProperty("基站名称")
+    @ExcelProperty
+    @I18n("poi.head.station.name")
+    @ColumnWidth(20)
     private String stationName;
 
     /**
@@ -64,7 +68,9 @@ public class EptStationVo extends PramsVo implements Serializable {
      */
     @Pattern(regexp = "^[1-9][0-9]{0,2}(.[0-9]{1,3}){3}$", message = "station.ip.format")
     @ApiModelProperty("基站IP")
-    @ExcelProperty("基站IP")
+    @ExcelProperty
+    @I18n("poi.head.station.ip")
+    @ColumnWidth(20)
     private String stationIp;
 
     /**
@@ -72,7 +78,9 @@ public class EptStationVo extends PramsVo implements Serializable {
      */
     @Pattern(regexp = "^([0-9a-fA-F]{2}:)+[0-9a-fA-F]{2}$", message = "station.mac.format")
     @ApiModelProperty("MAC地址")
-    @ExcelProperty("MAC地址")
+    @ExcelProperty
+    @I18n("poi.head.mac")
+    @ColumnWidth(20)
     private String mac;
 
     /**
@@ -80,7 +88,9 @@ public class EptStationVo extends PramsVo implements Serializable {
      */
     @FieldExecuteAttr(value = 1)
     @ApiModelProperty("固件版本")
-    @ExcelProperty("固件版本")
+    @ExcelProperty
+    @I18n("poi.head.firmware")
+    @ColumnWidth(40)
     private String fwVersion;
 
     /**
@@ -88,14 +98,14 @@ public class EptStationVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("状态（0在线 1离线）")
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("状态（0在线 1离线）")
+    @ExcelIgnore
     private String status;
 
     /**
      * 门店
      */
     @ApiModelProperty("所属门店")
-    @ExcelProperty("所属门店")
+    @ExcelIgnore
     private Long deptId;
 
     /**
@@ -103,7 +113,7 @@ public class EptStationVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("信号范围内价签")
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("信号范围内价签")
+    @ExcelIgnore
     private Integer rangeTag;
 
     /**
@@ -111,7 +121,8 @@ public class EptStationVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("下发次数")
     @FieldExecuteAttr(value = 1)
-    @ExcelProperty("下发次数")
+    @ExcelProperty
+    @I18n("poi.head.station.send")
     private Integer sendTimes;
 
     /**
@@ -120,14 +131,29 @@ public class EptStationVo extends PramsVo implements Serializable {
     @ApiModelProperty("创建时间")
     @TimeZone
     @FieldExecuteAttr(value = 3)
-    @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
+    @ExcelProperty(converter = CustomDateConverter.class)
+    @I18n("poi.head.create.time")
+    @ColumnWidth(25)
     private Date createTime;
+
+    /**
+     * 更新时间
+     */
+    @ApiModelProperty("更新时间")
+    @TimeZone
+    @FieldExecuteAttr(value = 3)
+    @ExcelProperty(converter = CustomDateConverter.class)
+    @I18n("poi.head.update.time")
+    @ColumnWidth(25)
+    private Date updateTime;
 
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer retainSend;
 
-    @ExcelIgnore
+    @ExcelProperty
+    @I18n(value = "poi.head.store")
+    @ColumnWidth(20)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String storeName;
 }

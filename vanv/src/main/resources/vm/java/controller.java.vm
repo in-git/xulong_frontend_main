@@ -44,30 +44,10 @@ public class ${ClassName}Controller {
      * 查询${functionName}
      */
     @ApiOperation("查询${functionName}")
-    @PreAuthorize("@ss.hasPermi('${permissionPrefix}:list')")
+    @PreAuthorize("hasPermission(#baseReq,'${permissionPrefix}:list,${permissionPrefix}:query')")
     @GetMapping("/list")
     public Object list(${ClassName}Vo param) {
         return i${ClassName}Service.mListPage(param);
-    }
-
-    /**
-     * 导出${functionName}
-     */
-    @ApiOperation("导出${functionName}")
-    @PreAuthorize("@ss.hasPermi('${permissionPrefix}:export')")
-    @GetMapping("/export")
-    public Object export(${ClassName}Vo param) {
-        List<${ClassName}Vo> list = i${ClassName}Service.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, ${ClassName}Vo.class, "${functionName}", null);
-            String name = "/" + UUID.randomUUID() + "_${functionName}.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
-            out.write(bytes);
-            out.close();
-            return name;
-        } catch (IOException e) {
-            throw new CustomI18nException("data.output.error");
-        }
     }
 
     /**
@@ -76,7 +56,7 @@ public class ${ClassName}Controller {
     @ApiOperation("获取${functionName}详细信息")
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:query')")
     @GetMapping("/{${pkColumn.javaField}}")
-    public Object getInfo(@NotNull(message = "主键不能为空") @PathVariable("${pkColumn.javaField}") ${pkColumn.javaType} ${pkColumn.javaField}) {
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("${pkColumn.javaField}") ${pkColumn.javaType} ${pkColumn.javaField}) {
         ${ClassName} obj = i${ClassName}Service.getById(${pkColumn.javaField});
         if (obj == null) {
             throw new CustomI18nException("data.queue.empty", id);
@@ -116,7 +96,7 @@ public class ${ClassName}Controller {
     @ApiOperation("删除${functionName}")
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:remove')")
     @DeleteMapping("/{${pkColumn.javaField}s}")
-    public Object remove(@NotEmpty(message = "主键不能为空") @PathVariable ${pkColumn.javaType}[] ${pkColumn.javaField}s) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable ${pkColumn.javaType}[] ${pkColumn.javaField}s) {
         if (!i${ClassName}Service.removeByIds(Arrays.asList(${pkColumn.javaField}s))) {
             throw new CustomI18nException();
         }

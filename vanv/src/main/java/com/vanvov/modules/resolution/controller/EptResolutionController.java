@@ -1,9 +1,7 @@
 package com.vanvov.modules.resolution.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
@@ -17,12 +15,8 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.Arrays;
-import java.util.List;
-import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -73,26 +67,6 @@ public class EptResolutionController {
             return new BigDecimal(m1.group()).compareTo(new BigDecimal(m2.group()));
         }).collect(Collectors.toList()));
         return iPage;
-    }
-
-    /**
-     * 导出尺寸
-     */
-    @ApiOperation("导出尺寸")
-    @PreAuthorize("hasAuthority('resolution:resolution:export')")
-    @GetMapping("/export")
-    public Object export(EptResolutionVo param) {
-        List<EptResolutionVo> list = iEptResolutionService.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, EptResolutionVo.class, "尺寸", null);
-            String name = UUID.randomUUID() + "_尺寸.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
-            out.write(bytes);
-            out.close();
-            return name;
-        } catch (IOException e) {
-            throw new CustomI18nException("data.output.error");
-        }
     }
 
     /**

@@ -2,7 +2,6 @@ package com.vanvov.modules.station.controller;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
-import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.QueueStatus;
@@ -17,6 +16,7 @@ import com.vanvov.modules.common.mqtt.topic.GwReset;
 import com.vanvov.modules.common.mqtt.topic.GwUpdate;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
+import com.vanvov.modules.common.utils.ReflectExcelUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
@@ -31,16 +31,20 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.io.Serializable;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.*;
@@ -93,15 +97,17 @@ public class EptStationController {
     @ApiOperation("导出基站")
     @PreAuthorize("hasAuthority('station:station:export')")
     @GetMapping("/export")
-    public Object export(EptStationVo param) {
+    public void export(HttpServletResponse resp, EptStationVo param) {
         List<EptStationVo> list = iEptStationService.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, EptStationVo.class, "基站", null);
-            String name = UUID.randomUUID() + "_基站.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
+        try (OutputStream out = resp.getOutputStream()) {
+            Class<EptStationVo> tClass = ReflectExcelUtils.reflectField(EptStationVo.class);
+            ReflectExcelUtils.makeFieldValue(tClass, list);
+            byte[] bytes = EasyExcelUtils.exportExcel(list, tClass, "Sheet", null);
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
             out.write(bytes);
-            out.close();
-            return name;
+            out.flush();
         } catch (IOException e) {
             throw new CustomI18nException("data.output.error", e);
         }

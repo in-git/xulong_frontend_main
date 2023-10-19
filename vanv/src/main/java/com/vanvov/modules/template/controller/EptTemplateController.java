@@ -4,7 +4,6 @@ import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.google.zxing.WriterException;
-import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
@@ -16,6 +15,7 @@ import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
+import com.vanvov.modules.common.utils.ReflectExcelUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.resolution.domain.EptResolution;
@@ -26,16 +26,23 @@ import com.vanvov.modules.template.vo.EptTemplateVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletResponse;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.awt.image.BufferedImage;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.util.*;
+import java.io.OutputStream;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -72,7 +79,7 @@ public class EptTemplateController {
                 map.put("resolutionId", t.getResolutionId());
                 map.put("desc", String.format("%s（%d*%d）", t.getDescription().strip(), t.getWidth(), t.getHeight()));
                 List<EptTemplate> template = mTemplate.get(t.getResolutionId());
-                if (template == null || template.size() == 0) {
+                if (template == null || template.isEmpty()) {
                     map.put("options", null);
                 } else {
                     map.put("options", template.stream().map(t1 -> {
@@ -105,17 +112,19 @@ public class EptTemplateController {
     @ApiOperation("导出模版")
     @PreAuthorize("hasAuthority('template:template:export')")
     @GetMapping("/export")
-    public Object export(EptTemplateVo param) {
+    public void export(HttpServletResponse resp, EptTemplateVo param) {
         List<EptTemplateVo> list = iEptTemplateService.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, EptTemplateVo.class, "模版", null);
-            String name = UUID.randomUUID() + "_模版.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
+        try (OutputStream out = resp.getOutputStream()) {
+            Class<EptTemplateVo> tClass = ReflectExcelUtils.reflectField(EptTemplateVo.class);
+            ReflectExcelUtils.makeFieldValue(tClass, list);
+            byte[] bytes = EasyExcelUtils.exportExcel(list, tClass, "Sheet", null);
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
             out.write(bytes);
-            out.close();
-            return name;
+            out.flush();
         } catch (IOException e) {
-            throw new CustomI18nException();
+            throw new CustomI18nException("data.output.error", e);
         }
     }
 

@@ -6,9 +6,11 @@ import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.vanvov.common.converter.CustomLongConverter;
+import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.I18n;
 import com.vanvov.modules.common.annotation.ResourceURL;
+import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import io.swagger.annotations.ApiModel;
@@ -17,6 +19,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.io.Serializable;
+import java.util.Date;
 
 
 /**
@@ -32,9 +35,7 @@ import java.io.Serializable;
 @Data
 @ApiModel("模版视图对象")
 public class EptTemplateVo extends PramsVo implements Serializable {
-
     private static final long serialVersionUID = 1L;
-
     /**
      * 主键
      */
@@ -47,7 +48,9 @@ public class EptTemplateVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("模板名称")
     @FieldExecuteAttr(required = "template.data.input.name.empty")
-    @ExcelProperty("模板名称")
+    @ExcelProperty
+    @I18n("poi.head.template.name")
+    @ColumnWidth(25)
     private String templateName;
 
     /**
@@ -55,15 +58,16 @@ public class EptTemplateVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("价签分辨率")
     @FieldExecuteAttr(required = "template.data.input.size.empty")
-    @ExcelProperty(value = "价签分辨率", converter = CustomLongConverter.class)
+    @ExcelIgnore
     private Long resolutionId;
 
     /**
-     * 价签颜色
+     * 颜色
      */
-    @ApiModelProperty("价签颜色")
+    @ApiModelProperty("颜色")
     @FieldExecuteAttr(required = "template.data.input.color.empty")
-    @ExcelProperty("价签颜色")
+    @ExcelProperty
+    @I18n("poi.head.color")
     private String templateColor;
 
     /**
@@ -78,15 +82,16 @@ public class EptTemplateVo extends PramsVo implements Serializable {
      */
     @ApiModelProperty("模板图片地址")
     @ResourceURL
-    @ExcelProperty("模板图片地址")
-    @ColumnWidth(40)
+    @ExcelProperty
+    @I18n("poi.head.preview.uri")
+    @ColumnWidth(80)
     private String imgSrc;
 
     /**
      * 缩放比例
      */
     @ApiModelProperty("缩放比例")
-    @ExcelProperty("缩放比例")
+    @ExcelIgnore
     private Float scale;
 
     /**
@@ -96,7 +101,32 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     @ExcelIgnore
     private Long deptId;
 
-    @ExcelIgnore
+    /**
+     * 创建时间
+     */
+    @ApiModelProperty("创建时间")
+    @TimeZone
+    @FieldExecuteAttr(value = 3)
+    @ExcelProperty(converter = CustomDateConverter.class)
+    @I18n("poi.head.create.time")
+    @ColumnWidth(25)
+    private Date createTime;
+
+    /**
+     * 更新时间
+     */
+    @ApiModelProperty("更新时间")
+    @TimeZone
+    @FieldExecuteAttr(value = 3)
+    @ExcelProperty(converter = CustomDateConverter.class)
+    @I18n("poi.head.update.time")
+    @ColumnWidth(25)
+    private Date updateTime;
+
+
+    @ExcelProperty
+    @I18n("poi.head.store")
+    @ColumnWidth(20)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String storeName;
 
@@ -105,17 +135,20 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     private EptResolutionVo resolution;
 
     @ApiModelProperty("模板的描述")
-    @ExcelIgnore
+    @ExcelProperty
+    @I18n("poi.head.size")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String resolutionDesc;
 
     @ApiModelProperty("模板的宽度")
-    @ExcelIgnore
+    @ExcelProperty
+    @I18n("poi.head.template.width")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private int resolutionWidth;
 
     @ApiModelProperty("模板的高度")
-    @ExcelIgnore
+    @ExcelProperty
+    @I18n("poi.head.template.height")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private int resolutionHeight;
 
