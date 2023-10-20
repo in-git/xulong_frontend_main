@@ -88,6 +88,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ExcelProperty
     @I18n("poi.head.goods.retailPrice")
     @ContentStyle(dataFormat = 2)
+    @ColumnWidth(20)
     private BigDecimal retailPrice;
 
     /**
@@ -96,6 +97,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @ExcelProperty
     @I18n("poi.head.goods.memberPrice")
+    @ColumnWidth(20)
     @ContentStyle(dataFormat = 2)
     private BigDecimal memberPrice;
 
@@ -106,6 +108,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ExcelProperty
     @I18n("poi.head.goods.salePrice")
     @ContentStyle(dataFormat = 2)
+    @ColumnWidth(20)
     private BigDecimal salePrice;
 
     /**

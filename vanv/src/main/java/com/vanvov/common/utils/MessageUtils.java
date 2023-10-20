@@ -24,7 +24,6 @@ public class MessageUtils {
      */
     public static String message(String code, Object... args) {
         LoginUser loginUser = SpringUtils.getBean(TokenService.class).getLoginUser(ServletUtils.getRequest());
-
         MessageSource source = SpringUtils.getBean(MessageSource.class);
         if (loginUser != null) {
             String lang = Optional.ofNullable(loginUser.getUser().getLang()).orElse("en");

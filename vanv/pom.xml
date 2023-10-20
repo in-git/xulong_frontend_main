@@ -432,6 +432,29 @@
                     <encoding>${project.build.sourceEncoding}</encoding>
                 </configuration>
             </plugin>
+            <plugin>
+                <groupId>com.github.core-lib</groupId>
+                <artifactId>xjar-maven-plugin</artifactId>
+                <version>4.0.2</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>build</goal>
+                        </goals>
+                        <phase>package</phase>
+                        <configuration>
+                            <includes>
+                                <include>com/vanvov/common/**</include>
+                                <include>com/vanvov/modules/**</include>
+                            </includes>
+                            <!-- 目标jar存放目录 -->
+                            <targetDir>${project.build.directory}</targetDir>
+                            <!-- 目标jar名称,也可以用表达式（参考官网） -->
+                            <targetJar>${project.artifactId}-x.jar</targetJar>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
         <resources>
             <resource>
@@ -470,6 +493,10 @@
             <snapshots>
                 <enabled>false</enabled>
             </snapshots>
+        </pluginRepository>
+        <pluginRepository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
         </pluginRepository>
     </pluginRepositories>
 
