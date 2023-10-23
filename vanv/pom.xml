@@ -445,7 +445,12 @@
                         <configuration>
                             <includes>
                                 <include>com/vanvov/common/**</include>
+                                <include>com/vanvov/framework/**</include>
                                 <include>com/vanvov/modules/**</include>
+                                <include>com/vanvov/mqtt/**</include>
+                                <include>com/vanvov/quartz/**</include>
+                                <include>com/vanvov/system/**</include>
+                                <include>*.yml</include>
                             </includes>
                             <!-- 目标jar存放目录 -->
                             <targetDir>${project.build.directory}</targetDir>

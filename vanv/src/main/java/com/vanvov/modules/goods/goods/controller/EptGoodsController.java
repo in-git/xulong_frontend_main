@@ -91,8 +91,7 @@ public class EptGoodsController {
     @ResourceURL
     @PreAuthorize("hasPermission(#baseReq,'goods:goods:list,goods:goods:query')")
     @GetMapping("/list")
-    public Object list(EptGoodsVo param, @RequestParam(name = "queryType", required = false) String rType) {
-        param.getParams().put("queryType", rType);
+    public Object list(EptGoodsVo param) {
         return iEptGoodsService.mListPage(param);
     }
 

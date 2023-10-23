@@ -19,7 +19,6 @@ public class EasyTitleHandler implements SheetWriteHandler {
      * 下拉框值
      */
     private final Map<Integer, String[]> dropDownMap;
-
     /**
      * 多少行有下拉
      */
@@ -55,7 +54,6 @@ public class EasyTitleHandler implements SheetWriteHandler {
                 // 3:表示你开始的行数  3表示 你开始的列数
                 hidden.createRow(i).createCell(0).setCellValue(strings[i]);
             }
-
             Name category1Name = workbook.createName();
             category1Name.setNameName(hiddenName);
             //4 A1:A代表隐藏域创建第N列createCell(N)时。以A1列开始A行数据获取下拉数组
@@ -65,6 +63,10 @@ public class EasyTitleHandler implements SheetWriteHandler {
             DataValidation validation = helper.createValidation(constraint, cellRangeAddressList);
             writeSheetHolder.getSheet().addValidationData(validation);
         });
+        //5 隐藏下拉项
+        for (int i = 0; i < dropDownMap.values().size(); i++) {
+            workbook.setSheetHidden(i + 1, true);
+        }
     }
 }
 

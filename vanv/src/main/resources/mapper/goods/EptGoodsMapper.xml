@@ -51,20 +51,22 @@
                 and (goods_name like concat('%', #{ew.keyword},'%') or bar_code like concat('%', #{ew.keyword},'%') or
                 department like concat('%', #{ew.keyword},'%') or category like concat('%', #{ew.keyword},'%'))
             </if>
-            <if test="ew.deptId != 0">
-                and dept_id in (select id from ept_store where id = #{ew.deptId} or parent_id = #{ew.deptId})
+            <if test="ew.deptId != null">
+                <choose>
+                    <when test="ew.params.scope != null and ew.params.scope.contains('0'.toString())">
+                        and dept_id = #{ew.deptId}
+                    </when>
+                    <when test="ew.params.scope != null and ew.params.scope.contains('1'.toString())">
+                        and dept_id in (select id from ept_store where parent_id = #{ew.deptId})
+                    </when>
+                    <otherwise>
+                        and dept_id in (select id from ept_store where id = #{ew.deptId} or parent_id = #{ew.deptId})
+                    </otherwise>
+                </choose>
             </if>
             <if test="ew.params.modify_time != null">
                 and (IFNULL(update_time,create_time) &gt;= #{ew.params.modify_time})
             </if>
-            <!--<choose>
-                <when test="ew.deptId == null">
-                    and dept_id = 0
-                </when>
-                <otherwise>
-                    and dept_id = #{ew.deptId}
-                </otherwise>
-            </choose>-->
         </where>
         <if test="ew.orderByColumn!=null">
             order by ${ew.orderByColumn}

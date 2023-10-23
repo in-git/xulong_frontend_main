@@ -120,7 +120,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         iModuleService.writeCacheTemplate(id, template.getTemplateData());
         // 是否触发渲染
         if (!Boolean.TRUE.equals(immediately)) {
-            log.info("{} 无需即可渲染", canvas.getName());
+            log.info("{} 无需即刻渲染", canvas.getName());
             return template;
         }
         iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.TEMPLATE_UPDATE), EptPriceTag::getTemplateId, id);

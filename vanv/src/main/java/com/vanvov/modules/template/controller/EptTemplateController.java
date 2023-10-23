@@ -70,8 +70,8 @@ public class EptTemplateController {
      */
     @PreAuthorize("hasPermission(#baseReq,'template:template:list,template:template:query')")
     @GetMapping("/query")
-    public Object query(EptTemplateVo param, @RequestParam(name = "queryType", required = false) String rType) {
-        if ("0".equals(rType)) {
+    public Object query(EptTemplateVo param) {
+        if ("0".equals(param.getParams().get("queryType"))) {
             Map<Long, List<EptTemplate>> mTemplate = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getResolutionId).eq(EptTemplate::getDeptId, SecurityUtils.getDeptId()).list().stream().collect(Collectors.groupingBy(EptTemplate::getResolutionId));
 
             return iEptResolutionService.lambdaQuery().select(EptResolution::getResolutionId, EptResolution::getWidth, EptResolution::getHeight, EptResolution::getDescription).list().stream().map(t -> {

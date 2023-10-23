@@ -44,10 +44,24 @@ public class PramsVo {
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String isAsc;
-
+    /**
+     * 关键词
+     */
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String keyword;
+    /**
+     * 查询数据范围
+     */
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private String scope;
+    /**
+     * 查询参数模式
+     */
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private String queryType;
 
     /**
      * 请求参数
@@ -62,5 +76,11 @@ public class PramsVo {
 
     public Integer getPageNum() {
         return pageNum == null ? 1 : pageNum;
+    }
+
+    public Map<String, Object> getParams() {
+        params.put("scope", scope);
+        params.put("queryType", queryType);
+        return params;
     }
 }

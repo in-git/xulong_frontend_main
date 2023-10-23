@@ -46,17 +46,19 @@
             <if test="ew.templateColor != null  and ew.templateColor != ''">
                 and template_color = #{ew.templateColor}
             </if>
-            <if test="ew.deptId != 0">
-                and dept_id in (select id from ept_store where id = #{ew.deptId} or parent_id = #{ew.deptId})
+            <if test="ew.deptId != null">
+                <choose>
+                    <when test="ew.params.scope != null and ew.params.scope.contains('0'.toString())">
+                        and dept_id = #{ew.deptId}
+                    </when>
+                    <when test="ew.params.scope != null and ew.params.scope.contains('1'.toString())">
+                        and dept_id in (select id from ept_store where parent_id = #{ew.deptId})
+                    </when>
+                    <otherwise>
+                        and dept_id in (select id from ept_store where id = #{ew.deptId} or parent_id = #{ew.deptId})
+                    </otherwise>
+                </choose>
             </if>
-            <!--<choose>
-                <when test="ew.deptId == null">
-                    and dept_id = 0
-                </when>
-                <otherwise>
-                    and dept_id = #{ew.deptId}
-                </otherwise>
-            </choose>-->
         </where>
         <if test="ew.orderByColumn!=null">
             order by ${ew.orderByColumn}

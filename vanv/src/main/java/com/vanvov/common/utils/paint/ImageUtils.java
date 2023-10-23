@@ -399,9 +399,13 @@ public final class ImageUtils {
                         String cents = matcher.group();
                         matcher = Pattern.compile(".*\\d+\\.").matcher(text);
                         if (matcher.find()) {
-                            Font tFont = Font.getFont(font.getFontName(), font);
                             float pFontSize = properties.getFontSize();
+                            Font tFont = Font.getFont(font.getFontName(), font);
                             tFont = tFont.deriveFont(fontStyle, pFontSize < 1.0f ? fontSize * pFontSize : pFontSize);
+                            Map tAttr = tFont.getAttributes();
+                            tAttr.put(TextAttribute.UNDERLINE, -1);
+                            tAttr.put(TextAttribute.STRIKETHROUGH, -1);
+                            tFont = tFont.deriveFont(tAttr);
                             // 横轴偏移量(小数左侧文本宽度)
                             int offsetX = metrics.stringWidth(matcher.group());
                             // 纵轴偏移量，默认上
