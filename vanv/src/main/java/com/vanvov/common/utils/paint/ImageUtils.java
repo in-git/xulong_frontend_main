@@ -428,7 +428,7 @@ public final class ImageUtils {
                             // 替换小数部分替换成2个空格
                             String regex = "(?<=\\d{1,10}\\.)\\d{2}";
                             text = text.replaceAll(regex, "  ");
-                            if (properties.isIncludeDecimal()) {
+                            if (!properties.isIncludeDecimal()) {
                                 offsetX = offsetX - jMetrics.stringWidth(".");
                                 // 移除小数点
                                 text = text.replaceAll("(?<=\\d{1,10})\\.", " ");

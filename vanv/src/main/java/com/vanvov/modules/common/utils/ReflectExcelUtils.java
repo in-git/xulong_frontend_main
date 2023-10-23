@@ -4,6 +4,7 @@ import com.alibaba.excel.annotation.ExcelProperty;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.modules.common.annotation.EasyTag;
 import com.vanvov.modules.common.annotation.I18n;
 import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.TimeZone;
@@ -53,12 +54,15 @@ public final class ReflectExcelUtils {
 
         List<Field> resource = new ArrayList<>();
         List<Field> timezone = new ArrayList<>();
+        List<Field> transform = new ArrayList<>();
 
         for (Field field : tClass.getDeclaredFields()) {
             if (field.isAnnotationPresent(ResourceURL.class)) {
                 resource.add(field);
             } else if (field.isAnnotationPresent(TimeZone.class)) {
                 timezone.add(field);
+            } else if (field.isAnnotationPresent(EasyTag.class)) {
+                transform.add(field);
             }
         }
         for (T t : list) {
@@ -78,6 +82,32 @@ public final class ReflectExcelUtils {
                 LocalDateTime dateTime = DateTimeUtils.dateToDateTime((Date) field.get(t));
                 LocalDateTime time = DateTimeUtils.browseTime(dateTime, zoneId);
                 field.set(t, DateTimeUtils.dateTimeToDate(time));
+            }
+            for (Field field : transform) {
+                field.setAccessible(true);
+                Object value = field.get(t);
+                if (null == value) continue;
+                String tValue = field.getAnnotation(EasyTag.class).value();
+                if ("soc".equals(tValue)) {
+                    int soc = ((Integer) value) > 2500 ? (int) ((((Integer) value) - 2500) / (float) (3200 - 2500) * 100) : (((Integer) value) > 100 ? 100 : ((Integer) value));
+                    field.set(t, Math.min(soc, 100));
+                } else if ("color".equals(tValue)) {
+                    if ("黑白".equals(value)) {
+                        field.set(t, MessageUtils.message("poi.transform.bw"));
+                    } else if ("黑白红".equals(value)) {
+                        field.set(t, MessageUtils.message("poi.transform.bwr"));
+                    } else if ("黑白黄".equals(value)) {
+                        field.set(t, MessageUtils.message("poi.transform.bwy"));
+                    } else if ("黑白红黄".equals(value)) {
+                        field.set(t, MessageUtils.message("poi.transform.bwry"));
+                    }
+                } else if ("mode".equals(tValue)) {
+                    if ("0".equals(value)) {
+                        field.set(t, MessageUtils.message("poi.transform.auto"));
+                    } else if ("1".equals(value)) {
+                        field.set(t, MessageUtils.message("poi.transform.manual"));
+                    }
+                }
             }
         }
     }

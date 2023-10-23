@@ -9,10 +9,7 @@ import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
-import com.vanvov.modules.common.annotation.FieldExecuteAttr;
-import com.vanvov.modules.common.annotation.I18n;
-import com.vanvov.modules.common.annotation.ResourceURL;
-import com.vanvov.modules.common.annotation.TimeZone;
+import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import com.vanvov.modules.station.vo.EptStationVo;
@@ -98,6 +95,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ExcelProperty
     @I18n("poi.head.color")
+    @EasyTag(value = "color")
     private String tagColor;
 
     /**
@@ -112,6 +110,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ExcelProperty
     @I18n("poi.head.tag.bind.mode")
+    @EasyTag(value = "mode")
     @ColumnWidth(25)
     private String bindMode;
 
@@ -183,6 +182,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(value = 1)
     @ExcelProperty
     @I18n("poi.head.tag.soc")
+    @EasyTag(value = "soc")
     @ColumnWidth(20)
     @ContentStyle(dataFormat = 2)
     private Integer soc;

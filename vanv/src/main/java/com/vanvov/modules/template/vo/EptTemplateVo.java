@@ -7,10 +7,7 @@ import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
-import com.vanvov.modules.common.annotation.FieldExecuteAttr;
-import com.vanvov.modules.common.annotation.I18n;
-import com.vanvov.modules.common.annotation.ResourceURL;
-import com.vanvov.modules.common.annotation.TimeZone;
+import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import io.swagger.annotations.ApiModel;
@@ -68,6 +65,7 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(required = "template.data.input.color.empty")
     @ExcelProperty
     @I18n("poi.head.color")
+    @EasyTag(value = "color")
     private String templateColor;
 
     /**

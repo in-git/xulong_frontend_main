@@ -276,11 +276,13 @@ public class ModuleServiceImpl implements IModuleService {
                     String text = attribute.getText();
                     if (StrUtils.isFloat(value)) {
                         EptProperties properties = attribute.getSuffix();
+                        boolean cents = true;
                         // 不显示小数部分
                         if (properties != null && !properties.isHasDecimal()) {
                             Matcher matcher = Pattern.compile("^\\d+(\\.\\d+)$").matcher(value);
                             if (matcher.matches()) {
                                 value = value.split("\\.")[0];
+                                cents = false;
                             }
                         }
                         if ("true".equals(attribute.getArabic())) {
@@ -288,7 +290,7 @@ public class ModuleServiceImpl implements IModuleService {
                             value = builder.toString();
                         } else if ("true".equals(attribute.getFormat())) {
                             StringBuilder builder = new StringBuilder(value);
-                            int index = Math.max(builder.indexOf(".") - 3, (value.length() > 3 ? builder.length() - 1 : 0));
+                            int index = (cents ? builder.indexOf(".") : builder.length()) - 3;
                             for (int i = index; i > 0; i -= 3) {
                                 builder.insert(i, ",");
                             }
