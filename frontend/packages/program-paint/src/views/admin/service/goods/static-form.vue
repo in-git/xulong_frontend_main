@@ -114,7 +114,7 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { form, categoryData } from "./form";
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import { getToken } from "@/store/modules/user/utils";
 import { updateFile } from "@/api/service/utils";
 import { useUploadFile } from "@/utils/file";
@@ -122,7 +122,7 @@ import { useUploadFile } from "@/utils/file";
 import { useEventBus } from "@vueuse/core";
 import { addGoods, listGoods, updateGoods } from "@/api/service/goods/goods";
 import { getResult } from "@/utils/form";
-import { categoryOption } from "./category";
+import { categoryList, categoryOption } from "./category";
 import { queryCategory } from "@/api/service/goods/category";
 import { onMounted } from "vue";
 import { GoodsCategory } from '@/api/service/goods/types';
@@ -215,6 +215,10 @@ const uploadImage = async () => {
   const result = await updateFile(file, uploadConfig.value.host);
   form.value.goodsPhoto = result.data.data;
 };
+
+watch(categoryList,()=>{
+  getCategorys()
+})
 </script>
 
 <style lang="scss" scoped>

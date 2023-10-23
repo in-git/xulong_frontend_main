@@ -40,8 +40,8 @@
           </template>
         </a-popover>
         <div class="relative">
-          <a-dropdown-button size="mini">
-            <div @click="showCategory = true" class="text-12">分类</div>
+          <a-dropdown-button size="mini" @click="showCategory = true">
+            <div  class="text-12">分类</div>
 
             <template #icon>
               <icon-down />

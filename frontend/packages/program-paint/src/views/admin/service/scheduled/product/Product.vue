@@ -3,13 +3,17 @@
     <a-card class="w-100">
       <div class="text-16 px-12 flex justify-between align-center">
         <span>{{ t["选择商品"] }}</span>
-        <a-input-search
+        <div class="flex">
+          <a-select size="mini"  style="width: 100px" :options="categoryList">
+          </a-select>
+          <a-input-search
           style="width: 200px"
-          size="mini"
-          v-model="goodsQuery.goodsName"
-          @search="search"
-          @keydown.enter="search"
-        ></a-input-search>
+            size="mini"
+            v-model="goodsQuery.goodsName"
+            @search="search"
+            @keydown.enter="search"
+          ></a-input-search>
+        </div>
       </div>
     </a-card>
 
@@ -58,7 +62,10 @@ import { form, goodsList, productKeys } from "../index";
 import { setStep } from "../step";
 import { templateQuery } from "@/api/service/template/template";
 import { statisticsList, templateList } from "../template/data";
+import { listCategory } from "@/api/service/goods/category";
+import { SelectOptionData } from '@arco-design/web-vue';
 
+const categoryList = ref<SelectOptionData[]>([]);
 const t = translate("定时任务");
 
 const goodsQuery = ref({
@@ -68,6 +75,21 @@ const goodsQuery = ref({
   goodsName: "",
   queryType: 0,
 });
+
+const getCategory = async () => {
+  if (categoryList.value.length === 0) {
+    const data = await listCategory({
+      orderByColumn: "create_time",
+      isAsc: "desc",
+    });
+    categoryList.value = data.rows.map((e) => {
+      return {
+        label: e.categoryName,
+        value: e.categoryName,
+      };
+    });
+  }
+};
 
 const getTemplateList = async () => {
   templateList.value = [];
@@ -87,6 +109,7 @@ const getTemplateList = async () => {
 };
 onMounted(() => {
   getTemplateList();
+  getCategory();
 });
 /* to next step */
 const nexStep = () => {

@@ -1,5 +1,5 @@
 <template>
-  <div class="category flex flex-col gr-4" v-if="showCategory">
+  <div class="category flex flex-col gr-4" v-if="showCategory" ref="target">
     <div class="flex justify-between align-center">
       <div>分类列表</div>
       <div class="cursor-pointer">
@@ -22,7 +22,7 @@
               @click="newItem"
               class="mt-8 w-100"
               type="primary"
-              >
+            >
               确定
             </a-button>
           </div>
@@ -71,11 +71,13 @@ import {
 import { onMounted } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { GoodsCategory } from "@/api/service/goods/types";
-import { getResult } from "@/utils/form";
+import { onClickOutside } from "@vueuse/core";
+import { Message } from "@arco-design/web-vue";
 const categoryName = ref<string>("");
+const target = ref();
 const popover = ref();
 const query = ref({
-  pageSize: 30,
+  pageSize: 10,
   total: 0,
   current: 1,
 });
@@ -94,8 +96,14 @@ const getList = async () => {
   });
 };
 const deleteItem = async (item: GoodsCategory) => {
-  const result = await deleteCategory([item.categoryId]);
-  getResult(result, getList, categoryList.value);
+  const { msg, code } = await deleteCategory([item.categoryId]);
+  console.log(msg);
+  if (code == 200) {
+    Message.success(msg);
+  } else {
+    Message.warning(msg);
+  }
+  getList();
 };
 
 const pageChange = (index: number) => {
@@ -110,8 +118,15 @@ const newItem = async () => {
   await addCategory({
     categoryName: categoryName.value,
   });
+  categoryName.value = "";
   getList();
 };
+onClickOutside(target, (e) => {
+  const target = e.target as HTMLElement;
+  if (!target.closest(".arco-trigger-popup")) {
+    showCategory.value = false;
+  }
+});
 </script>
 
 <style lang="scss" scoped>
