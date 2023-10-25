@@ -1,7 +1,7 @@
 <template>
   <div class="category flex flex-col gr-4" v-if="showCategory" ref="target">
     <div class="flex justify-between align-center">
-      <div>分类列表</div>
+      <div>{{ t['分类列表'] }}</div>
       <div class="cursor-pointer">
         <IconClose @click="showCategory = false"></IconClose>
       </div>
@@ -9,7 +9,7 @@
 
     <div class="toolbar">
       <a-popover position="bl" trigger="click" v-model:popup-visible="popover">
-        <a-button size="mini">新增 <IconPlus /></a-button>
+        <a-button size="mini">   {{ tc['新增'] }} <IconPlus /></a-button>
         <template #content>
           <a-input
             size="mini"
@@ -23,7 +23,7 @@
               class="mt-8 w-100"
               type="primary"
             >
-              确定
+              {{ tc['确定'] }}
             </a-button>
           </div>
         </template>
@@ -73,6 +73,11 @@ import InDelete from "../../components/InDelete.vue";
 import { GoodsCategory } from "@/api/service/goods/types";
 import { onClickOutside } from "@vueuse/core";
 import { Message } from "@arco-design/web-vue";
+import translate from '@/hook/useTranslate';
+
+
+const t = translate("商品信息");
+const tc = translate("公共模块");
 const categoryName = ref<string>("");
 const target = ref();
 const popover = ref();

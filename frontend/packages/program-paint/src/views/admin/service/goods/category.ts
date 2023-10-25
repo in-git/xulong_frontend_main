@@ -1,20 +1,20 @@
 import { ref } from 'vue';
 import { TableColumnData } from '@arco-design/web-vue/es/table/interface';
 import { GoodsCategory } from '@/api/service/goods/types';
-import { listCategory } from '@/api/service/goods/category';
+import translate from '@/hook/useTranslate';
 export const showCategory = ref(false)
 export const categoryList = ref<GoodsCategory[]>([]);
-
-
+const t = translate("商品信息");
+const tc = translate("公共模块");
 
 export const columns: TableColumnData[] = [
     {
-        title: "分类名",
+        title: t.value["分类"],
         dataIndex: "categoryName",
         align: 'center'
     },
     {
-        title: "操作",
+        title: tc.value["操作"] ,
         dataIndex: "actions",
         slotName: 'actions',
         align: 'center'

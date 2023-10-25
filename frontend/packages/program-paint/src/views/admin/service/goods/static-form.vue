@@ -208,7 +208,7 @@ const uploadConfig = ref({
 });
 
 const t = translate("商品信息");
-const tc = translate("公共模块");
+
 
 const uploadImage = async () => {
   const file = await useUploadFile("image/*");

@@ -41,7 +41,7 @@
         </a-popover>
         <div class="relative">
           <a-dropdown-button size="mini" @click="showCategory = true">
-            <div  class="text-12">分类</div>
+            <div  class="text-12">{{ t['分类'] }}</div>
 
             <template #icon>
               <icon-down />
@@ -61,7 +61,7 @@
                   status="danger"
                   @click="resetQuery"
                 >
-                  清空条件
+                  {{ t['清空'] }}
                 </a-button>
               </div>
             </template>
