@@ -76,7 +76,8 @@
       <a-form-item field="department" :label="t['部门']">
         <a-input allow-clear v-model="form.department" show-word-limit />
       </a-form-item>
-      <a-form-item field="category" label="分类">
+      <a-form-item field="category" :label="t['分类']">
+
         <a-select v-model="form.category" :options="categorys">
         </a-select>
       </a-form-item>

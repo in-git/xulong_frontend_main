@@ -73,7 +73,6 @@ const route = useRoute();
 const router = useRouter();
 const collapsed = ref(true);
 
-
 /**
  * 注释: 初始化语言
  *
@@ -98,11 +97,10 @@ const getPageSetting = async () => {
   document.title = title || "ESL";
 };
 
-onMounted(() => {
-  initLang();
+onMounted(async () => {
+  await initLang();
   getPageSetting();
 });
-
 </script>
 <style scoped lang="scss">
 .main-layout {
