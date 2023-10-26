@@ -4,7 +4,7 @@
       <div class="input">
         <input
           type="text"
-          placeholder="请输入模板名称"
+         :placeholder="t['请输入模板名称']"
           v-model="stageConfig.name"
           ref="input"
         />

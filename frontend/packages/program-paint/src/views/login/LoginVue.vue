@@ -106,10 +106,7 @@ const isProduction = import.meta.env.VITE_APP_MODE === "development";
  * */
 const gotoHome = () => {
   router.push({
-    path: "/home",
-    query: {
-      module: "home",
-    },
+    path: "/home"
   });
 };
 

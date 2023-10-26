@@ -74,17 +74,22 @@ const useKeys = ref<string[]>([]);
 const menuList = ref([] as Array<any>);
 
 onMounted(() => {
-  getRouters().then((res) => {
-    if (!res) {
-      deleteUserInfo();
-      router.push("/");
-      localStorage.setItem("lang", "");
-      return;
-    }
-    if (res.code === 200) {
-      menuList.value = res.data;
-    }
-  });
+  getRouters()
+    .then((res) => {
+      // if (!res) {
+      //   deleteUserInfo();
+      //   router.push("/");
+      //   localStorage.setItem("lang", "");
+      //   return;
+      // }
+      if (res.code === 200) {
+        menuList.value = res.data;
+      }
+    })
+    .catch((e) => {
+      // window.location.href = "/";
+      // alert()
+    });
 });
 
 const onClickMenuItem = async (item: navItem) => {
@@ -105,7 +110,7 @@ const getIcon = (icon: string) => {
 watch(
   router.currentRoute,
   () => {
-    useKeys.value=[]
+    useKeys.value = [];
     useKeys.value.push(router.currentRoute.value.name?.toString() || "");
   },
   {

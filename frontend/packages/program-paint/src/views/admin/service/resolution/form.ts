@@ -1,19 +1,23 @@
+import { IResolution } from '@/api/service/resolution/resolution';
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
 const t = translate("尺寸管理");
-const formData = {
-  show: false,
+export const showModal = ref(false)
+const formData:IResolution = {
   resolutionId: "",
-  width: undefined,
-  height: undefined,
-  description: undefined,
+  width: 0,
+  height: 0,
   dpi: 300,
-  mode: "0",
+  mode: '0',
   scale: 1,
   toRotate: 1,
+  description:'',
   code: "",
+  color:'黑白红'
 };
-export const formModal = ref(formData);
+export const formModal = ref({
+  ...formData
+});
 export const resetForm = () => {
   formModal.value = { ...formData };
 };

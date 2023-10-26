@@ -34,6 +34,16 @@
           {{ filterBoolean(record.toRotate == "1", t["否"], t["是"]) }}
         </a-tag>
       </template>
+      <template #color="{ record }">
+        <a-tag>
+          {{ deviceColorList[record.color].title }}
+        </a-tag>
+      </template>
+      <template #mode="{ record }">
+        <a-tag>
+          {{ modeOptions[record.mode].label }}
+        </a-tag>
+      </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
           <a-button size="mini" @click="editItem(record)">
@@ -46,7 +56,7 @@
       </template>
     </a-table>
     <a-modal
-      v-model:visible="formModal.show"
+      v-model:visible="showModal"
       :title="t['操作']"
       :footer="false"
     >
@@ -75,10 +85,7 @@
             </a-form-item>
           </a-col>
           <a-col :span="12">
-            <a-form-item
-              field="code"
-              :label="t['Code']"
-            >
+            <a-form-item field="code" :label="t['Code']">
               <a-input
                 :max-length="2"
                 :max="2000"
@@ -95,6 +102,32 @@
               label="DPI"
             >
               <a-input-number v-model="formModal.dpi" :min="50" />
+            </a-form-item>
+          </a-col>
+          <a-col :span="12">
+            <a-form-item
+              field="color"
+              :rules="{ required: true, message: tc['校验失败'] }"
+              label="颜色"
+            >
+              <a-select
+                v-model="formModal.color"
+                :options="deviceColorList"
+                :min="50"
+              />
+            </a-form-item>
+          </a-col>
+          <a-col :span="12">
+            <a-form-item
+              field="color"
+              :rules="{ required: true, message: tc['校验失败'] }"
+              label="设备"
+            >
+              <a-select
+                v-model="formModal.mode"
+                :options="modeOptions"
+                :min="50"
+              />
             </a-form-item>
           </a-col>
 
@@ -129,9 +162,7 @@
             <a-form-item field="description" :label="t['描述']">
               <a-textarea
                 v-model="formModal.description"
-                :max="40"
-                :min="0.5"
-                :step="0.1"
+                :max-length="40"
               ></a-textarea>
             </a-form-item>
           </a-col>
@@ -162,9 +193,10 @@ import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import columns from "./columns";
 import { getResult } from "@/utils/form";
-import { formModal, resetForm, rotateOptions } from "./form";
+import { formModal, resetForm, rotateOptions,showModal } from "./form";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { filterBoolean } from "@/utils/utils";
+import { deviceColorList } from "@/data/system/selection";
 const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
 const t = translate("尺寸管理");
 const tc = translate("公共模块");
@@ -191,6 +223,16 @@ function getList() {
     });
 }
 
+const modeOptions = [
+  {
+    label: "单色",
+    value: 0,
+  },
+  {
+    label: "全彩",
+    value: 1,
+  },
+];
 onMounted(() => {
   getList();
 });
@@ -230,7 +272,7 @@ const pageSizeChange = (size: number) => {
  * */
 const newItem = () => {
   resetForm();
-  formModal.value.show = true;
+  showModal.value = true;
 };
 
 /**
@@ -239,6 +281,6 @@ const newItem = () => {
  * */
 const editItem = (item: any) => {
   formModal.value = item;
-  formModal.value.show = true;
+  showModal.value = true;
 };
 </script>

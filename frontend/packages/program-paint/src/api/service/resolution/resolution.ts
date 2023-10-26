@@ -6,11 +6,13 @@ export interface IResolution {
   resolutionId: string;
   width: number;
   height: number;
-  description: string;
+  description: any;
   dpi: number;
   scale: number;
   code: string;
   toRotate: number;
+  mode:string;
+  color:string
 }
 export function listResolution(
   query?: IQueryParams
@@ -37,7 +39,7 @@ export function addResolution(data: Resolution) {
   });
 }
 // 修改resolution
-export function updateResolution(data: Resolution) {
+export function updateResolution(data:Resolution) {
   return http.request({
     url: "/resolution/resolution",
     method: "put",
