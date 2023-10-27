@@ -65,7 +65,7 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(required = "template.data.input.color.empty")
     @ExcelProperty
     @I18n("poi.head.color")
-    @EasyTag(value = "color")
+    @EasyRewrite(value = "color")
     private String templateColor;
 
     /**

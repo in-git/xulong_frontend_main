@@ -12,4 +12,15 @@ import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
  */
 public interface IEptSendQueueService extends ICommonService<EptSendQueue, EptSendQueueVo> {
 
+    /**
+     * 根据选中ID补发
+     */
+    int reissue(Long... queueId);
+
+    /**
+     * N分钟以内补发
+     *
+     * @param time 分钟
+     */
+    int reissue(Integer time);
 }

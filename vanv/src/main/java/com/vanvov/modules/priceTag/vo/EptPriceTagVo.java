@@ -49,6 +49,8 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 价签code
      */
     @Pattern(regexp = "^(([0-9]{16})|([0-9]{18}))$", message = "tag.code.invalid")
+    @TagXlsBind
+    @TagXls(1)
     @ExcelProperty
     @I18n("poi.head.tag.code")
     @ColumnWidth(20)
@@ -95,7 +97,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ExcelProperty
     @I18n("poi.head.color")
-    @EasyTag(value = "color")
+    @EasyRewrite(value = "color")
     private String tagColor;
 
     /**
@@ -110,7 +112,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @ExcelProperty
     @I18n("poi.head.tag.bind.mode")
-    @EasyTag(value = "mode")
+    @EasyRewrite(value = "mode")
     @ColumnWidth(25)
     private String bindMode;
 
@@ -182,7 +184,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(value = 1)
     @ExcelProperty
     @I18n("poi.head.tag.soc")
-    @EasyTag(value = "soc")
+    @EasyRewrite(value = "soc")
     @ColumnWidth(20)
     @ContentStyle(dataFormat = 2)
     private Integer soc;
@@ -280,6 +282,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String stationName;
 
+    @TagXls
     @ExcelProperty
     @I18n("poi.head.station.num")
     @ColumnWidth(15)
@@ -292,12 +295,20 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String goodsName;
 
+    @ExcelIgnore
+    @TagXlsBind(2)
+    @I18n("poi.head.goods.barcode")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String barcode;
+
+    @TagXlsBind(1)
     @ExcelProperty
     @I18n("poi.head.template.name")
     @ColumnWidth(20)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String templateName;
 
+    @TagXls(2)
     @ExcelProperty
     @I18n("poi.head.size")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
@@ -314,16 +325,16 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     private int resolutionHeight;
 
     public String getStationName() {
-        return stationVo == null ? null : stationVo.getStationName();
+        return stationName == null ? (stationVo == null ? null : stationVo.getStationName()) : stationName;
     }
 
     public String getStationNum() {
-        return stationVo == null ? null : stationVo.getStationNum();
+        return stationNum == null ? stationVo == null ? null : stationVo.getStationNum() : stationNum;
     }
 
 
     public String getResolutionDesc() {
-        return resolution == null ? "" : resolution.getDescription();
+        return resolutionDesc == null ? resolution == null ? "" : resolution.getDescription() : resolutionDesc;
     }
 
     public int getResolutionWidth() {

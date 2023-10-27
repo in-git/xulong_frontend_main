@@ -65,8 +65,9 @@ public class EasyTitleHandler implements SheetWriteHandler {
         });
         //5 隐藏下拉项
         for (int i = 0; i < dropDownMap.values().size(); i++) {
+            String[] strings = dropDownMap.get(i);
+            if (strings == null || strings.length == 0) continue;
             workbook.setSheetHidden(i + 1, true);
         }
     }
 }
-

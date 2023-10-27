@@ -3,9 +3,22 @@ package com.vanvov.modules.common.utils;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.common.utils.reflect.ReflectUtils;
+import com.vanvov.modules.common.annotation.I18n;
+import com.vanvov.modules.common.domain.EasyI18nColumn;
+import lombok.SneakyThrows;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.Serializable;
-import java.util.Arrays;
+import java.lang.annotation.Annotation;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.*;
+import java.util.function.BiConsumer;
+import java.util.stream.Collectors;
 
 /**
  * @author HuangYongLang
@@ -44,4 +57,63 @@ public class RefUtils {
         wrapper.set(column, to).eq(serializable.length == 1, where, serializable[0]).in(serializable.length > 1, where, Arrays.asList(serializable));
         return service.update(wrapper);
     }
+
+    /**
+     * 字段列表
+     */
+    @SneakyThrows
+    public static <T> List<EasyI18nColumn> refColumns(Class<T> tClass, Class<? extends Annotation> anno) {
+        List<EasyI18nColumn> columns = new ArrayList<>();
+        Method method = anno.getDeclaredMethod("value");
+        for (Field field : tClass.getDeclaredFields()) {
+            if (field.isAnnotationPresent(anno)) {
+                field.setAccessible(true);
+                String value = field.getAnnotation(I18n.class).value();
+                Annotation annotation = field.getAnnotation(anno);
+                columns.add(new EasyI18nColumn((int) method.invoke(annotation), value, field.getName()));
+            }
+        }
+        return columns;
+    }
+
+    public static <T> List<List<String>> refColumnsList(Class<T> tClass, Class<? extends Annotation> aclass, @NotNull final Locale locale) {
+        List<EasyI18nColumn> columns = refColumns(tClass, aclass);
+        if (columns.isEmpty()) return new ArrayList<>();
+        return columns.stream().sorted(Comparator.comparingInt(EasyI18nColumn::getSort)).map(t -> List.of(MessageUtils.message(locale, t.getI18n()))).collect(Collectors.toList());
+    }
+
+    /**
+     * Excel表数据转实体
+     */
+    @SneakyThrows
+    public static <T> List<T> refExcel2Object(Class<T> tClass, Class<? extends Annotation> aclass, byte[] bytes, Locale locale, BiConsumer<T, Map<String, String>> func) {
+        List<Map<String, String>> mList = EasyExcelUtils.parseExcel(bytes);
+        if (mList.isEmpty()) {
+            throw new CustomI18nException("poi.read.invalid");
+        }
+        Map<String, String> map = refColumns(tClass, aclass).stream().collect(Collectors.toMap(t -> MessageUtils.message(t.getI18n(), locale), EasyI18nColumn::getName));
+        return mList.stream().map(t -> {
+            T vo = null;
+            try {
+                vo = tClass.getDeclaredConstructor().newInstance();
+            } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
+                     NoSuchMethodException ignored) {
+            }
+            for (Map.Entry<String, String> entry : t.entrySet()) {
+                String key = entry.getKey();
+                if (map.containsKey(key)) {
+                    String name = map.get(key);
+                    name = "set" + name.substring(0, 1).toUpperCase() + name.substring(1);
+                    ReflectUtils.invokeMethodByName(vo, name, new Object[]{entry.getValue()});
+                }
+            }
+            if (func != null) func.accept(vo, t);
+            return vo;
+        }).collect(Collectors.toList());
+    }
+
+    public static <T, E> List<T> refExcel2Object(Class<T> tClass, Class<? extends Annotation> aclass, byte[] bytes, Locale locale) {
+        return refExcel2Object(tClass, aclass, bytes, locale, null);
+    }
+
 }

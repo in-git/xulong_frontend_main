@@ -4,10 +4,13 @@ import com.alibaba.excel.annotation.ExcelProperty;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
-import com.vanvov.modules.common.annotation.EasyTag;
+import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.framework.web.service.TokenService;
+import com.vanvov.modules.common.annotation.EasyRewrite;
 import com.vanvov.modules.common.annotation.I18n;
 import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.TimeZone;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import lombok.SneakyThrows;
 
 import java.lang.reflect.Field;
@@ -27,6 +30,7 @@ import java.util.*;
 public final class ReflectExcelUtils {
     @SneakyThrows
     public static <T> Class<T> reflectField(Class<T> tClass) {
+        final Locale locale = SpringUtils.getBean(TokenService.class).getBrowseLocale();
         for (Field field : tClass.getDeclaredFields()) {
             if (field.isAnnotationPresent(ExcelProperty.class) && field.isAnnotationPresent(I18n.class)) {
                 ExcelProperty property = field.getAnnotation(ExcelProperty.class);
@@ -38,7 +42,7 @@ public final class ReflectExcelUtils {
                 I18n i18n = field.getAnnotation(I18n.class);
                 // 获取实例的属性map
                 Map<String, Object> memberValues = (Map<String, Object>) f.get(invocationHandler);
-                memberValues.put("value", new String[]{MessageUtils.message(i18n.value())});
+                memberValues.put("value", new String[]{MessageUtils.message(locale, i18n.value())});
             }
         }
         return tClass;
@@ -61,10 +65,12 @@ public final class ReflectExcelUtils {
                 resource.add(field);
             } else if (field.isAnnotationPresent(TimeZone.class)) {
                 timezone.add(field);
-            } else if (field.isAnnotationPresent(EasyTag.class)) {
+            } else if (field.isAnnotationPresent(EasyRewrite.class)) {
                 transform.add(field);
             }
         }
+
+        final Locale locale = SpringUtils.getBean(TokenService.class).getBrowseLocale();
         for (T t : list) {
             for (Field field : resource) {
                 field.setAccessible(true);
@@ -87,25 +93,25 @@ public final class ReflectExcelUtils {
                 field.setAccessible(true);
                 Object value = field.get(t);
                 if (null == value) continue;
-                String tValue = field.getAnnotation(EasyTag.class).value();
+                String tValue = field.getAnnotation(EasyRewrite.class).value();
                 if ("soc".equals(tValue)) {
-                    int soc = ((Integer) value) > 2500 ? (int) ((((Integer) value) - 2500) / (float) (3200 - 2500) * 100) : (((Integer) value) > 100 ? 100 : ((Integer) value));
-                    field.set(t, Math.min(soc, 100));
+                    IEptPriceTagService tagService = SpringUtils.getBean(IEptPriceTagService.class);
+                    field.set(t, tagService.computeSoc((Integer) value, 0L));
                 } else if ("color".equals(tValue)) {
                     if ("黑白".equals(value)) {
-                        field.set(t, MessageUtils.message("poi.transform.bw"));
+                        field.set(t, MessageUtils.message(locale, "poi.transform.bw"));
                     } else if ("黑白红".equals(value)) {
-                        field.set(t, MessageUtils.message("poi.transform.bwr"));
+                        field.set(t, MessageUtils.message(locale, "poi.transform.bwr"));
                     } else if ("黑白黄".equals(value)) {
-                        field.set(t, MessageUtils.message("poi.transform.bwy"));
+                        field.set(t, MessageUtils.message(locale, "poi.transform.bwy"));
                     } else if ("黑白红黄".equals(value)) {
-                        field.set(t, MessageUtils.message("poi.transform.bwry"));
+                        field.set(t, MessageUtils.message(locale, "poi.transform.bwry"));
                     }
                 } else if ("mode".equals(tValue)) {
                     if ("0".equals(value)) {
-                        field.set(t, MessageUtils.message("poi.transform.auto"));
+                        field.set(t, MessageUtils.message(locale, "poi.transform.auto"));
                     } else if ("1".equals(value)) {
-                        field.set(t, MessageUtils.message("poi.transform.manual"));
+                        field.set(t, MessageUtils.message(locale, "poi.transform.manual"));
                     }
                 }
             }

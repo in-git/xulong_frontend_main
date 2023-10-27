@@ -13,11 +13,13 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.GoodsPriceXls;
+import com.vanvov.modules.common.annotation.GoodsXls;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
-import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
@@ -37,7 +39,6 @@ import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.util.*;
-import java.util.function.BiFunction;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -152,112 +153,41 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     }
 
     /**
-     * @param deptId 门店ID
-     * @param bytes  文件流
-     */
-    private String parseFile(Long deptId, byte[] bytes, BiFunction<Integer, List<Map<String, String>>, String> func) throws IOException {
-        List<Map<String, String>> maps = EasyExcelUtils.parseExcel(bytes);
-        if (maps.isEmpty()) {
-            throw new CustomI18nException("poi.read.invalid");
-        }
-        // 查询本店的所有商品
-        Map<String, Long> mGoods = lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getGoodsName).eq(EptGoods::getDeptId, deptId).isNotNull(EptGoods::getBarCode).list().stream().collect(Collectors.toMap(EptGoods::getBarCode, EptGoods::getGoodsId));
-        // 可用字段
-        List<EptGoodsField> fields = iEptGoodsFieldService.fieldsList(deptId, null);
-        String name = fields.stream().filter(t -> "barCode".equals(t.getFieldCode())).map(EptGoodsField::getFieldName).findFirst().orElse("条形码");
-        Map<String, String> mFields = fields.stream().collect(Collectors.toMap(EptGoodsField::getFieldName, EptGoodsField::getFieldCode, (v1, v2) -> v1));
-        List<Map<String, String>> goods = maps.stream().map(t -> {
-            Set<Map.Entry<String, String>> entries = t.entrySet();
-            // 转成键值对
-            Map<String, String> mMap = entries.stream().filter(t1 -> StringUtils.isNotBlank(t1.getValue())).filter(t1 -> mFields.containsKey(t1.getKey())).collect(Collectors.toMap(t1 -> mFields.get(t1.getKey()), Map.Entry::getValue));
-            mMap.put("goodsId", "" + mGoods.get(t.get(name)));
-            return mMap;
-        }).collect(Collectors.toList());
-        // 执行后续操作
-        return func.apply(maps.size(), goods);
-    }
-
-    /**
      * @param bytes 表格数据
      */
     @Override
     public String priceUpdate(SysUser sysUser, byte[] bytes) throws IOException {
-        return parseFile(sysUser.getDeptId(), bytes, (integer, maps) -> {
-            // 无效数据项
-            EptGoods[] goods = maps.stream().map(t -> {
-                int i = 0;
-                if (!StrUtils.isFloat(t.get("retailPrice"))) {
-                    t.remove("retailPrice");
-                    i++;
-                }
-                if (!StrUtils.isFloat(t.get("memberPrice"))) {
-                    t.remove("memberPrice");
-                    i++;
-                }
-                if (!StrUtils.isFloat(t.get("salePrice"))) {
-                    t.remove("salePrice");
-                    i++;
-                }
-                EptGoods eptGoods = JSON.parseObject(JSON.toJSONBytes(t), EptGoods.class);
-                return i == 3 ? null : eptGoods;
-            }).filter(Objects::nonNull).filter(t -> StringUtils.isNotBlank(t.getBarCode())).toArray(EptGoods[]::new);
+        final Locale locale = SpringUtils.getBean(TokenService.class).getBrowseLocale();
+        List<EptGoodsVo> list = RefUtils.refExcel2Object(EptGoodsVo.class, GoodsPriceXls.class, bytes, locale);
+        if (list.isEmpty()) throw new CustomI18nException("poi.read.invalid");
 
-            int count = 0;
-            List<Long> products = new ArrayList<>();
-            // 无效条码
-            List<String> barcodeList = new ArrayList<>();
-            // 更新失败
-            List<String> failList = new ArrayList<>();
-            for (EptGoods t : goods) {
-                if (t.getGoodsId() == null) {
-                    barcodeList.add(t.getBarCode());
-                    continue;
-                }
-                // 改价失败
-                if (!updateById(t)) {
-                    failList.add(t.getBarCode());
-                    continue;
-                }
-                products.add(t.getGoodsId());
-                count++;
-            }
+        // 查询本店的所有商品
+        final Map<String, Long> mGoods = lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getGoodsName).eq(EptGoods::getDeptId, sysUser.getDeptId()).isNotNull(EptGoods::getBarCode).list().stream().collect(Collectors.toMap(EptGoods::getBarCode, EptGoods::getGoodsId));
 
-            StringBuilder failure = new StringBuilder();
-            if (!barcodeList.isEmpty()) {
-                failure.append(MessageUtils.message("goods.batch.not.match.barcode", String.join("、", barcodeList)));
+        // 无效条码
+        List<String> barcodeList = new ArrayList<>();
+        List<EptGoods> goodsList = list.stream().filter(t -> StringUtils.isNotBlank(t.getBarCode())).filter(t -> !(t.getRetailPrice() == null && t.getMemberPrice() == null && t.getSalePrice() == null)).map(t -> {
+            if (mGoods.containsKey(t.getBarCode())) {
+                t.setGoodsId(mGoods.get(t.getBarCode()));
+                return CglibBeanCopierUtils.copyProperties(t, EptGoods.class);
             }
-            if (!failList.isEmpty()) {
-                failure.append(MessageUtils.message("goods.batch.price.fail", String.join("、", failList)));
-            }
-            // 下发
-            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, products.toArray(Object[]::new));
-            String message = (failure.length() > 0) ? (failure.toString()) : "[NONE]";
-            if (count == 0) {
-                throw new CustomI18nException("goods.batch.error", message);
-            }
-            return MessageUtils.message("goods.batch.success", count, (integer - count), integer, message);
-        });
-    }
+            barcodeList.add(t.getBarCode());
+            return null;
+        }).filter(Objects::nonNull).collect(Collectors.toList());
 
-    /**
-     * 值转对象
-     *
-     * @param goodId  商品ID
-     * @param expands 扩展属性
-     * @param mFields 有效属性
-     */
-    private static List<EptGoodsExpand> map2GoodsExpand(long goodId, Map<String, String> expands, Map<String, Long> mFields) {
-        List<EptGoodsExpand> expandList = new ArrayList<>();
-        for (Map.Entry<String, String> entry : expands.entrySet()) {
-            if (mFields.containsKey(entry.getKey())) {
-                EptGoodsExpand expand = new EptGoodsExpand();
-                expand.setGoodsId(goodId);
-                expand.setFieldId(mFields.get(entry.getKey()));
-                expand.setValue(entry.getValue());
-                expandList.add(expand);
-            }
+        String message = "[NONE]";
+        if (!barcodeList.isEmpty()) {
+            message = MessageUtils.message(locale, "goods.batch.not.match.barcode", String.join("、", barcodeList));
         }
-        return expandList;
+        if (updateBatchById(goodsList)) {
+            int integer = list.size();
+            int count = goodsList.size();
+            // 下发
+            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, goodsList.stream().map(EptGoods::getGoodsId).toArray(Object[]::new));
+            return MessageUtils.message(locale, "goods.batch.success", count, (integer - count), integer, message.replace("[NONE]", ""), locale);
+        }
+
+        throw new CustomI18nException("goods.batch.error", message);
     }
 
     /**
@@ -265,74 +195,79 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
      */
     @Override
     public String goodsUpdate(SysUser sysUser, byte[] bytes) throws IOException {
-        return parseFile(sysUser.getDeptId(), bytes, (integer, maps) -> {
-            // 扩展属性
-            Map<String, Long> mFields = iEptGoodsFieldService.fieldsList(sysUser.getDeptId(), "Y").stream().collect(Collectors.toMap(EptGoodsField::getFieldCode, EptGoodsField::getFieldId, (v1, v2) -> v1));
-            List<String> codeList = new ArrayList<>();
-            List<String> failList = new ArrayList<>();
-            List<String> failExpands = new ArrayList<>();
-
-            int count = 0;
-            List<Long> products = new ArrayList<>();
-
-            for (Map<String, String> t : maps) {
-                if (!StrUtils.isFloat(t.get("retailPrice"))) {
-                    t.remove("retailPrice");
-                }
-                if (!StrUtils.isFloat(t.get("memberPrice"))) {
-                    t.remove("memberPrice");
-                }
-                if (!StrUtils.isFloat(t.get("salePrice"))) {
-                    t.remove("salePrice");
-                }
-                EptGoods goods = JSON.parseObject(JSON.toJSONBytes(t), EptGoods.class);
-                // 缺少条码
-                if (StringUtils.isBlank(goods.getBarCode())) {
-                    codeList.add(goods.getGoodsName());
-                    continue;
-                }
-                if (goods.getGoodsId() == null) {
-                    goods.setDeptId(sysUser.getDeptId());
-                    goods.setCreateBy(sysUser.getUserName());
-                } else {
-                    goods.setUpdateBy(sysUser.getUserName());
-                }
-                if (!saveOrUpdate(goods)) {
-                    failList.add(goods.getGoodsName());
-                    continue;
-                }
-                List<EptGoodsExpand> expands = map2GoodsExpand(goods.getGoodsId(), t, mFields);
-                expands = mExpands(expands.stream());
-                count++;
-                products.add(goods.getGoodsId());
-                // 删除原有的扩展字段
-                iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goods.getGoodsId()));
-                if (!expands.isEmpty()) {
-                    if (!iEptGoodsExpandService.saveBatch(expands)) {
-                        failExpands.add(goods.getGoodsName());
-                    }
+        final Locale locale = SpringUtils.getBean(TokenService.class).getBrowseLocale();
+        // 扩展属性
+        final Map<String, Long> mFields = iEptGoodsFieldService.fieldsList(sysUser.getDeptId(), "Y").stream().collect(Collectors.toMap(t -> t.getFieldName().strip(), EptGoodsField::getFieldId, (v1, v2) -> v1));
+        List<EptGoodsVo> list = RefUtils.refExcel2Object(EptGoodsVo.class, GoodsXls.class, bytes, locale, (t, m) -> {
+            List<EptGoodsExpandVo> expands = new ArrayList<>();
+            for (Map.Entry<String, String> entry : m.entrySet()) {
+                String key = entry.getKey().strip();
+                if (mFields.containsKey(key)) {
+                    EptGoodsExpandVo expand = new EptGoodsExpandVo();
+                    expand.setFieldId(mFields.get(key));
+                    expand.setValue(entry.getValue());
+                    expands.add(expand);
                 }
             }
-
-            StringBuilder failure = new StringBuilder();
-            if (!codeList.isEmpty()) {
-                failure.append(MessageUtils.message("goods.batch.not.found.barcode", String.join("、", codeList)));
-            }
-            if (!failList.isEmpty()) {
-                failure.append(MessageUtils.message("goods.batch.fail", String.join("、", codeList)));
-            }
-            if (!failExpands.isEmpty()) {
-                failure.append(MessageUtils.message("goods.batch.expand.fail", String.join("、", failExpands)));
-            }
-            // 下发
-            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, products.toArray(Object[]::new));
-
-            String message = (failure.length() > 0) ? (failure.toString()) : "";
-            if (count == 0) {
-                throw new CustomI18nException("goods.batch.error", message);
-            }
-            return MessageUtils.message("goods.batch.success", count, (integer - count), integer, message);
+            t.setExpands(expands);
         });
+        // 查询本店的所有商品
+        Map<String, Long> mGoods = lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getGoodsName).eq(EptGoods::getDeptId, sysUser.getDeptId()).isNotNull(EptGoods::getBarCode).list().stream().collect(Collectors.toMap(EptGoods::getBarCode, EptGoods::getGoodsId));
+
+        int count = 0;
+        List<Long> products = new ArrayList<>();
+        List<String> failList = new ArrayList<>();
+        List<String> failExpands = new ArrayList<>();
+
+        for (EptGoodsVo t : list) {
+            // 无效商品
+            if (StringUtils.isBlank(t.getGoodsName()) && StringUtils.isBlank(t.getBarCode()) && StringUtils.isBlank(t.getBarCode())) {
+                continue;
+            }
+            EptGoods goods = CglibBeanCopierUtils.copyProperties(t, EptGoods.class);
+            if (mGoods.containsKey(t.getBarCode())) {
+                goods.setGoodsId(mGoods.get(t.getBarCode()));
+                goods.setUpdateBy(sysUser.getUserName());
+            } else {
+                goods.setDeptId(sysUser.getDeptId());
+                goods.setCreateBy(sysUser.getUserName());
+            }
+            if (!saveOrUpdate(goods)) {
+                failList.add(goods.getGoodsName());
+                continue;
+            }
+            count++;
+            products.add(goods.getGoodsId());
+            // 删除原有的扩展字段
+            iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, goods.getGoodsId()));
+            if (!t.getExpands().isEmpty()) {
+                List<EptGoodsExpand> tExpands = t.getExpands().stream().map(t1 -> {
+                    EptGoodsExpand expand = CglibBeanCopierUtils.copyProperties(t1, EptGoodsExpand.class);
+                    expand.setGoodsId(goods.getGoodsId());
+                    return expand;
+                }).collect(Collectors.toList());
+                if (!iEptGoodsExpandService.saveBatch(tExpands)) {
+                    failExpands.add(goods.getGoodsName());
+                }
+            }
+        }
+
+        int integer = list.size();
+
+        String message = "[NONE]";
+        if (!failList.isEmpty()) {
+            message = MessageUtils.message("goods.batch.fail", String.join("、"));
+        }
+        if (!failExpands.isEmpty()) {
+            String tm = MessageUtils.message("goods.batch.expand.fail", String.join("、", failExpands));
+            message = message.equals("[NONE]") ? tm : (message + tm);
+        }
+        // 下发
+        if (count > 0) {
+            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, products.toArray(Object[]::new));
+            return MessageUtils.message(locale, "goods.batch.success", count, (integer - count), integer, message.replace("[NONE]", ""));
+        }
+        throw new CustomI18nException("goods.batch.error", message);
     }
 
     @Override

@@ -2,7 +2,11 @@ package com.vanvov.common.enums;
 
 import com.baomidou.mybatisplus.annotation.IEnum;
 import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.framework.web.service.TokenService;
 import lombok.Getter;
+
+import java.util.Locale;
 
 /**
  * @author HuangYongLang
@@ -32,8 +36,9 @@ public enum QueueError implements IEnum<String> {
      */
     public static String findErr(String value) {
         if (value == null) return "";
+        final Locale locale = SpringUtils.getBean(TokenService.class).getBrowseLocale();
         for (QueueError error : QueueError.values()) {
-            if (error.getValue().equals(value)) return MessageUtils.message(error.getI18n());
+            if (error.getValue().equals(value)) return MessageUtils.message(locale, error.getI18n());
         }
         return "";
     }

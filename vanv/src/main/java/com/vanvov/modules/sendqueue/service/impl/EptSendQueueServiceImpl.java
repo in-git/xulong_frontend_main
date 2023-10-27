@@ -1,17 +1,36 @@
 package com.vanvov.modules.sendqueue.service.impl;
 
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.serializer.SerializerFeature;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.RedisKey;
+import com.vanvov.common.enums.QueueError;
+import com.vanvov.common.enums.QueueStatus;
+import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.mqtt.topic.TagQueue;
+import com.vanvov.modules.common.service.RedisCacheService;
+import com.vanvov.modules.common.utils.FileUtils;
+import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.mapper.EptSendQueueMapper;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
+import com.vanvov.mqtt.client.MqttService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.io.File;
+import java.time.LocalDateTime;
+import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 /**
  * @author vanv
@@ -21,6 +40,8 @@ import java.util.List;
  */
 @Service
 public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, EptSendQueue> implements IEptSendQueueService {
+    private final static Logger logger = LoggerFactory.getLogger("mqtt-logs");
+
     /**
      * 下发队列 分页查询接口
      *
@@ -50,4 +71,88 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         return list == null ? new ArrayList<>() : list;
     }
 
+    private int reissue(LambdaQueryWrapper<EptSendQueue> wrapper) {
+        List<EptSendQueue> queues = list(wrapper);
+        if (queues == null || queues.isEmpty()) return 0;
+        // 前置URL
+        final String httpPre = VanvConfig.getHttpPre();
+        final String basedir = VanvConfig.getTemplateTagPath();
+
+        final RedisCacheService redisCacheService = SpringUtils.getBean(RedisCacheService.class);
+        final IEptPriceTagService tagService = SpringUtils.getBean(IEptPriceTagService.class);
+        final MqttService mqttService = SpringUtils.getBean(MqttService.class);
+
+        return (int) queues.stream().map(t -> {
+            // 重发次数
+            int retryTimes = t.getRetryTimes() == null ? 1 : (t.getRetryTimes() + 1);
+            t.setSendTime(new Date());
+            t.setStatus(QueueStatus.READY);
+            t.setRetryTimes(retryTimes);
+            if (updateById(t)) return t;
+            return null;
+        }).filter(Objects::nonNull).map(t -> {
+            EptPriceTag tag = tagService.lambdaQuery().eq(EptPriceTag::getTagCode, t.getTagCode()).one();
+            if (tag != null) {
+                StringBuilder builder = new StringBuilder();
+                for (int i = 1; i <= 2; i++) {
+                    String path = String.format("%s/%s_%d.bmp", basedir, tag.getTagId(), i);
+                    if (new File(path).exists()) {
+                        String str = FileUtils.relativePath(path, VanvConfig.getProfile());
+                        builder.append(httpPre).append(str).append(i < 2 ? "#" : "");
+                    }
+                }
+                if (builder.length() == 0) return null;
+
+                // 构建下发数据
+                TagQueue topic = new TagQueue(t.getTagCode());
+                // 任务ID
+                topic.setQueueId(String.valueOf(t.getQueueId()));
+                // 标识
+                topic.setPacketSn(StrUtils.shortId());
+                // 基站编号
+                topic.setStationNum(t.getStationNum());
+                // 下发图片
+                topic.setImageStr(builder.toString());
+                // 发送标识
+                topic.setStatus((byte) 0);
+
+                redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + t.getQueueId(), topic, 1, TimeUnit.HOURS);
+
+                if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
+                    // 设置状态为更新中
+                    lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getPacketSn, topic.getPacketSn()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+                    logger.info("[REISSUE ID] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
+
+                    String sn = topic.getTagCode() + "_" + topic.getPacketSn();
+                    // 价签映射队列
+                    redisCacheService.setExpireObjectCache(RedisKey.TAG_QUEUE + sn, topic.getQueueId(), 1, TimeUnit.HOURS);
+                    // 队列映射价签
+                    redisCacheService.setExpireObjectCache(RedisKey.QUEUE_TAG + topic.getQueueId(), t.getTagCode(), 1, TimeUnit.HOURS);
+                    // 下发次数
+                    redisCacheService.increment(RedisKey.TAG_COUNT_SVR + topic.getTagCode(), 1, 1);
+                    return t;
+                }
+                // 消息发送失败
+                lambdaUpdate().set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+                logger.error("[REISSUE ID] 价签刷新下发失败: {}", topic);
+            }
+            return null;
+        }).filter(Objects::nonNull).count();
+    }
+
+    @Override
+    public int reissue(Long... queueId) {
+        if (queueId == null || queueId.length == 0) return 0;
+        LambdaQueryWrapper<EptSendQueue> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(queueId.length == 1, EptSendQueue::getQueueId, queueId[0]).in(queueId.length > 1, EptSendQueue::getQueueId, Arrays.asList(queueId));
+        return reissue(wrapper);
+    }
+
+    @Override
+    public int reissue(Integer time) {
+        LocalDateTime dateTime = LocalDateTime.now().minusMinutes(time);
+        LambdaQueryWrapper<EptSendQueue> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptSendQueue::getStatus, QueueStatus.TIMEOUT).ge(EptSendQueue::getSendTime, dateTime);
+        return reissue(wrapper);
+    }
 }

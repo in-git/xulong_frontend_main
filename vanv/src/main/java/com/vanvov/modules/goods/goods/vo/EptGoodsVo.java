@@ -9,9 +9,7 @@ import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
-import com.vanvov.modules.common.annotation.FieldExecuteAttr;
-import com.vanvov.modules.common.annotation.I18n;
-import com.vanvov.modules.common.annotation.ResourceURL;
+import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
 import io.swagger.annotations.ApiModel;
@@ -55,6 +53,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 商品名称
      */
+    @GoodsXls(1)
     @ExcelProperty
     @I18n("poi.head.goods.name")
     @ColumnWidth(20)
@@ -68,6 +67,8 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 条形码
      */
     @Pattern(regexp = "^\\d{0,32}", message = "goods.input.barcode.regex")
+    @GoodsXls
+    @GoodsPriceXls
     @ExcelProperty
     @I18n("poi.head.goods.barcode")
     @ColumnWidth(15)
@@ -76,6 +77,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 计价单位
      */
+    @GoodsXls(2)
     @ExcelProperty
     @I18n("poi.head.goods.unit")
     @ColumnWidth(15)
@@ -84,6 +86,8 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 零售价
      */
+    @GoodsXls(3)
+    @GoodsPriceXls(1)
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @ExcelProperty
     @I18n("poi.head.goods.retailPrice")
@@ -94,6 +98,8 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 会员价
      */
+    @GoodsXls(4)
+    @GoodsPriceXls(2)
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @ExcelProperty
     @I18n("poi.head.goods.memberPrice")
@@ -104,6 +110,8 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 促销价
      */
+    @GoodsXls(5)
+    @GoodsPriceXls(3)
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @ExcelProperty
     @I18n("poi.head.goods.salePrice")
@@ -114,6 +122,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 二维码URL
      */
+    @GoodsXls(6)
     @ExcelProperty
     @I18n("poi.head.goods.qrcode")
     @ColumnWidth(40)

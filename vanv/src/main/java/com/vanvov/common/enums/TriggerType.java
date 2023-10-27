@@ -2,7 +2,11 @@ package com.vanvov.common.enums;
 
 import com.baomidou.mybatisplus.annotation.IEnum;
 import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.framework.web.service.TokenService;
 import lombok.Getter;
+
+import java.util.Locale;
 
 /**
  * @author HuangYongLang
@@ -33,9 +37,10 @@ public enum TriggerType implements IEnum<String> {
     public static String findTrigger(String value) {
         if (value == null) return MessageUtils.message(BIND.getI18n());
 
+        final Locale locale = SpringUtils.getBean(TokenService.class).getBrowseLocale();
         for (TriggerType enums : TriggerType.values()) {
-            if (enums.getValue().equals(value)) return MessageUtils.message(enums.getI18n());
+            if (enums.getValue().equals(value)) return MessageUtils.message(locale, enums.getI18n());
         }
-        return MessageUtils.message(BIND.getI18n());
+        return MessageUtils.message(locale, BIND.getI18n());
     }
 }

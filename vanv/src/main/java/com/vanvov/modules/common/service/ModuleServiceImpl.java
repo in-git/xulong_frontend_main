@@ -1,6 +1,5 @@
 package com.vanvov.modules.common.service;
 
-import cn.hutool.core.util.ReflectUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -21,8 +20,6 @@ import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.common.utils.StrUtils;
-import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
-import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -76,8 +73,6 @@ public class ModuleServiceImpl implements IModuleService {
     private final EptPriceTagMapper priceTagMapper;
 
     private final EptGoodsMapper goodsMapper;
-
-    private final IEptGoodsExpandService goodsExpandService;
 
     private final IEptStationService stationService;
 
@@ -279,7 +274,7 @@ public class ModuleServiceImpl implements IModuleService {
                         boolean cents = true;
                         // 不显示小数部分
                         if (properties != null && !properties.isHasDecimal()) {
-                            Matcher matcher = Pattern.compile("^\\d+(\\.\\d+)$").matcher(value);
+                            Matcher matcher = Pattern.compile("^\\d+(\\.\\d{0,2})$").matcher(value);
                             if (matcher.matches()) {
                                 value = value.split("\\.")[0];
                                 cents = false;
@@ -298,7 +293,10 @@ public class ModuleServiceImpl implements IModuleService {
                         }
                     }
                     // 替换商品内容
-                    attribute.setText(text.replaceAll("\\{\\{.+}}", value));
+                    if (name.equals("memberPrice") || name.equals("salePrice")) {
+                        value = (StringUtils.isBlank(value) || value.equals("0") || value.equals("0.00")) ? null : value;
+                    }
+                    attribute.setText(value == null ? null : text.replaceAll("\\{\\{.+}}", value));
             }
         }
     }
@@ -485,66 +483,24 @@ public class ModuleServiceImpl implements IModuleService {
             log.info("[QUEUE] 没有相关的商品 {}", tags);
             return new HashMap<>();
         }
-        // 查询商品扩展属性
-        List<EptGoodsExpand> expands = goodsExpandService.lambdaQuery().eq(gList.length == 1, EptGoodsExpand::getGoodsId, gList[0]).in(gList.length > 1, EptGoodsExpand::getGoodsId, Arrays.asList(gList)).list();
-        Map<Long, Map<Long, String>> mExpands;
-        if (expands == null || expands.isEmpty()) {
-            mExpands = new HashMap<>();
-        } else {
-            mExpands = expands.stream().collect(Collectors.groupingBy(EptGoodsExpand::getGoodsId)).entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, t -> t.getValue().stream().filter(t1 -> t1.getFieldId() != null).collect(Collectors.toMap(EptGoodsExpand::getFieldId, t1 -> StringUtils.isBlank(t1.getValue()) ? " " : t1.getValue(), (v1, v2) -> v1))));
-        }
-        // 商品属性
-        final List<String> strings = goodsUtils.goodsFields();
-        // 商品扩展属性
-        final Map<String, Long> expandFields = goodsUtils.goodsExpandFields(goods.get(0).getDeptId());
-        //TODO 并行计算
+
         return goods.parallelStream().collect(Collectors.toMap(EptGoods::getGoodsId, eptGoods -> {
-            Map<String, Object> obj = new HashMap<>();
-            obj.put("goodsId", eptGoods.getGoodsId());
-            obj.put("deptId", eptGoods.getDeptId());
-            BigDecimal zero = new BigDecimal(0).setScale(2, RoundingMode.UP);
-            for (String t : strings) {
-                // 方法名
-                String method = String.format("get%s%s", t.toUpperCase().charAt(0), t.substring(1));
-                // 值
-                Object value = ReflectUtil.invoke(eptGoods, method);
-                // 赋值
-                if (fields.containsKey(t) && StrUtils.isFloat(value)) {
-                    if ("0".equals(type)) {
-                        obj.put(t, value);
-                    } else {
-                        Map<String, String> tMap = fields.get(t);
-                        BigDecimal mValue = new BigDecimal(value.toString());
-                        BigDecimal tValue = ("0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value")))).setScale(2, RoundingMode.UP);
-                        obj.put(t, (tValue.compareTo(new BigDecimal(0)) > 0 ? tValue : zero));
-                    }
-                } else {
-                    obj.put(t, value);
+            Map<String, Object> obj = goodsUtils.refGoods(eptGoods);
+
+            for (Map.Entry<String, Map<String, String>> entry : fields.entrySet()) {
+                BigDecimal zero = new BigDecimal(0).setScale(2, RoundingMode.UP);
+                String key = entry.getKey();
+                if (obj.containsKey(key) && !"0".equals(type)) {
+                    // 值
+                    Object value = obj.get(entry.getKey());
+
+                    Map<String, String> tMap = fields.get(key);
+                    BigDecimal mValue = new BigDecimal(value.toString());
+                    BigDecimal tValue = ("0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value")))).setScale(2, RoundingMode.UP);
+                    obj.put(key, (tValue.compareTo(new BigDecimal(0)) > 0 ? tValue : zero));
                 }
             }
-            Map<Long, String> eptGoodsExpands = mExpands.get(eptGoods.getGoodsId());
-            // 此商品扩展属性有值
-            if (eptGoodsExpands != null) {
-                for (Map.Entry<String, Long> entry : expandFields.entrySet()) {
-                    // 匹配字段ID
-                    if (eptGoodsExpands.containsKey(entry.getValue())) {
-                        String value = eptGoodsExpands.get(entry.getValue());
-                        // 赋值
-                        if (fields.containsKey(entry.getKey()) && StrUtils.isFloat(value)) {
-                            if ("0".equals(type)) {
-                                obj.put(entry.getKey(), value);
-                            } else {
-                                Map<String, String> tMap = fields.get(entry.getKey());
-                                BigDecimal mValue = new BigDecimal(value);
-                                BigDecimal tValue = ("0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value")))).setScale(2, RoundingMode.UP);
-                                obj.put(entry.getKey(), (tValue.compareTo(new BigDecimal(0)) > 0 ? tValue : zero));
-                            }
-                        } else {
-                            obj.put(entry.getKey(), value);
-                        }
-                    }
-                }
-            }
+
             return obj;
         }, (v1, v2) -> v1));
     }
@@ -568,8 +524,7 @@ public class ModuleServiceImpl implements IModuleService {
         if (mAttr.isEmpty()) return func.apply(cache);
 
         List<EptAttribute> attributes = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
-        Map<String, Object> obj = Optional.ofNullable(stage.getGoodsId()).map(t -> goodsMapper.selectOne(new LambdaQueryWrapper<EptGoods>().eq(EptGoods::getGoodsId, stage.getGoodsId()))).map(goodsUtils::goodsExpands).orElse(new HashMap<>());
-
+        Map<String, Object> obj = goodsUtils.refGoods(goodsMapper.selectById(stage.getGoodsId()));
         List<EptAttribute> dynamic = Optional.ofNullable(mAttr.get("DYNAMIC")).orElse(new ArrayList<>());
         rAttr(dynamic, obj, true);
         attributes.addAll(dynamic);

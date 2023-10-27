@@ -7,13 +7,12 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
-import com.vanvov.modules.common.annotation.GenParamValue;
-import com.vanvov.modules.common.annotation.ResourceURL;
-import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.annotation.TimeZone;
+import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
@@ -21,8 +20,6 @@ import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.priceTag.vo.EptTagLight;
-import com.vanvov.modules.priceTag.vo.TagBatchBindVo;
-import com.vanvov.modules.priceTag.vo.TagBatchVo;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
@@ -33,7 +30,6 @@ import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.RandomStringUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -48,10 +44,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -90,13 +83,9 @@ public class EptPriceTagController {
     public Object list(EptPriceTagVo param) {
         IPage<EptPriceTagVo> iPage = iEptPriceTagService.mListPage(param);
         iPage.setRecords(iPage.getRecords().stream().peek(t -> {
-            if (t.getSoc() != null) {
-                int soc = t.getSoc() > 2500 ? (int) ((t.getSoc() - 2500) / (float) (3200 - 2500) * 100) : (t.getSoc() > 100 ? 100 : t.getSoc());
-                t.setSoc(Math.min(soc, 100));
-            }
-            boolean isUpgraded = StringUtils.isBlank(t.getFwTarget()) || (t.getFwTarget().equals(t.getFwVersion()));
-            t.setUpgraded(isUpgraded ? "UPGRADED" : "UPGRADING");
-
+            t.setSoc(iEptPriceTagService.computeSoc(t.getSoc(), t.getTagId()));
+            boolean isUpgraded = iEptPriceTagService.upgraded(t.getFwTarget(), t.getFwVersion());
+            t.setUpgraded(isUpgraded ? "Upgraded" : "Upgrading");
         }).collect(Collectors.toList()));
         return iPage;
     }
@@ -231,36 +220,34 @@ public class EptPriceTagController {
     }
 
     /**
-     * @param type 0批量商品 1批量改价
+     * @param type 0批量导入 1批量绑定
      */
     @ApiOperation("价签模板下载")
     @GetMapping("xlsx")
     public void downloadTemplate(HttpServletRequest request, HttpServletResponse resp, String type) {
         SysUser sysUser = tokenService.getLoginUser(request).getUser();
         try (OutputStream out = resp.getOutputStream()) {
+            final Locale locale = tokenService.getBrowseLocale();
+            String name = MessageUtils.message("tag.batch.file", locale);
             byte[] bytes;
-            String name = MessageUtils.message("tag.batch.file");
             // 价签模版
             if ("0".equals(type)) {
                 String[] station = iEptStationService.list(new LambdaQueryWrapper<EptStation>().eq(EptStation::getDeptId, sysUser.getDeptId())).stream().map(EptStation::getStationNum).toArray(String[]::new);
                 String[] size = iEptPriceTagService.mSizeList().keySet().stream().map(String::valueOf).toArray(String[]::new);
-                String[] color = new String[]{"黑白红", "黑白黄", "黑白"};
                 // 表头
-                List<List<String>> header = iEptPriceTagService.excelTitle(TagBatchVo.class, Map::values).stream().map(MessageUtils::message).map(Arrays::asList).collect(Collectors.toList());
-
+                List<List<String>> strings = RefUtils.refColumnsList(EptPriceTagVo.class, TagXls.class, locale);
                 Map<Integer, String[]> map = new HashMap<>();
                 map.put(0, station);
                 map.put(2, size);
-                map.put(3, color);
-                bytes = EasyExcelUtils.exportExcel(name, header, map);
+                bytes = EasyExcelUtils.exportExcel(name, strings, map);
             } else {
-                name = MessageUtils.message("tag.batch.bind.file");
+                name = MessageUtils.message("tag.batch.bind.file", locale);
                 String[] objects = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getDeptId, sysUser.getDeptId())).stream().map(EptTemplate::getTemplateName).toArray(String[]::new);
                 // 表头
-                List<List<String>> header = iEptPriceTagService.excelTitle(TagBatchBindVo.class, Map::values).stream().map(MessageUtils::message).map(Arrays::asList).collect(Collectors.toList());
+                List<List<String>> strings = RefUtils.refColumnsList(EptPriceTagVo.class, TagXlsBind.class, locale);
                 Map<Integer, String[]> map = new HashMap<>();
-                map.put(0, objects);
-                bytes = EasyExcelUtils.exportExcel(name, header, map);
+                map.put(1, objects);
+                bytes = EasyExcelUtils.exportExcel(name, strings, map);
             }
             resp.setContentType("application/octet-stream;charset=utf-8");
             resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(String.format("%s_%s.xlsx", name, RandomStringUtils.randomNumeric(5)), StandardCharsets.UTF_8));

@@ -16,11 +16,14 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -187,6 +190,21 @@ public class TokenService {
     public String getUsernameFromToken(String token) {
         Claims claims = parseToken(token);
         return claims.getSubject();
+    }
+
+    /**
+     * 读取当前用户语言
+     */
+    public Locale getBrowseLocale() {
+        LoginUser loginUser = getLoginUser(ServletUtils.getRequest());
+        if (loginUser == null) return LocaleContextHolder.getLocale();
+
+        String lang = Optional.ofNullable(loginUser.getUser().getLang()).orElse("en");
+        if ("en".equals(lang)) return Locale.US;
+
+        if ("zh".equals(lang)) return Locale.CHINA;
+
+        return LocaleContextHolder.getLocale();
     }
 
     /**

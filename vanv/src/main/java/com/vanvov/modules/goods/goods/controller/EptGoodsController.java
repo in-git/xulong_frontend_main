@@ -9,9 +9,7 @@ import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
-import com.vanvov.modules.common.annotation.GenParamValue;
-import com.vanvov.modules.common.annotation.ResourceURL;
-import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
@@ -255,21 +253,29 @@ public class EptGoodsController {
     @GetMapping("xlsx")
     public void downloadTemplate(HttpServletRequest request, HttpServletResponse resp, String type) {
         SysUser sysUser = tokenService.getLoginUser(request).getUser();
-        List<EptGoodsField> fields = iEptGoodsFieldService.fieldsList(sysUser.getDeptId(), null);
         try (OutputStream out = resp.getOutputStream()) {
+            final Locale locale = tokenService.getBrowseLocale();
+            String name = MessageUtils.message("goods.batch.file", locale);
             byte[] bytes;
             // 商品模版
-            String name = MessageUtils.message("goods.batch.file");
             if ("0".equals(type)) {
-                // 默认字段与本门店的字段
-                List<List<String>> header = fields.stream().sorted(Comparator.comparingLong(EptGoodsField::getFieldId)).map(EptGoodsField::getFieldName).map(Arrays::asList).collect(Collectors.toList());
-                bytes = EasyExcelUtils.exportExcel(name, header, null);
+                List<List<String>> strings = RefUtils.refColumnsList(EptGoodsVo.class, GoodsXls.class, locale);
+
+                List<EptGoodsField> fields = iEptGoodsFieldService.fieldsList(sysUser.getDeptId(), null);
+                List<List<String>> fieldName = fields.stream()
+                        .sorted(Comparator.comparingLong(EptGoodsField::getFieldId))
+                        .filter(t1 -> "0".equals(t1.getStatus()))
+                        .filter(t1 -> "Y".equals(t1.getIsDel()))
+                        .map(t -> List.of(t.getFieldName()))
+                        .distinct()
+                        .collect(Collectors.toList());
+                strings.addAll(fieldName);
+
+                bytes = EasyExcelUtils.exportExcel(name, strings, null);
             } else {
-                name = MessageUtils.message("goods.batch.price.file");
-                String[] strings = new String[]{"barCode", "retailPrice", "memberPrice", "salePrice"};
-                List<String> stringList = Arrays.stream(strings).collect(Collectors.toList());
-                List<List<String>> header = fields.stream().filter(t -> stringList.contains(t.getFieldCode())).map(EptGoodsField::getFieldName).map(Arrays::asList).collect(Collectors.toList());
-                bytes = EasyExcelUtils.exportExcel(name, header, null);
+                name = MessageUtils.message("goods.batch.price.file", locale);
+                List<List<String>> strings = RefUtils.refColumnsList(EptGoodsVo.class, GoodsPriceXls.class, locale);
+                bytes = EasyExcelUtils.exportExcel(name, strings, null);
             }
             resp.setContentType("application/octet-stream;charset=utf-8");
             resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(String.format("%s_%s.xlsx", name, RandomStringUtils.randomNumeric(5)), StandardCharsets.UTF_8));

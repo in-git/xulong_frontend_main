@@ -3,21 +3,22 @@ package com.vanvov.modules.priceTag.service.impl;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
-import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.enums.TargetColor;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.I18n;
+import com.vanvov.modules.common.annotation.TagXls;
+import com.vanvov.modules.common.annotation.TagXlsBind;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.mqtt.topic.FlashLight;
 import com.vanvov.modules.common.service.IModuleService;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
@@ -26,8 +27,6 @@ import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
-import com.vanvov.modules.priceTag.vo.TagBatchBindVo;
-import com.vanvov.modules.priceTag.vo.TagBatchVo;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.station.domain.EptStation;
@@ -41,7 +40,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
 import java.lang.reflect.Field;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -63,6 +61,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     private final IEptGoodsService goodsService;
     private final IModuleService iModuleService;
     private final MqttService mqttService;
+    private final TokenService tokenService;
 
     /**
      * 价签 分页查询接口
@@ -97,7 +96,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     public boolean addVo(EptPriceTagVo vo, Class<EptPriceTag> eptPriceTagClass) {
         EptResolution r;
         if (StrUtils.isNewCodeRule(vo.getTagCode())) {
-            Map<String, EptResolution> mMap = iEptResolutionService.list().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(EptResolution::getCode, t -> t, (v1, v2) -> v1));
+            Map<String, EptResolution> mMap = iEptResolutionService.list().stream()
+                    .filter(t -> StringUtils.isNotBlank(t.getCode()))
+                    .collect(Collectors.toMap(EptResolution::getCode, t -> t, (v1, v2) -> v1));
             String key = vo.getTagCode().substring(4, 6);
             r = mMap.get(key);
             if (r == null) throw new CustomI18nException("tag.parse.mode.failed", key);
@@ -188,22 +189,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
 
     @Override
-    public int bachWrite(byte[] bytes, Long deptId) throws IOException {
-        List<Map<String, String>> mList = EasyExcelUtils.parseExcel(bytes);
-        if (mList.isEmpty()) {
-            throw new CustomI18nException("poi.read.invalid");
-        }
-        // 字段映射
-        Map<String, String> mMap = excelTitle(TagBatchVo.class, t -> {
-            Set<Map.Entry<String, String>> entries = t.entrySet();
-            return entries.stream().collect(Collectors.toMap(t1 -> MessageUtils.message(t1.getValue()), Map.Entry::getKey, (v1, v2) -> v1));
-        });
-        // 转换实体
-        List<TagBatchVo> list = mList.stream().map(t -> {
-            Set<Map.Entry<String, String>> entries = t.entrySet();
-            Map<String, String> tMap = entries.stream().filter(t1 -> mMap.containsKey(t1.getKey())).collect(Collectors.toMap(t1 -> mMap.get(t1.getKey()), t1 -> t1.getValue() == null ? "" : t1.getValue(), (v1, v2) -> v1));
-            return JSON.<TagBatchVo>parseObject(JSON.toJSONBytes(tMap), TagBatchVo.class);
-        }).collect(Collectors.toList());
+    public int bachWrite(byte[] bytes, Long deptId) {
+        final Locale locale = tokenService.getBrowseLocale();
+        List<EptPriceTagVo> list = RefUtils.refExcel2Object(EptPriceTagVo.class, TagXls.class, bytes, locale);
         // 所有价签
         List<EptPriceTag> priceTags = lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode).list();
         // 其他账号价签
@@ -216,6 +204,13 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         Map<String, EptResolution> mResolution = mSizeList();
         // 型号匹配
         mResolution.putAll(mResolution.values().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(EptResolution::getCode, t -> t, (v1, v2) -> v1)));
+
+        // 颜色
+        Map<String, String> color = new HashMap<>();
+        color.put("0", "黑白");
+        color.put("1", "黑白红");
+        color.put("2", "黑白黄");
+        color.put("3", "黑白红黄");
 
         // 过滤掉无效的数据,留下待新增的价签
         List<EptPriceTag> tagList = list.stream().filter(t -> StringUtils.isNotBlank(t.getTagCode())).filter(t -> !hashSet.contains(t.getTagCode())).map(t -> {
@@ -235,7 +230,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             if (StrUtils.isNewCodeRule(t.getTagCode())) {
                 key = t.getTagCode().substring(4, 6);
             } else {
-                key = t.getResolution();
+                key = t.getResolutionDesc();
             }
             EptResolution r = mResolution.get(key);
             if (r == null) return null;
@@ -245,7 +240,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             // 型号
             target.setTagModel(r.getCode());
             // 颜色
-            target.setTagColor(TargetColor.findColor(r.getColor()));
+            target.setTagColor(color.get(r.getColor()));
 
             return target;
         }).filter(Objects::nonNull).collect(Collectors.toList());
@@ -262,49 +257,49 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      * @param bytes 字节流
      */
     @Override
-    public int bachBind(byte[] bytes, Long deptId, String originalFilename) throws IOException {
-        List<Map<String, String>> mList = EasyExcelUtils.parseExcel(bytes);
-        if (mList.isEmpty()) {
-            throw new CustomI18nException("poi.read.invalid");
-        }
-        // 字段映射
-        Map<String, String> mMap = excelTitle(TagBatchBindVo.class, t -> {
-            Set<Map.Entry<String, String>> entries = t.entrySet();
-            return entries.stream().collect(Collectors.toMap(t1 -> MessageUtils.message(t1.getValue()), Map.Entry::getKey, (v1, v2) -> v1));
-        });
-        // 转换实体
-        List<TagBatchBindVo> list = mList.stream().map(t -> {
-            Set<Map.Entry<String, String>> entries = t.entrySet();
-            Map<String, String> tMap = entries.stream().filter(t1 -> mMap.containsKey(t1.getKey())).collect(Collectors.toMap(t1 -> mMap.get(t1.getKey()), t1 -> t1.getValue() == null ? "" : t1.getValue(), (v1, v2) -> v1));
-            return JSON.<TagBatchBindVo>parseObject(JSON.toJSONBytes(tMap), TagBatchBindVo.class);
-        }).collect(Collectors.toList());
-
+    public int bachBind(byte[] bytes, Long deptId, String originalFilename) {
+        final Locale locale = tokenService.getBrowseLocale();
+        List<EptPriceTagVo> list = RefUtils.refExcel2Object(EptPriceTagVo.class, TagXlsBind.class, bytes, locale);
         // 查询模板
-        String[] templates = list.stream().map(TagBatchBindVo::getTemplateName).filter(Objects::nonNull).distinct().toArray(String[]::new);
+        String[] templates = list.stream().map(EptPriceTagVo::getTemplateName).filter(Objects::nonNull).distinct().toArray(String[]::new);
         if (templates.length == 0) {
             log.warn("缺少绑定模版. {}", originalFilename);
             return 0;
         }
-        Map<String, Long> mTemplate = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName).eq(EptTemplate::getDeptId, deptId).eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates)).list().stream().collect(Collectors.toMap(t -> t.getTemplateName().strip(), EptTemplate::getTemplateId, (v1, v2) -> v1));
+        Map<String, Long> mTemplate = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName)
+                .eq(EptTemplate::getDeptId, deptId)
+                .eq(templates.length == 1, EptTemplate::getTemplateName, templates[0])
+                .in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates))
+                .list().stream()
+                .collect(Collectors.toMap(t -> t.getTemplateName().strip(), EptTemplate::getTemplateId, (v1, v2) -> v1));
         if (mTemplate.isEmpty()) {
             log.warn("模版名称均无效. {}", originalFilename);
             return 0;
         }
         // 查询商品
         Map<String, Long> mGoods;
-        String[] goods = list.stream().map(TagBatchBindVo::getGoodLineCode).filter(Objects::nonNull).distinct().toArray(String[]::new);
+        String[] goods = list.stream().map(EptPriceTagVo::getBarcode).filter(Objects::nonNull).distinct().toArray(String[]::new);
         if (goods.length > 0) {
-            mGoods = goodsService.lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode).eq(EptGoods::getDeptId, deptId).eq(goods.length == 1, EptGoods::getBarCode, goods[0]).in(goods.length > 1, EptGoods::getBarCode, Arrays.asList(goods)).list().stream().collect(Collectors.toMap(EptGoods::getBarCode, EptGoods::getGoodsId, (v1, v2) -> v1));
+            mGoods = goodsService.lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode)
+                    .eq(EptGoods::getDeptId, deptId).eq(goods.length == 1, EptGoods::getBarCode, goods[0])
+                    .in(goods.length > 1, EptGoods::getBarCode, Arrays.asList(goods))
+                    .list().stream()
+                    .collect(Collectors.toMap(EptGoods::getBarCode, EptGoods::getGoodsId, (v1, v2) -> v1));
         } else {
             mGoods = new HashMap<>();
         }
         // 门店所有价签
-        Map<String, Long> mTags = lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode).eq(EptPriceTag::getDeptId, deptId).list().stream().collect(Collectors.toMap(EptPriceTag::getTagCode, EptPriceTag::getTagId, (v1, v2) -> v1));
+        Map<String, Long> mTags = lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode)
+                .eq(EptPriceTag::getDeptId, deptId).list().stream()
+                .collect(Collectors.toMap(EptPriceTag::getTagCode, EptPriceTag::getTagId, (v1, v2) -> v1));
 
         Object[] tags = list.parallelStream().filter(t -> mTags.containsKey(t.getTagCode())).map(t -> {
             Long id = mTags.get(t.getTagCode());
-            LambdaUpdateChainWrapper<EptPriceTag> wrapper = lambdaUpdate().set(EptPriceTag::getGoodsId, mGoods.get(t.getGoodLineCode())).set(EptPriceTag::getTemplateId, mTemplate.get(t.getTemplateName().strip())).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
-            return wrapper.update() ? id : null;
+            LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
+            wrapper.set(EptPriceTag::getGoodsId, mGoods.get(t.getBarcode()))
+                    .set(EptPriceTag::getTemplateId, mTemplate.get(t.getTemplateName().strip()))
+                    .set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
+            return update(wrapper) ? id : null;
         }).filter(Objects::nonNull).distinct().toArray(Object[]::new);
         iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND), EptPriceTag::getTagId, tags);
 
@@ -320,15 +315,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     @Override
     public List<Map<String, Object>> powerState(EptPriceTag tag) {
         List<EptPriceTag> list = lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStatus, EptPriceTag::getPower, EptPriceTag::getLastOnlineTime).eq(EptPriceTag::getDeptId, tag.getDeptId()).list();
-        return list.stream().peek(t -> {
-            if (t.getSoc() == null) {
-                t.setSoc(0);
-                return;
-            }
-            // 电压转换百分比
-            int soc = t.getSoc() > 2500 ? (int) ((t.getSoc() - 2500) / (float) (3200 - 2500) * 100) : (t.getSoc() > 100 ? 100 : t.getSoc());
-            t.setSoc(Math.min(soc, 100));
-        }).filter(t -> t.getSoc() < 30).map(t -> {
+        return list.stream().peek(t -> t.setSoc(computeSoc(t.getSoc(), t.getTagId()))).filter(t -> t.getSoc() < 30).map(t -> {
             Map<String, Object> m = new HashMap<>();
             m.put("tagCode", t.getTagCode());
             m.put("power", t.getSoc());
