@@ -146,7 +146,7 @@ async function delByIds() {
 
 const retry = async (item: QueueItem) => {
   const result = await reissue(item.queueId);
-  getResult(result, getList, tableData.value);
+  getResult(result, getList, null);
 };
 
 const setColumns = () => {

@@ -17,7 +17,10 @@ export function listField(
   });
 }
 
-export function queryField(  query?: IQueryParams): Promise<ITableResponse<Field>> {
+export function queryField(  query?: {
+  fieldType:1|0|2,
+  status:0|0
+}): Promise<ITableResponse<Field>> {
   return http.request({
     url: "/goods/field/query",
     method: "get",

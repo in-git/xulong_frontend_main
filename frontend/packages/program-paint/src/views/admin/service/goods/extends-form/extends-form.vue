@@ -22,7 +22,7 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { form } from "./form";
+import { form } from "../form";
 const tc = translate("公共模块");
 </script>
 

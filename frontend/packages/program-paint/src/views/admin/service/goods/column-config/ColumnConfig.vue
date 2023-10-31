@@ -1,0 +1,162 @@
+<template>
+  <div class="column-config flex flex-s" v-if="show">
+    <div class="flex flex-col w-60 h-70 gr-4 inner">
+      <div class="head flex justify-between">
+        <div>列配置</div>
+        <div>
+          <a-button size="mini" @click="close">
+            <IconClose />
+          </a-button>
+        </div>
+      </div>
+      <div class="configured">
+        <div class="title">配置列表</div>
+        <ul>
+          <li v-for="item in field">
+            {{ item?.title || "null" }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="be-configured flex-1 flex gc-4">
+        <div class="static-list">
+          <div class="title">静态列表</div>
+          <ul class="list flex flex-col">
+            <li
+              class="flex justify-between align-center"
+              v-for="(item, key) in staticColumns"
+              :key="key"
+              @click="selectStaticItem(item)"
+            >
+              <div>{{ item.title }}</div>
+              <input
+                type="checkbox"
+                :id="item.dataIndex"
+                v-model="item.selected"
+              />
+            </li>
+          </ul>
+        </div>
+        <div class="dynamic-list flex-1">
+          <div class="title">动态</div>
+          <ul>
+            <li
+              class="flex justify-between"
+              v-for="(item, key) in dynamicList"
+              :key="key"
+              @click="selectDynamicItem(item)"
+              :class="{ active: isActive(item) }"
+            >
+              <div class="column-title">{{ item.title }}</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from "vue";
+import columns, { fixedFields, transferColumns } from "../columns";
+import { form } from "../form";
+import { onMounted } from "vue";
+import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
+import { findGoodsExpandFields } from "@/api/service/goods/goods";
+import { computed } from "vue";
+
+const tableConfig = getGoodsTableConfig();
+const emit = defineEmits(["update:show"]);
+const props = defineProps<{
+  show: boolean;
+}>();
+const dynamicList = ref<any[]>([]);
+
+const close = () => {
+  emit("update:show", !props.show);
+};
+/* 判断动态列表是否激活 */
+const isActive = (item: any) => {
+  return tableConfig.defaultField.find((e) => item.dataIndex === e);
+};
+onMounted(async () => {
+  const { data } = await findGoodsExpandFields(false);
+  form.value.expands = data;
+
+  form.value.expands.forEach((v) => {
+    columns.value.push({
+      title: v.fieldName,
+      dataIndex: v.fieldCode,
+    });
+  });
+  columns.value = columns.value.concat(fixedFields);
+  dynamicList.value = form.value.expands.map((e) => {
+    return {
+      title: e.fieldName,
+      dataIndex: e.fieldCode,
+      selected: !!columns.value.find((m) => {
+        return m.dataIndex === e;
+      }),
+    };
+  });
+});
+const selectStaticItem = (item: any) => {
+  if (tableConfig.defaultField.findIndex((e) => e === item.dataIndex) < 0) {
+    tableConfig.defaultField.unshift(item.dataIndex);
+  } else {
+    tableConfig.defaultField = tableConfig.defaultField.filter(
+      (e) => e !== item.dataIndex
+    );
+  }
+};
+const selectDynamicItem = (item: any) => {
+  if (tableConfig.defaultField.findIndex((e) => e === item.dataIndex) < 0) {
+    tableConfig.defaultField.push(item.dataIndex);
+  } else {
+    tableConfig.defaultField = tableConfig.defaultField.filter(
+      (e) => e !== item.dataIndex
+    );
+  }
+};
+const staticColumns = computed(() => {
+  return transferColumns().map((e) => {
+    return {
+      title: e.label,
+      selected: !!tableConfig.defaultField.find((m) => {
+        return m === e.value;
+      }),
+      dataIndex: e.value,
+    };
+  });
+});
+const field = computed(() => {
+  return tableConfig.defaultField.map((e) => {
+    const staticFields = columns.value.find((m) => {
+      return m.dataIndex === e;
+    });
+    const dynamicFields = dynamicList.value.find((m) => {
+      return m.dataIndex === e;
+    });
+    let item = {
+      title: "",
+      sort: -1,
+      dataIndex: "",
+    };
+    if (staticFields) {
+      item.dataIndex = staticFields.dataIndex || "";
+      item.title = (staticFields.title as string) || "";
+      item.sort = 1;
+    } else if (dynamicFields) {
+      item.dataIndex = dynamicFields.dataIndex || "";
+      item.title = (dynamicFields.title as string) || "";
+      item.sort = 2;
+    }
+
+    return item;
+  });
+});
+</script>
+
+<style lang="scss" scoped>
+@import "./style";
+</style>

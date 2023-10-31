@@ -57,12 +57,14 @@ export function addGoods(data: Goods) {
 }
 // 查询商品扩展字段
 export function findGoodsExpandFields(
-  query?: IQueryParams
+  loadAll=true
 ): Promise<IResponse<Array<any>>> {
   return http.request({
     url: "/goods/goods/findGoodsExpandFields",
     method: "get",
-    params: query,
+    params: {
+      loadAll
+    },
   });
 }
 

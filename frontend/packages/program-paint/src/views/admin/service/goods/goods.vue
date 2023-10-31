@@ -28,26 +28,18 @@
           </template>
         </a-popover>
 
-        <a-popover trigger="click" position="bottom">
-          <a-button size="mini">{{ t["列配置"] }}</a-button>
-          <template #content>
-            <a-transfer
-              @change="setColumns"
-              :data="transferColumns()"
-              v-model:model-value="getGoodsTableConfig().defaultField"
-              :title="[t['已隐藏'], t['已显示']]"
-            />
-          </template>
-        </a-popover>
+        <a-button size="mini" @click="showColumnConfig = true">{{
+          t["列配置"]
+        }}</a-button>
         <div class="relative">
           <a-dropdown-button size="mini" @click="showCategory = true">
-            <div  class="text-12">{{ t['分类'] }}</div>
+            <div class="text-12">{{ t["分类"] }}</div>
 
             <template #icon>
               <icon-down />
             </template>
             <template #content>
-              <div style="width: 120px;">
+              <div style="width: 120px">
                 <a-doption
                   v-for="item in categoryList"
                   :key="item.categoryId"
@@ -61,7 +53,7 @@
                   status="danger"
                   @click="resetQuery"
                 >
-                  {{ t['清空'] }}
+                  {{ t["清空"] }}
                 </a-button>
               </div>
             </template>
@@ -167,6 +159,8 @@
         <a-button @click="submit">{{ t["保存"] }}</a-button>
       </template>
     </a-modal>
+
+    <ColumnConfig v-model:show="showColumnConfig"></ColumnConfig>
   </div>
 </template>
 
@@ -174,7 +168,8 @@
 import useTableConfig from "@/hook/useTableConfig";
 import { computed, onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import columns, { transferColumns } from "./columns";
+import ColumnConfig from "./column-config/ColumnConfig.vue";
+import columns, { fixedFields, transferColumns } from "./columns";
 import { Message } from "@arco-design/web-vue";
 import {
   delGoods,
@@ -186,17 +181,18 @@ import {
 import GlobleTableConfig from "@/views/admin/components/GlobleTableConfig.vue";
 import { Goods } from "@/api/service/goods/types";
 import translate from "@/hook/useTranslate";
-import StaticForm from "./static-form.vue";
-import ExtendsForm from "./extends-form.vue";
-import { form, fileList } from "./form";
+import StaticForm from "./static-form/static-form.vue";
+import ExtendsForm from "./extends-form/extends-form.vue";
+import { form, fileList, customFieldList } from "./form";
 import { resetForm } from "@/utils/form";
 import GlobalUpload from "../../components/GlobalUpload.vue";
 import { useEventBus } from "@vueuse/core";
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 import { getColumns } from "../../utils/form";
 import GlobalSearch from "../../components/GlobalSearch.vue";
-import Category from "./category.vue";
-import { categoryList, showCategory } from "./category";
+import Category from "./category/category.vue";
+import { categoryList, showCategory } from "./category/category";
+import { queryField } from "@/api/service/field/field";
 
 const bus = useEventBus<string>("submit");
 const t = translate("商品信息");
@@ -205,7 +201,7 @@ const tc = translate("公共模块");
 const tableLoading = ref(false);
 const { selectedKeys } = useTableConfig([]);
 const tableData = ref([] as Array<Goods>);
-
+const showColumnConfig = ref(false);
 // This corresponds to the search conditions.
 const query = ref({
   pageNum: 1,
@@ -224,20 +220,33 @@ const query = ref({
   category: "",
 });
 
-function getList() {
+async function getList() {
   tableLoading.value = true;
-  listGoods({
+  form.value.expands = [];
+  const res = await listGoods({
     ...query.value,
-  })
-    .then((res) => {
-      tableData.value = res.rows;
+  });
+  tableData.value = res.rows;
+  query.value.total = res.total;
+  tableLoading.value = false;
 
-      query.value.total = res.total;
-      tableLoading.value = false;
-    })
-    .catch(() => {
-      tableLoading.value = false;
-    });
+  const { data: fields } = await queryField();
+
+  tableData.value = tableData.value.map((e) => {
+    if (e.expands) {
+      e.expands.forEach((v) => {
+        const target = fields.find((m: any) => {
+          if (m.fieldId === v.fieldId) {
+            return m;
+          }
+        });
+        if (!target) return;
+        //    @ts-ignore
+        e[target.fieldCode] = v.value;
+      });
+    }
+    return e;
+  });
 }
 
 const downloadArray = [
@@ -261,8 +270,9 @@ const uploadArray = [
     type: 1,
   },
 ];
-onMounted(() => {
-  getList();
+
+onMounted(async () => {
+  await getList();
 });
 function pageChange(index: number) {
   query.value.pageNum = index;
@@ -272,11 +282,8 @@ function pageChange(index: number) {
 const newAddly = () => {
   resetForm(form.value);
   form.value.modal = true;
-  findGoodsExpandFields({ pageSize: 100 }).then((res) => {
-    form.value.expands = res.data;
-  });
 };
-async function delByIds(id?: any) {
+const delByIds = async (id?: any) => {
   let ids = [];
   if (id) {
     ids = [id];
@@ -289,7 +296,7 @@ async function delByIds(id?: any) {
     getList();
   }
   selectedKeys.value = [];
-}
+};
 
 /**
  * 注释: 编辑
@@ -330,18 +337,6 @@ bus.on((_, category: string) => {
   query.value.category = category;
   getList();
 });
-const setColumns = () => {
-  const config = getGoodsTableConfig();
-  if (config.defaultField.length === 0) {
-    config.defaultField = [
-      "optional",
-      "index",
-      "goodsName",
-      "storeName",
-      "barCode",
-    ];
-  }
-};
 /**
  * 注释: 双击行编辑
  *
@@ -349,24 +344,26 @@ const setColumns = () => {
 const rowDblClick = (record: Goods | any) => {
   editItem(record);
 };
-const filed = computed(() => {
-  return getGoodsTableConfig();
-});
 const comTableConfig = computed(() => {
   return getGoodsTableConfig().tableConfig;
 });
 const columnsData = computed(() => {
-  return getColumns(columns).filter((item) => {
-    item.title = t.value[item.title as string];
+  let result = columns.value.filter((item) => {
+    item.title = t.value[item.title as string] || item.title;
     item.align = "center";
     item.slotName = item.dataIndex;
     if (!item.width) item.width = 200;
+    const tableConfig = getGoodsTableConfig();
+
     return (
-      Object.values(filed.value.defaultField).findIndex(
-        (e) => e === item.dataIndex
-      ) > -1
+      Object.values(tableConfig.defaultField).findIndex((e) => {
+        return e === item.dataIndex;
+      }) > -1
     );
   });
+  console.log(result);
+
+  return result;
 });
 // const refresh = () => {
 //   query.value = {
@@ -426,4 +423,3 @@ const resetQuery = () => {
   }
 }
 </style>
-./category

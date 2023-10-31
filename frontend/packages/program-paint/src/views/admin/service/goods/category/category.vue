@@ -69,11 +69,11 @@ import {
   listCategory,
 } from "@/api/service/goods/category";
 import { onMounted } from "vue";
-import InDelete from "../../components/InDelete.vue";
 import { GoodsCategory } from "@/api/service/goods/types";
 import { onClickOutside } from "@vueuse/core";
 import { Message } from "@arco-design/web-vue";
 import translate from '@/hook/useTranslate';
+import InDelete from '@/views/admin/components/InDelete.vue';
 
 
 const t = translate("商品信息");
