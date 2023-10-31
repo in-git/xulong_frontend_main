@@ -80,6 +80,10 @@ const isActive = (item: any) => {
   return tableConfig.defaultField.find((e) => item.dataIndex === e);
 };
 onMounted(async () => {
+  columns.value=[]
+  extendsFields.value =[]
+  dynamicList.value =[]
+
   const { data } = await findGoodsExpandFields(false);
   extendsFields.value = data;
 

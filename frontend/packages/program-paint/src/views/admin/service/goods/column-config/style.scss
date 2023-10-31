@@ -47,10 +47,11 @@
         position: relative;
         &:last-child {
           border: none;
-          &::after{
+          &::after {
             display: none;
           }
         }
+
         &::after {
           content: "";
           position: absolute;
@@ -102,12 +103,17 @@
         border-radius: 4px;
         min-width: 64px;
         text-align: center;
-        div{
+        border: 1px solid transparent;
+        justify-content: center;
+        div {
           font-size: 12px;
         }
-
+        &:hover {
+          background-color: #eee;
+          border: 1px solid #aaa;
+        }
       }
-      li.active{
+      li.active {
         background-color: var(--primary);
         color: white;
       }
