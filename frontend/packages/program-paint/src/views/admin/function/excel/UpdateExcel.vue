@@ -70,8 +70,6 @@ const list: Types[] = [
     async upload() {
       const file = await useUploadFile(".xls,.xlsx");
       const result = await updateFile(file, "/priceTag/priceTag/xlsx", "0");
-      console.log(result.data);
-
       getResult(result.data, null, null);
     },
   },

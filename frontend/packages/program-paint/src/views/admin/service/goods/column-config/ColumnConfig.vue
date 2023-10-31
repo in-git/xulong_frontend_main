@@ -10,7 +10,7 @@
         </div>
       </div>
       <div class="configured">
-        <div class="title">配置列表</div>
+        <div class="title">预览列表</div>
         <ul>
           <li v-for="item in field">
             {{ item?.title || "null" }}
@@ -59,7 +59,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import columns, { fixedFields, transferColumns } from "../columns";
-import { form } from "../form";
+import { extendsFields, form } from "../form";
 import { onMounted } from "vue";
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 import { findGoodsExpandFields } from "@/api/service/goods/goods";
@@ -81,16 +81,20 @@ const isActive = (item: any) => {
 };
 onMounted(async () => {
   const { data } = await findGoodsExpandFields(false);
-  form.value.expands = data;
+  extendsFields.value = data;
 
-  form.value.expands.forEach((v) => {
+  extendsFields.value.forEach((v) => {
     columns.value.push({
       title: v.fieldName,
       dataIndex: v.fieldCode,
     });
   });
   columns.value = columns.value.concat(fixedFields);
-  dynamicList.value = form.value.expands.map((e) => {
+
+  if(!form.value.expands.length){
+    form.value.expands=[]
+  }
+  dynamicList.value = extendsFields.value.map((e) => {
     return {
       title: e.fieldName,
       dataIndex: e.fieldCode,

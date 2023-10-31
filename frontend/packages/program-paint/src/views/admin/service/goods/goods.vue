@@ -222,7 +222,6 @@ const query = ref({
 
 async function getList() {
   tableLoading.value = true;
-  form.value.expands = [];
   const res = await listGoods({
     ...query.value,
   });
@@ -311,6 +310,7 @@ const editItem = async (item?: any) => {
   }
   form.value.modal = true;
   const res = await getGoods(config);
+
   form.value = {
     ...res.data,
     barCode: parseInt(res.data.barCode),
@@ -361,8 +361,6 @@ const columnsData = computed(() => {
       }) > -1
     );
   });
-  console.log(result);
-
   return result;
 });
 // const refresh = () => {

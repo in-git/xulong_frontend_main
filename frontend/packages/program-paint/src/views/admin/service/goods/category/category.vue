@@ -102,7 +102,6 @@ const getList = async () => {
 };
 const deleteItem = async (item: GoodsCategory) => {
   const { msg, code } = await deleteCategory([item.categoryId]);
-  console.log(msg);
   if (code == 200) {
     Message.success(msg);
   } else {

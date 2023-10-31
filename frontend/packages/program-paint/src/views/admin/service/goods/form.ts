@@ -46,7 +46,7 @@ export const orderOptions = [
     value: "goods_id",
   },
 ];
-
+export const extendsFields=ref<any[]>([])
 export const fileList = ref<any[]>([]);
 export const categoryData= ref([])
 

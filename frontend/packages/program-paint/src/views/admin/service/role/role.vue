@@ -182,7 +182,6 @@ function buildTree(data: Array<any>, parentId = "0") {
 //     })
 //   }
 
-//     console.log(  formModal.value.menuIds );
 
 // }
 const getMenuList = async () => {

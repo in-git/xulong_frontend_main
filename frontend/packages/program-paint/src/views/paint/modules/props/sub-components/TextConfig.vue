@@ -199,7 +199,6 @@ onMounted(() => {
   getFonts().then((res) => {
     fontFamilyList.value = res.data;
   });
-  console.log(currentShape.value.decoration);
 });
 
 /**
