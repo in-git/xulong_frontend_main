@@ -82,11 +82,8 @@ export const columns: Array<TableColumnData> = [
   { title: "绑定时间", dataIndex: "bindingTime" },
   { title: "价签颜色", dataIndex: "tagColor" },
   { title: "绑定模式", dataIndex: "bindMode", slotName: "bindMode" },
-
   { title: "区域", dataIndex: "location", slotName: "location" },
-
   // { title: "价签ID", dataIndex: "tagId" },
-
   // { title: "剩余电量", dataIndex: "power" },
   { title: "基站名称", dataIndex: "stationName" },
   // { title: "最后在线时间", dataIndex: "lastOnlineTime" },
@@ -95,6 +92,7 @@ export const columns: Array<TableColumnData> = [
   // { title: "价签ID", dataIndex: "stationId" },
   // { title: "价签尺寸", dataIndex: "resolutionId" },
   { title: "商品", dataIndex: "goodsName" },
+  { title: "条形码", dataIndex: "barcode" },
   // { title: "分辨率宽度", dataIndex: "resolutionWidth" },
   // { title: "分辨率高度", dataIndex: "resolutionHeight" },
   // { title: "基站编码", dataIndex: "stationNum" },
@@ -119,7 +117,7 @@ export const columns: Array<TableColumnData> = [
     dataIndex: "optional",
     slotName: "optional",
     fixed: "right",
-    width: 180,
+    width: 240,
     align: "center",
   },
 ];

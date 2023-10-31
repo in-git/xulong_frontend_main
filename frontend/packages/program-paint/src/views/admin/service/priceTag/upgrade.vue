@@ -91,6 +91,7 @@ import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
 import { SelectOption } from "@arco-design/web-vue";
 import { ref } from "vue";
+
 const t = translate("价签管理");
 const userInfo = getUserInfo();
 const lightConfig = ref({

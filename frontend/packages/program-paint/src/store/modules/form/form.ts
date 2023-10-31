@@ -11,9 +11,11 @@ export const formStore = defineStore("form", {
           "storeName",
           "refreshTimes",
           "resolutionDesc",
-          "centigrade",
-          "soc",
           "optional",
+          "templateName",
+          'goodsName',
+          'imgSrc',
+          'stationName'
         ],
         tableConfig: getTableConfig(),
       },

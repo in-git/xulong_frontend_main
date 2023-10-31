@@ -2,7 +2,12 @@
   <div v-if="mode" class="table-container">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button size="mini" type="primary" @click="openModal">
+        <a-button
+          size="mini"
+          type="primary"
+          @click="openModal"
+          v-auth="userInfo"
+        >
           {{ t["新增"] }}
         </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
@@ -140,10 +145,12 @@
       </template>
 
       <template #tagCode="{ record }">
-        <div class="cursor-pointer text-nowrap" @click="getHistory(record)">
+        <div
+          class="cursor-pointer text-nowrap"
+          @click.stop="copy(record.tagCode)"
+        >
           <span v-html="highLight(record.tagCode)"></span>
-          <IconHistory class="mx-8" />
-          <IconCopy @click.stop="copy(record.tagCode)" />
+          <IconCopy />
         </div>
       </template>
       <template #bindMode="{ record }">
@@ -160,7 +167,8 @@
           <a-button size="mini" @click="send(record)">
             {{ t["下发"] }}
           </a-button>
-          <a-button size="mini" @click="editTag(record)">
+          <a-button size="mini" @click="getHistory(record)"> 记录 </a-button>
+          <a-button size="mini" @click="editTag(record)" v-auth="userInfo">
             {{ t["编辑"] }}
           </a-button>
           <InDelete status="danger" size="mini" @ok="delByIds(record.tagId)">
@@ -333,9 +341,10 @@ import { getColumns } from "../../utils/form";
 import GlobleTableConfig from "../../components/GlobleTableConfig.vue";
 import GlobalSearch from "../../components/GlobalSearch.vue";
 import { columns } from "./columns";
+import { getUserInfo } from "@/store/modules/user/utils";
 const t = translate("价签管理");
 const tc = translate("公共模块");
-
+const userInfo = getUserInfo();
 const columnsData = ref<TableColumnData[]>([]);
 
 const tagTableConfig = computed(() => {
@@ -367,6 +376,10 @@ const condition = ref({
       label: t.value["区域"],
       value: 4,
     },
+    {
+      label: t.value["条形码"],
+      value: 5,
+    },
   ],
   startTime: 0,
   endTime: 0,
@@ -383,24 +396,6 @@ const showDispatch = ref(false);
 const comTableConfig = computed(() => {
   return getTagTableConfig().tableConfig;
 });
-/**
- * 注释: 解绑商品
- *
- * */
-const unbindGoods = async (item: Tag) => {
-  item.goodsId = "";
-  const result = await updatePriceTag(item);
-  getResult(result, getList, null);
-};
-/**
- * 注释: 解绑模板
- *
- * */
-const unbindTemplate = async (item: Tag) => {
-  item.templateId = "";
-  const result = await updatePriceTag(item);
-  getResult(result, getList, null);
-};
 
 const getHistory = (record: { tagCode: string }) => {
   copyText(record.tagCode);
@@ -426,7 +421,7 @@ const query = ref<IQueryParams>({
   total: 0,
   isAsc: "asc",
   // 4 represents location.
-  mType: [0, 1, 2, 3, 4],
+  mType: [0, 1, 2, 3, 4, 5],
   orderByColumn: "tag_code",
   keyword: "",
 });

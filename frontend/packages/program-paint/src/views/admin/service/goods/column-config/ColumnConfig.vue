@@ -39,7 +39,7 @@
         </div>
         <div class="dynamic-list flex-1">
           <div class="title">动态</div>
-          <ul>
+          <ul v-if="dynamicList.length>0">
             <li
               class="flex justify-between"
               v-for="(item, key) in dynamicList"
@@ -50,6 +50,9 @@
               <div class="column-title">{{ item.title }}</div>
             </li>
           </ul>
+          <div v-else class="text-center">
+            没有记录
+          </div>
         </div>
       </div>
     </div>
