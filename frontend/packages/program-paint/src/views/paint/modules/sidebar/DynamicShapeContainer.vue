@@ -177,7 +177,7 @@ const allShapeNav = reactive([
 const filedList = ref([] as Array<any>);
 
 const getList = async () => {
-  var fields = await findGoodsExpandFields(query.value);
+  var fields = await findGoodsExpandFields(true);
   if (fields.code === 200) {
     query.value.total = fields.data.length;
     filedList.value = fields.data;

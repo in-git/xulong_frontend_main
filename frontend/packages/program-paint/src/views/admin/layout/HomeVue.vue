@@ -3,7 +3,6 @@
     <a-layout-sider
       :collapsible="false"
       :width="280"
-      :resize-directions="['right']"
       style="max-width: 600px; min-width: 150px"
       v-show="collapsed"
     >
@@ -54,7 +53,7 @@
 import { IconCaretRight, IconCaretLeft } from "@arco-design/web-vue/es/icon";
 import SidebarVue from "./SidebarVue.vue";
 import { currentNavigation } from "@/data/bus/system";
-import { defineAsyncComponent, markRaw, ref } from "vue";
+import { ref } from "vue";
 import { watch } from "vue";
 import HeaderRight from "./components/HeaderRight.vue";
 import { onMounted } from "vue";
@@ -69,8 +68,6 @@ import { pageSetting } from "./bus";
 import UpdateExcel from "../function/excel/UpdateExcel.vue";
 
 const t = translate("菜单");
-const route = useRoute();
-const router = useRouter();
 const collapsed = ref(true);
 
 /**
