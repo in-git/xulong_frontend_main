@@ -1,5 +1,7 @@
 package com.vanvov.common.constant;
 
+import lombok.Getter;
+
 /**
  * 任务调度通用常量
  *
@@ -33,6 +35,7 @@ public class ScheduleConstants {
      */
     public static final String MISFIRE_DO_NOTHING = "3";
 
+    @Getter
     public enum Status {
         /**
          * 正常
@@ -48,9 +51,6 @@ public class ScheduleConstants {
         Status(String value) {
             this.value = value;
         }
-
-        public String getValue() {
-            return value;
-        }
     }
+
 }

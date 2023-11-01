@@ -53,20 +53,27 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 商品名称
      */
+    @FixedFields
     @GoodsXls(1)
     @ExcelProperty
     @I18n("poi.head.goods.name")
     @ColumnWidth(20)
     private String goodsName;
 
+    /**
+     * 商品SKU
+     */
+    @FixedFields
     @ExcelProperty
     @I18n("poi.head.goods.sku")
     @ColumnWidth(20)
     private String sku;
+
     /**
      * 条形码
      */
-    @Pattern(regexp = "^\\d{0,32}", message = "goods.input.barcode.regex")
+    @Pattern(regexp = "^[\\x00-\\xff]{0,120}", message = "goods.input.barcode.regex")
+    @FixedFields
     @GoodsXls
     @GoodsPriceXls
     @ExcelProperty
@@ -77,6 +84,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 计价单位
      */
+    @FixedFields
     @GoodsXls(2)
     @ExcelProperty
     @I18n("poi.head.goods.unit")
@@ -86,6 +94,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 零售价
      */
+    @FixedFields
     @GoodsXls(3)
     @GoodsPriceXls(1)
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
@@ -98,6 +107,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 会员价
      */
+    @FixedFields
     @GoodsXls(4)
     @GoodsPriceXls(2)
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
@@ -110,6 +120,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 促销价
      */
+    @FixedFields
     @GoodsXls(5)
     @GoodsPriceXls(3)
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
@@ -120,8 +131,123 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     private BigDecimal salePrice;
 
     /**
+     * 规格
+     */
+    @FixedFields
+    @ExcelProperty
+    @I18n("poi.head.goods.specif")
+    @ColumnWidth(15)
+    private String specif;
+
+    /**
+     * 等级
+     */
+    @FixedFields
+    @ExcelProperty
+    @I18n("poi.head.goods.grade")
+    @ColumnWidth(15)
+    private String grade;
+
+    /**
+     * 产地
+     */
+    @FixedFields
+    @ExcelProperty
+    @I18n("poi.head.goods.origin")
+    @ColumnWidth(20)
+    private String origin;
+
+    /**
+     * 库存
+     */
+    @FixedFields
+    @ExcelProperty
+    @I18n("poi.head.goods.stock")
+    @ColumnWidth(15)
+    private Integer stock;
+
+    /**
+     * 型号
+     */
+    @FixedFields
+    @ExcelProperty
+    @I18n("poi.head.goods.model")
+    @ColumnWidth(20)
+    private String model;
+
+    /**
+     * 货号
+     */
+    @FixedFields
+    @ExcelProperty
+    @I18n("poi.head.goods.itemNo")
+    @ColumnWidth(20)
+    private String itemNo;
+
+    /**
+     * 促销开始
+     */
+    @FixedFields
+    @ExcelProperty(converter = CustomDateConverter.class)
+    @I18n("poi.head.goods.promotionBegin")
+    @ColumnWidth(25)
+    private Date promotionBegin;
+
+    /**
+     * 促销结束
+     */
+    @FixedFields
+    @ExcelProperty(converter = CustomDateConverter.class)
+    @I18n("poi.head.goods.promotionEnd")
+    @ColumnWidth(25)
+    private Date promotionEnd;
+
+    /**
+     * 生产日期
+     */
+    @FixedFields
+    @ExcelProperty(converter = CustomDateConverter.class)
+    @I18n("poi.head.goods.promotionDate")
+    @ColumnWidth(25)
+    private Date productionDate;
+
+    /**
+     * 仓库
+     */
+    @FixedFields
+    @ExcelProperty
+    @I18n("poi.head.goods.warehouse")
+    @ColumnWidth(25)
+    private String warehouse;
+
+    /**
+     * 仓位
+     */
+    @FixedFields
+    @ExcelProperty
+    @I18n("poi.head.goods.freightSpace")
+    private String freightSpace;
+
+    /**
+     * 保质期
+     */
+    @FixedFields
+    @ExcelProperty
+    @I18n("poi.head.goods.shelfLife")
+    private String shelfLife;
+
+    /**
+     * 模式
+     */
+    @FixedFields
+    @ExcelProperty
+    @I18n("poi.head.goods.mode")
+    private String mode;
+
+    /**
      * 二维码URL
      */
+    @FixedFields
     @GoodsXls(6)
     @ExcelProperty
     @I18n("poi.head.goods.qrcode")

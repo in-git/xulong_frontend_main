@@ -1,6 +1,7 @@
 package com.vanvov.common.enums;
 
 import com.baomidou.mybatisplus.annotation.IEnum;
+import lombok.Getter;
 
 /**
  * @author HuangYongLang
@@ -12,6 +13,7 @@ public enum TargetColor implements IEnum<String> {
     BLACK_WHITE("0", "黑白"), BLACK_WHITE_RED("1", "黑白红"), BLACK_WHITE_YELLOW("2", "黑白黄");
 
     private final String value;
+    @Getter
     private final String color;
 
     TargetColor(String value, String color) {
@@ -22,10 +24,6 @@ public enum TargetColor implements IEnum<String> {
     @Override
     public String getValue() {
         return value;
-    }
-
-    public String getColor() {
-        return color;
     }
 
     /**
@@ -39,4 +37,5 @@ public enum TargetColor implements IEnum<String> {
         }
         return BLACK_WHITE_RED.getColor();
     }
+
 }

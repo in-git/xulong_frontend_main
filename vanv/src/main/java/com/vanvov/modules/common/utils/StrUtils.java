@@ -27,7 +27,7 @@ public class StrUtils extends StringUtils {
         if (matcher.find()) {
             return preUrl + matcher.group();
         }
-        return preUrl + source;
+        return (source.startsWith("http://") || source.startsWith("https://")) ? source : preUrl + source;
     }
 
     /**
@@ -36,7 +36,7 @@ public class StrUtils extends StringUtils {
      * @param str 字符串
      */
     public static String lowerFirst(String str) {
-        if (str == null || str.length() == 0) return str;
+        if (str == null || str.isEmpty()) return str;
         char c = str.charAt(0);
         if (c > 0x40 && c <= 0x5a) {
             return (c + 20) + str.substring(1);
@@ -50,7 +50,7 @@ public class StrUtils extends StringUtils {
      * @param str 字符串
      */
     public static String upperFirst(String str) {
-        if (str == null || str.length() == 0) return str;
+        if (str == null || str.isEmpty()) return str;
         char c = str.charAt(0);
         if (c > 0x60 && c <= 0x7a) {
             return (c - 20) + str.substring(1);

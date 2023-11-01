@@ -1,6 +1,5 @@
 package com.vanvov.quartz.service;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.vanvov.common.exception.job.TaskException;
 import com.vanvov.quartz.domain.SysJob;
@@ -17,14 +16,6 @@ public interface ISysJobService extends IService<SysJob> {
      * 系统初始，请勿调用
      */
     void init() throws SchedulerException, TaskException;
-
-    /**
-     * 获取quartz调度器的计划任务
-     *
-     * @param job 调度信息
-     * @return 调度任务集合
-     */
-    IPage<SysJob> selectPageJobList(SysJob job);
 
     /**
      * 通过调度任务ID查询调度信息
@@ -62,7 +53,6 @@ public interface ISysJobService extends IService<SysJob> {
      * 批量删除调度信息
      *
      * @param jobIds 需要删除的任务ID
-     * @return 结果
      */
     void deleteJobByIds(Long[] jobIds) throws SchedulerException;
 

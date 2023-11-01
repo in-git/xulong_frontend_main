@@ -23,4 +23,11 @@ public interface IEptSendQueueService extends ICommonService<EptSendQueue, EptSe
      * @param time 分钟
      */
     int reissue(Integer time);
+
+    /**
+     * @param queue   队列
+     * @param photo   图片链接
+     * @param trigger 下发来源
+     */
+    boolean issued(EptSendQueue queue, String photo, String trigger);
 }

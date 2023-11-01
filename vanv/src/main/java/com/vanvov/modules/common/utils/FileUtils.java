@@ -41,7 +41,7 @@ public final class FileUtils extends FileUtil {
      * @return 文件扩展名
      */
     public static String suffixName(String fullName) {
-        if (fullName == null || fullName.length() == 0) return "";
+        if (fullName == null || fullName.isEmpty()) return "";
         Matcher matcher = Pattern.compile("(.*\\.)([a-zA-Z0-9]+)$").matcher(fullName);
         if (!matcher.find()) return "";
         if (matcher.groupCount() > 1) return matcher.group(2);
@@ -207,5 +207,6 @@ public final class FileUtils extends FileUtil {
         }
         return relativePath(file.getPath(), cropPath);
     }
+
 
 }

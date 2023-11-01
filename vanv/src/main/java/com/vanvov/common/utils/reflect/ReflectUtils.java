@@ -1,7 +1,7 @@
 package com.vanvov.common.utils.reflect;
 
 import cn.hutool.core.convert.Convert;
-import com.vanvov.common.utils.DateUtils;
+import com.vanvov.modules.common.utils.DateTimeUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Validate;
 import org.apache.poi.ss.usermodel.DateUtil;
@@ -152,7 +152,7 @@ public class ReflectUtils {
                         args[i] = Convert.toBigDecimal(args[i]);
                     } else if (cs[i] == Date.class) {
                         if (args[i] instanceof String) {
-                            args[i] = DateUtils.parseDate(args[i]);
+                            args[i] = DateTimeUtils.parseDate(args[i]);
                         } else {
                             args[i] = DateUtil.getJavaDate((Double) args[i]);
                         }

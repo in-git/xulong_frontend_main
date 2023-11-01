@@ -1,5 +1,6 @@
 package com.vanvov.system.controller;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.GenParamValue;
@@ -12,6 +13,7 @@ import com.vanvov.system.vo.SysRoleVo;
 import com.vanvov.system.vo.SysUserVo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -36,12 +38,18 @@ public class SysUserController {
     /**
      * 获取用户列表
      */
+    @Deprecated
     @GenParamValue(oneself = true)
-    @SuccessHandle(2)
     @PreAuthorize("hasAuthority('system:user:list')")
     @GetMapping("/list")
     public Object list(SysUserVo user) {
-        return userService.mListPage(user);
+        IPage<SysUserVo> iPage = userService.mListPage(user);
+        Map<String, Object> resp = new HashMap<>();
+        resp.put("msg", "查询成功");
+        resp.put("total", (int) iPage.getTotal());
+        resp.put("rows", iPage.getRecords());
+        resp.put("code", HttpStatus.OK.value());
+        return resp;
     }
 
     /**

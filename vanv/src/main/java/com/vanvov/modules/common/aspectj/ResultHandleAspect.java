@@ -1,6 +1,5 @@
 package com.vanvov.modules.common.aspectj;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -56,32 +55,13 @@ public class ResultHandleAspect {
 
         Map<String, Object> resp = new HashMap<>();
         resp.put("code", HttpStatus.OK.value());
+        resp.put("msg", "SUCCESS");
         // 数据放在消息体
-        if (annotation.value() == 0) {
-            resp.put("msg", "SUCCESS");
+        if (annotation.value()) {
             resp.put("data", proceed);
-            executeEnd(start);
-            return resp;
-        }
-        // 已字符串形式返回
-        if (annotation.value() == 1) {
+        } else {
             resp.put("msg", proceed);
-            executeEnd(start);
-            return resp;
         }
-        // 解析分页查询结果
-        if (proceed == null) {
-            resp.put("msg", "没有查询到相关的数据");
-            resp.put("total", 0);
-            resp.put("rows", "[]");
-            executeEnd(start);
-            return resp;
-        }
-        //noinspection unchecked
-        IPage<Object> object = (IPage<Object>) proceed;
-        resp.put("msg", "查询成功");
-        resp.put("total", (int) object.getTotal());
-        resp.put("rows", object.getRecords());
         executeEnd(start);
         return resp;
     }

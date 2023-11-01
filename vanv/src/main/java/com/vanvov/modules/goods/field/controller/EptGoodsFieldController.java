@@ -131,7 +131,7 @@ public class EptGoodsFieldController {
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] fieldIds) {
         // 查询相关联的字段
         List<EptGoodsField> fields = iEptGoodsFieldService.lambdaQuery().select(EptGoodsField::getFieldId).eq(EptGoodsField::getIsDel, "Y").eq(fieldIds.length == 1, EptGoodsField::getFieldId, fieldIds[0]).in(fieldIds.length > 1, EptGoodsField::getFieldId, Arrays.stream(fieldIds).collect(Collectors.toSet())).list();
-        if (fields.size() > 0) {
+        if (!fields.isEmpty()) {
             if (!iEptGoodsFieldService.removeByIds(fields.stream().map(EptGoodsField::getFieldId).collect(Collectors.toSet()))) {
                 throw new CustomI18nException();
             }

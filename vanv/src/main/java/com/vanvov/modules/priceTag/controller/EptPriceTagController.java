@@ -263,7 +263,7 @@ public class EptPriceTagController {
      * @param file 文件
      * @param type 0批量商品 1批量改价
      */
-    @SuccessHandle(1)
+    @SuccessHandle(false)
     @PostMapping("xlsx")
     public Object parseTemplate(HttpServletRequest request, @NotNull MultipartFile file, String type) throws Exception {
         SysUser sysUser = tokenService.getLoginUser(request).getUser();
@@ -277,7 +277,7 @@ public class EptPriceTagController {
     }
 
 
-    @SuccessHandle(1)
+    @SuccessHandle(false)
     @ApiOperation("价签保存与下发")
     @PreAuthorize("hasAuthority('priceTag:priceTag:bind')")
     @PutMapping("/saveAndSend")

@@ -4,10 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.common.exception.file.InvalidExtensionException;
 import com.vanvov.common.utils.MessageUtils;
-import com.vanvov.common.utils.file.FileUploadUtils;
-import com.vanvov.common.utils.file.MimeTypeUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.mqtt.topic.TagUpgrade;
@@ -155,8 +152,7 @@ public class EptFirmwareController {
     @ApiOperation("固件上传")
     @SuccessHandle
     @PostMapping("/upload")
-    public Object upload(@NotNull MultipartFile file) throws InvalidExtensionException {
-        FileUploadUtils.assertAllowed(file, MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION);
+    public Object upload(@NotNull MultipartFile file) {
         //文件名
         String filename = Optional.ofNullable(file.getOriginalFilename()).orElse("");
         // 校验文件名同于提取信息
@@ -212,7 +208,7 @@ public class EptFirmwareController {
     }
 
     @ApiOperation("固件升级")
-    @SuccessHandle(1)
+    @SuccessHandle(false)
     @PostMapping("/upgrade")
     public Object fwUpgrade(@NotNull @RequestBody @Validated EptUpgrade eptUpgrade) {
         List<Long> tags = eptUpgrade.getTags();

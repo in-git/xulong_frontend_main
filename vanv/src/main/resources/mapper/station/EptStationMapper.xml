@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vanvov.modules.station.mapper.EptStationMapper">
     <!-- 查询列表字段 -->
-    <resultMap id="EptStationResult" type="com.vanvov.modules.station.vo.EptStationVo">
+    <resultMap id="VoResultMap" type="com.vanvov.modules.station.vo.EptStationVo">
         <id property="stationId" column="station_id"/>
         <result property="stationNum" column="station_num"/>
         <result property="stationName" column="station_name"/>
@@ -33,7 +33,7 @@
         send_times , create_by , create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
-    <select id="mListPage" resultMap="EptStationResult">
+    <select id="mListPage" resultMap="VoResultMap">
         select
         <include refid="EptStation_Column_List"/>
         from ept_station
@@ -64,7 +64,7 @@
         </if>
     </select>
 
-    <select id="getStationById" resultMap="EptStationResult" useCache="true">
+    <select id="getStation" resultMap="VoResultMap" useCache="true">
         select
         <include refid="EptStation_Column_List"/>
         from ept_station where station_id = #{station_id}

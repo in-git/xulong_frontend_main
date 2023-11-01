@@ -30,7 +30,7 @@ public class RefController {
     private final IEptPriceTagService iEptPriceTagService;
 
     @PreAuthorize("hasRole('admin')")
-    @SuccessHandle(1)
+    @SuccessHandle(false)
     @GetMapping("changeRef")
     public Object refObject(@NotNull(message = "sunlux.dept.from.empty") Long from, @NotNull(message = "sunlux.dept.to.empty") Long to) {
         iEptStationService.refModify(from, to);

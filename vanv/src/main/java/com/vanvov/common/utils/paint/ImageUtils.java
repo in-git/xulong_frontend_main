@@ -267,7 +267,7 @@ public final class ImageUtils {
     public static BufferedImage drawBarCode(@NotNull(message = "template.data.bar.empty") EptAttribute attribute) throws WriterException {
         String text = attribute.getText();
         if (text == null || text.isEmpty()) return null;
-        if (!Pattern.compile("\\w+").matcher(text).matches()) {
+        if (!Pattern.compile("^[\\x00-\\xff]{0,120}").matcher(text).matches()) {
             log.error("输入的条码不符合规范 {}", text);
             return null;
         }

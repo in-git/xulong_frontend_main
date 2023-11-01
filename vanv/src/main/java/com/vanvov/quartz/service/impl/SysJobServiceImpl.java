@@ -1,18 +1,14 @@
 package com.vanvov.quartz.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.constant.ScheduleConstants;
 import com.vanvov.common.exception.job.TaskException;
-import com.vanvov.common.utils.PageUtils;
 import com.vanvov.quartz.domain.SysJob;
 import com.vanvov.quartz.mapper.SysJobMapper;
 import com.vanvov.quartz.service.ISysJobService;
 import com.vanvov.quartz.task.QuartzJobs;
 import com.vanvov.quartz.util.ScheduleUtils;
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.lang3.StringUtils;
 import org.quartz.JobDataMap;
 import org.quartz.JobKey;
 import org.quartz.Scheduler;
@@ -44,16 +40,6 @@ public class SysJobServiceImpl extends ServiceImpl<SysJobMapper, SysJob> impleme
             ScheduleUtils.createScheduleJob(scheduler, job);
         }
         quartzJobs.startup();
-    }
-
-    @Override
-    public IPage<SysJob> selectPageJobList(SysJob job) {
-        LambdaQueryWrapper<SysJob> lqw = new LambdaQueryWrapper<SysJob>()
-                .like(StringUtils.isNotBlank(job.getJobName()), SysJob::getJobName, job.getJobName())
-                .eq(StringUtils.isNotBlank(job.getJobGroup()), SysJob::getJobGroup, job.getJobGroup())
-                .eq(StringUtils.isNotBlank(job.getStatus()), SysJob::getStatus, job.getStatus())
-                .like(StringUtils.isNotBlank(job.getInvokeTarget()), SysJob::getInvokeTarget, job.getInvokeTarget());
-        return page(PageUtils.buildPage(), lqw);
     }
 
     /**

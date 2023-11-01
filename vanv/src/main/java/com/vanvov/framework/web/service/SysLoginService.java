@@ -8,7 +8,6 @@ import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.exception.user.CaptchaException;
 import com.vanvov.common.exception.user.CaptchaExpireException;
 import com.vanvov.common.exception.user.UserPasswordNotMatchException;
-import com.vanvov.common.utils.DateUtils;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.ip.IpUtils;
@@ -25,6 +24,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
 import java.util.Collection;
+import java.util.Date;
 import java.util.Set;
 
 /**
@@ -123,7 +123,7 @@ public class SysLoginService {
      */
     public void recordLoginInfo(SysUser user) {
         user.setLoginIp(IpUtils.getIpAddr(ServletUtils.getRequest()));
-        user.setLoginDate(DateUtils.getNowDate());
+        user.setLoginDate(new Date());
         user.setUpdateBy(user.getUserName());
         userService.updateById(user);
     }

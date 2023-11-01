@@ -45,11 +45,6 @@ public class EptGoods implements Serializable {
     private String barCode;
 
     /**
-     * 计价单位
-     */
-    private String salesUnit;
-
-    /**
      * 零售价
      */
     private BigDecimal retailPrice;
@@ -63,6 +58,76 @@ public class EptGoods implements Serializable {
      * 促销价
      */
     private BigDecimal salePrice;
+
+    /**
+     * 计价单位
+     */
+    private String salesUnit;
+
+    /**
+     * 规格
+     */
+    private String specif;
+
+    /**
+     * 等级
+     */
+    private String grade;
+
+    /**
+     * 产地
+     */
+    private String origin;
+
+    /**
+     * 库存
+     */
+    private Integer stock;
+
+    /**
+     * 型号
+     */
+    private String model;
+
+    /**
+     * 货号
+     */
+    private String itemNo;
+
+    /**
+     * 促销开始
+     */
+    private Date promotionBegin;
+
+    /**
+     * 促销结束
+     */
+    private Date promotionEnd;
+
+    /**
+     * 生产日期
+     */
+    private Date productionDate;
+
+    /**
+     * 仓库
+     */
+    private String warehouse;
+
+    /**
+     * 仓位
+     */
+    private String freightSpace;
+
+    /**
+     * 保质期
+     */
+    private String shelfLife;
+
+    /**
+     * 模式
+     */
+    private String mode;
 
     /**
      * 二维码URL

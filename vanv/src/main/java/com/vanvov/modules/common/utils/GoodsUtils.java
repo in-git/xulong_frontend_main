@@ -37,7 +37,7 @@ public class GoodsUtils {
     private Map<Long, String> refExpandFields(Long id) {
         Map<Long, String> fields = mFields.get(id);
         if (fields == null) {
-            LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().select(EptGoodsField::getFieldId, EptGoodsField::getFieldCode, EptGoodsField::getFieldName).eq(EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0").eq(EptGoodsField::getDeptId, id);
+            LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<EptGoodsField>().select(EptGoodsField::getFieldId, EptGoodsField::getFieldCode).eq(EptGoodsField::getIsDel, "Y").eq(EptGoodsField::getStatus, "0").eq(EptGoodsField::getDeptId, id);
             fields = goodsFieldService.list(wrapper).stream().filter(t -> StringUtils.isNotBlank(t.getFieldCode())).collect(Collectors.toMap(EptGoodsField::getFieldId, EptGoodsField::getFieldCode, (v1, v2) -> v1));
             mFields.put(id, fields);
         }
@@ -78,8 +78,8 @@ public class GoodsUtils {
         if (!mExpands.isEmpty()) {
             Map<Long, String> kv = refExpandFields(goods.getDeptId());
             for (EptGoodsExpand t : mExpands) {
-                if (kv.containsKey(t.getExpandId())) {
-                    obj.put(kv.get(t.getExpandId()), t.getValue());
+                if (kv.containsKey(t.getFieldId())) {
+                    obj.put(kv.get(t.getFieldId()), t.getValue());
                 }
             }
         }
@@ -92,7 +92,7 @@ public class GoodsUtils {
             return new HashMap<>();
         }
         // 商品的扩展属性
-        LambdaQueryWrapper<EptGoodsExpand> wrapper = new LambdaQueryWrapper<EptGoodsExpand>().select(EptGoodsExpand::getExpandId, EptGoodsExpand::getValue).eq(EptGoodsExpand::getGoodsId, goods.getGoodsId());
+        LambdaQueryWrapper<EptGoodsExpand> wrapper = new LambdaQueryWrapper<EptGoodsExpand>().select(EptGoodsExpand::getFieldId, EptGoodsExpand::getValue).eq(EptGoodsExpand::getGoodsId, goods.getGoodsId());
         return refGoods(goods, eptGoodsExpandService.list(wrapper));
     }
 }

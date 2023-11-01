@@ -262,13 +262,7 @@ public class EptGoodsController {
                 List<List<String>> strings = RefUtils.refColumnsList(EptGoodsVo.class, GoodsXls.class, locale);
 
                 List<EptGoodsField> fields = iEptGoodsFieldService.fieldsList(sysUser.getDeptId(), null);
-                List<List<String>> fieldName = fields.stream()
-                        .sorted(Comparator.comparingLong(EptGoodsField::getFieldId))
-                        .filter(t1 -> "0".equals(t1.getStatus()))
-                        .filter(t1 -> "Y".equals(t1.getIsDel()))
-                        .map(t -> List.of(t.getFieldName()))
-                        .distinct()
-                        .collect(Collectors.toList());
+                List<List<String>> fieldName = fields.stream().sorted(Comparator.comparingLong(EptGoodsField::getFieldId)).filter(t1 -> "0".equals(t1.getStatus())).filter(t1 -> "Y".equals(t1.getIsDel())).map(t -> List.of(t.getFieldName())).distinct().collect(Collectors.toList());
                 strings.addAll(fieldName);
 
                 bytes = EasyExcelUtils.exportExcel(name, strings, null);
@@ -291,7 +285,7 @@ public class EptGoodsController {
      * @param file 文件
      * @param type 0批量商品 1批量改价
      */
-    @SuccessHandle(1)
+    @SuccessHandle(false)
     @PostMapping("xlsx")
     public Object parseTemplate(HttpServletRequest request, @NotNull MultipartFile file, String type) throws Exception {
         SysUser sysUser = tokenService.getLoginUser(request).getUser();

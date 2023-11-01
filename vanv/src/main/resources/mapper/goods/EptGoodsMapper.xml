@@ -7,10 +7,23 @@
         <result property="goodsName" column="goods_name"/>
         <result property="sku" column="sku"/>
         <result property="barCode" column="bar_code"/>
-        <result property="salesUnit" column="sales_unit"/>
         <result property="retailPrice" column="retail_price"/>
         <result property="memberPrice" column="member_price"/>
         <result property="salePrice" column="sale_price"/>
+        <result property="salesUnit" column="sales_unit"/>
+        <result property="specif" column="specif"/>
+        <result property="grade" column="grade"/>
+        <result property="origin" column="origin"/>
+        <result property="stock" column="stock"/>
+        <result property="model" column="model"/>
+        <result property="itemNo" column="item_no"/>
+        <result property="promotionBegin" column="promotion_begin"/>
+        <result property="promotionEnd" column="promotion_end"/>
+        <result property="productionDate" column="production_date"/>
+        <result property="warehouse" column="warehouse"/>
+        <result property="freightSpace" column="freight_space"/>
+        <result property="shelfLife" column="shelf_life"/>
+        <result property="mode" column="mode"/>
         <result property="qrcodeUrl" column="qrcode_url"/>
         <result property="refreshTimes" column="refresh_times"/>
         <result property="goodsPhoto" column="goods_photo"/>
@@ -28,9 +41,10 @@
     <!-- 列表字段 -->
     <sql id="selectEptGoodsVo">
         goods_id
-        , goods_name , sku , bar_code , sales_unit , retail_price , member_price , sale_price , qrcode_url ,
-        refresh_times , goods_photo , category, department , dept_id , create_by , create_time , update_by ,
-        update_time
+        , goods_name , sku , bar_code , retail_price , member_price , sale_price , sales_unit , specif , grade , origin
+        , stock , model , item_no, promotion_begin , promotion_end, production_date , warehouse , freight_space ,
+        shelf_life , mode , qrcode_url , refresh_times , goods_photo , category, department , dept_id , create_by ,
+        create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
@@ -74,8 +88,9 @@
         </if>
     </select>
 
-    <select id="getGoodsName" resultType="java.lang.String" useCache="true">
-        select goods_name
+    <select id="getGoods" resultMap="VoResultMap" useCache="true">
+        select
+        <include refid="selectEptGoodsVo"/>
         from ept_goods
         where goods_id = #{goods_id}
     </select>

@@ -103,7 +103,7 @@ public class RefUtils {
                 String key = entry.getKey();
                 if (map.containsKey(key)) {
                     String name = map.get(key);
-                    name = "set" + name.substring(0, 1).toUpperCase() + name.substring(1);
+                    name = "set" + StrUtils.upperFirst(name);
                     ReflectUtils.invokeMethodByName(vo, name, new Object[]{entry.getValue()});
                 }
             }

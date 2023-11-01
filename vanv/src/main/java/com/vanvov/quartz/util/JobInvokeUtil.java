@@ -49,7 +49,8 @@ public class JobInvokeUtil {
                 }
                 bean = Class.forName(builder.substring(0, builder.length() - 1)).getDeclaredConstructor().newInstance();
             }
-        } catch (BeansException | InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException | ClassNotFoundException e) {
+        } catch (BeansException | InstantiationException | IllegalAccessException | IllegalArgumentException |
+                 InvocationTargetException | NoSuchMethodException | SecurityException | ClassNotFoundException e) {
             logger.error("Job invoke: {}", invokeTarget, e);
             return;
         }

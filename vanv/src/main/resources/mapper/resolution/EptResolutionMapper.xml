@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vanvov.modules.resolution.mapper.EptResolutionMapper">
     <!-- 查询列表字段 -->
-    <resultMap id="EptResolutionResult" type="com.vanvov.modules.resolution.vo.EptResolutionVo">
+    <resultMap id="VoResultMap" type="com.vanvov.modules.resolution.vo.EptResolutionVo">
         <id property="resolutionId" column="resolution_id"/>
         <result property="width" column="width"/>
         <result property="height" column="height"/>
@@ -22,28 +22,13 @@
         update_time
     </sql>
     <!-- 列表查询-->
-    <select id="mListPage" resultMap="EptResolutionResult">
+    <select id="mListPage" resultMap="VoResultMap">
         select
         <include refid="EptResolution_Column_List"/>
         from ept_resolution
         <where>
-            <if test="ew.width != null ">
-                and width = #{ew.width}
-            </if>
-            <if test="ew.height != null ">
-                and height = #{ew.height}
-            </if>
             <if test="ew.description != null  and ew.description != ''">
-                and description = #{ew.description}
-            </if>
-            <if test="ew.dpi != null ">
-                and dpi = #{ew.dpi}
-            </if>
-            <if test="ew.scale != null  and ew.scale != ''">
-                and scale = #{ew.scale}
-            </if>
-            <if test="ew.toRotate != null ">
-                and rotate = #{ew.toRotate}
+                and description like concat('%', #{ew.description}, '%')
             </if>
         </where>
         <if test="ew.orderByColumn!=null">
@@ -53,7 +38,7 @@
     </select>
 
     <!-- 查询尺寸的描述 -->
-    <select id="getResolution" resultMap="EptResolutionResult" useCache="true">
+    <select id="getResolution" resultMap="VoResultMap" useCache="true">
         select
         <include refid="EptResolution_Column_List"/>
         from ept_resolution

@@ -25,16 +25,6 @@ public class SysJobController {
     private final ISysJobService jobService;
 
     /**
-     * 查询定时任务列表
-     */
-    @SuccessHandle(2)
-    @PreAuthorize("hasAuthority('monitor:job:list')")
-    @GetMapping("/list")
-    public Object list(SysJob sysJob) {
-        return jobService.selectPageJobList(sysJob);
-    }
-
-    /**
      * 获取定时任务详细信息
      */
     @SuccessHandle
@@ -87,7 +77,7 @@ public class SysJobController {
     /**
      * 定时任务立即执行一次
      */
-    @SuccessHandle(1)
+    @SuccessHandle(false)
     @PreAuthorize("hasAuthority('monitor:job:changeStatus')")
     @PutMapping("/run")
     public Object run(@RequestBody SysJob job) throws SchedulerException {

@@ -11,6 +11,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.vo.PramsVo;
+import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import com.vanvov.modules.station.vo.EptStationVo;
 import io.swagger.annotations.ApiModel;
@@ -275,6 +276,10 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ExcelIgnore
     @JsonIgnore
     private EptResolutionVo resolution;
+    @ExcelIgnore
+    @JsonIgnore
+    private EptGoodsVo goodsVo;
+
 
     @ExcelProperty
     @I18n("poi.head.station.name")
@@ -325,13 +330,24 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     private int resolutionHeight;
 
     public String getStationName() {
-        return stationName == null ? (stationVo == null ? null : stationVo.getStationName()) : stationName;
+        return stationName == null ? (stationVo == null ? "" : stationVo.getStationName()) : stationName;
     }
 
     public String getStationNum() {
-        return stationNum == null ? stationVo == null ? null : stationVo.getStationNum() : stationNum;
+        return stationNum == null ? stationVo == null ? "" : stationVo.getStationNum() : stationNum;
     }
 
+    public String getStoreName() {
+        return storeName == null ? stationVo == null ? "" : stationVo.getStoreName() : storeName;
+    }
+
+    public String getGoodsName() {
+        return goodsName == null ? goodsVo == null ? "" : goodsVo.getGoodsName() : goodsName;
+    }
+
+    public String getBarcode() {
+        return barcode == null ? goodsVo == null ? "" : goodsVo.getBarCode() : barcode;
+    }
 
     public String getResolutionDesc() {
         return resolutionDesc == null ? resolution == null ? "" : resolution.getDescription() : resolutionDesc;

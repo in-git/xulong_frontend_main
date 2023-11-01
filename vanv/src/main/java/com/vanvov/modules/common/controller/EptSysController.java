@@ -166,7 +166,7 @@ public class EptSysController {
     /**
      * 注册
      */
-    @SuccessHandle(1)
+    @SuccessHandle(false)
     @PostMapping("register")
     public Object register(@RequestBody @Valid EptSaasMapVo param) {
         if (param == null || StringUtils.isAnyBlank(param.getSid(), param.getUid(), param.getSign())) {
@@ -235,7 +235,7 @@ public class EptSysController {
     /**
      * 认证续期
      */
-    @SuccessHandle(1)
+    @SuccessHandle(false)
     @PostMapping("rToken")
     public Object rToken(@RequestBody @Valid EptSaasMapVo param) {
         if (param == null || StringUtils.isAnyBlank(param.getSid(), param.getUid(), param.getSign())) {

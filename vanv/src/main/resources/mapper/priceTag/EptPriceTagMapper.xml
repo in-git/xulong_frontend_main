@@ -31,7 +31,7 @@
         <!-- 基站 -->
         <association property="stationVo"
                      javaType="com.vanvov.modules.station.vo.EptStationVo"
-                     select="com.vanvov.modules.station.mapper.EptStationMapper.getStationById"
+                     select="com.vanvov.modules.station.mapper.EptStationMapper.getStation"
                      column="station_id=station_id"/>
         <!--尺寸描述-->
         <association property="resolution"
@@ -39,20 +39,16 @@
                      select="com.vanvov.modules.resolution.mapper.EptResolutionMapper.getResolution"
                      column="resolution_id=resolution_id"/>
         <!--商品-->
-        <association property="goodsName"
-                     javaType="java.lang.String"
-                     select="com.vanvov.modules.goods.goods.mapper.EptGoodsMapper.getGoodsName"
+        <association property="goodsVo"
+                     javaType="com.vanvov.modules.goods.goods.vo.EptGoodsVo"
+                     select="com.vanvov.modules.goods.goods.mapper.EptGoodsMapper.getGoods"
                      column="goods_id=goods_id"/>
         <!--模板-->
         <association property="templateName"
                      javaType="java.lang.String"
                      select="com.vanvov.modules.template.mapper.EptTemplateMapper.getTemplateName"
                      column="template_id=template_id"/>
-        <!-- 所属门店 -->
-        <association property="storeName"
-                     javaType="java.lang.String"
-                     select="com.vanvov.modules.store.mapper.EptStoreMapper.getStore"
-                     column="id=dept_id"/>
+
     </resultMap>
     <!-- 列表字段 -->
     <sql id="selectEptPriceTagVo">
@@ -100,6 +96,11 @@
                             </if>
                             <if test="ew.mType.contains('4'.toString())">
                                 or location like concat('%', #{ew.keyword}, '%')
+                            </if>
+                            <if test="ew.mType.contains('5'.toString())">
+                                or goods_id in(select goods_id
+                                from ept_goods
+                                where bar_code = #{ew.keyword})
                             </if>
                         </trim>
                         )

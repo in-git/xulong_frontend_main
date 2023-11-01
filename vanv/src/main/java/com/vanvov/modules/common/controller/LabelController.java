@@ -148,6 +148,7 @@ public class LabelController {
             data.put("LabelPicture", picture);
             data.put("Nlast", tag.getNLast());
 
+            log.info("{},{},{},{},{},{}", ts, sign, id, client, nlast, object);
         }
         object.put("Data", data.toJSONString());
 
@@ -158,6 +159,6 @@ public class LabelController {
         resp.setContentType("application/octet-stream;charset=UTF-8");
         resp.getOutputStream().write(bytes);
 
-        log.info("{},{},{},{},{},{}", ts, sign, id, client, nlast, object);
+        log.debug("{},{},{},{},{},{}", ts, sign, id, client, nlast, object);
     }
 }

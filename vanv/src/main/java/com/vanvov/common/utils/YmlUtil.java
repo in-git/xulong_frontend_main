@@ -26,16 +26,12 @@ public class YmlUtil {
 
     @SuppressWarnings("unchecked")
     private static void getApplicationYml() {
-        try {
-            String env = getEnv();
-            Yaml yaml = new Yaml();
-            InputStream url = YmlUtil.class.getClassLoader().getResourceAsStream("application-" + env + ".yml");
-            if (url != null) {
-                Map<String, Object> map = yaml.loadAs(url, Map.class);
-                switchToMap(null, map);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+        String env = getEnv();
+        Yaml yaml = new Yaml();
+        InputStream url = YmlUtil.class.getClassLoader().getResourceAsStream("application-" + env + ".yml");
+        if (url != null) {
+            Map<String, Object> map = yaml.loadAs(url, Map.class);
+            switchToMap(null, map);
         }
     }
 
@@ -60,17 +56,12 @@ public class YmlUtil {
 
     public static String getEnv() {
         if (env == null) {
-            try {
-                Yaml yaml = new Yaml();
-                InputStream url = YmlUtil.class.getClassLoader().getResourceAsStream("application.yml");
-                if (url != null) {
-                    @SuppressWarnings("unchecked")
-                    Map<String, Object> map = yaml.loadAs(url, Map.class);
-                    switchToMap(null, map);
-                    env = getStr("spring.profiles.active");
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
+            Yaml yaml = new Yaml();
+            InputStream url = YmlUtil.class.getClassLoader().getResourceAsStream("application.yml");
+            if (url != null) {
+                @SuppressWarnings("unchecked") Map<String, Object> map = yaml.loadAs(url, Map.class);
+                switchToMap(null, map);
+                env = getStr("spring.profiles.active");
             }
         }
         return env;

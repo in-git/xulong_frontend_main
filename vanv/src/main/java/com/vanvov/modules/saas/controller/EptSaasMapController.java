@@ -35,7 +35,7 @@ public class EptSaasMapController {
      * 激活注册
      */
     @PreAuthorize("hasRole('admin')")
-    @SuccessHandle(1)
+    @SuccessHandle(false)
     @PostMapping("active")
     public Object active(@RequestBody @Valid EptSaasMapVo param) {
         return iEptSaasMapService.active(param);

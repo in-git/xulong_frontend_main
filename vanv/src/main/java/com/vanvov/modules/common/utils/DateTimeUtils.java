@@ -1,5 +1,6 @@
 package com.vanvov.modules.common.utils;
 
+import java.text.ParseException;
 import java.time.*;
 import java.util.Date;
 
@@ -10,6 +11,8 @@ import java.util.Date;
  * @date 2023/8/24
  */
 public final class DateTimeUtils extends org.apache.commons.lang3.time.DateUtils {
+    private static final String[] PARSE_PATTERNS = {"yyyy-MM-dd", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM", "yyyy/MM/dd", "yyyy/MM/dd HH:mm:ss", "yyyy/MM/dd HH:mm", "yyyy/MM", "yyyy.MM.dd", "yyyy.MM.dd HH:mm:ss", "yyyy.MM.dd HH:mm", "yyyy.MM"};
+
     /**
      * 客户端时区转服务器时区
      *
@@ -48,5 +51,14 @@ public final class DateTimeUtils extends org.apache.commons.lang3.time.DateUtils
         Instant instant = Instant.ofEpochMilli(date.getTime());
         ZonedDateTime atZone = instant.atZone(ZoneId.systemDefault());
         return atZone.toLocalDateTime();
+    }
+
+    /**
+     * 日期型字符串转化为日期 格式
+     */
+    public static Date parseDate(Object str) throws ParseException {
+        if (str == null) return null;
+
+        return parseDate(str.toString(), PARSE_PATTERNS);
     }
 }

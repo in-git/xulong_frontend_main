@@ -36,7 +36,6 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/sendqueue/sendqueue")
 public class EptSendQueueController {
-
     private final IEptSendQueueService iEptSendQueueService;
 
     /**
@@ -103,7 +102,7 @@ public class EptSendQueueController {
      * 删除下发队列
      */
     @ApiOperation("删除下发队列")
-    @PreAuthorize("hasAuthority('sendqueue:sendqueue:remove')")
+    @PreAuthorize("hasAuthority('sendqueue:sendqueue:edit')")
     @DeleteMapping("/{queueIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] queueIds) {
         if (!iEptSendQueueService.removeByIds(Arrays.asList(queueIds))) {
@@ -113,11 +112,11 @@ public class EptSendQueueController {
     }
 
     /**
-     * 重新下发数据
+     * 指定数据重发
      */
     @SuccessHandle
     @ApiOperation("重新下发数据")
-    @PreAuthorize("hasAuthority('sendqueue:sendqueue:remove')")
+    @PreAuthorize("hasAuthority('sendqueue:sendqueue:edit')")
     @PutMapping("/reissue/{queueId}")
     public Object reissue(@NotEmpty(message = "form.input.key.empty") @PathVariable Long queueId) {
         return iEptSendQueueService.reissue(queueId);

@@ -1,7 +1,6 @@
 package com.vanvov.modules.common.service;
 
 import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.google.zxing.WriterException;
@@ -16,7 +15,6 @@ import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.domain.*;
-import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -182,38 +180,7 @@ public class ModuleServiceImpl implements IModuleService {
             queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.CANCEL).set(EptSendQueue::getErr, QueueError.NOT_BIND_STATION).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
             return;
         }
-        // 构建下发数据
-        TagQueue topic = new TagQueue(t.getTagCode());
-        // 任务ID
-        topic.setQueueId(String.valueOf(queueId));
-        // 标识
-        topic.setPacketSn(queue.getPacketSn());
-        // 基站编号
-        topic.setStationNum(num);
-        // 下发图片
-        topic.setImageStr(photo);
-        // 发送标识
-        topic.setStatus((byte) 0);
-
-        redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + queueId, topic, 1, TimeUnit.HOURS);
-
-        if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
-            // 设置状态为更新中
-            queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).eq(EptSendQueue::getQueueId, queueId).update();
-            logger.info("[TASK] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
-
-            String sn = topic.getTagCode() + "_" + topic.getPacketSn();
-            // 价签映射队列
-            redisCacheService.setExpireObjectCache(RedisKey.TAG_QUEUE + sn, topic.getQueueId(), 1, TimeUnit.HOURS);
-            // 队列映射价签
-            redisCacheService.setExpireObjectCache(RedisKey.QUEUE_TAG + topic.getQueueId(), queue.getTagCode(), 1, TimeUnit.HOURS);
-            // 下发次数
-            redisCacheService.increment(RedisKey.TAG_COUNT_SVR + topic.getTagCode(), 1, 1);
-        } else {
-            // 消息发送失败
-            queueService.lambdaUpdate().set(EptSendQueue::getErr, QueueError.NOT_SEND).eq(EptSendQueue::getQueueId, queueId).update();
-            logger.error("[TASK] 价签刷新下发失败: {}", topic);
-        }
+        queueService.issued(queue, photo, "TASK");
     }
 
     @NotNull
@@ -296,7 +263,7 @@ public class ModuleServiceImpl implements IModuleService {
                     if (name.equals("memberPrice") || name.equals("salePrice")) {
                         value = (StringUtils.isBlank(value) || value.equals("0") || value.equals("0.00")) ? null : value;
                     }
-                    attribute.setText(value == null ? null : text.replaceAll("\\{\\{.+}}", value));
+                    attribute.setText(value == null ? null : text.replaceAll("\\{\\{.+}}", Matcher.quoteReplacement(value)));
             }
         }
     }
