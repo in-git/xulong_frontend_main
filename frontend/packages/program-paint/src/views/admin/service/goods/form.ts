@@ -49,6 +49,3 @@ export const orderOptions = [
 export const extendsFields=ref<any[]>([])
 export const fileList = ref<any[]>([]);
 export const categoryData= ref([])
-
-/* 自定义字段列表 */
-export const customFieldList = ref([])

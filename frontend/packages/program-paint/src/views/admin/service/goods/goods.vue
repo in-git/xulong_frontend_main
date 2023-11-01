@@ -183,7 +183,7 @@ import { Goods } from "@/api/service/goods/types";
 import translate from "@/hook/useTranslate";
 import StaticForm from "./static-form/static-form.vue";
 import ExtendsForm from "./extends-form/extends-form.vue";
-import { form, fileList, customFieldList } from "./form";
+import { form, fileList, extendsFields } from "./form";
 import { resetForm } from "@/utils/form";
 import GlobalUpload from "../../components/GlobalUpload.vue";
 import { useEventBus } from "@vueuse/core";
@@ -280,6 +280,8 @@ function pageChange(index: number) {
 
 const newAddly = () => {
   resetForm(form.value);
+
+  form.value.expands=extendsFields.value
   form.value.modal = true;
 };
 const delByIds = async (id?: any) => {

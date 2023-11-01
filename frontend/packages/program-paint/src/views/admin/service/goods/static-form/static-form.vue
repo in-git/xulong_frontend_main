@@ -2,8 +2,8 @@
   <div>
     <a-form size="medium" :model="form" ref="staticForm" layout="horizontal">
       <!--  -->
-      <a-form-item field="barCode" required :rules="rules" :label="t['条形码']">
-        <a-input-number allow-clear v-model="form.barCode" :max-length="32" />
+      <a-form-item field="barCode" required :rules="barcodeRules" :label="t['条形码']">
+        <a-input allow-clear v-model="form.barCode" :max-length="120" />
         <!-- <input type="number" v-model="form.barCode" class="w-100" /> -->
       </a-form-item>
 
@@ -77,9 +77,7 @@
         <a-input allow-clear v-model="form.department" show-word-limit />
       </a-form-item>
       <a-form-item field="category" :label="t['分类']">
-
-        <a-select v-model="form.category" :options="categorys">
-        </a-select>
+        <a-select v-model="form.category" :options="categorys"> </a-select>
       </a-form-item>
       <a-form-item field="goodsPhoto" :label="t['商品图片']">
         <div>
@@ -126,7 +124,8 @@ import { getResult } from "@/utils/form";
 import { categoryList, categoryOption } from "../category/category";
 import { queryCategory } from "@/api/service/goods/category";
 import { onMounted } from "vue";
-import { GoodsCategory } from '@/api/service/goods/types';
+import { GoodsCategory } from "@/api/service/goods/types";
+import { FieldRule } from "@arco-design/web-vue/es/form/interface";
 
 const staticForm = ref();
 
@@ -139,7 +138,7 @@ onMounted(() => {
   getCategorys();
 });
 const bus = useEventBus("submit");
-const rules = [
+const barcodeRules: FieldRule[] = [
   {
     validator: (value: any, cb: any) => {
       return new Promise<void>((resolve) => {
@@ -165,18 +164,18 @@ const rules = [
         });
       });
     },
-    require: true,
     maxLength: 32,
+    required: true,
   },
 ];
 const getCategorys = async () => {
   const data = await queryCategory();
-  categorys.value = data.data.map((item:GoodsCategory)=>{
-    return{
-      label:item.categoryName,
-      value:item.categoryName
-    }
-  })
+  categorys.value = data.data.map((item: GoodsCategory) => {
+    return {
+      label: item.categoryName,
+      value: item.categoryName,
+    };
+  });
 };
 const validate = async () => {
   try {
@@ -210,16 +209,15 @@ const uploadConfig = ref({
 
 const t = translate("商品信息");
 
-
 const uploadImage = async () => {
   const file = await useUploadFile("image/*");
   const result = await updateFile(file, uploadConfig.value.host);
   form.value.goodsPhoto = result.data.data;
 };
 
-watch(categoryList,()=>{
-  getCategorys()
-})
+watch(categoryList, () => {
+  getCategorys();
+});
 </script>
 
 <style lang="scss" scoped>
@@ -228,5 +226,4 @@ input {
   line-height: 30px;
 }
 </style>
-./category
-./category/category
+./category ./category/category

@@ -43,15 +43,6 @@
         </a-popover>
       </div>
 
-      <div class="flex gc-4 align-center">
-        <GlobalUpload
-          url="/priceTag/priceTag/xlsx"
-          :download-array="downloadArray"
-          :upload-array="uploadArray"
-        />
-
-        <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
-      </div>
     </div>
     <div class="flex flex-s my-24">
       <div class="relative">

@@ -98,9 +98,11 @@
         >
           <a-input v-model.trim="form.templateName" />
         </a-form-item>
+
         <a-form-item field="templateColor" :label="t['模板颜色']">
           <a-input :model-value="t[form.templateColor]" :disabled="true" />
         </a-form-item>
+
         <a-form-item
           field="name"
           :label="t['价签尺寸']"
@@ -112,6 +114,14 @@
             </a-option>
           </a-select>
         </a-form-item>
+
+        <a-form-item field="templateColor" label="关联模板">
+          <div class="flex gc-8 justify-between w-100">
+            <a-select placeholder="选择字段" size="mini"></a-select>
+            <a-select placeholder="选择模板" size="mini"></a-select>
+          </div>
+        </a-form-item>
+
         <a-form-item>
           <a-button type="primary" html-type="submit" size="mini">
             {{ t["保存"] }}
@@ -250,10 +260,10 @@ const resetQuery = () => {
 const getList = () => {
   listTemplate(query.value).then((res) => {
     query.value.total = res.total;
-    tableData.value = res.rows.map(e=>{
-      e.imgSrc=`${e.imgSrc}?r=${Math.random().toFixed(6)}`
-      return e
-    })
+    tableData.value = res.rows.map((e) => {
+      e.imgSrc = `${e.imgSrc}?r=${Math.random().toFixed(6)}`;
+      return e;
+    });
     columns.forEach((item) => {
       if (item.dataIndex === "resolutionDesc" && item.filterable) {
         item.filterable.filter = null as any;

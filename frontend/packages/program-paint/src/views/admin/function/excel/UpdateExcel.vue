@@ -5,12 +5,13 @@
         {{ t["批量更新"] }}
       </div>
       <div class="flex-1">
-        <div class="flex gc-8 flex-s h-100 flex-wrap gr-8">
+        <div class="card-list">
           <div
             class="gc-4 card flex flex-col gr-12"
             v-for="item in list"
             :key="item.title"
             :class="{ active: item.type === current }"
+            v-show="item.auth"
           >
             <div>
               <div class="text-16 text-bold">{{ t[item.title] }}</div>
@@ -30,7 +31,9 @@
         </div>
       </div>
       <div class="flex flex-s">
-        <div class="close" @click="showExcel = false"><IconClose /></div>
+        <div class="close" @click="showExcel = false">
+          <IconClose />
+        </div>
       </div>
     </div>
   </div>
@@ -45,6 +48,7 @@ import { showExcel } from "./bus";
 import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
 import translate from "@/hook/useTranslate";
+import { getUserInfo } from "@/store/modules/user/utils";
 
 type Types = {
   title: string;
@@ -53,8 +57,14 @@ type Types = {
   upload: any;
   desc: string;
   url: string;
+  auth: boolean;
 };
+const getAuth = () => {
+  const userInfo = getUserInfo();
+  console.log(userInfo.admin);
 
+  return !!userInfo.admin;
+};
 const t = translate("系统主页");
 const current = ref();
 const list: Types[] = [
@@ -72,6 +82,7 @@ const list: Types[] = [
       const result = await updateFile(file, "/priceTag/priceTag/xlsx", "0");
       getResult(result.data, null, null);
     },
+    auth: getAuth(),
   },
   {
     title: "标签批量绑定",
@@ -87,6 +98,7 @@ const list: Types[] = [
       const result = await updateFile(file, "/priceTag/priceTag/xlsx", "1");
       getResult(result.data, null, null);
     },
+    auth: true,
   },
   {
     title: "商品批量添加",
@@ -102,6 +114,7 @@ const list: Types[] = [
       const result = await updateFile(file, "/goods/goods/xlsx", "0");
       getResult(result.data, null, null);
     },
+    auth: true,
   },
   {
     title: "商品批量改价",
@@ -117,6 +130,7 @@ const list: Types[] = [
       const result = await updateFile(file, "/goods/goods/xlsx", "1");
       getResult(result.data, null, null);
     },
+    auth: true,
   },
 ];
 </script>
