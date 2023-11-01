@@ -5,6 +5,7 @@ import {
   ITableResponse,
 } from "@/interface/http/IAxios";
 import { Tag } from "./types";
+import { downloadSystemFile, fileTemplate } from './../utils';
 
 // 查询价签管理列表
 export function listPriceTag(
@@ -100,4 +101,7 @@ export function downloadTemplate(url: string) {
     url,
     method: "get",
   });
+}
+export const downloadFile = ()=>{
+ return fileTemplate('/priceTag/priceTag/export')
 }

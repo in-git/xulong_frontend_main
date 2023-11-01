@@ -12,9 +12,9 @@
         </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
 
-        <!-- <a-button @click="mode = !mode" size="mini">
-          {{ t["卡片"] }}
-        </a-button> -->
+        <a-button @click="exportFile" size="mini">
+          {{ t["导出"] }}
+        </a-button>
 
         <a-popover
           trigger="click"
@@ -42,7 +42,6 @@
           </template>
         </a-popover>
       </div>
-
     </div>
     <div class="flex flex-s my-24">
       <div class="relative">
@@ -311,6 +310,7 @@ import {
   delPriceTag,
   updatePriceTag,
   addPriceTag,
+  downloadFile,
 } from "@/api/service/priceTag/priceTag";
 import { Message, SelectOption, TableColumnData } from "@arco-design/web-vue";
 import translate from "@/hook/useTranslate";
@@ -416,7 +416,11 @@ const query = ref<IQueryParams>({
   orderByColumn: "tag_code",
   keyword: "",
 });
+const exportFile = async () => {
+  const result = await downloadFile();
+  console.log(result);
 
+};
 /**
  * 注释:价签尺寸列表
  *
