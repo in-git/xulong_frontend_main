@@ -6,7 +6,6 @@
           size="mini"
           type="primary"
           @click="openModal"
-          v-auth="userInfo"
         >
           {{ t["新增"] }}
         </a-button>
@@ -158,7 +157,7 @@
             {{ t["下发"] }}
           </a-button>
           <a-button size="mini" @click="getHistory(record)"> 记录 </a-button>
-          <a-button size="mini" @click="editTag(record)" v-auth="userInfo">
+          <a-button size="mini" @click="editTag(record)">
             {{ t["编辑"] }}
           </a-button>
           <InDelete status="danger" size="mini" @ok="delByIds(record.tagId)">
