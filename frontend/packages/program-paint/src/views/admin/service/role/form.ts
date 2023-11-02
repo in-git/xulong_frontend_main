@@ -1,6 +1,11 @@
 import { useCloned } from "@vueuse/core";
 import { ref } from "vue";
-
+export interface Tree {
+  title: string;
+  key: string;
+  selected: boolean;
+  children: Tree[];
+}
 /* 表格对象 */
 let obj = {
   roleName: "",
@@ -17,15 +22,26 @@ let obj = {
   remark: "",
   params: {},
   flag: false,
-  menuIds: [] as Array<string>,
+  menuIds: new Set(),
   deptIds: null,
   admin: true,
-  show: false,
   roleId: "",
 };
-export const formModal = ref(obj);
+export const formModal = ref({
+  ...obj,
+});
 
+export const treeData = ref<Tree[]>([]);
 /* 重置表格 */
 export const resetForm = () => {
-  formModal.value = useCloned(obj).cloned.value;
+  formModal.value = {
+    ...obj,
+  };
+  console.log(formModal.value.menuIds);
+  treeData.value.forEach((e) => {
+    e.selected = false;
+    e.children.forEach(v=>{
+      v.selected = false;
+    })
+  });
 };

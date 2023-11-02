@@ -1,11 +1,15 @@
 <template>
   <div>
-    <a-modal v-model:visible="showFontModal" :title="t['字体']" width="600px">
-      <div>
-        <a-button size="mini" @click="upload">{{tc['新增'] }}</a-button>
+    <a-modal v-model:visible="showFontModal" :title="t['字体']" width="600px" :footer="false">
+      <div class="mb-12">
+        <a-button size="mini" @click="upload">{{ tc["新增"] }}</a-button>
       </div>
-      <a-divider />
-      <a-table :columns="watchColumn" :data="tableData" table-layout-fixed>
+      <a-table
+        :columns="watchColumn"
+        :data="tableData"
+        table-layout-fixed
+        size="mini"
+      >
         <template #optional="{ record }">
           <in-delete size="mini" @ok="del(record)"> 删除 </in-delete>
         </template>
@@ -15,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import {  onMounted, ref } from "vue";
+import { onMounted, ref } from "vue";
 import { showFontModal } from "./bus";
 import { columns } from "./columns";
 import { queryFont, font, deleteFont } from "@/api/service/font/font";
@@ -24,13 +28,13 @@ import { useUploadFile } from "@/utils/file";
 import { updateFile } from "@/api/service/utils";
 import { getResult } from "@/utils/form";
 import InDelete from "../../components/InDelete.vue";
-import { Message } from '@arco-design/web-vue';
-import translate, { useTranslateTable } from '@/hook/useTranslate';
+import { Message } from "@arco-design/web-vue";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
 
 const watchColumn = useTranslateTable("字体", columns);
 const tableData = ref<Font[]>([]);
-const t = translate("字体")
-const tc = translate("公共模块")
+const t = translate("字体");
+const tc = translate("公共模块");
 
 const getList = () => {
   queryFont().then((res) => {
@@ -40,7 +44,7 @@ const getList = () => {
 
 const upload = async () => {
   const file = await useUploadFile(`.ttf`);
-  Message.success("正在上传")
+  Message.success("正在上传");
   const result = await updateFile(file);
   const path = result.data.data;
 

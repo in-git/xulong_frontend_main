@@ -35,6 +35,12 @@
         >
           <a-avatar :image-url="userinfo.avatar" @click="upload"></a-avatar>
         </a-form-item>
+        <a-form-item
+          field="nickName"
+          label="IP"
+        >
+         {{ userinfo.loginIp }}
+        </a-form-item>
       </a-card>
     </a-form>
   </div>
@@ -56,9 +62,9 @@ import { showUserModal } from "../bus";
 const t = translate("用户管理");
 const tc = translate("公共模块");
 
-const userinfo = computed(() => {
-  return getUserInfo();
-});
+const userinfo =getUserInfo()
+console.log(userinfo);
+
 const form = ref({
   userName: "",
   oldPassword: "",

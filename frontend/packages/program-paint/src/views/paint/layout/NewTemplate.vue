@@ -1,14 +1,19 @@
 <template>
   <div v-show="show" class="wrap flex flex-s">
     <div class="inner flex flex-col justify-between">
-      <div class="input">
+      <div class="input flex justify-between">
         <input
           type="text"
-         :placeholder="t['请输入模板名称']"
+          :placeholder="t['请输入模板名称']"
           v-model="stageConfig.name"
           ref="input"
         />
+
+        <div class="text-center">
+          <div class="comfirm" @click="confirm">{{ t["确定"] }}</div>
+        </div>
       </div>
+
       <div class="flex-1 flex gc-8">
         <div class="device-color">
           <div class="mb-12">{{ t["价签颜色"] }}</div>
@@ -42,10 +47,6 @@
             </li>
           </ul>
         </div>
-      </div>
-
-      <div class="text-center">
-        <div class="comfirm" @click="confirm">{{ t["确定"] }}</div>
       </div>
     </div>
   </div>
@@ -111,7 +112,7 @@ const selectColor = (color: any) => {
 
 const confirm = () => {
   emit("update:show", !props.show);
-  setPerfectScale()
+  setPerfectScale();
 };
 </script>
 
@@ -174,7 +175,7 @@ const confirm = () => {
   div.comfirm {
     background-color: var(--primary);
     display: inline-block;
-    width: 200px;
+    width: 100px;
     text-align: center;
     color: white;
     border-radius: 16px;
