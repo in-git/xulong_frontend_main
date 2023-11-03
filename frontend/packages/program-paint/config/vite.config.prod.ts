@@ -9,10 +9,10 @@ export default mergeConfig(
   {
     mode: 'production',
     plugins: [
-      configCompressPlugin('gzip'),
-      configVisualizerPlugin(),
-      configArcoResolverPlugin(),
-      configImageminPlugin(),
+      // configCompressPlugin('gzip'),
+      // configVisualizerPlugin(),
+      // configArcoResolverPlugin(),
+      // configImageminPlugin(),
     ],
     build: {
       rollupOptions: {

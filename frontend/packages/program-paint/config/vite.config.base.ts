@@ -8,9 +8,9 @@ import configArcoStyleImportPlugin from './plugin/arcoStyleImport';
 export default defineConfig({
   plugins: [
     vue(),
-    vueJsx(),
-    svgLoader({ svgoConfig: {} }),
-    configArcoStyleImportPlugin(),
+    // vueJsx(),
+    // svgLoader({ svgoConfig: {} }),
+    // configArcoStyleImportPlugin(),
   ],
   resolve: {
     alias: [
@@ -43,7 +43,7 @@ export default defineConfig({
       },
     },
   },
-  build: {
-    target: 'es2015',
-  },
+  // build: {
+  //   target: 'es2015',
+  // },
 });

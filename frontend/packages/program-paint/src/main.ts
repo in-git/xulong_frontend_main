@@ -1,7 +1,6 @@
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
-// import MyComponents from '@/components/index';
 import ArcoVueIcon from '@arco-design/web-vue/es/icon';
 import ArcoVue from '@arco-design/web-vue/es/arco-vue';
 import directives from './directives/index';
@@ -30,4 +29,3 @@ app.use(pinia);
 app.use(ArcoVueIcon);
 
 app.mount('#app');
-// app.use(MyComponents);
