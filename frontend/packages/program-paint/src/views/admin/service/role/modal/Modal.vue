@@ -1,7 +1,7 @@
 <template>
   <div class="modal flex flex-col" v-if="show">
     <div class="head flex justify-between align-center">
-      <div class="text-16 text-bold">角色分配</div>
+      <div class="text-16 text-bold" style="font-size: 14px;">角色分配</div>
       <div>
         <a-button size="mini" @click="close">
           <IconClose />

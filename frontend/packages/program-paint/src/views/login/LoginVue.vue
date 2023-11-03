@@ -48,6 +48,7 @@
 </template>
 
 <script setup lang="ts">
+import { buildMode } from '@/api/config/build';
 import { getUserProfile, login } from "@/api/service/user";
 import { setLang } from "@/i18n";
 import {
@@ -56,7 +57,6 @@ import {
   setToken,
   setUserInfo,
 } from "@/store/modules/user/utils";
-import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
 import { onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -67,7 +67,7 @@ interface FormState {
   remember: boolean;
 }
 
-const mode = import.meta.env.MODE;
+const mode = buildMode.mode;
 
 const lang = ref({
   logo: "ESL管理系统",
@@ -99,7 +99,7 @@ if (mode === "eng") {
 var router = useRouter();
 const route = useRoute();
 const loading = ref(false);
-const isProduction = import.meta.env.VITE_APP_MODE === "development";
+const isProduction = buildMode.mode === "development";
 /**
  * 注释: 去首页
  *
@@ -172,9 +172,6 @@ const onFinish = async (val: any) => {
   }
 };
 
-const onFinishFailed = (errorInfo: any) => {
-  Message.warning("登陆失败");
-};
 </script>
 
 <style lang="scss" scoped>

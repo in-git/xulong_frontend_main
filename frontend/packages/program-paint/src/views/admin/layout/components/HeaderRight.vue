@@ -1,12 +1,15 @@
 <template>
   <div class="flex gc-8 align-center">
-    <a-button size="mini" @click="showExcel=true">{{ t['批量更新'] }} </a-button>
-    <a-button size="mini" @click="showFontModal=true" v-auth="userInfo">{{ tc['字体'] }}</a-button>
+    <a-button size="mini" @click="showExcel = true"
+      >{{ t["批量更新"] }}
+    </a-button>
+    <a-button size="mini" @click="showFontModal = true" v-auth="userInfo">{{
+      tc["字体"]
+    }}</a-button>
     <a-button size="mini" @click="audit.visiable = true" v-auth="userInfo">
       审核
     </a-button>
     <a-dropdown>
-
       <a-button size="mini">{{ t["主题"] }} <icon-caret-down /> </a-button>
       <template #content>
         <div style="width: 80px">
@@ -16,7 +19,7 @@
       </template>
     </a-dropdown>
     <a-popover position="br" trigger="click">
-      <a-button size="mini"> 翻译/Translate <icon-caret-down /> </a-button>
+      <a-button><icon-english-fill /><icon-caret-down /> </a-button>
       <template #content>
         <a-space
           fill
@@ -95,7 +98,8 @@ import { onMounted } from "vue";
 import Audit from "./Audit.vue";
 import FontVue from "../../function/font/Font.vue";
 import { showFontModal } from "../../function/font/bus";
-import { showExcel } from '../../function/excel/bus';
+import { showExcel } from "../../function/excel/bus";
+import { buildMode } from '@/api/config/build';
 
 const userInfo = getUserInfo();
 const router = useRouter();
@@ -116,8 +120,7 @@ const logout = () => {
   localStorage.setItem("lang", "");
 };
 
-const host = import.meta.env.VITE_BASEURL;
-const langFile = `${host}/profile/download/NEW_LANGUAGE_FILE.xlsx`;
+const langFile = `${buildMode.baseUrl}/profile/download/NEW_LANGUAGE_FILE.xlsx`;
 const updateTranslationFile = async () => {
   const file = await useUploadFile(
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
